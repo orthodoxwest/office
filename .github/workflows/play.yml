@@ -3,17 +3,18 @@ name: Publish to Play
 # Builds the signed store bundle from master and uploads it to a Google Play track. Setup and the
 # secrets it reads are in apps/android/README.md ("Publishing from CI").
 #
-# Every merge to master that changes the app goes to Internal testing once all of its checks (CI,
-# iOS, Android) have passed, which reaches the maintainers unreviewed, so a bad build shows there
-# first. A commit with a red check is never uploaded, so nothing promotes it either; a manual run
-# waits on master's checks the same way. Once a day play-promote.yml moves
-# Internal's newest build up to Closed testing (the `alpha` track), where testers get it once
-# Google's review passes, and production gets it after its day there.
+# Every merge to master that changes the app goes straight to Closed testing (the `alpha` track)
+# once all of its checks (CI, iOS, Android) have passed, reaching testers as soon as Google's
+# review passes (usually hours); a newer merge replaces a release still in review. A commit with a
+# red check is never uploaded, so nothing promotes it either; a manual run waits on master's checks
+# the same way. If Internal testing (`internal`) does not already hold a tested build newer than
+# production, the upload pins the same build there too, so Play's API can still promote it after
+# 24 hours even if newer merges have replaced Closed testing (scripts/play-promote.py).
 # Those runs use the `play-internal` environment, with no reviewer, and skip quietly until
 # PLAY_SERVICE_ACCOUNT_JSON is set. The public gets a build when play-promote.yml promotes it
-# (daily, after a day on Closed testing), when it is promoted in Play Console, or
-# when a manual run from the Actions tab uploads it; manual runs use the `play` environment, so
-# give it a required reviewer.
+# (daily, once it has been on Closed testing at least 24 hours), when it is promoted in Play
+# Console, or when a manual run from the Actions tab uploads it; manual runs use the `play`
+# environment, so give it a required reviewer.
 #
 # Google's API can't create the app or take its very first bundle: upload one by hand in Play
 # Console first (a manual run of the Android workflow builds it).
@@ -96,7 +97,7 @@ jobs:
         run: echo "play=$HAS_PLAY" >> "$GITHUB_OUTPUT"
 
   publish:
-    name: Build and upload to ${{ inputs.track || 'internal testing' }}
+    name: Build and upload to ${{ inputs.track || 'closed testing' }}
     needs: [checks, ready]
     # A manual run without the credentials still fails, at the upload, so the missing secret shows.
     if: github.event_name == 'workflow_dispatch' || needs.ready.outputs.play == 'true'
@@ -104,9 +105,6 @@ jobs:
     environment: ${{ github.event_name == 'push' && 'play-internal' || 'play' }}
     permissions:
       contents: read
-    env:
-      # One upload, released on each comma-separated track in the same edit.
-      TRACKS: ${{ inputs.track || 'internal' }}
 
     steps:
       - name: Release from master only
@@ -201,6 +199,19 @@ jobs:
           echo "$UPLOAD_KEYSTORE_BASE64" | base64 --decode > "$OFFICE_UPLOAD_KEYSTORE"
           ./gradlew --console=plain bundleRelease
 
+      # On push, upload straight to Closed testing (`alpha`) and pin the same build on Internal
+      # testing (`internal`) unless Internal already holds a tested build newer than production.
+      # Runs after the signed bundle is built so the PyPI Google client never meets the keystore.
+      - name: Choose tracks and release name
+        id: target
+        if: github.event_name == 'push'
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          python3 -m pip install --quiet --disable-pip-version-check google-auth==2.40.3 requests==2.32.4
+          CODE=$(git rev-list --count HEAD)
+          python3 scripts/play-promote.py upload-tracks --version-code "$CODE"
+
       - name: Upload to Google Play
         if: steps.rollout.outputs.status == 'completed'
         # v1.1.5, pinned by commit.
@@ -210,7 +221,8 @@ jobs:
           packageName: org.orthodoxwest.office
           releaseFiles: apps/android/app/build/outputs/bundle/release/app-release.aab
           mappingFile: apps/android/app/build/outputs/mapping/release/mapping.txt
-          tracks: ${{ env.TRACKS }}
+          tracks: ${{ inputs.track || steps.target.outputs.tracks }}
+          releaseName: ${{ steps.target.outputs.name }}
           status: completed
           whatsNewDirectory: ${{ steps.notes.outputs.dir }}
 
@@ -222,7 +234,8 @@ jobs:
           packageName: org.orthodoxwest.office
           releaseFiles: apps/android/app/build/outputs/bundle/release/app-release.aab
           mappingFile: apps/android/app/build/outputs/mapping/release/mapping.txt
-          tracks: ${{ env.TRACKS }}
+          tracks: ${{ inputs.track || steps.target.outputs.tracks }}
+          releaseName: ${{ steps.target.outputs.name }}
           status: inProgress
           userFraction: ${{ steps.rollout.outputs.fraction }}
           whatsNewDirectory: ${{ steps.notes.outputs.dir }}
