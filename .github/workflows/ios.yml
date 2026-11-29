@@ -32,7 +32,13 @@ on:
       - "apps/ios/**"
       - "!apps/ios/README.md"
       - "apps/mobile-ffi/**"
-      - "crates/**"
+      - "crates/calendar/**"
+      - "crates/corpus/**"
+      - "crates/data-format/**"
+      - "crates/liturgy/**"
+      - "crates/office/**"
+      - "crates/presentation/**"
+      - "crates/render-blocks/**"
       - "data/**"
       - "Cargo.toml"
       - "Cargo.lock"
@@ -80,7 +86,7 @@ jobs:
             const appPaths = [
               /^apps\/ios\//,
               /^apps\/mobile-ffi\//,
-              /^crates\//,
+              /^crates\/(calendar|corpus|data-format|liturgy|office|presentation|render-blocks)\//,
               /^data\//,
               /^Cargo\.(toml|lock)$/,
               /^apps\/office-web\/static\/fonts\/eb-garamond-lyrics\.nmet$/,
@@ -142,7 +148,11 @@ jobs:
                   const pushFiles = cmpFiles.flatMap(f =>
                     f.previous_filename ? [f.filename, f.previous_filename] : [f.filename]
                   );
-                  if (cmpFiles.length < 300 && !pushFiles.some(touchesApp)) {
+                  if (
+                    (cmp.status === 'ahead' || cmp.status === 'identical') &&
+                    cmpFiles.length < 300 &&
+                    !pushFiles.some(touchesApp)
+                  ) {
                     core.notice(`Skipping iOS: ${before.slice(0, 7)}...${after.slice(0, 7)} changed nothing the app is built from, and iOS passed on ${before.slice(0, 7)}.`);
                     core.setOutput('build', 'false');
                     return;
@@ -202,7 +212,7 @@ jobs:
       # Only the simulator's target: the device's library is TestFlight's.
       - name: Set up Rust
         if: steps.core.outputs.cache-hit != 'true'
-        uses: dtolnay/rust-toolchain@master
+        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc
         with:
           toolchain: 1.100.0
           targets: aarch64-apple-ios-sim

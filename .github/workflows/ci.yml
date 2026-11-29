@@ -34,6 +34,7 @@ jobs:
               /^apps\/(cli|office-web)\//,
               /^\.web-tools\//,
               /^Cargo\.(toml|lock)$/,
+              /^Makefile$/,
               /^\.github\/workflows\/ci\.yml$/,
             ];
             const containerAllowlist = [
@@ -72,15 +73,17 @@ jobs:
                 core.setOutput('container', 'true');
                 return;
               }
-              const comparison = await github.rest.repos.compareCommits({
+              const comparison = await github.rest.repos.compareCommitsWithBasehead({
                 ...context.repo,
-                base: before,
-                head: context.sha,
+                basehead: `${before}...${context.sha}`,
                 per_page: 100,
               });
               const items = comparison.data.files || [];
-              if (items.length >= 300) {
-                core.notice('Running all suites because the changed-file list may be truncated.');
+              if (
+                (comparison.data.status !== 'ahead' && comparison.data.status !== 'identical') ||
+                items.length >= 300
+              ) {
+                core.notice('Running all suites because the push history diverged or changed-file list may be truncated.');
                 core.setOutput('ux', 'true');
                 core.setOutput('container', 'true');
                 return;
@@ -194,7 +197,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Rust
-        uses: dtolnay/rust-toolchain@master
+        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc
         with:
           toolchain: 1.100.0
 
@@ -226,7 +229,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Rust
-        uses: dtolnay/rust-toolchain@master
+        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc
         with:
           toolchain: 1.100.0
           components: rustfmt, clippy

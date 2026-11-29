@@ -163,7 +163,7 @@ jobs:
       # Only the simulator's target, as ios.yml.
       - name: Set up Rust
         if: steps.core.outputs.cache-hit != 'true'
-        uses: dtolnay/rust-toolchain@master
+        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc
         with:
           toolchain: 1.100.0
           targets: aarch64-apple-ios-sim
@@ -177,6 +177,8 @@ jobs:
           save-if: false
 
       - name: Install XcodeGen
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
         run: brew install xcodegen
 
       - name: Build the Rust core and its Swift bindings
