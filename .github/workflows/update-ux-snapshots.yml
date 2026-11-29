@@ -22,6 +22,7 @@ jobs:
       contents: read
     outputs:
       candidates_run: ${{ steps.candidates.outputs.run_id }}
+      pw_version: ${{ steps.pw.outputs.version }}
 
     steps:
       - name: Require a trusted label actor
@@ -46,6 +47,26 @@ jobs:
               return;
             }
             core.notice(`Snapshot update authorized by @${context.actor}.`);
+
+      - name: Read Playwright version from PR lockfile
+        id: pw
+        uses: actions/github-script@v9.0.0
+        with:
+          script: |
+            const { data } = await github.rest.repos.getContent({
+              ...context.repo,
+              path: '.web-tools/package-lock.json',
+              ref: context.payload.pull_request.head.sha,
+            });
+            const lock = JSON.parse(Buffer.from(data.content, 'base64').toString('utf8'));
+            const version =
+              lock.packages?.['node_modules/playwright-core']?.version ||
+              lock.packages?.['node_modules/@playwright/test']?.version || '';
+            if (!/^\d+\.\d+\.\d+$/.test(version)) {
+              core.setFailed(`Invalid Playwright version in .web-tools/package-lock.json: ${version}`);
+              return;
+            }
+            core.setOutput('version', version);
 
       # CI uploads candidates when the visual suite fails on a PR. Reusing
       # them skips a rebuild and rerun; they get the same validation below.
@@ -82,9 +103,8 @@ jobs:
             }
             core.notice('No CI snapshot candidates for this head; regenerating them.');
 
-  # Built on a bare runner as in CI's UX server build: the browser image has
-  # no C toolchain, and the runner stays on its Ubuntu release (jammy) so the
-  # binary links against the same glibc.
+  # Built on ubuntu-latest (matching the -noble browser container's glibc), with
+  # read-only cache access so pull_request_target never writes to master's cache.
   generate-server:
     name: Build the server without write access
     needs: authorize
@@ -93,7 +113,7 @@ jobs:
       needs.authorize.outputs.candidates_run == '' &&
       github.event.label.name == 'update-ux-snapshots' &&
       github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     permissions:
       contents: read
 
@@ -103,9 +123,14 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
 
-      - uses: dtolnay/rust-toolchain@1.100.0
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.100.0
 
       - uses: Swatinem/rust-cache@v2.9.3
+        with:
+          shared-key: office-release
+          save-if: false
 
       - name: Build Rust server
         run: make build
@@ -128,7 +153,7 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     container:
-      image: mcr.microsoft.com/playwright:v1.63.0-jammy
+      image: mcr.microsoft.com/playwright:v${{ needs.authorize.outputs.pw_version }}-noble
     permissions:
       contents: read
 
@@ -151,15 +176,13 @@ jobs:
         uses: actions/setup-node@v7.1.0
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: .web-tools/package-lock.json
 
       - name: Install UX test dependencies
         run: npm ci --prefix .web-tools
 
       # Only failing snapshots are rewritten (see ci.yml's candidates step).
       - name: Regenerate UX snapshots
-        run: npm --prefix .web-tools run test:ux -- tests/visual.spec.js --workers=2 --update-snapshots=changed
+        run: npm --prefix .web-tools run test:ux -- tests/visual.spec.js --project=mobile-chromium --workers=2 --update-snapshots=changed
 
       - name: Upload untrusted snapshot candidates
         uses: actions/upload-artifact@v7.0.2

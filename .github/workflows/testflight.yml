@@ -28,6 +28,7 @@ on:
       - "!apps/ios/README.md"
       - "apps/mobile-ffi/**"
       - "crates/**"
+      - "apps/office-web/static/fonts/eb-garamond-lyrics.nmet"
       - "apps/android/app/src/main/res/font/**"
       - "apps/android/app/src/main/res/drawable-nodpi/**"
       - "data/**"
@@ -37,10 +38,13 @@ on:
   pull_request:
     branches: [master]
     paths:
-      - "apps/ios/**"
-      - "!apps/ios/README.md"
-      - "apps/mobile-ffi/**"
-      - "crates/render-blocks/**"
+      # Routine Swift/core PRs already build in ios.yml; only run the unsigned Release archive
+      # on PRs that touch Xcode project/release settings, device build scripts, device-only code
+      # (#if), or this workflow.
+      - "apps/ios/project.yml"
+      - "apps/ios/build-core.sh"
+      - "apps/ios/PrivacyInfo.xcprivacy"
+      - "apps/ios/Office/Usage.swift"
       - ".github/workflows/testflight.yml"
   workflow_dispatch:
 
@@ -141,18 +145,40 @@ jobs:
             echo "::warning::Could not read App Store Connect's versions; building project.yml's MARKETING_VERSION, which App Store Connect refuses if that version is closed."
           fi
 
-      - name: Set up Rust
-        uses: dtolnay/rust-toolchain@1.100.0
+      # Reuse the device XCFramework when only Swift/project files changed.
+      - name: Restore the Rust core
+        id: core
+        uses: actions/cache@v6.1.0
         with:
-          targets: aarch64-apple-ios, aarch64-apple-ios-sim
+          path: |
+            apps/ios/build/OfficeCore.xcframework
+            apps/ios/build/generated
+            apps/ios/build/include
+          key: ios-core-device-1.100.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'crates/**', 'apps/mobile-ffi/**', 'data/**', 'apps/office-web/static/fonts/eb-garamond-lyrics.nmet', 'apps/ios/build-core.sh') }}
+
+      - name: Set up Rust
+        if: steps.core.outputs.cache-hit != 'true'
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.100.0
+          targets: aarch64-apple-ios
 
       - name: Cache Cargo
+        if: steps.core.outputs.cache-hit != 'true'
         uses: Swatinem/rust-cache@v2.9.3
+        with:
+          shared-key: ios-device
 
       - name: Install XcodeGen
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
         run: brew install xcodegen
 
       - name: Build the Rust core and its Swift bindings
+        if: steps.core.outputs.cache-hit != 'true'
+        env:
+          # Only the device library: TestFlight archives for generic/platform=iOS.
+          IOS_TARGETS: aarch64-apple-ios
         run: apps/ios/build-core.sh
 
       - name: Generate the Xcode project
