@@ -156,7 +156,7 @@ impl Server {
         }
         let dtstamp = ics_stamp(now);
         // Civil dates, so a missing local clock time cannot move a date.
-        let local = now.to_zoned(cfg.tz.clone());
+        let local = now.to_zoned_datetime(cfg.tz.clone());
         let start = calendar::Date::new(i32::from(local.year()), i32::from(local.month()), i32::from(local.day()));
         for i in 0..cfg.horizon {
             let date = start.add_days(i as i32);
@@ -220,7 +220,7 @@ mod tests {
     }
 
     fn at(tz: &TimeZone, y: i16, m: i8, d: i8, h: i8, min: i8) -> Timestamp {
-        jiff::civil::date(y, m, d).at(h, min, 0, 0).to_zoned(tz.clone()).unwrap().timestamp()
+        jiff::civil::date(y, m, d).at(h, min, 0, 0).to_zoned_datetime(tz.clone()).unwrap().timestamp()
     }
 
     fn ics(q: &str, now: Timestamp) -> String {
