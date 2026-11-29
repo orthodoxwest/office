@@ -148,34 +148,37 @@ jobs:
         id: sim
         run: apps/ios/screenshots.sh devices >> "$GITHUB_OUTPUT"
 
-      # ios.yml's core, by its key, when master built one from the same inputs (this job can only
-      # read caches, so it saves none).
+      # ios.yml's core, by its key, when master built one from the same inputs (read-only restore
+      # so pull_request_target never writes PR-built artifacts into master's cache scope).
       - name: Restore the Rust core
         id: core
-        uses: actions/cache@v6.1.0
+        uses: actions/cache/restore@v6.1.0
         with:
           path: |
             apps/ios/build/OfficeCore.xcframework
             apps/ios/build/generated
             apps/ios/build/include
-          key: ios-core-sim-1.100.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'crates/**', 'apps/mobile-ffi/**', 'data/**', 'apps/office-web/static/**', 'apps/office-web/templates/**', 'apps/ios/build-core.sh') }}
+          key: ios-core-sim-1.100.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'crates/**', 'apps/mobile-ffi/**', 'data/**', 'apps/office-web/static/fonts/eb-garamond-lyrics.nmet', 'apps/ios/build-core.sh') }}
 
       # Only the simulator's target, as ios.yml.
       - name: Set up Rust
         if: steps.core.outputs.cache-hit != 'true'
-        uses: dtolnay/rust-toolchain@1.100.0
+        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc
         with:
+          toolchain: 1.100.0
           targets: aarch64-apple-ios-sim
 
-      # ios.yml's cache, by name: this job can only read caches, and under its own job's key it
-      # never found one, so its core build ran cold, 11 to 13 minutes instead of 2½.
+      # ios.yml's cache, by name: read-only so pull_request_target never mutates master's cache.
       - name: Cache Cargo
         if: steps.core.outputs.cache-hit != 'true'
         uses: Swatinem/rust-cache@v2.9.3
         with:
           shared-key: ios-simulator
+          save-if: false
 
       - name: Install XcodeGen
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
         run: brew install xcodegen
 
       - name: Build the Rust core and its Swift bindings

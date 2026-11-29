@@ -32,7 +32,13 @@ on:
       - "apps/ios/**"
       - "!apps/ios/README.md"
       - "apps/mobile-ffi/**"
-      - "crates/**"
+      - "crates/calendar/**"
+      - "crates/corpus/**"
+      - "crates/data-format/**"
+      - "crates/liturgy/**"
+      - "crates/office/**"
+      - "crates/presentation/**"
+      - "crates/render-blocks/**"
       - "data/**"
       - "Cargo.toml"
       - "Cargo.lock"
@@ -45,24 +51,6 @@ on:
       - ".github/workflows/ios.yml"
   pull_request:
     branches: [master]
-    paths:
-      # Everything the app and its screenshots are built from: the app, the core and the corpus
-      # it embeds (apps/mobile-ffi/build.rs), the crates it composes with (one embeds the web's
-      # lyric metrics), the faces and plaster it shares with the Android app, and the comparison.
-      - "apps/ios/**"
-      - "!apps/ios/README.md"
-      - "apps/mobile-ffi/**"
-      - "crates/**"
-      - "data/**"
-      - "Cargo.toml"
-      - "Cargo.lock"
-      - "apps/office-web/static/fonts/eb-garamond-lyrics.nmet"
-      - "apps/android/app/src/main/res/font/**"
-      - "apps/android/app/src/main/res/drawable-nodpi/**"
-      - "scripts/ios-snapshots.py"
-      - "scripts/ios-snapshots-requirements.txt"
-      - "scripts/test_ios_snapshots.py"
-      - ".github/workflows/ios.yml"
   workflow_dispatch:
     inputs:
       store:
@@ -86,36 +74,97 @@ jobs:
     permissions:
       actions: read
       contents: read
+      pull-requests: read
     outputs:
       build: ${{ steps.decide.outputs.build }}
     steps:
-      - name: Compare the push with the last passing commit
+      - name: Check whether this change touches iOS
         id: decide
-        env:
-          GH_TOKEN: ${{ github.token }}
-          ACTION: ${{ github.event.action }}
-          BEFORE: ${{ github.event.before }}
-          AFTER: ${{ github.event.pull_request.head.sha }}
-          # The pull_request paths above, as patterns on a changed file's path.
-          APP_PATHS: >-
-            ^apps/ios/|^apps/mobile-ffi/|^crates/|^data/|^Cargo\.(toml|lock)$|^apps/office-web/static/fonts/eb-garamond-lyrics\.nmet$|^apps/android/app/src/main/res/font/|^apps/android/app/src/main/res/drawable-nodpi/|^scripts/(test_)?ios[-_]snapshots(-requirements\.txt|\.py)$|^\.github/workflows/ios\.yml$
-        run: |
-          build() { echo "$1"; echo "build=true" >> "$GITHUB_OUTPUT"; exit 0; }
-          # Only a new push to an open pull request can be skipped; master and manual runs always build.
-          [ "$GITHUB_EVENT_NAME" = pull_request ] && [ "$ACTION" = synchronize ] || build "Building: $GITHUB_EVENT_NAME ${ACTION}."
-          # The previous head must have passed (built, or itself skipped on a passing parent).
-          passed=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ios.yml/runs?head_sha=$BEFORE&status=success" --jq .total_count) \
-            || build "Building: could not look up the run for ${BEFORE::7}."
-          [ "$passed" -gt 0 ] || build "Building: the job has not passed on ${BEFORE::7}."
-          # What this push changed (after a force-push, everything since the merge base).
-          files=$(gh api "repos/$GITHUB_REPOSITORY/compare/$BEFORE...$AFTER" --jq '.files[].filename') \
-            || build "Building: could not compare ${BEFORE::7}...${AFTER::7}."
-          count=$(printf '%s\n' "$files" | grep -c . || true)
-          [ "$count" -lt 300 ] || build "Building: the comparison lists $count files, more than it can show."
-          app=$(printf '%s\n' "$files" | grep -E "$APP_PATHS" | grep -vx 'apps/ios/README.md' || true)
-          [ -z "$app" ] || build "Building: this push changed $(echo "$app" | tr '\n' ' ')"
-          echo "Skipping: ${BEFORE::7}...${AFTER::7} changed nothing the app is built from, and the job passed on ${BEFORE::7}."
-          echo "build=false" >> "$GITHUB_OUTPUT"
+        uses: actions/github-script@v9.0.0
+        with:
+          script: |
+            const appPaths = [
+              /^apps\/ios\//,
+              /^apps\/mobile-ffi\//,
+              /^crates\/(calendar|corpus|data-format|liturgy|office|presentation|render-blocks)\//,
+              /^data\//,
+              /^Cargo\.(toml|lock)$/,
+              /^apps\/office-web\/static\/fonts\/eb-garamond-lyrics\.nmet$/,
+              /^apps\/android\/app\/src\/main\/res\/font\//,
+              /^apps\/android\/app\/src\/main\/res\/drawable-nodpi\//,
+              /^scripts\/(test_)?ios[-_]snapshots(-requirements\.txt|\.py)$/,
+              /^\.github\/workflows\/ios\.yml$/,
+            ];
+            const touchesApp = filename =>
+              filename !== 'apps/ios/README.md' && appPaths.some(p => p.test(filename));
+
+            if (context.eventName !== 'pull_request') {
+              core.notice(`Building iOS: ${context.eventName}.`);
+              core.setOutput('build', 'true');
+              return;
+            }
+
+            const prNumber = context.payload.pull_request.number;
+            const prFileItems = await github.paginate(github.rest.pulls.listFiles, {
+              ...context.repo,
+              pull_number: prNumber,
+              per_page: 100,
+            });
+            if (prFileItems.length >= 3000) {
+              core.notice('Building iOS: pull request file list may be truncated.');
+              core.setOutput('build', 'true');
+              return;
+            }
+            const prFiles = prFileItems.flatMap(f =>
+              f.previous_filename ? [f.filename, f.previous_filename] : [f.filename]
+            );
+            const prAppFiles = prFiles.filter(touchesApp);
+            if (prFiles.length > 0 && prAppFiles.length === 0) {
+              core.notice('Skipping iOS: this pull request touches no iOS files.');
+              core.setOutput('build', 'false');
+              return;
+            }
+
+            // On a follow-up push to an open PR, skip if the prior head already passed a
+            // pull_request iOS run and this push itself touched nothing the app is built from.
+            if (context.payload.action === 'synchronize' && context.payload.before) {
+              const before = context.payload.before;
+              const after = context.payload.pull_request.head.sha;
+              try {
+                const { data: prior } = await github.rest.actions.listWorkflowRuns({
+                  ...context.repo,
+                  workflow_id: 'ios.yml',
+                  event: 'pull_request',
+                  head_sha: before,
+                  status: 'success',
+                  per_page: 5,
+                });
+                if (prior.total_count > 0) {
+                  const { data: cmp } = await github.rest.repos.compareCommitsWithBasehead({
+                    ...context.repo,
+                    basehead: `${before}...${after}`,
+                  });
+                  const cmpFiles = cmp.files || [];
+                  const pushFiles = cmpFiles.flatMap(f =>
+                    f.previous_filename ? [f.filename, f.previous_filename] : [f.filename]
+                  );
+                  if (
+                    (cmp.status === 'ahead' || cmp.status === 'identical') &&
+                    cmpFiles.length < 300 &&
+                    !pushFiles.some(touchesApp)
+                  ) {
+                    core.notice(`Skipping iOS: ${before.slice(0, 7)}...${after.slice(0, 7)} changed nothing the app is built from, and iOS passed on ${before.slice(0, 7)}.`);
+                    core.setOutput('build', 'false');
+                    return;
+                  }
+                }
+              } catch (err) {
+                core.notice(`Building iOS: incremental skip check fell back (${err.message}).`);
+              }
+            }
+
+            core.notice(`Building iOS: touches ${prAppFiles.slice(0, 5).join(', ')}${prAppFiles.length > 5 ? ', ...' : ''}.`);
+            core.setOutput('build', 'true');
 
   # The app and its tests, built once with no simulator running, for the jobs below to take.
   build:
@@ -149,7 +198,7 @@ jobs:
 
       # The XCFramework and its bindings come only from the Rust side, so a change to the app's
       # Swift alone takes the last one built from the same inputs: the crates, the corpus the core
-      # embeds, the web files the crates include, the lockfile and the toolchain pin below.
+      # embeds, the lyric metrics the core embeds, the lockfile and the toolchain pin below.
       - name: Restore the Rust core
         id: core
         uses: actions/cache@v6.1.0
@@ -158,13 +207,14 @@ jobs:
             apps/ios/build/OfficeCore.xcframework
             apps/ios/build/generated
             apps/ios/build/include
-          key: ios-core-sim-1.100.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'crates/**', 'apps/mobile-ffi/**', 'data/**', 'apps/office-web/static/**', 'apps/office-web/templates/**', 'apps/ios/build-core.sh') }}
+          key: ios-core-sim-1.100.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'crates/**', 'apps/mobile-ffi/**', 'data/**', 'apps/office-web/static/fonts/eb-garamond-lyrics.nmet', 'apps/ios/build-core.sh') }}
 
       # Only the simulator's target: the device's library is TestFlight's.
       - name: Set up Rust
         if: steps.core.outputs.cache-hit != 'true'
-        uses: dtolnay/rust-toolchain@1.100.0
+        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc
         with:
+          toolchain: 1.100.0
           targets: aarch64-apple-ios-sim
 
       # Shared by name with update-ios-snapshots.yml, which can only read caches and so, under its
@@ -616,3 +666,46 @@ jobs:
                 body,
               });
             }
+
+  # Single iOS check to require on master (#995): passes when build, tests, and screenshots all
+  # passed or the change rightly skipped them.
+  status:
+    name: iOS
+    needs: [changes, build, test, shoot, report]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Summarize iOS check
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          BUILD_NEEDED: ${{ needs.changes.outputs.build }}
+          BUILD: ${{ needs.build.result }}
+          TEST: ${{ needs.test.result }}
+          SHOOT: ${{ needs.shoot.result }}
+          REPORT: ${{ needs.report.result }}
+        run: |
+          if [ "$CHANGES" != success ]; then
+            echo "::error::iOS change detection finished as $CHANGES."
+            exit 1
+          fi
+          case "$BUILD_NEEDED" in
+            false)
+              echo "iOS skipped because no iOS files changed (or this push did not touch iOS after a passing run)." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+              ;;
+            true)
+              for pair in "build:$BUILD" "test:$TEST" "shoot:$SHOOT" "report:$REPORT"; do
+                name=${pair%%:*}
+                res=${pair#*:}
+                if [ "$res" != success ]; then
+                  echo "::error::iOS $name finished as $res."
+                  exit 1
+                fi
+              done
+              ;;
+            *)
+              echo "::error::Unexpected build decision: '$BUILD_NEEDED'."
+              exit 1
+              ;;
+          esac
