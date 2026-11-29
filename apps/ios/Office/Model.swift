@@ -239,31 +239,75 @@ final class AppModel: ObservableObject {
     /// Today, read again whenever the app comes forward; a screenshot run can fix it.
     @Published private(set) var today: CivilDate
     /// The hour of the clock, which chooses home's invitation; a screenshot run can fix it (`-clock 9`).
-    @Published private(set) var clockHour = AppModel.pinnedClock ?? civil.component(.hour, from: Date())
+    @Published private(set) var clockHour: Int
     /// The hours prayed, for home's marks, as the web's `office-prayed`: "2026-10-07/lauds", kept
     /// on this device a week.
     @Published private(set) var prayed: Set<String>
+    /// Optional hour anchor ("psalm", "hymn", "score") for in-process `SnapshotTests`.
+    var snapshotAnchor: String?
 
-    private let defaults = UserDefaults.standard
+    private let defaults: UserDefaults
     private let pinnedToday: CivilDate?
-    /// The hour `-clock` fixes, so a screenshot shows the same invitation whenever it is taken.
-    private static let pinnedClock: Int? = UserDefaults.standard.object(forKey: "clock") == nil
-        ? nil : min(max(UserDefaults.standard.integer(forKey: "clock"), 0), 23)
+    /// The hour `-clock` or an in-process snapshot fixes, so screenshots show a fixed invitation.
+    private let pinnedClock: Int?
     private var nextEntry = 1
 
     let hours: [String] = hourNames()
 
     init() {
-        pinnedToday = UserDefaults.standard.string(forKey: "today").flatMap(CivilDate.parse)
+        let d = UserDefaults.standard
+        defaults = d
+        pinnedToday = d.string(forKey: "today").flatMap(CivilDate.parse)
+        pinnedClock = d.object(forKey: "clock") == nil ? nil : min(max(d.integer(forKey: "clock"), 0), 23)
         let now = pinnedToday ?? .of(Date())
         today = now
         root = now
-        form = UserDefaults.standard.string(forKey: "form").flatMap { f in prayerForms.contains { $0.value == f } ? f : nil } ?? "private"
-        theme = UserDefaults.standard.string(forKey: "theme").flatMap(ThemeChoice.init(rawValue:)) ?? .system
-        textSize = UserDefaults.standard.string(forKey: "text-size").flatMap(TextSize.init(rawValue:)) ?? .standard
-        martyrology = UserDefaults.standard.bool(forKey: "martyrology")
-        chant = UserDefaults.standard.bool(forKey: "chant")
-        prayed = Set(UserDefaults.standard.stringArray(forKey: "prayed") ?? [])
+        clockHour = pinnedClock ?? civil.component(.hour, from: Date())
+        form = d.string(forKey: "form").flatMap { f in prayerForms.contains { $0.value == f } ? f : nil } ?? "private"
+        theme = d.string(forKey: "theme").flatMap(ThemeChoice.init(rawValue:)) ?? .system
+        textSize = d.string(forKey: "text-size").flatMap(TextSize.init(rawValue:)) ?? .standard
+        martyrology = d.bool(forKey: "martyrology")
+        chant = d.bool(forKey: "chant")
+        prayed = Set(d.stringArray(forKey: "prayed") ?? [])
+    }
+
+    /// Isolated model for in-process `SnapshotTests`: fixed day/clock/page with no UserDefaults bleed.
+    init(
+        snapshotToday: CivilDate,
+        date: CivilDate,
+        clockHour: Int,
+        page: Page,
+        theme: ThemeChoice,
+        chant: Bool = false,
+        overlay: Overlay = .none,
+        anchor: String? = nil,
+        defaults: UserDefaults
+    ) {
+        self.defaults = defaults
+        pinnedToday = snapshotToday
+        pinnedClock = clockHour
+        today = snapshotToday
+        root = date
+        self.clockHour = clockHour
+        form = "private"
+        self.theme = theme
+        textSize = .standard
+        martyrology = false
+        self.chant = chant
+        prayed = []
+        snapshotAnchor = anchor
+        // Skip first-launch fade and year-course intro animation during deterministic captures.
+        _ = homeArrival.take()
+        courseLaid = true
+        if case let .home(d) = page {
+            root = d
+            path = []
+        } else {
+            path = [Entry(id: 1, page: page)]
+            nextEntry = 2
+        }
+        self.overlay = overlay
+        launchPage = page
     }
 
     /// The hours prayed on `date`.
@@ -457,7 +501,7 @@ final class AppModel: ObservableObject {
     /// or the date may have turned since home was composed.
     func refreshToday(seen: Bool = false) {
         let date = Date()
-        let hour = AppModel.pinnedClock ?? civil.component(.hour, from: date)
+        let hour = pinnedClock ?? civil.component(.hour, from: date)
         if hour != clockHour {
             step = nil
             // A tick a minute apart finds the turn within its first minute; one later (a timer

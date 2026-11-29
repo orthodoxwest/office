@@ -168,7 +168,7 @@ struct RootView: View {
         .onAppear {
             guard !started else { return }
             started = true
-            if !model.openFromLaunch() && !model.openedExternally && !wayBack.isEmpty { model.restore(wayBack) }
+            if model.launchPage == nil && !model.openFromLaunch() && !model.openedExternally && !wayBack.isEmpty { model.restore(wayBack) }
         }
         .onChange(of: model.saved) { _, saved in wayBack = saved }
         // The page shown counts in the day's usage whenever it, how it is read (Prime's
