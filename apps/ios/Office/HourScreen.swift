@@ -338,7 +338,7 @@ struct HourScreen: View {
         let scoreColumn = min(m.px(measure), width - 2 * (inset + m.px(gutter)))
         ScrollViewReader { scroll in
             ScrollView {
-                HourStack(eager: anchoredShot) {
+                HourStack(eager: model.snapshotAnchor != nil || anchoredShot) {
                     Rectangle().fill(bandColor(view.color, p)).frame(height: 3).accessibilityHidden(true)
                     SiteHeader()
                         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
@@ -548,7 +548,7 @@ struct HourScreen: View {
     }
 
     private func anchor(_ rows: [Row]) -> String? {
-        let asked = UserDefaults.standard.string(forKey: "anchor")
+        let asked = model.snapshotAnchor ?? UserDefaults.standard.string(forKey: "anchor")
         let at = rows.firstIndex { row in
             guard case let .block(_, block, _, _, _) = row else { return false }
             switch asked {
@@ -907,7 +907,8 @@ private struct ProgressHairline: View {
  */
 @MainActor
 private func cornerReach(at y: CGFloat) -> CGFloat {
-    let window = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first?.windows.first
+    let windows = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.flatMap(\.windows)
+    let window = windows.first(where: \.isKeyWindow) ?? windows.first
     guard let insets = window?.safeAreaInsets else { return 0 }
     let r = max(insets.top, insets.left, insets.right)
     guard r > 20, y < r else { return 0 }
