@@ -321,7 +321,7 @@ pub fn render_psalm_verses(text: &str, postures: &[PostureCue], unrepeated: usiz
         match item {
             PsalmItem::Section { heading } => {
                 sb.push_str("</div>");
-                sb.push_str(&format!("<p class=\"canticle-section\">{}</p>", esc_text(heading)));
+                sb.push_str(&format!("<h4 class=\"canticle-section\">{}</h4>", esc_text(heading)));
                 sb.push_str("<div class=\"psalm-verses\">");
                 drop_cap_next = true;
             }

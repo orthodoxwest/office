@@ -628,4 +628,8 @@ fn screen_reader_liturgical_marks_are_clean() {
         &v,
         r#"Our help <span class="cross"><span aria-hidden="true">✠</span><span class="sr-only">, sign of the cross,</span></span> is in the Name"#,
     );
+
+    let canticle =
+        render_psalm_verses("Canticle\n\nO GIVE ear * ye heavens.\n[section: Second Part]\n2. My doctrine * shall drop.", &[], 0);
+    has(&canticle, r#"<h4 class="canticle-section">Second Part</h4>"#);
 }

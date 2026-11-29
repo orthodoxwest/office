@@ -229,7 +229,7 @@
     // The ways a passage is said: a leader slot's branches by prayer form, the Martyrology read or not.
     var WAYS = ".leader-slot > [data-leaders], [data-martyrology-variant]";
     function lines() {
-      return content.querySelectorAll("p, h2, h3, summary, .chant-score");
+      return content.querySelectorAll("p, h2, h3, h4, summary, .chant-score");
     }
     function shown(line) {
       if (line.tagName !== "SUMMARY" && line.closest("details:not([open])")) return false;
