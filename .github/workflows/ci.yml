@@ -179,11 +179,12 @@ jobs:
       - name: Audit the workflows
         run: pipx run zizmor==1.32.0 --min-severity low .github/workflows
 
-  # Built once on ubuntu-latest (Ubuntu 24.04 Noble, matching the Playwright
-  # -noble container's glibc) and shared with corpus/golden checks and UX.
+  # Built once on ubuntu-22.04 (matching the Playwright -jammy container's glibc
+  # and forward-compatible with ubuntu-latest's golden job) and shared across
+  # corpus/golden checks and UX.
   build:
     name: Build office
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     permissions:
       contents: read
 
@@ -388,15 +389,15 @@ jobs:
   # The behavior suite is CPU-bound on one runner (more than 4 workers buys
   # nothing), so it is sharded across runners and the visual suite runs
   # beside it. The container image version is read from .web-tools/package-lock.json
-  # and stays on Noble (matching ubuntu-latest's glibc) so no separate server
-  # build or apt install is needed.
+  # and stays on Jammy (matching build's ubuntu-22.04 glibc and the checked-in
+  # visual baselines) so no separate server build or apt install is needed.
   ux:
     name: UX ${{ matrix.suite }}
     needs: [changes, build]
     if: needs.changes.outputs.ux == 'true'
     runs-on: ubuntu-latest
     container:
-      image: mcr.microsoft.com/playwright:v${{ needs.changes.outputs.pw_version }}-noble
+      image: mcr.microsoft.com/playwright:v${{ needs.changes.outputs.pw_version }}-jammy
     permissions:
       contents: read
       pull-requests: write

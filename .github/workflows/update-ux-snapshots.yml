@@ -103,7 +103,7 @@ jobs:
             }
             core.notice('No CI snapshot candidates for this head; regenerating them.');
 
-  # Built on ubuntu-latest (matching the -noble browser container's glibc), with
+  # Built on ubuntu-22.04 (matching the -jammy browser container's glibc), with
   # read-only cache access so pull_request_target never writes to master's cache.
   generate-server:
     name: Build the server without write access
@@ -113,7 +113,7 @@ jobs:
       needs.authorize.outputs.candidates_run == '' &&
       github.event.label.name == 'update-ux-snapshots' &&
       github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     permissions:
       contents: read
 
@@ -153,7 +153,7 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     container:
-      image: mcr.microsoft.com/playwright:v${{ needs.authorize.outputs.pw_version }}-noble
+      image: mcr.microsoft.com/playwright:v${{ needs.authorize.outputs.pw_version }}-jammy
     permissions:
       contents: read
 
