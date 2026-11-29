@@ -20,6 +20,7 @@ jobs:
       pull-requests: read
     outputs:
       ux: ${{ steps.detect.outputs.ux }}
+      ux_matrix: ${{ steps.detect.outputs.ux_matrix }}
       container: ${{ steps.detect.outputs.container }}
       pw_version: ${{ steps.pw.outputs.version }}
 
@@ -29,6 +30,23 @@ jobs:
         uses: actions/github-script@v9.0.0
         with:
           script: |
+            const chromium = [
+              { suite: 'behavior-1', args: 'tests/ux --project=mobile-chromium --workers=4 --shard=1/3' },
+              { suite: 'behavior-2', args: 'tests/ux --project=mobile-chromium --workers=4 --shard=2/3' },
+              { suite: 'behavior-3', args: 'tests/ux --project=mobile-chromium --workers=4 --shard=3/3' },
+            ];
+            const webkit = context.eventName === 'pull_request'
+              ? [{ suite: 'webkit-smoke', args: 'tests/ux --project=mobile-webkit --workers=4 --grep @webkit' }]
+              : [
+                  { suite: 'webkit-1', args: 'tests/ux --project=mobile-webkit --workers=4 --shard=1/3' },
+                  { suite: 'webkit-2', args: 'tests/ux --project=mobile-webkit --workers=4 --shard=2/3' },
+                  { suite: 'webkit-3', args: 'tests/ux --project=mobile-webkit --workers=4 --shard=3/3' },
+                ];
+            const visual = [
+              { suite: 'visual', args: 'tests/visual.spec.js --project=mobile-chromium --workers=2' },
+            ];
+            core.setOutput('ux_matrix', JSON.stringify({ include: [...chromium, ...webkit, ...visual] }));
+
             const uxAllowlist = [
               /^crates\/(calendar|corpus|data-format|liturgy|office|ordo|presentation|render-html|tools)\//,
               /^apps\/(cli|office-web)\//,
@@ -390,9 +408,11 @@ jobs:
         run: exit 1
 
   # The behavior suite is CPU-bound on one runner (more than 4 workers buys
-  # nothing), so it is sharded across runners and the visual suite runs
-  # beside it. The container image version is read from .web-tools/package-lock.json
-  # and stays on Jammy (matching build's ubuntu-22.04 glibc and the checked-in
+  # nothing), so it is sharded across runners and the visual suite runs beside
+  # it. Pull requests run the curated @webkit compatibility smoke subset while
+  # pushes to master (and webkit-nightly.yml) run all 3 full WebKit shards.
+  # The container image version is read from .web-tools/package-lock.json and
+  # stays on Jammy (matching build's ubuntu-22.04 glibc and the checked-in
   # visual baselines) so no separate server build or apt install is needed.
   ux:
     name: UX ${{ matrix.suite }}
@@ -406,23 +426,7 @@ jobs:
       pull-requests: write
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - suite: behavior-1
-            args: tests/ux.spec.js --project=mobile-chromium --workers=4 --shard=1/3
-          - suite: behavior-2
-            args: tests/ux.spec.js --project=mobile-chromium --workers=4 --shard=2/3
-          - suite: behavior-3
-            args: tests/ux.spec.js --project=mobile-chromium --workers=4 --shard=3/3
-          # The same behaviour in Safari's engine.
-          - suite: webkit-1
-            args: tests/ux.spec.js --project=mobile-webkit --workers=4 --shard=1/3
-          - suite: webkit-2
-            args: tests/ux.spec.js --project=mobile-webkit --workers=4 --shard=2/3
-          - suite: webkit-3
-            args: tests/ux.spec.js --project=mobile-webkit --workers=4 --shard=3/3
-          - suite: visual
-            args: tests/visual.spec.js --project=mobile-chromium --workers=2
+      matrix: ${{ fromJSON(needs.changes.outputs.ux_matrix) }}
 
     steps:
       - uses: actions/checkout@v7.0.1

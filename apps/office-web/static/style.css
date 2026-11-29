@@ -15084,7 +15084,7 @@ body.season-passiontide .crown-cross-ember {
 :root.crown-vt .page-home .crown-cross { view-transition-name: crown-cross; }
 :root.crown-vt.crown-new .page-home .home-back { view-transition-name: crown-back; }
 :root.crown-vt .page-home .home-prayer-card > h2 { view-transition-name: crown-frieze; }
-/* KEEP (ux.spec.js: "the crown's dusk moves its light one way" checks no
+/* KEEP (crown-and-theme.spec.js: "the crown's dusk moves its light one way" checks no
    part of the arch has a name).
    (The lining is not named: a still of it sits a fraction of a pixel off
    the live one wherever the screen's pixels are not a whole number to the

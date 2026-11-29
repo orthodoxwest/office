@@ -66,7 +66,7 @@ export default defineConfig({
     // `npx playwright install webkit` locally (the CI container has it).
     {
       name: "mobile-webkit",
-      testMatch: "ux.spec.js",
+      testIgnore: "visual.spec.js",
       // WebKit lays out the long hours some three times slower than Chromium.
       timeout: 60_000,
       use: {

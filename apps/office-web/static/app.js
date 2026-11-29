@@ -4476,7 +4476,7 @@ function plainClickOpensHere(e, link) {
     // tap makes the Menu's change, which takes no stills.
     // KEEP: this gate was measured on a phone (the still was lost in the
     // plainest transition a page can ask for), not guessed; no rule of ours
-    // can mend it. ux.spec.js: "the crown makes the Menu's change in an
+    // can mend it. crown-and-theme.spec.js: "the crown makes the Menu's change in an
     // Android app's own browser".
     var plain = /; wv\)/.test(navigator.userAgent || "");
     if (plain) {
@@ -5286,7 +5286,7 @@ function plainClickOpensHere(e, link) {
         var held = document.getAnimations().filter(function (a) {
           return (a.animationName || "").indexOf("crown-") === 0 && a.playState === "running";
         });
-        // KEEP (ux.spec.js: "the crown's first act is held at the turn
+        // KEEP (crown-and-theme.spec.js: "the crown's first act is held at the turn
         // where the glass has it").
         // Held where the glass has them, not where this thread last saw
         // them: these run on the compositor, which has gone on drawing
@@ -5770,7 +5770,7 @@ function plainClickOpensHere(e, link) {
       // day (no sky is played over Good Friday or All Souls), and a page
       // with a panel open over it.
       // KEEP: every one of these takes the plain path and sets no crown-
-      // class at all. ux.spec.js: "the crown plays nothing for a reader who
+      // class at all. crown-and-theme.spec.js: "the crown plays nothing for a reader who
       // asked for stillness or contrast, on a black day, or under forced
       // colours".
       if (!document.startViewTransition || (still && still.matches) || (contrast && contrast.matches) ||
