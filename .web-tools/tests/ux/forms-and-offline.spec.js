@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { testDate, choosePreference, serverTodaySlug, captureUsage, choosePrayerForm } from "./helpers.js";
+import { testDate, choosePreference, serverTodaySlug, captureUsage, choosePrayerForm } from "../helpers.js";
 
 test("service worker does not cache the usage report", { tag: "@webkit" }, async ({ browser, baseURL }) => {
   const context = await browser.newContext({ serviceWorkers: "allow", baseURL });

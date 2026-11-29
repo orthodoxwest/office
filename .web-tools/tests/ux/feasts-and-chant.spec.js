@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { openDatedPage, choosePreference, scrollHourBy } from "./helpers.js";
+import { openDatedPage, choosePreference, scrollHourBy } from "../helpers.js";
 
 // Find's rank letters name the rank in the ordo marks' note, as the ordo's do,
 // rather than leaving it to a mouse's tooltip.
@@ -77,7 +77,7 @@ test("a feast's rules follow the reader's text size, and a feast never kept has 
   await expect(page.locator(".feast-standing")).toHaveCount(0);
 });
 
-test("a feast's rules are never drawn across an unstyled page", async ({ page }) => {
+test("a feast's rules are never drawn across an unstyled page", { tag: "@webkit" }, async ({ page }) => {
   // WebKit can run the deferred script before a slow stylesheet applies; the
   // rules then wait for the page's load rather than measuring bare markup.
   await page.route(/style\.css/, async (route) => {

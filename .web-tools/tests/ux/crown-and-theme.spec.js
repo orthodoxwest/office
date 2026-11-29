@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import { expect, test } from "@playwright/test";
-import { LAST as CROWN_LAST, LINGER, LINGER_SPAN, PACE as CROWN_PACE, centile, contrast, holdCrown, lumas, mean, pixels, seekCrown } from "./crown-play.js";
-import { testDate, openDatedPage, choosePreference } from "./helpers.js";
+import { LAST as CROWN_LAST, LINGER, LINGER_SPAN, PACE as CROWN_PACE, centile, contrast, holdCrown, lumas, mean, pixels, seekCrown } from "../crown-play.js";
+import { testDate, openDatedPage, choosePreference } from "../helpers.js";
 
 test("forced colours drop the wall for the system canvas", async ({ page }) => {
   await page.emulateMedia({ forcedColors: "active" });
@@ -220,7 +220,7 @@ for (const dir of ["dusk", "dawn"]) {
 // alone and two or three seconds on a loaded runner, and that is the
 // browser's capture, not the stall.
 for (const dir of ["dusk", "dawn"]) {
-  test(`the page keeps answering through the crown's ${dir}`, async ({ page }) => {
+  test(`the page keeps answering through the crown's ${dir}`, { tag: "@webkit" }, async ({ page }) => {
     test.setTimeout(60_000);
     await page.emulateMedia({ reducedMotion: "no-preference", colorScheme: "light" });
     await openCrown(page, { stored: dir === "dusk" ? null : "dark", hurry: false });

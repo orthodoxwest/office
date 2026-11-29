@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { testDate, openDatedPage, fallbackInitials, choosePreference, rowStartsIn, openingTextLines, openingsTextLines, expectInitialInkClear, serverTodaySlug, choosePrayerForm } from "./helpers.js";
+import { testDate, openDatedPage, fallbackInitials, choosePreference, rowStartsIn, openingTextLines, openingsTextLines, expectInitialInkClear, serverTodaySlug, choosePrayerForm } from "../helpers.js";
 
 // The lozenge carries the day's liturgical colour; the colour is the same in
 // either theme, so one theme suffices.
@@ -712,7 +712,7 @@ test("short prose openings keep one baseline and adapt to the reading measure", 
 // holds the one glyph ✠; headed by the cross face, Safari sank each line's
 // text in its leading and hung the dropped initials under their second line.
 // The cross face follows the text faces, and still supplies the cross.
-test("the cross face follows the text faces in every stack and still sets the cross", async ({ page }) => {
+test("the cross face follows the text faces in every stack and still sets the cross", { tag: "@webkit" }, async ({ page }) => {
   const families = (selector) => page.evaluate((sel) => getComputedStyle(document.querySelector(sel)).fontFamily
     .split(",").map((family) => family.trim().replace(/^"|"$/g, "")), selector);
   const crossWidth = (family) => page.evaluate((f) => {

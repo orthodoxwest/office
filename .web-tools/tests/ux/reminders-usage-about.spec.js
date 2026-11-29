@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { testDate, violationFingerprints, openDatedPage, captureUsage } from "./helpers.js";
+import { testDate, violationFingerprints, openDatedPage, captureUsage } from "../helpers.js";
 
 test("reminder choices update the subscription URL", { tag: "@webkit" }, async ({ page }) => {
   await page.goto("/reminders");
@@ -482,7 +482,7 @@ test("a browser opens its week and month on the first day it is counted in them"
 
 // How a reader keeps the hours, in buckets: how long ago the Office was first opened here, an
 // hour opened in its time and marked prayed, and an hour whose beacon failed, said next time.
-test("the beacon says how a reader keeps the hours", async ({ page }) => {
+test("the beacon says how a reader keeps the hours", { tag: "@webkit" }, async ({ page }) => {
   const events = [];
   let online = true;
   await captureUsage(page, events, () => (online ? 204 : 503));

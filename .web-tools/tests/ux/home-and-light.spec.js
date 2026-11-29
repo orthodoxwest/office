@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { testDate, openDatedPage, choosePreference, scrollHourBy } from "./helpers.js";
+import { testDate, openDatedPage, choosePreference, scrollHourBy } from "../helpers.js";
 
 test("mobile navigation stays quiet until opened", { tag: "@webkit" }, async ({ page }) => {
   await openDatedPage(page, `/?date=${testDate}`);
@@ -1618,7 +1618,7 @@ test("home's paint is laid as one coat on a fresh arrival, and never held on a p
 
 // The hold wins over every look's own figure for its layers: a black day by
 // night sets the cross at 0,6,0. Each layer comes in on the coat's beat.
-test("home's paint is held whole on a black day by night, and every layer comes in on the coat", async ({ page }) => {
+test("home's paint is held whole on a black day by night, and every layer comes in on the coat", { tag: "@webkit" }, async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
   let wash;
   const washComes = new Promise((resolve) => { wash = resolve; });

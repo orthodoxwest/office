@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { testDate, violationFingerprints, openDatedPage, serverTodaySlug } from "./helpers.js";
+import { testDate, violationFingerprints, openDatedPage, serverTodaySlug } from "../helpers.js";
 
 // "Change date" turns the invitation and the hours into the calendar in
 // their place, under the band. The head gives up only the difference, or,
@@ -624,7 +624,7 @@ test("ordo hover shading is reserved for a mouse", async ({ browser, baseURL }) 
   }
 });
 
-test("ordo first layout and day anchors stay put when the deferred app loads", async ({ page }) => {
+test("ordo first layout and day anchors stay put when the deferred app loads", { tag: "@webkit" }, async ({ page }) => {
   for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     let release;
@@ -1108,7 +1108,7 @@ test("Tabula dates stay whole at the narrowest width and largest text", async ({
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
-test("links into the year from before month pages still reach their day", async ({ page }) => {
+test("links into the year from before month pages still reach their day", { tag: "@webkit" }, async ({ page }) => {
   // The year page replaces itself while it parses, so its own load never comes; WebKit has been
   // seen to leave the goto waiting on it. The URL and viewport checks wait for the month page.
   await page.goto("/calendar/2026#d-2026-09-12", { waitUntil: "commit" });

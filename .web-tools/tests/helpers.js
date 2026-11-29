@@ -55,7 +55,7 @@ export async function choosePreference(page, name, group) {
 }
 
 // The raised initial increases the line box without adding a line of text.
-export function textLinesIn(el) {
+function textLinesIn(el) {
   const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
   const tops = [];
   let node;
