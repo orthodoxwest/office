@@ -1,3 +1,8 @@
+import { spawn } from "node:child_process";
+import fs from "node:fs";
+import net from "node:net";
+import os from "node:os";
+import path from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { testDate, violationFingerprints, openDatedPage, captureUsage } from "../helpers.js";
@@ -724,42 +729,130 @@ test.describe("on a screen with a mouse", () => {
   });
 });
 
-// The cookie round trip is the whole basis of deduplication, so exercise it
-// against the real endpoint rather than a stubbed one.
-test("real events deduplicate per browser and exclude crawlers", async ({ browser, baseURL }) => {
-  const today = async (page) => {
-    await page.goto("/admin/usage?days=7");
-    const row = page.locator(".usage-days tbody tr").first();
-    return Number(await row.locator("td.usage-total").innerText());
+async function reserveLoopbackPort() {
+  return new Promise((resolve, reject) => {
+    const srv = net.createServer();
+    srv.unref();
+    srv.on("error", reject);
+    srv.listen(0, "127.0.0.1", () => {
+      const addr = srv.address();
+      const port = typeof addr === "object" && addr ? addr.port : 0;
+      srv.close((err) => (err ? reject(err) : resolve(port)));
+    });
+  });
+}
+
+async function startIsolatedUsageServer(fallbackBaseURL) {
+  const repoRoot = path.resolve(__dirname, "../../..");
+  const targetDir = process.env.CARGO_TARGET_DIR || "target";
+  const binary = path.resolve(repoRoot, targetDir, "release/office");
+  if (process.env.PLAYWRIGHT_EXTERNAL_SERVER || !fs.existsSync(binary)) {
+    return { url: fallbackBaseURL, close: async () => {} };
+  }
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "office-usage-test-"));
+  const dbPath = path.join(tmpDir, "usage.sqlite");
+  const port = await reserveLoopbackPort();
+  const url = `http://127.0.0.1:${port}`;
+  const child = spawn(binary, ["serve", `127.0.0.1:${port}`], {
+    cwd: repoRoot,
+    env: { ...process.env, OFFICE_USAGE_DB: dbPath },
+    stdio: ["ignore", "ignore", "pipe"],
+  });
+  let stderr = "";
+  let spawnErr = null;
+  child.stderr.on("data", (chunk) => {
+    stderr += chunk.toString();
+  });
+  child.once("error", (err) => {
+    spawnErr = err;
+  });
+
+  const exited = new Promise((resolve) => {
+    child.once("exit", (code, signal) => resolve({ code, signal }));
+  });
+  const close = async () => {
+    if (!spawnErr && child.exitCode === null && child.signalCode === null) {
+      child.kill("SIGTERM");
+      const killTimer = setTimeout(() => child.kill("SIGKILL"), 2000);
+      await exited;
+      clearTimeout(killTimer);
+    }
+    fs.rmSync(tmpDir, { recursive: true, force: true });
   };
 
-  const readerCtx = await browser.newContext({ baseURL, userAgent: HUMAN_UA, timezoneId: "America/New_York" });
-  const reader = await readerCtx.newPage();
-  const before = await today(reader);
-
-  // One browser reading several hours is one visitor, however many pages.
-  for (const hour of ["lauds", "prime", "vespers"]) {
-    await reader.goto(`/${hour}/${easternDay()}`);
-    await engage(reader);
-    await reader.waitForTimeout(300);
+  try {
+    const deadline = Date.now() + 15_000;
+    while (Date.now() < deadline) {
+      if (spawnErr) throw spawnErr;
+      if (child.exitCode !== null || child.signalCode !== null) {
+        throw new Error(`Isolated office server exited early (${child.exitCode ?? child.signalCode}): ${stderr}`);
+      }
+      try {
+        const res = await fetch(`${url}/admin/usage?days=7`);
+        if (res.ok) return { url, close };
+      } catch {
+        // Server still starting.
+      }
+      await new Promise((r) => setTimeout(r, 100));
+    }
+    throw new Error(`Timed out waiting for isolated office server at ${url}: ${stderr}`);
+  } catch (err) {
+    await close();
+    throw err;
   }
-  expect(await today(reader)).toBe(before + 1);
+}
 
-  // A crawler with a fresh profile per URL adds nothing at all.
-  for (const path of [`/lauds/${easternDay()}`, `/?date=${easternDay()}`]) {
-    const botCtx = await browser.newContext({
-      baseURL, timezoneId: "America/New_York",
-      userAgent: "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
-    });
-    const bot = await botCtx.newPage();
-    await bot.goto(path);
-    await engage(bot);
-    await bot.waitForTimeout(300);
-    await botCtx.close();
+// The cookie round trip is the whole basis of deduplication, so exercise it
+// against the real endpoint rather than a stubbed one. Run against a private
+// ephemeral server and SQLite store so parallel Playwright workers cannot
+// increment today's count mid-test.
+test("real events deduplicate per browser and exclude crawlers", async ({ browser, baseURL }) => {
+  const server = await startIsolatedUsageServer(baseURL);
+  let readerCtx;
+  try {
+    const isUsageReply = (res) =>
+      new URL(res.url()).pathname === "/api/usage" && res.request().method() === "POST";
+    const today = async (page) => {
+      await page.goto("/admin/usage?days=7");
+      const row = page.locator(".usage-days tbody tr").first();
+      return Number(await row.locator("td.usage-total").innerText());
+    };
+
+    readerCtx = await browser.newContext({ baseURL: server.url, userAgent: HUMAN_UA, timezoneId: "America/New_York" });
+    const reader = await readerCtx.newPage();
+    const before = await today(reader);
+
+    // One browser reading several hours is one visitor, however many pages.
+    for (const hour of ["lauds", "prime", "vespers"]) {
+      const reply = reader.waitForResponse(isUsageReply);
+      await reader.goto(`/${hour}/${easternDay()}`);
+      await engage(reader);
+      await reply;
+    }
+    expect(await today(reader)).toBe(before + 1);
+
+    // A crawler with a fresh profile per URL adds nothing at all.
+    for (const visitPath of [`/lauds/${easternDay()}`, `/?date=${easternDay()}`]) {
+      const botCtx = await browser.newContext({
+        baseURL: server.url, timezoneId: "America/New_York",
+        userAgent: "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+      });
+      try {
+        const bot = await botCtx.newPage();
+        const reply = bot.waitForResponse(isUsageReply);
+        await bot.goto(visitPath);
+        await engage(bot);
+        await reply;
+      } finally {
+        await botCtx.close();
+      }
+    }
+    expect(await today(reader)).toBe(before + 1);
+  } finally {
+    if (readerCtx) await readerCtx.close();
+    await server.close();
   }
-  expect(await today(reader)).toBe(before + 1);
-
-  await readerCtx.close();
 });
 
 // The native apps (presentation::stores): a phone sees only its own store, and Reminders leads
