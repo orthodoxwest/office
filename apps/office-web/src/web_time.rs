@@ -41,7 +41,7 @@ pub fn local() -> TimeZone {
 
 /// The civil date and hour of now in `tz`.
 pub fn now_in(tz: &TimeZone) -> (Date, i8) {
-    let z = Timestamp::now().to_zoned(tz.clone());
+    let z = Timestamp::now().to_zoned_datetime(tz.clone());
     (Date::new(i32::from(z.year()), i32::from(z.month()), i32::from(z.day())), z.hour())
 }
 
@@ -104,7 +104,7 @@ pub fn wall_time(tz: &TimeZone, date: Date, hour: u32, minute: u32) -> Timestamp
 
 /// A UTC timestamp in iCalendar format (`YYYYMMDDTHHMMSSZ`).
 pub fn ics_stamp(t: Timestamp) -> String {
-    t.to_zoned(TimeZone::UTC).strftime("%Y%m%dT%H%M%SZ").to_string()
+    t.to_zoned_datetime(TimeZone::UTC).strftime("%Y%m%dT%H%M%SZ").to_string()
 }
 
 #[cfg(test)]

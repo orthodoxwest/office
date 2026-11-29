@@ -139,7 +139,7 @@ fn eastern() -> jiff::tz::TimeZone {
 
 /// The reporting day of an instant: its civil date in America/New_York.
 fn eastern_day(now: jiff::Timestamp) -> Date {
-    let z = now.to_zoned(eastern());
+    let z = now.to_zoned_datetime(eastern());
     Date::new(i32::from(z.year()), i32::from(z.month()), i32::from(z.day()))
 }
 
@@ -426,8 +426,8 @@ fn settle_periods(mut dimensions: Vec<String>, held: [(bool, bool); 2]) -> Vec<S
 
 /// Seconds from `now` to the start of the reporting day `days` after today's, New York's midnight.
 fn until_day(now: jiff::Timestamp, days: i64) -> i64 {
-    let z = now.to_zoned(eastern());
-    let next = z.date().checked_add(jiff::Span::new().days(days)).ok().and_then(|d| d.to_zoned(eastern()).ok());
+    let z = now.to_zoned_datetime(eastern());
+    let next = z.date().checked_add(jiff::Span::new().days(days)).ok().and_then(|d| d.to_zoned_datetime(eastern()).ok());
     next.map_or(86_400 * days, |n| (n.timestamp().as_second() - now.as_second()).max(1))
 }
 
@@ -438,7 +438,7 @@ fn until_midnight(now: jiff::Timestamp) -> i64 {
 
 /// Seconds from `now` to the end of the reporting week (Monday's start) or month.
 fn until_period_end(now: jiff::Timestamp, key: &str) -> i64 {
-    let today = now.to_zoned(eastern()).date();
+    let today = now.to_zoned_datetime(eastern()).date();
     let days = match key {
         "week" => 7 - i64::from(today.weekday().to_monday_zero_offset()),
         _ => i64::from(today.days_in_month() - today.day()) + 1,
@@ -684,7 +684,7 @@ mod tests {
     }
 
     fn eastern_at(y: i16, m: i8, d: i8, h: i8, min: i8) -> jiff::Timestamp {
-        jiff::civil::date(y, m, d).at(h, min, 0, 0).to_zoned(eastern()).unwrap().timestamp()
+        jiff::civil::date(y, m, d).at(h, min, 0, 0).to_zoned_datetime(eastern()).unwrap().timestamp()
     }
 
     fn count(store: &Store, sql: &str) -> i64 {

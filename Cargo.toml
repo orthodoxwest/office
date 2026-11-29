@@ -28,8 +28,8 @@ serde = { version = "1", features = ["derive", "rc"] }
 minijinja = { version = "3", features = ["serde"] }
 axum = "0.8"
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "sync", "time", "signal"] }
-rusqlite = { version = "0.41", features = ["bundled"] }
-jiff = { version = "0.2", features = ["tzdb-bundle-always"] }
+rusqlite = { version = "0.43", features = ["bundled"] }
+jiff = { version = "1.0", features = ["tzdb-bundle-always"] }
 uniffi = "0.32"
 miniz_oxide = "0.9"
 # Chant engraving (square notation from GABC); the mobile crate is its UniFFI layer, linked into
