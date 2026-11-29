@@ -36,8 +36,10 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TimeInput
+import androidx.compose.material3.TimeInputDefaults
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TimePickerDefaults
 import androidx.compose.material3.rememberTimePickerState
@@ -688,6 +690,20 @@ private fun TimeDialog(hour: HourReminder, is24: Boolean, onDismiss: () -> Unit,
         periodSelectorContentColor = p.muted,
         periodSelectorBorderColor = p.border,
     )
+    // Material3 1.5 gives TimeInput its own colors: the same choices, its hour and minute fields
+    // taking the time selector's.
+    val inputColors = TimeInputDefaults.colors(
+        periodSelectorSelectedContainerColor = p.pressedWash,
+        periodSelectorSelectedContentColor = p.text,
+        periodSelectorContentColor = p.muted,
+        periodSelectorBorderColor = p.border,
+        timeTextFieldColors = OutlinedTextFieldDefaults.colors(
+            focusedContainerColor = p.pressedWash,
+            unfocusedContainerColor = p.bg,
+            focusedTextColor = p.text,
+            unfocusedTextColor = p.muted,
+        ),
+    )
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.border(1.dp, p.border, RectangleShape).drawWithContent {
@@ -721,7 +737,7 @@ private fun TimeDialog(hour: HourReminder, is24: Boolean, onDismiss: () -> Unit,
             Text("Cancel", Modifier.heightIn(min = 44.dp).tap(onClick = onDismiss).padding(horizontal = 8.dp, vertical = 10.dp), style = link.copy(color = p.muted))
         },
         text = {
-            if (keyboard) TimeInput(state, colors = pickerColors) else TimePicker(state, colors = pickerColors)
+            if (keyboard) TimeInput(state, colors = inputColors) else TimePicker(state, colors = pickerColors)
         },
     )
 }
