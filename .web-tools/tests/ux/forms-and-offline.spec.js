@@ -6,12 +6,7 @@ test("service worker does not cache the usage report", { tag: "@webkit" }, async
   const context = await browser.newContext({ serviceWorkers: "allow", baseURL });
   const page = await context.newPage();
   await page.goto("/admin/usage?days=7");
-  await page.evaluate(async () => {
-    await navigator.serviceWorker.ready;
-    if (!navigator.serviceWorker.controller) {
-      await new Promise(resolve => navigator.serviceWorker.addEventListener("controllerchange", resolve, { once: true }));
-    }
-  });
+  await page.evaluate(() => navigator.serviceWorker.ready);
   await page.reload();
   expect(await page.evaluate(async () => {
     const names = await caches.keys();
@@ -39,12 +34,7 @@ test("the Martyrology at Prime is a Settings choice, off by default, that holds 
     const reading = page.getByRole("heading", { name: "Martyrology for tomorrow, September 8", exact: true });
     const rubric = page.locator(".elements").getByText("this may laudably be done");
     await page.goto(prime);
-    await page.evaluate(async () => {
-      await navigator.serviceWorker.ready;
-      if (!navigator.serviceWorker.controller) {
-        await new Promise(resolve => navigator.serviceWorker.addEventListener("controllerchange", resolve, { once: true }));
-      }
-    });
+    await page.evaluate(() => navigator.serviceWorker.ready);
     await page.reload();
     // Off by default: the rubric stands, and nothing is stored.
     await expect(rubric).toBeVisible();
@@ -177,12 +167,13 @@ test('cached prayer pages include every form and preserve an explicit form throu
   try {
     const page = await context.newPage();
     const today = await serverTodaySlug(page);
-    await page.goto(`/compline/${today}`);
-    await page.evaluate(async () => {
-      await navigator.serviceWorker.ready;
-      if (!navigator.serviceWorker.controller) await new Promise(resolve => navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true }));
-    });
+    const compline = `/compline/${today}`;
+    await page.goto(compline);
+    // Home registered the worker, so it can activate before this page exists and never claim it;
+    // reload once active so this page is controlled, and wait for the cached copy before offline.
+    await page.evaluate(() => navigator.serviceWorker.ready);
     await page.reload();
+    await expect.poll(() => page.evaluate(async (path) => Boolean(await caches.match(path)), compline), { timeout: 15000 }).toBe(true);
     await context.setOffline(true);
     await page.goto(`/compline?date=${today}&form=priest`);
     await expect(page.locator('html')).toHaveAttribute('data-leader', 'priest');
@@ -227,10 +218,9 @@ test("a page beyond the saved fortnight waits for a slow server, and offline ans
     const page = await context.newPage();
     const today = await serverTodaySlug(page);
     await page.goto(`/lauds/${today}`);
-    await page.evaluate(async () => {
-      await navigator.serviceWorker.ready;
-      if (!navigator.serviceWorker.controller) await new Promise(resolve => navigator.serviceWorker.addEventListener("controllerchange", resolve, { once: true }));
-    });
+    // The navigations below are the worker's once it is active; avoid waiting on controllerchange,
+    // which never fires if the worker activated before this page existed.
+    await page.evaluate(() => navigator.serviceWorker.ready);
     // A month a year and more ahead is never precached; the server takes longer to
     // answer it than the worker once waited before calling the reader offline.
     const year = Number(today.slice(0, 4)) + 1;
