@@ -446,6 +446,7 @@ jobs:
 
       - name: Run UX tests
         id: tests
+        shell: bash
         env:
           PLAYWRIGHT_SUITE: ${{ matrix.suite }}
           PLAYWRIGHT_ARGS: ${{ matrix.args }}
