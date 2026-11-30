@@ -213,9 +213,9 @@ jobs:
         run: |
           xctestrun=$(ls build/dd/Build/Products/*.xctestrun | head -n 1)
 
+          # SnapshotTests pins appearance and Dynamic Type in-process; calling `xcrun simctl ui`
+          # right after boot stalls for 4–8+ minutes on Xcode 27 simulators.
           ./screenshots.sh booted "$PHONE"
-          xcrun simctl ui "$PHONE" appearance light
-          xcrun simctl ui "$PHONE" content_size large
           if ! xcodebuild test-without-building -xctestrun "$xctestrun" \
             -only-testing:OfficeTests/SnapshotTests/testRenderPhoneSnapshots \
             -testLanguage en -testRegion US \
@@ -229,8 +229,6 @@ jobs:
           xcrun simctl shutdown "$PHONE" || true
 
           ./screenshots.sh booted "$IPAD"
-          xcrun simctl ui "$IPAD" appearance light
-          xcrun simctl ui "$IPAD" content_size large
           if ! xcodebuild test-without-building -xctestrun "$xctestrun" \
             -only-testing:OfficeTests/SnapshotTests/testRenderIPadSnapshots \
             -testLanguage en -testRegion US \
