@@ -290,8 +290,14 @@ holds a token able to push.
 - **The staged release's name** in Play Console ("0.1.120 staged 2026-11-12T15:00Z") records when
   it started; that is how the next runs know its age.
 - **Halting** a rollout in Play Console (*Production → Halt rollout*), or starting one there,
-  stops the daily promotions until you resume, finish or replace it (a manual run can do any of
-  these by releasing a build).
+  stops the daily promotions (and freezes Internal testing's hold) until you resume, finish or
+  replace it (a manual run can do any of these by releasing a build).
+- **Stopping a bad held build:** Because Internal testing holds an older Closed-testing build back
+  so newer merges do not starve promotion, a bug fixed on Closed testing will not automatically
+  evict a held build that is about to reach 24 hours. To keep it from promoting at 15:00 UTC,
+  either promote the fixed Closed-testing build manually (*Promote to production*, below) or upload
+  a manual build to `internal` via Publish to Play (an unstamped manual `internal` upload evicts
+  the held build and is never promoted to production).
 - **A manual run** from the Actions tab releases Closed testing's newest build (or the version code
   given) now, to the share of users asked for; *Only say what would be released* reads Play and
   changes nothing.

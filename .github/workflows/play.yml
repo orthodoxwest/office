@@ -200,17 +200,43 @@ jobs:
           ./gradlew --console=plain bundleRelease
 
       # On push, upload straight to Closed testing (`alpha`) and pin the same build on Internal
-      # testing (`internal`) unless Internal already holds a tested build newer than production.
-      # Runs after the signed bundle is built so the PyPI Google client never meets the keystore.
+      # testing (`internal`) unless production is halted or Internal already holds a tested build
+      # newer than production. Runs after the signed bundle is built and installs PyPI packages in a
+      # secret-free step so neither the keystore nor the Play service account meets pip install.
+      - name: Install the Google client
+        if: github.event_name == 'push'
+        run: python3 -m pip install --quiet --disable-pip-version-check google-auth==2.40.3 requests==2.32.4
+
       - name: Choose tracks and release name
-        id: target
+        id: push_target
         if: github.event_name == 'push'
         env:
           PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
         run: |
-          python3 -m pip install --quiet --disable-pip-version-check google-auth==2.40.3 requests==2.32.4
           CODE=$(git rev-list --count HEAD)
           python3 scripts/play-promote.py upload-tracks --version-code "$CODE"
+
+      # r0adkll/upload-google-play defaults an empty `tracks` input to `production`; fail closed if
+      # track selection ever produces an unexpected or empty value.
+      - name: Validate upload target
+        id: target
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT_TRACK: ${{ inputs.track }}
+          PUSH_TRACKS: ${{ steps.push_target.outputs.tracks }}
+        run: |
+          if [ "$EVENT" = push ]; then
+            case "$PUSH_TRACKS" in
+              alpha|alpha,internal) TRACKS="$PUSH_TRACKS" ;;
+              *) echo "::error::Unexpected push tracks '$PUSH_TRACKS'"; exit 1 ;;
+            esac
+          else
+            case "$INPUT_TRACK" in
+              internal|alpha|production) TRACKS="$INPUT_TRACK" ;;
+              *) echo "::error::Unexpected manual track '$INPUT_TRACK'"; exit 1 ;;
+            esac
+          fi
+          echo "tracks=$TRACKS" >> "$GITHUB_OUTPUT"
 
       - name: Upload to Google Play
         if: steps.rollout.outputs.status == 'completed'
@@ -221,8 +247,8 @@ jobs:
           packageName: org.orthodoxwest.office
           releaseFiles: apps/android/app/build/outputs/bundle/release/app-release.aab
           mappingFile: apps/android/app/build/outputs/mapping/release/mapping.txt
-          tracks: ${{ inputs.track || steps.target.outputs.tracks }}
-          releaseName: ${{ steps.target.outputs.name }}
+          tracks: ${{ steps.target.outputs.tracks }}
+          releaseName: ${{ steps.push_target.outputs.name }}
           status: completed
           whatsNewDirectory: ${{ steps.notes.outputs.dir }}
 
@@ -234,8 +260,8 @@ jobs:
           packageName: org.orthodoxwest.office
           releaseFiles: apps/android/app/build/outputs/bundle/release/app-release.aab
           mappingFile: apps/android/app/build/outputs/mapping/release/mapping.txt
-          tracks: ${{ inputs.track || steps.target.outputs.tracks }}
-          releaseName: ${{ steps.target.outputs.name }}
+          tracks: ${{ steps.target.outputs.tracks }}
+          releaseName: ${{ steps.push_target.outputs.name }}
           status: inProgress
           userFraction: ${{ steps.rollout.outputs.fraction }}
           whatsNewDirectory: ${{ steps.notes.outputs.dir }}

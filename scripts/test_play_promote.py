@@ -29,6 +29,8 @@ NOW = PROMOTE.dt.datetime(2026, 11, 12, 15, 0, tzinfo=PROMOTE.dt.timezone.utc)
 
 OUTPUTS = []
 HELD = []
+PUT_ORDER = []
+ABANDONED = 0
 
 
 def tested(code, hours_ago, name=None, release_notes=None):
@@ -41,20 +43,25 @@ def tested(code, hours_ago, name=None, release_notes=None):
     return [rel]
 
 
-def run(argv, production, testing=TESTING, internal=(), tagged=()):
+def run(argv, production, testing=TESTING, internal=(), tagged=(), conflicts=0):
     """main()'s production release for these tracks, or None when it sends nothing.
 
     `internal` is Internal testing's releases (a list of release dicts, or empty). Every version
     code's commit is "c<code>", except 999's, which is not on master. The step outputs written go
-    to OUTPUTS, and what was pinned on Internal testing to HELD."""
+    to OUTPUTS, what was pinned on Internal testing to HELD, track put order to PUT_ORDER, and
+    abandoned edit count to ABANDONED. `conflicts` makes the first N commits raise EditConflict."""
+    global ABANDONED
     sent = []
     OUTPUTS.clear()
     HELD.clear()
-    staged_edit = {}
+    PUT_ORDER.clear()
+    ABANDONED = 0
+    remaining_conflicts = [conflicts]
 
     class Play:
         def __init__(self, _key):
-            pass
+            self.staged_edit = {}
+            self.order = []
 
         def track(self, name):
             if name == "internal":
@@ -62,16 +69,23 @@ def run(argv, production, testing=TESTING, internal=(), tagged=()):
             return testing if name == "alpha" else production
 
         def put(self, track, release):
-            staged_edit[track] = release
+            self.staged_edit[track] = release
+            self.order.append(track)
 
         def commit(self):
-            if "production" in staged_edit:
-                sent.append(staged_edit["production"])
-            if "internal" in staged_edit:
-                HELD.append(staged_edit["internal"])
+            if remaining_conflicts[0] > 0:
+                remaining_conflicts[0] -= 1
+                raise PROMOTE.EditConflict("409 edit out of date")
+            PUT_ORDER.extend(self.order)
+            if "production" in self.staged_edit:
+                sent.append(self.staged_edit["production"])
+            if "internal" in self.staged_edit:
+                HELD.append(self.staged_edit["internal"])
 
         def abandon(self):
-            staged_edit.clear()
+            global ABANDONED
+            ABANDONED += 1
+            self.staged_edit.clear()
 
     with mock.patch.object(PROMOTE, "Play", Play), \
             mock.patch.object(PROMOTE.release_notes, "commit_of", lambda n: None if n == 999 else f"c{n}"), \
@@ -79,6 +93,7 @@ def run(argv, production, testing=TESTING, internal=(), tagged=()):
             mock.patch.object(PROMOTE.release_notes, "release_text", lambda _p, base, head: notes(base, head)[0]["text"]), \
             mock.patch.object(PROMOTE, "output", lambda k, v: OUTPUTS.append((k, v))), \
             mock.patch.object(PROMOTE, "now", lambda: NOW), \
+            mock.patch.object(PROMOTE.time, "sleep", lambda _: None), \
             mock.patch.dict(os.environ, {"PLAY_SERVICE_ACCOUNT_JSON": "{}"}), \
             mock.patch.object(sys, "argv", ["play-promote.py", *argv]), \
             contextlib.redirect_stdout(io.StringIO()):
@@ -106,16 +121,21 @@ class UploadTracksTest(unittest.TestCase):
             "tracks": "alpha,internal",
             "name": "0.1.130 tested from 2026-11-12T15:00Z",
         })
+        self.assertEqual(ABANDONED, 1)
 
     def test_pins_to_internal_when_held_build_is_already_in_production(self):
         run(["upload-tracks", "--version-code", "130"], [staged(120, 10)], internal=tested(120, 30))
         self.assertEqual(dict(OUTPUTS)["tracks"], "alpha,internal")
 
-    def test_pins_to_internal_when_existing_internal_build_is_unstamped(self):
-        # An old direct upload to Internal testing (never put on Closed testing) is replaced.
-        unstamped = [{"status": "completed", "versionCodes": ["125"], "name": ""}]
-        run(["upload-tracks", "--version-code", "130"], COMPLETED_100, internal=unstamped)
-        self.assertEqual(dict(OUTPUTS)["tracks"], "alpha,internal")
+    def test_pins_to_internal_when_existing_internal_build_is_unstamped_or_draft(self):
+        # An old direct upload or draft on Internal testing (never put on Closed testing) is replaced.
+        for internal in (
+            [{"status": "completed", "versionCodes": ["125"], "name": ""}],
+            [{"status": "completed", "versionCodes": ["125"], "name": None}],
+            [{"status": "draft", "versionCodes": ["125"], "name": "0.1.125 tested from 2026-11-12T00:00Z"}],
+        ):
+            run(["upload-tracks", "--version-code", "130"], COMPLETED_100, internal=internal)
+            self.assertEqual(dict(OUTPUTS)["tracks"], "alpha,internal", internal)
 
     def test_leaves_internal_alone_when_it_already_holds_a_newer_tested_build(self):
         run(["upload-tracks", "--version-code", "130"], COMPLETED_100, internal=tested(120, 6))
@@ -124,9 +144,15 @@ class UploadTracksTest(unittest.TestCase):
             "name": "0.1.130 tested from 2026-11-12T15:00Z",
         })
 
-    def test_requires_version_code(self):
-        with self.assertRaises(SystemExit):
-            run(["upload-tracks"], COMPLETED_100)
+    def test_leaves_internal_alone_when_production_is_halted(self):
+        halted = [COMPLETED_100[0], {"status": "halted", "versionCodes": ["110"], "userFraction": 0.2}]
+        run(["upload-tracks", "--version-code", "130"], halted, internal=[])
+        self.assertEqual(dict(OUTPUTS)["tracks"], "alpha")
+
+    def test_requires_positive_version_code(self):
+        for bad in (["upload-tracks"], ["upload-tracks", "--version-code", "-1"]):
+            with self.assertRaises(SystemExit):
+                run(bad, COMPLETED_100)
 
 
 class AutoTest(unittest.TestCase):
@@ -144,33 +170,58 @@ class AutoTest(unittest.TestCase):
         self.assertEqual(held_codes(), [])
 
     def test_a_build_put_on_closed_testing_elsewhere_counts_as_a_day_old(self):
-        release = run(["auto"], COMPLETED_100, testing=tested(120, 1, name=""))
-        self.assertEqual(release["versionCodes"], ["120"])
+        for name in ("", None):
+            release = run(["auto"], COMPLETED_100, testing=[{"status": "completed", "versionCodes": ["120"], "name": name}])
+            self.assertEqual(release["versionCodes"], ["120"])
 
     def test_held_build_promotes_even_after_newer_merges_hit_closed_testing(self):
-        # 120 has been on Closed testing 26 hours (held on Internal); 130 landed 4 hours ago.
-        # 120 goes to production, and 130 is pinned on Internal keeping its original timestamp.
+        # 120 has been on Closed testing 26 hours (held on Internal with stale notes); 130 landed
+        # 4 hours ago. 120 goes to production with notes computed for c100..c120 (never leaking
+        # c130's or stale internal notes), production is updated before internal, and 130 is pinned
+        # on Internal keeping its original timestamp.
         alpha_notes = notes("a", "c130")
         release = run(["auto"], COMPLETED_100,
                       testing=tested(130, 4, release_notes=alpha_notes),
-                      internal=tested(120, 26))
+                      internal=tested(120, 26, release_notes=notes("stale", "old")))
         self.assertEqual(release["versionCodes"], ["120"])
+        self.assertEqual(release["releaseNotes"], notes("c100", "c120"))
+        self.assertEqual(OUTPUTS, [("live", "100")])
+        self.assertEqual(PUT_ORDER, ["production", "internal"])
         self.assertEqual(HELD, [{"versionCodes": ["130"], "status": "completed",
                                  "name": "0.1.130 tested from 2026-11-12T11:00Z",
                                  "releaseNotes": alpha_notes}])
 
     def test_prefers_newer_mature_closed_testing_build_over_older_held_build(self):
-        # Both 120 (held) and 130 (Closed testing) are at least 24 hours old: ship 130.
+        # Both 120 (held) and 130 (Closed testing) are at least 24 hours old: ship 130 and advance
+        # Internal to 130 too so Internal is never left shadowed behind production.
         release = run(["auto"], COMPLETED_100, testing=tested(130, 25), internal=tested(120, 50))
         self.assertEqual(release["versionCodes"], ["130"])
-        self.assertEqual(HELD, [])
+        self.assertEqual(PUT_ORDER, ["production", "internal"])
+        self.assertEqual(HELD, [{"versionCodes": ["130"], "status": "completed",
+                                 "name": "0.1.130 tested from 2026-11-11T14:00Z"}])
 
-    def test_unstamped_internal_build_is_never_promoted_and_is_replaced_with_closed_testing(self):
-        # Pre-migration build 125 on Internal testing was never on Closed testing.
+    def test_same_code_on_alpha_and_internal_uses_earlier_timestamp(self):
+        release = run(["auto"], COMPLETED_100, testing=tested(120, 25), internal=tested(120, 10))
+        self.assertEqual(release["versionCodes"], ["120"])
+
+    def test_unstamped_internal_build_is_never_promoted_and_is_replaced_when_alpha_is_higher(self):
+        # Pre-migration build 125 on Internal testing was never on Closed testing; 130 > 125 replaces it.
         unstamped = [{"status": "completed", "versionCodes": ["125"], "name": ""}]
         self.assertIsNone(run(["auto"], COMPLETED_100, testing=tested(130, 6), internal=unstamped))
         self.assertEqual(HELD, [{"versionCodes": ["130"], "status": "completed",
                                  "name": "0.1.130 tested from 2026-11-12T09:00Z"}])
+        # Hold-only commit still hands production's completed build to the tag step.
+        self.assertEqual(OUTPUTS, [("live", "100")])
+
+    def test_never_downgrades_internal_when_unstamped_internal_exceeds_alpha(self):
+        # Live migration / manual internal upload shape: production is finishing 110, alpha has
+        # 120, and internal has a higher unstamped 150. Finish 110 cleanly without downgrading internal.
+        rollout = staged(110, 40) | {"releaseNotes": notes("c100", "c110")}
+        unstamped = [{"status": "completed", "versionCodes": ["150"], "name": ""}]
+        release = run(["auto"], [COMPLETED_100[0], rollout], testing=tested(120, 30), internal=unstamped)
+        self.assertEqual(release["status"], "completed")
+        self.assertEqual(release["versionCodes"], ["110"])
+        self.assertEqual(HELD, [])
 
     def test_advances_hold_when_closed_testing_build_is_already_mature(self):
         # Production is mid-rollout on 110; 120 is held (50h) and 130 on Closed testing is already
@@ -178,6 +229,13 @@ class AutoTest(unittest.TestCase):
         self.assertIsNone(run(["auto"], [staged(110, 20)], testing=tested(130, 26), internal=tested(120, 50)))
         self.assertEqual(HELD, [{"versionCodes": ["130"], "status": "completed",
                                  "name": "0.1.130 tested from 2026-11-11T13:00Z"}])
+
+    def test_unstamped_alpha_pinned_to_internal_keeps_mature_age(self):
+        # A manual upload to Closed testing (no `tested from` name) pinned during a staged rollout
+        # is stamped as already --min-age old so it can promote as soon as the rollout finishes.
+        self.assertIsNone(run(["auto"], [staged(110, 20)], testing=tested(130, 1, name=""), internal=tested(110, 50)))
+        self.assertEqual(HELD, [{"versionCodes": ["130"], "status": "completed",
+                                 "name": "0.1.130 tested from 2026-11-11T15:00Z"}])
 
     def test_does_not_overwrite_immature_or_mature_hold_with_immature_closed_testing(self):
         # Production is mid-rollout on 110; 120 is held (30h) and 130 is only 4h old: keep 120.
@@ -197,6 +255,7 @@ class AutoTest(unittest.TestCase):
         release = run(["auto"], [], testing=tested(120, 30))
         self.assertEqual(release["versionCodes"], ["120"])
         self.assertEqual(release["releaseNotes"], notes(None, "c120"))
+        self.assertEqual(HELD, [])
 
     def test_a_staged_rollout_is_finished_at_40_hours(self):
         rollout = staged(110, 40) | {"releaseNotes": notes("c100", "c110")}
@@ -225,7 +284,18 @@ class AutoTest(unittest.TestCase):
 
     def test_dry_run_changes_nothing(self):
         self.assertIsNone(run(["auto", "--dry-run"], COMPLETED_100, testing=tested(130, 4), internal=tested(120, 30)))
-        self.assertEqual((HELD, OUTPUTS), ([], []))
+        self.assertEqual((HELD, OUTPUTS, ABANDONED), ([], [], 1))
+
+    def test_retries_edit_conflict_and_abandons_stale_edits(self):
+        release = run(["auto"], COMPLETED_100, testing=tested(130, 4), internal=tested(120, 26), conflicts=2)
+        self.assertEqual(release["versionCodes"], ["120"])
+        self.assertEqual(held_codes(), ["130"])
+        self.assertEqual(ABANDONED, 2)
+
+    def test_exits_after_exhausting_edit_conflict_retries(self):
+        with self.assertRaises(SystemExit):
+            run(["auto"], COMPLETED_100, testing=tested(120, 26), conflicts=PROMOTE.COMMIT_ATTEMPTS)
+        self.assertEqual(ABANDONED, PROMOTE.COMMIT_ATTEMPTS)
 
 
 class ManualTest(unittest.TestCase):
@@ -250,6 +320,7 @@ class ManualTest(unittest.TestCase):
     def test_never_older_than_production(self):
         with self.assertRaises(SystemExit), contextlib.redirect_stdout(io.StringIO()):
             run(["manual", "--version-code", "90"], [{"status": "completed", "versionCodes": ["100"]}])
+        self.assertEqual(ABANDONED, 1)
 
     def test_manual_runs_do_not_touch_internal(self):
         run(["manual"], COMPLETED_100, testing=tested(130, 4), internal=[])

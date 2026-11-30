@@ -90,7 +90,8 @@ scripts/
   update_golden.py         The update-golden workflow's merge-and-publish step
   project-status.py        Clergy-facing status report (`make project-status`)
   sweep-targets.py         Delete target/ in idle checkouts (`make sweep-targets`)
-  play-promote.py          Promote a Closed testing build to Play production (play-promote.yml)
+  play-promote.py          Play upload track selection (play.yml) and daily promotion to
+                           production with Internal hold (play-promote.yml)
   release_notes.py         Gathers release-notes/ for a platform's release; tags what each store has out
   appstore.py              iOS version numbers (testflight.yml) and daily App Review submission
                            (appstore-promote.yml)
