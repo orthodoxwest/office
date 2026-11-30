@@ -2855,7 +2855,7 @@ psalms/003,90dcbba6a990,Coverdale Psalter,Psalm 3,,verified,codex,2026-07-10,Mac
 psalms/004,ef8bdef10b1e,Coverdale Psalter,Psalm 4,,verified,codex,2026-07-10,Machine-verified against 1662 BCP
 psalms/005,3774aae75cb4,Coverdale Psalter,Psalm 5,,verified,codex,2026-07-10,Machine-verified against 1662 BCP
 psalms/006,1544ffa59e13,Coverdale Psalter,Psalm 6,,verified,claude,2026-10-13,"Machine-verified against 1662 BCP. Diurnal flex marks (†) read from page images, pp. 5, 6."
-psalms/007,177827eb340c,Coverdale Psalter,Psalm 7,,verified,claude,2026-10-13,"Machine-verified against 1662 BCP. Diurnal flex marks (†) read from page images, pp. 14, 15."
+psalms/007,98c456853595,Coverdale Psalter,Psalm 7,,verified,antigravity,2026-11-29,"Machine-verified against 1662 BCP; removed unmatched closing bracket in v. 4 matching 1662 BCP HTML and Monastic Diurnal p. 85* (#991). Diurnal flex marks (†) read from page images, pp. 14, 15."
 psalms/008,03e5de7ab393,Coverdale Psalter,Psalm 8,,verified,codex,2026-07-10,Machine-verified against 1662 BCP
 psalms/009,9dbba3771e38,Coverdale Psalter,Psalm 9,,verified,codex,2026-07-10,Machine-verified against 1662 BCP
 psalms/009a,4d50bb471ef6,Coverdale Psalter,Psalm 9:1-18,,verified,codex,2026-07-15,Text extracted from verified psalms/009; Prime division confirmed against parish prayerbook
