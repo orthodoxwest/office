@@ -121,6 +121,20 @@ class AccessibilityTest {
         compose.onAllNodesWithContentDescription("Fasting").onFirst().assert(role(Role.Button))
     }
 
+    /** A monastic observance's rank is its own NoteMark, separate from the bracketed heading (#835). */
+    @Test
+    fun aMonasticLineRankOpensItsNote() {
+        show(Page.Ordo(2026, 7, day = 11))
+        compose.onNodeWithContentDescription("[Solemnity of St Benedict (Monastics & Oblates Only)]")
+            .assert(role(Role.Button)).assert(state("Collapsed"))
+        val rank = compose.onAllNodesWithContentDescription("Greater Double").onFirst()
+        rank.assert(role(Role.Button)).assert(state("Collapsed"))
+        rank.performClick()
+        compose.waitForIdle()
+        rank.assert(state("Expanded"))
+        compose.onNodeWithText("Greater Double").assertExists()
+    }
+
     @Test
     fun homeDateButtonSpeaksFullDateAndHeadpieceCrossIsSilent() {
         show(Page.Home(lent))

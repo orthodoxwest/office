@@ -680,11 +680,41 @@ private struct DayRow: View {
     @ViewBuilder private var monastic: some View {
         let style = TextStyle(size: 13.6, line: 20.4, italic: true)
         ForEach(d.monastic, id: \.heading) { o in
-            GlossMark(gloss: detailGlosses.monastic, label: "[\(o.heading)] \(o.rank)", reaches: false) {
-                Text("[\(o.heading)] \(o.rank)").type(style).foregroundStyle(p.muted)
+            if o.rank.isEmpty {
+                monasticHeading(o, style: style)
+                    .padding(.top, m.px(2.4))
+            } else {
+                // Beside the heading where the line holds both; a long heading takes its line and
+                // the rank goes under it, as Android's FlowRow and FeastScreens' TextLabel do.
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .firstTextBaseline, spacing: m.px(4)) {
+                        monasticHeading(o, style: style)
+                        monasticRank(o, style: style)
+                    }
+                    VStack(alignment: .leading, spacing: 0) {
+                        monasticHeading(o, style: style)
+                        monasticRank(o, style: style)
+                    }
+                }
+                .padding(.top, m.px(2.4))
             }
-            .padding(.top, m.px(2.4))
             if !o.office.isEmpty { Text(o.office).type(style).foregroundStyle(p.muted) }
+        }
+    }
+
+    @ViewBuilder private func monasticHeading(_ o: MonasticView, style: TextStyle) -> some View {
+        GlossMark(gloss: detailGlosses.monastic, label: "[\(o.heading)]", reaches: false) {
+            Text("[\(o.heading)]").type(style).foregroundStyle(p.muted)
+        }
+    }
+
+    @ViewBuilder private func monasticRank(_ o: MonasticView, style: TextStyle) -> some View {
+        if o.rankFull.isEmpty {
+            Text(o.rank).type(style).foregroundStyle(p.muted)
+        } else {
+            NoteMark(name: o.rankFull, label: o.rankFull) {
+                Text(o.rank).type(style).foregroundStyle(p.muted)
+            }
         }
     }
 
