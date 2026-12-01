@@ -409,6 +409,11 @@ R. Amen.
 Blessing. May he whose Feast we are keeping intercede for us to the Lord.
 R. Amen.
 
+[blessing-11-saint-woman]
+# SOURCE: St. Benedict Breviary p. 33, Blessing "May he (or she or they) whose Feast…"
+Blessing. May she whose Feast we are keeping intercede for us to the Lord.
+R. Amen.
+
 [blessing-11-saints]
 # SOURCE: St. Benedict Breviary p. 22, Blessing 11 (Feast of Many Saints)
 Blessing. May they whose Feast we are keeping intercede for us to the Lord.
@@ -509,8 +514,8 @@ A very present help * in trouble.
 Great is the Lord, * and highly to be praised.
 
 [nocturn-1-antiphon-3-tuesday]
-# SOURCE: 1662 Book of Common Prayer (Psalm 50:14; St. Benedict Breviary p. 45)
-Offer unto God * thanksgiving.
+# SOURCE: 1662 Book of Common Prayer (Psalm 50:1; St. Benedict Breviary p. 45)
+The Lord, * even the most mighty God, hath spoken.
 
 [nocturn-1-antiphon-1-wednesday]
 # SOURCE: 1662 Book of Common Prayer (Psalm 60:11; St. Benedict Breviary p. 51)
@@ -670,9 +675,9 @@ V. Offer unto God thanksgiving.
 R. And pay thy vows unto the most Highest.
 
 [nocturn-1-versicle-wednesday]
-# SOURCE: 1662 Book of Common Prayer (Psalm 59:1; St. Benedict Breviary p. 55)
-V. Deliver me from mine enemies, O God.
-R. Defend me from them that rise up against me.
+# SOURCE: 1662 Book of Common Prayer (Psalm 66:7; St. Benedict Breviary p. 55)
+V. O praise our God, ye people.
+R. And make the voice of his praise to be heard.
 
 [nocturn-1-versicle-thursday]
 # SOURCE: 1662 Book of Common Prayer (Psalm 77:13; St. Benedict Breviary p. 68)
@@ -733,6 +738,21 @@ R. Thou hast heard me also from among the horns of the unicorns.
 # SOURCE: 1662 Book of Common Prayer (Psalm 26:9; St. Benedict Breviary)
 V. Shut not up my soul with the sinners, O God.
 R. Nor my life with the blood-thirsty.
+
+[nocturn-1-versicle-ascension]
+# SOURCE: 1662 Book of Common Prayer (Psalm 47:5; St. Benedict Breviary p. 32, within the Octave of the Ascension)
+V. God is gone up with a merry noise, alleluia.
+R. And the Lord with the sound of the trump, alleluia.
+
+[nocturn-2-versicle-ascension]
+# SOURCE: King James Version (Ephesians 4:8; St. Benedict Breviary p. 46, within the Octave of the Ascension)
+V. When Christ ascended up on high, alleluia.
+R. He led captivity captive, alleluia.
+
+[nocturn-3-versicle-ascension]
+# SOURCE: King James Version (John 20:17; St. Benedict Breviary p. 55, within the Octave of the Ascension)
+V. I ascend unto my Father and your Father, alleluia.
+R. And to my God and your God, alleluia.
 
 [nocturn-1-versicle-paschal]
 # SOURCE: Monastic Diurnal (Paschaltide versicle; St. Benedict Breviary p. 9)

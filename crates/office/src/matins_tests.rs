@@ -214,12 +214,17 @@ fn te_deum_is_said_on_advent_sundays_and_omitted_from_septuagesima_to_palm_sunda
     let adv_collect = advent.sections.iter().find(|s| s.label == "Collect").unwrap();
     assert!(adv_collect.elements.iter().all(|e| e.leader_slot != "greeting"));
 
-    // I Sunday in Lent (2026-03-01): Lent canticles, no Te Deum, the greeting before the Collect.
+    // I Sunday in Lent (2026-03-01): Lent canticles and no Te Deum, but the Gospel and Te decet
+    // laus still follow the twelfth lesson, and the Collect after them has no greeting
+    // (Septuagesima, Breviary p. 291; pp. 22–23).
     let lent = compose(Date::new(2026, 3, 1), PrayerForm::Private).unwrap();
     let lent_cants: Vec<&str> = kinds(&lent, ElementType::Canticle).iter().map(|e| e.source_ref.as_str()).collect();
     assert_eq!(lent_cants, ["canticles/jeremiah-14", "canticles/lamentations-5", "canticles/ezekiel-36"]);
+    let gospel = lent.sections.iter().find(|s| s.label == "Gospel").expect("the Gospel section");
+    let refs: Vec<&str> = gospel.elements.iter().map(|e| e.source_ref.as_str()).collect();
+    assert_eq!(refs, ["ordinary/matins/gospel-rubric", "ordinary/matins/te-decet-laus"]);
     let lent_collect = lent.sections.iter().find(|s| s.label == "Collect").unwrap();
-    assert!(lent_collect.elements.iter().any(|e| e.leader_slot == "greeting"));
+    assert!(lent_collect.elements.iter().all(|e| e.leader_slot != "greeting"));
 
     // II Sunday after Easter (2026-04-26): Paschal canticles + Te Deum.
     let paschal = compose(Date::new(2026, 4, 26), PrayerForm::Private).unwrap();
@@ -363,4 +368,64 @@ fn matins_composes_every_day_of_2026_in_every_prayer_form() {
             engine().compose_hour("matins", day, &moveable, form).unwrap_or_else(|e| panic!("{} {form:?}: {e}", day.date));
         }
     }
+}
+
+fn source_refs(hour: &OfficeHour, kind: ElementType) -> Vec<String> {
+    kinds(hour, kind).iter().map(|e| e.source_ref.clone()).collect()
+}
+
+#[test]
+fn three_lesson_blessings_follow_the_kind_of_office() {
+    let blessings = |m, d| source_refs(&compose(Date::new(2026, m, d), PrayerForm::Private).unwrap(), ElementType::Blessing);
+    let b = |n: &[&str]| n.iter().map(|k| format!("ordinary/matins/blessing-{k}")).collect::<Vec<_>>();
+    // A winter feria reading Scripture takes its weekday's set (Tuesday, Breviary p. 46).
+    assert_eq!(blessings(11, 10), b(&["5", "6", "7"]));
+    // Lenten ferias and Ember days read a homily: ix, xi, xii (Breviary p. 32).
+    assert_eq!(blessings(2, 26), b(&["9", "11", "12"]));
+    assert_eq!(blessings(3, 4), b(&["9", "11", "12"]));
+    // A Double in winter: x, the feast's xi, xii (Breviary pp. 32–33).
+    assert_eq!(blessings(1, 20), b(&["10", "11-saints", "12"]));
+    // A woman saint's feast: "May she whose Feast…" (Breviary p. 33). St. Agnes, 2026-01-21.
+    assert_eq!(blessings(1, 21)[10], "ordinary/matins/blessing-11-saint-woman");
+}
+
+#[test]
+fn weekday_versicles_take_the_season_in_turn() {
+    let versicle = |m, d| {
+        let hour = compose(Date::new(2026, m, d), PrayerForm::Private).unwrap();
+        let n1 = hour.sections.iter().find(|s| s.label == "First Nocturn").unwrap();
+        n1.elements.iter().find(|e| e.kind == ElementType::Versicle && e.source_ref.contains("versicle")).unwrap().source_ref.clone()
+    };
+    let v = |k: &str| format!("ordinary/matins/{k}");
+    // Advent's ferial office (Breviary p. 46): Tuesday takes the second Nocturn's versicle.
+    assert_eq!(versicle(12, 1), v("nocturn-2-versicle-advent"));
+    // A saint's three-lesson office in Advent keeps the weekday's versicle of the year (p. 55).
+    assert_eq!(versicle(12, 2), v("nocturn-1-versicle-wednesday"));
+    // Lent and Paschaltide (pp. 46, 31).
+    assert_eq!(versicle(3, 10), v("nocturn-2-versicle-lent"));
+    assert_eq!(versicle(4, 21), v("nocturn-2-versicle-paschal"));
+    // Within the Octave of the Ascension (pp. 32, 46).
+    assert_eq!(versicle(5, 25), v("nocturn-1-versicle-ascension"));
+    assert_eq!(versicle(5, 26), v("nocturn-2-versicle-ascension"));
+    // Through the year, the weekday's own (p. 55).
+    assert_eq!(versicle(1, 14), v("nocturn-1-versicle-wednesday"));
+}
+
+#[test]
+fn every_key_the_composer_names_is_validated() {
+    // `office validate` checks REQUIRED_MATINS_KEYS; every key spelled in the composer belongs there.
+    let source = include_str!("matins.rs");
+    let body = &source[..source.find("pub const REQUIRED_MATINS_KEYS").unwrap()];
+    let mut seen = 0;
+    for prefix in ["\"ordinary/matins/", "\"canticles/", "\"psalms/"] {
+        for (at, _) in body.match_indices(prefix) {
+            let key = body[at + 1..].split('"').next().unwrap();
+            if key.contains('{') {
+                continue; // a weekday's key, spelled out in the list
+            }
+            seen += 1;
+            assert!(crate::matins::REQUIRED_MATINS_KEYS.contains(&key), "{key} is not in REQUIRED_MATINS_KEYS");
+        }
+    }
+    assert!(seen > 100);
 }

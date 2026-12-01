@@ -5,8 +5,8 @@
 //! - Sacred Triduum: Tenebrae, anticipated the evening before; its proper office is not in the
 //!   corpus yet, so the hour carries only a rubric pointing to it;
 //! - Twelve-Lesson Offices (three Nocturns: 6 psalms, 6 psalms, 3 seasonal canticles; Te Deum,
-//!   Gospel, and Te decet laus when appointed) on Sundays, Doubles of I/II Class, Greater Doubles,
-//!   and the Easter and Pentecost Octaves;
+//!   Gospel, and Te decet laus) on Sundays, Doubles of I/II Class, Greater Doubles, and Easter and
+//!   Pentecost with the Monday and Tuesday after them;
 //! - Three-Lesson Offices (two Nocturns: 6 psalms + 3 lessons in Nocturn I, 6 psalms + Chapter &
 //!   Versicle in Nocturn II) on Winter weekdays, Lenten/Ember/Rogation ferias, Vigils, days within
 //!   common Octaves, and the Saturday Office of the B.V.M.;
@@ -132,7 +132,7 @@ fn uses_summer_sunday_hymn(day: &Day, moveable: Option<&MoveableDates>) -> bool 
 ///   which have three.
 /// - The Friday after the Octave of the Ascension has three lessons in summer (p. 31).
 /// - Lesser Doubles and the Saturday Office of Our Lady have three lessons in winter and the one
-///   short lesson in summer, even within a common octave (Breviary PDF 1097, the Common of Saints).
+///   short lesson in summer, even within a common octave (St. Benedict Breviary p. 1*, the Common of Saints).
 /// - Vigils, Ember and Rogation days, and the days within octaves have three.
 /// - Other days have three in winter and one in summer.
 pub fn matins_form(day: &Day, moveable: Option<&MoveableDates>) -> MatinsForm {
@@ -150,7 +150,7 @@ pub fn matins_form(day: &Day, moveable: Option<&MoveableDates>) -> MatinsForm {
         let feria_or_vigil = c.is_category(Category::Feria) || traits::is_vigil(c);
         if !feria_or_vigil
             && matches!(c.rank, Rank::Double1stClass | Rank::Double2ndClass | Rank::GreaterDouble)
-            && !is_later_day_of_easter_or_pentecost_octave(c)
+            && !is_later_day_of_easter_or_pentecost_octave(day, c)
         {
             return MatinsForm::TwelveLesson;
         }
@@ -173,16 +173,16 @@ pub fn matins_form(day: &Day, moveable: Option<&MoveableDates>) -> MatinsForm {
 /// Wednesday to Saturday within the Easter and Pentecost octaves (days IV–VII of an octave of
 /// the first privileged class), which read three lessons while Monday and Tuesday keep twelve
 /// (2026 ordo, Apr 15–18 and Jun 3–6).
-fn is_later_day_of_easter_or_pentecost_octave(c: &Feast) -> bool {
+fn is_later_day_of_easter_or_pentecost_octave(day: &Day, c: &Feast) -> bool {
     c.octave_class == OctaveClass::PrivilegedFirst
         && traits::is_day_within_octave(c)
-        && c.id.rsplit("-octave-day-").next().and_then(|n| n.parse::<u32>().ok()).is_some_and(|n| n >= 4)
+        && matches!(day.date.weekday(), Weekday::Wednesday | Weekday::Thursday | Weekday::Friday | Weekday::Saturday)
 }
 
-/// Whether *Te Deum*, the Matins Gospel, and *Te decet laus* are said after Nocturn III: in
-/// every twelve-lesson office, "on all Sundays & xii Lesson Feasts" (St. Benedict Breviary p. 22),
-/// Advent's Sundays included (p. 102), except the Sundays from Septuagesima through Palm Sunday
-/// (the ordo's "No Te Deum").
+/// Whether *Te Deum* is said after Nocturn III: in every twelve-lesson office, "on all Sundays
+/// & xii Lesson Feasts" (St. Benedict Breviary p. 22), Advent's Sundays included (p. 102),
+/// except the Sundays from Septuagesima through Palm Sunday (the ordo's "No Te Deum"). The
+/// Gospel and *Te decet laus* follow in every twelve-lesson office whether or not it is said.
 pub fn says_te_deum(day: &Day, form: MatinsForm) -> bool {
     if form != MatinsForm::TwelveLesson {
         return false;
@@ -269,8 +269,9 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
     let mut n1 = Vec::new();
     let n1_psalms = nocturn_1_psalms(day, wd, t);
     let n1_ants = nocturn_1_antiphons(wd);
-    append_nocturn_psalmody(&mut n1, &n1_psalms, &n1_ants, paschal, t);
-    let n1_versicle = nocturn_versicle_ref(day, 1, wd, paschal);
+    append_nocturn_psalmody(&mut n1, &n1_psalms, n1_ants, paschal, t);
+    let n1_versicle =
+        if form == MatinsForm::TwelveLesson { nocturn_versicle_ref(day, 1, wd, paschal) } else { weekday_versicle_ref(day, wd, paschal) };
     n1.push(plain_element(ElementType::Versicle, n1_versicle, t));
     {
         append_partly_secret_pater(&mut n1, day, t);
@@ -293,7 +294,7 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
                 );
             }
             MatinsForm::ThreeLesson => {
-                let blessings = weekday_three_lesson_blessings(wd);
+                let blessings = three_lesson_blessings(day, wd);
                 append_lessons_or_blessings(&mut n1, day, &[1, 2, 3], &blessings, "ordinary/matins/lessons-rubric-ferial-winter", t);
             }
             MatinsForm::OneLesson => {
@@ -374,20 +375,23 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
         hour.sections.push(OfficeSection { label: "Third Nocturn".into(), collapsible: false, bare: false, elements: n3 });
     }
 
-    // 5. Te Deum, Matins Gospel, and Te decet laus (when appointed).
-    let with_te_deum = says_te_deum(day, form);
-    if with_te_deum {
-        let td = vec![
-            canticle_element(TE_DEUM, t),
-            plain_element(ElementType::Rubric, GOSPEL_RUBRIC, t),
-            plain_element(ElementType::Prayer, TE_DECET_LAUS, t),
-        ];
-        hour.sections.push(OfficeSection { label: "Te Deum".into(), collapsible: false, bare: false, elements: td });
+    // 5. Te Deum (when appointed), the Matins Gospel, and Te decet laus: every twelve-lesson
+    // office reads the Gospel and says Te decet laus, the Sundays from Septuagesima to Palm
+    // Sunday included (Septuagesima, St. Benedict Breviary p. 291; pp. 22–23).
+    if form == MatinsForm::TwelveLesson {
+        let mut td = Vec::new();
+        if says_te_deum(day, form) {
+            td.push(canticle_element(TE_DEUM, t));
+        }
+        td.push(plain_element(ElementType::Rubric, GOSPEL_RUBRIC, t));
+        td.push(plain_element(ElementType::Prayer, TE_DECET_LAUS, t));
+        let label = if says_te_deum(day, form) { "Te Deum" } else { "Gospel" };
+        hour.sections.push(OfficeSection { label: label.into(), collapsible: false, bare: false, elements: td });
     }
 
-    // 6. Collect (as at Lauds; without greeting immediately after Te decet laus per Breviary p. 23).
+    // 6. Collect (as at Lauds; without the greeting straight after Te decet laus, p. 23).
     let mut collect_elems = Vec::new();
-    if !with_te_deum {
+    if form != MatinsForm::TwelveLesson {
         let greeting = HourElement { kind: "officiant-greeting".into(), reference: GREETING_CLERGY.into() };
         append_hour_element(&mut collect_elems, day, "matins", &greeting, t);
     }
@@ -413,7 +417,7 @@ fn append_nocturn_psalmody(
         elems.push(antiphon_element(PASCHAL_ANTIPHON, "psalm-antiphon-1", t));
         return;
     }
-    debug_assert_eq!(antiphons.iter().map(|(_, n)| n).sum::<usize>(), psalms.len());
+    assert_eq!(antiphons.iter().map(|(_, n)| n).sum::<usize>(), psalms.len(), "each psalm falls under one antiphon");
     let mut next = 0;
     for (idx, (ant_ref, count)) in antiphons.iter().enumerate() {
         let slot = format!("psalm-antiphon-{}", idx + 1);
@@ -578,7 +582,29 @@ fn weekday_absolution_ref(wd: Weekday) -> &'static str {
     }
 }
 
-fn weekday_three_lesson_blessings(wd: Weekday) -> [&'static str; 3] {
+/// The blessings before the three lessons (St. Benedict Breviary pp. 32–33, 47, 56):
+/// - a feria reading three lessons of Scripture takes its weekday's set;
+/// - ferias in Lent and Passiontide, Ember days, Rogation Monday, Vigils, and the days within
+///   the privileged octaves of Our Lord, whose lessons are a homily, take ix, xi and xii;
+/// - a feast, the Saturday Office of Our Lady and the days within a common octave, whose third
+///   lesson is the feast's, take x, the feast's xi ("May he (or she or they) whose Feast…") and
+///   xii.
+fn three_lesson_blessings(day: &Day, wd: Weekday) -> [&'static str; 3] {
+    if let Some(c) = day.celebration.as_deref() {
+        let homily = traits::is_vigil(c)
+            || traits::is_ember_day(c)
+            || traits::is_rogation_day(c)
+            || (c.is_category(Category::Feria) && matches!(day.season, Season::Lent | Season::Passiontide))
+            || (traits::is_day_within_octave(c)
+                && c.is_category(Category::Lord)
+                && !matches!(c.octave_class, OctaveClass::Common | OctaveClass::Simple));
+        if homily {
+            return ["ordinary/matins/blessing-9", "ordinary/matins/blessing-11", "ordinary/matins/blessing-12"];
+        }
+        if !c.is_category(Category::Feria) {
+            return ["ordinary/matins/blessing-10", blessing_11_ref(day), "ordinary/matins/blessing-12"];
+        }
+    }
     match wd {
         Weekday::Monday | Weekday::Thursday | Weekday::Sunday => {
             ["ordinary/matins/blessing-1", "ordinary/matins/blessing-2", "ordinary/matins/blessing-3"]
@@ -604,11 +630,10 @@ fn blessing_11_ref(day: &Day) -> &'static str {
             | Category::BishopMartyr
             | Category::ConfessorBishop
             | Category::ConfessorDoctor
-            | Category::Confessor
-            | Category::Virgin
-            | Category::VirginMartyr
-            | Category::HolyWoman,
+            | Category::Confessor,
         ) => "ordinary/matins/blessing-11-saint",
+        // "May he (or she or they) whose Feast…" (St. Benedict Breviary p. 33).
+        Some(Category::Virgin | Category::VirginMartyr | Category::HolyWoman) => "ordinary/matins/blessing-11-saint-woman",
         Some(Category::Sunday | Category::Feria | Category::Lord | Category::Angel | Category::Dedication) | None => {
             "ordinary/matins/blessing-11"
         }
@@ -652,59 +677,46 @@ fn nocturn_2_psalms(day: &Day, wd: Weekday, t: &OfficeTexts) -> [&'static str; 6
 /// First Nocturn antiphons with the number of psalms each covers. Monday and Thursday have four
 /// (St. Benedict Breviary pp. 26–31: Pss. 33–34, 35, 37 i–ii, 38; pp. 62–68: Pss. 74–75, 77,
 /// 78 i–ii, 79); the other days three, each over two psalms.
-fn nocturn_1_antiphons(wd: Weekday) -> Vec<(&'static str, usize)> {
-    const SUNDAY: [&str; 4] = [
-        "ordinary/matins/nocturn-1-antiphon-1-sunday",
-        "ordinary/matins/nocturn-1-antiphon-2-sunday",
-        "ordinary/matins/nocturn-1-antiphon-3-sunday",
-        "",
-    ];
-    const MONDAY: [&str; 4] = [
-        "ordinary/matins/nocturn-1-antiphon-1-monday",
-        "ordinary/matins/nocturn-1-antiphon-2-monday",
-        "ordinary/matins/nocturn-1-antiphon-3-monday",
-        "ordinary/matins/nocturn-1-antiphon-4-monday",
-    ];
-    const TUESDAY: [&str; 4] = [
-        "ordinary/matins/nocturn-1-antiphon-1-tuesday",
-        "ordinary/matins/nocturn-1-antiphon-2-tuesday",
-        "ordinary/matins/nocturn-1-antiphon-3-tuesday",
-        "",
-    ];
-    const WEDNESDAY: [&str; 4] = [
-        "ordinary/matins/nocturn-1-antiphon-1-wednesday",
-        "ordinary/matins/nocturn-1-antiphon-2-wednesday",
-        "ordinary/matins/nocturn-1-antiphon-3-wednesday",
-        "",
-    ];
-    const THURSDAY: [&str; 4] = [
-        "ordinary/matins/nocturn-1-antiphon-1-thursday",
-        "ordinary/matins/nocturn-1-antiphon-2-thursday",
-        "ordinary/matins/nocturn-1-antiphon-3-thursday",
-        "ordinary/matins/nocturn-1-antiphon-4-thursday",
-    ];
-    const FRIDAY: [&str; 4] = [
-        "ordinary/matins/nocturn-1-antiphon-1-friday",
-        "ordinary/matins/nocturn-1-antiphon-2-friday",
-        "ordinary/matins/nocturn-1-antiphon-3-friday",
-        "",
-    ];
-    const SATURDAY: [&str; 4] = [
-        "ordinary/matins/nocturn-1-antiphon-1-saturday",
-        "ordinary/matins/nocturn-1-antiphon-2-saturday",
-        "ordinary/matins/nocturn-1-antiphon-3-saturday",
-        "",
-    ];
-    let (keys, sizes): (&[&'static str; 4], &[usize]) = match wd {
-        Weekday::Sunday => (&SUNDAY, &[2, 2, 2]),
-        Weekday::Monday => (&MONDAY, &[2, 1, 2, 1]),
-        Weekday::Tuesday => (&TUESDAY, &[2, 2, 2]),
-        Weekday::Wednesday => (&WEDNESDAY, &[2, 2, 2]),
-        Weekday::Thursday => (&THURSDAY, &[2, 1, 2, 1]),
-        Weekday::Friday => (&FRIDAY, &[2, 2, 2]),
-        Weekday::Saturday => (&SATURDAY, &[2, 2, 2]),
-    };
-    keys.iter().copied().zip(sizes.iter().copied()).collect()
+fn nocturn_1_antiphons(wd: Weekday) -> &'static [(&'static str, usize)] {
+    match wd {
+        Weekday::Sunday => &[
+            ("ordinary/matins/nocturn-1-antiphon-1-sunday", 2),
+            ("ordinary/matins/nocturn-1-antiphon-2-sunday", 2),
+            ("ordinary/matins/nocturn-1-antiphon-3-sunday", 2),
+        ],
+        Weekday::Monday => &[
+            ("ordinary/matins/nocturn-1-antiphon-1-monday", 2),
+            ("ordinary/matins/nocturn-1-antiphon-2-monday", 1),
+            ("ordinary/matins/nocturn-1-antiphon-3-monday", 2),
+            ("ordinary/matins/nocturn-1-antiphon-4-monday", 1),
+        ],
+        Weekday::Tuesday => &[
+            ("ordinary/matins/nocturn-1-antiphon-1-tuesday", 2),
+            ("ordinary/matins/nocturn-1-antiphon-2-tuesday", 2),
+            ("ordinary/matins/nocturn-1-antiphon-3-tuesday", 2),
+        ],
+        Weekday::Wednesday => &[
+            ("ordinary/matins/nocturn-1-antiphon-1-wednesday", 2),
+            ("ordinary/matins/nocturn-1-antiphon-2-wednesday", 2),
+            ("ordinary/matins/nocturn-1-antiphon-3-wednesday", 2),
+        ],
+        Weekday::Thursday => &[
+            ("ordinary/matins/nocturn-1-antiphon-1-thursday", 2),
+            ("ordinary/matins/nocturn-1-antiphon-2-thursday", 1),
+            ("ordinary/matins/nocturn-1-antiphon-3-thursday", 2),
+            ("ordinary/matins/nocturn-1-antiphon-4-thursday", 1),
+        ],
+        Weekday::Friday => &[
+            ("ordinary/matins/nocturn-1-antiphon-1-friday", 2),
+            ("ordinary/matins/nocturn-1-antiphon-2-friday", 2),
+            ("ordinary/matins/nocturn-1-antiphon-3-friday", 2),
+        ],
+        Weekday::Saturday => &[
+            ("ordinary/matins/nocturn-1-antiphon-1-saturday", 2),
+            ("ordinary/matins/nocturn-1-antiphon-2-saturday", 2),
+            ("ordinary/matins/nocturn-1-antiphon-3-saturday", 2),
+        ],
+    }
 }
 
 fn nocturn_2_antiphons(day: &Day, wd: Weekday, t: &OfficeTexts) -> [&'static str; 3] {
@@ -801,6 +813,66 @@ fn nocturn_versicle_ref(day: &Day, nocturn: usize, wd: Weekday, paschal: bool) -
             2 => "ordinary/matins/nocturn-2-versicle-sunday",
             _ => "ordinary/matins/nocturn-3-versicle-sunday",
         },
+    }
+}
+
+/// The versicle closing Nocturn I of a three- or one-lesson office (St. Benedict Breviary
+/// pp. 31–32, 46, 55, 68, 78, 88). Through the year it is the weekday's own. In Advent's ferial
+/// office, Lent, Passiontide and Paschaltide the weekdays take the season's three Nocturn
+/// versicles in turn, Monday and Thursday the first, Tuesday and Friday the second, Wednesday and
+/// Saturday the third; the Ascension's octave has three of its own in the same turn. Feasts of
+/// three or one lesson and the Saturday Office of Our Lady keep the weekday's versicle of the
+/// year in Advent (pp. 32, 46, 55).
+fn weekday_versicle_ref(day: &Day, wd: Weekday, paschal: bool) -> &'static str {
+    let turn = match wd {
+        Weekday::Monday | Weekday::Thursday | Weekday::Sunday => 0,
+        Weekday::Tuesday | Weekday::Friday => 1,
+        Weekday::Wednesday | Weekday::Saturday => 2,
+    };
+    let seasonal: Option<[&'static str; 3]> = if day.within_octave_of.as_deref() == Some("ascension") {
+        Some([
+            "ordinary/matins/nocturn-1-versicle-ascension",
+            "ordinary/matins/nocturn-2-versicle-ascension",
+            "ordinary/matins/nocturn-3-versicle-ascension",
+        ])
+    } else if paschal {
+        Some([
+            "ordinary/matins/nocturn-1-versicle-paschal",
+            "ordinary/matins/nocturn-2-versicle-paschal",
+            "ordinary/matins/nocturn-3-versicle-paschal",
+        ])
+    } else {
+        let festal = day.celebration.as_deref().is_some_and(|c| !c.is_category(Category::Feria) && !traits::is_vigil(c));
+        match day.season {
+            Season::Advent if !festal => Some([
+                "ordinary/matins/nocturn-1-versicle-advent",
+                "ordinary/matins/nocturn-2-versicle-advent",
+                "ordinary/matins/nocturn-3-versicle-advent",
+            ]),
+            Season::Lent => Some([
+                "ordinary/matins/nocturn-1-versicle-lent",
+                "ordinary/matins/nocturn-2-versicle-lent",
+                "ordinary/matins/nocturn-3-versicle-lent",
+            ]),
+            Season::Passiontide => Some([
+                "ordinary/matins/nocturn-1-versicle-passiontide",
+                "ordinary/matins/nocturn-2-versicle-passiontide",
+                "ordinary/matins/nocturn-3-versicle-passiontide",
+            ]),
+            Season::Advent | Season::Christmas | Season::Epiphany | Season::Septuagesima | Season::Easter | Season::Pentecost => None,
+        }
+    };
+    if let Some(refs) = seasonal {
+        return refs[turn];
+    }
+    match wd {
+        Weekday::Sunday => "ordinary/matins/nocturn-1-versicle-sunday",
+        Weekday::Monday => "ordinary/matins/nocturn-1-versicle-monday",
+        Weekday::Tuesday => "ordinary/matins/nocturn-1-versicle-tuesday",
+        Weekday::Wednesday => "ordinary/matins/nocturn-1-versicle-wednesday",
+        Weekday::Thursday => "ordinary/matins/nocturn-1-versicle-thursday",
+        Weekday::Friday => "ordinary/matins/nocturn-1-versicle-friday",
+        Weekday::Saturday => "ordinary/matins/nocturn-1-versicle-saturday",
     }
 }
 
@@ -997,6 +1069,164 @@ pub const REQUIRED_MATINS_KEYS: &[&str] = &[
     "psalms/106b",
     "psalms/107a",
     "psalms/107b",
+    "ordinary/matins/blessing-11-saint-woman",
+    "ordinary/matins/nocturn-1-antiphon-1-friday",
+    "ordinary/matins/nocturn-1-antiphon-1-monday",
+    "ordinary/matins/nocturn-1-antiphon-1-saturday",
+    "ordinary/matins/nocturn-1-antiphon-1-sunday",
+    "ordinary/matins/nocturn-1-antiphon-1-thursday",
+    "ordinary/matins/nocturn-1-antiphon-1-tuesday",
+    "ordinary/matins/nocturn-1-antiphon-1-wednesday",
+    "ordinary/matins/nocturn-1-antiphon-2-friday",
+    "ordinary/matins/nocturn-1-antiphon-2-monday",
+    "ordinary/matins/nocturn-1-antiphon-2-saturday",
+    "ordinary/matins/nocturn-1-antiphon-2-sunday",
+    "ordinary/matins/nocturn-1-antiphon-2-thursday",
+    "ordinary/matins/nocturn-1-antiphon-2-tuesday",
+    "ordinary/matins/nocturn-1-antiphon-2-wednesday",
+    "ordinary/matins/nocturn-1-antiphon-3-friday",
+    "ordinary/matins/nocturn-1-antiphon-3-monday",
+    "ordinary/matins/nocturn-1-antiphon-3-saturday",
+    "ordinary/matins/nocturn-1-antiphon-3-sunday",
+    "ordinary/matins/nocturn-1-antiphon-3-thursday",
+    "ordinary/matins/nocturn-1-antiphon-3-tuesday",
+    "ordinary/matins/nocturn-1-antiphon-3-wednesday",
+    "ordinary/matins/nocturn-1-versicle-advent",
+    "ordinary/matins/nocturn-1-versicle-ascension",
+    "ordinary/matins/nocturn-1-versicle-friday",
+    "ordinary/matins/nocturn-1-versicle-lent",
+    "ordinary/matins/nocturn-1-versicle-monday",
+    "ordinary/matins/nocturn-1-versicle-paschal",
+    "ordinary/matins/nocturn-1-versicle-passiontide",
+    "ordinary/matins/nocturn-1-versicle-saturday",
+    "ordinary/matins/nocturn-1-versicle-sunday",
+    "ordinary/matins/nocturn-1-versicle-thursday",
+    "ordinary/matins/nocturn-1-versicle-tuesday",
+    "ordinary/matins/nocturn-1-versicle-wednesday",
+    "ordinary/matins/nocturn-2-antiphon-1-friday",
+    "ordinary/matins/nocturn-2-antiphon-1-monday",
+    "ordinary/matins/nocturn-2-antiphon-1-saturday",
+    "ordinary/matins/nocturn-2-antiphon-1-sunday",
+    "ordinary/matins/nocturn-2-antiphon-1-thursday",
+    "ordinary/matins/nocturn-2-antiphon-1-tuesday",
+    "ordinary/matins/nocturn-2-antiphon-1-wednesday",
+    "ordinary/matins/nocturn-2-antiphon-2-friday",
+    "ordinary/matins/nocturn-2-antiphon-2-monday",
+    "ordinary/matins/nocturn-2-antiphon-2-saturday",
+    "ordinary/matins/nocturn-2-antiphon-2-sunday",
+    "ordinary/matins/nocturn-2-antiphon-2-thursday",
+    "ordinary/matins/nocturn-2-antiphon-2-tuesday",
+    "ordinary/matins/nocturn-2-antiphon-2-wednesday",
+    "ordinary/matins/nocturn-2-antiphon-3-friday",
+    "ordinary/matins/nocturn-2-antiphon-3-friday-festal",
+    "ordinary/matins/nocturn-2-antiphon-3-monday",
+    "ordinary/matins/nocturn-2-antiphon-3-saturday",
+    "ordinary/matins/nocturn-2-antiphon-3-sunday",
+    "ordinary/matins/nocturn-2-antiphon-3-thursday",
+    "ordinary/matins/nocturn-2-antiphon-3-tuesday",
+    "ordinary/matins/nocturn-2-antiphon-3-wednesday",
+    "ordinary/matins/nocturn-2-chapter",
+    "ordinary/matins/nocturn-2-chapter-advent",
+    "ordinary/matins/nocturn-2-chapter-lent",
+    "ordinary/matins/nocturn-2-chapter-paschal",
+    "ordinary/matins/nocturn-2-chapter-passiontide",
+    "ordinary/matins/nocturn-2-chapter-versicle",
+    "ordinary/matins/nocturn-2-chapter-versicle-advent",
+    "ordinary/matins/nocturn-2-chapter-versicle-lent",
+    "ordinary/matins/nocturn-2-chapter-versicle-paschal",
+    "ordinary/matins/nocturn-2-chapter-versicle-passiontide",
+    "ordinary/matins/nocturn-2-versicle-advent",
+    "ordinary/matins/nocturn-2-versicle-ascension",
+    "ordinary/matins/nocturn-2-versicle-lent",
+    "ordinary/matins/nocturn-2-versicle-paschal",
+    "ordinary/matins/nocturn-2-versicle-passiontide",
+    "ordinary/matins/nocturn-2-versicle-sunday",
+    "ordinary/matins/nocturn-3-antiphon-sunday-septuagesima",
+    "ordinary/matins/nocturn-3-versicle-advent",
+    "ordinary/matins/nocturn-3-versicle-ascension",
+    "ordinary/matins/nocturn-3-versicle-lent",
+    "ordinary/matins/nocturn-3-versicle-paschal",
+    "ordinary/matins/nocturn-3-versicle-passiontide",
+    "ordinary/matins/nocturn-3-versicle-sunday",
+    "psalms/021",
+    "psalms/022",
+    "psalms/023",
+    "psalms/024",
+    "psalms/025",
+    "psalms/026",
+    "psalms/027",
+    "psalms/028",
+    "psalms/029",
+    "psalms/030",
+    "psalms/031",
+    "psalms/032",
+    "psalms/033",
+    "psalms/034",
+    "psalms/035",
+    "psalms/038",
+    "psalms/039",
+    "psalms/040",
+    "psalms/041",
+    "psalms/042",
+    "psalms/044",
+    "psalms/045",
+    "psalms/046",
+    "psalms/047",
+    "psalms/048",
+    "psalms/049",
+    "psalms/050",
+    "psalms/052",
+    "psalms/053",
+    "psalms/054",
+    "psalms/055",
+    "psalms/056",
+    "psalms/058",
+    "psalms/059",
+    "psalms/060",
+    "psalms/061",
+    "psalms/062",
+    "psalms/066",
+    "psalms/070",
+    "psalms/071",
+    "psalms/072",
+    "psalms/073",
+    "psalms/074",
+    "psalms/075",
+    "psalms/077",
+    "psalms/079",
+    "psalms/080",
+    "psalms/081",
+    "psalms/082",
+    "psalms/083",
+    "psalms/084",
+    "psalms/085",
+    "psalms/086",
+    "psalms/087",
+    "psalms/093",
+    "psalms/094",
+    "psalms/095",
+    "psalms/096",
+    "psalms/097",
+    "psalms/098",
+    "psalms/099",
+    "psalms/100",
+    "psalms/101",
+    "psalms/102",
+    "psalms/103",
+    "psalms/108",
+    "psalms/109",
+    "ordinary/matins/short-lesson-monday",
+    "ordinary/matins/short-lesson-tuesday",
+    "ordinary/matins/short-lesson-wednesday",
+    "ordinary/matins/short-lesson-thursday",
+    "ordinary/matins/short-lesson-friday",
+    "ordinary/matins/short-lesson-saturday",
+    "ordinary/matins/short-responsory-monday",
+    "ordinary/matins/short-responsory-tuesday",
+    "ordinary/matins/short-responsory-wednesday",
+    "ordinary/matins/short-responsory-thursday",
+    "ordinary/matins/short-responsory-friday",
+    "ordinary/matins/short-responsory-saturday",
 ];
 
 #[cfg(test)]

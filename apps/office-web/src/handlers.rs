@@ -470,6 +470,8 @@ impl Server {
         };
         let mut resp = self.render_hour(req, "matins", date_str, true);
         set(&mut resp, header::HeaderName::from_static("x-robots-tag"), "noindex, nofollow");
+        // Kept out of every cache, the service worker's included (sw.js skips /preview/ too).
+        set(&mut resp, header::CACHE_CONTROL, "no-store");
         resp
     }
 
@@ -546,6 +548,9 @@ impl Server {
             adjacent_hours(hour_name, &date_str, &date_slug(date.add_days(1)))
         };
         let link_for = |d: &str| if preview { preview_hour_link(hour_name, d) } else { hour_link(hour_name, d) };
+        // A report names the page the reader is on, the unlisted preview's path included.
+        let preview_path = format!("preview/{hour_name}");
+        let report_path = if preview { preview_path.as_str() } else { hour_name };
         let today_slug = date_slug(now_in(&loc).0);
         let offered = presentation::offered_years(Server::local_year());
         let mut data = HourData {
@@ -577,7 +582,7 @@ impl Server {
                     form: form.as_str().into(),
                     label: form.label().into(),
                     phrase: form.phrase().into(),
-                    report_url: report_url(h, hour_name, &date_str),
+                    report_url: report_url(h, report_path, &date_str),
                 })
                 .collect(),
             hour_name: hour_name.into(),
@@ -609,7 +614,7 @@ impl Server {
                 feast: hour.feast.clone(),
                 season: season_str(&hour).into(),
             },
-            report_url: report_url(&hour, hour_name, &date_str),
+            report_url: report_url(&hour, report_path, &date_str),
             end_bare: presentation::ends_bare(hour.bare, &hour.sections),
             ..HourData::default()
         };
