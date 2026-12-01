@@ -45,8 +45,8 @@ native text, not a restyling of it (`.claude/skills/web-ui-design/SKILL.md`):
   every hour glossed (one to a line from 1000dp high), the whole at one computed scale
   (`nicheZoom`, the web's `--niche-zoom`), centred in the room with the chapel's light on it
   (`Niche.kt`); the ordo as the desktop table; the
-  Tabula's figures in one line and its tables side by side; from 1000dp "Blessing." hangs into
-  the margin as "All:" does, where below it stands above its words. `WideScreenshotTest` renders them
+  Tabula's figures in one line and its tables side by side; "Blessing." runs in before its
+  words at every width, as on the phone. `WideScreenshotTest` renders them
   at 1280×900, beside the web's desktop snapshots, and at a tablet's and a landscape phone's
   sizes.
 - **Hymns.** Each hymn's stanzas are centred in a column the width of its longest line, as the

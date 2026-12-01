@@ -428,18 +428,6 @@ val WideFrom: Dp = 701.dp
 /** Whether the page is laid out at the web's desktop widths: a tablet, or a phone on its side. */
 val LocalWide = staticCompositionLocalOf { false }
 
-/**
- * Where a wide page's versicles hang their markers in the margin (style.css `max-width: 999px`):
- * in the page's own dp, which text size scales, so Larger text keeps it to 1100 of the screen's.
- */
-val RankedBelow: Dp = 1000.dp
-
-/**
- * Whether a wide page is narrower than the hours' header once held on one line (701–999dp): there
- * the versicles' markers stay in their gutter, as the web's do at those widths.
- */
-val LocalRanked = staticCompositionLocalOf { false }
-
 /** The reader's theme and text size, for the wide header's Settings (the phone's are in the menu). */
 class Prefs(val theme: ThemeChoice, val onTheme: (ThemeChoice) -> Unit, val textSize: TextSize, val onTextSize: (TextSize) -> Unit)
 

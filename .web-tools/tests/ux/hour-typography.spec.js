@@ -1779,20 +1779,44 @@ test("Compline openings preserve words and align response columns around the ble
     expect(await confession.evaluate(el => getComputedStyle(el).fontVariantCaps)).toBe("all-small-caps");
     expect(await confession.evaluate(el => el.parentElement.textContent.startsWith("I CONFESS to God"))).toBe(true);
     expect(await confession.evaluate(el => el.previousSibling.textContent)).toBe("I ");
-    const lines = page.locator(".elements .sigil:visible:not(.sigil-word):not(.sigil-all)");
+    const lines = page.locator(".elements .sigil:visible:not(.sigil-all)");
     const edges = await lines.evaluateAll(els => els.slice(0, 5).map(el => el.getBoundingClientRect().left));
     for (const edge of edges) expect(edge).toBeCloseTo(edges[0], 0);
-    const blessing = page.locator(".sigil-word:visible").first();
-    expect(await blessing.evaluate(el => el.getBoundingClientRect().left)).toBeGreaterThanOrEqual(0);
-    const blessingText = await blessing.evaluate(el => {
-      const rect = el.nextElementSibling.getBoundingClientRect();
-      const reference = el.parentElement.previousElementSibling.querySelector(".sigil-text").getBoundingClientRect();
-      return { left: rect.left, right: rect.right, width: rect.width, reference: reference.left };
+    // "Blessing." runs in before its words, small and red, on the edge the ℣/℟ lines' words share.
+    const blessing = page.locator(".blessing-line:visible").first();
+    const label = blessing.locator(".blessing-label");
+    await expect(label).toHaveText("Blessing.");
+    const set = await blessing.evaluate(el => {
+      const label = el.querySelector(".blessing-label");
+      const ask = el.previousElementSibling.querySelector(".sigil-text").getBoundingClientRect();
+      const r = label.getBoundingClientRect();
+      return {
+        left: r.left, top: r.top, askBottom: ask.bottom, askLeft: ask.left, right: el.getBoundingClientRect().right,
+        size: parseFloat(getComputedStyle(label).fontSize) / parseFloat(getComputedStyle(el).fontSize),
+        colour: getComputedStyle(label).color === getComputedStyle(el.previousElementSibling.querySelector(".sigil")).color,
+        words: el.textContent.startsWith("Blessing. The Lord Almighty"),
+      };
     });
-    expect(blessingText.left).toBeCloseTo(blessingText.reference, 0);
-    expect(blessingText.width).toBeGreaterThan(200);
-    expect(blessingText.right).toBeLessThanOrEqual(width);
+    expect(set.left).toBeCloseTo(set.askLeft, 0);
+    expect(set.size).toBeCloseTo(0.9, 2);
+    expect(set.colour).toBe(true);
+    expect(set.words).toBe(true);
+    // On the line under the ask, never a line of its own.
+    expect(set.top - set.askBottom).toBeLessThan(16);
+    expect(set.right).toBeLessThanOrEqual(width);
   }
+});
+
+test("Matins sets each blessing close under the ask before it", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await openDatedPage(page, "/preview/matins/2026-11-29");
+  const blessing = page.locator(".elements > .liturgical-block:has(> .blessing-line:first-child)").first();
+  await expect(blessing.locator(".blessing-label")).toHaveText("Blessing.");
+  const step = await blessing.evaluate(el => {
+    const ask = [...el.previousElementSibling.querySelectorAll(".versicle-line")].find(l => l.offsetParent);
+    return (el.getBoundingClientRect().top - ask.getBoundingClientRect().bottom) / parseFloat(getComputedStyle(el).getPropertyValue("--line"));
+  });
+  expect(step).toBeCloseTo(0.15, 1);
 });
 
 test("Office prayer instructions retain spacing and Marian collects share initial treatment", async ({ page }) => {

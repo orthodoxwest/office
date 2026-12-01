@@ -457,7 +457,7 @@ fun OfficeApp(
         // rotation or resize across the breakpoint, to come back later unasked.
         val wide = maxWidth >= WideFrom
         LaunchedEffect(wide) { overlay = Overlay.NONE }
-        CompositionLocalProvider(LocalWide provides wide, LocalRanked provides (maxWidth >= WideFrom && maxWidth < RankedBelow), LocalPrefs provides Prefs(theme, onTheme, textSize, onTextSize)) {
+        CompositionLocalProvider(LocalWide provides wide, LocalPrefs provides Prefs(theme, onTheme, textSize, onTextSize)) {
             PlasterWall()
             // The wall runs under the bars; the page keeps clear of them at the sides (the screens
             // take the top and bottom themselves, so their backgrounds run under the bars).

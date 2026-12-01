@@ -7,9 +7,6 @@ let verseGutter: CGFloat = 28.8
 /// How far "All:" may hang into the page's margin (`.sigil-all`, 2.25rem less ℣'s 1.4rem).
 private let allHang: CGFloat = 13.6
 
-/// How far "Blessing." may hang into a wide page's margin (`.sigil-word`, 4.25rem less ℣'s 1.4rem).
-private let wordHang: CGFloat = 45.6
-
 extension Metrics {
     /**
      * A step of the hour's rhythm (`render_blocks::Space`, as the web's `--space-*`) sized by the
@@ -230,8 +227,7 @@ private func initial(_ letter: String, _ style: TextStyle, _ o: Ornament, _ m: M
 }
 
 /// How a block is typeset: its text, face, measure and any initial, as the Android app's `Block`.
-/// `hangsWords`: the page is 1000pt wide or more, where "Blessing." hangs into the margin as "All:" does.
-func proseSpec(_ block: BlockView, _ p: Palette, _ o: Ornament, _ m: Metrics, hangsWords: Bool = false, flushDropCap: Bool = false) -> ProseSpec {
+func proseSpec(_ block: BlockView, _ p: Palette, _ o: Ornament, _ m: Metrics, flushDropCap: Bool = false) -> ProseSpec {
     let look = setting(block.kind)
     let style = look.style
     let color = p[keyPath: look.color]
@@ -316,35 +312,32 @@ func proseSpec(_ block: BlockView, _ p: Palette, _ o: Ornament, _ m: Metrics, ha
     case .versicle, .response, .all:
         if block.dropCap { return opening(textStart: 0, raised: true) }
         if block.marker.isEmpty { break }
-        let word = block.marker.count > 2 && block.kind != .all
-        if word && !hangsWords {
-            // "Blessing." is too wide to hang in the page's gutter: below 1000pt it stands above its
-            // words (the web's `.sigil-word` to 999px).
-            let t = marked(block.marker, Scale.body, p.rubric)
-            t.append(NSAttributedString(string: "\u{2028}", attributes: [.font: font]))
-            t.append(text)
-            spec.text = t
-            spec.firstIndent = gutter
-            spec.restIndent = gutter
-        } else {
-            // The sigil set right in its gutter; the gutter keeps its stop at any size. "All:" is
-            // wider than ℣./℟. and hangs its extra width into the page's gutter, so its words keep
-            // the edge the ℣/℟ lines' words share (the web's `.sigil-all`): the block reaches out
-            // by `hang` and its stops move in by as much. From 1000pt "Blessing." hangs so too.
-            let mark = marked(block.marker, Scale.body, p.rubric)
-            let t = NSMutableAttributedString(string: "\t", attributes: [.font: font])
-            t.append(mark)
-            t.append(NSAttributedString(string: "\t", attributes: [.font: font]))
-            t.append(text)
-            spec.text = t
-            let sigil = m.px(22.4)
-            let width = CGFloat(CTLineGetTypographicBounds(CTLineCreateWithAttributedString(NSAttributedString(attributedString: mark)), nil, nil, nil))
-            let hang = block.kind == .all ? min(m.px(allHang), max(0, width - sigil)) : word ? min(m.px(wordHang), max(0, width - sigil)) : 0
-            let stop = max(sigil, width - hang) + hang
-            spec.tabs = [NSTextTab(textAlignment: .right, location: stop), NSTextTab(textAlignment: .left, location: stop + m.px(6.4))]
-            spec.restIndent = stop + m.px(6.4)
-            spec.hang = hang
-        }
+        // The sigil set right in its gutter; the gutter keeps its stop at any size. "All:" is
+        // wider than ℣./℟. and hangs its extra width into the page's gutter, so its words keep
+        // the edge the ℣/℟ lines' words share (the web's `.sigil-all`): the block reaches out
+        // by `hang` and its stops move in by as much.
+        let mark = marked(block.marker, Scale.body, p.rubric)
+        let t = NSMutableAttributedString(string: "\t", attributes: [.font: font])
+        t.append(mark)
+        t.append(NSAttributedString(string: "\t", attributes: [.font: font]))
+        t.append(text)
+        spec.text = t
+        let sigil = m.px(22.4)
+        let width = CGFloat(CTLineGetTypographicBounds(CTLineCreateWithAttributedString(NSAttributedString(attributedString: mark)), nil, nil, nil))
+        let hang = block.kind == .all ? min(m.px(allHang), max(0, width - sigil)) : 0
+        let stop = max(sigil, width - hang) + hang
+        spec.tabs = [NSTextTab(textAlignment: .right, location: stop), NSTextTab(textAlignment: .left, location: stop + m.px(6.4))]
+        spec.restIndent = stop + m.px(6.4)
+        spec.hang = hang
+    case .blessing:
+        // "Blessing." run in before its words in the rubrics' small red, as the Monastic Diurnal
+        // prints it (p. 147), the words on the edge the ℣/℟ lines' words share (`.blessing-line`).
+        let t = marked(block.marker, Scale.rubric, p.rubric)
+        t.append(NSAttributedString(string: " ", attributes: [.font: font]))
+        t.append(text)
+        spec.text = t
+        spec.firstIndent = gutter
+        spec.restIndent = gutter
     case .stanza:
         // A wrapped line hangs beneath its own start (`.hymn-line`, 1.1rem).
         spec.restIndent = 17.6 * m.type
@@ -381,8 +374,6 @@ struct BlockRow: View {
     @Environment(\.palette) private var p
     @Environment(\.ornament) private var o
     @Environment(\.metrics) private var m
-    @Environment(\.wide) private var wide
-    @Environment(\.ranked) private var ranked
     /// A rubric's glossed term whose note is open, and that term's box.
     @State private var openGloss: Int?
     @State private var glossRect: CGRect = .zero
@@ -396,7 +387,7 @@ struct BlockRow: View {
         } else if block.kind == .score {
             ScoreRow(block: block)
         } else {
-            let spec = proseSpec(block, p, o, m, hangsWords: wide && !ranked, flushDropCap: flushDropCap)
+            let spec = proseSpec(block, p, o, m, flushDropCap: flushDropCap)
             let glosses: [GlossView] = (block.markerGloss.map { [$0] } ?? []) + block.runs.compactMap(\.gloss)
             let tapGloss: ((Int, CGRect) -> Void)? = glosses.isEmpty ? nil : { i, rect in
                 glossRect = rect

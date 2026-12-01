@@ -2637,6 +2637,12 @@ body.season-passiontide .hour-end-mark::after {
   margin-top: var(--space-line);
 }
 
+/* A blessing close under the ℣ that asks it, though Matins sets the ask (the
+   leader's) and the blessing as elements of their own. */
+:is(.elements, .session-prayers-content, [data-martyrology-variant], .leader-slot > [data-leaders]) > :is(.leader-slot, .liturgical-block) + .liturgical-block:has(> .blessing-line:first-child) {
+  margin-top: var(--space-line);
+}
+
 /* A heading, close to what it introduces, and closer still to a Marian
    antiphon's title, as the Hymn's heading to the hymn's. */
 :is(.elements, .session-prayers-content, [data-martyrology-variant], .leader-slot > [data-leaders]) > .section-heading + * {
@@ -3449,7 +3455,7 @@ body.season-passiontide .hour-end-mark::after {
    Sizing this column to the corpus's one spelled-out label ("Blessing.",
    ~4.25rem) instead pushed *every* versicle in the app 4.65rem off the
    margin — a fifth of the measure on a phone, and three-quarters of it
-   empty air. The wide label now pays for its own width below. */
+   empty air. The blessing runs its label in instead (.blessing-line). */
 .sigil {
   flex: 0 0 1.4rem;
   width: 1.4rem;
@@ -3461,27 +3467,19 @@ body.season-passiontide .hour-end-mark::after {
   user-select: none;
 }
 
-/* Keep ℣/℟ and the spoken text on their common edges. A long label hangs
-   into the desktop margin; on phones it gets a line above its blessing. */
-.sigil-word {
-  flex-basis: 4.25rem;
-  width: 4.25rem;
-  margin-left: calc(1.4rem - 4.25rem);
+/* A blessing runs its "Blessing." in before its words, in the rubrics' small
+   red, as the Monastic Diurnal prints it (p. 147); the words keep the edge the
+   ℣/℟ lines share. Hung in the sigil column, the word was too wide for it: it
+   took a line of its own on phones and jutted into the margin on desktops. */
+.blessing-line {
+  padding-left: var(--verse-gutter);
 }
 
-@media (max-width: 999px) {
-  .versicle-line:has(> .sigil-word) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    padding-left: 1.8rem;
-  }
-
-  .sigil-word {
-    flex-basis: 100%;
-    width: auto;
-    margin: 0;
-    text-align: left;
-  }
+.blessing-label {
+  color: var(--rubric);
+  font-size: 0.9em;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 /* "All:" is wider than ℣./℟. Hang the extra width into the left margin so
@@ -13742,13 +13740,14 @@ body.page-home::before {
     color: #888;
   }
 
-  /* ℣, ℟ and their spelled-out forms are rubrics too; the booklet sets them
-     in its rubric red, and grey here made them read as page furniture. */
+  /* ℣, ℟, "All:" and "Blessing." are rubrics too; the booklet sets them in
+     its rubric red, and grey here made them read as page furniture. */
   .rubric,
   .posture,
   .prayer-speaker,
   .cross,
   .sigil,
+  .blessing-label,
   .chapter-ref,
   .scripture-ref {
     color: #600;
