@@ -595,3 +595,35 @@ fn common_of_saints_invitatories_hymns_and_epiphany_octave_gospel() {
     assert_eq!(gospels.len(), 1);
     assert_eq!(gospels[0].source_ref, "scripture/gospels/epiphany-octave-day");
 }
+
+#[test]
+fn advent_and_septuagesima_weekdays_render_ferial_kjv_lessons_and_advent3_invitatory() {
+    let m = MoveableDates::compute(2026);
+    // Advent I Tuesday (2026-12-01): 3 Isaiah lessons + Advent I-II invitatory.
+    let adv1_tue = compose(Date::new(2026, 12, 1), PrayerForm::Private).unwrap();
+    let lessons = kinds(&adv1_tue, ElementType::Lesson);
+    assert_eq!(lessons.len(), 3);
+    assert_eq!(lessons[0].source_ref, "scripture/ferias/advent-1-tue-i");
+    assert_eq!(lessons[2].source_ref, "scripture/ferias/advent-1-tue-iii");
+    assert_eq!(kinds(&adv1_tue, ElementType::Invitatory)[0].source_ref, "ordinary/matins/invitatory-advent");
+
+    // Advent III Sunday (2026-12-13) and Thursday (2026-12-17): Advent III invitatory + Isaiah lessons.
+    let adv3_sun = compose(Date::new(2026, 12, 13), PrayerForm::Private).unwrap();
+    assert_eq!(kinds(&adv3_sun, ElementType::Invitatory)[0].source_ref, "ordinary/matins/invitatory-advent-3");
+    let adv3_thu = compose(Date::new(2026, 12, 17), PrayerForm::Private).unwrap();
+    assert_eq!(kinds(&adv3_thu, ElementType::Invitatory)[0].source_ref, "ordinary/matins/invitatory-advent-3");
+    let adv3_lessons = kinds(&adv3_thu, ElementType::Lesson);
+    assert_eq!(adv3_lessons.len(), 3);
+    assert_eq!(adv3_lessons[0].source_ref, "scripture/ferias/advent-3-thu-i");
+
+    // Advent Ember Wednesday (2026-12-16): skips ferial Isaiah (takes Gospel homily).
+    let ember_wed = compose(Date::new(2026, 12, 16), PrayerForm::Private).unwrap();
+    assert!(kinds(&ember_wed, ElementType::Lesson).is_empty());
+
+    // Septuagesima Monday: 3 Genesis lessons.
+    let sept_mon = compose(m.septuagesima.add_days(1), PrayerForm::Private).unwrap();
+    let sept_lessons = kinds(&sept_mon, ElementType::Lesson);
+    assert_eq!(sept_lessons.len(), 3);
+    assert_eq!(sept_lessons[0].source_ref, "scripture/ferias/septuagesima-mon-i");
+    assert_eq!(sept_lessons[2].source_ref, "scripture/ferias/septuagesima-mon-iii");
+}

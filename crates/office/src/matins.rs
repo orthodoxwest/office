@@ -752,6 +752,9 @@ fn matins_invitatory_ref(day: &Day, wd: Weekday, moveable: Option<&MoveableDates
     let is_temporal = day.celebration.as_deref().is_none_or(|c| c.is_category(Category::Sunday) || c.is_category(Category::Feria));
     if is_temporal {
         match day.season {
+            Season::Advent if day.date >= m.advent1.add_days(14) && day.celebration.as_deref().is_none_or(|c| !traits::is_vigil(c)) => {
+                return "ordinary/matins/invitatory-advent-3";
+            }
             Season::Advent => return "ordinary/matins/invitatory-advent",
             Season::Lent if day.date >= m.lent1 => return "ordinary/matins/invitatory-lent-sunday",
             Season::Passiontide => return "ordinary/matins/invitatory-passiontide",
@@ -1254,6 +1257,7 @@ pub const REQUIRED_MATINS_KEYS: &[&str] = &[
     "ordinary/matins/invitatory-friday",
     "ordinary/matins/invitatory-saturday",
     "ordinary/matins/invitatory-advent",
+    "ordinary/matins/invitatory-advent-3",
     "ordinary/matins/invitatory-christmas",
     "ordinary/matins/invitatory-epiphany",
     "ordinary/matins/invitatory-lent-sunday",
