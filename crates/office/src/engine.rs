@@ -21,7 +21,11 @@ pub const HOLY_SATURDAY_VESPERS_DEFINITION: &str = "vespers-holy-saturday";
 
 /// Every hour definition file, including exceptional forms.
 pub fn hour_definition_names() -> Vec<&'static str> {
-    HOUR_NAMES.iter().copied().chain([HOLY_SATURDAY_VESPERS_DEFINITION, matins::DEAD_MATINS_DEFINITION]).collect()
+    HOUR_NAMES
+        .iter()
+        .copied()
+        .chain([HOLY_SATURDAY_VESPERS_DEFINITION, matins::MATINS_DEFINITION, matins::DEAD_MATINS_DEFINITION])
+        .collect()
 }
 
 /// Per-composition choices. The default is private prayer without the
@@ -83,8 +87,7 @@ impl Engine {
         }
         let definition = match hour_name {
             "vespers" if vespers::is_holy_saturday_vespers(day) => HOLY_SATURDAY_VESPERS_DEFINITION,
-            "matins" => matins::matins_definition(day)
-                .ok_or_else(|| format!("no Matins for {}: only the Office of the Dead's is composed so far", day.date))?,
+            "matins" => matins::matins_definition(day),
             _ => hour_name,
         };
         let sections = &self.definitions[definition];

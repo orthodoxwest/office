@@ -57,9 +57,9 @@
   {# The day's colour reaches the title's lozenge; the headpiece is set
        into the title's upper rule, as home and the ordo open their pages. #}
   <div class="hour-header day-color-{{ hour.color }}" data-nosnippet>
-    {# Lauds is sung at sunrise and Vespers and Compline at its going down:
+    {# Lauds is sung at sunrise and Matins, Vespers, and Compline in the night or evening:
          their headpieces carry the sun and the moon in place of the cross. #}
-    {{ headpiece("sun" if hour_name == "lauds" else ("moon" if hour_name in ["vespers", "compline"] else "")) }}
+    {{ headpiece("sun" if hour_name == "lauds" else ("moon" if hour_name in ["matins", "vespers", "compline"] else "")) }}
     <h1>{{ hour.title }}</h1>
     {# The date and the season share the muted line; the day's name stands
          under them in the text's ink, as home titles the day. The no-break
@@ -70,6 +70,9 @@
     {%- set sg = season|season_gloss %}
     {%- set dg = "" if hour.feast_href else (hour.feast|day_name_gloss) %}
     <p class="hour-meta"><span class="hour-meta-line"><span class="hour-meta-part hour-meta-date">{{ date_str }}</span>{% if season %}<span class="hour-meta-sep" aria-hidden="true">&nbsp;&middot; </span><span class="sr-only">, </span><span class="hour-meta-part">{% if sg %}<span class="gloss-quiet" data-gloss-title="{{ sg.title }}" data-gloss="{{ sg.note }}">{{ season }}</span>{% else %}{{ season }}{% endif %}</span>{% endif %}</span>{% if hour.feast %}<span class="sr-only">. </span><span class="hour-meta-part hour-meta-feast">{% if hour.feast_href %}<a class="feast-link hour-feast-link" href="{{ hour.feast_href|url }}" title="About this feast">{{ hour.feast|typeset }}</a>{% elif dg %}<span class="gloss-quiet" data-gloss-title="{{ dg.title }}" data-gloss="{{ dg.note }}">{{ hour.feast|typeset }}</span>{% else %}{{ hour.feast|typeset }}{% endif %}</span>{% endif %}</p>
+    {% if preview_notice %}
+    <p class="preview-notice">{{ preview_notice }}</p>
+    {% endif %}
     {# Always visible when not local today — recovery from an overnight tab
          must not require opening "Change date". Secondary Today stays in the form. #}
     {# No role=status on server markup — see home.html. Client inject uses a live region. #}
@@ -83,7 +86,7 @@
       <summary>Change date</summary>
       <nav class="day-nav" aria-label="Date navigation">
         <a href="{{ prev_link|url }}"><span aria-hidden="true">&larr;&nbsp;</span>{{ previous_day }}</a>
-        <form class="date-jump-form" action="/{{ hour_name|urlnorm }}" method="get">
+        <form class="date-jump-form" action="{{ (date_jump_action if date_jump_action else ('/' ~ hour_name))|url }}" method="get">
           <label class="sr-only" for="hour-date-jump">Jump to date</label>
           <input id="hour-date-jump" class="date-jump" type="date" name="date" value="{{ date_slug }}" min="{{ first_year }}-01-01" max="{{ last_year }}-12-31">
           <button class="date-submit" type="submit">Go</button>

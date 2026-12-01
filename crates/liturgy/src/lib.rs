@@ -167,6 +167,7 @@ pub enum Posture {
     Stand,
     Bow,
     StandUpright,
+    Kneel,
 }
 
 impl Posture {
@@ -176,6 +177,7 @@ impl Posture {
             Posture::Stand => "stand",
             Posture::Bow => "bow",
             Posture::StandUpright => "stand-upright",
+            Posture::Kneel => "kneel",
         }
     }
 
@@ -186,6 +188,7 @@ impl Posture {
             Posture::Stand => "Stand.",
             Posture::Bow => "Bow.",
             Posture::StandUpright => "Stand upright.",
+            Posture::Kneel => "Kneel.",
         }
     }
 }

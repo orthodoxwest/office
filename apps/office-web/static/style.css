@@ -1783,6 +1783,15 @@ button.hour-meta-date[aria-expanded="true"] {
   text-align: center;
 }
 
+.preview-notice {
+  margin: 0.35rem auto 0.5rem;
+  max-width: 34rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-style: italic;
+}
+
 .not-today-notice .not-today-link {
   display: inline-block;
   color: var(--accent);
@@ -13612,6 +13621,7 @@ body.page-home::before {
   .year-nav,
   .report-issue,
   .not-today-notice,
+  .preview-notice,
   .color-band,
   .hour-scroll-progress,
   .offline-indicator {
