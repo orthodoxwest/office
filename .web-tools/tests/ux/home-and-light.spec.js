@@ -1828,8 +1828,11 @@ test("a pressed row takes the pool of light and bare words dim", { tag: "@webkit
   await page.goto(`/?date=${testDate}`);
   const pool = (hour) => page.locator(`.home-hour-link[data-hour='${hour}']`).evaluate((el) => getComputedStyle(el, "::after").opacity);
   const press = (selector, on) => page.locator(selector).first().evaluate((el, on) => el.classList.toggle("is-pressed", on), on);
-  expect(await pool("vespers")).toBe("0");
-  expect(await pool("sext")).toBe("1");
+  // The server lights the hour by the runner's real clock and the page's script
+  // moves the light to the fixed clock's Sext, so the pools may still be fading
+  // (--tempo-touch-out) when the page has loaded: wait for them to rest.
+  await expect.poll(() => pool("vespers")).toBe("0");
+  await expect.poll(() => pool("sext")).toBe("1");
   await press(".home-hour-link[data-hour='vespers']", true);
   expect(await pool("vespers")).toBe("0.7");
   await press(".home-hour-link[data-hour='vespers']", false);
