@@ -661,10 +661,10 @@ fn is_feast_or_its_octave_office(day: &Day, id: &str) -> bool {
 
 fn saint_common_category(day: &Day) -> Option<Category> {
     let c = day.celebration.as_deref()?;
-    if traits::is_vigil(c) || c.is_category(Category::Sunday) || c.is_category(Category::Feria) {
+    if traits::is_vigil(c) {
         return None;
     }
-    if c.id == "holy-innocents" {
+    if matches!(c.id.as_str(), "holy-innocents" | "octave-day-holy-innocents") {
         return Some(Category::Martyrs);
     }
     let cat = c.category?;
@@ -675,6 +675,9 @@ fn saint_common_category(day: &Day) -> Option<Category> {
 }
 
 fn common_matins_invitatory(day: &Day) -> Option<&'static str> {
+    if day.celebration.as_deref().is_some_and(traits::is_saturday_bvm) {
+        return Some("ordinary/matins/invitatory-saturday-bvm");
+    }
     let paschal = day.is_paschaltide("matins");
     match saint_common_category(day)? {
         Category::Apostle | Category::Evangelist => Some("ordinary/matins/invitatory-common-apostles"),
@@ -704,8 +707,20 @@ fn common_matins_hymn(day: &Day) -> Option<&'static str> {
                 Some("ordinary/matins/hymn-common-apostles")
             }
         }
-        Category::Martyr | Category::BishopMartyr => Some("ordinary/matins/hymn-common-martyr"),
-        Category::ConfessorBishop | Category::ConfessorDoctor | Category::Confessor => Some("ordinary/matins/hymn-common-confessor"),
+        Category::Martyr | Category::BishopMartyr => {
+            if paschal {
+                Some("ordinary/matins/hymn-common-martyr-pt")
+            } else {
+                Some("ordinary/matins/hymn-common-martyr")
+            }
+        }
+        Category::ConfessorBishop | Category::ConfessorDoctor | Category::Confessor => {
+            if day.celebration.as_deref().is_some_and(|c| c.hymn_mtv.applies(false)) {
+                Some("ordinary/matins/hymn-common-confessor-mtv")
+            } else {
+                Some("ordinary/matins/hymn-common-confessor")
+            }
+        }
         Category::Dedication => Some("ordinary/matins/hymn-common-dedication"),
         Category::BlessedVirgin => Some("ordinary/matins/hymn-common-bvm"),
         Category::Martyrs
@@ -1175,6 +1190,10 @@ fn text_of(t: &OfficeTexts, reference: &str) -> String {
 fn invitatory_element(reference: &str, day: &Day, t: &OfficeTexts) -> OfficeElement {
     let dead = is_office_of_the_dead(day);
     let mut whole = text_of(t, reference);
+    if !dead && let Some(c) = day.celebration.as_deref() {
+        let name = crate::proper::feast_proper_name(c);
+        whole = crate::proper::substitute_proper_name(&whole, &name);
+    }
     if !dead && day.is_paschaltide("matins") && !whole.to_lowercase().contains("alleluia") {
         let trimmed = whole.trim_end().trim_end_matches(['.', ',', ';', ':']);
         whole = format!("{trimmed}, alleluia.");
@@ -1288,6 +1307,7 @@ pub const REQUIRED_MATINS_KEYS: &[&str] = &[
     "ordinary/matins/invitatory-common-holy-women",
     "ordinary/matins/invitatory-common-dedication",
     "ordinary/matins/invitatory-common-bvm",
+    "ordinary/matins/invitatory-saturday-bvm",
     "ordinary/matins/hymn-sunday-winter",
     "ordinary/matins/hymn-sunday-summer",
     "ordinary/matins/hymn-monday",
@@ -1308,7 +1328,9 @@ pub const REQUIRED_MATINS_KEYS: &[&str] = &[
     "ordinary/matins/hymn-common-apostles",
     "ordinary/matins/hymn-common-apostles-pt",
     "ordinary/matins/hymn-common-martyr",
+    "ordinary/matins/hymn-common-martyr-pt",
     "ordinary/matins/hymn-common-confessor",
+    "ordinary/matins/hymn-common-confessor-mtv",
     "ordinary/matins/hymn-common-dedication",
     "ordinary/matins/hymn-common-bvm",
     "ordinary/matins/absolution-1",
