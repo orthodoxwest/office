@@ -642,6 +642,10 @@ fn advent_and_septuagesima_weekdays_render_ferial_kjv_lessons_and_advent3_invita
     assert_eq!(sept_lessons.len(), 3);
     assert_eq!(sept_lessons[0].source_ref, "scripture/ferias/septuagesima-mon-i");
     assert_eq!(sept_lessons[2].source_ref, "scripture/ferias/septuagesima-mon-iii");
+
+    // Weekday All Saints' Day (2027-11-01, Monday) must NOT receive 3-lesson ferial Ezekiel.
+    let all_saints_mon = compose(Date::new(2027, 11, 1), PrayerForm::Private).unwrap();
+    assert!(kinds(&all_saints_mon, ElementType::Lesson).iter().all(|e| !e.source_ref.starts_with("scripture/ferias/")));
 }
 
 #[test]

@@ -236,7 +236,11 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
         let sunday_prefix = if is_sunday_office { prefix } else { None };
         let resumed = !is_sunday && is_init && weekday_resumes_impeded_sunday_initium(day);
         let is_vigil = day.celebration.as_deref().is_some_and(calendar::traits::is_vigil);
-        let nov_ferial_prefix = if month == 11 && !is_sunday && !resumed && !is_vigil {
+        let is_major_or_dead = day
+            .celebration
+            .as_deref()
+            .is_some_and(|c| matches!(c.rank, Rank::Double1stClass | Rank::Double2ndClass | Rank::GreaterDouble) || c.id == "all-souls");
+        let nov_ferial_prefix = if month == 11 && !is_sunday && !resumed && !is_vigil && !is_major_or_dead {
             match (week, wd) {
                 (1, Weekday::Monday) => Some("scripture/ferias/november-1-mon"),
                 (1, Weekday::Tuesday) => Some("scripture/ferias/november-1-tue"),
@@ -246,7 +250,6 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
                 (1, Weekday::Saturday) => Some("scripture/ferias/november-1-sat"),
                 (2, Weekday::Monday) => Some("scripture/ferias/november-2-mon"),
                 (2, Weekday::Tuesday) => Some("scripture/ferias/november-2-tue"),
-                (2, Weekday::Wednesday) => Some("scripture/ferias/november-2-wed"),
                 (2, Weekday::Friday) => Some("scripture/ferias/november-2-fri"),
                 (3, Weekday::Monday) => Some("scripture/ferias/november-3-mon"),
                 (3, Weekday::Tuesday) => Some("scripture/ferias/november-3-tue"),
@@ -1358,9 +1361,6 @@ pub const REQUIRED_LECTIONARY_KEYS: &[&str] = &[
     "scripture/ferias/november-2-tue-i",
     "scripture/ferias/november-2-tue-ii",
     "scripture/ferias/november-2-tue-iii",
-    "scripture/ferias/november-2-wed-i",
-    "scripture/ferias/november-2-wed-ii",
-    "scripture/ferias/november-2-wed-iii",
     "scripture/ferias/november-2-fri-i",
     "scripture/ferias/november-2-fri-ii",
     "scripture/ferias/november-2-fri-iii",
