@@ -22,10 +22,10 @@ use corpus::lines::{
 use corpus::typography::{soften_drop_cap_opening, typeset};
 use liturgy::{
     ChantScore, ElementType, INVITATORY_ANTIPHON, OfficeElement, OfficeHour, PostureAnchor, PostureCue, RubricSpan, ScoreSpan, VoiceSpan,
-    is_invitatory_half, posture_cues_at, split_words,
+    posture_cues_at, split_words,
 };
 use presentation::gloss::{
-    ANTIPHON_GLOSS, Gloss, GlossRun, INVITATORY_HALF_GLOSS, ORDO_COMMEMORATION_GLOSS, POSTURE_GLOSS, PSALM_NUMBER_GLOSS, gloss_runs,
+    ANTIPHON_GLOSS, Gloss, GlossRun, INVITATORY_GLOSS, ORDO_COMMEMORATION_GLOSS, POSTURE_GLOSS, PSALM_NUMBER_GLOSS, gloss_runs,
     heading_gloss,
 };
 
@@ -114,6 +114,8 @@ pub enum RunStyle {
     Plain,
     /// The pointing asterisk between half-verses, bound to the half it ends.
     Mediant,
+    /// The flex †, and the invitatory's divisions: muted as the mediant is, but on the line.
+    Flex,
     /// The ✠ sign of the cross.
     Cross,
     /// Words quoted in a rubric for recitation, set as prayer, not rubric.
@@ -392,6 +394,9 @@ pub fn element_blocks(elems: &[OfficeElement]) -> Vec<Block> {
         }
         i += 1;
     }
+    for block in &mut out {
+        quiet_flexes(&mut block.runs);
+    }
     space_blocks(&mut out);
     out
 }
@@ -517,15 +522,19 @@ fn push_element(out: &mut Vec<Block>, elem: &OfficeElement, doxology: Option<&Of
                 out.push(label);
             }
             // The psalm's strophes are set as a psalm's verses, the first on the initial
-            // (as render-html's); the antiphon said between them keeps its own line.
+            // (as render-html's). The antiphon is marked "Ant." on its first saying only;
+            // its repeats are antiphons with no marker, opening where "Ant." stands.
             let mut first_strophe = true;
+            let mut first_antiphon = true;
             for line in elem.text.split('\n').filter(|l| !l.trim().is_empty()) {
                 match line.strip_prefix(INVITATORY_ANTIPHON) {
-                    Some(antiphon) => {
+                    Some(antiphon) if first_antiphon => {
+                        first_antiphon = false;
                         let mut block = Block::marked(BlockKind::Antiphon, "Ant.", chant_runs(antiphon));
-                        block.marker_gloss = Some(if is_invitatory_half(antiphon) { &INVITATORY_HALF_GLOSS } else { &ANTIPHON_GLOSS });
+                        block.marker_gloss = Some(&INVITATORY_GLOSS);
                         out.push(block);
                     }
+                    Some(antiphon) => out.push(Block::new(BlockKind::Antiphon, chant_runs(antiphon))),
                     None if first_strophe => {
                         first_strophe = false;
                         let mut block = Block::new(BlockKind::Verse, cross_runs(&soften_drop_cap_opening(line), RunStyle::Plain));
@@ -619,6 +628,29 @@ fn cross_runs(s: &str, style: RunStyle) -> Vec<Run> {
         }
     }
     runs
+}
+
+/// Each † in plain text its own `Flex` run, muted as the web's `.flex`.
+fn quiet_flexes(runs: &mut Vec<Run>) {
+    if !runs.iter().any(|r| r.style == RunStyle::Plain && r.text.contains('†')) {
+        return;
+    }
+    let mut out = Vec::with_capacity(runs.len() + 4);
+    for run in runs.drain(..) {
+        if run.style != RunStyle::Plain || !run.text.contains('†') {
+            out.push(run);
+            continue;
+        }
+        for (i, part) in run.text.split('†').enumerate() {
+            if i > 0 {
+                out.push(Run::new("†", RunStyle::Flex));
+            }
+            if !part.is_empty() {
+                out.push(Run { text: part.to_string(), ..run.clone() });
+            }
+        }
+    }
+    *runs = out;
 }
 
 /// The pointing asterisk, a no-break space binding it to the half it ends.

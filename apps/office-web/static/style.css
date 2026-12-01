@@ -3307,6 +3307,13 @@ body.season-passiontide .hour-end-mark::after {
   padding-left: var(--verse-gutter);
 }
 
+/* The invitatory's repeats carry no "Ant.", as the Diurnal prints them. Each
+   opens where "Ant." stands, out from the strophes' edge, so the refrain steps
+   out of the psalm between its verses; a wrap hangs as the antiphon's does. */
+.antiphon.antiphon-repeat {
+  color: var(--text);
+}
+
 /* Numbered verses — flex so the number sits in a fixed-width gutter. The
    smaller number's own line box is shorter than the verse's, so stretched
    to the top it rode about a quarter em above the text, like a footnote
@@ -3349,6 +3356,13 @@ body.season-passiontide .hour-end-mark::after {
   color: var(--muted);
   position: relative;
   top: 0.25em;
+}
+
+/* The flex † (and the invitatory's divisions, set with it) is a pointing mark
+   too, quiet as the mediant is. Garamond draws the dagger on the line, so it
+   stays where it falls. */
+.flex {
+  color: var(--muted);
 }
 
 /* The Gloria Patri's two verses, wherever they are said. Unnumbered, a
@@ -13769,6 +13783,7 @@ body.page-home::before {
   }
 
   .mediant,
+  .flex,
   .psalm-verses .verse-num {
     color: #555;
   }

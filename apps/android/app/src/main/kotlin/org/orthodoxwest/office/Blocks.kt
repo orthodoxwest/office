@@ -170,6 +170,10 @@ fun Block(block: BlockView, modifier: Modifier = Modifier, column: Dp? = null, c
             Type.rubric.copy(color = p.rubric, textAlign = TextAlign.Center),
         )
         BlockKind.SPEAKER -> Text(runs(block), m.fillMaxWidth(), style = Type.speaker.copy(color = p.rubric))
+        // The invitatory's repeats carry no "Ant.": each opens where "Ant." stands, out from the
+        // strophes' edge, and a wrap hangs as the antiphon's does (the web's `.antiphon-repeat`).
+        BlockKind.ANTIPHON if block.marker.isEmpty() ->
+            Text(runs(block), m.fillMaxWidth(), style = text.copy(textIndent = TextIndent(restLine = 21.6.sp)))
         // Body antiphons hang left: the sigil opens the line, wrapped lines clear it. An announcement's
         // opening words stand centred over the psalm's label, as the web's `.antiphon-announce`.
         BlockKind.ANTIPHON, BlockKind.ANNOUNCED_ANTIPHON -> {
@@ -557,7 +561,8 @@ fun spoken(block: BlockView): String {
         .removeSuffix(",")
         .replaceFirstChar { it.uppercase() }
     val marker = when (block.kind) {
-        BlockKind.ANTIPHON, BlockKind.ANNOUNCED_ANTIPHON -> "Antiphon."
+        // The invitatory's unmarked repeats are said as the web says them, without the name.
+        BlockKind.ANTIPHON, BlockKind.ANNOUNCED_ANTIPHON -> if (block.marker.isEmpty()) "" else "Antiphon."
         BlockKind.VERSICLE, BlockKind.RESPONSE -> block.marker
             .replace("℣.", "Versicle.").replace("℟.", "Response.")
             .replace("℣", "Versicle").replace("℟", "Response")
@@ -701,6 +706,8 @@ private fun runStyle(style: RunStyle, p: Palette): SpanStyle? = when (style) {
     // Lowered 0.25em to the line's optical middle, as the web's `.mediant` (Garamond draws its
     // asterisk high, as a footnote mark). Compose shifts by the face's ascent, 0.71em.
     RunStyle.MEDIANT -> SpanStyle(color = p.muted, baselineShift = BaselineShift(-0.25f / 0.71f))
+    // The flex † is quiet as the mediant is, on the line (the web's `.flex`).
+    RunStyle.FLEX -> SpanStyle(color = p.muted)
     RunStyle.CROSS -> SpanStyle(color = p.rubric, fontFamily = CrossFont, fontSize = 0.8.em)
     RunStyle.PRAYED -> SpanStyle(color = p.text)
     RunStyle.SECRET -> SpanStyle(color = p.unsaid)

@@ -6,7 +6,7 @@ use corpus::lines::{
 };
 use liturgy::{
     ChantScore, ElementType, INVITATORY_ANTIPHON, OfficeElement, PostureAnchor, PostureCue, RubricSpan, ScoreSpan, VoiceSpan,
-    is_invitatory_half, posture_cues_at, split_words,
+    posture_cues_at, split_words,
 };
 
 pub(crate) use corpus::typography::soften_drop_cap_opening;
@@ -14,7 +14,7 @@ pub use corpus::typography::typeset;
 
 use crate::escape::html_escape_string;
 use presentation::gloss::{
-    ANTIPHON_GLOSS, CHAPTER_GLOSS, Gloss, GlossRun, INVITATORY_HALF_GLOSS, ORDO_COMMEMORATION_GLOSS, POSTURE_GLOSS, PSALM_NUMBER_GLOSS,
+    ANTIPHON_GLOSS, CHAPTER_GLOSS, Gloss, GlossRun, INVITATORY_GLOSS, ORDO_COMMEMORATION_GLOSS, POSTURE_GLOSS, PSALM_NUMBER_GLOSS,
     gloss_runs, heading_gloss,
 };
 
@@ -203,18 +203,21 @@ fn render_office_element(elem: &OfficeElement, doxology: Option<&OfficeElement>)
             sb.push_str("<div class=\"psalm invitatory\">");
             sb.push_str(&psalm_label_html(elem));
             // The psalm's strophes are set as a psalm's verses, the first on the
-            // initial; the antiphon said between them keeps its own line.
+            // initial. The antiphon is marked "Ant." on its first saying only; its
+            // repeats stand unmarked, as the Diurnal prints them (pp. 82*–83*).
             let mut verses_open = false;
+            let mut first_antiphon = true;
             for line in elem.text.split('\n').filter(|l| !l.trim().is_empty()) {
                 match line.strip_prefix(INVITATORY_ANTIPHON) {
-                    Some(antiphon) => {
-                        let gloss = if is_invitatory_half(antiphon) { &INVITATORY_HALF_GLOSS } else { &ANTIPHON_GLOSS };
+                    Some(antiphon) if first_antiphon => {
+                        first_antiphon = false;
                         sb.push_str(&format!(
                             "<p class=\"antiphon\"><em{}><span aria-hidden=\"true\">Ant.</span><span class=\"sr-only\">Antiphon.</span></em> {}</p>",
-                            quiet_gloss_attrs(gloss),
+                            quiet_gloss_attrs(&INVITATORY_GLOSS),
                             chant_line_html(antiphon)
                         ))
                     }
+                    Some(antiphon) => sb.push_str(&format!("<p class=\"antiphon antiphon-repeat\">{}</p>", chant_line_html(antiphon))),
                     None if !verses_open => {
                         verses_open = true;
                         sb.push_str(&format!(
