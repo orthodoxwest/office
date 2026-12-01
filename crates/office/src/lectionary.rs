@@ -246,7 +246,8 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
             resumed_initium: false,
         },
         Season::Epiphany => {
-            // Covers both Sunday and Saturday Jan 12 anticipation when Jan 13 falls on Sunday.
+            // Covers both Sunday and Saturday Jan 12 anticipation when Jan 13 falls on Sunday,
+            // plus Mon–Sat of Epiphany I week (`temporal_week_id = "epiphany-sunday-within-octave"`).
             let epiph_id = day
                 .celebration
                 .as_deref()
@@ -254,7 +255,9 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
                 .filter(|id| id.starts_with("epiphany-sunday-"))
                 .or(day.temporal_week_id.as_deref());
             let (book, sunday_prefix) = match epiph_id {
-                Some("epiphany-sunday-1") => ("The First Epistle of St. Paul to the Corinthians", Some("scripture/initia/epiphany-1")),
+                Some("epiphany-sunday-1" | "epiphany-sunday-within-octave") => {
+                    ("The First Epistle of St. Paul to the Corinthians", Some("scripture/initia/epiphany-1"))
+                }
                 Some("epiphany-sunday-2") => ("The Second Epistle of St. Paul to the Corinthians", Some("scripture/initia/epiphany-2")),
                 Some("epiphany-sunday-3") => ("The Epistle of St. Paul to the Galatians", Some("scripture/initia/epiphany-3")),
                 Some("epiphany-sunday-4") => ("The Epistle of St. Paul to the Ephesians", Some("scripture/initia/epiphany-4")),
@@ -263,13 +266,14 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
                 _ => ("The Epistle of St. Paul to the Romans", None),
             };
             let is_epiph_sunday = is_sunday_office || day.celebration.as_deref().is_some_and(|c| c.id == "epiphany-sunday-1");
-            let prefix = if is_epiph_sunday { sunday_prefix } else { None };
+            let resumed = !is_epiph_sunday && sunday_prefix.is_some() && weekday_resumes_impeded_sunday_initium(day);
+            let prefix = if is_epiph_sunday || resumed { sunday_prefix } else { None };
             ScriptureAppointment {
                 cycle: ScriptureCycle::Epiphany,
                 book,
                 corpus_prefix: prefix,
                 is_initium: prefix.is_some(),
-                resumed_initium: false,
+                resumed_initium: resumed,
             }
         }
         Season::Septuagesima => {
@@ -326,9 +330,10 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
                 Some("ascension-sunday-within-octave") => ("The Epistles of St. Peter and St. John", None),
                 _ => ("The Acts of the Apostles", None),
             };
+            let resumed = !is_sunday && sunday_prefix.is_some() && weekday_resumes_impeded_sunday_initium(day);
             let prefix = if is_low {
                 Some("scripture/initia/low-sunday")
-            } else if is_sunday_office {
+            } else if is_sunday_office || resumed {
                 sunday_prefix
             } else {
                 None
@@ -338,17 +343,16 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
                 book,
                 corpus_prefix: prefix,
                 is_initium: prefix.is_some(),
-                resumed_initium: false,
+                resumed_initium: resumed,
             }
         }
         Season::Pentecost => {
-            let pent2_sun = m.trinity_sunday.add_days(7);
-            let is_pent2 = is_sunday_office && day.date == pent2_sun;
-            let resumed_pent2 = day.date == pent2_sun.add_days(1)
-                && is_free_scripture_weekday(day)
-                && matches!((pent2_sun.month(), pent2_sun.day()), (6, 24) | (6, 29) | (7, 1));
+            // Two-week cadence per book of Kings (Pentecost II, IV, VI, VIII) so all four books
+            // (1–2 Samuel, 1–2 Kings) are opened before August Week 1 under the Julian Paschalion
+            // (where Pentecost IX never falls before August in 2026–2053).
             let (book, sunday_prefix) = match day.temporal_week_id.as_deref() {
-                Some("pentecost-sunday-2" | "pentecost-sunday-3") => ("The First Book of Samuel", None),
+                Some("pentecost-sunday-2") => ("The First Book of Samuel", Some("scripture/initia/pentecost-2")),
+                Some("pentecost-sunday-3") => ("The First Book of Samuel", None),
                 Some("pentecost-sunday-4") => ("The Second Book of Samuel", Some("scripture/initia/pentecost-4")),
                 Some("pentecost-sunday-5") => ("The Second Book of Samuel", None),
                 Some("pentecost-sunday-6") => ("The First Book of the Kings", Some("scripture/initia/pentecost-6")),
@@ -356,19 +360,14 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
                 Some("pentecost-sunday-8") => ("The Second Book of the Kings", Some("scripture/initia/pentecost-8")),
                 _ => ("The Second Book of the Kings", None),
             };
-            let prefix = if is_pent2 || resumed_pent2 {
-                Some("scripture/initia/pentecost-2")
-            } else if is_sunday_office {
-                sunday_prefix
-            } else {
-                None
-            };
+            let resumed = !is_sunday && sunday_prefix.is_some() && weekday_resumes_impeded_sunday_initium(day);
+            let prefix = if is_sunday_office || resumed { sunday_prefix } else { None };
             ScriptureAppointment {
                 cycle: ScriptureCycle::Kings,
                 book,
                 corpus_prefix: prefix,
                 is_initium: prefix.is_some(),
-                resumed_initium: resumed_pent2,
+                resumed_initium: resumed,
             }
         }
     }
@@ -388,24 +387,30 @@ fn is_free_scripture_weekday(day: &Day) -> bool {
 }
 
 /// Checks whether a free weekday resumes a Sunday *initium* impeded by a I/II Class feast
-/// that supersedes an ordinary Sunday in August–November (Transfiguration Aug 6, Assumption
-/// Aug 15, St. Joachim Aug 16, St. Bartholomew Aug 24, Seven Sorrows Sep 15, St. Matthew
-/// Sep 21, St. Michael Sep 29, St. Luke Oct 18, Christ the King Oct 25–31, All Saints Nov 1).
-/// Selects the first free weekday after the impeded Sunday (skipping fixed Monday/Tuesday
-/// blockers such as St. Joachim Aug 16, St. Jerome Sep 30, All Saints Nov 1, All Souls Nov 2,
-/// and Vigil of All Saints Oct 31).
+/// that supersedes an ordinary Sunday across Epiphany, Paschaltide, Pentecost, and
+/// August–November. Selects the first free weekday after the impeded Sunday, skipping fixed
+/// Monday/Tuesday blockers (e.g. St. Athanasius May 2 + Finding of the Cross May 3, Commem.
+/// St. Paul Jun 30, St. Irenaeus Jul 3, St. Anne Jul 26, St. Joachim Aug 16, SS. Cornelius &
+/// Cyprian Sep 16, St. Jerome Sep 30, Vigil Oct 31, All Saints Nov 1, All Souls Nov 2).
 fn weekday_resumes_impeded_sunday_initium(day: &Day) -> bool {
     if !is_free_scripture_weekday(day) {
         return false;
     }
     let sunday = day.date.add_days(-day.date.weekday().number());
     let resume_offset = match (sunday.month(), sunday.day()) {
-        (8, 15) => 2,  // Mon Aug 16 is St. Joachim (2nd Class) -> Tue Aug 17
-        (9, 29) => 2,  // Mon Sep 30 is St. Jerome (Greater Double) -> Tue Oct 1
+        (5, 1) => 3,   // Mon May 2 St. Athanasius (Double), Tue May 3 Finding of the Cross (2nd) -> Wed May 4
+        (6, 29) => 2,  // Mon Jun 30 Commem. St. Paul (Greater Double) -> Tue Jul 1
+        (7, 2) => 2,   // Mon Jul 3 St. Irenaeus (Double) -> Tue Jul 4
+        (7, 25) => 2,  // Mon Jul 26 St. Anne (2nd Class) -> Tue Jul 27
+        (8, 15) => 2,  // Mon Aug 16 St. Joachim (2nd Class) -> Tue Aug 17
+        (9, 15) => 2,  // Mon Sep 16 SS. Cornelius & Cyprian (Double) -> Tue Sep 17
+        (9, 29) => 2,  // Mon Sep 30 St. Jerome (Greater Double) -> Tue Oct 1
         (10, 30) => 4, // Mon Oct 31 Vigil, Tue Nov 1 All Saints, Wed Nov 2 All Souls -> Thu Nov 3
         (10, 31) => 3, // Mon Nov 1 All Saints, Tue Nov 2 All Souls -> Wed Nov 3
         (11, 1) => 2,  // Mon Nov 2 All Souls -> Tue Nov 3
-        (8, 6) | (8, 16) | (8, 24) | (9, 15) | (9, 21) | (10, 18) | (10, 25..=29) => 1,
+        (2, 2) | (4, 23) | (4, 25) | (5, 3) | (6, 24) | (7, 26) | (8, 6) | (8, 16) | (8, 24) | (9, 21) | (10, 18) | (10, 25) | (10, 29) => {
+            1
+        }
         _ => return false,
     };
     day.date == sunday.add_days(resume_offset)
@@ -859,6 +864,15 @@ mod tests {
         let nov3_32 = resolve_scripture(&days32[Date::new(2032, 11, 3).ordinal() as usize - 1], Some(&m32));
         assert!(nov3_32.resumed_initium);
         assert_eq!(nov3_32.corpus_prefix, Some("scripture/initia/november-1"));
+
+        // 2030-09-15 is Seven Sorrows Sunday (Sep Week 3 Tobit), Mon Sep 16 is SS. Cornelius & Cyprian (Double) -> Tue Sep 17 resumes Tobit.
+        let sep17 = resolve_scripture(&days30[Date::new(2030, 9, 17).ordinal() as usize - 1], Some(&m30));
+        assert!(sep17.resumed_initium);
+        assert_eq!(sep17.corpus_prefix, Some("scripture/initia/september-3"));
+
+        // 2026-01-14 (Wednesday in Epiphany I week) keeps 1 Corinthians, not Romans.
+        let jan14 = resolve_scripture(&days26[Date::new(2026, 1, 14).ordinal() as usize - 1], Some(&m26));
+        assert_eq!(jan14.book, "The First Epistle of St. Paul to the Corinthians");
     }
 
     #[test]
@@ -878,11 +892,13 @@ mod tests {
                 if let Some(prefix) = s.corpus_prefix {
                     for roman in ["i", "ii", "iii", "iv"] {
                         let key = format!("{prefix}-{roman}");
+                        assert!(REQUIRED_LECTIONARY_KEYS.contains(&key.as_str()), "{key} missing from REQUIRED_LECTIONARY_KEYS");
                         assert!(!texts.get(&key).is_empty(), "{year} {}: missing {key}", day.date);
                         seen.insert(key);
                     }
                 }
                 if let Some(g) = resolve_gospel(&day, Some(&m)) {
+                    assert!(REQUIRED_LECTIONARY_KEYS.contains(&g.key), "{} missing from REQUIRED_LECTIONARY_KEYS", g.key);
                     assert!(!texts.get(g.key).is_empty(), "{year} {}: missing {}", day.date, g.key);
                     seen.insert(g.key.to_string());
                 }
