@@ -1333,3 +1333,234 @@ That we at last may see
 The light wherein thou dwellest aye.
 
 Amen.
+
+# --- Common of Saints Matins Invitatories (St. Benedict Breviary) ---
+
+[invitatory-common-apostles]
+# SOURCE: St. Benedict Breviary pp. 33*, 41* (Common of Apostles and Evangelists)
+The Lord, the King of the Apostles, * O come, let us worship.
+
+[invitatory-common-martyrs]
+# SOURCE: St. Benedict Breviary pp. 43*, 53* (Common of Martyrs out of Paschaltide)
+The Lord, the King of the Martyrs, * O come, let us worship.
+
+[invitatory-common-martyrs-pt]
+# SOURCE: St. Benedict Breviary p. 62* (Common of One or Many Martyrs in Paschaltide)
+Let the Saints be joyful in the Lord, * alleluia.
+
+[invitatory-common-confessors]
+# SOURCE: St. Benedict Breviary pp. 66*, 77* (Common of Confessors)
+The Lord, the King of the Confessors, * O come, let us worship.
+
+[invitatory-common-virgins]
+# SOURCE: St. Benedict Breviary p. 83* (Common of Virgins)
+The Lord, the King of the Virgins, * O come, let us worship.
+
+[invitatory-common-holy-women]
+# SOURCE: St. Benedict Breviary p. 88* (Common of Holy Women not Virgins)
+For the witness of blessed (N.) * Let us praise our God.
+
+[invitatory-common-dedication]
+# SOURCE: St. Benedict Breviary p. 93* (Common of the Dedication of a Church)
+Holiness becometh the house of God: * Let us worship Christ her Bridegroom within her.
+
+[invitatory-common-bvm]
+# SOURCE: St. Benedict Breviary p. 114* (Common of Feasts of Saint Mary the Virgin)
+Holy Mary, Virgin Mother of God, * Intercede for us.
+
+# --- Common of Saints Matins Hymns (pre-1929 public domain, St. Benedict Breviary) ---
+
+[hymn-common-apostles]
+# SOURCE: John Mason Neale, Hymnal Noted (1851) / English Hymnal (1906), #179; St. Benedict Breviary p. 33*
+^Aeterna Christi munera
+The eternal gifts of Christ the King,
+The Apostles' glory let us sing;
+And all with hearts of gladness raise
+Due hymns of thankful love and praise.
+
+For they the Church's princes are,
+Triumphant leaders in the war,
+In heavenly courts a warrior band,
+True lights to lighten every land.
+
+Theirs is the steadfast faith of saints,
+And hope that never yields nor faints,
+The love of Christ in perfect glow
+That lays the prince of this world low.
+
+In them the Father's glory shone,
+In them the will of God the Son,
+In them exults the Holy Ghost,
+Through them rejoice the heavenly host.
+
+To thee, Redeemer, now we cry,
+That thou wouldst join with them on high
+Thy servants, who this grace implore,
+For ever and for evermore.
+
+Amen.
+
+[hymn-common-apostles-pt]
+# SOURCE: John Mason Neale, Hymnal Noted (1851) / English Hymnal (1906), #176; St. Benedict Breviary p. 41*
+^Tristes erant Apostoli
+The Apostles' hearts were full of pain
+For their dear Lord so lately slain,
+By rebel servants doomed to die
+A death of cruel agony.
+
+With gentle voice the angel gave
+The women tidings from the grave;
+Fear not, your Master ye shall see;
+He goes before to Galilee.
+
+Then, hastening on their eager way
+The joyful tidings to convey,
+Their Lord they met, their living Lord,
+And falling at his feet adored.
+
+The Eleven, when they hear, with speed
+To Galilee forthwith proceed,
+That there once more they may behold
+The Lord's dear face, as he foretold.
+
+O Lord of all with us abide
+In this our joyful Eastertide;
+From every weapon death can wield
+Thine own redeemed for ever shield.
+
+All praise be thine, O risen Lord,
+From death to endless life restored;
+All praise to God the Father be
+And Holy Ghost eternally.
+
+Amen.
+
+[hymn-common-martyr]
+# SOURCE: John Mason Neale, Hymnal Noted (1851) / English Hymnal (1906), #182; St. Benedict Breviary p. 43*
+^Deus, tuorum militum
+O God, thy soldiers' great reward,
+Their portion, crown, and faithful Lord;
+From all transgressions set us free
+Who sing thy Martyr's victory.
+
+By wisdom taught, he learned to know
+The vanity of all below,
+The fleeting joys of earth disdained,
+And everlasting glory gained.
+
+Right manfully his cross he bore,
+And ran his race of torments sore;
+For thee he poured his life away,
+With thee he lives in endless day.
+
+We therefore pray thee, Lord of love,
+Regard us from thy throne above;
+On this thy Martyr's triumph-day
+Wash every stain of sin away.
+
+Enduring laud and praise be done
+To God the Father, and the Son,
+And to the Holy Paraclete,
+For endless ages, as is meet.
+
+Amen.
+
+[hymn-common-confessor]
+# SOURCE: Laurence Housman, English Hymnal (1906), #189; St. Benedict Breviary pp. 66*, 77*
+^Iste Confessor
+He whose confession God of old accepted,
+Whom through the ages all now hold in honour,
+Gaining his guerdon this day came to enter
+Heaven's high portal.
+
+God-fearing, watchful, pure of mind and body,
+Holy and humble, thus did all men find him;
+While, through his members, to the life immortal
+Mortal life called him.
+
+Thus to the weary, from the life enshrined,
+Potent in virtue, flowed humane compassion;
+Sick and sore laden, howsoever burdened,
+There they found healing.
+
+So now in chorus, giving God the glory,
+Raise we our anthem gladly to his honour,
+That in fair kinship we may all be sharers,
+Here and hereafter.
+
+Honour and glory, power and salvation,
+Be in the highest unto him who reigneth,
+Changeless in heaven over earthly changes,
+Triune, eternal.
+
+Amen.
+
+[hymn-common-dedication]
+# SOURCE: John Mason Neale, Hymnal Noted (1851) / English Hymnal (1906), #169; St. Benedict Breviary p. 93*
+^Urbs Jerusalem beata
+Blessed City, heavenly Salem,
+Vision dear of peace and love,
+Who of living stones upbuilded,
+Art the joy of heaven above,
+And with Angel cohorts circled,
+As a bride to earth dost move!
+
+From celestial realms descending,
+Bridal glory round her shed,
+To his presence, decked with jewels,
+By her Lord shall she be led:
+All her streets, and all her bulwarks,
+Of pure gold are fashioned.
+
+Bright with pearls her portals glitter,
+They are open evermore;
+And by virtue of his merits,
+Thither faithful souls may soar,
+Who for Christ's dear name in this world
+Pain and tribulation bore.
+
+Many a blow and biting sculpture
+Fashioned well those stones elect,
+In their places now compacted
+By the heavenly Architect,
+Who therewith hath willed for ever
+That his palace should be decked.
+
+Laud and honour to the Father,
+Laud and honour to the Son,
+Laud and honour to the Spirit,
+Ever Three, and ever One,
+Consubstantial, co-eternal,
+While unending ages run.
+
+Amen.
+
+[hymn-common-bvm]
+# SOURCE: John Mason Neale, Hymnal Noted (1851) / English Hymnal (1906), #214; St. Benedict Breviary p. 114*
+^Quem terra, pontus, aethera
+The God whom earth, and sea, and sky,
+Adore, and laud, and magnify,
+Who o'er their threefold fabric reigns,
+The Virgin's spotless womb contains.
+
+The God whose will by moon and sun
+And all things in due course is done,
+Is borne upon a Maiden's breast,
+By fullest heavenly grace possest.
+
+How blest that Mother, in whose shrine
+The great Artificer Divine,
+Whose hand contains the earth and sky,
+Vouchsafed, as in his ark, to lie.
+
+Blest, in the message Gabriel brought;
+Blest, by the work the Spirit wrought:
+From whom the Great Desire of earth
+Took human flesh and human birth.
+
+All honour, laud, and glory be,
+O Jesu, Virgin-born, to thee!
+All glory, as is ever meet,
+To Father and to Paraclete.
+
+Amen.

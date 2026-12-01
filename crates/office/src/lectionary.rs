@@ -518,6 +518,13 @@ pub fn resolve_gospel(day: &Day, moveable: Option<&MoveableDates>) -> Option<Gos
             "epiphany" => {
                 return Some(GospelAppointment { key: "scripture/gospels/epiphany", evangelist: "St. Matthew", is_beginning: false });
             }
+            "epiphany-octave-day" => {
+                return Some(GospelAppointment {
+                    key: "scripture/gospels/epiphany-octave-day",
+                    evangelist: "St. John",
+                    is_beginning: false,
+                });
+            }
             "purification-bvm" => {
                 return Some(GospelAppointment { key: "scripture/gospels/purification-bvm", evangelist: "St. Luke", is_beginning: false });
             }
@@ -946,6 +953,7 @@ pub const REQUIRED_LECTIONARY_KEYS: &[&str] = &[
     "scripture/gospels/advent-4",
     "scripture/gospels/nativity",
     "scripture/gospels/epiphany",
+    "scripture/gospels/epiphany-octave-day",
     "scripture/gospels/epiphany-1",
     "scripture/gospels/epiphany-2",
     "scripture/gospels/epiphany-3",
