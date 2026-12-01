@@ -303,6 +303,23 @@ test("engaged visits to a current page send an event, passive and background one
   expect(events.length).toBe(2);
 });
 
+// Matins is counted as an hour, from its unlisted preview as from the page it will have, with the
+// prayer form it was read in; a past day's preview is the archive and is not.
+test("the Matins preview is counted as Matins", async ({ page }) => {
+  const events = [];
+  await captureUsage(page, events);
+  await page.goto(`/preview/matins/${easternDay()}`);
+  await engage(page);
+  await expect.poll(() => events.length).toBe(1);
+  expect(scopes(events)).toEqual(["matins"]);
+  expect(events[0]).toMatch(/ prayer-form:(private|deacon|priest)\b/);
+  expect(events[0]).not.toMatch(/ (timely|prayed):/);
+  await page.goto(`/preview/matins/${easternDay(-30)}`);
+  await engage(page);
+  await page.waitForTimeout(1000);
+  expect(events.length).toBe(1);
+});
+
 test("the usage report keeps its explorer shut until it is used", async ({ page }) => {
   await page.goto("/admin/usage?days=7");
   const explorer = page.locator(".usage-over-time");
