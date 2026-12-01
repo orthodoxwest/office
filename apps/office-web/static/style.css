@@ -3293,6 +3293,14 @@ body.season-passiontide .hour-end-mark::after {
   }
 }
 
+/* Matins' invitatory: Psalm 95's strophes are unnumbered, as the Diurnal and
+   the Breviary print them, so each keeps the opening's edge past the number
+   gutter (the apps' unnumbered verse), and the antiphon said between them
+   hangs its "Ant." to the left of it. */
+.invitatory .psalm-verses .verse {
+  padding-left: var(--verse-gutter);
+}
+
 /* Numbered verses — flex so the number sits in a fixed-width gutter. The
    smaller number's own line box is shorter than the verse's, so stretched
    to the top it rode about a quarter em above the text, like a footnote
