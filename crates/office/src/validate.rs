@@ -209,6 +209,9 @@ pub fn validate_hour_definitions(src: &dyn DataSource) -> Vec<String> {
                         for key in REQUIRED_MATINS_KEYS {
                             require(key, &src);
                         }
+                        for key in crate::lectionary::REQUIRED_LECTIONARY_KEYS {
+                            require(key, &src);
+                        }
                     }
                     // Resolved at runtime; nothing to validate.
                     "commemorations" => {}

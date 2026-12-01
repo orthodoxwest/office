@@ -456,7 +456,10 @@ fn nocturn_1_renders_kjv_initia_on_major_sundays_and_feasts() {
 fn matins_gospel_renders_after_te_deum_on_sundays_and_feasts() {
     let m = MoveableDates::compute(2026);
     for (date, expected_key, expected_evangelist) in [
+        (Date::new(2026, 12, 25), "scripture/gospels/nativity", "St. Luke"),
         (m.easter, "scripture/gospels/easter-sunday", "St. Mark"),
+        (m.low_sunday, "scripture/gospels/low-sunday", "St. John"),
+        (m.pentecost, "scripture/gospels/pentecost-sunday", "St. John"),
         (m.trinity_sunday, "scripture/gospels/trinity-sunday", "St. Matthew"),
         (m.advent1.add_days(-7), "scripture/gospels/pentecost-last", "St. Matthew"),
     ] {

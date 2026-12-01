@@ -17,7 +17,7 @@
 //! The hour stays out of [`liturgy::HOUR_NAMES`] while in unlisted web preview (`/preview/matins`).
 
 use calendar::model::{CommemorationClass, OctaveClass};
-use calendar::{Category, Date, Decision, Feast, MoveableDates, Rank, Season, Weekday, traits};
+use calendar::{Category, Decision, Feast, MoveableDates, Rank, Season, Weekday, traits};
 use liturgy::{ElementType, INVITATORY_ANTIPHON, OfficeElement, OfficeHour, OfficeSection};
 
 use crate::day::Day;
@@ -88,18 +88,10 @@ pub fn matins_definition(day: &Day) -> &'static str {
     if is_office_of_the_dead(day) { DEAD_MATINS_DEFINITION } else { MATINS_DEFINITION }
 }
 
-/// The Sunday nearest `Date::new(year, month, day)` (e.g., First Sunday in October or November
-/// per the St. Benedict Breviary rubrics, pp. 3, 32).
-fn nearest_sunday(year: i32, month: i32, day: i32) -> Date {
-    let anchor = Date::new(year, month, day);
-    let wd = anchor.weekday().number(); // Sun = 0 .. Sat = 6
-    if wd <= 3 { anchor.add_days(-wd) } else { anchor.add_days(7 - wd) }
-}
-
 /// Whether `day` falls in the St. Benedict Breviary's Winter season for Matins lessons:
 /// from the Monday after the First Sunday in November through Easter (Breviary pp. 32–33).
 pub fn is_winter_matins(day: &Day, moveable: Option<&MoveableDates>) -> bool {
-    let first_nov_sunday = nearest_sunday(day.date.year(), 11, 1);
+    let first_nov_sunday = crate::lectionary::nearest_sunday(day.date.year(), 11, 1);
     let winter_start = first_nov_sunday.add_days(1);
     if day.date >= winter_start {
         return true;
@@ -119,7 +111,7 @@ fn uses_summer_sunday_hymn(day: &Day, moveable: Option<&MoveableDates>) -> bool 
         None => MoveableDates::compute(day.date.year()),
     };
     let start = m.trinity_sunday.add_days(14);
-    let end = nearest_sunday(day.date.year(), 10, 1);
+    let end = crate::lectionary::nearest_sunday(day.date.year(), 10, 1);
     day.date >= start && day.date < end
 }
 
@@ -527,7 +519,7 @@ fn append_lessons_or_blessings(
         found_any = true;
         elems.push(ask_blessing_element(t));
         elems.push(plain_element(ElementType::Blessing, blessing_ref, t));
-        elems.push(lesson_element_numbered(&lesson_src, roman, t));
+        elems.push(lesson_element_numbered(&lesson_text, &lesson_src, roman));
         elems.push(plain_element(ElementType::Versicle, TU_AUTEM, t));
         let resp_slot = format!("responsory-{roman}");
         let (resp_text, resp_src) = crate::proper::lookup_feast_proper_text(day, "matins", &resp_slot, t);
@@ -548,8 +540,8 @@ fn append_lessons_or_blessings(
     }
 }
 
-fn lesson_element_numbered(reference: &str, roman: &str, t: &OfficeTexts) -> OfficeElement {
-    let (cite, body) = extract_chapter_ref(&text_of(t, reference));
+fn lesson_element_numbered(text: &str, reference: &str, roman: &str) -> OfficeElement {
+    let (cite, body) = extract_chapter_ref(text);
     let mut e = OfficeElement::new(ElementType::Lesson, body);
     e.label = format!("Lesson {}", roman.to_uppercase());
     e.incipit = cite;
