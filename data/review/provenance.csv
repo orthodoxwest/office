@@ -804,6 +804,7 @@ ordinary/matins/absolution-2,65377491796a,St. Benedict Breviary,absolution-2,p. 
 ordinary/matins/absolution-3,cfff1e9562ea,St. Benedict Breviary,absolution-3,p. 22,verified,reviewer,2026-12-01,"Absolution III (Nocturn III; Wednesday and Saturday); appointed in the St. Benedict Breviary, p. 22"
 ordinary/matins/ask-blessing-choir,bd0ec57a388d,Monastic Diurnal,ask-blessing-choir,Matins,verified,reviewer,2026-12-01,"Monastic Diurnal p. 147 (choir form of Jube, domne, benedicere); appointed in the St. Benedict Breviary, p. 9"
 ordinary/matins/ask-blessing-private,4cd135dc167d,Monastic Diurnal,ask-blessing-private,Matins,verified,reviewer,2026-12-01,"Monastic Diurnal p. 147 (private form of Jube, domne, benedicere); appointed in the St. Benedict Breviary, p. 9"
+ordinary/matins/before-matins-rubric,b4939b3f3db8,St. Benedict Breviary,,p. 1,verified,claude,2026-12-01,"St. Benedict Breviary, p. 1"
 ordinary/matins/blessing-1,0b9b6d8edb20,St. Benedict Breviary,blessing-1,p. 9,verified,reviewer,2026-12-01,"Blessing 1; appointed in the St. Benedict Breviary, p. 9"
 ordinary/matins/blessing-10,c7878b7181a4,St. Benedict Breviary,blessing-10,p. 22,verified,reviewer,2026-12-01,"Blessing 10; appointed in the St. Benedict Breviary, p. 22"
 ordinary/matins/blessing-11,dea292cb30fa,St. Benedict Breviary,blessing-11,p. 22,verified,reviewer,2026-12-01,"Blessing 11; appointed in the St. Benedict Breviary, p. 22"
@@ -820,6 +821,7 @@ ordinary/matins/blessing-6,401c98b68d06,St. Benedict Breviary,blessing-6,p. 15,v
 ordinary/matins/blessing-7,b9dd70fa1513,St. Benedict Breviary,blessing-7,p. 15,verified,reviewer,2026-12-01,"Blessing 7; appointed in the St. Benedict Breviary, p. 15"
 ordinary/matins/blessing-8,87e1ca5d39e2,St. Benedict Breviary,blessing-8,p. 15,verified,reviewer,2026-12-01,"Blessing 8; appointed in the St. Benedict Breviary, p. 15"
 ordinary/matins/blessing-9,2ca19ed45d56,St. Benedict Breviary,blessing-9,p. 22,verified,reviewer,2026-12-01,"Blessing 9; appointed in the St. Benedict Breviary, p. 22"
+ordinary/matins/gospel-announcement,d8fa58a41273,St. Benedict Breviary,,p. 23,verified,claude,2026-12-01,"St. Benedict Breviary, p. 23"
 ordinary/matins/gospel-rubric,ca86abd6e33b,Rule of St. Benedict,gospel-rubric,Matins,verified,reviewer,2026-12-01,"Rule of St. Benedict ch. 11 (structural rubric for the Matins Gospel after Te Deum); appointed in the St. Benedict Breviary, p. 23"
 ordinary/matins/hymn-friday,786b17f52141,Hymnal Noted (1851),hymn-friday,Matins,verified,reviewer,2026-12-01,"John Mason Neale, Hymnal Noted (1851), public domain (Tu Trinitatis Unitas); appointed in the St. Benedict Breviary, p. 72"
 ordinary/matins/hymn-monday,8ac46a94fe93,Hymnal Noted (1851),hymn-monday,Matins,verified,reviewer,2026-12-01,"John Mason Neale, Hymnal Noted (1851), public domain (Somno refectis artubus); appointed in the St. Benedict Breviary, p. 24"
@@ -838,10 +840,7 @@ ordinary/matins/invitatory-sunday,7ba27f7f6d76,1662 Book of Common Prayer,invita
 ordinary/matins/invitatory-thursday,4ae82c04200e,1662 Book of Common Prayer,invitatory-thursday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 95:6; St. Benedict Breviary p. 2)
 ordinary/matins/invitatory-tuesday,1991f70df974,1662 Book of Common Prayer,invitatory-tuesday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 95:1; St. Benedict Breviary p. 2)
 ordinary/matins/invitatory-wednesday,ee26a70f5a56,1662 Book of Common Prayer,invitatory-wednesday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 95:4; St. Benedict Breviary p. 2)
-ordinary/matins/lessons-rubric-ferial-winter,e4a6483d831f,Rule of St. Benedict,lessons-rubric-ferial-winter,Matins,verified,reviewer,2026-12-01,"Rule of St. Benedict ch. 9 (structural rubric for 3-lesson winter/ferial Nocturn I); appointed in the St. Benedict Breviary, pp. 31-33"
-ordinary/matins/lessons-rubric-nocturn-1,c8ac6c7e6009,Rule of St. Benedict,lessons-rubric-nocturn-1,Matins,verified,reviewer,2026-12-01,"Rule of St. Benedict ch. 11 (structural rubric for 12-lesson Nocturn I); appointed in the St. Benedict Breviary, p. 9"
-ordinary/matins/lessons-rubric-nocturn-2,d764d632d6fa,Rule of St. Benedict,lessons-rubric-nocturn-2,Matins,verified,reviewer,2026-12-01,"Rule of St. Benedict ch. 11 (structural rubric for 12-lesson Nocturn II); appointed in the St. Benedict Breviary, pp. 14-15"
-ordinary/matins/lessons-rubric-nocturn-3,9a8729b2a63e,Rule of St. Benedict,lessons-rubric-nocturn-3,Matins,verified,reviewer,2026-12-01,"Rule of St. Benedict ch. 11 (structural rubric for 12-lesson Nocturn III); appointed in the St. Benedict Breviary, p. 22"
+ordinary/matins/lesson-placeholder,0c7a3142aaf2,St. Benedict Breviary,,"pp. 9, 14-15, 22",verified,claude,2026-12-01,"St. Benedict Breviary, pp. 9, 14-15, 22"
 ordinary/matins/nocturn-1-antiphon-1-friday,903d07487aae,1662 Book of Common Prayer,nocturn-1-antiphon-1-friday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 86:1; St. Benedict Breviary p. 73)
 ordinary/matins/nocturn-1-antiphon-1-monday,215f91522c24,1662 Book of Common Prayer,nocturn-1-antiphon-1-monday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 33:1; St. Benedict Breviary p. 25)
 ordinary/matins/nocturn-1-antiphon-1-saturday,91bd54908bd4,1662 Book of Common Prayer,nocturn-1-antiphon-1-saturday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 102:1; St. Benedict Breviary p. 83)
@@ -922,6 +921,8 @@ ordinary/matins/nocturn-3-versicle-paschal,f6774de5642f,King James Version (1611
 ordinary/matins/nocturn-3-versicle-passiontide,daf5736a2ffa,1662 Book of Common Prayer,nocturn-3-versicle-passiontide,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 26:9). Not in the St. Benedict Breviary psalter: p. 18 gives the Passiontide Nocturn III antiphon and versicle from the Proper of the Season; this versicle stands in until the seasonal propers are added
 ordinary/matins/nocturn-3-versicle-sunday,44ea6b744a9e,1662 Book of Common Prayer,nocturn-3-versicle-sunday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 21:13; St. Benedict Breviary p. 18)
 ordinary/matins/opening-lips,372aaf9baba9,1662 Book of Common Prayer,opening-lips,Matins,verified,reviewer,2026-12-01,"1662 Book of Common Prayer (Morning Prayer); Rule of St. Benedict ch. 9; appointed in the St. Benedict Breviary, p. 1"
+ordinary/matins/responsory-placeholder,08ee89a5fcd3,St. Benedict Breviary,,"pp. 9, 14-15, 22",verified,claude,2026-12-01,"St. Benedict Breviary, pp. 9, 14-15, 22"
+ordinary/matins/separated-from-lauds,02f2cde8f1e6,St. Benedict Breviary,,p. 23,verified,claude,2026-12-01,"St. Benedict Breviary, p. 23"
 ordinary/matins/short-lesson-friday,e378b11d2014,King James Version (1611),short-lesson-friday,Matins,verified,reviewer,2026-12-01,"King James Version Apocrypha (1611), Wisdom 1:6-7; St. Benedict Breviary p. 78"
 ordinary/matins/short-lesson-monday,3c6b4921be2d,King James Version (1611),short-lesson-monday,Matins,verified,reviewer,2026-12-01,"King James Version (1611), Lamentations 2:19; St. Benedict Breviary p. 33"
 ordinary/matins/short-lesson-saturday,4ab722d01377,King James Version (1611),short-lesson-saturday,Matins,verified,reviewer,2026-12-01,"King James Version Apocrypha (1611), Ecclesiasticus 12:2-3; St. Benedict Breviary pp. 88-89"

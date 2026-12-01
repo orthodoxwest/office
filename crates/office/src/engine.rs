@@ -3,7 +3,7 @@
 
 use std::collections::{HashMap, HashSet};
 
-use calendar::traits::octave_parent_id;
+use calendar::traits::{self, octave_parent_id};
 use calendar::{Category, DataSource, Decision, Feast, MoveableDates, Season};
 use liturgy::{ElementType, OfficeElement, OfficeHour, PrayerForm, VoiceSpan};
 
@@ -328,13 +328,16 @@ fn collapse_uniform_antiphons(hour: &mut OfficeHour) {
 
 /// Whether psalm and canticle antiphons are doubled: only Lauds and Vespers
 /// of a Double office (General Rubrics I.4 / XXIV.8), and Matins of a Double,
-/// whose antiphons are "doubled" too (St. Benedict Breviary pp. 4, 25).
+/// whose antiphons are "doubled" too (St. Benedict Breviary pp. 4, 25). A Sunday's own office
+/// at Matins precents them only to the asterisk, whatever its rank: "on Sundays & in Offices of
+/// Semi-double & Simple rite", entire both before and after only "in Offices of Double rite"
+/// (p. 4).
 fn antiphons_doubled(day: &Day, hour_name: &str) -> bool {
     if !matches!(hour_name, "lauds" | "vespers" | "matins") {
         return false;
     }
     let office_day = if hour_name == "vespers" { vespers::vespers_office_day(day) } else { day.clone() };
-    office_day.celebration.as_deref().is_some_and(|c| c.rank.is_double())
+    office_day.celebration.as_deref().is_some_and(|c| c.rank.is_double() && !(hour_name == "matins" && traits::is_sunday(c)))
 }
 
 /// Flags the opening antiphon of each psalm when antiphons are not doubled.
