@@ -57,8 +57,9 @@ For focused diagnostics, `python3 scripts/ordo-compare.py COMMAND REFERENCE APP`
 accepts `calendar`, `colors`, and `vespers` with `ours.txt`; `rubrics`,
 `commemorations`, `antiphons`, `collects` and `matins` use `rubrics.tsv`. `matins`
 compares the lesson count (read from the structure when the line prints none), *Te Deum*
-where the ordo prints it (2017–2022 mostly), and the invitatory and hymn where the ordo
-names their common; it lists the lines it cannot compare, those that contradict
+where the ordo prints it (16 days a year in 2017–2019, a handful since), and the invitatory
+and hymn where the ordo names their common or cites a page (a Common's starred page, or a
+season's own, which our seasonal text must match); it lists the lines it cannot compare, those that contradict
 themselves (2026's summer saints: "III Lessons / … Short Lesson from Vita") and those
 the text layer ran into another day's. Prefer commemoration names
 to presence/absence alone. `collects` compares each commemoration's collect with the

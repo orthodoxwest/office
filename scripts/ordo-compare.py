@@ -906,7 +906,7 @@ SAMPLE_CAP = 10**9 if SHOW_ALL else 10
 # give the count only by their structure ("Lessons I & II from Mon. / Vita for Lesson III",
 # "I Nocturn from Vita", "III Nocturn: Ant. & Cant."), so the structure is read too.
 MATINS_TWELVE_RE = re.compile(r"(?<![IVXL])(?:XII|12)Lessons|LessonsXII\b")
-MATINS_THREE_RE = re.compile(r"(?<![IVXL&])(?:III|3)Lessons")
+MATINS_THREE_RE = re.compile(r"(?<![IVXL&])(?<!Nocturn)(?:III|3)Lessons")
 MATINS_ONE_RE = re.compile(r"(?<![IVXL])(?:I|One|1)Lesson(?!s)|ShortLesson")
 MATINS_TWELVE_SHAPE_RE = re.compile(
     r"IIINocturn|(?<!from)NocturnIII|Nocturns?II&III|Lessonsix-xii|LessonsV-XII", re.I)
@@ -918,8 +918,14 @@ INVITATORY_RE = re.compile(r"Invit(?:\.|atory)\s*(&\s*Hymn)?\s*(?:\(m\.t\.v\.\)\
 # The commons an ordo names its invitatory and hymn by, as families of the corpus keys.
 MATINS_FAMILIES = [
     (r"Conf", "confessor"), (r"Mart", "martyr"), (r"Vir", "virgin"), (r"BVM", "bvm"),
-    (r"Nat", "christmas"), (r"Ap", "apostle"),
+    (r"Nat", "christmas"), (r"Ap", "apostle"), (r"Holy\s*Wom", "holy-women"),
 ]
+# The Monastic Breviary's pages of the Commons, which a line naming only a page ("Invit. & Hymn
+# (131*)") points to, and of the seasons' own invitatories and hymns, by the key's ending.
+COMMON_PAGES = [((33, 42), "apostle"), ((88, 88), "holy-women"), ((114, 116), "bvm"),
+                ((127, 128), "martyr"), ((129, 130), "confessor"), ((131, 131), "virgin")]
+SEASON_PAGES = {"advent": 97, "advent-3": 125, "christmas": 150, "lent": 321, "easter": 399,
+                "paschal-feria": 428, "ascension": 452, "pentecost": 480}
 WEEKDAY_MATINS_RE = re.compile(
     r"(?:invitatory|hymn)-(?:sunday|monday|tuesday|wednesday|thursday|friday|saturday)")
 
@@ -929,10 +935,21 @@ def matins_text(section):
     or two days' lines ran together (a day heading the text layer lost)."""
     if not section:
         return None
-    text = re.sub(r"(\w)-\s+(\w)", r"\1\2", section)
+    text = re.sub(r"(\w)-\s+(\w)", r"\1\2", section).replace("Noturn", "Nocturn")
     if len(re.findall(r"\bMatins\b", text)) > 1:
         return None
     return text
+
+
+def matins_layout(section):
+    """The Matins line squeezed of spaces and of its prose asides, as 2018's Octave of the
+    Epiphany "(Lesson III on Sat. divides into III & IV …)", which name lessons that are not
+    the day's count. Page references in parentheses stay."""
+    text = matins_text(section)
+    if text is None:
+        return None
+    text = re.sub(r"\([^()]*[a-z]{4,}[^()]*\)", "", text)
+    return re.sub(r"\s+", "", text)
 
 
 def pdf_matins_lessons(section):
@@ -941,7 +958,7 @@ def pdf_matins_lessons(section):
     text = matins_text(section)
     if text is None:
         return None
-    squeezed = re.sub(r"\s+", "", text)
+    squeezed = matins_layout(text)
     if re.search(r"oftheDead", squeezed, re.I):
         return "dead"
     if matins_contradiction(section):
@@ -968,7 +985,7 @@ def matins_contradiction(section):
     text = matins_text(section)
     if text is None:
         return False
-    squeezed = re.sub(r"\s+", "", text)
+    squeezed = matins_layout(text)
     if MATINS_THREE_RE.search(squeezed) and "ShortLesson" in squeezed:
         return True  # "III Lessons / I Nocturn: Short Lesson from Vita" (2026's summer saints)
     small = MATINS_THREE_RE.search(squeezed) or MATINS_ONE_RE.search(squeezed)
@@ -989,8 +1006,9 @@ def pdf_matins_te_deum(section):
 
 
 def pdf_matins_invitatory(section):
-    """(family, hymn_too) for the printed invitatory: a common's family ("confessor"),
-    "proper" for one not the psalter's ("of Feast", "(97)"), or None when none is printed."""
+    """(family, hymn_too, page) for the printed invitatory: a common's family ("confessor"),
+    by name or by its page ("(131*)"), or "proper" for one not the psalter's ("of Feast",
+    "(97)") with the Breviary page it cites, if any; None when none is printed."""
     text = matins_text(section)
     if text is None:
         return None
@@ -999,11 +1017,18 @@ def pdf_matins_invitatory(section):
         return None
     rest = m.group(2).strip()
     family = "proper"
+    page = None
     if re.match(r"for\b", rest):
         family = next((f for pattern, f in MATINS_FAMILIES if re.search(pattern, rest)), None)
         if family is None:
             return None
-    return family, bool(m.group(1))
+    elif cited := re.search(r"\((?:MBM,?\s*)?(?:p\.\s*)?(\d+)(\*?)", rest):
+        number, starred = int(cited.group(1)), bool(cited.group(2))
+        if starred:
+            family = next((f for (lo, hi), f in COMMON_PAGES if lo <= number <= hi), "proper")
+        else:
+            page = number
+    return family, bool(m.group(1)), page
 
 
 def matins_family(key):
@@ -1019,10 +1044,16 @@ def matins_family(key):
     return "proper"
 
 
-def matins_family_matches(printed, key):
+def matins_family_matches(printed, key, page=None):
+    """Whether our key is the printed family. A proper one must not be the psalter's weekday
+    text, and where the ordo cites a season's page, our seasonal text must be that page's
+    (Advent's "(97)" is not the Vigil of the Nativity's "(146)")."""
     ours = matins_family(key)
     if printed == "proper":
-        return ours not in ("", "weekday")
+        if ours in ("", "weekday"):
+            return False
+        season = re.sub(r"^.*/(?:invitatory|hymn)-", "", key)
+        return page is None or season not in SEASON_PAGES or SEASON_PAGES[season] == page
     return ours == printed
 
 
@@ -1050,15 +1081,18 @@ def matins_findings(pdf, ours):
                 results["matins-te-deum"][1].append((key, row["m_te_deum"], te_deum, cel))
         invitatory = pdf_matins_invitatory(section)
         if invitatory is not None and row["m_lessons"] not in ("dead", "triduum"):
-            family, hymn_too = invitatory
-            results["matins-invitatory"][0] += 1
-            if not matins_family_matches(family, row["m_invitatory"]):
-                results["matins-invitatory"][1].append(
-                    (key, matins_family(row["m_invitatory"]), family, cel))
-            if hymn_too:
-                results["matins-hymn"][0] += 1
-                if not matins_family_matches(family, row["m_hymn"]):
-                    results["matins-hymn"][1].append((key, matins_family(row["m_hymn"]), family, cel))
+            family, hymn_too, page = invitatory
+            printed = f"{family} p. {page}" if page else family
+            for aspect, ours_key in (("matins-invitatory", row["m_invitatory"]),
+                                     ("matins-hymn", row["m_hymn"])):
+                if aspect == "matins-hymn" and not hymn_too:
+                    continue
+                results[aspect][0] += 1
+                if not matins_family_matches(family, ours_key, page):
+                    ours_family = matins_family(ours_key)
+                    if ours_family == "proper":
+                        ours_family = ours_key.rsplit("/", 1)[-1]
+                    results[aspect][1].append((key, ours_family, printed, cel))
     return results
 
 

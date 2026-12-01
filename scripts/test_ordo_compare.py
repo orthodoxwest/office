@@ -282,6 +282,9 @@ class MatinsComparisonTest(unittest.TestCase):
              "(546) / Chp. &c. (39)", "3"),
             ("Matins Off. of the Dead beginning with the Invitatory (MD 81*-99*)", "dead"),
             ("Matins As on the Feast (847f)", None),
+            # A prose aside naming a lesson is not the day's count (2018, Octave of Epiphany).
+            ("Matins As on Feast, except: / Noturn I Lessons I-IV from Sat. (Lesson III on Sat. "
+             "divides into III & IV) / Nocturn III Lessons (238-240)", "12"),
             (None, None),
         ]
         for text, want in cases:
@@ -309,18 +312,27 @@ class MatinsComparisonTest(unittest.TestCase):
     def test_invitatory_families(self):
         read = ORDO_COMPARE.pdf_matins_invitatory
         self.assertEqual(read("Matins III Lessons / Invit. & Hymn for Bp. Conf. (129*) / Wed. Ps."),
-                         ("confessor", True))
+                         ("confessor", True, None))
         self.assertEqual(read("Matins Fer. Off. / Invit. & Hymn (m.t.v.) for Bp. & Conf. (MBM, p. 129*)"),
-                         ("confessor", True))
-        self.assertEqual(read("Matins III Lessons / Invit. for Martyr (127*)"), ("martyr", False))
-        self.assertEqual(read("Matins Ppr. Off. / Invit. & Hymn of Feast (150f)"), ("proper", True))
+                         ("confessor", True, None))
+        self.assertEqual(read("Matins III Lessons / Invit. for Martyr (127*)"), ("martyr", False, None))
+        self.assertEqual(read("Matins Ppr. Off. / Invit. & Hymn of Feast (150f)"), ("proper", True, 150))
         self.assertIsNone(read("Matins Sun. Off. / XII Lessons"))
+        # A page of the Commons names its common; a season's page is kept to check the text.
+        self.assertEqual(read("Matins XII Lessons / Invit. & Hymn (131*) / I Nocturn"), ("virgin", True, None))
+        self.assertEqual(read("Matins III Lessons / Invit. (146) / Hymn (97)"), ("proper", False, 146))
         matches = ORDO_COMPARE.matins_family_matches
         self.assertTrue(matches("confessor", "ordinary/matins/invitatory-common-confessors"))
         self.assertTrue(matches("martyr", "ordinary/matins/hymn-common-martyr"))
         self.assertTrue(matches("proper", "ordinary/matins/invitatory-advent"))
         self.assertFalse(matches("proper", "ordinary/matins/invitatory-tuesday"))
         self.assertFalse(matches("martyr", "ordinary/matins/hymn-tuesday"))
+        # Advent's invitatory is not the Vigil of the Nativity's (p. 146), nor the Paschal
+        # ferias' Easter's (p. 399).
+        self.assertTrue(matches("proper", "ordinary/matins/invitatory-advent", 97))
+        self.assertFalse(matches("proper", "ordinary/matins/invitatory-advent", 146))
+        self.assertFalse(matches("proper", "ordinary/matins/invitatory-paschal-feria", 399))
+        self.assertTrue(matches("proper", "ordinary/matins/invitatory-common-bvm", 769))
 
     def test_findings_read_the_rubrics_columns(self):
         header = ("date\tcelebration\tlauds_preces\tlauds_suffrage\tlauds_comms\thours_preces"
