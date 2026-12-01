@@ -2150,6 +2150,7 @@ pub fn hour_light_total_ms() -> u32 {
 pub enum RunStyle {
     Plain,
     Mediant,
+    Flex,
     Cross,
     Prayed,
     Secret,
@@ -2167,6 +2168,7 @@ impl From<render_blocks::RunStyle> for RunStyle {
         match s {
             S::Plain => RunStyle::Plain,
             S::Mediant => RunStyle::Mediant,
+            S::Flex => RunStyle::Flex,
             S::Cross => RunStyle::Cross,
             S::Prayed => RunStyle::Prayed,
             S::Secret => RunStyle::Secret,

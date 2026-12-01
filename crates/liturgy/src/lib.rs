@@ -47,12 +47,6 @@ pub enum ElementType {
 /// How an [`ElementType::Invitatory`] marks a line of its antiphon.
 pub const INVITATORY_ANTIPHON: &str = "Ant. ";
 
-/// Whether an invitatory's antiphon line (after [`INVITATORY_ANTIPHON`]) is its
-/// second half said alone: the whole is always divided by its " * ".
-pub fn is_invitatory_half(antiphon: &str) -> bool {
-    !antiphon.contains(" * ")
-}
-
 impl ElementType {
     pub fn as_str(self) -> &'static str {
         match self {

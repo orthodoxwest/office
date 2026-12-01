@@ -328,6 +328,7 @@ fn native_spoken(out: &[Block], on: bool) -> String {
                     words.push(' ');
                 }
                 RunStyle::Plain
+                | RunStyle::Flex
                 | RunStyle::Prayed
                 | RunStyle::Secret
                 | RunStyle::Latin
@@ -345,6 +346,7 @@ fn native_spoken(out: &[Block], on: bool) -> String {
             .replace('℣', "Versicle")
             .replace('℟', "Response");
         let marker = match b.kind {
+            BlockKind::Antiphon | BlockKind::AnnouncedAntiphon if b.marker.is_empty() => String::new(),
             BlockKind::Antiphon | BlockKind::AnnouncedAntiphon => "Antiphon.".to_string(),
             BlockKind::Versicle | BlockKind::Response => {
                 b.marker.replace("℣.", "Versicle.").replace("℟.", "Response.").replace('℣', "Versicle").replace('℟', "Response")
@@ -769,7 +771,7 @@ fn a_blessing_runs_its_label_in_close_under_its_ask() {
 }
 
 #[test]
-fn an_invitatory_sets_its_strophes_as_verses_and_glosses_its_half() {
+fn an_invitatory_marks_its_first_saying_and_sets_its_strophes_as_verses() {
     let out = blocks(&elem(
         ElementType::Invitatory,
         "Ant. The King unto whom all live, * O come, let us worship.\nO come, let us sing unto the Lord: † let us heartily rejoice.\nAnt. O come, let us worship.\nFor the Lord is a great God.",
@@ -778,6 +780,10 @@ fn an_invitatory_sets_its_strophes_as_verses_and_glosses_its_half() {
     assert_eq!(kinds, [BlockKind::Antiphon, BlockKind::Verse, BlockKind::Antiphon, BlockKind::Verse], "{out:#?}");
     // The first strophe opens on the initial, as render-html's; the rest are unnumbered verses.
     assert!(out[1].drop_cap && !out[3].drop_cap && out[3].marker.is_empty());
-    assert_eq!(out[0].marker_gloss.map(|g| g.title), Some("Antiphon"));
-    assert_eq!(out[2].marker_gloss.map(|g| g.title), Some("Half of the invitatory"));
+    // "Ant." marks the first saying only; the repeats stand unmarked, as the web's.
+    assert_eq!((out[0].marker.as_str(), out[0].marker_gloss.map(|g| g.title)), ("Ant.", Some("Invitatory")));
+    assert!(out[2].marker.is_empty() && out[2].marker_gloss.is_none());
+    // The † is its own quiet run, as the web's `.flex`.
+    assert_eq!(styles(&out[1]), [RunStyle::Plain, RunStyle::Flex, RunStyle::Plain]);
+    assert_eq!(out[1].runs[1].text, "†");
 }

@@ -92,6 +92,9 @@ func runs(_ block: BlockView, _ style: TextStyle, color: Color, _ p: Palette, _ 
             // web's `.mediant` (Garamond draws its asterisk high, as a footnote mark).
             a[.foregroundColor] = UIColor(p.muted)
             a[.baselineOffset] = -0.25 * size
+        case .flex:
+            // The flex † is quiet as the mediant is, on the line (the web's `.flex`).
+            a[.foregroundColor] = UIColor(p.muted)
         case .secret:
             // Words not said aloud.
             a[.foregroundColor] = UIColor(p.unsaid)
@@ -269,6 +272,10 @@ func proseSpec(_ block: BlockView, _ p: Palette, _ o: Ornament, _ m: Metrics, fl
     }
 
     switch block.kind {
+    case .antiphon where block.marker.isEmpty:
+        // The invitatory's repeats carry no "Ant.": each opens where "Ant." stands, out from the
+        // strophes' edge, and a wrap hangs as the antiphon's does (the web's `.antiphon-repeat`).
+        spec.restIndent = 21.6 * m.type
     case .antiphon, .announcedAntiphon:
         // Body antiphons hang left: the sigil opens the line, wrapped lines clear it. An announcement's
         // opening words stand centred over the psalm's label, as the web's `.antiphon-announce`.
@@ -614,7 +621,8 @@ func spoken(_ block: BlockView) -> String {
     if let first = words.first { words = first.uppercased() + words.dropFirst() }
     let marker: String
     switch block.kind {
-    case .antiphon, .announcedAntiphon: marker = "Antiphon."
+    // The invitatory's unmarked repeats are said as the web says them, without the name.
+    case .antiphon, .announcedAntiphon: marker = block.marker.isEmpty ? "" : "Antiphon."
     case .versicle, .response: marker = block.marker.replacingOccurrences(of: "℣.", with: "Versicle.").replacingOccurrences(of: "℟.", with: "Response.").replacingOccurrences(of: "℣", with: "Versicle").replacingOccurrences(of: "℟", with: "Response")
     case .verse: marker = ""
     case .score:

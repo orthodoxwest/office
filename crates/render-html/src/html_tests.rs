@@ -515,13 +515,15 @@ fn an_invitatory_sets_its_antiphon_lines_as_antiphons() {
     );
     invitatory.label = "Psalm 94\u{a0}(95)".into();
     let got = render(&invitatory);
-    assert_eq!(got.matches("<p class=\"antiphon\">").count(), 2, "{got}");
+    // "Ant." marks the first saying only, its note naming the invitatory's repeats; the
+    // repeats stand unmarked, as the Diurnal prints them.
+    assert_eq!(got.matches("<p class=\"antiphon\">").count(), 1, "{got}");
+    assert_eq!(got.matches("<span aria-hidden=\"true\">Ant.</span>").count(), 1, "{got}");
+    has(&got, "data-gloss-title=\"Invitatory\"");
+    has(&got, "<p class=\"antiphon antiphon-repeat\">O come, let us worship.</p>");
     // The psalm's strophes are set as a psalm's unnumbered verses, the first on the initial.
     assert_eq!(got.matches("<div class=\"psalm-verses\"><p class=\"verse\">").count(), 1, "{got}");
     lacks(&got, "plain-line");
-    // The half said between the strophes is glossed as the half.
-    has(&got, "data-gloss-title=\"Half of the invitatory\"");
-    assert_eq!(got.matches("data-gloss-title=\"Antiphon\"").count(), 1, "{got}");
     has(&got, "<h3 class=\"item-label\">");
     // Its label is set as a psalm's: the Septuagint number, the Hebrew one muted.
     has(&got, "<span class=\"psalm-num\">94");
