@@ -406,3 +406,507 @@ And their feet were straight feet; and the sole of their feet was like the sole 
 # SOURCE: King James Version (1611), Ezekiel 1:10-12
 !Ezek. 1:10-12
 As for the likeness of their faces, they four had the face of a man, and the face of a lion, on the right side: and they four had the face of an ox on the left side; they four also had the face of an eagle. Thus were their faces: and their wings were stretched upward; two wings of every one were joined one to another, and two covered their bodies. And they went every one straight forward: whither the spirit was to go, they went; and they turned not when they went.
+
+# ==============================================================================
+# SECOND SUNDAY AFTER EPIPHANY — 2 Corinthians 1:1-14
+# ==============================================================================
+
+[epiphany-2-i]
+# SOURCE: King James Version (1611), 2 Corinthians 1:1-4
+!2 Cor. 1:1-4
+Paul, an apostle of Jesus Christ by the will of God, and Timothy our brother, unto the church of God which is at Corinth, with all the saints which are in all Achaia: grace be to you and peace from God our Father, and from the Lord Jesus Christ. Blessed be God, even the Father of our Lord Jesus Christ, the Father of mercies, and the God of all comfort; who comforteth us in all our tribulation, that we may be able to comfort them which are in any trouble, by the comfort wherewith we ourselves are comforted of God.
+
+[epiphany-2-ii]
+# SOURCE: King James Version (1611), 2 Corinthians 1:5-7
+!2 Cor. 1:5-7
+For as the sufferings of Christ abound in us, so our consolation also aboundeth by Christ. And whether we be afflicted, it is for your consolation and salvation, which is effectual in the enduring of the same sufferings which we also suffer: or whether we be comforted, it is for your consolation and salvation. And our hope of you is stedfast, knowing, that as ye are partakers of the sufferings, so shall ye be also of the consolation.
+
+[epiphany-2-iii]
+# SOURCE: King James Version (1611), 2 Corinthians 1:8-11
+!2 Cor. 1:8-11
+For we would not, brethren, have you ignorant of our trouble which came to us in Asia, that we were pressed out of measure, above strength, insomuch that we despaired even of life: but we had the sentence of death in ourselves, that we should not trust in ourselves, but in God which raiseth the dead: who delivered us from so great a death, and doth deliver: in whom we trust that he will yet deliver us; ye also helping together by prayer for us, that for the gift bestowed upon us by the means of many persons thanks may be given by many on our behalf.
+
+[epiphany-2-iv]
+# SOURCE: King James Version (1611), 2 Corinthians 1:12-14
+!2 Cor. 1:12-14
+For our rejoicing is this, the testimony of our conscience, that in simplicity and godly sincerity, not with fleshly wisdom, but by the grace of God, we have had our conversation in the world, and more abundantly to you-ward. For we write none other things unto you, than what ye read or acknowledge; and I trust ye shall acknowledge even to the end; as also ye have acknowledged us in part, that we are your rejoicing, even as ye also are ours in the day of the Lord Jesus.
+
+# ==============================================================================
+# THIRD SUNDAY AFTER EPIPHANY — Galatians 1:1-12
+# ==============================================================================
+
+[epiphany-3-i]
+# SOURCE: King James Version (1611), Galatians 1:1-5
+!Gal. 1:1-5
+Paul, an apostle, (not of men, neither by man, but by Jesus Christ, and God the Father, who raised him from the dead;) and all the brethren which are with me, unto the churches of Galatia: grace be to you and peace from God the Father, and from our Lord Jesus Christ, who gave himself for our sins, that he might deliver us from this present evil world, according to the will of God and our Father: to whom be glory for ever and ever. Amen.
+
+[epiphany-3-ii]
+# SOURCE: King James Version (1611), Galatians 1:6-8
+!Gal. 1:6-8
+I marvel that ye are so soon removed from him that called you into the grace of Christ unto another gospel: which is not another; but there be some that trouble you, and would pervert the gospel of Christ. But though we, or an angel from heaven, preach any other gospel unto you than that which we have preached unto you, let him be accursed.
+
+[epiphany-3-iii]
+# SOURCE: King James Version (1611), Galatians 1:9, 10
+!Gal. 1:9, 10
+As we said before, so say I now again, If any man preach any other gospel unto you than that ye have received, let him be accursed. For do I now persuade men, or God? or do I seek to please men? for if I yet pleased men, I should not be the servant of Christ.
+
+[epiphany-3-iv]
+# SOURCE: King James Version (1611), Galatians 1:11, 12
+!Gal. 1:11, 12
+But I certify you, brethren, that the gospel which was preached of me is not after man. For I neither received it of man, neither was I taught it, but by the revelation of Jesus Christ.
+
+# ==============================================================================
+# FOURTH SUNDAY AFTER EPIPHANY — Ephesians 1:1-14
+# ==============================================================================
+
+[epiphany-4-i]
+# SOURCE: King James Version (1611), Ephesians 1:1-4
+!Ephes. 1:1-4
+Paul, an apostle of Jesus Christ by the will of God, to the saints which are at Ephesus, and to the faithful in Christ Jesus: grace be to you, and peace, from God our Father, and from the Lord Jesus Christ. Blessed be the God and Father of our Lord Jesus Christ, who hath blessed us with all spiritual blessings in heavenly places in Christ: according as he hath chosen us in him before the foundation of the world, that we should be holy and without blame before him in love.
+
+[epiphany-4-ii]
+# SOURCE: King James Version (1611), Ephesians 1:5-8
+!Ephes. 1:5-8
+Having predestinated us unto the adoption of children by Jesus Christ to himself, according to the good pleasure of his will, to the praise of the glory of his grace, wherein he hath made us accepted in the beloved. In whom we have redemption through his blood, the forgiveness of sins, according to the riches of his grace; wherein he hath abounded toward us in all wisdom and prudence.
+
+[epiphany-4-iii]
+# SOURCE: King James Version (1611), Ephesians 1:9-11
+!Ephes. 1:9-11
+Having made known unto us the mystery of his will, according to his good pleasure which he hath purposed in himself: that in the dispensation of the fulness of times he might gather together in one all things in Christ, both which are in heaven, and which are on earth; even in him: in whom also we have obtained an inheritance, being predestinated according to the purpose of him who worketh all things after the counsel of his own will.
+
+[epiphany-4-iv]
+# SOURCE: King James Version (1611), Ephesians 1:12-14
+!Ephes. 1:12-14
+That we should be to the praise of his glory, who first trusted in Christ. In whom ye also trusted, after that ye heard the word of truth, the gospel of your salvation: in whom also after that ye believed, ye were sealed with that holy Spirit of promise, which is the earnest of our inheritance until the redemption of the purchased possession, unto the praise of his glory.
+
+# ==============================================================================
+# FIFTH SUNDAY AFTER EPIPHANY — Philippians 1:1-11
+# ==============================================================================
+
+[epiphany-5-i]
+# SOURCE: King James Version (1611), Philippians 1:1-4
+!Phil. 1:1-4
+Paul and Timotheus, the servants of Jesus Christ, to all the saints in Christ Jesus which are at Philippi, with the bishops and deacons: grace be unto you, and peace, from God our Father, and from the Lord Jesus Christ. I thank my God upon every remembrance of you, always in every prayer of mine for you all making request with joy.
+
+[epiphany-5-ii]
+# SOURCE: King James Version (1611), Philippians 1:5-7
+!Phil. 1:5-7
+For your fellowship in the gospel from the first day until now; being confident of this very thing, that he which hath begun a good work in you will perform it until the day of Jesus Christ: even as it is meet for me to think this of you all, because I have you in my heart; inasmuch as both in my bonds, and in the defence and confirmation of the gospel, ye all are partakers of my grace.
+
+[epiphany-5-iii]
+# SOURCE: King James Version (1611), Philippians 1:8, 9
+!Phil. 1:8, 9
+For God is my record, how greatly I long after you all in the bowels of Jesus Christ. And this I pray, that your love may abound yet more and more in knowledge and in all judgment.
+
+[epiphany-5-iv]
+# SOURCE: King James Version (1611), Philippians 1:10, 11
+!Phil. 1:10, 11
+That ye may approve things that are excellent; that ye may be sincere and without offence till the day of Christ; being filled with the fruits of righteousness, which are by Jesus Christ, unto the glory and praise of God.
+
+# ==============================================================================
+# SIXTH SUNDAY AFTER EPIPHANY — Hebrews 1:1-14
+# ==============================================================================
+
+[epiphany-6-i]
+# SOURCE: King James Version (1611), Hebrews 1:1-4
+!Heb. 1:1-4
+God, who at sundry times and in divers manners spake in time past unto the fathers by the prophets, hath in these last days spoken unto us by his Son, whom he hath appointed heir of all things, by whom also he made the worlds; who being the brightness of his glory, and the express image of his person, and upholding all things by the word of his power, when he had by himself purged our sins, sat down on the right hand of the Majesty on high; being made so much better than the angels, as he hath by inheritance obtained a more excellent name than they.
+
+[epiphany-6-ii]
+# SOURCE: King James Version (1611), Hebrews 1:5-7
+!Heb. 1:5-7
+For unto which of the angels said he at any time, Thou art my Son, this day have I begotten thee? And again, I will be to him a Father, and he shall be to me a Son? And again, when he bringeth in the firstbegotten into the world, he saith, And let all the angels of God worship him. And of the angels he saith, Who maketh his angels spirits, and his ministers a flame of fire.
+
+[epiphany-6-iii]
+# SOURCE: King James Version (1611), Hebrews 1:8-10
+!Heb. 1:8-10
+But unto the Son he saith, Thy throne, O God, is for ever and ever: a sceptre of righteousness is the sceptre of thy kingdom. Thou hast loved righteousness, and hated iniquity; therefore God, even thy God, hath anointed thee with the oil of gladness above thy fellows. And, Thou, Lord, in the beginning hast laid the foundation of the earth; and the heavens are the works of thine hands.
+
+[epiphany-6-iv]
+# SOURCE: King James Version (1611), Hebrews 1:11-14
+!Heb. 1:11-14
+They shall perish; but thou remainest; and they all shall wax old as doth a garment; and as a vesture shalt thou fold them up, and they shall be changed: but thou art the same, and thy years shall not fail. But to which of the angels said he at any time, Sit on my right hand, until I make thine enemies thy footstool? Are they not all ministering spirits, sent forth to minister for them who shall be heirs of salvation?
+
+# ==============================================================================
+# LAETARE SUNDAY (FOURTH SUNDAY IN LENT) — Exodus 3:1-15
+# ==============================================================================
+
+[laetare-sunday-i]
+# SOURCE: King James Version (1611), Exodus 3:1-4
+!Exod. 3:1-4
+Now Moses kept the flock of Jethro his father in law, the priest of Midian: and he led the flock to the backside of the desert, and came to the mountain of God, even to Horeb. And the angel of the LORD appeared unto him in a flame of fire out of the midst of a bush: and he looked, and, behold, the bush burned with fire, and the bush was not consumed. And Moses said, I will now turn aside, and see this great sight, why the bush is not burnt. And when the LORD saw that he turned aside to see, God called unto him out of the midst of the bush, and said, Moses, Moses. And he said, Here am I.
+
+[laetare-sunday-ii]
+# SOURCE: King James Version (1611), Exodus 3:5-8
+!Exod. 3:5-8
+And he said, Draw not nigh hither: put off thy shoes from off thy feet, for the place whereon thou standest is holy ground. Moreover he said, I am the God of thy father, the God of Abraham, the God of Isaac, and the God of Jacob. And Moses hid his face; for he was afraid to look upon God. And the LORD said, I have surely seen the affliction of my people which are in Egypt, and have heard their cry by reason of their taskmasters; for I know their sorrows; and I am come down to deliver them out of the hand of the Egyptians, and to bring them up out of that land unto a good land and a large, unto a land flowing with milk and honey; unto the place of the Canaanites, and the Hittites, and the Amorites, and the Perizzites, and the Hivites, and the Jebusites.
+
+[laetare-sunday-iii]
+# SOURCE: King James Version (1611), Exodus 3:9-12
+!Exod. 3:9-12
+Now therefore, behold, the cry of the children of Israel is come unto me: and I have also seen the oppression wherewith the Egyptians oppress them. Come now therefore, and I will send thee unto Pharaoh, that thou mayest bring forth my people the children of Israel out of Egypt. And Moses said unto God, Who am I, that I should go unto Pharaoh, and that I should bring forth the children of Israel out of Egypt? And he said, Certainly I will be with thee; and this shall be a token unto thee, that I have sent thee: When thou hast brought forth the people out of Egypt, ye shall serve God upon this mountain.
+
+[laetare-sunday-iv]
+# SOURCE: King James Version (1611), Exodus 3:13-15
+!Exod. 3:13-15
+And Moses said unto God, Behold, when I come unto the children of Israel, and shall say unto them, The God of your fathers hath sent me unto you; and they shall say to me, What is his name? what shall I say unto them? And God said unto Moses, I AM THAT I AM: and he said, Thus shalt thou say unto the children of Israel, I AM hath sent me unto you. And God said moreover unto Moses, Thus shalt thou say unto the children of Israel, The LORD God of your fathers, the God of Abraham, the God of Isaac, and the God of Jacob, hath sent me unto you: this is my name for ever, and this is my memorial unto all generations.
+
+# ==============================================================================
+# THIRD SUNDAY AFTER EASTER — Revelation 1:1-19
+# ==============================================================================
+
+[easter-3-i]
+# SOURCE: King James Version (1611), Revelation 1:1-5
+!Rev. 1:1-5
+The Revelation of Jesus Christ, which God gave unto him, to shew unto his servants things which must shortly come to pass; and he sent and signified it by his angel unto his servant John: who bare record of the word of God, and of the testimony of Jesus Christ, and of all things that he saw. Blessed is he that readeth, and they that hear the words of this prophecy, and keep those things which are written therein: for the time is at hand. John to the seven churches which are in Asia: Grace be unto you, and peace, from him which is, and which was, and which is to come; and from the seven Spirits which are before his throne; and from Jesus Christ, who is the faithful witness, and the first begotten of the dead, and the prince of the kings of the earth. Unto him that loved us, and washed us from our sins in his own blood.
+
+[easter-3-ii]
+# SOURCE: King James Version (1611), Revelation 1:6-10
+!Rev. 1:6-10
+And hath made us kings and priests unto God and his Father; to him be glory and dominion for ever and ever. Amen. Behold, he cometh with clouds; and every eye shall see him, and they also which pierced him: and all kindreds of the earth shall wail because of him. Even so, Amen. I am Alpha and Omega, the beginning and the ending, saith the Lord, which is, and which was, and which is to come, the Almighty. I John, who also am your brother, and companion in tribulation, and in the kingdom and patience of Jesus Christ, was in the isle that is called Patmos, for the word of God, and for the testimony of Jesus Christ. I was in the Spirit on the Lord's day, and heard behind me a great voice, as of a trumpet.
+
+[easter-3-iii]
+# SOURCE: King James Version (1611), Revelation 1:11-15
+!Rev. 1:11-15
+Saying, I am Alpha and Omega, the first and the last: and, What thou seest, write in a book, and send it unto the seven churches which are in Asia; unto Ephesus, and unto Smyrna, and unto Pergamos, and unto Thyatira, and unto Sardis, and unto Philadelphia, and unto Laodicea. And I turned to see the voice that spake with me. And being turned, I saw seven golden candlesticks; and in the midst of the seven candlesticks one like unto the Son of man, clothed with a garment down to the foot, and girt about the paps with a golden girdle. His head and his hairs were white like wool, as white as snow; and his eyes were as a flame of fire; and his feet like unto fine brass, as if they burned in a furnace; and his voice as the sound of many waters.
+
+[easter-3-iv]
+# SOURCE: King James Version (1611), Revelation 1:16-19
+!Rev. 1:16-19
+And he had in his right hand seven stars: and out of his mouth went a sharp twoedged sword: and his countenance was as the sun shineth in his strength. And when I saw him, I fell at his feet as dead. And he laid his right hand upon me, saying unto me, Fear not; I am the first and the last: I am he that liveth, and was dead; and, behold, I am alive for evermore, Amen; and have the keys of hell and of death. Write the things which thou hast seen, and the things which are, and the things which shall be hereafter.
+
+# ==============================================================================
+# FOURTH SUNDAY AFTER EASTER — James 1:1-16
+# ==============================================================================
+
+[easter-4-i]
+# SOURCE: King James Version (1611), James 1:1-4
+!James 1:1-4
+James, a servant of God and of the Lord Jesus Christ, to the twelve tribes which are scattered abroad, greeting. My brethren, count it all joy when ye fall into divers temptations; knowing this, that the trying of your faith worketh patience. But let patience have her perfect work, that ye may be perfect and entire, wanting nothing.
+
+[easter-4-ii]
+# SOURCE: King James Version (1611), James 1:5-8
+!James 1:5-8
+If any of you lack wisdom, let him ask of God, that giveth to all men liberally, and upbraideth not; and it shall be given him. But let him ask in faith, nothing wavering. For he that wavereth is like a wave of the sea driven with the wind and tossed. For let not that man think that he shall receive any thing of the Lord. A double minded man is unstable in all his ways.
+
+[easter-4-iii]
+# SOURCE: King James Version (1611), James 1:9-12
+!James 1:9-12
+Let the brother of low degree rejoice in that he is exalted: but the rich, in that he is made low: because as the flower of the grass he shall pass away. For the sun is no sooner risen with a burning heat, but it withereth the grass, and the flower thereof falleth, and the grace of the fashion of it perisheth: so also shall the rich man fade away in his ways. Blessed is the man that endureth temptation: for when he is tried, he shall receive the crown of life, which the Lord hath promised to them that love him.
+
+[easter-4-iv]
+# SOURCE: King James Version (1611), James 1:13-16
+!James 1:13-16
+Let no man say when he is tempted, I am tempted of God: for God cannot be tempted with evil, neither tempteth he any man: but every man is tempted, when he is drawn away of his own lust, and enticed. Then when lust hath conceived, it bringeth forth sin: and sin, when it is finished, bringeth forth death. Do not err, my beloved brethren.
+
+# ==============================================================================
+# FIFTH SUNDAY AFTER EASTER — 1 Peter 1:1-12
+# ==============================================================================
+
+[easter-5-i]
+# SOURCE: King James Version (1611), 1 Peter 1:1-3
+!1 Pet. 1:1-3
+Peter, an apostle of Jesus Christ, to the strangers scattered throughout Pontus, Galatia, Cappadocia, Asia, and Bithynia, elect according to the foreknowledge of God the Father, through sanctification of the Spirit, unto obedience and sprinkling of the blood of Jesus Christ: Grace unto you, and peace, be multiplied. Blessed be the God and Father of our Lord Jesus Christ, which according to his abundant mercy hath begotten us again unto a lively hope by the resurrection of Jesus Christ from the dead.
+
+[easter-5-ii]
+# SOURCE: King James Version (1611), 1 Peter 1:4-6
+!1 Pet. 1:4-6
+To an inheritance incorruptible, and undefiled, and that fadeth not away, reserved in heaven for you, who are kept by the power of God through faith unto salvation ready to be revealed in the last time. Wherein ye greatly rejoice, though now for a season, if need be, ye are in heaviness through manifold temptations.
+
+[easter-5-iii]
+# SOURCE: King James Version (1611), 1 Peter 1:7-9
+!1 Pet. 1:7-9
+That the trial of your faith, being much more precious than of gold that perisheth, though it be tried with fire, might be found unto praise and honour and glory at the appearing of Jesus Christ: whom having not seen, ye love; in whom, though now ye see him not, yet believing, ye rejoice with joy unspeakable and full of glory: receiving the end of your faith, even the salvation of your souls.
+
+[easter-5-iv]
+# SOURCE: King James Version (1611), 1 Peter 1:10-12
+!1 Pet. 1:10-12
+Of which salvation the prophets have enquired and searched diligently, who prophesied of the grace that should come unto you: searching what, or what manner of time the Spirit of Christ which was in them did signify, when it testified beforehand the sufferings of Christ, and the glory that should follow. Unto whom it was revealed, that not unto themselves, but unto us they did minister the things, which are now reported unto you by them that have preached the gospel unto you with the Holy Ghost sent down from heaven; which things the angels desire to look into.
+
+# ==============================================================================
+# FOURTH SUNDAY AFTER PENTECOST — 2 Samuel 1:1-16
+# ==============================================================================
+
+[pentecost-4-i]
+# SOURCE: King James Version (1611), 2 Samuel 1:1-4
+!2 Sam. 1:1-4
+Now it came to pass after the death of Saul, when David was returned from the slaughter of the Amalekites, and David had abode two days in Ziklag; it came even to pass on the third day, that, behold, a man came out of the camp from Saul with his clothes rent, and earth upon his head: and so it was, when he came to David, that he fell to the earth, and did obeisance. And David said unto him, From whence comest thou? And he said unto him, Out of the camp of Israel am I escaped. And David said unto him, How went the matter? I pray thee, tell me. And he answered, That the people are fled from the battle, and many of the people also are fallen and dead; and Saul and Jonathan his son are dead also.
+
+[pentecost-4-ii]
+# SOURCE: King James Version (1611), 2 Samuel 1:5-8
+!2 Sam. 1:5-8
+And David said unto the young man that told him, How knowest thou that Saul and Jonathan his son be dead? And the young man that told him said, As I happened by chance upon mount Gilboa, behold, Saul leaned upon his spear; and, lo, the chariots and horsemen followed hard after him. And when he looked behind him, he saw me, and called unto me. And I answered, Here am I. And he said unto me, Who art thou? And I answered him, I am an Amalekite.
+
+[pentecost-4-iii]
+# SOURCE: King James Version (1611), 2 Samuel 1:9-12
+!2 Sam. 1:9-12
+He said unto me again, Stand, I pray thee, upon me, and slay me: for anguish is come upon me, because my life is yet whole in me. So I stood upon him, and slew him, because I was sure that he could not live after that he was fallen: and I took the crown that was upon his head, and the bracelet that was on his arm, and have brought them hither unto my lord. Then David took hold on his clothes, and rent them; and likewise all the men that were with him: and they mourned, and wept, and fasted until even, for Saul, and for Jonathan his son, and for the people of the LORD, and for the house of Israel; because they were fallen by the sword.
+
+[pentecost-4-iv]
+# SOURCE: King James Version (1611), 2 Samuel 1:13-16
+!2 Sam. 1:13-16
+And David said unto the young man that told him, Whence art thou? And he answered, I am the son of a stranger, an Amalekite. And David said unto him, How wast thou not afraid to stretch forth thine hand to destroy the LORD's anointed? And David called one of the young men, and said, Go near, and fall upon him. And he smote him that he died. And David said unto him, Thy blood be upon thy head; for thy mouth hath testified against thee, saying, I have slain the LORD's anointed.
+
+# ==============================================================================
+# SIXTH SUNDAY AFTER PENTECOST — 1 Kings 1:1-14
+# ==============================================================================
+
+[pentecost-6-i]
+# SOURCE: King James Version (1611), 1 Kings 1:1-4
+!1 Kings 1:1-4
+Now king David was old and stricken in years; and they covered him with clothes, but he gat no heat. Wherefore his servants said unto him, Let there be sought for my lord the king a young virgin: and let her stand before the king, and let her cherish him, and let her lie in thy bosom, that my lord the king may get heat. So they sought for a fair damsel throughout all the coasts of Israel, and found Abishag a Shunammite, and brought her to the king. And the damsel was very fair, and cherished the king, and ministered to him: but the king knew her not.
+
+[pentecost-6-ii]
+# SOURCE: King James Version (1611), 1 Kings 1:5-8
+!1 Kings 1:5-8
+Then Adonijah the son of Haggith exalted himself, saying, I will be king: and he prepared him chariots and horsemen, and fifty men to run before him. And his father had not displeased him at any time in saying, Why hast thou done so? and he also was a very goodly man; and his mother bare him after Absalom. And he conferred with Joab the son of Zeruiah, and with Abiathar the priest: and they following Adonijah helped him. But Zadok the priest, and Benaiah the son of Jehoiada, and Nathan the prophet, and Shimei, and Rei, and the mighty men which belonged to David, were not with Adonijah.
+
+[pentecost-6-iii]
+# SOURCE: King James Version (1611), 1 Kings 1:9-11
+!1 Kings 1:9-11
+And Adonijah slew sheep and oxen and fat cattle by the stone of Zoheleth, which is by Enrogel, and called all his brethren the king's sons, and all the men of Judah the king's servants: but Nathan the prophet, and Benaiah, and the mighty men, and Solomon his brother, he called not. Wherefore Nathan spake unto Bathsheba the mother of Solomon, saying, Hast thou not heard that Adonijah the son of Haggith doth reign, and David our lord knoweth it not?
+
+[pentecost-6-iv]
+# SOURCE: King James Version (1611), 1 Kings 1:12-14
+!1 Kings 1:12-14
+Now therefore come, let me, I pray thee, give thee counsel, that thou mayest save thine own life, and the life of thy son Solomon. Go and get thee in unto king David, and say unto him, Didst not thou, my lord, O king, swear unto thine handmaid, saying, Assuredly Solomon thy son shall reign after me, and he shall sit upon my throne? why then doth Adonijah reign? Behold, while thou yet talkest there with the king, I also will come in after thee, and confirm thy words.
+
+# ==============================================================================
+# EIGHTH SUNDAY AFTER PENTECOST — 2 Kings 1:1-12
+# ==============================================================================
+
+[pentecost-8-i]
+# SOURCE: King James Version (1611), 2 Kings 1:1-3
+!2 Kings 1:1-3
+Then Moab rebelled against Israel after the death of Ahab. And Ahaziah fell down through a lattice in his upper chamber that was in Samaria, and was sick: and he sent messengers, and said unto them, Go, enquire of Baalzebub the god of Ekron whether I shall recover of this disease. But the angel of the LORD said to Elijah the Tishbite, Arise, go up to meet the messengers of the king of Samaria, and say unto them, Is it not because there is not a God in Israel, that ye go to enquire of Baalzebub the god of Ekron?
+
+[pentecost-8-ii]
+# SOURCE: King James Version (1611), 2 Kings 1:4-6
+!2 Kings 1:4-6
+Now therefore thus saith the LORD, Thou shalt not come down from that bed on which thou art gone up, but shalt surely die. And Elijah departed. And when the messengers turned back unto him, he said unto them, Why are ye now turned back? And they said unto him, There came a man up to meet us, and said unto us, Go, turn again unto the king that sent you, and say unto him, Thus saith the LORD, Is it not because there is not a God in Israel, that thou sendest to enquire of Baalzebub the god of Ekron? therefore thou shalt not come down from that bed on which thou art gone up, but shalt surely die.
+
+[pentecost-8-iii]
+# SOURCE: King James Version (1611), 2 Kings 1:7-9
+!2 Kings 1:7-9
+And he said unto them, What manner of man was he which came up to meet you, and told you these words? And they answered him, He was an hairy man, and girt with a girdle of leather about his loins. And he said, It is Elijah the Tishbite. Then the king sent unto him a captain of fifty with his fifty. And he went up to him: and, behold, he sat on the top of an hill. And he spake unto him, Thou man of God, the king hath said, Come down.
+
+[pentecost-8-iv]
+# SOURCE: King James Version (1611), 2 Kings 1:10-12
+!2 Kings 1:10-12
+And Elijah answered and said to the captain of fifty, If I be a man of God, then let fire come down from heaven, and consume thee and thy fifty. And there came down fire from heaven, and consumed him and his fifty. Again also he sent unto him another captain of fifty with his fifty. And he answered and said unto him, O man of God, thus hath the king said, Come down quickly. And Elijah answered and said unto them, If I be a man of God, let fire come down from heaven, and consume thee and thy fifty. And the fire of God came down from heaven, and consumed him and his fifty.
+
+# ==============================================================================
+# THIRD SUNDAY OF AUGUST — Ecclesiastes 1:1-18
+# ==============================================================================
+
+[august-3-i]
+# SOURCE: King James Version (1611), Ecclesiastes 1:1-4
+!Eccles. 1:1-4
+The words of the Preacher, the son of David, king in Jerusalem. Vanity of vanities, saith the Preacher, vanity of vanities; all is vanity. What profit hath a man of all his labour which he taketh under the sun? One generation passeth away, and another generation cometh: but the earth abideth for ever.
+
+[august-3-ii]
+# SOURCE: King James Version (1611), Ecclesiastes 1:5-8
+!Eccles. 1:5-8
+The sun also ariseth, and the sun goeth down, and hasteth to his place where he arose. The wind goeth toward the south, and turneth about unto the north; it whirleth about continually, and the wind returneth again according to his circuits. All the rivers run into the sea; yet the sea is not full; unto the place from whence the rivers come, thither they return again. All things are full of labour; man cannot utter it: the eye is not satisfied with seeing, nor the ear filled with hearing.
+
+[august-3-iii]
+# SOURCE: King James Version (1611), Ecclesiastes 1:9-13
+!Eccles. 1:9-13
+The thing that hath been, it is that which shall be; and that which is done is that which shall be done: and there is no new thing under the sun. Is there any thing whereof it may be said, See, this is new? it hath been already of old time, which was before us. There is no remembrance of former things; neither shall there be any remembrance of things that are to come with those that shall come after. I the Preacher was king over Israel in Jerusalem. And I gave my heart to seek and search out by wisdom concerning all things that are done under heaven: this sore travail hath God given to the sons of man to be exercised therewith.
+
+[august-3-iv]
+# SOURCE: King James Version (1611), Ecclesiastes 1:14-18
+!Eccles. 1:14-18
+I have seen all the works that are done under the sun; and, behold, all is vanity and vexation of spirit. That which is crooked cannot be made straight: and that which is wanting cannot be numbered. I communed with mine own heart, saying, Lo, I am come to great estate, and have gotten more wisdom than all they that have been before me in Jerusalem: yea, my heart had great experience of wisdom and knowledge. And I gave my heart to know wisdom, and to know madness and folly: I perceived that this also is vexation of spirit. For in much wisdom is much grief: and he that increaseth knowledge increaseth sorrow.
+
+# ==============================================================================
+# FOURTH SUNDAY OF AUGUST — Wisdom 1:1-16 (KJV Apocrypha)
+# ==============================================================================
+
+[august-4-i]
+# SOURCE: King James Version Apocrypha (1611), Wisdom 1:1-4
+!Wisdom 1:1-4
+Love righteousness, ye that be judges of the earth: think of the Lord with a good heart, and in simplicity of heart seek him. For he will be found of them that tempt him not; and sheweth himself unto such as do not distrust him. For froward thoughts separate from God: and his power, when it is tried, reproveth the unwise. For into a malicious soul wisdom shall not enter; nor dwell in the body that is subject unto sin.
+
+[august-4-ii]
+# SOURCE: King James Version Apocrypha (1611), Wisdom 1:5-8
+!Wisdom 1:5-8
+For the holy spirit of discipline will flee deceit, and remove from thoughts that are without understanding, and will not abide when unrighteousness cometh in. For wisdom is a loving spirit; and will not acquit a blasphemer of his words: for God is witness of his reins, and a true beholder of his heart, and a hearer of his tongue. For the Spirit of the Lord filleth the world: and that which containeth all things hath knowledge of the voice. Therefore he that speaketh unrighteous things cannot be hid: neither shall vengeance, when it punisheth, pass by him.
+
+[august-4-iii]
+# SOURCE: King James Version Apocrypha (1611), Wisdom 1:9-12
+!Wisdom 1:9-12
+For inquisition shall be made into the counsels of the ungodly: and the sound of his words shall come unto the Lord for the manifestation of his wicked deeds. For the ear of jealousy heareth all things: and the noise of murmurings is not hid. Therefore beware of murmuring, which is unprofitable; and refrain your tongue from backbiting: for there is no word so secret, that shall go for nought: and the mouth that belieth slayeth the soul. Seek not death in the error of your life: and pull not upon yourselves destruction with the works of your hands.
+
+[august-4-iv]
+# SOURCE: King James Version Apocrypha (1611), Wisdom 1:13-16
+!Wisdom 1:13-16
+For God made not death: neither hath he pleasure in the destruction of the living. For he created all things, that they might have their being: and the generations of the world were healthful; and there is no poison of destruction in them, nor the kingdom of death upon the earth: (for righteousness is immortal:) but ungodly men with their works and words called it to them: for when they thought to have it their friend, they consumed to nought, and made a covenant with it, because they are worthy to take part with it.
+
+# ==============================================================================
+# FIFTH SUNDAY OF AUGUST — Ecclesiasticus 1:1-16 (KJV Apocrypha)
+# ==============================================================================
+
+[august-5-i]
+# SOURCE: King James Version Apocrypha (1611), Ecclesiasticus 1:1-4
+!Ecclus. 1:1-4
+All wisdom cometh from the Lord, and is with him for ever. Who can number the sand of the sea, and the drops of rain, and the days of eternity? Who can find out the height of heaven, and the breadth of the earth, and the deep, and wisdom? Wisdom hath been created before all things, and the understanding of prudence from everlasting.
+
+[august-5-ii]
+# SOURCE: King James Version Apocrypha (1611), Ecclesiasticus 1:5-8
+!Ecclus. 1:5-8
+The word of God most high is the fountain of wisdom; and her ways are everlasting commandments. To whom hath the root of wisdom been revealed? or who hath known her wise counsels? Unto whom hath the knowledge of wisdom been made manifest? and who hath understood her great experience? There is one wise and greatly to be feared, the Lord sitting upon his throne.
+
+[august-5-iii]
+# SOURCE: King James Version Apocrypha (1611), Ecclesiasticus 1:9-12
+!Ecclus. 1:9-12
+He created her, and saw her, and numbered her, and poured her out upon all his works. She is with all flesh according to his gift, and he hath given her to them that love him. The fear of the Lord is honour, and glory, and gladness, and a crown of rejoicing. The fear of the Lord maketh a merry heart, and giveth joy, and gladness, and a long life.
+
+[august-5-iv]
+# SOURCE: King James Version Apocrypha (1611), Ecclesiasticus 1:13-16
+!Ecclus. 1:13-16
+Whoso feareth the Lord, it shall go well with him at the last, and he shall find favour in the day of his death. To fear the Lord is the beginning of wisdom: and it was created with the faithful in the womb. She hath built an everlasting foundation with men, and she shall continue with their seed. To fear the Lord is fulness of wisdom, and filleth men with her fruits.
+
+# ==============================================================================
+# THIRD SUNDAY OF SEPTEMBER — Tobit 1:1-16 (KJV Apocrypha)
+# ==============================================================================
+
+[september-3-i]
+# SOURCE: King James Version Apocrypha (1611), Tobit 1:1-4
+!Tobit 1:1-4
+The book of the words of Tobit, son of Tobiel, the son of Ananiel, the son of Aduel, the son of Gabael, of the seed of Asael, of the tribe of Nephthali; who in the time of Enemessar king of the Assyrians was led captive out of Thisbe, which is at the right hand of that city, which is called properly Nephthali in Galilee above Aser. I Tobit have walked all the days of my life in the way of truth and justice, and I did many almsdeeds to my brethren, and my nation, who came with me to Nineve, into the land of the Assyrians. And when I was in mine own country, in the land of Israel, being but young, all the tribe of Nephthali my father fell from the house of Jerusalem, which was chosen out of all the tribes of Israel, that all the tribes should sacrifice there, where the temple of the habitation of the most High was consecrated and built for all ages.
+
+[september-3-ii]
+# SOURCE: King James Version Apocrypha (1611), Tobit 1:5-8
+!Tobit 1:5-8
+Now all the tribes which together revolted, and the house of my father Nephthali, sacrificed unto the heifer Baal. But I alone went often to Jerusalem at the feasts, as it was ordained unto all the people of Israel by an everlasting decree, having the firstfruits and tenths of increase, with that which was first shorn; and them gave I at the altar to the priests the children of Aaron. The first tenth part of all increase I gave to the sons of Aaron, who ministered at Jerusalem: another tenth part I sold away, and went, and spent it every year at Jerusalem: and the third I gave unto them to whom it was meet, as Debora my father's mother had commanded me, because I was left an orphan by my father.
+
+[september-3-iii]
+# SOURCE: King James Version Apocrypha (1611), Tobit 1:9-12
+!Tobit 1:9-12
+Furthermore, when I was come to the age of a man, I married Anna of mine own kindred, and of her I begat Tobias. And when we were carried away captives to Nineve, all my brethren and those that were of my kindred did eat of the bread of the Gentiles. But I kept myself from eating; because I remembered God with all my heart.
+
+[september-3-iv]
+# SOURCE: King James Version Apocrypha (1611), Tobit 1:13-16
+!Tobit 1:13-16
+And the most High gave me grace and favour before Enemessar, so that I was his purveyor. And I went into Media, and left in trust with Gabael, the brother of Gabrias, at Rages a city of Media ten talents of silver. Now when Enemessar was dead, Sennacherib his son reigned in his stead; whose estate was troubled, that I could not go into Media. And in the time of Enemessar I gave many alms to my brethren, and gave my bread to the hungry.
+
+# ==============================================================================
+# FOURTH SUNDAY OF SEPTEMBER — Judith 1:1-12 (KJV Apocrypha)
+# ==============================================================================
+
+[september-4-i]
+# SOURCE: King James Version Apocrypha (1611), Judith 1:1-3
+!Judith 1:1-3
+In the twelfth year of the reign of Nabuchodonosor, who reigned in Nineve, the great city; in the days of Arphaxad, which reigned over the Medes in Ecbatane, and built in Ecbatane walls round about of stones hewn three cubits broad and six cubits long, and made the height of the wall seventy cubits, and the breadth thereof fifty cubits: and set the towers thereof upon the gates of it, an hundred cubits high, and the breadth thereof in the foundation threescore cubits.
+
+[september-4-ii]
+# SOURCE: King James Version Apocrypha (1611), Judith 1:4-6
+!Judith 1:4-6
+And he made the gates thereof, even gates that were raised to the height of seventy cubits, and the breadth of them was forty cubits, for the going forth of his mighty armies, and for the setting in array of his footmen: even in those days king Nabuchodonosor made war with king Arphaxad in the great plain, which is the plain in the borders of Ragau. And there came unto him all they that dwelt in the hill country, and all that dwelt by Euphrates, and Tigris, and Hydaspes, and the plain of Arioch the king of the Elymeans, and very many nations of the sons of Chelod, assembled themselves to the battle.
+
+[september-4-iii]
+# SOURCE: King James Version Apocrypha (1611), Judith 1:7-9
+!Judith 1:7-9
+Then Nabuchodonosor king of the Assyrians sent unto all that dwelt in Persia, and to all that dwelt westward, and to those that dwelt in Cilicia, and Damascus, and Libanus, and Antilibanus, and to all that dwelt upon the sea coast, and to those among the nations that were of Carmel, and Galaad, and the higher Galilee, and the great plain of Esdrelom, and to all that were in Samaria and the cities thereof, and beyond Jordan unto Jerusalem, and Betane, and Chellus, and Kades, and the river of Egypt, and Taphnes, and Ramesse, and all the land of Gesem.
+
+[september-4-iv]
+# SOURCE: King James Version Apocrypha (1611), Judith 1:10-12
+!Judith 1:10-12
+Until ye come beyond Tanis and Memphis, and to all the inhabitants of Egypt, until ye come to the borders of Ethiopia. But all the inhabitants of the land made light of the commandment of Nabuchodonosor king of the Assyrians, neither went they with him to the battle; for they were not afraid of him: yea, he was before them as one man, and they sent away his ambassadors from them without effect, and with disgrace. Therefore Nabuchodonosor was very angry with all this country, and sware by his throne and kingdom, that he would surely be avenged upon all those coasts of Cilicia, and Damascus, and Syria, and that he would slay with the sword all the inhabitants of the land of Moab, and the children of Ammon, and all Judea, and all that were in Egypt, till ye come to the borders of the two seas.
+
+# ==============================================================================
+# FIFTH SUNDAY OF SEPTEMBER — Esther 1:1-12
+# ==============================================================================
+
+[september-5-i]
+# SOURCE: King James Version (1611), Esther 1:1-3
+!Esther 1:1-3
+Now it came to pass in the days of Ahasuerus, (this is Ahasuerus which reigned, from India even unto Ethiopia, over an hundred and seven and twenty provinces:) that in those days, when the king Ahasuerus sat on the throne of his kingdom, which was in Shushan the palace, in the third year of his reign, he made a feast unto all his princes and his servants; the power of Persia and Media, the nobles and princes of the provinces, being before him.
+
+[september-5-ii]
+# SOURCE: King James Version (1611), Esther 1:4-6
+!Esther 1:4-6
+When he shewed the riches of his glorious kingdom and the honour of his excellent majesty many days, even an hundred and fourscore days. And when these days were expired, the king made a feast unto all the people that were present in Shushan the palace, both unto great and small, seven days, in the court of the garden of the king's palace; where were white, green, and blue, hangings, fastened with cords of fine linen and purple to silver rings and pillars of marble: the beds were of gold and silver, upon a pavement of red, and blue, and white, and black, marble.
+
+[september-5-iii]
+# SOURCE: King James Version (1611), Esther 1:7-9
+!Esther 1:7-9
+And they gave them drink in vessels of gold, (the vessels being diverse one from another,) and royal wine in abundance, according to the state of the king. And the drinking was according to the law; none did compel: for so the king had appointed to all the officers of his house, that they should do according to every man's pleasure. Also Vashti the queen made a feast for the women in the royal house which belonged to king Ahasuerus.
+
+[september-5-iv]
+# SOURCE: King James Version (1611), Esther 1:10-12
+!Esther 1:10-12
+On the seventh day, when the heart of the king was merry with wine, he commanded Mehuman, Biztha, Harbona, Bigtha, and Abagtha, Zethar, and Carcas, the seven chamberlains that served in the presence of Ahasuerus the king, to bring Vashti the queen before the king with the crown royal, to shew the people and the princes her beauty: for she was fair to look on. But the queen Vashti refused to come at the king's commandment by his chamberlains: therefore was the king very wroth, and his anger burned in him.
+
+# ==============================================================================
+# FOURTH SUNDAY OF OCTOBER — 2 Maccabees 1:1-15 (KJV Apocrypha)
+# ==============================================================================
+
+[october-4-i]
+# SOURCE: King James Version Apocrypha (1611), 2 Maccabees 1:1-4
+!2 Macc. 1:1-4
+The brethren, the Jews that be at Jerusalem and in the land of Judea, wish unto the brethren, the Jews that are throughout Egypt, health and peace: God be gracious unto you, and remember his covenant that he made with Abraham, Isaac, and Jacob, his faithful servants; and give you all an heart to serve him, and to do his will, with a good courage and a willing mind; and open your hearts in his law and commandments, and send you peace.
+
+[october-4-ii]
+# SOURCE: King James Version Apocrypha (1611), 2 Maccabees 1:5-8
+!2 Macc. 1:5-8
+And hear your prayers, and be at one with you, and never forsake you in time of trouble. And now we be here praying for you. What time as Demetrius reigned, in the hundred threescore and ninth year, we the Jews wrote unto you in the extremity of trouble that came upon us in those years, from the time that Jason and his company revolted from the holy land and kingdom, and burned the porch, and shed innocent blood: then we prayed unto the Lord, and were heard; we offered also sacrifices and fine flour, and lighted the lamps, and set forth the loaves.
+
+[october-4-iii]
+# SOURCE: King James Version Apocrypha (1611), 2 Maccabees 1:9-12
+!2 Macc. 1:9-12
+And now see that ye keep the feast of tabernacles in the month Casleu. In the hundred fourscore and eighth year, the people that were at Jerusalem and in Judea, and the council, and Judas, sent greeting and health unto Aristobulus, king Ptolemeus' master, who was of the stock of the anointed priests, and to the Jews that were in Egypt: insomuch as God hath delivered us from great perils, we thank him highly, as having been in battle against a king. For he cast them out that fought within the holy city.
+
+[october-4-iv]
+# SOURCE: King James Version Apocrypha (1611), 2 Maccabees 1:13-15
+!2 Macc. 1:13-15
+For when the leader was come into Persia, and the army with him that seemed invincible, they were slain in the temple of Nanea by the deceit of Nanea's priests. For Antiochus, as though he would marry her, came into the place, and his friends that were with him, to receive money in name of a dowry. Which when the priests of Nanea had set forth, and he was entered with a small company into the compass of the temple, they shut the temple as soon as Antiochus was come in.
+
+# ==============================================================================
+# THIRD SUNDAY OF NOVEMBER — Daniel 1:1-16
+# ==============================================================================
+
+[november-3-i]
+# SOURCE: King James Version (1611), Daniel 1:1-4
+!Dan. 1:1-4
+In the third year of the reign of Jehoiakim king of Judah came Nebuchadnezzar king of Babylon unto Jerusalem, and besieged it. And the Lord gave Jehoiakim king of Judah into his hand, with part of the vessels of the house of God: which he carried into the land of Shinar to the house of his god; and he brought the vessels into the treasure house of his god. And the king spake unto Ashpenaz the master of his eunuchs, that he should bring certain of the children of Israel, and of the king's seed, and of the princes; children in whom was no blemish, but well favoured, and skilful in all wisdom, and cunning in knowledge, and understanding science, and such as had ability in them to stand in the king's palace, and whom they might teach the learning and the tongue of the Chaldeans.
+
+[november-3-ii]
+# SOURCE: King James Version (1611), Daniel 1:5-8
+!Dan. 1:5-8
+And the king appointed them a daily provision of the king's meat, and of the wine which he drank: so nourishing them three years, that at the end thereof they might stand before the king. Now among these were of the children of Judah, Daniel, Hananiah, Mishael, and Azariah: unto whom the prince of the eunuchs gave names: for he gave unto Daniel the name of Belteshazzar; and to Hananiah, of Shadrach; and to Mishael, of Meshach; and to Azariah, of Abednego. But Daniel purposed in his heart that he would not defile himself with the portion of the king's meat, nor with the wine which he drank: therefore he requested of the prince of the eunuchs that he might not defile himself.
+
+[november-3-iii]
+# SOURCE: King James Version (1611), Daniel 1:9-12
+!Dan. 1:9-12
+Now God had brought Daniel into favour and tender love with the prince of the eunuchs. And the prince of the eunuchs said unto Daniel, I fear my lord the king, who hath appointed your meat and your drink: for why should he see your faces worse liking than the children which are of your sort? then shall ye make me endanger my head to the king. Then said Daniel to Melzar, whom the prince of the eunuchs had set over Daniel, Hananiah, Mishael, and Azariah, Prove thy servants, I beseech thee, ten days; and let them give us pulse to eat, and water to drink.
+
+[november-3-iv]
+# SOURCE: King James Version (1611), Daniel 1:13-16
+!Dan. 1:13-16
+Then let our countenances be looked upon before thee, and the countenance of the children that eat of the portion of the king's meat: and as thou seest, deal with thy servants. So he consented to them in this matter, and proved them ten days. And at the end of ten days their countenances appeared fairer and fatter in flesh than all the children which did eat the portion of the king's meat. Thus Melzar took away the portion of their meat, and the wine that they should drink; and gave them pulse.
+
+# ==============================================================================
+# FOURTH SUNDAY OF NOVEMBER (MINOR PROPHETS) — Hosea 1:1-11
+# ==============================================================================
+
+[november-4-i]
+# SOURCE: King James Version (1611), Hosea 1:1-3
+!Hosea 1:1-3
+The word of the LORD that came unto Hosea, the son of Beeri, in the days of Uzziah, Jotham, Ahaz, and Hezekiah, kings of Judah, and in the days of Jeroboam the son of Joash, king of Israel. The beginning of the word of the LORD by Hosea. And the LORD said to Hosea, Go, take unto thee a wife of whoredoms and children of whoredoms: for the land hath committed great whoredom, departing from the LORD. So he went and took Gomer the daughter of Diblaim; which conceived, and bare him a son.
+
+[november-4-ii]
+# SOURCE: King James Version (1611), Hosea 1:4-6
+!Hosea 1:4-6
+And the LORD said unto him, Call his name Jezreel; for yet a little while, and I will avenge the blood of Jezreel upon the house of Jehu, and will cause to cease the kingdom of the house of Israel. And it shall come to pass at that day, that I will break the bow of Israel in the valley of Jezreel. And she conceived again, and bare a daughter. And God said unto him, Call her name Loruhamah: for I will no more have mercy upon the house of Israel; but I will utterly take them away.
+
+[november-4-iii]
+# SOURCE: King James Version (1611), Hosea 1:7-9
+!Hosea 1:7-9
+But I will have mercy upon the house of Judah, and will save them by the LORD their God, and will not save them by bow, nor by sword, nor by battle, by horses, nor by horsemen. Now when she had weaned Loruhamah, she conceived, and bare a son. Then said God, Call his name Loammi: for ye are not my people, and I will not be your God.
+
+[november-4-iv]
+# SOURCE: King James Version (1611), Hosea 1:10, 11
+!Hosea 1:10, 11
+Yet the number of the children of Israel shall be as the sand of the sea, which cannot be measured nor numbered; and it shall come to pass, that in the place where it was said unto them, Ye are not my people, there it shall be said unto them, Ye are the sons of the living God. Then shall the children of Judah and the children of Israel be gathered together, and appoint themselves one head, and they shall come up out of the land: for great shall be the day of Jezreel.

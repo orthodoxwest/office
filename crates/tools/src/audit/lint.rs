@@ -65,11 +65,11 @@ static VERSE_RANGE_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?:^|[:, 
 /// Each book as the Monastic Diurnal names it over a chapter or canticle: a
 /// point after an abbreviation, and the short books written out. Ecclesiasticus
 /// is "Ecclus." pending the ruling asked in #694 ("Ecclus." or "Sir.").
-const SCRIPTURE_BOOKS: [&str; 45] = [
-    "Gen.", "Exod.", "Deut.", "1 Sam.", "1 Chron.", "Tobit", "Judith", "Job", "Prov.", "Cant.", "Wisdom", "Ecclus.", "Isa.", "Jer.",
-    "Lam.", "Ezek.", "Dan.", "Hosea", "Joel", "Hab.", "Zeph.", "Zech.", "Mal.", "1 Macc.", "Matt.", "Mark", "Luke", "John", "Acts", "Rom.",
-    "1 Cor.", "2 Cor.", "Gal.", "Ephes.", "Phil.", "Col.", "1 Thess.", "1 Tim.", "2 Tim.", "Titus", "Heb.", "James", "1 Pet.", "1 John",
-    "Rev.",
+const SCRIPTURE_BOOKS: [&str; 51] = [
+    "Gen.", "Exod.", "Deut.", "1 Sam.", "2 Sam.", "1 Kings", "2 Kings", "1 Chron.", "Tobit", "Judith", "Esther", "Job", "Prov.", "Eccles.",
+    "Cant.", "Wisdom", "Ecclus.", "Isa.", "Jer.", "Lam.", "Ezek.", "Dan.", "Hosea", "Joel", "Hab.", "Zeph.", "Zech.", "Mal.", "1 Macc.",
+    "2 Macc.", "Matt.", "Mark", "Luke", "John", "Acts", "Rom.", "1 Cor.", "2 Cor.", "Gal.", "Ephes.", "Phil.", "Col.", "1 Thess.",
+    "1 Tim.", "2 Tim.", "Titus", "Heb.", "James", "1 Pet.", "1 John", "Rev.",
 ];
 static INDEXED_ANTIPHON_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"/psalm-antiphon(-[0-9]+)?$").expect("valid regex"));
 
