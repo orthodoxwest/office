@@ -913,3 +913,423 @@ R. Thanks be to God.
 # SOURCE: King James Version (Matthew 28:6; St. Benedict Breviary p. 39)
 V. The Lord is risen, alleluia.
 R. As he said unto you, alleluia.
+
+# --- Seasonal Matins Invitatories (verbatim St. Benedict Breviary / Traditional Western Breviary) ---
+
+[invitatory-advent]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 97 (Advent until III Sunday exclusive)
+The Lord, the King that is to come, * O come, let us worship.
+
+[invitatory-christmas]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 150 (Nativity of Our Lord)
+Unto us Christ is born. * O come, let us worship.
+
+[invitatory-epiphany]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 217 (Epiphany of Our Lord)
+Christ is manifested unto us. * O come, let us worship.
+
+[invitatory-lent-sunday]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 321 (Sundays in Lent I-IV)
+It shall not be lost labour that ye haste to rise up early: * For the Lord hath promised a crown unto them that watch.
+
+[invitatory-passiontide]
+# SOURCE: 1662 Book of Common Prayer (Psalm 95:8); St. Benedict Breviary p. 379 (Passiontide)
+To-day if ye will hear the voice of the Lord, * Harden not your hearts.
+
+[invitatory-easter]
+# SOURCE: King James Version (Luke 24:34); St. Benedict Breviary p. 399 (Easter Day and Octave)
+The Lord is risen indeed, * Alleluia.
+
+[invitatory-paschal-feria]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 428 (Paschaltide)
+Alleluia, alleluia, * alleluia.
+
+[invitatory-ascension]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 452 (Ascension and Octave)
+Alleluia, Christ the Lord ascending into heaven, * O come, let us worship, alleluia.
+
+[invitatory-pentecost]
+# SOURCE: Traditional Western Breviary (Wisdom 1:7); St. Benedict Breviary p. 480 (Pentecost and Octave)
+Alleluia, the Spirit of the Lord filleth the world: * O come, let us worship, alleluia.
+
+[invitatory-trinity]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 506 (Trinity Sunday)
+The true God, One in Trinity and Trinity in Unity, * O come, let us worship.
+
+[invitatory-corpus-christi]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 519 (Corpus Christi and Octave)
+Let us worship Christ the King, Lord of the Nations, * Who giveth richness of spirit to them that eat of him.
+
+# --- Seasonal Matins Hymns (pre-1929 public-domain translations matching St. Benedict Breviary verbatim) ---
+
+[hymn-advent]
+# SOURCE: Laurence Housman, The English Hymnal (1906), No. 3 (Verbum supernum); St. Benedict Breviary p. 97
+Verbum supernum
+
+High Word of God, who once didst come,
+Leaving thy Father and thy home,
+To succour by thy birth our kind,
+When, towards thine advent, time declined,
+
+Pour light upon us from above,
+And fire our hearts with thy strong love,
+That, as we hear thy Gospel read,
+All fond desires may flee in dread;
+
+That, when thou comest from the skies,
+Great Judge, to open thine assize,
+To give each hidden sin its smart,
+And crown as kings the pure in heart,
+
+We be not set at thy left hand,
+Where sentence due would bid us stand.
+But with the Saints thy face may see,
+For ever wholly loving thee.
+
+Praise to the Father and the Son,
+Through all the ages as they run;
+And to the holy Paraclete
+Be praise with them and worship meet.
+
+Amen.
+
+[hymn-christmas]
+# SOURCE: T. A. Lacey, The English Hymnal (1906), No. 17 (Christe, Redemptor Omnium); St. Benedict Breviary p. 150
+Christe, Redemptor Omnium
+
+Jesu, the Father's only Son,
+Whose death for all redemption won,
+Before the worlds, of God Most High,
+Begotten all ineffably.
+
+The Father's Light and Splendour thou,
+Their endless Hope to thee that bow:
+Accept the prayers and praise to-day
+That through the world thy servants pay.
+
+Salvation's Author, call to mind
+Thou tookest the form of humankind,
+When of the Virgin undefiled
+Thou in a man's flesh becamest a Child.
+
+Thus testifies the present day
+Through every year in long array,
+That thou, salvation's source alone,
+Proceededst from the Father's throne.
+
+Whence sky, and stars, and sea's abyss,
+And earth, and all that therein is,
+Shall still, with laud and carol meet,
+The Author of thine Advent greet.
+
+And we who, by thy precious Blood
+From sin redeemed, are marked for God,
+On this, the day that saw thy Birth,
+Sing the new song of ransomed earth.
+
+For that thine advent glory be,
+O Jesus, Virgin-born, to thee;
+With Father, and with Holy Ghost,
+From men and from the heavenly host.
+
+Amen.
+
+[hymn-epiphany]
+# SOURCE: John Mason Neale, Hymnal Noted (1851) / English Hymnal (1906), No. 38 (Hostis Herodes impie); St. Benedict Breviary p. 217
+Hostis Herodes impie
+
+Why, impious Herod, vainly fear
+That Christ the Saviour cometh here?
+He takes not earthly realms away
+Who gives the crown that lasts for aye.
+
+To greet his birth the wise men went,
+Led by the star before them sent;
+Called on by light, towards Light they pressed,
+And by their gifts their God confessed.
+
+In holy Jordan's purest wave
+The heavenly Lamb vouchsafed to lave;
+That he, to whom was sin unknown,
+Might cleanse his people from their own.
+
+New miracle of power divine,
+The water reddens into wine;
+He spake the word, and poured the wave
+In other streams than nature gave.
+
+All glory, Lord, to thee we pay
+For thine Epiphany to-day;
+All glory, as is ever meet,
+To Father and to Paraclete.
+
+Amen.
+
+[hymn-lent]
+# SOURCE: John Mason Neale, Hymnal Noted (1851) / English Hymnal (1906), No. 64 (Ex more docti); St. Benedict Breviary p. 321
+Ex more docti
+
+The fast, as taught by holy lore,
+We keep in solemn course once more:
+The fast to all men known, and bound
+In forty days of yearly round.
+
+The law and seers that were of old
+In divers ways this Lent foretold,
+Which Christ, all seasons' King and guide,
+In after ages sanctified.
+
+More sparing therefore let us make
+The words we speak, the food we take,
+Our sleep and mirth,—and closer barred
+Be every sense in holy guard.
+
+In prayer together let us fall,
+And cry for mercy, one and all,
+And weep before the Judge's feet,
+And his avenging wrath entreat.
+
+Thy grace have we offended sore,
+By sins, O God, which we deplore;
+But pour upon us from on high,
+O pardoning One, thy clemency.
+
+Remember thou, though frail we be,
+That yet thine handiwork are we;
+Nor let the honour of thy Name
+Be by another put to shame.
+
+Forgive the sin that we have wrought;
+Increase the good that we have sought;
+That we at length, our wanderings o'er,
+May please thee here and evermore.
+
+We pray thee, Holy Trinity,
+One God, unchanging Unity,
+That we from this our abstinence
+May reap the fruits of penitence.
+
+Amen.
+
+[hymn-passiontide]
+# SOURCE: John Mason Neale, Hymnal Noted (1851) / English Hymnal (1906), No. 95 (Pange, lingua, gloriosi); St. Benedict Breviary pp. 380-381
+Pange, lingua, gloriosi
+
+Sing, my tongue, the glorious battle,
+Sing the last, the dread affray;
+O'er the Cross, the Victor's trophy,
+Sound the high triumphal lay,
+How, the pains of death enduring,
+Earth's Redeemer won the day.
+
+He, our Maker, deeply grieving
+That the first-made Adam fell,
+When he ate the fruit forbidden
+Whose reward was death and hell,
+Marked e'en then this Tree the ruin
+Of the first tree to dispel.
+
+Thus the work for our salvation
+He ordained to be done;
+To the traitor's art opposing
+Art yet deeper than his own:
+Thence the remedy procuring
+Whence the fatal wound begun.
+
+Therefore, when at length the fulness
+Of the appointed time was come,
+He was sent, the world's Creator,
+From the Father's heavenly home,
+And was found in human fashion,
+Offspring of the Virgin's womb.
+
+Lo! he lies, an Infant weeping,
+Where the narrow manger stands,
+While the Mother-Maid his members
+Wraps in mean and lowly bands,
+And the swaddling clothes is winding
+Round his helpless feet and hands.
+
+Praise and honour to the Father,
+Praise and honour to the Son,
+Praise and honour to the Spirit,
+Ever Three and ever One,
+One in might, and One in glory
+While eternal ages run.
+
+Amen.
+
+[hymn-easter]
+# SOURCE: John Mason Neale, Hymnal Noted (1851) (Rex sempiterne); St. Benedict Breviary p. 399
+Rex sempiterne
+
+O Christ, the heavens' eternal King,
+Creator, unto thee we sing,
+With God the Father ever One,
+Co-equal, co-eternal Son.
+
+Thy hand, when first the world began,
+Made in thine own pure image man,
+And linked to fleshly form of earth
+A living soul of heavenly birth.
+
+And when the envious crafty foe
+Had marred thy noblest work below,
+Thou didst our ruined state repair
+By deigning flesh thyself to wear.
+
+Once of a virgin born to save,
+And now new-born from death's dark grave,
+O Christ, thou bidst us rise with thee
+From death to immortality.
+
+Eternal Shepherd, thou art wont
+To cleanse thy chosen at the font,
+That mystic bath, that grave of sin,
+Where ransomed souls new life begin.
+
+Divine Redeemer, thou didst deign
+To bear for us the cross of pain,
+And gavest there thy blood to be
+The price of our eternity.
+
+To thee who, dead, again dost live,
+All glory, Lord, thy people give;
+All glory, as is ever meet,
+To Father and to Paraclete.
+
+Amen.
+
+[hymn-ascension]
+# SOURCE: John Mason Neale, Hymnal Noted (1851) / English Hymnal (1906), No. 141 (Aeterne Rex altissime); St. Benedict Breviary p. 452
+Aeterne Rex altissime
+
+Eternal Monarch, King most high,
+Whose Blood hath brought redemption nigh,
+By whom the death of Death was wrought,
+And conquering Grace's battle fought:
+
+Ascending to the throne of might,
+And seated at the Father's right,
+All power in heaven is Jesu's own,
+That here his manhood had not known.
+
+That so, in nature's triple frame,
+Each heavenly and each earthly name,
+And things in hell's abyss abhorred
+May bend the knee and own him Lord.
+
+Yea, Angels tremble when they see
+How changed is our humanity;
+That flesh hath purged what flesh had stained,
+And God, the Flesh of God, hath reigned.
+
+Be thou our joy and strong defence,
+Who art our future recompense:
+So shall the light that springs from thee
+Be ours through all eternity.
+
+O risen Christ, ascended Lord,
+All praise to thee let earth accord,
+Who art, while endless ages run,
+With Father and with Spirit One.
+
+Amen.
+
+[hymn-pentecost]
+# SOURCE: T. A. Lacey, The English Hymnal (1906), No. 150 (Jam Christus astra ascenderat); St. Benedict Breviary p. 480
+Jam Christus astra ascenderat
+
+When Christ our Lord had passed once more
+Into the heaven he left before,
+He sent a Comforter below
+The Father's promise to bestow.
+
+The solemn time was soon to fall
+Which told the number mystical;
+For since the resurrection day
+A week of weeks had passed away.
+
+At the third hour a rushing noise
+Came like the tempest's sudden voice,
+And mingled with the Apostles' prayer,
+Proclaiming loud that God was there.
+
+From out the Father's light it came,
+That beautiful and kindly flame,
+To kindle every Christian heart,
+And fervour of the Word impart.
+
+As then, O Lord, thou didst fulfil
+Each holy heart to do thy will,
+So now do thou our sins forgive
+And make the world in peace to live.
+
+To God the Father, God the Son,
+And God the Spirit, praise be done;
+May Christ the Lord upon us pour
+The Spirit's gift for evermore.
+
+Amen.
+
+[hymn-corpus-christi]
+# SOURCE: J. D. Chambers (1857) / The English Hymnal (1906), No. 324 (Sacris Solemnis); St. Benedict Breviary p. 519
+Sacris Solemnis
+
+At this our solemn feast
+Let holy joys abound,
+And from the inmost breast
+Let songs of praise resound;
+Let ancient rites depart,
+And all be new around
+In every deed, in voice, in heart.
+
+Remember we that night
+When, the last Supper spread,
+Christ, as we all believe,
+The lamb with leavenless bread
+Amongst his brethren shared
+And thus the law obeyed,
+Of old unto their sires declared.
+
+The typick lamb consumed,
+The Paschal feast complete,
+The Lord unto the Twelve
+His Body gave to eat;
+The whole to all, no less
+The whole to each, did mete
+With his own hands, as we confess.
+
+He gave them, weak and frail,
+His Flesh their food to be;
+On them, downcast and sad,
+His Blood bestowed he;
+And thus to them he spake,
+Receive this Cup from me,
+And all of you of this partake.
+
+When he this Sacrifice
+To institute did will,
+He to his priests alone
+That office to fulfil
+On this wise did confide,
+To whom pertaineth still
+To take, and to the rest divide.
+
+Lo! Angels' Bread is made
+The Bread of men to-day;
+The living Bread from heaven
+With figures doth away;
+O wondrous boon indeed!
+Though poor and lowly, may
+The servant on his Master feed.
+
+Thee therefore we implore,
+O Godhead, One in Three,
+So mayest thou visit us
+As we now worship thee;
+And lead us on thy way
+That we at last may see
+The light wherein thou dwellest aye.
+
+Amen.
