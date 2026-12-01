@@ -1,0 +1,458 @@
+# Benedictine Matins Non-Initium Sunday Nocturn I Scripture Continuations
+# (1611 King James Version / KJV Apocrypha). Public domain.
+
+# ==============================================================================
+# SECOND SUNDAY IN ADVENT — Isaiah 11:1-12
+# ==============================================================================
+
+[advent-2-i]
+# SOURCE: King James Version (1611), Isaiah 11:1-3
+!Isa. 11:1-3
+And there shall come forth a rod out of the stem of Jesse, and a Branch shall grow out of his roots: and the spirit of the LORD shall rest upon him, the spirit of wisdom and understanding, the spirit of counsel and might, the spirit of knowledge and of the fear of the LORD; and shall make him of quick understanding in the fear of the LORD: and he shall not judge after the sight of his eyes, neither reprove after the hearing of his ears.
+
+[advent-2-ii]
+# SOURCE: King James Version (1611), Isaiah 11:4-6
+!Isa. 11:4-6
+But with righteousness shall he judge the poor, and reprove with equity for the meek of the earth: and he shall smite the earth with the rod of his mouth, and with the breath of his lips shall he slay the wicked. And righteousness shall be the girdle of his loins, and faithfulness the girdle of his reins. The wolf also shall dwell with the lamb, and the leopard shall lie down with the kid; and the calf and the young lion and the fatling together; and a little child shall lead them.
+
+[advent-2-iii]
+# SOURCE: King James Version (1611), Isaiah 11:7-9
+!Isa. 11:7-9
+And the cow and the bear shall feed; their young ones shall lie down together: and the lion shall eat straw like the ox. And the sucking child shall play on the hole of the asp, and the weaned child shall put his hand on the cockatrice' den. They shall not hurt nor destroy in all my holy mountain: for the earth shall be full of the knowledge of the LORD, as the waters cover the sea.
+
+[advent-2-iv]
+# SOURCE: King James Version (1611), Isaiah 11:10-12
+!Isa. 11:10-12
+And in that day there shall be a root of Jesse, which shall stand for an ensign of the people; to it shall the Gentiles seek: and his rest shall be glorious. And it shall come to pass in that day, that the Lord shall set his hand again the second time to recover the remnant of his people, which shall be left, from Assyria, and from Egypt, and from Pathros, and from Cush, and from Elam, and from Shinar, and from Hamath, and from the islands of the sea. And he shall set up an ensign for the nations, and shall assemble the outcasts of Israel, and gather together the dispersed of Judah from the four corners of the earth.
+
+# ==============================================================================
+# THIRD SUNDAY IN ADVENT — Isaiah 26:1-12
+# ==============================================================================
+
+[advent-3-i]
+# SOURCE: King James Version (1611), Isaiah 26:1-3
+!Isa. 26:1-3
+In that day shall this song be sung in the land of Judah; We have a strong city; salvation will God appoint for walls and bulwarks. Open ye the gates, that the righteous nation which keepeth the truth may enter in. Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee.
+
+[advent-3-ii]
+# SOURCE: King James Version (1611), Isaiah 26:4-6
+!Isa. 26:4-6
+Trust ye in the LORD for ever: for in the LORD JEHOVAH is everlasting strength: for he bringeth down them that dwell on high; the lofty city, he layeth it low; he layeth it low, even to the ground; he bringeth it even to the dust. The foot shall tread it down, even the feet of the poor, and the steps of the needy.
+
+[advent-3-iii]
+# SOURCE: King James Version (1611), Isaiah 26:7-9
+!Isa. 26:7-9
+The way of the just is uprightness: thou, most upright, dost weigh the path of the just. Yea, in the way of thy judgments, O LORD, have we waited for thee; the desire of our soul is to thy name, and to the remembrance of thee. With my soul have I desired thee in the night; yea, with my spirit within me will I seek thee early: for when thy judgments are in the earth, the inhabitants of the world will learn righteousness.
+
+[advent-3-iv]
+# SOURCE: King James Version (1611), Isaiah 26:10-12
+!Isa. 26:10-12
+Let favour be shewed to the wicked, yet will he not learn righteousness: in the land of uprightness will he deal unjustly, and will not behold the majesty of the LORD. LORD, when thy hand is lifted up, they will not see: but they shall see, and be ashamed for their envy at the people; yea, the fire of thine enemies shall devour them. LORD, thou wilt ordain peace for us: for thou also hast wrought all our works in us.
+
+# ==============================================================================
+# FOURTH SUNDAY IN ADVENT — Isaiah 35:1-10
+# ==============================================================================
+
+[advent-4-i]
+# SOURCE: King James Version (1611), Isaiah 35:1-3
+!Isa. 35:1-3
+The wilderness and the solitary place shall be glad for them; and the desert shall rejoice, and blossom as the rose. It shall blossom abundantly, and rejoice even with joy and singing: the glory of Lebanon shall be given unto it, the excellency of Carmel and Sharon, they shall see the glory of the LORD, and the excellency of our God. Strengthen ye the weak hands, and confirm the feeble knees.
+
+[advent-4-ii]
+# SOURCE: King James Version (1611), Isaiah 35:4-6
+!Isa. 35:4-6
+Say to them that are of a fearful heart, Be strong, fear not: behold, your God will come with vengeance, even God with a recompence; he will come and save you. Then the eyes of the blind shall be opened, and the ears of the deaf shall be unstopped. Then shall the lame man leap as an hart, and the tongue of the dumb sing: for in the wilderness shall waters break out, and streams in the desert.
+
+[advent-4-iii]
+# SOURCE: King James Version (1611), Isaiah 35:7, 8
+!Isa. 35:7, 8
+And the parched ground shall become a pool, and the thirsty land springs of water: in the habitation of dragons, where each lay, shall be grass with reeds and rushes. And an highway shall be there, and a way, and it shall be called The way of holiness; the unclean shall not pass over it; but it shall be for those: the wayfaring men, though fools, shall not err therein.
+
+[advent-4-iv]
+# SOURCE: King James Version (1611), Isaiah 35:9, 10
+!Isa. 35:9, 10
+No lion shall be there, nor any ravenous beast shall go up thereon, it shall not be found there; but the redeemed shall walk there: and the ransomed of the LORD shall return, and come to Zion with songs and everlasting joy upon their heads: they shall obtain joy and gladness, and sorrow and sighing shall flee away.
+
+# ==============================================================================
+# SEXAGESIMA SUNDAY — Genesis 5:32-6:16
+# ==============================================================================
+
+[sexagesima-i]
+# SOURCE: King James Version (1611), Genesis 5:32-6:4
+!Gen. 5:32-6:4
+And Noah was five hundred years old: and Noah begat Shem, Ham, and Japheth. And it came to pass, when men began to multiply on the face of the earth, and daughters were born unto them, that the sons of God saw the daughters of men that they were fair; and they took them wives of all which they chose. And the LORD said, My spirit shall not always strive with man, for that he also is flesh: yet his days shall be an hundred and twenty years. There were giants in the earth in those days; and also after that, when the sons of God came in unto the daughters of men, and they bare children to them, the same became mighty men which were of old, men of renown.
+
+[sexagesima-ii]
+# SOURCE: King James Version (1611), Genesis 6:5-8
+!Gen. 6:5-8
+And GOD saw that the wickedness of man was great in the earth, and that every imagination of the thoughts of his heart was only evil continually. And it repented the LORD that he had made man on the earth, and it grieved him at his heart. And the LORD said, I will destroy man whom I have created from the face of the earth; both man, and beast, and the creeping thing, and the fowls of the air; for it repenteth me that I have made them. But Noah found grace in the eyes of the LORD.
+
+[sexagesima-iii]
+# SOURCE: King James Version (1611), Genesis 6:9-12
+!Gen. 6:9-12
+These are the generations of Noah: Noah was a just man and perfect in his generations, and Noah walked with God. And Noah begat three sons, Shem, Ham, and Japheth. The earth also was corrupt before God, and the earth was filled with violence. And God looked upon the earth, and, behold, it was corrupt; for all flesh had corrupted his way upon the earth.
+
+[sexagesima-iv]
+# SOURCE: King James Version (1611), Genesis 6:13-16
+!Gen. 6:13-16
+And God said unto Noah, The end of all flesh is come before me; for the earth is filled with violence through them; and, behold, I will destroy them with the earth. Make thee an ark of gopher wood; rooms shalt thou make in the ark, and shalt pitch it within and without with pitch. And this is the fashion which thou shalt make it of: The length of the ark shall be three hundred cubits, the breadth of it fifty cubits, and the height of it thirty cubits. A window shalt thou make to the ark, and in a cubit shalt thou finish it above; and the door of the ark shalt thou set in the side thereof; with lower, second, and third stories shalt thou make it.
+
+# ==============================================================================
+# QUINQUAGESIMA SUNDAY — Genesis 12:1-13
+# ==============================================================================
+
+[quinquagesima-i]
+# SOURCE: King James Version (1611), Genesis 12:1-4
+!Gen. 12:1-4
+Now the LORD had said unto Abram, Get thee out of thy country, and from thy kindred, and from thy father's house, unto a land that I will shew thee: and I will make of thee a great nation, and I will bless thee, and make thy name great; and thou shalt be a blessing: and I will bless them that bless thee, and curse him that curseth thee: and in thee shall all families of the earth be blessed. So Abram departed, as the LORD had spoken unto him; and Lot went with him: and Abram was seventy and five years old when he departed out of Haran.
+
+[quinquagesima-ii]
+# SOURCE: King James Version (1611), Genesis 12:5-7
+!Gen. 12:5-7
+And Abram took Sarai his wife, and Lot his brother's son, and all their substance that they had gathered, and the souls that they had gotten in Haran; and they went forth to go into the land of Canaan; and into the land of Canaan they came. And Abram passed through the land unto the place of Sichem, unto the plain of Moreh. And the Canaanite was then in the land. And the LORD appeared unto Abram, and said, Unto thy seed will I give this land: and there builded he an altar unto the LORD, who appeared unto him.
+
+[quinquagesima-iii]
+# SOURCE: King James Version (1611), Genesis 12:8-10
+!Gen. 12:8-10
+And he removed from thence unto a mountain on the east of Beth-el, and pitched his tent, having Beth-el on the west, and Hai on the east: and there he builded an altar unto the LORD, and called upon the name of the LORD. And Abram journeyed, going on still toward the south. And there was a famine in the land: and Abram went down into Egypt to sojourn there; for the famine was grievous in the land.
+
+[quinquagesima-iv]
+# SOURCE: King James Version (1611), Genesis 12:11-13
+!Gen. 12:11-13
+And it came to pass, when he was come near to enter into Egypt, that he said unto Sarai his wife, Behold now, I know that thou art a fair woman to look upon: therefore it shall come to pass, when the Egyptians shall see thee, that they shall say, This is his wife: and they will kill me, but they will save thee alive. Say, I pray thee, thou art my sister: that it may be well with me for thy sake; and my soul shall live because of thee.
+
+# ==============================================================================
+# SECOND SUNDAY IN LENT — Genesis 27:1-17
+# ==============================================================================
+
+[lent-2-i]
+# SOURCE: King James Version (1611), Genesis 27:1-4
+!Gen. 27:1-4
+And it came to pass, that when Isaac was old, and his eyes were dim, so that he could not see, he called Esau his eldest son, and said unto him, My son: and he said unto him, Behold, here am I. And he said, Behold now, I am old, I know not the day of my death: now therefore take, I pray thee, thy weapons, thy quiver and thy bow, and go out to the field, and take me some venison; and make me savoury meat, such as I love, and bring it to me, that I may eat; that my soul may bless thee before I die.
+
+[lent-2-ii]
+# SOURCE: King James Version (1611), Genesis 27:5-9
+!Gen. 27:5-9
+And Rebekah heard when Isaac spake to Esau his son. And Esau went to the field to hunt for venison, and to bring it. And Rebekah spake unto Jacob her son, saying, Behold, I heard thy father speak unto Esau thy brother, saying, Bring me venison, and make me savoury meat, that I may eat, and bless thee before the LORD before my death. Now therefore, my son, obey my voice according to that which I command thee. Go now to the flock, and fetch me from thence two good kids of the goats; and I will make them savoury meat for thy father, such as he loveth.
+
+[lent-2-iii]
+# SOURCE: King James Version (1611), Genesis 27:10-13
+!Gen. 27:10-13
+And thou shalt bring it to thy father, that he may eat, and that he may bless thee before his death. And Jacob said to Rebekah his mother, Behold, Esau my brother is a hairy man, and I am a smooth man: my father peradventure will feel me, and I shall seem to him as a deceiver; and I shall bring a curse upon me, and not a blessing. And his mother said unto him, Upon me be thy curse, my son: only obey my voice, and go fetch me them.
+
+[lent-2-iv]
+# SOURCE: King James Version (1611), Genesis 27:14-17
+!Gen. 27:14-17
+And he went, and fetched, and brought them to his mother: and his mother made savoury meat, such as his father loved. And Rebekah took goodly raiment of her eldest son Esau, which were with her in the house, and put them upon Jacob her younger son: and she put the skins of the kids of the goats upon his hands, and upon the smooth of his neck: and she gave the savoury meat and the bread, which she had prepared, into the hand of her son Jacob.
+
+# ==============================================================================
+# THIRD SUNDAY IN LENT — Genesis 37:2-17
+# ==============================================================================
+
+[lent-3-i]
+# SOURCE: King James Version (1611), Genesis 37:2-5
+!Gen. 37:2-5
+These are the generations of Jacob. Joseph, being seventeen years old, was feeding the flock with his brethren; and the lad was with the sons of Bilhah, and with the sons of Zilpah, his father's wives: and Joseph brought unto his father their evil report. Now Israel loved Joseph more than all his children, because he was the son of his old age: and he made him a coat of many colours. And when his brethren saw that their father loved him more than all his brethren, they hated him, and could not speak peaceably unto him. And Joseph dreamed a dream, and he told it his brethren: and they hated him yet the more.
+
+[lent-3-ii]
+# SOURCE: King James Version (1611), Genesis 37:6-9
+!Gen. 37:6-9
+And he said unto them, Hear, I pray you, this dream which I have dreamed: for, behold, we were binding sheaves in the field, and, lo, my sheaf arose, and also stood upright; and, behold, your sheaves stood round about, and made obeisance to my sheaf. And his brethren said to him, Shalt thou indeed reign over us? or shalt thou indeed have dominion over us? And they hated him yet the more for his dreams, and for his words. And he dreamed yet another dream, and told it his brethren, and said, Behold, I have dreamed a dream more; and, behold, the sun and the moon and the eleven stars made obeisance to me.
+
+[lent-3-iii]
+# SOURCE: King James Version (1611), Genesis 37:10-13
+!Gen. 37:10-13
+And he told it to his father, and to his brethren: and his father rebuked him, and said unto him, What is this dream that thou hast dreamed? Shall I and thy mother and thy brethren indeed come to bow down ourselves to thee to the earth? And his brethren envied him; but his father observed the saying. And his brethren went to feed their father's flock in Shechem. And Israel said unto Joseph, Do not thy brethren feed the flock in Shechem? come, and I will send thee unto them. And he said to him, Here am I.
+
+[lent-3-iv]
+# SOURCE: King James Version (1611), Genesis 37:14-17
+!Gen. 37:14-17
+And he said to him, Go, I pray thee, see whether it be well with thy brethren, and well with the flocks; and bring me word again. So he sent him out of the vale of Hebron, and he came to Shechem. And a certain man found him, and, behold, he was wandering in the field: and the man asked him, saying, What seekest thou? And he said, I seek my brethren: tell me, I pray thee, where they feed their flocks. And the man said, They are departed hence; for I heard them say, Let us go to Dothan. And Joseph went after his brethren, and found them in Dothan.
+
+# ==============================================================================
+# PALM SUNDAY — Jeremiah 2:12-28
+# ==============================================================================
+
+[palm-sunday-i]
+# SOURCE: King James Version (1611), Jeremiah 2:12-16
+!Jer. 2:12-16
+Be astonished, O ye heavens, at this, and be horribly afraid, be ye very desolate, saith the LORD. For my people have committed two evils; they have forsaken me the fountain of living waters, and hewed them out cisterns, broken cisterns, that can hold no water. Is Israel a servant? is he a homeborn slave? why is he spoiled? The young lions roared upon him, and yelled, and they made his land waste: his cities are burned without inhabitant. Also the children of Noph and Tahapanes have broken the crown of thy head.
+
+[palm-sunday-ii]
+# SOURCE: King James Version (1611), Jeremiah 2:17-20
+!Jer. 2:17-20
+Hast thou not procured this unto thyself, in that thou hast forsaken the LORD thy God, when he led thee by the way? And now what hast thou to do in the way of Egypt, to drink the waters of Sihor? or what hast thou to do in the way of Assyria, to drink the waters of the river? Thine own wickedness shall correct thee, and thy backslidings shall reprove thee: know therefore and see that it is an evil thing and bitter, that thou hast forsaken the LORD thy God, and that my fear is not in thee, saith the Lord GOD of hosts. For of old time I have broken thy yoke, and burst thy bands; and thou saidst, I will not transgress; when upon every high hill and under every green tree thou wanderest, playing the harlot.
+
+[palm-sunday-iii]
+# SOURCE: King James Version (1611), Jeremiah 2:21-24
+!Jer. 2:21-24
+Yet I had planted thee a noble vine, wholly a right seed: how then art thou turned into the degenerate plant of a strange vine unto me? For though thou wash thee with nitre, and take thee much soap, yet thine iniquity is marked before me, saith the Lord GOD. How canst thou say, I am not polluted, I have not gone after Baalim? see thy way in the valley, know what thou hast done: thou art a swift dromedary traversing her ways; a wild ass used to the wilderness, that snuffeth up the wind at her pleasure; in her occasion who can turn her away? all they that seek her will not weary themselves; in her month they shall find her.
+
+[palm-sunday-iv]
+# SOURCE: King James Version (1611), Jeremiah 2:25-28
+!Jer. 2:25-28
+Withhold thy foot from being unshod, and thy throat from thirst: but thou saidst, There is no hope: no; for I have loved strangers, and after them will I go. As the thief is ashamed when he is found, so is the house of Israel ashamed; they, their kings, their princes, and their priests, and their prophets, saying to a stock, Thou art my father; and to a stone, Thou hast brought me forth: for they have turned their back unto me, and not their face: but in the time of their trouble they will say, Arise, and save us. But where are thy gods that thou hast made thee? let them arise, if they can save thee in the time of thy trouble: for according to the number of thy cities are thy gods, O Judah.
+
+# ==============================================================================
+# SECOND SUNDAY AFTER EASTER — Acts 13:16-29
+# ==============================================================================
+
+[easter-2-i]
+# SOURCE: King James Version (1611), Acts 13:16-19
+!Acts 13:16-19
+Then Paul stood up, and beckoning with his hand said, Men of Israel, and ye that fear God, give audience. The God of this people of Israel chose our fathers, and exalted the people when they dwelt as strangers in the land of Egypt, and with an high arm brought he them out of it. And about the time of forty years suffered he their manners in the wilderness. And when he had destroyed seven nations in the land of Chanaan, he divided their land to them by lot.
+
+[easter-2-ii]
+# SOURCE: King James Version (1611), Acts 13:20-23
+!Acts 13:20-23
+And after that he gave unto them judges about the space of four hundred and fifty years, until Samuel the prophet. And afterward they desired a king: and God gave unto them Saul the son of Cis, a man of the tribe of Benjamin, by the space of forty years. And when he had removed him, he raised up unto them David to be their king; to whom also he gave testimony, and said, I have found David the son of Jesse, a man after mine own heart, which shall fulfil all my will. Of this man's seed hath God according to his promise raised unto Israel a Saviour, Jesus.
+
+[easter-2-iii]
+# SOURCE: King James Version (1611), Acts 13:24-26
+!Acts 13:24-26
+When John had first preached before his coming the baptism of repentance to all the people of Israel. And as John fulfilled his course, he said, Whom think ye that I am? I am not he. But, behold, there cometh one after me, whose shoes of his feet I am not worthy to loose. Men and brethren, children of the stock of Abraham, and whosoever among you feareth God, to you is the word of this salvation sent.
+
+[easter-2-iv]
+# SOURCE: King James Version (1611), Acts 13:27-29
+!Acts 13:27-29
+For they that dwell at Jerusalem, and their rulers, because they knew him not, nor yet the voices of the prophets which are read every sabbath day, they have fulfilled them in condemning him. And though they found no cause of death in him, yet desired they Pilate that he should be slain. And when they had fulfilled all that was written of him, they took him down from the tree, and laid him in a sepulchre.
+
+# ==============================================================================
+# SUNDAY WITHIN THE OCTAVE OF THE ASCENSION — 1 John 1:1-10
+# ==============================================================================
+
+[ascension-sunday-i]
+# SOURCE: King James Version (1611), 1 John 1:1-3
+!1 John 1:1-3
+That which was from the beginning, which we have heard, which we have seen with our eyes, which we have looked upon, and our hands have handled, of the Word of life; (for the life was manifested, and we have seen it, and bear witness, and shew unto you that eternal life, which was with the Father, and was manifested unto us;) that which we have seen and heard declare we unto you, that ye also may have fellowship with us: and truly our fellowship is with the Father, and with his Son Jesus Christ.
+
+[ascension-sunday-ii]
+# SOURCE: King James Version (1611), 1 John 1:4-6
+!1 John 1:4-6
+And these things write we unto you, that your joy may be full. This then is the message which we have heard of him, and declare unto you, that God is light, and in him is no darkness at all. If we say that we have fellowship with him, and walk in darkness, we lie, and do not the truth.
+
+[ascension-sunday-iii]
+# SOURCE: King James Version (1611), 1 John 1:7, 8
+!1 John 1:7, 8
+But if we walk in the light, as he is in the light, we have fellowship one with another, and the blood of Jesus Christ his Son cleanseth us from all sin. If we say that we have no sin, we deceive ourselves, and the truth is not in us.
+
+[ascension-sunday-iv]
+# SOURCE: King James Version (1611), 1 John 1:9, 10
+!1 John 1:9, 10
+If we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness. If we say that we have not sinned, we make him a liar, and his word is not in us.
+
+# ==============================================================================
+# THIRD SUNDAY AFTER PENTECOST — 1 Samuel 9:1-14
+# ==============================================================================
+
+[pentecost-3-i]
+# SOURCE: King James Version (1611), 1 Samuel 9:1-4
+!1 Sam. 9:1-4
+Now there was a man of Benjamin, whose name was Kish, the son of Abiel, the son of Zeror, the son of Bechorath, the son of Aphiah, a Benjamite, a mighty man of power. And he had a son, whose name was Saul, a choice young man, and a goodly: and there was not among the children of Israel a goodlier person than he: from his shoulders and upward he was higher than any of the people. And the asses of Kish Saul's father were lost. And Kish said to Saul his son, Take now one of the servants with thee, and arise, go seek the asses. And he passed through mount Ephraim, and passed through the land of Shalisha, but they found them not: then they passed through the land of Shalim, and there they were not: and he passed through the land of the Benjamites, but they found them not.
+
+[pentecost-3-ii]
+# SOURCE: King James Version (1611), 1 Samuel 9:5-7
+!1 Sam. 9:5-7
+And when they were come to the land of Zuph, Saul said to his servant that was with him, Come, and let us return; lest my father leave caring for the asses, and take thought for us. And he said unto him, Behold now, there is in this city a man of God, and he is an honourable man; all that he saith cometh surely to pass: now let us go thither; peradventure he can shew us our way that we should go. Then said Saul to his servant, But, behold, if we go, what shall we bring the man? for the bread is spent in our vessels, and there is not a present to bring to the man of God: what have we?
+
+[pentecost-3-iii]
+# SOURCE: King James Version (1611), 1 Samuel 9:8-10
+!1 Sam. 9:8-10
+And the servant answered Saul again, and said, Behold, I have here at hand the fourth part of a shekel of silver: that will I give to the man of God, to tell us our way. (Beforetime in Israel, when a man went to enquire of God, thus he spake, Come, and let us go to the seer: for he that is now called a Prophet was beforetime called a Seer.) Then said Saul to his servant, Well said; come, let us go. So they went unto the city where the man of God was.
+
+[pentecost-3-iv]
+# SOURCE: King James Version (1611), 1 Samuel 9:11-14
+!1 Sam. 9:11-14
+And as they went up the hill to the city, they found young maidens going out to draw water, and said unto them, Is the seer here? And they answered them, and said, He is; behold, he is before you: make haste now, for he came to day to the city; for there is a sacrifice of the people to day in the high place: as soon as ye be come into the city, ye shall straightway find him, before he go up to the high place to eat: for the people will not eat until he come, because he doth bless the sacrifice; and afterwards they eat that be bidden. Now therefore get you up; for about this time ye shall find him. And they went up into the city: and when they were come into the city, behold, Samuel came out against them, for to go up to the high place.
+
+# ==============================================================================
+# FIFTH SUNDAY AFTER PENTECOST — 2 Samuel 12:1-14
+# ==============================================================================
+
+[pentecost-5-i]
+# SOURCE: King James Version (1611), 2 Samuel 12:1-4
+!2 Sam. 12:1-4
+And the LORD sent Nathan unto David. And he came unto him, and said unto him, There were two men in one city; the one rich, and the other poor. The rich man had exceeding many flocks and herds: but the poor man had nothing, save one little ewe lamb, which he had bought and nourished up: and it grew up together with him, and with his children; it did eat of his own meat, and drank of his own cup, and lay in his bosom, and was unto him as a daughter. And there came a traveller unto the rich man, and he spared to take of his own flock and of his own herd, to dress for the wayfaring man that was come unto him; but took the poor man's lamb, and dressed it for the man that was come to him.
+
+[pentecost-5-ii]
+# SOURCE: King James Version (1611), 2 Samuel 12:5-8
+!2 Sam. 12:5-8
+And David's anger was greatly kindled against the man; and he said to Nathan, As the LORD liveth, the man that hath done this thing shall surely die: and he shall restore the lamb fourfold, because he did this thing, and because he had no pity. And Nathan said to David, Thou art the man. Thus saith the LORD God of Israel, I anointed thee king over Israel, and I delivered thee out of the hand of Saul; and I gave thee thy master's house, and thy master's wives into thy bosom, and gave thee the house of Israel and of Judah; and if that had been too little, I would moreover have given unto thee such and such things.
+
+[pentecost-5-iii]
+# SOURCE: King James Version (1611), 2 Samuel 12:9-11
+!2 Sam. 12:9-11
+Wherefore hast thou despised the commandment of the LORD, to do evil in his sight? thou hast killed Uriah the Hittite with the sword, and hast taken his wife to be thy wife, and hast slain him with the sword of the children of Ammon. Now therefore the sword shall never depart from thine house; because thou hast despised me, and hast taken the wife of Uriah the Hittite to be thy wife. Thus saith the LORD, Behold, I will raise up evil against thee out of thine own house, and I will take thy wives before thine eyes, and give them unto thy neighbour, and he shall lie with thy wives in the sight of this sun.
+
+[pentecost-5-iv]
+# SOURCE: King James Version (1611), 2 Samuel 12:12-14
+!2 Sam. 12:12-14
+For thou didst it secretly: but I will do this thing before all Israel, and before the sun. And David said unto Nathan, I have sinned against the LORD. And Nathan said unto David, The LORD also hath put away thy sin; thou shalt not die. Howbeit, because by this deed thou hast given great occasion to the enemies of the LORD to blaspheme, the child also that is born unto thee shall surely die.
+
+# ==============================================================================
+# SEVENTH SUNDAY AFTER PENTECOST — 1 Kings 3:5-15
+# ==============================================================================
+
+[pentecost-7-i]
+# SOURCE: King James Version (1611), 1 Kings 3:5-8
+!1 Kings 3:5-8
+In Gibeon the LORD appeared to Solomon in a dream by night: and God said, Ask what I shall give thee. And Solomon said, Thou hast shewed unto thy servant David my father great mercy, according as he walked before thee in truth, and in righteousness, and in uprightness of heart with thee; and thou hast kept for him this great kindness, that thou hast given him a son to sit on his throne, as it is this day. And now, O LORD my God, thou hast made thy servant king instead of David my father: and I am but a little child: I know not how to go out or come in. And thy servant is in the midst of thy people which thou hast chosen, a great people, that cannot be numbered nor counted for multitude.
+
+[pentecost-7-ii]
+# SOURCE: King James Version (1611), 1 Kings 3:9-11
+!1 Kings 3:9-11
+Give therefore thy servant an understanding heart to judge thy people, that I may discern between good and bad: for who is able to judge this thy so great a people? And the speech pleased the Lord, that Solomon had asked this thing. And God said unto him, Because thou hast asked this thing, and hast not asked for thyself long life; neither hast asked riches for thyself, nor hast asked the life of thine enemies; but hast asked for thyself understanding to discern judgment;
+
+[pentecost-7-iii]
+# SOURCE: King James Version (1611), 1 Kings 3:12, 13
+!1 Kings 3:12, 13
+Behold, I have done according to thy words: lo, I have given thee a wise and an understanding heart; so that there was none like thee before thee, neither after thee shall any arise like unto thee. And I have also given thee that which thou hast not asked, both riches, and honour: so that there shall not be any among the kings like unto thee all thy days.
+
+[pentecost-7-iv]
+# SOURCE: King James Version (1611), 1 Kings 3:14, 15
+!1 Kings 3:14, 15
+And if thou wilt walk in my ways, to keep my statutes and my commandments, as thy father David did walk, then I will lengthen thy days. And Solomon awoke; and, behold, it was a dream. And he came to Jerusalem, and stood before the ark of the covenant of the LORD, and offered up burnt offerings, and offered peace offerings, and made a feast to all his servants.
+
+# ==============================================================================
+# SECOND SUNDAY OF AUGUST — Proverbs 3:1-18
+# ==============================================================================
+
+[august-2-i]
+# SOURCE: King James Version (1611), Proverbs 3:1-4
+!Prov. 3:1-4
+My son, forget not my law; but let thine heart keep my commandments: for length of days, and long life, and peace, shall they add to thee. Let not mercy and truth forsake thee: bind them about thy neck; write them upon the table of thine heart: so shalt thou find favour and good understanding in the sight of God and man.
+
+[august-2-ii]
+# SOURCE: King James Version (1611), Proverbs 3:5-8
+!Prov. 3:5-8
+Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths. Be not wise in thine own eyes: fear the LORD, and depart from evil. It shall be health to thy navel, and marrow to thy bones.
+
+[august-2-iii]
+# SOURCE: King James Version (1611), Proverbs 3:9-12
+!Prov. 3:9-12
+Honour the LORD with thy substance, and with the firstfruits of all thine increase: so shall thy barns be filled with plenty, and thy presses shall burst out with new wine. My son, despise not the chastening of the LORD; neither be weary of his correction: for whom the LORD loveth he correcteth; even as a father the son in whom he delighteth.
+
+[august-2-iv]
+# SOURCE: King James Version (1611), Proverbs 3:13-18
+!Prov. 3:13-18
+Happy is the man that findeth wisdom, and the man that getteth understanding. For the merchandise of it is better than the merchandise of silver, and the gain thereof than fine gold. She is more precious than rubies: and all the things thou canst desire are not to be compared unto her. Length of days is in her right hand; and in her left hand riches and honour. Her ways are ways of pleasantness, and all her paths are peace. She is a tree of life to them that lay hold upon her: and happy is every one that retaineth her.
+
+# ==============================================================================
+# SECOND SUNDAY OF SEPTEMBER — Job 2:1-13
+# ==============================================================================
+
+[september-2-i]
+# SOURCE: King James Version (1611), Job 2:1-3
+!Job 2:1-3
+Again there was a day when the sons of God came to present themselves before the LORD, and Satan came also among them to present himself before the LORD. And the LORD said unto Satan, From whence comest thou? And Satan answered the LORD, and said, From going to and fro in the earth, and from walking up and down in it. And the LORD said unto Satan, Hast thou considered my servant Job, that there is none like him in the earth, a perfect and an upright man, one that feareth God, and escheweth evil? and still he holdeth fast his integrity, although thou movedst me against him, to destroy him without cause.
+
+[september-2-ii]
+# SOURCE: King James Version (1611), Job 2:4-6
+!Job 2:4-6
+And Satan answered the LORD, and said, Skin for skin, yea, all that a man hath will he give for his life. But put forth thine hand now, and touch his bone and his flesh, and he will curse thee to thy face. And the LORD said unto Satan, Behold, he is in thine hand; but save his life.
+
+[september-2-iii]
+# SOURCE: King James Version (1611), Job 2:7-10
+!Job 2:7-10
+So went Satan forth from the presence of the LORD, and smote Job with sore boils from the sole of his foot unto his crown. And he took him a potsherd to scrape himself withal; and he sat down among the ashes. Then said his wife unto him, Dost thou still retain thine integrity? curse God, and die. But he said unto her, Thou speakest as one of the foolish women speaketh. What? shall we receive good at the hand of God, and shall we not receive evil? In all this did not Job sin with his lips.
+
+[september-2-iv]
+# SOURCE: King James Version (1611), Job 2:11-13
+!Job 2:11-13
+Now when Job's three friends heard of all this evil that was come upon him, they came every one from his own place; Eliphaz the Temanite, and Bildad the Shuhite, and Zophar the Naamathite: for they had made an appointment together to come to mourn with him and to comfort him. And when they lifted up their eyes afar off, and knew him not, they lifted up their voice, and wept; and they rent every one his mantle, and sprinkled dust upon their heads toward heaven. So they sat down with him upon the ground seven days and seven nights, and none spake a word unto him: for they saw that his grief was very great.
+
+# ==============================================================================
+# SECOND SUNDAY OF OCTOBER — 1 Maccabees 2:1-16 (KJV Apocrypha)
+# ==============================================================================
+
+[october-2-i]
+# SOURCE: King James Version Apocrypha (1611), 1 Maccabees 2:1-5
+!1 Macc. 2:1-5
+In those days arose Mattathias the son of John, the son of Simeon, a priest of the sons of Joarib, from Jerusalem, and dwelt in Modin. And he had five sons, Joannan, called Caddis: Simon, called Thassi: Judas, who was called Maccabeus: Eleazar, called Avaran: and Jonathan, whose surname was Apphus.
+
+[october-2-ii]
+# SOURCE: King James Version Apocrypha (1611), 1 Maccabees 2:6-9
+!1 Macc. 2:6-9
+And when he saw the blasphemies that were committed in Juda and Jerusalem, he said, Woe is me! wherefore was I born to see this misery of my people, and of the holy city, and to dwell there, when it was delivered into the hand of the enemy, and the sanctuary into the hand of strangers? Her temple is become as a man without glory. Her glorious vessels are carried away into captivity, her infants are slain in the streets, her young men with the sword of the enemy.
+
+[october-2-iii]
+# SOURCE: King James Version Apocrypha (1611), 1 Maccabees 2:10-13
+!1 Macc. 2:10-13
+What nation hath not had a part in her kingdom, and gotten of her spoils? All her ornaments are taken away; of a free woman she is become a bondslave. And, behold, our sanctuary, even our beauty and our glory, is laid waste, and the Gentiles have profaned it. To what end therefore shall we live any longer?
+
+[october-2-iv]
+# SOURCE: King James Version Apocrypha (1611), 1 Maccabees 2:14-16
+!1 Macc. 2:14-16
+Then Mattathias and his sons rent their clothes, and put on sackcloth, and mourned very sore. In the mean while the king's officers, such as compelled the people to revolt, came into the city Modin, to make them sacrifice. And when many of Israel came unto them, Mattathias also and his sons came together.
+
+# ==============================================================================
+# THIRD SUNDAY OF OCTOBER — 1 Maccabees 3:1-15 (KJV Apocrypha)
+# ==============================================================================
+
+[october-3-i]
+# SOURCE: King James Version Apocrypha (1611), 1 Maccabees 3:1-4
+!1 Macc. 3:1-4
+Then his son Judas, called Maccabeus, rose up in his stead. And all his brethren helped him, and so did all they that held with his father, and they fought with cheerfulness the battle of Israel. So he gat his people great honour, and put on a breastplate as a giant, and girt his warlike harness about him, and he made battles, protecting the host with his sword. In his acts he was like a lion, and like a lion's whelp roaring for his prey.
+
+[october-3-ii]
+# SOURCE: King James Version Apocrypha (1611), 1 Maccabees 3:5-8
+!1 Macc. 3:5-8
+For he pursued the wicked, and sought them out, and burnt up those that vexed his people. Wherefore the wicked shrunk for fear of him, and all the workers of iniquity were troubled, because salvation prospered in his hand. He grieved also many kings, and made Jacob glad with his acts, and his memorial is blessed for ever. Moreover he went through the cities of Juda, destroying the ungodly out of them, and turning away wrath from Israel.
+
+[october-3-iii]
+# SOURCE: King James Version Apocrypha (1611), 1 Maccabees 3:9-12
+!1 Macc. 3:9-12
+So that he was renowned unto the utmost part of the earth, and he received unto him such as were ready to perish. Then Apollonius gathered the Gentiles together, and a great host out of Samaria, to fight against Israel. Which thing when Judas perceived, he went forth to meet him, and so he smote him, and slew him: many also fell down slain, but the rest fled. Wherefore Judas took their spoils, and Apollonius' sword also, and therewith he fought all his life long.
+
+[october-3-iv]
+# SOURCE: King James Version Apocrypha (1611), 1 Maccabees 3:13-15
+!1 Macc. 3:13-15
+Now when Seron, a prince of the army of Syria, heard say that Judas had gathered unto him a multitude and company of the faithful to go out with him to war; he said, I will get me a name and honour in the kingdom; for I will go fight with Judas and them that are with him, who despise the king's commandment. So he made him ready to go up, and there went with him a mighty host of the ungodly to help him, and to be avenged of the children of Israel.
+
+# ==============================================================================
+# SECOND SUNDAY OF NOVEMBER — Ezekiel 13:1-14
+# ==============================================================================
+
+[november-2-i]
+# SOURCE: King James Version (1611), Ezekiel 13:1-4
+!Ezek. 13:1-4
+And the word of the LORD came unto me, saying, Son of man, prophesy against the prophets of Israel that prophesy, and say thou unto them that prophesy out of their own hearts, Hear ye the word of the LORD; Thus saith the Lord GOD; Woe unto the foolish prophets, that follow their own spirit, and have seen nothing! O Israel, thy prophets are like the foxes in the deserts.
+
+[november-2-ii]
+# SOURCE: King James Version (1611), Ezekiel 13:5-7
+!Ezek. 13:5-7
+Ye have not gone up into the gaps, neither made up the hedge for the house of Israel to stand in the battle in the day of the LORD. They have seen vanity and lying divination, saying, The LORD saith: and the LORD hath not sent them: and they have made others to hope that they would confirm the word. Have ye not seen a vain vision, and have ye not spoken a lying divination, whereas ye say, The LORD saith it; albeit I have not spoken?
+
+[november-2-iii]
+# SOURCE: King James Version (1611), Ezekiel 13:8-10
+!Ezek. 13:8-10
+Therefore thus saith the Lord GOD; Because ye have spoken vanity, and seen lies, therefore, behold, I am against you, saith the Lord GOD. And mine hand shall be upon the prophets that see vanity, and that divine lies: they shall not be in the assembly of my people, neither shall they be written in the writing of the house of Israel, neither shall they enter into the land of Israel; and ye shall know that I am the Lord GOD. Because, even because they have seduced my people, saying, Peace; and there was no peace; and one built up a wall, and, lo, others daubed it with untempered morter:
+
+[november-2-iv]
+# SOURCE: King James Version (1611), Ezekiel 13:11-14
+!Ezek. 13:11-14
+Say unto them which daub it with untempered morter, that it shall fall: there shall be an overflowing shower; and ye, O great hailstones, shall fall; and a stormy wind shall rend it. Lo, when the wall is fallen, shall it not be said unto you, Where is the daubing wherewith ye have daubed it? Therefore thus saith the Lord GOD; I will even rend it with a stormy wind in my fury; and there shall be an overflowing shower in mine anger, and great hailstones in my fury to consume it. So will I break down the wall that ye have daubed with untempered morter, and bring it down to the ground, so that the foundation thereof shall be discovered, and it shall fall, and ye shall be consumed in the midst thereof: and ye shall know that I am the LORD.
+
+# ==============================================================================
+# FIFTH SUNDAY OF NOVEMBER (MINOR PROPHETS) — Joel 1:1-14
+# ==============================================================================
+
+[november-5-i]
+# SOURCE: King James Version (1611), Joel 1:1-4
+!Joel 1:1-4
+The word of the LORD that came to Joel the son of Pethuel. Hear this, ye old men, and give ear, all ye inhabitants of the land. Hath this been in your days, or even in the days of your fathers? Tell ye your children of it, and let your children tell their children, and their children another generation. That which the palmerworm hath left hath the locust eaten; and that which the locust hath left hath the cankerworm eaten; and that which the cankerworm hath left hath the caterpiller eaten.
+
+[november-5-ii]
+# SOURCE: King James Version (1611), Joel 1:5-7
+!Joel 1:5-7
+Awake, ye drunkards, and weep; and howl, all ye drinkers of wine, because of the new wine; for it is cut off from your mouth. For a nation is come up upon my land, strong, and without number, whose teeth are the teeth of a lion, and he hath the cheek teeth of a great lion. He hath laid my vine waste, and barked my fig tree: he hath made it clean bare, and cast it away; the branches thereof are made white.
+
+[november-5-iii]
+# SOURCE: King James Version (1611), Joel 1:8-11
+!Joel 1:8-11
+Lament like a virgin girded with sackcloth for the husband of her youth. The meat offering and the drink offering is cut off from the house of the LORD; the priests, the LORD's ministers, mourn. The field is wasted, the land mourneth; for the corn is wasted: the new wine is dried up, the oil languisheth. Be ye ashamed, O ye husbandmen; howl, O ye vinedressers, for the wheat and for the barley; because the harvest of the field is perished.
+
+[november-5-iv]
+# SOURCE: King James Version (1611), Joel 1:12-14
+!Joel 1:12-14
+The vine is dried up, and the fig tree languisheth; the pomegranate tree, the palm tree also, and the apple tree, even all the trees of the field, are withered: because joy is withered away from the sons of men. Gird yourselves, and lament, ye priests: howl, ye ministers of the altar: come, lie all night in sackcloth, ye ministers of my God: for the meat offering and the drink offering is withholden from the house of your God. Sanctify ye a fast, call a solemn assembly, gather the elders and all the inhabitants of the land into the house of the LORD your God, and cry unto the LORD.
