@@ -929,7 +929,7 @@ Unto us Christ is born. * O come, let us worship.
 Christ is manifested unto us. * O come, let us worship.
 
 [invitatory-lent-sunday]
-# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 321 (Sundays in Lent I-IV)
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 321 (Lent I-IV, Sundays and ferias)
 It shall not be lost labour that ye haste to rise up early: * For the Lord hath promised a crown unto them that watch.
 
 [invitatory-passiontide]
@@ -963,7 +963,7 @@ Let us worship Christ the King, Lord of the Nations, * Who giveth richness of sp
 # --- Seasonal Matins Hymns (pre-1929 public-domain translations matching St. Benedict Breviary verbatim) ---
 
 [hymn-advent]
-# SOURCE: Laurence Housman, The English Hymnal (1906), No. 3 (Verbum supernum); St. Benedict Breviary p. 97
+# SOURCE: Charles Bigg, The English Hymnal (1906), No. 3 (Verbum supernum); St. Benedict Breviary p. 97
 Verbum supernum
 
 High Word of God, who once didst come,
@@ -994,7 +994,7 @@ Be praise with them and worship meet.
 Amen.
 
 [hymn-christmas]
-# SOURCE: T. A. Lacey, The English Hymnal (1906), No. 17 (Christe, Redemptor Omnium); St. Benedict Breviary p. 150
+# SOURCE: John Mason Neale (1851), altered in The English Hymnal (1906), No. 17 (Christe, Redemptor Omnium); St. Benedict Breviary p. 150
 Christe, Redemptor Omnium
 
 Jesu, the Father's only Son,
@@ -1066,7 +1066,7 @@ To Father and to Paraclete.
 Amen.
 
 [hymn-lent]
-# SOURCE: John Mason Neale, Hymnal Noted (1851) / English Hymnal (1906), No. 64 (Ex more docti); St. Benedict Breviary p. 321
+# SOURCE: John Mason Neale, Hymnal Noted Part II (1854) / The English Hymnal (1906), No. 65 (Ex more docti); St. Benedict Breviary p. 321
 Ex more docti
 
 The fast, as taught by holy lore,
@@ -1160,7 +1160,7 @@ While eternal ages run.
 Amen.
 
 [hymn-easter]
-# SOURCE: John Mason Neale, Hymnal Noted (1851) (Rex sempiterne); St. Benedict Breviary p. 399
+# SOURCE: Compilers of Hymns Ancient and Modern (1861), after Edward Caswall (1849) (Rex sempiterne); St. Benedict Breviary p. 399
 Rex sempiterne
 
 O Christ, the heavens' eternal King,
@@ -1237,7 +1237,7 @@ With Father and with Spirit One.
 Amen.
 
 [hymn-pentecost]
-# SOURCE: T. A. Lacey, The English Hymnal (1906), No. 150 (Jam Christus astra ascenderat); St. Benedict Breviary p. 480
+# SOURCE: Percy Dearmer, The English Hymnal (1906), No. 150 (Jam Christus astra ascenderat); St. Benedict Breviary p. 480
 Jam Christus astra ascenderat
 
 When Christ our Lord had passed once more

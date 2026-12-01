@@ -242,7 +242,7 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
     // 1. Invitatory & Hymn.
     {
         let inv_ref = matins_invitatory_ref(day, wd, moveable);
-        let inv_elems = vec![plain_element(ElementType::Rubric, INVITATORY_POSTURE_RUBRIC, t), invitatory_element(&inv_ref, day, t)];
+        let inv_elems = vec![plain_element(ElementType::Rubric, INVITATORY_POSTURE_RUBRIC, t), invitatory_element(inv_ref, day, t)];
         hour.sections.push(OfficeSection { label: "Invitatory".into(), collapsible: false, bare: false, elements: inv_elems });
 
         let hymn_ref = matins_hymn_ref(day, wd, moveable);
@@ -627,14 +627,32 @@ fn weekday_hymn_ref(wd: Weekday) -> &'static str {
     }
 }
 
-fn is_within_or_feast(day: &Day, id: &str) -> bool {
+fn weekday_invitatory_ref(wd: Weekday) -> &'static str {
+    match wd {
+        Weekday::Sunday => "ordinary/matins/invitatory-sunday",
+        Weekday::Monday => "ordinary/matins/invitatory-monday",
+        Weekday::Tuesday => "ordinary/matins/invitatory-tuesday",
+        Weekday::Wednesday => "ordinary/matins/invitatory-wednesday",
+        Weekday::Thursday => "ordinary/matins/invitatory-thursday",
+        Weekday::Friday => "ordinary/matins/invitatory-friday",
+        Weekday::Saturday => "ordinary/matins/invitatory-saturday",
+    }
+}
+
+fn is_temporal_or_octave_day(day: &Day) -> bool {
+    day.celebration
+        .as_deref()
+        .is_none_or(|c| c.is_category(Category::Sunday) || c.is_category(Category::Feria) || traits::is_day_within_octave(c))
+}
+
+fn is_feast_or_its_octave_office(day: &Day, id: &str) -> bool {
     day.celebration.as_deref().is_some_and(|c| c.id == id || c.octave_of.as_deref() == Some(id))
-        || day.within_octave_of.as_deref() == Some(id)
+        || (is_temporal_or_octave_day(day) && day.within_octave_of.as_deref() == Some(id))
 }
 
 /// Resolves the Matins Invitatory antiphon (seasonal/festal propers matching the St. Benedict
 /// Breviary verbatim, falling back to the weekday/Sunday Psalter).
-fn matins_invitatory_ref(day: &Day, wd: Weekday, moveable: Option<&MoveableDates>) -> String {
+fn matins_invitatory_ref(day: &Day, wd: Weekday, moveable: Option<&MoveableDates>) -> &'static str {
     let computed;
     let m = match moveable {
         Some(m) => m,
@@ -643,38 +661,42 @@ fn matins_invitatory_ref(day: &Day, wd: Weekday, moveable: Option<&MoveableDates
             &computed
         }
     };
-    if is_within_or_feast(day, "christmas") || day.celebration.as_deref().is_some_and(|c| c.id == "circumcision") {
-        return "ordinary/matins/invitatory-christmas".to_string();
+    if is_feast_or_its_octave_office(day, "christmas")
+        || day.celebration.as_deref().is_some_and(|c| matches!(c.id.as_str(), "circumcision" | "vigil-epiphany"))
+    {
+        return "ordinary/matins/invitatory-christmas";
     }
-    if is_within_or_feast(day, "epiphany") {
-        return "ordinary/matins/invitatory-epiphany".to_string();
+    if is_feast_or_its_octave_office(day, "epiphany") {
+        return "ordinary/matins/invitatory-epiphany";
     }
-    if is_within_or_feast(day, "easter-sunday") || day.date == m.low_sunday {
-        return "ordinary/matins/invitatory-easter".to_string();
+    if is_feast_or_its_octave_office(day, "easter-sunday") || day.date == m.low_sunday {
+        return "ordinary/matins/invitatory-easter";
     }
-    if is_within_or_feast(day, "ascension") {
-        return "ordinary/matins/invitatory-ascension".to_string();
+    if is_feast_or_its_octave_office(day, "ascension")
+        || (is_temporal_or_octave_day(day) && day.date >= m.ascension && day.date < m.pentecost)
+    {
+        return "ordinary/matins/invitatory-ascension";
     }
-    if is_within_or_feast(day, "pentecost") {
-        return "ordinary/matins/invitatory-pentecost".to_string();
+    if is_feast_or_its_octave_office(day, "pentecost") {
+        return "ordinary/matins/invitatory-pentecost";
     }
     if day.celebration.as_deref().is_some_and(|c| c.id == "trinity-sunday") {
-        return "ordinary/matins/invitatory-trinity".to_string();
+        return "ordinary/matins/invitatory-trinity";
     }
-    if is_within_or_feast(day, "corpus-christi") {
-        return "ordinary/matins/invitatory-corpus-christi".to_string();
+    if is_feast_or_its_octave_office(day, "corpus-christi") {
+        return "ordinary/matins/invitatory-corpus-christi";
     }
     let is_temporal = day.celebration.as_deref().is_none_or(|c| c.is_category(Category::Sunday) || c.is_category(Category::Feria));
     if is_temporal {
         match day.season {
-            Season::Advent => return "ordinary/matins/invitatory-advent".to_string(),
-            Season::Lent if wd == Weekday::Sunday => return "ordinary/matins/invitatory-lent-sunday".to_string(),
-            Season::Passiontide => return "ordinary/matins/invitatory-passiontide".to_string(),
-            Season::Easter => return "ordinary/matins/invitatory-paschal-feria".to_string(),
+            Season::Advent => return "ordinary/matins/invitatory-advent",
+            Season::Lent if day.date >= m.lent1 => return "ordinary/matins/invitatory-lent-sunday",
+            Season::Passiontide => return "ordinary/matins/invitatory-passiontide",
+            Season::Easter => return "ordinary/matins/invitatory-paschal-feria",
             Season::Christmas | Season::Epiphany | Season::Septuagesima | Season::Lent | Season::Pentecost => {}
         }
     }
-    format!("ordinary/matins/invitatory-{}", weekday_slug(wd))
+    weekday_invitatory_ref(wd)
 }
 
 /// Resolves the Matins Hymn (pre-1929 public-domain seasonal/festal hymns matching the
@@ -688,19 +710,27 @@ fn matins_hymn_ref(day: &Day, wd: Weekday, moveable: Option<&MoveableDates>) -> 
             &computed
         }
     };
-    if is_within_or_feast(day, "christmas") || day.season == Season::Christmas {
+    if is_feast_or_its_octave_office(day, "christmas")
+        || day.celebration.as_deref().is_some_and(|c| matches!(c.id.as_str(), "circumcision" | "vigil-epiphany"))
+        || (is_temporal_or_octave_day(day) && day.season == Season::Christmas)
+    {
         return "ordinary/matins/hymn-christmas";
     }
-    if is_within_or_feast(day, "epiphany") {
+    if is_feast_or_its_octave_office(day, "epiphany") {
         return "ordinary/matins/hymn-epiphany";
     }
-    if is_within_or_feast(day, "corpus-christi") {
+    if is_feast_or_its_octave_office(day, "easter-sunday") || day.date == m.low_sunday {
+        return "ordinary/matins/hymn-easter";
+    }
+    if is_feast_or_its_octave_office(day, "corpus-christi") {
         return "ordinary/matins/hymn-corpus-christi";
     }
-    if is_within_or_feast(day, "pentecost") {
+    if is_feast_or_its_octave_office(day, "pentecost") {
         return "ordinary/matins/hymn-pentecost";
     }
-    if is_within_or_feast(day, "ascension") || (day.date >= m.ascension && day.date < m.pentecost) {
+    if is_feast_or_its_octave_office(day, "ascension")
+        || (is_temporal_or_octave_day(day) && day.date >= m.ascension && day.date < m.pentecost)
+    {
         return "ordinary/matins/hymn-ascension";
     }
     let is_temporal = day.celebration.as_deref().is_none_or(|c| c.is_category(Category::Sunday) || c.is_category(Category::Feria));
@@ -712,9 +742,6 @@ fn matins_hymn_ref(day: &Day, wd: Weekday, moveable: Option<&MoveableDates>) -> 
             Season::Easter => return "ordinary/matins/hymn-easter",
             Season::Christmas | Season::Epiphany | Season::Septuagesima | Season::Lent | Season::Pentecost => {}
         }
-    }
-    if day.season == Season::Easter && is_within_or_feast(day, "easter-sunday") || day.date == m.low_sunday {
-        return "ordinary/matins/hymn-easter";
     }
     if wd == Weekday::Sunday {
         if uses_summer_sunday_hymn(day, Some(m)) { "ordinary/matins/hymn-sunday-summer" } else { "ordinary/matins/hymn-sunday-winter" }
