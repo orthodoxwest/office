@@ -627,3 +627,42 @@ fn advent_and_septuagesima_weekdays_render_ferial_kjv_lessons_and_advent3_invita
     assert_eq!(sept_lessons[0].source_ref, "scripture/ferias/septuagesima-mon-i");
     assert_eq!(sept_lessons[2].source_ref, "scripture/ferias/septuagesima-mon-iii");
 }
+
+#[test]
+fn each_blessing_stands_before_its_own_lesson() {
+    // Where the lessons are not in the corpus, each blessing is followed by its lesson's place,
+    // "But thou, O Lord", and its responsory's place (Breviary pp. 9, 14–15, 22). I Sunday of
+    // Advent, whose Second Nocturn lessons are not yet in the corpus.
+    let hour = compose(Date::new(2026, 11, 29), PrayerForm::Private).unwrap();
+    let n2 = hour.sections.iter().find(|s| s.label == "Second Nocturn").unwrap();
+    let refs: Vec<&str> = n2.elements.iter().map(|e| e.source_ref.as_str()).skip_while(|r| !r.contains("absolution")).collect();
+    let lesson = ["ordinary/matins/lesson-placeholder", "ordinary/matins/tu-autem", "ordinary/matins/responsory-placeholder"];
+    assert_eq!(refs[1..3], ["ordinary/matins/ask-blessing-private", "ordinary/matins/blessing-5"]);
+    assert_eq!(refs[3..6], lesson);
+    assert_eq!(refs[6..8], ["ordinary/matins/ask-blessing-private", "ordinary/matins/blessing-6"]);
+    assert_eq!(refs.iter().filter(|r| **r == "ordinary/matins/lesson-placeholder").count(), 4);
+    let places: Vec<&str> =
+        n2.elements.iter().filter(|e| e.source_ref == "ordinary/matins/lesson-placeholder").map(|e| e.text.as_str()).collect();
+    assert!(places[0].contains("Lesson V ") && places[0].starts_with("[Preview TODO"), "{}", places[0]);
+    assert!(places[1].starts_with("Here is read Lesson VI "), "{}", places[1]);
+}
+
+#[test]
+fn a_sunday_precents_its_antiphons_to_the_asterisk() {
+    // "On Sundays & in Offices of Semi-double & Simple rite" the antiphon is said before the
+    // psalms only to the asterisk, entire after them (Breviary p. 4). I Sunday of Advent.
+    let hour = compose(Date::new(2026, 11, 29), PrayerForm::Private).unwrap();
+    assert!(hour.decisions.iter().any(|d| d.outcome == "announced"));
+    let n1 = hour.sections.iter().find(|s| s.label == "First Nocturn").unwrap();
+    assert!(n1.elements.iter().any(|e| e.kind == ElementType::Antiphon && e.announce));
+}
+
+#[test]
+fn the_hymn_is_headed_once() {
+    // The hymn element carries its own "Hymn" heading, so its section is unlabelled, as Lauds'
+    // is; a labelled section drew the heading twice. Christmas Eve, Advent's Verbum supernum.
+    let hour = compose(Date::new(2026, 12, 24), PrayerForm::Private).unwrap();
+    let section = hour.sections.iter().find(|s| s.elements.iter().any(|e| e.slot_ref == "hymn")).expect("the hymn");
+    assert_eq!(section.label, "");
+    assert!(hour.sections.iter().all(|s| s.label != "Hymn"));
+}

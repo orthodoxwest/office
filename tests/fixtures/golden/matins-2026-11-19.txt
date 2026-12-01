@@ -15,7 +15,7 @@ R. Amen.
 O Lord, in union with that divine intention wherewith thou thyself didst
 offer thy praises to God while upon the earth, I now recite this Office to thee.
 
-The Our Father and Hail Mary are said secretly.
+Before Matins the Our Father, Hail Mary and I believe are said secretly.
 
 Our Father, who art in heaven, Hallowed be thy Name.
 Thy kingdom come. Thy will be done, On earth as it is in heaven.
@@ -338,17 +338,36 @@ V. Lord, grant a blessing.
 Blessing. May the blessing of the eternal Father rest upon us always.
 R. Amen.
 
+[Preview TODO: Three lessons from The Minor Prophets not yet in corpus.] Here is read Lesson I as appointed for the day, ending:
+
+V. But thou, O Lord, have mercy upon us.
+R. Thanks be to God.
+
+Then Responsory I as appointed for the day.
+
 V. Lord, grant a blessing.
 
 Blessing. May the Only-begotten Son of God mercifully bless us and help us.
 R. Amen.
+
+Here is read Lesson II as appointed for the day, ending:
+
+V. But thou, O Lord, have mercy upon us.
+R. Thanks be to God.
+
+Then Responsory II as appointed for the day.
 
 V. Lord, grant a blessing.
 
 Blessing. May the grace of the Holy Spirit enlighten our senses and hearts.
 R. Amen.
 
-Here are read the three Lessons with their Responsories as appointed for the day, each preceded by its Blessing and ended with But thou, O Lord, have mercy upon us. [Preview TODO: Three lessons from The Minor Prophets not yet in corpus.]
+Here is read Lesson III as appointed for the day, ending:
+
+V. But thou, O Lord, have mercy upon us.
+R. Thanks be to God.
+
+Then Responsory III as appointed for the day.
 
 Alleluia.
 
@@ -511,6 +530,8 @@ Grant, we beseech thee, Almighty God: that, ever thinking upon reasonable things
 Through thy Son Jesus Christ our Lord, who with thee in the unity of the Holy
 Spirit, liveth and reigneth God, world without end.
 R. Amen.
+
+If Matins is separated from Lauds, there follows:
 
 V. O Lord, hear my prayer.
 R. And let my cry come unto thee.
