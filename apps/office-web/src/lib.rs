@@ -590,14 +590,14 @@ mod routing_tests {
         assert_eq!(request(Method::GET, "/matins", Body::empty()).await.status(), StatusCode::NOT_FOUND);
         assert_eq!(request(Method::GET, "/matins/2026-11-02", Body::empty()).await.status(), StatusCode::NOT_FOUND);
 
-        // Unlisted /preview/matins/2026-11-02 serves Matins with noindex, X-Robots-Tag, no usage beacon,
-        // and preview-scoped date navigation.
+        // Unlisted /preview/matins/2026-11-02 serves Matins with noindex, X-Robots-Tag, the usage
+        // beacon's day (Matins is counted as an hour), and preview-scoped date navigation.
         let resp = request(Method::GET, "/preview/matins/2026-11-02", Body::empty()).await;
         assert_eq!(resp.status(), StatusCode::OK);
         assert_eq!(resp.headers()["x-robots-tag"], "noindex, nofollow");
         let body = body_text(resp).await;
         assert!(body.contains("<meta name=\"robots\" content=\"noindex\">"), "preview must carry noindex");
-        assert!(!body.contains("data-usage-when="), "preview must not emit usage beacon metadata");
+        assert!(body.contains("data-usage-when=\"2026-11-02\""), "preview must emit the usage beacon's day");
         assert!(!body.contains("rel=\"canonical\""), "preview must not emit a canonical link");
         assert!(body.contains("preview-notice"), "preview must display the preview notice");
         assert!(body.contains("action=\"&#x2f;preview&#x2f;matins\""), "date jump stays on preview route");

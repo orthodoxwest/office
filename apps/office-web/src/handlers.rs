@@ -557,7 +557,8 @@ impl Server {
             chrome: Chrome {
                 page: hour_name.into(),
                 nav_date: date_str.clone(),
-                usage_when: if preview { String::new() } else { date_str.clone() },
+                // The preview counts as Matins: whether readers find it, and how often.
+                usage_when: date_str.clone(),
                 // The hour's own season: I Vespers of Easter on Holy Saturday
                 // is unveiled while that day's Lauds is still veiled.
                 season_class: gilding_class(hour.season, hour.color, hour.paschaltide).into(),

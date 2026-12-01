@@ -288,6 +288,7 @@ CREATE TABLE IF NOT EXISTS seen (
             let r = &mut result[i];
             match scope.as_str() {
                 "site" => r.users = n,
+                "matins" => r.matins = n,
                 "ordo" => r.ordo = n,
                 "reminders" => r.reminders = n,
                 s if dimension_key(s).is_some() || build_of(s).is_some() => {
@@ -794,6 +795,29 @@ mod tests {
         assert_eq!(store.daily(tomorrow, 1).unwrap()[0].dimensions.get("offices:1"), Some(&1));
         // A beacon cannot claim a count of its own.
         assert!(parse_event("lauds offices:7").unwrap().dimensions.is_empty());
+    }
+
+    // Matins is counted as it is opened, its settings with it, but a reader's day and habits are
+    // read from the seven hours.
+    #[test]
+    fn matins_is_counted_beside_the_seven() {
+        let db = TempDb::new("matins");
+        let store = db.open();
+        let now = eastern_at(2026, 12, 1, 6, 0);
+        for (browser, body) in [
+            ("a", "matins prayer-form:priest chant:on visit:first version:2 timely:matins"),
+            ("a", "matins prayer-form:priest chant:on visit:first version:2"),
+            ("a", "lauds prayer-form:priest visit:first version:2"),
+            ("b", "matins prayer-form:private visit:returning version:2"),
+        ] {
+            let event = parse_event(body).unwrap();
+            store.record(now, browser, &event.scope, &event.dimensions).unwrap();
+        }
+        let row = &store.daily(now, 1).unwrap()[0];
+        let got = |scope: &str| row.dimensions.get(scope).copied().unwrap_or(0);
+        assert_eq!((row.users, row.matins, row.hours[0]), (2, 2, 1));
+        assert_eq!((got("prayer-form:priest"), got("prayer-form:private"), got("chant:on")), (1, 1, 1));
+        assert_eq!((got("offices:1"), got("new-offices:1"), got("reported:matins"), got("timely:matins")), (1, 1, 0, 0));
     }
 
     // The hours a reporting client opened are the denominator of those it opened at their time

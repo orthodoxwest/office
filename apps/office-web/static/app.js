@@ -638,7 +638,7 @@ function usageHabitTokens(scope, weekFirst) {
 }
 // An hour whose beacon did not arrive (no network, or no answer), said on the next that does.
 function usageMissed(scope) {
-  if (["lauds", "prime", "terce", "sext", "none", "vespers", "compline"].indexOf(scope) < 0) return;
+  if (["matins", "lauds", "prime", "terce", "sext", "none", "vespers", "compline"].indexOf(scope) < 0) return;
   try {
     localStorage.setItem(USAGE_OFFLINE_KEY, "1");
   } catch {
@@ -5937,7 +5937,8 @@ function plainClickOpensHere(e, link) {
 // preloads, crawlers, or a scrape of the dated archive.
 (function () {
   var scope = "site";
-  var hours = ["lauds", "prime", "terce", "sext", "none", "vespers", "compline"];
+  // Matins (its preview included) is counted as an hour (presentation::usage::OFFICE_SCOPES).
+  var hours = ["matins", "lauds", "prime", "terce", "sext", "none", "vespers", "compline"];
   var hour = hours.find(function (name) { return document.body.classList.contains("page-" + name); });
   if (hour) {
     scope = hour;

@@ -18,6 +18,8 @@ pub struct UsageDay {
     pub day: String,
     pub users: i64,
     pub hours: [i64; 7],
+    /// Matins, counted beside the seven ([`presentation::usage::OFFICE_SCOPES`]).
+    pub matins: i64,
     pub ordo: i64,
     pub reminders: i64,
     /// Readers counted for the first time that day, filled by the view model: none on a day
@@ -208,7 +210,7 @@ pub struct UsageData {
     pub chart_plain: bool,
     pub chart_excluded: bool,
     pub clients: Vec<UsageClient>,
-    /// The hours, then the ordo and reminders, as shares of the window's readers.
+    /// Matins and the hours, then the ordo and reminders, as shares of the window's readers.
     pub opens: Vec<UsageShare>,
     pub opens_extra: Vec<UsageShare>,
     /// Readers in the window, the shares' denominator.
@@ -832,10 +834,11 @@ fn breakdowns(d: &mut UsageData, all: &[UsageDay], window: &[UsageDay], year: &s
         detail: count.to_string(),
         width: format_float(if peak > 0 { (100.0 * count as f64 / peak as f64).round() } else { 0.0 }),
     };
-    let counts: Vec<i64> = (0..HOURS.len()).map(|h| total(window, |r| r.hours[h])).collect();
+    let matins = total(window, |r| r.matins);
+    let counts: Vec<i64> = std::iter::once(matins).chain((0..HOURS.len()).map(|h| total(window, |r| r.hours[h]))).collect();
     let (ordo, reminders) = (total(window, |r| r.ordo), total(window, |r| r.reminders));
     let peak = counts.iter().copied().chain([ordo, reminders]).max().unwrap_or(0);
-    d.opens = HOURS.iter().zip(&counts).map(|(name, &count)| share(name, count, peak)).collect();
+    d.opens = presentation::usage::OFFICE_SCOPES.iter().zip(&counts).map(|(name, &count)| share(name, count, peak)).collect();
     d.opens_extra = vec![share("ordo", ordo, peak), share("reminders", reminders, peak)];
     // Hours per reader, over completed days (today's readers have the rest of the day to open
     // more), from the day after the server began keeping them: on that first day the hours
@@ -1260,7 +1263,7 @@ mod tests {
         assert!(crawl.excluded && crawl.height == "160" && crawl.title == "Oct 3: 114 readers, 1 new (a crawl)", "{crawl:?}");
         assert!(d.chart_excluded);
         assert_eq!(d.readers, 4 + 20 + 14 * 4, "the period's readers");
-        assert_eq!(d.opens[0].detail, "0", "the crawl's hours were counted");
+        assert_eq!(d.opens[1].detail, "0", "the crawl's hours were counted");
         let ios = &d.clients[3];
         // Averaged over the days since its release, not with the zeros before it.
         assert_eq!((ios.name.as_str(), ios.now.as_str(), ios.new), ("iOS app, since Oct 5", "6", 4));
@@ -1309,7 +1312,7 @@ mod tests {
     #[test]
     fn what_readers_open_is_a_share_of_readers() {
         let rows = vec![
-            UsageDay { hours: [4, 1, 0, 0, 0, 0, 0], ordo: 2, reminders: 1, ..row("2026-09-05", 10) },
+            UsageDay { hours: [4, 1, 0, 0, 0, 0, 0], matins: 3, ordo: 2, reminders: 1, ..row("2026-09-05", 10) },
             with(
                 UsageDay { hours: [4, 0, 0, 0, 0, 5, 0], ordo: 3, ..row("2026-09-04", 10) },
                 &[
@@ -1331,10 +1334,12 @@ mod tests {
             .chain(&d.opens_extra)
             .map(|o| (o.name.as_str(), o.value.as_str(), o.detail.as_str(), o.width.as_str()))
             .collect();
-        assert_eq!(opens[0], ("lauds", "40%", "8", "100"));
-        assert_eq!(opens[5], ("vespers", "25%", "5", "63"));
-        assert_eq!(opens[2], ("terce", "0%", "0", "0"));
-        assert_eq!(opens[7..], [("ordo", "25%", "5", "63"), ("reminders", "5%", "1", "13")]);
+        // Matins leads, counted as the other hours are.
+        assert_eq!(opens[0], ("matins", "15%", "3", "38"));
+        assert_eq!(opens[1], ("lauds", "40%", "8", "100"));
+        assert_eq!(opens[6], ("vespers", "25%", "5", "63"));
+        assert_eq!(opens[3], ("terce", "0%", "0", "0"));
+        assert_eq!(opens[8..], [("ordo", "25%", "5", "63"), ("reminders", "5%", "1", "13")]);
         assert_eq!(d.readers, 20);
         // A day of them says little of habit: hours per reader wait for a week.
         assert!(d.offices_note.is_empty());

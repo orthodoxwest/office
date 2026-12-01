@@ -660,11 +660,16 @@ fn usage_beacons_count_current_pages_as_the_web_does() {
         UsageEvent::Hour { date: civil(2026, 3, 17), hour: "lauds".into() },
         UsageEvent::Home { date: civil(2019, 3, 15) },
         UsageEvent::Ordo { year: 2030 },
-        UsageEvent::Hour { date: today, hour: "matins".into() },
+        UsageEvent::Hour { date: today, hour: "mattins".into() },
         UsageEvent::Home { date: civil(2026, 2, 30) },
     ] {
         assert_eq!(beacon(event.clone()), None, "{event:?}");
     }
+    // The apps do not offer Matins yet; once they do, it is counted as the web counts it.
+    assert_eq!(
+        beacon(UsageEvent::Hour { date: today, hour: "matins".into() }).as_deref(),
+        Some("matins appearance:nave screen:mobile prayer-form:deacon client:android")
+    );
     // The week and the month open on the first counted day, and every beacon of that day says so.
     let periods = |last: Option<&str>, previous: Option<&str>| {
         usage_periods("2026-11-18".into(), last.map(String::from), previous.map(String::from)).map(|p| (p.week, p.month))
