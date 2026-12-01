@@ -643,9 +643,26 @@ fn advent_and_septuagesima_weekdays_render_ferial_kjv_lessons_and_advent3_invita
     assert_eq!(sept_lessons[0].source_ref, "scripture/ferias/septuagesima-mon-i");
     assert_eq!(sept_lessons[2].source_ref, "scripture/ferias/septuagesima-mon-iii");
 
-    // Weekday All Saints' Day (2027-11-01, Monday) must NOT receive 3-lesson ferial Ezekiel.
+    // Weekday All Saints' Day (2027-11-01, Monday) renders proper Rev. 7 (4 lessons), NOT ferial Ezekiel.
     let all_saints_mon = compose(Date::new(2027, 11, 1), PrayerForm::Private).unwrap();
-    assert!(kinds(&all_saints_mon, ElementType::Lesson).iter().all(|e| !e.source_ref.starts_with("scripture/ferias/")));
+    let as_lessons: Vec<_> =
+        kinds(&all_saints_mon, ElementType::Lesson).into_iter().filter(|e| e.slot_ref.starts_with("lesson-")).collect();
+    assert_eq!(as_lessons.len(), 4);
+    assert_eq!(as_lessons[0].source_ref, "scripture/propers/all-saints-i");
+
+    // Major Lord/Sanctoral feasts render proper Nocturn I Scripture (Corpus Christi, St. John Baptist, St. Michael).
+    for (date, expected_first) in [
+        (Date::new(2026, 1, 1), "scripture/propers/circumcision-i"),
+        (m.corpus_christi, "scripture/propers/corpus-christi-i"),
+        (Date::new(2026, 6, 24), "scripture/propers/nativity-john-baptist-i"),
+        (Date::new(2026, 8, 6), "scripture/propers/transfiguration-i"),
+        (Date::new(2026, 9, 29), "scripture/propers/common-angel-i"),
+    ] {
+        let hour = compose(date, PrayerForm::Private).unwrap();
+        let l: Vec<_> = kinds(&hour, ElementType::Lesson).into_iter().filter(|e| e.slot_ref.starts_with("lesson-")).collect();
+        assert_eq!(l.len(), 4, "{date}");
+        assert_eq!(l[0].source_ref, expected_first, "{date}");
+    }
 
     // Epiphany I Wednesday (2026-01-14): 3 lessons from 1 Corinthians.
     let jan14 = compose(Date::new(2026, 1, 14), PrayerForm::Private).unwrap();

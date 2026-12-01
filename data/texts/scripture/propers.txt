@@ -1,0 +1,222 @@
+# Benedictine Matins Proper Nocturn I Scripture Lessons (1611 King James Version)
+# Four-lesson sets for major feasts of Our Lord, St. John the Baptist, All Saints, and the Holy Angels.
+
+# --- Circumcision of Our Lord & Sunday within the Octave of Christmas (Romans 1) ---
+
+[circumcision-i]
+# SOURCE: King James Version (1611), Romans 1:1-4
+!Rom. 1:1-4
+Paul, a servant of Jesus Christ, called to be an apostle, separated unto the gospel of God, (which he had promised afore by his prophets in the holy scriptures,) concerning his Son Jesus Christ our Lord, which was made of the seed of David according to the flesh; and declared to be the Son of God with power, according to the spirit of holiness, by the resurrection from the dead:
+
+[circumcision-ii]
+# SOURCE: King James Version (1611), Romans 1:5-8
+!Rom. 1:5-8
+By whom we have received grace and apostleship, for obedience to the faith among all nations, for his name: among whom are ye also the called of Jesus Christ: to all that be in Rome, beloved of God, called to be saints: Grace to you and peace from God our Father, and the Lord Jesus Christ. First, I thank my God through Jesus Christ for you all, that your faith is spoken of throughout the whole world.
+
+[circumcision-iii]
+# SOURCE: King James Version (1611), Romans 1:9-12
+!Rom. 1:9-12
+For God is my witness, whom I serve with my spirit in the gospel of his Son, that without ceasing I make mention of you always in my prayers; making request, if by any means now at length I might have a prosperous journey by the will of God to come unto you. For I long to see you, that I may impart unto you some spiritual gift, to the end ye may be established; that is, that I may be comforted together with you by the mutual faith both of you and me.
+
+[circumcision-iv]
+# SOURCE: King James Version (1611), Romans 1:13-17
+!Rom. 1:13-17
+Now I would not have you ignorant, brethren, that oftentimes I purposed to come unto you, (but was let hitherto,) that I might have some fruit among you also, even as among other Gentiles. I am debtor both to the Greeks, and to the Barbarians; both to the wise, and to the unwise. So, as much as in me is, I am ready to preach the gospel to you that are at Rome also. For I am not ashamed of the gospel of Christ: for it is the power of God unto salvation to every one that believeth; to the Jew first, and also to the Greek. For therein is the righteousness of God revealed from faith to faith: as it is written, The just shall live by faith.
+
+# --- The Most Holy Name of Jesus (Acts 3) ---
+
+[holy-name-jesus-i]
+# SOURCE: King James Version (1611), Acts 3:1-5
+!Acts 3:1-5
+Now Peter and John went up together into the temple at the hour of prayer, being the ninth hour. And a certain man lame from his mother's womb was carried, whom they laid daily at the gate of the temple which is called Beautiful, to ask alms of them that entered into the temple; who seeing Peter and John about to go into the temple asked an alms. And Peter, fastening his eyes upon him with John, said, Look on us. And he gave heed unto them, expecting to receive something of them.
+
+[holy-name-jesus-ii]
+# SOURCE: King James Version (1611), Acts 3:6-9
+!Acts 3:6-9
+Then Peter said, Silver and gold have I none; but such as I have give I thee: In the name of Jesus Christ of Nazareth rise up and walk. And he took him by the right hand, and lifted him up: and immediately his feet and ancle bones received strength. And he leaping up stood, and walked, and entered with them into the temple, walking, and leaping, and praising God. And all the people saw him walking and praising God:
+
+[holy-name-jesus-iii]
+# SOURCE: King James Version (1611), Acts 3:10-13
+!Acts 3:10-13
+And they knew that it was he which sat for alms at the Beautiful gate of the temple: and they were filled with wonder and amazement at that which had happened unto him. And as the lame man which was healed held Peter and John, all the people ran together unto them in the porch that is called Solomon's, greatly wondering. And when Peter saw it, he answered unto the people, Ye men of Israel, why marvel ye at this? or why look ye so earnestly on us, as though by our own power or holiness we had made this man to walk? The God of Abraham, and of Isaac, and of Jacob, the God of our fathers, hath glorified his Son Jesus; whom ye delivered up, and denied him in the presence of Pilate, when he was determined to let him go.
+
+[holy-name-jesus-iv]
+# SOURCE: King James Version (1611), Acts 3:14-16
+!Acts 3:14-16
+But ye denied the Holy One and the Just, and desired a murderer to be granted unto you; and killed the Prince of life, whom God hath raised from the dead; whereof we are witnesses. And his name through faith in his name hath made this man strong, whom ye see and know: yea, the faith which is by him hath given him this perfect soundness in the presence of you all.
+
+# --- Octave Day of the Epiphany (Isaiah 55) ---
+
+[epiphany-octave-day-i]
+# SOURCE: King James Version (1611), Isaiah 55:1-3
+!Isa. 55:1-3
+Ho, every one that thirsteth, come ye to the waters, and he that hath no money; come ye, buy, and eat; yea, come, buy wine and milk without money and without price. Wherefore do ye spend money for that which is not bread? and your labour for that which satisfieth not? hearken diligently unto me, and eat ye that which is good, and let your soul delight itself in fatness. Incline your ear, and come unto me: hear, and your soul shall live; and I will make an everlasting covenant with you, even the sure mercies of David.
+
+[epiphany-octave-day-ii]
+# SOURCE: King James Version (1611), Isaiah 55:4-6
+!Isa. 55:4-6
+Behold, I have given him for a witness to the people, a leader and commander to the people. Behold, thou shalt call a nation that thou knowest not, and nations that knew not thee shall run unto thee because of the Lord thy God, and for the Holy One of Israel; for he hath glorified thee. Seek ye the Lord while he may be found, call ye upon him while he is near:
+
+[epiphany-octave-day-iii]
+# SOURCE: King James Version (1611), Isaiah 55:7-9
+!Isa. 55:7-9
+Let the wicked forsake his way, and the unrighteous man his thoughts: and let him return unto the Lord, and he will have mercy upon him; and to our God, for he will abundantly pardon. For my thoughts are not your thoughts, neither are your ways my ways, saith the Lord. For as the heavens are higher than the earth, so are my ways higher than your ways, and my thoughts than your thoughts.
+
+[epiphany-octave-day-iv]
+# SOURCE: King James Version (1611), Isaiah 55:10-13
+!Isa. 55:10-13
+For as the rain cometh down, and the snow from heaven, and returneth not thither, but watereth the earth, and maketh it bring forth and bud, that it may give seed to the sower, and bread to the eater: so shall my word be that goeth forth out of my mouth: it shall not return unto me void, but it shall accomplish that which I please, and it shall prosper in the thing whereto I sent it. For ye shall go out with joy, and be led forth with peace: the mountains and the hills shall break forth before you into singing, and all the trees of the field shall clap their hands. Instead of the thorn shall come up the fir tree, and instead of the brier shall come up the myrtle tree: and it shall be to the Lord for a name, for an everlasting sign that shall not be cut off.
+
+# --- Corpus Christi (1 Corinthians 11) ---
+
+[corpus-christi-i]
+# SOURCE: King James Version (1611), 1 Corinthians 11:20-22; St. Benedict Breviary p. 519
+!1 Cor. 11:20-22
+When ye come together therefore into one place, this is not to eat the Lord's supper. For in eating every one taketh before other his own supper: and one is hungry, and another is drunken. What? have ye not houses to eat and to drink in? or despise ye the church of God, and shame them that have not? What shall I say to you? shall I praise you in this? I praise you not.
+
+[corpus-christi-ii]
+# SOURCE: King James Version (1611), 1 Corinthians 11:23-26; St. Benedict Breviary p. 519
+!1 Cor. 11:23-26
+For I have received of the Lord that which also I delivered unto you, That the Lord Jesus the same night in which he was betrayed took bread: and when he had given thanks, he brake it, and said, Take, eat: this is my body, which is broken for you: this do in remembrance of me. After the same manner also he took the cup, when he had supped, saying, This cup is the new testament in my blood: this do ye, as oft as ye drink it, in remembrance of me. For as often as ye eat this bread, and drink this cup, ye do shew the Lord's death till he come.
+
+[corpus-christi-iii]
+# SOURCE: King James Version (1611), 1 Corinthians 11:27-29; St. Benedict Breviary p. 520
+!1 Cor. 11:27-29
+Wherefore whosoever shall eat this bread, and drink this cup of the Lord, unworthily, shall be guilty of the body and blood of the Lord. But let a man examine himself, and so let him eat of that bread, and drink of that cup. For he that eateth and drinketh unworthily, eateth and drinketh damnation to himself, not discerning the Lord's body.
+
+[corpus-christi-iv]
+# SOURCE: King James Version (1611), 1 Corinthians 11:30-32; St. Benedict Breviary p. 520
+!1 Cor. 11:30-32
+For this cause many are weak and sickly among you, and many sleep. For if we would judge ourselves, we should not be judged. But when we are judged, we are chastened of the Lord, that we should not be condemned with the world.
+
+# --- Nativity of St. John the Baptist (Jeremiah 1) ---
+
+[nativity-john-baptist-i]
+# SOURCE: King James Version (1611), Jeremiah 1:1-5
+!Jer. 1:1-5
+The words of Jeremiah the son of Hilkiah, of the priests that were in Anathoth in the land of Benjamin: to whom the word of the Lord came in the days of Josiah the son of Amon king of Judah, in the thirteenth year of his reign. It came also in the days of Jehoiakim the son of Josiah king of Judah, unto the end of the eleventh year of Zedekiah the son of Josiah king of Judah, unto the carrying away of Jerusalem captive in the fifth month. Then the word of the Lord came unto me, saying, Before I formed thee in the belly I knew thee; and before thou camest forth out of the womb I sanctified thee, and I ordained thee a prophet unto the nations.
+
+[nativity-john-baptist-ii]
+# SOURCE: King James Version (1611), Jeremiah 1:6-10
+!Jer. 1:6-10
+Then said I, Ah, Lord God! behold, I cannot speak: for I am a child. But the Lord said unto me, Say not, I am a child: for thou shalt go to all that I shall send thee, and whatsoever I command thee thou shalt speak. Be not afraid of their faces: for I am with thee to deliver thee, saith the Lord. Then the Lord put forth his hand, and touched my mouth. And the Lord said unto me, Behold, I have put my words in thy mouth. See, I have this day set thee over the nations and over the kingdoms, to root out, and to pull down, and to destroy, and to throw down, to build, and to plant.
+
+[nativity-john-baptist-iii]
+# SOURCE: King James Version (1611), Jeremiah 1:11-15
+!Jer. 1:11-15
+Moreover the word of the Lord came unto me, saying, Jeremiah, what seest thou? And I said, I see a rod of an almond tree. Then said the Lord unto me, Thou hast well seen: for I will hasten my word to perform it. And the word of the Lord came unto me the second time, saying, What seest thou? And I said, I see a seething pot; and the face thereof is toward the north. Then the Lord said unto me, Out of the north an evil shall break forth upon all the inhabitants of the land. For, lo, I will call all the families of the kingdoms of the north, saith the Lord; and they shall come, and they shall set every one his throne at the entering of the gates of Jerusalem, and against all the walls thereof round about, and against all the cities of Judah.
+
+[nativity-john-baptist-iv]
+# SOURCE: King James Version (1611), Jeremiah 1:16-19
+!Jer. 1:16-19
+And I will utter my judgments against them touching all their wickedness, who have forsaken me, and have burned incense unto other gods, and worshipped the works of their own hands. Thou therefore gird up thy loins, and arise, and speak unto them all that I command thee: be not dismayed at their faces, lest I confound thee before them. For, behold, I have made thee this day a defenced city, and an iron pillar, and brasen walls against the whole land, against the kings of Judah, against the princes thereof, against the priests thereof, and against the people of the land. And they shall fight against thee; but they shall not prevail against thee; for I am with thee, saith the Lord, to deliver thee.
+
+# --- Transfiguration of Our Lord (2 Peter 1) ---
+
+[transfiguration-i]
+# SOURCE: King James Version (1611), 2 Peter 1:10-12
+!2 Pet. 1:10-12
+Wherefore the rather, brethren, give diligence to make your calling and election sure: for if ye do these things, ye shall never fall: for so an entrance shall be ministered unto you abundantly into the everlasting kingdom of our Lord and Saviour Jesus Christ. Wherefore I will not be negligent to put you always in remembrance of these things, though ye know them, and be established in the present truth.
+
+[transfiguration-ii]
+# SOURCE: King James Version (1611), 2 Peter 1:13-15
+!2 Pet. 1:13-15
+Yea, I think it meet, as long as I am in this tabernacle, to stir you up by putting you in remembrance; knowing that shortly I must put off this my tabernacle, even as our Lord Jesus Christ hath shewed me. Moreover I will endeavour that ye may be able after my decease to have these things always in remembrance.
+
+[transfiguration-iii]
+# SOURCE: King James Version (1611), 2 Peter 1:16, 17
+!2 Pet. 1:16, 17
+For we have not followed cunningly devised fables, when we made known unto you the power and coming of our Lord Jesus Christ, but were eyewitnesses of his majesty. For he received from God the Father honour and glory, when there came such a voice to him from the excellent glory, This is my beloved Son, in whom I am well pleased.
+
+[transfiguration-iv]
+# SOURCE: King James Version (1611), 2 Peter 1:18, 19
+!2 Pet. 1:18, 19
+And this voice which came from heaven we heard, when we were with him in the holy mount. We have also a more sure word of prophecy; whereunto ye do well that ye take heed, as unto a light that shineth in a dark place, until the day dawn, and the day star arise in your hearts:
+
+# --- Exaltation & Finding of the Holy Cross (Galatians 6) ---
+
+[holy-cross-i]
+# SOURCE: King James Version (1611), Galatians 6:1-4
+!Gal. 6:1-4
+Brethren, if a man be overtaken in a fault, ye which are spiritual, restore such an one in the spirit of meekness; considering thyself, lest thou also be tempted. Bear ye one another's burdens, and so fulfil the law of Christ. For if a man think himself to be something, when he is nothing, he deceiveth himself. But let every man prove his own work, and then shall he have rejoicing in himself alone, and not in another.
+
+[holy-cross-ii]
+# SOURCE: King James Version (1611), Galatians 6:5-8
+!Gal. 6:5-8
+For every man shall bear his own burden. Let him that is taught in the word communicate unto him that teacheth in all good things. Be not deceived; God is not mocked: for whatsoever a man soweth, that shall he also reap. For he that soweth to his flesh shall of the flesh reap corruption; but he that soweth to the Spirit shall of the Spirit reap life everlasting.
+
+[holy-cross-iii]
+# SOURCE: King James Version (1611), Galatians 6:9-13
+!Gal. 6:9-13
+And let us not be weary in well doing: for in due season we shall reap, if we faint not. As we have therefore opportunity, let us do good unto all men, especially unto them who are of the household of faith. Ye see how large a letter I have written unto you with mine own hand. As many as desire to make a fair shew in the flesh, they constrain you to be circumcised; only lest they should suffer persecution for the cross of Christ. For neither they themselves who are circumcised keep the law; but desire to have you circumcised, that they may glory in your flesh.
+
+[holy-cross-iv]
+# SOURCE: King James Version (1611), Galatians 6:14-18
+!Gal. 6:14-18
+But God forbid that I should glory, save in the cross of our Lord Jesus Christ, by whom the world is crucified unto me, and I unto the world. For in Christ Jesus neither circumcision availeth any thing, nor uncircumcision, but a new creature. And as many as walk according to this rule, peace be on them, and mercy, and upon the Israel of God. From henceforth let no man trouble me: for I bear in my body the marks of the Lord Jesus. Brethren, the grace of our Lord Jesus Christ be with your spirit. Amen.
+
+# --- Feast of Christ the King (Colossians 1) ---
+
+[christ-the-king-i]
+# SOURCE: King James Version (1611), Colossians 1:9-12
+!Col. 1:9-12
+For this cause we also, since the day we heard it, do not cease to pray for you, and to desire that ye might be filled with the knowledge of his will in all wisdom and spiritual understanding; that ye might walk worthy of the Lord unto all pleasing, being fruitful in every good work, and increasing in the knowledge of God; strengthened with all might, according to his glorious power, unto all patience and longsuffering with joyfulness; giving thanks unto the Father, which hath made us meet to be partakers of the inheritance of the saints in light:
+
+[christ-the-king-ii]
+# SOURCE: King James Version (1611), Colossians 1:13-16
+!Col. 1:13-16
+Who hath delivered us from the power of darkness, and hath translated us into the kingdom of his dear Son: in whom we have redemption through his blood, even the forgiveness of sins: who is the image of the invisible God, the firstborn of every creature: for by him were all things created, that are in heaven, and that are in earth, visible and invisible, whether they be thrones, or dominions, or principalities, or powers: all things were created by him, and for him:
+
+[christ-the-king-iii]
+# SOURCE: King James Version (1611), Colossians 1:17-20
+!Col. 1:17-20
+And he is before all things, and by him all things consist. And he is the head of the body, the church: who is the beginning, the firstborn from the dead; that in all things he might have the preeminence. For it pleased the Father that in him should all fulness dwell; and, having made peace through the blood of his cross, by him to reconcile all things unto himself; by him, I say, whether they be things in earth, or things in heaven.
+
+[christ-the-king-iv]
+# SOURCE: King James Version (1611), Colossians 1:21-23
+!Col. 1:21-23
+And you, that were sometime alienated and enemies in your mind by wicked works, yet now hath he reconciled in the body of his flesh through death, to present you holy and unblameable and unreproveable in his sight: if ye continue in the faith grounded and settled, and be not moved away from the hope of the gospel, which ye have heard, and which was preached to every creature which is under heaven; whereof I Paul am made a minister;
+
+# --- All Saints' Day (Revelation 7) ---
+
+[all-saints-i]
+# SOURCE: King James Version (1611), Revelation 7:1-4
+!Rev. 7:1-4
+And after these things I saw four angels standing on the four corners of the earth, holding the four winds of the earth, that the wind should not blow on the earth, nor on the sea, nor on any tree. And I saw another angel ascending from the east, having the seal of the living God: and he cried with a loud voice to the four angels, to whom it was given to hurt the earth and the sea, saying, Hurt not the earth, neither the sea, nor the trees, till we have sealed the servants of our God in their foreheads. And I heard the number of them which were sealed: and there were sealed an hundred and forty and four thousand of all the tribes of the children of Israel.
+
+[all-saints-ii]
+# SOURCE: King James Version (1611), Revelation 7:9-12
+!Rev. 7:9-12
+After this I beheld, and, lo, a great multitude, which no man could number, of all nations, and kindreds, and people, and tongues, stood before the throne, and before the Lamb, clothed with white robes, and palms in their hands; and cried with a loud voice, saying, Salvation to our God which sitteth upon the throne, and unto the Lamb. And all the angels stood round about the throne, and about the elders and the four beasts, and fell before the throne on their faces, and worshipped God, saying, Amen: Blessing, and glory, and wisdom, and thanksgiving, and honour, and power, and might, be unto our God for ever and ever. Amen.
+
+[all-saints-iii]
+# SOURCE: King James Version (1611), Revelation 7:13, 14
+!Rev. 7:13, 14
+And one of the elders answered, saying unto me, What are these which are arrayed in white robes? and whence came they? And I said unto him, Sir, thou knowest. And he said to me, These are they which came out of great tribulation, and have washed their robes, and made them white in the blood of the Lamb.
+
+[all-saints-iv]
+# SOURCE: King James Version (1611), Revelation 7:15-17
+!Rev. 7:15-17
+Therefore are they before the throne of God, and serve him day and night in his temple: and he that sitteth on the throne shall dwell among them. They shall hunger no more, neither thirst any more; neither shall the sun light on them, nor any heat. For the Lamb which is in the midst of the throne shall feed them, and shall lead them unto living fountains of waters: and God shall wipe away all tears from their eyes.
+
+# --- Feasts of the Holy Angels (Daniel 10) ---
+
+[common-angel-i]
+# SOURCE: King James Version (1611), Daniel 10:4-8
+!Dan. 10:4-8
+And in the four and twentieth day of the first month, as I was by the side of the great river, which is Hiddekel; then I lifted up mine eyes, and looked, and behold a certain man clothed in linen, whose loins were girded with fine gold of Uphaz: his body also was like the beryl, and his face as the appearance of lightning, and his eyes as lamps of fire, and his arms and his feet like in colour to polished brass, and the voice of his words like the voice of a multitude. And I Daniel alone saw the vision: for the men that were with me saw not the vision; but a great quaking fell upon them, so that they fled to hide themselves. Therefore I was left alone, and saw this great vision, and there remained no strength in me: for my comeliness was turned in me into corruption, and I retained no strength.
+
+[common-angel-ii]
+# SOURCE: King James Version (1611), Daniel 10:9-12
+!Dan. 10:9-12
+Yet heard I the voice of his words: and when I heard the voice of his words, then was I in a deep sleep on my face, and my face toward the ground. And, behold, an hand touched me, which set me upon my knees and upon the palms of my hands. And he said unto me, O Daniel, a man greatly beloved, understand the words that I speak unto thee, and stand upright: for unto thee am I now sent. And when he had spoken this word unto me, I stood trembling. Then said he unto me, Fear not, Daniel: for from the first day that thou didst set thine heart to understand, and to chasten thyself before thy God, thy words were heard, and I am come for thy words.
+
+[common-angel-iii]
+# SOURCE: King James Version (1611), Daniel 10:13-16
+!Dan. 10:13-16
+But the prince of the kingdom of Persia withstood me one and twenty days: but, lo, Michael, one of the chief princes, came to help me; and I remained there with the kings of Persia. Now I am come to make thee understand what shall befall thy people in the latter days: for yet the vision is for many days. And when he had spoken such words unto me, I set my face toward the ground, and I became dumb. And, behold, one like the similitude of the sons of men touched my lips: then I opened my mouth, and spake, and said unto him that stood before me, O my lord, by the vision my sorrows are turned upon me, and I have retained no strength.
+
+[common-angel-iv]
+# SOURCE: King James Version (1611), Daniel 10:17-21
+!Dan. 10:17-21
+For how can the servant of this my lord talk with this my lord? for as for me, straightway there remained no strength in me, neither is there breath left in me. Then there came again and touched me one like the appearance of a man, and he strengthened me, and said, O man greatly beloved, fear not: peace be unto thee, be strong, yea, be strong. And when he had spoken unto me, I was strengthened, and said, Let my lord speak; for thou hast strengthened me. Then said he, Knowest thou wherefore I am come unto thee? and now will I return to fight with the prince of Persia: and when I am gone forth, lo, the prince of Grecia shall come. But I will shew thee that which is noted in the scripture of truth: and there is none that holdeth with me in these things, but Michael your prince.
