@@ -2639,7 +2639,7 @@ body.season-passiontide .hour-end-mark::after {
 
 /* A blessing close under the ℣ that asks it, though Matins sets the ask (the
    leader's) and the blessing as elements of their own. */
-:is(.elements, .session-prayers-content, [data-martyrology-variant], .leader-slot > [data-leaders]) > * + .liturgical-block:has(> .blessing-line:first-child) {
+:is(.elements, .session-prayers-content, [data-martyrology-variant], .leader-slot > [data-leaders]) > :is(.leader-slot, .liturgical-block) + .liturgical-block:has(> .blessing-line:first-child) {
   margin-top: var(--space-line);
 }
 
@@ -13740,13 +13740,14 @@ body.page-home::before {
     color: #888;
   }
 
-  /* ℣, ℟ and their spelled-out forms are rubrics too; the booklet sets them
-     in its rubric red, and grey here made them read as page furniture. */
+  /* ℣, ℟, "All:" and "Blessing." are rubrics too; the booklet sets them in
+     its rubric red, and grey here made them read as page furniture. */
   .rubric,
   .posture,
   .prayer-speaker,
   .cross,
   .sigil,
+  .blessing-label,
   .chapter-ref,
   .scripture-ref {
     color: #600;
