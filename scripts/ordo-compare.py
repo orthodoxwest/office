@@ -15,6 +15,7 @@ Usage:
     scripts/ordo-compare.py commemorations /tmp/2026-ordo.txt /tmp/our-rubrics.tsv
     scripts/ordo-compare.py antiphons /tmp/2026-ordo.txt /tmp/our-rubrics.tsv
     scripts/ordo-compare.py collects /tmp/2026-ordo.txt /tmp/our-rubrics.tsv
+    scripts/ordo-compare.py matins   /tmp/2026-ordo.txt /tmp/our-rubrics.tsv
     scripts/ordo-compare.py colors   /tmp/2026-ordo.txt /tmp/our-ordo.txt
     scripts/ordo-compare.py vespers  /tmp/2026-ordo.txt /tmp/our-ordo.txt
     scripts/ordo-compare.py moveable ../resources 2017 2018 2019 2021 2022 2023 2024 2025 2026
@@ -285,7 +286,12 @@ def read_rubrics(path):
             "ben": p[9] if len(p) > 9 else "", "mag": p[10] if len(p) > 10 else "",
             # Aligned with the names: the corpus key each commemoration's collect prints.
             "l_collects": [k.strip() for k in p[11].split(";")] if len(p) > 11 and p[11] else [],
-            "v_collects": [k.strip() for k in p[12].split(";")] if len(p) > 12 and p[12] else []}
+            "v_collects": [k.strip() for k in p[12].split(";")] if len(p) > 12 and p[12] else [],
+            # Matins: "12", "3", "1", "dead" or "triduum"; Te Deum; invitatory and hymn keys.
+            "m_lessons": p[13] if len(p) > 13 else "",
+            "m_te_deum": p[14] == "true" if len(p) > 14 else None,
+            "m_invitatory": p[15] if len(p) > 15 else "",
+            "m_hymn": p[16] if len(p) > 16 else ""}
     return ours
 
 
@@ -894,6 +900,186 @@ SHOW_ALL = os.environ.get("ORDO_COMPARE_ALL", "") not in ("", "0")
 SAMPLE_CAP = 10**9 if SHOW_ALL else 10
 
 
+# Matins. The ordos print one Matins line per day: the lessons ("XII Lessons", "III Lessons",
+# "I Lesson"), the invitatory and hymn when they are not the psalter's ("Invit. & Hymn for Bp.
+# Conf. (129*)", "Invit. & Hymn of Feast"), and in 2017-2022 "Te Deum" / "No Te Deum". Many lines
+# give the count only by their structure ("Lessons I & II from Mon. / Vita for Lesson III",
+# "I Nocturn from Vita", "III Nocturn: Ant. & Cant."), so the structure is read too.
+MATINS_TWELVE_RE = re.compile(r"(?<![IVXL])(?:XII|12)Lessons|LessonsXII\b")
+MATINS_THREE_RE = re.compile(r"(?<![IVXL&])(?:III|3)Lessons")
+MATINS_ONE_RE = re.compile(r"(?<![IVXL])(?:I|One|1)Lesson(?!s)|ShortLesson")
+MATINS_TWELVE_SHAPE_RE = re.compile(
+    r"IIINocturn|(?<!from)NocturnIII|Nocturns?II&III|Lessonsix-xii|LessonsV-XII", re.I)
+MATINS_THREE_SHAPE_RE = re.compile(
+    r"LessonsI&II|Lessonsi(?:&|-)ii|LessonIII|Lessoniii|Day[IVX]+Lessons"
+    r"|(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\.?Lessons")
+MATINS_ONE_SHAPE_RE = re.compile(r"NocturnfromVita|Nocturnfrom[A-Za-z]+reading|Nocturn:[A-Za-z]+\.?Lesson(?!s)")
+INVITATORY_RE = re.compile(r"Invit(?:\.|atory)\s*(&\s*Hymn)?\s*(?:\(m\.t\.v\.\)\s*)?([^/]*)")
+# The commons an ordo names its invitatory and hymn by, as families of the corpus keys.
+MATINS_FAMILIES = [
+    (r"Conf", "confessor"), (r"Mart", "martyr"), (r"Vir", "virgin"), (r"BVM", "bvm"),
+    (r"Nat", "christmas"), (r"Ap", "apostle"),
+]
+WEEKDAY_MATINS_RE = re.compile(
+    r"(?:invitatory|hymn)-(?:sunday|monday|tuesday|wednesday|thursday|friday|saturday)")
+
+
+def matins_text(section):
+    """One day's Matins line with wrapped words rejoined, or None when the line is missing
+    or two days' lines ran together (a day heading the text layer lost)."""
+    if not section:
+        return None
+    text = re.sub(r"(\w)-\s+(\w)", r"\1\2", section)
+    if len(re.findall(r"\bMatins\b", text)) > 1:
+        return None
+    return text
+
+
+def pdf_matins_lessons(section):
+    """The printed lesson count: "12", "3", "1" or "dead"; None when the line gives none
+    ("As on the Feast") or contradicts itself (see matins_contradiction)."""
+    text = matins_text(section)
+    if text is None:
+        return None
+    squeezed = re.sub(r"\s+", "", text)
+    if re.search(r"oftheDead", squeezed, re.I):
+        return "dead"
+    if matins_contradiction(section):
+        return None
+    if MATINS_TWELVE_RE.search(squeezed):
+        return "12"
+    if MATINS_THREE_RE.search(squeezed):
+        return "3"
+    if MATINS_ONE_RE.search(squeezed):
+        return "1"
+    if MATINS_TWELVE_SHAPE_RE.search(squeezed):
+        return "12"
+    if MATINS_THREE_SHAPE_RE.search(squeezed):
+        return "3"
+    if MATINS_ONE_SHAPE_RE.search(squeezed):
+        return "1"
+    return None
+
+
+def matins_contradiction(section):
+    """A line whose printed count disagrees with the nocturns it lays out, as 2026's St Ambrose
+    ("III Lessons / ... / III Nocturn: Ant. & Cant. / Lessons ix-xii") or its summer saints
+    ("III Lessons / ... / I Nocturn: Short Lesson from Vita")."""
+    text = matins_text(section)
+    if text is None:
+        return False
+    squeezed = re.sub(r"\s+", "", text)
+    if MATINS_THREE_RE.search(squeezed) and "ShortLesson" in squeezed:
+        return True  # "III Lessons / I Nocturn: Short Lesson from Vita" (2026's summer saints)
+    small = MATINS_THREE_RE.search(squeezed) or MATINS_ONE_RE.search(squeezed)
+    return bool(small and not MATINS_TWELVE_RE.search(squeezed)
+                and MATINS_TWELVE_SHAPE_RE.search(squeezed))
+
+
+def pdf_matins_te_deum(section):
+    text = matins_text(section)
+    if text is None:
+        return None
+    squeezed = re.sub(r"\s+", "", text)
+    if "NoTeDeum" in squeezed:
+        return False
+    if "TeDeum" in squeezed:
+        return True
+    return None
+
+
+def pdf_matins_invitatory(section):
+    """(family, hymn_too) for the printed invitatory: a common's family ("confessor"),
+    "proper" for one not the psalter's ("of Feast", "(97)"), or None when none is printed."""
+    text = matins_text(section)
+    if text is None:
+        return None
+    m = INVITATORY_RE.search(text)
+    if not m:
+        return None
+    rest = m.group(2).strip()
+    family = "proper"
+    if re.match(r"for\b", rest):
+        family = next((f for pattern, f in MATINS_FAMILIES if re.search(pattern, rest)), None)
+        if family is None:
+            return None
+    return family, bool(m.group(1))
+
+
+def matins_family(key):
+    """The family of an invitatory or hymn key, "weekday" for the psalter's, else "proper"."""
+    if not key:
+        return ""
+    if WEEKDAY_MATINS_RE.search(key):
+        return "weekday"
+    name = key.rsplit("/", 1)[-1]
+    for _pattern, family in MATINS_FAMILIES:
+        if family in name:
+            return family
+    return "proper"
+
+
+def matins_family_matches(printed, key):
+    ours = matins_family(key)
+    if printed == "proper":
+        return ours not in ("", "weekday")
+    return ours == printed
+
+
+def matins_findings(pdf, ours):
+    """{aspect: (compared, [(key, ours, printed, celebration)])} for the Matins checks."""
+    lessons_name = {"12": "XII", "3": "III", "1": "I", "dead": "Dead", "triduum": "Tenebrae"}
+    results = {a: [0, []] for a in ("matins-lessons", "matins-te-deum",
+                                    "matins-invitatory", "matins-hymn")}
+    for key in sorted(ours):
+        row = ours[key]
+        if not row.get("m_lessons"):
+            continue
+        section = pdf.get(key, {}).get("Matins")
+        cel = row["cel"]
+        printed = pdf_matins_lessons(section)
+        if printed is not None and row["m_lessons"] != "triduum":
+            results["matins-lessons"][0] += 1
+            if printed != row["m_lessons"]:
+                results["matins-lessons"][1].append(
+                    (key, lessons_name[row["m_lessons"]], lessons_name[printed], cel))
+        te_deum = pdf_matins_te_deum(section)
+        if te_deum is not None:
+            results["matins-te-deum"][0] += 1
+            if te_deum != row["m_te_deum"]:
+                results["matins-te-deum"][1].append((key, row["m_te_deum"], te_deum, cel))
+        invitatory = pdf_matins_invitatory(section)
+        if invitatory is not None and row["m_lessons"] not in ("dead", "triduum"):
+            family, hymn_too = invitatory
+            results["matins-invitatory"][0] += 1
+            if not matins_family_matches(family, row["m_invitatory"]):
+                results["matins-invitatory"][1].append(
+                    (key, matins_family(row["m_invitatory"]), family, cel))
+            if hymn_too:
+                results["matins-hymn"][0] += 1
+                if not matins_family_matches(family, row["m_hymn"]):
+                    results["matins-hymn"][1].append((key, matins_family(row["m_hymn"]), family, cel))
+    return results
+
+
+def cmd_matins(pdf_path, tsv_path):
+    pdf = pdf_days(pdf_path)
+    ours = read_rubrics(tsv_path)
+    for aspect, (compared, bad) in matins_findings(pdf, ours).items():
+        print(f"== {aspect}: {len(bad)} mismatches of {compared} compared ==")
+        for (m, d), ov, pv, cel in bad[:SAMPLE_CAP]:
+            print(f"   {m:02d}-{d:02d}  ours={ov} pdf={pv}  ({cel[:48]})")
+        if len(bad) > SAMPLE_CAP:
+            print(f"   ... and {len(bad) - SAMPLE_CAP} more (ORDO_COMPARE_ALL=1 to list every one)")
+    contradictions = [k for k in sorted(ours) if matins_contradiction(pdf.get(k, {}).get("Matins"))]
+    merged = [k for k in sorted(ours)
+              if pdf.get(k, {}).get("Matins") and matins_text(pdf[k]["Matins"]) is None]
+    for label, keys in (("Matins lines contradicting themselves (not compared)", contradictions),
+                        ("Matins lines run together with another day's (not compared)", merged)):
+        if keys:
+            print(f"== {label}: {', '.join(f'{m:02d}-{d:02d}' for m, d in keys)} ==")
+
+
 def main():
     if len(sys.argv) < 3:
         print(__doc__)
@@ -909,6 +1095,8 @@ def main():
         cmd_antiphons(sys.argv[2], sys.argv[3])
     elif cmd == "collects":
         cmd_collects(sys.argv[2], sys.argv[3])
+    elif cmd == "matins":
+        cmd_matins(sys.argv[2], sys.argv[3])
     elif cmd == "colors":
         cmd_colors(sys.argv[2], sys.argv[3])
     elif cmd == "vespers":

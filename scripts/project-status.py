@@ -285,6 +285,14 @@ def compare_ordo(year: int, pdf_path: pathlib.Path, ordo_path: pathlib.Path,
                         f"ours={actual or 'none'} | reference={reference or 'none'}"
                         f" | celebration={celebration}")
 
+    # Matins: the lessons, Te Deum, and the invitatory and hymn where the ordo names them.
+    for aspect, (count, bad) in ORDO_COMPARE.matins_findings(pdf, ours_rubrics).items():
+        if count:
+            totals[aspect] = totals.get(aspect, 0) + count
+        for key, actual, reference, celebration in bad:
+            add_finding(findings, year, aspect, key,
+                        f"ours={actual} | reference={reference} | celebration={celebration}")
+
     findings.sort(key=lambda finding: (finding.date, finding.aspect))
     return Comparison(totals, findings)
 

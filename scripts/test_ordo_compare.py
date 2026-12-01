@@ -261,5 +261,86 @@ class CollectCitationTest(unittest.TestCase):
         self.assertEqual(pairs, {0: 0, 1: 1})
 
 
+class MatinsComparisonTest(unittest.TestCase):
+    def test_lesson_counts(self):
+        cases = [
+            ("Matins Ppr. Off. / XII Lessons (150f; 195-200)", "12"),
+            ("Matins Fri. Off. (72-82) / III Lessons from Fri. (247)", "3"),
+            ("Matins Mon. Off. (24-39) / Short Lesson (33) / Chp. &c. (39)", "1"),
+            # Counts given only by the line's structure.
+            ("Matins Fer. Off. / Invit. & Hymn for Martyr (MBM, p. 127*) / Lessons I & II "
+             "from Thu. / Vita for Les- son III / II Nocturn (MBM, p. 127*)", "3"),
+            ("Matins Fer. Off. / Invit. & Hymn for Conf. (MBM, p. 129*) / I Nocturn from "
+             "Vita / Resp. (MBM, p. 129*) / II Nocturn (MBM, p. 130*)", "1"),
+            ("Matins Sat. Off. BVM (121*) / Fer. Ps. (82-94) / I Nocturn: May Lesson (123*) "
+             "/ Resp. (121*) / II Nocturn: Chp (94) / Col. (122*)", "1"),
+            ("Matins Oct. Off. (217f) / I Nocturn: Ant. I (227) / Wed. Ps. (51-61) / "
+             "Day II Lessons (230-1) / Wed. + (229)", "3"),
+            ("Matins As on the Feast, except: / Nocturn II & III Lessons (541f)", "12"),
+            # A vigil's responsory "from Nocturn III" does not make twelve lessons.
+            ("Matins III Lessons / Sat. Ps. (82-94) / Lessons (48*) / Resp. from Nocturn III "
+             "(546) / Chp. &c. (39)", "3"),
+            ("Matins Off. of the Dead beginning with the Invitatory (MD 81*-99*)", "dead"),
+            ("Matins As on the Feast (847f)", None),
+            (None, None),
+        ]
+        for text, want in cases:
+            with self.subTest(text=text):
+                self.assertEqual(ORDO_COMPARE.pdf_matins_lessons(text), want)
+
+    def test_self_contradicting_and_merged_lines_are_not_compared(self):
+        ambrose = ("Matins III Lessons / m.t.v. / I Nocturn: Com. of Bp. Conf. (66*) / "
+                   "Lessons i-vi & Resp. (109f) / III Nocturn: Ant. & Cant. (70*) / "
+                   "Lessons ix-xii & Resp. (76*f) / Te Deum (22)")
+        summer = ("Matins III Lessons / Invit. & Hymn for Bp. Conf. (129*) / Fri. Ps. (72-82) "
+                  "/ I Noc- turn: Short Lesson from Vita")
+        merged = "Matins Sun. Off. / XII Lessons / No Te Deum Matins Fer. Off. in Lent / III Lessons"
+        for text in (ambrose, summer):
+            self.assertTrue(ORDO_COMPARE.matins_contradiction(text))
+            self.assertIsNone(ORDO_COMPARE.pdf_matins_lessons(text))
+        self.assertIsNone(ORDO_COMPARE.pdf_matins_lessons(merged))
+        self.assertIsNone(ORDO_COMPARE.pdf_matins_te_deum(merged))
+
+    def test_te_deum(self):
+        self.assertFalse(ORDO_COMPARE.pdf_matins_te_deum("Matins Sun. Off. / XII Lessons / No Te Deum"))
+        self.assertTrue(ORDO_COMPARE.pdf_matins_te_deum("Matins Ppr. Off. / XII Lessons / Gospel / Te Deum"))
+        self.assertIsNone(ORDO_COMPARE.pdf_matins_te_deum("Matins Ppr. Off. / XII Lessons"))
+
+    def test_invitatory_families(self):
+        read = ORDO_COMPARE.pdf_matins_invitatory
+        self.assertEqual(read("Matins III Lessons / Invit. & Hymn for Bp. Conf. (129*) / Wed. Ps."),
+                         ("confessor", True))
+        self.assertEqual(read("Matins Fer. Off. / Invit. & Hymn (m.t.v.) for Bp. & Conf. (MBM, p. 129*)"),
+                         ("confessor", True))
+        self.assertEqual(read("Matins III Lessons / Invit. for Martyr (127*)"), ("martyr", False))
+        self.assertEqual(read("Matins Ppr. Off. / Invit. & Hymn of Feast (150f)"), ("proper", True))
+        self.assertIsNone(read("Matins Sun. Off. / XII Lessons"))
+        matches = ORDO_COMPARE.matins_family_matches
+        self.assertTrue(matches("confessor", "ordinary/matins/invitatory-common-confessors"))
+        self.assertTrue(matches("martyr", "ordinary/matins/hymn-common-martyr"))
+        self.assertTrue(matches("proper", "ordinary/matins/invitatory-advent"))
+        self.assertFalse(matches("proper", "ordinary/matins/invitatory-tuesday"))
+        self.assertFalse(matches("martyr", "ordinary/matins/hymn-tuesday"))
+
+    def test_findings_read_the_rubrics_columns(self):
+        header = ("date\tcelebration\tlauds_preces\tlauds_suffrage\tlauds_comms\thours_preces"
+                  "\tvespers_preces\tvespers_suffrage\tvespers_comms\tbenedictus_ant"
+                  "\tmagnificat_ant\tlauds_comm_collects\tvespers_comm_collects\tmatins_lessons"
+                  "\tmatins_te_deum\tmatins_invitatory\tmatins_hymn\n")
+        row = ("2026-05-02\tSt Athanasius\tfalse\tfalse\t\tfalse\tfalse\tfalse\t\t\t\t\t\t1"
+               "\tfalse\tordinary/matins/invitatory-common-confessors\tordinary/matins/hymn-common-confessor\n")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "rubrics.tsv"
+            path.write_text(header + row)
+            ours = ORDO_COMPARE.read_rubrics(path)
+        pdf = {(5, 2): {"Matins": "Matins III Lessons / Invit. & Hymn for Martyr (127*) / Fri. Ps."}}
+        results = ORDO_COMPARE.matins_findings(pdf, ours)
+        self.assertEqual(results["matins-lessons"][0], 1)
+        self.assertEqual(results["matins-lessons"][1], [((5, 2), "I", "III", "St Athanasius")])
+        self.assertEqual(results["matins-invitatory"][1], [((5, 2), "confessor", "martyr", "St Athanasius")])
+        self.assertEqual(results["matins-hymn"][0], 1)
+        self.assertEqual(results["matins-te-deum"][0], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

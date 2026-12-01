@@ -4,11 +4,12 @@
 //! `presentation::day_name` names).
 
 use calendar::{Color, MoveableDates};
-use liturgy::{ElementType, OfficeHour, PrayerForm};
+use liturgy::{ElementType, INVITATORY_ANTIPHON, OfficeHour, PrayerForm};
 
 use crate::concurrence::VespersOwner;
 use crate::day::Day;
 use crate::engine::Engine;
+use crate::matins::{MatinsForm, TE_DEUM, matins_form};
 
 /// One commemoration: its name and its antiphon's incipit.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -88,6 +89,61 @@ pub fn summarize_hour(hour: &OfficeHour) -> HourSummary {
     s
 }
 
+/// Matins as the printed ordo's Matins line gives it: how many lessons, whether *Te Deum* is
+/// said, and which invitatory and hymn open it. Shared by the text ordo and `office rubrics`.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct MatinsSummary {
+    pub form: MatinsForm,
+    pub te_deum: bool,
+    /// The invitatory antiphon's corpus key (empty when the hour has none, as in Tenebrae).
+    pub invitatory: String,
+    /// The invitatory antiphon's opening, through the mediant.
+    pub invitatory_incipit: String,
+    /// The hymn's corpus key (empty when the hour has none: Tenebrae, the Office of the Dead).
+    pub hymn: String,
+    /// The hymn's Latin first line, as it heads the hymn.
+    pub hymn_title: String,
+}
+
+impl MatinsSummary {
+    /// The lesson count as the ordos print it ("XII Lessons"), or the form's name for the
+    /// offices that are not counted so.
+    pub fn lessons_label(&self) -> &'static str {
+        match self.form {
+            MatinsForm::TwelveLesson => "XII Lessons",
+            MatinsForm::ThreeLesson => "III Lessons",
+            MatinsForm::OneLesson => "I Lesson",
+            MatinsForm::Dead => "Office of the Dead",
+            MatinsForm::Triduum => "Tenebrae",
+        }
+    }
+}
+
+/// The ordo digest of a composed Matins.
+pub fn summarize_matins(hour: &OfficeHour, day: &Day, moveable: &MoveableDates) -> MatinsSummary {
+    let mut s = MatinsSummary {
+        form: matins_form(day, Some(moveable)),
+        te_deum: false,
+        invitatory: String::new(),
+        invitatory_incipit: String::new(),
+        hymn: String::new(),
+        hymn_title: String::new(),
+    };
+    for el in hour.sections.iter().flat_map(|sec| &sec.elements) {
+        if el.source_ref == TE_DEUM {
+            s.te_deum = true;
+        } else if el.slot_ref == "invitatory" && s.invitatory.is_empty() {
+            s.invitatory = el.source_ref.clone();
+            let first = el.text.lines().next().unwrap_or("");
+            s.invitatory_incipit = incipit(first.strip_prefix(INVITATORY_ANTIPHON).unwrap_or(first));
+        } else if el.slot_ref == "hymn" && el.kind == ElementType::Hymn && s.hymn.is_empty() {
+            s.hymn = el.source_ref.clone();
+            s.hymn_title = el.label.clone();
+        }
+    }
+    s
+}
+
 /// One day of the ordo: the calendar's facts and the digest of its composed
 /// Lauds, Hours (Prime stands for the minor hours' shared preces), and Vespers.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -161,6 +217,38 @@ mod tests {
 
     use super::*;
     use crate::{resolve_office_days, testutil::TestData};
+
+    fn matins_on(date: &str) -> MatinsSummary {
+        let data = TestData("../../data".into());
+        let engine = Engine::load(&data).unwrap();
+        let cal = build_calendar(2026, &CalendarData::load(&data).unwrap()).unwrap();
+        let offices = resolve_office_days(&cal);
+        let moveable = MoveableDates::compute(2026);
+        let (c, o) = cal.days.into_iter().zip(offices).find(|(c, _)| c.date.to_string() == date).unwrap();
+        let day = Day::new(c, o);
+        let hour = engine.compose_hour("matins", &day, &moveable, PrayerForm::Private).unwrap();
+        summarize_matins(&hour, &day, &moveable)
+    }
+
+    #[test]
+    fn matins_digest_gives_the_ordo_line() {
+        // Advent I: twelve lessons with Te Deum (Breviary p. 102), Advent's invitatory and hymn.
+        let advent = matins_on("2026-11-29");
+        assert_eq!(advent.form, MatinsForm::TwelveLesson);
+        assert!(advent.te_deum);
+        assert_eq!(advent.invitatory, "ordinary/matins/invitatory-advent");
+        assert_eq!(advent.hymn, "ordinary/matins/hymn-advent");
+        assert!(!advent.invitatory_incipit.is_empty() && !advent.hymn_title.is_empty());
+        // Quinquagesima: twelve lessons and no Te Deum (the 2017-2019 ordos' "No Te Deum").
+        let quinquagesima = matins_on("2026-02-22");
+        assert_eq!(quinquagesima.lessons_label(), "XII Lessons");
+        assert!(!quinquagesima.te_deum);
+        // A Lenten feria reads three lessons; All Souls is the Office of the Dead, without a hymn.
+        assert_eq!(matins_on("2026-02-26").lessons_label(), "III Lessons");
+        let souls = matins_on("2026-11-02");
+        assert_eq!(souls.form, MatinsForm::Dead);
+        assert!(souls.hymn.is_empty() && !souls.invitatory.is_empty());
+    }
 
     #[test]
     fn a_days_commemorations_are_named_as_its_hours_name_them() {

@@ -55,7 +55,12 @@ classifications instead of inheriting them as facts.
 
 For focused diagnostics, `python3 scripts/ordo-compare.py COMMAND REFERENCE APP`
 accepts `calendar`, `colors`, and `vespers` with `ours.txt`; `rubrics`,
-`commemorations`, `antiphons` and `collects` use `rubrics.tsv`. Prefer commemoration names
+`commemorations`, `antiphons`, `collects` and `matins` use `rubrics.tsv`. `matins`
+compares the lesson count (read from the structure when the line prints none), *Te Deum*
+where the ordo prints it (2017–2022 mostly), and the invitatory and hymn where the ordo
+names their common; it lists the lines it cannot compare, those that contradict
+themselves (2026's summer saints: "III Lessons / … Short Lesson from Vita") and those
+the text layer ran into another day's. Prefer commemoration names
 to presence/absence alone. `collects` compares each commemoration's collect with the
 Diurnal page (and quoted opening words) of the ordo's "Col. NNN", by way of the page in
 `data/review/provenance.csv`; only the 2023 and later ordos cite collect pages. The generated ordo's Tabula supports separate checks
@@ -108,8 +113,9 @@ fix keyed to a single year is not acceptable; generalize it or file a ruling.
 Keep these measures distinct:
 
 - Headline/incipit matches do not verify ranks, full wording, collects, psalmody,
-  or complete office structure. Matins and Mass are outside this app's supported
-  office comparison.
+  or complete office structure. Mass is outside the comparison. Matins is compared
+  for its form (lessons, *Te Deum*, the invitatory's and hymn's common), not for its
+  psalms, lessons or responsories.
 - Static proper-slot coverage permits suppressions and fallbacks and may miss
   redirects. No unresolved text markers does not mean every proper is correct.
 - Hash-bound source attestations and usage-weighted coverage measure source
