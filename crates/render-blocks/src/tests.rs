@@ -767,3 +767,17 @@ fn a_blessing_runs_its_label_in_close_under_its_ask() {
     assert!(two[1].starts_element);
     assert_eq!(two[1].space, Space::Line, "the blessing's element keeps close under the ask's");
 }
+
+#[test]
+fn an_invitatory_sets_its_strophes_as_verses_and_glosses_its_half() {
+    let out = blocks(&elem(
+        ElementType::Invitatory,
+        "Ant. The King unto whom all live, * O come, let us worship.\nO come, let us sing unto the Lord: † let us heartily rejoice.\nAnt. O come, let us worship.\nFor the Lord is a great God.",
+    ));
+    let kinds: Vec<BlockKind> = out.iter().map(|b| b.kind).collect();
+    assert_eq!(kinds, [BlockKind::Antiphon, BlockKind::Verse, BlockKind::Antiphon, BlockKind::Verse], "{out:#?}");
+    // The first strophe opens on the initial, as render-html's; the rest are unnumbered verses.
+    assert!(out[1].drop_cap && !out[3].drop_cap && out[3].marker.is_empty());
+    assert_eq!(out[0].marker_gloss.map(|g| g.title), Some("Antiphon"));
+    assert_eq!(out[2].marker_gloss.map(|g| g.title), Some("Half of the invitatory"));
+}

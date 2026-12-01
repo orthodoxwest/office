@@ -22,10 +22,11 @@ use corpus::lines::{
 use corpus::typography::{soften_drop_cap_opening, typeset};
 use liturgy::{
     ChantScore, ElementType, INVITATORY_ANTIPHON, OfficeElement, OfficeHour, PostureAnchor, PostureCue, RubricSpan, ScoreSpan, VoiceSpan,
-    posture_cues_at, split_words,
+    is_invitatory_half, posture_cues_at, split_words,
 };
 use presentation::gloss::{
-    ANTIPHON_GLOSS, Gloss, GlossRun, ORDO_COMMEMORATION_GLOSS, POSTURE_GLOSS, PSALM_NUMBER_GLOSS, gloss_runs, heading_gloss,
+    ANTIPHON_GLOSS, Gloss, GlossRun, INVITATORY_HALF_GLOSS, ORDO_COMMEMORATION_GLOSS, POSTURE_GLOSS, PSALM_NUMBER_GLOSS, gloss_runs,
+    heading_gloss,
 };
 
 /// What a block is, which decides its paragraph style.
@@ -515,14 +516,23 @@ fn push_element(out: &mut Vec<Block>, elem: &OfficeElement, doxology: Option<&Of
             if let Some(label) = psalm_label(elem) {
                 out.push(label);
             }
+            // The psalm's strophes are set as a psalm's verses, the first on the initial
+            // (as render-html's); the antiphon said between them keeps its own line.
+            let mut first_strophe = true;
             for line in elem.text.split('\n').filter(|l| !l.trim().is_empty()) {
                 match line.strip_prefix(INVITATORY_ANTIPHON) {
                     Some(antiphon) => {
                         let mut block = Block::marked(BlockKind::Antiphon, "Ant.", chant_runs(antiphon));
-                        block.marker_gloss = Some(&ANTIPHON_GLOSS);
+                        block.marker_gloss = Some(if is_invitatory_half(antiphon) { &INVITATORY_HALF_GLOSS } else { &ANTIPHON_GLOSS });
                         out.push(block);
                     }
-                    None => out.push(Block::new(BlockKind::Paragraph, cross_runs(line, RunStyle::Plain))),
+                    None if first_strophe => {
+                        first_strophe = false;
+                        let mut block = Block::new(BlockKind::Verse, cross_runs(&soften_drop_cap_opening(line), RunStyle::Plain));
+                        block.drop_cap = true;
+                        out.push(block);
+                    }
+                    None => out.push(Block::new(BlockKind::Verse, cross_runs(line, RunStyle::Plain))),
                 }
             }
         }

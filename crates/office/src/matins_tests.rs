@@ -206,6 +206,17 @@ fn sunday_per_annum_has_three_nocturns_canticles_and_te_deum() {
 }
 
 #[test]
+fn the_invitatorys_half_begins_with_a_capital() {
+    // St. Benedict Breviary p. 2: "Let us heartily rejoice * In the strength of our salvation."
+    let hour = compose(Date::new(2026, 12, 1), PrayerForm::Private).unwrap();
+    let inv = &kinds(&hour, ElementType::Invitatory)[0];
+    let antiphons: Vec<&str> = inv.text.lines().filter_map(|l| l.strip_prefix(INVITATORY_ANTIPHON)).collect();
+    assert_eq!(antiphons[0], "Let us heartily rejoice * in the strength of our salvation.");
+    assert!(antiphons.contains(&"In the strength of our salvation."));
+    assert!(!antiphons.iter().any(|a| a.starts_with(char::is_lowercase)));
+}
+
+#[test]
 fn te_deum_is_said_on_advent_sundays_and_omitted_from_septuagesima_to_palm_sunday() {
     // I Sunday in Advent (2026-11-29): Advent canticles and the Te Deum (Breviary pp. 22, 102).
     let advent = compose(Date::new(2026, 11, 29), PrayerForm::Private).unwrap();

@@ -6,7 +6,7 @@ use corpus::lines::{
 };
 use liturgy::{
     ChantScore, ElementType, INVITATORY_ANTIPHON, OfficeElement, PostureAnchor, PostureCue, RubricSpan, ScoreSpan, VoiceSpan,
-    posture_cues_at, split_words,
+    is_invitatory_half, posture_cues_at, split_words,
 };
 
 pub(crate) use corpus::typography::soften_drop_cap_opening;
@@ -14,7 +14,8 @@ pub use corpus::typography::typeset;
 
 use crate::escape::html_escape_string;
 use presentation::gloss::{
-    ANTIPHON_GLOSS, CHAPTER_GLOSS, Gloss, GlossRun, ORDO_COMMEMORATION_GLOSS, POSTURE_GLOSS, PSALM_NUMBER_GLOSS, gloss_runs, heading_gloss,
+    ANTIPHON_GLOSS, CHAPTER_GLOSS, Gloss, GlossRun, INVITATORY_HALF_GLOSS, ORDO_COMMEMORATION_GLOSS, POSTURE_GLOSS, PSALM_NUMBER_GLOSS,
+    gloss_runs, heading_gloss,
 };
 
 fn quiet_gloss_attrs(gloss: &Gloss) -> String {
@@ -201,15 +202,31 @@ fn render_office_element(elem: &OfficeElement, doxology: Option<&OfficeElement>)
         ElementType::Invitatory => {
             sb.push_str("<div class=\"psalm invitatory\">");
             sb.push_str(&psalm_label_html(elem));
+            // The psalm's strophes are set as a psalm's verses, the first on the
+            // initial; the antiphon said between them keeps its own line.
+            let mut verses_open = false;
             for line in elem.text.split('\n').filter(|l| !l.trim().is_empty()) {
                 match line.strip_prefix(INVITATORY_ANTIPHON) {
-                    Some(antiphon) => sb.push_str(&format!(
-                        "<p class=\"antiphon\"><em{}><span aria-hidden=\"true\">Ant.</span><span class=\"sr-only\">Antiphon.</span></em> {}</p>",
-                        quiet_gloss_attrs(&ANTIPHON_GLOSS),
-                        chant_line_html(antiphon)
-                    )),
-                    None => sb.push_str(&format!("<p class=\"plain-line\">{}</p>", esc_cross(line))),
+                    Some(antiphon) => {
+                        let gloss = if is_invitatory_half(antiphon) { &INVITATORY_HALF_GLOSS } else { &ANTIPHON_GLOSS };
+                        sb.push_str(&format!(
+                            "<p class=\"antiphon\"><em{}><span aria-hidden=\"true\">Ant.</span><span class=\"sr-only\">Antiphon.</span></em> {}</p>",
+                            quiet_gloss_attrs(gloss),
+                            chant_line_html(antiphon)
+                        ))
+                    }
+                    None if !verses_open => {
+                        verses_open = true;
+                        sb.push_str(&format!(
+                            "<div class=\"psalm-verses\"><p class=\"verse\">{}</p>",
+                            esc_cross(&soften_drop_cap_opening(line))
+                        ));
+                    }
+                    None => sb.push_str(&format!("<p class=\"verse\">{}</p>", esc_cross(line))),
                 }
+            }
+            if verses_open {
+                sb.push_str("</div>");
             }
             sb.push_str("</div>");
         }

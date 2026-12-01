@@ -983,7 +983,9 @@ fn invitatory_element(reference: &str, day: &Day, t: &OfficeTexts) -> OfficeElem
         let trimmed = whole.trim_end().trim_end_matches(['.', ',', ';', ':']);
         whole = format!("{trimmed}, alleluia.");
     }
-    let half = whole.split_once(" * ").map_or(whole.as_str(), |(_, second)| second).trim().to_string();
+    // The half begins a sentence of its own, capitalized as the Breviary prints
+    // it ("Let us heartily rejoice * In the strength of our salvation", p. 2).
+    let half = capitalize_first(whole.split_once(" * ").map_or(whole.as_str(), |(_, second)| second).trim());
     let psalm = text_of(t, INVITATORY_PSALM);
     let mut strophes: Vec<String> = psalm.split("\n\n").map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect();
     // St. Benedict Breviary p. 2 (Monday Invitatory): when the invitatory itself is
@@ -994,10 +996,7 @@ fn invitatory_element(reference: &str, day: &Day, t: &OfficeTexts) -> OfficeElem
         && let Some(first) = strophes.first_mut()
         && let Some(rest) = first.strip_prefix("O come, let us sing unto the Lord: † ")
     {
-        let mut chars = rest.chars();
-        if let Some(c) = chars.next() {
-            *first = format!("{}{}", c.to_uppercase(), chars.as_str());
-        }
+        *first = capitalize_first(rest);
     }
     let doxology_ref = if dead { INVITATORY_DOXOLOGY_DEAD } else { INVITATORY_DOXOLOGY_GLORIA };
     let doxology = text_of(t, doxology_ref);
@@ -1017,6 +1016,12 @@ fn invitatory_element(reference: &str, day: &Day, t: &OfficeTexts) -> OfficeElem
     e.source_ref = reference.to_string();
     e.source_refs = compact_refs(vec![reference.to_string(), INVITATORY_PSALM.to_string(), doxology_ref.to_string()]);
     e
+}
+
+/// `s` with its first letter in capitals.
+fn capitalize_first(s: &str) -> String {
+    let mut chars = s.chars();
+    chars.next().map_or_else(String::new, |c| c.to_uppercase().chain(chars).collect())
 }
 
 /// A lesson: its heading from the key's numeral ("lesson-iv" is Lesson IV),

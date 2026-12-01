@@ -43,6 +43,13 @@ pub const ANTIPHON_GLOSS: Gloss = Gloss {
     note: "A short verse sung or read before and after a psalm, giving it the theme of the day or season. You do not read “Ant.” aloud.",
 };
 
+/// The invitatory's second half, said alone between the strophes of Psalm 95.
+pub const INVITATORY_HALF_GLOSS: Gloss = Gloss {
+    term: "Ant.",
+    title: "Half of the invitatory",
+    note: "Between the verses of this psalm the invitatory is said whole and in its second half by turns, the half beginning at the *. You do not read “Ant.” aloud.",
+};
+
 pub const PSALM_NUMBER_GLOSS: Gloss = Gloss {
     term: "Psalm numbering",
     title: "Psalm numbering",
