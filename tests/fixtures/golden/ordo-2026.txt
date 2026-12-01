@@ -247,7 +247,7 @@ JANUARY
            Hours   Preces
            Vespers w · I fol. (Saturday Office of the B.V.M.) · Mag. Great · Suff.
  31  Sat     Saturday Office of the B.V.M.              [s]   w
-           Matins  III Lessons · Invit. "Holy Mary, Virgin Mother of God" · Hymn Quem terra, pontus, aethera
+           Matins  III Lessons · Invit. "Hail, Mary, full of grace" · Hymn Quem terra, pontus, aethera
            Lauds   w · Ben. A great and wondrous mystery · No Preces · Suff.
            Hours   Preces
            Vespers g · I fol. (IV Sunday after Epiphany) · Mag. God hath holpen · No Suff.
@@ -968,7 +968,7 @@ MAY
            Hours   Preces
            Vespers w · I fol. (Saturday Office of the B.V.M.) · Mag. O Queen of heaven · Comm. HC
  16  Sat     Saturday Office of the B.V.M.              [s]   w
-           Matins  I Lesson · Invit. "Holy Mary, Virgin Mother of God" · Hymn Quem terra, pontus, aethera
+           Matins  I Lesson · Invit. "Hail, Mary, full of grace" · Hymn Quem terra, pontus, aethera
            Lauds   w · Ben. O Queen of heaven · No Preces · Comm. HC
            Hours   Preces
            Vespers w · I fol. (V Sunday after Easter) · Mag. Hitherto · Comm. HC
@@ -1229,7 +1229,7 @@ JUNE
                Com. St Silverius, Bishop & Martyr ("This is a Martyr")
  20  Sat     Saturday Office of the B.V.M.              [s]   w
            St Silverius, Bishop & Martyr (com)
-           Matins  I Lesson · Invit. "Holy Mary, Virgin Mother of God" · Hymn Quem terra, pontus, aethera
+           Matins  I Lesson · Invit. "Hail, Mary, full of grace" · Hymn Quem terra, pontus, aethera
            Lauds   w · Ben. O ever blessed Mother of God · No Preces · Suff.
                Com. St Silverius, Bishop & Martyr ("He that hateth his life")
            Hours   Preces
@@ -1390,7 +1390,7 @@ JULY
            [Solemnity of St Benedict (Monastics & Oblates Only)] (gd)
                Proper Office, Monastic Diurnal pp. 560–564
            St Pius I, Bishop & Martyr (com)
-           Matins  I Lesson · Invit. "Holy Mary, Virgin Mother of God" · Hymn Quem terra, pontus, aethera
+           Matins  I Lesson · Invit. "Hail, Mary, full of grace" · Hymn Quem terra, pontus, aethera
            Lauds   w · Ben. O ever blessed Mother of God · No Preces · Suff.
                Com. St Pius I, Bishop & Martyr ("He that hateth his life")
            Hours   Preces
@@ -1476,7 +1476,7 @@ JULY
            Hours   Preces
            Vespers w · I fol. (St Mary Magdalene, Penitent) · Mag. A woman · No Suff.
  22  Wed     St Mary Magdalene, Penitent                [gd]  w
-           Matins  XII Lessons · Te Deum · Invit. "For the witness of blessed (N.)" · Hymn Rerum Creator optime
+           Matins  XII Lessons · Te Deum · Invit. "For the witness of blessed Mary Magdalene" · Hymn Rerum Creator optime
            Lauds   w · Ben. Mary therefore · No Preces · No Suff.
            Hours   No Preces
            Vespers w · II prec. · Mag. A woman · No Suff.
@@ -1513,7 +1513,7 @@ JULY
                Com. VIII Sunday after Pentecost ("Thou hast heard, O Lord")
  26  Sun     St Anne, Mother of the Blessed Virgin Mary [2cl] w
            VIII Sunday after Pentecost (sd)
-           Matins  XII Lessons · Te Deum · Invit. "For the witness of blessed (N.)" · Hymn Nocte surgentes
+           Matins  XII Lessons · Te Deum · Invit. "For the witness of blessed Anne, Mother of the…" · Hymn Nocte surgentes
            Lauds   w · Ben. Give her · No Preces · No Suff.
                Com. VIII Sunday after Pentecost ("The lord said")
            Hours   No Preces
@@ -1819,7 +1819,7 @@ SEPTEMBER
            Vespers r · II prec. · Mag. Whosoever will come after me · No Suff.
                Com. Saturday Office of the B.V.M. ("O blessed Mother")
   5  Sat     Saturday Office of the B.V.M.              [s]   w
-           Matins  I Lesson · Invit. "Holy Mary, Virgin Mother of God" · Hymn Quem terra, pontus, aethera
+           Matins  I Lesson · Invit. "Hail, Mary, full of grace" · Hymn Quem terra, pontus, aethera
            Lauds   w · Ben. O ever blessed Mother of God · No Preces · Suff.
            Hours   Preces
            Vespers g · I fol. (XIV Sunday after Pentecost) · Mag. In all this · Suff.
@@ -1962,7 +1962,7 @@ SEPTEMBER
                Com. Ss Cyprian & Justina, Martyrs ("For theirs is the kingdom of heaven")
  26  Sat     Saturday Office of the B.V.M.              [s]   w
            Ss Cyprian & Justina, Martyrs (com)
-           Matins  I Lesson · Invit. "Holy Mary, Virgin Mother of God" · Hymn Quem terra, pontus, aethera
+           Matins  I Lesson · Invit. "Hail, Mary, full of grace" · Hymn Quem terra, pontus, aethera
            Lauds   w · Ben. O ever blessed Mother of God · No Preces · Suff.
                Com. Ss Cyprian & Justina, Martyrs ("The very hairs of your head")
            Hours   Preces
@@ -2014,7 +2014,7 @@ OCTOBER
            Vespers w · II prec. · Mag. Ye holy Angels · No Suff.
                Com. Saturday Office of the B.V.M. ("O blessed Mother")
   3  Sat     Saturday Office of the B.V.M.              [s]   w
-           Matins  I Lesson · Invit. "Holy Mary, Virgin Mother of God" · Hymn Quem terra, pontus, aethera
+           Matins  I Lesson · Invit. "Hail, Mary, full of grace" · Hymn Quem terra, pontus, aethera
            Lauds   w · Ben. O ever blessed Mother of God · No Preces · Suff.
            Hours   Preces
            Vespers g · I fol. (XVIII Sunday after Pentecost) · Mag. The Lord open your hearts · Suff.
@@ -2059,7 +2059,7 @@ OCTOBER
            Hours   Preces
            Vespers w · I fol. (Saturday Office of the B.V.M.) · Mag. O blessed Mother · Suff.
  10  Sat     Saturday Office of the B.V.M.              [s]   w
-           Matins  I Lesson · Invit. "Holy Mary, Virgin Mother of God" · Hymn Quem terra, pontus, aethera
+           Matins  I Lesson · Invit. "Hail, Mary, full of grace" · Hymn Quem terra, pontus, aethera
            Lauds   w · Ben. O ever blessed Mother of God · No Preces · Suff.
            Hours   Preces
            Vespers w · I fol. (Motherhood of the B.V.M.) · Mag. With peaceful joy · No Suff.
@@ -2104,7 +2104,7 @@ OCTOBER
            Hours   Preces
            Vespers w · I fol. (Saturday Office of the B.V.M.) · Mag. O blessed Mother · Suff.
  17  Sat     Saturday Office of the B.V.M.              [s]   w
-           Matins  I Lesson · Invit. "Holy Mary, Virgin Mother of God" · Hymn Quem terra, pontus, aethera
+           Matins  I Lesson · Invit. "Hail, Mary, full of grace" · Hymn Quem terra, pontus, aethera
            Lauds   w · Ben. O ever blessed Mother of God · No Preces · Suff.
            Hours   Preces
            Vespers r · I fol. (St Luke, Evangelist) · Mag. They will deliver you up · No Suff.
@@ -2310,7 +2310,7 @@ NOVEMBER
                Com. St Gregory Palamas, Bishop & Confessor ("O thou Priest and Bishop")
  14  Sat     Saturday Office of the B.V.M.              [s]   w
            St Gregory Palamas, Bishop & Confessor (com)
-           Matins  III Lessons · Invit. "Holy Mary, Virgin Mother of God" · Hymn Quem terra, pontus, aethera
+           Matins  III Lessons · Invit. "Hail, Mary, full of grace" · Hymn Quem terra, pontus, aethera
            Lauds   w · Ben. O ever blessed Mother of God · No Preces · Suff.
                Com. St Gregory Palamas, Bishop & Confessor ("Well done")
            Hours   Preces

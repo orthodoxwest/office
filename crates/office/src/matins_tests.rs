@@ -575,11 +575,27 @@ fn common_of_saints_invitatories_hymns_and_epiphany_octave_gospel() {
     assert!(mark_inv.text.contains("O come, let us worship, alleluia."));
     assert_eq!(kinds(&mark, ElementType::Hymn)[0].source_ref, "ordinary/matins/hymn-common-apostles-pt");
 
-    // Martyrs: out of Paschaltide vs. in Paschaltide.
+    // Martyrs: out of Paschaltide vs. in Paschaltide (Paschal doxology).
     assert_eq!(inv(8, 10), "ordinary/matins/invitatory-common-martyrs");
     assert_eq!(hymn(8, 10), "ordinary/matins/hymn-common-martyr");
     assert_eq!(inv(4, 23), "ordinary/matins/invitatory-common-martyrs-pt");
-    assert_eq!(hymn(4, 23), "ordinary/matins/hymn-common-martyr");
+    assert_eq!(hymn(4, 23), "ordinary/matins/hymn-common-martyr-pt");
+
+    // Octave Day of Holy Innocents (2027-01-04, Monday) is plural Martyrs, not singular Martyr.
+    let jan4_2027 = compose(Date::new(2027, 1, 4), PrayerForm::Private).unwrap();
+    assert_eq!(kinds(&jan4_2027, ElementType::Invitatory)[0].source_ref, "ordinary/matins/invitatory-common-martyrs");
+    assert_ne!(kinds(&jan4_2027, ElementType::Hymn)[0].source_ref, "ordinary/matins/hymn-common-martyr");
+
+    // Saturday Office of BVM (Jul 11) uses Saturday BVM invitatory + Common BVM hymn.
+    assert_eq!(inv(7, 11), "ordinary/matins/invitatory-saturday-bvm");
+    assert_eq!(hymn(7, 11), "ordinary/matins/hymn-common-bvm");
+
+    // Holy Women invitatory substitutes the saint's proper name for "N." (St. Anne, 2027-07-26).
+    let anne = compose(Date::new(2027, 7, 26), PrayerForm::Private).unwrap();
+    let anne_inv = kinds(&anne, ElementType::Invitatory)[0];
+    assert_eq!(anne_inv.source_ref, "ordinary/matins/invitatory-common-holy-women");
+    assert!(!anne_inv.text.contains("N."));
+    assert!(anne_inv.text.contains("Anne"));
 
     // Confessors (St. Martin, Nov 11), Dedication, and Feasts of the Blessed Virgin Mary.
     assert_eq!(inv(11, 11), "ordinary/matins/invitatory-common-confessors");
@@ -626,6 +642,10 @@ fn advent_and_septuagesima_weekdays_render_ferial_kjv_lessons_and_advent3_invita
     assert_eq!(sept_lessons.len(), 3);
     assert_eq!(sept_lessons[0].source_ref, "scripture/ferias/septuagesima-mon-i");
     assert_eq!(sept_lessons[2].source_ref, "scripture/ferias/septuagesima-mon-iii");
+
+    // Weekday All Saints' Day (2027-11-01, Monday) must NOT receive 3-lesson ferial Ezekiel.
+    let all_saints_mon = compose(Date::new(2027, 11, 1), PrayerForm::Private).unwrap();
+    assert!(kinds(&all_saints_mon, ElementType::Lesson).iter().all(|e| !e.source_ref.starts_with("scripture/ferias/")));
 }
 
 #[test]
