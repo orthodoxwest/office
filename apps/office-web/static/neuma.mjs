@@ -1,4 +1,4 @@
-// neuma 41f1f59ba85a3cf183cfbd0ada078636812e2594 (GABC, the Google EB Garamond's metrics and a page-supplied table); scripts/build-neuma-web.sh
+// neuma 946ef36376ba796a5a021f79a81b293cf10da762 (GABC, the Google EB Garamond's metrics and a page-supplied table); scripts/build-neuma-web.sh
 // neuma: engraved Gregorian chant from GABC, in one self-contained ES module.
 //
 //   import { init, Chant } from "./neuma.mjs";
