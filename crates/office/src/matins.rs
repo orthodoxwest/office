@@ -235,22 +235,17 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
     }
     let paschal = day.is_paschaltide("matins");
     let wd = day.date.weekday();
-    let wd_name = weekday_slug(wd);
     let scripture = crate::lectionary::resolve_scripture(day, moveable);
     let gospel = (form == MatinsForm::TwelveLesson).then(|| crate::lectionary::resolve_gospel(day, moveable)).flatten();
     crate::lectionary::record_lectionary_decisions(&mut hour.decisions, &scripture, gospel.as_ref());
 
     // 1. Invitatory & Hymn.
     {
-        let inv_ref = format!("ordinary/matins/invitatory-{wd_name}");
-        let inv_elems = vec![plain_element(ElementType::Rubric, INVITATORY_POSTURE_RUBRIC, t), invitatory_element(&inv_ref, day, t)];
+        let inv_ref = matins_invitatory_ref(day, wd, moveable);
+        let inv_elems = vec![plain_element(ElementType::Rubric, INVITATORY_POSTURE_RUBRIC, t), invitatory_element(inv_ref, day, t)];
         hour.sections.push(OfficeSection { label: "Invitatory".into(), collapsible: false, bare: false, elements: inv_elems });
 
-        let hymn_ref = if wd == Weekday::Sunday {
-            if uses_summer_sunday_hymn(day, moveable) { "ordinary/matins/hymn-sunday-summer" } else { "ordinary/matins/hymn-sunday-winter" }
-        } else {
-            weekday_hymn_ref(wd)
-        };
+        let hymn_ref = matins_hymn_ref(day, wd, moveable);
         // Headed by its Latin first line, as Lauds' and Vespers' hymns are.
         let text = text_of(t, hymn_ref);
         let (title, body) = corpus::lines::split_hymn_title(&text);
@@ -629,6 +624,129 @@ fn weekday_hymn_ref(wd: Weekday) -> &'static str {
         Weekday::Thursday => "ordinary/matins/hymn-thursday",
         Weekday::Friday => "ordinary/matins/hymn-friday",
         Weekday::Saturday => "ordinary/matins/hymn-saturday",
+    }
+}
+
+fn weekday_invitatory_ref(wd: Weekday) -> &'static str {
+    match wd {
+        Weekday::Sunday => "ordinary/matins/invitatory-sunday",
+        Weekday::Monday => "ordinary/matins/invitatory-monday",
+        Weekday::Tuesday => "ordinary/matins/invitatory-tuesday",
+        Weekday::Wednesday => "ordinary/matins/invitatory-wednesday",
+        Weekday::Thursday => "ordinary/matins/invitatory-thursday",
+        Weekday::Friday => "ordinary/matins/invitatory-friday",
+        Weekday::Saturday => "ordinary/matins/invitatory-saturday",
+    }
+}
+
+fn is_temporal_or_octave_day(day: &Day) -> bool {
+    day.celebration
+        .as_deref()
+        .is_none_or(|c| c.is_category(Category::Sunday) || c.is_category(Category::Feria) || traits::is_day_within_octave(c))
+}
+
+fn is_feast_or_its_octave_office(day: &Day, id: &str) -> bool {
+    day.celebration.as_deref().is_some_and(|c| c.id == id || c.octave_of.as_deref() == Some(id))
+        || (is_temporal_or_octave_day(day) && day.within_octave_of.as_deref() == Some(id))
+}
+
+/// Resolves the Matins Invitatory antiphon (seasonal/festal propers matching the St. Benedict
+/// Breviary verbatim, falling back to the weekday/Sunday Psalter).
+fn matins_invitatory_ref(day: &Day, wd: Weekday, moveable: Option<&MoveableDates>) -> &'static str {
+    let computed;
+    let m = match moveable {
+        Some(m) => m,
+        None => {
+            computed = MoveableDates::compute(day.date.year());
+            &computed
+        }
+    };
+    if is_feast_or_its_octave_office(day, "christmas")
+        || day.celebration.as_deref().is_some_and(|c| matches!(c.id.as_str(), "circumcision" | "vigil-epiphany"))
+    {
+        return "ordinary/matins/invitatory-christmas";
+    }
+    if is_feast_or_its_octave_office(day, "epiphany") {
+        return "ordinary/matins/invitatory-epiphany";
+    }
+    if is_feast_or_its_octave_office(day, "easter-sunday") || day.date == m.low_sunday {
+        return "ordinary/matins/invitatory-easter";
+    }
+    if is_feast_or_its_octave_office(day, "ascension")
+        || (is_temporal_or_octave_day(day) && day.date >= m.ascension && day.date < m.pentecost)
+    {
+        return "ordinary/matins/invitatory-ascension";
+    }
+    if is_feast_or_its_octave_office(day, "pentecost") {
+        return "ordinary/matins/invitatory-pentecost";
+    }
+    if day.celebration.as_deref().is_some_and(|c| c.id == "trinity-sunday") {
+        return "ordinary/matins/invitatory-trinity";
+    }
+    if is_feast_or_its_octave_office(day, "corpus-christi") {
+        return "ordinary/matins/invitatory-corpus-christi";
+    }
+    let is_temporal = day.celebration.as_deref().is_none_or(|c| c.is_category(Category::Sunday) || c.is_category(Category::Feria));
+    if is_temporal {
+        match day.season {
+            Season::Advent => return "ordinary/matins/invitatory-advent",
+            Season::Lent if day.date >= m.lent1 => return "ordinary/matins/invitatory-lent-sunday",
+            Season::Passiontide => return "ordinary/matins/invitatory-passiontide",
+            Season::Easter => return "ordinary/matins/invitatory-paschal-feria",
+            Season::Christmas | Season::Epiphany | Season::Septuagesima | Season::Lent | Season::Pentecost => {}
+        }
+    }
+    weekday_invitatory_ref(wd)
+}
+
+/// Resolves the Matins Hymn (pre-1929 public-domain seasonal/festal hymns matching the
+/// St. Benedict Breviary verbatim, falling back to the Psalter).
+fn matins_hymn_ref(day: &Day, wd: Weekday, moveable: Option<&MoveableDates>) -> &'static str {
+    let computed;
+    let m = match moveable {
+        Some(m) => m,
+        None => {
+            computed = MoveableDates::compute(day.date.year());
+            &computed
+        }
+    };
+    if is_feast_or_its_octave_office(day, "christmas")
+        || day.celebration.as_deref().is_some_and(|c| matches!(c.id.as_str(), "circumcision" | "vigil-epiphany"))
+        || (is_temporal_or_octave_day(day) && day.season == Season::Christmas)
+    {
+        return "ordinary/matins/hymn-christmas";
+    }
+    if is_feast_or_its_octave_office(day, "epiphany") {
+        return "ordinary/matins/hymn-epiphany";
+    }
+    if is_feast_or_its_octave_office(day, "easter-sunday") || day.date == m.low_sunday {
+        return "ordinary/matins/hymn-easter";
+    }
+    if is_feast_or_its_octave_office(day, "corpus-christi") {
+        return "ordinary/matins/hymn-corpus-christi";
+    }
+    if is_feast_or_its_octave_office(day, "pentecost") {
+        return "ordinary/matins/hymn-pentecost";
+    }
+    if is_feast_or_its_octave_office(day, "ascension")
+        || (is_temporal_or_octave_day(day) && day.date >= m.ascension && day.date < m.pentecost)
+    {
+        return "ordinary/matins/hymn-ascension";
+    }
+    let is_temporal = day.celebration.as_deref().is_none_or(|c| c.is_category(Category::Sunday) || c.is_category(Category::Feria));
+    if is_temporal {
+        match day.season {
+            Season::Advent => return "ordinary/matins/hymn-advent",
+            Season::Lent if day.date >= m.lent1 => return "ordinary/matins/hymn-lent",
+            Season::Passiontide => return "ordinary/matins/hymn-passiontide",
+            Season::Easter => return "ordinary/matins/hymn-easter",
+            Season::Christmas | Season::Epiphany | Season::Septuagesima | Season::Lent | Season::Pentecost => {}
+        }
+    }
+    if wd == Weekday::Sunday {
+        if uses_summer_sunday_hymn(day, Some(m)) { "ordinary/matins/hymn-sunday-summer" } else { "ordinary/matins/hymn-sunday-winter" }
+    } else {
+        weekday_hymn_ref(wd)
     }
 }
 
@@ -1069,6 +1187,17 @@ pub const REQUIRED_MATINS_KEYS: &[&str] = &[
     "ordinary/matins/invitatory-thursday",
     "ordinary/matins/invitatory-friday",
     "ordinary/matins/invitatory-saturday",
+    "ordinary/matins/invitatory-advent",
+    "ordinary/matins/invitatory-christmas",
+    "ordinary/matins/invitatory-epiphany",
+    "ordinary/matins/invitatory-lent-sunday",
+    "ordinary/matins/invitatory-passiontide",
+    "ordinary/matins/invitatory-easter",
+    "ordinary/matins/invitatory-paschal-feria",
+    "ordinary/matins/invitatory-ascension",
+    "ordinary/matins/invitatory-pentecost",
+    "ordinary/matins/invitatory-trinity",
+    "ordinary/matins/invitatory-corpus-christi",
     "ordinary/matins/hymn-sunday-winter",
     "ordinary/matins/hymn-sunday-summer",
     "ordinary/matins/hymn-monday",
@@ -1077,6 +1206,15 @@ pub const REQUIRED_MATINS_KEYS: &[&str] = &[
     "ordinary/matins/hymn-thursday",
     "ordinary/matins/hymn-friday",
     "ordinary/matins/hymn-saturday",
+    "ordinary/matins/hymn-advent",
+    "ordinary/matins/hymn-christmas",
+    "ordinary/matins/hymn-epiphany",
+    "ordinary/matins/hymn-lent",
+    "ordinary/matins/hymn-passiontide",
+    "ordinary/matins/hymn-easter",
+    "ordinary/matins/hymn-ascension",
+    "ordinary/matins/hymn-pentecost",
+    "ordinary/matins/hymn-corpus-christi",
     "ordinary/matins/absolution-1",
     "ordinary/matins/absolution-2",
     "ordinary/matins/absolution-3",

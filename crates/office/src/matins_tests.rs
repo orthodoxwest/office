@@ -208,7 +208,7 @@ fn sunday_per_annum_has_three_nocturns_canticles_and_te_deum() {
 #[test]
 fn the_invitatorys_half_begins_with_a_capital() {
     // St. Benedict Breviary p. 2: "Let us heartily rejoice * In the strength of our salvation."
-    let hour = compose(Date::new(2026, 12, 1), PrayerForm::Private).unwrap();
+    let hour = compose(Date::new(2026, 11, 17), PrayerForm::Private).unwrap();
     let inv = &kinds(&hour, ElementType::Invitatory)[0];
     let antiphons: Vec<&str> = inv.text.lines().filter_map(|l| l.strip_prefix(INVITATORY_ANTIPHON)).collect();
     assert_eq!(antiphons[0], "Let us heartily rejoice * in the strength of our salvation.");
@@ -503,4 +503,60 @@ fn impeded_sunday_initium_renders_three_lessons_on_resuming_weekday() {
     let aug25 = compose(Date::new(2031, 8, 25), PrayerForm::Private).unwrap();
     assert!(aug25.decisions.iter().any(|d| d.rule == "context:office-form" && d.outcome == "three-lesson"));
     assert!(aug25.decisions.iter().any(|d| d.rule == "matins:initium-transfer"));
+}
+
+#[test]
+fn seasonal_invitatories_and_hymns_follow_breviary_routing() {
+    let m = MoveableDates::compute(2026);
+    let inv = |d| kinds(&compose(d, PrayerForm::Private).unwrap(), ElementType::Invitatory)[0].source_ref.clone();
+    let hymn = |d| kinds(&compose(d, PrayerForm::Private).unwrap(), ElementType::Hymn)[0].source_ref.clone();
+
+    // Advent Sunday & feria.
+    assert_eq!(inv(m.advent1), "ordinary/matins/invitatory-advent");
+    assert_eq!(hymn(m.advent1), "ordinary/matins/hymn-advent");
+    assert_eq!(inv(Date::new(2026, 12, 1)), "ordinary/matins/invitatory-advent");
+    assert_eq!(hymn(Date::new(2026, 12, 1)), "ordinary/matins/hymn-advent");
+
+    // Christmas, Circumcision, Vigil of Epiphany, and Epiphany.
+    assert_eq!(inv(Date::new(2026, 12, 25)), "ordinary/matins/invitatory-christmas");
+    assert_eq!(hymn(Date::new(2026, 12, 25)), "ordinary/matins/hymn-christmas");
+    assert_eq!(inv(Date::new(2026, 1, 1)), "ordinary/matins/invitatory-christmas");
+    assert_eq!(hymn(Date::new(2026, 1, 1)), "ordinary/matins/hymn-christmas");
+    assert_eq!(inv(Date::new(2026, 1, 5)), "ordinary/matins/invitatory-christmas");
+    assert_eq!(hymn(Date::new(2026, 1, 5)), "ordinary/matins/hymn-christmas");
+    assert_eq!(inv(Date::new(2026, 1, 6)), "ordinary/matins/invitatory-epiphany");
+    assert_eq!(hymn(Date::new(2026, 1, 6)), "ordinary/matins/hymn-epiphany");
+
+    // Sanctoral feasts within octaves are NOT clobbered by Christmas/Ascension/Corpus Christi.
+    assert_ne!(inv(Date::new(2026, 12, 26)), "ordinary/matins/invitatory-christmas");
+    assert_ne!(hymn(Date::new(2026, 12, 26)), "ordinary/matins/hymn-christmas");
+    assert_ne!(inv(Date::new(2026, 5, 26)), "ordinary/matins/invitatory-ascension");
+    assert_ne!(hymn(Date::new(2026, 5, 26)), "ordinary/matins/hymn-ascension");
+
+    // Ash Wednesday keeps weekday Psalter; Lent I Sunday & Lenten feria use Lent proper.
+    assert_eq!(inv(m.ash_wednesday), "ordinary/matins/invitatory-wednesday");
+    assert_eq!(hymn(m.ash_wednesday), "ordinary/matins/hymn-wednesday");
+    assert_eq!(inv(m.lent1), "ordinary/matins/invitatory-lent-sunday");
+    assert_eq!(hymn(m.lent1), "ordinary/matins/hymn-lent");
+    assert_eq!(inv(m.lent1.add_days(1)), "ordinary/matins/invitatory-lent-sunday");
+    assert_eq!(hymn(m.lent1.add_days(1)), "ordinary/matins/hymn-lent");
+
+    // Passiontide, Easter, Low Sunday, Paschal feria, Ascension, Pentecost, Trinity, Corpus Christi.
+    assert_eq!(inv(m.passion_sunday), "ordinary/matins/invitatory-passiontide");
+    assert_eq!(hymn(m.passion_sunday), "ordinary/matins/hymn-passiontide");
+    assert_eq!(inv(m.easter), "ordinary/matins/invitatory-easter");
+    assert_eq!(hymn(m.easter), "ordinary/matins/hymn-easter");
+    assert_eq!(inv(m.low_sunday), "ordinary/matins/invitatory-easter");
+    assert_eq!(hymn(m.low_sunday), "ordinary/matins/hymn-easter");
+    assert_eq!(inv(Date::new(2026, 4, 21)), "ordinary/matins/invitatory-paschal-feria");
+    assert_eq!(hymn(Date::new(2026, 4, 21)), "ordinary/matins/hymn-easter");
+    assert_eq!(inv(m.ascension), "ordinary/matins/invitatory-ascension");
+    assert_eq!(hymn(m.ascension), "ordinary/matins/hymn-ascension");
+    assert_eq!(inv(m.ascension.add_days(8)), "ordinary/matins/invitatory-ascension");
+    assert_eq!(hymn(m.ascension.add_days(8)), "ordinary/matins/hymn-ascension");
+    assert_eq!(inv(m.pentecost), "ordinary/matins/invitatory-pentecost");
+    assert_eq!(hymn(m.pentecost), "ordinary/matins/hymn-pentecost");
+    assert_eq!(inv(m.trinity_sunday), "ordinary/matins/invitatory-trinity");
+    assert_eq!(inv(m.corpus_christi), "ordinary/matins/invitatory-corpus-christi");
+    assert_eq!(hymn(m.corpus_christi), "ordinary/matins/hymn-corpus-christi");
 }
