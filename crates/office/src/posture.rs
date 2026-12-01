@@ -62,7 +62,7 @@ pub fn mark_postures(hour: &mut OfficeHour, day: &Day, hour_name: &str, form: Pr
                 continue;
             }
             // Te Deum is sung standing throughout, kneeling for verse 20
-            // ("We therefore pray thee, help thy servants", Monastic Breviary p. 23).
+            // ("We therefore pray thee, help thy servants", St. Benedict Breviary p. 23).
             if end == start + 1 && elems[start].source_ref == TE_DEUM {
                 if verse_count(&elems[start]) > 20 {
                     elems[start].postures.push(PostureCue::new(Posture::Kneel, PostureAnchor::BeforeVerse(19)));

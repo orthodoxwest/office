@@ -200,29 +200,98 @@ fn sunday_per_annum_has_three_nocturns_canticles_and_te_deum() {
     // Ordinary Venite ends with Glory be, not Rest eternal.
     let inv = &kinds(&hour, ElementType::Invitatory)[0];
     assert!(inv.text.contains("Glory be to the Father") && !inv.text.contains("Rest eternal"));
-    // Collect after Te decet laus omits the greeting (Monastic Breviary p. 23).
+    // Collect after Te decet laus omits the greeting (St. Benedict Breviary p. 23).
     let collect_section = hour.sections.iter().find(|s| s.label == "Collect").unwrap();
     assert!(collect_section.elements.iter().all(|e| e.leader_slot != "greeting"));
 }
 
 #[test]
-fn advent_and_lent_sundays_omit_te_deum_and_use_seasonal_canticles() {
-    // I Sunday in Advent (2026-11-29): Advent canticles, no Te Deum, greeting kept before Collect.
+fn te_deum_is_said_on_advent_sundays_and_omitted_from_septuagesima_to_palm_sunday() {
+    // I Sunday in Advent (2026-11-29): Advent canticles and the Te Deum (Breviary pp. 22, 102).
     let advent = compose(Date::new(2026, 11, 29), PrayerForm::Private).unwrap();
     let adv_cants: Vec<&str> = kinds(&advent, ElementType::Canticle).iter().map(|e| e.source_ref.as_str()).collect();
-    assert_eq!(adv_cants, ["canticles/isaiah-40", "canticles/isaiah-42", "canticles/isaiah-49"]);
+    assert_eq!(adv_cants, ["canticles/isaiah-40", "canticles/isaiah-42", "canticles/isaiah-49", "canticles/te-deum"]);
     let adv_collect = advent.sections.iter().find(|s| s.label == "Collect").unwrap();
-    assert!(adv_collect.elements.iter().any(|e| e.leader_slot == "greeting"));
+    assert!(adv_collect.elements.iter().all(|e| e.leader_slot != "greeting"));
 
-    // I Sunday in Lent (2026-03-01): Lent canticles, no Te Deum.
+    // I Sunday in Lent (2026-03-01): Lent canticles, no Te Deum, the greeting before the Collect.
     let lent = compose(Date::new(2026, 3, 1), PrayerForm::Private).unwrap();
     let lent_cants: Vec<&str> = kinds(&lent, ElementType::Canticle).iter().map(|e| e.source_ref.as_str()).collect();
     assert_eq!(lent_cants, ["canticles/jeremiah-14", "canticles/lamentations-5", "canticles/ezekiel-36"]);
+    let lent_collect = lent.sections.iter().find(|s| s.label == "Collect").unwrap();
+    assert!(lent_collect.elements.iter().any(|e| e.leader_slot == "greeting"));
 
     // II Sunday after Easter (2026-04-26): Paschal canticles + Te Deum.
     let paschal = compose(Date::new(2026, 4, 26), PrayerForm::Private).unwrap();
     let p_cants: Vec<&str> = kinds(&paschal, ElementType::Canticle).iter().map(|e| e.source_ref.as_str()).collect();
     assert_eq!(p_cants, ["canticles/isaiah-63", "canticles/hosea-6", "canticles/zephaniah-3", "canticles/te-deum"]);
+}
+
+fn form_of(date: Date) -> String {
+    let hour = compose(date, PrayerForm::Private).unwrap();
+    hour.decisions.iter().find(|d| d.rule == "context:office-form").map(|d| d.outcome.clone()).unwrap_or_default()
+}
+
+#[test]
+fn lesson_counts_follow_the_ordo() {
+    // Each date's form as the 2026 ordo's Matins line gives it.
+    let cases = [
+        ((2, 25), "three-lesson"),  // Ash Wednesday: a I Class privileged feria
+        ((4, 6), "three-lesson"),   // Monday in Holy Week
+        ((4, 13), "twelve-lesson"), // Easter Monday
+        ((4, 14), "twelve-lesson"), // Easter Tuesday
+        ((4, 15), "three-lesson"),  // Wednesday in Easter Week
+        ((4, 18), "three-lesson"),  // Saturday in Easter Week
+        ((5, 16), "one-lesson"),    // Saturday Office of Our Lady in summer
+        ((5, 26), "one-lesson"),    // St Augustine of Canterbury, a lesser Double within the Ascension octave
+        ((5, 29), "three-lesson"),  // Friday after the Octave of the Ascension
+        ((5, 30), "three-lesson"),  // Vigil of Pentecost
+        ((6, 1), "twelve-lesson"),  // Monday within the Octave of Pentecost
+        ((6, 3), "three-lesson"),   // Ember Wednesday in Pentecost
+        ((6, 9), "one-lesson"),     // St Columba, a lesser Double in summer
+        ((7, 6), "twelve-lesson"),  // Octave of Ss Peter & Paul
+        ((11, 14), "three-lesson"), // Saturday Office of Our Lady in winter
+        ((12, 24), "three-lesson"), // Vigil of the Nativity
+    ];
+    for ((month, day), want) in cases {
+        assert_eq!(form_of(Date::new(2026, month, day)), want, "2026-{month:02}-{day:02}");
+    }
+    // No Te Deum where the twelve lessons are not read.
+    let ash = compose(Date::new(2026, 2, 25), PrayerForm::Private).unwrap();
+    assert!(kinds(&ash, ElementType::Canticle).iter().all(|e| e.source_ref != "canticles/te-deum"));
+}
+
+#[test]
+fn monday_and_thursday_have_four_first_nocturn_antiphons() {
+    // Breviary pp. 26–31 and 62–68: Pss. 33–34, 35, 37 i–ii, 38; Pss. 74–75, 77, 78 i–ii, 79.
+    for (date, want) in
+        [(Date::new(2026, 11, 16), [2usize, 1, 2, 1]), (Date::new(2026, 11, 19), [2, 1, 2, 1]), (Date::new(2026, 11, 17), [2, 2, 2, 0])]
+    {
+        let hour = compose(date, PrayerForm::Private).unwrap();
+        let n1 = hour.sections.iter().find(|s| s.label == "First Nocturn").unwrap();
+        let mut groups = Vec::new();
+        let mut open = false;
+        for e in &n1.elements {
+            if e.kind == ElementType::Antiphon {
+                if !open {
+                    groups.push(0);
+                }
+                open = !open;
+            } else if e.kind == ElementType::Psalm {
+                *groups.last_mut().unwrap() += 1;
+            }
+        }
+        groups.resize(4, 0);
+        assert_eq!(groups, want, "{}", date);
+    }
+}
+
+#[test]
+fn matins_hymns_are_headed_by_their_latin_first_line() {
+    let hour = compose(Date::new(2026, 11, 16), PrayerForm::Private).unwrap();
+    let hymn = &kinds(&hour, ElementType::Hymn)[0];
+    assert_eq!(hymn.label, "Somno refectis artubus");
+    assert!(hymn.text.starts_with("Our limbs refreshed"));
 }
 
 #[test]
@@ -260,14 +329,15 @@ fn friday_substitutes_psalms_76_and_92_when_lauds_is_festal() {
 }
 
 #[test]
-fn triduum_matins_is_bare_without_opening_invitatory_or_gloria() {
+fn triduum_matins_points_to_tenebrae_without_the_ferial_psalter() {
     let m = MoveableDates::compute(2026);
-    let hour = compose(m.good_friday, PrayerForm::Private).unwrap();
-    assert!(hour.bare);
-    assert!(kinds(&hour, ElementType::Invitatory).is_empty());
-    assert!(kinds(&hour, ElementType::Hymn).is_empty());
-    assert!(kinds(&hour, ElementType::PsalmDoxology).is_empty());
-    assert!(kinds(&hour, ElementType::Canticle).iter().all(|e| e.source_ref != "canticles/te-deum"));
+    for date in [m.good_friday.add_days(-1), m.good_friday, m.good_friday.add_days(1)] {
+        let hour = compose(date, PrayerForm::Private).unwrap();
+        assert!(hour.bare);
+        let elems: Vec<_> = hour.sections.iter().flat_map(|s| &s.elements).collect();
+        assert_eq!(elems.len(), 1, "{date}");
+        assert_eq!(elems[0].source_ref, "ordinary/matins/tenebrae-rubric");
+    }
 }
 
 #[test]
@@ -279,11 +349,9 @@ fn matins_posture_cues_follow_breviary_rubrics() {
     assert_eq!(te_deum.postures.len(), 2);
     assert_eq!(te_deum.postures[0].posture, liturgy::Posture::Kneel);
     assert_eq!(te_deum.postures[1].posture, liturgy::Posture::Stand);
-    // Office of the Dead and Triduum stay uncued.
+    // The Office of the Dead stays uncued.
     let dead = all_souls();
     assert!(kinds(&dead, ElementType::Psalm).iter().all(|p| p.postures.is_empty()));
-    let trid = compose(MoveableDates::compute(2026).good_friday, PrayerForm::Private).unwrap();
-    assert!(kinds(&trid, ElementType::Psalm).iter().all(|p| p.postures.is_empty()));
 }
 
 #[test]
