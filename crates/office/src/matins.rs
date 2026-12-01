@@ -277,6 +277,7 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
         n1.push(plain_element(ElementType::Prayer, abs_ref, t));
         match form {
             MatinsForm::TwelveLesson => {
+                let n1_note = format!("[Preview TODO: Lessons I–IV from {} not yet in corpus.]", scripture.book);
                 append_lessons_or_blessings(
                     &mut n1,
                     day,
@@ -288,19 +289,20 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
                         "ordinary/matins/blessing-4",
                     ],
                     scripture.corpus_prefix,
-                    "ordinary/matins/lessons-rubric-nocturn-1",
+                    ("ordinary/matins/lessons-rubric-nocturn-1", &n1_note),
                     t,
                 );
             }
             MatinsForm::ThreeLesson => {
                 let blessings = three_lesson_blessings(day, wd);
+                let n1_note = format!("[Preview TODO: Three lessons from {} not yet in corpus.]", scripture.book);
                 append_lessons_or_blessings(
                     &mut n1,
                     day,
                     &[1, 2, 3],
                     &blessings,
                     scripture.corpus_prefix,
-                    "ordinary/matins/lessons-rubric-ferial-winter",
+                    ("ordinary/matins/lessons-rubric-ferial-winter", &n1_note),
                     t,
                 );
             }
@@ -337,7 +339,10 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
             &[5, 6, 7, 8],
             &["ordinary/matins/blessing-5", "ordinary/matins/blessing-6", "ordinary/matins/blessing-7", "ordinary/matins/blessing-8"],
             None,
-            "ordinary/matins/lessons-rubric-nocturn-2",
+            (
+                "ordinary/matins/lessons-rubric-nocturn-2",
+                "[Preview TODO: Lessons V–VIII (patristic sermon or saint's life) not yet in corpus.]",
+            ),
             t,
         );
     } else {
@@ -378,7 +383,7 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
             &[9, 10, 11, 12],
             &["ordinary/matins/blessing-9", "ordinary/matins/blessing-10", b11, "ordinary/matins/blessing-12"],
             None,
-            "ordinary/matins/lessons-rubric-nocturn-3",
+            ("ordinary/matins/lessons-rubric-nocturn-3", "[Preview TODO: Lessons IX–XII (Gospel homily) not yet in corpus.]"),
             t,
         );
         hour.sections.push(OfficeSection { label: "Third Nocturn".into(), collapsible: false, bare: false, elements: n3 });
@@ -409,7 +414,9 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
             ge.source_refs = vec![g.key.to_string()];
             td.push(ge);
         } else {
-            td.push(plain_element(ElementType::Rubric, GOSPEL_RUBRIC, t));
+            let mut r = plain_element(ElementType::Rubric, GOSPEL_RUBRIC, t);
+            r.text = format!("{} [Preview TODO: Matins Gospel for this feast not yet in corpus.]", r.text);
+            td.push(r);
         }
         td.push(plain_element(ElementType::Prayer, TE_DECET_LAUS, t));
         let label = if says_te_deum(day, form) { "Te Deum" } else { "Gospel" };
@@ -495,7 +502,7 @@ fn append_lessons_or_blessings(
     numbers: &[usize],
     blessings: &[&str],
     scripture_prefix: Option<&str>,
-    rubric_ref: &str,
+    (rubric_ref, missing_note): (&str, &str),
     t: &OfficeTexts,
 ) {
     let mut found_any = false;
@@ -536,7 +543,9 @@ fn append_lessons_or_blessings(
             elems.push(ask_blessing_element(t));
             elems.push(plain_element(ElementType::Blessing, blessing_ref, t));
         }
-        elems.push(plain_element(ElementType::Rubric, rubric_ref, t));
+        let mut r = plain_element(ElementType::Rubric, rubric_ref, t);
+        r.text = format!("{} {missing_note}", r.text);
+        elems.push(r);
     }
 }
 

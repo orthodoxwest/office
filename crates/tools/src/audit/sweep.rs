@@ -123,3 +123,134 @@ pub fn format_sweep(r: &SweepReport) -> String {
     w.push('\n');
     w
 }
+
+/// Year-wide Matins completeness metrics for `office audit --include-matins`.
+pub struct MatinsCoverageReport {
+    pub year: i32,
+    pub total_days: usize,
+    pub twelve_lesson_days: usize,
+    pub three_lesson_days: usize,
+    pub one_lesson_days: usize,
+    pub triduum_days: usize,
+    pub dead_days: usize,
+    pub nocturn1_lessons_days: usize,
+    pub nocturn1_rubric_days: usize,
+    pub nocturn2_lessons_days: usize,
+    pub nocturn2_rubric_days: usize,
+    pub nocturn3_lessons_days: usize,
+    pub nocturn3_rubric_days: usize,
+    pub gospel_populated_days: usize,
+    pub gospel_rubric_days: usize,
+}
+
+/// Composes Matins for every day of `year` and summarizes lesson/Gospel coverage.
+pub fn sweep_matins_year(src: &dyn DataSource, year: i32) -> Result<MatinsCoverageReport, String> {
+    let engine = Engine::load(src).map_err(|e| format!("creating office engine: {e}"))?;
+    let days = crate::year::load_office_days(src, year).map_err(|e| format!("building calendar for {year}: {e}"))?;
+    let moveable = MoveableDates::compute(year);
+
+    let mut r = MatinsCoverageReport {
+        year,
+        total_days: days.len(),
+        twelve_lesson_days: 0,
+        three_lesson_days: 0,
+        one_lesson_days: 0,
+        triduum_days: 0,
+        dead_days: 0,
+        nocturn1_lessons_days: 0,
+        nocturn1_rubric_days: 0,
+        nocturn2_lessons_days: 0,
+        nocturn2_rubric_days: 0,
+        nocturn3_lessons_days: 0,
+        nocturn3_rubric_days: 0,
+        gospel_populated_days: 0,
+        gospel_rubric_days: 0,
+    };
+
+    for day in &days {
+        let hour = engine
+            .compose_hour("matins", day, &moveable, PrayerForm::Private)
+            .map_err(|e| format!("composing matins for {}: {e}", day.date))?;
+        match office::matins::matins_form(day, Some(&moveable)) {
+            office::matins::MatinsForm::TwelveLesson => r.twelve_lesson_days += 1,
+            office::matins::MatinsForm::ThreeLesson => r.three_lesson_days += 1,
+            office::matins::MatinsForm::OneLesson => r.one_lesson_days += 1,
+            office::matins::MatinsForm::Triduum => r.triduum_days += 1,
+            office::matins::MatinsForm::Dead => r.dead_days += 1,
+        }
+        for section in &hour.sections {
+            match section.label.as_str() {
+                "First Nocturn" => {
+                    if section.elements.iter().any(|e| e.source_ref.starts_with("ordinary/matins/lessons-rubric-")) {
+                        r.nocturn1_rubric_days += 1;
+                    } else if section.elements.iter().any(|e| e.slot_ref.starts_with("lesson-")) {
+                        r.nocturn1_lessons_days += 1;
+                    }
+                }
+                "Second Nocturn" => {
+                    if section.elements.iter().any(|e| e.source_ref == "ordinary/matins/lessons-rubric-nocturn-2") {
+                        r.nocturn2_rubric_days += 1;
+                    } else if section.elements.iter().any(|e| e.slot_ref.starts_with("lesson-")) {
+                        r.nocturn2_lessons_days += 1;
+                    }
+                }
+                "Third Nocturn" => {
+                    if section.elements.iter().any(|e| e.source_ref == "ordinary/matins/lessons-rubric-nocturn-3") {
+                        r.nocturn3_rubric_days += 1;
+                    } else if section.elements.iter().any(|e| e.slot_ref.starts_with("lesson-")) {
+                        r.nocturn3_lessons_days += 1;
+                    }
+                }
+                "Te Deum" | "Gospel" => {
+                    if section.elements.iter().any(|e| e.slot_ref == "matins-gospel") {
+                        r.gospel_populated_days += 1;
+                    } else if section.elements.iter().any(|e| e.source_ref == "ordinary/matins/gospel-rubric") {
+                        r.gospel_rubric_days += 1;
+                    }
+                }
+                _ => {}
+            }
+        }
+    }
+    Ok(r)
+}
+
+pub fn format_matins_coverage(r: &MatinsCoverageReport) -> String {
+    let mut w = String::new();
+    let _ = writeln!(w, "=== Matins coverage {}: {} day(s) composed cleanly ===", r.year, r.total_days);
+    let _ = writeln!(
+        w,
+        "  Forms: {} twelve-lesson, {} three-lesson, {} one-lesson, {} triduum, {} dead",
+        r.twelve_lesson_days, r.three_lesson_days, r.one_lesson_days, r.triduum_days, r.dead_days
+    );
+    let _ = writeln!(
+        w,
+        "  Nocturn I lessons:   {:>3} / {:<3} days populated ({} rubric-only)",
+        r.nocturn1_lessons_days,
+        r.nocturn1_lessons_days + r.nocturn1_rubric_days,
+        r.nocturn1_rubric_days
+    );
+    let _ = writeln!(
+        w,
+        "  Nocturn II lessons:  {:>3} / {:<3} days populated ({} rubric-only)",
+        r.nocturn2_lessons_days,
+        r.nocturn2_lessons_days + r.nocturn2_rubric_days,
+        r.nocturn2_rubric_days
+    );
+    let _ = writeln!(
+        w,
+        "  Nocturn III lessons: {:>3} / {:<3} days populated ({} rubric-only)",
+        r.nocturn3_lessons_days,
+        r.nocturn3_lessons_days + r.nocturn3_rubric_days,
+        r.nocturn3_rubric_days
+    );
+    let _ = writeln!(
+        w,
+        "  Matins Gospels:      {:>3} / {:<3} twelve-lesson days populated ({} rubric-only)",
+        r.gospel_populated_days,
+        r.gospel_populated_days + r.gospel_rubric_days,
+        r.gospel_rubric_days
+    );
+    w.push('\n');
+    w
+}
