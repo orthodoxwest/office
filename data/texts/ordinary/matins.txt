@@ -8,6 +8,14 @@
 V. O Lord, open thou my lips.
 R. And my mouth shall shew forth thy praise.
 
+[before-matins-rubric]
+# SOURCE: St. Benedict Breviary p. 1 ("Before Matins is said secretly: Our Father … Hail, Mary … I believe")
+Before Matins the Our Father, Hail Mary and I believe are said secretly.
+
+[separated-from-lauds]
+# SOURCE: St. Benedict Breviary p. 23 ("If Matins is separated from Lauds there follows:")
+If Matins is separated from Lauds, there follows:
+
 [invitatory-posture-rubric]
 # SOURCE: St. Benedict Breviary p. 2 (Invitatory posture rubric)
 In Psalm 95 a genuflection is made at O come, let us worship and fall down, and kneel before the Lord our Maker.
@@ -429,25 +437,22 @@ R. Amen.
 Blessing. May the King of Angels bring us to the society of the heavenly citizens.
 R. Amen.
 
-[lessons-rubric-nocturn-1]
-# SOURCE: Rule of St. Benedict ch. 11 (structural rubric for 12-lesson Nocturn I); St. Benedict Breviary p. 9
-Here are read Lessons I to IV with their Responsories as appointed for the day, each preceded by its Blessing and ended with But thou, O Lord, have mercy upon us.
+[lesson-placeholder]
+# SOURCE: St. Benedict Breviary pp. 9, 14-15, 22 (each lesson after its blessing, ended with But thou, O Lord)
+Here is read Lesson N as appointed for the day, ending:
 
-[lessons-rubric-nocturn-2]
-# SOURCE: Rule of St. Benedict ch. 11 (structural rubric for 12-lesson Nocturn II); St. Benedict Breviary pp. 14-15
-Here are read Lessons V to VIII with their Responsories as appointed for the day, each preceded by its Blessing and ended with But thou, O Lord, have mercy upon us.
-
-[lessons-rubric-nocturn-3]
-# SOURCE: Rule of St. Benedict ch. 11 (structural rubric for 12-lesson Nocturn III); St. Benedict Breviary p. 22
-Here are read Lessons IX to XII with their Responsories as appointed for the day, each preceded by its Blessing and ended with But thou, O Lord, have mercy upon us.
-
-[lessons-rubric-ferial-winter]
-# SOURCE: Rule of St. Benedict ch. 9 (structural rubric for 3-lesson winter/ferial Nocturn I); St. Benedict Breviary pp. 31-33
-Here are read the three Lessons with their Responsories as appointed for the day, each preceded by its Blessing and ended with But thou, O Lord, have mercy upon us.
+[responsory-placeholder]
+# SOURCE: St. Benedict Breviary pp. 9, 14-15, 22 (each lesson followed by its responsory)
+Then Responsory N as appointed for the day.
 
 [tenebrae-rubric]
 # SOURCE: 2026 Ordo, April 8-10 ("Tenebrae Matins & Lauds ... (anticipated)"); Monastic Diurnal pp. 285-359
 Matins of this day is Tenebrae, said with Lauds on the evening before.
+
+[gospel-announcement]
+# SOURCE: St. Benedict Breviary p. 23
+V. The Continuation (or The Beginning) of the holy Gospel according to N.
+R. Glory be to thee, O Lord.
 
 [gospel-rubric]
 # SOURCE: Rule of St. Benedict ch. 11 (structural rubric for the Matins Gospel after Te Deum); St. Benedict Breviary p. 23

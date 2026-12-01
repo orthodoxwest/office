@@ -15,7 +15,7 @@ Type = prayer
 Ref = ordinary/session/open-my-mouth
 
 Type = rubric
-Ref = ordinary/session/our-father-hail-mary-rubric
+Ref = ordinary/matins/before-matins-rubric
 
 Type = secret-prayer
 Ref = ordinary/shared/our-father
@@ -57,6 +57,11 @@ Ref = matins
 
 [Closing]
 Condition = not-triduum
+
+# St. Benedict Breviary p. 23: the conclusion and the Marian antiphon are said when Lauds does
+# not follow at once; when it does, Lauds begins straight away with O God, make speed.
+Type = rubric
+Ref = ordinary/matins/separated-from-lauds
 
 Type = officiant-greeting
 Ref = shared/leader/greeting-clergy

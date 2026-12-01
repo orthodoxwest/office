@@ -222,7 +222,7 @@ fn te_deum_is_said_on_advent_sundays_and_omitted_from_septuagesima_to_palm_sunda
     assert_eq!(lent_cants, ["canticles/jeremiah-14", "canticles/lamentations-5", "canticles/ezekiel-36"]);
     let gospel = lent.sections.iter().find(|s| s.label == "Gospel").expect("the Gospel section");
     let refs: Vec<&str> = gospel.elements.iter().map(|e| e.source_ref.as_str()).collect();
-    assert_eq!(refs, ["ordinary/matins/gospel-rubric", "ordinary/matins/te-decet-laus"]);
+    assert_eq!(refs, ["ordinary/matins/gospel-announcement", "ordinary/matins/gospel-rubric", "ordinary/matins/te-decet-laus"]);
     let lent_collect = lent.sections.iter().find(|s| s.label == "Collect").unwrap();
     assert!(lent_collect.elements.iter().all(|e| e.leader_slot != "greeting"));
 
@@ -428,4 +428,30 @@ fn every_key_the_composer_names_is_validated() {
         }
     }
     assert!(seen > 100);
+}
+
+#[test]
+fn each_blessing_stands_before_its_own_lesson() {
+    // Where the lessons are not in the corpus, each blessing is followed by its lesson's place,
+    // "But thou, O Lord", and its responsory's place (Breviary pp. 9, 14–15, 22).
+    let hour = compose(Date::new(2026, 12, 1), PrayerForm::Private).unwrap();
+    let n1 = hour.sections.iter().find(|s| s.label == "First Nocturn").unwrap();
+    let refs: Vec<&str> = n1.elements.iter().map(|e| e.source_ref.as_str()).skip_while(|r| !r.contains("absolution")).collect();
+    let lesson = ["ordinary/matins/lesson-placeholder", "ordinary/matins/tu-autem", "ordinary/matins/responsory-placeholder"];
+    assert_eq!(refs[1..3], ["ordinary/matins/ask-blessing-private", "ordinary/matins/blessing-5"]);
+    assert_eq!(refs[3..6], lesson);
+    assert_eq!(refs[6..8], ["ordinary/matins/ask-blessing-private", "ordinary/matins/blessing-6"]);
+    assert_eq!(refs.iter().filter(|r| **r == "ordinary/matins/lesson-placeholder").count(), 3);
+    let first = n1.elements.iter().find(|e| e.source_ref == "ordinary/matins/lesson-placeholder").unwrap();
+    assert!(first.text.contains("Lesson I "), "{}", first.text);
+}
+
+#[test]
+fn a_sunday_precents_its_antiphons_to_the_asterisk() {
+    // "On Sundays & in Offices of Semi-double & Simple rite" the antiphon is said before the
+    // psalms only to the asterisk, entire after them (Breviary p. 4). I Sunday of Advent.
+    let hour = compose(Date::new(2026, 11, 29), PrayerForm::Private).unwrap();
+    assert!(hour.decisions.iter().any(|d| d.outcome == "announced"));
+    let n1 = hour.sections.iter().find(|s| s.label == "First Nocturn").unwrap();
+    assert!(n1.elements.iter().any(|e| e.kind == ElementType::Antiphon && e.announce));
 }
