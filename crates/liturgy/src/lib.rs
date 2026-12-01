@@ -515,8 +515,8 @@ pub struct OfficeSection {
 pub const HOUR_NAMES: [&str; 7] = ["lauds", "prime", "terce", "sext", "none", "vespers", "compline"];
 
 /// The hours the engine composes, in canonical order: the published
-/// [`HOUR_NAMES`] and Matins, which only the CLI offers until the fronts
-/// publish it. Matins is composed so far only in its Office of the Dead form.
+/// [`HOUR_NAMES`] and Matins, which the CLI and the web's unlisted
+/// `/preview/matins` offer until the fronts publish it.
 pub const COMPOSABLE_HOURS: [&str; 8] = ["matins", "lauds", "prime", "terce", "sext", "none", "vespers", "compline"];
 
 /// How the office is prayed: privately or led by clergy.
