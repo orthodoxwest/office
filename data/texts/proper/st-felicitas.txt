@@ -1,6 +1,6 @@
 [collect]
-# SOURCE: Full Vicariate Missal (Completed, Rough Draft), PDF p. 819 (November 23, St Felicitas, Collect)
-Grant, we beseech thee, Almighty God: that we, celebrating the festival of blessed Felicitas, thy Martyr, may be protected by her merits and prayers.
+# SOURCE: Collects for Supplemental Offices (supplemental-collects-2026-11.pdf), p. 11 (November 23, St Felicitas, Collect)
+Grant, we beseech thee, Almighty God: that as we do observe the festival of thy blessed Martyr Felicitas; so by her merits and intercession, we may find succour in thy sight.
 
 [commemoration-antiphon-lauds]
 # SOURCE: 2026 archdiocesan ordo, p. 118; monastic diurnal, p. 5* (Holy Women commemoration)
