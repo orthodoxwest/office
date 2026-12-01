@@ -60,6 +60,9 @@ const TE_DEUM: &str = "canticles/te-deum";
 const TE_DECET_LAUS: &str = "ordinary/matins/te-decet-laus";
 const GOSPEL_RUBRIC: &str = "ordinary/matins/gospel-rubric";
 const TENEBRAE_RUBRIC: &str = "ordinary/matins/tenebrae-rubric";
+const LESSON_PLACEHOLDER: &str = "ordinary/matins/lesson-placeholder";
+const RESPONSORY_PLACEHOLDER: &str = "ordinary/matins/responsory-placeholder";
+const GOSPEL_ANNOUNCEMENT: &str = "ordinary/matins/gospel-announcement";
 
 /// The structural form of Benedictine Matins on a given day.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -255,7 +258,8 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
         hymn.source_ref = hymn_ref.to_string();
         hymn.source_refs = vec![hymn_ref.to_string()];
         let hymn_elems = vec![hymn];
-        hour.sections.push(OfficeSection { label: "Hymn".into(), collapsible: false, bare: false, elements: hymn_elems });
+        // Unlabelled, as Lauds' is: the hymn block carries its own heading.
+        hour.sections.push(OfficeSection { label: String::new(), collapsible: false, bare: false, elements: hymn_elems });
     }
 
     // 2. First Nocturn (6 psalms, versicle, Lord's Prayer, Absolution, Lessons).
@@ -284,22 +288,14 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
                         "ordinary/matins/blessing-4",
                     ],
                     scripture.corpus_prefix,
-                    ("ordinary/matins/lessons-rubric-nocturn-1", &n1_note),
+                    &n1_note,
                     t,
                 );
             }
             MatinsForm::ThreeLesson => {
                 let blessings = three_lesson_blessings(day, wd);
                 let n1_note = format!("[Preview TODO: Three lessons from {} not yet in corpus.]", scripture.book);
-                append_lessons_or_blessings(
-                    &mut n1,
-                    day,
-                    &[1, 2, 3],
-                    &blessings,
-                    scripture.corpus_prefix,
-                    ("ordinary/matins/lessons-rubric-ferial-winter", &n1_note),
-                    t,
-                );
+                append_lessons_or_blessings(&mut n1, day, &[1, 2, 3], &blessings, scripture.corpus_prefix, &n1_note, t);
             }
             MatinsForm::OneLesson => {
                 append_summer_short_lesson(&mut n1, wd, t);
@@ -334,10 +330,7 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
             &[5, 6, 7, 8],
             &["ordinary/matins/blessing-5", "ordinary/matins/blessing-6", "ordinary/matins/blessing-7", "ordinary/matins/blessing-8"],
             None,
-            (
-                "ordinary/matins/lessons-rubric-nocturn-2",
-                "[Preview TODO: Lessons V–VIII (patristic sermon or saint's life) not yet in corpus.]",
-            ),
+            "[Preview TODO: Lessons V–VIII (patristic sermon or saint's life) not yet in corpus.]",
             t,
         );
     } else {
@@ -378,7 +371,7 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
             &[9, 10, 11, 12],
             &["ordinary/matins/blessing-9", "ordinary/matins/blessing-10", b11, "ordinary/matins/blessing-12"],
             None,
-            ("ordinary/matins/lessons-rubric-nocturn-3", "[Preview TODO: Lessons IX–XII (Gospel homily) not yet in corpus.]"),
+            "[Preview TODO: Lessons IX–XII (Gospel homily) not yet in corpus.]",
             t,
         );
         hour.sections.push(OfficeSection { label: "Third Nocturn".into(), collapsible: false, bare: false, elements: n3 });
@@ -409,6 +402,9 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
             ge.source_refs = vec![g.key.to_string()];
             td.push(ge);
         } else {
+            // "The Continuation (or The Beginning) of the holy Gospel according to N. R. Glory be
+            // to thee, O Lord." (p. 23).
+            td.push(plain_element(ElementType::Versicle, GOSPEL_ANNOUNCEMENT, t));
             let mut r = plain_element(ElementType::Rubric, GOSPEL_RUBRIC, t);
             r.text = format!("{} [Preview TODO: Matins Gospel for this feast not yet in corpus.]", r.text);
             td.push(r);
@@ -491,16 +487,22 @@ fn append_summer_short_lesson(elems: &mut Vec<OfficeElement>, wd: Weekday, t: &O
     elems.push(sr);
 }
 
+/// Each lesson with the blessing before it, "But thou, O Lord" after it, and its responsory
+/// (St. Benedict Breviary pp. 9, 14–15, 22). Where the day's lesson is not in the corpus, a
+/// rubric stands in its place and in its responsory's, so each blessing still sits before its own
+/// lesson. When none of the lessons is in the corpus, the preview's note heads the first
+/// lesson's place.
 fn append_lessons_or_blessings(
     elems: &mut Vec<OfficeElement>,
     day: &Day,
     numbers: &[usize],
     blessings: &[&str],
     scripture_prefix: Option<&str>,
-    (rubric_ref, missing_note): (&str, &str),
+    missing_note: &str,
     t: &OfficeTexts,
 ) {
     let mut found_any = false;
+    let mut first_placeholder = None;
     for (&num, &blessing_ref) in numbers.iter().zip(blessings.iter()) {
         let roman = roman_lesson(num);
         let lesson_slot = format!("lesson-{roman}");
@@ -515,13 +517,17 @@ fn append_lessons_or_blessings(
                 lesson_src = key;
             }
         }
-        if lesson_text.is_empty() || corpus::is_omitted(&lesson_text) {
-            continue;
-        }
-        found_any = true;
+        let has_lesson = !lesson_text.is_empty() && !corpus::is_omitted(&lesson_text);
         elems.push(ask_blessing_element(t));
         elems.push(plain_element(ElementType::Blessing, blessing_ref, t));
-        elems.push(lesson_element_numbered(&lesson_text, &lesson_src, roman));
+        let numeral = roman.to_uppercase();
+        if has_lesson {
+            found_any = true;
+            elems.push(lesson_element_numbered(&lesson_text, &lesson_src, roman));
+        } else {
+            first_placeholder.get_or_insert(elems.len());
+            elems.push(numbered_rubric(LESSON_PLACEHOLDER, &numeral, t));
+        }
         elems.push(plain_element(ElementType::Versicle, TU_AUTEM, t));
         let resp_slot = format!("responsory-{roman}");
         let (resp_text, resp_src) = crate::proper::lookup_feast_proper_text(day, "matins", &resp_slot, t);
@@ -531,17 +537,20 @@ fn append_lessons_or_blessings(
             r.source_ref = resp_src.clone();
             r.source_refs = vec![resp_src];
             elems.push(r);
+        } else {
+            elems.push(numbered_rubric(RESPONSORY_PLACEHOLDER, &numeral, t));
         }
     }
-    if !found_any {
-        for &blessing_ref in blessings {
-            elems.push(ask_blessing_element(t));
-            elems.push(plain_element(ElementType::Blessing, blessing_ref, t));
-        }
-        let mut r = plain_element(ElementType::Rubric, rubric_ref, t);
-        r.text = format!("{} {missing_note}", r.text);
-        elems.push(r);
+    if !found_any && let Some(i) = first_placeholder {
+        elems[i].text = format!("{missing_note} {}", elems[i].text);
     }
+}
+
+/// A placeholder rubric naming its lesson or responsory: the text's "N" becomes the numeral.
+fn numbered_rubric(reference: &str, numeral: &str, t: &OfficeTexts) -> OfficeElement {
+    let mut e = plain_element(ElementType::Rubric, reference, t);
+    e.text = e.text.replacen(" N", &format!(" {numeral}"), 1);
+    e
 }
 
 fn lesson_element_numbered(text: &str, reference: &str, roman: &str) -> OfficeElement {
@@ -1246,6 +1255,9 @@ pub const REQUIRED_MATINS_KEYS: &[&str] = &[
     TE_DECET_LAUS,
     GOSPEL_RUBRIC,
     TENEBRAE_RUBRIC,
+    LESSON_PLACEHOLDER,
+    RESPONSORY_PLACEHOLDER,
+    GOSPEL_ANNOUNCEMENT,
     "ordinary/matins/opening-lips",
     "ordinary/matins/nocturn-1-antiphon-4-monday",
     "ordinary/matins/nocturn-1-antiphon-4-thursday",
@@ -1317,10 +1329,6 @@ pub const REQUIRED_MATINS_KEYS: &[&str] = &[
     "ordinary/matins/blessing-11-saints",
     "ordinary/matins/blessing-11-bvm",
     "ordinary/matins/blessing-12",
-    "ordinary/matins/lessons-rubric-nocturn-1",
-    "ordinary/matins/lessons-rubric-nocturn-2",
-    "ordinary/matins/lessons-rubric-nocturn-3",
-    "ordinary/matins/lessons-rubric-ferial-winter",
     "canticles/isaiah-33a",
     "canticles/isaiah-33b",
     "canticles/sirach-36b",

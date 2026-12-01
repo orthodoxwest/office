@@ -181,21 +181,21 @@ pub fn sweep_matins_year(src: &dyn DataSource, year: i32) -> Result<MatinsCovera
         for section in &hour.sections {
             match section.label.as_str() {
                 "First Nocturn" => {
-                    if section.elements.iter().any(|e| e.source_ref.starts_with("ordinary/matins/lessons-rubric-")) {
+                    if section.elements.iter().any(|e| e.source_ref == "ordinary/matins/lesson-placeholder") {
                         r.nocturn1_rubric_days += 1;
                     } else if section.elements.iter().any(|e| e.slot_ref.starts_with("lesson-")) {
                         r.nocturn1_lessons_days += 1;
                     }
                 }
                 "Second Nocturn" => {
-                    if section.elements.iter().any(|e| e.source_ref == "ordinary/matins/lessons-rubric-nocturn-2") {
+                    if section.elements.iter().any(|e| e.source_ref == "ordinary/matins/lesson-placeholder") {
                         r.nocturn2_rubric_days += 1;
                     } else if section.elements.iter().any(|e| e.slot_ref.starts_with("lesson-")) {
                         r.nocturn2_lessons_days += 1;
                     }
                 }
                 "Third Nocturn" => {
-                    if section.elements.iter().any(|e| e.source_ref == "ordinary/matins/lessons-rubric-nocturn-3") {
+                    if section.elements.iter().any(|e| e.source_ref == "ordinary/matins/lesson-placeholder") {
                         r.nocturn3_rubric_days += 1;
                     } else if section.elements.iter().any(|e| e.slot_ref.starts_with("lesson-")) {
                         r.nocturn3_lessons_days += 1;
