@@ -428,6 +428,15 @@ pub fn resolve_gospel(day: &Day, moveable: Option<&MoveableDates>) -> Option<Gos
         }
     };
 
+    let is_sunday_office =
+        day.date.weekday() == Weekday::Sunday && day.celebration.as_deref().is_none_or(|c| c.is_category(Category::Sunday));
+    // Last Sunday after Pentecost (Sunday immediately before Advent I): Matt. 24:15-35
+    // (Western Rite Supplement p. (11)). Checked before numbered Pentecost Sundays so it always
+    // takes precedence regardless of Easter date.
+    if is_sunday_office && day.date == m.advent1.add_days(-7) {
+        return Some(GospelAppointment { key: "scripture/gospels/pentecost-last", evangelist: "St. Matthew", is_beginning: false });
+    }
+
     if let Some(c) = day.celebration.as_deref() {
         match c.id.as_str() {
             "advent-sunday-1" => {
@@ -447,6 +456,24 @@ pub fn resolve_gospel(day: &Day, moveable: Option<&MoveableDates>) -> Option<Gos
             }
             "epiphany" => {
                 return Some(GospelAppointment { key: "scripture/gospels/epiphany", evangelist: "St. Matthew", is_beginning: false });
+            }
+            "epiphany-sunday-1" => {
+                return Some(GospelAppointment { key: "scripture/gospels/epiphany-1", evangelist: "St. Luke", is_beginning: false });
+            }
+            "epiphany-sunday-2" => {
+                return Some(GospelAppointment { key: "scripture/gospels/epiphany-2", evangelist: "St. John", is_beginning: false });
+            }
+            "epiphany-sunday-3" => {
+                return Some(GospelAppointment { key: "scripture/gospels/epiphany-3", evangelist: "St. Matthew", is_beginning: false });
+            }
+            "epiphany-sunday-4" => {
+                return Some(GospelAppointment { key: "scripture/gospels/epiphany-4", evangelist: "St. Matthew", is_beginning: false });
+            }
+            "epiphany-sunday-5" => {
+                return Some(GospelAppointment { key: "scripture/gospels/epiphany-5", evangelist: "St. Matthew", is_beginning: false });
+            }
+            "epiphany-sunday-6" => {
+                return Some(GospelAppointment { key: "scripture/gospels/epiphany-6", evangelist: "St. Matthew", is_beginning: false });
             }
             "septuagesima" => {
                 return Some(GospelAppointment { key: "scripture/gospels/septuagesima", evangelist: "St. Matthew", is_beginning: false });
@@ -508,24 +535,76 @@ pub fn resolve_gospel(day: &Day, moveable: Option<&MoveableDates>) -> Option<Gos
             "corpus-christi" => {
                 return Some(GospelAppointment { key: "scripture/gospels/corpus-christi", evangelist: "St. John", is_beginning: false });
             }
+            "pentecost-sunday-2" => {
+                return Some(GospelAppointment { key: "scripture/gospels/pentecost-2", evangelist: "St. Luke", is_beginning: false });
+            }
+            "pentecost-sunday-3" => {
+                return Some(GospelAppointment { key: "scripture/gospels/pentecost-3", evangelist: "St. Luke", is_beginning: false });
+            }
+            "pentecost-sunday-4" => {
+                return Some(GospelAppointment { key: "scripture/gospels/pentecost-4", evangelist: "St. Luke", is_beginning: false });
+            }
+            "pentecost-sunday-5" => {
+                return Some(GospelAppointment { key: "scripture/gospels/pentecost-5", evangelist: "St. Matthew", is_beginning: false });
+            }
+            "pentecost-sunday-6" => {
+                return Some(GospelAppointment { key: "scripture/gospels/pentecost-6", evangelist: "St. Mark", is_beginning: false });
+            }
+            "pentecost-sunday-7" => {
+                return Some(GospelAppointment { key: "scripture/gospels/pentecost-7", evangelist: "St. Matthew", is_beginning: false });
+            }
+            "pentecost-sunday-8" => {
+                return Some(GospelAppointment { key: "scripture/gospels/pentecost-8", evangelist: "St. Luke", is_beginning: false });
+            }
+            "pentecost-sunday-9" => {
+                return Some(GospelAppointment { key: "scripture/gospels/pentecost-9", evangelist: "St. Luke", is_beginning: false });
+            }
+            "pentecost-sunday-10" => {
+                return Some(GospelAppointment { key: "scripture/gospels/pentecost-10", evangelist: "St. Luke", is_beginning: false });
+            }
+            "pentecost-sunday-11" => {
+                return Some(GospelAppointment { key: "scripture/gospels/pentecost-11", evangelist: "St. Mark", is_beginning: false });
+            }
+            "pentecost-sunday-12" => {
+                return Some(GospelAppointment { key: "scripture/gospels/pentecost-12", evangelist: "St. Luke", is_beginning: false });
+            }
+            "pentecost-sunday-13" => {
+                return Some(GospelAppointment { key: "scripture/gospels/pentecost-13", evangelist: "St. Luke", is_beginning: false });
+            }
+            "pentecost-sunday-14" => {
+                return Some(GospelAppointment { key: "scripture/gospels/pentecost-14", evangelist: "St. Matthew", is_beginning: false });
+            }
+            "pentecost-sunday-15" => {
+                return Some(GospelAppointment { key: "scripture/gospels/pentecost-15", evangelist: "St. Luke", is_beginning: false });
+            }
+            "pentecost-sunday-16" => {
+                return Some(GospelAppointment { key: "scripture/gospels/pentecost-16", evangelist: "St. Luke", is_beginning: false });
+            }
+            "pentecost-sunday-17" => {
+                return Some(GospelAppointment { key: "scripture/gospels/pentecost-17", evangelist: "St. Matthew", is_beginning: false });
+            }
+            "pentecost-sunday-18" => {
+                return Some(GospelAppointment { key: "scripture/gospels/pentecost-18", evangelist: "St. Matthew", is_beginning: false });
+            }
+            "pentecost-sunday-19" => {
+                return Some(GospelAppointment { key: "scripture/gospels/pentecost-19", evangelist: "St. Matthew", is_beginning: false });
+            }
+            "pentecost-sunday-20" => {
+                return Some(GospelAppointment { key: "scripture/gospels/pentecost-20", evangelist: "St. John", is_beginning: false });
+            }
+            "pentecost-sunday-21" => {
+                return Some(GospelAppointment { key: "scripture/gospels/pentecost-21", evangelist: "St. Matthew", is_beginning: false });
+            }
+            "pentecost-sunday-22" => {
+                return Some(GospelAppointment { key: "scripture/gospels/pentecost-22", evangelist: "St. Matthew", is_beginning: false });
+            }
+            "pentecost-sunday-23" => {
+                return Some(GospelAppointment { key: "scripture/gospels/pentecost-23", evangelist: "St. Matthew", is_beginning: false });
+            }
             _ => {}
         }
     }
 
-    let is_sunday_office =
-        day.date.weekday() == Weekday::Sunday && day.celebration.as_deref().is_none_or(|c| c.is_category(Category::Sunday));
-    if !is_sunday_office {
-        return None;
-    }
-
-    // Last Sunday after Pentecost (Sunday immediately before Advent I): Matt. 24:15-35
-    // (Western Rite Supplement p. (11)).
-    if day.date == m.advent1.add_days(-7) {
-        return Some(GospelAppointment { key: "scripture/gospels/pentecost-last", evangelist: "St. Matthew", is_beginning: false });
-    }
-    if day.date == m.trinity_sunday.add_days(7) {
-        return Some(GospelAppointment { key: "scripture/gospels/pentecost-2", evangelist: "St. Luke", is_beginning: false });
-    }
     None
 }
 
@@ -689,6 +768,12 @@ pub const REQUIRED_LECTIONARY_KEYS: &[&str] = &[
     "scripture/gospels/advent-4",
     "scripture/gospels/nativity",
     "scripture/gospels/epiphany",
+    "scripture/gospels/epiphany-1",
+    "scripture/gospels/epiphany-2",
+    "scripture/gospels/epiphany-3",
+    "scripture/gospels/epiphany-4",
+    "scripture/gospels/epiphany-5",
+    "scripture/gospels/epiphany-6",
     "scripture/gospels/septuagesima",
     "scripture/gospels/sexagesima",
     "scripture/gospels/quinquagesima",
@@ -710,6 +795,27 @@ pub const REQUIRED_LECTIONARY_KEYS: &[&str] = &[
     "scripture/gospels/trinity-sunday",
     "scripture/gospels/corpus-christi",
     "scripture/gospels/pentecost-2",
+    "scripture/gospels/pentecost-3",
+    "scripture/gospels/pentecost-4",
+    "scripture/gospels/pentecost-5",
+    "scripture/gospels/pentecost-6",
+    "scripture/gospels/pentecost-7",
+    "scripture/gospels/pentecost-8",
+    "scripture/gospels/pentecost-9",
+    "scripture/gospels/pentecost-10",
+    "scripture/gospels/pentecost-11",
+    "scripture/gospels/pentecost-12",
+    "scripture/gospels/pentecost-13",
+    "scripture/gospels/pentecost-14",
+    "scripture/gospels/pentecost-15",
+    "scripture/gospels/pentecost-16",
+    "scripture/gospels/pentecost-17",
+    "scripture/gospels/pentecost-18",
+    "scripture/gospels/pentecost-19",
+    "scripture/gospels/pentecost-20",
+    "scripture/gospels/pentecost-21",
+    "scripture/gospels/pentecost-22",
+    "scripture/gospels/pentecost-23",
     "scripture/gospels/pentecost-last",
 ];
 
