@@ -179,7 +179,7 @@
   <link rel="stylesheet" href="{{ static("style.css")|url }}">
   {# An hour's first frame waits for its colour band (it opens the page), so a page turn holds the band
        rather than revealing the hour before the band is parsed. #}
-  {% if page in ["lauds", "prime", "terce", "sext", "none", "vespers", "compline"] %}<link rel="expect" href="#hour-band" blocking="render">{% endif %}
+  {% if page in ["matins", "lauds", "prime", "terce", "sext", "none", "vespers", "compline"] %}<link rel="expect" href="#hour-band" blocking="render">{% endif %}
   {# Report filters should refresh immediately. A cross-document snapshot
        can hold a dense report's controls while its new view is rendering. #}
   {% if page == "usage" %}<style>@view-transition { navigation: none; }</style>{% endif %}
@@ -187,7 +187,7 @@
   <link rel="manifest" href="{{ static("manifest.webmanifest")|url }}">
   {# Safari's own Smart App Banner, dismissed with a tap and never shown elsewhere; only once the
        App Store listing exists (presentation::stores::APP_STORE_ID), and never over an hour. #}
-  {% if app_store_id and page not in ["lauds", "prime", "terce", "sext", "none", "vespers", "compline"] %}<meta name="apple-itunes-app" content="app-id={{ app_store_id }}">{% endif %}
+  {% if app_store_id and page not in ["matins", "lauds", "prime", "terce", "sext", "none", "vespers", "compline"] %}<meta name="apple-itunes-app" content="app-id={{ app_store_id }}">{% endif %}
   <link rel="apple-touch-icon" href="{{ static("icons/apple-touch-icon.png")|url }}">
   <meta name="color-scheme" content="light dark">
   <script src="{{ static("leader.js")|url }}" defer></script>
@@ -201,7 +201,7 @@
 {# SeasonClass retints the gold ornaments for Passiontide/Paschaltide — see
      render.SeasonClass and "Seasonal ornament" in style.css. Empty on pages
      that do not stand on a single day. #}
-<body class="page-{{ page }}{% if page in ["lauds", "prime", "terce", "sext", "none", "vespers", "compline"] %} page-hour{% endif %}{% if season_class %} {{ season_class }}{% endif %}{% if rank_class %} {{ rank_class }}{% endif %}{% if bare %} hour-bare{% endif %}"{% if usage_when %} data-usage-when="{{ usage_when }}"{% endif %}>
+<body class="page-{{ page }}{% if page in ["matins", "lauds", "prime", "terce", "sext", "none", "vespers", "compline"] %} page-hour{% endif %}{% if season_class %} {{ season_class }}{% endif %}{% if rank_class %} {{ rank_class }}{% endif %}{% if bare %} hour-bare{% endif %}"{% if usage_when %} data-usage-when="{{ usage_when }}"{% endif %}>
   {%- from "macros.html" import prefs %}
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">

@@ -1,0 +1,107 @@
+# Matins — the night office (Benedictine Monastic Breviary)
+# Opening, closing, and session framing are declared here; the Invitatory,
+# Hymn, Nocturns (I–III), Te Deum, and Collect follow the day's Benedictine
+# Matins form in crates/office/src/matins.rs.
+
+[Pre-Office]
+Condition = not-triduum
+Collapsible = true
+Label = Prayers Before the Office
+
+Type = rubric
+Ref = ordinary/session/opening-rubric
+
+Type = prayer
+Ref = ordinary/session/open-my-mouth
+
+Type = rubric
+Ref = ordinary/session/our-father-hail-mary-rubric
+
+Type = secret-prayer
+Ref = ordinary/shared/our-father
+
+Type = secret-prayer
+Ref = ordinary/shared/hail-mary
+
+Type = secret-prayer
+Ref = ordinary/shared/apostles-creed
+
+[Opening]
+Condition = not-triduum
+Label = Opening Versicles
+
+Type = versicle
+Ref = shared/formulas/opening-versicle
+
+Type = proper-opening-acclamation
+Ref = alleluia
+
+Type = versicle
+Ref = ordinary/matins/opening-lips
+
+Type = versicle
+Ref = ordinary/matins/opening-lips
+
+Type = versicle
+Ref = ordinary/matins/opening-lips
+
+Type = psalm
+Ref = psalms/003
+
+Type = gloria-patri
+Ref = ordinary/shared/gloria-patri
+
+[Matins-Body]
+Type = matins-body
+Ref = matins
+
+[Closing]
+Condition = not-triduum
+
+Type = officiant-greeting
+Ref = shared/leader/greeting-clergy
+
+Type = versicle
+Ref = shared/leader/benedicamus-domino
+
+Type = versicle
+Ref = shared/formulas/faithful-departed
+
+Type = rubric
+Ref = shared/formulas/closing-our-father
+
+Type = secret-prayer
+Ref = ordinary/shared/our-father
+
+Type = versicle
+Ref = shared/formulas/closing-peace
+
+[Marian]
+Condition = not-triduum
+Label = Final Antiphon of the Blessed Virgin Mary
+
+Type = marian
+Ref = seasonal
+
+[Conclusion]
+Condition = not-triduum
+
+Type = versicle
+Ref = shared/formulas/divine-help
+
+[Post-Office]
+Condition = not-triduum
+Collapsible = true
+Label = Prayers After the Office
+
+Type = prayer
+Ref = ordinary/session/sacrosanctae
+
+Type = rubric
+Ref = ordinary/session/closing-rubric
+
+Type = secret-prayer
+Ref = ordinary/shared/our-father
+
+Type = secret-prayer
+Ref = ordinary/shared/hail-mary

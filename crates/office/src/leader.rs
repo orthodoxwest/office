@@ -25,7 +25,8 @@ pub fn apply_leader(hour: &mut OfficeHour, leader: PrayerForm, t: &OfficeTexts) 
                 // A priest absolves, so only he takes the choir Confiteor; a deacon may
                 // greet and bless, so he takes the clergy greeting and the blessing.
                 let choir = leader == PrayerForm::Priest
-                    || (matches!(elem.leader_slot.as_str(), "greeting" | "opening") && leader == PrayerForm::Deacon);
+                    || (matches!(elem.leader_slot.as_str(), "greeting" | "opening" | "matins-ask-blessing")
+                        && leader == PrayerForm::Deacon);
                 hour.decisions.push(Decision::new(
                     format!("prayer-form:{}", elem.leader_slot),
                     if choir { "choir" } else { "private" },
@@ -46,6 +47,21 @@ pub fn apply_leader(hour: &mut OfficeHour, leader: PrayerForm, t: &OfficeTexts) 
                 }
                 "opening" if leader != PrayerForm::Private => {
                     Some(vec![leader_element(ElementType::Versicle, "compline-opening-choir", t)?])
+                }
+                "matins-ask-blessing" => {
+                    let key = if leader == PrayerForm::Private {
+                        "ordinary/matins/ask-blessing-private"
+                    } else {
+                        "ordinary/matins/ask-blessing-choir"
+                    };
+                    let text = t.get(key);
+                    if text.is_empty() {
+                        return Err(format!("missing leader formula {key}"));
+                    }
+                    let mut e = OfficeElement::new(ElementType::Versicle, text);
+                    e.source_ref = key.to_string();
+                    e.source_refs = vec![key.to_string()];
+                    Some(vec![e])
                 }
                 "confession" if leader == PrayerForm::Priest => Some(priest_confession(t)?),
                 "confession" if leader == PrayerForm::Deacon => {

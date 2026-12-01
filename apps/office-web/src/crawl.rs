@@ -22,7 +22,8 @@ const PAGES: [&str; 11] =
 /// every day of the years offered, each composed for the asking, so a crawler is kept off them
 /// rather than left to fetch them only to drop them: the undated `/lauds` and home stay open.
 pub fn robots(site: &str) -> Response<Body> {
-    let mut body = String::from("User-agent: *\nDisallow: /admin/\nDisallow: /api/\nDisallow: /office.ics\nDisallow: /?date=\n");
+    let mut body =
+        String::from("User-agent: *\nDisallow: /admin/\nDisallow: /api/\nDisallow: /preview/\nDisallow: /office.ics\nDisallow: /?date=\n");
     for hour in liturgy::HOUR_NAMES {
         body.push_str(&format!("Disallow: /{hour}/\nDisallow: /{hour}?date=\n"));
     }

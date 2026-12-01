@@ -1210,7 +1210,7 @@ function plainClickOpensHere(e, link) {
   // for chrome without treating unknown pages as "stale yesterday".
   function documentDateSlug() {
     var pathMatch = location.pathname.match(
-      /^\/(?:lauds|prime|terce|sext|none|vespers|compline)\/(\d{4}-\d{2}-\d{2})\/?$/
+      /^\/(?:preview\/matins|lauds|prime|terce|sext|none|vespers|compline)\/(\d{4}-\d{2}-\d{2})\/?$/
     );
     if (pathMatch) {
       return pathMatch[1];
@@ -1237,6 +1237,9 @@ function plainClickOpensHere(e, link) {
   // The page's own kind of page, dated: an hour stays that hour.
   function datedHrefForPage(slug) {
     var path = location.pathname.replace(/\/$/, "");
+    if (path === "/preview/matins" || path.indexOf("/preview/matins/") === 0) {
+      return "/preview/matins/" + slug;
+    }
     var hourMatch = path.match(/^\/(lauds|prime|terce|sext|none|vespers|compline)/);
     if (hourMatch) {
       return "/" + hourMatch[1] + "/" + slug;
