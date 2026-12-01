@@ -17,7 +17,7 @@
 //! The hour stays out of [`liturgy::HOUR_NAMES`] while in unlisted web preview (`/preview/matins`).
 
 use calendar::model::{CommemorationClass, OctaveClass};
-use calendar::{Category, Date, Decision, Feast, MoveableDates, Rank, Season, Weekday, traits};
+use calendar::{Category, Decision, Feast, MoveableDates, Rank, Season, Weekday, traits};
 use liturgy::{ElementType, INVITATORY_ANTIPHON, OfficeElement, OfficeHour, OfficeSection};
 
 use crate::day::Day;
@@ -88,18 +88,10 @@ pub fn matins_definition(day: &Day) -> &'static str {
     if is_office_of_the_dead(day) { DEAD_MATINS_DEFINITION } else { MATINS_DEFINITION }
 }
 
-/// The Sunday nearest `Date::new(year, month, day)` (e.g., First Sunday in October or November
-/// per the St. Benedict Breviary rubrics, pp. 3, 32).
-fn nearest_sunday(year: i32, month: i32, day: i32) -> Date {
-    let anchor = Date::new(year, month, day);
-    let wd = anchor.weekday().number(); // Sun = 0 .. Sat = 6
-    if wd <= 3 { anchor.add_days(-wd) } else { anchor.add_days(7 - wd) }
-}
-
 /// Whether `day` falls in the St. Benedict Breviary's Winter season for Matins lessons:
 /// from the Monday after the First Sunday in November through Easter (Breviary pp. 32–33).
 pub fn is_winter_matins(day: &Day, moveable: Option<&MoveableDates>) -> bool {
-    let first_nov_sunday = nearest_sunday(day.date.year(), 11, 1);
+    let first_nov_sunday = crate::lectionary::nearest_sunday(day.date.year(), 11, 1);
     let winter_start = first_nov_sunday.add_days(1);
     if day.date >= winter_start {
         return true;
@@ -119,7 +111,7 @@ fn uses_summer_sunday_hymn(day: &Day, moveable: Option<&MoveableDates>) -> bool 
         None => MoveableDates::compute(day.date.year()),
     };
     let start = m.trinity_sunday.add_days(14);
-    let end = nearest_sunday(day.date.year(), 10, 1);
+    let end = crate::lectionary::nearest_sunday(day.date.year(), 10, 1);
     day.date >= start && day.date < end
 }
 
@@ -165,6 +157,9 @@ pub fn matins_form(day: &Day, moveable: Option<&MoveableDates>) -> MatinsForm {
         }
     }
     if !summer || day.within_octave_of.is_some() {
+        return MatinsForm::ThreeLesson;
+    }
+    if crate::lectionary::resolve_scripture(day, moveable).resumed_initium {
         return MatinsForm::ThreeLesson;
     }
     MatinsForm::OneLesson
@@ -241,6 +236,9 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
     let paschal = day.is_paschaltide("matins");
     let wd = day.date.weekday();
     let wd_name = weekday_slug(wd);
+    let scripture = crate::lectionary::resolve_scripture(day, moveable);
+    let gospel = (form == MatinsForm::TwelveLesson).then(|| crate::lectionary::resolve_gospel(day, moveable)).flatten();
+    crate::lectionary::record_lectionary_decisions(&mut hour.decisions, &scripture, gospel.as_ref());
 
     // 1. Invitatory & Hymn.
     {
@@ -289,13 +287,22 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
                         "ordinary/matins/blessing-3",
                         "ordinary/matins/blessing-4",
                     ],
+                    scripture.corpus_prefix,
                     "ordinary/matins/lessons-rubric-nocturn-1",
                     t,
                 );
             }
             MatinsForm::ThreeLesson => {
                 let blessings = three_lesson_blessings(day, wd);
-                append_lessons_or_blessings(&mut n1, day, &[1, 2, 3], &blessings, "ordinary/matins/lessons-rubric-ferial-winter", t);
+                append_lessons_or_blessings(
+                    &mut n1,
+                    day,
+                    &[1, 2, 3],
+                    &blessings,
+                    scripture.corpus_prefix,
+                    "ordinary/matins/lessons-rubric-ferial-winter",
+                    t,
+                );
             }
             MatinsForm::OneLesson => {
                 append_summer_short_lesson(&mut n1, wd, t);
@@ -329,6 +336,7 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
             day,
             &[5, 6, 7, 8],
             &["ordinary/matins/blessing-5", "ordinary/matins/blessing-6", "ordinary/matins/blessing-7", "ordinary/matins/blessing-8"],
+            None,
             "ordinary/matins/lessons-rubric-nocturn-2",
             t,
         );
@@ -369,6 +377,7 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
             day,
             &[9, 10, 11, 12],
             &["ordinary/matins/blessing-9", "ordinary/matins/blessing-10", b11, "ordinary/matins/blessing-12"],
+            None,
             "ordinary/matins/lessons-rubric-nocturn-3",
             t,
         );
@@ -383,7 +392,25 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
         if says_te_deum(day, form) {
             td.push(canticle_element(TE_DEUM, t));
         }
-        td.push(plain_element(ElementType::Rubric, GOSPEL_RUBRIC, t));
+        if let Some(g) = gospel
+            && !t.get(g.key).is_empty()
+        {
+            let kind_word = if g.is_beginning { "Beginning" } else { "Continuation" };
+            let announce = format!("V. The {kind_word} of the holy Gospel according to {}.\nR. Glory be to thee, O Lord.", g.evangelist);
+            let mut ann = OfficeElement::new(ElementType::Versicle, announce);
+            ann.slot_ref = "gospel-announcement".to_string();
+            td.push(ann);
+            let (cite, body) = extract_chapter_ref(&text_of(t, g.key));
+            let mut ge = OfficeElement::new(ElementType::Lesson, format!("{body}\nR. Amen."));
+            ge.label = "The Holy Gospel".to_string();
+            ge.incipit = cite;
+            ge.slot_ref = "matins-gospel".to_string();
+            ge.source_ref = g.key.to_string();
+            ge.source_refs = vec![g.key.to_string()];
+            td.push(ge);
+        } else {
+            td.push(plain_element(ElementType::Rubric, GOSPEL_RUBRIC, t));
+        }
         td.push(plain_element(ElementType::Prayer, TE_DECET_LAUS, t));
         let label = if says_te_deum(day, form) { "Te Deum" } else { "Gospel" };
         hour.sections.push(OfficeSection { label: label.into(), collapsible: false, bare: false, elements: td });
@@ -467,6 +494,7 @@ fn append_lessons_or_blessings(
     day: &Day,
     numbers: &[usize],
     blessings: &[&str],
+    scripture_prefix: Option<&str>,
     rubric_ref: &str,
     t: &OfficeTexts,
 ) {
@@ -474,14 +502,24 @@ fn append_lessons_or_blessings(
     for (&num, &blessing_ref) in numbers.iter().zip(blessings.iter()) {
         let roman = roman_lesson(num);
         let lesson_slot = format!("lesson-{roman}");
-        let (lesson_text, lesson_src) = crate::proper::lookup_feast_proper_text(day, "matins", &lesson_slot, t);
+        let (mut lesson_text, mut lesson_src) = crate::proper::lookup_feast_proper_text(day, "matins", &lesson_slot, t);
+        if (lesson_text.is_empty() || corpus::is_omitted(&lesson_text))
+            && let Some(prefix) = scripture_prefix
+        {
+            let key = format!("{prefix}-{roman}");
+            let text = t.get(&key);
+            if !text.is_empty() && !corpus::is_omitted(text) {
+                lesson_text = text.to_string();
+                lesson_src = key;
+            }
+        }
         if lesson_text.is_empty() || corpus::is_omitted(&lesson_text) {
             continue;
         }
         found_any = true;
         elems.push(ask_blessing_element(t));
         elems.push(plain_element(ElementType::Blessing, blessing_ref, t));
-        elems.push(lesson_element(&lesson_src, t));
+        elems.push(lesson_element_numbered(&lesson_text, &lesson_src, roman));
         elems.push(plain_element(ElementType::Versicle, TU_AUTEM, t));
         let resp_slot = format!("responsory-{roman}");
         let (resp_text, resp_src) = crate::proper::lookup_feast_proper_text(day, "matins", &resp_slot, t);
@@ -500,6 +538,17 @@ fn append_lessons_or_blessings(
         }
         elems.push(plain_element(ElementType::Rubric, rubric_ref, t));
     }
+}
+
+fn lesson_element_numbered(text: &str, reference: &str, roman: &str) -> OfficeElement {
+    let (cite, body) = extract_chapter_ref(text);
+    let mut e = OfficeElement::new(ElementType::Lesson, body);
+    e.label = format!("Lesson {}", roman.to_uppercase());
+    e.incipit = cite;
+    e.slot_ref = format!("lesson-{roman}");
+    e.source_ref = reference.to_string();
+    e.source_refs = vec![reference.to_string()];
+    e
 }
 
 fn ask_blessing_element(t: &OfficeTexts) -> OfficeElement {
