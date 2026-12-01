@@ -82,9 +82,6 @@ private val SigilColumn: Dp = VerseGutter - SigilGap
 /** How far "All:" may hang into the page's margin (`.sigil-all`, 2.25rem less ℣'s 1.4rem). */
 private val AllHang: Dp = 13.6.dp
 
-/** How far "Blessing." may hang into a wide screen's margin (`.sigil-word`, 4.25rem less ℣'s 1.4rem). */
-private val WordHang: Dp = 45.6.dp
-
 /**
  * A sigil set right-aligned in its column. A mark wider than the column hangs up to `hang` into
  * the margin before it; only beyond that (a large system font) does the column widen, so the
@@ -212,26 +209,25 @@ fun Block(block: BlockView, modifier: Modifier = Modifier, column: Dp? = null, c
         BlockKind.VERSICLE, BlockKind.RESPONSE, BlockKind.ALL -> when {
             block.dropCap -> Opening(block, text, m, textStart = 0.dp, raised = true)
             block.marker.isEmpty() -> Text(runs(block), m.fillMaxWidth(), style = text)
-            // "Blessing." is too wide to hang in a phone's or a narrow tablet's gutter: below the
-            // web's 1000px it stands above its words, both on the edge the ℣/℟ lines' words share
-            // (`.sigil-word` to 999px).
-            block.kind == BlockKind.VERSICLE && block.marker.length > 2 && !(LocalWide.current && !LocalRanked.current) -> Column(m.fillMaxWidth().padding(start = VerseGutter)) {
-                Text(block.marker, style = text.copy(color = p.rubric))
-                Text(runs(block), style = text)
-            }
             else -> Row(m.fillMaxWidth()) {
-                // "All:" hangs its extra width into the page gutter, keeping its words on that edge;
-                // from 1000dp "Blessing." hangs into the wide margin the same way (`.sigil-word`).
-                val hang = when {
-                    block.kind == BlockKind.ALL -> AllHang
-                    block.marker.length > 2 -> WordHang
-                    else -> 0.dp
-                }
+                // "All:" hangs its extra width into the page gutter, keeping its words on that edge.
+                val hang = if (block.kind == BlockKind.ALL) AllHang else 0.dp
                 Text(block.marker, Modifier.sigilColumn(hang).alignByBaseline(), softWrap = false, style = text.copy(color = p.rubric))
                 Spacer(Modifier.width(SigilGap))
                 Text(runs(block), Modifier.alignByBaseline(), style = text)
             }
         }
+        // "Blessing." run in before its words in the rubrics' small red, as the Monastic Diurnal
+        // prints it (p. 147), the words on the edge the ℣/℟ lines' words share (`.blessing-line`).
+        BlockKind.BLESSING -> Text(
+            buildAnnotatedString {
+                withStyle(SpanStyle(color = p.rubric, fontSize = 0.9.em)) { append(block.marker) }
+                append(" ")
+                append(runs(block))
+            },
+            m.fillMaxWidth().padding(start = VerseGutter),
+            style = text,
+        )
         // The hymn's column, centred: the rag balanced by an equal indent on the left, as the
         // web's fit-content `.hymn-verses`. A wrapped line hangs beneath its own start (`.hymn-line`, 1.1rem).
         BlockKind.STANZA -> Box(m.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {

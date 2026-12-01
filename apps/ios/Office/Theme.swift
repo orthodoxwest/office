@@ -411,7 +411,6 @@ private struct PaletteKey: EnvironmentKey { static let defaultValue = Palette.na
 private struct OrnamentKey: EnvironmentKey { static let defaultValue = Ornament.of(.nave, season: "") }
 private struct MetricsKey: EnvironmentKey { static let defaultValue = Metrics() }
 private struct WideKey: EnvironmentKey { static let defaultValue = false }
-private struct RankedKey: EnvironmentKey { static let defaultValue = false }
 
 extension EnvironmentValues {
     var palette: Palette {
@@ -434,22 +433,10 @@ extension EnvironmentValues {
         get { self[WideKey.self] }
         set { self[WideKey.self] = newValue }
     }
-
-    /// Whether a wide page is narrower than the hours' header once held on one line (from 701pt to
-    /// 1000 of the page's measure): there the versicles' markers stay in their gutter, as the web's
-    /// do at those widths.
-    var ranked: Bool {
-        get { self[RankedKey.self] }
-        set { self[RankedKey.self] = newValue }
-    }
 }
 
 /// The web's breakpoint (style.css `min-width: 701px`).
 let wideFrom: CGFloat = 701
-
-/// Where a wide page's versicles hang their markers in the margin (style.css `max-width: 999px`),
-/// in the page's own measure.
-let rankedBelow: CGFloat = 1000
 
 /// Sets a style from the type scale, at the page's size.
 private struct Typeface: ViewModifier {

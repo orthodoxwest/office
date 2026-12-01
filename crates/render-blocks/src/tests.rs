@@ -367,6 +367,7 @@ fn native_spoken(out: &[Block], on: bool) -> String {
             | BlockKind::GloriaPatri
             | BlockKind::Paragraph
             | BlockKind::ChantLine
+            | BlockKind::Blessing
             | BlockKind::All
             | BlockKind::Speaker
             | BlockKind::Stanza
@@ -742,6 +743,29 @@ fn the_cross_commemoration_kicker_carries_the_cross_note() {
     let kicker = |label: &str| section_heading(label).runs[0].gloss.map(|g| g.title);
     assert_eq!(kicker("Commemoration of the Cross"), Some(presentation::gloss::COMMEMORATION_OF_CROSS_GLOSS.title));
     assert_eq!(kicker("Commemoration of St Mark"), Some(presentation::gloss::ORDO_COMMEMORATION_GLOSS.title));
+}
+
+/// A blessing runs "Blessing." in before its words (`BlockKind::Blessing`), close under the ℣
+/// that asks it: in one text, as Compline's opening, or as Matins' two elements.
+#[test]
+fn a_blessing_runs_its_label_in_close_under_its_ask() {
+    let one = blocks(&elem(
+        ElementType::Versicle,
+        "V. Lord, grant a blessing.\nBlessing. The Lord Almighty grant us a quiet night and a perfect end.\nR. Amen.",
+    ));
+    let kinds: Vec<BlockKind> = one.iter().map(|b| b.kind).collect();
+    assert_eq!(kinds, [BlockKind::Versicle, BlockKind::Blessing, BlockKind::Response]);
+    assert_eq!(one[1].marker, "Blessing.");
+    assert!(one[1].runs[0].text.starts_with("The Lord Almighty"), "{:?}", one[1].runs);
+    assert_eq!(one[1].space, Space::Line);
+
+    let two = element_blocks(&[
+        elem(ElementType::Versicle, "V. Lord, grant a blessing."),
+        elem(ElementType::Blessing, "Blessing. May the Only-begotten Son of God mercifully bless us and help us.\nR. Amen."),
+    ]);
+    assert_eq!(two[1].kind, BlockKind::Blessing);
+    assert!(two[1].starts_element);
+    assert_eq!(two[1].space, Space::Line, "the blessing's element keeps close under the ask's");
 }
 
 #[test]

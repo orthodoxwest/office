@@ -22,11 +22,9 @@ fn quiet_gloss_attrs(gloss: &Gloss) -> String {
     format!(" class=\"gloss-quiet\" data-gloss-title=\"{}\" data-gloss=\"{}\"", esc_text(gloss.title), esc_text(gloss.note))
 }
 
-// Sigil column classes: a single mark (℣. / ℟.) takes the narrow gutter;
-// spelled-out words take their own class so CSS can move them above the text
-// on small screens.
+// Sigil column classes: a single mark (℣. / ℟.) takes the narrow gutter; "All:"
+// takes its own class so its extra width hangs into the margin.
 const SIGIL_CLASS: &str = "sigil";
-const SIGIL_WORD_CLASS: &str = "sigil sigil-word";
 const SIGIL_ALL_CLASS: &str = "sigil sigil-all";
 
 /// One preserved source line of a multi-line prayer (the Gloria Patri's two
@@ -69,6 +67,10 @@ fn esc_cross(s: &str) -> String {
     out.push_str(rest);
     out.replace('†', "<span class=\"flex\" aria-hidden=\"true\">†</span>")
 }
+
+/// A blessing's line: "Blessing." run in before its words in the rubrics' small red, as the
+/// Monastic Diurnal prints it (p. 147), the words on the edge the ℣/℟ lines' words share.
+const BLESSING_OPEN: &str = "<p class=\"blessing-line\"><span class=\"blessing-label\">Blessing.</span> ";
 
 /// A versicle/response/speaker sigil, naming ℣. and ℟. for screen readers and
 /// separating the sigil from the text that follows so words never concatenate.
@@ -579,7 +581,14 @@ fn render_voiced_block(text: &str, spoken_at: &[bool], mode: Mode) -> String {
             }
             BlockKind::Versicle => ("versicle-line", SIGIL_CLASS, "℣."),
             BlockKind::Response => ("response-line", SIGIL_CLASS, "℟."),
-            BlockKind::Blessing => ("versicle-line", SIGIL_WORD_CLASS, "Blessing."),
+            BlockKind::Blessing => {
+                flush(&mut sb, &mut prose, &mut prose_blocks, &mut pending_gap);
+                emit_gap(&mut sb, &mut pending_gap);
+                sb.push_str(BLESSING_OPEN);
+                emit_voiced(&mut sb, &line.text, line.offset, spoken_at);
+                sb.push_str("</p>");
+                continue;
+            }
             // An `All:` line is rendered as prose here.
             BlockKind::All | BlockKind::Prose => {
                 prose.push(line);
@@ -732,7 +741,12 @@ fn render_block(text: &str, mode: Mode, short_responsory: bool) -> String {
                 continue;
             }
             BlockKind::Response => ("response-line", SIGIL_CLASS, "℟."),
-            BlockKind::Blessing => ("versicle-line", SIGIL_WORD_CLASS, "Blessing."),
+            BlockKind::Blessing => {
+                flush(&mut sb, &mut prose, &mut prose_blocks, &mut pending_gap);
+                emit_gap(&mut sb, &mut pending_gap);
+                sb.push_str(&format!("{BLESSING_OPEN}{}</p>", chant_line_html(&line.text)));
+                continue;
+            }
             BlockKind::All => ("all-line", SIGIL_ALL_CLASS, "All:"),
             BlockKind::Prose => {
                 prose.push(line.text);

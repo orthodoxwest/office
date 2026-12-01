@@ -667,3 +667,19 @@ fn screen_reader_liturgical_marks_are_clean() {
         render_psalm_verses("Canticle\n\nO GIVE ear * ye heavens.\n[section: Second Part]\n2. My doctrine * shall drop.", &[], 0);
     has(&canticle, r#"<h4 class="canticle-section">Second Part</h4>"#);
 }
+
+/// "Blessing." runs in before its words as a small red label, not a sigil in the ℣/℟ column.
+#[test]
+fn a_blessing_runs_its_label_in() {
+    let html = render_liturgical_block(
+        "V. Lord, grant a blessing.\nBlessing. The Lord Almighty grant us a quiet night and a perfect end.\nR. Amen.",
+    );
+    has(&html, "<p class=\"blessing-line\"><span class=\"blessing-label\">Blessing.</span> The Lord Almighty grant us");
+    assert!(!html.contains("sigil-word"), "{html}");
+    let matins =
+        render(&elem(ElementType::Blessing, "Blessing. May the grace of the Holy Spirit enlighten our senses and hearts.\nR. Amen."));
+    has(
+        &matins,
+        "<div class=\"liturgical-block\"><p class=\"blessing-line\"><span class=\"blessing-label\">Blessing.</span> May the grace",
+    );
+}

@@ -153,7 +153,7 @@ class WideScreenshotTest {
     @Config(qualifiers = "w844dp-h390dp-mdpi")
     fun landscapeHome() { show(Page.Home(lent), ThemeChoice.NAVE); shoot("landscape-home") }
 
-    /** From 1000dp "Blessing." hangs into the margin, as "All:" does (the web's `.sigil-word`). */
+    /** "Blessing." runs in before its words at every width (the web's `.blessing-line`). */
     @Test
     @Config(qualifiers = "w1024dp-h1366dp-xhdpi")
     fun tabletCompline() { show(Page.Hour(lent, "compline"), ThemeChoice.NAVE); shoot("tablet-compline") }

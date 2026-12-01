@@ -70,8 +70,12 @@ pub enum BlockKind {
     Paragraph,
     /// A sung line of a Marian antiphon.
     ChantLine,
-    /// A versicle; the marker is ℣. or "Blessing.".
+    /// A versicle; the marker is ℣.
     Versicle,
+    /// A blessing; the marker is "Blessing.", run in before its words in the rubrics' small red
+    /// as the Monastic Diurnal prints it (p. 147), the words on the edge the ℣/℟ lines' words
+    /// share, as the web's `.blessing-line`.
+    Blessing,
     /// A response; the marker is ℟., or empty for a short responsory's opening.
     Response,
     /// A line said by all; the marker is "All:".
@@ -301,6 +305,9 @@ fn space_between(prev: BlockKind, prev_starts: bool, cur: &Block) -> Space {
         // A psalm after another under one antiphon, or a canticle after the opening versicles.
         (_, K::ItemLabel) => Space::Group,
         (K::Speaker, _) => Space::Line,
+        // A blessing close under the ℣ that asks it, though Matins sets the two as elements of
+        // their own (the ask is the leader's).
+        (K::Versicle, K::Blessing) => Space::Line,
         // A closing antiphon sits close under its psalm.
         (_, K::Antiphon) if cur.starts_element && psalm_end => Space::Bind,
         // An antiphon opens a group of psalmody: the threshold from what came before, the
@@ -788,7 +795,7 @@ fn sigil_line(kind: LineKind) -> Option<(BlockKind, &'static str)> {
     match kind {
         LineKind::Versicle => Some((BlockKind::Versicle, "℣.")),
         LineKind::Response => Some((BlockKind::Response, "℟.")),
-        LineKind::Blessing => Some((BlockKind::Versicle, "Blessing.")),
+        LineKind::Blessing => Some((BlockKind::Blessing, "Blessing.")),
         LineKind::All => Some((BlockKind::All, "All:")),
         LineKind::Prose | LineKind::Gap | LineKind::ScriptureRef => None,
     }
