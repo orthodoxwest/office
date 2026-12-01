@@ -188,12 +188,15 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
             }
             _ => {}
         }
-        // 1b. Twelve-lesson feasts of Saints and Dedication take Common Nocturn I Scripture.
+        // 1b. Twelve-lesson feasts of Saints and Dedication take Common Nocturn I Scripture
+        // (excluding Nativity of St. John the Baptist and its Octave Day, which have proper Jer. 1).
         if matches!(c.rank, Rank::Double1stClass | Rank::Double2ndClass | Rank::GreaterDouble)
             && !c.is_category(Category::Feria)
             && !c.is_category(Category::Sunday)
             && !calendar::traits::is_vigil(c)
-            && let Some((book, prefix)) = c.category.and_then(common_nocturn_1_scripture)
+            && !matches!(c.id.as_str(), "nativity-john-baptist" | "nativity-john-baptist-octave-day")
+            && let Some(cat) = if c.id == "holy-innocents" { Some(Category::Martyrs) } else { c.category }
+            && let Some((book, prefix)) = common_nocturn_1_scripture(cat)
         {
             return ScriptureAppointment {
                 cycle: seasonal_cycle_for(day, m),
@@ -452,15 +455,13 @@ pub fn resolve_gospel(day: &Day, moveable: Option<&MoveableDates>) -> Option<Gos
         return Some(GospelAppointment { key: "scripture/gospels/pentecost-last", evangelist: "St. Matthew", is_beginning: false });
     }
 
-    // Whit Monday and Whit Tuesday are synthesized octave days of Pentecost (no separate feast ID).
-    if day.date == m.pentecost.add_days(1) {
-        return Some(GospelAppointment { key: "scripture/gospels/pentecost-monday", evangelist: "St. John", is_beginning: false });
-    }
-    if day.date == m.pentecost.add_days(2) {
-        return Some(GospelAppointment { key: "scripture/gospels/pentecost-tuesday", evangelist: "St. John", is_beginning: false });
-    }
     if let Some(c) = day.celebration.as_deref() {
-        match c.id.as_str() {
+        // Resumed Epiphany Sundays and Epiphany VII/VIII redirect via `proper_id`.
+        let lookup_id = match c.proper_id.as_deref() {
+            Some(p) if c.id.ends_with("-resumed") || matches!(c.id.as_str(), "epiphany-sunday-7" | "epiphany-sunday-8") => p,
+            _ => c.id.as_str(),
+        };
+        match lookup_id {
             "advent-sunday-1" => {
                 return Some(GospelAppointment { key: "scripture/gospels/advent-1", evangelist: "St. Luke", is_beginning: false });
             }
@@ -476,7 +477,7 @@ pub fn resolve_gospel(day: &Day, moveable: Option<&MoveableDates>) -> Option<Gos
             "christmas" => {
                 return Some(GospelAppointment { key: "scripture/gospels/nativity", evangelist: "St. Luke", is_beginning: false });
             }
-            "circumcision" | "holy-name" => {
+            "circumcision" | "holy-name-jesus" => {
                 return Some(GospelAppointment { key: "scripture/gospels/circumcision", evangelist: "St. Luke", is_beginning: false });
             }
             "epiphany" => {
@@ -560,7 +561,7 @@ pub fn resolve_gospel(day: &Day, moveable: Option<&MoveableDates>) -> Option<Gos
             "easter-sunday-5" => {
                 return Some(GospelAppointment { key: "scripture/gospels/easter-5", evangelist: "St. John", is_beginning: false });
             }
-            "ascension" => {
+            "ascension" | "ascension-octave-day" => {
                 return Some(GospelAppointment { key: "scripture/gospels/ascension", evangelist: "St. Mark", is_beginning: false });
             }
             "ascension-sunday-within-octave" => {
@@ -569,13 +570,19 @@ pub fn resolve_gospel(day: &Day, moveable: Option<&MoveableDates>) -> Option<Gos
             "pentecost" => {
                 return Some(GospelAppointment { key: "scripture/gospels/pentecost-sunday", evangelist: "St. John", is_beginning: false });
             }
+            "pentecost-octave-day-2" => {
+                return Some(GospelAppointment { key: "scripture/gospels/pentecost-monday", evangelist: "St. John", is_beginning: false });
+            }
+            "pentecost-octave-day-3" => {
+                return Some(GospelAppointment { key: "scripture/gospels/pentecost-tuesday", evangelist: "St. John", is_beginning: false });
+            }
             "trinity-sunday" => {
                 return Some(GospelAppointment { key: "scripture/gospels/trinity-sunday", evangelist: "St. Matthew", is_beginning: false });
             }
-            "corpus-christi" => {
+            "corpus-christi" | "corpus-christi-octave-day" => {
                 return Some(GospelAppointment { key: "scripture/gospels/corpus-christi", evangelist: "St. John", is_beginning: false });
             }
-            "nativity-john-baptist" => {
+            "nativity-john-baptist" | "nativity-john-baptist-octave-day" => {
                 return Some(GospelAppointment {
                     key: "scripture/gospels/nativity-st-john-baptist",
                     evangelist: "St. Luke",
@@ -602,7 +609,7 @@ pub fn resolve_gospel(day: &Day, moveable: Option<&MoveableDates>) -> Option<Gos
             "christ-the-king" => {
                 return Some(GospelAppointment { key: "scripture/gospels/christ-the-king", evangelist: "St. John", is_beginning: false });
             }
-            "all-saints" => {
+            "all-saints" | "all-saints-octave-day" => {
                 return Some(GospelAppointment { key: "scripture/gospels/all-saints", evangelist: "St. Matthew", is_beginning: false });
             }
             "pentecost-sunday-2" => {
@@ -679,7 +686,8 @@ pub fn resolve_gospel(day: &Day, moveable: Option<&MoveableDates>) -> Option<Gos
             && !c.is_category(Category::Sunday)
             && !calendar::traits::is_vigil(c)
         {
-            return c.category.and_then(common_gospel);
+            let cat = if c.id == "holy-innocents" { Some(Category::Martyrs) } else { c.category };
+            return cat.and_then(common_gospel);
         }
     }
 
