@@ -81,7 +81,7 @@ Also I heard the voice of the Lord, saying, Whom shall I send, and who will go f
 [advent-1-sat-i]
 # SOURCE: King James Version (1611), Isaiah 7:1-4
 !Isa. 7:1-4
-And it came to pass in the days of Ahaz the son of Jotham, the son of Uzziah, king of Judah, that Rezin the king of Syria, and Pekah the son of Remaliah, king of Israel, went up toward Jerusalem to war against it, but could not prevail against it. And it was told the house of David, saying, Syria is confederate with Ephraim. And his heart was moved, and the heart of his people, as the trees of the wood are moved with the wind. Then said the Lord unto Isaiah, Go forth now to meet Ahaz, thou, and Shearjashub thy son, at the end of the conduit of the upper pool in the highway of the fuller's field; and say unto him, Take heed, and be quiet; fear not, neither be fainthearted for the two tails of these smoking firebrands.
+And it came to pass in the days of Ahaz the son of Jotham, the son of Uzziah, king of Judah, that Rezin the king of Syria, and Pekah the son of Remaliah, king of Israel, went up toward Jerusalem to war against it, but could not prevail against it. And it was told the house of David, saying, Syria is confederate with Ephraim. And his heart was moved, and the heart of his people, as the trees of the wood are moved with the wind. Then said the Lord unto Isaiah, Go forth now to meet Ahaz, thou, and Shearjashub thy son, at the end of the conduit of the upper pool in the highway of the fuller's field; and say unto him, Take heed, and be quiet; fear not, neither be fainthearted for the two tails of these smoking firebrands, for the fierce anger of Rezin with Syria, and of the son of Remaliah.
 
 [advent-1-sat-ii]
 # SOURCE: King James Version (1611), Isaiah 7:10-12
@@ -168,7 +168,7 @@ Therefore hath the curse devoured the earth, and they that dwell therein are des
 [advent-2-fri-iii]
 # SOURCE: King James Version (1611), Isaiah 24:11-16
 !Isa. 24:11-16
-There is a crying for wine in the streets; all joy is darkened, the mirth of the land is gone. In the city is left desolation, and the gate is smitten with destruction. When thus it shall be in the midst of the land among the people, there shall be as the shaking of an olive tree, and as the gleaning grapes when the vintage is done. They shall lift up their voice, they shall sing for the majesty of the Lord, they shall cry aloud from the sea. Wherefore glorify ye the Lord in the fires, even the name of the Lord God of Israel in the isles of the sea. From the uttermost part of the earth have we heard songs, even glory to the righteous.
+There is a crying for wine in the streets; all joy is darkened, the mirth of the land is gone. In the city is left desolation, and the gate is smitten with destruction. When thus it shall be in the midst of the land among the people, there shall be as the shaking of an olive tree, and as the gleaning grapes when the vintage is done. They shall lift up their voice, they shall sing for the majesty of the Lord, they shall cry aloud from the sea. Wherefore glorify ye the Lord in the fires, even the name of the Lord God of Israel in the isles of the sea. From the uttermost part of the earth have we heard songs, even glory to the righteous. But I said, My leanness, my leanness, woe unto me! the treacherous dealers have dealt treacherously; yea, the treacherous dealers have dealt very treacherously.
 
 [advent-2-sat-i]
 # SOURCE: King James Version (1611), Isaiah 25:1-4
@@ -277,7 +277,7 @@ Hearken unto me, my people; and give ear unto me, O my nation: for a law shall p
 [advent-4-wed-iii]
 # SOURCE: King James Version (1611), Isaiah 51:7-11
 !Isa. 51:7-11
-Hearken unto me, ye that know righteousness, the people in whose heart is my law; fear ye not the reproach of men, neither be ye afraid of their revilings. For the moth shall eat them up like a garment, and the worm shall eat them like wool: but my righteousness shall be for ever, and my salvation from generation to generation. Awake, awake, put on strength, O arm of the Lord; awake, as in the ancient days, in the generations of old. Therefore the redeemed of the Lord shall return, and come with singing unto Zion; and everlasting joy shall be upon their head: they shall obtain gladness and joy; and sorrow and mourning shall flee away.
+Hearken unto me, ye that know righteousness, the people in whose heart is my law; fear ye not the reproach of men, neither be ye afraid of their revilings. For the moth shall eat them up like a garment, and the worm shall eat them like wool: but my righteousness shall be for ever, and my salvation from generation to generation. Awake, awake, put on strength, O arm of the Lord; awake, as in the ancient days, in the generations of old. Art thou not it that hath cut Rahab, and wounded the dragon? Art thou not it which hath dried the sea, the waters of the great deep; that hath made the depths of the sea a way for the ransomed to pass over? Therefore the redeemed of the Lord shall return, and come with singing unto Zion; and everlasting joy shall be upon their head: they shall obtain gladness and joy; and sorrow and mourning shall flee away.
 
 [advent-4-thu-i]
 # SOURCE: King James Version (1611), Isaiah 64:1-4
@@ -302,7 +302,7 @@ Hear the word of the Lord, ye that tremble at his word; Your brethren that hated
 [advent-4-fri-ii]
 # SOURCE: King James Version (1611), Isaiah 66:9-12
 !Isa. 66:9-12
-Shall I bring to the birth, and not cause to bring forth? saith the Lord: shall I cause to bring forth, and shut the womb? saith thy God. Rejoice ye with Jerusalem, and be glad with her, all ye that love her: rejoice for joy with her, all ye that mourn for her: that ye may suck, and be satisfied with the breasts of her consolations; that ye may milk out, and be delighted with the abundance of her glory. For thus saith the Lord, Behold, I will extend peace to her like a river, and the glory of the Gentiles like a flowing stream.
+Shall I bring to the birth, and not cause to bring forth? saith the Lord: shall I cause to bring forth, and shut the womb? saith thy God. Rejoice ye with Jerusalem, and be glad with her, all ye that love her: rejoice for joy with her, all ye that mourn for her: that ye may suck, and be satisfied with the breasts of her consolations; that ye may milk out, and be delighted with the abundance of her glory. For thus saith the Lord, Behold, I will extend peace to her like a river, and the glory of the Gentiles like a flowing stream: then shall ye suck, ye shall be borne upon her sides, and be dandled upon her knees.
 
 [advent-4-fri-iii]
 # SOURCE: King James Version (1611), Isaiah 66:13-16
@@ -374,7 +374,7 @@ And Adam called his wife's name Eve; because she was the mother of all living. U
 [septuagesima-fri-i]
 # SOURCE: King James Version (1611), Genesis 4:1-7
 !Gen. 4:1-7
-And Adam knew Eve his wife; and she conceived, and bare Cain, and said, I have gotten a man from the Lord. And she again bare his brother Abel. And Abel was a keeper of sheep, but Cain was a tiller of the ground. And in process of time it came to pass, that Cain brought of the fruit of the ground an offering unto the Lord. And Abel, he also brought of the firstlings of his flock and of the fat thereof. And the Lord had respect unto Abel and to his offering: but unto Cain and to his offering he had not respect. And Cain was very wroth, and his countenance fell. And the Lord said unto Cain, Why art thou wroth? and why is thy countenance fallen? If thou doest well, shalt thou not be accepted? and if thou doest not well, sin lieth at the door.
+And Adam knew Eve his wife; and she conceived, and bare Cain, and said, I have gotten a man from the Lord. And she again bare his brother Abel. And Abel was a keeper of sheep, but Cain was a tiller of the ground. And in process of time it came to pass, that Cain brought of the fruit of the ground an offering unto the Lord. And Abel, he also brought of the firstlings of his flock and of the fat thereof. And the Lord had respect unto Abel and to his offering: but unto Cain and to his offering he had not respect. And Cain was very wroth, and his countenance fell. And the Lord said unto Cain, Why art thou wroth? and why is thy countenance fallen? If thou doest well, shalt thou not be accepted? and if thou doest not well, sin lieth at the door. And unto thee shall be his desire, and thou shalt rule over him.
 
 [septuagesima-fri-ii]
 # SOURCE: King James Version (1611), Genesis 4:8-11
@@ -404,19 +404,19 @@ And Enoch walked with God after he begat Methuselah three hundred years, and beg
 # --- Sexagesima Week (Genesis 6-11) ---
 
 [sexagesima-mon-i]
-# SOURCE: King James Version (1611), Genesis 6:1-5
-!Gen. 6:1-5
-And it came to pass, when men began to multiply on the face of the earth, and daughters were born unto them, that the sons of God saw the daughters of men that they were fair; and they took them wives of all which they chose. And the Lord said, My spirit shall not always strive with man, for that he also is flesh: yet his days shall be an hundred and twenty years. There were giants in the earth in those days; and also after that, when the sons of God came in unto the daughters of men, and they bare children to them, the same became mighty men which were of old, men of renown. And God saw that the wickedness of man was great in the earth, and that every imagination of the thoughts of his heart was only evil continually.
+# SOURCE: King James Version (1611), Genesis 6:17, 18
+!Gen. 6:17, 18
+And, behold, I, even I, do bring a flood of waters upon the earth, to destroy all flesh, wherein is the breath of life, from under heaven; and every thing that is in the earth shall die. But with thee will I establish my covenant; and thou shalt come into the ark, thou, and thy sons, and thy wife, and thy sons' wives with thee.
 
 [sexagesima-mon-ii]
-# SOURCE: King James Version (1611), Genesis 6:6-10
-!Gen. 6:6-10
-And it repented the Lord that he had made man on the earth, and it grieved him at his heart. And the Lord said, I will destroy man whom I have created from the face of the earth; both man, and beast, and the creeping thing, and the fowls of the air; for it repenteth me that I have made them. But Noah found grace in the eyes of the Lord. These are the generations of Noah: Noah was a just man and perfect in his generations, and Noah walked with God. And Noah begat three sons, Shem, Ham, and Japheth.
+# SOURCE: King James Version (1611), Genesis 6:19, 20
+!Gen. 6:19, 20
+And of every living thing of all flesh, two of every sort shalt thou bring into the ark, to keep them alive with thee; they shall be male and female. Of fowls after their kind, and of cattle after their kind, of every creeping thing of the earth after his kind, two of every sort shall come unto thee, to keep them alive.
 
 [sexagesima-mon-iii]
-# SOURCE: King James Version (1611), Genesis 6:11-15
-!Gen. 6:11-15
-The earth also was corrupt before God, and the earth was filled with violence. And God looked upon the earth, and, behold, it was corrupt; for all flesh had corrupted his way upon the earth. And God said unto Noah, The end of all flesh is come before me; for the earth is filled with violence through them; and, behold, I will destroy them with the earth. Make thee an ark of gopher wood; rooms shalt thou make in the ark, and shalt pitch it within and without with pitch. And this is the fashion which thou shalt make it of: The length of the ark shall be three hundred cubits, the breadth of it fifty cubits, and the height of it thirty cubits.
+# SOURCE: King James Version (1611), Genesis 6:21, 22
+!Gen. 6:21, 22
+And take thou unto thee of all food that is eaten, and thou shalt gather it to thee; and it shall be for food for thee, and for them. Thus did Noah; according to all that God commanded him, so did he.
 
 [sexagesima-tue-i]
 # SOURCE: King James Version (1611), Genesis 7:1-5
@@ -496,31 +496,461 @@ So the Lord scattered them abroad from thence upon the face of all the earth: an
 # --- Quinquagesima Week (Genesis 12-13) ---
 
 [quinquagesima-mon-i]
-# SOURCE: King James Version (1611), Genesis 12:1-4
-!Gen. 12:1-4
-Now the Lord had said unto Abram, Get thee out of thy country, and from thy kindred, and from thy father's house, unto a land that I will shew thee: and I will make of thee a great nation, and I will bless thee, and make thy name great; and thou shalt be a blessing: and I will bless them that bless thee, and curse him that curseth thee: and in thee shall all families of the earth be blessed. So Abram departed, as the Lord had spoken unto him; and Lot went with him: and Abram was seventy and five years old when he departed out of Haran.
-
-[quinquagesima-mon-ii]
-# SOURCE: King James Version (1611), Genesis 12:5-8
-!Gen. 12:5-8
-And Abram took Sarai his wife, and Lot his brother's son, and all their substance that they had gathered, and the souls that they had gotten in Haran; and they went forth to go into the land of Canaan; and into the land of Canaan they came. And Abram passed through the land unto the place of Sichem, unto the plain of Moreh. And the Canaanite was then in the land. And the Lord appeared unto Abram, and said, Unto thy seed will I give this land: and there builded he an altar unto the Lord, who appeared unto him. And he removed from thence unto a mountain on the east of Bethel, and pitched his tent, having Bethel on the west, and Hai on the east: and there he builded an altar unto the Lord, and called upon the name of the Lord.
-
-[quinquagesima-mon-iii]
-# SOURCE: King James Version (1611), Genesis 12:9-13
-!Gen. 12:9-13
-And Abram journeyed, going on still toward the south. And there was a famine in the land: and Abram went down into Egypt to sojourn there; for the famine was grievous in the land. And it came to pass, when he was come near to enter into Egypt, that he said unto Sarai his wife, Behold now, I know that thou art a fair woman to look upon: therefore it shall come to pass, when the Egyptians shall see thee, that they shall say, This is his wife: and they will kill me, but they will save thee alive. Say, I pray thee, thou art my sister: that it may be well with me for thy sake; and my soul shall live because of thee.
-
-[quinquagesima-tue-i]
 # SOURCE: King James Version (1611), Genesis 13:1-5
 !Gen. 13:1-5
 And Abram went up out of Egypt, he, and his wife, and all that he had, and Lot with him, into the south. And Abram was very rich in cattle, in silver, and in gold. And he went on his journeys from the south even to Bethel, unto the place where his tent had been at the beginning, between Bethel and Hai; unto the place of the altar, which he had made there at the first: and there Abram called on the name of the Lord. And Lot also, which went with Abram, had flocks, and herds, and tents.
 
-[quinquagesima-tue-ii]
+[quinquagesima-mon-ii]
 # SOURCE: King James Version (1611), Genesis 13:6-9
 !Gen. 13:6-9
 And the land was not able to bear them, that they might dwell together: for their substance was great, so that they could not dwell together. And there was a strife between the herdmen of Abram's cattle and the herdmen of Lot's cattle: and the Canaanite and the Perizzite dwelled then in the land. And Abram said unto Lot, Let there be no strife, I pray thee, between me and thee, and between my herdmen and thy herdmen; for we be brethren. Is not the whole land before thee? separate thyself, I pray thee, from me: if thou wilt take the left hand, then I will go to the right; or if thou depart to the right hand, then I will go to the left.
 
+[quinquagesima-mon-iii]
+# SOURCE: King James Version (1611), Genesis 13:10-15
+!Gen. 13:10-15
+And Lot lifted up his eyes, and beheld all the plain of Jordan, that it was well watered every where, before the Lord destroyed Sodom and Gomorrah, even as the garden of the Lord, like the land of Egypt, as thou comest unto Zoar. Then Lot chose him all the plain of Jordan; and Lot journeyed east: and they separated themselves the one from the other. Abram dwelled in the land of Canaan, and Lot dwelled in the cities of the plain, and pitched his tent toward Sodom. But the men of Sodom were wicked and sinners before the Lord exceedingly. And the Lord said unto Abram, after that Lot was separated from him, Lift up now thine eyes, and look from the place where thou art northward, and southward, and eastward, and westward: for all the land which thou seest, to thee will I give it, and to thy seed for ever.
+
+[quinquagesima-tue-i]
+# SOURCE: King James Version (1611), Genesis 14:13-16
+!Gen. 14:13-16
+And there came one that had escaped, and told Abram the Hebrew; for he dwelt in the plain of Mamre the Amorite, brother of Eshcol, and brother of Aner: and these were confederate with Abram. And when Abram heard that his brother was taken captive, he armed his trained servants, born in his own house, three hundred and eighteen, and pursued them unto Dan. And he divided himself against them, he and his servants, by night, and smote them, and pursued them unto Hobah, which is on the left hand of Damascus. And he brought back all the goods, and also brought again his brother Lot, and his goods, and the women also, and the people.
+
+[quinquagesima-tue-ii]
+# SOURCE: King James Version (1611), Genesis 14:17-20
+!Gen. 14:17-20
+And the king of Sodom went out to meet him after his return from the slaughter of Chedorlaomer, and of the kings that were with him, at the valley of Shaveh, which is the king's dale. And Melchizedek king of Salem brought forth bread and wine: and he was the priest of the most high God. And he blessed him, and said, Blessed be Abram of the most high God, possessor of heaven and earth: and blessed be the most high God, which hath delivered thine enemies into thy hand. And he gave him tithes of all.
+
 [quinquagesima-tue-iii]
-# SOURCE: King James Version (1611), Genesis 13:10-14
-!Gen. 13:10-14
-And Lot lifted up his eyes, and beheld all the plain of Jordan, that it was well watered every where, before the Lord destroyed Sodom and Gomorrah, even as the garden of the Lord, like the land of Egypt, as thou comest unto Zoar. Then Lot chose him all the plain of Jordan; and Lot journeyed east: and they separated themselves the one from the other. Abram dwelled in the land of Canaan, and Lot dwelled in the cities of the plain, and pitched his tent toward Sodom. But the men of Sodom were wicked and sinners before the Lord exceedingly. And the Lord said unto Abram, after that Lot was separated from him, Lift up now thine eyes, and look from the place where thou art northward, and southward, and eastward, and westward.
+# SOURCE: King James Version (1611), Genesis 14:21-24
+!Gen. 14:21-24
+And the king of Sodom said unto Abram, Give me the persons, and take the goods to thyself. And Abram said to the king of Sodom, I have lift up mine hand unto the Lord, the most high God, the possessor of heaven and earth, that I will not take from a thread even to a shoelatchet, and that I will not take any thing that is thine, lest thou shouldest say, I have made Abram rich: save only that which the young men have eaten, and the portion of the men which went with me, Aner, Eshcol, and Mamre; let them take their portion.
+
+# --- November Week I (Ezekiel) ---
+
+[november-1-mon-i]
+# SOURCE: King James Version (1611), Ezekiel 2:1-4
+!Ezek. 2:1-4
+And he said unto me, Son of man, stand upon thy feet, and I will speak unto thee. And the spirit entered into me when he spake unto me, and set me upon my feet, that I heard him that spake unto me. And he said unto me, Son of man, I send thee to the children of Israel, to a rebellious nation that hath rebelled against me: they and their fathers have transgressed against me, even unto this very day. For they are impudent children and stiffhearted. I do send thee unto them; and thou shalt say unto them, Thus saith the Lord God.
+
+[november-1-mon-ii]
+# SOURCE: King James Version (1611), Ezekiel 2:5-7
+!Ezek. 2:5-7
+And they, whether they will hear, or whether they will forbear, (for they are a rebellious house,) yet shall know that there hath been a prophet among them. And thou, son of man, be not afraid of them, neither be afraid of their words, though briers and thorns be with thee, and thou dost dwell among scorpions: be not afraid of their words, nor be dismayed at their looks, though they be a rebellious house. And thou shalt speak my words unto them, whether they will hear, or whether they will forbear: for they are most rebellious.
+
+[november-1-mon-iii]
+# SOURCE: King James Version (1611), Ezekiel 2:8-10
+!Ezek. 2:8-10
+But thou, son of man, hear what I say unto thee; Be not thou rebellious like that rebellious house: open thy mouth, and eat that I give thee. And when I looked, behold, an hand was sent unto me; and, lo, a roll of a book was therein; and he spread it before me; and it was written within and without: and there was written therein lamentations, and mourning, and woe.
+
+[november-1-tue-i]
+# SOURCE: King James Version (1611), Ezekiel 3:1-4
+!Ezek. 3:1-4
+Moreover he said unto me, Son of man, eat that thou findest; eat this roll, and go speak unto the house of Israel. So I opened my mouth, and he caused me to eat that roll. And he said unto me, Son of man, cause thy belly to eat, and fill thy bowels with this roll that I give thee. Then did I eat it; and it was in my mouth as honey for sweetness. And he said unto me, Son of man, go, get thee unto the house of Israel, and speak with my words unto them.
+
+[november-1-tue-ii]
+# SOURCE: King James Version (1611), Ezekiel 3:5-8
+!Ezek. 3:5-8
+For thou art not sent to a people of a strange speech and of an hard language, but to the house of Israel; not to many people of a strange speech and of an hard language, whose words thou canst not understand. Surely, had I sent thee to them, they would have hearkened unto thee. But the house of Israel will not hearken unto thee; for they will not hearken unto me: for all the house of Israel are impudent and hardhearted. Behold, I have made thy face strong against their faces, and thy forehead strong against their foreheads.
+
+[november-1-tue-iii]
+# SOURCE: King James Version (1611), Ezekiel 3:9-11
+!Ezek. 3:9-11
+As an adamant harder than flint have I made thy forehead: fear them not, neither be dismayed at their looks, though they be a rebellious house. Moreover he said unto me, Son of man, all my words that I shall speak unto thee receive in thine heart, and hear with thine ears. And go, get thee to them of the captivity, unto the children of thy people, and speak unto them, and tell them, Thus saith the Lord God; whether they will hear, or whether they will forbear.
+
+[november-1-wed-i]
+# SOURCE: King James Version (1611), Ezekiel 7:1-4
+!Ezek. 7:1-4
+Moreover the word of the Lord came unto me, saying, Also, thou son of man, thus saith the Lord God unto the land of Israel; An end, the end is come upon the four corners of the land. Now is the end come upon thee, and I will send mine anger upon thee, and will judge thee according to thy ways, and will recompense upon thee all thine abominations. And mine eye shall not spare thee, neither will I have pity: but I will recompense thy ways upon thee, and thine abominations shall be in the midst of thee: and ye shall know that I am the Lord.
+
+[november-1-wed-ii]
+# SOURCE: King James Version (1611), Ezekiel 7:5-8
+!Ezek. 7:5-8
+Thus saith the Lord God; An evil, an only evil, behold, is come. An end is come, the end is come: it watcheth for thee; behold, it is come. The morning is come unto thee, O thou that dwellest in the land: the time is come, the day of trouble is near, and not the sounding again of the mountains. Now will I shortly pour out my fury upon thee, and accomplish mine anger upon thee: and I will judge thee according to thy ways, and will recompense thee for all thine abominations.
+
+[november-1-wed-iii]
+# SOURCE: King James Version (1611), Ezekiel 7:9-12
+!Ezek. 7:9-12
+And mine eye shall not spare, neither will I have pity: I will recompense thee according to thy ways and thine abominations that are in the midst of thee; and ye shall know that I am the Lord that smiteth. Behold the day, behold, it is come: the morning is gone forth; the rod hath blossomed, pride hath budded. Violence is risen up into a rod of wickedness: none of them shall remain, nor of their multitude, nor of any of theirs: neither shall there be wailing for them. The time is come, the day draweth near: let not the buyer rejoice, nor the seller mourn: for wrath is upon all the multitude thereof.
+
+[november-1-thu-i]
+# SOURCE: King James Version (1611), Ezekiel 13:1-4
+!Ezek. 13:1-4
+And the word of the Lord came unto me, saying, Son of man, prophesy against the prophets of Israel that prophesy, and say thou unto them that prophesy out of their own hearts, Hear ye the word of the Lord; Thus saith the Lord God; Woe unto the foolish prophets, that follow their own spirit, and have seen nothing! O Israel, thy prophets are like the foxes in the deserts.
+
+[november-1-thu-ii]
+# SOURCE: King James Version (1611), Ezekiel 13:5-8
+!Ezek. 13:5-8
+Ye have not gone up into the gaps, neither made up the hedge for the house of Israel to stand in the battle in the day of the Lord. They have seen vanity and lying divination, saying, The Lord saith: and the Lord hath not sent them: and they have made others to hope that they would confirm the word. Have ye not seen a vain vision, and have ye not spoken a lying divination, whereas ye say, The Lord saith it; albeit I have not spoken? Therefore thus saith the Lord God; Because ye have spoken vanity, and seen lies, therefore, behold, I am against you, saith the Lord God.
+
+[november-1-thu-iii]
+# SOURCE: King James Version (1611), Ezekiel 13:9-11
+!Ezek. 13:9-11
+And mine hand shall be upon the prophets that see vanity, and that divine lies: they shall not be in the assembly of my people, neither shall they be written in the writing of the house of Israel, neither shall they enter into the land of Israel; and ye shall know that I am the Lord God. Because, even because they have seduced my people, saying, Peace; and there was no peace; and one built up a wall, and, lo, others daubed it with untempered morter: say unto them which daub it with untempered morter, that it shall fall: there shall be an overflowing shower; and ye, O great hailstones, shall fall; and a stormy wind shall rend it.
+
+[november-1-fri-i]
+# SOURCE: King James Version (1611), Ezekiel 18:1-4
+!Ezek. 18:1-4
+The word of the Lord came unto me again, saying, What mean ye, that ye use this proverb concerning the land of Israel, saying, The fathers have eaten sour grapes, and the children's teeth are set on edge? As I live, saith the Lord God, ye shall not have occasion any more to use this proverb in Israel. Behold, all souls are mine; as the soul of the father, so also the soul of the son is mine: the soul that sinneth, it shall die.
+
+[november-1-fri-ii]
+# SOURCE: King James Version (1611), Ezekiel 18:20-23
+!Ezek. 18:20-23
+The soul that sinneth, it shall die. The son shall not bear the iniquity of the father, neither shall the father bear the iniquity of the son: the righteousness of the righteous shall be upon him, and the wickedness of the wicked shall be upon him. But if the wicked will turn from all his sins that he hath committed, and keep all my statutes, and do that which is lawful and right, he shall surely live, he shall not die. All his transgressions that he hath committed, they shall not be mentioned unto him: in his righteousness that he hath done he shall live. Have I any pleasure at all that the wicked should die? saith the Lord God: and not that he should return from his ways, and live?
+
+[november-1-fri-iii]
+# SOURCE: King James Version (1611), Ezekiel 18:30-32
+!Ezek. 18:30-32
+Therefore I will judge you, O house of Israel, every one according to his ways, saith the Lord God. Repent, and turn yourselves from all your transgressions; so iniquity shall not be your ruin. Cast away from you all your transgressions, whereby ye have transgressed; and make you a new heart and a new spirit: for why will ye die, O house of Israel? For I have no pleasure in the death of him that dieth, saith the Lord God: wherefore turn yourselves, and live ye.
+
+[november-1-sat-i]
+# SOURCE: King James Version (1611), Ezekiel 33:1-5
+!Ezek. 33:1-5
+Again the word of the Lord came unto me, saying, Son of man, speak to the children of thy people, and say unto them, When I bring the sword upon a land, if the people of the land take a man of their coasts, and set him for their watchman: if when he seeth the sword come upon the land, he blow the trumpet, and warn the people; then whosoever heareth the sound of the trumpet, and taketh not warning; if the sword come, and take him away, his blood shall be upon his own head. He heard the sound of the trumpet, and took not warning; his blood shall be upon him. But he that taketh warning shall deliver his soul.
+
+[november-1-sat-ii]
+# SOURCE: King James Version (1611), Ezekiel 33:7-9
+!Ezek. 33:7-9
+So thou, O son of man, I have set thee a watchman unto the house of Israel; therefore thou shalt hear the word at my mouth, and warn them from me. When I say unto the wicked, O wicked man, thou shalt surely die; if thou dost not speak to warn the wicked from his way, that wicked man shall die in his iniquity; but his blood will I require at thine hand. Nevertheless, if thou warn the wicked of his way to turn from it; if he do not turn from his way, he shall die in his iniquity; but thou hast delivered thy soul.
+
+[november-1-sat-iii]
+# SOURCE: King James Version (1611), Ezekiel 33:10-12
+!Ezek. 33:10-12
+Therefore, O thou son of man, speak unto the house of Israel; Thus ye speak, saying, If our transgressions and our sins be upon us, and we pine away in them, how should we then live? Say unto them, As I live, saith the Lord God, I have no pleasure in the death of the wicked; but that the wicked turn from his way and live: turn ye, turn ye from your evil ways; for why will ye die, O house of Israel? Therefore, thou son of man, say unto the children of thy people, The righteousness of the righteous shall not deliver him in the day of his transgression: as for the wickedness of the wicked, he shall not fall thereby in the day that he turneth from his wickedness; neither shall the righteous be able to live for his righteousness in the day that he sinneth.
+
+# --- November Week II (Ezekiel 34-47) ---
+
+[november-2-mon-i]
+# SOURCE: King James Version (1611), Ezekiel 34:1-4
+!Ezek. 34:1-4
+And the word of the Lord came unto me, saying, Son of man, prophesy against the shepherds of Israel, prophesy, and say unto them, Thus saith the Lord God unto the shepherds; Woe be to the shepherds of Israel that do feed themselves! should not the shepherds feed the flocks? Ye eat the fat, and ye clothe you with the wool, ye kill them that are fed: but ye feed not the flock. The diseased have ye not strengthened, neither have ye healed that which was sick, neither have ye bound up that which was broken, neither have ye brought again that which was driven away, neither have ye sought that which was lost; but with force and with cruelty have ye ruled them.
+
+[november-2-mon-ii]
+# SOURCE: King James Version (1611), Ezekiel 34:11-14
+!Ezek. 34:11-14
+For thus saith the Lord God; Behold, I, even I, will both search my sheep, and seek them out. As a shepherd seeketh out his flock in the day that he is among his sheep that are scattered; so will I seek out my sheep, and will deliver them out of all places where they have been scattered in the cloudy and dark day. And I will bring them out from the people, and gather them from the countries, and will bring them to their own land, and feed them upon the mountains of Israel by the rivers, and in all the inhabited places of the country. I will feed them in a good pasture, and upon the high mountains of Israel shall their fold be: there shall they lie in a good fold, and in a fat pasture shall they feed upon the mountains of Israel.
+
+[november-2-mon-iii]
+# SOURCE: King James Version (1611), Ezekiel 34:15-17
+!Ezek. 34:15-17
+I will feed my flock, and I will cause them to lie down, saith the Lord God. I will seek that which was lost, and bring again that which was driven away, and will bind up that which was broken, and will strengthen that which was sick: but I will destroy the fat and the strong; I will feed them with judgment. And as for you, O my flock, thus saith the Lord God; Behold, I judge between cattle and cattle, between the rams and the he goats.
+
+[november-2-tue-i]
+# SOURCE: King James Version (1611), Ezekiel 36:22-24
+!Ezek. 36:22-24
+Therefore say unto the house of Israel, Thus saith the Lord God; I do not this for your sakes, O house of Israel, but for mine holy name's sake, which ye have profaned among the heathen, whither ye went. And I will sanctify my great name, which was profaned among the heathen, which ye have profaned in the midst of them; and the heathen shall know that I am the Lord, saith the Lord God, when I shall be sanctified in you before their eyes. For I will take you from among the heathen, and gather you out of all countries, and will bring you into your own land.
+
+[november-2-tue-ii]
+# SOURCE: King James Version (1611), Ezekiel 36:25-27
+!Ezek. 36:25-27
+Then will I sprinkle clean water upon you, and ye shall be clean: from all your filthiness, and from all your idols, will I cleanse you. A new heart also will I give you, and a new spirit will I put within you: and I will take away the stony heart out of your flesh, and I will give you an heart of flesh. And I will put my spirit within you, and cause you to walk in my statutes, and ye shall keep my judgments, and do them.
+
+[november-2-tue-iii]
+# SOURCE: King James Version (1611), Ezekiel 36:28-31
+!Ezek. 36:28-31
+And ye shall dwell in the land that I gave to your fathers; and ye shall be my people, and I will be your God. I will also save you from all your uncleannesses: and I will call for the corn, and will increase it, and lay no famine upon you. And I will multiply the fruit of the tree, and the increase of the field, that ye shall receive no more reproach of famine among the heathen. Then shall ye remember your own evil ways, and your doings that were not good, and shall lothe yourselves in your own sight for your iniquities and for your abominations.
+
+[november-2-wed-i]
+# SOURCE: King James Version (1611), Ezekiel 37:1-4
+!Ezek. 37:1-4
+The hand of the Lord was upon me, and carried me out in the spirit of the Lord, and set me down in the midst of the valley which was full of bones, and caused me to pass by them round about: and, behold, there were very many in the open valley; and, lo, they were very dry. And he said unto me, Son of man, can these bones live? And I answered, O Lord God, thou knowest. Again he said unto me, Prophesy upon these bones, and say unto them, O ye dry bones, hear the word of the Lord.
+
+[november-2-wed-ii]
+# SOURCE: King James Version (1611), Ezekiel 37:5-8
+!Ezek. 37:5-8
+Thus saith the Lord God unto these bones; Behold, I will cause breath to enter into you, and ye shall live: and I will lay sinews upon you, and will bring up flesh upon you, and cover you with skin, and put breath in you, and ye shall live; and ye shall know that I am the Lord. So I prophesied as I was commanded: and as I prophesied, there was a noise, and behold a shaking, and the bones came together, bone to his bone. And when I beheld, lo, the sinews and the flesh came up upon them, and the skin covered them above: but there was no breath in them.
+
+[november-2-wed-iii]
+# SOURCE: King James Version (1611), Ezekiel 37:9-12
+!Ezek. 37:9-12
+Then said he unto me, Prophesy unto the wind, prophesy, son of man, and say to the wind, Thus saith the Lord God; Come from the four winds, O breath, and breathe upon these slain, that they may live. So I prophesied as he commanded me, and the breath came into them, and they lived, and stood up upon their feet, an exceeding great army. Then he said unto me, Son of man, these bones are the whole house of Israel: behold, they say, Our bones are dried, and our hope is lost: we are cut off for our parts. Therefore prophesy and say unto them, Thus saith the Lord God; Behold, O my people, I will open your graves, and cause you to come up out of your graves, and bring you into the land of Israel.
+
+[november-2-fri-i]
+# SOURCE: King James Version (1611), Ezekiel 44:1-3
+!Ezek. 44:1-3
+Then he brought me back the way of the gate of the outward sanctuary which looketh toward the east; and it was shut. Then said the Lord unto me; This gate shall be shut, it shall not be opened, and no man shall enter in by it; because the Lord, the God of Israel, hath entered in by it, therefore it shall be shut. It is for the prince; the prince, he shall sit in it to eat bread before the Lord; he shall enter by the way of the porch of that gate, and shall go out by the way of the same.
+
+[november-2-fri-ii]
+# SOURCE: King James Version (1611), Ezekiel 44:4-6
+!Ezek. 44:4-6
+Then brought he me the way of the north gate before the house: and I looked, and, behold, the glory of the Lord filled the house of the Lord: and I fell upon my face. And the Lord said unto me, Son of man, mark well, and behold with thine eyes, and hear with thine ears all that I say unto thee concerning all the ordinances of the house of the Lord, and all the laws thereof; and mark well the entering in of the house, with every going forth of the sanctuary. And thou shalt say to the rebellious, even to the house of Israel, Thus saith the Lord God; O ye house of Israel, let it suffice you of all your abominations.
+
+[november-2-fri-iii]
+# SOURCE: King James Version (1611), Ezekiel 44:15-17
+!Ezek. 44:15-17
+But the priests the Levites, the sons of Zadok, that kept the charge of my sanctuary when the children of Israel went astray from me, they shall come near to me to minister unto me, and they shall stand before me to offer unto me the fat and the blood, saith the Lord God: they shall enter into my sanctuary, and they shall come near to my table, to minister unto me, and they shall keep my charge. And it shall come to pass, that when they enter in at the gates of the inner court, they shall be clothed with linen garments; and no wool shall come upon them, whiles they minister in the gates of the inner court, and within.
+
+# --- November Week III (Daniel) ---
+
+[november-3-mon-i]
+# SOURCE: King James Version (1611), Daniel 2:31-35
+!Dan. 2:31-35
+Thou, O king, sawest, and behold a great image. This great image, whose brightness was excellent, stood before thee; and the form thereof was terrible. This image's head was of fine gold, his breast and his arms of silver, his belly and his thighs of brass, his legs of iron, his feet part of iron and part of clay. Thou sawest till that a stone was cut out without hands, which smote the image upon his feet that were of iron and clay, and brake them to pieces. Then was the iron, the clay, the brass, the silver, and the gold, broken to pieces together, and became like the chaff of the summer threshingfloors; and the wind carried them away, that no place was found for them: and the stone that smote the image became a great mountain, and filled the whole earth.
+
+[november-3-mon-ii]
+# SOURCE: King James Version (1611), Daniel 2:36-40
+!Dan. 2:36-40
+This is the dream; and we will tell the interpretation thereof before the king. Thou, O king, art a king of kings: for the God of heaven hath given thee a kingdom, power, and strength, and glory. And wheresoever the children of men dwell, the beasts of the field and the fowls of the heaven hath he given into thine hand, and hath made thee ruler over them all. Thou art this head of gold. And after thee shall arise another kingdom inferior to thee, and another third kingdom of brass, which shall bear rule over all the earth. And the fourth kingdom shall be strong as iron: forasmuch as iron breaketh in pieces and subdueth all things: and as iron that breaketh all these, shall it break in pieces and bruise.
+
+[november-3-mon-iii]
+# SOURCE: King James Version (1611), Daniel 2:44-46
+!Dan. 2:44-46
+And in the days of these kings shall the God of heaven set up a kingdom, which shall never be destroyed: and the kingdom shall not be left to other people, but it shall break in pieces and consume all these kingdoms, and it shall stand for ever. Forasmuch as thou sawest that the stone was cut out of the mountain without hands, and that it brake in pieces the iron, the brass, the clay, the silver, and the gold; the great God hath made known to the king what shall come to pass hereafter: and the dream is certain, and the interpretation thereof sure. Then the king Nebuchadnezzar fell upon his face, and worshipped Daniel, and commanded that they should offer an oblation and sweet odours unto him.
+
+[november-3-tue-i]
+# SOURCE: King James Version (1611), Daniel 3:14-18
+!Dan. 3:14-18
+Nebuchadnezzar spake and said unto them, Is it true, O Shadrach, Meshach, and Abednego, do not ye serve my gods, nor worship the golden image which I have set up? Now if ye be ready that at what time ye hear the sound of the cornet, flute, harp, sackbut, psaltery, and dulcimer, and all kinds of musick, ye fall down and worship the image which I have made; well: but if ye worship not, ye shall be cast the same hour into the midst of a burning fiery furnace; and who is that God that shall deliver you out of my hands? Shadrach, Meshach, and Abednego, answered and said to the king, O Nebuchadnezzar, we are not careful to answer thee in this matter. If it be so, our God whom we serve is able to deliver us from the burning fiery furnace, and he will deliver us out of thine hand, O king. But if not, be it known unto thee, O king, that we will not serve thy gods, nor worship the golden image which thou hast set up.
+
+[november-3-tue-ii]
+# SOURCE: King James Version (1611), Daniel 3:19-23
+!Dan. 3:19-23
+Then was Nebuchadnezzar full of fury, and the form of his visage was changed against Shadrach, Meshach, and Abednego: therefore he spake, and commanded that they should heat the furnace one seven times more than it was wont to be heated. And he commanded the most mighty men that were in his army to bind Shadrach, Meshach, and Abednego, and to cast them into the burning fiery furnace. Then these men were bound in their coats, their hosen, and their hats, and their other garments, and were cast into the midst of the burning fiery furnace. Therefore because the king's commandment was urgent, and the furnace exceeding hot, the flame of the fire slew those men that took up Shadrach, Meshach, and Abednego. And these three men, Shadrach, Meshach, and Abednego, fell down bound into the midst of the burning fiery furnace.
+
+[november-3-tue-iii]
+# SOURCE: King James Version (1611), Daniel 3:24-27
+!Dan. 3:24-27
+Then Nebuchadnezzar the king was astonied, and rose up in haste, and spake, and said unto his counsellors, Did not we cast three men bound into the midst of the fire? They answered and said unto the king, True, O king. He answered and said, Lo, I see four men loose, walking in the midst of the fire, and they have no hurt; and the form of the fourth is like the Son of God. Then Nebuchadnezzar came near to the mouth of the burning fiery furnace, and spake, and said, Shadrach, Meshach, and Abednego, ye servants of the most high God, come forth, and come hither. Then Shadrach, Meshach, and Abednego, came forth of the midst of the fire. And the princes, governors, and captains, and the king's counsellors, being gathered together, saw these men, upon whose bodies the fire had no power, nor was an hair of their head singed, neither were their coats changed, nor the smell of fire had passed on them.
+
+[november-3-wed-i]
+# SOURCE: King James Version (1611), Daniel 5:1-5
+!Dan. 5:1-5
+Belshazzar the king made a great feast to a thousand of his lords, and drank wine before the thousand. Belshazzar, whiles he tasted the wine, commanded to bring the golden and silver vessels which his father Nebuchadnezzar had taken out of the temple which was in Jerusalem; that the king, and his princes, his wives, and his concubines, might drink therein. Then they brought the golden vessels that were taken out of the temple of the house of God which was at Jerusalem; and the king, and his princes, his wives, and his concubines, drank in them. They drank wine, and praised the gods of gold, and of silver, of brass, of iron, of wood, and of stone. In the same hour came forth fingers of a man's hand, and wrote over against the candlestick upon the plaister of the wall of the king's palace: and the king saw the part of the hand that wrote.
+
+[november-3-wed-ii]
+# SOURCE: King James Version (1611), Daniel 5:22-25
+!Dan. 5:22-25
+And thou his son, O Belshazzar, hast not humbled thine heart, though thou knewest all this; but hast lifted up thyself against the Lord of heaven; and they have brought the vessels of his house before thee, and thou, and thy lords, thy wives, and thy concubines, have drunk wine in them; and thou hast praised the gods of silver, and gold, of brass, iron, wood, and stone, which see not, nor hear, nor know: and the God in whose hand thy breath is, and whose are all thy ways, hast thou not glorified: then was the part of the hand sent from him; and this writing was written. And this is the writing that was written, MENE, MENE, TEKEL, UPHARSIN.
+
+[november-3-wed-iii]
+# SOURCE: King James Version (1611), Daniel 5:26-30
+!Dan. 5:26-30
+This is the interpretation of the thing: MENE; God hath numbered thy kingdom, and finished it. TEKEL; Thou art weighed in the balances, and art found wanting. PERES; Thy kingdom is divided, and given to the Medes and Persians. Then commanded Belshazzar, and they clothed Daniel with scarlet, and put a chain of gold about his neck, and made a proclamation concerning him, that he should be the third ruler in the kingdom. In that night was Belshazzar the king of the Chaldeans slain.
+
+[november-3-thu-i]
+# SOURCE: King James Version (1611), Daniel 6:10-13
+!Dan. 6:10-13
+Now when Daniel knew that the writing was signed, he went into his house; and his windows being open in his chamber toward Jerusalem, he kneeled upon his knees three times a day, and prayed, and gave thanks before his God, as he did aforetime. Then these men assembled, and found Daniel praying and making supplication before his God. Then they came near, and spake before the king concerning the king's decree; Hast thou not signed a decree, that every man that shall ask a petition of any God or man within thirty days, save of thee, O king, shall be cast into the den of lions? The king answered and said, The thing is true, according to the law of the Medes and Persians, which altereth not. Then answered they and said before the king, That Daniel, which is of the children of the captivity of Judah, regardeth not thee, O king, nor the decree that thou hast signed, but maketh his petition three times a day.
+
+[november-3-thu-ii]
+# SOURCE: King James Version (1611), Daniel 6:16-19
+!Dan. 6:16-19
+Then the king commanded, and they brought Daniel, and cast him into the den of lions. Now the king spake and said unto Daniel, Thy God whom thou servest continually, he will deliver thee. And a stone was brought, and laid upon the mouth of the den; and the king sealed it with his own signet, and with the signet of his lords; that the purpose might not be changed concerning Daniel. Then the king went to his palace, and passed the night fasting: neither were instruments of musick brought before him: and his sleep went from him. Then the king arose very early in the morning, and went in haste unto the den of lions.
+
+[november-3-thu-iii]
+# SOURCE: King James Version (1611), Daniel 6:20-23
+!Dan. 6:20-23
+And when he came to the den, he cried with a lamentable voice unto Daniel: and the king spake and said to Daniel, O Daniel, servant of the living God, is thy God, whom thou servest continually, able to deliver thee from the lions? Then said Daniel unto the king, O king, live for ever. My God hath sent his angel, and hath shut the lions' mouths, that they have not hurt me: forasmuch as before him innocency was found in me; and also before thee, O king, have I done no hurt. Then was the king exceeding glad for him, and commanded that they should take Daniel up out of the den. So Daniel was taken up out of the den, and no manner of hurt was found upon him, because he believed in his God.
+
+[november-3-fri-i]
+# SOURCE: King James Version (1611), Daniel 7:9-11
+!Dan. 7:9-11
+I beheld till the thrones were cast down, and the Ancient of days did sit, whose garment was white as snow, and the hair of his head like the pure wool: his throne was like the fiery flame, and his wheels as burning fire. A fiery stream issued and came forth from before him: thousand thousands ministered unto him, and ten thousand times ten thousand stood before him: the judgment was set, and the books were opened. I beheld then because of the voice of the great words which the horn spake: I beheld even till the beast was slain, and his body destroyed, and given to the burning flame.
+
+[november-3-fri-ii]
+# SOURCE: King James Version (1611), Daniel 7:13-15
+!Dan. 7:13-15
+I saw in the night visions, and, behold, one like the Son of man came with the clouds of heaven, and came to the Ancient of days, and they brought him near before him. And there was given him dominion, and glory, and a kingdom, that all people, nations, and languages, should serve him: his dominion is an everlasting dominion, which shall not pass away, and his kingdom that which shall not be destroyed. I Daniel was grieved in my spirit in the midst of my body, and the visions of my head troubled me.
+
+[november-3-fri-iii]
+# SOURCE: King James Version (1611), Daniel 7:16-18
+!Dan. 7:16-18
+I came near unto one of them that stood by, and asked him the truth of all this. So he told me, and made me know the interpretation of the things. These great beasts, which are four, are four kings, which shall arise out of the earth. But the saints of the most High shall take the kingdom, and possess the kingdom for ever, even for ever and ever.
+
+[november-3-sat-i]
+# SOURCE: King James Version (1611), Daniel 9:1-4
+!Dan. 9:1-4
+In the first year of Darius the son of Ahasuerus, of the seed of the Medes, which was made king over the realm of the Chaldeans; in the first year of his reign I Daniel understood by books the number of the years, whereof the word of the Lord came to Jeremiah the prophet, that he would accomplish seventy years in the desolations of Jerusalem. And I set my face unto the Lord God, to seek by prayer and supplications, with fasting, and sackcloth, and ashes: and I prayed unto the Lord my God, and made my confession, and said, O Lord, the great and dreadful God, keeping the covenant and mercy to them that love him, and to them that keep his commandments.
+
+[november-3-sat-ii]
+# SOURCE: King James Version (1611), Daniel 9:17-19
+!Dan. 9:17-19
+Now therefore, O our God, hear the prayer of thy servant, and his supplications, and cause thy face to shine upon thy sanctuary that is desolate, for the Lord's sake. O my God, incline thine ear, and hear; open thine eyes, and behold our desolations, and the city which is called by thy name: for we do not present our supplications before thee for our righteousnesses, but for thy great mercies. O Lord, hear; O Lord, forgive; O Lord, hearken and do; defer not, for thine own sake, O my God: for thy city and thy people are called by thy name.
+
+[november-3-sat-iii]
+# SOURCE: King James Version (1611), Daniel 9:24-26
+!Dan. 9:24-26
+Seventy weeks are determined upon thy people and upon thy holy city, to finish the transgression, and to make an end of sins, and to make reconciliation for iniquity, and to bring in everlasting righteousness, and to seal up the vision and prophecy, and to anoint the most Holy. Know therefore and understand, that from the going forth of the commandment to restore and to build Jerusalem unto the Messiah the Prince shall be seven weeks, and threescore and two weeks: the street shall be built again, and the wall, even in troublous times. And after threescore and two weeks shall Messiah be cut off, but not for himself.
+
+# --- November Week IV (Minor Prophets: Hosea, Joel, Amos, Obadiah, Jonah, Micah) ---
+
+[november-4-mon-i]
+# SOURCE: King James Version (1611), Hosea 4:1-3
+!Hosea 4:1-3
+Hear the word of the Lord, ye children of Israel: for the Lord hath a controversy with the inhabitants of the land, because there is no truth, nor mercy, nor knowledge of God in the land. By swearing, and lying, and killing, and stealing, and committing adultery, they break out, and blood toucheth blood. Therefore shall the land mourn, and every one that dwelleth therein shall languish, with the beasts of the field, and with the fowls of heaven; yea, the fishes of the sea also shall be taken away.
+
+[november-4-mon-ii]
+# SOURCE: King James Version (1611), Hosea 6:1-3
+!Hosea 6:1-3
+Come, and let us return unto the Lord: for he hath torn, and he will heal us; he hath smitten, and he will bind us up. After two days will he revive us: in the third day he will raise us up, and we shall live in his sight. Then shall we know, if we follow on to know the Lord: his going forth is prepared as the morning; and he shall come unto us as the rain, as the latter and former rain unto the earth.
+
+[november-4-mon-iii]
+# SOURCE: King James Version (1611), Hosea 14:1-4
+!Hosea 14:1-4
+O Israel, return unto the Lord thy God; for thou hast fallen by thine iniquity. Take with you words, and turn to the Lord: say unto him, Take away all iniquity, and receive us graciously: so will we render the calves of our lips. Asshur shall not save us; we will not ride upon horses: neither will we say any more to the work of our hands, Ye are our gods: for in thee the fatherless findeth mercy. I will heal their backsliding, I will love them freely: for mine anger is turned away from him.
+
+[november-4-tue-i]
+# SOURCE: King James Version (1611), Joel 1:1-4
+!Joel 1:1-4
+The word of the Lord that came to Joel the son of Pethuel. Hear this, ye old men, and give ear, all ye inhabitants of the land. Hath this been in your days, or even in the days of your fathers? Tell ye your children of it, and let your children tell their children, and their children another generation. That which the palmerworm hath left hath the locust eaten; and that which the locust hath left hath the cankerworm eaten; and that which the cankerworm hath left hath the caterpiller eaten.
+
+[november-4-tue-ii]
+# SOURCE: King James Version (1611), Joel 2:12-14
+!Joel 2:12-14
+Therefore also now, saith the Lord, turn ye even to me with all your heart, and with fasting, and with weeping, and with mourning: and rend your heart, and not your garments, and turn unto the Lord your God: for he is gracious and merciful, slow to anger, and of great kindness, and repenteth him of the evil. Who knoweth if he will return and repent, and leave a blessing behind him; even a meat offering and a drink offering unto the Lord your God?
+
+[november-4-tue-iii]
+# SOURCE: King James Version (1611), Joel 2:28-32
+!Joel 2:28-32
+And it shall come to pass afterward, that I will pour out my spirit upon all flesh; and your sons and your daughters shall prophesy, your old men shall dream dreams, your young men shall see visions: and also upon the servants and upon the handmaids in those days will I pour out my spirit. And I will shew wonders in the heavens and in the earth, blood, and fire, and pillars of smoke. The sun shall be turned into darkness, and the moon into blood, before the great and the terrible day of the Lord come. And it shall come to pass, that whosoever shall call on the name of the Lord shall be delivered.
+
+[november-4-wed-i]
+# SOURCE: King James Version (1611), Amos 1:1-4
+!Amos 1:1-4
+The words of Amos, who was among the herdmen of Tekoa, which he saw concerning Israel in the days of Uzziah king of Judah, and in the days of Jeroboam the son of Joash king of Israel, two years before the earthquake. And he said, The Lord will roar from Zion, and utter his voice from Jerusalem; and the habitations of the shepherds shall mourn, and the top of Carmel shall wither. Thus saith the Lord; For three transgressions of Damascus, and for four, I will not turn away the punishment thereof; because they have threshed Gilead with threshing instruments of iron: but I will send a fire into the house of Hazael, which shall devour the palaces of Benhadad.
+
+[november-4-wed-ii]
+# SOURCE: King James Version (1611), Amos 5:14-17
+!Amos 5:14-17
+Seek good, and not evil, that ye may live: and so the Lord, the God of hosts, shall be with you, as ye have spoken. Hate the evil, and love the good, and establish judgment in the gate: it may be that the Lord God of hosts will be gracious unto the remnant of Joseph. Therefore the Lord, the God of hosts, the Lord, saith thus; Wailing shall be in all streets; and they shall say in all the highways, Alas! alas! and they shall call the husbandman to mourning, and such as are skilful of lamentation to wailing. And in all vineyards shall be wailing: for I will pass through thee, saith the Lord.
+
+[november-4-wed-iii]
+# SOURCE: King James Version (1611), Amos 9:11-15
+!Amos 9:11-15
+In that day will I raise up the tabernacle of David that is fallen, and close up the breaches thereof; and I will raise up his ruins, and I will build it as in the days of old: that they may possess the remnant of Edom, and of all the heathen, which are called by my name, saith the Lord that doeth this. Behold, the days come, saith the Lord, that the plowman shall overtake the reaper, and the treader of grapes him that soweth seed; and the mountains shall drop sweet wine, and all the hills shall melt. And I will bring again the captivity of my people of Israel, and they shall build the waste cities, and inhabit them; and they shall plant vineyards, and drink the wine thereof; they shall also make gardens, and eat the fruit of them. And I will plant them upon their land, and they shall no more be pulled up out of their land which I have given them, saith the Lord thy God.
+
+[november-4-thu-i]
+# SOURCE: King James Version (1611), Obadiah 1:1-4
+!Obad. 1:1-4
+The vision of Obadiah. Thus saith the Lord God concerning Edom; We have heard a rumour from the Lord, and an ambassador is sent among the heathen, Arise ye, and let us rise up against her in battle. Behold, I have made thee small among the heathen: thou art greatly despised. The pride of thine heart hath deceived thee, thou that dwellest in the clefts of the rock, whose habitation is high; that saith in his heart, Who shall bring me down to the ground? Though thou exalt thyself as the eagle, and though thou set thy nest among the stars, thence will I bring thee down, saith the Lord.
+
+[november-4-thu-ii]
+# SOURCE: King James Version (1611), Obadiah 1:15-17
+!Obad. 1:15-17
+For the day of the Lord is near upon all the heathen: as thou hast done, it shall be done unto thee: thy reward shall return upon thine own head. For as ye have drunk upon my holy mountain, so shall all the heathen drink continually, yea, they shall drink, and they shall swallow down, and they shall be as though they had not been. But upon mount Zion shall be deliverance, and there shall be holiness; and the house of Jacob shall possess their possessions.
+
+[november-4-thu-iii]
+# SOURCE: King James Version (1611), Obadiah 1:19-21
+!Obad. 1:19-21
+And they of the south shall possess the mount of Esau; and they of the plain the Philistines: and they shall possess the fields of Ephraim, and the fields of Samaria: and Benjamin shall possess Gilead. And the captivity of this host of the children of Israel shall possess that of the Canaanites, even unto Zarephath; and the captivity of Jerusalem, which is in Sepharad, shall possess the cities of the south. And saviours shall come up on mount Zion to judge the mount of Esau; and the kingdom shall be the Lord's.
+
+[november-4-fri-i]
+# SOURCE: King James Version (1611), Jonah 1:1-4
+!Jonah 1:1-4
+Now the word of the Lord came unto Jonah the son of Amittai, saying, Arise, go to Nineveh, that great city, and cry against it; for their wickedness is come up before me. But Jonah rose up to flee unto Tarshish from the presence of the Lord, and went down to Joppa; and he found a ship going to Tarshish: so he paid the fare thereof, and went down into it, to go with them unto Tarshish from the presence of the Lord. But the Lord sent out a great wind into the sea, and there was a mighty tempest in the sea, so that the ship was like to be broken.
+
+[november-4-fri-ii]
+# SOURCE: King James Version (1611), Jonah 3:1-5
+!Jonah 3:1-5
+And the word of the Lord came unto Jonah the second time, saying, Arise, go unto Nineveh, that great city, and preach unto it the preaching that I bid thee. So Jonah arose, and went unto Nineveh, according to the word of the Lord. Now Nineveh was an exceeding great city of three days' journey. And Jonah began to enter into the city a day's journey, and he cried, and said, Yet forty days, and Nineveh shall be overthrown. So the people of Nineveh believed God, and proclaimed a fast, and put on sackcloth, from the greatest of them even to the least of them.
+
+[november-4-fri-iii]
+# SOURCE: King James Version (1611), Jonah 3:8-10
+!Jonah 3:8-10
+But let man and beast be covered with sackcloth, and cry mightily unto God: yea, let them turn every one from his evil way, and from the violence that is in their hands. Who can tell if God will turn and repent, and turn away from his fierce anger, that we perish not? And God saw their works, that they turned from their evil way; and God repented of the evil, that he had said that he would do unto them; and he did it not.
+
+[november-4-sat-i]
+# SOURCE: King James Version (1611), Micah 1:1-4
+!Mic. 1:1-4
+The word of the Lord that came to Micah the Morasthite in the days of Jotham, Ahaz, and Hezekiah, kings of Judah, which he saw concerning Samaria and Jerusalem. Hear, all ye people; hearken, O earth, and all that therein is: and let the Lord God be witness against you, the Lord from his holy temple. For, behold, the Lord cometh forth out of his place, and will come down, and tread upon the high places of the earth. And the mountains shall be molten under him, and the valleys shall be cleft, as wax before the fire, and as the waters that are poured down a steep place.
+
+[november-4-sat-ii]
+# SOURCE: King James Version (1611), Micah 5:2-5
+!Mic. 5:2-5
+But thou, Bethlehem Ephratah, though thou be little among the thousands of Judah, yet out of thee shall he come forth unto me that is to be ruler in Israel; whose goings forth have been from of old, from everlasting. Therefore will he give them up, until the time that she which travaileth hath brought forth: then the remnant of his brethren shall return unto the children of Israel. And he shall stand and feed in the strength of the Lord, in the majesty of the name of the Lord his God; and they shall abide: for now shall he be great unto the ends of the earth. And this man shall be the peace.
+
+[november-4-sat-iii]
+# SOURCE: King James Version (1611), Micah 7:18-20
+!Mic. 7:18-20
+Who is a God like unto thee, that pardoneth iniquity, and passeth by the transgression of the remnant of his heritage? he retaineth not his anger for ever, because he delighteth in mercy. He will turn again, he will have compassion upon us; he will subdue our iniquities; and thou wilt cast all their sins into the depths of the sea. Thou wilt perform the truth to Jacob, and the mercy to Abraham, which thou hast sworn unto our fathers from the days of old.
+
+# --- November Week V (Minor Prophets: Nahum, Habakkuk, Zephaniah, Haggai, Zechariah, Malachi) ---
+
+[november-5-mon-i]
+# SOURCE: King James Version (1611), Nahum 1:1-4
+!Nah. 1:1-4
+The burden of Nineveh. The book of the vision of Nahum the Elkoshite. God is jealous, and the Lord revengeth; the Lord revengeth, and is furious; the Lord will take vengeance on his adversaries, and he reserveth wrath for his enemies. The Lord is slow to anger, and great in power, and will not at all acquit the wicked: the Lord hath his way in the whirlwind and in the storm, and the clouds are the dust of his feet. He rebuketh the sea, and maketh it dry, and drieth up all the rivers: Bashan languisheth, and Carmel, and the flower of Lebanon languisheth.
+
+[november-5-mon-ii]
+# SOURCE: King James Version (1611), Nahum 1:5-8
+!Nah. 1:5-8
+The mountains quake at him, and the hills melt, and the earth is burned at his presence, yea, the world, and all that dwell therein. Who can stand before his indignation? and who can abide in the fierceness of his anger? his fury is poured out like fire, and the rocks are thrown down by him. The Lord is good, a strong hold in the day of trouble; and he knoweth them that trust in him. But with an overrunning flood he will make an utter end of the place thereof, and darkness shall pursue his enemies.
+
+[november-5-mon-iii]
+# SOURCE: King James Version (1611), Nahum 1:13-15
+!Nah. 1:13-15
+For now will I break his yoke from off thee, and will burst thy bonds in sunder. And the Lord hath given a commandment concerning thee, that no more of thy name be sown: out of the house of thy gods will I cut off the graven image and the molten image: I will make thy grave; for thou art vile. Behold upon the mountains the feet of him that bringeth good tidings, that publisheth peace! O Judah, keep thy solemn feasts, perform thy vows: for the wicked shall no more pass through thee; he is utterly cut off.
+
+[november-5-tue-i]
+# SOURCE: King James Version (1611), Habakkuk 1:1-4
+!Hab. 1:1-4
+The burden which Habakkuk the prophet did see. O Lord, how long shall I cry, and thou wilt not hear! even cry out unto thee of violence, and thou wilt not save! Why dost thou shew me iniquity, and cause me to behold grievance? for spoiling and violence are before me: and there are that raise up strife and contention. Therefore the law is slacked, and judgment doth never go forth: for the wicked doth compass about the righteous; therefore wrong judgment proceedeth.
+
+[november-5-tue-ii]
+# SOURCE: King James Version (1611), Habakkuk 2:1-4
+!Hab. 2:1-4
+I will stand upon my watch, and set me upon the tower, and will watch to see what he will say unto me, and what I shall answer when I am reproved. And the Lord answered me, and said, Write the vision, and make it plain upon tables, that he may run that readeth it. For the vision is yet for an appointed time, but at the end it shall speak, and not lie: though it tarry, wait for it; because it will surely come, it will not tarry. Behold, his soul which is lifted up is not upright in him: but the just shall live by his faith.
+
+[november-5-tue-iii]
+# SOURCE: King James Version (1611), Habakkuk 3:17-19
+!Hab. 3:17-19
+Although the fig tree shall not blossom, neither shall fruit be in the vines; the labour of the olive shall fail, and the fields shall yield no meat; the flock shall be cut off from the fold, and there shall be no herd in the stalls: yet I will rejoice in the Lord, I will joy in the God of my salvation. The Lord God is my strength, and he will make my feet like hinds' feet, and he will make me to walk upon mine high places.
+
+[november-5-wed-i]
+# SOURCE: King James Version (1611), Zephaniah 1:1-4
+!Zeph. 1:1-4
+The word of the Lord which came unto Zephaniah the son of Cushi, the son of Gedaliah, the son of Amariah, the son of Hizkiah, in the days of Josiah the son of Amon, king of Judah. I will utterly consume all things from off the land, saith the Lord. I will consume man and beast; I will consume the fowls of the heaven, and the fishes of the sea, and the stumblingblocks with the wicked; and I will cut off man from off the land, saith the Lord. I will also stretch out mine hand upon Judah, and upon all the inhabitants of Jerusalem.
+
+[november-5-wed-ii]
+# SOURCE: King James Version (1611), Zephaniah 1:14-16
+!Zeph. 1:14-16
+The great day of the Lord is near, it is near, and hasteth greatly, even the voice of the day of the Lord: the mighty man shall cry there bitterly. That day is a day of wrath, a day of trouble and distress, a day of wasteness and desolation, a day of darkness and gloominess, a day of clouds and thick darkness, a day of the trumpet and alarm against the fenced cities, and against the high towers.
+
+[november-5-wed-iii]
+# SOURCE: King James Version (1611), Zephaniah 3:14-17
+!Zeph. 3:14-17
+Sing, O daughter of Zion; shout, O Israel; be glad and rejoice with all the heart, O daughter of Jerusalem. The Lord hath taken away thy judgments, he hath cast out thine enemy: the king of Israel, even the Lord, is in the midst of thee: thou shalt not see evil any more. In that day it shall be said to Jerusalem, Fear thou not: and to Zion, Let not thine hands be slack. The Lord thy God in the midst of thee is mighty; he will save, he will rejoice over thee with joy; he will rest in his love, he will joy over thee with singing.
+
+[november-5-thu-i]
+# SOURCE: King James Version (1611), Haggai 1:1-4
+!Hag. 1:1-4
+In the second year of Darius the king, in the sixth month, in the first day of the month, came the word of the Lord by Haggai the prophet unto Zerubbabel the son of Shealtiel, governor of Judah, and to Joshua the son of Josedech, the high priest, saying, Thus speaketh the Lord of hosts, saying, This people say, The time is not come, the time that the Lord's house should be built. Then came the word of the Lord by Haggai the prophet, saying, Is it time for you, O ye, to dwell in your cieled houses, and this house lie waste?
+
+[november-5-thu-ii]
+# SOURCE: King James Version (1611), Haggai 2:4-7
+!Hag. 2:4-7
+Yet now be strong, O Zerubbabel, saith the Lord; and be strong, O Joshua, son of Josedech, the high priest; and be strong, all ye people of the land, saith the Lord, and work: for I am with you, saith the Lord of hosts: according to the word that I covenanted with you when ye came out of Egypt, so my spirit remaineth among you: fear ye not. For thus saith the Lord of hosts; Yet once, it is a little while, and I will shake the heavens, and the earth, and the sea, and the dry land; and I will shake all nations, and the desire of all nations shall come: and I will fill this house with glory, saith the Lord of hosts.
+
+[november-5-thu-iii]
+# SOURCE: King James Version (1611), Haggai 2:8, 9
+!Hag. 2:8, 9
+The silver is mine, and the gold is mine, saith the Lord of hosts. The glory of this latter house shall be greater than of the former, saith the Lord of hosts: and in this place will I give peace, saith the Lord of hosts.
+
+[november-5-fri-i]
+# SOURCE: King James Version (1611), Zechariah 1:1-4
+!Zech. 1:1-4
+In the eighth month, in the second year of Darius, came the word of the Lord unto Zechariah, the son of Berechiah, the son of Iddo the prophet, saying, The Lord hath been sore displeased with your fathers. Therefore say thou unto them, Thus saith the Lord of hosts; Turn ye unto me, saith the Lord of hosts, and I will turn unto you, saith the Lord of hosts. Be ye not as your fathers, unto whom the former prophets have cried, saying, Thus saith the Lord of hosts; Turn ye now from your evil ways, and from your evil doings: but they did not hear, nor hearken unto me, saith the Lord.
+
+[november-5-fri-ii]
+# SOURCE: King James Version (1611), Zechariah 2:10-13
+!Zech. 2:10-13
+Sing and rejoice, O daughter of Zion: for, lo, I come, and I will dwell in the midst of thee, saith the Lord. And many nations shall be joined to the Lord in that day, and shall be my people: and I will dwell in the midst of thee, and thou shalt know that the Lord of hosts hath sent me unto thee. And the Lord shall inherit Judah his portion in the holy land, and shall choose Jerusalem again. Be silent, O all flesh, before the Lord: for he is raised up out of his holy habitation.
+
+[november-5-fri-iii]
+# SOURCE: King James Version (1611), Zechariah 9:9, 10
+!Zech. 9:9, 10
+Rejoice greatly, O daughter of Zion; shout, O daughter of Jerusalem: behold, thy King cometh unto thee: he is just, and having salvation; lowly, and riding upon an ass, and upon a colt the foal of an ass. And I will cut off the chariot from Ephraim, and the horse from Jerusalem, and the battle bow shall be cut off: and he shall speak peace unto the heathen: and his dominion shall be from sea even to sea, and from the river even to the ends of the earth.
+
+[november-5-sat-i]
+# SOURCE: King James Version (1611), Malachi 1:1-4
+!Mal. 1:1-4
+The burden of the word of the Lord to Israel by Malachi. I have loved you, saith the Lord. Yet ye say, Wherein hast thou loved us? Was not Esau Jacob's brother? saith the Lord: yet I loved Jacob, and I hated Esau, and laid his mountains and his heritage waste for the dragons of the wilderness. Whereas Edom saith, We are impoverished, but we will return and build the desolate places; thus saith the Lord of hosts, They shall build, but I will throw down.
+
+[november-5-sat-ii]
+# SOURCE: King James Version (1611), Malachi 3:1-4
+!Mal. 3:1-4
+Behold, I will send my messenger, and he shall prepare the way before me: and the Lord, whom ye seek, shall suddenly come to his temple, even the messenger of the covenant, whom ye delight in: behold, he shall come, saith the Lord of hosts. But who may abide the day of his coming? and who shall stand when he appeareth? for he is like a refiner's fire, and like fullers' sope: and he shall sit as a refiner and purifier of silver: and he shall purify the sons of Levi, and purge them as gold and silver, that they may offer unto the Lord an offering in righteousness. Then shall the offering of Judah and Jerusalem be pleasant unto the Lord, as in the days of old, and as in former years.
+
+[november-5-sat-iii]
+# SOURCE: King James Version (1611), Malachi 4:1-3
+!Mal. 4:1-3
+For, behold, the day cometh, that shall burn as an oven; and all the proud, yea, and all that do wickedly, shall be stubble: and the day that cometh shall burn them up, saith the Lord of hosts, that it shall leave them neither root nor branch. But unto you that fear my name shall the Sun of righteousness arise with healing in his wings; and ye shall go forth, and grow up as calves of the stall. And ye shall tread down the wicked; for they shall be ashes under the soles of your feet in the day that I shall do this, saith the Lord of hosts.
