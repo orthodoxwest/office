@@ -560,3 +560,38 @@ fn seasonal_invitatories_and_hymns_follow_breviary_routing() {
     assert_eq!(inv(m.corpus_christi), "ordinary/matins/invitatory-corpus-christi");
     assert_eq!(hymn(m.corpus_christi), "ordinary/matins/hymn-corpus-christi");
 }
+
+#[test]
+fn common_of_saints_invitatories_hymns_and_epiphany_octave_gospel() {
+    let inv = |m, d| kinds(&compose(Date::new(2026, m, d), PrayerForm::Private).unwrap(), ElementType::Invitatory)[0].source_ref.clone();
+    let hymn = |m, d| kinds(&compose(Date::new(2026, m, d), PrayerForm::Private).unwrap(), ElementType::Hymn)[0].source_ref.clone();
+
+    // Apostles & Evangelists: out of Paschaltide vs. in Paschaltide.
+    assert_eq!(inv(6, 29), "ordinary/matins/invitatory-common-apostles");
+    assert_eq!(hymn(6, 29), "ordinary/matins/hymn-common-apostles");
+    let mark = compose(Date::new(2026, 4, 25), PrayerForm::Private).unwrap();
+    let mark_inv = kinds(&mark, ElementType::Invitatory)[0];
+    assert_eq!(mark_inv.source_ref, "ordinary/matins/invitatory-common-apostles");
+    assert!(mark_inv.text.contains("O come, let us worship, alleluia."));
+    assert_eq!(kinds(&mark, ElementType::Hymn)[0].source_ref, "ordinary/matins/hymn-common-apostles-pt");
+
+    // Martyrs: out of Paschaltide vs. in Paschaltide.
+    assert_eq!(inv(8, 10), "ordinary/matins/invitatory-common-martyrs");
+    assert_eq!(hymn(8, 10), "ordinary/matins/hymn-common-martyr");
+    assert_eq!(inv(4, 23), "ordinary/matins/invitatory-common-martyrs-pt");
+    assert_eq!(hymn(4, 23), "ordinary/matins/hymn-common-martyr");
+
+    // Confessors (St. Martin, Nov 11), Dedication, and Feasts of the Blessed Virgin Mary.
+    assert_eq!(inv(11, 11), "ordinary/matins/invitatory-common-confessors");
+    assert_eq!(hymn(11, 11), "ordinary/matins/hymn-common-confessor");
+    assert_eq!(inv(11, 9), "ordinary/matins/invitatory-common-dedication");
+    assert_eq!(hymn(11, 9), "ordinary/matins/hymn-common-dedication");
+    assert_eq!(inv(9, 8), "ordinary/matins/invitatory-common-bvm");
+    assert_eq!(hymn(9, 8), "ordinary/matins/hymn-common-bvm");
+
+    // Octave Day of the Epiphany (Jan 13): Matins Gospel (John 1:29-34).
+    let jan13 = compose(Date::new(2026, 1, 13), PrayerForm::Private).unwrap();
+    let gospels: Vec<_> = kinds(&jan13, ElementType::Lesson).into_iter().filter(|e| e.slot_ref == "matins-gospel").collect();
+    assert_eq!(gospels.len(), 1);
+    assert_eq!(gospels[0].source_ref, "scripture/gospels/epiphany-octave-day");
+}

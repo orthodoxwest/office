@@ -650,9 +650,72 @@ fn is_feast_or_its_octave_office(day: &Day, id: &str) -> bool {
         || (is_temporal_or_octave_day(day) && day.within_octave_of.as_deref() == Some(id))
 }
 
-/// Resolves the Matins Invitatory antiphon (seasonal/festal propers matching the St. Benedict
-/// Breviary verbatim, falling back to the weekday/Sunday Psalter).
+fn saint_common_category(day: &Day) -> Option<Category> {
+    let c = day.celebration.as_deref()?;
+    if traits::is_vigil(c) || c.is_category(Category::Sunday) || c.is_category(Category::Feria) {
+        return None;
+    }
+    if c.id == "holy-innocents" {
+        return Some(Category::Martyrs);
+    }
+    let cat = c.category?;
+    if matches!(cat, Category::Lord | Category::Angel | Category::Feria | Category::Sunday) {
+        return None;
+    }
+    Some(cat)
+}
+
+fn common_matins_invitatory(day: &Day) -> Option<&'static str> {
+    let paschal = day.is_paschaltide("matins");
+    match saint_common_category(day)? {
+        Category::Apostle | Category::Evangelist => Some("ordinary/matins/invitatory-common-apostles"),
+        Category::Martyr | Category::BishopMartyr | Category::Martyrs => {
+            if paschal {
+                Some("ordinary/matins/invitatory-common-martyrs-pt")
+            } else {
+                Some("ordinary/matins/invitatory-common-martyrs")
+            }
+        }
+        Category::ConfessorBishop | Category::ConfessorDoctor | Category::Confessor => Some("ordinary/matins/invitatory-common-confessors"),
+        Category::Virgin | Category::VirginMartyr => Some("ordinary/matins/invitatory-common-virgins"),
+        Category::HolyWoman => Some("ordinary/matins/invitatory-common-holy-women"),
+        Category::Dedication => Some("ordinary/matins/invitatory-common-dedication"),
+        Category::BlessedVirgin => Some("ordinary/matins/invitatory-common-bvm"),
+        Category::Lord | Category::Angel | Category::Feria | Category::Sunday => None,
+    }
+}
+
+fn common_matins_hymn(day: &Day) -> Option<&'static str> {
+    let paschal = day.is_paschaltide("matins");
+    match saint_common_category(day)? {
+        Category::Apostle | Category::Evangelist => {
+            if paschal {
+                Some("ordinary/matins/hymn-common-apostles-pt")
+            } else {
+                Some("ordinary/matins/hymn-common-apostles")
+            }
+        }
+        Category::Martyr | Category::BishopMartyr => Some("ordinary/matins/hymn-common-martyr"),
+        Category::ConfessorBishop | Category::ConfessorDoctor | Category::Confessor => Some("ordinary/matins/hymn-common-confessor"),
+        Category::Dedication => Some("ordinary/matins/hymn-common-dedication"),
+        Category::BlessedVirgin => Some("ordinary/matins/hymn-common-bvm"),
+        Category::Martyrs
+        | Category::Virgin
+        | Category::VirginMartyr
+        | Category::HolyWoman
+        | Category::Lord
+        | Category::Angel
+        | Category::Feria
+        | Category::Sunday => None,
+    }
+}
+
+/// Resolves the Matins Invitatory antiphon (Common of Saints and seasonal/festal propers matching
+/// the St. Benedict Breviary verbatim, falling back to the weekday/Sunday Psalter).
 fn matins_invitatory_ref(day: &Day, wd: Weekday, moveable: Option<&MoveableDates>) -> &'static str {
+    if let Some(common) = common_matins_invitatory(day) {
+        return common;
+    }
     let computed;
     let m = match moveable {
         Some(m) => m,
@@ -699,9 +762,12 @@ fn matins_invitatory_ref(day: &Day, wd: Weekday, moveable: Option<&MoveableDates
     weekday_invitatory_ref(wd)
 }
 
-/// Resolves the Matins Hymn (pre-1929 public-domain seasonal/festal hymns matching the
-/// St. Benedict Breviary verbatim, falling back to the Psalter).
+/// Resolves the Matins Hymn (pre-1929 public-domain Common of Saints and seasonal/festal hymns
+/// matching the St. Benedict Breviary verbatim, falling back to the Psalter).
 fn matins_hymn_ref(day: &Day, wd: Weekday, moveable: Option<&MoveableDates>) -> &'static str {
+    if let Some(common) = common_matins_hymn(day) {
+        return common;
+    }
     let computed;
     let m = match moveable {
         Some(m) => m,
@@ -1198,6 +1264,14 @@ pub const REQUIRED_MATINS_KEYS: &[&str] = &[
     "ordinary/matins/invitatory-pentecost",
     "ordinary/matins/invitatory-trinity",
     "ordinary/matins/invitatory-corpus-christi",
+    "ordinary/matins/invitatory-common-apostles",
+    "ordinary/matins/invitatory-common-martyrs",
+    "ordinary/matins/invitatory-common-martyrs-pt",
+    "ordinary/matins/invitatory-common-confessors",
+    "ordinary/matins/invitatory-common-virgins",
+    "ordinary/matins/invitatory-common-holy-women",
+    "ordinary/matins/invitatory-common-dedication",
+    "ordinary/matins/invitatory-common-bvm",
     "ordinary/matins/hymn-sunday-winter",
     "ordinary/matins/hymn-sunday-summer",
     "ordinary/matins/hymn-monday",
@@ -1215,6 +1289,12 @@ pub const REQUIRED_MATINS_KEYS: &[&str] = &[
     "ordinary/matins/hymn-ascension",
     "ordinary/matins/hymn-pentecost",
     "ordinary/matins/hymn-corpus-christi",
+    "ordinary/matins/hymn-common-apostles",
+    "ordinary/matins/hymn-common-apostles-pt",
+    "ordinary/matins/hymn-common-martyr",
+    "ordinary/matins/hymn-common-confessor",
+    "ordinary/matins/hymn-common-dedication",
+    "ordinary/matins/hymn-common-bvm",
     "ordinary/matins/absolution-1",
     "ordinary/matins/absolution-2",
     "ordinary/matins/absolution-3",
