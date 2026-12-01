@@ -429,3 +429,64 @@ fn every_key_the_composer_names_is_validated() {
     }
     assert!(seen > 100);
 }
+
+#[test]
+fn nocturn_1_renders_kjv_initia_on_major_sundays_and_feasts() {
+    let m = MoveableDates::compute(2026);
+    for (date, expected_prefix, expected_book) in [
+        (m.advent1, "scripture/initia/advent-1", "Isa. 1:1-3"),
+        (m.easter, "scripture/initia/easter-sunday", "Rom. 6:2-4"),
+        (Date::new(2026, 8, 2), "scripture/initia/august-1", "Prov. 1:1-6"),
+        (Date::new(2026, 8, 30), "scripture/initia/september-1", "Job 1:1-3"),
+        (Date::new(2026, 10, 4), "scripture/initia/october-1", "1 Macc. 1:1-4"),
+    ] {
+        let hour = compose(date, PrayerForm::Private).unwrap();
+        let lessons: Vec<_> = kinds(&hour, ElementType::Lesson).into_iter().filter(|e| e.slot_ref.starts_with("lesson-")).collect();
+        assert_eq!(lessons.len(), 4, "{date}");
+        assert_eq!(lessons[0].label, "Lesson I");
+        assert_eq!(lessons[0].incipit, expected_book);
+        assert_eq!(lessons[0].source_ref, format!("{expected_prefix}-i"));
+        assert_eq!(lessons[3].label, "Lesson IV");
+        assert_eq!(lessons[3].source_ref, format!("{expected_prefix}-iv"));
+        assert!(hour.decisions.iter().any(|d| d.rule == "matins:scripture-cycle"));
+    }
+}
+
+#[test]
+fn matins_gospel_renders_after_te_deum_on_sundays_and_feasts() {
+    let m = MoveableDates::compute(2026);
+    for (date, expected_key, expected_evangelist) in [
+        (m.easter, "scripture/gospels/easter-sunday", "St. Mark"),
+        (m.trinity_sunday, "scripture/gospels/trinity-sunday", "St. Matthew"),
+        (m.advent1.add_days(-7), "scripture/gospels/pentecost-last", "St. Matthew"),
+    ] {
+        let hour = compose(date, PrayerForm::Private).unwrap();
+        let gospels: Vec<_> = kinds(&hour, ElementType::Lesson).into_iter().filter(|e| e.slot_ref == "matins-gospel").collect();
+        assert_eq!(gospels.len(), 1, "{date}");
+        assert_eq!(gospels[0].label, "The Holy Gospel");
+        assert_eq!(gospels[0].source_ref, expected_key);
+        let section = hour.sections.iter().find(|s| s.label == "Te Deum").unwrap();
+        assert!(
+            section.elements.iter().any(|e| e.text.contains(expected_evangelist) && e.text.contains("Glory be to thee, O Lord.")),
+            "{date}: missing Gospel announcement for {expected_evangelist}"
+        );
+        assert!(gospels[0].text.ends_with("\nR. Amen."), "{date}: missing R. Amen.");
+        assert!(hour.decisions.iter().any(|d| d.rule == "matins:gospel" && d.outcome == expected_key));
+    }
+}
+
+#[test]
+fn impeded_sunday_initium_renders_three_lessons_on_resuming_weekday() {
+    // 2026-11-03 (Tuesday after All Saints Sunday + All Souls Monday) resumes Ezekiel's initium.
+    let nov3 = compose(Date::new(2026, 11, 3), PrayerForm::Private).unwrap();
+    let lessons = kinds(&nov3, ElementType::Lesson);
+    assert_eq!(lessons.len(), 3);
+    assert_eq!(lessons[0].source_ref, "scripture/initia/november-1-i");
+    assert_eq!(lessons[2].source_ref, "scripture/initia/november-1-iii");
+    assert!(nov3.decisions.iter().any(|d| d.rule == "matins:initium-transfer"));
+
+    // 2031-08-25 (summer Monday after St. Bartholomew Sunday impedes Wisdom initium) upgrades to 3 lessons.
+    let aug25 = compose(Date::new(2031, 8, 25), PrayerForm::Private).unwrap();
+    assert!(aug25.decisions.iter().any(|d| d.rule == "context:office-form" && d.outcome == "three-lesson"));
+    assert!(aug25.decisions.iter().any(|d| d.rule == "matins:initium-transfer"));
+}

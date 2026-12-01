@@ -1,0 +1,408 @@
+# Benedictine Matins Nocturn I Scripture Initia (1611 King James Version / KJV Apocrypha).
+# Public domain. Each Sunday or major feast opens its occurring Scripture book (Scriptura
+# occurrens) with four lessons (i-iv) in twelve-lesson offices (three lessons i-iii when
+# an impeded Sunday initium is resumed on a weekday).
+
+# ==============================================================================
+# FIRST SUNDAY IN ADVENT — Isaiah 1:1-12
+# ==============================================================================
+
+[advent-1-i]
+# SOURCE: King James Version (1611), Isaiah 1:1-3
+!Isa. 1:1-3
+The vision of Isaiah the son of Amoz, which he saw concerning Judah and Jerusalem in the days of Uzziah, Jotham, Ahaz, and Hezekiah, kings of Judah. Hear, O heavens, and give ear, O earth: for the LORD hath spoken, I have nourished and brought up children, and they have rebelled against me. The ox knoweth his owner, and the ass his master's crib: but Israel doth not know, my people doth not consider.
+
+[advent-1-ii]
+# SOURCE: King James Version (1611), Isaiah 1:4-6
+!Isa. 1:4-6
+Ah sinful nation, a people laden with iniquity, a seed of evildoers, children that are corrupters: they have forsaken the LORD, they have provoked the Holy One of Israel unto anger, they are gone away backward. Why should ye be stricken any more? ye will revolt more and more: the whole head is sick, and the whole heart faint. From the sole of the foot even unto the head there is no soundness in it; but wounds, and bruises, and putrifying sores: they have not been closed, neither bound up, neither mollified with ointment.
+
+[advent-1-iii]
+# SOURCE: King James Version (1611), Isaiah 1:7-9
+!Isa. 1:7-9
+Your country is desolate, your cities are burned with fire: your land, strangers devour it in your presence, and it is desolate, as overthrown by strangers. And the daughter of Zion is left as a cottage in a vineyard, as a lodge in a garden of cucumbers, as a besieged city. Except the LORD of hosts had left unto us a very small remnant, we should have been as Sodom, and we should have been like unto Gomorrah.
+
+[advent-1-iv]
+# SOURCE: King James Version (1611), Isaiah 1:10-12
+!Isa. 1:10-12
+Hear the word of the LORD, ye rulers of Sodom; give ear unto the law of our God, ye people of Gomorrah. To what purpose is the multitude of your sacrifices unto me? saith the LORD: I am full of the burnt offerings of rams, and the fat of fed beasts; and I delight not in the blood of bullocks, or of lambs, or of he goats. When ye come to appear before me, who hath required this at your hand, to tread my courts?
+
+# ==============================================================================
+# THE NATIVITY OF OUR LORD — Isaiah 9:1-6; 40:1-8; 52:1-6; Romans 1:1-6
+# ==============================================================================
+
+[nativity-i]
+# SOURCE: King James Version (1611), Isaiah 9:1-6
+!Isa. 9:1-6
+Nevertheless the dimness shall not be such as was in her vexation, when at the first he lightly afflicted the land of Zebulun and the land of Naphtali, and afterward did more grievously afflict her by the way of the sea, beyond Jordan, in Galilee of the nations. The people that walked in darkness have seen a great light: they that dwell in the land of the shadow of death, upon them hath the light shined. Thou hast multiplied the nation, and not increased the joy: they joy before thee according to the joy in harvest, and as men rejoice when they divide the spoil. For thou hast broken the yoke of his burden, and the staff of his shoulder, the rod of his oppressor, as in the day of Midian. For every battle of the warrior is with confused noise, and garments rolled in blood; but this shall be with burning and fuel of fire. For unto us a child is born, unto us a son is given: and the government shall be upon his shoulder: and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace.
+
+[nativity-ii]
+# SOURCE: King James Version (1611), Isaiah 40:1-8
+!Isa. 40:1-8
+Comfort ye, comfort ye my people, saith your God. Speak ye comfortably to Jerusalem, and cry unto her, that her warfare is accomplished, that her iniquity is pardoned: for she hath received of the LORD's hand double for all her sins. The voice of him that crieth in the wilderness, Prepare ye the way of the LORD, make straight in the desert a highway for our God. Every valley shall be exalted, and every mountain and hill shall be made low: and the crooked shall be made straight, and the rough places plain: and the glory of the LORD shall be revealed, and all flesh shall see it together: for the mouth of the LORD hath spoken it. The voice said, Cry. And he said, What shall I cry? All flesh is grass, and all the goodliness thereof is as the flower of the field: the grass withereth, the flower fadeth: because the spirit of the LORD bloweth upon it: surely the people is grass. The grass withereth, the flower fadeth: but the word of our God shall stand for ever.
+
+[nativity-iii]
+# SOURCE: King James Version (1611), Isaiah 52:1-6
+!Isa. 52:1-6
+Awake, awake; put on thy strength, O Zion; put on thy beautiful garments, O Jerusalem, the holy city: for henceforth there shall no more come into thee the uncircumcised and the unclean. Shake thyself from the dust; arise, and sit down, O Jerusalem: loose thyself from the bands of thy neck, O captive daughter of Zion. For thus saith the LORD, Ye have sold yourselves for nought; and ye shall be redeemed without money. For thus saith the Lord GOD, My people went down aforetime into Egypt to sojourn there; and the Assyrian oppressed them without cause. Now therefore, what have I here, saith the LORD, that my people is taken away for nought? they that rule over them make them to howl, saith the LORD; and my name continually every day is blasphemed. Therefore my people shall know my name: therefore they shall know in that day that I am he that doth speak: behold, it is I.
+
+[nativity-iv]
+# SOURCE: King James Version (1611), Romans 1:1-6
+!Rom. 1:1-6
+Paul, a servant of Jesus Christ, called to be an apostle, separated unto the gospel of God, (which he had promised afore by his prophets in the holy scriptures,) concerning his Son Jesus Christ our Lord, which was made of the seed of David according to the flesh; and declared to be the Son of God with power, according to the spirit of holiness, by the resurrection from the dead: by whom we have received grace and apostleship, for obedience to the faith among all nations, for his name: among whom are ye also the called of Jesus Christ.
+
+# ==============================================================================
+# THE EPIPHANY — Isaiah 55:1-13; 60:1-6; 61:10-62:1
+# ==============================================================================
+
+[epiphany-i]
+# SOURCE: King James Version (1611), Isaiah 55:1-4
+!Isa. 55:1-4
+Ho, every one that thirsteth, come ye to the waters, and he that hath no money; come ye, buy, and eat; yea, come, buy wine and milk without money and without price. Wherefore do ye spend money for that which is not bread? and your labour for that which satisfieth not? hearken diligently unto me, and eat ye that which is good, and let your soul delight itself in fatness. Incline your ear, and come unto me: hear, and your soul shall live; and I will make an everlasting covenant with you, even the sure mercies of David. Behold, I have given him for a witness to the people, a leader and commander to the people.
+
+[epiphany-ii]
+# SOURCE: King James Version (1611), Isaiah 55:5-13
+!Isa. 55:5-13
+Behold, thou shalt call a nation that thou knowest not, and nations that knew not thee shall run unto thee because of the LORD thy God, and for the Holy One of Israel; for he hath glorified thee. Seek ye the LORD while he may be found, call ye upon him while he is near: let the wicked forsake his way, and the unrighteous man his thoughts: and let him return unto the LORD, and he will have mercy upon him; and to our God, for he will abundantly pardon. For my thoughts are not your thoughts, neither are your ways my ways, saith the LORD. For as the heavens are higher than the earth, so are my ways higher than your ways, and my thoughts than your thoughts. For as the rain cometh down, and the snow from heaven, and returneth not thither, but watereth the earth, and maketh it bring forth and bud, that it may give seed to the sower, and bread to the eater: so shall my word be that goeth forth out of my mouth: it shall not return unto me void, but it shall accomplish that which I please, and it shall prosper in the thing whereto I sent it. For ye shall go out with joy, and be led forth with peace: the mountains and the hills shall break forth before you into singing, and all the trees of the field shall clap their hands. Instead of the thorn shall come up the fir tree, and instead of the brier shall come up the myrtle tree: and it shall be to the LORD for a name, for an everlasting sign that shall not be cut off.
+
+[epiphany-iii]
+# SOURCE: King James Version (1611), Isaiah 60:1-6
+!Isa. 60:1-6
+Arise, shine; for thy light is come, and the glory of the LORD is risen upon thee. For, behold, the darkness shall cover the earth, and gross darkness the people: but the LORD shall arise upon thee, and his glory shall be seen upon thee. And the Gentiles shall come to thy light, and kings to the brightness of thy rising. Lift up thine eyes round about, and see: all they gather themselves together, they come to thee: thy sons shall come from far, and thy daughters shall be nursed at thy side. Then thou shalt see, and flow together, and thine heart shall fear, and be enlarged; because the abundance of the sea shall be converted unto thee, the forces of the Gentiles shall come unto thee. The multitude of camels shall cover thee, the dromedaries of Midian and Ephah; all they from Sheba shall come: they shall bring gold and incense; and they shall shew forth the praises of the LORD.
+
+[epiphany-iv]
+# SOURCE: King James Version (1611), Isaiah 61:10-62:1
+!Isa. 61:10-62:1
+I will greatly rejoice in the LORD, my soul shall be joyful in my God; for he hath clothed me with the garments of salvation, he hath covered me with the robe of righteousness, as a bridegroom decketh himself with ornaments, and as a bride adorneth herself with her jewels. For as the earth bringeth forth her bud, and as the garden causeth the things that are sown in it to spring forth; so the Lord GOD will cause righteousness and praise to spring forth before all the nations. For Zion's sake will I not hold my peace, and for Jerusalem's sake I will not rest, until the righteousness thereof go forth as brightness, and the salvation thereof as a lamp that burneth.
+
+# ==============================================================================
+# FIRST SUNDAY AFTER EPIPHANY — 1 Corinthians 1:1-17
+# ==============================================================================
+
+[epiphany-1-i]
+# SOURCE: King James Version (1611), 1 Corinthians 1:1-3
+!1 Cor. 1:1-3
+Paul, called to be an apostle of Jesus Christ through the will of God, and Sosthenes our brother, unto the church of God which is at Corinth, to them that are sanctified in Christ Jesus, called to be saints, with all that in every place call upon the name of Jesus Christ our Lord, both theirs and ours: grace be unto you, and peace, from God our Father, and from the Lord Jesus Christ.
+
+[epiphany-1-ii]
+# SOURCE: King James Version (1611), 1 Corinthians 1:4-9
+!1 Cor. 1:4-9
+I thank my God always on your behalf, for the grace of God which is given you by Jesus Christ; that in every thing ye are enriched by him, in all utterance, and in all knowledge; even as the testimony of Christ was confirmed in you: so that ye come behind in no gift; waiting for the coming of our Lord Jesus Christ: who shall also confirm you unto the end, that ye may be blameless in the day of our Lord Jesus Christ. God is faithful, by whom ye were called unto the fellowship of his Son Jesus Christ our Lord.
+
+[epiphany-1-iii]
+# SOURCE: King James Version (1611), 1 Corinthians 1:10-13
+!1 Cor. 1:10-13
+Now I beseech you, brethren, by the name of our Lord Jesus Christ, that ye all speak the same thing, and that there be no divisions among you; but that ye be perfectly joined together in the same mind and in the same judgment. For it hath been declared unto me of you, my brethren, by them which are of the house of Chloe, that there are contentions among you. Now this I say, that every one of you saith, I am of Paul; and I of Apollos; and I of Cephas; and I of Christ. Is Christ divided? was Paul crucified for you? or were ye baptized in the name of Paul?
+
+[epiphany-1-iv]
+# SOURCE: King James Version (1611), 1 Corinthians 1:14-17
+!1 Cor. 1:14-17
+I thank God that I baptized none of you, but Crispus and Gaius; lest any should say that I had baptized in mine own name. And I baptized also the household of Stephanas: besides, I know not whether I baptized any other. For Christ sent me not to baptize, but to preach the gospel: not with wisdom of words, lest the cross of Christ should be made of none effect.
+
+# ==============================================================================
+# SEPTUAGESIMA SUNDAY — Genesis 1:1-26
+# ==============================================================================
+
+[septuagesima-i]
+# SOURCE: King James Version (1611), Genesis 1:1-5
+!Gen. 1:1-5
+In the beginning God created the heaven and the earth. And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters. And God said, Let there be light: and there was light. And God saw the light, that it was good: and God divided the light from the darkness. And God called the light Day, and the darkness he called Night. And the evening and the morning were the first day.
+
+[septuagesima-ii]
+# SOURCE: King James Version (1611), Genesis 1:6-13
+!Gen. 1:6-13
+And God said, Let there be a firmament in the midst of the waters, and let it divide the waters from the waters. And God made the firmament, and divided the waters which were under the firmament from the waters which were above the firmament: and it was so. And God called the firmament Heaven. And the evening and the morning were the second day. And God said, Let the waters under the heaven be gathered together unto one place, and let the dry land appear: and it was so. And God called the dry land Earth; and the gathering together of the waters called he Seas: and God saw that it was good. And God said, Let the earth bring forth grass, the herb yielding seed, and the fruit tree yielding fruit after his kind, whose seed is in itself, upon the earth: and it was so. And the earth brought forth grass, and herb yielding seed after his kind, and the tree yielding fruit, whose seed was in itself, after his kind: and God saw that it was good. And the evening and the morning were the third day.
+
+[septuagesima-iii]
+# SOURCE: King James Version (1611), Genesis 1:14-19
+!Gen. 1:14-19
+And God said, Let there be lights in the firmament of the heaven to divide the day from the night; and let them be for signs, and for seasons, and for days, and years: and let them be for lights in the firmament of the heaven to give light upon the earth: and it was so. And God made two great lights; the greater light to rule the day, and the lesser light to rule the night: he made the stars also. And God set them in the firmament of the heaven to give light upon the earth, and to rule over the day and over the night, and to divide the light from the darkness: and God saw that it was good. And the evening and the morning were the fourth day.
+
+[septuagesima-iv]
+# SOURCE: King James Version (1611), Genesis 1:20-26
+!Gen. 1:20-26
+And God said, Let the waters bring forth abundantly the moving creature that hath life, and fowl that may fly above the earth in the open firmament of heaven. And God created great whales, and every living creature that moveth, which the waters brought forth abundantly, after their kind, and every winged fowl after his kind: and God saw that it was good. And God blessed them, saying, Be fruitful, and multiply, and fill the waters in the seas, and let fowl multiply in the earth. And the evening and the morning were the fifth day. And God said, Let the earth bring forth the living creature after his kind, cattle, and creeping thing, and beast of the earth after his kind: and it was so. And God made the beast of the earth after his kind, and cattle after their kind, and every thing that creepeth upon the earth after his kind: and God saw that it was good. And God said, Let us make man in our image, after our likeness: and let them have dominion over the fish of the sea, and over the fowl of the air, and over the cattle, and over all the earth, and over every creeping thing that creepeth upon the earth.
+
+# ==============================================================================
+# FIRST SUNDAY IN LENT — 2 Corinthians 6:1-16
+# ==============================================================================
+
+[lent-1-i]
+# SOURCE: King James Version (1611), 2 Corinthians 6:1-4
+!2 Cor. 6:1-4
+We then, as workers together with him, beseech you also that ye receive not the grace of God in vain. (For he saith, I have heard thee in a time accepted, and in the day of salvation have I succoured thee: behold, now is the accepted time; behold, now is the day of salvation.) Giving no offence in any thing, that the ministry be not blamed: but in all things approving ourselves as the ministers of God, in much patience, in afflictions, in necessities, in distresses.
+
+[lent-1-ii]
+# SOURCE: King James Version (1611), 2 Corinthians 6:5-10
+!2 Cor. 6:5-10
+In stripes, in imprisonments, in tumults, in labours, in watchings, in fastings; by pureness, by knowledge, by longsuffering, by kindness, by the Holy Ghost, by love unfeigned, by the word of truth, by the power of God, by the armour of righteousness on the right hand and on the left, by honour and dishonour, by evil report and good report: as deceivers, and yet true; as unknown, and yet well known; as dying, and, behold, we live; as chastened, and not killed; as sorrowful, yet alway rejoicing; as poor, yet making many rich; as having nothing, and yet possessing all things.
+
+[lent-1-iii]
+# SOURCE: King James Version (1611), 2 Corinthians 6:11-13
+!2 Cor. 6:11-13
+O ye Corinthians, our mouth is open unto you, our heart is enlarged. Ye are not straitened in us, but ye are straitened in your own bowels. Now for a recompence in the same, (I speak as unto my children,) be ye also enlarged.
+
+[lent-1-iv]
+# SOURCE: King James Version (1611), 2 Corinthians 6:14-16
+!2 Cor. 6:14-16
+Be ye not unequally yoked together with unbelievers: for what fellowship hath righteousness with unrighteousness? and what communion hath light with darkness? And what concord hath Christ with Belial? or what part hath he that believeth with an infidel? And what agreement hath the temple of God with idols? for ye are the temple of the living God; as God hath said, I will dwell in them, and walk in them; and I will be their God, and they shall be my people.
+
+# ==============================================================================
+# PASSION SUNDAY — Jeremiah 1:1-19
+# ==============================================================================
+
+[passion-sunday-i]
+# SOURCE: King James Version (1611), Jeremiah 1:1-5
+!Jer. 1:1-5
+The words of Jeremiah the son of Hilkiah, of the priests that were in Anathoth in the land of Benjamin: to whom the word of the LORD came in the days of Josiah the son of Amon king of Judah, in the thirteenth year of his reign. It came also in the days of Jehoiakim the son of Josiah king of Judah, unto the end of the eleventh year of Zedekiah the son of Josiah king of Judah, unto the carrying away of Jerusalem captive in the fifth month. Then the word of the LORD came unto me, saying, Before I formed thee in the belly I knew thee; and before thou camest forth out of the womb I sanctified thee, and I ordained thee a prophet unto the nations.
+
+[passion-sunday-ii]
+# SOURCE: King James Version (1611), Jeremiah 1:6-10
+!Jer. 1:6-10
+Then said I, Ah, Lord GOD! behold, I cannot speak: for I am a child. But the LORD said unto me, Say not, I am a child: for thou shalt go to all that I shall send thee, and whatsoever I command thee thou shalt speak. Be not afraid of their faces: for I am with thee to deliver thee, saith the LORD. Then the LORD put forth his hand, and touched my mouth. And the LORD said unto me, Behold, I have put my words in thy mouth. See, I have this day set thee over the nations and over the kingdoms, to root out, and to pull down, and to destroy, and to throw down, to build, and to plant.
+
+[passion-sunday-iii]
+# SOURCE: King James Version (1611), Jeremiah 1:11-14
+!Jer. 1:11-14
+Moreover the word of the LORD came unto me, saying, Jeremiah, what seest thou? And I said, I see a rod of an almond tree. Then said the LORD unto me, Thou hast well seen: for I will hasten my word to perform it. And the word of the LORD came unto me the second time, saying, What seest thou? And I said, I see a seething pot; and the face thereof is toward the north. Then the LORD said unto me, Out of the north an evil shall break forth upon all the inhabitants of the land.
+
+[passion-sunday-iv]
+# SOURCE: King James Version (1611), Jeremiah 1:15-19
+!Jer. 1:15-19
+For, lo, I will call all the families of the kingdoms of the north, saith the LORD; and they shall come, and they shall set every one his throne at the entering of the gates of Jerusalem, and against all the walls thereof round about, and against all the cities of Judah. And I will utter my judgments against them touching all their wickedness, who have forsaken me, and have burned incense unto other gods, and worshipped the works of their own hands. Thou therefore gird up thy loins, and arise, and speak unto them all that I command thee: be not dismayed at their faces, lest I confound thee before them. For, behold, I have made thee this day a defenced city, and an iron pillar, and brasen walls against the whole land, against the kings of Judah, against the princes thereof, against the priests thereof, and against the people of the land. And they shall fight against thee; but they shall not prevail against thee; for I am with thee, saith the LORD, to deliver thee.
+
+# ==============================================================================
+# EASTER SUNDAY — Romans 6:2-13
+# ==============================================================================
+
+[easter-sunday-i]
+# SOURCE: King James Version (1611), Romans 6:2-4
+!Rom. 6:2-4
+God forbid. How shall we, that are dead to sin, live any longer therein? Know ye not, that so many of us as were baptized into Jesus Christ were baptized into his death? Therefore we are buried with him by baptism into death: that like as Christ was raised up from the dead by the glory of the Father, even so we also should walk in newness of life.
+
+[easter-sunday-ii]
+# SOURCE: King James Version (1611), Romans 6:5-7
+!Rom. 6:5-7
+For if we have been planted together in the likeness of his death, we shall be also in the likeness of his resurrection: knowing this, that our old man is crucified with him, that the body of sin might be destroyed, that henceforth we should not serve sin. For he that is dead is freed from sin.
+
+[easter-sunday-iii]
+# SOURCE: King James Version (1611), Romans 6:8-10
+!Rom. 6:8-10
+Now if we be dead with Christ, we believe that we shall also live with him: knowing that Christ being raised from the dead dieth no more; death hath no more dominion over him. For in that he died, he died unto sin once: but in that he liveth, he liveth unto God.
+
+[easter-sunday-iv]
+# SOURCE: King James Version (1611), Romans 6:11-13
+!Rom. 6:11-13
+Likewise reckon ye also yourselves to be dead indeed unto sin, but alive unto God through Jesus Christ our Lord. Let not sin therefore reign in your mortal body, that ye should obey it in the lusts thereof. Neither yield ye your members as instruments of unrighteousness unto sin: but yield yourselves unto God, as those that are alive from the dead, and your members as instruments of righteousness unto God.
+
+# ==============================================================================
+# LOW SUNDAY (FIRST SUNDAY AFTER EASTER) — Acts 1:1-14
+# ==============================================================================
+
+[low-sunday-i]
+# SOURCE: King James Version (1611), Acts 1:1-3
+!Acts 1:1-3
+The former treatise have I made, O Theophilus, of all that Jesus began both to do and teach, until the day in which he was taken up, after that he through the Holy Ghost had given commandments unto the apostles whom he had chosen: to whom also he shewed himself alive after his passion by many infallible proofs, being seen of them forty days, and speaking of the things pertaining to the kingdom of God.
+
+[low-sunday-ii]
+# SOURCE: King James Version (1611), Acts 1:4-6
+!Acts 1:4-6
+And, being assembled together with them, commanded them that they should not depart from Jerusalem, but wait for the promise of the Father, which, saith he, ye have heard of me. For John truly baptized with water; but ye shall be baptized with the Holy Ghost not many days hence. When they therefore were come together, they asked of him, saying, Lord, wilt thou at this time restore again the kingdom to Israel?
+
+[low-sunday-iii]
+# SOURCE: King James Version (1611), Acts 1:7-10
+!Acts 1:7-10
+And he said unto them, It is not for you to know the times or the seasons, which the Father hath put in his own power. But ye shall receive power, after that the Holy Ghost is come upon you: and ye shall be witnesses unto me both in Jerusalem, and in all Judaea, and in Samaria, and unto the uttermost part of the earth. And when he had spoken these things, while they beheld, he was taken up; and a cloud received him out of their sight. And while they looked stedfastly toward heaven as he went up, behold, two men stood by them in white apparel.
+
+[low-sunday-iv]
+# SOURCE: King James Version (1611), Acts 1:11-14
+!Acts 1:11-14
+Which also said, Ye men of Galilee, why stand ye gazing up into heaven? this same Jesus, which is taken up from you into heaven, shall so come in like manner as ye have seen him go into heaven. Then returned they unto Jerusalem from the mount called Olivet, which is from Jerusalem a sabbath day's journey. And when they were come in, they went up into an upper room, where abode both Peter, and James, and John, and Andrew, Philip, and Thomas, Bartholomew, and Matthew, James the son of Alphaeus, and Simon Zelotes, and Judas the brother of James. These all continued with one accord in prayer and supplication, with the women, and Mary the mother of Jesus, and with his brethren.
+
+# ==============================================================================
+# ASCENSION DAY — Acts 1:1-14 (shared with Low Sunday)
+# ==============================================================================
+
+[ascension-i]
+# SOURCE: King James Version (1611), Acts 1:1-3
+@use scripture/initia/low-sunday-i
+
+[ascension-ii]
+# SOURCE: King James Version (1611), Acts 1:4-6
+@use scripture/initia/low-sunday-ii
+
+[ascension-iii]
+# SOURCE: King James Version (1611), Acts 1:7-10
+@use scripture/initia/low-sunday-iii
+
+[ascension-iv]
+# SOURCE: King James Version (1611), Acts 1:11-14
+@use scripture/initia/low-sunday-iv
+
+# ==============================================================================
+# WHIT SUNDAY (PENTECOST) — Acts 2:1-13
+# ==============================================================================
+
+[pentecost-sunday-i]
+# SOURCE: King James Version (1611), Acts 2:1-4
+!Acts 2:1-4
+And when the day of Pentecost was fully come, they were all with one accord in one place. And suddenly there came a sound from heaven as of a rushing mighty wind, and it filled all the house where they were sitting. And there appeared unto them cloven tongues like as of fire, and it sat upon each of them. And they were all filled with the Holy Ghost, and began to speak with other tongues, as the Spirit gave them utterance.
+
+[pentecost-sunday-ii]
+# SOURCE: King James Version (1611), Acts 2:5-7
+!Acts 2:5-7
+And there were dwelling at Jerusalem Jews, devout men, out of every nation under heaven. Now when this was noised abroad, the multitude came together, and were confounded, because that every man heard them speak in his own language. And they were all amazed and marvelled, saying one to another, Behold, are not all these which speak Galilaeans?
+
+[pentecost-sunday-iii]
+# SOURCE: King James Version (1611), Acts 2:8-11
+!Acts 2:8-11
+And how hear we every man in our own tongue, wherein we were born? Parthians, and Medes, and Elamites, and the dwellers in Mesopotamia, and in Judaea, and Cappadocia, in Pontus, and Asia, Phrygia, and Pamphylia, in Egypt, and in the parts of Libya about Cyrene, and strangers of Rome, Jews and proselytes, Cretes and Arabians, we do hear them speak in our tongues the wonderful works of God.
+
+[pentecost-sunday-iv]
+# SOURCE: King James Version (1611), Acts 2:12, 13
+!Acts 2:12, 13
+And they were all amazed, and were in doubt, saying one to another, What meaneth this? Others mocking said, These men are full of new wine.
+
+# ==============================================================================
+# TRINITY SUNDAY — Isaiah 6:1-13
+# ==============================================================================
+
+[trinity-sunday-i]
+# SOURCE: King James Version (1611), Isaiah 6:1-4
+!Isa. 6:1-4
+In the year that king Uzziah died I saw also the Lord sitting upon a throne, high and lifted up, and his train filled the temple. Above it stood the seraphims: each one had six wings; with twain he covered his face, and with twain he covered his feet, and with twain he did fly. And one cried unto another, and said, Holy, holy, holy, is the LORD of hosts: the whole earth is full of his glory. And the posts of the door moved at the voice of him that cried, and the house was filled with smoke.
+
+[trinity-sunday-ii]
+# SOURCE: King James Version (1611), Isaiah 6:5-7
+!Isa. 6:5-7
+Then said I, Woe is me! for I am undone; because I am a man of unclean lips, and I dwell in the midst of a people of unclean lips: for mine eyes have seen the King, the LORD of hosts. Then flew one of the seraphims unto me, having a live coal in his hand, which he had taken with the tongs from off the altar: and he laid it upon my mouth, and said, Lo, this hath touched thy lips; and thine iniquity is taken away, and thy sin purged.
+
+[trinity-sunday-iii]
+# SOURCE: King James Version (1611), Isaiah 6:8-10
+!Isa. 6:8-10
+Also I heard the voice of the Lord, saying, Whom shall I send, and who will go for us? Then said I, Here am I; send me. And he said, Go, and tell this people, Hear ye indeed, but understand not; and see ye indeed, but perceive not. Make the heart of this people fat, and make their ears heavy, and shut their eyes; lest they see with their eyes, and hear with their ears, and understand with their heart, and convert, and be healed.
+
+[trinity-sunday-iv]
+# SOURCE: King James Version (1611), Isaiah 6:11-13
+!Isa. 6:11-13
+Then said I, Lord, how long? And he answered, Until the cities be wasted without inhabitant, and the houses without man, and the land be utterly desolate, and the LORD have removed men far away, and there be a great forsaking in the midst of the land. But yet in it shall be a tenth, and it shall return, and shall be eaten: as a teil tree, and as an oak, whose substance is in them, when they cast their leaves: so the holy seed shall be the substance thereof.
+
+# ==============================================================================
+# SECOND SUNDAY AFTER PENTECOST — 1 Samuel 1:1-18
+# ==============================================================================
+
+[pentecost-2-i]
+# SOURCE: King James Version (1611), 1 Samuel 1:1-4
+!1 Sam. 1:1-4
+Now there was a certain man of Ramathaimzophim, of mount Ephraim, and his name was Elkanah, the son of Jeroham, the son of Elihu, the son of Tohu, the son of Zuph, an Ephrathite: and he had two wives; the name of the one was Hannah, and the name of the other Peninnah: and Peninnah had children, but Hannah had no children. And this man went up out of his city yearly to worship and to sacrifice unto the LORD of hosts in Shiloh. And the two sons of Eli, Hophni and Phinehas, the priests of the LORD, were there. And when the time was that Elkanah offered, he gave to Peninnah his wife, and to all her sons and her daughters, portions.
+
+[pentecost-2-ii]
+# SOURCE: King James Version (1611), 1 Samuel 1:5-8
+!1 Sam. 1:5-8
+But unto Hannah he gave a worthy portion; for he loved Hannah: but the LORD had shut up her womb. And her adversary also provoked her sore, for to make her fret, because the LORD had shut up her womb. And as he did so year by year, when she went up to the house of the LORD, so she provoked her; therefore she wept, and did not eat. Then said Elkanah her husband to her, Hannah, why weepest thou? and why eatest thou not? and why is thy heart grieved? am not I better to thee than ten sons?
+
+[pentecost-2-iii]
+# SOURCE: King James Version (1611), 1 Samuel 1:9-13
+!1 Sam. 1:9-13
+So Hannah rose up after they had eaten in Shiloh, and after they had drunk. Now Eli the priest sat upon a seat by a post of the temple of the LORD. And she was in bitterness of soul, and prayed unto the LORD, and wept sore. And she vowed a vow, and said, O LORD of hosts, if thou wilt indeed look on the affliction of thine handmaid, and remember me, and not forget thine handmaid, but wilt give unto thine handmaid a man child, then I will give him unto the LORD all the days of his life, and there shall no razor come upon his head. And it came to pass, as she continued praying before the LORD, that Eli marked her mouth. Now Hannah, she spake in her heart; only her lips moved, but her voice was not heard: therefore Eli thought she had been drunken.
+
+[pentecost-2-iv]
+# SOURCE: King James Version (1611), 1 Samuel 1:14-18
+!1 Sam. 1:14-18
+And Eli said unto her, How long wilt thou be drunken? put away thy wine from thee. And Hannah answered and said, No, my lord, I am a woman of a sorrowful spirit: I have drunk neither wine nor strong drink, but have poured out my soul before the LORD. Count not thine handmaid for a daughter of Belial: for out of the abundance of my complaint and grief have I spoken hitherto. Then Eli answered and said, Go in peace: and the God of Israel grant thee thy petition that thou hast asked of him. And she said, Let thine handmaid find grace in thy sight. So the woman went her way, and did eat, and her countenance was no more sad.
+
+# ==============================================================================
+# FIRST SUNDAY OF AUGUST — Proverbs 1:1-22
+# ==============================================================================
+
+[august-1-i]
+# SOURCE: King James Version (1611), Proverbs 1:1-6
+!Prov. 1:1-6
+The proverbs of Solomon the son of David, king of Israel; to know wisdom and instruction; to perceive the words of understanding; to receive the instruction of wisdom, justice, and judgment, and equity; to give subtilty to the simple, to the young man knowledge and discretion. A wise man will hear, and will increase learning; and a man of understanding shall attain unto wise counsels: to understand a proverb, and the interpretation; the words of the wise, and their dark sayings.
+
+[august-1-ii]
+# SOURCE: King James Version (1611), Proverbs 1:7-11
+!Prov. 1:7-11
+The fear of the LORD is the beginning of knowledge: but fools despise wisdom and instruction. My son, hear the instruction of thy father, and forsake not the law of thy mother: for they shall be an ornament of grace unto thy head, and chains about thy neck. My son, if sinners entice thee, consent thou not. If they say, Come with us, let us lay wait for blood, let us lurk privily for the innocent without cause.
+
+[august-1-iii]
+# SOURCE: King James Version (1611), Proverbs 1:12-16
+!Prov. 1:12-16
+Let us swallow them up alive as the grave; and whole, as those that go down into the pit: we shall find all precious substance, we shall fill our houses with spoil: cast in thy lot among us; let us all have one purse: my son, walk not thou in the way with them; refrain thy foot from their path: for their feet run to evil, and make haste to shed blood.
+
+[august-1-iv]
+# SOURCE: King James Version (1611), Proverbs 1:17-22
+!Prov. 1:17-22
+Surely in vain the net is spread in the sight of any bird. And they lay wait for their own blood; they lurk privily for their own lives. So are the ways of every one that is greedy of gain; which taketh away the life of the owners thereof. Wisdom crieth without; she uttereth her voice in the streets: she crieth in the chief place of concourse, in the openings of the gates: in the city she uttereth her words, saying, How long, ye simple ones, will ye love simplicity? and the scorners delight in their scorning, and fools hate knowledge?
+
+# ==============================================================================
+# FIRST SUNDAY OF SEPTEMBER — Job 1:1-11
+# ==============================================================================
+
+[september-1-i]
+# SOURCE: King James Version (1611), Job 1:1-3
+!Job 1:1-3
+There was a man in the land of Uz, whose name was Job; and that man was perfect and upright, and one that feared God, and eschewed evil. And there were born unto him seven sons and three daughters. His substance also was seven thousand sheep, and three thousand camels, and five hundred yoke of oxen, and five hundred she asses, and a very great household; so that this man was the greatest of all the men of the east.
+
+[september-1-ii]
+# SOURCE: King James Version (1611), Job 1:4, 5
+!Job 1:4, 5
+And his sons went and feasted in their houses, every one his day; and sent and called for their three sisters to eat and to drink with them. And it was so, when the days of their feasting were gone about, that Job sent and sanctified them, and rose up early in the morning, and offered burnt offerings according to the number of them all: for Job said, It may be that my sons have sinned, and cursed God in their hearts. Thus did Job continually.
+
+[september-1-iii]
+# SOURCE: King James Version (1611), Job 1:6-8
+!Job 1:6-8
+Now there was a day when the sons of God came to present themselves before the LORD, and Satan came also among them. And the LORD said unto Satan, Whence comest thou? Then Satan answered the LORD, and said, From going to and fro in the earth, and from walking up and down in it. And the LORD said unto Satan, Hast thou considered my servant Job, that there is none like him in the earth, a perfect and an upright man, one that feareth God, and escheweth evil?
+
+[september-1-iv]
+# SOURCE: King James Version (1611), Job 1:9-11
+!Job 1:9-11
+Then Satan answered the LORD, and said, Doth Job fear God for nought? Hast not thou made an hedge about him, and about his house, and about all that he hath on every side? thou hast blessed the work of his hands, and his substance is increased in the land. But put forth thine hand now, and touch all that he hath, and he will curse thee to thy face.
+
+# ==============================================================================
+# FIRST SUNDAY OF OCTOBER — 1 Maccabees 1:1-15 (KJV Apocrypha)
+# ==============================================================================
+
+[october-1-i]
+# SOURCE: King James Version Apocrypha (1611), 1 Maccabees 1:1-4
+!1 Macc. 1:1-4
+And it happened, after that Alexander son of Philip, the Macedonian, who came out of the land of Chettiim, had smitten Darius king of the Persians and Medes, that he reigned in his stead, the first over Greece, and made many wars, and won many strong holds, and slew the kings of the earth, and went through to the ends of the earth, and took spoils of many nations, insomuch that the earth was quiet before him; whereupon he was exalted, and his heart was lifted up. And he gathered a mighty strong host, and ruled over countries, and nations, and kings, who became tributaries unto him.
+
+[october-1-ii]
+# SOURCE: King James Version Apocrypha (1611), 1 Maccabees 1:5-8
+!1 Macc. 1:5-8
+And after these things he fell sick, and perceived that he should die. Wherefore he called his servants, such as were honourable, and had been brought up with him from his youth, and parted his kingdom among them, while he was yet alive. So Alexander reigned twelve years, and then died. And his servants bare rule every one in his place.
+
+[october-1-iii]
+# SOURCE: King James Version Apocrypha (1611), 1 Maccabees 1:9-11
+!1 Macc. 1:9-11
+And after his death they all put crowns upon themselves; so did their sons after them many years: and evils were multiplied in the earth. And there came out of them a wicked root, Antiochus surnamed Epiphanes, son of Antiochus the king, who had been an hostage at Rome, and he reigned in the hundred and thirty and seventh year of the kingdom of the Greeks. In those days went there out of Israel wicked men, who persuaded many, saying, Let us go and make a covenant with the heathen that are round about us: for since we departed from them we have had much sorrow.
+
+[october-1-iv]
+# SOURCE: King James Version Apocrypha (1611), 1 Maccabees 1:12-15
+!1 Macc. 1:12-15
+So this device pleased them well. Then certain of the people were so forward herein, that they went to the king, who gave them licence to do after the ordinances of the heathen: whereupon they built a place of exercise at Jerusalem according to the customs of the heathen: and made themselves uncircumcised, and forsook the holy covenant, and joined themselves to the heathen, and were sold to do mischief.
+
+# ==============================================================================
+# FIRST SUNDAY OF NOVEMBER — Ezekiel 1:1-12
+# ==============================================================================
+
+[november-1-i]
+# SOURCE: King James Version (1611), Ezekiel 1:1-3
+!Ezek. 1:1-3
+Now it came to pass in the thirtieth year, in the fourth month, in the fifth day of the month, as I was among the captives by the river of Chebar, that the heavens were opened, and I saw visions of God. In the fifth day of the month, which was the fifth year of king Jehoiachin's captivity, the word of the LORD came expressly unto Ezekiel the priest, the son of Buzi, in the land of the Chaldeans by the river Chebar; and the hand of the LORD was there upon him.
+
+[november-1-ii]
+# SOURCE: King James Version (1611), Ezekiel 1:4-6
+!Ezek. 1:4-6
+And I looked, and, behold, a whirlwind came out of the north, a great cloud, and a fire infolding itself, and a brightness was about it, and out of the midst thereof as the colour of amber, out of the midst of the fire. Also out of the midst thereof came the likeness of four living creatures. And this was their appearance; they had the likeness of a man. And every one had four faces, and every one had four wings.
+
+[november-1-iii]
+# SOURCE: King James Version (1611), Ezekiel 1:7-9
+!Ezek. 1:7-9
+And their feet were straight feet; and the sole of their feet was like the sole of a calf's foot: and they sparkled like the colour of burnished brass. And they had the hands of a man under their wings on their four sides; and they four had their faces and their wings. Their wings were joined one to another; they turned not when they went; they went every one straight forward.
+
+[november-1-iv]
+# SOURCE: King James Version (1611), Ezekiel 1:10-12
+!Ezek. 1:10-12
+As for the likeness of their faces, they four had the face of a man, and the face of a lion, on the right side: and they four had the face of an ox on the left side; they four also had the face of an eagle. Thus were their faces: and their wings were stretched upward; two wings of every one were joined one to another, and two covered their bodies. And they went every one straight forward: whither the spirit was to go, they went; and they turned not when they went.

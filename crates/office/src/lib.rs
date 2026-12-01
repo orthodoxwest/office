@@ -16,6 +16,7 @@ pub mod hourdef;
 pub mod hymn;
 pub mod lauds_psalmody;
 pub mod leader;
+pub mod lectionary;
 pub mod major;
 pub mod matins;
 pub mod minor;
