@@ -222,7 +222,7 @@ fn te_deum_is_said_on_advent_sundays_and_omitted_from_septuagesima_to_palm_sunda
     assert_eq!(lent_cants, ["canticles/jeremiah-14", "canticles/lamentations-5", "canticles/ezekiel-36"]);
     let gospel = lent.sections.iter().find(|s| s.label == "Gospel").expect("the Gospel section");
     let refs: Vec<&str> = gospel.elements.iter().map(|e| e.source_ref.as_str()).collect();
-    assert_eq!(refs, ["ordinary/matins/gospel-rubric", "ordinary/matins/te-decet-laus"]);
+    assert_eq!(refs, ["", "scripture/gospels/lent-1", "ordinary/matins/te-decet-laus"]);
     let lent_collect = lent.sections.iter().find(|s| s.label == "Collect").unwrap();
     assert!(lent_collect.elements.iter().all(|e| e.leader_slot != "greeting"));
 

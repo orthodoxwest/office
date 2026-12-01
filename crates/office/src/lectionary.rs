@@ -195,22 +195,22 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
         let (cycle, book, prefix, is_init) = match (month, week) {
             (8, 1) => (ScriptureCycle::August, "The Book of Proverbs", Some("scripture/initia/august-1"), true),
             (8, 2) => (ScriptureCycle::August, "The Book of Proverbs", None, false),
-            (8, 3) => (ScriptureCycle::August, "Ecclesiastes", None, true),
-            (8, 4) => (ScriptureCycle::August, "The Book of Wisdom", None, true),
-            (8, _) => (ScriptureCycle::August, "The Book of Ecclesiasticus", None, true),
+            (8, 3) => (ScriptureCycle::August, "Ecclesiastes", Some("scripture/initia/august-3"), true),
+            (8, 4) => (ScriptureCycle::August, "The Book of Wisdom", Some("scripture/initia/august-4"), true),
+            (8, _) => (ScriptureCycle::August, "The Book of Ecclesiasticus", Some("scripture/initia/august-5"), true),
             (9, 1) => (ScriptureCycle::September, "The Book of Job", Some("scripture/initia/september-1"), true),
             (9, 2) => (ScriptureCycle::September, "The Book of Job", None, false),
-            (9, 3) => (ScriptureCycle::September, "The Book of Tobit", None, true),
-            (9, 4) => (ScriptureCycle::September, "The Book of Judith", None, true),
-            (9, _) => (ScriptureCycle::September, "The Book of Esther", None, true),
+            (9, 3) => (ScriptureCycle::September, "The Book of Tobit", Some("scripture/initia/september-3"), true),
+            (9, 4) => (ScriptureCycle::September, "The Book of Judith", Some("scripture/initia/september-4"), true),
+            (9, _) => (ScriptureCycle::September, "The Book of Esther", Some("scripture/initia/september-5"), true),
             (10, 1) => (ScriptureCycle::October, "The First Book of the Maccabees", Some("scripture/initia/october-1"), true),
             (10, 2..=3) => (ScriptureCycle::October, "The First Book of the Maccabees", None, false),
-            (10, 4) => (ScriptureCycle::October, "The Second Book of the Maccabees", None, true),
+            (10, 4) => (ScriptureCycle::October, "The Second Book of the Maccabees", Some("scripture/initia/october-4"), true),
             (10, _) => (ScriptureCycle::October, "The Second Book of the Maccabees", None, false),
             (11, 1) => (ScriptureCycle::November, "The Book of the Prophet Ezekiel", Some("scripture/initia/november-1"), true),
             (11, 2) => (ScriptureCycle::November, "The Book of the Prophet Ezekiel", None, false),
-            (11, 3) => (ScriptureCycle::November, "The Book of the Prophet Daniel", None, true),
-            (11, 4) => (ScriptureCycle::November, "The Minor Prophets", None, true),
+            (11, 3) => (ScriptureCycle::November, "The Book of the Prophet Daniel", Some("scripture/initia/november-3"), true),
+            (11, 4) => (ScriptureCycle::November, "The Minor Prophets", Some("scripture/initia/november-4"), true),
             (11, _) => (ScriptureCycle::November, "The Minor Prophets", None, false),
             _ => unreachable!(),
         };
@@ -246,23 +246,34 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
             resumed_initium: false,
         },
         Season::Epiphany => {
-            // Covers both Sunday and Saturday Jan 12 anticipation when Jan 13 falls on Sunday.
-            let is_epiph1_office = day.celebration.as_deref().is_some_and(|c| c.id == "epiphany-sunday-1");
-            let book = match day.temporal_week_id.as_deref() {
-                Some("epiphany-sunday-1") => "The First Epistle of St. Paul to the Corinthians",
-                Some("epiphany-sunday-2") => "The Second Epistle of St. Paul to the Corinthians",
-                Some("epiphany-sunday-3") => "The Epistle of St. Paul to the Galatians",
-                Some("epiphany-sunday-4") => "The Epistle of St. Paul to the Ephesians",
-                Some("epiphany-sunday-5") => "The Epistle of St. Paul to the Philippians",
-                Some("epiphany-sunday-6") => "The Epistle of St. Paul to the Hebrews",
-                _ => "The Epistle of St. Paul to the Romans",
+            // Covers both Sunday and Saturday Jan 12 anticipation when Jan 13 falls on Sunday,
+            // plus Mon–Sat of Epiphany I week (`temporal_week_id = "epiphany-sunday-within-octave"`).
+            let epiph_id = day
+                .celebration
+                .as_deref()
+                .map(|c| c.id.as_str())
+                .filter(|id| id.starts_with("epiphany-sunday-"))
+                .or(day.temporal_week_id.as_deref());
+            let (book, sunday_prefix) = match epiph_id {
+                Some("epiphany-sunday-1" | "epiphany-sunday-within-octave") => {
+                    ("The First Epistle of St. Paul to the Corinthians", Some("scripture/initia/epiphany-1"))
+                }
+                Some("epiphany-sunday-2") => ("The Second Epistle of St. Paul to the Corinthians", Some("scripture/initia/epiphany-2")),
+                Some("epiphany-sunday-3") => ("The Epistle of St. Paul to the Galatians", Some("scripture/initia/epiphany-3")),
+                Some("epiphany-sunday-4") => ("The Epistle of St. Paul to the Ephesians", Some("scripture/initia/epiphany-4")),
+                Some("epiphany-sunday-5") => ("The Epistle of St. Paul to the Philippians", Some("scripture/initia/epiphany-5")),
+                Some("epiphany-sunday-6") => ("The Epistle of St. Paul to the Hebrews", Some("scripture/initia/epiphany-6")),
+                _ => ("The Epistle of St. Paul to the Romans", None),
             };
+            let is_epiph_sunday = is_sunday_office || day.celebration.as_deref().is_some_and(|c| c.id == "epiphany-sunday-1");
+            let resumed = !is_epiph_sunday && sunday_prefix.is_some() && weekday_resumes_impeded_sunday_initium(day);
+            let prefix = if is_epiph_sunday || resumed { sunday_prefix } else { None };
             ScriptureAppointment {
                 cycle: ScriptureCycle::Epiphany,
                 book,
-                corpus_prefix: is_epiph1_office.then_some("scripture/initia/epiphany-1"),
-                is_initium: is_epiph1_office,
-                resumed_initium: false,
+                corpus_prefix: prefix,
+                is_initium: prefix.is_some(),
+                resumed_initium: resumed,
             }
         }
         Season::Septuagesima => {
@@ -277,17 +288,25 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
         }
         Season::Lent => {
             let is_lent1 = day.date == m.lent1;
+            let is_laetare = day.date == m.lent1.add_days(21);
             let book = match day.temporal_week_id.as_deref() {
                 Some("lent-sunday-1") => "The Second Epistle of St. Paul to the Corinthians",
                 Some("lent-sunday-2" | "lent-sunday-3") => "The Book of Genesis",
                 Some("laetare-sunday") => "The Book of Exodus",
                 _ => "The Book of Genesis",
             };
+            let prefix = if is_lent1 {
+                Some("scripture/initia/lent-1")
+            } else if is_laetare {
+                Some("scripture/initia/laetare-sunday")
+            } else {
+                None
+            };
             ScriptureAppointment {
                 cycle: ScriptureCycle::Lent,
                 book,
-                corpus_prefix: is_lent1.then_some("scripture/initia/lent-1"),
-                is_initium: is_lent1,
+                corpus_prefix: prefix,
+                is_initium: prefix.is_some(),
                 resumed_initium: false,
             }
         }
@@ -303,39 +322,52 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
         }
         Season::Easter => {
             let is_low = day.date == m.low_sunday;
-            let book = match day.temporal_week_id.as_deref() {
-                Some("low-sunday" | "easter-sunday-2") => "The Acts of the Apostles",
-                Some("easter-sunday-3") => "The Revelation of St. John",
-                Some("easter-sunday-4") => "The General Epistle of St. James",
-                Some("easter-sunday-5" | "ascension-sunday-within-octave") => "The Epistles of St. Peter and St. John",
-                _ => "The Acts of the Apostles",
+            let (book, sunday_prefix) = match day.temporal_week_id.as_deref() {
+                Some("low-sunday" | "easter-sunday-2") => ("The Acts of the Apostles", None),
+                Some("easter-sunday-3") => ("The Revelation of St. John", Some("scripture/initia/easter-3")),
+                Some("easter-sunday-4") => ("The General Epistle of St. James", Some("scripture/initia/easter-4")),
+                Some("easter-sunday-5") => ("The Epistles of St. Peter and St. John", Some("scripture/initia/easter-5")),
+                Some("ascension-sunday-within-octave") => ("The Epistles of St. Peter and St. John", None),
+                _ => ("The Acts of the Apostles", None),
+            };
+            let resumed = !is_sunday && sunday_prefix.is_some() && weekday_resumes_impeded_sunday_initium(day);
+            let prefix = if is_low {
+                Some("scripture/initia/low-sunday")
+            } else if is_sunday_office || resumed {
+                sunday_prefix
+            } else {
+                None
             };
             ScriptureAppointment {
                 cycle: ScriptureCycle::Paschaltide,
                 book,
-                corpus_prefix: is_low.then_some("scripture/initia/low-sunday"),
-                is_initium: is_low,
-                resumed_initium: false,
+                corpus_prefix: prefix,
+                is_initium: prefix.is_some(),
+                resumed_initium: resumed,
             }
         }
         Season::Pentecost => {
-            let pent2_sun = m.trinity_sunday.add_days(7);
-            let is_pent2 = is_sunday_office && day.date == pent2_sun;
-            let resumed_pent2 = day.date == pent2_sun.add_days(1)
-                && is_free_scripture_weekday(day)
-                && matches!((pent2_sun.month(), pent2_sun.day()), (6, 24) | (6, 29) | (7, 1));
-            let book = match day.temporal_week_id.as_deref() {
-                Some("pentecost-sunday-2" | "pentecost-sunday-3" | "pentecost-sunday-4") => "The First Book of Samuel",
-                Some("pentecost-sunday-5" | "pentecost-sunday-6") => "The Second Book of Samuel",
-                Some("pentecost-sunday-7" | "pentecost-sunday-8") => "The First Book of the Kings",
-                _ => "The Second Book of the Kings",
+            // Two-week cadence per book of Kings (Pentecost II, IV, VI, VIII) so all four books
+            // (1–2 Samuel, 1–2 Kings) are opened before August Week 1 under the Julian Paschalion
+            // (where Pentecost IX never falls before August in 2026–2053).
+            let (book, sunday_prefix) = match day.temporal_week_id.as_deref() {
+                Some("pentecost-sunday-2") => ("The First Book of Samuel", Some("scripture/initia/pentecost-2")),
+                Some("pentecost-sunday-3") => ("The First Book of Samuel", None),
+                Some("pentecost-sunday-4") => ("The Second Book of Samuel", Some("scripture/initia/pentecost-4")),
+                Some("pentecost-sunday-5") => ("The Second Book of Samuel", None),
+                Some("pentecost-sunday-6") => ("The First Book of the Kings", Some("scripture/initia/pentecost-6")),
+                Some("pentecost-sunday-7") => ("The First Book of the Kings", None),
+                Some("pentecost-sunday-8") => ("The Second Book of the Kings", Some("scripture/initia/pentecost-8")),
+                _ => ("The Second Book of the Kings", None),
             };
+            let resumed = !is_sunday && sunday_prefix.is_some() && weekday_resumes_impeded_sunday_initium(day);
+            let prefix = if is_sunday_office || resumed { sunday_prefix } else { None };
             ScriptureAppointment {
                 cycle: ScriptureCycle::Kings,
                 book,
-                corpus_prefix: (is_pent2 || resumed_pent2).then_some("scripture/initia/pentecost-2"),
-                is_initium: is_pent2 || resumed_pent2,
-                resumed_initium: resumed_pent2,
+                corpus_prefix: prefix,
+                is_initium: prefix.is_some(),
+                resumed_initium: resumed,
             }
         }
     }
@@ -355,24 +387,30 @@ fn is_free_scripture_weekday(day: &Day) -> bool {
 }
 
 /// Checks whether a free weekday resumes a Sunday *initium* impeded by a I/II Class feast
-/// that supersedes an ordinary Sunday in August–November (Transfiguration Aug 6, Assumption
-/// Aug 15, St. Joachim Aug 16, St. Bartholomew Aug 24, Seven Sorrows Sep 15, St. Matthew
-/// Sep 21, St. Michael Sep 29, St. Luke Oct 18, Christ the King Oct 25–31, All Saints Nov 1).
-/// Selects the first free weekday after the impeded Sunday (skipping fixed Monday/Tuesday
-/// blockers such as St. Joachim Aug 16, St. Jerome Sep 30, All Saints Nov 1, All Souls Nov 2,
-/// and Vigil of All Saints Oct 31).
+/// that supersedes an ordinary Sunday across Epiphany, Paschaltide, Pentecost, and
+/// August–November. Selects the first free weekday after the impeded Sunday, skipping fixed
+/// Monday/Tuesday blockers (e.g. St. Athanasius May 2 + Finding of the Cross May 3, Commem.
+/// St. Paul Jun 30, St. Irenaeus Jul 3, St. Anne Jul 26, St. Joachim Aug 16, SS. Cornelius &
+/// Cyprian Sep 16, St. Jerome Sep 30, Vigil Oct 31, All Saints Nov 1, All Souls Nov 2).
 fn weekday_resumes_impeded_sunday_initium(day: &Day) -> bool {
     if !is_free_scripture_weekday(day) {
         return false;
     }
     let sunday = day.date.add_days(-day.date.weekday().number());
     let resume_offset = match (sunday.month(), sunday.day()) {
-        (8, 15) => 2,  // Mon Aug 16 is St. Joachim (2nd Class) -> Tue Aug 17
-        (9, 29) => 2,  // Mon Sep 30 is St. Jerome (Greater Double) -> Tue Oct 1
+        (5, 1) => 3,   // Mon May 2 St. Athanasius (Double), Tue May 3 Finding of the Cross (2nd) -> Wed May 4
+        (6, 29) => 2,  // Mon Jun 30 Commem. St. Paul (Greater Double) -> Tue Jul 1
+        (7, 2) => 2,   // Mon Jul 3 St. Irenaeus (Double) -> Tue Jul 4
+        (7, 25) => 2,  // Mon Jul 26 St. Anne (2nd Class) -> Tue Jul 27
+        (8, 15) => 2,  // Mon Aug 16 St. Joachim (2nd Class) -> Tue Aug 17
+        (9, 15) => 2,  // Mon Sep 16 SS. Cornelius & Cyprian (Double) -> Tue Sep 17
+        (9, 29) => 2,  // Mon Sep 30 St. Jerome (Greater Double) -> Tue Oct 1
         (10, 30) => 4, // Mon Oct 31 Vigil, Tue Nov 1 All Saints, Wed Nov 2 All Souls -> Thu Nov 3
         (10, 31) => 3, // Mon Nov 1 All Saints, Tue Nov 2 All Souls -> Wed Nov 3
         (11, 1) => 2,  // Mon Nov 2 All Souls -> Tue Nov 3
-        (8, 6) | (8, 16) | (8, 24) | (9, 15) | (9, 21) | (10, 18) | (10, 25..=29) => 1,
+        (2, 2) | (4, 23) | (4, 25) | (5, 3) | (6, 24) | (7, 26) | (8, 6) | (8, 16) | (8, 24) | (9, 21) | (10, 18) | (10, 25) | (10, 29) => {
+            1
+        }
         _ => return false,
     };
     day.date == sunday.add_days(resume_offset)
@@ -392,11 +430,50 @@ pub fn resolve_gospel(day: &Day, moveable: Option<&MoveableDates>) -> Option<Gos
 
     if let Some(c) = day.celebration.as_deref() {
         match c.id.as_str() {
+            "advent-sunday-1" => {
+                return Some(GospelAppointment { key: "scripture/gospels/advent-1", evangelist: "St. Luke", is_beginning: false });
+            }
+            "advent-sunday-2" => {
+                return Some(GospelAppointment { key: "scripture/gospels/advent-2", evangelist: "St. Matthew", is_beginning: false });
+            }
+            "advent-sunday-3" => {
+                return Some(GospelAppointment { key: "scripture/gospels/advent-3", evangelist: "St. John", is_beginning: false });
+            }
+            "advent-sunday-4" => {
+                return Some(GospelAppointment { key: "scripture/gospels/advent-4", evangelist: "St. Luke", is_beginning: false });
+            }
             "christmas" => {
                 return Some(GospelAppointment { key: "scripture/gospels/nativity", evangelist: "St. Luke", is_beginning: false });
             }
             "epiphany" => {
                 return Some(GospelAppointment { key: "scripture/gospels/epiphany", evangelist: "St. Matthew", is_beginning: false });
+            }
+            "septuagesima" => {
+                return Some(GospelAppointment { key: "scripture/gospels/septuagesima", evangelist: "St. Matthew", is_beginning: false });
+            }
+            "sexagesima" => {
+                return Some(GospelAppointment { key: "scripture/gospels/sexagesima", evangelist: "St. Luke", is_beginning: false });
+            }
+            "quinquagesima" => {
+                return Some(GospelAppointment { key: "scripture/gospels/quinquagesima", evangelist: "St. Luke", is_beginning: false });
+            }
+            "lent-sunday-1" => {
+                return Some(GospelAppointment { key: "scripture/gospels/lent-1", evangelist: "St. Matthew", is_beginning: false });
+            }
+            "lent-sunday-2" => {
+                return Some(GospelAppointment { key: "scripture/gospels/lent-2", evangelist: "St. Matthew", is_beginning: false });
+            }
+            "lent-sunday-3" => {
+                return Some(GospelAppointment { key: "scripture/gospels/lent-3", evangelist: "St. Luke", is_beginning: false });
+            }
+            "laetare-sunday" => {
+                return Some(GospelAppointment { key: "scripture/gospels/laetare-sunday", evangelist: "St. John", is_beginning: false });
+            }
+            "passion-sunday" => {
+                return Some(GospelAppointment { key: "scripture/gospels/passion-sunday", evangelist: "St. John", is_beginning: false });
+            }
+            "palm-sunday" => {
+                return Some(GospelAppointment { key: "scripture/gospels/palm-sunday", evangelist: "St. Matthew", is_beginning: false });
             }
             "easter-sunday" => {
                 return Some(GospelAppointment { key: "scripture/gospels/easter-sunday", evangelist: "St. Mark", is_beginning: false });
@@ -404,8 +481,23 @@ pub fn resolve_gospel(day: &Day, moveable: Option<&MoveableDates>) -> Option<Gos
             "low-sunday" => {
                 return Some(GospelAppointment { key: "scripture/gospels/low-sunday", evangelist: "St. John", is_beginning: false });
             }
+            "easter-sunday-2" => {
+                return Some(GospelAppointment { key: "scripture/gospels/easter-2", evangelist: "St. John", is_beginning: false });
+            }
+            "easter-sunday-3" => {
+                return Some(GospelAppointment { key: "scripture/gospels/easter-3", evangelist: "St. John", is_beginning: false });
+            }
+            "easter-sunday-4" => {
+                return Some(GospelAppointment { key: "scripture/gospels/easter-4", evangelist: "St. John", is_beginning: false });
+            }
+            "easter-sunday-5" => {
+                return Some(GospelAppointment { key: "scripture/gospels/easter-5", evangelist: "St. John", is_beginning: false });
+            }
             "ascension" => {
                 return Some(GospelAppointment { key: "scripture/gospels/ascension", evangelist: "St. Mark", is_beginning: false });
+            }
+            "ascension-sunday-within-octave" => {
+                return Some(GospelAppointment { key: "scripture/gospels/ascension-sunday", evangelist: "St. John", is_beginning: false });
             }
             "pentecost" => {
                 return Some(GospelAppointment { key: "scripture/gospels/pentecost-sunday", evangelist: "St. John", is_beginning: false });
@@ -455,6 +547,26 @@ pub const REQUIRED_LECTIONARY_KEYS: &[&str] = &[
     "scripture/initia/epiphany-1-ii",
     "scripture/initia/epiphany-1-iii",
     "scripture/initia/epiphany-1-iv",
+    "scripture/initia/epiphany-2-i",
+    "scripture/initia/epiphany-2-ii",
+    "scripture/initia/epiphany-2-iii",
+    "scripture/initia/epiphany-2-iv",
+    "scripture/initia/epiphany-3-i",
+    "scripture/initia/epiphany-3-ii",
+    "scripture/initia/epiphany-3-iii",
+    "scripture/initia/epiphany-3-iv",
+    "scripture/initia/epiphany-4-i",
+    "scripture/initia/epiphany-4-ii",
+    "scripture/initia/epiphany-4-iii",
+    "scripture/initia/epiphany-4-iv",
+    "scripture/initia/epiphany-5-i",
+    "scripture/initia/epiphany-5-ii",
+    "scripture/initia/epiphany-5-iii",
+    "scripture/initia/epiphany-5-iv",
+    "scripture/initia/epiphany-6-i",
+    "scripture/initia/epiphany-6-ii",
+    "scripture/initia/epiphany-6-iii",
+    "scripture/initia/epiphany-6-iv",
     "scripture/initia/septuagesima-i",
     "scripture/initia/septuagesima-ii",
     "scripture/initia/septuagesima-iii",
@@ -463,6 +575,10 @@ pub const REQUIRED_LECTIONARY_KEYS: &[&str] = &[
     "scripture/initia/lent-1-ii",
     "scripture/initia/lent-1-iii",
     "scripture/initia/lent-1-iv",
+    "scripture/initia/laetare-sunday-i",
+    "scripture/initia/laetare-sunday-ii",
+    "scripture/initia/laetare-sunday-iii",
+    "scripture/initia/laetare-sunday-iv",
     "scripture/initia/passion-sunday-i",
     "scripture/initia/passion-sunday-ii",
     "scripture/initia/passion-sunday-iii",
@@ -475,6 +591,18 @@ pub const REQUIRED_LECTIONARY_KEYS: &[&str] = &[
     "scripture/initia/low-sunday-ii",
     "scripture/initia/low-sunday-iii",
     "scripture/initia/low-sunday-iv",
+    "scripture/initia/easter-3-i",
+    "scripture/initia/easter-3-ii",
+    "scripture/initia/easter-3-iii",
+    "scripture/initia/easter-3-iv",
+    "scripture/initia/easter-4-i",
+    "scripture/initia/easter-4-ii",
+    "scripture/initia/easter-4-iii",
+    "scripture/initia/easter-4-iv",
+    "scripture/initia/easter-5-i",
+    "scripture/initia/easter-5-ii",
+    "scripture/initia/easter-5-iii",
+    "scripture/initia/easter-5-iv",
     "scripture/initia/ascension-i",
     "scripture/initia/ascension-ii",
     "scripture/initia/ascension-iii",
@@ -491,27 +619,93 @@ pub const REQUIRED_LECTIONARY_KEYS: &[&str] = &[
     "scripture/initia/pentecost-2-ii",
     "scripture/initia/pentecost-2-iii",
     "scripture/initia/pentecost-2-iv",
+    "scripture/initia/pentecost-4-i",
+    "scripture/initia/pentecost-4-ii",
+    "scripture/initia/pentecost-4-iii",
+    "scripture/initia/pentecost-4-iv",
+    "scripture/initia/pentecost-6-i",
+    "scripture/initia/pentecost-6-ii",
+    "scripture/initia/pentecost-6-iii",
+    "scripture/initia/pentecost-6-iv",
+    "scripture/initia/pentecost-8-i",
+    "scripture/initia/pentecost-8-ii",
+    "scripture/initia/pentecost-8-iii",
+    "scripture/initia/pentecost-8-iv",
     "scripture/initia/august-1-i",
     "scripture/initia/august-1-ii",
     "scripture/initia/august-1-iii",
     "scripture/initia/august-1-iv",
+    "scripture/initia/august-3-i",
+    "scripture/initia/august-3-ii",
+    "scripture/initia/august-3-iii",
+    "scripture/initia/august-3-iv",
+    "scripture/initia/august-4-i",
+    "scripture/initia/august-4-ii",
+    "scripture/initia/august-4-iii",
+    "scripture/initia/august-4-iv",
+    "scripture/initia/august-5-i",
+    "scripture/initia/august-5-ii",
+    "scripture/initia/august-5-iii",
+    "scripture/initia/august-5-iv",
     "scripture/initia/september-1-i",
     "scripture/initia/september-1-ii",
     "scripture/initia/september-1-iii",
     "scripture/initia/september-1-iv",
+    "scripture/initia/september-3-i",
+    "scripture/initia/september-3-ii",
+    "scripture/initia/september-3-iii",
+    "scripture/initia/september-3-iv",
+    "scripture/initia/september-4-i",
+    "scripture/initia/september-4-ii",
+    "scripture/initia/september-4-iii",
+    "scripture/initia/september-4-iv",
+    "scripture/initia/september-5-i",
+    "scripture/initia/september-5-ii",
+    "scripture/initia/september-5-iii",
+    "scripture/initia/september-5-iv",
     "scripture/initia/october-1-i",
     "scripture/initia/october-1-ii",
     "scripture/initia/october-1-iii",
     "scripture/initia/october-1-iv",
+    "scripture/initia/october-4-i",
+    "scripture/initia/october-4-ii",
+    "scripture/initia/october-4-iii",
+    "scripture/initia/october-4-iv",
     "scripture/initia/november-1-i",
     "scripture/initia/november-1-ii",
     "scripture/initia/november-1-iii",
     "scripture/initia/november-1-iv",
+    "scripture/initia/november-3-i",
+    "scripture/initia/november-3-ii",
+    "scripture/initia/november-3-iii",
+    "scripture/initia/november-3-iv",
+    "scripture/initia/november-4-i",
+    "scripture/initia/november-4-ii",
+    "scripture/initia/november-4-iii",
+    "scripture/initia/november-4-iv",
+    "scripture/gospels/advent-1",
+    "scripture/gospels/advent-2",
+    "scripture/gospels/advent-3",
+    "scripture/gospels/advent-4",
     "scripture/gospels/nativity",
     "scripture/gospels/epiphany",
+    "scripture/gospels/septuagesima",
+    "scripture/gospels/sexagesima",
+    "scripture/gospels/quinquagesima",
+    "scripture/gospels/lent-1",
+    "scripture/gospels/lent-2",
+    "scripture/gospels/lent-3",
+    "scripture/gospels/laetare-sunday",
+    "scripture/gospels/passion-sunday",
+    "scripture/gospels/palm-sunday",
     "scripture/gospels/easter-sunday",
     "scripture/gospels/low-sunday",
+    "scripture/gospels/easter-2",
+    "scripture/gospels/easter-3",
+    "scripture/gospels/easter-4",
+    "scripture/gospels/easter-5",
     "scripture/gospels/ascension",
+    "scripture/gospels/ascension-sunday",
     "scripture/gospels/pentecost-sunday",
     "scripture/gospels/trinity-sunday",
     "scripture/gospels/corpus-christi",
@@ -670,6 +864,15 @@ mod tests {
         let nov3_32 = resolve_scripture(&days32[Date::new(2032, 11, 3).ordinal() as usize - 1], Some(&m32));
         assert!(nov3_32.resumed_initium);
         assert_eq!(nov3_32.corpus_prefix, Some("scripture/initia/november-1"));
+
+        // 2030-09-15 is Seven Sorrows Sunday (Sep Week 3 Tobit), Mon Sep 16 is SS. Cornelius & Cyprian (Double) -> Tue Sep 17 resumes Tobit.
+        let sep17 = resolve_scripture(&days30[Date::new(2030, 9, 17).ordinal() as usize - 1], Some(&m30));
+        assert!(sep17.resumed_initium);
+        assert_eq!(sep17.corpus_prefix, Some("scripture/initia/september-3"));
+
+        // 2026-01-14 (Wednesday in Epiphany I week) keeps 1 Corinthians, not Romans.
+        let jan14 = resolve_scripture(&days26[Date::new(2026, 1, 14).ordinal() as usize - 1], Some(&m26));
+        assert_eq!(jan14.book, "The First Epistle of St. Paul to the Corinthians");
     }
 
     #[test]
@@ -689,11 +892,13 @@ mod tests {
                 if let Some(prefix) = s.corpus_prefix {
                     for roman in ["i", "ii", "iii", "iv"] {
                         let key = format!("{prefix}-{roman}");
+                        assert!(REQUIRED_LECTIONARY_KEYS.contains(&key.as_str()), "{key} missing from REQUIRED_LECTIONARY_KEYS");
                         assert!(!texts.get(&key).is_empty(), "{year} {}: missing {key}", day.date);
                         seen.insert(key);
                     }
                 }
                 if let Some(g) = resolve_gospel(&day, Some(&m)) {
+                    assert!(REQUIRED_LECTIONARY_KEYS.contains(&g.key), "{} missing from REQUIRED_LECTIONARY_KEYS", g.key);
                     assert!(!texts.get(g.key).is_empty(), "{year} {}: missing {}", day.date, g.key);
                     seen.insert(g.key.to_string());
                 }
