@@ -939,3 +939,555 @@ Behold, I will send my messenger, and he shall prepare the way before me: and th
 # SOURCE: King James Version (1611), Malachi 4:1-3
 !Mal. 4:1-3
 For, behold, the day cometh, that shall burn as an oven; and all the proud, yea, and all that do wickedly, shall be stubble: and the day that cometh shall burn them up, saith the Lord of hosts, that it shall leave them neither root nor branch. But unto you that fear my name shall the Sun of righteousness arise with healing in his wings; and ye shall go forth, and grow up as calves of the stall. And ye shall tread down the wicked; for they shall be ashes under the soles of your feet in the day that I shall do this, saith the Lord of hosts.
+
+# --- Epiphany Week I (1 Corinthians) ---
+
+[epiphany-1-mon-i]
+# SOURCE: King James Version (1611), 1 Corinthians 2:1-5
+!1 Cor. 2:1-5
+And I, brethren, when I came to you, came not with excellency of speech or of wisdom, declaring unto you the testimony of God. For I determined not to know any thing among you, save Jesus Christ, and him crucified. And I was with you in weakness, and in fear, and in much trembling. And my speech and my preaching was not with enticing words of man's wisdom, but in demonstration of the Spirit and of power: that your faith should not stand in the wisdom of men, but in the power of God.
+
+[epiphany-1-mon-ii]
+# SOURCE: King James Version (1611), 1 Corinthians 2:6-9
+!1 Cor. 2:6-9
+Howbeit we speak wisdom among them that are perfect: yet not the wisdom of this world, nor of the princes of this world, that come to nought: but we speak the wisdom of God in a mystery, even the hidden wisdom, which God ordained before the world unto our glory: which none of the princes of this world knew: for had they known it, they would not have crucified the Lord of glory. But as it is written, Eye hath not seen, nor ear heard, neither have entered into the heart of man, the things which God hath prepared for them that love him.
+
+[epiphany-1-mon-iii]
+# SOURCE: King James Version (1611), 1 Corinthians 2:10-12
+!1 Cor. 2:10-12
+But God hath revealed them unto us by his Spirit: for the Spirit searcheth all things, yea, the deep things of God. For what man knoweth the things of a man, save the spirit of man which is in him? even so the things of God knoweth no man, but the Spirit of God. Now we have received, not the spirit of the world, but the spirit which is of God; that we might know the things that are freely given to us of God.
+
+[epiphany-1-tue-i]
+# SOURCE: King James Version (1611), 1 Corinthians 3:1-5
+!1 Cor. 3:1-5
+And I, brethren, could not speak unto you as unto spiritual, but as unto carnal, even as unto babes in Christ. I have fed you with milk, and not with meat: for hitherto ye were not able to bear it, neither yet now are ye able. For ye are yet carnal: for whereas there is among you envying, and strife, and divisions, are ye not carnal, and walk as men? For while one saith, I am of Paul; and another, I am of Apollos; are ye not carnal? Who then is Paul, and who is Apollos, but ministers by whom ye believed, even as the Lord gave to every man?
+
+[epiphany-1-tue-ii]
+# SOURCE: King James Version (1611), 1 Corinthians 3:6-10
+!1 Cor. 3:6-10
+I have planted, Apollos watered; but God gave the increase. So then neither is he that planteth any thing, neither he that watereth; but God that giveth the increase. Now he that planteth and he that watereth are one: and every man shall receive his own reward according to his own labour. For we are labourers together with God: ye are God's husbandry, ye are God's building. According to the grace of God which is given unto me, as a wise masterbuilder, I have laid the foundation, and another buildeth thereon. But let every man take heed how he buildeth thereupon.
+
+[epiphany-1-tue-iii]
+# SOURCE: King James Version (1611), 1 Corinthians 3:11-15
+!1 Cor. 3:11-15
+For other foundation can no man lay than that is laid, which is Jesus Christ. Now if any man build upon this foundation gold, silver, precious stones, wood, hay, stubble; every man's work shall be made manifest: for the day shall declare it, because it shall be revealed by fire; and the fire shall try every man's work of what sort it is. If any man's work abide which he hath built thereupon, he shall receive a reward. If any man's work shall be burned, he shall suffer loss: but he himself shall be saved; yet so as by fire.
+
+[epiphany-1-wed-i]
+# SOURCE: King James Version (1611), 1 Corinthians 4:1-4
+!1 Cor. 4:1-4
+Let a man so account of us, as of the ministers of Christ, and stewards of the mysteries of God. Moreover it is required in stewards, that a man be found faithful. But with me it is a very small thing that I should be judged of you, or of man's judgment: yea, I judge not mine own self. For I know nothing by myself; yet am I not hereby justified: but he that judgeth me is the Lord.
+
+[epiphany-1-wed-ii]
+# SOURCE: King James Version (1611), 1 Corinthians 4:5-7
+!1 Cor. 4:5-7
+Therefore judge nothing before the time, until the Lord come, who both will bring to light the hidden things of darkness, and will make manifest the counsels of the hearts: and then shall every man have praise of God. And these things, brethren, I have in a figure transferred to myself and to Apollos for your sakes; that ye might learn in us not to think of men above that which is written, that no one of you be puffed up for one against another. For who maketh thee to differ from another? and what hast thou that thou didst not receive? now if thou didst receive it, why dost thou glory, as if thou hadst not received it?
+
+[epiphany-1-wed-iii]
+# SOURCE: King James Version (1611), 1 Corinthians 4:14-17
+!1 Cor. 4:14-17
+I write not these things to shame you, but as my beloved sons I warn you. For though ye have ten thousand instructors in Christ, yet have ye not many fathers: for in Christ Jesus I have begotten you through the gospel. Wherefore I beseech you, be ye followers of me. For this cause have I sent unto you Timotheus, who is my beloved son, and faithful in the Lord, who shall bring you into remembrance of my ways which be in Christ, as I teach every where in every church.
+
+[epiphany-1-thu-i]
+# SOURCE: King James Version (1611), 1 Corinthians 6:1-4
+!1 Cor. 6:1-4
+Dare any of you, having a matter against another, go to law before the unjust, and not before the saints? Do ye not know that the saints shall judge the world? and if the world shall be judged by you, are ye unworthy to judge the smallest matters? Know ye not that we shall judge angels? how much more things that pertain to this life? If then ye have judgments of things pertaining to this life, set them to judge who are least esteemed in the church.
+
+[epiphany-1-thu-ii]
+# SOURCE: King James Version (1611), 1 Corinthians 6:12-15
+!1 Cor. 6:12-15
+All things are lawful unto me, but all things are not expedient: all things are lawful for me, but I will not be brought under the power of any. Meats for the belly, and the belly for meats: but God shall destroy both it and them. Now the body is not for fornication, but for the Lord; and the Lord for the body. And God hath both raised up the Lord, and will also raise up us by his own power. Know ye not that your bodies are the members of Christ? shall I then take the members of Christ, and make them the members of an harlot? God forbid.
+
+[epiphany-1-thu-iii]
+# SOURCE: King James Version (1611), 1 Corinthians 6:18-20
+!1 Cor. 6:18-20
+Flee fornication. Every sin that a man doeth is without the body; but he that committeth fornication sinneth against his own body. What? know ye not that your body is the temple of the Holy Ghost which is in you, which ye have of God, and ye are not your own? For ye are bought with a price: therefore glorify God in your body, and in your spirit, which are God's.
+
+[epiphany-1-fri-i]
+# SOURCE: King James Version (1611), 1 Corinthians 12:1-6
+!1 Cor. 12:1-6
+Now concerning spiritual gifts, brethren, I would not have you ignorant. Ye know that ye were Gentiles, carried away unto these dumb idols, even as ye were led. Wherefore I give you to understand, that no man speaking by the Spirit of God calleth Jesus accursed: and that no man can say that Jesus is the Lord, but by the Holy Ghost. Now there are diversities of gifts, but the same Spirit. And there are differences of administrations, but the same Lord. And there are diversities of operations, but it is the same God which worketh all in all.
+
+[epiphany-1-fri-ii]
+# SOURCE: King James Version (1611), 1 Corinthians 12:7-11
+!1 Cor. 12:7-11
+But the manifestation of the Spirit is given to every man to profit withal. For to one is given by the Spirit the word of wisdom; to another the word of knowledge by the same Spirit; to another faith by the same Spirit; to another the gifts of healing by the same Spirit; to another the working of miracles; to another prophecy; to another discerning of spirits; to another divers kinds of tongues; to another the interpretation of tongues: but all these worketh that one and the selfsame Spirit, dividing to every man severally as he will.
+
+[epiphany-1-fri-iii]
+# SOURCE: King James Version (1611), 1 Corinthians 12:12-14
+!1 Cor. 12:12-14
+For as the body is one, and hath many members, and all the members of that one body, being many, are one body: so also is Christ. For by one Spirit are we all baptized into one body, whether we be Jews or Gentiles, whether we be bond or free; and have been all made to drink into one Spirit. For the body is not one member, but many.
+
+[epiphany-1-sat-i]
+# SOURCE: King James Version (1611), 1 Corinthians 13:1-3
+!1 Cor. 13:1-3
+Though I speak with the tongues of men and of angels, and have not charity, I am become as sounding brass, or a tinkling cymbal. And though I have the gift of prophecy, and understand all mysteries, and all knowledge; and though I have all faith, so that I could remove mountains, and have not charity, I am nothing. And though I bestow all my goods to feed the poor, and though I give my body to be burned, and have not charity, it profiteth me nothing.
+
+[epiphany-1-sat-ii]
+# SOURCE: King James Version (1611), 1 Corinthians 13:4-7
+!1 Cor. 13:4-7
+Charity suffereth long, and is kind; charity envieth not; charity vaunteth not itself, is not puffed up, doth not behave itself unseemly, seeketh not her own, is not easily provoked, thinketh no evil; rejoiceth not in iniquity, but rejoiceth in the truth; beareth all things, believeth all things, hopeth all things, endureth all things.
+
+[epiphany-1-sat-iii]
+# SOURCE: King James Version (1611), 1 Corinthians 13:8-13
+!1 Cor. 13:8-13
+Charity never faileth: but whether there be prophecies, they shall fail; whether there be tongues, they shall cease; whether there be knowledge, it shall vanish away. For we know in part, and we prophesy in part. But when that which is perfect is come, then that which is in part shall be done away. When I was a child, I spake as a child, I understood as a child, I thought as a child: but when I became a man, I put away childish things. For now we see through a glass, darkly; but then face to face: now I know in part; but then shall I know even as also I am known. And now abideth faith, hope, charity, these three; but the greatest of these is charity.
+
+# --- Epiphany Week II (2 Corinthians) ---
+
+[epiphany-2-mon-i]
+# SOURCE: King James Version (1611), 2 Corinthians 2:1-4
+!2 Cor. 2:1-4
+But I determined this with myself, that I would not come again to you in heaviness. For if I make you sorry, who is he then that maketh me glad, but the same which is made sorry by me? And I wrote this same unto you, lest, when I came, I should have sorrow from them of whom I ought to rejoice; having confidence in you all, that my joy is the joy of you all. For out of much affliction and anguish of heart I wrote unto you with many tears; not that ye should be grieved, but that ye might know the love which I have more abundantly unto you.
+
+[epiphany-2-mon-ii]
+# SOURCE: King James Version (1611), 2 Corinthians 2:14-17
+!2 Cor. 2:14-17
+Now thanks be unto God, which always causeth us to triumph in Christ, and maketh manifest the savour of his knowledge by us in every place. For we are unto God a sweet savour of Christ, in them that are saved, and in them that perish: to the one we are the savour of death unto death; and to the other the savour of life unto life. And who is sufficient for these things? For we are not as many, which corrupt the word of God: but as of sincerity, but as of God, in the sight of God speak we in Christ.
+
+[epiphany-2-mon-iii]
+# SOURCE: King James Version (1611), 2 Corinthians 3:1-5
+!2 Cor. 3:1-5
+Do we begin again to commend ourselves? or need we, as some others, epistles of commendation to you, or letters of commendation from you? Ye are our epistle written in our hearts, known and read of all men: forasmuch as ye are manifestly declared to be the epistle of Christ ministered by us, written not with ink, but with the Spirit of the living God; not in tables of stone, but in fleshy tables of the heart. And such trust have we through Christ to God-ward: not that we are sufficient of ourselves to think any thing as of ourselves; but our sufficiency is of God.
+
+[epiphany-2-tue-i]
+# SOURCE: King James Version (1611), 2 Corinthians 3:6-9
+!2 Cor. 3:6-9
+Who also hath made us able ministers of the new testament; not of the letter, but of the spirit: for the letter killeth, but the spirit giveth life. But if the ministration of death, written and engraven in stones, was glorious, so that the children of Israel could not stedfastly behold the face of Moses for the glory of his countenance; which glory was to be done away: how shall not the ministration of the spirit be rather glorious? For if the ministration of condemnation be glory, much more doth the ministration of righteousness exceed in glory.
+
+[epiphany-2-tue-ii]
+# SOURCE: King James Version (1611), 2 Corinthians 3:12-15
+!2 Cor. 3:12-15
+Seeing then that we have such hope, we use great plainness of speech: and not as Moses, which put a vail over his face, that the children of Israel could not stedfastly look to the end of that which is abolished: but their minds were blinded: for until this day remaineth the same vail untaken away in the reading of the old testament; which vail is done away in Christ. But even unto this day, when Moses is read, the vail is upon their heart.
+
+[epiphany-2-tue-iii]
+# SOURCE: King James Version (1611), 2 Corinthians 3:16-18
+!2 Cor. 3:16-18
+Nevertheless when it shall turn to the Lord, the vail shall be taken away. Now the Lord is that Spirit: and where the Spirit of the Lord is, there is liberty. But we all, with open face beholding as in a glass the glory of the Lord, are changed into the same image from glory to glory, even as by the Spirit of the Lord.
+
+[epiphany-2-wed-i]
+# SOURCE: King James Version (1611), 2 Corinthians 4:1-4
+!2 Cor. 4:1-4
+Therefore seeing we have this ministry, as we have received mercy, we faint not; but have renounced the hidden things of dishonesty, not walking in craftiness, nor handling the word of God deceitfully; but by manifestation of the truth commending ourselves to every man's conscience in the sight of God. But if our gospel be hid, it is hid to them that are lost: in whom the god of this world hath blinded the minds of them which believe not, lest the light of the glorious gospel of Christ, who is the image of God, should shine unto them.
+
+[epiphany-2-wed-ii]
+# SOURCE: King James Version (1611), 2 Corinthians 4:5-9
+!2 Cor. 4:5-9
+For we preach not ourselves, but Christ Jesus the Lord; and ourselves your servants for Jesus' sake. For God, who commanded the light to shine out of darkness, hath shined in our hearts, to give the light of the knowledge of the glory of God in the face of Jesus Christ. But we have this treasure in earthen vessels, that the excellency of the power may be of God, and not of us. We are troubled on every side, yet not distressed; we are perplexed, but not in despair; persecuted, but not forsaken; cast down, but not destroyed.
+
+[epiphany-2-wed-iii]
+# SOURCE: King James Version (1611), 2 Corinthians 4:16-18
+!2 Cor. 4:16-18
+For which cause we faint not; but though our outward man perish, yet the inward man is renewed day by day. For our light affliction, which is but for a moment, worketh for us a far more exceeding and eternal weight of glory; while we look not at the things which are seen, but at the things which are not seen: for the things which are seen are temporal; but the things which are not seen are eternal.
+
+[epiphany-2-thu-i]
+# SOURCE: King James Version (1611), 2 Corinthians 5:1-5
+!2 Cor. 5:1-5
+For we know that if our earthly house of this tabernacle were dissolved, we have a building of God, an house not made with hands, eternal in the heavens. For in this we groan, earnestly desiring to be clothed upon with our house which is from heaven: if so be that being clothed we shall not be found naked. For we that are in this tabernacle do groan, being burdened: not for that we would be unclothed, but clothed upon, that mortality might be swallowed up of life. Now he that hath wrought us for the selfsame thing is God, who also hath given unto us the earnest of the Spirit.
+
+[epiphany-2-thu-ii]
+# SOURCE: King James Version (1611), 2 Corinthians 5:6-10
+!2 Cor. 5:6-10
+Therefore we are always confident, knowing that, whilst we are at home in the body, we are absent from the Lord: (for we walk by faith, not by sight:) we are confident, I say, and willing rather to be absent from the body, and to be present with the Lord. Wherefore we labour, that, whether present or absent, we may be accepted of him. For we must all appear before the judgment seat of Christ; that every one may receive the things done in his body, according to that he hath done, whether it be good or bad.
+
+[epiphany-2-thu-iii]
+# SOURCE: King James Version (1611), 2 Corinthians 5:17-21
+!2 Cor. 5:17-21
+Therefore if any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new. And all things are of God, who hath reconciled us to himself by Jesus Christ, and hath given to us the ministry of reconciliation; to wit, that God was in Christ, reconciling the world unto himself, not imputing their trespasses unto them; and hath committed unto us the word of reconciliation. Now then we are ambassadors for Christ, as though God did beseech you by us: we pray you in Christ's stead, be ye reconciled to God. For he hath made him to be sin for us, who knew no sin; that we might be made the righteousness of God in him.
+
+[epiphany-2-fri-i]
+# SOURCE: King James Version (1611), 2 Corinthians 6:1-4
+!2 Cor. 6:1-4
+We then, as workers together with him, beseech you also that ye receive not the grace of God in vain. (For he saith, I have heard thee in a time accepted, and in the day of salvation have I succoured thee: behold, now is the accepted time; behold, now is the day of salvation.) Giving no offence in any thing, that the ministry be not blamed: but in all things approving ourselves as the ministers of God, in much patience, in afflictions, in necessities, in distresses.
+
+[epiphany-2-fri-ii]
+# SOURCE: King James Version (1611), 2 Corinthians 6:14-16
+!2 Cor. 6:14-16
+Be ye not unequally yoked together with unbelievers: for what fellowship hath righteousness with unrighteousness? and what communion hath light with darkness? And what concord hath Christ with Belial? or what part hath he that believeth with an infidel? And what agreement hath the temple of God with idols? for ye are the temple of the living God; as God hath said, I will dwell in them, and walk in them; and I will be their God, and they shall be my people.
+
+[epiphany-2-fri-iii]
+# SOURCE: King James Version (1611), 2 Corinthians 7:1-3
+!2 Cor. 7:1-3
+Having therefore these promises, dearly beloved, let us cleanse ourselves from all filthiness of the flesh and spirit, perfecting holiness in the fear of God. Receive us; we have wronged no man, we have corrupted no man, we have defrauded no man. I speak not this to condemn you: for I have said before, that ye are in our hearts to die and live with you.
+
+[epiphany-2-sat-i]
+# SOURCE: King James Version (1611), 2 Corinthians 9:6-8
+!2 Cor. 9:6-8
+But this I say, He which soweth sparingly shall reap also sparingly; and he which soweth bountifully shall reap also bountifully. Every man according as he purposeth in his heart, so let him give; not grudgingly, or of necessity: for God loveth a cheerful giver. And God is able to make all grace abound toward you; that ye, always having all sufficiency in all things, may abound to every good work.
+
+[epiphany-2-sat-ii]
+# SOURCE: King James Version (1611), 2 Corinthians 12:7-10
+!2 Cor. 12:7-10
+And lest I should be exalted above measure through the abundance of the revelations, there was given to me a thorn in the flesh, the messenger of Satan to buffet me, lest I should be exalted above measure. For this thing I besought the Lord thrice, that it might depart from me. And he said unto me, My grace is sufficient for thee: for my strength is made perfect in weakness. Most gladly therefore will I rather glory in my infirmities, that the power of Christ may rest upon me. Therefore I take pleasure in infirmities, in reproaches, in necessities, in persecutions, in distresses for Christ's sake: for when I am weak, then am I strong.
+
+[epiphany-2-sat-iii]
+# SOURCE: King James Version (1611), 2 Corinthians 13:11-14
+!2 Cor. 13:11-14
+Finally, brethren, farewell. Be perfect, be of good comfort, be of one mind, live in peace; and the God of love and peace shall be with you. Greet one another with an holy kiss. All the saints salute you. The grace of the Lord Jesus Christ, and the love of God, and the communion of the Holy Ghost, be with you all. Amen.
+
+# --- Epiphany Week III (Galatians) ---
+
+[epiphany-3-mon-i]
+# SOURCE: King James Version (1611), Galatians 2:1-4
+!Gal. 2:1-4
+Then fourteen years after I went up again to Jerusalem with Barnabas, and took Titus with me also. And I went up by revelation, and communicated unto them that gospel which I preach among the Gentiles, but privately to them which were of reputation, lest by any means I should run, or had run, in vain. But neither Titus, who was with me, being a Greek, was compelled to be circumcised: and that because of false brethren unawares brought in, who came in privily to spy out our liberty which we have in Christ Jesus, that they might bring us into bondage.
+
+[epiphany-3-mon-ii]
+# SOURCE: King James Version (1611), Galatians 2:16-18
+!Gal. 2:16-18
+Knowing that a man is not justified by the works of the law, but by the faith of Jesus Christ, even we have believed in Jesus Christ, that we might be justified by the faith of Christ, and not by the works of the law: for by the works of the law shall no flesh be justified. But if, while we seek to be justified by Christ, we ourselves also are found sinners, is therefore Christ the minister of sin? God forbid. For if I build again the things which I destroyed, I make myself a transgressor.
+
+[epiphany-3-mon-iii]
+# SOURCE: King James Version (1611), Galatians 2:19-21
+!Gal. 2:19-21
+For I through the law am dead to the law, that I might live unto God. I am crucified with Christ: nevertheless I live; yet not I, but Christ liveth in me: and the life which I now live in the flesh I live by the faith of the Son of God, who loved me, and gave himself for me. I do not frustrate the grace of God: for if righteousness come by the law, then Christ is dead in vain.
+
+[epiphany-3-tue-i]
+# SOURCE: King James Version (1611), Galatians 3:1-5
+!Gal. 3:1-5
+O foolish Galatians, who hath bewitched you, that ye should not obey the truth, before whose eyes Jesus Christ hath been evidently set forth, crucified among you? This only would I learn of you, Received ye the Spirit by the works of the law, or by the hearing of faith? Are ye so foolish? having begun in the Spirit, are ye now made perfect by the flesh? Have ye suffered so many things in vain? if it be yet in vain. He therefore that ministereth to you the Spirit, and worketh miracles among you, doeth he it by the works of the law, or by the hearing of faith?
+
+[epiphany-3-tue-ii]
+# SOURCE: King James Version (1611), Galatians 3:6-9
+!Gal. 3:6-9
+Even as Abraham believed God, and it was accounted to him for righteousness. Know ye therefore that they which are of faith, the same are the children of Abraham. And the scripture, foreseeing that God would justify the heathen through faith, preached before the gospel unto Abraham, saying, In thee shall all nations be blessed. So then they which be of faith are blessed with faithful Abraham.
+
+[epiphany-3-tue-iii]
+# SOURCE: King James Version (1611), Galatians 3:26-29
+!Gal. 3:26-29
+For ye are all the children of God by faith in Christ Jesus. For as many of you as have been baptized into Christ have put on Christ. There is neither Jew nor Greek, there is neither bond nor free, there is neither male nor female: for ye are all one in Christ Jesus. And if ye be Christ's, then are ye Abraham's seed, and heirs according to the promise.
+
+[epiphany-3-wed-i]
+# SOURCE: King James Version (1611), Galatians 4:1-5
+!Gal. 4:1-5
+Now I say, That the heir, as long as he is a child, differeth nothing from a servant, though he be lord of all; but is under tutors and governors until the time appointed of the father. Even so we, when we were children, were in bondage under the elements of the world: but when the fulness of the time was come, God sent forth his Son, made of a woman, made under the law, to redeem them that were under the law, that we might receive the adoption of sons.
+
+[epiphany-3-wed-ii]
+# SOURCE: King James Version (1611), Galatians 4:6-9
+!Gal. 4:6-9
+And because ye are sons, God hath sent forth the Spirit of his Son into your hearts, crying, Abba, Father. Wherefore thou art no more a servant, but a son; and if a son, then an heir of God through Christ. Howbeit then, when ye knew not God, ye did service unto them which by nature are no gods. But now, after that ye have known God, or rather are known of God, how turn ye again to the weak and beggarly elements, whereunto ye desire again to be in bondage?
+
+[epiphany-3-wed-iii]
+# SOURCE: King James Version (1611), Galatians 4:26-31
+!Gal. 4:26-31
+But Jerusalem which is above is free, which is the mother of us all. For it is written, Rejoice, thou barren that bearest not; break forth and cry, thou that travailest not: for the desolate hath many more children than she which hath an husband. Now we, brethren, as Isaac was, are the children of promise. But as then he that was born after the flesh persecuted him that was born after the Spirit, even so it is now. Nevertheless what saith the scripture? Cast out the bondwoman and her son: for the son of the bondwoman shall not be heir with the son of the freewoman. So then, brethren, we are not children of the bondwoman, but of the free.
+
+[epiphany-3-thu-i]
+# SOURCE: King James Version (1611), Galatians 5:1-6
+!Gal. 5:1-6
+Stand fast therefore in the liberty wherewith Christ hath made us free, and be not entangled again with the yoke of bondage. Behold, I Paul say unto you, that if ye be circumcised, Christ shall profit you nothing. For I testify again to every man that is circumcised, that he is a debtor to do the whole law. Christ is become of no effect unto you, whosoever of you are justified by the law; ye are fallen from grace. For we through the Spirit wait for the hope of righteousness by faith. For in Jesus Christ neither circumcision availeth any thing, nor uncircumcision; but faith which worketh by love.
+
+[epiphany-3-thu-ii]
+# SOURCE: King James Version (1611), Galatians 5:13-16
+!Gal. 5:13-16
+For, brethren, ye have been called unto liberty; only use not liberty for an occasion to the flesh, but by love serve one another. For all the law is fulfilled in one word, even in this; Thou shalt love thy neighbour as thyself. But if ye bite and devour one another, take heed that ye be not consumed one of another. This I say then, Walk in the Spirit, and ye shall not fulfil the lust of the flesh.
+
+[epiphany-3-thu-iii]
+# SOURCE: King James Version (1611), Galatians 5:22-26
+!Gal. 5:22-26
+But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith, meekness, temperance: against such there is no law. And they that are Christ's have crucified the flesh with the affections and lusts. If we live in the Spirit, let us also walk in the Spirit. Let us not be desirous of vain glory, provoking one another, envying one another.
+
+[epiphany-3-fri-i]
+# SOURCE: King James Version (1611), Galatians 6:1-5
+!Gal. 6:1-5
+Brethren, if a man be overtaken in a fault, ye which are spiritual, restore such an one in the spirit of meekness; considering thyself, lest thou also be tempted. Bear ye one another's burdens, and so fulfil the law of Christ. For if a man think himself to be something, when he is nothing, he deceiveth himself. But let every man prove his own work, and then shall he have rejoicing in himself alone, and not in another. For every man shall bear his own burden.
+
+[epiphany-3-fri-ii]
+# SOURCE: King James Version (1611), Galatians 6:6-10
+!Gal. 6:6-10
+Let him that is taught in the word communicate unto him that teacheth in all good things. Be not deceived; God is not mocked: for whatsoever a man soweth, that shall he also reap. For he that soweth to his flesh shall of the flesh reap corruption; but he that soweth to the Spirit shall of the Spirit reap life everlasting. And let us not be weary in well doing: for in due season we shall reap, if we faint not. As we have therefore opportunity, let us do good unto all men, especially unto them who are of the household of faith.
+
+[epiphany-3-fri-iii]
+# SOURCE: King James Version (1611), Galatians 6:14-18
+!Gal. 6:14-18
+But God forbid that I should glory, save in the cross of our Lord Jesus Christ, by whom the world is crucified unto me, and I unto the world. For in Christ Jesus neither circumcision availeth any thing, nor uncircumcision, but a new creature. And as many as walk according to this rule, peace be on them, and mercy, and upon the Israel of God. From henceforth let no man trouble me: for I bear in my body the marks of the Lord Jesus. Brethren, the grace of our Lord Jesus Christ be with your spirit. Amen.
+
+[epiphany-3-sat-i]
+# SOURCE: King James Version (1611), Galatians 1:11-14
+!Gal. 1:11-14
+But I certify you, brethren, that the gospel which was preached of me is not after man. For I neither received it of man, neither was I taught it, but by the revelation of Jesus Christ. For ye have heard of my conversation in time past in the Jews' religion, how that beyond measure I persecuted the church of God, and wasted it: and profited in the Jews' religion above many my equals in mine own nation, being more exceedingly zealous of the traditions of my fathers.
+
+[epiphany-3-sat-ii]
+# SOURCE: King James Version (1611), Galatians 1:15-19
+!Gal. 1:15-19
+But when it pleased God, who separated me from my mother's womb, and called me by his grace, to reveal his Son in me, that I might preach him among the heathen; immediately I conferred not with flesh and blood: neither went I up to Jerusalem to them which were apostles before me; but I went into Arabia, and returned again unto Damascus. Then after three years I went up to Jerusalem to see Peter, and abode with him fifteen days. But other of the apostles saw I none, save James the Lord's brother.
+
+[epiphany-3-sat-iii]
+# SOURCE: King James Version (1611), Galatians 1:20-24
+!Gal. 1:20-24
+Now the things which I write unto you, behold, before God, I lie not. Afterwards I came into the regions of Syria and Cilicia; and was unknown by face unto the churches of Judaea which were in Christ: but they had heard only, That he which persecuted us in times past now preacheth the faith which once he destroyed. And they glorified God in me.
+
+# --- Epiphany Week IV (Ephesians) ---
+
+[epiphany-4-mon-i]
+# SOURCE: King James Version (1611), Ephesians 2:1-5
+!Ephes. 2:1-5
+And you hath he quickened, who were dead in trespasses and sins; wherein in time past ye walked according to the course of this world, according to the prince of the power of the air, the spirit that now worketh in the children of disobedience: among whom also we all had our conversation in times past in the lusts of our flesh, fulfilling the desires of the flesh and of the mind; and were by nature the children of wrath, even as others. But God, who is rich in mercy, for his great love wherewith he loved us, even when we were dead in sins, hath quickened us together with Christ, (by grace ye are saved;)
+
+[epiphany-4-mon-ii]
+# SOURCE: King James Version (1611), Ephesians 2:6-10
+!Ephes. 2:6-10
+And hath raised us up together, and made us sit together in heavenly places in Christ Jesus: that in the ages to come he might shew the exceeding riches of his grace in his kindness toward us through Christ Jesus. For by grace are ye saved through faith; and that not of yourselves: it is the gift of God: not of works, lest any man should boast. For we are his workmanship, created in Christ Jesus unto good works, which God hath before ordained that we should walk in them.
+
+[epiphany-4-mon-iii]
+# SOURCE: King James Version (1611), Ephesians 2:19-22
+!Ephes. 2:19-22
+Now therefore ye are no more strangers and foreigners, but fellowcitizens with the saints, and of the household of God; and are built upon the foundation of the apostles and prophets, Jesus Christ himself being the chief corner stone; in whom all the building fitly framed together groweth unto an holy temple in the Lord: in whom ye also are builded together for an habitation of God through the Spirit.
+
+[epiphany-4-tue-i]
+# SOURCE: King James Version (1611), Ephesians 3:1-6
+!Ephes. 3:1-6
+For this cause I Paul, the prisoner of Jesus Christ for you Gentiles, if ye have heard of the dispensation of the grace of God which is given me to you-ward: how that by revelation he made known unto me the mystery; (as I wrote afore in few words, whereby, when ye read, ye may understand my knowledge in the mystery of Christ) which in other ages was not made known unto the sons of men, as it is now revealed unto his holy apostles and prophets by the Spirit; that the Gentiles should be fellowheirs, and of the same body, and partakers of his promise in Christ by the gospel.
+
+[epiphany-4-tue-ii]
+# SOURCE: King James Version (1611), Ephesians 3:14-17
+!Ephes. 3:14-17
+For this cause I bow my knees unto the Father of our Lord Jesus Christ, of whom the whole family in heaven and earth is named, that he would grant you, according to the riches of his glory, to be strengthened with might by his Spirit in the inner man; that Christ may dwell in your hearts by faith; that ye, being rooted and grounded in love,
+
+[epiphany-4-tue-iii]
+# SOURCE: King James Version (1611), Ephesians 3:18-21
+!Ephes. 3:18-21
+May be able to comprehend with all saints what is the breadth, and length, and depth, and height; and to know the love of Christ, which passeth knowledge, that ye might be filled with all the fulness of God. Now unto him that is able to do exceeding abundantly above all that we ask or think, according to the power that worketh in us, unto him be glory in the church by Christ Jesus throughout all ages, world without end. Amen.
+
+[epiphany-4-wed-i]
+# SOURCE: King James Version (1611), Ephesians 4:1-6
+!Ephes. 4:1-6
+I therefore, the prisoner of the Lord, beseech you that ye walk worthy of the vocation wherewith ye are called, with all lowliness and meekness, with longsuffering, forbearing one another in love; endeavouring to keep the unity of the Spirit in the bond of peace. There is one body, and one Spirit, even as ye are called in one hope of your calling; one Lord, one faith, one baptism, one God and Father of all, who is above all, and through all, and in you all.
+
+[epiphany-4-wed-ii]
+# SOURCE: King James Version (1611), Ephesians 4:7-12
+!Ephes. 4:7-12
+But unto every one of us is given grace according to the measure of the gift of Christ. Wherefore he saith, When he ascended up on high, he led captivity captive, and gave gifts unto men. (Now that he ascended, what is it but that he also descended first into the lower parts of the earth? He that descended is the same also that ascended up far above all heavens, that he might fill all things.) And he gave some, apostles; and some, prophets; and some, evangelists; and some, pastors and teachers; for the perfecting of the saints, for the work of the ministry, for the edifying of the body of Christ.
+
+[epiphany-4-wed-iii]
+# SOURCE: King James Version (1611), Ephesians 4:22-28
+!Ephes. 4:22-28
+That ye put off concerning the former conversation the old man, which is corrupt according to the deceitful lusts; and be renewed in the spirit of your mind; and that ye put on the new man, which after God is created in righteousness and true holiness. Wherefore putting away lying, speak every man truth with his neighbour: for we are members one of another. Be ye angry, and sin not: let not the sun go down upon your wrath: neither give place to the devil. Let him that stole steal no more: but rather let him labour, working with his hands the thing which is good, that he may have to give to him that needeth.
+
+[epiphany-4-thu-i]
+# SOURCE: King James Version (1611), Ephesians 5:1-5
+!Ephes. 5:1-5
+Be ye therefore followers of God, as dear children; and walk in love, as Christ also hath loved us, and hath given himself for us an offering and a sacrifice to God for a sweetsmelling savour. But fornication, and all uncleanness, or covetousness, let it not be once named among you, as becometh saints; neither filthiness, nor foolish talking, nor jesting, which are not convenient: but rather giving of thanks. For this ye know, that no whoremonger, nor unclean person, nor covetous man, who is an idolater, hath any inheritance in the kingdom of Christ and of God.
+
+[epiphany-4-thu-ii]
+# SOURCE: King James Version (1611), Ephesians 5:8-14
+!Ephes. 5:8-14
+For ye were sometimes darkness, but now are ye light in the Lord: walk as children of light: (for the fruit of the Spirit is in all goodness and righteousness and truth;) proving what is acceptable unto the Lord. And have no fellowship with the unfruitful works of darkness, but rather reprove them. For it is a shame even to speak of those things which are done of them in secret. But all things that are reproved are made manifest by the light: for whatsoever doth make manifest is light. Wherefore he saith, Awake thou that sleepest, and arise from the dead, and Christ shall give thee light.
+
+[epiphany-4-thu-iii]
+# SOURCE: King James Version (1611), Ephesians 5:15-21
+!Ephes. 5:15-21
+See then that ye walk circumspectly, not as fools, but as wise, redeeming the time, because the days are evil. Wherefore be ye not unwise, but understanding what the will of the Lord is. And be not drunk with wine, wherein is excess; but be filled with the Spirit; speaking to yourselves in psalms and hymns and spiritual songs, singing and making melody in your heart to the Lord; giving thanks always for all things unto God and the Father in the name of our Lord Jesus Christ; submitting yourselves one to another in the fear of God.
+
+[epiphany-4-fri-i]
+# SOURCE: King James Version (1611), Ephesians 6:1-4
+!Ephes. 6:1-4
+Children, obey your parents in the Lord: for this is right. Honour thy father and mother; which is the first commandment with promise; that it may be well with thee, and thou mayest live long on the earth. And, ye fathers, provoke not your children to wrath: but bring them up in the nurture and admonition of the Lord.
+
+[epiphany-4-fri-ii]
+# SOURCE: King James Version (1611), Ephesians 6:10-13
+!Ephes. 6:10-13
+Finally, my brethren, be strong in the Lord, and in the power of his might. Put on the whole armour of God, that ye may be able to stand against the wiles of the devil. For we wrestle not against flesh and blood, but against principalities, against powers, against the rulers of the darkness of this world, against spiritual wickedness in high places. Wherefore take unto you the whole armour of God, that ye may be able to withstand in the evil day, and having done all, to stand.
+
+[epiphany-4-fri-iii]
+# SOURCE: King James Version (1611), Ephesians 6:14-18
+!Ephes. 6:14-18
+Stand therefore, having your loins girt about with truth, and having on the breastplate of righteousness; and your feet shod with the preparation of the gospel of peace; above all, taking the shield of faith, wherewith ye shall be able to quench all the fiery darts of the wicked. And take the helmet of salvation, and the sword of the Spirit, which is the word of God: praying always with all prayer and supplication in the Spirit, and watching thereunto with all perseverance and supplication for all saints.
+
+[epiphany-4-sat-i]
+# SOURCE: King James Version (1611), Ephesians 1:15-18
+!Ephes. 1:15-18
+Wherefore I also, after I heard of your faith in the Lord Jesus, and love unto all the saints, cease not to give thanks for you, making mention of you in my prayers; that the God of our Lord Jesus Christ, the Father of glory, may give unto you the spirit of wisdom and revelation in the knowledge of him: the eyes of your understanding being enlightened; that ye may know what is the hope of his calling, and what the riches of the glory of his inheritance in the saints,
+
+[epiphany-4-sat-ii]
+# SOURCE: King James Version (1611), Ephesians 1:19-23
+!Ephes. 1:19-23
+And what is the exceeding greatness of his power to us-ward who believe, according to the working of his mighty power, which he wrought in Christ, when he raised him from the dead, and set him at his own right hand in the heavenly places, far above all principality, and power, and might, and dominion, and every name that is named, not only in this world, but also in that which is to come: and hath put all things under his feet, and gave him to be the head over all things to the church, which is his body, the fulness of him that filleth all in all.
+
+[epiphany-4-sat-iii]
+# SOURCE: King James Version (1611), Ephesians 6:21-24
+!Ephes. 6:21-24
+But that ye also may know my affairs, and how I do, Tychicus, a beloved brother and faithful minister in the Lord, shall make known to you all things: whom I have sent unto you for the same purpose, that ye might know our affairs, and that he might comfort your hearts. Peace be to the brethren, and love with faith, from God the Father and the Lord Jesus Christ. Grace be with all them that love our Lord Jesus Christ in sincerity. Amen.
+
+# --- Epiphany Week V (Philippians & Colossians) ---
+
+[epiphany-5-mon-i]
+# SOURCE: King James Version (1611), Philippians 2:1-4
+!Phil. 2:1-4
+If there be therefore any consolation in Christ, if any comfort of love, if any fellowship of the Spirit, if any bowels and mercies, fulfil ye my joy, that ye be likeminded, having the same love, being of one accord, of one mind. Let nothing be done through strife or vainglory; but in lowliness of mind let each esteem other better than themselves. Look not every man on his own things, but every man also on the things of others.
+
+[epiphany-5-mon-ii]
+# SOURCE: King James Version (1611), Philippians 2:5-8
+!Phil. 2:5-8
+Let this mind be in you, which was also in Christ Jesus: who, being in the form of God, thought it not robbery to be equal with God: but made himself of no reputation, and took upon him the form of a servant, and was made in the likeness of men: and being found in fashion as a man, he humbled himself, and became obedient unto death, even the death of the cross.
+
+[epiphany-5-mon-iii]
+# SOURCE: King James Version (1611), Philippians 2:9-13
+!Phil. 2:9-13
+Wherefore God also hath highly exalted him, and given him a name which is above every name: that at the name of Jesus every knee should bow, of things in heaven, and things in earth, and things under the earth; and that every tongue should confess that Jesus Christ is Lord, to the glory of God the Father. Wherefore, my beloved, as ye have always obeyed, not as in my presence only, but now much more in my absence, work out your own salvation with fear and trembling. For it is God which worketh in you both to will and to do of his good pleasure.
+
+[epiphany-5-tue-i]
+# SOURCE: King James Version (1611), Philippians 3:7-11
+!Phil. 3:7-11
+But what things were gain to me, those I counted loss for Christ. Yea doubtless, and I count all things but loss for the excellency of the knowledge of Christ Jesus my Lord: for whom I have suffered the loss of all things, and do count them but dung, that I may win Christ, and be found in him, not having mine own righteousness, which is of the law, but that which is through the faith of Christ, the righteousness which is of God by faith: that I may know him, and the power of his resurrection, and the fellowship of his sufferings, being made conformable unto his death; if by any means I might attain unto the resurrection of the dead.
+
+[epiphany-5-tue-ii]
+# SOURCE: King James Version (1611), Philippians 3:12-16
+!Phil. 3:12-16
+Not as though I had already attained, either were already perfect: but I follow after, if that I may apprehend that for which also I am apprehended of Christ Jesus. Brethren, I count not myself to have apprehended: but this one thing I do, forgetting those things which are behind, and reaching forth unto those things which are before, I press toward the mark for the prize of the high calling of God in Christ Jesus. Let us therefore, as many as be perfect, be thus minded: and if in any thing ye be otherwise minded, God shall reveal even this unto you. Nevertheless, whereto we have already attained, let us walk by the same rule, let us mind the same thing.
+
+[epiphany-5-tue-iii]
+# SOURCE: King James Version (1611), Philippians 3:17-21
+!Phil. 3:17-21
+Brethren, be followers together of me, and mark them which walk so as ye have us for an ensample. (For many walk, of whom I have told you often, and now tell you even weeping, that they are the enemies of the cross of Christ: whose end is destruction, whose God is their belly, and whose glory is in their shame, who mind earthly things.) For our conversation is in heaven; from whence also we look for the Saviour, the Lord Jesus Christ: who shall change our vile body, that it may be fashioned like unto his glorious body, according to the working whereby he is able even to subdue all things unto himself.
+
+[epiphany-5-wed-i]
+# SOURCE: King James Version (1611), Philippians 4:4-7
+!Phil. 4:4-7
+Rejoice in the Lord alway: and again I say, Rejoice. Let your moderation be known unto all men. The Lord is at hand. Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God. And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.
+
+[epiphany-5-wed-ii]
+# SOURCE: King James Version (1611), Philippians 4:8-10
+!Phil. 4:8-10
+Finally, brethren, whatsoever things are true, whatsoever things are honest, whatsoever things are just, whatsoever things are pure, whatsoever things are lovely, whatsoever things are of good report; if there be any virtue, and if there be any praise, think on these things. Those things, which ye have both learned, and received, and heard, and seen in me, do: and the God of peace shall be with you. But I rejoiced in the Lord greatly, that now at the last your care of me hath flourished again; wherein ye were also careful, but ye lacked opportunity.
+
+[epiphany-5-wed-iii]
+# SOURCE: King James Version (1611), Philippians 4:11-14
+!Phil. 4:11-14
+Not that I speak in respect of want: for I have learned, in whatsoever state I am, therewith to be content. I know both how to be abased, and I know how to abound: every where and in all things I am instructed both to be full and to be hungry, both to abound and to suffer need. I can do all things through Christ which strengtheneth me. Notwithstanding ye have well done, that ye did communicate with my affliction.
+
+[epiphany-5-thu-i]
+# SOURCE: King James Version (1611), Colossians 1:1-6
+!Col. 1:1-6
+Paul, an apostle of Jesus Christ by the will of God, and Timotheus our brother, to the saints and faithful brethren in Christ which are at Colosse: Grace be unto you, and peace, from God our Father and the Lord Jesus Christ. We give thanks to God and the Father of our Lord Jesus Christ, praying always for you, since we heard of your faith in Christ Jesus, and of the love which ye have to all the saints, for the hope which is laid up for you in heaven, whereof ye heard before in the word of the truth of the gospel; which is come unto you, as it is in all the world; and bringeth forth fruit, as it doth also in you, since the day ye heard of it, and knew the grace of God in truth.
+
+[epiphany-5-thu-ii]
+# SOURCE: King James Version (1611), Colossians 1:12-17
+!Col. 1:12-17
+Giving thanks unto the Father, which hath made us meet to be partakers of the inheritance of the saints in light: who hath delivered us from the power of darkness, and hath translated us into the kingdom of his dear Son: in whom we have redemption through his blood, even the forgiveness of sins: who is the image of the invisible God, the firstborn of every creature: for by him were all things created, that are in heaven, and that are in earth, visible and invisible, whether they be thrones, or dominions, or principalities, or powers: all things were created by him, and for him: and he is before all things, and by him all things consist.
+
+[epiphany-5-thu-iii]
+# SOURCE: King James Version (1611), Colossians 1:18-20
+!Col. 1:18-20
+And he is the head of the body, the church: who is the beginning, the firstborn from the dead; that in all things he might have the preeminence. For it pleased the Father that in him should all fulness dwell; and, having made peace through the blood of his cross, by him to reconcile all things unto himself; by him, I say, whether they be things in earth, or things in heaven.
+
+[epiphany-5-fri-i]
+# SOURCE: King James Version (1611), Colossians 2:6-10
+!Col. 2:6-10
+As ye have therefore received Christ Jesus the Lord, so walk ye in him: rooted and built up in him, and stablished in the faith, as ye have been taught, abounding therein with thanksgiving. Beware lest any man spoil you through philosophy and vain deceit, after the tradition of men, after the rudiments of the world, and not after Christ. For in him dwelleth all the fulness of the Godhead bodily. And ye are complete in him, which is the head of all principality and power.
+
+[epiphany-5-fri-ii]
+# SOURCE: King James Version (1611), Colossians 2:11-15
+!Col. 2:11-15
+In whom also ye are circumcised with the circumcision made without hands, in putting off the body of the sins of the flesh by the circumcision of Christ: buried with him in baptism, wherein also ye are risen with him through the faith of the operation of God, who hath raised him from the dead. And you, being dead in your sins and the uncircumcision of your flesh, hath he quickened together with him, having forgiven you all trespasses; blotting out the handwriting of ordinances that was against us, which was contrary to us, and took it out of the way, nailing it to his cross; and having spoiled principalities and powers, he made a shew of them openly, triumphing over them in it.
+
+[epiphany-5-fri-iii]
+# SOURCE: King James Version (1611), Colossians 3:1-4
+!Col. 3:1-4
+If ye then be risen with Christ, seek those things which are above, where Christ sitteth on the right hand of God. Set your affection on things above, not on things on the earth. For ye are dead, and your life is hid with Christ in God. When Christ, who is our life, shall appear, then shall ye also appear with him in glory.
+
+[epiphany-5-sat-i]
+# SOURCE: King James Version (1611), Colossians 3:12-15
+!Col. 3:12-15
+Put on therefore, as the elect of God, holy and beloved, bowels of mercies, kindness, humbleness of mind, meekness, longsuffering; forbearing one another, and forgiving one another, if any man have a quarrel against any: even as Christ forgave you, so also do ye. And above all these things put on charity, which is the bond of perfectness. And let the peace of God rule in your hearts, to the which also ye are called in one body; and be ye thankful.
+
+[epiphany-5-sat-ii]
+# SOURCE: King James Version (1611), Colossians 3:16, 17
+!Col. 3:16, 17
+Let the word of Christ dwell in you richly in all wisdom; teaching and admonishing one another in psalms and hymns and spiritual songs, singing with grace in your hearts to the Lord. And whatsoever ye do in word or deed, do all in the name of the Lord Jesus, giving thanks to God and the Father by him.
+
+[epiphany-5-sat-iii]
+# SOURCE: King James Version (1611), Colossians 4:2-6
+!Col. 4:2-6
+Continue in prayer, and watch in the same with thanksgiving; withal praying also for us, that God would open unto us a door of utterance, to speak the mystery of Christ, for which I am also in bonds: that I may make it manifest, as I ought to speak. Walk in wisdom toward them that are without, redeeming the time. Let your speech be alway with grace, seasoned with salt, that ye may know how ye ought to answer every man.
+
+# --- Epiphany Week VI (Thessalonians, Timothy, Titus & Hebrews) ---
+
+[epiphany-6-mon-i]
+# SOURCE: King James Version (1611), 1 Thessalonians 1:1-5
+!1 Thess. 1:1-5
+Paul, and Silvanus, and Timotheus, unto the church of the Thessalonians which is in God the Father and in the Lord Jesus Christ: Grace be unto you, and peace, from God our Father, and the Lord Jesus Christ. We give thanks to God always for you all, making mention of you in our prayers; remembering without ceasing your work of faith, and labour of love, and patience of hope in our Lord Jesus Christ, in the sight of God and our Father; knowing, brethren beloved, your election of God. For our gospel came not unto you in word only, but also in power, and in the Holy Ghost, and in much assurance; as ye know what manner of men we were among you for your sake.
+
+[epiphany-6-mon-ii]
+# SOURCE: King James Version (1611), 1 Thessalonians 1:6-10
+!1 Thess. 1:6-10
+And ye became followers of us, and of the Lord, having received the word in much affliction, with joy of the Holy Ghost: so that ye were ensamples to all that believe in Macedonia and Achaia. For from you sounded out the word of the Lord not only in Macedonia and Achaia, but also in every place your faith to God-ward is spread abroad; so that we need not to speak any thing. For they themselves shew of us what manner of entering in we had unto you, and how ye turned to God from idols to serve the living and true God; and to wait for his Son from heaven, whom he raised from the dead, even Jesus, which delivered us from the wrath to come.
+
+[epiphany-6-mon-iii]
+# SOURCE: King James Version (1611), 1 Thessalonians 4:1-5
+!1 Thess. 4:1-5
+Furthermore then we beseech you, brethren, and exhort you by the Lord Jesus, that as ye have received of us how ye ought to walk and to please God, so ye would abound more and more. For ye know what commandments we gave you by the Lord Jesus. For this is the will of God, even your sanctification, that ye should abstain from fornication: that every one of you should know how to possess his vessel in sanctification and honour; not in the lust of concupiscence, even as the Gentiles which know not God.
+
+[epiphany-6-tue-i]
+# SOURCE: King James Version (1611), 1 Thessalonians 5:1-6
+!1 Thess. 5:1-6
+But of the times and the seasons, brethren, ye have no need that I write unto you. For yourselves know perfectly that the day of the Lord so cometh as a thief in the night. For when they shall say, Peace and safety; then sudden destruction cometh upon them, as travail upon a woman with child; and they shall not escape. But ye, brethren, are not in darkness, that that day should overtake you as a thief. Ye are all the children of light, and the children of the day: we are not of the night, nor of darkness. Therefore let us not sleep, as do others; but let us watch and be sober.
+
+[epiphany-6-tue-ii]
+# SOURCE: King James Version (1611), 1 Thessalonians 5:14-18
+!1 Thess. 5:14-18
+Now we exhort you, brethren, warn them that are unruly, comfort the feebleminded, support the weak, be patient toward all men. See that none render evil for evil unto any man; but ever follow that which is good, both among yourselves, and to all men. Rejoice evermore. Pray without ceasing. In every thing give thanks: for this is the will of God in Christ Jesus concerning you.
+
+[epiphany-6-tue-iii]
+# SOURCE: King James Version (1611), 1 Thessalonians 5:19-24
+!1 Thess. 5:19-24
+Quench not the Spirit. Despise not prophesyings. Prove all things; hold fast that which is good. Abstain from all appearance of evil. And the very God of peace sanctify you wholly; and I pray God your whole spirit and soul and body be preserved blameless unto the coming of our Lord Jesus Christ. Faithful is he that calleth you, who also will do it.
+
+[epiphany-6-wed-i]
+# SOURCE: King James Version (1611), 2 Thessalonians 1:1-4
+!2 Thess. 1:1-4
+Paul, and Silvanus, and Timotheus, unto the church of the Thessalonians in God our Father and the Lord Jesus Christ: Grace unto you, and peace, from God our Father and the Lord Jesus Christ. We are bound to thank God always for you, brethren, as it is meet, because that your faith groweth exceedingly, and the charity of every one of you all toward each other aboundeth; so that we ourselves glory in you in the churches of God for your patience and faith in all your persecutions and tribulations that ye endure.
+
+[epiphany-6-wed-ii]
+# SOURCE: King James Version (1611), 2 Thessalonians 2:13-17
+!2 Thess. 2:13-17
+But we are bound to give thanks alway to God for you, brethren beloved of the Lord, because God hath from the beginning chosen you to salvation through sanctification of the Spirit and belief of the truth: whereunto he called you by our gospel, to the obtaining of the glory of our Lord Jesus Christ. Therefore, brethren, stand fast, and hold the traditions which ye have been taught, whether by word, or our epistle. Now our Lord Jesus Christ himself, and God, even our Father, which hath loved us, and hath given us everlasting consolation and good hope through grace, comfort your hearts, and stablish you in every good word and work.
+
+[epiphany-6-wed-iii]
+# SOURCE: King James Version (1611), 2 Thessalonians 3:1-5
+!2 Thess. 3:1-5
+Finally, brethren, pray for us, that the word of the Lord may have free course, and be glorified, even as it is with you: and that we may be delivered from unreasonable and wicked men: for all men have not faith. But the Lord is faithful, who shall stablish you, and keep you from evil. And we have confidence in the Lord touching you, that ye both do and will do the things which we command you. And the Lord direct your hearts into the love of God, and into the patient waiting for Christ.
+
+[epiphany-6-thu-i]
+# SOURCE: King James Version (1611), 1 Timothy 1:1-4
+!1 Tim. 1:1-4
+Paul, an apostle of Jesus Christ by the commandment of God our Saviour, and Lord Jesus Christ, which is our hope; unto Timothy, my own son in the faith: Grace, mercy, and peace, from God our Father and Jesus Christ our Lord. As I besought thee to abide still at Ephesus, when I went into Macedonia, that thou mightest charge some that they teach no other doctrine, neither give heed to fables and endless genealogies, which minister questions, rather than godly edifying which is in faith: so do.
+
+[epiphany-6-thu-ii]
+# SOURCE: King James Version (1611), 1 Timothy 1:15-17
+!1 Tim. 1:15-17
+This is a faithful saying, and worthy of all acceptation, that Christ Jesus came into the world to save sinners; of whom I am chief. Howbeit for this cause I obtained mercy, that in me first Jesus Christ might shew forth all longsuffering, for a pattern to them which should hereafter believe on him to life everlasting. Now unto the King eternal, immortal, invisible, the only wise God, be honour and glory for ever and ever. Amen.
+
+[epiphany-6-thu-iii]
+# SOURCE: King James Version (1611), 2 Timothy 2:1-5
+!2 Tim. 2:1-5
+Thou therefore, my son, be strong in the grace that is in Christ Jesus. And the things that thou hast heard of me among many witnesses, the same commit thou to faithful men, who shall be able to teach others also. Thou therefore endure hardness, as a good soldier of Jesus Christ. No man that warreth entangleth himself with the affairs of this life; that he may please him who hath chosen him to be a soldier. And if a man also strive for masteries, yet is he not crowned, except he strive lawfully.
+
+[epiphany-6-fri-i]
+# SOURCE: King James Version (1611), Titus 1:1-4
+!Titus 1:1-4
+Paul, a servant of God, and an apostle of Jesus Christ, according to the faith of God's elect, and the acknowledging of the truth which is after godliness; in hope of eternal life, which God, that cannot lie, promised before the world began; but hath in due times manifested his word through preaching, which is committed unto me according to the commandment of God our Saviour; to Titus, mine own son after the common faith: Grace, mercy, and peace, from God the Father and the Lord Jesus Christ our Saviour.
+
+[epiphany-6-fri-ii]
+# SOURCE: King James Version (1611), Titus 2:11-15
+!Titus 2:11-15
+For the grace of God that bringeth salvation hath appeared to all men, teaching us that, denying ungodliness and worldly lusts, we should live soberly, righteously, and godly, in this present world; looking for that blessed hope, and the glorious appearing of the great God and our Saviour Jesus Christ; who gave himself for us, that he might redeem us from all iniquity, and purify unto himself a peculiar people, zealous of good works. These things speak, and exhort, and rebuke with all authority. Let no man despise thee.
+
+[epiphany-6-fri-iii]
+# SOURCE: King James Version (1611), Titus 3:4-7
+!Titus 3:4-7
+But after that the kindness and love of God our Saviour toward man appeared, not by works of righteousness which we have done, but according to his mercy he saved us, by the washing of regeneration, and renewing of the Holy Ghost; which he shed on us abundantly through Jesus Christ our Saviour; that being justified by his grace, we should be made heirs according to the hope of eternal life.
+
+[epiphany-6-sat-i]
+# SOURCE: King James Version (1611), Hebrews 2:1-4
+!Heb. 2:1-4
+Therefore we ought to give the more earnest heed to the things which we have heard, lest at any time we should let them slip. For if the word spoken by angels was stedfast, and every transgression and disobedience received a just recompence of reward; how shall we escape, if we neglect so great salvation; which at the first began to be spoken by the Lord, and was confirmed unto us by them that heard him; God also bearing them witness, both with signs and wonders, and with divers miracles, and gifts of the Holy Ghost, according to his own will?
+
+[epiphany-6-sat-ii]
+# SOURCE: King James Version (1611), Hebrews 2:9-11
+!Heb. 2:9-11
+But we see Jesus, who was made a little lower than the angels for the suffering of death, crowned with glory and honour; that he by the grace of God should taste death for every man. For it became him, for whom are all things, and by whom are all things, in bringing many sons unto glory, to make the captain of their salvation perfect through sufferings. For both he that sanctifieth and they who are sanctified are all of one: for which cause he is not ashamed to call them brethren.
+
+[epiphany-6-sat-iii]
+# SOURCE: King James Version (1611), Hebrews 4:14-16
+!Heb. 4:14-16
+Seeing then that we have a great high priest, that is passed into the heavens, Jesus the Son of God, let us hold fast our profession. For we have not an high priest which cannot be touched with the feeling of our infirmities; but was in all points tempted like as we are, yet without sin. Let us therefore come boldly unto the throne of grace, that we may obtain mercy, and find grace to help in time of need.
