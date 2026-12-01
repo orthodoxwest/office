@@ -1637,3 +1637,305 @@ All glory, as is ever meet,
 To Father and to Paraclete.
 
 Amen.
+
+# --- Common of Saints Matins Nocturn Antiphons & Versicles (St. Benedict Breviary, 1662 BCP / KJV) ---
+
+# Common of Apostles and Evangelists (pp. 33*-35*)
+
+[common-apostles-ant-1]
+# SOURCE: 1662 Book of Common Prayer (Psalm 19:4); St. Benedict Breviary p. 33*
+Their sound is gone out * into all lands, and their words into the ends of the world.
+
+[common-apostles-ant-2]
+# SOURCE: 1662 Book of Common Prayer (Psalm 34:17); St. Benedict Breviary p. 33*
+The righteous cry, * and the Lord heareth them.
+
+[common-apostles-ant-3]
+# SOURCE: 1662 Book of Common Prayer (Psalm 45:17-18); St. Benedict Breviary p. 34*
+Thou shalt make them princes * in all lands. They shall remember thy Name, O Lord.
+
+[common-apostles-ant-4]
+# SOURCE: 1662 Book of Common Prayer (Psalm 47:9); St. Benedict Breviary p. 34*
+The princes of the people * are joined unto the people of the God of Abraham.
+
+[common-apostles-ant-5]
+# SOURCE: 1662 Book of Common Prayer (Psalm 61:5); St. Benedict Breviary p. 34*
+Thou hast given an heritage * unto those that fear thy Name, O Lord.
+
+[common-apostles-ant-6]
+# SOURCE: 1662 Book of Common Prayer (Psalm 64:9); St. Benedict Breviary p. 34*
+They shall say, * This hath God done, for they shall perceive that it is his work.
+
+[common-apostles-versicle-1]
+# SOURCE: 1662 Book of Common Prayer (Psalm 19:4); St. Benedict Breviary p. 34*
+V. Their sound is gone out into all lands.
+R. And their words into the ends of the world.
+
+[common-apostles-ant-7]
+# SOURCE: 1662 Book of Common Prayer (Psalm 75:12); St. Benedict Breviary p. 35*
+The horns of the righteous * shall be exalted, alleluia.
+
+[common-apostles-ant-8]
+# SOURCE: 1662 Book of Common Prayer (Psalm 96:3); St. Benedict Breviary p. 35*
+They shall declare * the honour of the Lord unto the heathen, and his wonders unto all people.
+
+[common-apostles-ant-9]
+# SOURCE: 1662 Book of Common Prayer (Psalm 97:11); St. Benedict Breviary p. 35*
+There is sprung up * a light for the righteous, alleluia, and joyful gladness for such as are true-hearted, alleluia.
+
+[common-apostles-ant-10]
+# SOURCE: 1662 Book of Common Prayer (Psalm 98:2); St. Benedict Breviary p. 35*
+The right hand of the Lord * and his holy arm hath gotten them the victory, alleluia.
+
+[common-apostles-ant-11]
+# SOURCE: 1662 Book of Common Prayer (Psalm 99:7); St. Benedict Breviary p. 35*
+They kept his testimonies, * and the law that he gave them, alleluia.
+
+[common-apostles-ant-12]
+# SOURCE: 1662 Book of Common Prayer (Psalm 101:3); St. Benedict Breviary p. 35*
+They shall walk * in thy house with a perfect heart.
+
+[common-apostles-versicle-2]
+# SOURCE: 1662 Book of Common Prayer (Psalm 45:17-18); St. Benedict Breviary p. 35*
+V. Thou shalt make them princes in all lands.
+R. They shall remember thy Name, O Lord.
+
+# Common of One Martyr (pp. 43*-46*)
+
+[common-martyr-ant-1]
+# SOURCE: 1662 Book of Common Prayer (Psalm 1:2); St. Benedict Breviary p. 43*
+His delight * was in the law of the Lord day and night.
+
+[common-martyr-ant-2]
+# SOURCE: 1662 Book of Common Prayer (Psalm 2:6-7); St. Benedict Breviary p. 44*
+The Lord hath set him * upon his holy hill to preach his law.
+
+[common-martyr-ant-3]
+# SOURCE: 1662 Book of Common Prayer (Psalm 4:2-3); St. Benedict Breviary p. 44*
+O ye sons of men, * know this also, that the Lord hath chosen to himself the man that is godly.
+
+[common-martyr-ant-4]
+# SOURCE: 1662 Book of Common Prayer (Psalm 5:13); St. Benedict Breviary p. 44*
+With thy favourable * kindness wilt thou defend him as with a shield, O Lord.
+
+[common-martyr-ant-5]
+# SOURCE: 1662 Book of Common Prayer (Psalm 8:5); St. Benedict Breviary p. 44*
+Thou hast crowned * him with glory and honour in all the world.
+
+[common-martyr-ant-6]
+# SOURCE: 1662 Book of Common Prayer (Psalm 11:8); St. Benedict Breviary p. 44*
+The righteous Lord * loveth righteousness; his countenance will behold the thing that is just.
+
+[common-martyr-versicle-1]
+# SOURCE: 1662 Book of Common Prayer (Psalm 8:5-6); St. Benedict Breviary p. 44*
+V. Thou hast crowned him with glory and honour, O Lord.
+R. And madest him to have dominion of the works of thy hands.
+
+[common-martyr-ant-7]
+# SOURCE: 1662 Book of Common Prayer (Psalm 15:1); St. Benedict Breviary p. 46*
+He shall dwell * in thy tabernacle; he shall rest upon thy holy hill.
+
+[common-martyr-ant-8]
+# SOURCE: 1662 Book of Common Prayer (Psalm 21:3); St. Benedict Breviary p. 46*
+Thou hast set * upon his head, O Lord, a crown of pure gold.
+
+[common-martyr-ant-9]
+# SOURCE: 1662 Book of Common Prayer (Psalm 24:5-6); St. Benedict Breviary p. 46*
+He shall receive * the blessing from the Lord, and righteousness from the God of his salvation, for this is the generation of them that seek the Lord.
+
+[common-martyr-ant-10]
+# SOURCE: 1662 Book of Common Prayer (Psalm 64:10); St. Benedict Breviary p. 46*
+The righteous shall rejoice * in the Lord, and put his trust in him, and all they that are true of heart shall be glad.
+
+[common-martyr-ant-11]
+# SOURCE: 1662 Book of Common Prayer (Psalm 65:4); St. Benedict Breviary p. 46*
+Blessed * is the man whom thou choosest, O Lord; he shall dwell in thy court.
+
+[common-martyr-ant-12]
+# SOURCE: 1662 Book of Common Prayer (Psalm 92:11); St. Benedict Breviary p. 46*
+The righteous shall flourish * like a palm tree, and shall spread abroad like a cedar in Libanus.
+
+[common-martyr-versicle-2]
+# SOURCE: 1662 Book of Common Prayer (Psalm 21:3); St. Benedict Breviary p. 46*
+V. Thou hast set upon his head, O Lord.
+R. A crown of pure gold.
+
+# Common of Many Martyrs (pp. 53*-55*)
+
+[common-martyrs-ant-1]
+# SOURCE: 1662 Book of Common Prayer (Psalm 1:2-3); St. Benedict Breviary p. 53*
+He planted the vineyard * of the righteous by the waterside, and their delight was in the law of the Lord.
+
+[common-martyrs-ant-2]
+# SOURCE: King James Version Apocrypha (Wisdom 3:6); St. Benedict Breviary p. 53*
+As gold in the furnace * hath the Lord tried his chosen ones, and received them for ever as a burnt offering.
+
+[common-martyrs-ant-3]
+# SOURCE: 1662 Book of Common Prayer (Psalm 11:2, 5); St. Benedict Breviary p. 53*
+The eyes of the Lord * consider the poor when the ungodly bend their bows against them.
+
+[common-martyrs-ant-4]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 53*
+I will give my Saints * a place prepared for them in my Father's kingdom, saith the Lord.
+
+[common-martyrs-ant-5]
+# SOURCE: 1662 Book of Common Prayer (Psalm 16:3); St. Benedict Breviary p. 53*
+All my delight * is upon the Saints that are in the earth, and upon such as excel in virtue.
+
+[common-martyrs-ant-6]
+# SOURCE: King James Version (Isaiah 40:31); St. Benedict Breviary p. 53*
+The Saints * that wait upon the Lord shall renew their strength; they shall mount up with wings as eagles, they shall fly and not faint.
+
+[common-martyrs-versicle-1]
+# SOURCE: 1662 Book of Common Prayer (Psalm 32:12); St. Benedict Breviary p. 53*
+V. Be glad, O ye righteous, and rejoice in the Lord.
+R. And be joyful, all ye that are true of heart.
+
+[common-martyrs-ant-7]
+# SOURCE: King James Version Apocrypha (Wisdom 5:15); St. Benedict Breviary p. 55*
+The righteous live * for evermore; their reward also is with the Lord.
+
+[common-martyrs-ant-8]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 55*
+They gave up their bodies unto death * that they should not serve idols. Now are they crowned and receive palms.
+
+[common-martyrs-ant-9]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 55*
+Behold how great * with God is the reward of his Saints; they laid down their lives for Christ, and they shall live for evermore.
+
+[common-martyrs-ant-10]
+# SOURCE: Traditional Western Breviary (Revelation 7:14); St. Benedict Breviary p. 55*
+For theirs is the kingdom * of heaven who despised worldly living, who have won the rewards of the kingdom, and have washed their robes in the blood of the Lamb.
+
+[common-martyrs-ant-11]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 55*
+The blood of the holy Martyrs * was shed for Christ on earth; therefore have they obtained eternal rewards.
+
+[common-martyrs-ant-12]
+# SOURCE: 1662 Book of Common Prayer (Psalm 79:11); St. Benedict Breviary p. 55*
+Avenge, O Lord, * the blood of thy Saints, which hath been shed upon the earth.
+
+[common-martyrs-versicle-2]
+# SOURCE: 1662 Book of Common Prayer (Psalm 68:3); St. Benedict Breviary p. 55*
+V. Let the righteous rejoice before God.
+R. Yea, let them also be merry and joyful.
+
+# Common of Confessors (pp. 66*-68*)
+
+[common-confessor-ant-1]
+# SOURCE: 1662 Book of Common Prayer (Psalm 1:1-4); St. Benedict Breviary p. 66*
+Blessed is the man * that exerciseth himself in the law of the Lord; day and night is his delight therein; and look, whatsoever he doeth, it shall prosper.
+
+[common-confessor-ant-2]
+# SOURCE: 1662 Book of Common Prayer (Psalm 2:6, 12); St. Benedict Breviary p. 66*
+Blessed * is this Saint: he put his trust in God, and preached the law of the Lord, and is set upon his holy hill.
+
+[common-confessor-ant-3]
+# SOURCE: 1662 Book of Common Prayer (Psalm 4:3, 9); St. Benedict Breviary p. 66*
+The Lord hath heard * the man that is godly when he called upon him; the Lord hath heard him, and made him dwell in peace.
+
+[common-confessor-ant-4]
+# SOURCE: 1662 Book of Common Prayer (Psalm 5:12-13); St. Benedict Breviary p. 66*
+Let all them * that put their trust in thee rejoice, O Lord, for thou wilt give thy blessing unto the righteous, and with thy favourable kindness wilt thou defend him as with a shield.
+
+[common-confessor-ant-5]
+# SOURCE: 1662 Book of Common Prayer (Psalm 8:1, 5-6); St. Benedict Breviary p. 66*
+O Lord * our Governor, how excellent is thy Name in all the world, for thou hast crowned thy Saint with glory and honour, and madest him to have dominion of the works of thy hands.
+
+[common-confessor-ant-6]
+# SOURCE: 1662 Book of Common Prayer (Psalm 11:8); St. Benedict Breviary p. 67*
+The righteous Lord * loveth righteousness: his countenance will behold the thing that is just.
+
+[common-confessor-versicle-1]
+# SOURCE: Traditional Western Breviary (Ecclesiasticus 45:9); St. Benedict Breviary p. 67*
+V. The Lord loved him and adorned him.
+R. He clothed him with a robe of glory.
+
+[common-confessor-ant-7]
+# SOURCE: 1662 Book of Common Prayer (Psalm 15:1-2); St. Benedict Breviary p. 68*
+O Lord, * this is a Saint who shall dwell in thy tabernacle, he hath done the thing which is right, and shall rest upon thy holy hill.
+
+[common-confessor-ant-8]
+# SOURCE: 1662 Book of Common Prayer (Psalm 21:3-5); St. Benedict Breviary p. 68*
+He asked * life of thee, and thou gavest it him, O Lord: glory and great worship hast thou laid upon him, and hast set upon his head a crown of pure gold.
+
+[common-confessor-ant-9]
+# SOURCE: 1662 Book of Common Prayer (Psalm 24:5-6); St. Benedict Breviary p. 68*
+He shall receive * the blessing from the Lord, and righteousness from the God of his salvation, for this is the generation of them that seek the Lord.
+
+[common-confessor-ant-10]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 68*
+The Lord hath known him * in his blessings, and he hath found favour in the sight of the Lord.
+
+[common-confessor-ant-11]
+# SOURCE: Traditional Western Breviary (Ecclesiasticus 45:4); St. Benedict Breviary p. 68*
+In his faithfulness * and meekness, the Lord made him holy, and shewed forth his glory upon him.
+
+[common-confessor-ant-12]
+# SOURCE: King James Version (Hosea 14:5); St. Benedict Breviary p. 68*
+The righteous * shall grow as the lily: yea, he shall flourish in the presence of the Lord for ever.
+
+[common-confessor-versicle-2]
+# SOURCE: Traditional Western Breviary (Ecclesiasticus 45:16); St. Benedict Breviary p. 68*
+V. The Lord chose him for a priest unto himself.
+R. To offer unto him the sacrifice of praise.
+
+# Common of Feasts of S. Mary the Virgin, Virgins & Holy Women (pp. 114*-116*)
+
+[common-bvm-ant-1]
+# SOURCE: King James Version (Luke 1:42); St. Benedict Breviary p. 114*
+Blessed * art thou among women, and blessed is the fruit of thy womb.
+
+[common-bvm-ant-2]
+# SOURCE: King James Version Apocrypha (Ecclesiasticus 24:15); St. Benedict Breviary p. 114*
+O holy Mother of God, * thou hast yielded a pleasant odour, like the best myrrh.
+
+[common-bvm-ant-3]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 114*
+Sing for us * again and again before this maiden's bed the sweet songs of the drama.
+
+[common-bvm-ant-4]
+# SOURCE: 1662 Book of Common Prayer (Psalm 45:4-5); St. Benedict Breviary p. 114*
+In thy grace * and in thy beauty, go forth, ride prosperously, and reign.
+
+[common-bvm-ant-5]
+# SOURCE: 1662 Book of Common Prayer (Psalm 46:5); St. Benedict Breviary p. 114*
+God shall help her * with his countenance; God is in the midst of her, therefore shall she not be removed.
+
+[common-bvm-ant-6]
+# SOURCE: King James Version (Song of Solomon 4:11); St. Benedict Breviary p. 114*
+Thy lips, O my spouse, * drop as the honeycomb: honey and milk are under thy tongue, and the smell of thy garments is like incense.
+
+[common-bvm-versicle-1]
+# SOURCE: 1662 Book of Common Prayer (Psalm 45:4-5); St. Benedict Breviary p. 114*
+V. In thy grace and in thy beauty.
+R. Go forth, ride prosperously, and reign.
+
+[common-bvm-ant-7]
+# SOURCE: King James Version (Song of Solomon 4:15); St. Benedict Breviary p. 116*
+A fountain of gardens, * a well of living waters, and streams from Lebanon.
+
+[common-bvm-ant-8]
+# SOURCE: 1662 Book of Common Prayer (Psalm 87:7); St. Benedict Breviary p. 116*
+O holy Mother of God, * all we who dwell in thee are in gladness.
+
+[common-bvm-ant-9]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 116*
+Rejoice, * O Virgin Mary: thou hast mightily destroyed all the heresies in the whole world.
+
+[common-bvm-ant-10]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 116*
+Vouchsafe that I may praise thee, * O holy Virgin: give me strength against thine enemies.
+
+[common-bvm-ant-11]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 116*
+After Childbearing, * O Virgin, thou didst remain inviolate; intercede for us, O Mother of God.
+
+[common-bvm-ant-12]
+# SOURCE: King James Version (Song of Solomon 6:11); St. Benedict Breviary p. 116*
+I went down * into the garden of nuts to see the fruits of the valley, and whether the vine flourished and the pomegranates budded, alleluia.
+
+[common-bvm-versicle-2]
+# SOURCE: 1662 Book of Common Prayer (Psalm 46:5); St. Benedict Breviary p. 116*
+V. God shall help her with his countenance.
+R. God is in the midst of her, therefore shall she not be removed.
