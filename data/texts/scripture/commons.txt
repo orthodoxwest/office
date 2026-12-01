@@ -1,0 +1,262 @@
+# Benedictine Matins Common of Saints Nocturn I Scripture Lessons
+# (1611 King James Version / KJV Apocrypha). Public domain.
+
+# ==============================================================================
+# COMMON OF APOSTLES — 1 Corinthians 4:1-15
+# ==============================================================================
+
+[apostle-i]
+# SOURCE: King James Version (1611), 1 Corinthians 4:1-5
+!1 Cor. 4:1-5
+Let a man so account of us, as of the ministers of Christ, and stewards of the mysteries of God. Moreover it is required in stewards, that a man be found faithful. But with me it is a very small thing that I should be judged of you, or of man's judgment: yea, I judge not mine own self. For I know nothing by myself; yet am I not hereby justified: but he that judgeth me is the Lord. Therefore judge nothing before the time, until the Lord come, who both will bring to light the hidden things of darkness, and will make manifest the counsels of the hearts: and then shall every man have praise of God.
+
+[apostle-ii]
+# SOURCE: King James Version (1611), 1 Corinthians 4:6-9
+!1 Cor. 4:6-9
+And these things, brethren, I have in a figure transferred to myself and to Apollos for your sakes; that ye might learn in us not to think of men above that which is written, that no one of you be puffed up for one against another. For who maketh thee to differ from another? and what hast thou that thou didst not receive? now if thou didst receive it, why dost thou glory, as if thou hadst not received it? Now ye are full, now ye are rich, ye have reigned as kings without us: and I would to God ye did reign, that we also might reign with you. For I think that God hath set forth us the apostles last, as it were appointed to death: for we are made a spectacle unto the world, and to angels, and to men.
+
+[apostle-iii]
+# SOURCE: King James Version (1611), 1 Corinthians 4:10-12
+!1 Cor. 4:10-12
+We are fools for Christ's sake, but ye are wise in Christ; we are weak, but ye are strong; ye are honourable, but we are despised. Even unto this present hour we both hunger, and thirst, and are naked, and are buffeted, and have no certain dwellingplace; and labour, working with our own hands: being reviled, we bless; being persecuted, we suffer it.
+
+[apostle-iv]
+# SOURCE: King James Version (1611), 1 Corinthians 4:13-15
+!1 Cor. 4:13-15
+Being defamed, we intreat: we are made as the filth of the world, and are the offscouring of all things unto this day. I write not these things to shame you, but as my beloved sons I warn you. For though ye have ten thousand instructors in Christ, yet have ye not many fathers: for in Christ Jesus I have begotten you through the gospel.
+
+# ==============================================================================
+# COMMON OF EVANGELISTS — Ezekiel 1:1-12 (shared with November I)
+# ==============================================================================
+
+[evangelist-i]
+# SOURCE: King James Version (1611), Ezekiel 1:1-3
+@use scripture/initia/november-1-i
+
+[evangelist-ii]
+# SOURCE: King James Version (1611), Ezekiel 1:4-6
+@use scripture/initia/november-1-ii
+
+[evangelist-iii]
+# SOURCE: King James Version (1611), Ezekiel 1:7-9
+@use scripture/initia/november-1-iii
+
+[evangelist-iv]
+# SOURCE: King James Version (1611), Ezekiel 1:10-12
+@use scripture/initia/november-1-iv
+
+# ==============================================================================
+# COMMON OF ONE MARTYR — Wisdom 3:1-9; 5:1-5 (KJV Apocrypha)
+# ==============================================================================
+
+[martyr-i]
+# SOURCE: King James Version Apocrypha (1611), Wisdom 3:1-4
+!Wisdom 3:1-4
+But the souls of the righteous are in the hand of God, and there shall no torment touch them. In the sight of the unwise they seemed to die: and their departure is taken for misery, and their going from us to be utter destruction: but they are in peace. For though they be punished in the sight of men, yet is their hope full of immortality.
+
+[martyr-ii]
+# SOURCE: King James Version Apocrypha (1611), Wisdom 3:5-7
+!Wisdom 3:5-7
+And having been a little chastised, they shall be greatly rewarded: for God proved them, and found them worthy for himself. As gold in the furnace hath he tried them, and received them as a burnt offering. And in the time of their visitation they shall shine, and run to and fro like sparks among the stubble.
+
+[martyr-iii]
+# SOURCE: King James Version Apocrypha (1611), Wisdom 3:8, 9
+!Wisdom 3:8, 9
+They shall judge the nations, and have dominion over the people, and their Lord shall reign for ever. They that put their trust in him shall understand the truth: and such as be faithful in love shall abide with him: for grace and mercy is to his saints, and he hath care for his elect.
+
+[martyr-iv]
+# SOURCE: King James Version Apocrypha (1611), Wisdom 5:1-5
+!Wisdom 5:1-5
+Then shall the righteous man stand in great boldness before the face of such as have afflicted him, and made no account of his labours. When they see it, they shall be troubled with terrible fear, and shall be amazed at the strangeness of his salvation, so far beyond all that they looked for. And they repenting and groaning for anguish of spirit shall say within themselves, This was he, whom we had sometimes in derision, and a proverb of reproach: we fools accounted his life madness, and his end to be without honour: how is he numbered among the children of God, and his lot is among the saints!
+
+# ==============================================================================
+# COMMON OF MANY MARTYRS — Romans 8:12-39
+# ==============================================================================
+
+[martyrs-i]
+# SOURCE: King James Version (1611), Romans 8:12-17
+!Rom. 8:12-17
+Therefore, brethren, we are debtors, not to the flesh, to live after the flesh. For if ye live after the flesh, ye shall die: but if ye through the Spirit do mortify the deeds of the body, ye shall live. For as many as are led by the Spirit of God, they are the sons of God. For ye have not received the spirit of bondage again to fear; but ye have received the Spirit of adoption, whereby we cry, Abba, Father. The Spirit itself beareth witness with our spirit, that we are the children of God: and if children, then heirs; heirs of God, and joint-heirs with Christ; if so be that we suffer with him, that we may be also glorified together.
+
+[martyrs-ii]
+# SOURCE: King James Version (1611), Romans 8:18-23
+!Rom. 8:18-23
+For I reckon that the sufferings of this present time are not worthy to be compared with the glory which shall be revealed in us. For the earnest expectation of the creature waiteth for the manifestation of the sons of God. For the creature was made subject to vanity, not willingly, but by reason of him who hath subjected the same in hope, because the creature itself also shall be delivered from the bondage of corruption into the glorious liberty of the children of God. For we know that the whole creation groaneth and travaileth in pain together until now. And not only they, but ourselves also, which have the firstfruits of the Spirit, even we ourselves groan within ourselves, waiting for the adoption, to wit, the redemption of our body.
+
+[martyrs-iii]
+# SOURCE: King James Version (1611), Romans 8:28-34
+!Rom. 8:28-34
+And we know that all things work together for good to them that love God, to them who are the called according to his purpose. For whom he did foreknow, he also did predestinate to be conformed to the image of his Son, that he might be the firstborn among many brethren. Moreover whom he did predestinate, them he also called: and whom he called, them he also justified: and whom he justified, them he also glorified. What shall we then say to these things? If God be for us, who can be against us? He that spared not his own Son, but delivered him up for us all, how shall he not with him also freely give us all things? Who shall lay any thing to the charge of God's elect? It is God that justifieth. Who is he that condemneth? It is Christ that died, yea rather, that is risen again, who is even at the right hand of God, who also maketh intercession for us.
+
+[martyrs-iv]
+# SOURCE: King James Version (1611), Romans 8:35-39
+!Rom. 8:35-39
+Who shall separate us from the love of Christ? shall tribulation, or distress, or persecution, or famine, or nakedness, or peril, or sword? As it is written, For thy sake we are killed all the day long; we are accounted as sheep for the slaughter. Nay, in all these things we are more than conquerors through him that loved us. For I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor height, nor depth, nor any other creature, shall be able to separate us from the love of God, which is in Christ Jesus our Lord.
+
+# ==============================================================================
+# COMMON OF A CONFESSOR BISHOP — 1 Timothy 3:1-13
+# ==============================================================================
+
+[confessor-bishop-i]
+# SOURCE: King James Version (1611), 1 Timothy 3:1-4
+!1 Tim. 3:1-4
+This is a true saying, If a man desire the office of a bishop, he desireth a good work. A bishop then must be blameless, the husband of one wife, vigilant, sober, of good behaviour, given to hospitality, apt to teach; not given to wine, no striker, not greedy of filthy lucre; but patient, not a brawler, not covetous; one that ruleth well his own house, having his children in subjection with all gravity.
+
+[confessor-bishop-ii]
+# SOURCE: King James Version (1611), 1 Timothy 3:5-7
+!1 Tim. 3:5-7
+(For if a man know not how to rule his own house, how shall he take care of the church of God?) Not a novice, lest being lifted up with pride he fall into the condemnation of the devil. Moreover he must have a good report of them which are without; lest he fall into reproach and the snare of the devil.
+
+[confessor-bishop-iii]
+# SOURCE: King James Version (1611), 1 Timothy 3:8-10
+!1 Tim. 3:8-10
+Likewise must the deacons be grave, not doubletongued, not given to much wine, not greedy of filthy lucre; holding the mystery of the faith in a pure conscience. And let these also first be proved; then let them use the office of a deacon, being found blameless.
+
+[confessor-bishop-iv]
+# SOURCE: King James Version (1611), 1 Timothy 3:11-13
+!1 Tim. 3:11-13
+Even so must their wives be grave, not slanderers, sober, faithful in all things. Let the deacons be the husbands of one wife, ruling their children and their own houses well. For they that have used the office of a deacon well purchase to themselves a good degree, and great boldness in the faith which is in Christ Jesus.
+
+# ==============================================================================
+# COMMON OF DOCTORS — Ecclesiasticus 39:1-11 (KJV Apocrypha)
+# ==============================================================================
+
+[confessor-doctor-i]
+# SOURCE: King James Version Apocrypha (1611), Ecclesiasticus 39:1-3
+!Ecclus. 39:1-3
+But he that giveth his mind to the law of the most High, and is occupied in the meditation thereof, will seek out the wisdom of all the ancient, and be occupied in prophecies. He will keep the sayings of the renowned men: and where subtil parables are, he will be there also. He will seek out the secrets of grave sentences, and be conversant in dark parables.
+
+[confessor-doctor-ii]
+# SOURCE: King James Version Apocrypha (1611), Ecclesiasticus 39:4-6
+!Ecclus. 39:4-6
+He shall serve among great men, and appear before princes: he will travel through strange countries; for he hath tried the good and the evil among men. He will give his heart to resort early to the Lord that made him, and will pray before the most High, and will open his mouth in prayer, and make supplication for his sins. When the great Lord will, he shall be filled with the spirit of understanding: he shall pour out wise sentences, and give thanks unto the Lord in his prayer.
+
+[confessor-doctor-iii]
+# SOURCE: King James Version Apocrypha (1611), Ecclesiasticus 39:7-9
+!Ecclus. 39:7-9
+He shall direct his counsel and knowledge, and in his secrets shall he meditate. He shall shew forth that which he hath learned, and shall glory in the law of the covenant of the Lord. Many shall commend his understanding; and so long as the world endureth, it shall not be blotted out; his memorial shall not depart away, and his name shall live from generation to generation.
+
+[confessor-doctor-iv]
+# SOURCE: King James Version Apocrypha (1611), Ecclesiasticus 39:10, 11
+!Ecclus. 39:10, 11
+Nations shall shew forth his wisdom, and the congregation shall declare his praise. If he die, he shall leave a greater name than a thousand: and if he live, he shall increase it.
+
+# ==============================================================================
+# COMMON OF A CONFESSOR NOT A BISHOP — Wisdom 4:7-19 (KJV Apocrypha)
+# ==============================================================================
+
+[confessor-i]
+# SOURCE: King James Version Apocrypha (1611), Wisdom 4:7-10
+!Wisdom 4:7-10
+But though the righteous be prevented with death, yet shall he be in rest. For honourable age is not that which standeth in length of time, nor that is measured by number of years. But wisdom is the gray hair unto men, and an unspotted life is old age. He pleased God, and was beloved of him: so that living among sinners he was translated.
+
+[confessor-ii]
+# SOURCE: King James Version Apocrypha (1611), Wisdom 4:11-13
+!Wisdom 4:11-13
+Yea, speedily was he taken away, lest that wickedness should alter his understanding, or deceit beguile his soul. For the bewitching of naughtiness doth obscure things that are honest; and the wandering of concupiscence doth undermine the simple mind. He, being made perfect in a short time, fulfilled a long time.
+
+[confessor-iii]
+# SOURCE: King James Version Apocrypha (1611), Wisdom 4:14-16
+!Wisdom 4:14-16
+For his soul pleased the Lord: therefore hasted he to take him away from among the wicked. This the people saw, and understood it not, neither laid they up this in their minds, That his grace and mercy is with his saints, and that he hath respect unto his chosen. Thus the righteous that is dead shall condemn the ungodly which are living; and youth that is soon perfected the many years and old age of the unrighteous.
+
+[confessor-iv]
+# SOURCE: King James Version Apocrypha (1611), Wisdom 4:17-19
+!Wisdom 4:17-19
+For they shall see the end of the wise, and shall not understand what God in his counsel hath decreed of him, and to what end the Lord hath set him in safety. They shall see him, and despise him; but God shall laugh them to scorn: and they shall hereafter be a vile carcase, and a reproach among the dead for evermore. For he shall rend them, and cast them down headlong, that they shall be speechless; and he shall shake them from the foundation; and they shall be utterly laid waste, and be in sorrow; and their memorial shall perish.
+
+# ==============================================================================
+# COMMON OF VIRGINS — 1 Corinthians 7:25-38
+# ==============================================================================
+
+[virgin-i]
+# SOURCE: King James Version (1611), 1 Corinthians 7:25-28
+!1 Cor. 7:25-28
+Now concerning virgins I have no commandment of the Lord: yet I give my judgment, as one that hath obtained mercy of the Lord to be faithful. I suppose therefore that this is good for the present distress, I say, that it is good for a man so to be. Art thou bound unto a wife? seek not to be loosed. Art thou loosed from a wife? seek not a wife. But and if thou marry, thou hast not sinned; and if a virgin marry, she hath not sinned. Nevertheless such shall have trouble in the flesh: but I spare you.
+
+[virgin-ii]
+# SOURCE: King James Version (1611), 1 Corinthians 7:29-31
+!1 Cor. 7:29-31
+But this I say, brethren, the time is short: it remaineth, that both they that have wives be as though they had none; and they that weep, as though they wept not; and they that rejoice, as though they rejoiced not; and they that buy, as though they possessed not; and they that use this world, as not abusing it: for the fashion of this world passeth away.
+
+[virgin-iii]
+# SOURCE: King James Version (1611), 1 Corinthians 7:32-34
+!1 Cor. 7:32-34
+But I would have you without carefulness. He that is unmarried careth for the things that belong to the Lord, how he may please the Lord: but he that is married careth for the things that are of the world, how he may please his wife. There is difference also between a wife and a virgin. The unmarried woman careth for the things of the Lord, that she may be holy both in body and in spirit: but she that is married careth for the things of the world, how she may please her husband.
+
+[virgin-iv]
+# SOURCE: King James Version (1611), 1 Corinthians 7:35-38
+!1 Cor. 7:35-38
+And this I speak for your own profit; not that I may cast a snare upon you, but for that which is comely, and that ye may attend upon the Lord without distraction. But if any man think that he behaveth himself uncomely toward his virgin, if she pass the flower of her age, and need so require, let him do what he will, he sinneth not: let them marry. Nevertheless he that standeth stedfast in his heart, having no necessity, but hath power over his own will, and hath so decreed in his heart that he will keep his virgin, doeth well. So then he that giveth her in marriage doeth well; but he that giveth her not in marriage doeth better.
+
+# ==============================================================================
+# COMMON OF HOLY WOMEN — Proverbs 31:10-31
+# ==============================================================================
+
+[holy-woman-i]
+# SOURCE: King James Version (1611), Proverbs 31:10-15
+!Prov. 31:10-15
+Who can find a virtuous woman? for her price is far above rubies. The heart of her husband doth safely trust in her, so that he shall have no need of spoil. She will do him good and not evil all the days of her life. She seeketh wool, and flax, and worketh willingly with her hands. She is like the merchants' ships; she bringeth her food from afar. She riseth also while it is yet night, and giveth meat to her household, and a portion to her maidens.
+
+[holy-woman-ii]
+# SOURCE: King James Version (1611), Proverbs 31:16-21
+!Prov. 31:16-21
+She considereth a field, and buyeth it: with the fruit of her hands she planteth a vineyard. She girdeth her loins with strength, and strengtheneth her arms. She perceiveth that her merchandise is good: her candle goeth not out by night. She layeth her hands to the spindle, and her hands hold the distaff. She stretcheth out her hand to the poor; yea, she reacheth forth her hands to the needy. She is not afraid of the snow for her household: for all her household are clothed with scarlet.
+
+[holy-woman-iii]
+# SOURCE: King James Version (1611), Proverbs 31:22-26
+!Prov. 31:22-26
+She maketh herself coverings of tapestry; her clothing is silk and purple. Her husband is known in the gates, when he sitteth among the elders of the land. She maketh fine linen, and selleth it; and delivereth girdles unto the merchant. Strength and honour are her clothing; and she shall rejoice in time to come. She openeth her mouth with wisdom; and in her tongue is the law of kindness.
+
+[holy-woman-iv]
+# SOURCE: King James Version (1611), Proverbs 31:27-31
+!Prov. 31:27-31
+She looketh well to the ways of her household, and eateth not the bread of idleness. Her children arise up, and call her blessed; her husband also, and he praiseth her. Many daughters have done virtuously, but thou excellest them all. Favour is deceitful, and beauty is vain: but a woman that feareth the LORD, she shall be praised. Give her of the fruit of her hands; and let her own works praise her in the gates.
+
+# ==============================================================================
+# COMMON OF FEASTS OF THE BLESSED VIRGIN MARY — Proverbs 8:12-36
+# ==============================================================================
+
+[bvm-i]
+# SOURCE: King James Version (1611), Proverbs 8:12-17
+!Prov. 8:12-17
+I wisdom dwell with prudence, and find out knowledge of witty inventions. The fear of the LORD is to hate evil: pride, and arrogancy, and the evil way, and the froward mouth, do I hate. Counsel is mine, and sound wisdom: I am understanding; I have strength. By me kings reign, and princes decree justice. By me princes rule, and nobles, even all the judges of the earth. I love them that love me; and those that seek me early shall find me.
+
+[bvm-ii]
+# SOURCE: King James Version (1611), Proverbs 8:18-24
+!Prov. 8:18-24
+Riches and honour are with me; yea, durable riches and righteousness. My fruit is better than gold, yea, than fine gold; and my revenue than choice silver. I lead in the way of righteousness, in the midst of the paths of judgment: that I may cause those that love me to inherit substance; and I will fill their treasures. The LORD possessed me in the beginning of his way, before his works of old. I was set up from everlasting, from the beginning, or ever the earth was. When there were no depths, I was brought forth; when there were no fountains abounding with water.
+
+[bvm-iii]
+# SOURCE: King James Version (1611), Proverbs 8:25-31
+!Prov. 8:25-31
+Before the mountains were settled, before the hills was I brought forth: while as yet he had not made the earth, nor the fields, nor the highest part of the dust of the world. When he prepared the heavens, I was there: when he set a compass upon the face of the depth: when he established the clouds above: when he strengthened the fountains of the deep: when he gave to the sea his decree, that the waters should not pass his commandment: when he appointed the foundations of the earth: then I was by him, as one brought up with him: and I was daily his delight, rejoicing always before him; rejoicing in the habitable part of his earth; and my delights were with the sons of men.
+
+[bvm-iv]
+# SOURCE: King James Version (1611), Proverbs 8:32-36
+!Prov. 8:32-36
+Now therefore hearken unto me, O ye children: for blessed are they that keep my ways. Hear instruction, and be wise, and refuse it not. Blessed is the man that heareth me, watching daily at my gates, waiting at the posts of my doors. For whoso findeth me findeth life, and shall obtain favour of the LORD. But he that sinneth against me wrongeth his own soul: all they that hate me love death.
+
+# ==============================================================================
+# COMMON OF THE DEDICATION OF A CHURCH — Revelation 21:2-14
+# ==============================================================================
+
+[dedication-i]
+# SOURCE: King James Version (1611), Revelation 21:2-5
+!Rev. 21:2-5
+And I John saw the holy city, new Jerusalem, coming down from God out of heaven, prepared as a bride adorned for her husband. And I heard a great voice out of heaven saying, Behold, the tabernacle of God is with men, and he will dwell with them, and they shall be his people, and God himself shall be with them, and be their God. And God shall wipe away all tears from their eyes; and there shall be no more death, neither sorrow, nor crying, neither shall there be any more pain: for the former things are passed away. And he that sat upon the throne said, Behold, I make all things new. And he said unto me, Write: for these words are true and faithful.
+
+[dedication-ii]
+# SOURCE: King James Version (1611), Revelation 21:6-8
+!Rev. 21:6-8
+And he said unto me, It is done. I am Alpha and Omega, the beginning and the end. I will give unto him that is athirst of the fountain of the water of life freely. He that overcometh shall inherit all things; and I will be his God, and he shall be my son. But the fearful, and unbelieving, and the abominable, and murderers, and whoremongers, and sorcerers, and idolaters, and all liars, shall have their part in the lake which burneth with fire and brimstone: which is the second death.
+
+[dedication-iii]
+# SOURCE: King James Version (1611), Revelation 21:9-11
+!Rev. 21:9-11
+And there came unto me one of the seven angels which had the seven vials full of the seven last plagues, and talked with me, saying, Come hither, I will shew thee the bride, the Lamb's wife. And he carried me away in the spirit to a great and high mountain, and shewed me that great city, the holy Jerusalem, descending out of heaven from God, having the glory of God: and her light was like unto a stone most precious, even like a jasper stone, clear as crystal.
+
+[dedication-iv]
+# SOURCE: King James Version (1611), Revelation 21:12-14
+!Rev. 21:12-14
+And had a wall great and high, and had twelve gates, and at the gates twelve angels, and names written thereon, which are the names of the twelve tribes of the children of Israel: on the east three gates; on the north three gates; on the south three gates; and on the west three gates. And the wall of the city had twelve foundations, and in them the names of the twelve apostles of the Lamb.

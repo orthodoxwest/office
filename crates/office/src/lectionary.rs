@@ -188,6 +188,24 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
             }
             _ => {}
         }
+        // 1b. Twelve-lesson feasts of Saints and Dedication take Common Nocturn I Scripture
+        // (excluding Nativity of St. John the Baptist and its Octave Day, which have proper Jer. 1).
+        if matches!(c.rank, Rank::Double1stClass | Rank::Double2ndClass | Rank::GreaterDouble)
+            && !c.is_category(Category::Feria)
+            && !c.is_category(Category::Sunday)
+            && !calendar::traits::is_vigil(c)
+            && !matches!(c.id.as_str(), "nativity-john-baptist" | "nativity-john-baptist-octave-day")
+            && let Some(cat) = if c.id == "holy-innocents" { Some(Category::Martyrs) } else { c.category }
+            && let Some((book, prefix)) = common_nocturn_1_scripture(cat)
+        {
+            return ScriptureAppointment {
+                cycle: seasonal_cycle_for(day, m),
+                book,
+                corpus_prefix: Some(prefix),
+                is_initium: false,
+                resumed_initium: false,
+            };
+        }
     }
 
     // 2. August–November monthly Sunday cycle (Sunday nearest the 1st of each month).
@@ -438,7 +456,12 @@ pub fn resolve_gospel(day: &Day, moveable: Option<&MoveableDates>) -> Option<Gos
     }
 
     if let Some(c) = day.celebration.as_deref() {
-        match c.id.as_str() {
+        // Resumed Epiphany Sundays and Epiphany VII/VIII redirect via `proper_id`.
+        let lookup_id = match c.proper_id.as_deref() {
+            Some(p) if c.id.ends_with("-resumed") || matches!(c.id.as_str(), "epiphany-sunday-7" | "epiphany-sunday-8") => p,
+            _ => c.id.as_str(),
+        };
+        match lookup_id {
             "advent-sunday-1" => {
                 return Some(GospelAppointment { key: "scripture/gospels/advent-1", evangelist: "St. Luke", is_beginning: false });
             }
@@ -454,8 +477,20 @@ pub fn resolve_gospel(day: &Day, moveable: Option<&MoveableDates>) -> Option<Gos
             "christmas" => {
                 return Some(GospelAppointment { key: "scripture/gospels/nativity", evangelist: "St. Luke", is_beginning: false });
             }
+            "circumcision" | "holy-name-jesus" => {
+                return Some(GospelAppointment { key: "scripture/gospels/circumcision", evangelist: "St. Luke", is_beginning: false });
+            }
             "epiphany" => {
                 return Some(GospelAppointment { key: "scripture/gospels/epiphany", evangelist: "St. Matthew", is_beginning: false });
+            }
+            "purification-bvm" => {
+                return Some(GospelAppointment { key: "scripture/gospels/purification-bvm", evangelist: "St. Luke", is_beginning: false });
+            }
+            "st-joseph" | "solemnity-st-joseph" => {
+                return Some(GospelAppointment { key: "scripture/gospels/st-joseph", evangelist: "St. Matthew", is_beginning: false });
+            }
+            "annunciation" => {
+                return Some(GospelAppointment { key: "scripture/gospels/annunciation", evangelist: "St. Luke", is_beginning: false });
             }
             "epiphany-sunday-1" => {
                 return Some(GospelAppointment { key: "scripture/gospels/epiphany-1", evangelist: "St. Luke", is_beginning: false });
@@ -505,6 +540,12 @@ pub fn resolve_gospel(day: &Day, moveable: Option<&MoveableDates>) -> Option<Gos
             "easter-sunday" => {
                 return Some(GospelAppointment { key: "scripture/gospels/easter-sunday", evangelist: "St. Mark", is_beginning: false });
             }
+            "easter-monday" => {
+                return Some(GospelAppointment { key: "scripture/gospels/easter-monday", evangelist: "St. Luke", is_beginning: false });
+            }
+            "easter-tuesday" => {
+                return Some(GospelAppointment { key: "scripture/gospels/easter-tuesday", evangelist: "St. Luke", is_beginning: false });
+            }
             "low-sunday" => {
                 return Some(GospelAppointment { key: "scripture/gospels/low-sunday", evangelist: "St. John", is_beginning: false });
             }
@@ -520,7 +561,7 @@ pub fn resolve_gospel(day: &Day, moveable: Option<&MoveableDates>) -> Option<Gos
             "easter-sunday-5" => {
                 return Some(GospelAppointment { key: "scripture/gospels/easter-5", evangelist: "St. John", is_beginning: false });
             }
-            "ascension" => {
+            "ascension" | "ascension-octave-day" => {
                 return Some(GospelAppointment { key: "scripture/gospels/ascension", evangelist: "St. Mark", is_beginning: false });
             }
             "ascension-sunday-within-octave" => {
@@ -529,11 +570,47 @@ pub fn resolve_gospel(day: &Day, moveable: Option<&MoveableDates>) -> Option<Gos
             "pentecost" => {
                 return Some(GospelAppointment { key: "scripture/gospels/pentecost-sunday", evangelist: "St. John", is_beginning: false });
             }
+            "pentecost-octave-day-2" => {
+                return Some(GospelAppointment { key: "scripture/gospels/pentecost-monday", evangelist: "St. John", is_beginning: false });
+            }
+            "pentecost-octave-day-3" => {
+                return Some(GospelAppointment { key: "scripture/gospels/pentecost-tuesday", evangelist: "St. John", is_beginning: false });
+            }
             "trinity-sunday" => {
                 return Some(GospelAppointment { key: "scripture/gospels/trinity-sunday", evangelist: "St. Matthew", is_beginning: false });
             }
-            "corpus-christi" => {
+            "corpus-christi" | "corpus-christi-octave-day" => {
                 return Some(GospelAppointment { key: "scripture/gospels/corpus-christi", evangelist: "St. John", is_beginning: false });
+            }
+            "nativity-john-baptist" | "nativity-john-baptist-octave-day" => {
+                return Some(GospelAppointment {
+                    key: "scripture/gospels/nativity-st-john-baptist",
+                    evangelist: "St. Luke",
+                    is_beginning: false,
+                });
+            }
+            "visitation-bvm" => {
+                return Some(GospelAppointment { key: "scripture/gospels/visitation-bvm", evangelist: "St. Luke", is_beginning: false });
+            }
+            "transfiguration" => {
+                return Some(GospelAppointment {
+                    key: "scripture/gospels/transfiguration",
+                    evangelist: "St. Matthew",
+                    is_beginning: false,
+                });
+            }
+            "exaltation-holy-cross" | "finding-holy-cross" => {
+                return Some(GospelAppointment {
+                    key: "scripture/gospels/exaltation-holy-cross",
+                    evangelist: "St. John",
+                    is_beginning: false,
+                });
+            }
+            "christ-the-king" => {
+                return Some(GospelAppointment { key: "scripture/gospels/christ-the-king", evangelist: "St. John", is_beginning: false });
+            }
+            "all-saints" | "all-saints-octave-day" => {
+                return Some(GospelAppointment { key: "scripture/gospels/all-saints", evangelist: "St. Matthew", is_beginning: false });
             }
             "pentecost-sunday-2" => {
                 return Some(GospelAppointment { key: "scripture/gospels/pentecost-2", evangelist: "St. Luke", is_beginning: false });
@@ -603,9 +680,75 @@ pub fn resolve_gospel(day: &Day, moveable: Option<&MoveableDates>) -> Option<Gos
             }
             _ => {}
         }
+        // Fallback for twelve-lesson feasts of Saints, Angels, B.V.M., and Dedication: Common Gospel.
+        if matches!(c.rank, Rank::Double1stClass | Rank::Double2ndClass | Rank::GreaterDouble)
+            && !c.is_category(Category::Feria)
+            && !c.is_category(Category::Sunday)
+            && !calendar::traits::is_vigil(c)
+        {
+            let cat = if c.id == "holy-innocents" { Some(Category::Martyrs) } else { c.category };
+            return cat.and_then(common_gospel);
+        }
     }
 
     None
+}
+
+fn seasonal_cycle_for(day: &Day, moveable: &MoveableDates) -> ScriptureCycle {
+    if let Some((month, _)) = monthly_sunday_cycle(day.date, moveable) {
+        return match month {
+            8 => ScriptureCycle::August,
+            9 => ScriptureCycle::September,
+            10 => ScriptureCycle::October,
+            _ => ScriptureCycle::November,
+        };
+    }
+    match day.season {
+        Season::Advent => ScriptureCycle::Advent,
+        Season::Christmas => ScriptureCycle::Christmas,
+        Season::Epiphany => ScriptureCycle::Epiphany,
+        Season::Septuagesima => ScriptureCycle::Septuagesima,
+        Season::Lent => ScriptureCycle::Lent,
+        Season::Passiontide => ScriptureCycle::Passiontide,
+        Season::Easter => ScriptureCycle::Paschaltide,
+        Season::Pentecost => ScriptureCycle::Kings,
+    }
+}
+
+fn common_nocturn_1_scripture(category: Category) -> Option<(&'static str, &'static str)> {
+    match category {
+        Category::Apostle => Some(("The First Epistle of St. Paul to the Corinthians", "scripture/commons/apostle")),
+        Category::Evangelist => Some(("The Book of the Prophet Ezekiel", "scripture/commons/evangelist")),
+        Category::Martyr | Category::BishopMartyr => Some(("The Book of Wisdom", "scripture/commons/martyr")),
+        Category::Martyrs => Some(("The Epistle of St. Paul to the Romans", "scripture/commons/martyrs")),
+        Category::ConfessorBishop => Some(("The First Epistle of St. Paul to Timothy", "scripture/commons/confessor-bishop")),
+        Category::ConfessorDoctor => Some(("The Book of Ecclesiasticus", "scripture/commons/confessor-doctor")),
+        Category::Confessor => Some(("The Book of Wisdom", "scripture/commons/confessor")),
+        Category::Virgin | Category::VirginMartyr => Some(("The First Epistle of St. Paul to the Corinthians", "scripture/commons/virgin")),
+        Category::HolyWoman => Some(("The Book of Proverbs", "scripture/commons/holy-woman")),
+        Category::BlessedVirgin => Some(("The Book of Proverbs", "scripture/commons/bvm")),
+        Category::Dedication => Some(("The Revelation of St. John", "scripture/commons/dedication")),
+        Category::Lord | Category::Angel | Category::Feria | Category::Sunday => None,
+    }
+}
+
+fn common_gospel(category: Category) -> Option<GospelAppointment> {
+    let (key, evangelist) = match category {
+        Category::Apostle => ("scripture/gospels/common-apostle", "St. John"),
+        Category::Evangelist => ("scripture/gospels/common-evangelist", "St. Luke"),
+        Category::Martyr | Category::BishopMartyr => ("scripture/gospels/common-martyr", "St. Matthew"),
+        Category::Martyrs => ("scripture/gospels/common-martyrs", "St. Luke"),
+        Category::ConfessorBishop => ("scripture/gospels/common-confessor-bishop", "St. Matthew"),
+        Category::ConfessorDoctor => ("scripture/gospels/common-confessor-doctor", "St. Matthew"),
+        Category::Confessor => ("scripture/gospels/common-confessor", "St. Luke"),
+        Category::Virgin | Category::VirginMartyr => ("scripture/gospels/common-virgin", "St. Matthew"),
+        Category::HolyWoman => ("scripture/gospels/common-holy-woman", "St. Matthew"),
+        Category::BlessedVirgin => ("scripture/gospels/common-bvm", "St. Luke"),
+        Category::Angel => ("scripture/gospels/common-angel", "St. Matthew"),
+        Category::Dedication => ("scripture/gospels/common-dedication", "St. Luke"),
+        Category::Lord | Category::Feria | Category::Sunday => return None,
+    };
+    Some(GospelAppointment { key, evangelist, is_beginning: false })
 }
 
 /// Every corpus key named by the lectionary engine, checked by `office validate`.
@@ -817,6 +960,76 @@ pub const REQUIRED_LECTIONARY_KEYS: &[&str] = &[
     "scripture/gospels/pentecost-22",
     "scripture/gospels/pentecost-23",
     "scripture/gospels/pentecost-last",
+    "scripture/gospels/common-apostle",
+    "scripture/gospels/common-evangelist",
+    "scripture/gospels/common-martyr",
+    "scripture/gospels/common-martyrs",
+    "scripture/gospels/common-confessor-bishop",
+    "scripture/gospels/common-confessor-doctor",
+    "scripture/gospels/common-confessor",
+    "scripture/gospels/common-virgin",
+    "scripture/gospels/common-holy-woman",
+    "scripture/gospels/common-bvm",
+    "scripture/gospels/common-angel",
+    "scripture/gospels/common-dedication",
+    "scripture/gospels/circumcision",
+    "scripture/gospels/purification-bvm",
+    "scripture/gospels/annunciation",
+    "scripture/gospels/visitation-bvm",
+    "scripture/gospels/st-joseph",
+    "scripture/gospels/easter-monday",
+    "scripture/gospels/easter-tuesday",
+    "scripture/gospels/pentecost-monday",
+    "scripture/gospels/pentecost-tuesday",
+    "scripture/gospels/nativity-st-john-baptist",
+    "scripture/gospels/transfiguration",
+    "scripture/gospels/exaltation-holy-cross",
+    "scripture/gospels/christ-the-king",
+    "scripture/gospels/all-saints",
+    "scripture/commons/apostle-i",
+    "scripture/commons/apostle-ii",
+    "scripture/commons/apostle-iii",
+    "scripture/commons/apostle-iv",
+    "scripture/commons/evangelist-i",
+    "scripture/commons/evangelist-ii",
+    "scripture/commons/evangelist-iii",
+    "scripture/commons/evangelist-iv",
+    "scripture/commons/martyr-i",
+    "scripture/commons/martyr-ii",
+    "scripture/commons/martyr-iii",
+    "scripture/commons/martyr-iv",
+    "scripture/commons/martyrs-i",
+    "scripture/commons/martyrs-ii",
+    "scripture/commons/martyrs-iii",
+    "scripture/commons/martyrs-iv",
+    "scripture/commons/confessor-bishop-i",
+    "scripture/commons/confessor-bishop-ii",
+    "scripture/commons/confessor-bishop-iii",
+    "scripture/commons/confessor-bishop-iv",
+    "scripture/commons/confessor-doctor-i",
+    "scripture/commons/confessor-doctor-ii",
+    "scripture/commons/confessor-doctor-iii",
+    "scripture/commons/confessor-doctor-iv",
+    "scripture/commons/confessor-i",
+    "scripture/commons/confessor-ii",
+    "scripture/commons/confessor-iii",
+    "scripture/commons/confessor-iv",
+    "scripture/commons/virgin-i",
+    "scripture/commons/virgin-ii",
+    "scripture/commons/virgin-iii",
+    "scripture/commons/virgin-iv",
+    "scripture/commons/holy-woman-i",
+    "scripture/commons/holy-woman-ii",
+    "scripture/commons/holy-woman-iii",
+    "scripture/commons/holy-woman-iv",
+    "scripture/commons/bvm-i",
+    "scripture/commons/bvm-ii",
+    "scripture/commons/bvm-iii",
+    "scripture/commons/bvm-iv",
+    "scripture/commons/dedication-i",
+    "scripture/commons/dedication-ii",
+    "scripture/commons/dedication-iii",
+    "scripture/commons/dedication-iv",
 ];
 
 /// Records machine-readable lectionary decisions for `office review explain`.
@@ -950,11 +1163,11 @@ mod tests {
         assert!(aug17.resumed_initium);
 
         // 2030-09-29 is St. Michael Sunday (Oct Week 1 = 1 Maccabees), Mon Sep 30 is St. Jerome (Greater Double),
-        // so St. Jerome must NOT get 1 Maccabees; Tuesday Oct 1 resumes it.
+        // so St. Jerome must NOT get 1 Maccabees (he takes Common of Confessors); Tuesday Oct 1 resumes 1 Maccabees.
         let (days30, m30) = load_year(2030);
         let sep30 = resolve_scripture(&days30[Date::new(2030, 9, 30).ordinal() as usize - 1], Some(&m30));
         assert!(!sep30.resumed_initium);
-        assert_eq!(sep30.corpus_prefix, None);
+        assert_eq!(sep30.corpus_prefix, Some("scripture/commons/confessor"));
         let oct1 = resolve_scripture(&days30[Date::new(2030, 10, 1).ordinal() as usize - 1], Some(&m30));
         assert!(oct1.resumed_initium);
         assert_eq!(oct1.corpus_prefix, Some("scripture/initia/october-1"));
