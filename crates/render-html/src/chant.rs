@@ -73,9 +73,11 @@ pub fn whole_hymn_html(score: &ChantScore, text: &str) -> String {
     }
     for (i, ((part, words), before)) in parts.iter().zip(&stanzas).zip(&rubrics).enumerate() {
         before.iter().for_each(|r| write_hymn_rubric(&mut out, r));
+        let lyrics = typeset(words.trim());
+        let spoken = if i > 0 { format!("Stanza {}. {lyrics}", i + 1) } else { lyrics };
         out.push_str(&format!(
             "<div class=\"chant-score chant-stanza\"><span class=\"sr-only\">{}</span>{}{}</div>",
-            html_escape_string(&typeset(words.trim())),
+            html_escape_string(&spoken),
             if i > 0 { format!("<span class=\"chant-stanza-number\" aria-hidden=\"true\">{}.</span>", i + 1) } else { String::new() },
             engraved(&Arc::from(if i == 0 { score.with_mode_figure(part) } else { part.clone() }), i == 0, true)
         ));
@@ -356,6 +358,8 @@ mod tests {
             html.starts_with("<div class=\"chant-hymn\" data-chant-variant=\"on\"><p class=\"rubric hymn-rubric\">Kneel.</p>"),
             "{html}"
         );
+        assert!(html.contains("<span class=\"sr-only\">One two.</span>"), "{html}");
+        assert!(html.contains("<span class=\"sr-only\">Stanza 2. Three four. Amen.</span>"), "{html}");
         assert!(html.contains("<span class=\"chant-stanza-number\" aria-hidden=\"true\">2.</span>"));
         assert_eq!(html.matches(" data-chant-initial=\"1\"").count(), 1, "only the first stanza takes the initial");
         assert_eq!(html.matches(" data-chant-initial=\"0\"").count(), 1);

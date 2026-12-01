@@ -3349,6 +3349,7 @@ body.season-passiontide .hour-end-mark::after {
 .canticle-section {
   text-align: center;
   font-style: italic;
+  font-weight: normal;
   font-size: 0.85em;
   color: var(--muted);
 }

@@ -250,14 +250,16 @@ jobs:
           start=$SECONDS
           ./screenshots.sh booted "$PHONE"
           echo "phone booted after $((SECONDS - start))s of waiting"
-          xcrun simctl ui "$PHONE" appearance light
-          xcrun simctl ui "$PHONE" content_size large
+          # SnapshotTests pins overrideUserInterfaceStyle and preferredContentSizeCategory /
+          # dynamicTypeSize in-process; calling `xcrun simctl ui` right after boot stalls for
+          # 4–8+ minutes on Xcode 27 simulators.
           xctestrun=$(ls build/dd/Build/Products/*.xctestrun | head -n 1)
           status=0
           xcodebuild test-without-building -xctestrun "$xctestrun" \
             -skip-testing:OfficeTests/SnapshotTests/testRenderIPadSnapshots \
             -testLanguage en -testRegion US \
             -destination "id=$PHONE" > build/logs/xcodebuild-phone.log 2>&1 || status=$?
+          echo "phone xcodebuild finished at $((SECONDS - start))s (status=$status)"
           copied=false
           if data=$(xcrun simctl get_app_container "$PHONE" org.orthodoxwest.office data 2>/dev/null) && [ -d "$data/tmp/review" ]; then
             cp -R "$data/tmp/review/." build/review/
@@ -286,14 +288,14 @@ jobs:
           start=$SECONDS
           ./screenshots.sh booted "$IPAD"
           echo "iPad booted after $((SECONDS - start))s of waiting"
-          xcrun simctl ui "$IPAD" appearance light
-          xcrun simctl ui "$IPAD" content_size large
+          # SnapshotTests pins appearance and Dynamic Type in-process (see phone step).
           xctestrun=$(ls build/dd/Build/Products/*.xctestrun | head -n 1)
           status=0
           xcodebuild test-without-building -xctestrun "$xctestrun" \
             -only-testing:OfficeTests/SnapshotTests/testRenderIPadSnapshots \
             -testLanguage en -testRegion US \
             -destination "id=$IPAD" > build/logs/xcodebuild-ipad.log 2>&1 || status=$?
+          echo "iPad xcodebuild finished at $((SECONDS - start))s (status=$status)"
           copied=false
           if data=$(xcrun simctl get_app_container "$IPAD" org.orthodoxwest.office data 2>/dev/null) && [ -d "$data/tmp/review" ]; then
             cp -R "$data/tmp/review/." build/review/

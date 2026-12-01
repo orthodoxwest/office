@@ -218,8 +218,11 @@ final class SnapshotTests: XCTestCase {
             }
         }
 
+        // Pin both appearance and Dynamic Type in-process (UIKit and SwiftUI) so snapshot runs
+        // do not need external `xcrun simctl ui` calls, which stall for minutes on Xcode 27 CI.
         let window = UIWindow(windowScene: scene)
         window.overrideUserInterfaceStyle = shot.theme == .apse ? .dark : .light
+        window.traitOverrides.preferredContentSizeCategory = .large
         let container = SnapshotContainerController()
         window.rootViewController = container
         window.makeKeyAndVisible()
@@ -230,6 +233,7 @@ final class SnapshotTests: XCTestCase {
             .statusBarHidden()
         let hosting = UIHostingController(rootView: rootView)
         hosting.overrideUserInterfaceStyle = shot.theme == .apse ? .dark : .light
+        hosting.traitOverrides.preferredContentSizeCategory = .large
 
         container.addChild(hosting)
         hosting.view.translatesAutoresizingMaskIntoConstraints = true

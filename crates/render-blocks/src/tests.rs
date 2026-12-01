@@ -214,11 +214,43 @@ fn blocks_carry_the_same_text_as_the_web() {
                 for section in &hour.sections {
                     let html = render_html::html::render_section_elements(&section.elements);
                     let section_blocks = element_blocks(&section.elements);
-                    // A score's words (the Marian antiphon's, say) are read either way.
+                    // A score's words (the Marian antiphon's, say) are read either way,
+                    // both visibly and by a screen reader.
                     for on in [false, true] {
                         let (native, web) = (shown(&section_blocks, on), web_words(&html, on));
                         assert_eq!(native, web, "{hour_name} {} {} section {:?} chant {on}", day.date, form.as_str(), section.label);
+                        let (native_said, web_said) =
+                            (spoken_tokens(&native_spoken(&section_blocks, on)), spoken_tokens(&web_spoken(&html, on)));
+                        assert_eq!(
+                            native_said,
+                            web_said,
+                            "spoken mismatch: {hour_name} {} {} section {:?} chant {on}",
+                            day.date,
+                            form.as_str(),
+                            section.label
+                        );
                     }
+                    // Headings exposed to screen readers match across web and native blocks
+                    // (excluding the Marian antiphon's Latin title, which uses BlockKind::LatinTitle).
+                    let block_h2 =
+                        section_blocks.iter().filter(|b| matches!(b.kind, BlockKind::Heading | BlockKind::CommemorationHeading)).count();
+                    let block_h3 = section_blocks.iter().filter(|b| b.kind == BlockKind::ItemLabel).count();
+                    let block_h4 = section_blocks.iter().filter(|b| b.kind == BlockKind::CanticleSection).count();
+                    assert_eq!(block_h2, html.matches("<h2").count(), "{hour_name} {} section {:?} h2", day.date, section.label);
+                    assert_eq!(
+                        block_h3,
+                        html.matches("<h3").count() - html.matches("<div class=\"marian-antiphon\"><h3").count(),
+                        "{hour_name} {} section {:?} h3",
+                        day.date,
+                        section.label
+                    );
+                    assert_eq!(
+                        block_h4,
+                        html.matches("<h4 class=\"canticle-section\">").count(),
+                        "{hour_name} {} section {:?} h4",
+                        day.date,
+                        section.label
+                    );
                     // Every rubric term and quiet structural mark the web glosses, the apps gloss too.
                     let underlined = section_blocks.iter().flat_map(|b| &b.runs).filter(|r| r.gloss.is_some() && !r.quiet_gloss).count();
                     assert_eq!(underlined, html.matches("class=\"gloss-term\"").count(), "{hour_name} {} rubric glosses", day.date);
@@ -254,6 +286,127 @@ fn shown(out: &[Block], on: bool) -> String {
     out.iter().filter(|b| b.chant != hidden).map(|b| squeeze(&b.plain_text())).collect()
 }
 
+/// The apps' `spoken()` over `out` (mirroring `Blocks.kt` and `Blocks.swift`).
+fn native_spoken(out: &[Block], on: bool) -> String {
+    let hidden = if on { ChantVariant::Off } else { ChantVariant::On };
+    let mut parts = Vec::new();
+    for b in out.iter().filter(|b| b.chant != hidden) {
+        let mut words = String::new();
+        for run in &b.runs {
+            match run.style {
+                RunStyle::Mediant => words.push_str(": "),
+                RunStyle::Cross => words.push_str(" sign of the cross "),
+                RunStyle::Break => words.push(' '),
+                RunStyle::Posture => {
+                    words.push(' ');
+                    words.push_str(run.text.trim());
+                    words.push(' ');
+                }
+                RunStyle::Plain
+                | RunStyle::Prayed
+                | RunStyle::Secret
+                | RunStyle::Latin
+                | RunStyle::Kicker
+                | RunStyle::Numeral
+                | RunStyle::HebrewNumeral => words.push_str(&run.text),
+            }
+        }
+        let words = words
+            .replace('✠', " sign of the cross ")
+            .replace('†', ", ")
+            .replace('·', ".")
+            .replace("℣.", "Versicle.")
+            .replace("℟.", "Response.")
+            .replace('℣', "Versicle")
+            .replace('℟', "Response");
+        let marker = match b.kind {
+            BlockKind::Antiphon | BlockKind::AnnouncedAntiphon => "Antiphon.".to_string(),
+            BlockKind::Versicle | BlockKind::Response => {
+                b.marker.replace("℣.", "Versicle.").replace("℟.", "Response.").replace('℣', "Versicle").replace('℟', "Response")
+            }
+            BlockKind::Verse => String::new(),
+            BlockKind::Score => {
+                let num = b.marker.trim_matches(['.', ' ']);
+                if num.is_empty() { String::new() } else { format!("Stanza {num}.") }
+            }
+            BlockKind::Heading
+            | BlockKind::CommemorationHeading
+            | BlockKind::ItemLabel
+            | BlockKind::LatinTitle
+            | BlockKind::ChapterRef
+            | BlockKind::ScriptureRef
+            | BlockKind::CanticleSection
+            | BlockKind::Rubric
+            | BlockKind::AntiphonNote
+            | BlockKind::AnnouncementNote
+            | BlockKind::GloriaPatri
+            | BlockKind::Paragraph
+            | BlockKind::ChantLine
+            | BlockKind::All
+            | BlockKind::Speaker
+            | BlockKind::Stanza
+            | BlockKind::HymnRubric
+            | BlockKind::Gap => b.marker.clone(),
+        };
+        if !marker.is_empty() {
+            parts.push(marker);
+        }
+        if !words.trim().is_empty() {
+            parts.push(words);
+        }
+    }
+    parts.join(" ")
+}
+
+/// The web's words as a screen reader hears them: skips `aria-hidden="true"` and the inactive
+/// `data-chant-variant`, and reads `.sr-only` text (including score lyrics and stanza numbers).
+fn web_spoken(html: &str, on: bool) -> String {
+    let hidden = if on { "data-chant-variant=\"off\"" } else { "data-chant-variant=\"on\"" };
+    let mut out = String::new();
+    let mut rest = html;
+    while let Some(i) = rest.find('<') {
+        out.push_str(&html_text(&rest[..i]));
+        rest = &rest[i..];
+        let tag = &rest[..rest.find('>').unwrap() + 1];
+        let name: String = tag[1..].chars().take_while(char::is_ascii_alphanumeric).collect();
+        if tag.contains("aria-hidden=\"true\"") || tag.contains(hidden) {
+            let end = element_end(rest, &name);
+            rest = &rest[end..];
+        } else {
+            if !tag.starts_with("</")
+                && (matches!(name.as_str(), "p" | "div" | "h2" | "h3" | "h4" | "br")
+                    || tag.contains("class=\"hymn-line\"")
+                    || tag.contains("class=\"source-line\""))
+            {
+                out.push(' ');
+            }
+            rest = &rest[tag.len()..];
+        }
+    }
+    out.push_str(&html_text(rest));
+    out
+}
+
+/// Spoken words normalized to lowercase alphanumeric tokens so pause punctuation differences
+/// (such as `:` vs silence at a mediant) do not hide missing or mismatched spoken words.
+fn spoken_tokens(s: &str) -> Vec<String> {
+    let mut tokens = Vec::new();
+    let mut cur = String::new();
+    for c in s.chars() {
+        if c.is_alphanumeric() {
+            for lc in c.to_lowercase() {
+                cur.push(lc);
+            }
+        } else if !cur.is_empty() {
+            tokens.push(std::mem::take(&mut cur));
+        }
+    }
+    if !cur.is_empty() {
+        tokens.push(cur);
+    }
+    tokens
+}
+
 /// The web's words as a reader sees them with Chant `on` or off: with it on, each score by its
 /// stanza number and spoken words, the words it replaces left out. Screen-reader-only expansions
 /// (`class="sr-only"`) outside scores are skipped so visible text stays word-for-word with blocks.
@@ -272,10 +425,17 @@ fn web_words(html: &str, on: bool) -> String {
             let end = element_end(rest, &name);
             if score {
                 let element = &rest[..end];
-                if let Some(n) = element.split("class=\"chant-stanza-number\" aria-hidden=\"true\">").nth(1) {
-                    out.push_str(n.split('<').next().unwrap());
+                let stanza =
+                    element.split("class=\"chant-stanza-number\" aria-hidden=\"true\">").nth(1).map(|n| n.split('<').next().unwrap());
+                if let Some(n) = stanza {
+                    out.push_str(n);
                 }
-                out.push_str(&squeeze(&html_text(element.split("class=\"sr-only\">").nth(1).unwrap().split('<').next().unwrap())));
+                let raw_sr = html_text(element.split("class=\"sr-only\">").nth(1).unwrap().split('<').next().unwrap());
+                let lyrics = match stanza {
+                    Some(n) => raw_sr.strip_prefix(&format!("Stanza {n} ")).unwrap_or(&raw_sr),
+                    None => &raw_sr,
+                };
+                out.push_str(&squeeze(lyrics));
             }
             rest = &rest[end..];
         } else {
@@ -291,16 +451,22 @@ fn element_end(html: &str, name: &str) -> usize {
     let (open, close) = (format!("<{name}"), format!("</{name}>"));
     let mut depth = 0;
     let mut i = 0;
-    while i < html.len() {
-        if html[i..].starts_with(&open) {
+    while let Some(rel) = html[i..].find('<') {
+        i += rel;
+        if html[i..].starts_with(&open)
+            && html[i + open.len()..].chars().next().is_some_and(|c| c == '>' || c.is_ascii_whitespace() || c == '/')
+        {
             depth += 1;
+            i += open.len();
         } else if html[i..].starts_with(&close) {
             depth -= 1;
+            i += close.len();
             if depth == 0 {
-                return i + close.len();
+                return i;
             }
+        } else {
+            i += 1;
         }
-        i += html[i..].chars().next().map_or(1, char::len_utf8);
     }
     html.len()
 }

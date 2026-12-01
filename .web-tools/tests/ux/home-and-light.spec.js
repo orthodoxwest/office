@@ -1044,7 +1044,7 @@ test("a place hidden by another prayer form or the Martyrology opens where the w
     if (!localStorage.getItem("office-martyrology")) localStorage.setItem("office-martyrology", "on");
   });
   const hour = "/prime/2026-10-29";
-  const LINES = ".office-hour .elements :is(p, h2, h3, summary, .chant-score)";
+  const LINES = ".office-hour .elements :is(p, h2, h3, h4, summary, .chant-score)";
   const said = (l) => l.textContent.replace(/\s+/g, " ").trim().slice(0, 60);
   // Kept at `pick`'s line, the page lost, and `change` made elsewhere meanwhile: the first line
   // below the hairline when the hour opens again.
