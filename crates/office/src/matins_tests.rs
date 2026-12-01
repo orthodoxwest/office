@@ -208,7 +208,8 @@ fn sunday_per_annum_has_three_nocturns_canticles_and_te_deum() {
 #[test]
 fn the_invitatorys_half_begins_with_a_capital() {
     // St. Benedict Breviary p. 2: "Let us heartily rejoice * In the strength of our salvation."
-    let hour = compose(Date::new(2026, 12, 1), PrayerForm::Private).unwrap();
+    // A Tuesday per annum (2026-10-13): Advent has its own invitatory.
+    let hour = compose(Date::new(2026, 10, 13), PrayerForm::Private).unwrap();
     let inv = &kinds(&hour, ElementType::Invitatory)[0];
     let antiphons: Vec<&str> = inv.text.lines().filter_map(|l| l.strip_prefix(INVITATORY_ANTIPHON)).collect();
     assert_eq!(antiphons[0], "Let us heartily rejoice * in the strength of our salvation.");
