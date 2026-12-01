@@ -1,0 +1,526 @@
+# Benedictine Matins Ferial Nocturn I Scripture Continuations (1611 King James Version)
+# Three-lesson weekday readings for Advent (Isaiah) and Septuagesima-Quinquagesima (Genesis).
+
+# --- Advent Week I (Isaiah 1-7) ---
+
+[advent-1-mon-i]
+# SOURCE: King James Version (1611), Isaiah 1:16-18; St. Benedict Breviary pp. 105-106
+!Isa. 1:16-18
+Wash you, make you clean; put away the evil of your doings from before mine eyes; cease to do evil; learn to do well; seek judgment, relieve the oppressed, judge the fatherless, plead for the widow. Come now, and let us reason together, saith the Lord: though your sins be as scarlet, they shall be as white as snow; though they be red like crimson, they shall be as wool.
+
+[advent-1-mon-ii]
+# SOURCE: King James Version (1611), Isaiah 1:19-23; St. Benedict Breviary p. 106
+!Isa. 1:19-23
+If ye be willing and obedient, ye shall eat the good of the land: but if ye refuse and rebel, ye shall be devoured with the sword: for the mouth of the Lord hath spoken it. How is the faithful city become an harlot! it was full of judgment; righteousness lodged in it; but now murderers. Thy silver is become dross, thy wine mixed with water: thy princes are rebellious, and companions of thieves: every one loveth gifts, and followeth after rewards: they judge not the fatherless, neither doth the cause of the widow come unto them.
+
+[advent-1-mon-iii]
+# SOURCE: King James Version (1611), Isaiah 1:24-28; St. Benedict Breviary p. 106
+!Isa. 1:24-28
+Therefore saith the Lord, the Lord of hosts, the mighty One of Israel, Ah, I will ease me of mine adversaries, and avenge me of mine enemies: and I will turn my hand upon thee, and purely purge away thy dross, and take away all thy tin: and I will restore thy judges as at the first, and thy counsellors as at the beginning: afterward thou shalt be called, The city of righteousness, the faithful city. Zion shall be redeemed with judgment, and her converts with righteousness. And the destruction of the transgressors and of the sinners shall be together, and they that forsake the Lord shall be consumed.
+
+[advent-1-tue-i]
+# SOURCE: King James Version (1611), Isaiah 2:1-4
+!Isa. 2:1-4
+The word that Isaiah the son of Amoz saw concerning Judah and Jerusalem. And it shall come to pass in the last days, that the mountain of the Lord's house shall be established in the top of the mountains, and shall be exalted above the hills; and all nations shall flow unto it. And many people shall go and say, Come ye, and let us go up to the mountain of the Lord, to the house of the God of Jacob; and he will teach us of his ways, and we will walk in his paths: for out of Zion shall go forth the law, and the word of the Lord from Jerusalem. And he shall judge among the nations, and shall rebuke many people: and they shall beat their swords into plowshares, and their spears into pruninghooks: nation shall not lift up sword against nation, neither shall they learn war any more.
+
+[advent-1-tue-ii]
+# SOURCE: King James Version (1611), Isaiah 2:5-9
+!Isa. 2:5-9
+O house of Jacob, come ye, and let us walk in the light of the Lord. Therefore thou hast forsaken thy people the house of Jacob, because they be replenished from the east, and are soothsayers like the Philistines, and they please themselves in the children of strangers. Their land also is full of silver and gold, neither is there any end of their treasures; their land is also full of horses, neither is there any end of their chariots: their land also is full of idols; they worship the work of their own hands, that which their own fingers have made: and the mean man boweth down, and the great man humbleth himself: therefore forgive them not.
+
+[advent-1-tue-iii]
+# SOURCE: King James Version (1611), Isaiah 2:10-16
+!Isa. 2:10-16
+Enter into the rock, and hide thee in the dust, for fear of the Lord, and for the glory of his majesty. The lofty looks of man shall be humbled, and the haughtiness of men shall be bowed down, and the Lord alone shall be exalted in that day. For the day of the Lord of hosts shall be upon every one that is proud and lofty, and upon every one that is lifted up; and he shall be brought low: and upon all the cedars of Lebanon, that are high and lifted up, and upon all the oaks of Bashan, and upon all the high mountains, and upon all the hills that are lifted up, and upon every high tower, and upon every fenced wall, and upon all the ships of Tarshish, and upon all pleasant pictures.
+
+[advent-1-wed-i]
+# SOURCE: King James Version (1611), Isaiah 3:1-4
+!Isa. 3:1-4
+For, behold, the Lord, the Lord of hosts, doth take away from Jerusalem and from Judah the stay and the staff, the whole stay of bread, and the whole stay of water, the mighty man, and the man of war, the judge, and the prophet, and the prudent, and the ancient, the captain of fifty, and the honourable man, and the counsellor, and the cunning artificer, and the eloquent orator. And I will give children to be their princes, and babes shall rule over them.
+
+[advent-1-wed-ii]
+# SOURCE: King James Version (1611), Isaiah 3:5-8
+!Isa. 3:5-8
+And the people shall be oppressed, every one by another, and every one by his neighbour: the child shall behave himself proudly against the ancient, and the base against the honourable. When a man shall take hold of his brother of the house of his father, saying, Thou hast clothing, be thou our ruler, and let this ruin be under thy hand: in that day shall he swear, saying, I will not be an healer; for in my house is neither bread nor clothing: make me not a ruler of the people. For Jerusalem is ruined, and Judah is fallen: because their tongue and their doings are against the Lord, to provoke the eyes of his glory.
+
+[advent-1-wed-iii]
+# SOURCE: King James Version (1611), Isaiah 3:9-11
+!Isa. 3:9-11
+The shew of their countenance doth witness against them; and they declare their sin as Sodom, they hide it not. Woe unto their soul! for they have rewarded evil unto themselves. Say ye to the righteous, that it shall be well with him: for they shall eat the fruit of their doings. Woe unto the wicked! it shall be ill with him: for the reward of his hands shall be given him.
+
+[advent-1-thu-i]
+# SOURCE: King James Version (1611), Isaiah 4:1-3
+!Isa. 4:1-3
+And in that day seven women shall take hold of one man, saying, We will eat our own bread, and wear our own apparel: only let us be called by thy name, to take away our reproach. In that day shall the branch of the Lord be beautiful and glorious, and the fruit of the earth shall be excellent and comely for them that are escaped of Israel. And it shall come to pass, that he that is left in Zion, and he that remaineth in Jerusalem, shall be called holy, even every one that is written among the living in Jerusalem.
+
+[advent-1-thu-ii]
+# SOURCE: King James Version (1611), Isaiah 5:1-4
+!Isa. 5:1-4
+Now will I sing to my wellbeloved a song of my beloved touching his vineyard. My wellbeloved hath a vineyard in a very fruitful hill: and he fenced it, and gathered out the stones thereof, and planted it with the choicest vine, and built a tower in the midst of it, and also made a winepress therein: and he looked that it should bring forth grapes, and it brought forth wild grapes. And now, O inhabitants of Jerusalem, and men of Judah, judge, I pray you, betwixt me and my vineyard. What could have been done more to my vineyard, that I have not done in it? wherefore, when I looked that it should bring forth grapes, brought it forth wild grapes?
+
+[advent-1-thu-iii]
+# SOURCE: King James Version (1611), Isaiah 5:5-7
+!Isa. 5:5-7
+And now go to; I will tell you what I will do to my vineyard: I will take away the hedge thereof, and it shall be eaten up; and break down the wall thereof, and it shall be trodden down: and I will lay it waste: it shall not be pruned, nor digged; but there shall come up briers and thorns: I will also command the clouds that they rain no rain upon it. For the vineyard of the Lord of hosts is the house of Israel, and the men of Judah his pleasant plant: and he looked for judgment, but behold oppression; for righteousness, but behold a cry.
+
+[advent-1-fri-i]
+# SOURCE: King James Version (1611), Isaiah 6:1-4
+!Isa. 6:1-4
+In the year that king Uzziah died I saw also the Lord sitting upon a throne, high and lifted up, and his train filled the temple. Above it stood the seraphims: each one had six wings; with twain he covered his face, and with twain he covered his feet, and with twain he did fly. And one cried unto another, and said, Holy, holy, holy, is the Lord of hosts: the whole earth is full of his glory. And the posts of the door moved at the voice of him that cried, and the house was filled with smoke.
+
+[advent-1-fri-ii]
+# SOURCE: King James Version (1611), Isaiah 6:5-7
+!Isa. 6:5-7
+Then said I, Woe is me! for I am undone; because I am a man of unclean lips, and I dwell in the midst of a people of unclean lips: for mine eyes have seen the King, the Lord of hosts. Then flew one of the seraphims unto me, having a live coal in his hand, which he had taken with the tongs from off the altar: and he laid it upon my mouth, and said, Lo, this hath touched thy lips; and thine iniquity is taken away, and thy sin purged.
+
+[advent-1-fri-iii]
+# SOURCE: King James Version (1611), Isaiah 6:8-10
+!Isa. 6:8-10
+Also I heard the voice of the Lord, saying, Whom shall I send, and who will go for us? Then said I, Here am I; send me. And he said, Go, and tell this people, Hear ye indeed, but understand not; and see ye indeed, but perceive not. Make the heart of this people fat, and make their ears heavy, and shut their eyes; lest they see with their eyes, and hear with their ears, and understand with their heart, and convert, and be healed.
+
+[advent-1-sat-i]
+# SOURCE: King James Version (1611), Isaiah 7:1-4
+!Isa. 7:1-4
+And it came to pass in the days of Ahaz the son of Jotham, the son of Uzziah, king of Judah, that Rezin the king of Syria, and Pekah the son of Remaliah, king of Israel, went up toward Jerusalem to war against it, but could not prevail against it. And it was told the house of David, saying, Syria is confederate with Ephraim. And his heart was moved, and the heart of his people, as the trees of the wood are moved with the wind. Then said the Lord unto Isaiah, Go forth now to meet Ahaz, thou, and Shearjashub thy son, at the end of the conduit of the upper pool in the highway of the fuller's field; and say unto him, Take heed, and be quiet; fear not, neither be fainthearted for the two tails of these smoking firebrands.
+
+[advent-1-sat-ii]
+# SOURCE: King James Version (1611), Isaiah 7:10-12
+!Isa. 7:10-12
+Moreover the Lord spake again unto Ahaz, saying, Ask thee a sign of the Lord thy God; ask it either in the depth, or in the height above. But Ahaz said, I will not ask, neither will I tempt the Lord.
+
+[advent-1-sat-iii]
+# SOURCE: King James Version (1611), Isaiah 7:13-15
+!Isa. 7:13-15
+And he said, Hear ye now, O house of David; Is it a small thing for you to weary men, but will ye weary my God also? Therefore the Lord himself shall give you a sign; Behold, a virgin shall conceive, and bear a son, and shall call his name Immanuel. Butter and honey shall he eat, that he may know to refuse the evil, and choose the good.
+
+# --- Advent Week II (Isaiah 13-25) ---
+
+[advent-2-mon-i]
+# SOURCE: King James Version (1611), Isaiah 13:1-4
+!Isa. 13:1-4
+The burden of Babylon, which Isaiah the son of Amoz did see. Lift ye up a banner upon the high mountain, exalt the voice unto them, shake the hand, that they may go into the gates of the nobles. I have commanded my sanctified ones, I have also called my mighty ones for mine anger, even them that rejoice in my highness. The noise of a multitude in the mountains, like as of a great people; a tumultuous noise of the kingdoms of nations gathered together: the Lord of hosts mustereth the host of the battle.
+
+[advent-2-mon-ii]
+# SOURCE: King James Version (1611), Isaiah 13:5-8
+!Isa. 13:5-8
+They come from a far country, from the end of heaven, even the Lord, and the weapons of his indignation, to destroy the whole land. Howl ye; for the day of the Lord is at hand; it shall come as a destruction from the Almighty. Therefore shall all hands be faint, and every man's heart shall melt: and they shall be afraid: pangs and sorrows shall take hold of them; they shall be in pain as a woman that travaileth: they shall be amazed one at another; their faces shall be as flames.
+
+[advent-2-mon-iii]
+# SOURCE: King James Version (1611), Isaiah 13:9-11
+!Isa. 13:9-11
+Behold, the day of the Lord cometh, cruel both with wrath and fierce anger, to lay the land desolate: and he shall destroy the sinners thereof out of it. For the stars of heaven and the constellations thereof shall not give their light: the sun shall be darkened in his going forth, and the moon shall not cause her light to shine. And I will punish the world for their evil, and the wicked for their iniquity; and I will cause the arrogancy of the proud to cease, and will lay low the haughtiness of the terrible.
+
+[advent-2-tue-i]
+# SOURCE: King James Version (1611), Isaiah 14:1-4
+!Isa. 14:1-4
+For the Lord will have mercy on Jacob, and will yet choose Israel, and set them in their own land: and the strangers shall be joined with them, and they shall cleave to the house of Jacob. And the people shall take them, and bring them to their place: and the house of Israel shall possess them in the land of the Lord for servants and handmaids: and they shall take them captives, whose captives they were; and they shall rule over their oppressors. And it shall come to pass in the day that the Lord shall give thee rest from thy sorrow, and from thy fear, and from the hard bondage wherein thou wast made to serve, that thou shalt take up this proverb against the king of Babylon, and say, How hath the oppressor ceased! the golden city ceased!
+
+[advent-2-tue-ii]
+# SOURCE: King James Version (1611), Isaiah 14:5-9
+!Isa. 14:5-9
+The Lord hath broken the staff of the wicked, and the sceptre of the rulers. He who smote the people in wrath with a continual stroke, he that ruled the nations in anger, is persecuted, and none hindereth. The whole earth is at rest, and is quiet: they break forth into singing. Yea, the fir trees rejoice at thee, and the cedars of Lebanon, saying, Since thou art laid down, no feller is come up against us. Hell from beneath is moved for thee to meet thee at thy coming: it stirreth up the dead for thee, even all the chief ones of the earth; it hath raised up from their thrones all the kings of the nations.
+
+[advent-2-tue-iii]
+# SOURCE: King James Version (1611), Isaiah 14:12-15
+!Isa. 14:12-15
+How art thou fallen from heaven, O Lucifer, son of the morning! how art thou cut down to the ground, which didst weaken the nations! For thou hast said in thine heart, I will ascend into heaven, I will exalt my throne above the stars of God: I will sit also upon the mount of the congregation, in the sides of the north: I will ascend above the heights of the clouds; I will be like the most High. Yet thou shalt be brought down to hell, to the sides of the pit.
+
+[advent-2-wed-i]
+# SOURCE: King James Version (1611), Isaiah 16:1-3
+!Isa. 16:1-3
+Send ye the lamb to the ruler of the land from Sela to the wilderness, unto the mount of the daughter of Zion. For it shall be, that, as a wandering bird cast out of the nest, so the daughters of Moab shall be at the fords of Arnon. Take counsel, execute judgment; make thy shadow as the night in the midst of the noonday; hide the outcasts; bewray not him that wandereth.
+
+[advent-2-wed-ii]
+# SOURCE: King James Version (1611), Isaiah 16:4, 5
+!Isa. 16:4, 5
+Let mine outcasts dwell with thee, Moab; be thou a covert to them from the face of the spoiler: for the extortioner is at an end, the spoiler ceaseth, the oppressors are consumed out of the land. And in mercy shall the throne be established: and he shall sit upon it in truth in the tabernacle of David, judging, and seeking judgment, and hasting righteousness.
+
+[advent-2-wed-iii]
+# SOURCE: King James Version (1611), Isaiah 16:6-8
+!Isa. 16:6-8
+We have heard of the pride of Moab; he is very proud: even of his haughtiness, and his pride, and his wrath: but his lies shall not be so. Therefore shall Moab howl for Moab, every one shall howl: for the foundations of Kirhareseth shall ye mourn; surely they are stricken. For the fields of Heshbon languish, and the vine of Sibmah: the lords of the heathen have broken down the principal plants thereof, they are come even unto Jazer, they wandered through the wilderness: her branches are stretched out, they are gone over the sea.
+
+[advent-2-thu-i]
+# SOURCE: King James Version (1611), Isaiah 19:1-4
+!Isa. 19:1-4
+The burden of Egypt. Behold, the Lord rideth upon a swift cloud, and shall come into Egypt: and the idols of Egypt shall be moved at his presence, and the heart of Egypt shall melt in the midst of it. And I will set the Egyptians against the Egyptians: and they shall fight every one against his brother, and every one against his neighbour; city against city, and kingdom against kingdom. And the spirit of Egypt shall fail in the midst thereof; and I will destroy the counsel thereof: and they shall seek to the idols, and to the charmers, and to them that have familiar spirits, and to the wizards. And the Egyptians will I give over into the hand of a cruel lord; and a fierce king shall rule over them, saith the Lord, the Lord of hosts.
+
+[advent-2-thu-ii]
+# SOURCE: King James Version (1611), Isaiah 19:5-8
+!Isa. 19:5-8
+And the waters shall fail from the sea, and the river shall be wasted and dried up. And they shall turn the rivers far away; and the brooks of defence shall be emptied and dried up: the reeds and flags shall wither. The paper reeds by the brooks, by the mouth of the brooks, and every thing sown by the brooks, shall wither, be driven away, and be no more. The fishers also shall mourn, and all they that cast angle into the brooks shall lament, and they that spread nets upon the waters shall languish.
+
+[advent-2-thu-iii]
+# SOURCE: King James Version (1611), Isaiah 19:11-13
+!Isa. 19:11-13
+Surely the princes of Zoan are fools, the counsel of the wise counsellors of Pharaoh is become brutish: how say ye unto Pharaoh, I am the son of the wise, the son of ancient kings? Where are they? where are thy wise men? and let them tell thee now, and let them know what the Lord of hosts hath purposed upon Egypt. The princes of Zoan are become fools, the princes of Noph are deceived; they have also seduced Egypt, even they that are the stay of the tribes thereof.
+
+[advent-2-fri-i]
+# SOURCE: King James Version (1611), Isaiah 24:1-5
+!Isa. 24:1-5
+Behold, the Lord maketh the earth empty, and maketh it waste, and turneth it upside down, and scattereth abroad the inhabitants thereof. And it shall be, as with the people, so with the priest; as with the servant, so with his master; as with the maid, so with her mistress; as with the buyer, so with the seller; as with the lender, so with the borrower; as with the taker of usury, so with the giver of usury to him. The land shall be utterly emptied, and utterly spoiled: for the Lord hath spoken this word. The earth mourneth and fadeth away, the world languisheth and fadeth away, the haughty people of the earth do languish. The earth also is defiled under the inhabitants thereof; because they have transgressed the laws, changed the ordinance, broken the everlasting covenant.
+
+[advent-2-fri-ii]
+# SOURCE: King James Version (1611), Isaiah 24:6-10
+!Isa. 24:6-10
+Therefore hath the curse devoured the earth, and they that dwell therein are desolate: therefore the inhabitants of the earth are burned, and few men left. The new wine mourneth, the vine languisheth, all the merryhearted do sigh. The mirth of tabrets ceaseth, the noise of them that rejoice endeth, the joy of the harp ceaseth. They shall not drink wine with a song; strong drink shall be bitter to them that drink it. The city of confusion is broken down: every house is shut up, that no man may come in.
+
+[advent-2-fri-iii]
+# SOURCE: King James Version (1611), Isaiah 24:11-16
+!Isa. 24:11-16
+There is a crying for wine in the streets; all joy is darkened, the mirth of the land is gone. In the city is left desolation, and the gate is smitten with destruction. When thus it shall be in the midst of the land among the people, there shall be as the shaking of an olive tree, and as the gleaning grapes when the vintage is done. They shall lift up their voice, they shall sing for the majesty of the Lord, they shall cry aloud from the sea. Wherefore glorify ye the Lord in the fires, even the name of the Lord God of Israel in the isles of the sea. From the uttermost part of the earth have we heard songs, even glory to the righteous.
+
+[advent-2-sat-i]
+# SOURCE: King James Version (1611), Isaiah 25:1-4
+!Isa. 25:1-4
+O Lord, thou art my God; I will exalt thee, I will praise thy name; for thou hast done wonderful things; thy counsels of old are faithfulness and truth. For thou hast made of a city an heap; of a defenced city a ruin: a palace of strangers to be no city; it shall never be built. Therefore shall the strong people glorify thee, the city of the terrible nations shall fear thee. For thou hast been a strength to the poor, a strength to the needy in his distress, a refuge from the storm, a shadow from the heat, when the blast of the terrible ones is as a storm against the wall.
+
+[advent-2-sat-ii]
+# SOURCE: King James Version (1611), Isaiah 25:6-8
+!Isa. 25:6-8
+And in this mountain shall the Lord of hosts make unto all people a feast of fat things, a feast of wines on the lees, of fat things full of marrow, of wines on the lees well refined. And he will destroy in this mountain the face of the covering cast over all people, and the vail that is spread over all nations. He will swallow up death in victory; and the Lord God will wipe away tears from off all faces; and the rebuke of his people shall he take away from off all the earth: for the Lord hath spoken it.
+
+[advent-2-sat-iii]
+# SOURCE: King James Version (1611), Isaiah 25:9-12
+!Isa. 25:9-12
+And it shall be said in that day, Lo, this is our God; we have waited for him, and he will save us: this is the Lord; we have waited for him, we will be glad and rejoice in his salvation. For in this mountain shall the hand of the Lord rest, and Moab shall be trodden down under him, even as straw is trodden down for the dunghill. And he shall spread forth his hands in the midst of them, as he that swimmeth spreadeth forth his hands to swim: and he shall bring down their pride together with the spoils of their hands. And the fortress of the high fort of thy walls shall he bring down, lay low, and bring to the ground, even to the dust.
+
+# --- Advent Week III (non-Ember weekdays: Isaiah 28, 30, 33) ---
+
+[advent-3-mon-i]
+# SOURCE: King James Version (1611), Isaiah 28:1-4
+!Isa. 28:1-4
+Woe to the crown of pride, to the drunkards of Ephraim, whose glorious beauty is a fading flower, which are on the head of the fat valleys of them that are overcome with wine! Behold, the Lord hath a mighty and strong one, which as a tempest of hail and a destroying storm, as a flood of mighty waters overflowing, shall cast down to the earth with the hand. The crown of pride, the drunkards of Ephraim, shall be trodden under feet: and the glorious beauty, which is on the head of the fat valley, shall be a fading flower, and as the hasty fruit before the summer; which when he that looketh upon it seeth, while it is yet in his hand he eateth it up.
+
+[advent-3-mon-ii]
+# SOURCE: King James Version (1611), Isaiah 28:5-8
+!Isa. 28:5-8
+In that day shall the Lord of hosts be for a crown of glory, and for a diadem of beauty, unto the residue of his people, and for a spirit of judgment to him that sitteth in judgment, and for strength to them that turn the battle to the gate. But they also have erred through wine, and through strong drink are out of the way; the priest and the prophet have erred through strong drink, they are swallowed up of wine, they are out of the way through strong drink; they err in vision, they stumble in judgment. For all tables are full of vomit and filthiness, so that there is no place clean.
+
+[advent-3-mon-iii]
+# SOURCE: King James Version (1611), Isaiah 28:16-18
+!Isa. 28:16-18
+Therefore thus saith the Lord God, Behold, I lay in Zion for a foundation a stone, a tried stone, a precious corner stone, a sure foundation: he that believeth shall not make haste. Judgment also will I lay to the line, and righteousness to the plummet: and the hail shall sweep away the refuge of lies, and the waters shall overflow the hiding place. And your covenant with death shall be disannulled, and your agreement with hell shall not stand; when the overflowing scourge shall pass through, then ye shall be trodden down by it.
+
+[advent-3-tue-i]
+# SOURCE: King James Version (1611), Isaiah 30:18-21
+!Isa. 30:18-21
+And therefore will the Lord wait, that he may be gracious unto you, and therefore will he be exalted, that he may have mercy upon you: for the Lord is a God of judgment: blessed are all they that wait for him. For the people shall dwell in Zion at Jerusalem: thou shalt weep no more: he will be very gracious unto thee at the voice of thy cry; when he shall hear it, he will answer thee. And though the Lord give you the bread of adversity, and the water of affliction, yet shall not thy teachers be removed into a corner any more, but thine eyes shall see thy teachers: and thine ears shall hear a word behind thee, saying, This is the way, walk ye in it, when ye turn to the right hand, and when ye turn to the left.
+
+[advent-3-tue-ii]
+# SOURCE: King James Version (1611), Isaiah 30:22-25
+!Isa. 30:22-25
+Ye shall defile also the covering of thy graven images of silver, and the ornament of thy molten images of gold: thou shalt cast them away as a menstruous cloth; thou shalt say unto it, Get thee hence. Then shall he give the rain of thy seed, that thou shalt sow the ground withal; and bread of the increase of the earth, and it shall be fat and plenteous: in that day shall thy cattle feed in large pastures. The oxen likewise and the young asses that ear the ground shall eat clean provender, which hath been winnowed with the shovel and with the fan. And there shall be upon every high mountain, and upon every high hill, rivers and streams of waters in the day of the great slaughter, when the towers fall.
+
+[advent-3-tue-iii]
+# SOURCE: King James Version (1611), Isaiah 30:26-28
+!Isa. 30:26-28
+Moreover the light of the moon shall be as the light of the sun, and the light of the sun shall be sevenfold, as the light of seven days, in the day that the Lord bindeth up the breach of his people, and healeth the stroke of their wound. Behold, the name of the Lord cometh from far, burning with his anger, and the burden thereof is heavy: his lips are full of indignation, and his tongue as a devouring fire: and his breath, as an overflowing stream, shall reach to the midst of the neck, to sift the nations with the sieve of vanity: and there shall be a bridle in the jaws of the people, causing them to err.
+
+[advent-3-thu-i]
+# SOURCE: King James Version (1611), Isaiah 33:1-4
+!Isa. 33:1-4
+Woe to thee that spoilest, and thou wast not spoiled; and dealest treacherously, and they dealt not treacherously with thee! when thou shalt cease to spoil, thou shalt be spoiled; and when thou shalt make an end to deal treacherously, they shall deal treacherously with thee. O Lord, be gracious unto us; we have waited for thee: be thou their arm every morning, our salvation also in the time of trouble. At the noise of the tumult the people fled; at the lifting up of thyself the nations were scattered. And your spoil shall be gathered like the gathering of the caterpiller: as the running to and fro of locusts shall he run upon them.
+
+[advent-3-thu-ii]
+# SOURCE: King James Version (1611), Isaiah 33:5-8
+!Isa. 33:5-8
+The Lord is exalted; for he dwelleth on high: he hath filled Zion with judgment and righteousness. And wisdom and knowledge shall be the stability of thy times, and strength of salvation: the fear of the Lord is his treasure. Behold, their valiant ones shall cry without: the ambassadors of peace shall weep bitterly. The highways lie waste, the wayfaring man ceaseth: he hath broken the covenant, he hath despised the cities, he regardeth no man.
+
+[advent-3-thu-iii]
+# SOURCE: King James Version (1611), Isaiah 33:13-16
+!Isa. 33:13-16
+Hear, ye that are far off, what I have done; and, ye that are near, acknowledge my might. The sinners in Zion are afraid; fearfulness hath surprised the hypocrites. Who among us shall dwell with the devouring fire? who among us shall dwell with everlasting burnings? He that walketh righteously, and speaketh uprightly; he that despiseth the gain of oppressions, that shaketh his hands from holding of bribes, that stoppeth his ears from hearing of blood, and shutteth his eyes from seeing evil; he shall dwell on high: his place of defence shall be the munitions of rocks: bread shall be given him; his waters shall be sure.
+
+# --- Advent Week IV (Isaiah 41, 42, 51, 64, 66) ---
+
+[advent-4-mon-i]
+# SOURCE: King James Version (1611), Isaiah 41:1-4
+!Isa. 41:1-4
+Keep silence before me, O islands; and let the people renew their strength: let them come near; then let them speak: let us come near together to judgment. Who raised up the righteous man from the east, called him to his foot, gave the nations before him, and made him rule over kings? he gave them as the dust to his sword, and as driven stubble to his bow. He pursued them, and passed safely; even by the way that he had not gone with his feet. Who hath wrought and done it, calling the generations from the beginning? I the Lord, the first, and with the last; I am he.
+
+[advent-4-mon-ii]
+# SOURCE: King James Version (1611), Isaiah 41:8-10
+!Isa. 41:8-10
+But thou, Israel, art my servant, Jacob whom I have chosen, the seed of Abraham my friend. Thou whom I have taken from the ends of the earth, and called thee from the chief men thereof, and said unto thee, Thou art my servant; I have chosen thee, and not cast thee away. Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee; yea, I will uphold thee with the right hand of my righteousness.
+
+[advent-4-mon-iii]
+# SOURCE: King James Version (1611), Isaiah 41:11-14
+!Isa. 41:11-14
+Behold, all they that were incensed against thee shall be ashamed and confounded: they shall be as nothing; and they that strive with thee shall perish. Thou shalt seek them, and shalt not find them, even them that contended with thee: they that war against thee shall be as nothing, and as a thing of nought. For I the Lord thy God will hold thy right hand, saying unto thee, Fear not; I will help thee. Fear not, thou worm Jacob, and ye men of Israel; I will help thee, saith the Lord, and thy redeemer, the Holy One of Israel.
+
+[advent-4-tue-i]
+# SOURCE: King James Version (1611), Isaiah 42:1-4
+!Isa. 42:1-4
+Behold my servant, whom I uphold; mine elect, in whom my soul delighteth; I have put my spirit upon him: he shall bring forth judgment to the Gentiles. He shall not cry, nor lift up, nor cause his voice to be heard in the street. A bruised reed shall he not break, and the smoking flax shall he not quench: he shall bring forth judgment unto truth. He shall not fail nor be discouraged, till he have set judgment in the earth: and the isles shall wait for his law.
+
+[advent-4-tue-ii]
+# SOURCE: King James Version (1611), Isaiah 42:5-8
+!Isa. 42:5-8
+Thus saith God the Lord, he that created the heavens, and stretched them out; he that spread forth the earth, and that which cometh out of it; he that giveth breath unto the people upon it, and spirit to them that walk therein: I the Lord have called thee in righteousness, and will hold thine hand, and will keep thee, and give thee for a covenant of the people, for a light of the Gentiles; to open the blind eyes, to bring out the prisoners from the prison, and them that sit in darkness out of the prison house. I am the Lord: that is my name: and my glory will I not give to another, neither my praise to graven images.
+
+[advent-4-tue-iii]
+# SOURCE: King James Version (1611), Isaiah 42:9-13
+!Isa. 42:9-13
+Behold, the former things are come to pass, and new things do I declare: before they spring forth I tell you of them. Sing unto the Lord a new song, and his praise from the end of the earth, ye that go down to the sea, and all that is therein; the isles, and the inhabitants thereof. Let the wilderness and the cities thereof lift up their voice, the villages that Kedar doth inhabit: let the inhabitants of the rock sing, let them shout from the top of the mountains. Let them give glory unto the Lord, and declare his praise in the islands. The Lord shall go forth as a mighty man, he shall stir up jealousy like a man of war: he shall cry, yea, roar; he shall prevail against his enemies.
+
+[advent-4-wed-i]
+# SOURCE: King James Version (1611), Isaiah 51:1-3
+!Isa. 51:1-3
+Hearken to me, ye that follow after righteousness, ye that seek the Lord: look unto the rock whence ye are hewn, and to the hole of the pit whence ye are digged. Look unto Abraham your father, and unto Sarah that bare you: for I called him alone, and blessed him, and increased him. For the Lord shall comfort Zion: he will comfort all her waste places; and he will make her wilderness like Eden, and her desert like the garden of the Lord; joy and gladness shall be found therein, thanksgiving, and the voice of melody.
+
+[advent-4-wed-ii]
+# SOURCE: King James Version (1611), Isaiah 51:4-6
+!Isa. 51:4-6
+Hearken unto me, my people; and give ear unto me, O my nation: for a law shall proceed from me, and I will make my judgment to rest for a light of the people. My righteousness is near; my salvation is gone forth, and mine arms shall judge the people; the isles shall wait upon me, and on mine arm shall they trust. Lift up your eyes to the heavens, and look upon the earth beneath: for the heavens shall vanish away like smoke, and the earth shall wax old like a garment, and they that dwell therein shall die in like manner: but my salvation shall be for ever, and my righteousness shall not be abolished.
+
+[advent-4-wed-iii]
+# SOURCE: King James Version (1611), Isaiah 51:7-11
+!Isa. 51:7-11
+Hearken unto me, ye that know righteousness, the people in whose heart is my law; fear ye not the reproach of men, neither be ye afraid of their revilings. For the moth shall eat them up like a garment, and the worm shall eat them like wool: but my righteousness shall be for ever, and my salvation from generation to generation. Awake, awake, put on strength, O arm of the Lord; awake, as in the ancient days, in the generations of old. Therefore the redeemed of the Lord shall return, and come with singing unto Zion; and everlasting joy shall be upon their head: they shall obtain gladness and joy; and sorrow and mourning shall flee away.
+
+[advent-4-thu-i]
+# SOURCE: King James Version (1611), Isaiah 64:1-4
+!Isa. 64:1-4
+Oh that thou wouldest rend the heavens, that thou wouldest come down, that the mountains might flow down at thy presence, as when the melting fire burneth, the fire causeth the waters to boil, to make thy name known to thine adversaries, that the nations may tremble at thy presence! When thou didst terrible things which we looked not for, thou camest down, the mountains flowed down at thy presence. For since the beginning of the world men have not heard, nor perceived by the ear, neither hath the eye seen, O God, beside thee, what he hath prepared for him that waiteth for him.
+
+[advent-4-thu-ii]
+# SOURCE: King James Version (1611), Isaiah 64:5-7
+!Isa. 64:5-7
+Thou meetest him that rejoiceth and worketh righteousness, those that remember thee in thy ways: behold, thou art wroth; for we have sinned: in those is continuance, and we shall be saved. But we are all as an unclean thing, and all our righteousnesses are as filthy rags; and we all do fade as a leaf; and our iniquities, like the wind, have taken us away. And there is none that calleth upon thy name, that stirreth up himself to take hold of thee: for thou hast hid thy face from us, and hast consumed us, because of our iniquities.
+
+[advent-4-thu-iii]
+# SOURCE: King James Version (1611), Isaiah 64:8-11
+!Isa. 64:8-11
+But now, O Lord, thou art our father; we are the clay, and thou our potter; and we all are the work of thy hand. Be not wroth very sore, O Lord, neither remember iniquity for ever: behold, see, we beseech thee, we are all thy people. Thy holy cities are a wilderness, Zion is a wilderness, Jerusalem a desolation. Our holy and our beautiful house, where our fathers praised thee, is burned up with fire: and all our pleasant things are laid waste.
+
+[advent-4-fri-i]
+# SOURCE: King James Version (1611), Isaiah 66:5-8
+!Isa. 66:5-8
+Hear the word of the Lord, ye that tremble at his word; Your brethren that hated you, that cast you out for my name's sake, said, Let the Lord be glorified: but he shall appear to your joy, and they shall be ashamed. A voice of noise from the city, a voice from the temple, a voice of the Lord that rendereth recompence to his enemies. Before she travailed, she brought forth; before her pain came, she was delivered of a man child. Who hath heard such a thing? who hath seen such things? Shall the earth be made to bring forth in one day? or shall a nation be born at once? for as soon as Zion travailed, she brought forth her children.
+
+[advent-4-fri-ii]
+# SOURCE: King James Version (1611), Isaiah 66:9-12
+!Isa. 66:9-12
+Shall I bring to the birth, and not cause to bring forth? saith the Lord: shall I cause to bring forth, and shut the womb? saith thy God. Rejoice ye with Jerusalem, and be glad with her, all ye that love her: rejoice for joy with her, all ye that mourn for her: that ye may suck, and be satisfied with the breasts of her consolations; that ye may milk out, and be delighted with the abundance of her glory. For thus saith the Lord, Behold, I will extend peace to her like a river, and the glory of the Gentiles like a flowing stream.
+
+[advent-4-fri-iii]
+# SOURCE: King James Version (1611), Isaiah 66:13-16
+!Isa. 66:13-16
+As one whom his mother comforteth, so will I comfort you; and ye shall be comforted in Jerusalem. And when ye see this, your heart shall rejoice, and your bones shall flourish like an herb: and the hand of the Lord shall be known toward his servants, and his indignation toward his enemies. For, behold, the Lord will come with fire, and with his chariots like a whirlwind, to render his anger with fury, and his rebuke with flames of fire. For by fire and by his sword will the Lord plead with all flesh: and the slain of the Lord shall be many.
+
+# --- Septuagesima Week (Genesis 1-5) ---
+
+[septuagesima-mon-i]
+# SOURCE: King James Version (1611), Genesis 1:27-31; St. Benedict Breviary p. 292
+!Gen. 1:27-31
+So God created man in his own image, in the image of God created he him; male and female created he them. And God blessed them, and God said unto them, Be fruitful, and multiply, and replenish the earth, and subdue it: and have dominion over the fish of the sea, and over the fowl of the air, and over every living thing that moveth upon the earth. And God said, Behold, I have given you every herb bearing seed, which is upon the face of all the earth, and every tree, in the which is the fruit of a tree yielding seed; to you it shall be for meat. And to every beast of the earth, and to every fowl of the air, and to every thing that creepeth upon the earth, wherein there is life, I have given every green herb for meat: and it was so. And God saw every thing that he had made, and, behold, it was very good. And the evening and the morning were the sixth day.
+
+[septuagesima-mon-ii]
+# SOURCE: King James Version (1611), Genesis 2:1-6; St. Benedict Breviary pp. 292-293
+!Gen. 2:1-6
+Thus the heavens and the earth were finished, and all the host of them. And on the seventh day God ended his work which he had made; and he rested on the seventh day from all his work which he had made. And God blessed the seventh day, and sanctified it: because that in it he had rested from all his work which God created and made. These are the generations of the heavens and of the earth when they were created, in the day that the Lord God made the earth and the heavens, and every plant of the field before it was in the earth, and every herb of the field before it grew: for the Lord God had not caused it to rain upon the earth, and there was not a man to till the ground. But there went up a mist from the earth, and watered the whole face of the ground.
+
+[septuagesima-mon-iii]
+# SOURCE: King James Version (1611), Genesis 2:7-10; St. Benedict Breviary p. 293
+!Gen. 2:7-10
+And the Lord God formed man of the dust of the ground, and breathed into his nostrils the breath of life; and man became a living soul. And the Lord God planted a garden eastward in Eden; and there he put the man whom he had formed. And out of the ground made the Lord God to grow every tree that is pleasant to the sight, and good for food; the tree of life also in the midst of the garden, and the tree of knowledge of good and evil. And a river went out of Eden to water the garden; and from thence it was parted, and became into four heads.
+
+[septuagesima-tue-i]
+# SOURCE: King James Version (1611), Genesis 2:15-18; St. Benedict Breviary p. 293
+!Gen. 2:15-18
+And the Lord God took the man, and put him into the garden of Eden to dress it and to keep it. And the Lord God commanded the man, saying, Of every tree of the garden thou mayest freely eat: but of the tree of the knowledge of good and evil, thou shalt not eat of it: for in the day that thou eatest thereof thou shalt surely die. And the Lord God said, It is not good that the man should be alone; I will make him an help meet for him.
+
+[septuagesima-tue-ii]
+# SOURCE: King James Version (1611), Genesis 2:19-21
+!Gen. 2:19-21
+And out of the ground the Lord God formed every beast of the field, and every fowl of the air; and brought them unto Adam to see what he would call them: and whatsoever Adam called every living creature, that was the name thereof. And Adam gave names to all cattle, and to the fowl of the air, and to every beast of the field; but for Adam there was not found an help meet for him. And the Lord God caused a deep sleep to fall upon Adam, and he slept: and he took one of his ribs, and closed up the flesh instead thereof.
+
+[septuagesima-tue-iii]
+# SOURCE: King James Version (1611), Genesis 2:22-24
+!Gen. 2:22-24
+And the rib, which the Lord God had taken from man, made he a woman, and brought her unto the man. And Adam said, This is now bone of my bones, and flesh of my flesh: she shall be called Woman, because she was taken out of Man. Therefore shall a man leave his father and his mother, and shall cleave unto his wife: and they shall be one flesh.
+
+[septuagesima-wed-i]
+# SOURCE: King James Version (1611), Genesis 3:1-5
+!Gen. 3:1-5
+Now the serpent was more subtil than any beast of the field which the Lord God had made. And he said unto the woman, Yea, hath God said, Ye shall not eat of every tree of the garden? And the woman said unto the serpent, We may eat of the fruit of the trees of the garden: but of the fruit of the tree which is in the midst of the garden, God hath said, Ye shall not eat of it, neither shall ye touch it, lest ye die. And the serpent said unto the woman, Ye shall not surely die: for God doth know that in the day ye eat thereof, then your eyes shall be opened, and ye shall be as gods, knowing good and evil.
+
+[septuagesima-wed-ii]
+# SOURCE: King James Version (1611), Genesis 3:6-9
+!Gen. 3:6-9
+And when the woman saw that the tree was good for food, and that it was pleasant to the eyes, and a tree to be desired to make one wise, she took of the fruit thereof, and did eat, and gave also unto her husband with her; and he did eat. And the eyes of them both were opened, and they knew that they were naked; and they sewed fig leaves together, and made themselves aprons. And they heard the voice of the Lord God walking in the garden in the cool of the day: and Adam and his wife hid themselves from the presence of the Lord God amongst the trees of the garden. And the Lord God called unto Adam, and said unto him, Where art thou?
+
+[septuagesima-wed-iii]
+# SOURCE: King James Version (1611), Genesis 3:10-13
+!Gen. 3:10-13
+And he said, I heard thy voice in the garden, and I was afraid, because I was naked; and I hid myself. And he said, Who told thee that thou wast naked? Hast thou eaten of the tree, whereof I commanded thee that thou shouldest not eat? And the man said, The woman whom thou gavest to be with me, she gave me of the tree, and I did eat. And the Lord God said unto the woman, What is this that thou hast done? And the woman said, The serpent beguiled me, and I did eat.
+
+[septuagesima-thu-i]
+# SOURCE: King James Version (1611), Genesis 3:14-16
+!Gen. 3:14-16
+And the Lord God said unto the serpent, Because thou hast done this, thou art cursed above all cattle, and above every beast of the field; upon thy belly shalt thou go, and dust shalt thou eat all the days of thy life: and I will put enmity between thee and the woman, and between thy seed and her seed; it shall bruise thy head, and thou shalt bruise his heel. Unto the woman he said, I will greatly multiply thy sorrow and thy conception; in sorrow thou shalt bring forth children; and thy desire shall be to thy husband, and he shall rule over thee.
+
+[septuagesima-thu-ii]
+# SOURCE: King James Version (1611), Genesis 3:17-19
+!Gen. 3:17-19
+And unto Adam he said, Because thou hast hearkened unto the voice of thy wife, and hast eaten of the tree, of which I commanded thee, saying, Thou shalt not eat of it: cursed is the ground for thy sake; in sorrow shalt thou eat of it all the days of thy life; thorns also and thistles shall it bring forth to thee; and thou shalt eat the herb of the field; in the sweat of thy face shalt thou eat bread, till thou return unto the ground; for out of it wast thou taken: for dust thou art, and unto dust shalt thou return.
+
+[septuagesima-thu-iii]
+# SOURCE: King James Version (1611), Genesis 3:20-24
+!Gen. 3:20-24
+And Adam called his wife's name Eve; because she was the mother of all living. Unto Adam also and to his wife did the Lord God make coats of skins, and clothed them. And the Lord God said, Behold, the man is become as one of us, to know good and evil: and now, lest he put forth his hand, and take also of the tree of life, and eat, and live for ever: therefore the Lord God sent him forth from the garden of Eden, to till the ground from whence he was taken. So he drove out the man; and he placed at the east of the garden of Eden Cherubims, and a flaming sword which turned every way, to keep the way of the tree of life.
+
+[septuagesima-fri-i]
+# SOURCE: King James Version (1611), Genesis 4:1-7
+!Gen. 4:1-7
+And Adam knew Eve his wife; and she conceived, and bare Cain, and said, I have gotten a man from the Lord. And she again bare his brother Abel. And Abel was a keeper of sheep, but Cain was a tiller of the ground. And in process of time it came to pass, that Cain brought of the fruit of the ground an offering unto the Lord. And Abel, he also brought of the firstlings of his flock and of the fat thereof. And the Lord had respect unto Abel and to his offering: but unto Cain and to his offering he had not respect. And Cain was very wroth, and his countenance fell. And the Lord said unto Cain, Why art thou wroth? and why is thy countenance fallen? If thou doest well, shalt thou not be accepted? and if thou doest not well, sin lieth at the door.
+
+[septuagesima-fri-ii]
+# SOURCE: King James Version (1611), Genesis 4:8-11
+!Gen. 4:8-11
+And Cain talked with Abel his brother: and it came to pass, when they were in the field, that Cain rose up against Abel his brother, and slew him. And the Lord said unto Cain, Where is Abel thy brother? And he said, I know not: Am I my brother's keeper? And he said, What hast thou done? the voice of thy brother's blood crieth unto me from the ground. And now art thou cursed from the earth, which hath opened her mouth to receive thy brother's blood from thy hand.
+
+[septuagesima-fri-iii]
+# SOURCE: King James Version (1611), Genesis 4:12-16
+!Gen. 4:12-16
+When thou tillest the ground, it shall not henceforth yield unto thee her strength; a fugitive and a vagabond shalt thou be in the earth. And Cain said unto the Lord, My punishment is greater than I can bear. Behold, thou hast driven me out this day from the face of the earth; and from thy face shall I be hid; and I shall be a fugitive and a vagabond in the earth; and it shall come to pass, that every one that findeth me shall slay me. And the Lord said unto him, Therefore whosoever slayeth Cain, vengeance shall be taken on him sevenfold. And the Lord set a mark upon Cain, lest any finding him should kill him. And Cain went out from the presence of the Lord, and dwelt in the land of Nod, on the east of Eden.
+
+[septuagesima-sat-i]
+# SOURCE: King James Version (1611), Genesis 5:1-5
+!Gen. 5:1-5
+This is the book of the generations of Adam. In the day that God created man, in the likeness of God made he him; male and female created he them; and blessed them, and called their name Adam, in the day when they were created. And Adam lived an hundred and thirty years, and begat a son in his own likeness, after his image; and called his name Seth: and the days of Adam after he had begotten Seth were eight hundred years: and he begat sons and daughters: and all the days that Adam lived were nine hundred and thirty years: and he died.
+
+[septuagesima-sat-ii]
+# SOURCE: King James Version (1611), Genesis 5:18-21
+!Gen. 5:18-21
+And Jared lived an hundred sixty and two years, and he begat Enoch: and Jared lived after he begat Enoch eight hundred years, and begat sons and daughters: and all the days of Jared were nine hundred sixty and two years: and he died. And Enoch lived sixty and five years, and begat Methuselah.
+
+[septuagesima-sat-iii]
+# SOURCE: King James Version (1611), Genesis 5:22-24
+!Gen. 5:22-24
+And Enoch walked with God after he begat Methuselah three hundred years, and begat sons and daughters: and all the days of Enoch were three hundred sixty and five years: and Enoch walked with God: and he was not; for God took him.
+
+# --- Sexagesima Week (Genesis 6-11) ---
+
+[sexagesima-mon-i]
+# SOURCE: King James Version (1611), Genesis 6:1-5
+!Gen. 6:1-5
+And it came to pass, when men began to multiply on the face of the earth, and daughters were born unto them, that the sons of God saw the daughters of men that they were fair; and they took them wives of all which they chose. And the Lord said, My spirit shall not always strive with man, for that he also is flesh: yet his days shall be an hundred and twenty years. There were giants in the earth in those days; and also after that, when the sons of God came in unto the daughters of men, and they bare children to them, the same became mighty men which were of old, men of renown. And God saw that the wickedness of man was great in the earth, and that every imagination of the thoughts of his heart was only evil continually.
+
+[sexagesima-mon-ii]
+# SOURCE: King James Version (1611), Genesis 6:6-10
+!Gen. 6:6-10
+And it repented the Lord that he had made man on the earth, and it grieved him at his heart. And the Lord said, I will destroy man whom I have created from the face of the earth; both man, and beast, and the creeping thing, and the fowls of the air; for it repenteth me that I have made them. But Noah found grace in the eyes of the Lord. These are the generations of Noah: Noah was a just man and perfect in his generations, and Noah walked with God. And Noah begat three sons, Shem, Ham, and Japheth.
+
+[sexagesima-mon-iii]
+# SOURCE: King James Version (1611), Genesis 6:11-15
+!Gen. 6:11-15
+The earth also was corrupt before God, and the earth was filled with violence. And God looked upon the earth, and, behold, it was corrupt; for all flesh had corrupted his way upon the earth. And God said unto Noah, The end of all flesh is come before me; for the earth is filled with violence through them; and, behold, I will destroy them with the earth. Make thee an ark of gopher wood; rooms shalt thou make in the ark, and shalt pitch it within and without with pitch. And this is the fashion which thou shalt make it of: The length of the ark shall be three hundred cubits, the breadth of it fifty cubits, and the height of it thirty cubits.
+
+[sexagesima-tue-i]
+# SOURCE: King James Version (1611), Genesis 7:1-5
+!Gen. 7:1-5
+And the Lord said unto Noah, Come thou and all thy house into the ark; for thee have I seen righteous before me in this generation. Of every clean beast thou shalt take to thee by sevens, the male and his female: and of beasts that are not clean by two, the male and his female. Of fowls also of the air by sevens, the male and the female; to keep seed alive upon the face of all the earth. For yet seven days, and I will cause it to rain upon the earth forty days and forty nights; and every living substance that I have made will I destroy from off the face of the earth. And Noah did according unto all that the Lord commanded him.
+
+[sexagesima-tue-ii]
+# SOURCE: King James Version (1611), Genesis 7:6-10
+!Gen. 7:6-10
+And Noah was six hundred years old when the flood of waters was upon the earth. And Noah went in, and his sons, and his wife, and his sons' wives with him, into the ark, because of the waters of the flood. Of clean beasts, and of beasts that are not clean, and of fowls, and of every thing that creepeth upon the earth, there went in two and two unto Noah into the ark, the male and the female, as God had commanded Noah. And it came to pass after seven days, that the waters of the flood were upon the earth.
+
+[sexagesima-tue-iii]
+# SOURCE: King James Version (1611), Genesis 7:11-14
+!Gen. 7:11-14
+In the six hundredth year of Noah's life, in the second month, the seventeenth day of the month, the same day were all the fountains of the great deep broken up, and the windows of heaven were opened. And the rain was upon the earth forty days and forty nights. In the selfsame day entered Noah, and Shem, and Ham, and Japheth, the sons of Noah, and Noah's wife, and the three wives of his sons with them, into the ark; they, and every beast after his kind, and all the cattle after their kind, and every creeping thing that creepeth upon the earth after his kind, and every fowl after his kind, every bird of every sort.
+
+[sexagesima-wed-i]
+# SOURCE: King James Version (1611), Genesis 8:1-5
+!Gen. 8:1-5
+And God remembered Noah, and every living thing, and all the cattle that was with him in the ark: and God made a wind to pass over the earth, and the waters asswaged; the fountains also of the deep and the windows of heaven were stopped, and the rain from heaven was restrained; and the waters returned from off the earth continually: and after the end of the hundred and fifty days the waters were abated. And the ark rested in the seventh month, on the seventeenth day of the month, upon the mountains of Ararat. And the waters decreased continually until the tenth month: in the tenth month, on the first day of the month, were the tops of the mountains seen.
+
+[sexagesima-wed-ii]
+# SOURCE: King James Version (1611), Genesis 8:6-10
+!Gen. 8:6-10
+And it came to pass at the end of forty days, that Noah opened the window of the ark which he had made: and he sent forth a raven, which went forth to and fro, until the waters were dried up from off the earth. Also he sent forth a dove from him, to see if the waters were abated from off the face of the ground; but the dove found no rest for the sole of her foot, and she returned unto him into the ark, for the waters were on the face of the whole earth: then he put forth his hand, and took her, and pulled her in unto him into the ark. And he stayed yet other seven days; and again he sent forth the dove out of the ark.
+
+[sexagesima-wed-iii]
+# SOURCE: King James Version (1611), Genesis 8:11-14
+!Gen. 8:11-14
+And the dove came in to him in the evening; and, lo, in her mouth was an olive leaf pluckt off: so Noah knew that the waters were abated from off the earth. And he stayed yet other seven days; and sent forth the dove; which returned not again unto him any more. And it came to pass in the six hundredth and first year, in the first month, the first day of the month, the waters were dried up from off the earth: and Noah removed the covering of the ark, and looked, and, behold, the face of the ground was dry. And in the second month, on the seven and twentieth day of the month, was the earth dried.
+
+[sexagesima-thu-i]
+# SOURCE: King James Version (1611), Genesis 9:1-6
+!Gen. 9:1-6
+And God blessed Noah and his sons, and said unto them, Be fruitful, and multiply, and replenish the earth. And the fear of you and the dread of you shall be upon every beast of the earth, and upon every fowl of the air, upon all that moveth upon the earth, and upon all the fishes of the sea; into your hand are they delivered. Every moving thing that liveth shall be meat for you; even as the green herb have I given you all things. But flesh with the life thereof, which is the blood thereof, shall ye not eat. And surely your blood of your lives will I require; at the hand of every beast will I require it, and at the hand of man; at the hand of every man's brother will I require the life of man. Whoso sheddeth man's blood, by man shall his blood be shed: for in the image of God made he man.
+
+[sexagesima-thu-ii]
+# SOURCE: King James Version (1611), Genesis 9:8-11
+!Gen. 9:8-11
+And God spake unto Noah, and to his sons with him, saying, And I, behold, I establish my covenant with you, and with your seed after you; and with every living creature that is with you, of the fowl, of the cattle, and of every beast of the earth with you; from all that go out of the ark, to every beast of the earth. And I will establish my covenant with you; neither shall all flesh be cut off any more by the waters of a flood; neither shall there any more be a flood to destroy the earth.
+
+[sexagesima-thu-iii]
+# SOURCE: King James Version (1611), Genesis 9:12-17
+!Gen. 9:12-17
+And God said, This is the token of the covenant which I make between me and you and every living creature that is with you, for perpetual generations: I do set my bow in the cloud, and it shall be for a token of a covenant between me and the earth. And it shall come to pass, when I bring a cloud over the earth, that the bow shall be seen in the cloud: and I will remember my covenant, which is between me and you and every living creature of all flesh; and the waters shall no more become a flood to destroy all flesh. And the bow shall be in the cloud; and I will look upon it, that I may remember the everlasting covenant between God and every living creature of all flesh that is upon the earth. And God said unto Noah, This is the token of the covenant, which I have established between me and all flesh that is upon the earth.
+
+[sexagesima-fri-i]
+# SOURCE: King James Version (1611), Genesis 9:18-21
+!Gen. 9:18-21
+And the sons of Noah, that went forth of the ark, were Shem, and Ham, and Japheth: and Ham is the father of Canaan. These are the three sons of Noah: and of them was the whole earth overspread. And Noah began to be an husbandman, and he planted a vineyard: and he drank of the wine, and was drunken; and he was uncovered within his tent.
+
+[sexagesima-fri-ii]
+# SOURCE: King James Version (1611), Genesis 9:22-25
+!Gen. 9:22-25
+And Ham, the father of Canaan, saw the nakedness of his father, and told his two brethren without. And Shem and Japheth took a garment, and laid it upon both their shoulders, and went backward, and covered the nakedness of their father; and their faces were backward, and they saw not their father's nakedness. And Noah awoke from his wine, and knew what his younger son had done unto him. And he said, Cursed be Canaan; a servant of servants shall he be unto his brethren.
+
+[sexagesima-fri-iii]
+# SOURCE: King James Version (1611), Genesis 9:26-29
+!Gen. 9:26-29
+And he said, Blessed be the Lord God of Shem; and Canaan shall be his servant. God shall enlarge Japheth, and he shall dwell in the tents of Shem; and Canaan shall be his servant. And Noah lived after the flood three hundred and fifty years. And all the days of Noah were nine hundred and fifty years: and he died.
+
+[sexagesima-sat-i]
+# SOURCE: King James Version (1611), Genesis 11:1-4
+!Gen. 11:1-4
+And the whole earth was of one language, and of one speech. And it came to pass, as they journeyed from the east, that they found a plain in the land of Shinar; and they dwelt there. And they said one to another, Go to, let us make brick, and burn them throughly. And they had brick for stone, and slime had they for morter. And they said, Go to, let us build us a city and a tower, whose top may reach unto heaven; and let us make us a name, lest we be scattered abroad upon the face of the whole earth.
+
+[sexagesima-sat-ii]
+# SOURCE: King James Version (1611), Genesis 11:5-7
+!Gen. 11:5-7
+And the Lord came down to see the city and the tower, which the children of men builded. And the Lord said, Behold, the people is one, and they have all one language; and this they begin to do: and now nothing will be restrained from them, which they have imagined to do. Go to, let us go down, and there confound their language, that they may not understand one another's speech.
+
+[sexagesima-sat-iii]
+# SOURCE: King James Version (1611), Genesis 11:8, 9
+!Gen. 11:8, 9
+So the Lord scattered them abroad from thence upon the face of all the earth: and they left off to build the city. Therefore is the name of it called Babel; because the Lord did there confound the language of all the earth: and from thence did the Lord scatter them abroad upon the face of all the earth.
+
+# --- Quinquagesima Week (Genesis 12-13) ---
+
+[quinquagesima-mon-i]
+# SOURCE: King James Version (1611), Genesis 12:1-4
+!Gen. 12:1-4
+Now the Lord had said unto Abram, Get thee out of thy country, and from thy kindred, and from thy father's house, unto a land that I will shew thee: and I will make of thee a great nation, and I will bless thee, and make thy name great; and thou shalt be a blessing: and I will bless them that bless thee, and curse him that curseth thee: and in thee shall all families of the earth be blessed. So Abram departed, as the Lord had spoken unto him; and Lot went with him: and Abram was seventy and five years old when he departed out of Haran.
+
+[quinquagesima-mon-ii]
+# SOURCE: King James Version (1611), Genesis 12:5-8
+!Gen. 12:5-8
+And Abram took Sarai his wife, and Lot his brother's son, and all their substance that they had gathered, and the souls that they had gotten in Haran; and they went forth to go into the land of Canaan; and into the land of Canaan they came. And Abram passed through the land unto the place of Sichem, unto the plain of Moreh. And the Canaanite was then in the land. And the Lord appeared unto Abram, and said, Unto thy seed will I give this land: and there builded he an altar unto the Lord, who appeared unto him. And he removed from thence unto a mountain on the east of Bethel, and pitched his tent, having Bethel on the west, and Hai on the east: and there he builded an altar unto the Lord, and called upon the name of the Lord.
+
+[quinquagesima-mon-iii]
+# SOURCE: King James Version (1611), Genesis 12:9-13
+!Gen. 12:9-13
+And Abram journeyed, going on still toward the south. And there was a famine in the land: and Abram went down into Egypt to sojourn there; for the famine was grievous in the land. And it came to pass, when he was come near to enter into Egypt, that he said unto Sarai his wife, Behold now, I know that thou art a fair woman to look upon: therefore it shall come to pass, when the Egyptians shall see thee, that they shall say, This is his wife: and they will kill me, but they will save thee alive. Say, I pray thee, thou art my sister: that it may be well with me for thy sake; and my soul shall live because of thee.
+
+[quinquagesima-tue-i]
+# SOURCE: King James Version (1611), Genesis 13:1-5
+!Gen. 13:1-5
+And Abram went up out of Egypt, he, and his wife, and all that he had, and Lot with him, into the south. And Abram was very rich in cattle, in silver, and in gold. And he went on his journeys from the south even to Bethel, unto the place where his tent had been at the beginning, between Bethel and Hai; unto the place of the altar, which he had made there at the first: and there Abram called on the name of the Lord. And Lot also, which went with Abram, had flocks, and herds, and tents.
+
+[quinquagesima-tue-ii]
+# SOURCE: King James Version (1611), Genesis 13:6-9
+!Gen. 13:6-9
+And the land was not able to bear them, that they might dwell together: for their substance was great, so that they could not dwell together. And there was a strife between the herdmen of Abram's cattle and the herdmen of Lot's cattle: and the Canaanite and the Perizzite dwelled then in the land. And Abram said unto Lot, Let there be no strife, I pray thee, between me and thee, and between my herdmen and thy herdmen; for we be brethren. Is not the whole land before thee? separate thyself, I pray thee, from me: if thou wilt take the left hand, then I will go to the right; or if thou depart to the right hand, then I will go to the left.
+
+[quinquagesima-tue-iii]
+# SOURCE: King James Version (1611), Genesis 13:10-14
+!Gen. 13:10-14
+And Lot lifted up his eyes, and beheld all the plain of Jordan, that it was well watered every where, before the Lord destroyed Sodom and Gomorrah, even as the garden of the Lord, like the land of Egypt, as thou comest unto Zoar. Then Lot chose him all the plain of Jordan; and Lot journeyed east: and they separated themselves the one from the other. Abram dwelled in the land of Canaan, and Lot dwelled in the cities of the plain, and pitched his tent toward Sodom. But the men of Sodom were wicked and sinners before the Lord exceedingly. And the Lord said unto Abram, after that Lot was separated from him, Lift up now thine eyes, and look from the place where thou art northward, and southward, and eastward, and westward.

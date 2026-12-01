@@ -249,6 +249,9 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
     match day.season {
         Season::Advent => {
             let is_adv1 = day.date == m.advent1;
+            let is_ember_or_vigil =
+                day.celebration.as_deref().is_some_and(|c| calendar::traits::is_ember_day(c) || calendar::traits::is_vigil(c));
+            let week = ((day.date.ordinal() - m.advent1.ordinal()) / 7) + 1;
             let prefix = if is_adv1 {
                 Some("scripture/initia/advent-1")
             } else if day.date == m.advent1.add_days(7) {
@@ -257,6 +260,30 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
                 Some("scripture/sundays/advent-3")
             } else if day.date == m.advent1.add_days(21) {
                 Some("scripture/sundays/advent-4")
+            } else if !is_sunday && !is_ember_or_vigil {
+                match (week, wd) {
+                    (1, Weekday::Monday) => Some("scripture/ferias/advent-1-mon"),
+                    (1, Weekday::Tuesday) => Some("scripture/ferias/advent-1-tue"),
+                    (1, Weekday::Wednesday) => Some("scripture/ferias/advent-1-wed"),
+                    (1, Weekday::Thursday) => Some("scripture/ferias/advent-1-thu"),
+                    (1, Weekday::Friday) => Some("scripture/ferias/advent-1-fri"),
+                    (1, Weekday::Saturday) => Some("scripture/ferias/advent-1-sat"),
+                    (2, Weekday::Monday) => Some("scripture/ferias/advent-2-mon"),
+                    (2, Weekday::Tuesday) => Some("scripture/ferias/advent-2-tue"),
+                    (2, Weekday::Wednesday) => Some("scripture/ferias/advent-2-wed"),
+                    (2, Weekday::Thursday) => Some("scripture/ferias/advent-2-thu"),
+                    (2, Weekday::Friday) => Some("scripture/ferias/advent-2-fri"),
+                    (2, Weekday::Saturday) => Some("scripture/ferias/advent-2-sat"),
+                    (3, Weekday::Monday) => Some("scripture/ferias/advent-3-mon"),
+                    (3, Weekday::Tuesday) => Some("scripture/ferias/advent-3-tue"),
+                    (3, Weekday::Thursday) => Some("scripture/ferias/advent-3-thu"),
+                    (4, Weekday::Monday) => Some("scripture/ferias/advent-4-mon"),
+                    (4, Weekday::Tuesday) => Some("scripture/ferias/advent-4-tue"),
+                    (4, Weekday::Wednesday) => Some("scripture/ferias/advent-4-wed"),
+                    (4, Weekday::Thursday) => Some("scripture/ferias/advent-4-thu"),
+                    (4, Weekday::Friday) => Some("scripture/ferias/advent-4-fri"),
+                    _ => None,
+                }
             } else {
                 None
             };
@@ -308,12 +335,32 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
         }
         Season::Septuagesima => {
             let is_sept = day.date == m.septuagesima;
+            let is_vigil = day.celebration.as_deref().is_some_and(calendar::traits::is_vigil);
+            let week = ((day.date.ordinal() - m.septuagesima.ordinal()) / 7) + 1;
             let prefix = if is_sept {
                 Some("scripture/initia/septuagesima")
             } else if day.date == m.septuagesima.add_days(7) {
                 Some("scripture/sundays/sexagesima")
             } else if day.date == m.septuagesima.add_days(14) {
                 Some("scripture/sundays/quinquagesima")
+            } else if !is_sunday && !is_vigil {
+                match (week, wd) {
+                    (1, Weekday::Monday) => Some("scripture/ferias/septuagesima-mon"),
+                    (1, Weekday::Tuesday) => Some("scripture/ferias/septuagesima-tue"),
+                    (1, Weekday::Wednesday) => Some("scripture/ferias/septuagesima-wed"),
+                    (1, Weekday::Thursday) => Some("scripture/ferias/septuagesima-thu"),
+                    (1, Weekday::Friday) => Some("scripture/ferias/septuagesima-fri"),
+                    (1, Weekday::Saturday) => Some("scripture/ferias/septuagesima-sat"),
+                    (2, Weekday::Monday) => Some("scripture/ferias/sexagesima-mon"),
+                    (2, Weekday::Tuesday) => Some("scripture/ferias/sexagesima-tue"),
+                    (2, Weekday::Wednesday) => Some("scripture/ferias/sexagesima-wed"),
+                    (2, Weekday::Thursday) => Some("scripture/ferias/sexagesima-thu"),
+                    (2, Weekday::Friday) => Some("scripture/ferias/sexagesima-fri"),
+                    (2, Weekday::Saturday) => Some("scripture/ferias/sexagesima-sat"),
+                    (3, Weekday::Monday) => Some("scripture/ferias/quinquagesima-mon"),
+                    (3, Weekday::Tuesday) => Some("scripture/ferias/quinquagesima-tue"),
+                    _ => None,
+                }
             } else {
                 None
             };
@@ -1149,6 +1196,108 @@ pub const REQUIRED_LECTIONARY_KEYS: &[&str] = &[
     "scripture/sundays/november-5-ii",
     "scripture/sundays/november-5-iii",
     "scripture/sundays/november-5-iv",
+    "scripture/ferias/advent-1-mon-i",
+    "scripture/ferias/advent-1-mon-ii",
+    "scripture/ferias/advent-1-mon-iii",
+    "scripture/ferias/advent-1-tue-i",
+    "scripture/ferias/advent-1-tue-ii",
+    "scripture/ferias/advent-1-tue-iii",
+    "scripture/ferias/advent-1-wed-i",
+    "scripture/ferias/advent-1-wed-ii",
+    "scripture/ferias/advent-1-wed-iii",
+    "scripture/ferias/advent-1-thu-i",
+    "scripture/ferias/advent-1-thu-ii",
+    "scripture/ferias/advent-1-thu-iii",
+    "scripture/ferias/advent-1-fri-i",
+    "scripture/ferias/advent-1-fri-ii",
+    "scripture/ferias/advent-1-fri-iii",
+    "scripture/ferias/advent-1-sat-i",
+    "scripture/ferias/advent-1-sat-ii",
+    "scripture/ferias/advent-1-sat-iii",
+    "scripture/ferias/advent-2-mon-i",
+    "scripture/ferias/advent-2-mon-ii",
+    "scripture/ferias/advent-2-mon-iii",
+    "scripture/ferias/advent-2-tue-i",
+    "scripture/ferias/advent-2-tue-ii",
+    "scripture/ferias/advent-2-tue-iii",
+    "scripture/ferias/advent-2-wed-i",
+    "scripture/ferias/advent-2-wed-ii",
+    "scripture/ferias/advent-2-wed-iii",
+    "scripture/ferias/advent-2-thu-i",
+    "scripture/ferias/advent-2-thu-ii",
+    "scripture/ferias/advent-2-thu-iii",
+    "scripture/ferias/advent-2-fri-i",
+    "scripture/ferias/advent-2-fri-ii",
+    "scripture/ferias/advent-2-fri-iii",
+    "scripture/ferias/advent-2-sat-i",
+    "scripture/ferias/advent-2-sat-ii",
+    "scripture/ferias/advent-2-sat-iii",
+    "scripture/ferias/advent-3-mon-i",
+    "scripture/ferias/advent-3-mon-ii",
+    "scripture/ferias/advent-3-mon-iii",
+    "scripture/ferias/advent-3-tue-i",
+    "scripture/ferias/advent-3-tue-ii",
+    "scripture/ferias/advent-3-tue-iii",
+    "scripture/ferias/advent-3-thu-i",
+    "scripture/ferias/advent-3-thu-ii",
+    "scripture/ferias/advent-3-thu-iii",
+    "scripture/ferias/advent-4-mon-i",
+    "scripture/ferias/advent-4-mon-ii",
+    "scripture/ferias/advent-4-mon-iii",
+    "scripture/ferias/advent-4-tue-i",
+    "scripture/ferias/advent-4-tue-ii",
+    "scripture/ferias/advent-4-tue-iii",
+    "scripture/ferias/advent-4-wed-i",
+    "scripture/ferias/advent-4-wed-ii",
+    "scripture/ferias/advent-4-wed-iii",
+    "scripture/ferias/advent-4-thu-i",
+    "scripture/ferias/advent-4-thu-ii",
+    "scripture/ferias/advent-4-thu-iii",
+    "scripture/ferias/advent-4-fri-i",
+    "scripture/ferias/advent-4-fri-ii",
+    "scripture/ferias/advent-4-fri-iii",
+    "scripture/ferias/septuagesima-mon-i",
+    "scripture/ferias/septuagesima-mon-ii",
+    "scripture/ferias/septuagesima-mon-iii",
+    "scripture/ferias/septuagesima-tue-i",
+    "scripture/ferias/septuagesima-tue-ii",
+    "scripture/ferias/septuagesima-tue-iii",
+    "scripture/ferias/septuagesima-wed-i",
+    "scripture/ferias/septuagesima-wed-ii",
+    "scripture/ferias/septuagesima-wed-iii",
+    "scripture/ferias/septuagesima-thu-i",
+    "scripture/ferias/septuagesima-thu-ii",
+    "scripture/ferias/septuagesima-thu-iii",
+    "scripture/ferias/septuagesima-fri-i",
+    "scripture/ferias/septuagesima-fri-ii",
+    "scripture/ferias/septuagesima-fri-iii",
+    "scripture/ferias/septuagesima-sat-i",
+    "scripture/ferias/septuagesima-sat-ii",
+    "scripture/ferias/septuagesima-sat-iii",
+    "scripture/ferias/sexagesima-mon-i",
+    "scripture/ferias/sexagesima-mon-ii",
+    "scripture/ferias/sexagesima-mon-iii",
+    "scripture/ferias/sexagesima-tue-i",
+    "scripture/ferias/sexagesima-tue-ii",
+    "scripture/ferias/sexagesima-tue-iii",
+    "scripture/ferias/sexagesima-wed-i",
+    "scripture/ferias/sexagesima-wed-ii",
+    "scripture/ferias/sexagesima-wed-iii",
+    "scripture/ferias/sexagesima-thu-i",
+    "scripture/ferias/sexagesima-thu-ii",
+    "scripture/ferias/sexagesima-thu-iii",
+    "scripture/ferias/sexagesima-fri-i",
+    "scripture/ferias/sexagesima-fri-ii",
+    "scripture/ferias/sexagesima-fri-iii",
+    "scripture/ferias/sexagesima-sat-i",
+    "scripture/ferias/sexagesima-sat-ii",
+    "scripture/ferias/sexagesima-sat-iii",
+    "scripture/ferias/quinquagesima-mon-i",
+    "scripture/ferias/quinquagesima-mon-ii",
+    "scripture/ferias/quinquagesima-mon-iii",
+    "scripture/ferias/quinquagesima-tue-i",
+    "scripture/ferias/quinquagesima-tue-ii",
+    "scripture/ferias/quinquagesima-tue-iii",
 ];
 
 /// Records machine-readable lectionary decisions for `office review explain`.
@@ -1328,7 +1477,9 @@ mod tests {
                 let day = Day::new(c, o);
                 let s = resolve_scripture(&day, Some(&m));
                 if let Some(prefix) = s.corpus_prefix {
-                    for roman in ["i", "ii", "iii", "iv"] {
+                    let romans: &[&str] =
+                        if prefix.starts_with("scripture/ferias/") { &["i", "ii", "iii"] } else { &["i", "ii", "iii", "iv"] };
+                    for roman in romans {
                         let key = format!("{prefix}-{roman}");
                         assert!(REQUIRED_LECTIONARY_KEYS.contains(&key.as_str()), "{key} missing from REQUIRED_LECTIONARY_KEYS");
                         assert!(!texts.get(&key).is_empty(), "{year} {}: missing {key}", day.date);

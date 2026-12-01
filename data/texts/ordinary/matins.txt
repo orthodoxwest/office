@@ -917,8 +917,12 @@ R. As he said unto you, alleluia.
 # --- Seasonal Matins Invitatories (verbatim St. Benedict Breviary / Traditional Western Breviary) ---
 
 [invitatory-advent]
-# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 97 (Advent until III Sunday exclusive)
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 97, p. 104 (Advent I-II)
 The Lord, the King that is to come, * O come, let us worship.
+
+[invitatory-advent-3]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 104 (Advent III until December 23 inclusive)
+The Lord is now at hand, * O come, let us worship.
 
 [invitatory-christmas]
 # SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 150 (Nativity of Our Lord)
