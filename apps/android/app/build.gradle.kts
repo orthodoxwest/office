@@ -126,7 +126,7 @@ val cargoNdk = tasks.register<Exec>("cargoNdk") {
     doFirst { environment("ANDROID_NDK_HOME", ndkDir.get().asFile.path) }
     commandLine(
         listOf("cargo", "ndk") + rustAbis.flatMap { listOf("-t", it) } +
-            listOf("--platform", "26", "-o", jniOut.get().asFile.path, "build", "--release", "--locked", "-p", "mobile-ffi", "--lib"),
+            listOf("--platform", "26", "-o", jniOut.get().asFile.path, "build", "--profile", "mobile", "--locked", "-p", "mobile-ffi", "--lib"),
     )
 }
 
