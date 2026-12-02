@@ -217,3 +217,119 @@ R. And to my God, and your God, alleluia.
 [hymn-doxology-vespers]
 # Same hymn at Vespers (p. 389).
 @omit
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 456 (Ascension, Responsory i)
+R. After his passion he was seen of them forty days, and spake of the things pertaining to the kingdom of God, alleluia: * And while they beheld, he was taken up, alleluia; and a cloud received him out of their sight, alleluia.
+V. And being assembled together with them, he commanded them that they should not depart from Jerusalem, but wait for the promise of the Father.
+R. And while they beheld, he was taken up, alleluia; and a cloud received him out of their sight, alleluia.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 456 (Ascension, Responsory ii)
+R. The Lord hath set his beauty above the stars: * His loveliness is in the clouds of heaven, and his Name endureth for ever, alleluia.
+V. He goeth forth from the uttermost part of the heaven, and runneth about unto the end of it.
+R. His loveliness is in the clouds of heaven, and his Name endureth for ever, alleluia.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 456 (Ascension, Responsory iii)
+R. Be thou exalted, Lord, alleluia, * In thine own strength, alleluia.
+V. O God, thou hast set thy glory above the heavens.
+R. In thine own strength, alleluia.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 457 (Ascension, Responsory iv)
+R. I will not leave you comfortless: I go and come again unto you, alleluia: * And your heart shall rejoice, alleluia, alleluia.
+V. At that day ye shall know that I am in my Father, and ye in me, and I in you.
+R. And your heart shall rejoice, alleluia, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And your heart shall rejoice, alleluia, alleluia.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 461 (Ascension, Responsory v)
+R. My time is come that I should return unto him that sent me, saith the Lord: be not sorrowful, neither let your heart be troubled: * I pray the Father for you, that he may keep you, alleluia, alleluia.
+V. If I go not away, the Comforter will not come unto you: when I am taken up, I will send him unto you.
+R. I pray the Father for you, that he may keep you, alleluia, alleluia.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 461 (Ascension, Responsory vi)
+R. Let not your heart be troubled: I go to the Father; and when I am taken up from you, I will send you, alleluia, * The Spirit of truth, and your heart shall rejoice, alleluia.
+V. I will pray the Father, and he shall give you another Comforter.
+R. The Spirit of truth, and your heart shall rejoice, alleluia.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 461 (Ascension, Responsory vii)
+R. When Christ ascended up on high, and led captivity captive, * He gave gifts unto men, alleluia, alleluia, alleluia.
+V. God is gone up with a merry noise, and the Lord with the sound of the trump.
+R. He gave gifts unto men, alleluia, alleluia, alleluia.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 462 (Ascension, Responsory viii)
+R. God is gone up with a merry noise, alleluia: * And the Lord with the sound of the trump, alleluia, alleluia.
+V. When Christ ascended up on high, he led captivity captive.
+R. And the Lord with the sound of the trump, alleluia, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And the Lord with the sound of the trump, alleluia, alleluia.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 462 (Ascension, Responsory ix)
+R. I will pray the Father and he shall give you another Comforter, * That he may abide with you for ever, even the Spirit of truth, alleluia.
+V. For if I go not away, the Comforter will not come unto you: but if I depart, I will send him unto you.
+R. That he may abide with you for ever, even the Spirit of truth, alleluia.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 462 (Ascension, Responsory x)
+R. Thou makest the clouds thy chariot, O Lord: * And walkest upon the wings of the wind, alleluia.
+V. Thou art clothed with majesty and honour, thou deckest thyself with light as it were with a garment.
+R. And walkest upon the wings of the wind, alleluia.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 463 (Ascension, Responsory xi)
+R. Ye men of Galilee, why marvel ye, gazing up into heaven? alleluia: * In like manner as ye have seen him go into heaven, so shall he come again, alleluia, alleluia, alleluia.
+V. And while they looked stedfastly toward heaven as he went up, behold, two men stood by them in white apparel, which also said,
+R. In like manner as ye have seen him go into heaven, so shall he come again, alleluia, alleluia, alleluia.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 463 (Ascension, Responsory xii)
+R. If I go not away, the Comforter will not come unto you: but if I depart, I will send him unto you: * And when he is come, he will guide you into all truth, alleluia.
+V. For he shall not speak of himself: but whatsoever he shall hear, that shall he speak, and he will shew you things to come.
+R. And when he is come, he will guide you into all truth, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And when he is come, he will guide you into all truth, alleluia.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 460 (Ascension, Lesson v)
+# Sermon by S. Leo the Great, Sermon 73 on the Ascension of Our Lord
+Since the glorious resurrection of the Lord Jesus Christ, by which the Divine Omnipotence raised up in three days the true temple of God which the wicked Jews had destroyed, the number of forty days, dearly beloved, has now been fulfilled; those holy days ordained by divine providence for our use and instruction: thus during this space of time the Lord permitted his bodily presence to remain, so that faith in the resurrection might be reinforced with the needful proofs.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 461 (Ascension, Lesson vi)
+For the death of Christ had troubled the hearts of many of the disciples; their minds were laden with sorrow by reason of his torture on the cross, the giving up of his spirit, and the laying of his lifeless body in the sepulchre, and a certain doubting lethargy was oppressing them. Hence the blessed Apostles, and all the disciples who had been terrified by his death on the cross and also doubtful as to whether they should believe in the resurrection, were so encouraged by the realization of the truth, that when they saw the Lord going up into heaven they were not merely free from all trace of sorrow, but were even filled with great joy.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 461 (Ascension, Lesson vii)
+And it was indeed a great and ineffable cause of rejoicing, when in the sight of that throng of holy believers, human nature ascended above the ranks of celestial creatures, passing above the choirs of Angels, rising beyond the heights of Archangels, soaring unlimited through the heights of heaven, to reach the right hand of the Father, where it is set with him in the throne of his glory, united to his nature, in the Son.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 461-462 (Ascension, Lesson viii)
+Wherefore let the Ascension of Christ cause us too to soar aloft. For where the glory of the head has entered, there the hope of the body is called to follow. Let us exult with worthy rejoicing, dearly beloved, and let us gladly and devoutly give thanks. For to-day not only are we made the sure possessors of paradise, but we have also, in Christ, penetrated into the heights of heaven; we have gained far more, through the ineffable grace of Christ, than we had lost through the malice of the devil. For those whom the dastardly foe cast down from the felicity of their first dwelling-place, them has the Son of God made to be of one body with him, and he has set them at the right hand of the Father: with whom he liveth and reigneth in the unity of the Holy Spirit, God, throughout all ages, world without end. Amen.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 462 (Ascension, Lesson ix)
+!Mark 16:14
+Jesus appeared unto the eleven as they sat at meat, and upbraided them with their unbelief and hardness of heart, because they believed not them which had seen him after he was risen.
+
+Homily by S. Gregory the Great (Hom. 29 on the Gospels)
+
+The disciples were slow to believe in the resurrection of the Lord: it was not due to their weakness but rather, so that future generations might be strong. It is through their doubting, that so many proofs of the resurrection are given to us, and as we read of them, through this doubt our belief is confirmed. The witness of Mary Magdalene, who believed immediately, means less to me than that of Thomas, who doubted for so long. For through his doubting, he touched the prints of the wounds, and removed the wounds of doubt from our hearts.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 462 (Ascension, Lesson x)
+We should note a point that Luke makes, to establish more firmly the truth of the Lord's resurrection: he says, While the Lord was with them, eating with them, he commanded them that they should not depart from Jerusalem. Then he says, While they beheld, he was taken up, and a cloud received him out of their sight. Weigh these words; ponder their mystery: while they were assembled together he was taken up. He ate, and he ascended. Thus, by the act of eating, the truth of Very Flesh is revealed.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 463 (Ascension, Lesson xi)
+But Mark records that the Lord, before he ascended into heaven, upbraided his disciples with their unbelief and hardness of heart. And what are we to gather from this, but that the Lord chose this particular time of bodily withdrawal from them, as the time to upbraid them, so that his words, spoken on departure, might be more firmly planted in their hearts?
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 463 (Ascension, Lesson xii)
+Let us hear, then, the commandment that he gave them after he had rebuked their hardness: Go ye into all the world, and preach the Gospel to every creature. Surely, my brethren, the Evangelist did not mean that the Gospel was to be preached to insensible objects and to brute-beasts, when it was said, Preach to every creature? But man is suggested by every creature, since man has something in common with every creature: he has his creation in common with the stones, his life and growth with the trees, his senses with the animals, his understanding with the Angels. If, then, he has something in common with every creature, man is connected with every creature, and therefore every creature has the Gospel preached to it, when it is preached to man alone.

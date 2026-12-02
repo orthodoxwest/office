@@ -9,3 +9,57 @@ God so loved the world, * that he gave his only-begotten Son, that whosoever bel
 [magnificat-antiphon]
 # SOURCE: monastic diurnal, p. 399 (Monday within the Octave of Pentecost)
 If a man love me, * he will keep my saying, and my Father will love him: and we will come unto him, and make our abode with him, alleluia.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 492 (Monday within the Octave of Pentecost, Lesson i)
+And it came to pass, that, while Apollos was at Corinth, Paul having passed through the upper coasts came to Ephesus: and finding certain disciples, he said unto them, Have ye received the Holy Ghost since ye believed? And they said unto him, We have not so much as heard whether there be any Holy Ghost. And he said unto them, Unto what then were ye baptized? And they said, Unto John's Baptism.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 492 (Monday within the Octave of Pentecost, Lesson ii)
+Then said Paul, John verily baptized with the baptism of repentance, saying unto the people, that they should believe on him which should come after him, that is, on Christ Jesus. When they heard this, they were baptized in the name of the Lord Jesus. And when Paul had laid his hands upon them, the Holy Ghost came on them; and they spake with tongues, and prophesied. And all the men were about twelve.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 492 (Monday within the Octave of Pentecost, Lesson iii)
+And he went into the synagogue, and spake boldly for the space of three months, disputing and persuading the things concerning the kingdom of God. But when divers were hardened, and believed not, but spake evil of that way before the multitude, he departed from them, and separated the disciples, disputing daily in the school of one Tyrannus.
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 492 (Monday within the Octave of Pentecost, Lesson iv)
+And this continued by the space of two years; so that all they which dwelt in Asia heard the word of the Lord Jesus, both Jews and Greeks. And God wrought special miracles by the hands of Paul: so that from his body were brought unto the sick handkerchiefs or aprons, and the diseases departed from them, and the evil spirits went out of them.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 493 (Monday within the Octave of Pentecost, Lesson v)
+# Sermon by S. Augustine, Bishop, Sermon 267. On Pentecost
+To-day is the Solemnity of the great Lord and God, and it also marks the memorial of the great grace that was poured out upon us; for it is the Solemnity of God that is being kept, so that what once took place should not perish from memory. The word Solemnity is derived from that which recurs year by year: just as a stream is said to be perpetual because it does not dry up in summer, but flows throughout the year: that is, it is perennial, yearly: so, too, is a solemnity that is celebrated repeatedly year by year.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 493 (Monday within the Octave of Pentecost, Lesson vi)
+We celebrate to-day the coming of the Holy Spirit. The Lord sent from heaven the Spirit whom he had promised on earth; for he had so promised that the Spirit should be sent from heaven. If I go not away, said the Lord, He will not come unto you; but if I depart, I will send him unto you. He suffered, he died, he rose again, he ascended. It remained that he should fulfil that which he had promised.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 493 (Monday within the Octave of Pentecost, Lesson vii)
+Waiting for this, there were, as it is written, a hundred and twenty of his disciples, ten times the number of the Apostles. He chose twelve, and to one hundred and twenty he sent his Spirit. These, therefore, awaiting the promise, were in one room and were praying, because they already desired it with the same faith, with the same supplication, with the same spiritual longing. They were new bottles, the new wine from heaven was expected, and it came. For he who had come mightily from Bozrah had now trodden the winepress and was glorified. For we read in the Gospel, The Spirit was not yet given, because Jesus had not yet been glorified.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 493 (Monday within the Octave of Pentecost, Lesson viii)
+You have already heard of the great miracle that resulted. All there present spoke one tongue. The Holy Spirit came, they were filled, they began to speak in different languages of all peoples, which they knew not, nor had ever learned. But he who had come taught them. He entered in, he poured, they were filled. And this was the sign, whosoever had received the Holy Spirit was suddenly filled with the Spirit and spoke all manner of tongues: it was not only the hundred and twenty.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, pp. 493-494 (Monday within the Octave of Pentecost, Lesson ix)
+!John 3:16
+Jesus said unto Nicodemus: God so loved the world, that he gave his only begotten Son that whosoever believeth in him should not perish, but have everlasting life.
+
+Homily by S. Augustine, Bishop, Hom. 12 on John
+
+So then, as much as in the Physician lieth, he is come to heal the sick. That man is his own destroyer, who will not observe the orders of the physician. He is come, a Saviour, to the world: wherefore is he called Saviour of the world, but that he may save the world, not judge the world? Thou dost not choose to be saved by him: of thine own self thou wilt be judged. And why should I say, Wilt be judged? See what he saith: He that believeth on him is not judged: but he that believeth not—What thinkest thou he is going to say but, Is judged? Is, saith he, Already judged.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 494 (Monday within the Octave of Pentecost, Lesson x)
+Not yet hath the judgment appeared, but it hath already taken place. For the Lord knoweth them that are his: knoweth who shall persevere unto the crown, persevere unto the flame: knoweth on his own threshing-floor the wheat, knoweth the chaff; knoweth the corn, knoweth the tares. Already judged is he which believeth not. Wherefore judged? Because he hath not believed in the name of the only begotten Son of God.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 494 (Monday within the Octave of Pentecost, Lesson xi)
+And this is the judgment: that light is come into the world, and men loved darkness more than light, for their works were evil. My brethren, in whom doth the Lord find works? In none: in all he findeth evil works. In what sense then is it said that certain have done truth, and are come to the Light? For it follows: But he that doeth truth cometh to the light.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 494 (Monday within the Octave of Pentecost, Lesson xii)
+But, saith he, They loved darkness more than light. There hath he laid the stress, For many loved their sins; many confessed their sins. Now he that confesseth his sins, and accuseth his sins, worketh thenceforth with God. God accuseth thy sins: if thou accusest too, thou art joined unto God. They are, as it were, two things; man and sinner. That thou art called man, was God's doing: that thou art called sinner, was man's own doing. Abolish what was thy doing, that God may save what was his doing. It behoveth that thou hate in thee thine own work, and love the work of God in thee. Now, when that which was thy doing shall begin to be displeasing to thee, at that point thy good works begin, in that thou accusest thine evil works. The beginning of good works is the confession of evil works.

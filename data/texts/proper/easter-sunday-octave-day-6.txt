@@ -9,3 +9,35 @@ All power * is given unto me in heaven and in earth, alleluia.
 [collect]
 # SOURCE: monastic diurnal, p. 369 (Friday in Easter Week); 2026 ordo, 17 Apr: "Col. (369)"
 Almighty, everlasting God, who hast conferred the Paschal Mystery upon mankind for a covenant of reconciliation: grant unto our souls that what we celebrate with our lips we may effectually shew forth in our lives.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 421 (Friday within the Octave of Easter, Lesson i; Homily by S. Jerome, Priest, Comm. on Matt. Ch. 28. v. 16)
+!Matt. 28:16-20
+The eleven disciples went away into Galilee, into a mountain where Jesus had appointed them.
+
+After his resurrection, Jesus is seen on a mountain in Galilee, and he is worshipped there. Though the disciples doubt, yet their doubting increases our faith. He is revealed more plainly to Thomas, and shows him the spear-wound in his side and the prints of the nails in his hands. And Jesus came and spake unto them, saying, All power is given unto me in heaven and in earth. Power is given unto him who but a little while ago was crucified, who was buried in the tomb, who lay there dead, and who afterwards rose again. Power is given unto him both in heaven and in earth: for he who has been reigning in heaven is to reign in earth as well, through the faith of the believers.
+
+[responsory-i]
+@use proper/easter-sunday/responsory-xi
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 422 (Friday within the Octave of Easter, Lesson ii)
+Go ye therefore, and teach all nations, baptizing them in the name of the Father, and of the Son, and of the Holy Ghost. First they teach all nations, then they wash with water those whom they have taught. For it cannot be that the body receives the sacrament of baptism, unless the mind has first received the truth of faith. Now, they baptize in the Name of the Father, and of the Son, and of the Holy Ghost: for as these Three are one Godhead, so there may be but one gift: and the Name of the Trinity is the Name of the One God.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 422 (Friday within the Octave of Easter, Responsory ii)
+R. Purge out therefore the old leaven, that ye may be a new lump: for even Christ our Passover is sacrificed for us: * Therefore let us keep the Feast in the Lord, alleluia.
+V. He died for our sins, and rose again for our justification.
+R. Therefore let us keep the Feast in the Lord, alleluia.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 422 (Friday within the Octave of Easter, Lesson iii)
+Teaching them to observe all things whatsoever I have commanded you. A noteworthy order: he tells the Apostles, first to teach all nations, then to initiate them by the sacrament of faith, and then, after they have received faith and baptism, to instruct them in the ways of observance. And lest we should think that the things they were to do were few and easy, he added, All things whatsoever I have commanded you. So that all who have believed and have been baptized in the Trinity are to do all the things that have been commanded. And lo I am with you alway, even unto the end of the world. He promises that he will be with his disciples even unto the end of the world, and makes plain to them that they will always be conquerors, and that he will never leave those who believe in him.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 422 (Friday within the Octave of Easter, Responsory iii)
+R. The Angel of the Lord spake unto the women, saying: Whom seek ye? Do ye seek Jesus? He is risen: * Come and see, alleluia, alleluia.
+V. Do ye seek Jesus of Nazareth which was crucified? He is risen, he is not here.
+R. Come and see, alleluia, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Come and see, alleluia, alleluia.

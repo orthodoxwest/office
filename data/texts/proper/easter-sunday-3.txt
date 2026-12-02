@@ -100,3 +100,116 @@ R. Thanks be to God.
 [lauds-psalmody]
 # SOURCE: Monastic Diurnal p. 380 (Lauds psalmody)
 @use psalmody/lauds/festal
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 435 (III Sunday after Easter, Responsory i)
+R. Thou art worthy to take the book, and to open the seals thereof, alleluia, for thou wast slain, and hast redeemed us to God * By thy blood, alleluia.
+V. And hast made us unto our God kings and priests.
+R. By thy blood, alleluia.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 435 (III Sunday after Easter, Responsory ii)
+R. As the vine brought I forth pleasant savour, alleluia. * Come unto me, all ye that be desirous of me, and fill yourselves with my fruits, alleluia, alleluia.
+V. In me is all grace of the way and the truth: in me is all hope of life and of strength.
+R. Come unto me, all ye that be desirous of me, and fill yourselves with my fruits, alleluia, alleluia.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 436 (III Sunday after Easter, Responsory iii)
+R. I heard a voice from heaven, as it were of a great trumpet, alleluia: Our God shall reign for ever and ever, alleluia. * For now is come salvation, and strength, and the power of his Christ, alleluia, alleluia.
+V. And a voice came out of the throne, saying, Praise our God, all ye his servants, and ye that fear him, both small and great.
+R. For now is come salvation, and strength, and the power of his Christ, alleluia, alleluia.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 436 (III Sunday after Easter, Responsory iv)
+R. I saw the gate of the city which looketh toward the east, and the names of the Apostles and of the Lamb were written upon it: * And upon the walls a guard of Angels kept watch, alleluia.
+V. I saw a new heaven and a new earth coming down out of heaven.
+R. And upon the walls a guard of Angels kept watch, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And upon the walls a guard of Angels kept watch, alleluia.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 436 (III Sunday after Easter, Lesson v; Sermon by S. Augustine, Bishop, Sermon 242)
+In these holy days of the Lord's resurrection, let us treat, as far as we are able, of that gift of the resurrection of the body. For this is our faith, this gift is promised us in the Body of our Lord Jesus Christ, and in him we have the first example. He willed, not only to tell us of our future hope, but even to show it to us. He came to the disciples, and they were terrified when they saw him, and supposed that they had seen a spirit, yet he gave them proof of the firmness of his body.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 436 (III Sunday after Easter, Responsory v)
+R. And there spake unto me one of the seven Angels, saying, Come hither, and I will shew thee the bride, the Lamb's wife: * And I saw Jerusalem coming down out of heaven, adorned with jewels, alleluia, alleluia, alleluia.
+V. And he carried me away in the spirit to a great and high mountain.
+R. And I saw Jerusalem coming down out of heaven, adorned with jewels, alleluia, alleluia, alleluia.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 436 (III Sunday after Easter, Lesson vi)
+He spoke to them, not only with his word for their ears, but also with his form for their eyes. He proved his identity, not only by appearing before them, but also by offering himself to be touched and handled, for he said, Why are ye troubled, and why do thoughts arise in your hearts? Behold my hands and my feet; handle me, and see, for a spirit hath not flesh and bones, as ye see me have.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 436–437 (III Sunday after Easter, Responsory vi)
+R. And I heard in heaven the voice of many Angels, saying: * Fear God and give glory to him: and worship him that made heaven, and earth, and the sea, and the fountains of waters, alleluia, alleluia.
+V. I saw a strong Angel of God flying through the midst of heaven, crying with a loud voice, and saying.
+R. Fear God and give glory to him: and worship him that made heaven, and earth, and the sea, and the fountains of waters, alleluia, alleluia.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 437 (III Sunday after Easter, Lesson vii)
+Yet in the face of all this evidence men were arguing against it. But what else can be expected from men, who can perceive only what is natural to man, than to argue with God, and to doubt his existence? For he is God, and they are but men. But God knows the thoughts of men, that they are but vain. In carnal man, the whole system of understanding is in accordance with the habit of beholding: man believes what he is accustomed to see, and does not believe what is unusual. God's miracles are not in accordance with custom, because he is God.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 437 (III Sunday after Easter, Responsory vii)
+R. How fair is she that cometh from Lebanon, alleluia: * And the smell of her garments is like incense, alleluia, alleluia.
+V. Her lips drop as the honeycomb. Honey and milk are under her tongue.
+R. And the smell of her garments is like incense, alleluia, alleluia.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 437 (III Sunday after Easter, Lesson viii)
+It is a greater miracle that so many men are born every day, who have not previously existed, than that some of them, who do already exist, should rise from the dead, and yet this is not considered a miracle at all, but is taken for granted. Christ is risen: it is a certain fact. He was body; he was flesh; he hung on the cross; he gave up the ghost; his flesh was laid in the sepulchre. He who lived in it, showed that flesh to be living. Why are you amazed? Why do you not believe? It is God who has done this.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 437 (III Sunday after Easter, Responsory viii)
+R. And the Angel shewed me a pure river of water of life, and said unto me, alleluia: * Here worship God, alleluia, alleluia, alleluia.
+V. And when I had heard and seen, I fell down to worship before the feet of the Angel which shewed me these things: then saith he unto me.
+R. Here worship God, alleluia, alleluia, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Here worship God, alleluia, alleluia, alleluia.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 437–438 (III Sunday after Easter, Lesson ix; Homily by S. Augustine, Bishop, Hom. 101 on John)
+!John 16:16
+Jesus said unto his disciples: A little while, and ye shall not see me: and again, a little while, and ye shall see me, because I go to the Father.
+
+It is but a little while, the whole space through which the age of this world fleeteth by: as also the same Evangelist saith in his Epistle, It is the last hour. For that he has added, Because I go unto the Father, is to be referred to the former sentence, A little while, and ye shall see me no more; not to the latter where he saith, And again, a little while, and ye shall see me: for by going unto the Father, he would cause that they should not see him.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 438 (III Sunday after Easter, Responsory ix)
+R. The people of Israel sang, alleluia, and all the multitude of Jacob sang together: * And David with the singers played on the harp in the house of the Lord, and sang praises unto God, alleluia, alleluia.
+V. So the priests and Levites sanctified themselves, and all Israel brought up the ark of the covenant of the Lord with joy.
+R. And David with the singers played on the harp in the house of the Lord, and sang praises unto God, alleluia, alleluia.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 438 (III Sunday after Easter, Lesson x)
+And therefore it was not said in regard that he was about to die, and until he should rise again, to be withdrawn from their view; but that he was to go unto the Father, which thing he did after he was risen, when, having conversed with them forty days, he ascended into heaven. This therefore, A little while and ye shall not see me, he said to those who at that time saw him bodily, meaning that he was to go unto the Father, and they were thenceforth not to see him mortal, such as they saw him while he spake these words.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 438 (III Sunday after Easter, Responsory x)
+R. Your sorrow, alleluia, * Shall be turned into joy, alleluia, alleluia.
+V. The world shall rejoice, and ye shall weep and lament, but your sorrow shall be turned into joy.
+R. Shall be turned into joy, alleluia, alleluia.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 438 (III Sunday after Easter, Lesson xi)
+But what he added, And again, a little while and ye shall see me, he promised to the whole Church: as to the whole he promised, Lo, I am with you, even unto the consummation of the world. The Lord is not slack concerning his promise: a little while, and we shall see him, where we need no more to make request, no more to put questions: because there shall be nothing left to be desired, nothing hidden to be required.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 438 (III Sunday after Easter, Responsory xi)
+R. Thy streets, O Jerusalem, shall shine with pure gold, alleluia, and a song of joy shall be sung in thee, alleluia. * And all thy streets shall say, Alleluia, alleluia.
+V. Thy light shall be exceeding glorious, and all the ends of the world shall worship thee.
+R. And all thy streets shall say, Alleluia, alleluia.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 438–439 (III Sunday after Easter, Lesson xii)
+This little while seems long to us, because it is yet going on: when it shall be ended, then shall we feel how little it has been. Then let not our joy be such as the world hath, of which it is said, But the world shall rejoice; yet let us not in our travailing with this desire be without joy, sorrowful, but, as the Apostle saith, Rejoicing in hope, patient in tribulations; because the very mother to whom we are likened rejoiceth more for the offspring which presently shall be, than she is sorrowful for the present grief. But of this discourse let this be the end: for in what follows there is a very difficult question, and it must not be crowded by brevity, that it may, if the Lord will, be more conveniently explained.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 439 (III Sunday after Easter, Responsory xii)
+R. I saw Jerusalem coming down out of heaven, adorned with pure gold, and garnished with stones most precious, * Alleluia, alleluia.
+V. The building of the wall of it was of jasper, and the city was pure gold, like unto clear glass.
+R. Alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Alleluia.

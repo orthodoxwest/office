@@ -9,3 +9,37 @@ Jesus said: * But that ye may know that the Son of man hath power on earth to fo
 [magnificat-antiphon]
 # SOURCE: monastic diurnal, p. 401 (Thursday within the Octave; Ember Friday Vespers Mag is not printed separately)
 But the Comforter, * which is the Holy Ghost, whom the Father will send in my Name, he will teach you all things, and bring all things to your remembrance, whatsoever I have said unto you, alleluia.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 503 (Ember Friday within the Octave of Pentecost, Lesson i)
+!Luke 5:17
+It came to pass on a certain day, that Jesus was teaching, and there were Pharisees and doctors of the law sitting by, which were come out of every town of Galilee, and Judæa, and Jerusalem: and the power of the Lord was present to heal them.
+
+Homily by S. Ambrose, Bishop, Bk. 5 on Luke 5
+
+It was no chance occurrence, this healing of the paralytic, nor is its meaning limited to what actually took place at the time. The Lord healed him, not because he was asked to, but to set an example. He showed forth this example, so that others might imitate it: it was not the outward show of prayer that he was seeking. Amongst many other instances of healing the sick in the presence of Pharisees and doctors of the law who had come out of every town of Galilee and Judæa and Jerusalem, this particular paralytic's cure is described. First of all, as I have said before, every sick man ought to ask for prayers to be offered for his recovery, so that, by means of these prayers, the weakened frame of our mortal life and the limping steps of our bodily movements may be made whole again by the healing power of the celestial word.
+
+[responsory-i]
+@use proper/pentecost/responsory-xi
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 504 (Ember Friday within the Octave of Pentecost, Lesson ii)
+Therefore there should be men who are able to help the sick in mind, so that when the soul is depressed by the torpor of bodily weakness these men can rouse it again to higher things. By their aid the sick man can easily be brought and laid before Jesus, and be found worthy of the Lord's glance. For the Lord does look upon those that are lowly; For he hath regarded the lowliness of his handmaiden. And when he saw their faith, he said unto him, Man, thy sins are forgiven thee. Great is the Lord, who, for the merits of some, forgives others, who tries some, and forgives the trespasses of others. Why should not your fellow-Christian, O man, have influence with you, if he has the right to intercede and obtain mercy from God?
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 504 (Ember Friday within the Octave of Pentecost, Responsory ii)
+R. The Spirit of the Lord filleth the world: * And that which containeth all things hath knowledge of the voice, alleluia, alleluia.
+V. For he is the worker of all things, having all power, and over-seeing all things.
+R. And that which containeth all things hath knowledge of the voice, alleluia, alleluia.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 504 (Ember Friday within the Octave of Pentecost, Lesson iii)
+O thou who condemnest, learn to forgive; thou who art sick, to pray! If the gravity of thy sins makes thee afraid lest they should not be forgiven thee, take thyself to the Church. She will pray on thy behalf, and God will pardon, as he looks on her, what he might deny to thee. Moreover, there is something else in this Gospel narrative which we ought not to overlook, while believing that the body of the paralytic was healed; we must recognize that he whose sins were forgiven was healed in soul as well. The Jews, in asserting that God alone can forgive sins, do indeed confess the Godhead, but they themselves betray their own unbelief, in denying his Person.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 504 (Ember Friday within the Octave of Pentecost, Responsory iii)
+R. The Apostles did speak with other tongues the wonderful works of God, * As the Spirit gave them utterance, alleluia.
+V. They were all filled with the Holy Ghost and began to speak.
+R. As the Spirit gave them utterance, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. As the Spirit gave them utterance, alleluia.

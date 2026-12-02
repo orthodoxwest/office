@@ -139,3 +139,89 @@ R. And to my God, and your God, alleluia.
 
 [hymn-doxology-vespers]
 @use proper/ascension-sunday-within-octave/hymn-doxology-lauds
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 468 (Sunday within the Octave of the Ascension, Lesson v)
+# Sermon by S. Augustine, Bishop, On the Ascension of Our Lord
+Our Saviour, beloved brethren, has ascended into heaven: then let us not be troubled here on earth. If our mind be with him, we shall also be at peace here. Meanwhile, let us ascend with Christ in heart, and then when his promised day comes, we shall follow him in body. However, we must realize, brethren, that neither pride, nor avarice, nor luxury, ascend with Christ: none of our sins ascend with our Physician. And therefore, if we wish to ascend, to follow our Physician, we must lay aside our sins and offences.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 468 (Sunday within the Octave of the Ascension, Lesson vi)
+For all these things hold us down as though they were fetters, and strive to entangle us in a mesh of sin: and therefore, with God as our Helper, in the words of the Psalmist: Let us break their bonds asunder: that we may say to the Lord with sure confidence, Thou hast broken my bonds in sunder, I will offer to thee the sacrifice of thanksgiving. The Lord's Resurrection is our hope: the Lord's Ascension is our glorification.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 468 (Sunday within the Octave of the Ascension, Lesson vii)
+We are celebrating today the festival of the Lord's Ascension. If we are to celebrate the Lord's Ascension fittingly, faithfully, devoutly, piously, and with holiness, then we must ascend with him, and lift up our hearts. But as we ascend, we must not be high-minded, nor must we attribute our ascent to ourselves, as though it were due to our own merits. We must lift up our hearts to the Lord. A heart uplifted, but not to the Lord, is a proud heart: a heart lifted up to the Lord is a safe heart. Behold, a great wonder, brethren. God is high. Lift yourself up, and he flees from you; humble yourself, and he comes down to you. Why is this? Because, though the Lord be high, yet hath he respect unto the lowly: as for the proud, he beholdeth them afar off. He hath respect unto the lowly, that he may lift them up: the proud, the high-minded he beholdeth afar off, that he may thrust them down.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 468 (Sunday within the Octave of the Ascension, Lesson viii)
+Christ rose again, to give us hope that man, who is mortal, shall rise. He gave us confidence, that in dying we should not despair, nor think that our life ends in death. For we were anxious about our very soul; and by his resurrection he has reassured us as to the resurrection, not only of the soul, but of the body as well. Believe then, that you may be purified. First you must believe, so that through faith you may afterwards be found worthy to see God. Do you wish to see God? Hear what he says: Blessed are the pure in heart: for they shall see God. Think out first, then, how to purify your heart: and remove whatever you see there displeasing to God.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 469 (Sunday within the Octave of the Ascension, Lesson ix)
+!John 15:26, 27; 16:1-4
+Jesus said unto his disciples: When the Comforter is come, whom I will send unto you from the Father, he shall testify of me.
+
+Homily by S. Augustine, Bishop (Hom. 92 on John)
+
+The Lord Jesus in the discourse which he spake to his disciples after the supper, now close upon his Passion, as being about to go and leave them in regard of bodily Presence, yet by spiritual Presence to be with all his own, even unto the end of the world, exhorted them to bear the persecutions of the ungodly, whom he designates by the term, World, out of which world, however, he saith he had elected the disciples themselves, that they might know that by the grace of God they are what they are, but by their own fault have been what they have been.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 469 (Sunday within the Octave of the Ascension, Lesson x)
+Then, as his persecutors and theirs, he evidently and expressly marked the Jews, that it might be quite apparent that they too were shut up in the appellation of the condemned world which persecutes the saints. And saying of them that they knew not him by whom he was sent, and yet hated both the Son and the Father, that is, both him that was sent, and him by whom he was sent, of all which matters we have in other sermons already discoursed, he came to this where he saith, But that the saying might be fulfilled which is written in their law: They hated me without a cause.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 469 (Sunday within the Octave of the Ascension, Lesson xi)
+Then, as following this up, he subjoined this of which we have now taken in hand to discourse: But when the Paraclete is come, whom I will send unto you from the Father, even the Spirit of truth, which proceedeth from the Father, he shall bear witness of me: and ye also shall bear witness, because ye have been with me from the beginning.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 469 (Sunday within the Octave of the Ascension, Lesson xii)
+What has this to do with what he had said, But now they have seen and hated both me and my Father; but that the saying may be fulfilled which is written in their law: They hated me without a cause? Is it because when the Paraclete came, the Spirit of truth, he by more manifest testimony convicted them that they had seen and hated? Nay, but even some of them that saw and as yet hated, he by manifestation of himself, converted to the faith which worketh by love.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 467 (Sunday within the Octave of the Ascension: all is said as on Ascension Day; Responsory i of the Feast)
+@use proper/ascension/responsory-i
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 467 (Sunday within the Octave of the Ascension: all is said as on Ascension Day; Responsory ii of the Feast)
+@use proper/ascension/responsory-ii
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 467 (Sunday within the Octave of the Ascension: all is said as on Ascension Day; Responsory iii of the Feast)
+@use proper/ascension/responsory-iii
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 467 (Sunday within the Octave of the Ascension: all is said as on Ascension Day; Responsory iv of the Feast)
+@use proper/ascension/responsory-iv
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 467 (Sunday within the Octave of the Ascension: all is said as on Ascension Day; Responsory v of the Feast)
+@use proper/ascension/responsory-v
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 467 (Sunday within the Octave of the Ascension: all is said as on Ascension Day; Responsory vi of the Feast)
+@use proper/ascension/responsory-vi
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 467 (Sunday within the Octave of the Ascension: all is said as on Ascension Day; Responsory vii of the Feast)
+@use proper/ascension/responsory-vii
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 467 (Sunday within the Octave of the Ascension: all is said as on Ascension Day; Responsory viii of the Feast)
+@use proper/ascension/responsory-viii
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 467 (Sunday within the Octave of the Ascension: all is said as on Ascension Day; Responsory ix of the Feast)
+@use proper/ascension/responsory-ix
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 467 (Sunday within the Octave of the Ascension: all is said as on Ascension Day; Responsory x of the Feast)
+@use proper/ascension/responsory-x
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 467 (Sunday within the Octave of the Ascension: all is said as on Ascension Day; Responsory xi of the Feast)
+@use proper/ascension/responsory-xi
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 467 (Sunday within the Octave of the Ascension: all is said as on Ascension Day; Responsory xii of the Feast)
+@use proper/ascension/responsory-xii

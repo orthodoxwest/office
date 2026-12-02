@@ -220,3 +220,272 @@ Verily, verily, * I say unto you, If a man keep my saying, he shall never taste 
 [psalm-antiphon-none]
 # SOURCE: diurnal p. 273
 The Jews took up stones * to cast at him: but Jesus hid himself, and went out of the temple.
+
+# RUBRIC (p. 375): Throughout Passiontide, at the end of the last R. of each Nocturn Glory be is not said when the Office is of the Sunday or a Feria, but the R. is repeated from the beginning up to the V.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 374 (Passion Sunday, Responsory i; "This R. is not said during the week.")
+R. These are the days which ye shall proclaim in their seasons: * In the fourteenth day at even is the Lord's passover, and on the fifteenth day ye shall keep the feast unto the Lord Most High.
+V. The Lord spake unto Moses, saying, Speak unto the children of Israel, and say unto them.
+R. In the fourteenth day at even is the Lord's passover, and on the fifteenth day ye shall keep the feast unto the Lord Most High.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 375 (Passion Sunday, Responsory ii)
+R. How are they increased that trouble me, that say of my soul, There is no help for him in his God. * Arise, O Lord: save me, O my God.
+V. Lest mine enemy say: I have prevailed against him.
+R. Arise, O Lord: save me, O my God.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 375 (Passion Sunday, Responsory iii)
+R. How long shall mine enemies triumph over me? * Consider and hear me, O Lord my God.
+V. For if I be cast down, they that trouble me will rejoice at it, but my trust is in thy mercy.
+R. Consider and hear me, O Lord my God.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 375 (Passion Sunday, Responsory iv)
+R. Deliver me, O my God, out of the hand of the ungodly: out of the hand of the unrighteous and cruel man. * For thou art my hope.
+V. Go not far from me, O God: my God, haste thee to help me.
+R. For thou art my hope.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 376 (Passion Sunday, Lesson v; Sermon by S. Leo the Great, Sermon 9 on Lent)
+We know, dearly beloved, that the Paschal mystery is pre-eminent among all the great Christian festivals: indeed all the other seasons form a preparation for a reverent and worthy approach to this one: but these days of Passiontide demand our greatest devotion, for we know that they immediately precede that supreme sacrament of the Divine mercy. The Apostles, through the teaching of the Holy Spirit, fittingly ordered a strict fast to be observed during these days: that, by sharing in the sufferings of the cross of Christ, we also might participate in some way in that which he suffered for us, as the Apostle says, If so be that we suffer with him, we may be also glorified together. Sure and steadfast is the hope of promised blessedness for one who is a partaker of the sufferings of the Lord.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 376 (Passion Sunday, Responsory v)
+R. Thou art my God, go not far from me, * For trouble is hard at hand, and there is none to help me.
+V. But be not thou far from me, O Lord: thou art my succour, haste thee to help me.
+R. For trouble is hard at hand, and there is none to help me.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 376 (Passion Sunday, Lesson vi)
+No-one, dearly beloved, is debarred from a share in this glory by reason of the time and circumstances in which he lives, as though periods of tranquillity were lacking in opportunities for proving one's strength. The Apostle teaches us, saying, All that will live godly in Christ Jesus shall suffer persecution. And therefore the trial of persecution will never be lacking so long as there be no lack of observance of piety. For the Lord, while urging on his disciples, said, He that taketh not his cross and followeth after me, is not worthy of me.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 376 (Passion Sunday, Responsory vi)
+R. I have been left unto thee ever since I was born: thou art my God even from my mother's womb. O go not from me, * For trouble is hard at hand, and there is none to help me.
+V. Save me from the lion's mouth, thou hast heard me also from among the horns of the unicorns.
+R. For trouble is hard at hand, and there is none to help me.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 376–377 (Passion Sunday, Lesson vii)
+Unmistakeably this announcement concerns not only Christ's disciples, but all the faithful as well, the whole Church. For in those words spoken to those who were there present, the Church heard, in a universal sense, the message of her own salvation. Now just as the whole body of the Church is to live godly, so likewise is the cross to be carried at all times: fittingly is each member of the Church urged to carry it, for it is borne by each one differently according to his means and capacity. There is one name, persecution, but there is more than one kind of battle: and there is far more danger from a hidden ambush than from an open enemy.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 377 (Passion Sunday, Responsory vii)
+R. Trouble is hard at hand, O Lord, and there is none to help me: they pierced my hands and my feet; save me from the lion's mouth, * And I will declare thy Name unto my brethren.
+V. Deliver my soul, O God, from the sword: my darling from the power of the dog.
+R. And I will declare thy Name unto my brethren.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 377 (Passion Sunday, Lesson viii)
+Blessed Job, who had known both the good and the evil of this world, said truly and rightly, Is there not a warfare to man upon earth? For the faithful soul is attacked not only with bodily pains and afflictions, but also, when the body is sound and healthy, it is goaded on to grievous sin if it is weakened by fleshly desire. But since the flesh lusteth against the Spirit, and the Spirit against the flesh, the rational mind is fortified by the defence of the Cross of Christ, nor does it consent to the enticements of harmful desires for it is pierced by the nails of continence and by the fear of God.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 377 (Passion Sunday, Responsory viii)
+R. They that lay wait for my soul take their counsel together, saying, God hath forsaken him: * Persecute him and take him, for there is none to deliver him. Go not far from me, O God: haste thee to help me.
+V. All mine enemies whisper together against me: even against me do they imagine this evil.
+R. Persecute him and take him, for there is none to deliver him. Go not far from me, O God: haste thee to help me.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 377 (Passion Sunday, Lesson ix; Homily by S. Gregory the Great, Hom. 18 on the Gospels)
+!John 8:46
+Jesus said unto the multitudes of the Jews, Which of you convinceth me of sin? And if I say the truth, why do ye not believe me?
+
+Think of the gentleness of God, beloved brethren. He had come to remit sins, and he said, Which of you convinceth me of sin? He did not disdain to show by reasoning that he was without sin, he who by virtue of his divinity was able to justify sinners. But terrible indeed is the saying that follows: He that is of God heareth God's words: ye therefore hear them not, because ye are not of God. For if he who is of God hears God's words, and whoever is not of him cannot hear his words: let each one ask himself whether the words of God sound in the ears of his heart: and let him thus know whose he is.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 378 (Passion Sunday, Responsory ix)
+R. I go mourning all the day long, O Lord: for my soul is filled with a sore disease: * They also that sought my life laid snares for me.
+V. My lovers and my neighbours did stand looking upon my trouble, and my kinsmen stood afar off.
+R. They also that sought my life laid snares for me.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 378 (Passion Sunday, Lesson x)
+Truth commands us to long for our heavenly fatherland, to do away with carnal desires, to turn away from earthly glory, not to covet another man's goods, and to give away our own. Let each one, then, examine himself, as to whether this voice of God has sounded in the ears of his heart, and so let him acknowledge that he is of God. For there are some who will not deign to hear God's commandments even with their bodily ears. And there are others who will indeed hear them with their bodily ears, but will not cleave to them with the loving desire of their minds. And there are yet others, who receive God's word with a good will, even to the point of shedding tears of compunction, but when this time of weeping is over, they return again to their evil doings.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 378 (Passion Sunday, Responsory x)
+R. Hide not thy face from thy servant, O Lord: * For I am in trouble: O haste thee and hear me.
+V. Draw nigh unto my soul, and save it: O deliver me because of mine enemies.
+R. For I am in trouble: O haste thee and hear me.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 378 (Passion Sunday, Lesson xi)
+Truly they hear not God's words, those who scorn to put them into effect. Therefore, beloved brethren, call up your life before your mind's eye, and in the spirit of holy fear ponder deeply this saying that rings out from the lips of Truth: Ye therefore hear them not, because ye are not of God. But Truth says this concerning the reprobate, and the reprobate prove it themselves by their own wickedness, for it follows: Say we not well that thou art a Samaritan, and hast a devil?
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 378 (Passion Sunday, Responsory xi)
+R. O that my head were waters, and mine eyes a fount of tears, that I might weep day and night: for my nearest brother hath supplanted me, * And every neighbour hath gone about with slanders against me.
+V. Let their way be dark and slippery, and let the Angel of the Lord persecute them.
+R. And every neighbour hath gone about with slanders against me.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 378–379 (Passion Sunday, Lesson xii)
+Let us hear the Lord's answer, when he received such an insult. I have not a devil; but I honour my Father, and ye do dishonour me. For since Samaritan means watchman, and he was indeed the watchman of whom the Psalmist says, Except the Lord keep the city, the watchman waketh but in vain; and to whom it is said by Isaiah, Watchman, what of the night? watchman, what of the night? because of this, the Lord did not choose to say, I am not a Samaritan, but he said, I have not a devil. Two charges were brought against him: he denied one, and, by his silence, he agreed to the other.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 379 (Passion Sunday, Responsory xii)
+R. Mine enemies' communing is not for peace, but in mine adversity they rejoiced. * This thou hast seen, O Lord: hold not thy tongue, then, go not far from me, O Lord.
+V. Nevertheless, when they were sick, I put on sackcloth, and humbled my soul with fasting.
+R. This thou hast seen, O Lord: hold not thy tongue, then, go not far from me, O Lord.
+
+# Passion Week (Monday–Saturday): Gospel Homilies (Nocturn II in the book's single Nocturn on feria)
+
+[lesson-i-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 381 (Monday in Passion Week, Lesson i; Homily by S. Augustine, Bishop, Hom. 31 on John)
+!John 7:32-39
+The Pharisees and the chief priests sent officers to take Jesus.
+
+To apprehend whom? Him while as yet he would not? Because therefore they could not apprehend him while he would not, they were sent to hear him, teaching. Teaching what? Then said Jesus, Yet a little while I am with you. What ye wish to do now, ye shall do, but not now, because now I am not willing. Why am I now as yet not willing? Because yet a little while I am with you, and then I go to him that sent me. It behoveth me to fulfil my Dispensation, and so to come to my Passion.
+
+[lesson-ii-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 381–382 (Monday in Passion Week, Lesson ii)
+Ye shall seek me, and shall not find me: and where I am, thither ye cannot come. Here hath he now foretold his resurrection: for they would not acknowledge him when present, and afterwards they sought him, when they saw the multitude now believing in him. For great signs were wrought also when the Lord was risen, and ascended into heaven. Then, by the disciples were wrought great signs; yea, he wrought by them, as he wrought by himself: for he it was that had said to them, Without me ye can do nothing. When the lame man who sat at the gate, at the voice of Peter arose, and walked on his own feet, so that men marvelled, Peter told them that not by his own power had he done this, but in virtue of him whom they had killed. Many, pricked in heart, said, What shall we do?
+
+[lesson-iii-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 382 (Monday in Passion Week, Lesson iii)
+For they saw themselves bound by a huge crime of impiety, when they killed him whom they ought to have venerated and adored: and this they thought inexpiable. For it was a great wickedness, the consideration of which might make them despair: howbeit they behoved not to despair, for whom the Lord, as he hung upon the cross, had deigned to pray. For he said, Father forgive them; for they know not what they do. He saw some that were his among many aliens; for those he even then asked pardon, from whom he was then still receiving wrong. For he regarded not that he was dying by their hands, but only that he was dying for them.
+
+# RUBRIC (p. 381): Monday: RR. iv, viii & xii of Sunday, p. 375ff. On xii Lesson Feasts, R. xii is iv of Sunday, p. 375.
+[responsory-i-monday]
+@use proper/passion-sunday/responsory-iv
+
+[responsory-ii-monday]
+@use proper/passion-sunday/responsory-viii
+
+[responsory-iii-monday]
+@use proper/passion-sunday/responsory-xii
+
+[lesson-i-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 382 (Tuesday in Passion Week, Lesson i; Homily by S. Augustine, Bishop, Hom. 28 on John)
+!John 7:1-13
+Jesus walked in Galilee: for he would not walk in Jewry, because the Jews sought to kill him.
+
+In this section of the Gospel, my brethren, our Lord Jesus Christ hath, as man, very much commended himself unto our faith. Indeed he ever aimeth at this, in his words and deeds, that he should be believed to be God and Man: God that made us; Man that sought us; God with the Father, always; Man with us, from time. For he should not have sought man whom he had made, were not himself made the thing he had made. But remember this, and do not let it go from your hearts, that Christ was in such sort made Man, that he ceased not to be God. Remaining God, he took unto him Man, he that made man.
+
+[lesson-ii-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 382–383 (Tuesday in Passion Week, Lesson ii)
+When therefore, as Man, he hid himself, he must not be supposed to have lost his power, but only to have afforded an example to infirmity. For when he would, he was laid hold upon, when he would, he was slain. But because there were members of him, that is, believers in him who would not have the power which he, even our God, had; therefore, in that he kept secret, in that he made as though to conceal himself that he might not be put to death, he indicated that this thing would be done by his members, in which members he himself of course was.
+
+[lesson-iii-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 383 (Tuesday in Passion Week, Lesson iii)
+For Christ is not so in the head that he is not in the body, but Christ whole is in the head and in the body. What therefore his members are, is he: but what he is, it does not follow that his members are. Were his members not himself, he would not have said, Saul, Saul, why persecutest thou me? Now Saul was persecuting on earth, not him, but his members, that is, his believers. Yet he was pleased to say, not, My saints, my servants, or more honourable still, my brethren, but, Me, that is, My members, to which I am the Head.
+
+[responsory-i-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 382 (Tuesday in Passion Week, Responsory i; "(And after Lesson xii.)")
+R. Thou art my defence and shield, and my trust is in thy word. * Away from me, ye wicked: I will keep the commandments of my God.
+V. I hate them that imagine evil things, but thy law do I love.
+R. Away from me, ye wicked: I will keep the commandments of my God.
+
+[responsory-ii-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 383 (Tuesday in Passion Week, Responsory ii)
+R. Then shall I teach thy ways unto the wicked, and sinners shall be converted unto thee. * Deliver me from blood-guiltiness, O God, thou that art the God of my health.
+V. Thou shalt open my lips, O Lord, and my mouth shall shew thy praise.
+R. Deliver me from blood-guiltiness, O God, thou that art the God of my health.
+
+[responsory-iii-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 383 (Tuesday in Passion Week, Responsory iii)
+R. O shut not up my soul with the sinners, nor my life with the bloodthirsty. * Deliver me, O Lord.
+V. Deliver me, O Lord, from the evil man, and preserve me from the wicked man.
+R. Deliver me, O Lord.
+
+[lesson-i-wednesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 383 (Wednesday in Passion Week, Lesson i; Homily by S. Augustine, Bishop, Hom. 48 on John)
+!John 10:22-38
+It was at Jerusalem the feast of the dedication, and it was winter. And Jesus walked in the temple in Solomon's porch.
+
+The Encœnia was the feast of the dedication of the temple. For cœnon is Greek for new. Whenever anything new is dedicated, they call it encœnia. In fact, the word is now in common use: when a man puts on a new coat he is said to encœniare (to handsel) it. The day, namely, on which the temple was dedicated, the Jews kept as an annual solemnity: this same holy-day they were keeping at the time when the Lord spake what has been read.
+
+[lesson-ii-wednesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 384 (Wednesday in Passion Week, Lesson ii)
+It was winter, and Jesus walked in the temple in Solomon's porch. Then came the Jews round about him, and said unto him, How long dost thou make us to doubt? If thou be the Christ, tell us plainly. Not that they desired the truth; they wanted only to get matter of accusation. Winter it was, and cold they were: for they had no mind to come to that divine fire. But to come is to believe: he that believes draws near and comes; he that denies, turns his back. The soul moves not with its feet but with its affections.
+
+[lesson-iii-wednesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 384 (Wednesday in Passion Week, Lesson iii)
+They were chilled from the charity of loving, and were burning with the lust of doing harm. They were far away, and yet they were there: they did not draw near by believing, and yet they pressed close by persecuting. They wanted to hear the Lord say, I am Christ: and belike they conceived Christ only as man. The prophets preached Christ: but the Godhead of Christ both in the prophets and in the Gospel itself not even heretics believe, how much less Jews, so long as the veil is upon their hearts!
+
+# RUBRIC (p. 383): Wednesday: RR. ix, x, xi of Sunday, p. 378. On xii Lesson Feasts, R. xii is ii of Sunday, p. 375.
+[responsory-i-wednesday]
+@use proper/passion-sunday/responsory-ix
+
+[responsory-ii-wednesday]
+@use proper/passion-sunday/responsory-x
+
+[responsory-iii-wednesday]
+@use proper/passion-sunday/responsory-xi
+
+[lesson-i-thursday]
+# SOURCE: St. Benedict Breviary.pdf, p. 384 (Thursday in Passion Week, Lesson i; Homily by S. Gregory the Great, Hom. 33 on the Gospels)
+!Luke 7:36-50
+One of the Pharisees desired Jesus that he would eat with him. And he went into the Pharisee's house, and sat down to meat.
+
+When I think of Mary Magdalene and her penitence, I feel more inclined to weep than to discourse upon it. For would not the tears of this repentant sinner soften even a heart of stone, and move it to penitence by her example? For she knew what she was doing, and would not do it by half measures. She came into a banquet, she came unbidden, she shed tears at a feast. You may learn how poignant was her grief, when you see that she was not ashamed to weep at a feast.
+
+[lesson-ii-thursday]
+# SOURCE: St. Benedict Breviary.pdf, p. 384–385 (Thursday in Passion Week, Lesson ii)
+Now this penitent, whom Luke calls a woman which was a sinner, John calls Mary, and we believe her to be that Mary out of whom, as Mark declares, seven devils were cast. And what is meant by seven devils, but all sins? For since all time is represented by seven days, universality is aptly expressed by the number seven. Therefore Mary had seven devils, because she was full of sin.
+
+[lesson-iii-thursday]
+# SOURCE: St. Benedict Breviary.pdf, p. 385 (Thursday in Passion Week, Lesson iii)
+But behold, when she saw the stains of her infamy, she ran to the fountain of mercy to wash them out, not ashamed in the presence of the guests. For since she was deeply ashamed of the sin within her, she thought nothing of the outward disgrace. But what should surprise us, brethren? Mary's entering, or the Lord's receiving her? Receiving, or should I say, drawing her? It is best to say both drawing and receiving her: for truly, he drew her inwardly through his mercy, and received her outwardly through his gentleness.
+
+# RUBRIC (p. 384): Thursday: RR. iv, ii & iii of Sunday, p. 375. On xii Lesson Feasts, R. xii is ii of Sunday, p. 375.
+[responsory-i-thursday]
+@use proper/passion-sunday/responsory-iv
+
+[responsory-ii-thursday]
+@use proper/passion-sunday/responsory-ii
+
+[responsory-iii-thursday]
+@use proper/passion-sunday/responsory-iii
+
+[lesson-i-friday]
+# SOURCE: St. Benedict Breviary.pdf, p. 385 (Friday in Passion Week, Lesson i; Homily by S. Augustine, Bishop, Hom. 49 on John)
+!John 11:47-54
+The chief priests and the Pharisees gathered a council against Jesus, and said, What do we? For this man doeth many miracles.
+
+The chief priests and Pharisees gathered a council, and said, What do we? And yet they said not, Let us believe. For these lost undone men thought more how they might do him hurt to his undoing, than how they might consult their own interests, that they might not themselves be undone: and yet they feared, and did in a sort consult. For they said, What do we? For this man doeth many miracles. If we let him thus alone, all men will believe on him: and the Romans will come and take away both our place and our nation. They feared to lose their temporal things; eternal life they thought not of, and so lost both.
+
+[lesson-ii-friday]
+# SOURCE: St. Benedict Breviary.pdf, p. 385 (Friday in Passion Week, Lesson ii)
+For the Romans, after the Lord's passion and glorifying, did take away from them both place and nation, by conquering the city, and carrying away the people: and that follows then which is elsewhere said, But the children of this kingdom shall go into outer darkness. What they feared, however, was this, that, if all should believe in Christ, there would remain none to defend against the Romans the city and temple of God; because they felt the doctrine of Christ to be against that same temple, and against their laws inherited from their fathers.
+
+[lesson-iii-friday]
+# SOURCE: St. Benedict Breviary.pdf, p. 386 (Friday in Passion Week, Lesson iii)
+And one of them, named Caiaphas, being the high priest of that year, said unto them, Ye know nothing at all, nor consider that it is expedient for us, that one man should die for the people, and that the whole nation perish not. And this spake he not of himself: but being high priest of that year, he prophesied. Here we are taught, that even by bad men the spirit of prophecy predicts things to come: which thing, however, the Evangelist attributes to a divine sacrament, in that he was pontiff, that is, high priest.
+
+# RUBRIC (p. 385): Friday: RR. v, vi & vii of Sunday, p. 376. On xii Lesson Feasts, R. xii is ii of Sunday, p. 375.
+[responsory-i-friday]
+@use proper/passion-sunday/responsory-v
+
+[responsory-ii-friday]
+@use proper/passion-sunday/responsory-vi
+
+[responsory-iii-friday]
+@use proper/passion-sunday/responsory-vii
+
+[lesson-i-saturday]
+# SOURCE: St. Benedict Breviary.pdf, p. 386 (Saturday in Passion Week, Lesson i; Homily by S. Augustine, Bishop, Hom. 50 on John)
+!John 12:10-36
+The chief priests consulted that they might put Lazarus also to death: because that by reason of him many of the Jews went away, and believed on Jesus.
+
+At sight of Lazarus, the raised from the dead; because so great a miracle of the Lord was with so great evidence noised abroad, with so great manifestation declared, that it was impossible for them either to conceal it or to deny it: see what they devised. But the chief priests thought how they might put Lazarus also to death: because that by reason of him many of the Jews went away, and believed on Jesus. O foolish thought, and blind rage! If the Lord Christ had power to raise him being dead, had he not power to raise him being put to death? In putting Lazarus to death, could ye put away the Lord's power? If it seems to you that a dead man put to death is one thing, a man put to death another: behold, the Lord did both: both Lazarus who was dead, and himself who was put to death, he raised to life again.
+
+[lesson-ii-saturday]
+# SOURCE: St. Benedict Breviary.pdf, p. 386 (Saturday in Passion Week, Lesson ii; Hom. 51)
+On the next day much people that were come to the Feast, when they heard that Jesus was coming to Jerusalem, took branches of palm trees, and went forth to meet him and cried, Hosanna, Blessed is he that cometh in the name of the Lord, the King of Israel. Palm branches are praises, signifying victory, in token that the Lord was by dying to overcome death, and with the trophy of the Cross to triumph over the devil, the prince of death.
+
+[lesson-iii-saturday]
+# SOURCE: St. Benedict Breviary.pdf, p. 387 (Saturday in Passion Week, Lesson iii)
+Thus lauded him the multitude: Hosanna, Blessed is he that cometh in the name of the Lord, the King of Israel! Well might it be for a mental crucifying for the envy of the rulers of the Jews to endure, when so great a multitude was shouting out Christ their King! But what was it for the Lord to be King of Israel? what great matter for the King of all worlds to become King of men? For Christ was not King of Israel, for exacting of tribute, or arming a host with the sword, and visibly subduing enemies; but King of Israel, that he should rule minds, that he should counsel for eternity, that he should bring unto the kingdom of heaven them that believe, hope, and love.
+
+# RUBRIC (p. 386): Saturday: RR. ix, x, xi of Sunday, p. 378. On xii Lesson Feasts, R. xii is ii of Sunday, p. 376.
+[responsory-i-saturday]
+@use proper/passion-sunday/responsory-ix
+
+[responsory-ii-saturday]
+@use proper/passion-sunday/responsory-x
+
+[responsory-iii-saturday]
+@use proper/passion-sunday/responsory-xi

@@ -272,3 +272,290 @@ R. Thou shalt not be afraid for any terror by night.
 #
 # [psalm-antiphon-5-first-vespers]
 # I Vespers override for psalm antiphon 5.
+
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 336 (II Sunday in Lent, Responsory i)
+R. Take thy weapons, thy quiver and thy bow, and bring me venison, that I may eat. * That my soul may bless thee.
+V. And take me some venison, and make me savoury meat, that I may eat.
+R. That my soul may bless thee before I die.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 337 (II Sunday in Lent, Responsory ii)
+R. See the smell of my son is as the smell of a field which the Lord hath blessed; may my God multiply thee as the sand of the sea. * And give thee a blessing of the dew of heaven.
+V. And God Almighty bless thee and multiply thee.
+R. And give thee a blessing of the dew of heaven.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 337 (II Sunday in Lent, Responsory iii)
+R. God give thee of the dew of heaven, and the fatness of the earth. Let people and nations serve thee. * Be lord over thy brethren.
+V. And let thy mother's sons bow down to thee.
+R. Be lord over thy brethren.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 338 (II Sunday in Lent, Responsory iv)
+R. Let my father arise, and eat of his son's venison. How is it that thou hast found it so quickly, my son? * Because the Lord thy God brought it to me.
+V. I am Esau, thy firstborn; I have done according as thou badest me.
+R. Because the Lord thy God brought it to me.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Because the Lord thy God brought it to me.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 338 (II Sunday in Lent, Responsory v)
+R. Jacob went out from his own land, and saw the glory of God, and said: How dreadful is this place. * This is none other but the house of God, and this is the gate of heaven.
+V. Surely God is in this place and I knew it not.
+R. This is none other but the house of God, and this is the gate of heaven.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 338-339 (II Sunday in Lent, Responsory vi)
+R. If the Lord my God will be with me and will keep me in this way that I go, and will give me bread to eat, and raiment to put on, so that I come again to my father's house in peace: * The Lord shall be my refuge, and this stone shall be the sign.
+V. And Jacob rose up early in the morning, and took the stone that he had put for his pillows, and set it up for a pillar, and poured oil upon the top of it, and said,
+R. The Lord shall be my refuge, and this stone shall be the sign.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 339 (II Sunday in Lent, Responsory vii)
+R. The Lord shall be my God, and this stone, which I have set up for a pillar, shall be God's house: and of all that thou shalt give me, * I will surely give the tenth and peace offerings unto thee.
+V. If I come again to my father's house in peace.
+R. I will surely give the tenth and peace offerings unto thee.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 339 (II Sunday in Lent, Responsory viii)
+R. While Jacob slept, he saw a ladder set up on the earth, and the top of it reached to heaven: and behold the Angels of God ascending and descending on it: * And awakening from sleep, he said: This is none other but the house of God.
+V. Jacob took of the stones of that place and put them for his pillows, and lay down to sleep. And he dreamed, and behold a ladder set up.
+R. And awakening from sleep, he said: This is none other but the house of God.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And awakening from sleep, he said: This is none other but the house of God.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 340 (II Sunday in Lent, Responsory ix)
+R. The Angel said unto Jacob: * Let me go, for the day breaketh. And he said, I will not let thee go, except thou bless me. And he blessed him there.
+V. And when Jacob arose, there wrestled a man with him until the breaking of the day: and when he saw that he prevailed not against him, he said unto him.
+R. Let me go, for the day breaketh. And he said, I will not let thee go, except thou bless me. And he blessed him there.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 340 (II Sunday in Lent, Responsory x)
+R. I have seen God face to face, * And my life is preserved.
+V. And he said unto me, Thy name shall be called no more Jacob, but Israel.
+R. And my life is preserved.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 341 (II Sunday in Lent, Responsory xi)
+R. When Jacob heard that Esau came to meet him, he divided his sons and his wives, saying: If Esau smite the one company, then the other shall escape. * Deliver me, O Lord, which saidst unto me: I will multiply thy seed as the stars of heaven and as the sand of the sea which cannot be numbered for multitude.
+V. O Lord, which saidst unto me: Return unto thy country, O Lord which feedest me from my youth up.
+R. Deliver me, O Lord, which saidst unto me: I will multiply thy seed as the stars of heaven and as the sand of the sea which cannot be numbered for multitude.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 341 (II Sunday in Lent, Responsory xii)
+R. Jacob prayed, and said: O Lord, which saidst unto me, Return unto thy country: * Deliver me from the hand of my brother, for I fear him greatly.
+V. O my God, my fathers have walked in thy sight, O Lord which feedest me from my youth up.
+R. Deliver me from the hand of my brother, for I fear him greatly.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Deliver me from the hand of my brother, for I fear him greatly.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 338 (II Sunday in Lent, Lesson v)
+# From the Book by S. Augustine, Bishop, Against Lying, Ch. 10
+Touching Jacob, that which he did at his mother's bidding, so as to seem to deceive his father, if with diligence and faith it be attended to, is no lie, but a mystery. The which if we shall call lies, all parables also, and figures designed for the signifying of all things soever, which are not to be taken according to their proper meaning, but in them is one thing to be understood from another, shall be said to be lies; which be far from us altogether.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 338 (II Sunday in Lent, Lesson vi)
+For he who thinks this, may also in regard of figurative expressions of which there are so many, bring in upon all of them this calumny; so that even metaphor, as it is called, that is, the usurped transferring of any word from its proper object to an object not proper, may at this rate be called a lie. For the things that are signified are the things that are spoken: they are accounted lies only because people do not understand that the true things which are signified are the things said, but believe that false things are said.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 339 (II Sunday in Lent, Lesson vii)
+To make this plainer by examples, attend to this very thing that Jacob did. With skins of the kids, no doubt, he did cover his limbs; if we seek the immediate cause, we shall account him to have lied; for he did this, that he might be thought to be the man he was not: but if this deed be referred to that for the signifying of which it was really done, by skins of the kids are signified sins; by him who covered himself therewith, he who bare not his own, but others' sins.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 339 (II Sunday in Lent, Lesson viii)
+The truthful signification, therefore, can in no wise rightly be called a lie. And as in deed, so also in word. Namely, when his father said unto him, Who art thou, my son? he answered, I am Esau, thy firstborn. This, if it be referred to those two twins, will seem a lie; but for the signifying of which those deeds and words were written, he is here to be understood, in his body, which is his Church, who, speaking of this thing, saith, When ye shall see Abraham, and Isaac, and Jacob, and all the prophets in the kingdom of God, and yourselves cast out. And they shall come from the east and from the west and from the north and from the south, and shall sit down in the kingdom of God; and behold, there are last which shall be first, and there are first which shall be last. For so in a certain sense the younger brother did bear off the primacy of the elder brother, and transfer it to himself.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 340 (II Sunday in Lent, Lesson ix)
+!Matt. 15:21
+Jesus went thence, and departed into the coasts of Tyre and Sidon. And behold a woman of Canaan came out of the same coasts.
+
+Homily by S. Athanasius, Bishop, 7th Letter on Easter
+
+Our Saviour, when he called all men unto him, and said, If any man thirst, let him come to me and drink, immediately spoke of the faith without which a man cannot receive such food: He that believeth on me, as the Scripture saith, out of his belly shall flow rivers of living water. To this end he continually nourished his believing disciples with his words, and gave them life by the nearness of his Divinity, but to the Canaanite woman, because she was not yet a believer, he deigned not even a reply, although she stood greatly in need of this food from him. He did this not from scorn, far from it (for the Lord is loving to men and good, and on that account he went into the coasts of Tyre and Sidon); but because of her unbelief, and because she was of those who had not the word. And he did it righteously, my brethren; for there would have been nothing gained by her offering her supplication before believing, but by her faith she would support her petition.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 340 (II Sunday in Lent, Lesson x)
+Now that she was hitherto an unbeliever, one of the profane, he shows, saying, It is not meet to take the children's bread, and to cast it to the dogs. She then, being convinced by the power of the word, and having changed her ways, also gained faith; for the Lord no longer spoke to her as a dog, but conversed with her as a human being, saying, O woman, great is thy faith. As therefore she believed, he forthwith granted to her the fruit of faith, and said, Be it unto thee even as thou wilt, and her daughter was healed in the selfsame hour.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 340-341 (II Sunday in Lent, Lesson xi)
+For the righteous man, being nurtured in faith and knowledge, and the observance of divine precepts, has his soul always in health. Wherefore it is commanded to receive to ourselves him who is weak in the faith, and to nourish him, even if he is not yet able to eat bread, but herbs, For he that is weak eateth herbs. For even the Corinthians were not able to partake of such bread, being yet babes, and like babes they drank milk. For everyone that partaketh of milk is unskilful in the word of righteousness, according to the words of the Apostle.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 341 (II Sunday in Lent, Lesson xii)
+And not only here, my brethren, is this bread the food of the righteous, neither are the saints on earth alone nourished by such bread and such blood; but we also eat them in heaven, for the Lord is the food even of the exalted spirits, and the Angels, and he is the joy of all the heavenly host. And to all he is Everything, and he has pity on all, according to his loving-kindness. Already has the Lord given us Angels' food, and he promises to those who continue with him in his trials, saying, And I promise to you a kingdom, as my Father hath promised to me, that ye shall eat and drink at my table in my kingdom, and sit on twelve thrones, judging the twelve tribes of Israel. O what a banquet is this, my brethren, and how great is the harmony and gladness of those who eat at this heavenly table! For they delight themselves not with the food that is cast out, but with that which produces Life Everlasting.
+
+[lesson-i-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 342 (Monday after II Sunday in Lent, Lesson i)
+!John 8:21
+Jesus said unto the multitude of the Jews: I go my way, and ye shall seek me, and shall die in your sins.
+
+Homily by S. Augustine, Bishop, Hom. 38 on John
+
+In the present Lesson, it was of his Passion, which rested not in a necessity for him, but in his own power, that he spoke to the Jews, saying, I go. For to Christ the Lord, death was a going to that place which he came from, and yet never quitted. I, saith he, go, and ye shall seek me: not of desire, but of hatred. For in fact, when he had withdrawn from the eyes of men, he was sought both by them which hated, and by them which loved him; those sought him by persecuting, these by desiring to have him. In the Psalms the Lord himself saith by the Prophet, Flight hath failed me, and there is none that seeketh after my soul: and again he saith in another place in a Psalm, Let them be ashamed, and confounded, that seek after my soul.
+
+[responsory-i-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 342 (Monday after II Sunday in Lent, Responsory i)
+R. When Jacob went out from Beersheba, and went towards Haran, the Lord spake to him and said, * The land whereon thou liest, to thee will I give it and to thy seed.
+V. He built an altar of stones unto the Lord, and poured oil upon the top of it, and God blessed him and said.
+R. The land whereon thou liest, to thee will I give it and to thy seed.
+
+[lesson-ii-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 342 (Monday after II Sunday in Lent, Lesson ii)
+He hath blamed some for not seeking, condemned some for seeking. For it is a good thing to seek the soul of Christ, as the disciples sought; and evil, to seek the soul of Christ, as the Jews sought: for those sought in order to have, these, in order to destroy. Well, because these so sought, in evil manner, with a perverse heart, what added he next? Ye shall seek me, and, lest ye should think to get good by seeking, In your sin shall ye die. This it is to seek Christ in an evil way, to die in one's sin: this it is for one to hate him, through whom alone he might be saved.
+
+[responsory-ii-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 343 (Monday after II Sunday in Lent, Responsory ii)
+R. God appeared unto Jacob and blessed him, and said unto him: I am the God of Bethel where thou anointedst the pillar, and where thou vowedst a vow unto me: * I will make thee fruitful, and multiply thee.
+V. Surely the Lord is in this place, and I knew it not.
+R. I will make thee fruitful, and multiply thee.
+
+[lesson-iii-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 343 (Monday after II Sunday in Lent, Lesson iii)
+For whereas men whose hope is in God ought not to render evil, no, not even for evil, these rendered evil for good. Therefore the Lord foreannounced to them, and spake their sentence in his foreknowledge, that they should die in their sin. Then he adds, Whither I go ye cannot come. This same he said to the disciples too in another place, and yet he said not to them, Ye shall die in your sin. But what said he? The same as to these, Whither I go, ye cannot come. He took not away hope, but only foretold the deferring thereof. For at the time when the Lord was speaking this to the disciples, they were not able to come whither he was going, but should come afterwards: these, never, because by his foreknowledge he said to them, In your sin ye shall die.
+
+[responsory-iii-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 343 (Monday after II Sunday in Lent, Responsory iii; Sunday R. iii with Gloria)
+R. God give thee of the dew of heaven, and the fatness of the earth. Let people and nations serve thee. * Be lord over thy brethren.
+V. And let thy mother's sons bow down to thee.
+R. Be lord over thy brethren.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Be lord over thy brethren.
+
+[lesson-i-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 343 (Tuesday after II Sunday in Lent, Lesson i)
+!Matt. 23:1, 2
+Jesus spake to the multitude, and to his disciples, saying: The scribes and the Pharisees sit in Moses' seat: all therefore whatsoever they bid you observe, that observe and do; but do not ye after their works.
+
+Homily by S. Jerome, Priest, Comm. on Matt. Bk. 4. Ch. 23
+
+Who is gentler, who is kinder, than the Lord? He is tempted by the Pharisees, they are destroyed by their own craftiness, and according to the Psalmist, God shall suddenly shoot at them with a swift arrow, that they shall be wounded: and nevertheless, because of the honour of their name and priesthood, he urges the people to be subject unto them, and to take heed, not of their works, but of their teaching.
+
+[responsory-i-tuesday]
+@use proper/lent-sunday-2/responsory-v
+
+[lesson-ii-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, pp. 343-344 (Tuesday after II Sunday in Lent, Lesson ii)
+For they bind heavy burdens and grievous to be borne, and lay them on men's shoulders; but they themselves will not move them with their fingers. This is a general condemnation of all the masters who command hard things and yet do not practise slight ones. But notice that the shoulders and fingers and burdens and binding are to be understood in their spiritual meaning. But all their works they do to be seen of men. Therefore whoever does anything to be seen of men is a scribe and a Pharisee.
+
+[responsory-ii-tuesday]
+@use proper/lent-sunday-2/responsory-vi
+
+[lesson-iii-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 344 (Tuesday after II Sunday in Lent, Lesson iii)
+They make broad their phylacteries; and enlarge the borders of their garments, and love the uppermost rooms at feasts, and the chief seats in the synagogues, and greetings in the markets, and to be called of men, Rabbi. Woe unto us, unhappy sinners, who have inherited the sins of the Pharisees! When the Lord gave the commandments of the Law through Moses, he added at the end of them, And thou shalt bind them as a sign upon thine hand, and they shall be as frontlets between thine eyes: this means, My commandments are to be in thine hand, so that they shall be fulfilled in thy work; they are to be before thine eyes, so that you may meditate on them day and night. The Pharisees misinterpreted this, and so they used to write out on pieces of parchment the Decalogue of Moses, that is, the ten commandments of the Law, bind them together, and tie them on their foreheads, making a kind of crown on their heads: and so they were always in front of their eyes.
+
+[responsory-iii-tuesday]
+@use proper/lent-sunday-2/responsory-vii
+
+[lesson-i-wednesday]
+# SOURCE: St. Benedict Breviary.pdf, pp. 344-345 (Wednesday after II Sunday in Lent, Lesson i)
+!Matt. 20:17, 18
+Jesus going up to Jerusalem took the twelve disciples apart in the way, and said unto them, Behold, we go up to Jerusalem; and the Son of man shall be betrayed unto the chief priests and unto the scribes, and they shall condemn him to death.
+
+Homily by S. Ambrose, Bishop, On the Faith. Bk. 5. To Gratian
+
+Consider what it was that the mother of Zebedee's children was asking with and for her sons: for she is a mother indeed, so excessively anxious for the honour of her sons, but then she is totally unaware of the measure of her requests. And remember that she is a mother advanced in years, fervent in piety, and deprived of the comfort which at this time she would normally receive from the help and support of her grown children: she endures their absence from her, and prefers, rather than her own desires, her sons' reward for following Christ. For it was these sons, who, at the Lord's first call (as we read) left their nets and their father, and followed him.
+
+[responsory-i-wednesday]
+@use proper/lent-sunday-2/responsory-ix
+
+[lesson-ii-wednesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 345 (Wednesday after II Sunday in Lent, Lesson ii)
+She then, giving vent to her maternal zeal, besought the Saviour, saying, Grant that these my two sons may sit, the one on thy right hand, and the other on the left, in thy kingdom. If this be an error, then it is an error of piety. For the mother's heart knows no bounds: if it be a grasping request, then it is pardonable greed, for she would grasp, not money, but grace. Nor is it a shameless demand, for she was acting, not for herself, but for her children. Think of the mother, consider well the mother.
+
+[responsory-ii-wednesday]
+@use proper/lent-sunday-2/responsory-x
+
+[lesson-iii-wednesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 345 (Wednesday after II Sunday in Lent, Lesson iii)
+Christ was mindful of the love of the mother, of her who would be consoled in her old age by her sons' great reward: and who, although worn down by maternal yearning, still endured the absence of her beloved ones. And then remember that she was a woman, that is, one of the weaker sex, whom the Lord had not yet strengthened by his own suffering. Remember, I say, that she was a daughter of that first woman, Eve, and had the inherent failing of immoderate desire which was transmitted to all women: the Lord had not yet redeemed her by his own blood, Christ had not yet washed away in that tide from his own wounds that ever-growing craving for immoderate and unlawful honour with which all are stained. Therefore through inherited error was the woman at fault.
+
+[responsory-iii-wednesday]
+@use proper/lent-sunday-2/responsory-xi
+
+[lesson-i-thursday]
+# SOURCE: St. Benedict Breviary.pdf, pp. 345-346 (Thursday after II Sunday in Lent, Lesson i)
+!Luke 16:19
+Jesus said unto the Pharisees: There was a certain rich man, which was clothed in purple and fine linen, and fared sumptuously every day.
+
+Homily by S. Gregory the Great, Hom. 40 on the Gospels
+
+Who, beloved brethren, who is meant by this rich man, which was clothed in purple and fine linen, and fared sumptuously every day, but the Jewish people, who kept the outward observances of religion, and who used the privileges of the law that they had received for their own consolation, and not for the common good? Whom, again, does Lazarus, full of sores, figuratively represent, but the Gentile nations? For when they were converted to God they were not ashamed to confess their sins, and so these were the sores in their skin. Indeed, it is through sores in the skin that poison is drawn from within the body, and breaks out.
+
+[responsory-i-thursday]
+@use proper/lent-sunday-2/responsory-i
+
+[lesson-ii-thursday]
+# SOURCE: St. Benedict Breviary.pdf, p. 346 (Thursday after II Sunday in Lent, Lesson ii)
+Then what is confession of sin, but a certain breaking out of wounds? For the poison of sin is salubriously laid open in confession, whereas it had been poisonously hidden in the mind. Through skin wounds, festering matter is drawn forth. And what else do we do, in confessing our sins, but to bring to the surface the evil that was lurking within us? But wounded Lazarus desired to be fed with the crumbs which fell from the rich man's table, and no one gave them to him: because that proud people disdained to admit the Gentiles to knowledge of the law.
+
+[responsory-ii-thursday]
+@use proper/lent-sunday-2/responsory-ii
+
+[lesson-iii-thursday]
+# SOURCE: St. Benedict Breviary.pdf, p. 346 (Thursday after II Sunday in Lent, Lesson iii)
+The teaching of the law made them proud instead of loving, as though they were puffed up with the riches that they had received: and the words that they let fall from their knowledge were like crumbs which fell from the table. And, on the other hand, the dogs licked the sores of the poor man lying there. Often, in holy Scripture, preachers are designated by dogs. For a dog's tongue, when it licks a wound, heals it. And so when we confess our sins, the holy teachers instruct us, as though touching the wounds of our minds with their tongues.
+
+[responsory-iii-thursday]
+@use proper/lent-sunday-2/responsory-iii
+
+[lesson-i-friday]
+# SOURCE: St. Benedict Breviary.pdf, p. 346 (Friday after II Sunday in Lent, Lesson i)
+!Matt. 21:33
+Jesus spake this parable unto the multitudes of the Jews: There was a certain householder, which planted a vineyard.
+
+Homily by S. Ambrose, Bishop, Bk. 9 on Luke Ch. 20
+
+Many and various are the meanings derived from the term, Vineyard: but Isaiah recorded clearly that the vineyard of the Lord of hosts is the house of Israel. Who but God planted this vineyard? He it is who let it out to husbandmen and went into a far country: not that God went from place to place, he who is always present everywhere. But he is more readily present to the careful, and absent from the careless. He was away for a long time, lest he should seem too insistent in his demands. For the more generous the liberality, the more inexcusable is perversity.
+
+[responsory-i-friday]
+@use proper/lent-sunday-2/responsory-v
+
+[lesson-ii-friday]
+# SOURCE: St. Benedict Breviary.pdf, p. 347 (Friday after II Sunday in Lent, Lesson ii)
+Matthew says well that he hedged it round about: that is, he walled it in with the protection of divine defence, lest it should be an easy prey to the inrush of spiritual wild beasts. And he digged a winepress in it. How are we to interpret this reference to the winepress? Is it not connected with those psalms that are entitled, For the winepress, in which, through the Holy Spirit, the mysteries of the Lord's Passion seethe over with foaming new wine? Whence those men who were filled with the Holy Ghost were thought to be drunken. Therefore in this parable the man digged a winepress in which the inward fruit of the clusters of reason should pour forth its spiritual juice.
+
+[responsory-ii-friday]
+@use proper/lent-sunday-2/responsory-vi
+
+[lesson-iii-friday]
+# SOURCE: St. Benedict Breviary.pdf, p. 347 (Friday after II Sunday in Lent, Lesson iii)
+He built a tower, raising, as it were, the spire of the law: and this vineyard thus fenced, prepared and equipped, he let out to the Jews. And at the time of the fruit he sent his servants. It is well said, Time of the fruit, and not harvest, for there was no fruit from the Jews, no harvest from this vineyard, of which the Lord said, When I looked that it should bring forth grapes, it brought forth wild grapes. Therefore, not with the wine of gladness, not with the new wine of the Spirit, did this vineyard overflow, but with the blood of the murdered prophets.
+
+[responsory-iii-friday]
+@use proper/lent-sunday-2/responsory-vii
+
+[lesson-i-saturday]
+# SOURCE: St. Benedict Breviary.pdf, p. 347 (Saturday after II Sunday in Lent, Lesson i)
+!Luke 15:11, 12
+Jesus spake this parable unto the scribes and Pharisees: A certain man had two sons: and the younger of them said to his father, Father, give me the portion of goods that falleth to me.
+
+Homily by S. Ambrose, Bishop, Bk. 7 on Luke Ch. 16
+
+Notice that the divine patrimony is given to those that ask it. Neither think the father to blame in giving it to his younger son. For there is no weakness of age in the kingdom of God, nor does faith decline with years. And he who asked considered himself worthy to receive. Would that he had never gone away from his father, then had he never known the drawback of his age. Then leaving his father's house, he took his journey into a far country, and began to be in want. It is well said that he wasted his patrimony, he who withdrew from the Church.
+
+[responsory-i-saturday]
+# SOURCE: St. Benedict Breviary.pdf, p. 348 (Saturday after II Sunday in Lent, Responsory i)
+R. Father, I have sinned against heaven, and before thee, and am no more worthy to be called thy son: * Make me as one of thy hired servants.
+V. How many hired servants of my father's house have bread enough and to spare, and I perish with hunger! I will arise and go to my father, and will say unto him.
+R. Make me as one of thy hired servants.
+
+[lesson-ii-saturday]
+# SOURCE: St. Benedict Breviary.pdf, p. 348 (Saturday after II Sunday in Lent, Lesson ii)
+He took his journey into a far country. How much further can one go, than from oneself: to be separated, not by territories, but by behaviour: to be cut off, not by frontiers, but by desires; and, as though consumed with the heat of riotous living, to be severed from the company of the Saints? Truly he who separates himself from Christ is an exile from his fatherland, for he is a citizen of the world. But we are no more strangers and foreigners, but fellow-citizens with the saints, and of the household of God. For we who were far off are made nigh by the blood of Christ. Let us not be angry with those who are returning from a far country; for we too have been in a far country, as Isaiah teaches, as it is written, They that dwell in the land of the shadow of death, upon them hath the light shined. Therefore the far country is the shadow of death.
+
+[responsory-ii-saturday]
+@use proper/lent-sunday-2/responsory-x
+
+[lesson-iii-saturday]
+# SOURCE: St. Benedict Breviary.pdf, p. 348 (Saturday after II Sunday in Lent, Lesson iii)
+But as for us, unto whom Christ is the Lord and breath of life, we live under the shadow of Christ. Therefore does the Church say, I sat down under his shadow with great delight. Yet that man wasted all his natural gifts by his riotous living. But thou that hast received the image of God, who hast been given his likeness, waste it not in living like an animal. Thou art God's handiwork: Say not to a stock: Thou art my father, lest thou become like a stock, as it is written, They that make them are like unto them.
+
+[responsory-iii-saturday]
+@use proper/lent-sunday-2/responsory-xi

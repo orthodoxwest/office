@@ -130,3 +130,112 @@ Unto thee, O Lord, * have I revealed my cause: thou hast defended my life, O Lor
 [psalm-antiphon-none]
 # SOURCE: diurnal p. 280
 I will call * upon thy Name, O Lord: turn not away thy face from my calling.
+
+# RUBRIC (p. 387): All as on Passion Sunday, except for the following. (Glory be is not said at the end of the last R. of each Nocturn.)
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 387 (Palm Sunday, Responsory i)
+R. In the day that I called upon thee, thou saidst, Fear not. * O Lord, thou hast pleaded the causes of my soul, thou hast redeemed my life.
+V. In the time of my trouble I will call upon thee: for thou hearest me.
+R. O Lord, thou hast pleaded the causes of my soul, thou hast redeemed my life.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 387–388 (Palm Sunday, Responsory ii)
+R. My lovers and my friends hast thou put away from me: * And hid mine acquaintance out of my sight.
+V. And my kinsmen stood afar off.
+R. And hid mine acquaintance out of my sight.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 388 (Palm Sunday, Responsory iii)
+R. Give heed to me, O Lord, and hearken to the voice of them that contend with me: * Shall evil be recompensed for good? for they have digged a pit for my soul.
+V. Remember that I stood before thee to speak good for them, and to turn away thy wrath from them.
+R. Shall evil be recompensed for good? for they have digged a pit for my soul.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 388 (Palm Sunday, Responsory iv)
+R. The ungodly said, Let us oppress the righteous man without cause, and swallow him up alive as the grave: let us make his memory to perish from the earth: and let us cast lots for his spoils: and those murderers laid up stores for themselves of evil. * Fools and evil men hate wisdom: and are guilty in their thoughts.
+V. Such things they imagined and were deceived: and their wickedness blinded them.
+R. Fools and evil men hate wisdom: and are guilty in their thoughts.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 388 (Palm Sunday, Lesson v; Sermon by S. Leo the Great, Sermon 11 on the Lord's Passion)
+The festival that we had so greatly desired, that the whole world is awaiting, the festival of the Lord's Passion, is now upon us: amidst our great spiritual rejoicing we cannot keep silence. Hard as it is to discourse so often on the subject of the same festival fittingly and worthily: yet the priest is not at liberty to deny to his faithful people his bounden duty of a sermon on so great a mystery of the Divine mercy: the very fact that the subject is an ineffable mystery makes it easier to speak of it; for when something can never be adequately expressed, there must needs ever be room for further words.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 388–389 (Palm Sunday, Responsory v)
+R. The enemy hath inclosed my ways, he was unto me like a lion lying in wait in secret places, he hath filled me and made me drunk with bitterness: they have cut off my life in a dungeon and cast a stone upon me. * O Lord, behold their wrong: and plead the cause of my soul, thou who art the defender of my life.
+V. I was a derision to all my people, and their song all the day.
+R. O Lord, behold their wrong: and plead the cause of my soul, thou who art the defender of my life.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 389 (Palm Sunday, Lesson vi)
+Then let human weakness fall prostrate before the glory of God, and find itself ever unequal to the task of expounding the workings of God's mercy. Let us strive with our perception, wrestle with our intellect, outstrip our expression: it is good for us to fall short, to see aright the majesty of God. As the Prophet says, Seek the Lord and his strength, seek his face evermore. No-one should be so presumptuous as to think that he can find all that he seeks, lest he should fail to draw near by the very fact that he no longer strives after it.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 389 (Palm Sunday, Responsory vi)
+R. Save me, O God, for the waters are come in, even unto my soul: hide not thy face from thy servant: * For I am in trouble: O haste thee, and hear me.
+V. Draw nigh unto my soul, and save it: O deliver me, because of mine enemies.
+R. For I am in trouble: O haste thee, and hear me.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 389 (Palm Sunday, Lesson vii)
+But among all the works of God that hold and absorb man's marvelling gaze, what so delights and ravishes our soul's contemplation as the Saviour's Passion? For the purpose of freeing mankind from the chains of his fatal transgression, he both hid the power of his majesty from the raging devil, and opposed him with the weakness of our low estate. For if the proud and cruel enemy had been able to know the counsel of God's mercy, he would have tried to soften the hearts of the Jews to gentleness, rather than kindle them to unrighteous hatred; lest by pursuing the freedom of one who owed him nothing he should lose the servitude of those who were his captives.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 389 (Palm Sunday, Responsory vii)
+R. O Lord, be not a terror unto me: thou art my hope in the day of evil. * Let them be confounded that persecute me, but let not me be confounded.
+V. Let them be confounded, and put to shame, that seek after my soul.
+R. Let them be confounded that persecute me, but let not me be confounded.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 389–390 (Palm Sunday, Lesson viii)
+Therefore his own wickedness foiled him: he punished the Son of God, and this punishment was turned into the remedy for all the sons of men. He shed righteous blood, which became both the price and the healing draught for the restoration of the world. The Lord underwent that which he had chosen in accordance with the proposition of his own will. He allowed himself to be taken by the wicked hands of cruel men: who in performing their own wickedness ministered to the Redeemer. His merciful love even towards his murderers was so great that he besought his Father from the cross, not asking to be avenged, but seeking their forgiveness.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 390 (Palm Sunday, Responsory viii)
+R. I became also a reproach unto them: they that looked upon me shaked their heads. * Hear me, O Lord my God.
+V. They have spoken against me with false tongues: they compassed me about also with words of hatred.
+R. Hear me, O Lord my God.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 390 (Palm Sunday, Lesson ix; Homily by S. Ambrose, Bishop, Bk. 9 on Luke Ch. 19. v. 29)
+!Matt. 21:1
+When Jesus drew nigh unto Jerusalem, and was come to Bethphage, unto the mount of Olives, then sent he two disciples, saying unto them.
+
+It is fitting that the Lord, when he had left the Jews and was about to dwell in the Gentiles' hearts, went up into the temple. For the true temple is that one which is built up on faith, not on courses of stones. Therefore the men who hated him were abandoned, and those who loved him were chosen. For this reason did he go to the mount of Olives: to plant the olive branches on the heights of virtue, those olive branches whose mother is the heavenly Jerusalem.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 390 (Palm Sunday, Responsory ix)
+R. The Lord is with me as a mighty terrible one: therefore my persecutors shall stumble and shall not prevail. But, O Lord of hosts, that triest the righteous and seest the reins of the heart, * Unto thee have I revealed my cause.
+V. O Lord, thou hast seen my wrong: judge thou my cause.
+R. Unto thee have I revealed my cause.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 390 (Palm Sunday, Lesson x)
+He is the divine husbandman on that mountain: so that each one of all those that are planted in the house of God may be able to say, As for me, I am like a green olive-tree in the house of God. And perhaps the mountain is Christ himself. For who else bears such fruitful olive-trees, not laden with profuse olives indeed, but with the spiritual fruit of the fulness of the Gentiles. He it is through whom we go up, and into whom we go. He is the door, he is the way, it is he who is opened and who opens: he is knocked upon by those who enter, and is worshipped by those who find entrance.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 390–391 (Palm Sunday, Responsory x)
+R. The ungodly said, reasoning with themselves, but not aright: Let us lie in wait for the righteous, because he is clean contrary to our doings. He professeth to have knowledge of God: he calleth himself the Child of the Lord, and maketh his boast that God is his Father. * Let us see if his words be true; if he be verily the Son of God, let him deliver him out of our hands. Let us condemn him with a shameful death.
+V. We are esteemed of him as counterfeits: he abstaineth from our ways as from filthiness: he pronounceth the end of the just to be blessed.
+R. Let us see if his words be true; if he be verily the Son of God, let him deliver him out of our hands. Let us condemn him with a shameful death.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 391 (Palm Sunday, Lesson xi)
+For this reason was there a village, and an ass tied, and a colt with her: nor could she be loosed without the Lord's command. She was loosed by the hand of an apostle. Such was the act, such the life, such the grace. Be ye also such an one, that ye may loose that which is bound. Now let us consider who they were that were discovered in sin, and were cast out of paradise and bound in this village. See how Life recalled those whom death had expelled.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 391 (Palm Sunday, Responsory xi)
+R. Liars are come round about: they have fallen upon me with scourges without a cause. * But thou, O Lord, art my succour, haste thee to help me.
+V. For trouble is hard at hand, and there is none to help me.
+R. But thou, O Lord, art my succour, haste thee to help me.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 391 (Palm Sunday, Lesson xii)
+Thus in Matthew we read both of an ass and of a colt; for as both sexes were represented in the two cast out of paradise, so were both sexes in the two animals recalled. Therefore by the mother-ass, Eve, as the mother of sin, is denoted: while the colt represents the multitude of the Gentiles. It is well said, Whereon yet never man sat, for before Christ no-one had called the Gentiles into the Church. And Mark also says this, Whereon never man sat.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 391 (Palm Sunday, Responsory xii)
+R. When the people heard that Jesus was come to Jerusalem, they went forth to meet him. And a very great multitude spread their garments in the way: others strawed branches from the trees, and cried: * Hosanna to the Son of David: Blessed is he that cometh in the name of the Lord.
+V. And the multitude that went before, and that followed, cried with a loud voice.
+R. Hosanna to the Son of David: Blessed is he that cometh in the name of the Lord.

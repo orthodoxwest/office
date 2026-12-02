@@ -265,3 +265,77 @@ R. And wine that maketh glad the heart of man, alleluia.
 [short-responsory-vespers]
 # SOURCE: Monastic Diurnal p. 421; II Vespers repeats the I Vespers responsory on pp. 417–418
 @use proper/pentecost-sunday-2/short-responsory-first-vespers
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, pp. 535-536 (Sunday within the Octave of Corpus Christi, Lesson v)
+# Sermon by S. John Chrysostom (Homily 60 to the People of Antioch)
+Since the Word says, This is my body; let us both confess and believe him, and let us behold him with the eyes of our mind. For Christ gave us not sensible things, but altogether intelligible ones, although disguised in sensible form. It is the same in baptism: the gift is given through sensible matter, namely water, but that it is birth and renewal that is intelligibly effected. For if you were bodiless, he would have given you bodiless gifts. But since your soul is joined to your body, he gives you intelligible things in a sensible form. How many of you are saying, I wish I could see him in the flesh, see his face, his clothes, his shoes! Lo, you do see him, you touch him, you eat him. You want to see his clothes, while he indeed allows you not only to see him, but more than that, to eat and to touch and to receive him within you.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 535 (Sunday within the Octave of Corpus Christi, Lesson vi)
+Then let none draw near in a weak and sickly manner, let all be ardent, all fervent and aroused. For if the Jews ate the Paschal lamb with their shoes on their feet and their staff in their hand, and in haste; how much more alert should you be! They indeed were about to set out for Palestine, and therefore they behaved as travellers: but you must go forth to heaven.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 535-536 (Sunday within the Octave of Corpus Christi, Lesson vii)
+Therefore be watchful in all things; for there is no small punishment decreed for those who receive unworthily. Consider how you are roused to indignation against the man who betrayed him, and against those who crucified him: and then consider whether you yourself are guilty of the body and blood of Christ. They killed his most holy body, but you receive it in your polluted soul, after so many benefits conferred. It was not enough for him to be made man, to be beaten with rods and crucified; he even made himself one with us: not only by faith, but truly in very deed he made us his own body.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 536 (Sunday within the Octave of Corpus Christi, Lesson viii)
+Who should be more spotless than he who partakes of such a sacrifice? And surely purer than a sunbeam should be the hand distributing this flesh, the mouth filled with this spiritual fire, the tongue reddened by this exceedingly awe-inspiring blood? Consider what tremendous honour is conferred upon you, at what table you are a guest. Angels tremble when they see him, nor do they dare to look on him, because of the dazzling splendour emanating from him; on him do we feed, to him we are united, and we are made of one body and of one flesh with Christ. Who can express the noble acts of the Lord, or shew forth all his praise? What shepherd feeds his flock with his own blood? And why do I say shepherd? Many are the mothers who after the pains of childbirth give their children to strangers to nurse: yet he would not suffer this, but he feeds us with his own blood, and in every way unites us to himself.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 536 (Sunday within the Octave of Corpus Christi, Lesson ix)
+!Luke 16:19
+Jesus spake this parable unto his disciples: There was a certain rich man, which was clothed in purple and fine linen, and fared sumptuously every day: and there was a certain beggar named Lazarus.
+
+# Homily by S. John Chrysostom (Hom. 77 on John)
+
+The rich man saw Lazarus as well as Abraham, and Lazarus said nothing to him, but Abraham spake for him; and thus it will be in the case of the poor who are now despised by us. We shall not see them stretching out their hands in pitiful state, but being in rest; and we shall take the state which was theirs (and would that it were that state only, and not one much more grievous) as a punishment. For neither did the rich man desire to be filled with crumbs there, but was scorched and tormented sharply, and was told, Thou in thy lifetime receivedst thy good things, and likewise Lazarus evil things.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 536 (Sunday within the Octave of Corpus Christi, Lesson x)
+Let us not then deem wealth any great thing; it will help us on our way to punishment, if we take not heed, just as, if we take heed, poverty also becomes to us an addition of enjoyment and rest. For we both put off our sins if we bear it with thankfulness, and gain great boldness before God.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 536-537 (Sunday within the Octave of Corpus Christi, Lesson xi)
+Let us then not be ever seeking security here, in order that we may enjoy security there; but let us accept the labours that are in behalf of virtue, and cut off superfluities, and seek nothing more than we need, and spend all our substance on those who want. Since what excuse can we have, when God promises heaven to us, and we will not even give him bread? when he indeed for thee maketh the sun to rise, and supplieth all the ministry of creation, but thou dost not even give him a garment, nor allow him to share thy roof? But why speak I of sun and moon? He hath set his Body before thee, he hath given thee his Precious Blood; and dost thou not even impart to him of thy cup?
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 537 (Sunday within the Octave of Corpus Christi, Lesson xii)
+But hast thou done so once? This is not mercy; as long as, having the means, thou helpest not, thou hast not yet fulfilled the whole duty. Thus the virgins who had the lamps, had oil, but not in abundance. Why, thou oughtest, even didst thou give from thine own, not to be so miserly, but now when thou givest what is thy Lord's, why countest thou every little?
+
+[responsory-i]
+@use proper/corpus-christi/responsory-i
+
+[responsory-ii]
+@use proper/corpus-christi/responsory-ii
+
+[responsory-iii]
+@use proper/corpus-christi/responsory-iii
+
+[responsory-iv]
+@use proper/corpus-christi/responsory-iv
+
+[responsory-v]
+@use proper/corpus-christi/responsory-v
+
+[responsory-vi]
+@use proper/corpus-christi/responsory-vi
+
+[responsory-vii]
+@use proper/corpus-christi/responsory-vii
+
+[responsory-viii]
+@use proper/corpus-christi/responsory-viii
+
+[responsory-ix]
+@use proper/corpus-christi/responsory-ix
+
+[responsory-x]
+@use proper/corpus-christi/responsory-x
+
+[responsory-xi]
+@use proper/corpus-christi/responsory-xi
+
+[responsory-xii]
+@use proper/corpus-christi/responsory-xii

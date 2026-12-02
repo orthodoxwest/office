@@ -95,3 +95,32 @@ O Lord, from whom all good things do come; grant to us thy humble servants, that
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, pp. 449-450 (Vigil of the Ascension, Lesson i)
+!John 17:1-11
+Jesus lifted up his eyes to heaven, and said, Father, the hour is come; glorify thy Son.
+
+Homily by S. Augustine, Bishop (Hom. 104 on John)
+
+The Lord, the Only-begotten and co-eternal with the Father, if, in the form of a servant and from the form of a servant, need were that he should pray, might have prayed in silence: but then it was his will, while exhibiting himself to the Father in the attitude of prayer, to remember that he was our teacher. Accordingly, the prayer which he made for us, he hath also made known to us: because being so great a master, not only what he saith in discoursing to his disciples, but also what he saith to the Father in praying for them, is their edification. And if theirs, who were there to hear these things when they were said, doubtless ours also, who read them when put in writing.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 450 (Vigil of the Ascension, Lesson ii)
+Wherefore this saying, Father, the hour is come; glorify thy Son: denotes that all time, and what thing, at what time, he would do or suffer to be done, was all disposed by him who is not subject to time; because the things that were to be at each several instant throughout the times, have their efficient causes in the wisdom of God, in which are no times. Then let it not be thought that this hour came by urgency of fate, but only by God's ordering. Neither did sidereal necessity bind Christ to an enforced passion: far be it from us to imagine that the stars could compel the maker of the stars to die. Therefore not time forced Christ to die, but Christ chose a time to die: as also the time at which he was begotten of the Virgin he settled with the Father, of whom he was begotten without time. Agreeably with which true and sound doctrine, the Apostle Paul also saith; But when the fulness of time was come, God sent forth his Son: and God saith by the prophet, At an acceptable time have I helped thee; and again the Apostle, Behold now is the acceptable time; behold, now is the day of salvation. Then let him say, Father, the hour is come, which we have together ordained for men's sake, and among men in order to my glorifying; the hour is come; glorify thy Son, that thy Son also may glorify thee.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 450-451 (Vigil of the Ascension, Lesson iii)
+The Father's glorifying of the Son some take to consist in this, that he spared him not, but delivered him up for us all. But if he be said to be glorified by passion, how much more by resurrection? For in the passion it is more his humility than his glory that is shown forth; witness the Apostle, who saith, He humbled himself, being made obedient unto death, even the death of the cross: then he goes on, and speaks now of his glorifying; Wherefore God also hath exalted him, and given him a Name which is above every name: that at the Name of Jesus every knee should bow, of things in heaven, and things in earth, and things under the earth; and that every tongue should confess that Jesus Christ is Lord, to the glory of God the Father. This is the glorifying of our Lord Jesus Christ, which took its beginning from his resurrection.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 450 (Vigil of the Ascension, Responsory i: R. ix of Easter IV)
+@use proper/easter-sunday-4/responsory-ix
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 450 (Vigil of the Ascension, Responsory ii: R. x of Easter IV)
+@use proper/easter-sunday-4/responsory-x
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 450 (Vigil of the Ascension, Responsory iii: R. xi of Easter IV)
+@use proper/easter-sunday-4/responsory-xi
