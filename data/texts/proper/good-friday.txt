@@ -152,3 +152,72 @@ R. As the men that have been long dead.
 [psalm-antiphon-5-vespers]
 # SOURCE: Monastic Diurnal p. 315: same psalm antiphons on this and following day
 @use proper/holy-thursday/psalm-antiphon-5-vespers
+
+[responsory-i]
+# SOURCE: Monastic Diurnal.pdf, p. 322 (Good Friday at Matins, responsory-i)
+R. All mine acquaintance have forsaken me, and they that laid wait for me have prevailed against me; he whom I loved hath betrayed me: * And with fury in their eyes, smiting me with cruel blows, they gave me vinegar to drink.
+V. They cast me out among the wicked, and spared not my soul.
+R. And with fury in their eyes, smiting me with cruel blows, they gave me vinegar to drink.
+
+[responsory-ii]
+# SOURCE: Monastic Diurnal.pdf, p. 322 (Good Friday at Matins, responsory-ii)
+R. The veil of the temple was rent in twain, * And the whole earth did quake: the thief from the cross cried out, saying: Remember me, O Lord, when thou comest into thy kingdom.
+V. The rocks rent, and the graves were opened; and many bodies of the saints which slept arose.
+R. And the whole earth did quake: the thief from the cross cried out, saying: Remember me, O Lord, when thou comest into thy kingdom.
+
+[responsory-iii]
+# SOURCE: Monastic Diurnal.pdf, p. 323 (Good Friday at Matins, responsory-iii)
+R. O my vineyard, my chosen, did I not plant thee? * How then art thou turned into such bitterness as to crucify me and to release Barabbas?
+V. I fenced thee, and gathered out the stones from thee, and built a tower in the midst of thee.
+R. How then art thou turned into such bitterness as to crucify me and to release Barabbas?
+
+[lesson-iv]
+# SOURCE: Monastic Diurnal.pdf, p. 327 (Good Friday at Matins, lesson-iv)
+# From the Treatise of Saint Augustine the Bishop, on the Psalms (Ps. 64:2)
+'Hide me from the gathering together of the froward, and from the insurrection of wicked doers.'
+
+Now let us contemplate our Head himself. Many martyrs have suffered like things, but naught shineth out in such wise as the Head of the martyrs: in him we best perceive what they endured. He was hidden from the insurrection of the froward: God protected himself; the Very Son, with the manhood which he took upon him, protected his own flesh. For he is both Son of Man and Son of God: Son of God, being in the form of God; and Son of Man, being in the form of a servant, having power to lay down his life, and to take it again. What could his enemies do against him? They killed the body, the soul they killed not. Give heed: it were not enough for the Lord to encourage martyrs by his word, did he not strengthen them by his example.
+
+[responsory-iv]
+# SOURCE: Monastic Diurnal.pdf, pp. 327-328 (Good Friday at Matins, responsory-iv)
+R. Are ye come out as against a thief, with swords and staves, for to take me? * I was daily with you in the temple teaching, and ye laid no hold on me: and now, behold, ye scourge me, and lead me away to be crucified.
+V. And when they had laid their hands on Jesus, and taken hold upon him, he said unto them.
+R. I was daily with you in the temple teaching, and ye laid no hold on me: and now, behold, ye scourge me, and lead me away to be crucified.
+
+[lesson-v]
+# SOURCE: Monastic Diurnal.pdf, p. 328 (Good Friday at Matins, lesson-v)
+Ye know what was 'the gathering together of the froward' Jews, and what was 'the insurrection of the wicked doers'. What was their wicked deed? It was that they wished to kill the Lord Jesus Christ. 'Many good works,' saith he, 'have I shewed you; for which of them do you wish to kill me?' He bore all their infirmities, he healed all their sick, he preached unto them the kingdom of heaven; he held not his peace at their iniquities, so that they might rather hate the same, than the Physician who made them whole. Yet being unthankful for all these his remedies, like men frenzied with a great fever, they raved against the Physician who had come to heal them, and took counsel together to destroy him; as though they would therein prove whether he were very man, that could die; or somewhat more than man, and would not suffer himself to die. We perceive the saying of these men in the Wisdom of Solomon: 'Let us condemn him,' they say, 'with a shameful death. Let us examine him: for by his own saying he shall be respected. If he be truly the Son of God, let him deliver him.'
+
+[responsory-v]
+# SOURCE: Monastic Diurnal.pdf, pp. 328-329 (Good Friday at Matins, responsory-v)
+R. Now there was darkness, when Jesus was crucified by the Jews: and about the ninth hour, Jesus cried with a loud voice: Eli, Eli, lama sabachthani. * And he bowed his head, and yielded up the ghost.
+V. And when Jesus had cried with a loud voice, he said: Father, into thy hands I commend my spirit.
+R. And he bowed his head, and yielded up the ghost.
+
+[lesson-vi]
+# SOURCE: Monastic Diurnal.pdf, p. 329 (Good Friday at Matins, lesson-vi)
+'They have whet their tongues like a sword.' Let not the Jews say, we did not kill Christ. For they delivered him up to Pilate the judge, to the end that they themselves should seem guiltless of his death. Thus when Pilate had said unto them, 'Take ye him, and crucify him;' they answered him, 'It is not lawful for us to put any man to death.' They desired to cast the injustice of their wicked deed upon a human judge: deceived they anywise God the Judge? What Pilate did, made him somewhat a partaker of their guilt: but in comparison with them he was much more innocent. For he did what he could to deliver him out of their hands, and therefore ordered him to be scourged and brought before them. He scourged not the Lord in persecution, but to satisfy their rage; that, when they saw him scourged, they might be touched with compassion, and cease to desire his death. This then he did. But when they persisted, ye know how he washed his hands, and said that he did it not himself, that he was innocent of his death. Nevertheless he did do it. But if he be guilty that did it against his will, shall they be innocent who compelled him to do it? By no means. He gave sentence upon him, and delivered him to be crucified, and thus in a manner slew him: but ye also, O Jews, have killed him. How did ye kill him? With the sword of the tongue: for ye have whet your tongue. And when smote ye, but when ye cried out, 'Crucify him, crucify him?'
+
+[responsory-vi]
+# SOURCE: Monastic Diurnal.pdf, pp. 329-330 (Good Friday at Matins, responsory-vi)
+R. I have given the dearly beloved of my soul into the hand of the wicked: mine heritage is unto me as a lion in the forest: mine adversary crieth out against me, saying: Assemble yourselves together, and make haste to devour him: they have set me in a desolate wilderness, the whole land mourneth unto me: * Because there is none found that will know me, or do me any good.
+V. Merciless men rose up against me, and spared not my soul.
+R. Because there is none found that will know me, or do me any good.
+
+[responsory-vii]
+# SOURCE: Monastic Diurnal.pdf, p. 335 (Good Friday at Matins, responsory-vii)
+R. They have cast me out among the ungodly, and turned me over into the hands of the wicked, and spared not my soul: the mighty men are gathered together against me: * They stood up against me even as giants.
+V. Strangers are risen up against me, and tyrants seek after my soul.
+R. They stood up against me even as giants.
+
+[responsory-viii]
+# SOURCE: Monastic Diurnal.pdf, p. 335 (Good Friday at Matins, responsory-viii)
+R. A wicked man betrayed Jesus to the chief priests and the rulers, and to the elders of the people: * But Peter followed him afar off, that he might see the end.
+V. And they led him away to Caiaphas the high priest, where the scribes and Pharisees were assembled.
+R. But Peter followed him afar off, that he might see the end.
+
+[responsory-ix]
+# SOURCE: Monastic Diurnal.pdf, p. 336 (Good Friday at Matins, responsory-ix)
+R. The sight of mine eyes is gone from me, because of my weeping: for he is removed far from me, that alone did comfort me: O all ye people, behold and see * If there be any sorrow like unto my sorrow.
+V. Is it nothing to you, all ye that pass by? Behold and see.
+R. If there be any sorrow like unto my sorrow.

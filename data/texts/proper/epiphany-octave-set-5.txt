@@ -5,3 +5,20 @@ They that despised thee * shall come unto thee, and shall bow themselves down at
 [magnificat-antiphon]
 # SOURCE: monastic diurnal, p. 228 (Within the Octave of the Epiphany, VI Day)
 The wise men, being warned * in dreams by an Angel, departed into their own country another way.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 233-234 (VI Day within the Octave of the Epiphany, Lesson i)
+!Matt. 2:1-12
+Now when Jesus was born in Bethlehem of Judæa in the days of Herod the king, behold, there came wise men from the east to Jerusalem, saying, Where is he that is born King of the Jews?
+
+Homily by S. Ambrose, Bishop (Bk. 2 on Luke Ch. 2)
+
+What are these gifts of true faith? Gold for the King, frankincense for God, myrrh for his dying for us. One is the token of a king, another is used in holy worship of divine power, and the third betokens veneration in burial of the dead, as it preserves the body from corruption. As we read and hear of these gifts, brethren, let us present similar gifts from our treasures. For we have treasure in earthen vessels. You confess that what you are in yourselves is not of your own creation, but is Christ's: how much more should you confess that all you possess is his!
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 233-234 (VI Day within the Octave of the Epiphany, Lesson ii)
+The wise men present gifts out of their treasures. Would you know how they are rewarded? The star appears to them, but it is not seen where Herod is. Then it is seen again where Christ is, and shows them the way. Therefore this star is the way, and the way is Christ: for in the mystery of the Incarnation, Christ is a star, There shall come a star out of Jacob, and a sceptre shall rise out of Israel. Finally, where Christ is, there is the star. He himself is the bright and morning star. Therefore by his own light he reveals himself.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 233-234 (VI Day within the Octave of the Epiphany, Lesson iii)
+There is further evidence. The wise men came by one way and returned by another. They had seen Christ, they had known him, and therefore they returned better men than they had come. There are indeed two ways: one leads to destruction and the other to the kingdom. One that leads to Herod, is the way of sinners: the other that returns to our fatherland, is Christ. Here in this life we dwell in exile, as it is written, My soul hath long dwelt as an exile.

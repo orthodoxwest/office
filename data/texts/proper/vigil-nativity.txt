@@ -149,3 +149,41 @@ R. And the Saviour of the world shall reign over us.
 [lauds-psalmody]
 # SOURCE: Monastic Diurnal p. 182 ("Ps. 93 Dominus regnavit and the rest, p. 34"); p. 33 rubric (Vigils of Christmas, Epiphany and Pentecost)
 @use psalmody/lauds/festal
+
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 147 (Vigil of the Nativity of Our Lord, Lesson i)
+!Matt. 1:18
+When as his mother Mary was espoused to Joseph, before they came together, she was found with child of the Holy Ghost.
+
+Homily by S. Jerome, Priest, Comm. on Matt. Ch. 1. v. 18
+
+Why was he not born simply of a virgin, instead of an espoused one? Firstly, to reveal Mary's lineage by means of Joseph's: secondly, to prevent her being stoned by the Jews as an adulteress: thirdly, to provide a protector for the flight into Egypt. Ignatius the Martyr adds a fourth reason for his being born of an espoused maiden: to hide her childbearing from the devil, who would expect him to be born of a married woman.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 147 (Vigil of the Nativity of Our Lord, Responsory i)
+R. Sanctify yourselves this day and be ready: for in the morning ye shall see. * The Glory of God.
+V. Ye shall know this day that the Lord will come, and in the morning then ye shall see.
+R. The Glory of God.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 147 (Vigil of the Nativity of Our Lord, Lesson ii)
+Before they came together, she was found with Child of the Holy Ghost. By Joseph alone was she found; he had the bridegroom's privilege of knowing all about his bride. In the words, Before they came together, there is no indication that they did come together afterwards; but Scripture shows that they had not done so then.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 147 (Vigil of the Nativity of Our Lord, Responsory ii)
+R. Be ye steadfast, and see the salvation of the Lord with you: O Judah and Jerusalem, fear not. * To-morrow go ye forth, for the Lord himself will be with you.
+V. Sanctify yourselves, ye children of Israel, and be ready.
+R. To-morrow go ye forth, for the Lord himself will be with you.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 147 (Vigil of the Nativity of Our Lord, Lesson iii)
+Then Joseph her husband, being a just man, and not willing to make her a publick example, was minded to put her away privily. If any one is married to an adulteress, they become one body, and it is laid down in the law that, in addition to the culprit, any one who is privy to the crime is also guilty: how can Joseph be described as a just man, if he hid his wife's sin? This is the very testimony of Mary's purity, for Joseph knew that she was chaste, and marvelled at what was happening, and so he hid in silence the mystery that he did not understand.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 148 (Vigil of the Nativity of Our Lord, Responsory iii)
+R. Sanctify yourselves, ye children of Israel, saith the Lord: For to-morrow thy God will come: * And he will take away from thee all sickness.
+V. To-morrow the iniquity of the earth shall be blotted out, and the Saviour of the world shall reign over us.
+R. And he will take away from thee all sickness.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And he will take away from thee all sickness.

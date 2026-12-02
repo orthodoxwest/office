@@ -5,3 +5,20 @@ Three are the gifts * which the wise men presented unto the Lord: gold, frankinc
 [magnificat-antiphon]
 # SOURCE: Monastic Diurnal.pdf, p. 228
 Light of light, * thou, O Christ, hast appeared, unto whom the wise men present their gifts, alleluia, alleluia, alleluia.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 231 (III Day within the Octave of the Epiphany, Lesson i)
+!Matt. 2:1-12
+Now when Jesus was born in Bethlehem of Judæa in the days of Herod the king, behold, there came wise men from the east to Jerusalem, saying, Where is he that is born King of the Jews?
+
+Homily by S. Gregory the Great (Hom. 10 on the Gospels)
+
+The wise men brought gold, frankincense and myrrh. Gold befits the King, frankincense is offered in sacrifice to God, while with myrrh the bodies of the dead are embalmed. Thus it was that by offering these mystic gifts the wise men confessed him whom they worshipped: gold for the King, frankincense for God, myrrh for death. Yet there are some heretics who, while believing him to be God, will in no wise believe in his universal kingdom. These men offer him frankincense but will not give him gold. And there are some who esteem him as King but deny that he is God. These do offer him gold, but will not give him frankincense.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 231 (III Day within the Octave of the Epiphany, Lesson ii)
+And some there are who confess him as God and King but deny that he took mortal flesh. These truly offer him gold and frankincense, but will not give him myrrh for the flesh he took. But as for us, at the birth of the Lord let us offer gold, as confessing his universal kingdom: let us offer frankincense, as believing that he who appeared in time existed as God before time was: let us offer myrrh, as believing that he who in his divinity is impassible suffered death in our flesh.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 231 (III Day within the Octave of the Epiphany, Lesson iii)
+Yet we may read another meaning in gold, frankincense and myrrh. That gold is symbolic of wisdom is testified by Solomon, where he says, There is treasure to be desired and oil in the dwelling of the wise. By frankincense, which is burnt before God, the power of prayer is expressed, as the Psalmist testifies, saying, Let my prayer be set forth in thy sight as the incense. By myrrh the mortality of our flesh is signified. Thus Holy Church tells of her warriors striving for God even unto death, My hands dropped with myrrh.

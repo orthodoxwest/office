@@ -217,3 +217,33 @@ R. His salvation, alleluia.
 [lauds-psalmody]
 # SOURCE: Monastic Diurnal pp. 210 and 222 (Ant. & Pss. of the Circumcision, "Ps. 93 Dominus regnavit and the rest, p. 34"); p. 33 rubric (Vigils of Christmas, Epiphany and Pentecost)
 @use psalmody/lauds/festal
+
+# RUBRIC: RR. as for the Circumcision, from the same Nocturn as the Absolution (p. 215).
+
+[responsory-i]
+@use proper/circumcision/responsory-i
+
+[responsory-ii]
+@use proper/circumcision/responsory-ii
+
+[responsory-iii]
+@use proper/circumcision/responsory-iii
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 215 (Vigil of the Epiphany, Lesson i)
+!Matt. 2:19-23
+When Herod was dead, behold, an angel of the Lord appeareth in a dream to Joseph in Egypt, saying, Arise, and take the young child and his mother, and go into the land of Israel.
+
+Homily by S. Jerome, Priest (Bk. 1 Comm. on Matt. Ch. 2)
+
+We learn here that the priests and scribes were also plotting the Lord's death at the same time as Herod. And he arose, and took the young child and his mother. It does not say, He took his son and his wife, but, The child and his mother; as guardian, not husband.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 215 (Vigil of the Epiphany, Lesson ii)
+But when he heard that Archelaus did reign in Judæa in the room of his father Herod, he was afraid to go thither. Many make the mistake, through their ignorance of history, of thinking that this is the same Herod who mocked the Lord in his Passion, who is here referred to as being dead. That Herod, the one who later made friends with Pilate, was the son of this Herod, and the brother of Archelaus.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 215 (Vigil of the Epiphany, Lesson iii)
+He shall be called a Nazarene. If the Evangelist had taken a definite quotation from the Scriptures, he would surely not have said, Which was spoken by the prophets, but simply, Which was spoken by the prophet, in the singular. In saying prophets, in the plural, he shows that he is using the sense, and not the actual words, of the Scriptures.
+
+Nazarene means holy, and all the Scriptures declare that the Lord will be holy. On the other hand these very words do appear in the Hebrew version of Isaiah, after, There shall come forth a rod out of the stem of Jesse.

@@ -92,3 +92,176 @@ Hail, Mary, * thou that art full of grace, the Lord is with thee; blessed art th
 # Spelled out with 1-3 because I Vespers on Saturday reads only the -vespers set
 # (proper.rs, step 0.8); "omitting the fourth" (Diurnal p. 162).
 @use proper/advent-sunday-4/psalm-antiphon-5
+
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 137 (IV Sunday in Advent, Responsory i)
+R. Blow ye the trumpet in Sion, call together the nations, tell it out among the people, and say: * Behold God our Saviour cometh.
+V. Tell it out, and make it to be heard; cry aloud and say,
+R. Behold God our Saviour cometh.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 137 (IV Sunday in Advent, Responsory ii)
+R. The sceptre shall not depart from Judah, nor a lawgiver from between his feet, until Shiloh come; * And unto him shall the gathering of the people be.
+V. His eyes shall be red with wine, and his teeth white with milk.
+R. And unto him shall the gathering of the people be.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 137-138 (IV Sunday in Advent, Responsory iii)
+R. I must decrease, but he must increase: he it is, who coming after me, is preferred before me. * Whose shoe's latchet I am not worthy to unloose.
+V. I baptize you with water, but he shall baptize you with the Holy Ghost.
+R. Whose shoe's latchet I am not worthy to unloose.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 138 (IV Sunday in Advent, Responsory iv)
+R. O Israel, be thou ready to meet the Lord, for he cometh, * He who formeth the mountains and createth life and telleth of his gracious coming among men.
+V. Behold the Lord our Governor shall come with strength.
+R. He who formeth the mountains and createth life and telleth of his gracious coming among men.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. He who formeth the mountains and createth life and telleth of his gracious coming among men.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 138 (IV Sunday in Advent, Responsory v)
+R. Unto us shall a child be born, and his name shall be called the Mighty God. * He shall sit upon the throne of his father David, and shall reign, and the government shall be upon his shoulder.
+V. In him shall all the kindreds of the earth be blessed; all nations shall serve him.
+R. He shall sit upon the throne of his father David, and shall reign, and the government shall be upon his shoulder.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 138-139 (IV Sunday in Advent, Responsory vi)
+R. Behold the fulness of the time is come, wherein God hath sent forth his Son into the world, born of a Virgin, made under the law, * To redeem them that were under the law.
+V. God for his great love wherewith he loved us, hath sent his own Son in the likeness of sinful flesh.
+R. To redeem them that were under the law.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 139 (IV Sunday in Advent, Responsory vii)
+R. O Virgin of Israel, turn again to thy cities. * How long wilt thou go about sorrowing? Thou shalt bring forth the Lord thy Saviour, a new offering in the earth: Men shall walk in the paths of salvation.
+V. I have loved thee with an everlasting love: therefore with lovingkindness have I drawn thee.
+R. How long wilt thou go about sorrowing? Thou shalt bring forth the Lord thy Saviour, a new offering in the earth: Men shall walk in the paths of salvation.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 139 (IV Sunday in Advent, Responsory viii)
+R. Ye mountains of Israel, ye shall shoot forth your branches, and yield your fruit to my people of Israel; * For they are at hand to come.
+V. Drop down, ye heavens, from above, and let the skies pour down righteousness: let the earth open, and let them bring forth salvation.
+R. For they are at hand to come.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. For they are at hand to come.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, pp. 139-140 (IV Sunday in Advent, Responsory ix)
+R. I have sworn, saith the Lord, that I will not be wroth any more with the earth: for the mountains and hills shall receive my righteousness, * And the covenant of my peace shall be in Jerusalem.
+V. My salvation is near to come, and my righteousness to be revealed.
+R. And the covenant of my peace shall be in Jerusalem.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 140 (IV Sunday in Advent, Responsory x)
+R. So will not we go back from thee; O let us live, and we shall call upon thy name. * Shew the light of thy countenance, and we shall be whole.
+V. Remember me, O Lord, according to the favour that thou bearest unto thy people: O visit me with thy salvation.
+R. Shew the light of thy countenance, and we shall be whole.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 140 (IV Sunday in Advent, Responsory xi)
+R. Consider how great this man is, who is entered for the salvation of the nations: he is King of Righteousness, * Without descent nor end of life.
+V. The Fore-runner is for us entered, and made an High Priest for ever after the order of Melchisedek.
+R. Without descent nor end of life.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 140 (IV Sunday in Advent, Responsory xii)
+@use proper/advent-ember-friday/responsory-i
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 138 (IV Sunday in Advent, Lesson v)
+# Sermon by S. Leo the Great, Sermon on the December Fast
+Dearly beloved, if we study the origin of our creation with faith and wisdom, we find that man was made in the image of God, that he might imitate his Originator; if the form of Divine Goodness is reflected in us, as though in a mirror, then that is the natural, honourable purpose of our species. And indeed every day the grace of our Saviour renews us, so that what fell in the first Adam is raised up in the second.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 138 (IV Sunday in Advent, Lesson vi)
+The loving mercy of God is alone the cause of our restoration: we would not love him had he not first loved us, and put to flight the darkness of our ignorance by the light of his truth. This he declares by the holy Isaiah: And I will bring the blind by a way that they knew not; I will lead them in paths that they have not known: I will make darkness light before them, and crooked things straight. These things will I do unto them, and not forsake them. And again: I was found of them that sought me not; I was made manifest unto them that asked not after me.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 139 (IV Sunday in Advent, Lesson vii)
+John the Apostle teaches us how this was fulfilled, saying: And we know that the Son of God is come, and hath given us an understanding, that we may know him that is true, and we are in him that is true, even in his Son Jesus Christ. And again: We love God, because he first loved us.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 139 (IV Sunday in Advent, Lesson viii)
+God in his love for us, then, renews us in his image, and, so that he may find in us the fashion of his goodness, he gives us wherewithal we may do good, lighting up, as it were, the lamps of our minds, enkindling us with the fire of his love, that we may love, not him only, but all that he loves as well.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 139 (IV Sunday in Advent, Lesson ix)
+!John 1:19
+The Jews sent priests and Levites from Jerusalem to ask him, Who art thou?
+
+Homily by S. Gregory the Great, Homily 7 on the Gospels
+
+In these words read to us, beloved brethren, the humility of John is commended: he was so full of virtue that he was believed to be the Christ, and yet he firmly held himself to be no more than what he was, and would not be persuaded by popular opinion into the vanity of thinking more highly of himself. He confessed, and denied not, but confessed, I am not the Christ. In saying: I am not; he gave a plain denial of that which he was not, without denying that which he was. This very act of speaking the truth made him a member of the One whose name he would not take on a false presumption.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 140 (IV Sunday in Advent, Lesson x)
+By refusing to appropriate the name of Christ he was made a member of Christ: in humbly recognizing his own weakness he won for himself an actual share of the glory of Christ. As we read these words, a saying of our Lord's from another part of the Gospels comes to mind, and it has much bearing on the subject before us. In another place, when the disciples ask our Lord about the coming of Elias, he answers: Elias is come already, and they knew him not, but have done unto him whatsoever they listed. And, if you wish to know, John himself is Elias.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 140 (IV Sunday in Advent, Lesson xi)
+When John was questioned, he said: I am not Elias. How is it, beloved brethren, that Truth himself affirms what the Prophet of the Truth denies? There is indeed a great difference between: This is he; on the one hand, and: I am not; on the other. How can he be the Prophet of the Truth if he is not in harmony with the words of this very Truth? But if this Truth is sought with subtlety, it will be found that what sounds like a contradiction is not really so at all.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 140 (IV Sunday in Advent, Lesson xii)
+When the Angel told Zacharias about John, he said: He shall go before him in the spirit and power of Elias. This was said, because just as Elias will come before the second coming of our Lord, so John came before his first coming. As Elias will come as the forerunner of the Judge, so John became the fore-runner of the Redeemer. Therefore John was in the spirit, but not in the person, of Elias. What our Lord affirmed concerning the spirit, John denied concerning the person.
+
+[responsory-i-monday]
+@use proper/advent-sunday-4/responsory-i
+
+[responsory-ii-monday]
+@use proper/advent-sunday-4/responsory-ii
+
+[responsory-iii-monday]
+# SOURCE: St. Benedict Breviary.pdf, pp. 141-142 (Monday in IV Week in Advent, Responsory iii; Sunday R. iii with Gloria)
+R. I must decrease, but he must increase: he it is, who coming after me, is preferred before me. * Whose shoe's latchet I am not worthy to unloose.
+V. I baptize you with water, but he shall baptize you with the Holy Ghost.
+R. Whose shoe's latchet I am not worthy to unloose.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Whose shoe's latchet I am not worthy to unloose.
+
+[responsory-i-tuesday]
+@use proper/advent-sunday-4/responsory-v
+
+[responsory-ii-tuesday]
+@use proper/advent-sunday-4/responsory-vi
+
+[responsory-iii-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 143 (Tuesday in IV Week in Advent, Responsory iii; Sunday R. vii with Gloria)
+R. O Virgin of Israel, turn again to thy cities. How long wilt thou go about sorrowing? Thou shalt bring forth the Lord thy Saviour, a new offering in the earth: * Men shall walk in the paths of salvation.
+V. I have loved thee with an everlasting love: therefore with lovingkindness have I drawn thee.
+R. How long wilt thou go about sorrowing? Thou shalt bring forth the Lord thy Saviour, a new offering in the earth: Men shall walk in the paths of salvation.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Men shall walk in the paths of salvation.
+
+[responsory-i-wednesday]
+@use proper/advent-sunday-4/responsory-ix
+
+[responsory-ii-wednesday]
+@use proper/advent-sunday-4/responsory-x
+
+[responsory-iii-wednesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 144 (Wednesday in IV Week in Advent, Responsory iii; Sunday R. xi with Gloria)
+R. Consider how great this man is, who is entered for the salvation of the nations: he is King of Righteousness, * Without descent nor end of life.
+V. The Fore-runner is for us entered, and made an High Priest for ever after the order of Melchisedek.
+R. Without descent nor end of life.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Without descent nor end of life.
+
+[responsory-i-thursday]
+@use proper/advent-sunday-4/responsory-i
+
+[responsory-ii-thursday]
+@use proper/advent-sunday-4/responsory-ii
+
+[responsory-iii-thursday]
+@use proper/advent-sunday-4/responsory-iii-monday
+
+[responsory-i-friday]
+@use proper/advent-sunday-4/responsory-v
+
+[responsory-ii-friday]
+@use proper/advent-sunday-4/responsory-vi
+
+[responsory-iii-friday]
+@use proper/advent-sunday-4/responsory-iii-tuesday

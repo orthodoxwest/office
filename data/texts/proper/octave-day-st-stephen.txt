@@ -139,3 +139,30 @@ Almighty, everlasting God, who didst consecrate the first-fruits of the Martyrs 
 [versicle-none]
 # SOURCE: Monastic Diurnal p. 220 ("At the Little Hours all as on the Feast")
 @use proper/st-stephen/versicle-none
+
+[responsory-i]
+@use proper/christmas/responsory-ix
+
+[responsory-ii]
+@use proper/circumcision/responsory-ii
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 211 (Octave of S. Stephen, Responsory iii)
+R. And Stephen, full of faith and power, * Did great wonders and miracles among the people.
+V. There arose certain of the synagogue, disputing with Stephen; and they were not able to resist the wisdom and the spirit by which he spake.
+R. Did great wonders and miracles among the people.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Did great wonders and miracles among the people.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 210 (Octave of S. Stephen, Lesson i)
+!Rom. 5:1-9
+Therefore being justified by faith, we have peace with God through our Lord Jesus Christ: by whom also we have access by faith into this grace wherein we stand, and rejoice in hope of the glory of God. And not only so, but we glory in tribulations also: knowing that tribulation worketh patience; and patience, experience; and experience, hope: and hope maketh not ashamed; because the love of God is shed abroad in our hearts by the Holy Ghost which is given unto us.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 210–211 (Octave of S. Stephen, Lesson ii)
+For when we were yet without strength, in due time Christ died for the ungodly. For scarcely for a righteous man will one die: yet peradventure for a good man some would even dare to die. But God commendeth his love toward us, in that, while we were yet sinners, Christ died for us. Much more then, being now justified by his blood, we shall be saved from wrath through him.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 211 (Octave of S. Stephen, Lesson iii; Sermon by S. Augustine, Bishop, Sermon 211, on S. Stephen)
+Christ the Head of the Martyrs also suffered for us, leaving us an example, that ye should follow his steps. Blessed Stephen followed the steps of his suffering, when he was stoned by the Jews for confessing Christ, and he earned his crown, as the name given him signifies. For the Greek word, Stephen, means crown. He already had his name, Crown, and this foreshadowed the Martyr’s palm that he would gain. When he was stoned, not only did he wish for no revenge on his enemies; he even besought God to pardon them.

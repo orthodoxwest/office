@@ -224,3 +224,134 @@ R. Who leaned on the Lord's bosom at the last supper.
 #
 # [psalm-antiphon-5-first-vespers]
 # I Vespers override for psalm antiphon 5.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 172 (S. John, Apostle & Evangelist, Responsory i)
+R. Right worthy of honour is blessed John, who leaned on the Lord's breast at the last supper. * To him did Christ upon the cross commit his Mother, as virgin to virgin.
+V. As a virgin he was chosen by the Lord, who loved him more than all the rest.
+R. To him did Christ upon the cross commit his Mother, as virgin to virgin.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 172 (S. John, Apostle & Evangelist, Responsory ii)
+R. This is the disciple which testifieth of these things, and wrote these things: * And we know that his testimony is true.
+V. He drank the flowing Gospel from the sacred fountain of the Lord's breast.
+R. And we know that his testimony is true.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 172 (S. John, Apostle & Evangelist, Responsory iii)
+R. This is that most blessed Apostle and Evangelist John, * Who was found worthy to be honoured by the Lord above all others, with a singular privilege of love.
+V. This is the disciple whom Jesus loved, who leaned on the Lord's bosom at the last supper.
+R. Who was found worthy to be honoured by the Lord above all others, with a singular privilege of love.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 173 (S. John, Apostle & Evangelist, Responsory iv)
+R. Behold my servant whom I have chosen, saith the Lord, my beloved * In whom my soul is well pleased.
+V. I have put my spirit upon him, and he shall shew judgment to the Gentiles.
+R. In whom my soul is well pleased.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. In whom my soul is well pleased.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 173 (S. John, Apostle & Evangelist, Responsory v)
+R. Him that overcometh will I make a pillar in my temple, saith the Lord. * And I will write my Name upon him, and the name of the city, which is New Jerusalem.
+V. To him that overcometh will I give to eat of the tree of life, which is in the midst of the paradise of my God.
+R. And I will write my Name upon him, and the name of the city, which is New Jerusalem.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 173 (S. John, Apostle & Evangelist, Responsory vi)
+R. Jesus loved him, for his special mark of chastity made him worthy of greater love. * He chose him for a virgin unto himself, and he remaineth a virgin for ever.
+V. At the end, when he was dying upon the cross, he committed his Mother to him, as virgin to virgin.
+R. He chose him for a virgin unto himself, and he remaineth a virgin for ever.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 174 (S. John, Apostle & Evangelist, Responsory vii)
+R. In the midst of the Church he opened his mouth. * And the Lord filled him with the spirit of wisdom and understanding.
+V. He shall find joy and a crown of gladness.
+R. And the Lord filled him with the spirit of wisdom and understanding.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 174 (S. John, Apostle & Evangelist, Responsory viii)
+R. With the bread of life and understanding did the Lord our God feed him, and gave him the water of wisdom to drink. * He shall exalt him above his neighbours.
+V. In the midst of the Church he opened his mouth, and the Lord filled him with the spirit of wisdom and understanding.
+R. He shall exalt him above his neighbours.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. He shall exalt him above his neighbours.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 174 (S. John, Apostle & Evangelist, Responsory ix)
+R. In that day will I take thee, O my servant, and will make thee as a signet before me. * For I have chosen thee, saith the Lord.
+V. Be thou faithful unto death, and I will give thee a crown of life.
+R. For I have chosen thee, saith the Lord.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 175 (S. John, Apostle & Evangelist, Responsory x)
+R. This is the same John which leaned on the Lord's breast at the last supper. * The blessed Apostle unto whom were revealed the secret things of heaven.
+V. He drank the flowing Gospel from the sacred fountain of the Lord's breast.
+R. The blessed Apostle unto whom were revealed the secret things of heaven.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 175 (S. John, Apostle & Evangelist, Responsory xi)
+R. As a virgin he was chosen by the Lord, who loved him more than all the rest, he who leaning on the Lord's bosom drank the flowing Gospel from the sacred fountain of the Lord's breast. * And he poured forth the grace of the Word of God throughout the whole world.
+V. He was filled with the grace of the Holy Ghost, and he revealed to others the secret things of the Most High.
+R. And he poured forth the grace of the Word of God throughout the whole world.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 175 (S. John, Apostle & Evangelist, Responsory xii)
+R. If I will that he tarry till I come, * What is that to thee? Follow thou me.
+V. Peter seeing him saith to Jesus, Lord, and what shall this man do?
+R. What is that to thee? Follow thou me.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. What is that to thee? Follow thou me.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 172 (S. John, Apostle & Evangelist, Lesson i)
+!1 John 1:1-10
+That which was from the beginning, which we have heard, which we have seen with our eyes, which we have looked upon, and our hands have handled, of the Word of life; (for the life was manifested, and we have seen it, and bear witness, and shew unto you that eternal life, which was with the Father, and was manifested unto us;) that which we have seen and heard declare we unto you, that ye also may have fellowship with us: and truly our fellowship is with the Father, and with his Son Jesus Christ.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 172 (S. John, Apostle & Evangelist, Lesson ii)
+And these things write we unto you, that your joy may be full. This then is the message which we have heard of him, and declare unto you, that God is light, and in him is no darkness at all. If we say that we have fellowship with him, and walk in darkness, we lie, and do not the truth: but if we walk in the light, as he is in the light, we have fellowship one with another, and the blood of Jesus Christ his Son cleanseth us from all sin.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 172 (S. John, Apostle & Evangelist, Lesson iii)
+If we say that we have no sin, we deceive ourselves, and the truth is not in us. If we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness. If we say that we have not sinned, we make him a liar, and his word is not in us.
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 173 (S. John, Apostle & Evangelist, Lesson iv)
+!1 John 2:1-5
+My little children, these things write I unto you, that ye sin not. And if any man sin, we have an advocate with the Father, Jesus Christ the righteous: and he is the propitiation for our sins: and not for our's only, but also for the sins of the whole world. And hereby we do know that we know him, if we keep his commandments. He that saith, I know him, and keepeth not his commandments, is a liar, and the truth is not in him. But whoso keepeth his word, in him verily is the love of God perfected.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 173 (S. John, Apostle & Evangelist, Lesson v; From the Book by S. Jerome, Priest, on the Lives of Illustrious Men, Ch. 9)
+John the Apostle whom Jesus loved most, was the son of Zebedee, and the brother of James the Apostle, who was beheaded by Herod soon after the Lord's Passion. He was the last of the four to write his Gospel, and he wrote it at the request of the bishops of Asia, to combat Cerinthus and other heretics, and against the rising dogma of the Ebionites who asserted that Christ had not existed before Mary: thus he was compelled to expound his divine nature.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 173 (S. John, Apostle & Evangelist, Lesson vi)
+Fourteen years after Nero, when the second persecution arose at the instigation of Domitian, John was banished to the island of Patmos, where he wrote the Revelation, and both Justin Martyr and Irenaeus have written commentaries on it.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 173 (S. John, Apostle & Evangelist, Lesson vii)
+On the death of Domitian the Senate annulled his acts, shocked by his excessive cruelty. Then John returned to Ephesus, during the reign of Nerva, and from there, until the time of Trajan, he both founded and governed churches throughout Asia. He lived to a great age, and died in the sixty-eighth year after the Lord's Passion, and was buried at Ephesus.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 174 (S. John, Apostle & Evangelist, Lesson viii; From the Same Writer's Commentary on the Epistle to the Galatians, Bk. 3)
+Blessed John lived to an extreme old age, and at the end of his life it was only with difficulty that his disciples could carry him to church, nor was he able to gather together more than a few words. It became his custom to utter only the single sentence, My little children, love one another. At length the disciples and brethren grew weary of always hearing this same thing, and said to him, Master, why do you keep on saying this? And John, with that true greatness of his, replied, Because it is the Lord's commandment, and if only it is kept, it is enough.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 174 (S. John, Apostle & Evangelist, Lesson ix; Homily by S. Augustine, Bishop, Hom. 124 on John)
+!John 21:20
+Jesus saith unto Peter, Follow me. Then Peter, turning about, seeth the disciple whom Jesus loved following.
+
+Two lives, therefore, preached and commended unto her of God, the Church knoweth: of which, one is in faith, the other in sight: one in time of sojourning, the other in eternity of abiding; one in labour, the other in rest; one in the way, the other in its home; one in the work of action, the other in the wages of contemplation; one declines from evil and does good, the other hath no evil to decline from, and hath great good to enjoy; one fights with the enemy, the other reigns without an enemy; one is courageous in things adverse, the other hath no sense of ought adverse.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 175 (S. John, Apostle & Evangelist, Lesson x)
+One curbs carnal lusts, the other is wholly given up to spiritual delights; one is anxious with care of getting the victory, the other in the peace of the victory is without a care; one in temptations is helped, the other without any temptation rejoices in the Helper himself: one succours the needy, the other is there where it finds none needy: one forgives others' sins that its own may be forgiven, the other neither hath ought done to it that it need forgive, nor does ought that it need ask to be forgiven.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 175 (S. John, Apostle & Evangelist, Lesson xi)
+One is scourged by evils that it be not lifted up in its good things, the other with such fulness of grace is free from all evil that without any temptation to pride it cleaves to the Supreme Good; one discerns between good and evil, the other beholds the things that alone are good: therefore the one is good but as yet wretched; the other better, and blessed. The first is signified by the Apostle Peter; the last by John.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 175 (S. John, Apostle & Evangelist, Lesson xii)
+The first is wholly spent here even unto the end of this world, and there finds an end; the last is deferred, to be completed after the end of this world, but in the world to come hath no end. Therefore concerning this it is said, Follow me; but of that other, Thus will I that he tarry till I come; what is that to thee? Follow thou me. For what is this? So far as I take it in, what is this but, Follow thou me, by copying the pattern of enduring temporal evils; let the other tarry till I come, to render the good things that are for ever and ever.

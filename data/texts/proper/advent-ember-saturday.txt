@@ -1,3 +1,41 @@
 [collect-lauds]
 # SOURCE: Monastic Diurnal.pdf, p. 178 (III Week in Advent, Ember Saturday; "said at all the Hours except Vespers")
 O God, who seest that we are afflicted through our own perverseness: mercifully grant that we may be comforted by thy visitation.
+
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 135 (Ember Saturday in Advent, Lesson i)
+!Luke 3:1
+Now in the fifteenth year of the reign of Tiberius Cæsar, Pontius Pilate being governor of Judæa...
+
+Homily by S. Gregory the Great, Hom. 20 on the Gospels
+
+The date at which the Fore-runner of our Redeemer took up his office is indicated by the mention of the ruler of the Roman State and of those of the Judæan regions. John came to preach him who was to bring redemption to some of the Jews and many of the Gentiles; and therefore his preaching is dated by the mention of the Gentile ruler and the governors of the Jews. This description of territories and dominions indicates that the Gentiles were going to be gathered together, and the Jews scattered because of their guilt and treachery. One ruler of the Roman State is mentioned, and the kingdom of the Jews is described as split up into four with rulers over each part.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 135 (Ember Saturday in Advent, Responsory i; Sunday R. viii without Gloria)
+R. There shall come forth a rod out of the stem of Jesse, and a branch shall grow out of his roots: * And righteousness shall be the girdle of his loins, and faithfulness the girdle of his reins.
+V. And the spirit of the Lord shall rest upon him, the spirit of wisdom and understanding.
+R. And righteousness shall be the girdle of his loins, and faithfulness the girdle of his reins.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 135 (Ember Saturday in Advent, Lesson ii)
+By the voice of our Redeemer it is said: Every kingdom divided against itself is brought to desolation. It is clear that the end of the kingdom of the Jews is at hand, when it is divided and subject to so many rulers. Fittingly the names of the high priests as well as of the rulers are given; he whom John the Baptist preached was both the King and the High Priest who was to come; S. Luke the Evangelist fixes the date of his preaching by both rulers and priests.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 135 (Ember Saturday in Advent, Responsory ii)
+R. Behold the Root of Jesse that shall arise to bring forth judgment to the Gentiles, in him shall the Gentiles trust. * And his name shall be blessed for ever.
+V. The kings shall shut their mouths at him, to him shall the Gentiles seek.
+R. And his name shall be blessed for ever.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 136 (Ember Saturday in Advent, Lesson iii)
+And he came into all the country about Jordan, preaching the baptism of repentance for the remission of sins. It is clear from all the versions that John actually baptized, as well as preaching the baptism of repentance. Yet his baptism was not able to remit sins; the remission of sins is given us only through the baptism of Christ. Notice how it is expressed: preaching the baptism of repentance for the remission of sins. The baptism that he preached gave the absolution from sins which he himself was not able to give. Just as in the word of his preaching there was the forerunning of the Incarnate Word of the Father, so, in his baptism that could not absolve sins lay the antecedent of that baptism of repentance which did give absolution.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 136 (Ember Saturday in Advent, Responsory iii; Sunday R. ix with Gloria)
+R. O Lord, come, and make no tarrying; loosen the bonds of thy people. * And gather again into their own land them that are scattered abroad.
+V. O Lord, stir up thy strength, and come, and help us.
+R. And gather again into their own land them that are scattered abroad.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And gather again into their own land them that are scattered abroad.

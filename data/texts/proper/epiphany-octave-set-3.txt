@@ -5,3 +5,20 @@ We have seen his star * in the East, and are come with gifts to worship the Lord
 [magnificat-antiphon]
 # SOURCE: monastic diurnal, p. 228 (Within the Octave of the Epiphany, IV Day)
 Herod inquired * of the wise men, What sign have ye seen, concerning him that is born King? We have seen a star shining, the brightness whereof enlightens the world.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 231-232 (IV Day within the Octave of the Epiphany, Lesson i)
+!Matt. 2:1-12
+Now when Jesus was born in Bethlehem of Judæa in the days of Herod the king, behold, there came wise men from the east to Jerusalem, saying, Where is he that is born King of the Jews?
+
+Homily by S. Gregory the Great (Hom. 10 on the Gospels)
+
+The wise men have much to teach us, in that they departed into their own country another way. As the result of a warning they did something that shows us how we, in our turn, should act. Our own country is paradise: once we have known Jesus we are forbidden to return to it by the same way that we came. For we left it by way of our pride, of our disobedience, by following after the concupiscence of the eyes, by tasting of forbidden fruit: but we must return thither by tears of repentance, by obedience, by contempt of all things earthly, by restraining fleshly appetites.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 231-232 (IV Day within the Octave of the Epiphany, Lesson ii)
+Then let us depart into our own country another way. We left the joys of paradise for the paths of pleasure: we are recalled by the way of weeping. In fear and trembling we must ever hold before the eyes of our heart, on the one side our guilty deeds, on the other the dread of the last judgment. Let us consider that the dread Judge will surely come, and that though he threatens judgment he is yet waiting: though he inspires us with fear on account of our sins yet does he stay his hand: and he refrains from hastening his advent for this reason: that when he does come he may find less to condemn.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 231-232 (IV Day within the Octave of the Epiphany, Lesson iii)
+Let us make amends for our sins with weeping, and in the words of the Psalmist, Let us come before his presence with thanksgiving. Let no false pleasures deceive us, no vain delights seduce us. For the Judge is nigh at hand, even he who said, Woe unto you that laugh now! for ye shall mourn and weep. And Solomon too declared, Even in laughter the heart is sorrowful; and the end of that mirth is heaviness; and again, I said of laughter, It is mad: and of mirth, What doeth it? and again, It is better to hear the rebuke of the wise, than for a man to hear the song of fools.
