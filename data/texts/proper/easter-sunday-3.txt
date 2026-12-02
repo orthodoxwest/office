@@ -173,9 +173,9 @@ R. Here worship God, alleluia, alleluia, alleluia.
 [lesson-ix]
 # SOURCE: St. Benedict Breviary.pdf, p. 437–438 (III Sunday after Easter, Lesson ix; Homily by S. Augustine, Bishop, Hom. 101 on John)
 !John 16:16
-~Homily by S. Augustine, Bishop, Hom. 101 on John
 Jesus said unto his disciples: A little while, and ye shall not see me: and again, a little while, and ye shall see me, because I go to the Father.
 
+~Homily by S. Augustine, Bishop, Hom. 101 on John
 It is but a little while, the whole space through which the age of this world fleeteth by: as also the same Evangelist saith in his Epistle, It is the last hour. For that he has added, Because I go unto the Father, is to be referred to the former sentence, A little while, and ye shall see me no more; not to the latter where he saith, And again, a little while, and ye shall see me: for by going unto the Father, he would cause that they should not see him.
 
 [responsory-ix]

@@ -171,9 +171,9 @@ R. And praise him, alleluia.
 [lesson-ix]
 # SOURCE: St. Benedict Breviary.pdf, p. 442 (IV Sunday after Easter, Lesson ix; Homily by S. Augustine, Bishop, Hom. 94 on John)
 !John 16:5
-~Homily by S. Augustine, Bishop, Hom. 94 on John
 Jesus said unto his disciples: Now I go my way to him that sent me; and none of you asketh me, Whither goest thou?
 
+~Homily by S. Augustine, Bishop, Hom. 94 on John
 When the Lord Jesus had foretold his disciples the persecutions they would suffer after his departure, he went on to say, But these things I said not unto you from the beginning, because I was with you: but now I go my way unto him that sent me. Where first we are to see whether he had foretold his future sufferings to them before this. But the other three Evangelists do sufficiently prove that he had foretold these things, before we come to the mention of the supper: and it was when this was over, that, according to John, he spake these words where he saith, But these things I said not unto you from the beginning, because I was with you.
 
 [responsory-ix]

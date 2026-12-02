@@ -1,10 +1,10 @@
 [lesson-i]
 # SOURCE: St. Benedict Breviary.pdf, p. 533 (Saturday within the Octave of Corpus Christi, Lesson i)
 !John 6:55
-~Homily by S. Augustine, Bishop (Hom. 27 on John)
 Jesus said unto the multitudes of the Jews, My flesh is meat indeed, and my blood is drink indeed.
 
 
+~Homily by S. Augustine, Bishop (Hom. 27 on John)
 We have said, that what the Lord hath given us to understand in the eating of his flesh and drinking of his blood, is, that we should dwell in him and he in us. Now we dwell in him, when we are his members, and he dwelleth in us, when we are his temple. But, that we should be his members, unity doth knit and compact us together. That unity may knit us in one, what save love effecteth? And the love of God, whence is it? Ask the Apostle: The love of God, saith he, is shed abroad in our hearts, by the Holy Spirit which is given us.
 
 [lesson-ii]
