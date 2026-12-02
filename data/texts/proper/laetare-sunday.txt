@@ -272,3 +272,283 @@ R. And thou shalt be safe under his feathers.
 #
 # [psalm-antiphon-5-first-vespers]
 # I Vespers override for psalm antiphon 5.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 362 (IV Sunday in Lent, Responsory i)
+R. The Lord spake unto Moses, saying, Go down now into Egypt, and say unto Pharaoh, * Let my people go. And the heart of Pharaoh shall be hardened, that he will not let my people go, no, not by a mighty hand.
+V. Behold the cry of the children of Israel is come unto me and I have seen the oppression. Come now therefore, and I will send thee to Pharaoh, saying.
+R. Let my people go. And the heart of Pharaoh shall be hardened, that he will not let my people go, no, not by a mighty hand.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 362 (IV Sunday in Lent, Responsory ii)
+R. Moses went in and told Pharaoh, Thus saith the Lord, * Let my people go, that they may hold a feast unto me in the wilderness.
+V. The Lord God of the Hebrews hath sent me unto thee, saying.
+R. Let my people go, that they may hold a feast unto me in the wilderness.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 363 (IV Sunday in Lent, Responsory iii)
+R. I will sing unto the Lord, for he hath triumphed gloriously; the horse and his rider hath he thrown into the sea. * The Lord is my strength and song, and he is become my salvation.
+V. The Lord is a man of war. The Lord is his Name.
+R. The Lord is my strength and song, and he is become my salvation.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 363 (IV Sunday in Lent, Responsory iv)
+R. Hear O Israel, the commandments of the Lord, and write them upon thine heart, as in a book: * I will give you a land flowing with milk and honey.
+V. Take heed, therefore, and hearken unto my voice: and then I will be an enemy unto thine enemies.
+R. I will give you a land flowing with milk and honey.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. I will give you a land flowing with milk and honey.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 363 (IV Sunday in Lent, Responsory v)
+R. Thy way is in the sea and thy paths in the great waters. * Thou leddest thy people like sheep by the hand of Moses and Aaron.
+V. Thou broughtest them through the Red Sea, and led them through much water.
+R. Thou leddest thy people like sheep by the hand of Moses and Aaron.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 364 (IV Sunday in Lent, Responsory vi)
+R. O Lord, thou hast overwhelmed in the deep of the sea them which persecuted thy people. * Even the people which thou leddest by the pillar of cloud.
+V. Thou leddest thy people like sheep by the hand of Moses and Aaron.
+R. Even the people which thou leddest by the pillar of cloud.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 364 (IV Sunday in Lent, Responsory vii)
+R. Moses, the servant of God, fasted forty days and forty nights, * To make him worthy to receive the law of God.
+V. Moses gat him up unto the Lord into Mount Sinai, and he was in the mount forty days and forty nights.
+R. To make him worthy to receive the law of God.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 364-365 (IV Sunday in Lent, Responsory viii)
+R. When ye be gone over Jordan, thou shalt build an altar unto the Lord, * An altar of stones; thou shalt not lift up any iron tool upon them; and thou shalt offer burnt offerings thereon unto thy God, and thou shalt offer peace offerings.
+V. When ye shall pass over unto the land which the Lord giveth thee, thou shalt build an altar unto the Lord.
+R. An altar of stones; thou shalt not lift up any iron tool upon them; and thou shalt offer burnt offerings thereon unto thy God, and thou shalt offer peace offerings.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. An altar of stones; thou shalt not lift up any iron tool upon them; and thou shalt offer burnt offerings thereon unto thy God, and thou shalt offer peace offerings.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 365 (IV Sunday in Lent, Responsory ix)
+R. After that the Lord had looked upon him, the face of Moses shone, * And when the elders saw that his face shone, they marvelled and were sore afraid.
+V. And when he came down from Mount Sinai with the two tables of testimony in his hand, he wist not that his face shone because God had spoken with him.
+R. And when the elders saw that his face shone, they marvelled and were sore afraid.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, pp. 365-366 (IV Sunday in Lent, Responsory x)
+R. Behold, I send an Angel before thee to keep thee always. * Beware, and obey my voice: then I will be an enemy unto thine enemies, and an adversary unto thine adversaries, for mine Angel shall go before thee.
+V. O Israel, if thou wilt hearken unto me, there shall no strange God be in thee, neither shalt thou worship any other God: I am the Lord.
+R. Beware, and obey my voice: then I will be an enemy unto thine enemies, and an adversary unto thine adversaries, for mine Angel shall go before thee.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 366 (IV Sunday in Lent, Responsory xi)
+R. Hear, O my people, my law, * Incline your ears unto the words of my mouth.
+V. I will open my mouth in a parable: I will declare hard sentences of old.
+R. Incline your ears unto the words of my mouth.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 366 (IV Sunday in Lent, Responsory xii)
+R. I the Lord have led you forty years in the wilderness, and your clothes are not waxen old upon you. * I rained down manna upon you from heaven, and ye have forgotten me, saith the Lord.
+V. I led you forth out of the land of Egypt, and delivered you from the house of bondage.
+R. I rained down manna upon you from heaven, and ye have forgotten me, saith the Lord.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. I rained down manna upon you from heaven, and ye have forgotten me, saith the Lord.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 363 (IV Sunday in Lent, Lesson v)
+# Sermon by S. Basil the Great, Hom. 1 on Fasting
+We know that it was through fasting that Moses went up into the mountain: nor would he have dared to approach that smoking summit and enter into the darkness, unless he were first strengthened by fasting. Through fasting he received the commandments written by the finger of God on tables of stone. Likewise upon the mountain fasting was the promoter of the giving of the law: but down below gluttony led the people to idolatry, and contaminated them. And the people sat down to eat and drink, and rose up to play. One bout of drunkenness rendered null and void forty days' toil and perseverance in fasting and prayer.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 363-364 (IV Sunday in Lent, Lesson vi)
+For this drunkenness broke those tables written by the finger of God, which fasting had received: that most holy prophet considered a wine-soaked people unworthy to receive the law from God. In one moment of time, through gluttony, that people, trained to the worship of God by such great wonders, fell headlong and shamelessly into Egyptian idolatry. From these facts, if you consider both sides, you will observe that fasting leads to God, while luxury causes loss of salvation.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 364 (IV Sunday in Lent, Lesson vii)
+What polluted Esau, and made him his brother's servant? Was it not one mess of pottage, for which he sold his birthright? Was it not prayer and fasting that bestowed Samuel on his mother? What made Samson invincible? Was it not the fasting through which he was conceived in his mother's womb? Fasting conceived him, fasting nourished him, fasting made him so mighty a man. For indeed the angel gave orders concerning his mother, saying, She may not touch anything that cometh of the vine, neither let her drink wine nor strong drink. Fasting begat the prophets, and strengthens and confirms the mighty.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 364 (IV Sunday in Lent, Lesson viii)
+Fasting gives wisdom to law-makers: it is the best guardian of the soul, the safest companion for the body, it is the armour and weapon of valiant men, the training for athletes and wrestlers. Moreover it drives away temptations, equips men for good works, dwells with sobriety, and is the maker of temperance. It produces courage in time of war, teaches tranquillity in time of peace: it sanctifies the Nazarene, and brings the priest to perfection: it is not lawful to approach the sacrifice without fasting, not only this our mystic and true worship of God, but also that sacrifice which was offered figuratively under the law. Fasting made Elijah the witness of a great vision: for when he had purified his soul by means of forty days of fasting, while in his cave, he was found worthy to see God, which is not lawful for man. Moses betook himself to fasting again when he received the law for the second time. The Ninevites would never have escaped the threat of ruin, had they not fasted together with their beasts, herds and flocks. And in the wilderness, whose were the bodies slain? Were they not those of them who had sought flesh-meat?
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 365 (IV Sunday in Lent, Lesson ix)
+!John 6:1, 2
+Jesus went over the sea of Galilee, which is the sea of Tiberias. And a great multitude followed him, because they saw his miracles which he did on them that were diseased.
+
+Homily by S. Augustine, Bishop, Hom. 24 on John
+
+The miracles wrought by our Lord Jesus Christ are indeed divine works, and admonitions of God to the human mind, that it should rise to the understanding of him by the things that are seen. For because he is not such a substance as can be seen with eyes, and his miracles, or marvellous works, in his governing the whole world and administering the universal creation, have by their very constancy become cheap in our regard, so that almost no man deigns to mark the marvellous and stupendous works of God exhibited in any grain of seed; in his mercy he hath reserved to himself certain works, which he should do at suitable time, beside the usual course and order of nature, that so they in whose regard his daily works have become cheap, might be amazed at the sight of works, not greater indeed, but unwonted.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 365 (IV Sunday in Lent, Lesson x)
+Truly the government of the whole world is a greater miracle than the satisfying of five thousand men with five loaves, and yet no man marvels at the one; the other, men marvel at, not because it is greater, but because it is rare. For who is he that doth even now feed the whole world, but he that of a few grains creates whole harvests?
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 366 (IV Sunday in Lent, Lesson xi)
+He wrought therefore as God worketh. For whence he multiplieth a few grains into harvests, thence in his hands he multiplied the five loaves. The power was in the hands of Christ; but those five loaves were as seed, not indeed committed to the earth, but multiplied by him that made the earth.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 366 (IV Sunday in Lent, Lesson xii)
+Here then was something brought near to the senses, that by it the mind should be lifted up; and exhibited to the eyes, that upon it the understanding should be exercised: that the invisible God might through visible works be admired by us, and we, being lifted up to faith and purged by faith, might desire to have vision invisibly of him, even of whom, invisible, we by visible things had knowledge. Yet it is not enough that we fix our regard upon these points in the miracles of Christ. Let us interrogate the miracles themselves, what they speak to us concerning Christ: for they have their tongue, if they be understood. Since Christ is the Word of God, every deed of that Word is to us a word.
+
+[lesson-i-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 367 (Monday after IV Sunday in Lent, Lesson i)
+!John 2:13
+The Jews' passover was at hand, and Jesus went up to Jerusalem, and found in the temple those that sold oxen and sheep and doves.
+
+Homily by S. Augustine, Bishop, Hom. 10 on John
+
+What have we heard, brethren? Lo, that temple was yet but a figure, yet from it doth the Lord cast out all that sought their own, who had come to market. And what were those men selling there? Things which people had need of in the sacrifices of that time. For ye know, beloved, that there were sacrifices given to that people, according to its carnal temper and the heart of stone which was still in them, such as might keep them from abandoning themselves to idols; and they immolated there as sacrifices, oxen, sheep, and doves: this ye know, because ye have read it.
+
+[responsory-i-monday]
+@use proper/laetare-sunday/responsory-viii
+
+[lesson-ii-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 367 (Monday after IV Sunday in Lent, Lesson ii)
+Surely then, it was no great sin, if they sold in the temple just what people had to buy to offer in the temple; and yet he cast them out thence. What, if he should find drunkards there, what would the Lord do? if, though these people were selling what is lawful and not contrary to justice, (for what things it is honest to buy it is not unlawful to sell,) he nevertheless expelled them, and suffered not the house of prayer to be made an house of buying and selling.
+
+[responsory-ii-monday]
+@use proper/laetare-sunday/responsory-iv
+
+[lesson-iii-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 368 (Monday after IV Sunday in Lent, Lesson iii)
+If it be wrong to make a house of buying and selling of the house of God, can it be right to make it a house of wine-bibbing? When we, indeed, say this, they gnash upon us with their teeth; and for our comfort, the psalm which ye have heard, saith, They gnashed upon me with their teeth. We know that we hear therein the means whereby we too may be cured, albeit again and again, the scourges fall upon Christ, whose own word men are scourging now. Against me, saith he, were the scourges gathered together, and they knew it not. Scourged he was, with the scourges of the Jews; scourged he is with the blasphemies of false Christians: they multiply scourges to their Lord, and know it not. Let us do, as he shall aid us, what he there saith, But as for me, when they were troublesome to me, I put on sackcloth, and humbled my soul with fasting.
+
+[responsory-iii-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 368 (Monday after IV Sunday in Lent, Responsory iii)
+R. As I was with Moses, so I will be with you, saith the Lord. * Be strong and of a good courage, and thou shalt bring my people into a land flowing with milk and honey.
+V. Fear not, for I am with thee: whithersoever thou goest, I will not fail thee, nor forsake thee.
+R. Be strong and of a good courage, and thou shalt bring my people into a land flowing with milk and honey.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Be strong and of a good courage, and thou shalt bring my people into a land flowing with milk and honey.
+
+[lesson-i-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 368 (Tuesday after IV Sunday in Lent, Lesson i)
+!John 7:14
+About the midst of the feast Jesus went up into the temple, and taught.
+
+Homily by S. Augustine, Bishop, Hom. 29 on John
+
+He who kept himself secret, now taught: he openly spake, and was not laid hold upon. For that keeping himself secret was for the sake of the example; this openness was for the betokening of power. But when he taught, the Jews marvelled. All indeed, I suppose, marvelled, but not all were converted. And whence this marvelling? Because many knew where he was born, how brought up; they had never seen him learning letters, they heard him indeed reasoning of the law, producing testimonies of the law which no man could produce unless he had read, none could read unless he had learned letters; and that was why they marvelled. But their wonder served the Master for an occasion of more deeply winding the Truth into their minds. By reason, namely, of their wonder and their words, the Lord uttered a profound saying, worthy to be looked into and discussed with more than common diligence. On behalf of which I would have you, my beloved, to bend your minds not only to hear for yourselves, but to pray for us.
+
+[responsory-i-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, pp. 368-369 (Tuesday after IV Sunday in Lent, Responsory i)
+R. Why go ye about to kill me, a man that hath told you the truth? * If I have spoken evil, bear witness of the evil; but if well, why smitest thou me?
+V. Many good works have I wrought among you; for which of those works go ye about to kill me?
+R. If I have spoken evil, bear witness of the evil; but if well, why smitest thou me?
+
+[lesson-ii-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 369 (Tuesday after IV Sunday in Lent, Lesson ii)
+What then said the Lord in answer to them when they were marvelling how he knew letters, which he had never learned? My doctrine, saith he, is not mine, but his that sent me. This is the first profundity: he seems, namely, in a few words to have spoken contraries. He saith not, This doctrine is not mine; but, My doctrine is not mine. If not thine, how thine? if thine, how not thine? For thou sayest both, My doctrine, and, Not mine. If he had said, This doctrine is not mine, there had been no mistake.
+
+[responsory-ii-tuesday]
+@use proper/laetare-sunday/responsory-xii
+
+[lesson-iii-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 369 (Tuesday after IV Sunday in Lent, Lesson iii)
+But now, my brethren, in the first place mark well the question, and so in due order expect the solution. For when one sees not the question which is propounded, how should he expect to understand what is expounded? Well; the matter in question is this, that he saith, Mine, not mine: this seemeth to be contrary: how mine, how not mine? Now, if we look diligently into what the holy Evangelist himself saith in his opening, In the beginning was the Word, and the Word was with God, and the Word was God, thereby hangs the solution of this question. What, in fact, is the doctrine of the Father, but the Word of the Father? Consequently, Christ himself is the doctrine of the Father, if the Word of the Father. But because, Word, cannot be of none, but must be the word of some speaker, therefore he both said, His doctrine, meaning of his own self, and, Not his, because he is the Word of the Father. For what is so much thine as thyself, and what so much not thine as thyself, if it be of some one that thou art?
+
+[responsory-iii-tuesday]
+@use proper/laetare-sunday/responsory-vii
+
+[lesson-i-wednesday]
+# SOURCE: St. Benedict Breviary.pdf, pp. 369-370 (Wednesday after IV Sunday in Lent, Lesson i)
+!John 9:1, 2
+As Jesus passed by, he saw a man which was blind from his birth. And his disciples asked him, saying, Master, who did sin, this man, or his parents, that he was born blind?
+
+Homily by S. Augustine, Bishop, Hom. 44 on John
+
+Those acts of our Lord Jesus which are astonishingly marvellous are both works and words: works, because they are things done; words, because they are signs. If then we consider what is signified by this thing done, the blind man is mankind in general: for this blindness took place in the first man through sin, of whom we have all derived the origin not only of death, but also of iniquity. For if blindness is unbelief, and enlightenment faith, whom will Christ find a believer at his coming? Since indeed the Apostle, born as he was in the nation of the prophets, saith, We too were sometime by nature children of wrath, even as the rest. If children of wrath, children of vengeance, children of punishment, children of hell. How, by nature, unless, as by the sin of the first man, the taint has grown into us to be as nature? If the taint has grown into us to be as nature, then, in respect of the mind, every man is born blind.
+
+[responsory-i-wednesday]
+@use proper/laetare-sunday/responsory-ix
+
+[lesson-ii-wednesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 370 (Wednesday after IV Sunday in Lent, Lesson ii)
+The Lord came: what did he? A great mystery hath he intimated. He spat upon the ground; of his spittle he made clay—because the Word was made flesh—and anointed the eyes of the blind man. He was anointed, and still did not yet see. He sent him to the pool which is called Siloe. It concerned the Evangelist, however, to call our attention to the name of this pool; and he saith, Which is by interpretation, Sent. Who was the Sent, of course ye know: had he not been sent with that mission, none of us should have had the remission of our iniquity. Well, he washed his eyes in that pool which is by interpretation, Sent; he was baptized in Christ. If therefore when Christ in some sort baptized the man in himself, he then enlightened him; when he anointed him, belike he made him a catechumen.
+
+[responsory-ii-wednesday]
+@use proper/laetare-sunday/responsory-x
+
+[lesson-iii-wednesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 370 (Wednesday after IV Sunday in Lent, Lesson iii)
+Ye have heard a great mystery. Ask a man, Art thou Christian? He answereth, I am not, if he be Pagan or Jew. But should he say, I am; thou goest on to question him, Catechumen, or believer? Should he reply, Catechumen, he is anointed, not yet washed. But wherewith anointed? Ask, and he answereth; ask him, in whom he believeth? in the very fact of his being a catechumen, he saith, In Christ. Lo, I am now speaking both to believers and to catechumens. What said I of the spittle and the clay? That the Word was made flesh. This the catechumens do also hear; but that is not enough for them whereunto they are anointed: let them haste to the laver, if they seek light.
+
+[responsory-iii-wednesday]
+@use proper/laetare-sunday/responsory-xi
+
+[lesson-i-thursday]
+# SOURCE: St. Benedict Breviary.pdf, p. 371 (Thursday after IV Sunday in Lent, Lesson i)
+!Luke 7:11
+Jesus went into a city called Nain; and many of his disciples went with him, and much people.
+
+Homily by S. Ambrose, Bishop, Bk. 5 on Luke Ch. 7
+
+This Gospel lesson flows with a twofold grace: first, we are to believe how readily the divine mercy stoops to the distress of a widow-mother especially to one who is broken by the sickness or death of an only son; and it was a funeral of considerable importance, as befitted her position, for much people of the city was with her. Secondly, it would appear that this widow, surrounded by a crowd of people, stands for more than a woman who by her tears deservedly obtained the resurrection of her young and only son: for holy Church calls her younger people back to life as they think on her tears at the time of a solemn funeral and last rites of burial: she may not weep for those who are due to rise again.
+
+[responsory-i-thursday]
+@use proper/laetare-sunday/responsory-i
+
+[lesson-ii-thursday]
+# SOURCE: St. Benedict Breviary.pdf, p. 371 (Thursday after IV Sunday in Lent, Lesson ii)
+And the dead man was carried to the grave in a bier by bearers representing the four elements of the material world, but he had hope of rising again, for he was carried on wood. Wood was of no avail to us in former days, but since Jesus touched it, it began to be conducive to life: it was a sign that salvation would be restored to the people through the gibbet of the cross. On hearing the word of God, those grim funeral bearers stood still, they who were carrying the human body along the deadly way of material nature. For how else is it, but that we are lying lifeless on a kind of bier, that is, on the instrument of funeral rites; when the flame of inordinate desires burns us, or cold-heartedness freezes us, or when our vigour of soul is deadened by some slothful habit of our earthly body, or when our spirit, blocked by sin, is void of that pure light that nourishes the mind? These are our funeral bearers.
+
+[responsory-ii-thursday]
+@use proper/laetare-sunday/responsory-ii
+
+[lesson-iii-thursday]
+# SOURCE: St. Benedict Breviary.pdf, pp. 371-372 (Thursday after IV Sunday in Lent, Lesson iii)
+But although the last rites at the moment of death banish all hope of life, and the bodies lie close to the grave; yet by the word of God those bodies rise again: speech returns, the son is given back to his mother, he is called back from the tomb, he is delivered from the grave. What is this your tomb, but evil habits? Your tomb is unbelief: your sepulchre is your throat. Their throat is an open sepulchre, whence deadly words are produced. From this sepulchre Christ sets you free: from this tomb you will arise, if you will listen to the word of God. And if your sin is grievous, so that you cannot wash yourself clean with tears of penitence; then Mother Church will weep for you, for she intercedes for each of her children as a widow-mother for her only son. She grieves with a spiritual sorrow that is like a mother's natural sorrow, when she sees her children being carried on to death by deadly sins.
+
+[responsory-iii-thursday]
+@use proper/laetare-sunday/responsory-iii
+
+[lesson-i-friday]
+# SOURCE: St. Benedict Breviary.pdf, p. 372 (Friday after IV Sunday in Lent, Lesson i)
+!John 11:1
+A certain man was sick, named Lazarus, of Bethany, the town of Mary and her sister Martha.
+
+Homily by S. Augustine, Bishop, Hom. 49 on John
+
+In the former lesson, ye remember, the Lord escaped from the hands of them who wished to stone him: and went away beyond Jordan, where John was once baptizing. Well, the Lord being there, Lazarus was taken sick at Bethany which was a town very near Jerusalem. It was that Mary which anointed the Lord with ointment and wiped his feet with her hair, whose brother Lazarus was sick. Therefore the sisters sent unto him, saying—We already understand to what place they sent, the place where the Lord was: because he was absent, beyond Jordan, to wit. They sent to the Lord, to announce the illness of their brother: in order that, if he should vouchsafe, he should come and release him of his sickness. The Lord delayed to heal, that he might raise to life again.
+
+[responsory-i-friday]
+@use proper/laetare-sunday/responsory-v
+
+[lesson-ii-friday]
+# SOURCE: St. Benedict Breviary.pdf, p. 372 (Friday after IV Sunday in Lent, Lesson ii)
+Well, what was the message the sisters sent? Lord, behold he whom thou lovest is sick. They said not, Come: to one that loved, it needed but to send tidings. They durst not say, Command there, and it shall be done here. For why should not these women have said this, if the faith of that centurion is praised on this very account? For he said, I am not worthy that thou shouldest come under my roof, but only say the word, and my servant shall be healed. Nothing of the sort did these women say, but only, Lord, behold, he whom thou lovest is sick. Enough that thou know it: for thou dost not love and forsake.
+
+[responsory-ii-friday]
+@use proper/laetare-sunday/responsory-vi
+
+[lesson-iii-friday]
+# SOURCE: St. Benedict Breviary.pdf, pp. 372-373 (Friday after IV Sunday in Lent, Lesson iii)
+Some man will say, How should it be that by Lazarus a sinner was denoted, and yet he was so loved by the Lord? Let him hear him saying, I am not come to call the just, but sinners. For if God loved not sinners, he had not descended from heaven to earth. When Jesus heard that, he said, This sickness is not unto death, but for the glory of God, that the Son of God might be glorified thereby. That he should be thus glorified was no gain to him, but only for our good. That he saith then, Is not unto death, is this, that the death itself was not for death, but rather for a miracle, which being wrought, men should believe in Christ, and avoid the true death. See, withal, how, by a kind of side hint, the Lord hath intimated that he is God: because of certain who deny the Son to be God.
+
+[responsory-iii-friday]
+@use proper/laetare-sunday/responsory-vii
+
+[lesson-i-saturday]
+# SOURCE: St. Benedict Breviary.pdf, p. 373 (Saturday after IV Sunday in Lent, Lesson i)
+!John 8:12
+Jesus spake unto the multitudes of the Jews, saying: I am the light of the world: he that followeth me shall not walk in darkness, but shall have the light of life.
+
+Homily by S. Augustine, Bishop, Hom. 34 on John
+
+What the Lord saith, I am the light of the world, I suppose is clear to them that have eyes wherewith to be made partakers of this light: but they who have not eyes, save in the flesh alone, marvel that it is said by the Lord Jesus Christ, I am the light of the world. And perchance there may not lack one to say in himself, May not the Lord Christ be this sun, which by its rising and setting maketh the day? For there have not been wanting heretics that thought this. The Manicheans have accounted this sun, which is visible to the eyes, exposed and public, not only for men, but even for beasts to see it, to be Christ the Lord!
+
+[responsory-i-saturday]
+@use proper/laetare-sunday/responsory-ix
+
+[lesson-ii-saturday]
+# SOURCE: St. Benedict Breviary.pdf, pp. 373-374 (Saturday after IV Sunday in Lent, Lesson ii)
+But the right faith of the Catholic Church refuseth to listen to such an imagination, and holdeth it to be a devilish doctrine: and not only in believing adjudgeth it to be such, but also by reasoning proveth the same to the conviction of whom it may. Then let us refuse to listen to this error, which the Holy Church from the beginning hath anathematized. Let us not imagine the Lord Jesus Christ to be this sun which we see rising from the east, setting in the west; to whose course night succeedeth; whose rays are overshadowed by a cloud; which goeth on its way by a set motion from place to place: the Lord Christ is none of this! The Lord Christ is not the created sun, but he by whom the sun was created. For all things were made by him, and without him was nothing made.
+
+[responsory-ii-saturday]
+@use proper/laetare-sunday/responsory-x
+
+[lesson-iii-saturday]
+# SOURCE: St. Benedict Breviary.pdf, p. 374 (Saturday after IV Sunday in Lent, Lesson iii)
+There is then a Light which made this visible light: this let us love, this let us desire to understand, even this let us thirst after; that to It, by Its own guidance we may sooner or later come, and therein so live, that we may never die at all. For this is the Light, of which the prophecy which of old time went before, hath thus sung in the Psalm: Thou, Lord, shalt save both man and beast; how excellent is thy mercy, O God.
+
+[responsory-iii-saturday]
+@use proper/laetare-sunday/responsory-xi

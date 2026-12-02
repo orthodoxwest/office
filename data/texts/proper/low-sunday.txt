@@ -197,3 +197,89 @@ The same day * at evening, being the first day of the week, when the doors were 
 [versicle-vespers]
 # SOURCE: Monastic Diurnal.pdf, pp. 370, 372 (Low Sunday: "Short R., Hymn and V. as in the Ordinary of the Ferial Office in Paschaltide", p. 376)
 @use seasonal/easter/versicle-vespers
+
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 424–425 (Low Sunday, Responsory i)
+R. The Angel of the Lord descended from heaven, and came and rolled back the stone from the door, and sat upon it, and said unto the women, * Fear not ye: for I know that ye seek him that was crucified: he is risen: come, see the place where the Lord lay, alleluia.
+V. And entering into the sepulchre, they saw a young man sitting on the right side, clothed in a long white garment; and they were affrighted, and he saith unto them.
+R. Fear not ye: for I know that ye seek him that was crucified: he is risen: come, see the place where the Lord lay, alleluia.
+
+
+[responsory-ii]
+@use proper/easter-monday/responsory-i
+
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 425 (Low Sunday, Responsory iii)
+R. When the sabbath was passed, Mary Magdalene and Mary the mother of James, and Salome, had brought sweet spices, * That they might come and anoint Jesus, alleluia, alleluia.
+V. And very early in the morning, the first day of the week, they came unto the sepulchre at the rising of the sun.
+R. That they might come and anoint Jesus, alleluia, alleluia.
+
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 425–426 (Low Sunday, Responsory iv)
+R. As it began to dawn, came Mary Magdalene and the other Mary to the sepulchre. * Ye seek Jesus; he is not here; for he is risen, as he said; he goeth before you into Galilee; there shall ye see him, alleluia, alleluia.
+V. And very early in the morning, the first day of the week, they came unto the sepulchre at the rising of the sun: and entering into the sepulchre they saw a young man sitting on the right side: and he saith unto them.
+R. Ye seek Jesus; he is not here; for he is risen, as he said; he goeth before you into Galilee; there shall ye see him, alleluia, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Ye seek Jesus; he is not here; for he is risen, as he said; he goeth before you into Galilee; there shall ye see him, alleluia, alleluia.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 426 (Low Sunday, Lesson v; Sermon by S. Augustine, Bishop, Sermon for the Octave of Easter)
+The Paschal Solemnity ends with to-day's festival, and therefore to-day the neophytes change their festal garments: in such a way, however, that the whiteness that they lay aside is retained for ever in their hearts. Bearing this in mind, let us make it our first concern, since these are the days of the Passover, that is, of pardon and remission of sins, that we celebrate these holy days in such a way that the purity of our souls is not tarnished while we relax in body. But rather let us abstain from all luxury, uncleanness and drunkenness; in short, let our relaxation be sober, and in holy sincerity, so that whatever we have not yet acquired by bodily abstinence, we may seek to obtain by purity of mind.
+
+[responsory-v]
+@use proper/easter-sunday/responsory-v
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 426 (Low Sunday, Lesson vi)
+My discourse concerns all who are under our care; and yet on this day which ends the festival of the mysteries, we are especially addressing you, the new shoots of holiness, born anew by water and the Holy Ghost, our goodly shoot, our new crop, our flower of honour, and fruit of our labour, my joy and my crown, all you who stand in the Lord.
+
+[responsory-vi]
+@use proper/easter-sunday/responsory-vi
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 426 (Low Sunday, Lesson vii)
+I address you in the apostolic words, Behold, the night is far spent, the day is at hand: let us therefore cast off the works of darkness, and let us put on the armour of light. Let us walk honestly, as in the day; not in rioting and drunkenness, not in chambering and wantonness, not in strife and envying. But put ye on the Lord Jesus Christ. We have, it says, also a more sure word of prophecy; whereunto you do well to take heed, as unto a light that shineth in a dark place, until the day dawn, and the day star arise in your hearts.
+
+[responsory-vii]
+@use proper/easter-sunday/responsory-vii
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 426–427 (Low Sunday, Lesson viii)
+Let your loins be girded about, and your lights burning; and ye yourselves like unto men that wait for their lord when he will return from the wedding. Behold, the days come, whereof the Lord says, A little while, and ye shall not see me: and again, a little while, and ye shall see me. This is the hour of which he said, Ye shall weep and lament, but the world shall rejoice: that is, this life, in which we journey separated from him, is full of temptations. But I will see you again, he says, and your heart shall rejoice, and your joy no man taketh from you.
+
+[responsory-viii]
+@use proper/easter-sunday/responsory-viii
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 427 (Low Sunday, Lesson ix; Homily by S. Gregory the Great, Hom. 26 on the Gospels)
+!John 20:19
+The same day at evening, being the first day of the week, when the doors were shut where the disciples were assembled for fear of the Jews, came Jesus and stood in the midst, and saith unto them, Peace be unto you.
+
+The first question that knocks on the door of our mind is this: How could the body of the Lord be a true one, if it could pass through closed doors? But we must realize that God's action, when grasped by reason, is no longer marvellous: neither is there any merit in faith that can be proved by human reason. But those works of our Redeemer which in themselves can never be understood must be considered in the light of his other works; so that faith in his miraculous doings may be confirmed by yet more wonderful works.
+
+[responsory-ix]
+@use proper/easter-sunday/responsory-ix
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 427 (Low Sunday, Lesson x)
+This body of the Lord, then, came into the midst of the disciples when the doors were shut, and it was the same body that was seen by human eyes when, through his Nativity, the Lord came forth from the Virgin's closed womb. Why do you marvel, then, if after his resurrection when he was to live for ever he passed through the closed doors, since when he came to die he came forth without opening the Virgin's womb? But because the faith of the onlookers was doubtful as to the verity of that body before their eyes: he straightway showed unto them his hands and his side: he proved to them that the flesh which entered through closed doors could be touched.
+
+[responsory-x]
+@use proper/easter-sunday/responsory-x
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 427–428 (Low Sunday, Lesson xi)
+He showed them two marvels, which, according to human reason, are directly opposed to one another. He revealed that his body, after his resurrection, was incorruptible, and yet palpable. Now, that which can be touched must needs be corruptible; and that which is incorruptible cannot be touched. But in a marvellous and incomprehensible way, our Redeemer proved his body, after his resurrection, to be both incorruptible, and palpable: thus, by showing it to be incorruptible, he urges us on to our reward; and by proving that it could be touched, he strengthens our faith. He revealed himself, therefore, as both incorruptible and palpable, so that thus he might plainly show that his body after the resurrection was the same in nature, yet different in glory.
+
+[responsory-xi]
+@use proper/easter-sunday/responsory-xi
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 428 (Low Sunday, Lesson xii)
+He saith unto them, Peace be unto you. As my Father hath sent me, even so send I you. That is, As the Father, who is God, hath sent me, who am God, even so do I, who am Man, send you, who are men. The Father sent the Son, and ordained that he should be incarnate for the redemption of mankind. He willed that he should come into the world to suffer: but yet he loved his Son, whom he sent to suffer. The Lord sends his chosen Apostles, not to rejoice in the world, but to suffer in the world. Therefore, just as the Son is loved by the Father, and is yet sent to suffer; so likewise are the disciples loved by the Lord, and yet they are sent into the world to suffer. So it is rightly said, As my Father hath sent me, even so send I you: that is, When I send you forth into all the terrors of persecution, I love you with that love with which my Father loved me, when he caused me to come into the world to undergo my Passion.
+
+[responsory-xii]
+@use proper/easter-sunday/responsory-xii

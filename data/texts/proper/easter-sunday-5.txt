@@ -82,3 +82,124 @@ R. Thanks be to God.
 [lauds-psalmody]
 # SOURCE: Monastic Diurnal p. 385 (Lauds psalmody)
 @use psalmody/lauds/festal
+
+# RUBRIC (p. 444): RR. as for IV Sunday after Easter, p. 440ff.
+
+[responsory-i]
+@use proper/easter-sunday-4/responsory-i
+
+[responsory-ii]
+@use proper/easter-sunday-4/responsory-ii
+
+[responsory-iii]
+@use proper/easter-sunday-4/responsory-iii
+
+[responsory-iv]
+@use proper/easter-sunday-4/responsory-iv
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 445–446 (V Sunday after Easter, Lesson v; From the Book by S. Ambrose, Bishop, on Faith in the Resurrection, On the Decease of his Brother Satyrus)
+Since the Wisdom of God could not die, and what could not die could not rise again; flesh, which could die, was taken, so that while that died, as it is wont to do, it might also rise again. For there could not have been a resurrection, except through man. For since by man came death, by man came also the resurrection of the dead. Therefore as man he rose again, since as man he died: man was raised up, but God was raising him. Man then according to the flesh, God now over all things. For now we no longer know Christ according to the flesh, but through the grace of that flesh we declare that we know him, The first-fruits of them that slept, and the first begotten of the dead.
+
+[responsory-v]
+@use proper/easter-sunday-4/responsory-v
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 446 (V Sunday after Easter, Lesson vi)
+First-fruits are indeed of the same nature and kind as the rest of the crop. They are offered as gifts to God in prayer for an abundant harvest; a sacred gift on behalf of all, and, as it were, a kind of offering of restored nature. Christ is, therefore, the first-fruits of them that slept. But does this refer only to his own disciples, who, as though exempt from death, were held in a certain gentle sleep, or does it mean all men? But as in Adam all die, even so in Christ shall all be made alive.
+
+[responsory-vi]
+@use proper/easter-sunday-4/responsory-vi
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 446 (V Sunday after Easter, Lesson vii)
+Therefore as the first-fruits of the dead were in Adam, so also are the first-fruits of the resurrection in Christ. All shall rise again, but let no one despair, nor let the righteous man grieve at this common resurrection of all his companions when he is awaiting the fruit of his more valiant virtue. All shall rise again, But, says the Apostle, every man in his own order. The fruit of the Divine clemency is common to all, but the ordering of the reward differs according to merit.
+
+[responsory-vii]
+@use proper/easter-sunday-4/responsory-vii
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 446 (V Sunday after Easter, Lesson viii)
+We must realize what a grievous sacrilege it is not to believe in the resurrection. For if we shall not rise again, then did Christ die in vain, then is Christ not risen. For if he arose not for us, then did he not arise, since he had no reason to rise for himself alone. The world rose in him, heaven rose in him, earth rose in him. For there shall be a new heaven and a new earth. He had no need of a resurrection for himself, for the chains of death held him not. For even though he did die, as man, yet was he free in hell. Would you know how he was free? I have been even as a man that hath no strength, free among the dead. Fittingly does he say, Free, he who was able to raise himself up again, as it is written, Destroy this temple, and in three days I will raise it up again. Yes, fittingly said, Free, of him who had come down to redeem others.
+
+[responsory-viii]
+@use proper/easter-sunday-4/responsory-viii
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 446–447 (V Sunday after Easter, Lesson ix; Homily by S. Augustine, Bishop, Hom. 102 on John)
+!John 16:23
+Jesus said unto his disciples: Verily, verily, I say unto you, Whatsoever ye shall ask the Father in my name, he will give it you.
+
+The words of the Lord which we are now to treat are these: Verily, verily, I say unto you, If ye shall ask any thing of the Father in my name, he will give it you. It has been said already in the former parts of this discourse of our Lord, with regard to those who ask some things of the Father in Christ's name and do not receive, that that thing is not asked in the name of the Saviour, whatever it be that is asked contrary to the meaning of salvation. For not the sound of letters and syllables, but what that sound signifies, and what by that sound is rightly and truly understood, this it is that he must be taken to say when he saith, In my name.
+
+[responsory-ix]
+@use proper/easter-sunday-4/responsory-ix
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 447 (V Sunday after Easter, Lesson x)
+Whence, he that thinks of Christ that which ought not to be thought of the Only Son of God, does not ask in his name, although in letters and syllables he leave not Christ's name unspoken; since he asks in the name of him of whom he thinks when he asks. But he who thinks of him what ought to be thought, he it is that asks in his name, and he receives what he asks, if he ask not contrary to his own everlasting salvation. He receives, however, at such time as it is right for him to receive. For some things are not denied, but deferred, that they may be given at the fitting time.
+
+[responsory-x]
+@use proper/easter-sunday-4/responsory-x
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 447 (V Sunday after Easter, Lesson xi)
+That he saith, Will give it you, is however to be taken with the understanding, that the benefits signified by these words are such as properly pertain to the persons asking. For all the saints are heard for themselves, but they are not heard for all, either their friends or enemies, or any others: because it is not said, Will give, anyhow, but, Will give it you.
+
+[responsory-xi]
+@use proper/easter-sunday-4/responsory-xi
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 447 (V Sunday after Easter, Lesson xii)
+Until now, saith he, ye have asked nothing in my name: ask, and ye shall receive, that your joy may be full. This which he calleth full joy, we know, is not carnal, but spiritual joy: and when it shall be so great that there can no more be ought added thereto, without doubt it will then be full. Whatever, therefore, is asked that hath to do with the obtaining of this joy, this is to be asked in the name of Christ, if we understand the grace of God, if we crave the life which is truly blessed. To ask any thing else whatsoever is to ask nothing: not that it is altogether a thing that is not, but, because in comparison with so great a thing, whatsoever else is coveted is nothing.
+
+[responsory-xii]
+@use proper/easter-sunday-4/responsory-xii
+
+[lesson-i-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 448 (Rogation Monday, Lesson i; Homily by S. Ambrose, Bishop, Bk. 7 on Luke 11)
+!Luke 11:5-13
+Jesus said unto his disciples: Which of you shall have a friend, and shall go unto him at midnight, and say unto him, Friend, lend me three loaves.
+
+This is another instance of the teaching that prayer is to be offered at all times, not only by day, but also by night. For behold, the man who sought out his friend at midnight and asked three loaves of him and persisted in his request, was not denied his prayer. What are these three loaves, except the food of the heavenly mystery? And if you love the Lord your God, you will be able to obtain it, and not only for yourself, but for others as well. For what greater friend have we than he who gave his body for us?
+
+[responsory-i-monday]
+@use proper/easter-sunday-4/responsory-iv
+
+[lesson-ii-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 448–449 (Rogation Monday, Lesson ii)
+From him David asked bread at midnight, and received it. He asked when he said, At midnight I will rise to give thanks unto thee. Thus he gained those loaves which he has set before us to eat. He asked when he said, Every night wash I my bed. Nor was he afraid of disturbing his friend's sleep, because he knew him to be always watchful. And therefore, mindful of the Scriptures, let us be instant in prayer day and night, and let us ask pardon for our sins.
+
+[responsory-ii-monday]
+@use proper/easter-sunday-4/responsory-viii
+
+[lesson-iii-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 449 (Rogation Monday, Lesson iii)
+If David praised God seven times a day, and was always present at the morning and evening sacrifice, he who was so holy and so occupied with the needs of his kingdom, what must we do, who have greater need than he had to beseech God, since we fall so often through weakness of mind and flesh; what must we do to avoid being starved of that bread of life, that bread that strengthens man's heart; when we are wearied by our journey and exhausted by worldly duties and the winding path of earthly life? The Lord teaches us to be watchful, not only at midnight, but at practically every moment. For he comes at evening, and at the second watch, and at the third, and is apt to knock. Then, Blessed are those servants, whom the Lord when he cometh shall find watching.
+
+[responsory-iii-monday]
+@use proper/easter-sunday-4/responsory-iii
+
+[lesson-i-wednesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 449–450 (Rogation Wednesday / Vigil of the Ascension, Lesson i; Homily by S. Augustine, Bishop, Hom. 104 on John)
+!John 17:1-11
+Jesus lifted up his eyes to heaven, and said, Father, the hour is come; glorify thy Son.
+
+The Lord, the Only-begotten and co-eternal with the Father, if, in the form of a servant and from the form of a servant, need were that he should pray, might have prayed in silence: but then it was his will, while exhibiting himself to the Father in the attitude of prayer, to remember that he was our teacher. Accordingly, the prayer which he made for us, he hath also made known to us: because being so great a master, not only what he saith in discoursing to his disciples, but also what he saith to the Father in praying for them, is their edification. And if theirs, who were there to hear these things when they were said, doubtless ours also, who should read them when put in writing.
+
+[responsory-i-wednesday]
+@use proper/easter-sunday-4/responsory-ix
+
+[lesson-ii-wednesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 450 (Rogation Wednesday / Vigil of the Ascension, Lesson ii)
+Wherefore this saying, Father, the hour is come; glorify thy Son: denotes that all time, and what thing, at what time, he would do or suffer to be done, was all disposed by him who is not subject to time; because the things that were to be at each several instant throughout the times, have their efficient causes in the wisdom of God, in which are no times. Then let it not be thought that this hour came by urgency of fate, but only by God's ordering. Neither did sidereal necessity bind Christ to an enforced passion: far be it from us to imagine that the stars could compel the maker of the stars to die. Therefore not time forced Christ to die, but Christ chose a time to die: as also the time at which he was born of the Virgin he settled with the Father, of whom he was begotten without time. Agreeably with which true and sound doctrine, the Apostle Paul also saith; But when the fulness of time was come, God sent forth his Son: and God saith by the prophet, At an acceptable time have I helped thee; and again the Apostle, Behold now is the acceptable time; behold, now is the day of salvation. Then let him say, Father, the hour is come, which we have together ordained for men's sake, and among men in order to my glorifying; the hour is come; glorify thy Son, that thy Son also may glorify thee.
+
+[responsory-ii-wednesday]
+@use proper/easter-sunday-4/responsory-x
+
+[lesson-iii-wednesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 450–451 (Rogation Wednesday / Vigil of the Ascension, Lesson iii)
+The Father's glorifying of the Son some take to consist in this, that he spared him not, but delivered him up for us all. But if he be said to be glorified by passion, how much more by resurrection? For in the passion it is more his humility than his glory that is shown forth; witness the Apostle, who saith, He humbled himself, being made obedient unto death, even the death of the cross: then he goes on, and speaks now of his glorifying; Wherefore God also hath exalted him, and given him a Name which is above every name: that at the Name of Jesus every knee should bow, of things in heaven, and things in earth, and things under the earth; and that every tongue should confess that Jesus Christ is Lord, to the glory of God the Father. This is the glorifying of our Lord Jesus Christ, which took its beginning from his resurrection.
+
+[responsory-iii-wednesday]
+@use proper/easter-sunday-4/responsory-xi

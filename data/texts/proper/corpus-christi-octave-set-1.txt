@@ -8,3 +8,32 @@ May the children * of the Church be like the olive-branches, round about the tab
 [magnificat-antiphon]
 # SOURCE: draft Temporal Cycle Vespers book, p. 203 (I Vespers of Corpus Christi)
 O how sweet * is thy Spirit, O Lord, who that thou mightest shew thy kindness unto thy children, givest them that sweetest bread from heaven, fillest the hungry with good things, and sendest the rich and scornful empty away.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 532 (Friday within the Octave of Corpus Christi, Lesson i)
+!John 6:55
+Jesus said unto the multitudes of the Jews: My flesh is meat indeed, and my blood is drink indeed.
+
+# Homily by S. Augustine, Bishop (Hom. 27 on John)
+
+We have heard out of the Gospel the words of the Lord which follow upon the former discourse. Upon this a sermon is due to your ears and minds, and it is not unseasonable to the present day, for it relates to the Body of the Lord, which he saith that he giveth to be eaten for eternal life. But he expounded the manner of this bestowing, and of his gift, how he would give men his Flesh to eat, when he said, He that eateth my flesh, and drinketh my blood, dwelleth in me, and I in him. The sign which shews that one hath eaten and drunk is this, that if he dwelleth and is dwelt in, if he inhabiteth and is inhabited, if he cleaveth that he be not abandoned.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 533 (Friday within the Octave of Corpus Christi, Lesson ii)
+This then it is, that he hath taught and admonished us in mystical words, that we be in his Body, under himself the Head in his members, eating his flesh, not forsaking the unity of him. Howbeit, of those that were present, most of them by not understanding were offended: for in hearing these things they thought but of flesh, which they themselves were. But the Apostle saith, and saith truly, To be carnally-minded—to understand according to the flesh—is death. His Flesh the Lord giveth us to eat, and to understand according to the flesh is death; while yet of his Flesh he saith, that in It is life eternal. Therefore even the Flesh we must not understand after the flesh, as in these words following: Many therefore (not of his enemies, but) of his disciples, when they heard this, said, This is an hard saying, who can hear it?
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 533 (Friday within the Octave of Corpus Christi, Lesson iii)
+If disciples found this saying hard, what must enemies have done? And yet it was meet that it should be so said, which should not be understood by all. The secret of God ought to make us intent, not adverse. But these men quickly fell off at such speech of the Lord Jesus: they did not believe him to be saying some great thing, and covering with those words some grace; but as they would, so they understood, and after the manner of men, that Jesus was able, or was minding to do this, namely, to distribute, as it were, piecemeal, to them that believe on him, the Flesh with which the Word was clad. This, say they, is an hard saying: who can hear it?
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 532 (Friday within the Octave of Corpus Christi, R.R. v, vi, vii of the Feast, p. 527)
+@use proper/corpus-christi/responsory-v
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 532 (Friday within the Octave of Corpus Christi, R.R. v, vi, vii of the Feast, p. 527)
+@use proper/corpus-christi/responsory-vi
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 532 (Friday within the Octave of Corpus Christi, R.R. v, vi, vii of the Feast, p. 527)
+@use proper/corpus-christi/responsory-vii

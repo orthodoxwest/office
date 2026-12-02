@@ -14,3 +14,77 @@ May the children * of the Church be like the olive-branches, round about the tab
 [magnificat-antiphon-first]
 # SOURCE: draft Temporal Cycle Vespers book, p. 204 (II Vespers of Corpus Christi)
 O sacred banquet, * wherein Christ is received, the memory of his Passion is renewed; the soul with grace is filled, and a pledge of future glory is bestowed, alleluia.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 541 (Octave of Corpus Christi, Lesson v)
+# Sermon by S. Cyril, Bishop of Jerusalem (Mystagogical Catechesis IV)
+This teaching of the blessed Paul is alone sufficient to give you a full assurance concerning those Divine Mysteries, which when ye are vouchsafed, ye are of the same body and blood with Christ. For he has just distinctly said, That our Lord Jesus Christ the same night in which he was betrayed, took bread, and when he had given thanks he brake it, and said, Take, eat: this is my body: and having taken the cup and given thanks he said, Take, drink, this is my blood. Since then he himself has declared and said of the bread, This is my body, who shall dare to doubt any longer? And since he has affirmed and said, This is my blood, who shall ever hesitate, saying that it is not his blood?
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 541 (Octave of Corpus Christi, Lesson vi)
+He once turned water into wine, in Cana of Galilee, at his own will, and is it incredible that he should have turned wine into blood? That wonderful work he miraculously wrought, when called to an earthly marriage; and shall he not much rather be acknowledged to have bestowed the fruition of his body and blood on the children of the bride-chamber?
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 542 (Octave of Corpus Christi, Lesson vii)
+Therefore with fullest assurance let us partake as of the body and blood of Christ: for in the figure of bread is given to thee his body, and in the figure of wine his blood; that thou by partaking of the body and blood of Christ, mightest be made of the same body and the same blood with him. For thus we come to bear Christ in us, because his body and blood are diffused through our members; thus it is that, according to the blessed Peter, we become partakers of the divine nature.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 542 (Octave of Corpus Christi, Lesson viii)
+Christ on a certain occasion discoursing with the Jews said, Except ye eat my flesh and drink my blood, ye have no life in you. They not receiving his saying spiritually were offended, and went backward, supposing that he was inviting them to eat flesh. Even under the Old Testament there was shew-bread; but this as it belonged to the Old Testament came to an end; but in the New Testament there is the bread of heaven, and the cup of salvation, sanctifying soul and body; for as the bread has respect to our body, so is the Word appropriate to our soul. Contemplate therefore the bread and wine not as bare elements, for they are, according to the Lord's declaration, the body and blood of Christ; for though sense suggests this to thee, let faith stablish thee. Judge not the matter from taste, but from faith be fully assured without misgiving, that thou hast been vouchsafed the body and blood of Christ.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 542 (Octave of Corpus Christi, Lesson ix)
+!John 6:55
+Jesus said unto the multitudes of the Jews: My flesh is meat indeed, and my blood is drink indeed.
+
+# Homily by S. Cyril, Bishop of Alexandria (Bk. 4, Ch. 2 on John 6, 57)
+
+He that eateth my flesh, he said, and drinketh my blood, dwelleth in me, and I in him. Just as if someone were to pour one lot of melted wax into another, the obvious result would be that those lots would become entirely mingled together: so he who receives the flesh and blood of the Lord is so united to him that Christ is in him and he in Christ.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 542 (Octave of Corpus Christi, Lesson x)
+You will find a somewhat similar comparison in Matthew. The kingdom of heaven, he says, is like unto leaven, which a woman took, and hid in three measures of wheat. A little leaven, as Paul says, leaveneth the whole lump. Thus a little of the Blessing draws the whole man to itself, and fills him with its grace. Thus it is that Christ dwells in us, and we in Christ.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 542-543 (Octave of Corpus Christi, Lesson xi)
+As for us, then, if we wish to attain unto eternal life, if we desire to have within us the bestower of immortality, let us make all haste to receive this blessing; and let us be on our guard lest the devil place false reverence as a stumbling block in our way. You say rightly, he would have us say, yet we know that it is written, He that eateth and drinketh unworthily eateth and drinketh damnation to himself. Therefore I examine myself, and find myself unworthy. But then, whoever you are who are speaking thus, when will you find yourselves worthy? When will you offer yourself to Christ? For if you are unworthy by reason of your sins, and you will never cease to sin, (Who can tell how oft he offendeth, as the Psalmist says,) then you will for ever lack this means of life and sanctification.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 543 (Octave of Corpus Christi, Lesson xii)
+Wherefore, I beseech you, let your thoughts be of God, and live an ardent and holy life: and partake of this Blessing. For, as I believe, it banishes not only death, but also all kinds of sickness as well. For when Christ dwells within us, he calms the tumultuous law of sin in our members: he strengthens goodness, he extinguishes passions, he heals diseases, he repairs what has been broken: and, as the good shepherd who giveth his life for the sheep, he raises us up from every fall.
+
+[responsory-i]
+@use proper/corpus-christi/responsory-i
+
+[responsory-ii]
+@use proper/corpus-christi/responsory-ii
+
+[responsory-iii]
+@use proper/corpus-christi/responsory-iii
+
+[responsory-iv]
+@use proper/corpus-christi/responsory-iv
+
+[responsory-v]
+@use proper/corpus-christi/responsory-v
+
+[responsory-vi]
+@use proper/corpus-christi/responsory-vi
+
+[responsory-vii]
+@use proper/corpus-christi/responsory-vii
+
+[responsory-viii]
+@use proper/corpus-christi/responsory-viii
+
+[responsory-ix]
+@use proper/corpus-christi/responsory-ix
+
+[responsory-x]
+@use proper/corpus-christi/responsory-x
+
+[responsory-xi]
+@use proper/corpus-christi/responsory-xi
+
+[responsory-xii]
+@use proper/corpus-christi/responsory-xii

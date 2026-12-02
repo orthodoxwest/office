@@ -8,3 +8,32 @@ May the children * of the Church be like the olive-branches, round about the tab
 [magnificat-antiphon]
 # SOURCE: draft Temporal Cycle Vespers book, p. 203 (I Vespers of Corpus Christi)
 O how sweet * is thy Spirit, O Lord, who that thou mightest shew thy kindness unto thy children, givest them that sweetest bread from heaven, fillest the hungry with good things, and sendest the rich and scornful empty away.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 539 (Tuesday within the Octave of Corpus Christi, Lesson i)
+!John 6:55
+Jesus said unto the multitudes of the Jews: My flesh is meat indeed, and my blood is drink indeed.
+
+# Homily by S. Augustine, Bishop (Hom. 26 on John)
+
+Your fathers, he saith, ate manna in the wilderness, and died. Why ate and died? Because what they saw, they believed; what they saw not, they did not understand. Your fathers in this, that ye are like them. For, my brethren, so far as it regards this visible and corporal death, do we not die who eat the bread that cometh down from heaven? They died just as we must die, in regard, as I said, of the visible and carnal death of this body.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 540 (Tuesday within the Octave of Corpus Christi, Lesson ii)
+But as it regards that death from which the Lord deterreth us, the death by which their fathers died: Moses too ate manna, Aaron ate manna, Phinehas ate manna, many ate there, who pleased the Lord, and died not. Why? Because that visible food they spiritually understood, spiritually hungered after, spiritually tasted, that they might be spiritually filled. For we too at this day do receive visible food; but the Sacrament is one, the virtue of the Sacrament another.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 540 (Tuesday within the Octave of Corpus Christi, Lesson iii)
+How many receive from the altar, and die, yea, by receiving die? Whence the Apostle saith, Eateth and drinketh damnation to himself. It was not that the sop of the Lord was poison to Judas. And yet he received, and when he received, the enemy entered into him: not that he received an evil thing, but that he being evil did in evil wise receive what was good. Look to it, then, brethren, eat ye spiritually the heavenly bread, bring innocence to the altar. Your sins, though they be daily, at least let them not be deadly. Before ye approach the altar, mark well what ye say: Forgive us our debts, as we also forgive our debtors. Thou forgivest, thou shalt be forgiven: approach without fear: it is bread, not poison.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 539 (Tuesday within the Octave of Corpus Christi, R.R. v, vi & vii of the Feast, p. 527)
+@use proper/corpus-christi/responsory-v
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 539 (Tuesday within the Octave of Corpus Christi, R.R. v, vi & vii of the Feast, p. 527)
+@use proper/corpus-christi/responsory-vi
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 539 (Tuesday within the Octave of Corpus Christi, R.R. v, vi & vii of the Feast, p. 527)
+@use proper/corpus-christi/responsory-vii
