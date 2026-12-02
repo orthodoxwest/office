@@ -337,8 +337,8 @@ fn friday_substitutes_psalms_76_and_92_when_lauds_is_festal() {
     let ferial_psalms: Vec<&str> = kinds(&ferial, ElementType::Psalm).iter().map(|e| e.source_ref.as_str()).collect();
     assert!(ferial_psalms.contains(&"psalms/093") && ferial_psalms.contains(&"psalms/100"));
 
-    // Festal Friday (Christmas Day 2026-12-25 is a Friday): Psalms 76 and 92 replace 93 and 100.
-    let festal = compose(Date::new(2026, 12, 25), PrayerForm::Private).unwrap();
+    // Festal Friday on the weekday Psalter (Easter Friday): Psalms 76 and 92 replace 93 and 100.
+    let festal = compose(MoveableDates::compute(2026).easter.add_days(5), PrayerForm::Private).unwrap();
     let festal_psalms: Vec<&str> = kinds(&festal, ElementType::Psalm).iter().map(|e| e.source_ref.as_str()).collect();
     assert!(festal_psalms.contains(&"psalms/076") && festal_psalms.contains(&"psalms/092"));
     assert!(!festal_psalms.contains(&"psalms/093") && !festal_psalms.contains(&"psalms/100"));
@@ -711,6 +711,29 @@ fn common_of_saints_invitatories_hymns_and_epiphany_octave_gospel() {
     assert_eq!(n3_canticles(&ded), vec!["canticles/tobit-13b", "canticles/isaiah-2", "canticles/jeremiah-7"]);
     assert_eq!(n3_ant(&ded), "ordinary/matins/common-dedication-ant-13");
     assert_eq!(n3_vers(&ded), "ordinary/matins/common-dedication-versicle-3");
+
+    // Major Feasts of Our Lord: Christmas, Epiphany, and Easter Day.
+    let xmas = compose(Date::new(2026, 12, 25), PrayerForm::Private).unwrap();
+    assert_eq!(kinds(&xmas, ElementType::Psalm)[1].source_ref, "psalms/002");
+    assert_eq!(kinds(&xmas, ElementType::Psalm)[8].source_ref, "psalms/089");
+    assert_eq!(n3_canticles(&xmas), vec!["canticles/isaiah-9", "canticles/isaiah-26", "canticles/isaiah-66"]);
+    assert_eq!(n3_ant(&xmas), "ordinary/matins/christmas-ant-13");
+    assert_eq!(n3_vers(&xmas), "ordinary/matins/christmas-versicle-3");
+
+    let epiph = compose(Date::new(2026, 1, 6), PrayerForm::Private).unwrap();
+    assert_eq!(kinds(&epiph, ElementType::Psalm)[1].source_ref, "psalms/029");
+    assert_eq!(kinds(&epiph, ElementType::Psalm)[7].source_ref, "psalms/086");
+    assert_eq!(n3_canticles(&epiph), vec!["canticles/isaiah-9", "canticles/isaiah-26", "canticles/isaiah-66"]);
+    assert_eq!(n3_ant(&epiph), "ordinary/matins/epiphany-ant-13");
+    assert_eq!(n3_vers(&epiph), "ordinary/matins/epiphany-versicle-3");
+
+    let easter = compose(MoveableDates::compute(2026).easter, PrayerForm::Private).unwrap();
+    assert_eq!(kinds(&easter, ElementType::Psalm)[1].source_ref, "psalms/001");
+    assert_eq!(kinds(&easter, ElementType::Psalm)[7].source_ref, "psalms/030");
+    let easter_ants: Vec<&str> = kinds(&easter, ElementType::Antiphon).iter().map(|e| e.source_ref.as_str()).collect();
+    assert!(easter_ants.contains(&"ordinary/matins/easter-ant-1"));
+    assert!(easter_ants.contains(&"ordinary/matins/easter-ant-2"));
+    assert_eq!(n3_ant(&easter), "ordinary/matins/easter-ant-3");
 
     // Octave Day of the Epiphany (Jan 13): Matins Gospel (John 1:29-34).
     let jan13 = compose(Date::new(2026, 1, 13), PrayerForm::Private).unwrap();

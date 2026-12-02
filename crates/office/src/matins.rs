@@ -263,11 +263,12 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
     }
 
     // 2. First Nocturn (6 psalms, versicle, Lord's Prayer, Absolution, Lessons).
-    let common_psalmody = (form == MatinsForm::TwelveLesson).then(|| common_nocturn_psalmody(day, paschal)).flatten();
+    let common_psalmody = (form == MatinsForm::TwelveLesson).then(|| festal_nocturn_psalmody(day, paschal)).flatten();
     let mut n1 = Vec::new();
     let n1_psalms = common_psalmody.as_ref().map_or_else(|| nocturn_1_psalms(day, wd, t), |c| c.n1_psalms);
-    let n1_ants: &[(&'static str, usize)] = common_psalmody.as_ref().map_or_else(|| nocturn_1_antiphons(wd), |c| &c.n1_ants);
-    append_nocturn_psalmody(&mut n1, &n1_psalms, n1_ants, paschal, t);
+    let n1_ants: &[(&'static str, usize)] = common_psalmody.as_ref().map_or_else(|| nocturn_1_antiphons(wd), |c| c.n1_ants);
+    let n1_single_alleluia = paschal && !common_psalmody.as_ref().is_some_and(|c| c.keep_paschal_ants);
+    append_nocturn_psalmody(&mut n1, &n1_psalms, n1_ants, n1_single_alleluia, t);
     let n1_versicle = if let Some(c) = common_psalmody.as_ref() {
         c.n1_versicle
     } else if form == MatinsForm::TwelveLesson {
@@ -314,7 +315,9 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
     // 3. Second Nocturn (6 psalms + either Lessons V–VIII or Ferial Chapter, Versicle, Kyrie, Pater).
     let mut n2 = Vec::new();
     let n2_psalms = common_psalmody.as_ref().map_or_else(|| nocturn_2_psalms(day, wd, t), |c| c.n2_psalms);
-    let n2_single_alleluia = if common_psalmody.is_some() || wd == Weekday::Sunday {
+    let n2_single_alleluia = if let Some(c) = common_psalmody.as_ref() {
+        paschal && !c.keep_paschal_ants
+    } else if wd == Weekday::Sunday {
         paschal
     } else {
         // On weekdays Nocturn II is said under one "Alleluia" antiphon throughout the year
@@ -667,14 +670,94 @@ fn weekday_invitatory_ref(wd: Weekday) -> &'static str {
 
 struct CommonNocturnPsalmody {
     n1_psalms: [&'static str; 6],
-    n1_ants: [(&'static str, usize); 6],
+    n1_ants: &'static [(&'static str, usize)],
     n1_versicle: &'static str,
     n2_psalms: [&'static str; 6],
-    n2_ants: [(&'static str, usize); 6],
+    n2_ants: &'static [(&'static str, usize)],
     n2_versicle: &'static str,
     n3_canticles: [&'static str; 3],
     n3_ant: &'static str,
     n3_versicle: &'static str,
+    keep_paschal_ants: bool,
+}
+
+fn festal_nocturn_psalmody(day: &Day, paschal: bool) -> Option<CommonNocturnPsalmody> {
+    if let Some(id) = day.celebration.as_deref().map(|c| c.id.as_str()) {
+        match id {
+            "christmas" => {
+                return Some(CommonNocturnPsalmody {
+                    n1_psalms: ["psalms/002", "psalms/019", "psalms/024", "psalms/045", "psalms/048", "psalms/072"],
+                    n1_ants: &[
+                        ("ordinary/matins/christmas-ant-1", 1),
+                        ("ordinary/matins/christmas-ant-2", 1),
+                        ("ordinary/matins/christmas-ant-3", 1),
+                        ("ordinary/matins/christmas-ant-4", 1),
+                        ("ordinary/matins/christmas-ant-5", 1),
+                        ("ordinary/matins/christmas-ant-6", 1),
+                    ],
+                    n1_versicle: "ordinary/matins/christmas-versicle-1",
+                    n2_psalms: ["psalms/085", "psalms/089", "psalms/096", "psalms/097", "psalms/098", "psalms/099"],
+                    n2_ants: &[
+                        ("ordinary/matins/christmas-ant-7", 1),
+                        ("ordinary/matins/christmas-ant-8", 1),
+                        ("ordinary/matins/christmas-ant-9", 1),
+                        ("ordinary/matins/christmas-ant-10", 1),
+                        ("ordinary/matins/christmas-ant-11", 1),
+                        ("ordinary/matins/christmas-ant-12", 1),
+                    ],
+                    n2_versicle: "ordinary/matins/christmas-versicle-2",
+                    n3_canticles: ["canticles/isaiah-9", "canticles/isaiah-26", "canticles/isaiah-66"],
+                    n3_ant: "ordinary/matins/christmas-ant-13",
+                    n3_versicle: "ordinary/matins/christmas-versicle-3",
+                    keep_paschal_ants: false,
+                });
+            }
+            "epiphany" | "octave-day-epiphany" => {
+                return Some(CommonNocturnPsalmody {
+                    n1_psalms: ["psalms/029", "psalms/046", "psalms/047", "psalms/048", "psalms/066", "psalms/072"],
+                    n1_ants: &[
+                        ("ordinary/matins/epiphany-ant-1", 1),
+                        ("ordinary/matins/epiphany-ant-2", 1),
+                        ("ordinary/matins/epiphany-ant-3", 1),
+                        ("ordinary/matins/christmas-ant-5", 1),
+                        ("ordinary/matins/epiphany-ant-5", 1),
+                        ("ordinary/matins/epiphany-ant-6", 1),
+                    ],
+                    n1_versicle: "ordinary/matins/epiphany-versicle-1",
+                    n2_psalms: ["psalms/086", "psalms/087", "psalms/096", "psalms/097", "psalms/098", "psalms/099"],
+                    n2_ants: &[
+                        ("ordinary/matins/epiphany-ant-7", 1),
+                        ("ordinary/matins/epiphany-ant-8", 1),
+                        ("ordinary/matins/epiphany-ant-9", 1),
+                        ("ordinary/matins/epiphany-ant-10", 1),
+                        ("ordinary/matins/christmas-ant-11", 1),
+                        ("ordinary/matins/epiphany-ant-12", 1),
+                    ],
+                    n2_versicle: "ordinary/matins/epiphany-versicle-2",
+                    n3_canticles: ["canticles/isaiah-9", "canticles/isaiah-26", "canticles/isaiah-66"],
+                    n3_ant: "ordinary/matins/epiphany-ant-13",
+                    n3_versicle: "ordinary/matins/epiphany-versicle-3",
+                    keep_paschal_ants: false,
+                });
+            }
+            "easter-sunday" => {
+                return Some(CommonNocturnPsalmody {
+                    n1_psalms: ["psalms/001", "psalms/002", "psalms/008", "psalms/016", "psalms/024", "psalms/028"],
+                    n1_ants: &[("ordinary/matins/easter-ant-1", 6)],
+                    n1_versicle: "ordinary/matins/nocturn-1-versicle-paschal",
+                    n2_psalms: ["psalms/030", "psalms/064", "psalms/066", "psalms/076", "psalms/088", "psalms/108"],
+                    n2_ants: &[("ordinary/matins/easter-ant-2", 6)],
+                    n2_versicle: "ordinary/matins/nocturn-2-versicle-paschal",
+                    n3_canticles: ["canticles/isaiah-63", "canticles/hosea-6", "canticles/zephaniah-3"],
+                    n3_ant: "ordinary/matins/easter-ant-3",
+                    n3_versicle: "ordinary/matins/nocturn-3-versicle-paschal",
+                    keep_paschal_ants: true,
+                });
+            }
+            _ => {}
+        }
+    }
+    common_nocturn_psalmody(day, paschal)
 }
 
 fn common_nocturn_psalmody(day: &Day, paschal: bool) -> Option<CommonNocturnPsalmody> {
@@ -685,7 +768,7 @@ fn common_nocturn_psalmody(day: &Day, paschal: bool) -> Option<CommonNocturnPsal
     match cat {
         Category::Apostle | Category::Evangelist => Some(CommonNocturnPsalmody {
             n1_psalms: ["psalms/019", "psalms/034", "psalms/045", "psalms/047", "psalms/061", "psalms/064"],
-            n1_ants: [
+            n1_ants: &[
                 ("ordinary/matins/common-apostles-ant-1", 1),
                 ("ordinary/matins/common-apostles-ant-2", 1),
                 ("ordinary/matins/common-apostles-ant-3", 1),
@@ -695,7 +778,7 @@ fn common_nocturn_psalmody(day: &Day, paschal: bool) -> Option<CommonNocturnPsal
             ],
             n1_versicle: "ordinary/matins/common-apostles-versicle-1",
             n2_psalms: ["psalms/075", "psalms/096", "psalms/097", "psalms/098", "psalms/099", "psalms/101"],
-            n2_ants: [
+            n2_ants: &[
                 ("ordinary/matins/common-apostles-ant-7", 1),
                 ("ordinary/matins/common-apostles-ant-8", 1),
                 ("ordinary/matins/common-apostles-ant-9", 1),
@@ -711,10 +794,11 @@ fn common_nocturn_psalmody(day: &Day, paschal: bool) -> Option<CommonNocturnPsal
             } else {
                 "ordinary/matins/common-apostles-versicle-3"
             },
+            keep_paschal_ants: false,
         }),
         Category::Martyr | Category::BishopMartyr => Some(CommonNocturnPsalmody {
             n1_psalms: ["psalms/001", "psalms/002", "psalms/004", "psalms/005", "psalms/008", "psalms/011"],
-            n1_ants: [
+            n1_ants: &[
                 ("ordinary/matins/common-martyr-ant-1", 1),
                 ("ordinary/matins/common-martyr-ant-2", 1),
                 ("ordinary/matins/common-martyr-ant-3", 1),
@@ -724,7 +808,7 @@ fn common_nocturn_psalmody(day: &Day, paschal: bool) -> Option<CommonNocturnPsal
             ],
             n1_versicle: "ordinary/matins/common-martyr-versicle-1",
             n2_psalms: ["psalms/015", "psalms/021", "psalms/024", "psalms/064", "psalms/065", "psalms/092"],
-            n2_ants: [
+            n2_ants: &[
                 ("ordinary/matins/common-martyr-ant-7", 1),
                 ("ordinary/matins/common-martyr-ant-8", 1),
                 ("ordinary/matins/common-martyr-ant-9", 1),
@@ -740,10 +824,11 @@ fn common_nocturn_psalmody(day: &Day, paschal: bool) -> Option<CommonNocturnPsal
             } else {
                 "ordinary/matins/common-martyr-versicle-3"
             },
+            keep_paschal_ants: false,
         }),
         Category::Martyrs => Some(CommonNocturnPsalmody {
             n1_psalms: ["psalms/001", "psalms/002", "psalms/011", "psalms/015", "psalms/016", "psalms/024"],
-            n1_ants: [
+            n1_ants: &[
                 ("ordinary/matins/common-martyrs-ant-1", 1),
                 ("ordinary/matins/common-martyrs-ant-2", 1),
                 ("ordinary/matins/common-martyrs-ant-3", 1),
@@ -753,7 +838,7 @@ fn common_nocturn_psalmody(day: &Day, paschal: bool) -> Option<CommonNocturnPsal
             ],
             n1_versicle: "ordinary/matins/common-martyrs-versicle-1",
             n2_psalms: ["psalms/033", "psalms/034", "psalms/046", "psalms/061", "psalms/064", "psalms/079"],
-            n2_ants: [
+            n2_ants: &[
                 ("ordinary/matins/common-martyrs-ant-7", 1),
                 ("ordinary/matins/common-martyrs-ant-8", 1),
                 ("ordinary/matins/common-martyrs-ant-9", 1),
@@ -769,10 +854,11 @@ fn common_nocturn_psalmody(day: &Day, paschal: bool) -> Option<CommonNocturnPsal
             } else {
                 "ordinary/matins/common-martyrs-versicle-3"
             },
+            keep_paschal_ants: false,
         }),
         Category::ConfessorBishop | Category::ConfessorDoctor | Category::Confessor => Some(CommonNocturnPsalmody {
             n1_psalms: ["psalms/001", "psalms/002", "psalms/004", "psalms/005", "psalms/008", "psalms/011"],
-            n1_ants: [
+            n1_ants: &[
                 ("ordinary/matins/common-confessor-ant-1", 1),
                 ("ordinary/matins/common-confessor-ant-2", 1),
                 ("ordinary/matins/common-confessor-ant-3", 1),
@@ -782,7 +868,7 @@ fn common_nocturn_psalmody(day: &Day, paschal: bool) -> Option<CommonNocturnPsal
             ],
             n1_versicle: "ordinary/matins/common-confessor-versicle-1",
             n2_psalms: ["psalms/015", "psalms/021", "psalms/024", "psalms/096", "psalms/097", "psalms/098"],
-            n2_ants: [
+            n2_ants: &[
                 ("ordinary/matins/common-confessor-ant-7", 1),
                 ("ordinary/matins/common-confessor-ant-8", 1),
                 ("ordinary/matins/common-confessor-ant-9", 1),
@@ -798,10 +884,11 @@ fn common_nocturn_psalmody(day: &Day, paschal: bool) -> Option<CommonNocturnPsal
             } else {
                 "ordinary/matins/common-confessor-versicle-3"
             },
+            keep_paschal_ants: false,
         }),
         Category::BlessedVirgin => Some(CommonNocturnPsalmody {
             n1_psalms: ["psalms/008", "psalms/019", "psalms/024", "psalms/045", "psalms/046", "psalms/048"],
-            n1_ants: [
+            n1_ants: &[
                 ("ordinary/matins/common-bvm-ant-1", 1),
                 ("ordinary/matins/common-bvm-ant-2", 1),
                 ("ordinary/matins/common-bvm-ant-3", 1),
@@ -811,7 +898,7 @@ fn common_nocturn_psalmody(day: &Day, paschal: bool) -> Option<CommonNocturnPsal
             ],
             n1_versicle: "ordinary/matins/common-bvm-versicle-1",
             n2_psalms: ["psalms/085", "psalms/087", "psalms/096", "psalms/097", "psalms/098", "psalms/099"],
-            n2_ants: [
+            n2_ants: &[
                 ("ordinary/matins/common-bvm-ant-7", 1),
                 ("ordinary/matins/common-bvm-ant-8", 1),
                 ("ordinary/matins/common-bvm-ant-9", 1),
@@ -823,26 +910,36 @@ fn common_nocturn_psalmody(day: &Day, paschal: bool) -> Option<CommonNocturnPsal
             n3_canticles: ["canticles/sirach-39", "canticles/isaiah-61b", "canticles/isaiah-62"],
             n3_ant: "ordinary/matins/common-bvm-ant-13",
             n3_versicle: "ordinary/matins/common-bvm-versicle-3",
+            keep_paschal_ants: false,
         }),
         Category::Virgin | Category::VirginMartyr | Category::HolyWoman => {
-            let (ant2, ant13) = if cat == Category::HolyWoman {
-                ("ordinary/matins/common-holy-women-ant-2", "ordinary/matins/common-holy-women-ant-13")
+            const VIRGIN_N1_ANTS: &[(&str, usize)] = &[
+                ("ordinary/matins/common-virgin-ant-1", 1),
+                ("ordinary/matins/common-virgin-ant-2", 1),
+                ("ordinary/matins/common-virgin-ant-3", 1),
+                ("ordinary/matins/common-virgin-ant-4", 1),
+                ("ordinary/matins/common-virgin-ant-5", 1),
+                ("ordinary/matins/common-virgin-ant-6", 1),
+            ];
+            const HOLY_WOMAN_N1_ANTS: &[(&str, usize)] = &[
+                ("ordinary/matins/common-virgin-ant-1", 1),
+                ("ordinary/matins/common-holy-women-ant-2", 1),
+                ("ordinary/matins/common-virgin-ant-3", 1),
+                ("ordinary/matins/common-virgin-ant-4", 1),
+                ("ordinary/matins/common-virgin-ant-5", 1),
+                ("ordinary/matins/common-virgin-ant-6", 1),
+            ];
+            let (n1_ants, ant13) = if cat == Category::HolyWoman {
+                (HOLY_WOMAN_N1_ANTS, "ordinary/matins/common-holy-women-ant-13")
             } else {
-                ("ordinary/matins/common-virgin-ant-2", "ordinary/matins/common-virgin-ant-13")
+                (VIRGIN_N1_ANTS, "ordinary/matins/common-virgin-ant-13")
             };
             Some(CommonNocturnPsalmody {
                 n1_psalms: ["psalms/008", "psalms/019", "psalms/024", "psalms/045", "psalms/046", "psalms/048"],
-                n1_ants: [
-                    ("ordinary/matins/common-virgin-ant-1", 1),
-                    (ant2, 1),
-                    ("ordinary/matins/common-virgin-ant-3", 1),
-                    ("ordinary/matins/common-virgin-ant-4", 1),
-                    ("ordinary/matins/common-virgin-ant-5", 1),
-                    ("ordinary/matins/common-virgin-ant-6", 1),
-                ],
+                n1_ants,
                 n1_versicle: "ordinary/matins/common-bvm-versicle-1",
                 n2_psalms: ["psalms/085", "psalms/087", "psalms/096", "psalms/097", "psalms/098", "psalms/099"],
-                n2_ants: [
+                n2_ants: &[
                     ("ordinary/matins/common-virgin-ant-7", 1),
                     ("ordinary/matins/common-virgin-ant-8", 1),
                     ("ordinary/matins/common-virgin-ant-9", 1),
@@ -854,11 +951,12 @@ fn common_nocturn_psalmody(day: &Day, paschal: bool) -> Option<CommonNocturnPsal
                 n3_canticles: ["canticles/sirach-39", "canticles/isaiah-61b", "canticles/isaiah-62"],
                 n3_ant: ant13,
                 n3_versicle: "ordinary/matins/common-bvm-versicle-3",
+                keep_paschal_ants: false,
             })
         }
         Category::Dedication => Some(CommonNocturnPsalmody {
             n1_psalms: ["psalms/005", "psalms/011", "psalms/024", "psalms/029", "psalms/046", "psalms/048"],
-            n1_ants: [
+            n1_ants: &[
                 ("ordinary/matins/common-dedication-ant-1", 1),
                 ("ordinary/matins/common-dedication-ant-2", 1),
                 ("ordinary/matins/common-dedication-ant-3", 1),
@@ -868,7 +966,7 @@ fn common_nocturn_psalmody(day: &Day, paschal: bool) -> Option<CommonNocturnPsal
             ],
             n1_versicle: "ordinary/matins/common-dedication-versicle-1",
             n2_psalms: ["psalms/084", "psalms/087", "psalms/088", "psalms/091", "psalms/096", "psalms/099"],
-            n2_ants: [
+            n2_ants: &[
                 ("ordinary/matins/common-dedication-ant-7", 1),
                 ("ordinary/matins/common-dedication-ant-8", 1),
                 ("ordinary/matins/common-dedication-ant-9", 1),
@@ -880,6 +978,7 @@ fn common_nocturn_psalmody(day: &Day, paschal: bool) -> Option<CommonNocturnPsal
             n3_canticles: ["canticles/tobit-13b", "canticles/isaiah-2", "canticles/jeremiah-7"],
             n3_ant: "ordinary/matins/common-dedication-ant-13",
             n3_versicle: "ordinary/matins/common-dedication-versicle-3",
+            keep_paschal_ants: false,
         }),
         Category::Lord | Category::Angel | Category::Feria | Category::Sunday => None,
     }
@@ -1687,7 +1786,44 @@ pub const REQUIRED_MATINS_KEYS: &[&str] = &[
     "canticles/tobit-13b",
     "canticles/isaiah-2",
     "canticles/jeremiah-7",
+    "canticles/isaiah-9",
+    "canticles/isaiah-26",
+    "canticles/isaiah-66",
+    "ordinary/matins/christmas-ant-1",
+    "ordinary/matins/christmas-ant-2",
+    "ordinary/matins/christmas-ant-3",
+    "ordinary/matins/christmas-ant-4",
+    "ordinary/matins/christmas-ant-5",
+    "ordinary/matins/christmas-ant-6",
+    "ordinary/matins/christmas-versicle-1",
+    "ordinary/matins/christmas-ant-7",
+    "ordinary/matins/christmas-ant-8",
+    "ordinary/matins/christmas-ant-9",
+    "ordinary/matins/christmas-ant-10",
+    "ordinary/matins/christmas-ant-11",
+    "ordinary/matins/christmas-ant-12",
+    "ordinary/matins/christmas-versicle-2",
+    "ordinary/matins/christmas-ant-13",
+    "ordinary/matins/christmas-versicle-3",
+    "ordinary/matins/epiphany-ant-1",
+    "ordinary/matins/epiphany-ant-2",
+    "ordinary/matins/epiphany-ant-3",
+    "ordinary/matins/epiphany-ant-5",
+    "ordinary/matins/epiphany-ant-6",
+    "ordinary/matins/epiphany-versicle-1",
+    "ordinary/matins/epiphany-ant-7",
+    "ordinary/matins/epiphany-ant-8",
+    "ordinary/matins/epiphany-ant-9",
+    "ordinary/matins/epiphany-ant-10",
+    "ordinary/matins/epiphany-ant-12",
+    "ordinary/matins/epiphany-versicle-2",
+    "ordinary/matins/epiphany-ant-13",
+    "ordinary/matins/epiphany-versicle-3",
+    "ordinary/matins/easter-ant-1",
+    "ordinary/matins/easter-ant-2",
+    "ordinary/matins/easter-ant-3",
     "psalms/088",
+    "psalms/089",
     "psalms/091",
     "canticles/isaiah-61a",
     "canticles/wisdom-3a",

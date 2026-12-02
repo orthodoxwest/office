@@ -2139,3 +2139,149 @@ Jacob saw a ladder, * and the top of it reached to heaven, and behold the Angels
 # SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 104*
 V. This is the house of the Lord, strongly built.
 R. It is well founded upon a sure rock.
+
+# --- Major Feasts of Our Lord: Nativity, Epiphany, Easter ---
+
+# The Nativity of Our Lord (pp. 150-162)
+
+[christmas-ant-1]
+# SOURCE: 1662 Book of Common Prayer (Psalm 2:7); St. Benedict Breviary p. 150
+The Lord said unto me: * Thou art my Son, this day have I begotten thee.
+
+[christmas-ant-2]
+# SOURCE: 1662 Book of Common Prayer (Psalm 19:5); St. Benedict Breviary p. 151
+The Lord cometh forth * as a bridegroom out of his chamber.
+
+[christmas-ant-3]
+# SOURCE: 1662 Book of Common Prayer (Psalm 24:7); St. Benedict Breviary p. 152
+Be ye lift up, * ye everlasting doors, and the King of glory shall come in.
+
+[christmas-ant-4]
+# SOURCE: 1662 Book of Common Prayer (Psalm 45:3); St. Benedict Breviary p. 152
+Full of grace * are thy lips, because God hath blessed thee for ever.
+
+[christmas-ant-5]
+# SOURCE: 1662 Book of Common Prayer (Psalm 48:8); St. Benedict Breviary p. 153
+We wait * for thy loving-kindness, O God, in the midst of thy temple.
+
+[christmas-ant-6]
+# SOURCE: 1662 Book of Common Prayer (Psalm 72:7); St. Benedict Breviary p. 153
+In the time of the Lord * there shall be abundance of peace, and he shall reign.
+
+[christmas-versicle-1]
+# SOURCE: 1662 Book of Common Prayer (Psalm 19:5); St. Benedict Breviary p. 154
+V. The Lord cometh forth.
+R. As a bridegroom out of his chamber.
+
+[christmas-ant-7]
+# SOURCE: 1662 Book of Common Prayer (Psalm 85:11); St. Benedict Breviary p. 156
+Truth * hath flourished out of the earth, and righteousness hath looked down from heaven.
+
+[christmas-ant-8]
+# SOURCE: 1662 Book of Common Prayer (Psalm 89:27); St. Benedict Breviary p. 156
+He shall call me, * alleluia; thou art my Father, alleluia.
+
+[christmas-ant-9]
+# SOURCE: 1662 Book of Common Prayer (Psalm 96:11, 13); St. Benedict Breviary p. 158
+Let the heavens rejoice * and let the earth be glad before the face of the Lord, for he cometh.
+
+[christmas-ant-10]
+# SOURCE: Traditional Western Breviary (John 1:1); St. Benedict Breviary p. 158
+In the beginning * and before all ages was God the Word: he is born unto us, the Saviour of the world.
+
+[christmas-ant-11]
+# SOURCE: 1662 Book of Common Prayer (Psalm 98:3); St. Benedict Breviary p. 158
+The Lord declared, * alleluia, his salvation, alleluia.
+
+[christmas-ant-12]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 158
+The choir of Angels * singeth to the new-born Lord, saying: salvation to our God, alleluia.
+
+[christmas-versicle-2]
+# SOURCE: 1662 Book of Common Prayer (Psalm 45:3); St. Benedict Breviary p. 159
+V. Thou art fairer than the children of men.
+R. Full of grace are thy lips.
+
+[christmas-ant-13]
+# SOURCE: King James Version (Isaiah 9:6); St. Benedict Breviary p. 160
+Unto us a little Child * is born to-day: and he shall be called the mighty God, alleluia, alleluia.
+
+[christmas-versicle-3]
+# SOURCE: 1662 Book of Common Prayer (Psalm 89:27); St. Benedict Breviary p. 162
+V. He shall call me, alleluia.
+R. Thou art my Father, alleluia.
+
+# The Epiphany of Our Lord (pp. 217-225)
+
+[epiphany-ant-1]
+# SOURCE: 1662 Book of Common Prayer (Psalm 29:1-2); St. Benedict Breviary p. 217
+Bring unto the Lord, * O ye mighty; worship the Lord with holy worship.
+
+[epiphany-ant-2]
+# SOURCE: 1662 Book of Common Prayer (Psalm 46:4); St. Benedict Breviary p. 218
+The rivers of the flood thereof * shall make glad, alleluia, the city of God, alleluia.
+
+[epiphany-ant-3]
+# SOURCE: 1662 Book of Common Prayer (Psalm 47:6-7); St. Benedict Breviary p. 218
+O sing praises, * sing praises unto our God, O sing praises, sing praises unto our King with understanding.
+
+[epiphany-ant-5]
+# SOURCE: 1662 Book of Common Prayer (Psalm 66:3); St. Benedict Breviary p. 219
+All the world * shall worship thee, sing of thee, and praise thy Name, O Lord.
+
+[epiphany-ant-6]
+# SOURCE: 1662 Book of Common Prayer (Psalm 72:10); St. Benedict Breviary p. 220
+The kings of Tharsis * and of the isles shall give presents to the Lord the King.
+
+[epiphany-versicle-1]
+# SOURCE: 1662 Book of Common Prayer (Psalm 66:3); St. Benedict Breviary p. 221
+V. All the world shall worship thee and sing of thee.
+R. And shall praise thy Name, O Lord.
+
+[epiphany-ant-7]
+# SOURCE: 1662 Book of Common Prayer (Psalm 86:9); St. Benedict Breviary p. 222
+All nations * whom thou hast made shall come and worship thee, O Lord.
+
+[epiphany-ant-8]
+# SOURCE: 1662 Book of Common Prayer (Psalm 87:5); St. Benedict Breviary p. 223
+He was born * in her, and the Most High shall stablish her.
+
+[epiphany-ant-9]
+# SOURCE: 1662 Book of Common Prayer (Psalm 96:9); St. Benedict Breviary p. 223
+O worship the Lord, * alleluia, in the beauty of holiness, alleluia.
+
+[epiphany-ant-10]
+# SOURCE: 1662 Book of Common Prayer (Psalm 97:7); St. Benedict Breviary p. 223
+Worship * him, alleluia, all ye gods, alleluia.
+
+[epiphany-ant-12]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 223
+Three are the gifts * which the wise men presented unto the Lord, gold, frankincense and myrrh: to the Son of God, to the mighty King, alleluia.
+
+[epiphany-versicle-2]
+# SOURCE: 1662 Book of Common Prayer (Psalm 72:10); St. Benedict Breviary p. 223
+V. The kings of Tharsis and of the isles shall give presents.
+R. The kings of Arabia and Saba shall bring gifts.
+
+[epiphany-ant-13]
+# SOURCE: King James Version (Isaiah 60:14); St. Benedict Breviary p. 225
+They that despised thee * shall come unto thee, and shall bow themselves down at the soles of thy feet.
+
+[epiphany-versicle-3]
+# SOURCE: 1662 Book of Common Prayer (Psalm 96:9); St. Benedict Breviary p. 225
+V. O worship the Lord, alleluia.
+R. In the beauty of holiness, alleluia.
+
+# Easter Day (pp. 399-408)
+
+[easter-ant-1]
+# SOURCE: Traditional Western Breviary (Exodus 3:14, Psalm 1:1-2); St. Benedict Breviary p. 399
+I am that I am, * and my counsel is not with the ungodly, but my delight is in the law of the Lord, alleluia.
+
+[easter-ant-2]
+# SOURCE: 1662 Book of Common Prayer (Psalm 76:8-9); St. Benedict Breviary p. 403
+The earth trembled * and was still, when God arose to judgment, alleluia.
+
+[easter-ant-3]
+# SOURCE: King James Version (Mark 16:6); St. Benedict Breviary p. 408
+Be not affrighted, * ye seek Jesus of Nazareth, which was crucified: he is risen, he is not here, alleluia.
