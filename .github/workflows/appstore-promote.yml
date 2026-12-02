@@ -7,7 +7,8 @@ name: Submit to the App Store
 # Daily: unless a version is already with Apple or waiting to be released, the newest valid build
 # that was uploaded at least 24 hours before (a soak for master's CI and snapshot checks) and has
 # a higher version than the App Store's is submitted. TestFlight's beta review and testers play
-# no part. Once approved it is released by itself, in Apple's seven-day phased release. A
+# no part. Once approved it is released by itself, in Apple's seven-day phased release, which is
+# finished when the next version is submitted. A
 # rejection stops the daily runs until a person has read Apple's reasons. Scheduled runs use the `appstore-auto` environment, with no reviewer.
 #
 # A manual run submits a build now (the newest valid one, of any age, unless a build number is
