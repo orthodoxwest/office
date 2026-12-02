@@ -895,3 +895,73 @@ fn the_hymn_is_headed_once() {
     assert_eq!(section.label, "");
     assert!(hour.sections.iter().all(|s| s.label != "Hymn"));
 }
+
+mod lesson_tiers {
+    use calendar::{Category, Season};
+
+    use crate::matins::resolve_matins_slot;
+    use crate::testutil::{celebrating, date, day, feast, texts};
+
+    fn martyr(proper_name: Option<&str>) -> crate::Day {
+        let mut f = feast("st-test", Some(Category::Martyr));
+        f.proper_name = proper_name.map(str::to_string);
+        celebrating(date(2026, 8, 10), Season::Pentecost, f)
+    }
+
+    #[test]
+    fn proper_outranks_common_and_seasonal() {
+        let t = texts(&[
+            ("proper/st-test/lesson-v", "Proper five."),
+            ("commons/martyr/lesson-v", "Common five."),
+            ("seasonal/pentecost/lesson-v", "Seasonal five."),
+        ]);
+        let (text, key) = resolve_matins_slot(&martyr(None), "lesson-v", &t);
+        assert_eq!((text.as_str(), key.as_str()), ("Proper five.", "proper/st-test/lesson-v"));
+    }
+
+    #[test]
+    fn common_fills_what_the_proper_lacks_and_names_the_saint() {
+        let t = texts(&[
+            ("commons/martyr/lesson-vi", "!Sermon\nN. was crowned."),
+            ("commons/martyr/responsory-v", "R. N. the martyr * prayeth.\nV. For us.\nR. prayeth."),
+        ]);
+        let day = martyr(Some("Lawrence"));
+        let (lesson, key) = resolve_matins_slot(&day, "lesson-vi", &t);
+        assert_eq!(key, "commons/martyr/lesson-vi");
+        assert_eq!(lesson, "!Sermon\nLawrence was crowned.");
+        let (resp, _) = resolve_matins_slot(&day, "responsory-v", &t);
+        assert!(resp.starts_with("R. Lawrence the martyr"), "{resp}");
+        // With no ProperName the name is derived from the title, as the invitatory's is.
+        let mut f = feast("st-test", Some(Category::Martyr));
+        f.name = "St. Vitus, Martyr".to_string();
+        let day = celebrating(date(2026, 6, 15), Season::Pentecost, f);
+        assert!(resolve_matins_slot(&day, "lesson-vi", &t).0.contains("Vitus was crowned."));
+    }
+
+    #[test]
+    fn paschal_common_replaces_the_common_in_eastertide() {
+        let t = texts(&[("commons/martyr/lesson-v", "Out of Paschaltide."), ("commons/martyr-paschal/lesson-v", "In Paschaltide.")]);
+        let day = celebrating(date(2026, 4, 23), Season::Easter, feast("st-test", Some(Category::Martyr)));
+        assert_eq!(resolve_matins_slot(&day, "lesson-v", &t).0, "In Paschaltide.");
+    }
+
+    #[test]
+    fn seasonal_weekday_appointment_serves_a_feria_and_a_missing_slot_stays_empty() {
+        let t = texts(&[("seasonal/lent/lesson-ix", "Lenten Gospel homily.")]);
+        let feria = day(date(2026, 3, 3), Season::Lent);
+        assert_eq!(resolve_matins_slot(&feria, "lesson-ix", &t).0, "Lenten Gospel homily.");
+        assert_eq!(resolve_matins_slot(&feria, "lesson-x", &t), (String::new(), String::new()));
+        // A saint's feast does not take the season's homily.
+        let saint = celebrating(date(2026, 3, 3), Season::Lent, feast("st-test", Some(Category::Martyr)));
+        assert!(resolve_matins_slot(&saint, "lesson-ix", &t).0.is_empty());
+    }
+
+    #[test]
+    fn omit_ends_the_search() {
+        let t = texts(&[("proper/st-test/lesson-v", "@omit"), ("commons/martyr/lesson-v", "Common five.")]);
+        let (text, _) = resolve_matins_slot(&martyr(None), "lesson-v", &t);
+        assert!(corpus::is_omitted(&text), "{text}");
+        let t = texts(&[("commons/martyr/lesson-v", "@omit"), ("seasonal/pentecost/lesson-v", "Seasonal.")]);
+        assert!(corpus::is_omitted(&resolve_matins_slot(&martyr(None), "lesson-v", &t).0));
+    }
+}
