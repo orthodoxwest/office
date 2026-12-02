@@ -619,22 +619,36 @@ fn compose_tenebrae(hour: &mut OfficeHour, day: &Day, t: &OfficeTexts) {
         let pater = HourElement { kind: "secret-prayer".into(), reference: OUR_FATHER.into() };
         append_hour_element(&mut elems, day, "matins", &pater, t);
 
-        if let Some(keys) = nocturn.lesson_keys {
-            for (&num, &key) in nocturn.lessons.iter().zip(keys.iter()) {
-                let roman = roman_lesson(num);
-                elems.push(lesson_element_numbered(&text_of(t, key), key, roman));
-                elems.push(numbered_rubric(RESPONSORY_PLACEHOLDER, &roman.to_uppercase(), t));
+        let mut first_missing = true;
+        for (i, &num) in nocturn.lessons.iter().enumerate() {
+            let roman = roman_lesson(num);
+            let lesson_slot = format!("lesson-{roman}");
+            let (mut lesson_text, mut lesson_src) = crate::proper::lookup_feast_proper_text(day, "matins", &lesson_slot, t);
+            if (lesson_text.is_empty() || corpus::is_omitted(&lesson_text))
+                && let Some(keys) = nocturn.lesson_keys
+            {
+                let key = keys[i];
+                let text = t.get(key);
+                if !text.is_empty() && !corpus::is_omitted(text) {
+                    lesson_text = text.to_string();
+                    lesson_src = key.to_string();
+                }
             }
-        } else {
-            for (i, &num) in nocturn.lessons.iter().enumerate() {
-                let numeral = roman_lesson(num).to_uppercase();
+            let numeral = roman.to_uppercase();
+            if !lesson_text.is_empty() && !corpus::is_omitted(&lesson_text) {
+                elems.push(lesson_element_numbered(&lesson_text, &lesson_src, roman));
+            } else {
                 let mut place = numbered_rubric(LESSON_PLACEHOLDER, &numeral, t);
-                if i == 0 {
+                if first_missing && nocturn.lesson_keys.is_none() {
                     place.text = format!("{TENEBRAE_AUGUSTINE_NOTE} {}", place.text);
                 }
+                first_missing = false;
                 elems.push(place);
-                elems.push(numbered_rubric(RESPONSORY_PLACEHOLDER, &numeral, t));
             }
+
+            let resp_slot = format!("responsory-{roman}");
+            let (resp_text, resp_src) = crate::proper::lookup_feast_proper_text(day, "matins", &resp_slot, t);
+            push_responsory_or_placeholder(&mut elems, resp_text, resp_src, resp_slot, &numeral, t);
         }
         hour.sections.push(OfficeSection { label: nocturn.label.into(), collapsible: false, bare: true, elements: elems });
     }
@@ -727,6 +741,15 @@ pub(crate) fn resolve_matins_slot(day: &Day, slot: &str, t: &OfficeTexts) -> (St
             return (crate::proper::substitute_proper_name(&text, &name), key);
         }
     }
+    if let Some(week) = &day.temporal_week_id
+        && day.date.weekday() != Weekday::Sunday
+    {
+        let key = format!("proper/{week}/{slot}-{}", day.civil_weekday_name());
+        let text = t.get(&key);
+        if !text.is_empty() {
+            return (text.to_string(), key);
+        }
+    }
     if is_temporal_or_octave_day(day) && crate::proper::seasonal_appointment_applies(day, "matins", slot, t) {
         return crate::proper::lookup_seasonal_text(day, "matins", slot, t);
     }
@@ -777,18 +800,22 @@ fn append_lessons_or_blessings(
         elems.push(plain_element(ElementType::Versicle, TU_AUTEM, t));
         let resp_slot = format!("responsory-{roman}");
         let (resp_text, resp_src) = resolve_matins_slot(day, &resp_slot, t);
-        if !resp_text.is_empty() && !corpus::is_omitted(&resp_text) {
-            let mut r = OfficeElement::new(ElementType::Responsory, resp_text);
-            r.slot_ref = resp_slot;
-            r.source_ref = resp_src.clone();
-            r.source_refs = vec![resp_src];
-            elems.push(r);
-        } else {
-            elems.push(numbered_rubric(RESPONSORY_PLACEHOLDER, &numeral, t));
-        }
+        push_responsory_or_placeholder(elems, resp_text, resp_src, resp_slot, &numeral, t);
     }
     if !found_any && let Some(i) = first_placeholder {
         elems[i].text = format!("{missing_note} {}", elems[i].text);
+    }
+}
+
+fn push_responsory_or_placeholder(elems: &mut Vec<OfficeElement>, text: String, src: String, slot: String, numeral: &str, t: &OfficeTexts) {
+    if !text.is_empty() && !corpus::is_omitted(&text) {
+        let mut r = OfficeElement::new(ElementType::Responsory, text);
+        r.slot_ref = slot;
+        r.source_ref = src.clone();
+        r.source_refs = vec![src];
+        elems.push(r);
+    } else {
+        elems.push(numbered_rubric(RESPONSORY_PLACEHOLDER, numeral, t));
     }
 }
 

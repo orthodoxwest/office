@@ -965,3 +965,70 @@ mod lesson_tiers {
         assert!(corpus::is_omitted(&resolve_matins_slot(&martyr(None), "lesson-v", &t).0));
     }
 }
+
+mod milestone_2_wiring {
+    use calendar::{Category, Date, MoveableDates, Season};
+    use liturgy::{ElementType, PrayerForm};
+
+    use super::{compose, kinds, year_days};
+    use crate::matins::resolve_matins_slot;
+    use crate::testutil::{celebrating, date, day, feast, texts};
+
+    #[test]
+    fn tenebrae_resolves_proper_nocturn_ii_lessons_and_responsories_with_todo_fallback() {
+        let maundy_date = MoveableDates::compute(2026).good_friday.add_days(-1);
+        let maundy = compose(maundy_date, PrayerForm::Private).unwrap();
+        let n2 = maundy.sections.iter().find(|s| s.label == "Second Nocturn").unwrap();
+        assert!(
+            n2.elements.iter().any(|e| e.text.contains("[Preview TODO: Lessons IV–VI")),
+            "expected TODO fallback when proper/holy-thursday/lesson-iv is absent"
+        );
+    }
+
+    #[test]
+    fn temporal_week_id_weekday_outranks_seasonal_default() {
+        let t = texts(&[
+            ("proper/advent-sunday-1/responsory-i-monday", "R. Advent I Mon * resp.\nV. V.\nR. resp."),
+            ("seasonal/advent/responsory-i-monday", "R. Seasonal Mon.\nV. V.\nR. Mon."),
+            ("seasonal/advent/responsory-i", "R. Seasonal.\nV. V.\nR. Seasonal."),
+        ]);
+        let mut d = day(date(2026, 11, 30), Season::Advent);
+        d.temporal_week_id = Some("advent-sunday-1".to_string());
+        let (text, key) = resolve_matins_slot(&d, "responsory-i", &t);
+        assert_eq!(key, "proper/advent-sunday-1/responsory-i-monday");
+        assert!(text.contains("Advent I Mon"), "{text}");
+
+        // On Sunday, temporal_week_id weekday lookup does not apply; falls through to seasonal.
+        let mut sun = day(date(2026, 11, 29), Season::Advent);
+        sun.temporal_week_id = Some("advent-sunday-1".to_string());
+        let (_, key) = resolve_matins_slot(&sun, "responsory-i", &t);
+        assert_eq!(key, "seasonal/advent/responsory-i");
+    }
+
+    #[test]
+    fn nativity_and_epiphany_octave_days_resolve_via_proper_id() {
+        let days = year_days(2026);
+        let dec29 = &days[Date::new(2026, 12, 29).ordinal() as usize - 1];
+        assert_eq!(dec29.within_octave_of.as_deref(), Some("christmas"));
+        let dec30 = &days[Date::new(2026, 12, 30).ordinal() as usize - 1];
+        assert_eq!(dec30.within_octave_of.as_deref(), Some("christmas"));
+
+        let jan7 = &days[Date::new(2026, 1, 7).ordinal() as usize - 1];
+        assert_eq!(jan7.within_octave_of.as_deref(), Some("epiphany"));
+        let cel = jan7.celebration.as_deref().unwrap();
+        assert_eq!(cel.proper_id.as_deref(), Some("epiphany-octave-set-1"));
+
+        let t = texts(&[("proper/epiphany-octave-set-1/lesson-i", "!Epistle\nOctave set 1 lesson.")]);
+        let (text, key) = resolve_matins_slot(jan7, "lesson-i", &t);
+        assert_eq!(key, "proper/epiphany-octave-set-1/lesson-i");
+        assert_eq!(text, "!Epistle\nOctave set 1 lesson.");
+
+        // Also check Tenebrae proper resolution with synthetic Holy Thursday celebration.
+        let t_ht =
+            texts(&[("proper/holy-thursday/lesson-iv", "Augustine IV."), ("proper/holy-thursday/responsory-i", "R. In monte * Oliveti.")]);
+        let ht = celebrating(date(2026, 4, 2), Season::Passiontide, feast("holy-thursday", Some(Category::Lord)));
+        assert_eq!(crate::proper::lookup_feast_proper_text(&ht, "matins", "lesson-iv", &t_ht).0, "Augustine IV.");
+        assert_eq!(crate::proper::lookup_feast_proper_text(&ht, "matins", "responsory-i", &t_ht).0, "R. In monte * Oliveti.");
+        let _ = kinds(&compose(Date::new(2026, 4, 2), PrayerForm::Private).unwrap(), ElementType::Lesson);
+    }
+}
