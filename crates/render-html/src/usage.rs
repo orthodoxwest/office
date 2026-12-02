@@ -758,7 +758,8 @@ const BUILD_ROWS: usize = 6;
 /// a correction merged at master's Nth commit is in every build numbered N or more (see
 /// `presentation::usage::BUILD_HEADER`). A day's share of a build is the app's readers that day
 /// on it or a newer one, against all the app's readers, so builds too old to say their number
-/// count below every build.
+/// count below every build. A build's share now is taken over the week's days since its first,
+/// so one out three days is not read against four days before anyone could have it.
 fn builds(all: &[UsageDay], window: &[UsageDay], year: &str) -> Vec<UsageBuilds> {
     let counts = |row: &UsageDay, client: &str| -> Vec<(u32, i64)> {
         row.dimensions
@@ -766,8 +767,7 @@ fn builds(all: &[UsageDay], window: &[UsageDay], year: &str) -> Vec<UsageBuilds>
             .filter_map(|(k, &n)| presentation::usage::build_of(k).filter(|(c, _)| *c == client).map(|(_, b)| (b, n)))
             .collect()
     };
-    let completed = all.get(1..).unwrap_or_default();
-    let week: Vec<&UsageDay> = completed.iter().take(7).filter(|r| !r.excluded).collect();
+    let week: Vec<(usize, &UsageDay)> = all.iter().enumerate().skip(1).take(7).filter(|(_, r)| !r.excluded).collect();
     CLIENT_NAMES
         .iter()
         .filter_map(|(client, name)| {
@@ -780,7 +780,7 @@ fn builds(all: &[UsageDay], window: &[UsageDay], year: &str) -> Vec<UsageBuilds>
             if shown.is_empty() {
                 return None;
             }
-            let week_readers: i64 = week.iter().map(|r| readers(r)).sum();
+            let week_readers: i64 = week.iter().map(|(_, r)| readers(r)).sum();
             let builds = shown
                 .into_iter()
                 .map(|build| {
@@ -803,18 +803,24 @@ fn builds(all: &[UsageDay], window: &[UsageDay], year: &str) -> Vec<UsageBuilds>
                                 n => format!("{n} days"),
                             })
                     };
-                    let on: i64 = week.iter().map(|r| on_or_after(r, build)).sum();
+                    // The week's days since its first, or today alone for a build first counted today.
+                    let since: Vec<&UsageDay> = match week.iter().filter(|(i, _)| *i <= first).map(|(_, r)| *r).collect::<Vec<_>>() {
+                        days if days.is_empty() && first == 0 => all.iter().take(1).filter(|r| !r.excluded).collect(),
+                        days => days,
+                    };
+                    let on: i64 = since.iter().map(|r| on_or_after(r, build)).sum();
+                    let of: i64 = since.iter().map(|r| readers(r)).sum();
                     UsageBuild {
                         build,
                         first: if edge { format!("by {}", date_label(&all[first].day, year)) } else { date_label(&all[first].day, year) },
-                        now: if week_readers > 0 { percent(on, week_readers) } else { String::new() },
-                        width: format_float((100.0 * on as f64 / week_readers.max(1) as f64).round()),
+                        now: if of > 0 { percent(on, of) } else { String::new() },
+                        width: format_float((100.0 * on as f64 / of.max(1) as f64).round()),
                         half: reached(5),
                         most: reached(9),
                     }
                 })
                 .collect();
-            let reporting: i64 = week.iter().map(|r| counts(r, client).iter().map(|c| c.1).sum::<i64>()).sum();
+            let reporting: i64 = week.iter().map(|(_, r)| counts(r, client).iter().map(|c| c.1).sum::<i64>()).sum();
             Some(UsageBuilds {
                 name: name.to_string(),
                 builds,
@@ -1114,7 +1120,8 @@ mod tests {
         assert_eq!(app.name, "Android app");
         let shown: Vec<_> =
             app.builds.iter().map(|b| (b.build, b.first.as_str(), b.now.as_str(), b.half.as_str(), b.most.as_str())).collect();
-        assert_eq!(shown, [(105, "Oct 1", "41%", "2 days", "4 days"), (100, "by Sep 27", "81%", "", "")]);
+        // 105's share is read over the five days since its first (29 of 50), not the week's 70.
+        assert_eq!(shown, [(105, "Oct 1", "58%", "2 days", "4 days"), (100, "by Sep 27", "81%", "", "")]);
         // 13 of the week's 70 readers said no build.
         assert_eq!(app.older, "19%");
         let html = crate::Pages::new(|name| crate::links::static_url(name, "test")).unwrap().usage(&d).unwrap();

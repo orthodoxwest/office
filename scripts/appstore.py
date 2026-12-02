@@ -25,7 +25,10 @@ Submitting means: create the App Store version for the build's version string (o
 being prepared, or left on an unsent review submission by a run that stopped, renumbered),
 attach the build, set "What's New", release automatically once
 approved, in Apple's seven-day phased release, and send it for review through a review
-submission. Everything else (the listing, screenshots, App Privacy) App Store Connect carries
+submission. Once it is sent, the live version's phased release is finished if it is still running
+(or paused), so every automatic updater is offered it: the next version would otherwise replace it
+while it had reached only a few percent of them. A version therefore phases in only until the next
+one is submitted, which at a slow pace is the whole seven days. Everything else (the listing, screenshots, App Privacy) App Store Connect carries
 over from the previous version. Each step looks before it acts, so a re-run after a failure
 picks up where it stopped. A review submission being prepared that holds anything else is left
 alone. Reads are retried, with a timeout, when App Store Connect is slow or busy. --dry-run reads App Store Connect and says what it would do.
@@ -453,6 +456,34 @@ def item_version(item: dict) -> str | None:
     return ((item.get("relationships", {}).get("appStoreVersion") or {}).get("data") or {}).get("id")
 
 
+def phased_release(api: Api, vid: str) -> dict | None:
+    """The version's phased release, or None. A version with none may answer 404 rather than
+    empty data, as fastlane's deliver finds ("returns no data error so need to rescue")."""
+    try:
+        return api.call("GET", f"/v1/appStoreVersions/{vid}/appStoreVersionPhasedRelease").get("data")
+    except ApiError as e:
+        if e.status != 404:
+            raise
+        return None
+
+
+def running_phased_release(api: Api, versions: list[dict]) -> tuple[str, dict] | None:
+    """The live version and its phased release, if that is still running or paused."""
+    released = [v for v in versions if state(v) in RELEASED - {"REPLACED_WITH_NEW_VERSION"}]
+    if not released:
+        return None
+    top = max(released, key=lambda v: parse_version(v["attributes"]["versionString"]))
+    phased = phased_release(api, top["id"])
+    if not phased or phased["attributes"].get("phasedReleaseState") not in {"ACTIVE", "PAUSED"}:
+        return None
+    return top["attributes"]["versionString"], phased
+
+
+def finish_phased_release(api: Api, phased: dict) -> None:
+    api.call("PATCH", f"/v1/appStoreVersionPhasedReleases/{phased['id']}", {"data": {
+        "type": "appStoreVersionPhasedReleases", "id": phased["id"], "attributes": {"phasedReleaseState": "COMPLETE"}}})
+
+
 def submit(api: Api, app: str, plan: dict, notes: str) -> str | None:
     """Carry out decide()'s plan; each step checks what is already there. None, with a summary,
     when the draft submission holds something else, which is left for whoever put it there."""
@@ -501,15 +532,7 @@ def submit(api: Api, app: str, plan: dict, notes: str) -> str | None:
             if loc["attributes"].get("whatsNew") != notes:
                 api.call("PATCH", f"/v1/appStoreVersionLocalizations/{loc['id']}", {"data": {
                     "type": "appStoreVersionLocalizations", "id": loc["id"], "attributes": {"whatsNew": notes}}})
-        # A version with no phased release yet may answer 404 rather than empty data, as
-        # fastlane's deliver finds ("returns no data error so need to rescue").
-        try:
-            phased = api.call("GET", f"/v1/appStoreVersions/{vid}/appStoreVersionPhasedRelease").get("data")
-        except ApiError as e:
-            if e.status != 404:
-                raise
-            phased = None
-        if not phased:
+        if not phased_release(api, vid):
             api.call("POST", "/v1/appStoreVersionPhasedReleases", {"data": {
                 "type": "appStoreVersionPhasedReleases",
                 "attributes": {"phasedReleaseState": "INACTIVE"},
@@ -604,10 +627,15 @@ def run(args: argparse.Namespace) -> None:
     elif plan["reuse"] is not None:
         what += (f" (in App Store Connect's version {plan['reuse']['attributes']['versionString']}, "
                  f"{words(state(plan['reuse']))})")
+    phasing = running_phased_release(api, versions)
+    if phasing:
+        what += f", and finishing {phasing[0]}'s phased release so every automatic updater gets it"
     if args.dry_run:
         summary(f"Dry run: {what}. What's New:\n\n{notes}")
         return
     if submit(api, app, plan, notes) is not None:
+        if phasing:
+            finish_phased_release(api, phasing[1])
         summary(f"{what}. What's New:\n\n{notes}")
 
 
