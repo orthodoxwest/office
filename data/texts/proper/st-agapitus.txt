@@ -5,5 +5,5 @@
 @use commons/martyrs/benedictus-antiphon
 
 [commemoration-collect]
-# SOURCE: Collects for Supplemental Offices (supplemental-collects-2026-11.pdf), p. 7 (August 18, St Agapitus, Collect)
-Grant, O Lord, that thy Church may with all gladness trust in the advocacy of thy blessed Martyr Agapitus: and that by his glorious intercession it may be enabled to continue stedfastly in all godly devotion, and established in security against all adversities.
+# SOURCE: Full Vicariate Missal (Completed, Rough Draft), PDF p. 758 (August 18, St Agapitus, Collect)
+O Lord, let thy Church trust with gladness in the advocacy of thy blessed Martyr Agapitus: that by his glorious prayers she may continue in devotion, and abide in safety.

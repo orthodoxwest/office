@@ -109,5 +109,5 @@
 # I Vespers override for psalm antiphon 4.
 
 [collect]
-# SOURCE: Collects for Supplemental Offices (supplemental-collects-2026-11.pdf), p. 4 (May 18, St Venantius, Collect)
-O God, who hast consecrated this day with the triumph of thy blessed Martyr Venantius: mercifully hear the prayers of thy people; and grant that we who venerate his righteousness, may imitate the constancy of his faith in thee.
+# SOURCE: Full Vicariate Missal (Completed, Rough Draft), PDF pp. 679-680 (May 18, St Venantius, Collect)
+O God, who hast hallowed this day by the triumph of blessed Venantius, thy Martyr: graciously hear the prayers of thy people, and grant; that we who venerate his merits may imitate the constancy of his faith.

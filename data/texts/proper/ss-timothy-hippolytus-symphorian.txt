@@ -5,5 +5,5 @@
 @use commons/martyrs/commemoration-antiphon
 
 [commemoration-collect]
-# SOURCE: Collects for Supplemental Offices (supplemental-collects-2026-11.pdf), p. 8 (August 22, Ss Timothy, Hippolytus and Symphorian, Collect)
-Send down upon us, O Lord, we beseech thee, the assistance of thy grace: and, at the intercession of thy blessed Martyrs, Timothy, Hippolytus, and Symphorian; stretch forth the right hand of thy heavenly mercy to be our defence.
+# SOURCE: Full Vicariate Missal (Completed, Rough Draft), PDF p. 759 (August 22, Ss Timothy, Hippolytus and Symphorian, Collect)
+We beseech thee, O Lord, graciously to impart unto us thy help: and, at the intercession of thy blessed Martyrs Timothy, Hippolytus, and Symphorian, stretch forth upon us the right hand of thy mercy.
