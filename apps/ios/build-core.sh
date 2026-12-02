@@ -23,7 +23,7 @@ mkdir -p "$out/generated" "$out/include"
 # The static library, for each target. The crate's own crate-type serves Android's JNI loader;
 # iOS links the same library statically.
 for t in "${targets[@]}"; do
-  cargo rustc --locked --release -p mobile-ffi --lib --target "$t" --crate-type staticlib
+  cargo rustc --locked --profile mobile -p mobile-ffi --lib --target "$t" --crate-type staticlib
 done
 
 # The bindings, from the host build.
@@ -39,7 +39,7 @@ rm -r "$out/bindings"
 
 args=()
 for t in "${targets[@]}"; do
-  args+=(-library "target/$t/release/liboffice_mobile.a" -headers "$out/include")
+  args+=(-library "target/$t/mobile/liboffice_mobile.a" -headers "$out/include")
 done
 xcodebuild -create-xcframework "${args[@]}" -output "$out/OfficeCore.xcframework"
 echo "Built $out/OfficeCore.xcframework and $out/generated/office_mobile.swift"
