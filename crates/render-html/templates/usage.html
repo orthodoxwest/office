@@ -67,7 +67,7 @@
     {% if habits %}<dl class="usage-office-totals usage-settings usage-habits">{% for o in habits %}<div><dt>{{ o.name }}</dt><dd><svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect width="{{ o.width }}" height="8"/></svg><span class="usage-share">{{ o.value }}</span><span class="usage-count">{{ o.detail }}</span></dd></div>{% endfor %}</dl>{% endif %}
   </section>{% endif %}
   {% if builds %}<section class="usage-panel" aria-labelledby="usage-builds-title">
-    <div class="usage-section-heading"><div><h2 id="usage-builds-title">App builds</h2><p>Share of each app’s readers in the last 7 days on a build or a newer one, and how long after its first day half and nine in ten were</p></div></div>
+    <div class="usage-section-heading"><div><h2 id="usage-builds-title">App builds</h2><p>Share of each app’s readers in the last 7 days (or the days since a build’s first, if fewer) on it or a newer one, and how long after its first day half and nine in ten were</p></div></div>
     {% for app in builds %}<table class="usage-table usage-keeping usage-builds">
       <caption>{{ app.name }}</caption>
       <thead><tr><th scope="col">Build</th><th scope="col">First day</th><th scope="col">On it or newer</th><th scope="col">Half</th><th scope="col">Nine in ten</th></tr></thead>
