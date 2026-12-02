@@ -304,3 +304,15 @@ canticles/ezekiel-36     = Tollam quippe vos de gentibus
 canticles/isaiah-63      = Quis est iste, qui venit de Edom
 canticles/hosea-6        = Venite, et revertamur ad Dominum
 canticles/zephaniah-3    = Exspecta me, dicit Dominus
+
+# Common of Saints Nocturn III canticles.
+canticles/isaiah-61a     = Vos autem sacerdotes Domini
+canticles/wisdom-3a      = Justorum animæ in manu Dei sunt
+canticles/wisdom-3       = Fulgebunt justi
+canticles/wisdom-10      = Reddidit Deus justis mercedem
+canticles/sirach-14      = Beatus vir, qui in sapientia morabitur
+canticles/jeremiah-17    = Benedictus vir, qui confidit in Domino
+canticles/sirach-31      = Beatus dives, qui inventus est sine macula
+canticles/sirach-39      = Audite me, divini fructus
+canticles/isaiah-61b     = Gaudens gaudebo in Domino
+canticles/isaiah-62      = Non vocaberis ultra Derelicta
