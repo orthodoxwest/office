@@ -982,8 +982,20 @@ private fun DrawScope.dayRail(inks: RailInks, reach: Float, top: Float, bottom: 
 private fun Monastic(d: OrdoDayView) {
     val style = Type.small.copy(fontSize = 13.6.sp, lineHeight = 20.4.sp, color = LocalPalette.current.muted, fontStyle = FontStyle.Italic)
     d.monastic.forEach { m ->
-        GlossMark(ORDO_GLOSSES.monastic, "[${m.heading}] ${m.rank}", Modifier.padding(top = 2.4.dp), reaches = false) {
-            Text("[${m.heading}] ${m.rank}", style = style)
+        FlowRow(
+            Modifier.padding(top = 2.4.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            GlossMark(ORDO_GLOSSES.monastic, "[${m.heading}]", reaches = false) {
+                Text("[${m.heading}]", style = style)
+            }
+            if (m.rank.isNotEmpty()) {
+                if (m.rankFull.isNotEmpty()) {
+                    NoteMark(m.rankFull, m.rankFull) { Text(m.rank, style = style) }
+                } else {
+                    Text(m.rank, style = style)
+                }
+            }
         }
         if (m.office.isNotEmpty()) Text(m.office, style = style)
     }

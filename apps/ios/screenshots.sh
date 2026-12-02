@@ -337,8 +337,39 @@ print(json.dumps(env))
 PY
 }
 
-# Both devices on one runner: the iPad boots behind the phone's shots, as the two have long done
-# on update-ios-snapshots.yml's fallback, where nothing else is left to slow.
+# Writes environment.json from the selected Xcode and simulator UDIDs, used by
+# in-process XCTest snapshot runs (OfficeTests/SnapshotTests.swift).
+write_env() {
+  local phone=$1 ipad=$2 out=$3
+  mkdir -p "$(dirname "$out")"
+  python3 - "$phone" "$ipad" "$out" <<'PY'
+import json, plistlib, subprocess, sys
+phone, ipad, path = sys.argv[1:]
+developer = subprocess.run(["xcode-select", "-p"], capture_output=True, text=True, check=True).stdout.strip()
+with open(developer.rsplit("/Contents/", 1)[0] + "/Contents/version.plist", "rb") as f:
+    version = plistlib.load(f)
+devices = json.loads(subprocess.run(["xcrun", "simctl", "list", "devices", "-j"], capture_output=True, text=True, check=True).stdout)["devices"]
+where = {d["udid"]: (runtime, d["name"]) for runtime, ds in devices.items() for d in ds}
+for role, udid in [("phone", phone), ("ipad", ipad)]:
+    if udid not in where:
+        raise SystemExit(f"unknown {role} simulator UDID: {udid}")
+if where[phone][0] != where[ipad][0]:
+    raise SystemExit(f"phone and iPad simulators use different runtimes: {where[phone][0]} vs {where[ipad][0]}")
+env = {
+    "xcode": f'{version["CFBundleShortVersionString"]} {version["ProductBuildVersion"]}',
+    "runtime": where[phone][0],
+    "phone": where[phone][1],
+    "ipad": where[ipad][1],
+}
+with open(path, "w") as f:
+    json.dump(env, f, indent=2)
+    f.write("\n")
+print(json.dumps(env))
+PY
+}
+
+# Both devices on one runner: the iPad boots behind the phone's shots, used for
+# manual App Store marketing-size or probe runs.
 shoot() {
   local phone=$1 ipad=$2 app=$3 out=$4
   boot "$ipad"
@@ -353,5 +384,6 @@ case "${1:-}" in
   booted) shift; booted "$@" ;;
   shoot-one) shift; shoot_one "$@" ;;
   shoot) shift; shoot "$@" ;;
-  *) echo "usage: $0 devices [store] | boot SIM | booted SIM | shoot-one ROLE SIM APP OUT | shoot PHONE IPAD APP OUT" >&2; exit 2 ;;
+  write-env) shift; write_env "$@" ;;
+  *) echo "usage: $0 devices [store] | boot SIM | booted SIM | shoot-one ROLE SIM APP OUT | shoot PHONE IPAD APP OUT | write-env PHONE IPAD OUT" >&2; exit 2 ;;
 esac

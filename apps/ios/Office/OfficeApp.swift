@@ -154,9 +154,6 @@ struct RootView: View {
                 if was != nil { model.closeOverlay() }
             }
             .environment(\.wide, geo.size.width >= wideFrom)
-            // Ranked below 1000 of the page's own measure, which Larger text makes 1100pt, as the
-            // Android app's scaled dp do: the header's words grow with it (#927).
-            .environment(\.ranked, geo.size.width >= wideFrom && geo.size.width < rankedBelow * m.layout)
         }
         .environment(\.palette, palette)
         // The page's season for the chrome over it (the menu); a home or an hour sets its own within.
@@ -168,7 +165,7 @@ struct RootView: View {
         .onAppear {
             guard !started else { return }
             started = true
-            if !model.openFromLaunch() && !model.openedExternally && !wayBack.isEmpty { model.restore(wayBack) }
+            if model.launchPage == nil && !model.openFromLaunch() && !model.openedExternally && !wayBack.isEmpty { model.restore(wayBack) }
         }
         .onChange(of: model.saved) { _, saved in wayBack = saved }
         // The page shown counts in the day's usage whenever it, how it is read (Prime's

@@ -1,0 +1,1941 @@
+# Matins, the night office: public-domain ordinary texts (1662 BCP Coverdale
+# Psalter, 1611 KJV / KJV Apocrypha, Monastic Diurnal, and pre-1929 public-domain
+# hymn translations).
+
+[opening-lips]
+# SOURCE: 1662 Book of Common Prayer (Morning Prayer); Rule of St. Benedict ch. 9; St. Benedict Breviary p. 1
+# Said thrice after Deus in adjutorium (St. Benedict Breviary p. 1).
+V. O Lord, open thou my lips.
+R. And my mouth shall shew forth thy praise.
+
+[before-matins-rubric]
+# SOURCE: St. Benedict Breviary p. 1 ("Before Matins is said secretly: Our Father … Hail, Mary … I believe")
+Before Matins the Our Father, Hail Mary and I believe are said secretly.
+
+[separated-from-lauds]
+# SOURCE: St. Benedict Breviary p. 23 ("If Matins is separated from Lauds there follows:")
+If Matins is separated from Lauds, there follows:
+
+[invitatory-posture-rubric]
+# SOURCE: St. Benedict Breviary p. 2 (Invitatory posture rubric)
+In Psalm 95 a genuflection is made at O come, let us worship and fall down, and kneel before the Lord our Maker.
+
+[invitatory-psalm]
+# SOURCE: Monastic Diurnal.pdf, pp. 82*-83* (Matins of the Dead, Psalm 95, Venite, exsultemus)
+# The strophes between which the invitatory's antiphon is said, whole and half
+# by turns; the engine weaves the antiphon in. Printed as prose divided by
+# daggers, without verse numbers.
+O come, let us sing unto the Lord: † let us heartily rejoice in the strength of our salvation. † Let us come before his presence with thanksgiving, † and shew ourselves glad in him with psalms.
+
+For the Lord is a great God, and a great King above all gods. † In his hand are all the corners of the earth: † and the strength of the hills is his also.
+
+The sea is his, and he made it: † and his hands prepared the dry land. † O come, let us worship and fall down: † and kneel before the Lord our Maker. For he is the Lord our God; † and we are the people of his pasture, and the sheep of his hand.
+
+To-day if ye will hear his voice, harden not your hearts, † as in the provocation, and as in the day of temptation in the wilderness; † when your fathers tempted me, † proved me, and saw my works.
+
+Forty years long was I grieved with this generation, † and said: † It is a people that do err in their hearts; † for they have not known my ways; unto whom I sware in my wrath † that they should not enter into my rest.
+
+[invitatory-gloria-patri]
+# SOURCE: 1662 Book of Common Prayer (Gloria Patri, pointed for Venite per St. Benedict Breviary p. 3)
+Glory be to the Father, and to the Son, † and to the Holy Ghost: † As it was in the beginning, is now, and ever shall be, † world without end. Amen.
+
+[invitatory-sunday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 95:6; St. Benedict Breviary p. 2)
+Let us worship the Lord, * for he is our Maker.
+
+[invitatory-monday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 95:1; St. Benedict Breviary p. 2)
+O come, * let us sing unto the Lord.
+
+[invitatory-tuesday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 95:1; St. Benedict Breviary p. 2)
+Let us heartily rejoice * in the strength of our salvation.
+
+[invitatory-wednesday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 95:4; St. Benedict Breviary p. 2)
+In thy hand, O Lord, * are all the corners of the earth.
+
+[invitatory-thursday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 95:6; St. Benedict Breviary p. 2)
+The Lord who made us, * O come, let us worship.
+
+[invitatory-friday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 95:6; St. Benedict Breviary p. 2)
+@use ordinary/matins/invitatory-sunday
+
+[invitatory-saturday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 95:6-7; St. Benedict Breviary p. 2)
+The Lord our God, * O come, let us worship.
+
+[hymn-sunday-winter]
+# SOURCE: John Mason Neale, Hymnal Noted (1851), public domain (Primo dierum omnium); St. Benedict Breviary p. 3
+Primo dierum omnium
+
+On this the day that saw the earth
+From utter darkness first have birth;
+The day its Maker rose again,
+And vanquished death, and burst our chain:
+
+Away with sleep and slothful ease!
+We raise our hearts and bend our knees,
+And early seek the Lord of all,
+According to the Prophet's call.
+
+That he may grant us that we crave;
+May stretch his strong right arm to save;
+And, purging out each sinful stain,
+Restore us to his home again.
+
+Assembled here this holy day,
+This holiest hour we raise the lay:
+And oh that he to whom we sing
+May now reward our offering!
+
+O Father of unclouded light!
+We pray thee, kneeling in thy sight,
+From all defilement to be freed,
+And every sinful act and deed:
+
+That this our body's mortal frame
+May know no sin, and fear no shame,
+Whereby the fires of hell may rise
+To torture us in fiercer wise.
+
+We therefore, Saviour, cry to thee
+To wash out our iniquity:
+And give us of thy boundless grace
+The blessings of the heavenly place.
+
+That we, thence exiled by our sin,
+Hereafter may be welcomed in:
+That blessed time awaiting now,
+With hymns of glory here below.
+
+O Father, that we ask be done
+Through Jesus Christ, thine only Son,
+Who, with the Holy Ghost and thee,
+Shall live and reign eternally.
+
+Amen.
+
+[hymn-sunday-summer]
+# SOURCE: Percy Dearmer, The English Hymnal (1906), No. 165, public domain (Nocte surgentes); St. Benedict Breviary p. 4
+Nocte surgentes
+
+Father, we praise thee, now the night is over,
+Active and watchful, stand we all before thee;
+Singing we offer prayer and meditation:
+Thus we adore thee.
+
+Monarch of all things, fit us for thy mansions;
+Banish our weakness, health and wholeness sending;
+Bring us to heaven, where thy Saints united
+Joy without ending.
+
+All-holy Father, Son and equal Spirit,
+Trinity blessed, send us thy salvation;
+Thine is the glory, gleaming and resounding
+Through all creation.
+
+Amen.
+
+[hymn-monday]
+# SOURCE: John Mason Neale, Hymnal Noted (1851), public domain (Somno refectis artubus); St. Benedict Breviary p. 24
+Somno refectis artubus
+
+Our limbs refreshed with slumber now,
+And sloth cast off, in prayer we bow:
+And while we sing thy praises dear,
+O Father, be thou present here!
+
+To thee our earliest morning song,
+To thee our hearts' full powers belong:
+And thou, O Holy One, prevent
+Each following action and intent.
+
+As shades at morning flee away,
+And night before the star of day,
+So each transgression of the night
+Be purged by thee, celestial Light!
+
+Cut off, we pray thee, each offence,
+And every lust of thought and sense;
+That by their lips who thee adore
+Thou mayst be praised for evermore.
+
+O Father, that we ask be done
+Through Jesus Christ, thine only Son,
+Who, with the Holy Ghost and thee,
+Shall live and reign eternally.
+
+Amen.
+
+[hymn-tuesday]
+# SOURCE: John Mason Neale, Hymnal Noted (1851), public domain (Consors paterni luminis); St. Benedict Breviary p. 42
+Consors paterni luminis
+
+O Light of light, by love inclined,
+Jesus, Redeemer of mankind,
+With loving-kindness deign to hear
+From far and near thy people's prayer.
+
+When by the dreadful tempter's wile
+Man fell, and lost his native soil,
+To save our souls from endless night
+Thou camest down, O Light of light!
+
+For this, O Saviour, thee we pray
+To wash our many sins away;
+Drive out the darkness of the mind,
+And give thy light to us the blind.
+
+O Father, that we ask be done
+Through Jesus Christ, thine only Son,
+Who, with the Holy Ghost and thee,
+Shall live and reign eternally.
+
+Amen.
+
+[hymn-wednesday]
+# SOURCE: Edward Caswall, Lyra Catholica (1849), public domain (Rerum Creator optime); St. Benedict Breviary p. 51
+Rerum Creator optime
+
+Who madest all and dost control,
+Lord, with thy touch divine,
+Cast out the slumbers of the soul,
+The rest that is not thine.
+
+Look down, eternal Holiness,
+And wash the sins away,
+Of those, who, rising to confess,
+Outstrip the lingering day.
+
+Our hearts and hands by night, O Lord,
+We lift them in our need;
+As holy Psalmist gives the word,
+And holy Paul the deed.
+
+Each sin to thee of years gone by,
+Each hidden stain lies bare;
+We shrink not from thine awful eye,
+But pray that thou wouldst spare.
+
+O Father, that we ask be done
+Through Jesus Christ, thine only Son,
+Who, with the Holy Ghost and thee,
+Shall live and reign eternally.
+
+Amen.
+
+[hymn-thursday]
+# SOURCE: John Mason Neale, Hymnal Noted (1851), public domain (Nox atra rerum contegit); St. Benedict Breviary p. 61
+Nox atra rerum contegit
+
+All tender lights, all hues divine
+The night has swept away:
+Shine on us, Lord, and we shall shine
+Bright in an inward day.
+
+The spots of guilt, sin's wages base,
+Searcher of hearts, we own:
+Wash us and robe us in thy grace,
+Who didst for sins atone.
+
+The sluggard soul, that bears their mark,
+Shrinks in its silent lair,
+Or gropes amid its cavern dark
+For thee, who art not there.
+
+Redeemer! send thy piercing rays,
+That we may bear to be
+Set in the light of thy pure gaze,
+And yet rejoice in thee.
+
+O Father, that we ask be done
+Through Jesus Christ, thine only Son,
+Who, with the Holy Ghost and thee,
+Shall live and reign eternally.
+
+Amen.
+
+[hymn-friday]
+# SOURCE: John Mason Neale, Hymnal Noted (1851), public domain (Tu Trinitatis Unitas); St. Benedict Breviary p. 72
+Tu Trinitatis Unitas
+
+O Three in One, and One in Three,
+Who rulest all things rightfully,
+Give ear to us, who rise to pay
+Our hymns of praise before the day.
+
+Let us arise in watchful night,
+And break the bonds of slumber light;
+And ask the heavenly Physician's aid
+For every wound our sin hath made.
+
+That if the foe's deceitful snare
+Hath stained our souls with nightly care,
+Thy heavenly glory may restore
+And make us clean for evermore.
+
+Let no base thought our hearts defile,
+No slothful languor us beguile;
+Nor let our spirits feel the smart
+Of guilty conscience in the heart.
+
+Wherefore, O Redeemer, thee we pray
+To fill our souls with light of day;
+That through the courses of the light
+We fall not from thy holy sight.
+
+O Father, that we ask be done
+Through Jesus Christ, thine only Son,
+Who, with the Holy Ghost and thee,
+Shall live and reign eternally.
+
+Amen.
+
+[hymn-saturday]
+# SOURCE: Edward Caswall, Lyra Catholica (1849), public domain (Summae Deus clementiae); St. Benedict Breviary p. 82
+Summae Deus clementiae
+
+Great God of boundless mercy hear;
+Thou Ruler of this earthly sphere;
+In substance One, in Persons Three,
+Dread Trinity in Unity!
+
+Do thou in love accept our lays
+Of mingled penitence and praise;
+And set our hearts from error free,
+More fully to rejoice in thee.
+
+Our reins and hearts in pity heal,
+And with thy chastening fires anneal;
+Gird thou our loins, each passion quell,
+And every harmful lust expel.
+
+Now as our anthems, upward borne,
+Awake the silence of the morn,
+Enrich us with thy gifts of grace,
+From heaven, thy blissful dwelling-place!
+
+O Father, that we ask be done
+Through Jesus Christ, thine only Son,
+Who, with the Holy Ghost and thee,
+Shall live and reign eternally.
+
+Amen.
+
+[ask-blessing-private]
+# SOURCE: Monastic Diurnal p. 147 (private form of Jube, domne, benedicere); St. Benedict Breviary p. 9 (the book prints "Pray, ask a blessing.")
+V. Lord, grant a blessing.
+
+[ask-blessing-choir]
+# SOURCE: Monastic Diurnal p. 147 (choir form of Jube, domne, benedicere); St. Benedict Breviary p. 9 (the book prints "Pray, ask a blessing.")
+V. Sir, ask a blessing.
+
+[tu-autem]
+# SOURCE: Monastic Diurnal p. 147 (Tu autem, Domine, miserere nobis); St. Benedict Breviary p. 9
+V. But thou, O Lord, have mercy upon us.
+R. Thanks be to God.
+
+[te-decet-laus]
+# SOURCE: Rule of St. Benedict ch. 11 (traditional public-domain prose translation of Te decet laus); St. Benedict Breviary p. 23
+To thee is due praise, to thee is due a hymn, to thee be glory, O God the Father, and the Son, with the Holy Spirit, for ever and ever. Amen.
+
+[absolution-1]
+# SOURCE: St. Benedict Breviary p. 9, Absolution I (Nocturn I; Monday and Thursday)
+Hear, O Lord Jesus Christ, the prayers of thy servants, and have mercy upon us: who livest and reignest with the Father and the Holy Ghost, world without end.
+R. Amen.
+
+[absolution-2]
+# SOURCE: St. Benedict Breviary p. 14, Absolution II (Nocturn II; Tuesday and Friday)
+May his mercy and pity assist us, who liveth and reigneth with the Father and the Holy Ghost, world without end.
+R. Amen.
+
+[absolution-3]
+# SOURCE: St. Benedict Breviary p. 22, Absolution III (Nocturn III; Wednesday and Saturday)
+From the chains of our sins may the almighty and merciful Lord loose us.
+R. Amen.
+
+[blessing-1]
+# SOURCE: St. Benedict Breviary p. 9, Blessing 1
+Blessing. May the blessing of the eternal Father rest upon us always.
+R. Amen.
+
+[blessing-2]
+# SOURCE: St. Benedict Breviary p. 9, Blessing 2
+Blessing. May the Only-begotten Son of God mercifully bless us and help us.
+R. Amen.
+
+[blessing-3]
+# SOURCE: St. Benedict Breviary p. 9, Blessing 3
+Blessing. May the grace of the Holy Spirit enlighten our senses and hearts.
+R. Amen.
+
+[blessing-4]
+# SOURCE: St. Benedict Breviary p. 9, Blessing 4
+Blessing. May the blessing of the Father and of the Son, in the unity of the Holy Spirit, be upon us.
+R. Amen.
+
+[blessing-5]
+# SOURCE: St. Benedict Breviary p. 14, Blessing 5
+Blessing. May God the Father almighty be merciful and gracious unto us.
+R. Amen.
+
+[blessing-6]
+# SOURCE: St. Benedict Breviary p. 15, Blessing 6
+Blessing. May Christ grant to us the joys of eternal life.
+R. Amen.
+
+[blessing-7]
+# SOURCE: St. Benedict Breviary p. 15, Blessing 7
+Blessing. May God enkindle the fire of his love in our hearts.
+R. Amen.
+
+[blessing-8]
+# SOURCE: St. Benedict Breviary p. 15, Blessing 8
+Blessing. May the power of the Holy Trinity loose us from all our sins and shortcomings.
+R. Amen.
+
+[blessing-9]
+# SOURCE: St. Benedict Breviary p. 22, Blessing 9
+Blessing. May the Gospel Lesson be to us salvation and protection.
+R. Amen.
+
+[blessing-10]
+# SOURCE: St. Benedict Breviary p. 22, Blessing 10
+Blessing. May he bless us who liveth and reigneth for ever and ever.
+R. Amen.
+
+[blessing-11]
+# SOURCE: St. Benedict Breviary p. 22, Blessing 11
+Blessing. May the divine assistance remain with us always.
+R. Amen.
+
+[blessing-11-saint]
+# SOURCE: St. Benedict Breviary p. 22, Blessing 11 (Feast of a Saint)
+Blessing. May he whose Feast we are keeping intercede for us to the Lord.
+R. Amen.
+
+[blessing-11-saint-woman]
+# SOURCE: St. Benedict Breviary p. 33, Blessing "May he (or she or they) whose Feast…"
+Blessing. May she whose Feast we are keeping intercede for us to the Lord.
+R. Amen.
+
+[blessing-11-saints]
+# SOURCE: St. Benedict Breviary p. 22, Blessing 11 (Feast of Many Saints)
+Blessing. May they whose Feast we are keeping intercede for us to the Lord.
+R. Amen.
+
+[blessing-11-bvm]
+# SOURCE: St. Benedict Breviary p. 22, Blessing 11 (Feast of the B.V.M.)
+Blessing. May the Virgin of virgins whose Feast we are keeping intercede for us to the Lord.
+R. Amen.
+
+[blessing-12]
+# SOURCE: St. Benedict Breviary p. 22, Blessing 12
+Blessing. May the King of Angels bring us to the society of the heavenly citizens.
+R. Amen.
+
+[lesson-placeholder]
+# SOURCE: St. Benedict Breviary pp. 9, 14-15, 22 (each lesson after its blessing, ended with But thou, O Lord)
+Here is read Lesson N as appointed for the day, ending:
+
+[responsory-placeholder]
+# SOURCE: St. Benedict Breviary pp. 9, 14-15, 22 (each lesson followed by its responsory)
+Then Responsory N as appointed for the day.
+
+[tenebrae-rubric]
+# SOURCE: 2026 Ordo, April 8-10 ("Tenebrae Matins & Lauds ... (anticipated)"); Monastic Diurnal pp. 285-359
+Matins of this day is Tenebrae, said with Lauds on the evening before.
+
+[gospel-announcement]
+# SOURCE: St. Benedict Breviary p. 23
+V. The Continuation (or The Beginning) of the holy Gospel according to N.
+R. Glory be to thee, O Lord.
+
+[gospel-rubric]
+# SOURCE: Rule of St. Benedict ch. 11 (structural rubric for the Matins Gospel after Te Deum); St. Benedict Breviary p. 23
+Then is read the occurrent Gospel for the day, at the end of which is answered Amen.
+
+# --- Sunday Nocturn Antiphons (1662 BCP Coverdale Psalter) ---
+
+[nocturn-1-antiphon-1-sunday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 21:1; St. Benedict Breviary p. 4)
+The King * shall rejoice in thy strength, O Lord.
+
+[nocturn-1-antiphon-2-sunday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 23:1; St. Benedict Breviary p. 6)
+The Lord is my shepherd, * therefore can I lack nothing.
+
+[nocturn-1-antiphon-3-sunday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 25:14; St. Benedict Breviary p. 9)
+Mine eyes are ever looking * unto the Lord.
+
+[nocturn-2-antiphon-1-sunday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 27:1; St. Benedict Breviary p. 10)
+The Lord * is the strength of my life.
+
+[nocturn-2-antiphon-2-sunday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 29:2; St. Benedict Breviary p. 11)
+Worship * the Lord with holy worship.
+
+[nocturn-2-antiphon-3-sunday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 31:1; St. Benedict Breviary p. 14)
+Deliver me * in thy righteousness, O Lord.
+
+[nocturn-3-antiphon-sunday]
+# SOURCE: St. Benedict Breviary p. 16 (Nocturn III throughout the year)
+@use shared/formulas/paschal-psalm-antiphon
+
+[nocturn-3-antiphon-sunday-septuagesima]
+# SOURCE: 1662 Book of Common Prayer (Isaiah 33:2); not in the St. Benedict Breviary psalter: pp. 17-18 give the Septuagesima and Lent Nocturn III antiphons "as in the Proper of the Season"; this antiphon stands in until the seasonal propers are added
+O Lord, be gracious unto us, * we have waited for thee.
+
+# --- Weekday Nocturn I Antiphons (1662 BCP Coverdale Psalter) ---
+
+[nocturn-1-antiphon-1-monday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 33:1; St. Benedict Breviary p. 25)
+For it becometh well * the just to be thankful.
+
+[nocturn-1-antiphon-2-monday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 35:1; St. Benedict Breviary p. 27)
+Fight thou * against them that fight against me.
+
+[nocturn-1-antiphon-3-monday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 37:5; St. Benedict Breviary p. 29)
+Commit * thy way unto the Lord.
+
+[nocturn-1-antiphon-4-monday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 38:1); St. Benedict Breviary p. 30
+Neither chasten me * in thy heavy displeasure.
+
+[nocturn-1-antiphon-1-tuesday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 46:1; St. Benedict Breviary p. 42)
+A very present help * in trouble.
+
+[nocturn-1-antiphon-2-tuesday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 48:1; St. Benedict Breviary p. 43)
+Great is the Lord, * and highly to be praised.
+
+[nocturn-1-antiphon-3-tuesday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 50:1; St. Benedict Breviary p. 45)
+The Lord, * even the most mighty God, hath spoken.
+
+[nocturn-1-antiphon-1-wednesday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 60:11; St. Benedict Breviary p. 51)
+O Lord, be thou * our help in trouble.
+
+[nocturn-1-antiphon-2-wednesday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 66:7; St. Benedict Breviary p. 52)
+O praise * our God, ye people.
+
+[nocturn-1-antiphon-3-wednesday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 68:26; St. Benedict Breviary p. 53)
+Give thanks * unto the Lord in the congregations.
+
+[nocturn-1-antiphon-1-thursday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 74:2; St. Benedict Breviary p. 62)
+Think upon * the tribe of thine inheritance.
+
+[nocturn-1-antiphon-2-thursday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 77:14; St. Benedict Breviary p. 64)
+Thou art the God * that doeth wonders.
+
+[nocturn-1-antiphon-3-thursday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 78:1; St. Benedict Breviary p. 64)
+Incline your ears * unto the words of my mouth.
+
+[nocturn-1-antiphon-4-thursday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 79:9); St. Benedict Breviary p. 67
+O Lord, * be merciful unto our sins.
+
+[nocturn-1-antiphon-1-friday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 86:1; St. Benedict Breviary p. 73)
+Bow down thine ear, * O Lord, and hear me.
+
+[nocturn-1-antiphon-2-friday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 89:50; St. Benedict Breviary p. 74)
+Praised be * the Lord for evermore.
+
+[nocturn-1-antiphon-3-friday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 94:2; St. Benedict Breviary p. 76)
+Arise, * thou Judge of the world.
+
+[nocturn-1-antiphon-1-saturday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 102:1; St. Benedict Breviary p. 83)
+Let my crying * come unto thee, O Lord.
+
+[nocturn-1-antiphon-2-saturday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 104:1; St. Benedict Breviary p. 85)
+Praise the Lord, * O my soul.
+
+[nocturn-1-antiphon-3-saturday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 105:3; St. Benedict Breviary p. 86)
+Let the heart of them rejoice * that seek the Lord.
+
+# --- Weekday Nocturn II Septuagesima/Lent Antiphons (1662 BCP Coverdale Psalter) ---
+
+[nocturn-2-antiphon-1-monday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 39:1; St. Benedict Breviary p. 34)
+That I offend not * in my tongue.
+
+[nocturn-2-antiphon-2-monday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 41:4; St. Benedict Breviary p. 35)
+Heal my soul, * for I have sinned against thee.
+
+[nocturn-2-antiphon-3-monday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 45:1; St. Benedict Breviary p. 36)
+My heart is inditing * of a good matter.
+
+[nocturn-2-antiphon-1-tuesday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 53:7; St. Benedict Breviary p. 47)
+O that the Lord * would deliver his people out of captivity.
+
+[nocturn-2-antiphon-2-tuesday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 55:2; St. Benedict Breviary p. 48)
+Take heed * unto me, and hear me.
+
+[nocturn-2-antiphon-3-tuesday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 58:1; St. Benedict Breviary p. 49)
+Judge the thing * that is right, O ye sons of men.
+
+[nocturn-2-antiphon-1-wednesday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 69:33; St. Benedict Breviary p. 56)
+Seek ye after God, * and your soul shall live.
+
+[nocturn-2-antiphon-2-wednesday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 70:1; St. Benedict Breviary p. 58)
+Haste thee, O God, * to deliver me.
+
+[nocturn-2-antiphon-3-wednesday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 73:1; St. Benedict Breviary p. 59)
+Truly God is loving * unto Israel.
+
+[nocturn-2-antiphon-1-thursday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 81:1; St. Benedict Breviary p. 68)
+Sing we merrily * unto God our strength.
+
+[nocturn-2-antiphon-2-thursday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 83:18; St. Benedict Breviary p. 70)
+Thou only * art the most Highest over all the earth.
+
+[nocturn-2-antiphon-3-thursday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 85:1; St. Benedict Breviary p. 71)
+Lord, thou art become gracious * unto thy land.
+
+[nocturn-2-antiphon-1-friday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 96:2; St. Benedict Breviary p. 79)
+Sing unto the Lord, * and praise his Name.
+
+[nocturn-2-antiphon-2-friday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 98:1; St. Benedict Breviary p. 80)
+For the Lord hath done * marvellous things.
+
+[nocturn-2-antiphon-3-friday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 100:1; St. Benedict Breviary p. 81)
+O be joyful * in the Lord, all ye lands.
+
+[nocturn-2-antiphon-3-friday-festal]
+# SOURCE: 1662 Book of Common Prayer (Psalm 92:1; St. Benedict Breviary p. 81)
+@use ordinary/lauds/psalm-antiphon-3-friday
+
+[nocturn-2-antiphon-1-saturday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 106:4; St. Benedict Breviary p. 89)
+O visit me * with thy salvation.
+
+[nocturn-2-antiphon-2-saturday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 107:6; St. Benedict Breviary p. 91)
+Deliver me, * O Lord, from my distress.
+
+[nocturn-2-antiphon-3-saturday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 109:29; St. Benedict Breviary p. 93)
+As for me, * I will give great thanks unto the Lord.
+
+# --- Nocturn Versicles (1662 BCP Coverdale Psalter) ---
+
+[nocturn-1-versicle-sunday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 119:55; St. Benedict Breviary p. 9)
+V. I have thought upon thy Name, O Lord, in the night season.
+R. And have kept thy law.
+
+[nocturn-2-versicle-sunday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 119:62; St. Benedict Breviary p. 14)
+V. At midnight I will rise to give thanks unto thee.
+R. Because of thy righteous judgments.
+
+[nocturn-3-versicle-sunday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 21:13; St. Benedict Breviary p. 18)
+V. Be thou exalted, Lord, in thine own strength.
+R. So will we sing and praise thy power.
+
+[nocturn-1-versicle-monday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 36:5; St. Benedict Breviary p. 32)
+V. Thy mercy, O Lord, reacheth unto the heavens.
+R. And thy faithfulness unto the clouds.
+
+[nocturn-1-versicle-tuesday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 50:14; St. Benedict Breviary p. 46)
+V. Offer unto God thanksgiving.
+R. And pay thy vows unto the most Highest.
+
+[nocturn-1-versicle-wednesday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 66:7; St. Benedict Breviary p. 55)
+V. O praise our God, ye people.
+R. And make the voice of his praise to be heard.
+
+[nocturn-1-versicle-thursday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 77:13; St. Benedict Breviary p. 68)
+V. Thy way, O God, is holy.
+R. Who is so great a God as our God?
+
+[nocturn-1-versicle-friday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 88:1; St. Benedict Breviary p. 78)
+V. O Lord, let my prayer enter into thy presence.
+R. Incline thine ear unto my calling.
+
+[nocturn-1-versicle-saturday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 102:1; St. Benedict Breviary p. 88)
+V. Hear my prayer, O Lord.
+R. And let my crying come unto thee.
+
+[nocturn-1-versicle-advent]
+# SOURCE: 1662 Book of Common Prayer (Psalm 50:2-3; St. Benedict Breviary p. 9)
+V. Out of Sion shall God appear in perfect beauty.
+R. Our God shall come, and shall not keep silence.
+
+[nocturn-2-versicle-advent]
+# SOURCE: King James Version (Isaiah 16:1; St. Benedict Breviary p. 14)
+V. Send, O Lord, the Lamb, the Ruler of the land.
+R. From the Rock of the wilderness unto the mount of the daughter of Sion.
+
+[nocturn-3-versicle-advent]
+# SOURCE: King James Version (Micah 1:3; St. Benedict Breviary p. 16)
+V. The Lord cometh forth out of his holy place.
+R. He will come and save his people.
+
+[nocturn-1-versicle-lent]
+# SOURCE: 1662 Book of Common Prayer (Psalm 91:3; St. Benedict Breviary p. 9)
+V. He shall deliver thee from the snare of the hunter.
+R. And from the noisome pestilence.
+
+[nocturn-2-versicle-lent]
+# SOURCE: 1662 Book of Common Prayer (Psalm 91:4; St. Benedict Breviary p. 14)
+V. He shall defend thee under his wings.
+R. And thou shalt be safe under his feathers.
+
+[nocturn-3-versicle-lent]
+# SOURCE: 1662 Book of Common Prayer (Psalm 91:4-5; St. Benedict Breviary)
+V. His faithfulness and truth shall be thy shield and buckler.
+R. Thou shalt not be afraid for any terror by night.
+
+[nocturn-1-versicle-passiontide]
+# SOURCE: 1662 Book of Common Prayer (Psalm 22:20; St. Benedict Breviary p. 9)
+V. Deliver my soul, O God, from the sword.
+R. My darling from the power of the dog.
+
+[nocturn-2-versicle-passiontide]
+# SOURCE: 1662 Book of Common Prayer (Psalm 22:21; St. Benedict Breviary p. 14)
+V. Save me, O Lord, from the lion's mouth.
+R. Thou hast heard me also from among the horns of the unicorns.
+
+[nocturn-3-versicle-passiontide]
+# SOURCE: 1662 Book of Common Prayer (Psalm 26:9; St. Benedict Breviary)
+V. Shut not up my soul with the sinners, O God.
+R. Nor my life with the blood-thirsty.
+
+[nocturn-1-versicle-ascension]
+# SOURCE: 1662 Book of Common Prayer (Psalm 47:5; St. Benedict Breviary p. 32, within the Octave of the Ascension)
+V. God is gone up with a merry noise, alleluia.
+R. And the Lord with the sound of the trump, alleluia.
+
+[nocturn-2-versicle-ascension]
+# SOURCE: King James Version (Ephesians 4:8; St. Benedict Breviary p. 46, within the Octave of the Ascension)
+V. When Christ ascended up on high, alleluia.
+R. He led captivity captive, alleluia.
+
+[nocturn-3-versicle-ascension]
+# SOURCE: King James Version (John 20:17; St. Benedict Breviary p. 55, within the Octave of the Ascension)
+V. I ascend unto my Father and your Father, alleluia.
+R. And to my God and your God, alleluia.
+
+[nocturn-1-versicle-paschal]
+# SOURCE: Monastic Diurnal (Paschaltide versicle; St. Benedict Breviary p. 9)
+V. The Lord is risen from the tomb, alleluia.
+R. Who for our sakes hung upon the tree, alleluia.
+
+[nocturn-2-versicle-paschal]
+# SOURCE: King James Version (Luke 24:34; St. Benedict Breviary p. 14)
+V. The Lord is risen indeed, alleluia.
+R. And hath appeared to Simon, alleluia.
+
+[nocturn-3-versicle-paschal]
+# SOURCE: King James Version (John 20:20; St. Benedict Breviary p. 20)
+V. Then were the disciples glad, alleluia.
+R. When they saw the Lord, alleluia.
+
+# --- Weekday Summer Ferial Short Lessons (1611 KJV / KJV Apocrypha) ---
+
+[short-lesson-monday]
+# SOURCE: King James Version (1611), Lamentations 2:19; St. Benedict Breviary p. 33
+!Lam. 2:19
+Arise, cry out in the night: in the beginning of the watches pour out thine heart like water before the face of the Lord: lift up thy hands toward him.
+
+[short-lesson-tuesday]
+# SOURCE: King James Version (1611), Proverbs 3:19-20; St. Benedict Breviary p. 47
+!Prov. 3:19, 20
+The Lord by wisdom hath founded the earth; by understanding hath he established the heavens. By his knowledge the depths are broken up, and the clouds drop down the dew.
+
+[short-lesson-wednesday]
+# SOURCE: King James Version Apocrypha (1611), Wisdom 1:1-2; St. Benedict Breviary p. 56
+!Wisdom 1:1, 2
+Love righteousness, ye that be judges of the earth: think of the Lord with a good heart, and in simplicity of heart seek him. For he will be found of them that tempt him not; and sheweth himself unto such as do not distrust him.
+
+[short-lesson-thursday]
+# SOURCE: King James Version Apocrypha (1611), Wisdom 3:9; St. Benedict Breviary p. 68
+!Wisdom 3:9
+They that put their trust in him shall understand the truth: and such as be faithful in love shall abide with him: for grace and mercy is to his saints, and he hath care for his elect.
+
+[short-lesson-friday]
+# SOURCE: King James Version Apocrypha (1611), Wisdom 1:6-7; St. Benedict Breviary p. 78
+!Wisdom 1:6, 7
+For wisdom is a loving spirit; and will not acquit a blasphemer of his words: for God is witness of his reins, and a true beholder of his heart, and a hearer of his tongue. For the Spirit of the Lord filleth the world: and that which containeth all things hath knowledge of the voice.
+
+[short-lesson-saturday]
+# SOURCE: King James Version Apocrypha (1611), Ecclesiasticus 12:2-3; St. Benedict Breviary pp. 88-89
+!Ecclus. 12:2, 3
+Do good to the godly man, and thou shalt find a recompence; and if not from him, yet from the Most High. There can no good come to him that is always occupied in evil, nor to him that giveth no alms. For the Most High hateth sinners, and is merciful to the penitent.
+
+# --- Weekday Summer Ferial Short Responsories (1662 BCP Coverdale Psalter) ---
+
+[short-responsory-monday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 34:1; St. Benedict Breviary p. 33)
+R. I will alway give * thanks unto the Lord.
+R. I will alway give * thanks unto the Lord.
+V. His praise shall ever be in my mouth.
+R. Thanks unto the Lord.
+V. Glory be to the Father, and to the Son, * and to the Holy Ghost.
+R. I will alway give * thanks unto the Lord.
+
+[short-responsory-tuesday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 54:1; St. Benedict Breviary p. 47)
+R. Save me, O Lord, * for thy Name's sake.
+R. Save me, O Lord, * for thy Name's sake.
+V. And in thy mercy deliver me.
+R. For thy Name's sake.
+V. Glory be to the Father, and to the Son, * and to the Holy Ghost.
+R. Save me, O Lord, * for thy Name's sake.
+
+[short-responsory-wednesday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 71:1; St. Benedict Breviary p. 56)
+R. In thee, O Lord, have I put my trust, * let me never be put to confusion.
+R. In thee, O Lord, have I put my trust, * let me never be put to confusion.
+V. But rid me and deliver me in thy righteousness.
+R. Let me never be put to confusion.
+V. Glory be to the Father, and to the Son, * and to the Holy Ghost.
+R. In thee, O Lord, have I put my trust, * let me never be put to confusion.
+
+[short-responsory-thursday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 81:1; St. Benedict Breviary p. 68)
+R. Sing we merrily * unto God our strength.
+R. Sing we merrily * unto God our strength.
+V. Make a cheerful noise unto the God of Jacob.
+R. Unto God our strength.
+V. Glory be to the Father, and to the Son, * and to the Holy Ghost.
+R. Sing we merrily * unto God our strength.
+
+[short-responsory-friday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 89:1; St. Benedict Breviary p. 79)
+R. I will sing of thy mercies, O Lord, * for ever.
+R. I will sing of thy mercies, O Lord, * for ever.
+V. I will make known thy faithfulness to all generations.
+R. For ever.
+V. Glory be to the Father, and to the Son, * and to the Holy Ghost.
+R. I will sing of thy mercies, O Lord, * for ever.
+
+[short-responsory-saturday]
+# SOURCE: 1662 Book of Common Prayer (Psalm 102:1; St. Benedict Breviary p. 89)
+R. Hear my prayer, * O Lord.
+R. Hear my prayer, * O Lord.
+V. And let my crying come unto thee.
+R. O Lord.
+V. Glory be to the Father, and to the Son, * and to the Holy Ghost.
+R. Hear my prayer, * O Lord.
+
+# --- Weekday Nocturn II Ferial Chapters and Versicles (1611 KJV & 1662 BCP) ---
+
+[nocturn-2-chapter]
+# SOURCE: King James Version (1611), 1 Corinthians 16:13-14; St. Benedict Breviary p. 39
+!1 Cor. 16:13, 14
+Watch ye, stand fast in the faith, quit you like men, be strong. Let all your things be done with charity.
+R. Thanks be to God.
+
+[nocturn-2-chapter-versicle]
+# SOURCE: 1662 Book of Common Prayer (Psalm 84:4; St. Benedict Breviary p. 39)
+V. Blessed are they that dwell in thy house, O Lord.
+R. They will be alway praising thee.
+
+[nocturn-2-chapter-advent]
+# SOURCE: King James Version (1611), Titus 2:12-13; St. Benedict Breviary p. 39
+!Titus 2:12, 13
+We should live soberly, righteously, and godly, in this present world; looking for that blessed hope, and the glorious appearing of the great God and our Saviour Jesus Christ.
+R. Thanks be to God.
+
+[nocturn-2-chapter-versicle-advent]
+# SOURCE: Monastic Diurnal (Advent versicle; St. Benedict Breviary p. 39)
+V. Come, O Lord, and tarry not.
+R. Do away the offences of thy people.
+
+[nocturn-2-chapter-lent]
+# SOURCE: King James Version (1611), Isaiah 1:16-18; St. Benedict Breviary p. 39
+!Isa. 1:16-18
+Wash you, make you clean; put away the evil of your doings from before mine eyes; cease to do evil; learn to do well; seek judgment, relieve the oppressed, judge the fatherless, plead for the widow. Come now, and let us reason together, saith the Lord.
+R. Thanks be to God.
+
+[nocturn-2-chapter-versicle-lent]
+# SOURCE: 1662 Book of Common Prayer (Psalm 91:12; St. Benedict Breviary p. 39)
+V. They shall bear thee in their hands.
+R. That thou hurt not thy foot against a stone.
+
+[nocturn-2-chapter-passiontide]
+# SOURCE: King James Version (1611), Jeremiah 11:18-19; St. Benedict Breviary p. 39
+!Jer. 11:18, 19
+And the Lord hath given me knowledge of it, and I know it: then thou shewedst me their doings. But I was like a lamb or an ox that is brought to the slaughter.
+R. Thanks be to God.
+
+[nocturn-2-chapter-versicle-passiontide]
+# SOURCE: 1662 Book of Common Prayer (Psalm 140:1; St. Benedict Breviary p. 39)
+V. Deliver me, O Lord, from the evil man.
+R. And preserve me from the wicked man.
+
+[nocturn-2-chapter-paschal]
+# SOURCE: King James Version (1611), Romans 6:4; St. Benedict Breviary p. 39
+!Rom. 6:4
+Therefore we are buried with him by baptism into death: that like as Christ was raised up from the dead by the glory of the Father, even so we also should walk in newness of life.
+R. Thanks be to God.
+
+[nocturn-2-chapter-versicle-paschal]
+# SOURCE: King James Version (Matthew 28:6; St. Benedict Breviary p. 39)
+V. The Lord is risen, alleluia.
+R. As he said unto you, alleluia.
+
+# --- Seasonal Matins Invitatories (verbatim St. Benedict Breviary / Traditional Western Breviary) ---
+
+[invitatory-advent]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 97, p. 104 (Advent I-II)
+The Lord, the King that is to come, * O come, let us worship.
+
+[invitatory-advent-3]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 104 (Advent III until December 23 inclusive)
+The Lord is now at hand, * O come, let us worship.
+
+[invitatory-christmas]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 150 (Nativity of Our Lord)
+Unto us Christ is born. * O come, let us worship.
+
+[invitatory-epiphany]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 217 (Epiphany of Our Lord)
+Christ is manifested unto us. * O come, let us worship.
+
+[invitatory-lent-sunday]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 321 (Lent I-IV, Sundays and ferias)
+It shall not be lost labour that ye haste to rise up early: * For the Lord hath promised a crown unto them that watch.
+
+[invitatory-passiontide]
+# SOURCE: 1662 Book of Common Prayer (Psalm 95:8); St. Benedict Breviary p. 379 (Passiontide)
+To-day if ye will hear the voice of the Lord, * Harden not your hearts.
+
+[invitatory-easter]
+# SOURCE: King James Version (Luke 24:34); St. Benedict Breviary p. 399 (Easter Day and Octave)
+The Lord is risen indeed, * Alleluia.
+
+[invitatory-paschal-feria]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 428 (Paschaltide)
+Alleluia, alleluia, * alleluia.
+
+[invitatory-ascension]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 452 (Ascension and Octave)
+Alleluia, Christ the Lord ascending into heaven, * O come, let us worship, alleluia.
+
+[invitatory-pentecost]
+# SOURCE: Traditional Western Breviary (Wisdom 1:7); St. Benedict Breviary p. 480 (Pentecost and Octave)
+Alleluia, the Spirit of the Lord filleth the world: * O come, let us worship, alleluia.
+
+[invitatory-trinity]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 506 (Trinity Sunday)
+The true God, One in Trinity and Trinity in Unity, * O come, let us worship.
+
+[invitatory-corpus-christi]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 519 (Corpus Christi and Octave)
+Let us worship Christ the King, Lord of the Nations, * Who giveth richness of spirit to them that eat of him.
+
+# --- Seasonal Matins Hymns (pre-1929 public-domain translations matching St. Benedict Breviary verbatim) ---
+
+[hymn-advent]
+# SOURCE: Charles Bigg, The English Hymnal (1906), No. 3 (Verbum supernum); St. Benedict Breviary p. 97
+Verbum supernum
+
+High Word of God, who once didst come,
+Leaving thy Father and thy home,
+To succour by thy birth our kind,
+When, towards thine advent, time declined,
+
+Pour light upon us from above,
+And fire our hearts with thy strong love,
+That, as we hear thy Gospel read,
+All fond desires may flee in dread;
+
+That, when thou comest from the skies,
+Great Judge, to open thine assize,
+To give each hidden sin its smart,
+And crown as kings the pure in heart,
+
+We be not set at thy left hand,
+Where sentence due would bid us stand.
+But with the Saints thy face may see,
+For ever wholly loving thee.
+
+Praise to the Father and the Son,
+Through all the ages as they run;
+And to the holy Paraclete
+Be praise with them and worship meet.
+
+Amen.
+
+[hymn-christmas]
+# SOURCE: John Mason Neale (1851), altered in The English Hymnal (1906), No. 17 (Christe, Redemptor Omnium); St. Benedict Breviary p. 150
+Christe, Redemptor Omnium
+
+Jesu, the Father's only Son,
+Whose death for all redemption won,
+Before the worlds, of God Most High,
+Begotten all ineffably.
+
+The Father's Light and Splendour thou,
+Their endless Hope to thee that bow:
+Accept the prayers and praise to-day
+That through the world thy servants pay.
+
+Salvation's Author, call to mind
+Thou tookest the form of humankind,
+When of the Virgin undefiled
+Thou in a man's flesh becamest a Child.
+
+Thus testifies the present day
+Through every year in long array,
+That thou, salvation's source alone,
+Proceededst from the Father's throne.
+
+Whence sky, and stars, and sea's abyss,
+And earth, and all that therein is,
+Shall still, with laud and carol meet,
+The Author of thine Advent greet.
+
+And we who, by thy precious Blood
+From sin redeemed, are marked for God,
+On this, the day that saw thy Birth,
+Sing the new song of ransomed earth.
+
+For that thine advent glory be,
+O Jesus, Virgin-born, to thee;
+With Father, and with Holy Ghost,
+From men and from the heavenly host.
+
+Amen.
+
+[hymn-epiphany]
+# SOURCE: John Mason Neale, Hymnal Noted (1851) / English Hymnal (1906), No. 38 (Hostis Herodes impie); St. Benedict Breviary p. 217
+Hostis Herodes impie
+
+Why, impious Herod, vainly fear
+That Christ the Saviour cometh here?
+He takes not earthly realms away
+Who gives the crown that lasts for aye.
+
+To greet his birth the wise men went,
+Led by the star before them sent;
+Called on by light, towards Light they pressed,
+And by their gifts their God confessed.
+
+In holy Jordan's purest wave
+The heavenly Lamb vouchsafed to lave;
+That he, to whom was sin unknown,
+Might cleanse his people from their own.
+
+New miracle of power divine,
+The water reddens into wine;
+He spake the word, and poured the wave
+In other streams than nature gave.
+
+All glory, Lord, to thee we pay
+For thine Epiphany to-day;
+All glory, as is ever meet,
+To Father and to Paraclete.
+
+Amen.
+
+[hymn-lent]
+# SOURCE: John Mason Neale, Hymnal Noted Part II (1854) / The English Hymnal (1906), No. 65 (Ex more docti); St. Benedict Breviary p. 321
+Ex more docti
+
+The fast, as taught by holy lore,
+We keep in solemn course once more:
+The fast to all men known, and bound
+In forty days of yearly round.
+
+The law and seers that were of old
+In divers ways this Lent foretold,
+Which Christ, all seasons' King and guide,
+In after ages sanctified.
+
+More sparing therefore let us make
+The words we speak, the food we take,
+Our sleep and mirth,—and closer barred
+Be every sense in holy guard.
+
+In prayer together let us fall,
+And cry for mercy, one and all,
+And weep before the Judge's feet,
+And his avenging wrath entreat.
+
+Thy grace have we offended sore,
+By sins, O God, which we deplore;
+But pour upon us from on high,
+O pardoning One, thy clemency.
+
+Remember thou, though frail we be,
+That yet thine handiwork are we;
+Nor let the honour of thy Name
+Be by another put to shame.
+
+Forgive the sin that we have wrought;
+Increase the good that we have sought;
+That we at length, our wanderings o'er,
+May please thee here and evermore.
+
+We pray thee, Holy Trinity,
+One God, unchanging Unity,
+That we from this our abstinence
+May reap the fruits of penitence.
+
+Amen.
+
+[hymn-passiontide]
+# SOURCE: John Mason Neale, Hymnal Noted (1851) / English Hymnal (1906), No. 95 (Pange, lingua, gloriosi); St. Benedict Breviary pp. 380-381
+Pange, lingua, gloriosi
+
+Sing, my tongue, the glorious battle,
+Sing the last, the dread affray;
+O'er the Cross, the Victor's trophy,
+Sound the high triumphal lay,
+How, the pains of death enduring,
+Earth's Redeemer won the day.
+
+He, our Maker, deeply grieving
+That the first-made Adam fell,
+When he ate the fruit forbidden
+Whose reward was death and hell,
+Marked e'en then this Tree the ruin
+Of the first tree to dispel.
+
+Thus the work for our salvation
+He ordained to be done;
+To the traitor's art opposing
+Art yet deeper than his own:
+Thence the remedy procuring
+Whence the fatal wound begun.
+
+Therefore, when at length the fulness
+Of the appointed time was come,
+He was sent, the world's Creator,
+From the Father's heavenly home,
+And was found in human fashion,
+Offspring of the Virgin's womb.
+
+Lo! he lies, an Infant weeping,
+Where the narrow manger stands,
+While the Mother-Maid his members
+Wraps in mean and lowly bands,
+And the swaddling clothes is winding
+Round his helpless feet and hands.
+
+Praise and honour to the Father,
+Praise and honour to the Son,
+Praise and honour to the Spirit,
+Ever Three and ever One,
+One in might, and One in glory
+While eternal ages run.
+
+Amen.
+
+[hymn-easter]
+# SOURCE: Compilers of Hymns Ancient and Modern (1861), after Edward Caswall (1849) (Rex sempiterne); St. Benedict Breviary p. 399
+Rex sempiterne
+
+O Christ, the heavens' eternal King,
+Creator, unto thee we sing,
+With God the Father ever One,
+Co-equal, co-eternal Son.
+
+Thy hand, when first the world began,
+Made in thine own pure image man,
+And linked to fleshly form of earth
+A living soul of heavenly birth.
+
+And when the envious crafty foe
+Had marred thy noblest work below,
+Thou didst our ruined state repair
+By deigning flesh thyself to wear.
+
+Once of a virgin born to save,
+And now new-born from death's dark grave,
+O Christ, thou bidst us rise with thee
+From death to immortality.
+
+Eternal Shepherd, thou art wont
+To cleanse thy chosen at the font,
+That mystic bath, that grave of sin,
+Where ransomed souls new life begin.
+
+Divine Redeemer, thou didst deign
+To bear for us the cross of pain,
+And gavest there thy blood to be
+The price of our eternity.
+
+To thee who, dead, again dost live,
+All glory, Lord, thy people give;
+All glory, as is ever meet,
+To Father and to Paraclete.
+
+Amen.
+
+[hymn-ascension]
+# SOURCE: John Mason Neale, Hymnal Noted (1851) / English Hymnal (1906), No. 141 (Aeterne Rex altissime); St. Benedict Breviary p. 452
+Aeterne Rex altissime
+
+Eternal Monarch, King most high,
+Whose Blood hath brought redemption nigh,
+By whom the death of Death was wrought,
+And conquering Grace's battle fought:
+
+Ascending to the throne of might,
+And seated at the Father's right,
+All power in heaven is Jesu's own,
+That here his manhood had not known.
+
+That so, in nature's triple frame,
+Each heavenly and each earthly name,
+And things in hell's abyss abhorred
+May bend the knee and own him Lord.
+
+Yea, Angels tremble when they see
+How changed is our humanity;
+That flesh hath purged what flesh had stained,
+And God, the Flesh of God, hath reigned.
+
+Be thou our joy and strong defence,
+Who art our future recompense:
+So shall the light that springs from thee
+Be ours through all eternity.
+
+O risen Christ, ascended Lord,
+All praise to thee let earth accord,
+Who art, while endless ages run,
+With Father and with Spirit One.
+
+Amen.
+
+[hymn-pentecost]
+# SOURCE: Percy Dearmer, The English Hymnal (1906), No. 150 (Jam Christus astra ascenderat); St. Benedict Breviary p. 480
+Jam Christus astra ascenderat
+
+When Christ our Lord had passed once more
+Into the heaven he left before,
+He sent a Comforter below
+The Father's promise to bestow.
+
+The solemn time was soon to fall
+Which told the number mystical;
+For since the resurrection day
+A week of weeks had passed away.
+
+At the third hour a rushing noise
+Came like the tempest's sudden voice,
+And mingled with the Apostles' prayer,
+Proclaiming loud that God was there.
+
+From out the Father's light it came,
+That beautiful and kindly flame,
+To kindle every Christian heart,
+And fervour of the Word impart.
+
+As then, O Lord, thou didst fulfil
+Each holy heart to do thy will,
+So now do thou our sins forgive
+And make the world in peace to live.
+
+To God the Father, God the Son,
+And God the Spirit, praise be done;
+May Christ the Lord upon us pour
+The Spirit's gift for evermore.
+
+Amen.
+
+[hymn-corpus-christi]
+# SOURCE: J. D. Chambers (1857) / The English Hymnal (1906), No. 324 (Sacris Solemnis); St. Benedict Breviary p. 519
+Sacris Solemnis
+
+At this our solemn feast
+Let holy joys abound,
+And from the inmost breast
+Let songs of praise resound;
+Let ancient rites depart,
+And all be new around
+In every deed, in voice, in heart.
+
+Remember we that night
+When, the last Supper spread,
+Christ, as we all believe,
+The lamb with leavenless bread
+Amongst his brethren shared
+And thus the law obeyed,
+Of old unto their sires declared.
+
+The typick lamb consumed,
+The Paschal feast complete,
+The Lord unto the Twelve
+His Body gave to eat;
+The whole to all, no less
+The whole to each, did mete
+With his own hands, as we confess.
+
+He gave them, weak and frail,
+His Flesh their food to be;
+On them, downcast and sad,
+His Blood bestowed he;
+And thus to them he spake,
+Receive this Cup from me,
+And all of you of this partake.
+
+When he this Sacrifice
+To institute did will,
+He to his priests alone
+That office to fulfil
+On this wise did confide,
+To whom pertaineth still
+To take, and to the rest divide.
+
+Lo! Angels' Bread is made
+The Bread of men to-day;
+The living Bread from heaven
+With figures doth away;
+O wondrous boon indeed!
+Though poor and lowly, may
+The servant on his Master feed.
+
+Thee therefore we implore,
+O Godhead, One in Three,
+So mayest thou visit us
+As we now worship thee;
+And lead us on thy way
+That we at last may see
+The light wherein thou dwellest aye.
+
+Amen.
+
+# --- Common of Saints Matins Invitatories (St. Benedict Breviary) ---
+
+[invitatory-common-apostles]
+# SOURCE: St. Benedict Breviary pp. 33*, 41* (Common of Apostles and Evangelists)
+The Lord, the King of the Apostles, * O come, let us worship.
+
+[invitatory-common-martyrs]
+# SOURCE: St. Benedict Breviary pp. 43*, 53* (Common of Martyrs out of Paschaltide)
+The Lord, the King of the Martyrs, * O come, let us worship.
+
+[invitatory-common-martyrs-pt]
+# SOURCE: St. Benedict Breviary p. 62* (Common of One or Many Martyrs in Paschaltide)
+Let the Saints be joyful in the Lord, * alleluia.
+
+[invitatory-common-confessors]
+# SOURCE: St. Benedict Breviary pp. 66*, 77* (Common of Confessors)
+The Lord, the King of the Confessors, * O come, let us worship.
+
+[invitatory-common-virgins]
+# SOURCE: St. Benedict Breviary p. 83* (Common of Virgins)
+The Lord, the King of the Virgins, * O come, let us worship.
+
+[invitatory-common-holy-women]
+# SOURCE: St. Benedict Breviary p. 88* (Common of Holy Women not Virgins)
+For the witness of blessed N., * Let us praise our God.
+
+[invitatory-common-dedication]
+# SOURCE: St. Benedict Breviary p. 93* (Common of the Dedication of a Church)
+Holiness becometh the house of God: * Let us worship Christ her Bridegroom within her.
+
+[invitatory-common-bvm]
+# SOURCE: St. Benedict Breviary p. 114* (Common of Feasts of Saint Mary the Virgin)
+Holy Mary, Virgin Mother of God, * Intercede for us.
+
+[invitatory-saturday-bvm]
+# SOURCE: St. Benedict Breviary p. 121* (Office of S. Mary on Saturday; Luke 1:28)
+Hail, Mary, full of grace; * The Lord is with thee.
+
+# --- Common of Saints Matins Hymns (pre-1929 public domain, St. Benedict Breviary) ---
+
+[hymn-common-apostles]
+# SOURCE: John Mason Neale (1851), altered in Hymns Ancient and Modern (1861); St. Benedict Breviary p. 33*
+^Aeterna Christi munera
+The eternal gifts of Christ the King,
+The Apostles' glory let us sing;
+And all with hearts of gladness raise
+Due hymns of thankful love and praise.
+
+For they the Church's princes are,
+Triumphant leaders in the war,
+In heavenly courts a warrior band,
+True lights to lighten every land.
+
+Theirs is the steadfast faith of saints,
+And hope that never yields nor faints,
+The love of Christ in perfect glow
+That lays the prince of this world low.
+
+In them the Father's glory shone,
+In them the will of God the Son,
+In them exults the Holy Ghost,
+Through them rejoice the heavenly host.
+
+To thee, Redeemer, now we cry,
+That thou wouldst join with them on high
+Thy servants, who this grace implore,
+For ever and for evermore.
+
+Amen.
+
+[hymn-common-apostles-pt]
+# SOURCE: John Mason Neale, Hymnal Noted (1851) / Hymns Ancient and Modern (1861); St. Benedict Breviary p. 41*
+^Tristes erant Apostoli
+The Apostles' hearts were full of pain
+For their dear Lord so lately slain,
+By rebel servants doomed to die
+A death of cruel agony.
+
+With gentle voice the angel gave
+The women tidings from the grave;
+Fear not, your Master ye shall see;
+He goes before to Galilee.
+
+Then, hastening on their eager way
+The joyful tidings to convey,
+Their Lord they met, their living Lord,
+And falling at his feet adored.
+
+The Eleven, when they hear, with speed
+To Galilee forthwith proceed,
+That there once more they may behold
+The Lord's dear face, as he foretold.
+
+O Lord of all with us abide
+In this our joyful Eastertide;
+From every weapon death can wield
+Thine own redeemed for ever shield.
+
+All praise be thine, O risen Lord,
+From death to endless life restored;
+All praise to God the Father be
+And Holy Ghost eternally.
+
+Amen.
+
+[hymn-common-martyr]
+# SOURCE: Hymns Ancient and Modern (1861), #441 (after John Mason Neale, 1851); St. Benedict Breviary p. 43*
+^Deus, tuorum militum
+O God, thy soldiers' great reward,
+Their portion, crown, and faithful Lord;
+From all transgressions set us free
+Who sing thy Martyr's victory.
+
+By wisdom taught, he learned to know
+The vanity of all below,
+The fleeting joys of earth disdained,
+And everlasting glory gained.
+
+Right manfully his cross he bore,
+And ran his race of torments sore;
+For thee he poured his life away,
+With thee he lives in endless day.
+
+We therefore pray thee, Lord of love,
+Regard us from thy throne above;
+On this thy Martyr's triumph-day
+Wash every stain of sin away.
+
+Enduring laud and praise be done
+To God the Father, and the Son,
+And to the Holy Paraclete,
+For endless ages, as is meet.
+
+Amen.
+
+[hymn-common-martyr-pt]
+# SOURCE: Hymns Ancient and Modern (1861), #441 (after John Mason Neale, 1851), with Paschal doxology; St. Benedict Breviary pp. 43*, 62*
+^Deus, tuorum militum
+O God, thy soldiers' great reward,
+Their portion, crown, and faithful Lord;
+From all transgressions set us free
+Who sing thy Martyr's victory.
+
+By wisdom taught, he learned to know
+The vanity of all below,
+The fleeting joys of earth disdained,
+And everlasting glory gained.
+
+Right manfully his cross he bore,
+And ran his race of torments sore;
+For thee he poured his life away,
+With thee he lives in endless day.
+
+We therefore pray thee, Lord of love,
+Regard us from thy throne above;
+On this thy Martyr's triumph-day
+Wash every stain of sin away.
+
+To thee who, dead, again dost live,
+All glory, Lord, thy people give;
+All glory, as is ever meet,
+To Father and to Paraclete.
+
+Amen.
+
+[hymn-common-confessor]
+# SOURCE: Laurence Housman, English Hymnal (1906), #188; St. Benedict Breviary pp. 66*, 77*
+^Iste Confessor
+He whose confession God of old accepted,
+Whom through the ages all now hold in honour,
+Gaining his guerdon this day came to enter
+Heaven's high portal.
+
+God-fearing, watchful, pure of mind and body,
+Holy and humble, thus did all men find him;
+While, through his members, to the life immortal
+Mortal life called him.
+
+Thus to the weary, from the life enshrined,
+Potent in virtue, flowed humane compassion;
+Sick and sore laden, howsoever burdened,
+There they found healing.
+
+So now in chorus, giving God the glory,
+Raise we our anthem gladly to his honour,
+That in fair kinship we may all be sharers,
+Here and hereafter.
+
+Honour and glory, power and salvation,
+Be in the highest unto him who reigneth,
+Changeless in heaven over earthly changes,
+Triune, eternal.
+
+Amen.
+
+[hymn-common-confessor-mtv]
+# SOURCE: Laurence Housman, English Hymnal (1906), #188 (m.t.v. stanza 1); St. Benedict Breviary pp. 66*, 77*
+^Iste Confessor
+He whose confession God of old accepted,
+Whom through the ages all now hold in honour,
+Gaining his guerdon on this day receiveth
+Honour and praises.
+
+God-fearing, watchful, pure of mind and body,
+Holy and humble, thus did all men find him;
+While, through his members, to the life immortal
+Mortal life called him.
+
+Thus to the weary, from the life enshrined,
+Potent in virtue, flowed humane compassion;
+Sick and sore laden, howsoever burdened,
+There they found healing.
+
+So now in chorus, giving God the glory,
+Raise we our anthem gladly to his honour,
+That in fair kinship we may all be sharers,
+Here and hereafter.
+
+Honour and glory, power and salvation,
+Be in the highest unto him who reigneth,
+Changeless in heaven over earthly changes,
+Triune, eternal.
+
+Amen.
+
+[hymn-common-dedication]
+# SOURCE: John Mason Neale, Hymnal Noted (1851) / English Hymnal (1906), #169; St. Benedict Breviary p. 93*
+^Urbs Jerusalem beata
+Blessed City, heavenly Salem,
+Vision dear of peace and love,
+Who of living stones upbuilded,
+Art the joy of heaven above,
+And with Angel cohorts circled,
+As a bride to earth dost move!
+
+From celestial realms descending,
+Bridal glory round her shed,
+To his presence, decked with jewels,
+By her Lord shall she be led:
+All her streets, and all her bulwarks,
+Of pure gold are fashioned.
+
+Bright with pearls her portals glitter,
+They are open evermore;
+And by virtue of his merits,
+Thither faithful souls may soar,
+Who for Christ's dear name in this world
+Pain and tribulation bore.
+
+Many a blow and biting sculpture
+Fashioned well those stones elect,
+In their places now compacted
+By the heavenly Architect,
+Who therewith hath willed for ever
+That his palace should be decked.
+
+Laud and honour to the Father,
+Laud and honour to the Son,
+Laud and honour to the Spirit,
+Ever Three, and ever One,
+Consubstantial, co-eternal,
+While unending ages run.
+
+Amen.
+
+[hymn-common-bvm]
+# SOURCE: John Mason Neale, Hymnal Noted (1851) / English Hymnal (1906), #214; St. Benedict Breviary p. 114*
+^Quem terra, pontus, aethera
+The God whom earth, and sea, and sky,
+Adore, and laud, and magnify,
+Who o'er their threefold fabric reigns,
+The Virgin's spotless womb contains.
+
+The God whose will by moon and sun
+And all things in due course is done,
+Is borne upon a Maiden's breast,
+By fullest heavenly grace possest.
+
+How blest that Mother, in whose shrine
+The great Artificer Divine,
+Whose hand contains the earth and sky,
+Vouchsafed, as in his ark, to lie.
+
+Blest, in the message Gabriel brought;
+Blest, by the work the Spirit wrought:
+From whom the Great Desire of earth
+Took human flesh and human birth.
+
+All honour, laud, and glory be,
+O Jesu, Virgin-born, to thee!
+All glory, as is ever meet,
+To Father and to Paraclete.
+
+Amen.
+
+# --- Common of Saints Matins Nocturn Antiphons & Versicles (St. Benedict Breviary, 1662 BCP / KJV) ---
+
+# Common of Apostles and Evangelists (pp. 33*-35*)
+
+[common-apostles-ant-1]
+# SOURCE: 1662 Book of Common Prayer (Psalm 19:4); St. Benedict Breviary p. 33*
+Their sound is gone out * into all lands, and their words into the ends of the world.
+
+[common-apostles-ant-2]
+# SOURCE: 1662 Book of Common Prayer (Psalm 34:17); St. Benedict Breviary p. 33*
+The righteous cry, * and the Lord heareth them.
+
+[common-apostles-ant-3]
+# SOURCE: 1662 Book of Common Prayer (Psalm 45:17-18); St. Benedict Breviary p. 34*
+Thou shalt make them princes * in all lands. They shall remember thy Name, O Lord.
+
+[common-apostles-ant-4]
+# SOURCE: 1662 Book of Common Prayer (Psalm 47:9); St. Benedict Breviary p. 34*
+The princes of the people * are joined unto the people of the God of Abraham.
+
+[common-apostles-ant-5]
+# SOURCE: 1662 Book of Common Prayer (Psalm 61:5); St. Benedict Breviary p. 34*
+Thou hast given an heritage * unto those that fear thy Name, O Lord.
+
+[common-apostles-ant-6]
+# SOURCE: 1662 Book of Common Prayer (Psalm 64:9); St. Benedict Breviary p. 34*
+They shall say, * This hath God done, for they shall perceive that it is his work.
+
+[common-apostles-versicle-1]
+# SOURCE: 1662 Book of Common Prayer (Psalm 19:4); St. Benedict Breviary p. 34*
+V. Their sound is gone out into all lands.
+R. And their words into the ends of the world.
+
+[common-apostles-ant-7]
+# SOURCE: 1662 Book of Common Prayer (Psalm 75:12); St. Benedict Breviary p. 35*
+The horns of the righteous * shall be exalted, alleluia.
+
+[common-apostles-ant-8]
+# SOURCE: 1662 Book of Common Prayer (Psalm 96:3); St. Benedict Breviary p. 35*
+They shall declare * the honour of the Lord unto the heathen, and his wonders unto all people.
+
+[common-apostles-ant-9]
+# SOURCE: 1662 Book of Common Prayer (Psalm 97:11); St. Benedict Breviary p. 35*
+There is sprung up * a light for the righteous, alleluia, and joyful gladness for such as are true-hearted, alleluia.
+
+[common-apostles-ant-10]
+# SOURCE: 1662 Book of Common Prayer (Psalm 98:2); St. Benedict Breviary p. 35*
+The right hand of the Lord * and his holy arm hath gotten them the victory, alleluia.
+
+[common-apostles-ant-11]
+# SOURCE: 1662 Book of Common Prayer (Psalm 99:7); St. Benedict Breviary p. 35*
+They kept his testimonies, * and the law that he gave them, alleluia.
+
+[common-apostles-ant-12]
+# SOURCE: 1662 Book of Common Prayer (Psalm 101:3); St. Benedict Breviary p. 35*
+They shall walk * in thy house with a perfect heart.
+
+[common-apostles-versicle-2]
+# SOURCE: 1662 Book of Common Prayer (Psalm 45:17-18); St. Benedict Breviary p. 35*
+V. Thou shalt make them princes in all lands.
+R. They shall remember thy Name, O Lord.
+
+# Common of One Martyr (pp. 43*-46*)
+
+[common-martyr-ant-1]
+# SOURCE: 1662 Book of Common Prayer (Psalm 1:2); St. Benedict Breviary p. 43*
+His delight * was in the law of the Lord day and night.
+
+[common-martyr-ant-2]
+# SOURCE: 1662 Book of Common Prayer (Psalm 2:6-7); St. Benedict Breviary p. 44*
+The Lord hath set him * upon his holy hill to preach his law.
+
+[common-martyr-ant-3]
+# SOURCE: 1662 Book of Common Prayer (Psalm 4:2-3); St. Benedict Breviary p. 44*
+O ye sons of men, * know this also, that the Lord hath chosen to himself the man that is godly.
+
+[common-martyr-ant-4]
+# SOURCE: 1662 Book of Common Prayer (Psalm 5:13); St. Benedict Breviary p. 44*
+With thy favourable * kindness wilt thou defend him as with a shield, O Lord.
+
+[common-martyr-ant-5]
+# SOURCE: 1662 Book of Common Prayer (Psalm 8:5); St. Benedict Breviary p. 44*
+Thou hast crowned * him with glory and honour in all the world.
+
+[common-martyr-ant-6]
+# SOURCE: 1662 Book of Common Prayer (Psalm 11:8); St. Benedict Breviary p. 44*
+The righteous Lord * loveth righteousness; his countenance will behold the thing that is just.
+
+[common-martyr-versicle-1]
+# SOURCE: 1662 Book of Common Prayer (Psalm 8:5-6); St. Benedict Breviary p. 44*
+V. Thou hast crowned him with glory and honour, O Lord.
+R. And madest him to have dominion of the works of thy hands.
+
+[common-martyr-ant-7]
+# SOURCE: 1662 Book of Common Prayer (Psalm 15:1); St. Benedict Breviary p. 46*
+He shall dwell * in thy tabernacle; he shall rest upon thy holy hill.
+
+[common-martyr-ant-8]
+# SOURCE: 1662 Book of Common Prayer (Psalm 21:3); St. Benedict Breviary p. 46*
+Thou hast set * upon his head, O Lord, a crown of pure gold.
+
+[common-martyr-ant-9]
+# SOURCE: 1662 Book of Common Prayer (Psalm 24:5-6); St. Benedict Breviary p. 46*
+He shall receive * the blessing from the Lord, and righteousness from the God of his salvation, for this is the generation of them that seek the Lord.
+
+[common-martyr-ant-10]
+# SOURCE: 1662 Book of Common Prayer (Psalm 64:10); St. Benedict Breviary p. 46*
+The righteous shall rejoice * in the Lord, and put his trust in him, and all they that are true of heart shall be glad.
+
+[common-martyr-ant-11]
+# SOURCE: 1662 Book of Common Prayer (Psalm 65:4); St. Benedict Breviary p. 46*
+Blessed * is the man whom thou choosest, O Lord; he shall dwell in thy court.
+
+[common-martyr-ant-12]
+# SOURCE: 1662 Book of Common Prayer (Psalm 92:11); St. Benedict Breviary p. 46*
+The righteous shall flourish * like a palm tree, and shall spread abroad like a cedar in Libanus.
+
+[common-martyr-versicle-2]
+# SOURCE: 1662 Book of Common Prayer (Psalm 21:3); St. Benedict Breviary p. 46*
+V. Thou hast set upon his head, O Lord.
+R. A crown of pure gold.
+
+# Common of Many Martyrs (pp. 53*-55*)
+
+[common-martyrs-ant-1]
+# SOURCE: 1662 Book of Common Prayer (Psalm 1:2-3); St. Benedict Breviary p. 53*
+He planted the vineyard * of the righteous by the waterside, and their delight was in the law of the Lord.
+
+[common-martyrs-ant-2]
+# SOURCE: King James Version Apocrypha (Wisdom 3:6); St. Benedict Breviary p. 53*
+As gold in the furnace * hath the Lord tried his chosen ones, and received them for ever as a burnt offering.
+
+[common-martyrs-ant-3]
+# SOURCE: 1662 Book of Common Prayer (Psalm 11:2, 5); St. Benedict Breviary p. 53*
+The eyes of the Lord * consider the poor when the ungodly bend their bows against them.
+
+[common-martyrs-ant-4]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 53*
+I will give my Saints * a place prepared for them in my Father's kingdom, saith the Lord.
+
+[common-martyrs-ant-5]
+# SOURCE: 1662 Book of Common Prayer (Psalm 16:3); St. Benedict Breviary p. 53*
+All my delight * is upon the Saints that are in the earth, and upon such as excel in virtue.
+
+[common-martyrs-ant-6]
+# SOURCE: King James Version (Isaiah 40:31); St. Benedict Breviary p. 53*
+The Saints * that wait upon the Lord shall renew their strength; they shall mount up with wings as eagles, they shall fly and not faint.
+
+[common-martyrs-versicle-1]
+# SOURCE: 1662 Book of Common Prayer (Psalm 32:12); St. Benedict Breviary p. 53*
+V. Be glad, O ye righteous, and rejoice in the Lord.
+R. And be joyful, all ye that are true of heart.
+
+[common-martyrs-ant-7]
+# SOURCE: King James Version Apocrypha (Wisdom 5:15); St. Benedict Breviary p. 55*
+The righteous live * for evermore; their reward also is with the Lord.
+
+[common-martyrs-ant-8]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 55*
+They gave up their bodies unto death * that they should not serve idols. Now are they crowned and receive palms.
+
+[common-martyrs-ant-9]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 55*
+Behold how great * with God is the reward of his Saints; they laid down their lives for Christ, and they shall live for evermore.
+
+[common-martyrs-ant-10]
+# SOURCE: Traditional Western Breviary (Revelation 7:14); St. Benedict Breviary p. 55*
+For theirs is the kingdom * of heaven who despised worldly living, who have won the rewards of the kingdom, and have washed their robes in the blood of the Lamb.
+
+[common-martyrs-ant-11]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 55*
+The blood of the holy Martyrs * was shed for Christ on earth; therefore have they obtained eternal rewards.
+
+[common-martyrs-ant-12]
+# SOURCE: 1662 Book of Common Prayer (Psalm 79:11); St. Benedict Breviary p. 55*
+Avenge, O Lord, * the blood of thy Saints, which hath been shed upon the earth.
+
+[common-martyrs-versicle-2]
+# SOURCE: 1662 Book of Common Prayer (Psalm 68:3); St. Benedict Breviary p. 55*
+V. Let the righteous rejoice before God.
+R. Yea, let them also be merry and joyful.
+
+# Common of Confessors (pp. 66*-68*)
+
+[common-confessor-ant-1]
+# SOURCE: 1662 Book of Common Prayer (Psalm 1:1-4); St. Benedict Breviary p. 66*
+Blessed is the man * that exerciseth himself in the law of the Lord; day and night is his delight therein; and look, whatsoever he doeth, it shall prosper.
+
+[common-confessor-ant-2]
+# SOURCE: 1662 Book of Common Prayer (Psalm 2:6, 12); St. Benedict Breviary p. 66*
+Blessed * is this Saint: he put his trust in God, and preached the law of the Lord, and is set upon his holy hill.
+
+[common-confessor-ant-3]
+# SOURCE: 1662 Book of Common Prayer (Psalm 4:3, 9); St. Benedict Breviary p. 66*
+The Lord hath heard * the man that is godly when he called upon him; the Lord hath heard him, and made him dwell in peace.
+
+[common-confessor-ant-4]
+# SOURCE: 1662 Book of Common Prayer (Psalm 5:12-13); St. Benedict Breviary p. 66*
+Let all them * that put their trust in thee rejoice, O Lord, for thou wilt give thy blessing unto the righteous, and with thy favourable kindness wilt thou defend him as with a shield.
+
+[common-confessor-ant-5]
+# SOURCE: 1662 Book of Common Prayer (Psalm 8:1, 5-6); St. Benedict Breviary p. 66*
+O Lord * our Governor, how excellent is thy Name in all the world, for thou hast crowned thy Saint with glory and honour, and madest him to have dominion of the works of thy hands.
+
+[common-confessor-ant-6]
+# SOURCE: 1662 Book of Common Prayer (Psalm 11:8); St. Benedict Breviary p. 67*
+The righteous Lord * loveth righteousness: his countenance will behold the thing that is just.
+
+[common-confessor-versicle-1]
+# SOURCE: Traditional Western Breviary (Ecclesiasticus 45:9); St. Benedict Breviary p. 67*
+V. The Lord loved him and adorned him.
+R. He clothed him with a robe of glory.
+
+[common-confessor-ant-7]
+# SOURCE: 1662 Book of Common Prayer (Psalm 15:1-2); St. Benedict Breviary p. 68*
+O Lord, * this is a Saint who shall dwell in thy tabernacle, he hath done the thing which is right, and shall rest upon thy holy hill.
+
+[common-confessor-ant-8]
+# SOURCE: 1662 Book of Common Prayer (Psalm 21:3-5); St. Benedict Breviary p. 68*
+He asked * life of thee, and thou gavest it him, O Lord: glory and great worship hast thou laid upon him, and hast set upon his head a crown of pure gold.
+
+[common-confessor-ant-9]
+# SOURCE: 1662 Book of Common Prayer (Psalm 24:5-6); St. Benedict Breviary p. 68*
+He shall receive * the blessing from the Lord, and righteousness from the God of his salvation, for this is the generation of them that seek the Lord.
+
+[common-confessor-ant-10]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 68*
+The Lord hath known him * in his blessings, and he hath found favour in the sight of the Lord.
+
+[common-confessor-ant-11]
+# SOURCE: Traditional Western Breviary (Ecclesiasticus 45:4); St. Benedict Breviary p. 68*
+In his faithfulness * and meekness, the Lord made him holy, and shewed forth his glory upon him.
+
+[common-confessor-ant-12]
+# SOURCE: King James Version (Hosea 14:5); St. Benedict Breviary p. 68*
+The righteous * shall grow as the lily: yea, he shall flourish in the presence of the Lord for ever.
+
+[common-confessor-versicle-2]
+# SOURCE: Traditional Western Breviary (Ecclesiasticus 45:16); St. Benedict Breviary p. 68*
+V. The Lord chose him for a priest unto himself.
+R. To offer unto him the sacrifice of praise.
+
+# Common of Feasts of S. Mary the Virgin, Virgins & Holy Women (pp. 114*-116*)
+
+[common-bvm-ant-1]
+# SOURCE: King James Version (Luke 1:42); St. Benedict Breviary p. 114*
+Blessed * art thou among women, and blessed is the fruit of thy womb.
+
+[common-bvm-ant-2]
+# SOURCE: King James Version Apocrypha (Ecclesiasticus 24:15); St. Benedict Breviary p. 114*
+O holy Mother of God, * thou hast yielded a pleasant odour, like the best myrrh.
+
+[common-bvm-ant-3]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 114*
+Sing for us * again and again before this maiden's bed the sweet songs of the drama.
+
+[common-bvm-ant-4]
+# SOURCE: 1662 Book of Common Prayer (Psalm 45:4-5); St. Benedict Breviary p. 114*
+In thy grace * and in thy beauty, go forth, ride prosperously, and reign.
+
+[common-bvm-ant-5]
+# SOURCE: 1662 Book of Common Prayer (Psalm 46:5); St. Benedict Breviary p. 114*
+God shall help her * with his countenance; God is in the midst of her, therefore shall she not be removed.
+
+[common-bvm-ant-6]
+# SOURCE: King James Version (Song of Solomon 4:11); St. Benedict Breviary p. 114*
+Thy lips, O my spouse, * drop as the honeycomb: honey and milk are under thy tongue, and the smell of thy garments is like incense.
+
+[common-bvm-versicle-1]
+# SOURCE: 1662 Book of Common Prayer (Psalm 45:4-5); St. Benedict Breviary p. 114*
+V. In thy grace and in thy beauty.
+R. Go forth, ride prosperously, and reign.
+
+[common-bvm-ant-7]
+# SOURCE: King James Version (Song of Solomon 4:15); St. Benedict Breviary p. 116*
+A fountain of gardens, * a well of living waters, and streams from Lebanon.
+
+[common-bvm-ant-8]
+# SOURCE: 1662 Book of Common Prayer (Psalm 87:7); St. Benedict Breviary p. 116*
+O holy Mother of God, * all we who dwell in thee are in gladness.
+
+[common-bvm-ant-9]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 116*
+Rejoice, * O Virgin Mary: thou hast mightily destroyed all the heresies in the whole world.
+
+[common-bvm-ant-10]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 116*
+Vouchsafe that I may praise thee, * O holy Virgin: give me strength against thine enemies.
+
+[common-bvm-ant-11]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 116*
+After Childbearing, * O Virgin, thou didst remain inviolate; intercede for us, O Mother of God.
+
+[common-bvm-ant-12]
+# SOURCE: King James Version (Song of Solomon 6:11); St. Benedict Breviary p. 116*
+I went down * into the garden of nuts to see the fruits of the valley, and whether the vine flourished and the pomegranates budded, alleluia.
+
+[common-bvm-versicle-2]
+# SOURCE: 1662 Book of Common Prayer (Psalm 46:5); St. Benedict Breviary p. 116*
+V. God shall help her with his countenance.
+R. God is in the midst of her, therefore shall she not be removed.

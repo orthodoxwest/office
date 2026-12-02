@@ -64,6 +64,7 @@ enum Route {
     Beta,
     Calendar,
     Feast,
+    MatinsPreview,
     Robots,
     Sitemap,
     Root,
@@ -139,6 +140,7 @@ impl Server {
                 | Route::Beta
                 | Route::Calendar
                 | Route::Feast
+                | Route::MatinsPreview
                 | Route::Robots
                 | Route::Sitemap
                 | Route::Root => {
@@ -148,8 +150,10 @@ impl Server {
             }
         }
         // The pages answer a request for the copy the reader holds with "not modified" (see etag).
-        let page = matches!(route, Route::Reminders | Route::Privacy | Route::About | Route::Calendar | Route::Feast | Route::Root)
-            && (method == Method::GET || method == Method::HEAD);
+        let page = matches!(
+            route,
+            Route::Reminders | Route::Privacy | Route::About | Route::Calendar | Route::Feast | Route::MatinsPreview | Route::Root
+        ) && (method == Method::GET || method == Method::HEAD);
         let tag = page.then(|| {
             let target = uri.path_and_query().map(|p| p.as_str()).unwrap_or("/");
             etag::page_tag(self.version(), &site, target, headers, web_time::now_in(&self.user_location(&req)), Server::local_year())
@@ -173,6 +177,7 @@ impl Server {
             Route::Beta => redirect("/", StatusCode::MOVED_PERMANENTLY),
             Route::Calendar => self.calendar(&req),
             Route::Feast => self.feast(&req),
+            Route::MatinsPreview => self.matins_preview(&req),
             Route::Robots => crawl::robots(&site),
             Route::Sitemap => crawl::sitemap(&site, Server::local_year(), self.cache.feasts()),
             Route::Root => self.root(&req),
@@ -228,6 +233,9 @@ impl Server {
             .route("/feast", endpoint(Route::Feast))
             .route("/feast/", endpoint(Route::Feast))
             .route("/feast/{*path}", endpoint(Route::Feast))
+            .route("/preview/matins", endpoint(Route::MatinsPreview))
+            .route("/preview/matins/", endpoint(Route::MatinsPreview))
+            .route("/preview/matins/{date}", endpoint(Route::MatinsPreview))
             .route("/robots.txt", endpoint(Route::Robots))
             .route("/sitemap.xml", endpoint(Route::Sitemap))
             .fallback(move |req: Request| entry(Arc::clone(&self), Route::Root, req))
@@ -571,5 +579,41 @@ mod routing_tests {
         assert_eq!(get.headers()[header::ALLOW], "POST");
         assert_eq!(request(Method::POST, "/api/usage", "lauds").await.status(), StatusCode::NO_CONTENT);
         assert_eq!(request(Method::POST, "/api/usage", "x".repeat(MAX_BEACON + 1)).await.status(), StatusCode::BAD_REQUEST);
+    }
+
+    #[tokio::test]
+    async fn matins_preview_is_unlisted_and_not_indexed() {
+        async fn body_text(resp: Response<Body>) -> String {
+            String::from_utf8(axum::body::to_bytes(resp.into_body(), usize::MAX).await.unwrap().to_vec()).unwrap()
+        }
+        // Public /matins stays 404 until Matins graduates from preview.
+        assert_eq!(request(Method::GET, "/matins", Body::empty()).await.status(), StatusCode::NOT_FOUND);
+        assert_eq!(request(Method::GET, "/matins/2026-11-02", Body::empty()).await.status(), StatusCode::NOT_FOUND);
+
+        // Unlisted /preview/matins/2026-11-02 serves Matins with noindex, X-Robots-Tag, the usage
+        // beacon's day (Matins is counted as an hour), and preview-scoped date navigation.
+        let resp = request(Method::GET, "/preview/matins/2026-11-02", Body::empty()).await;
+        assert_eq!(resp.status(), StatusCode::OK);
+        assert_eq!(resp.headers()["x-robots-tag"], "noindex, nofollow");
+        let body = body_text(resp).await;
+        assert!(body.contains("<meta name=\"robots\" content=\"noindex\">"), "preview must carry noindex");
+        assert!(body.contains("data-usage-when=\"2026-11-02\""), "preview must emit the usage beacon's day");
+        assert!(!body.contains("rel=\"canonical\""), "preview must not emit a canonical link");
+        assert!(body.contains("preview-notice"), "preview must display the preview notice");
+        assert!(body.contains("action=\"&#x2f;preview&#x2f;matins\""), "date jump stays on preview route");
+        assert!(body.contains("&#x2f;preview&#x2f;matins&#x2f;2026-11-01"), "prev day stays on preview route");
+        assert!(body.contains("&#x2f;preview&#x2f;matins&#x2f;2026-11-03"), "next day stays on preview route");
+
+        // Crawlers and sitemaps stay off /preview/.
+        let robots = body_text(request(Method::GET, "/robots.txt", Body::empty()).await).await;
+        assert!(robots.contains("Disallow: /preview/\n"), "{robots}");
+        let sitemap = body_text(request(Method::GET, "/sitemap.xml", Body::empty()).await).await;
+        assert!(!sitemap.contains("matins") && !sitemap.contains("preview"), "{sitemap}");
+
+        // Home and Lauds never link to Matins.
+        let home = body_text(request(Method::GET, "/", Body::empty()).await).await;
+        assert!(!home.contains("/preview/matins") && !home.contains("href=\"/matins"));
+        let lauds = body_text(request(Method::GET, "/lauds/2026-11-02", Body::empty()).await).await;
+        assert!(!lauds.contains("/preview/matins") && !lauds.contains("href=\"/matins"));
     }
 }

@@ -22,6 +22,7 @@ use crate::Day;
 use crate::psalmody::{is_office_of_the_dead, says_psalm_doxology};
 
 const GOSPEL_CANTICLES: [&str; 2] = ["canticles/benedictus", "canticles/magnificat"];
+const TE_DEUM: &str = "canticles/te-deum";
 const IN_TEXT_DOXOLOGY: &str = "Let us bless the Father";
 const LITTLE_HOURS: [&str; 4] = ["prime", "terce", "sext", "none"];
 /// Left uncued, its Gloria included: the Athanasian Creed, a profession of
@@ -29,11 +30,11 @@ const LITTLE_HOURS: [&str; 4] = ["prime", "terce", "sext", "none"];
 /// ruling, #973).
 const UNCUED: [&str; 1] = ["proper/trinity-sunday/athanasian-creed"];
 
-/// Whether an hour's psalmody is cued: Lauds and Vespers always, the Little
+/// Whether an hour's psalmody is cued: Matins, Lauds, and Vespers always; the Little
 /// Hours only when a priest or deacon leads (a proxy for praying in choir).
 pub fn cues_postures(hour_name: &str, form: PrayerForm) -> bool {
     match hour_name {
-        "lauds" | "vespers" => true,
+        "matins" | "lauds" | "vespers" => true,
         _ => LITTLE_HOURS.contains(&hour_name) && form != PrayerForm::Private,
     }
 }
@@ -58,6 +59,15 @@ pub fn mark_postures(hour: &mut OfficeHour, day: &Day, hour_name: &str, form: Pr
             }
             let end = i;
             if UNCUED.contains(&elems[start].source_ref.as_str()) {
+                continue;
+            }
+            // Te Deum is sung standing throughout, kneeling for verse 20
+            // ("We therefore pray thee, help thy servants", St. Benedict Breviary p. 23).
+            if end == start + 1 && elems[start].source_ref == TE_DEUM {
+                if verse_count(&elems[start]) > 20 {
+                    elems[start].postures.push(PostureCue::new(Posture::Kneel, PostureAnchor::BeforeVerse(19)));
+                    elems[start].postures.push(PostureCue::new(Posture::Stand, PostureAnchor::BeforeVerse(20)));
+                }
                 continue;
             }
             let followed_by_gloria =

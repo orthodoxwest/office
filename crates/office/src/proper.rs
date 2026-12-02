@@ -304,7 +304,7 @@ pub fn paschal_common_antiphon(
 /// The collect of the Little Hours is the collect of Lauds.
 pub fn resolve_proper_collect_text(day: &Day, hour_name: &str, t: &OfficeTexts) -> (String, String) {
     match hour_name {
-        "terce" | "sext" | "none" => resolve_proper_text(day, "lauds", "collect", t),
+        "matins" | "terce" | "sext" | "none" => resolve_proper_text(day, "lauds", "collect", t),
         _ => resolve_proper_text(day, hour_name, "collect", t),
     }
 }

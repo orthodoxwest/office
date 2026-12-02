@@ -82,6 +82,9 @@ pub struct YearCache {
     /// How many years have been built, for the tests.
     #[cfg(test)]
     builds: AtomicUsize,
+    /// Test hook run inside `build` (outside the cache lock) for deterministic concurrency tests.
+    #[cfg(test)]
+    on_build: Option<Arc<dyn Fn(i32) + Send + Sync>>,
 }
 
 /// The feast pages reach this many years ahead and search two; a reader browsing far years
@@ -99,7 +102,15 @@ impl YearCache {
             marks: Mutex::new(HashMap::new()),
             #[cfg(test)]
             builds: AtomicUsize::new(0),
+            #[cfg(test)]
+            on_build: None,
         }
+    }
+
+    #[cfg(test)]
+    fn with_on_build(mut self, hook: impl Fn(i32) + Send + Sync + 'static) -> Self {
+        self.on_build = Some(Arc::new(hook));
+        self
     }
 
     /// Every feast a reader can look up.
@@ -156,7 +167,12 @@ impl YearCache {
     // Feast data is loaded once at startup and stays fixed for the lifetime of this cache.
     fn build(&self, year: i32) -> Result<YearEntry, String> {
         #[cfg(test)]
-        self.builds.fetch_add(1, Ordering::Relaxed);
+        {
+            self.builds.fetch_add(1, Ordering::Relaxed);
+            if let Some(hook) = &self.on_build {
+                hook(year);
+            }
+        }
         let cal = build_calendar(year, &self.data)?;
         let rails = octave_rails(&cal, &self.data.feasts);
         let office = resolve_office_days(&cal);
@@ -227,20 +243,32 @@ mod tests {
 
     #[test]
     fn a_cached_year_is_not_held_while_another_builds() {
-        let cache = cache();
-        cache.get(2026).unwrap();
-        let (cached_at, built_at) = std::thread::scope(|s| {
-            let builder = s.spawn(|| {
-                for year in 2090..2093 {
-                    cache.get(year).unwrap();
-                }
-                std::time::Instant::now()
-            });
-            std::thread::sleep(std::time::Duration::from_millis(20));
-            cache.get(2026).unwrap();
-            (std::time::Instant::now(), builder.join().unwrap())
+        let (entered_tx, entered_rx) = std::sync::mpsc::channel();
+        let (release_tx, release_rx) = std::sync::mpsc::channel();
+        let release_rx = Mutex::new(release_rx);
+        let cache = cache().with_on_build(move |year| {
+            if year == 2090 {
+                entered_tx.send(()).unwrap();
+                let _ = release_rx.lock().unwrap().recv();
+            }
         });
-        assert!(cached_at < built_at, "a reader of a cached year waited for other years to be built");
+        let cached = cache.get(2026).unwrap();
+        let (hit_tx, hit_rx) = std::sync::mpsc::channel();
+        let hit = std::thread::scope(|s| {
+            let builder = s.spawn(|| cache.get(2090).unwrap());
+            entered_rx.recv().unwrap();
+            let reader = s.spawn(|| {
+                let entry = cache.get(2026).unwrap();
+                let _ = hit_tx.send(entry);
+            });
+            let result = hit_rx.recv_timeout(std::time::Duration::from_secs(5));
+            let _ = release_tx.send(());
+            builder.join().unwrap();
+            reader.join().unwrap();
+            result
+        });
+        let hit = hit.expect("a reader of a cached year waited while another year was building");
+        assert!(Arc::ptr_eq(&cached, &hit));
     }
 
     #[test]

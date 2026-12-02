@@ -15,6 +15,7 @@ use presentation::rails::Rail;
 use render_html::chant;
 use render_html::links::{
     calendar_all_link, calendar_link, calendar_month_link, calendar_year_link, feast_from, feast_link, home_link, hour_link,
+    preview_hour_link,
 };
 use render_html::view::{
     AboutData, CalendarData, Chrome, CommemorationRow, CourseRunView, DayRow, ErrorData, HomeData, HomeHourLink, HourData, HourHeader,
@@ -456,10 +457,32 @@ impl Server {
         }
     }
 
+    /// Unlisted reviewer preview of Matins (`/preview/matins` and `/preview/matins/{date}`).
+    /// Kept out of `HOUR_NAMES`, navigation, sitemap, robots, service worker, and usage beacons
+    /// until review finishes.
+    pub fn matins_preview(&self, req: &Req) -> Response<Body> {
+        let path = req.path.trim_matches('/');
+        let parts: Vec<&str> = path.split('/').collect();
+        let date_str = match parts.as_slice() {
+            ["preview", "matins"] => "",
+            ["preview", "matins", date] => *date,
+            _ => return self.not_found_page(req),
+        };
+        let mut resp = self.render_hour(req, "matins", date_str, true);
+        set(&mut resp, header::HeaderName::from_static("x-robots-tag"), "noindex, nofollow");
+        // Kept out of every cache, the service worker's included (sw.js skips /preview/ too).
+        set(&mut resp, header::CACHE_CONTROL, "no-store");
+        resp
+    }
+
     fn hour(&self, req: &Req, hour_name: &str, date_str: &str) -> Response<Body> {
         if !HOUR_NAMES.contains(&hour_name) {
             return self.not_found_page(req);
         }
+        self.render_hour(req, hour_name, date_str, false)
+    }
+
+    fn render_hour(&self, req: &Req, hour_name: &str, date_str: &str, preview: bool) -> Response<Body> {
         let dated = !date_str.is_empty() || !req.query.get("date").is_empty();
         let loc = self.user_location(req);
         let (date, date_str) = if date_str.is_empty() {
@@ -519,14 +542,22 @@ impl Server {
             }
         }
 
-        let (previous_hour_name, previous_hour_link, next_hour_name, next_hour_link) =
-            adjacent_hours(hour_name, &date_str, &date_slug(date.add_days(1)));
+        let (previous_hour_name, previous_hour_link, next_hour_name, next_hour_link) = if preview {
+            (String::new(), String::new(), "Lauds".to_string(), hour_link("lauds", &date_str))
+        } else {
+            adjacent_hours(hour_name, &date_str, &date_slug(date.add_days(1)))
+        };
+        let link_for = |d: &str| if preview { preview_hour_link(hour_name, d) } else { hour_link(hour_name, d) };
+        // A report names the page the reader is on, the unlisted preview's path included.
+        let preview_path = format!("preview/{hour_name}");
+        let report_path = if preview { preview_path.as_str() } else { hour_name };
         let today_slug = date_slug(now_in(&loc).0);
         let offered = presentation::offered_years(Server::local_year());
         let mut data = HourData {
             chrome: Chrome {
                 page: hour_name.into(),
                 nav_date: date_str.clone(),
+                // The preview counts as Matins: whether readers find it, and how often.
                 usage_when: date_str.clone(),
                 // The hour's own season: I Vespers of Easter on Holy Saturday
                 // is unveiled while that day's Lauds is still veiled.
@@ -534,9 +565,15 @@ impl Server {
                 rank_class: rank_class(hour.rank, hour.color, hour.bare).into(),
                 bare: hour.bare,
                 show_today: date_str != today_slug,
-                site: req.site.into(),
-                canonical: if dated { hour_link(hour_name, &date_slug(date)) } else { hour_link(hour_name, "") },
-                noindex: dated,
+                site: if preview { String::new() } else { req.site.into() },
+                canonical: if preview {
+                    String::new()
+                } else if dated {
+                    hour_link(hour_name, &date_slug(date))
+                } else {
+                    hour_link(hour_name, "")
+                },
+                noindex: preview || dated,
             },
             first_year: *offered.start(),
             last_year: *offered.end(),
@@ -546,16 +583,22 @@ impl Server {
                     form: form.as_str().into(),
                     label: form.label().into(),
                     phrase: form.phrase().into(),
-                    report_url: report_url(h, hour_name, &date_str),
+                    report_url: report_url(h, report_path, &date_str),
                 })
                 .collect(),
             hour_name: hour_name.into(),
             prayers_open: presentation::prayers_open_by_default(hour_name),
             date_str: long_date(date),
             date_slug: date_str.clone(),
-            prev_link: hour_link(hour_name, &date_slug(date.add_days(-1))),
-            next_link: hour_link(hour_name, &date_slug(date.add_days(1))),
-            today_link: hour_link(hour_name, &today_slug),
+            date_jump_action: if preview { preview_hour_link(hour_name, "") } else { String::new() },
+            preview_notice: if preview {
+                "Preview — Matins is under review and unlisted. Use “Report a problem” below to share feedback.".into()
+            } else {
+                String::new()
+            },
+            prev_link: link_for(&date_slug(date.add_days(-1))),
+            next_link: link_for(&date_slug(date.add_days(1))),
+            today_link: link_for(&today_slug),
             day_link: home_link(&date_str),
             previous_hour_name,
             previous_hour_link,
@@ -572,7 +615,7 @@ impl Server {
                 feast: hour.feast.clone(),
                 season: season_str(&hour).into(),
             },
-            report_url: report_url(&hour, hour_name, &date_str),
+            report_url: report_url(&hour, report_path, &date_str),
             end_bare: presentation::ends_bare(hour.bare, &hour.sections),
             ..HourData::default()
         };

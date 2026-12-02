@@ -235,6 +235,13 @@ class Workflows(unittest.TestCase):
         self.assertIn("needs.checks.result == 'success' || needs.checks.result == 'skipped'",
                       self.job("testflight.yml", "build"))
 
+    def test_android_gate_waits_for_status_before_queuing(self):
+        # checks is excluded by ci_gate.py; if it queued before build/status materialized,
+        # ci_gate.py could see only [changes(success), checks(in_progress)] and judge passed.
+        needs = re.search(r"(?m)^    needs: (.*)$", self.job("android.yml", "checks"))
+        self.assertIsNotNone(needs, "android.yml checks job must wait for status")
+        self.assertIn("status", needs[1])
+
 
 if __name__ == "__main__":
     unittest.main()

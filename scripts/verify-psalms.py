@@ -229,8 +229,6 @@ def historical_source(psalm, number, text):
             text = text.replace("Lord he will", "Lord, he will")
         case (7, 14):
             text = text.removesuffix(".")
-        case (7, 4):
-            text = text.removesuffix(";") + ";)"
         case (21, 13):
             text = text.replace("so will we sing", "so we will sing")
         case (23, 6):

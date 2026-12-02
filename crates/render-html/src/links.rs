@@ -24,6 +24,11 @@ pub fn hour_link(hour: &str, date: &str) -> String {
     if date.is_empty() { format!("/{hour}") } else { format!("/{hour}/{date}") }
 }
 
+/// An unlisted preview hour page, kept out of navigation, sitemaps, and crawlers.
+pub fn preview_hour_link(hour: &str, date: &str) -> String {
+    if date.is_empty() { format!("/preview/{hour}") } else { format!("/preview/{hour}/{date}") }
+}
+
 /// The ordo's page for the day's month, anchored at the day's row.
 pub fn calendar_link(date: &str) -> String {
     match Date::parse(date) {

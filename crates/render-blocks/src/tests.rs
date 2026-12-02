@@ -214,11 +214,43 @@ fn blocks_carry_the_same_text_as_the_web() {
                 for section in &hour.sections {
                     let html = render_html::html::render_section_elements(&section.elements);
                     let section_blocks = element_blocks(&section.elements);
-                    // A score's words (the Marian antiphon's, say) are read either way.
+                    // A score's words (the Marian antiphon's, say) are read either way,
+                    // both visibly and by a screen reader.
                     for on in [false, true] {
                         let (native, web) = (shown(&section_blocks, on), web_words(&html, on));
                         assert_eq!(native, web, "{hour_name} {} {} section {:?} chant {on}", day.date, form.as_str(), section.label);
+                        let (native_said, web_said) =
+                            (spoken_tokens(&native_spoken(&section_blocks, on)), spoken_tokens(&web_spoken(&html, on)));
+                        assert_eq!(
+                            native_said,
+                            web_said,
+                            "spoken mismatch: {hour_name} {} {} section {:?} chant {on}",
+                            day.date,
+                            form.as_str(),
+                            section.label
+                        );
                     }
+                    // Headings exposed to screen readers match across web and native blocks
+                    // (excluding the Marian antiphon's Latin title, which uses BlockKind::LatinTitle).
+                    let block_h2 =
+                        section_blocks.iter().filter(|b| matches!(b.kind, BlockKind::Heading | BlockKind::CommemorationHeading)).count();
+                    let block_h3 = section_blocks.iter().filter(|b| b.kind == BlockKind::ItemLabel).count();
+                    let block_h4 = section_blocks.iter().filter(|b| b.kind == BlockKind::CanticleSection).count();
+                    assert_eq!(block_h2, html.matches("<h2").count(), "{hour_name} {} section {:?} h2", day.date, section.label);
+                    assert_eq!(
+                        block_h3,
+                        html.matches("<h3").count() - html.matches("<div class=\"marian-antiphon\"><h3").count(),
+                        "{hour_name} {} section {:?} h3",
+                        day.date,
+                        section.label
+                    );
+                    assert_eq!(
+                        block_h4,
+                        html.matches("<h4 class=\"canticle-section\">").count(),
+                        "{hour_name} {} section {:?} h4",
+                        day.date,
+                        section.label
+                    );
                     // Every rubric term and quiet structural mark the web glosses, the apps gloss too.
                     let underlined = section_blocks.iter().flat_map(|b| &b.runs).filter(|r| r.gloss.is_some() && !r.quiet_gloss).count();
                     assert_eq!(underlined, html.matches("class=\"gloss-term\"").count(), "{hour_name} {} rubric glosses", day.date);
@@ -231,6 +263,31 @@ fn blocks_carry_the_same_text_as_the_web() {
         }
     }
     assert!(checked > 10_000, "only {checked} sections checked");
+}
+
+/// Matins of the Dead, which only the CLI composes so far, holds the apps to the web's words
+/// too: its invitatory, lessons and responsories are drawn from the same grammar.
+#[test]
+fn matins_of_the_dead_carries_the_same_text_as_the_web() {
+    let src = FsData::new(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data"));
+    let engine = Engine::load(&src).expect("engine");
+    let data = CalendarData::load(&src).expect("calendar data");
+    let days = tools::year::office_days(&data, 2026).expect("office days");
+    let all_souls = &days[calendar::Date::new(2026, 11, 2).ordinal() as usize - 1];
+    for form in PrayerForm::ALL {
+        let hour = engine.compose_hour("matins", all_souls, &MoveableDates::compute(2026), form).expect("compose");
+        for section in &hour.sections {
+            let html = render_html::html::render_section_elements(&section.elements);
+            let section_blocks = element_blocks(&section.elements);
+            assert_eq!(shown(&section_blocks, false), web_words(&html, false), "{} section {:?}", form.as_str(), section.label);
+            let quiet = section_blocks.iter().filter(|b| b.marker_gloss.is_some()).count()
+                + section_blocks.iter().flat_map(|b| &b.runs).filter(|r| r.gloss.is_some() && r.quiet_gloss).count();
+            assert_eq!(quiet, html.matches("gloss-quiet").count(), "{} section {:?} quiet glosses", form.as_str(), section.label);
+        }
+        let kinds: Vec<BlockKind> =
+            element_blocks(&hour.sections.iter().flat_map(|s| s.elements.clone()).collect::<Vec<_>>()).iter().map(|b| b.kind).collect();
+        assert_eq!(kinds.iter().filter(|k| **k == BlockKind::ChapterRef).count(), 9, "a reference under each lesson's heading");
+    }
 }
 
 const HYMN: &str = "To thee before the close of day,\nCreator of the world, we pray\n\nFrom all ill dreams defend our eyes,\nFrom nightly fears and fantasies;\n\nAmen.";
@@ -254,6 +311,130 @@ fn shown(out: &[Block], on: bool) -> String {
     out.iter().filter(|b| b.chant != hidden).map(|b| squeeze(&b.plain_text())).collect()
 }
 
+/// The apps' `spoken()` over `out` (mirroring `Blocks.kt` and `Blocks.swift`).
+fn native_spoken(out: &[Block], on: bool) -> String {
+    let hidden = if on { ChantVariant::Off } else { ChantVariant::On };
+    let mut parts = Vec::new();
+    for b in out.iter().filter(|b| b.chant != hidden) {
+        let mut words = String::new();
+        for run in &b.runs {
+            match run.style {
+                RunStyle::Mediant => words.push_str(": "),
+                RunStyle::Cross => words.push_str(" sign of the cross "),
+                RunStyle::Break => words.push(' '),
+                RunStyle::Posture => {
+                    words.push(' ');
+                    words.push_str(run.text.trim());
+                    words.push(' ');
+                }
+                RunStyle::Plain
+                | RunStyle::Flex
+                | RunStyle::Prayed
+                | RunStyle::Secret
+                | RunStyle::Latin
+                | RunStyle::Kicker
+                | RunStyle::Numeral
+                | RunStyle::HebrewNumeral => words.push_str(&run.text),
+            }
+        }
+        let words = words
+            .replace('✠', " sign of the cross ")
+            .replace('†', ", ")
+            .replace('·', ".")
+            .replace("℣.", "Versicle.")
+            .replace("℟.", "Response.")
+            .replace('℣', "Versicle")
+            .replace('℟', "Response");
+        let marker = match b.kind {
+            BlockKind::Antiphon | BlockKind::AnnouncedAntiphon if b.marker.is_empty() => String::new(),
+            BlockKind::Antiphon | BlockKind::AnnouncedAntiphon => "Antiphon.".to_string(),
+            BlockKind::Versicle | BlockKind::Response => {
+                b.marker.replace("℣.", "Versicle.").replace("℟.", "Response.").replace('℣', "Versicle").replace('℟', "Response")
+            }
+            BlockKind::Verse => String::new(),
+            BlockKind::Score => {
+                let num = b.marker.trim_matches(['.', ' ']);
+                if num.is_empty() { String::new() } else { format!("Stanza {num}.") }
+            }
+            BlockKind::Heading
+            | BlockKind::CommemorationHeading
+            | BlockKind::ItemLabel
+            | BlockKind::LatinTitle
+            | BlockKind::ChapterRef
+            | BlockKind::ScriptureRef
+            | BlockKind::CanticleSection
+            | BlockKind::Rubric
+            | BlockKind::AntiphonNote
+            | BlockKind::AnnouncementNote
+            | BlockKind::GloriaPatri
+            | BlockKind::Paragraph
+            | BlockKind::ChantLine
+            | BlockKind::Blessing
+            | BlockKind::All
+            | BlockKind::Speaker
+            | BlockKind::Stanza
+            | BlockKind::HymnRubric
+            | BlockKind::Gap => b.marker.clone(),
+        };
+        if !marker.is_empty() {
+            parts.push(marker);
+        }
+        if !words.trim().is_empty() {
+            parts.push(words);
+        }
+    }
+    parts.join(" ")
+}
+
+/// The web's words as a screen reader hears them: skips `aria-hidden="true"` and the inactive
+/// `data-chant-variant`, and reads `.sr-only` text (including score lyrics and stanza numbers).
+fn web_spoken(html: &str, on: bool) -> String {
+    let hidden = if on { "data-chant-variant=\"off\"" } else { "data-chant-variant=\"on\"" };
+    let mut out = String::new();
+    let mut rest = html;
+    while let Some(i) = rest.find('<') {
+        out.push_str(&html_text(&rest[..i]));
+        rest = &rest[i..];
+        let tag = &rest[..rest.find('>').unwrap() + 1];
+        let name: String = tag[1..].chars().take_while(char::is_ascii_alphanumeric).collect();
+        if tag.contains("aria-hidden=\"true\"") || tag.contains(hidden) {
+            let end = element_end(rest, &name);
+            rest = &rest[end..];
+        } else {
+            if !tag.starts_with("</")
+                && (matches!(name.as_str(), "p" | "div" | "h2" | "h3" | "h4" | "br")
+                    || tag.contains("class=\"hymn-line\"")
+                    || tag.contains("class=\"source-line\""))
+            {
+                out.push(' ');
+            }
+            rest = &rest[tag.len()..];
+        }
+    }
+    out.push_str(&html_text(rest));
+    out
+}
+
+/// Spoken words normalized to lowercase alphanumeric tokens so pause punctuation differences
+/// (such as `:` vs silence at a mediant) do not hide missing or mismatched spoken words.
+fn spoken_tokens(s: &str) -> Vec<String> {
+    let mut tokens = Vec::new();
+    let mut cur = String::new();
+    for c in s.chars() {
+        if c.is_alphanumeric() {
+            for lc in c.to_lowercase() {
+                cur.push(lc);
+            }
+        } else if !cur.is_empty() {
+            tokens.push(std::mem::take(&mut cur));
+        }
+    }
+    if !cur.is_empty() {
+        tokens.push(cur);
+    }
+    tokens
+}
+
 /// The web's words as a reader sees them with Chant `on` or off: with it on, each score by its
 /// stanza number and spoken words, the words it replaces left out. Screen-reader-only expansions
 /// (`class="sr-only"`) outside scores are skipped so visible text stays word-for-word with blocks.
@@ -272,10 +453,17 @@ fn web_words(html: &str, on: bool) -> String {
             let end = element_end(rest, &name);
             if score {
                 let element = &rest[..end];
-                if let Some(n) = element.split("class=\"chant-stanza-number\" aria-hidden=\"true\">").nth(1) {
-                    out.push_str(n.split('<').next().unwrap());
+                let stanza =
+                    element.split("class=\"chant-stanza-number\" aria-hidden=\"true\">").nth(1).map(|n| n.split('<').next().unwrap());
+                if let Some(n) = stanza {
+                    out.push_str(n);
                 }
-                out.push_str(&squeeze(&html_text(element.split("class=\"sr-only\">").nth(1).unwrap().split('<').next().unwrap())));
+                let raw_sr = html_text(element.split("class=\"sr-only\">").nth(1).unwrap().split('<').next().unwrap());
+                let lyrics = match stanza {
+                    Some(n) => raw_sr.strip_prefix(&format!("Stanza {n} ")).unwrap_or(&raw_sr),
+                    None => &raw_sr,
+                };
+                out.push_str(&squeeze(lyrics));
             }
             rest = &rest[end..];
         } else {
@@ -291,16 +479,22 @@ fn element_end(html: &str, name: &str) -> usize {
     let (open, close) = (format!("<{name}"), format!("</{name}>"));
     let mut depth = 0;
     let mut i = 0;
-    while i < html.len() {
-        if html[i..].starts_with(&open) {
+    while let Some(rel) = html[i..].find('<') {
+        i += rel;
+        if html[i..].starts_with(&open)
+            && html[i + open.len()..].chars().next().is_some_and(|c| c == '>' || c.is_ascii_whitespace() || c == '/')
+        {
             depth += 1;
+            i += open.len();
         } else if html[i..].starts_with(&close) {
             depth -= 1;
+            i += close.len();
             if depth == 0 {
-                return i + close.len();
+                return i;
             }
+        } else {
+            i += 1;
         }
-        i += html[i..].chars().next().map_or(1, char::len_utf8);
     }
     html.len()
 }
@@ -551,4 +745,45 @@ fn the_cross_commemoration_kicker_carries_the_cross_note() {
     let kicker = |label: &str| section_heading(label).runs[0].gloss.map(|g| g.title);
     assert_eq!(kicker("Commemoration of the Cross"), Some(presentation::gloss::COMMEMORATION_OF_CROSS_GLOSS.title));
     assert_eq!(kicker("Commemoration of St Mark"), Some(presentation::gloss::ORDO_COMMEMORATION_GLOSS.title));
+}
+
+/// A blessing runs "Blessing." in before its words (`BlockKind::Blessing`), close under the ℣
+/// that asks it: in one text, as Compline's opening, or as Matins' two elements.
+#[test]
+fn a_blessing_runs_its_label_in_close_under_its_ask() {
+    let one = blocks(&elem(
+        ElementType::Versicle,
+        "V. Lord, grant a blessing.\nBlessing. The Lord Almighty grant us a quiet night and a perfect end.\nR. Amen.",
+    ));
+    let kinds: Vec<BlockKind> = one.iter().map(|b| b.kind).collect();
+    assert_eq!(kinds, [BlockKind::Versicle, BlockKind::Blessing, BlockKind::Response]);
+    assert_eq!(one[1].marker, "Blessing.");
+    assert!(one[1].runs[0].text.starts_with("The Lord Almighty"), "{:?}", one[1].runs);
+    assert_eq!(one[1].space, Space::Line);
+
+    let two = element_blocks(&[
+        elem(ElementType::Versicle, "V. Lord, grant a blessing."),
+        elem(ElementType::Blessing, "Blessing. May the Only-begotten Son of God mercifully bless us and help us.\nR. Amen."),
+    ]);
+    assert_eq!(two[1].kind, BlockKind::Blessing);
+    assert!(two[1].starts_element);
+    assert_eq!(two[1].space, Space::Line, "the blessing's element keeps close under the ask's");
+}
+
+#[test]
+fn an_invitatory_marks_its_first_saying_and_sets_its_strophes_as_verses() {
+    let out = blocks(&elem(
+        ElementType::Invitatory,
+        "Ant. The King unto whom all live, * O come, let us worship.\nO come, let us sing unto the Lord: † let us heartily rejoice.\nAnt. O come, let us worship.\nFor the Lord is a great God.",
+    ));
+    let kinds: Vec<BlockKind> = out.iter().map(|b| b.kind).collect();
+    assert_eq!(kinds, [BlockKind::Antiphon, BlockKind::Verse, BlockKind::Antiphon, BlockKind::Verse], "{out:#?}");
+    // The first strophe opens on the initial, as render-html's; the rest are unnumbered verses.
+    assert!(out[1].drop_cap && !out[3].drop_cap && out[3].marker.is_empty());
+    // "Ant." marks the first saying only; the repeats stand unmarked, as the web's.
+    assert_eq!((out[0].marker.as_str(), out[0].marker_gloss.map(|g| g.title)), ("Ant.", Some("Invitatory")));
+    assert!(out[2].marker.is_empty() && out[2].marker_gloss.is_none());
+    // The † is its own quiet run, as the web's `.flex`.
+    assert_eq!(styles(&out[1]), [RunStyle::Plain, RunStyle::Flex, RunStyle::Plain]);
+    assert_eq!(out[1].runs[1].text, "†");
 }

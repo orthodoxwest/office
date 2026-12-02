@@ -26,7 +26,11 @@ fun commitCount(): Int = providers.exec {
 
 android {
     namespace = "org.orthodoxwest.office"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
     ndkVersion = ndkVersionPinned
 
     defaultConfig {

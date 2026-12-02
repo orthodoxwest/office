@@ -43,6 +43,13 @@ pub const ANTIPHON_GLOSS: Gloss = Gloss {
     note: "A short verse sung or read before and after a psalm, giving it the theme of the day or season. You do not read “Ant.” aloud.",
 };
 
+/// The invitatory's antiphon, on its first saying: the repeats after it carry no "Ant.".
+pub const INVITATORY_GLOSS: Gloss = Gloss {
+    term: "Ant.",
+    title: "Invitatory",
+    note: "The antiphon of the invitatory is said twice, then again after each verse of the psalm, whole and from the * by turns. You do not read “Ant.” aloud.",
+};
+
 pub const PSALM_NUMBER_GLOSS: Gloss = Gloss {
     term: "Psalm numbering",
     title: "Psalm numbering",

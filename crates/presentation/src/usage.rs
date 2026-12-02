@@ -51,8 +51,15 @@ pub fn build_of(scope: &str) -> Option<(&str, u32)> {
 /// well clear of the longest beacon any front writes (`beacons_fit_the_limit`).
 pub const MAX_BEACON: usize = 288;
 
-/// The seven hours, as the usage store names its office scopes.
+/// The seven hours, as the usage store names its office scopes. These are the hours a reader's
+/// day is counted in (`offices`) and whose keeping is asked (`timely`, `prayed`, `reported`).
 pub const HOURS: [&str; 7] = liturgy::HOUR_NAMES;
+
+/// Every hour a page is counted under: Matins, then [`HOURS`]. Matins is counted as an office
+/// page (its prayer form and chant setting with it), from the web's preview as from its own page
+/// once it has one, but stands outside the seven: home's invitation never opens it and the apps
+/// do not offer it, so it is not among the hours a reader's day or habits are read from.
+pub const OFFICE_SCOPES: [&str; 8] = liturgy::COMPOSABLE_HOURS;
 
 /// Single-purpose scopes counted beside the hours: the ordo (calendar) page
 /// and turning reminders on (the web's generated feed link).
@@ -321,7 +328,7 @@ pub fn dimension_key(scope: &str) -> Option<&'static str> {
 }
 
 pub fn valid_scope(scope: &str) -> bool {
-    scope == "site" || HOURS.contains(&scope) || EXTRA_SCOPES.contains(&scope)
+    scope == "site" || OFFICE_SCOPES.contains(&scope) || EXTRA_SCOPES.contains(&scope)
 }
 
 /// One beacon: the page scope and the dimensions reported about it.
@@ -346,7 +353,7 @@ pub fn parse_event(body: &str) -> Option<Event> {
         let Some(key) = dimension_key(field) else { continue };
         if DERIVED.contains(&key)
             || seen.contains(&key)
-            || (matches!(key, "prayer-form" | "chant") && !HOURS.contains(&scope))
+            || (matches!(key, "prayer-form" | "chant") && !OFFICE_SCOPES.contains(&scope))
             || (key == "martyrology" && scope != "prime")
             || (OWN_HOUR.contains(&key) && field.split_once(':').map(|(_, hour)| hour) != Some(scope))
         {
@@ -404,14 +411,14 @@ pub fn app_beacon(
     }
     let appearance = if dark { "apse" } else { "nave" };
     let mut body = format!("{scope} appearance:{appearance} screen:mobile");
-    if HOURS.contains(&scope) && PRAYER_FORMS.contains(&form) {
+    if OFFICE_SCOPES.contains(&scope) && PRAYER_FORMS.contains(&form) {
         body.push_str(&format!(" prayer-form:{form}"));
     }
     if let Some(shown) = martyrology.filter(|_| scope == "prime") {
         body.push(' ');
         body.push_str(&martyrology_token(shown));
     }
-    if let Some(on) = chant.filter(|_| HOURS.contains(&scope)) {
+    if let Some(on) = chant.filter(|_| OFFICE_SCOPES.contains(&scope)) {
         body.push_str(&format!(" chant:{}", CHANT[usize::from(!on)]));
     }
     if let Some(first) = first {
@@ -512,11 +519,19 @@ mod tests {
             // The server derives which hours were opened by a reporting client, and a new
             // reader's hours; a beacon cannot claim them.
             ("lauds reported:lauds new-offices:2 reminder:on", "lauds", vec!["reminder:on"]),
+            // Matins is an office page: its form and chant setting count, but it says neither
+            // timely nor prayed, which belong to the seven.
+            (
+                "matins appearance:nave prayer-form:priest chant:on version:2 timely:matins prayed:matins",
+                "matins",
+                vec!["appearance:nave", "prayer-form:priest", "chant:on", "version:2"],
+            ),
+            ("matins martyrology:shown", "matins", vec![]),
         ] {
             let event = parse_event(body).unwrap_or_else(|| panic!("{body:?} rejected"));
             assert_eq!((event.scope.as_str(), event.dimensions), (scope, dims(&want)), "{body:?}");
         }
-        for body in ["", "matins", "matins appearance:nave", "appearance:nave", " lauds"] {
+        for body in ["", "mattins", "preview/matins", "appearance:nave", " lauds"] {
             assert!(parse_event(body).is_none(), "{body:?} accepted");
         }
     }
@@ -635,7 +650,12 @@ mod tests {
                 "prime appearance:apse screen:mobile prayer-form:private martyrology:hidden chant:off visit:returning client:android week:again month:again version:2 prayed:prime offline:yes"
             )
         );
-        assert!(app_beacon("matins", App::Android, false, "private", None, None, None, None, None, None).is_none());
+        // The apps do not offer Matins yet; when they do, it is counted as the web's is.
+        assert_eq!(
+            app_beacon("matins", App::Ios, false, "priest", None, Some(true), None, None, None, None).as_deref(),
+            Some("matins appearance:nave screen:mobile prayer-form:priest chant:on client:ios")
+        );
+        assert!(app_beacon("mattins", App::Android, false, "private", None, None, None, None, None, None).is_none());
     }
 
     // The longest beacon each front writes leaves room: one over the limit loses the whole visit.

@@ -163,6 +163,11 @@ pub struct HourData {
     pub prayers_open: bool,
     pub date_str: String,
     pub date_slug: String,
+    /// The action URL for the date-jump form when the hour is served at a non-default path
+    /// (such as `/preview/matins`); empty defaults to `/{hour_name}`.
+    pub date_jump_action: String,
+    /// A quiet banner shown under the header on unlisted preview routes; empty on published hours.
+    pub preview_notice: String,
     pub prev_link: String,
     pub next_link: String,
     pub today_link: String,

@@ -1,0 +1,741 @@
+//! Matins of the Dead against the Monastic Diurnal, pp. 81*–99*.
+use std::sync::OnceLock;
+
+use calendar::{CalendarData, Date, MoveableDates, build_calendar};
+use liturgy::{ElementType, INVITATORY_ANTIPHON, OfficeHour, PrayerForm};
+
+use crate::{Day, Engine, HOUR_NAMES, resolve_office_days, testutil::TestData};
+
+fn engine() -> &'static Engine {
+    static ENGINE: OnceLock<Engine> = OnceLock::new();
+    ENGINE.get_or_init(|| Engine::load(&TestData("../../data".into())).unwrap())
+}
+
+fn compose(date: Date, form: PrayerForm) -> Result<OfficeHour, String> {
+    let days = year_days(date.year());
+    engine().compose_hour("matins", &days[date.ordinal() as usize - 1], &MoveableDates::compute(date.year()), form)
+}
+
+/// The days of `year`, built once per test that asks.
+fn year_days(year: i32) -> Vec<Day> {
+    let data = CalendarData::load(&TestData("../../data".into())).unwrap();
+    let cal = build_calendar(year, &data).unwrap();
+    let offices = resolve_office_days(&cal);
+    cal.days.into_iter().zip(offices).map(|(c, o)| Day::new(c, o)).collect()
+}
+
+fn all_souls() -> OfficeHour {
+    compose(Date::new(2026, 11, 2), PrayerForm::Private).unwrap()
+}
+
+fn kinds(hour: &OfficeHour, kind: ElementType) -> Vec<&liturgy::OfficeElement> {
+    hour.sections.iter().flat_map(|s| &s.elements).filter(|e| e.kind == kind).collect()
+}
+
+#[test]
+fn matins_is_composed_but_not_published() {
+    // The fronts publish HOUR_NAMES; Matins joins them when the fronts pray it.
+    assert!(!HOUR_NAMES.contains(&"matins"));
+    assert!(crate::COMPOSABLE_HOURS.starts_with(&["matins"]) && crate::COMPOSABLE_HOURS[1..] == HOUR_NAMES);
+}
+
+#[test]
+fn all_souls_takes_office_of_the_dead_and_other_days_take_ordinary_matins() {
+    let nov3 = compose(Date::new(2026, 11, 3), PrayerForm::Private).unwrap();
+    assert_eq!(nov3.hour, "Matins");
+    assert!(nov3.decisions.iter().any(|d| d.rule == "context:office-form" && d.outcome == "three-lesson"));
+    let xmas = compose(Date::new(2026, 12, 25), PrayerForm::Private).unwrap();
+    assert!(xmas.decisions.iter().any(|d| d.rule == "context:office-form" && d.outcome == "twelve-lesson"));
+    // All Souls falling on a Sunday is kept on the Monday (2025 ordo p. 112).
+    let nov2_2025 = compose(Date::new(2025, 11, 2), PrayerForm::Private).unwrap();
+    assert!(nov2_2025.decisions.iter().any(|d| d.rule == "context:office-form" && d.outcome == "twelve-lesson"));
+    let nov3_2025 = compose(Date::new(2025, 11, 3), PrayerForm::Private).unwrap();
+    assert!(nov3_2025.decisions.iter().any(|d| d.rule == "context:office-form" && d.outcome == "office-of-the-dead"));
+}
+
+/// Matins is outside the 28-year parity digest, which covers the published
+/// hours, so it is composed here on every All Souls of that range, in every
+/// prayer form: a missing text is a composition error, and the hour is the
+/// same each year whatever the weekday.
+#[test]
+fn matins_of_the_dead_composes_on_every_all_souls() {
+    let mut first: Option<OfficeHour> = None;
+    for year in 2026..2054 {
+        let days = year_days(year);
+        let moveable = MoveableDates::compute(year);
+        let mut found = 0;
+        for day in days.iter().filter(|d| crate::psalmody::is_office_of_the_dead(d)) {
+            for form in PrayerForm::ALL {
+                let hour = engine().compose_hour("matins", day, &moveable, form).unwrap_or_else(|e| panic!("{year} {form:?}: {e}"));
+                if form == PrayerForm::Private {
+                    match &first {
+                        None => first = Some(hour),
+                        Some(f) => assert_eq!(f.sections, hour.sections, "{}", day.date),
+                    }
+                }
+            }
+            found += 1;
+        }
+        assert_eq!(found, 1, "{year}: one day of the Office of the Dead");
+    }
+}
+
+#[test]
+fn three_nocturns_follow_the_invitatory_on_all_souls() {
+    // Diurnal p. 82*: "except in the Commemoration of All the Faithful
+    // Departed" one Nocturn may be said; on All Souls all three are.
+    let hour = all_souls();
+    let labels: Vec<&str> = hour.sections.iter().map(|s| s.label.as_str()).filter(|l| !l.is_empty()).collect();
+    assert_eq!(labels, ["Invitatory", "Nocturn I", "Nocturn II", "Nocturn III"]);
+    assert!(kinds(&hour, ElementType::Hymn).is_empty(), "the Office of the Dead has no hymn at Matins");
+    assert!(hour.decisions.iter().any(|d| d.rule == "context:office-form" && d.outcome == "office-of-the-dead"));
+    let psalms: Vec<&str> = kinds(&hour, ElementType::Psalm).iter().map(|e| e.source_ref.as_str()).collect();
+    let want = ["005", "006", "007", "023", "025", "027", "040", "041", "042"].map(|n| format!("psalms/{n}"));
+    assert_eq!(psalms, want);
+    for nocturn in &hour.sections[2..5] {
+        // Each psalm under its antiphon said whole before and after (doubled,
+        // as on a Double), and ended with Rest eternal, never the Glory be.
+        let elems = &nocturn.elements;
+        for (i, e) in elems.iter().enumerate().filter(|(_, e)| e.kind == ElementType::Psalm) {
+            assert_eq!(elems[i - 1].kind, ElementType::Antiphon);
+            assert!(!elems[i - 1].announce, "{}", elems[i - 1].text);
+            assert_eq!(elems[i + 1].kind, ElementType::PsalmDoxology);
+            assert!(elems[i + 1].text.starts_with("Rest eternal"), "{}", e.source_ref);
+            assert_eq!(elems[i + 2].text, elems[i - 1].text);
+        }
+        // Versicle, the Our Father in secret, then three lessons each followed
+        // by its responsory, without blessing or Tu autem (pp. 86*–87*).
+        let tail: Vec<ElementType> = elems.iter().skip_while(|e| e.kind != ElementType::Versicle).map(|e| e.kind).collect();
+        use ElementType::{Lesson, Prayer, Responsory, Rubric, Versicle};
+        assert_eq!(tail, [Versicle, Rubric, Prayer, Lesson, Responsory, Lesson, Responsory, Lesson, Responsory]);
+        assert!(elems.iter().all(|e| e.kind != ElementType::Blessing));
+    }
+}
+
+#[test]
+fn the_invitatory_weaves_its_antiphon_through_psalm_95() {
+    // Diurnal pp. 82*–83*: the antiphon twice, whole and half by turns after
+    // the five strophes, then Rest eternal, the half and the whole.
+    let hour = all_souls();
+    let invitatory = kinds(&hour, ElementType::Invitatory);
+    assert_eq!(invitatory.len(), 1);
+    let whole = "The King unto whom all live, * O come, let us worship.";
+    let half = "O come, let us worship.";
+    let pattern: Vec<&str> = invitatory[0]
+        .text
+        .lines()
+        .map(|l| match l.strip_prefix(INVITATORY_ANTIPHON) {
+            Some(a) if a == whole => "W",
+            Some(a) if a == half => "H",
+            Some(a) => panic!("unexpected antiphon {a:?}"),
+            None if l.starts_with("Rest eternal") => "R",
+            None => "S",
+        })
+        .collect();
+    assert_eq!(pattern.concat(), "WWSWSHSWSHSWRHW");
+    assert_eq!(invitatory[0].label, "Psalm 94\u{a0}(95)");
+    assert!(invitatory[0].text.contains("O come, let us worship and fall down"));
+}
+
+#[test]
+fn nine_lessons_from_job_with_their_responsories() {
+    let hour = all_souls();
+    let lessons = kinds(&hour, ElementType::Lesson);
+    let headings: Vec<String> = lessons.iter().map(|e| format!("{} {}", e.label, e.incipit)).collect();
+    assert_eq!(
+        headings,
+        [
+            "Lesson I Job 7:16-21",
+            "Lesson II Job 10:1-7",
+            "Lesson III Job 10:8-12",
+            "Lesson IV Job 13:22-28",
+            "Lesson V Job 14:1-6",
+            "Lesson VI Job 14:13-16",
+            "Lesson VII Job 17:1-3, 11-15",
+            "Lesson VIII Job 19:20-27",
+            "Lesson IX Job 10:18-22",
+        ]
+    );
+    assert!(lessons.iter().all(|e| !e.text.starts_with('!') && !e.text.contains("But thou")));
+    let responsories = kinds(&hour, ElementType::Responsory);
+    assert_eq!(responsories.len(), 9);
+    for r in &responsories {
+        // Every responsory is said through: its repetend after the ℣.
+        let lines: Vec<&str> = r.text.lines().collect();
+        let repetend = lines[0].rsplit(" * ").next().unwrap();
+        assert!(lines[0].starts_with("R. ") && lines[1].starts_with("V. "), "{}", r.text);
+        assert!(lines[2].ends_with(repetend) || r.source_ref.ends_with("responsory-ix"), "{}", r.text);
+    }
+    // The third of each Nocturn but the first adds Rest eternal (pp. 88*, 93*, 99*).
+    let rest: Vec<bool> = responsories.iter().map(|r| r.text.contains("V. Rest eternal")).collect();
+    assert_eq!(rest, [false, false, true, false, false, true, false, false, true]);
+    // With three Nocturns the ninth is Deliver me, O Lord, from death eternal (p. 99*).
+    assert!(responsories[8].text.starts_with("R. Deliver me, O Lord, from death eternal"));
+}
+
+#[test]
+fn separated_from_lauds_matins_ends_with_the_collect_of_vespers() {
+    // Diurnal p. 99*: The Lord be with you, the Collect as at Vespers (p. 77*),
+    // Rest eternal and May they rest in peace.
+    let hour = all_souls();
+    let collect = kinds(&hour, ElementType::Collect);
+    assert_eq!(collect.len(), 1);
+    assert!(collect[0].text.starts_with("O God, the Creator and Redeemer of all the faithful"));
+    let last = hour.sections.last().unwrap();
+    assert_eq!(last.elements.last().unwrap().text, "V. May they rest in peace.\nR. Amen.");
+    let priest = compose(Date::new(2026, 11, 2), PrayerForm::Priest).unwrap();
+    assert!(priest.sections.iter().flat_map(|s| &s.elements).any(|e| e.text.starts_with("V. The Lord be with you.")));
+}
+
+#[test]
+fn sunday_per_annum_has_three_nocturns_canticles_and_te_deum() {
+    // Sunday after Pentecost (2026-07-05): 12 lessons, 3 Nocturns, Te Deum + Te decet laus.
+    let hour = compose(Date::new(2026, 7, 5), PrayerForm::Private).unwrap();
+    assert!(hour.decisions.iter().any(|d| d.rule == "context:office-form" && d.outcome == "twelve-lesson"));
+    let labels: Vec<&str> = hour.sections.iter().map(|s| s.label.as_str()).filter(|l| !l.is_empty()).collect();
+    assert!(labels.contains(&"First Nocturn") && labels.contains(&"Second Nocturn") && labels.contains(&"Third Nocturn"));
+    assert!(labels.contains(&"Te Deum"));
+    let canticles: Vec<&str> = kinds(&hour, ElementType::Canticle).iter().map(|e| e.source_ref.as_str()).collect();
+    assert_eq!(canticles, ["canticles/isaiah-33a", "canticles/isaiah-33b", "canticles/sirach-36b", "canticles/te-deum"]);
+    // Ordinary Venite ends with Glory be, not Rest eternal.
+    let inv = &kinds(&hour, ElementType::Invitatory)[0];
+    assert!(inv.text.contains("Glory be to the Father") && !inv.text.contains("Rest eternal"));
+    // Collect after Te decet laus omits the greeting (St. Benedict Breviary p. 23).
+    let collect_section = hour.sections.iter().find(|s| s.label == "Collect").unwrap();
+    assert!(collect_section.elements.iter().all(|e| e.leader_slot != "greeting"));
+}
+
+#[test]
+fn the_invitatorys_half_begins_with_a_capital() {
+    // St. Benedict Breviary p. 2: "Let us heartily rejoice * In the strength of our salvation."
+    let hour = compose(Date::new(2026, 11, 17), PrayerForm::Private).unwrap();
+    let inv = &kinds(&hour, ElementType::Invitatory)[0];
+    let antiphons: Vec<&str> = inv.text.lines().filter_map(|l| l.strip_prefix(INVITATORY_ANTIPHON)).collect();
+    assert_eq!(antiphons[0], "Let us heartily rejoice * in the strength of our salvation.");
+    assert!(antiphons.contains(&"In the strength of our salvation."));
+    assert!(!antiphons.iter().any(|a| a.starts_with(char::is_lowercase)));
+}
+
+#[test]
+fn te_deum_is_said_on_advent_sundays_and_omitted_from_septuagesima_to_palm_sunday() {
+    // I Sunday in Advent (2026-11-29): Advent canticles and the Te Deum (Breviary pp. 22, 102).
+    let advent = compose(Date::new(2026, 11, 29), PrayerForm::Private).unwrap();
+    let adv_cants: Vec<&str> = kinds(&advent, ElementType::Canticle).iter().map(|e| e.source_ref.as_str()).collect();
+    assert_eq!(adv_cants, ["canticles/isaiah-40", "canticles/isaiah-42", "canticles/isaiah-49", "canticles/te-deum"]);
+    let adv_collect = advent.sections.iter().find(|s| s.label == "Collect").unwrap();
+    assert!(adv_collect.elements.iter().all(|e| e.leader_slot != "greeting"));
+
+    // I Sunday in Lent (2026-03-01): Lent canticles and no Te Deum, but the Gospel and Te decet
+    // laus still follow the twelfth lesson, and the Collect after them has no greeting
+    // (Septuagesima, Breviary p. 291; pp. 22–23).
+    let lent = compose(Date::new(2026, 3, 1), PrayerForm::Private).unwrap();
+    let lent_cants: Vec<&str> = kinds(&lent, ElementType::Canticle).iter().map(|e| e.source_ref.as_str()).collect();
+    assert_eq!(lent_cants, ["canticles/jeremiah-14", "canticles/lamentations-5", "canticles/ezekiel-36"]);
+    let gospel = lent.sections.iter().find(|s| s.label == "Gospel").expect("the Gospel section");
+    let refs: Vec<&str> = gospel.elements.iter().map(|e| e.source_ref.as_str()).collect();
+    assert_eq!(refs, ["", "scripture/gospels/lent-1", "ordinary/matins/te-decet-laus"]);
+    let lent_collect = lent.sections.iter().find(|s| s.label == "Collect").unwrap();
+    assert!(lent_collect.elements.iter().all(|e| e.leader_slot != "greeting"));
+
+    // II Sunday after Easter (2026-04-26): Paschal canticles + Te Deum.
+    let paschal = compose(Date::new(2026, 4, 26), PrayerForm::Private).unwrap();
+    let p_cants: Vec<&str> = kinds(&paschal, ElementType::Canticle).iter().map(|e| e.source_ref.as_str()).collect();
+    assert_eq!(p_cants, ["canticles/isaiah-63", "canticles/hosea-6", "canticles/zephaniah-3", "canticles/te-deum"]);
+}
+
+fn form_of(date: Date) -> String {
+    let hour = compose(date, PrayerForm::Private).unwrap();
+    hour.decisions.iter().find(|d| d.rule == "context:office-form").map(|d| d.outcome.clone()).unwrap_or_default()
+}
+
+#[test]
+fn lesson_counts_follow_the_ordo() {
+    // Each date's form as the 2026 ordo's Matins line gives it.
+    let cases = [
+        ((2, 25), "three-lesson"),  // Ash Wednesday: a I Class privileged feria
+        ((4, 6), "three-lesson"),   // Monday in Holy Week
+        ((4, 13), "twelve-lesson"), // Easter Monday
+        ((4, 14), "twelve-lesson"), // Easter Tuesday
+        ((4, 15), "three-lesson"),  // Wednesday in Easter Week
+        ((4, 18), "three-lesson"),  // Saturday in Easter Week
+        ((5, 16), "one-lesson"),    // Saturday Office of Our Lady in summer
+        ((5, 26), "one-lesson"),    // St Augustine of Canterbury, a lesser Double within the Ascension octave
+        ((5, 29), "three-lesson"),  // Friday after the Octave of the Ascension
+        ((5, 30), "three-lesson"),  // Vigil of Pentecost
+        ((6, 1), "twelve-lesson"),  // Monday within the Octave of Pentecost
+        ((6, 3), "three-lesson"),   // Ember Wednesday in Pentecost
+        ((6, 9), "one-lesson"),     // St Columba, a lesser Double in summer
+        ((7, 6), "twelve-lesson"),  // Octave of Ss Peter & Paul
+        ((11, 14), "three-lesson"), // Saturday Office of Our Lady in winter
+        ((12, 24), "three-lesson"), // Vigil of the Nativity
+    ];
+    for ((month, day), want) in cases {
+        assert_eq!(form_of(Date::new(2026, month, day)), want, "2026-{month:02}-{day:02}");
+    }
+    // No Te Deum where the twelve lessons are not read.
+    let ash = compose(Date::new(2026, 2, 25), PrayerForm::Private).unwrap();
+    assert!(kinds(&ash, ElementType::Canticle).iter().all(|e| e.source_ref != "canticles/te-deum"));
+}
+
+#[test]
+fn monday_and_thursday_have_four_first_nocturn_antiphons() {
+    // Breviary pp. 26–31 and 62–68: Pss. 33–34, 35, 37 i–ii, 38; Pss. 74–75, 77, 78 i–ii, 79.
+    for (date, want) in
+        [(Date::new(2026, 11, 16), [2usize, 1, 2, 1]), (Date::new(2026, 11, 19), [2, 1, 2, 1]), (Date::new(2026, 11, 17), [2, 2, 2, 0])]
+    {
+        let hour = compose(date, PrayerForm::Private).unwrap();
+        let n1 = hour.sections.iter().find(|s| s.label == "First Nocturn").unwrap();
+        let mut groups = Vec::new();
+        let mut open = false;
+        for e in &n1.elements {
+            if e.kind == ElementType::Antiphon {
+                if !open {
+                    groups.push(0);
+                }
+                open = !open;
+            } else if e.kind == ElementType::Psalm {
+                *groups.last_mut().unwrap() += 1;
+            }
+        }
+        groups.resize(4, 0);
+        assert_eq!(groups, want, "{}", date);
+    }
+}
+
+#[test]
+fn matins_hymns_are_headed_by_their_latin_first_line() {
+    let hour = compose(Date::new(2026, 11, 16), PrayerForm::Private).unwrap();
+    let hymn = &kinds(&hour, ElementType::Hymn)[0];
+    assert_eq!(hymn.label, "Somno refectis artubus");
+    assert!(hymn.text.starts_with("Our limbs refreshed"));
+}
+
+#[test]
+fn summer_weekday_feria_has_short_lesson_leader_blessing_and_monday_venite_rule() {
+    // Monday in Summer per annum outside any octave (2026-07-13): One-Lesson form.
+    let priv_hour = compose(Date::new(2026, 7, 13), PrayerForm::Private).unwrap();
+    let priest_hour = compose(Date::new(2026, 7, 13), PrayerForm::Priest).unwrap();
+    assert!(priv_hour.decisions.iter().any(|d| d.rule == "context:office-form" && d.outcome == "one-lesson"));
+    assert!(priv_hour.sections.iter().all(|s| s.label != "Third Nocturn" && s.label != "Te Deum"));
+    let lessons = kinds(&priv_hour, ElementType::Lesson);
+    assert_eq!(lessons.len(), 1);
+    assert_eq!(lessons[0].label, "Short Lesson");
+    assert_eq!(lessons[0].incipit, "Lam. 2:19");
+    assert_eq!(kinds(&priv_hour, ElementType::ShortResponsory).len(), 1);
+    // Monday Venite omits the repeated opening clause (Breviary p. 2).
+    let inv = &kinds(&priv_hour, ElementType::Invitatory)[0];
+    assert!(inv.text.contains("\nLet us heartily rejoice in the strength of our salvation."));
+    // Leader forms switch "Lord, grant a blessing." vs "Sir, ask a blessing.".
+    assert!(priv_hour.sections.iter().flat_map(|s| &s.elements).any(|e| e.text == "V. Lord, grant a blessing."));
+    assert!(priest_hour.sections.iter().flat_map(|s| &s.elements).any(|e| e.text == "V. Sir, ask a blessing."));
+}
+
+#[test]
+fn friday_substitutes_psalms_76_and_92_when_lauds_is_festal() {
+    // Ordinary ferial Friday (2026-07-10): Psalms 93 and 100 at Matins.
+    let ferial = compose(Date::new(2026, 7, 10), PrayerForm::Private).unwrap();
+    let ferial_psalms: Vec<&str> = kinds(&ferial, ElementType::Psalm).iter().map(|e| e.source_ref.as_str()).collect();
+    assert!(ferial_psalms.contains(&"psalms/093") && ferial_psalms.contains(&"psalms/100"));
+
+    // Festal Friday (Christmas Day 2026-12-25 is a Friday): Psalms 76 and 92 replace 93 and 100.
+    let festal = compose(Date::new(2026, 12, 25), PrayerForm::Private).unwrap();
+    let festal_psalms: Vec<&str> = kinds(&festal, ElementType::Psalm).iter().map(|e| e.source_ref.as_str()).collect();
+    assert!(festal_psalms.contains(&"psalms/076") && festal_psalms.contains(&"psalms/092"));
+    assert!(!festal_psalms.contains(&"psalms/093") && !festal_psalms.contains(&"psalms/100"));
+}
+
+#[test]
+fn triduum_matins_points_to_tenebrae_without_the_ferial_psalter() {
+    let m = MoveableDates::compute(2026);
+    for date in [m.good_friday.add_days(-1), m.good_friday, m.good_friday.add_days(1)] {
+        let hour = compose(date, PrayerForm::Private).unwrap();
+        assert!(hour.bare);
+        let elems: Vec<_> = hour.sections.iter().flat_map(|s| &s.elements).collect();
+        assert_eq!(elems.len(), 1, "{date}");
+        assert_eq!(elems[0].source_ref, "ordinary/matins/tenebrae-rubric");
+    }
+}
+
+#[test]
+fn matins_posture_cues_follow_breviary_rubrics() {
+    // Ordinary Sunday Matins cues psalms (Sit/Stand/Bow) and Te Deum v. 20 (Kneel/Stand).
+    let sun = compose(Date::new(2026, 7, 5), PrayerForm::Private).unwrap();
+    assert!(kinds(&sun, ElementType::Psalm).iter().all(|p| !p.postures.is_empty()));
+    let te_deum = kinds(&sun, ElementType::Canticle).into_iter().find(|c| c.source_ref == "canticles/te-deum").unwrap();
+    assert_eq!(te_deum.postures.len(), 2);
+    assert_eq!(te_deum.postures[0].posture, liturgy::Posture::Kneel);
+    assert_eq!(te_deum.postures[1].posture, liturgy::Posture::Stand);
+    // The Office of the Dead stays uncued.
+    let dead = all_souls();
+    assert!(kinds(&dead, ElementType::Psalm).iter().all(|p| p.postures.is_empty()));
+}
+
+#[test]
+fn matins_composes_every_day_of_2026_in_every_prayer_form() {
+    let days = year_days(2026);
+    let moveable = MoveableDates::compute(2026);
+    for day in &days {
+        for form in PrayerForm::ALL {
+            engine().compose_hour("matins", day, &moveable, form).unwrap_or_else(|e| panic!("{} {form:?}: {e}", day.date));
+        }
+    }
+}
+
+fn source_refs(hour: &OfficeHour, kind: ElementType) -> Vec<String> {
+    kinds(hour, kind).iter().map(|e| e.source_ref.clone()).collect()
+}
+
+#[test]
+fn three_lesson_blessings_follow_the_kind_of_office() {
+    let blessings = |m, d| source_refs(&compose(Date::new(2026, m, d), PrayerForm::Private).unwrap(), ElementType::Blessing);
+    let b = |n: &[&str]| n.iter().map(|k| format!("ordinary/matins/blessing-{k}")).collect::<Vec<_>>();
+    // A winter feria reading Scripture takes its weekday's set (Tuesday, Breviary p. 46).
+    assert_eq!(blessings(11, 10), b(&["5", "6", "7"]));
+    // Lenten ferias and Ember days read a homily: ix, xi, xii (Breviary p. 32).
+    assert_eq!(blessings(2, 26), b(&["9", "11", "12"]));
+    assert_eq!(blessings(3, 4), b(&["9", "11", "12"]));
+    // A Double in winter: x, the feast's xi, xii (Breviary pp. 32–33).
+    assert_eq!(blessings(1, 20), b(&["10", "11-saints", "12"]));
+    // A woman saint's feast: "May she whose Feast…" (Breviary p. 33). St. Agnes, 2026-01-21.
+    assert_eq!(blessings(1, 21)[10], "ordinary/matins/blessing-11-saint-woman");
+}
+
+#[test]
+fn weekday_versicles_take_the_season_in_turn() {
+    let versicle = |m, d| {
+        let hour = compose(Date::new(2026, m, d), PrayerForm::Private).unwrap();
+        let n1 = hour.sections.iter().find(|s| s.label == "First Nocturn").unwrap();
+        n1.elements.iter().find(|e| e.kind == ElementType::Versicle && e.source_ref.contains("versicle")).unwrap().source_ref.clone()
+    };
+    let v = |k: &str| format!("ordinary/matins/{k}");
+    // Advent's ferial office (Breviary p. 46): Tuesday takes the second Nocturn's versicle.
+    assert_eq!(versicle(12, 1), v("nocturn-2-versicle-advent"));
+    // A saint's three-lesson office in Advent keeps the weekday's versicle of the year (p. 55).
+    assert_eq!(versicle(12, 2), v("nocturn-1-versicle-wednesday"));
+    // Lent and Paschaltide (pp. 46, 31).
+    assert_eq!(versicle(3, 10), v("nocturn-2-versicle-lent"));
+    assert_eq!(versicle(4, 21), v("nocturn-2-versicle-paschal"));
+    // Within the Octave of the Ascension (pp. 32, 46).
+    assert_eq!(versicle(5, 25), v("nocturn-1-versicle-ascension"));
+    assert_eq!(versicle(5, 26), v("nocturn-2-versicle-ascension"));
+    // Through the year, the weekday's own (p. 55).
+    assert_eq!(versicle(1, 14), v("nocturn-1-versicle-wednesday"));
+}
+
+#[test]
+fn every_key_the_composer_names_is_validated() {
+    // `office validate` checks REQUIRED_MATINS_KEYS; every key spelled in the composer belongs there.
+    let source = include_str!("matins.rs");
+    let body = &source[..source.find("pub const REQUIRED_MATINS_KEYS").unwrap()];
+    let mut seen = 0;
+    for prefix in ["\"ordinary/matins/", "\"canticles/", "\"psalms/"] {
+        for (at, _) in body.match_indices(prefix) {
+            let key = body[at + 1..].split('"').next().unwrap();
+            if key.contains('{') {
+                continue; // a weekday's key, spelled out in the list
+            }
+            seen += 1;
+            assert!(crate::matins::REQUIRED_MATINS_KEYS.contains(&key), "{key} is not in REQUIRED_MATINS_KEYS");
+        }
+    }
+    assert!(seen > 100);
+}
+
+#[test]
+fn nocturn_1_renders_kjv_initia_on_major_sundays_and_feasts() {
+    let m = MoveableDates::compute(2026);
+    for (date, expected_prefix, expected_book) in [
+        (m.advent1, "scripture/initia/advent-1", "Isa. 1:1-3"),
+        (m.easter, "scripture/initia/easter-sunday", "Rom. 6:2-4"),
+        (Date::new(2026, 8, 2), "scripture/initia/august-1", "Prov. 1:1-6"),
+        (Date::new(2026, 8, 30), "scripture/initia/september-1", "Job 1:1-3"),
+        (Date::new(2026, 10, 4), "scripture/initia/october-1", "1 Macc. 1:1-4"),
+    ] {
+        let hour = compose(date, PrayerForm::Private).unwrap();
+        let lessons: Vec<_> = kinds(&hour, ElementType::Lesson).into_iter().filter(|e| e.slot_ref.starts_with("lesson-")).collect();
+        assert_eq!(lessons.len(), 4, "{date}");
+        assert_eq!(lessons[0].label, "Lesson I");
+        assert_eq!(lessons[0].incipit, expected_book);
+        assert_eq!(lessons[0].source_ref, format!("{expected_prefix}-i"));
+        assert_eq!(lessons[3].label, "Lesson IV");
+        assert_eq!(lessons[3].source_ref, format!("{expected_prefix}-iv"));
+        assert!(hour.decisions.iter().any(|d| d.rule == "matins:scripture-cycle"));
+    }
+}
+
+#[test]
+fn matins_gospel_renders_after_te_deum_on_sundays_and_feasts() {
+    let m = MoveableDates::compute(2026);
+    for (date, expected_key, expected_evangelist) in [
+        (Date::new(2026, 12, 25), "scripture/gospels/nativity", "St. Luke"),
+        (m.easter, "scripture/gospels/easter-sunday", "St. Mark"),
+        (m.low_sunday, "scripture/gospels/low-sunday", "St. John"),
+        (m.pentecost, "scripture/gospels/pentecost-sunday", "St. John"),
+        (m.trinity_sunday, "scripture/gospels/trinity-sunday", "St. Matthew"),
+        (m.advent1.add_days(-7), "scripture/gospels/pentecost-last", "St. Matthew"),
+    ] {
+        let hour = compose(date, PrayerForm::Private).unwrap();
+        let gospels: Vec<_> = kinds(&hour, ElementType::Lesson).into_iter().filter(|e| e.slot_ref == "matins-gospel").collect();
+        assert_eq!(gospels.len(), 1, "{date}");
+        assert_eq!(gospels[0].label, "The Holy Gospel");
+        assert_eq!(gospels[0].source_ref, expected_key);
+        let section = hour.sections.iter().find(|s| s.label == "Te Deum").unwrap();
+        assert!(
+            section.elements.iter().any(|e| e.text.contains(expected_evangelist) && e.text.contains("Glory be to thee, O Lord.")),
+            "{date}: missing Gospel announcement for {expected_evangelist}"
+        );
+        assert!(gospels[0].text.ends_with("\nR. Amen."), "{date}: missing R. Amen.");
+        assert!(hour.decisions.iter().any(|d| d.rule == "matins:gospel" && d.outcome == expected_key));
+    }
+}
+
+#[test]
+fn impeded_sunday_initium_renders_three_lessons_on_resuming_weekday() {
+    // 2026-11-03 (Tuesday after All Saints Sunday + All Souls Monday) resumes Ezekiel's initium.
+    let nov3 = compose(Date::new(2026, 11, 3), PrayerForm::Private).unwrap();
+    let lessons = kinds(&nov3, ElementType::Lesson);
+    assert_eq!(lessons.len(), 3);
+    assert_eq!(lessons[0].source_ref, "scripture/initia/november-1-i");
+    assert_eq!(lessons[2].source_ref, "scripture/initia/november-1-iii");
+    assert!(nov3.decisions.iter().any(|d| d.rule == "matins:initium-transfer"));
+
+    // 2031-08-25 (summer Monday after St. Bartholomew Sunday impedes Wisdom initium) upgrades to 3 lessons.
+    let aug25 = compose(Date::new(2031, 8, 25), PrayerForm::Private).unwrap();
+    assert!(aug25.decisions.iter().any(|d| d.rule == "context:office-form" && d.outcome == "three-lesson"));
+    assert!(aug25.decisions.iter().any(|d| d.rule == "matins:initium-transfer"));
+}
+
+#[test]
+fn seasonal_invitatories_and_hymns_follow_breviary_routing() {
+    let m = MoveableDates::compute(2026);
+    let inv = |d| kinds(&compose(d, PrayerForm::Private).unwrap(), ElementType::Invitatory)[0].source_ref.clone();
+    let hymn = |d| kinds(&compose(d, PrayerForm::Private).unwrap(), ElementType::Hymn)[0].source_ref.clone();
+
+    // Advent Sunday & feria.
+    assert_eq!(inv(m.advent1), "ordinary/matins/invitatory-advent");
+    assert_eq!(hymn(m.advent1), "ordinary/matins/hymn-advent");
+    assert_eq!(inv(Date::new(2026, 12, 1)), "ordinary/matins/invitatory-advent");
+    assert_eq!(hymn(Date::new(2026, 12, 1)), "ordinary/matins/hymn-advent");
+
+    // Christmas, Circumcision, Vigil of Epiphany, and Epiphany.
+    assert_eq!(inv(Date::new(2026, 12, 25)), "ordinary/matins/invitatory-christmas");
+    assert_eq!(hymn(Date::new(2026, 12, 25)), "ordinary/matins/hymn-christmas");
+    assert_eq!(inv(Date::new(2026, 1, 1)), "ordinary/matins/invitatory-christmas");
+    assert_eq!(hymn(Date::new(2026, 1, 1)), "ordinary/matins/hymn-christmas");
+    assert_eq!(inv(Date::new(2026, 1, 5)), "ordinary/matins/invitatory-christmas");
+    assert_eq!(hymn(Date::new(2026, 1, 5)), "ordinary/matins/hymn-christmas");
+    assert_eq!(inv(Date::new(2026, 1, 6)), "ordinary/matins/invitatory-epiphany");
+    assert_eq!(hymn(Date::new(2026, 1, 6)), "ordinary/matins/hymn-epiphany");
+
+    // Sanctoral feasts within octaves are NOT clobbered by Christmas/Ascension/Corpus Christi.
+    assert_ne!(inv(Date::new(2026, 12, 26)), "ordinary/matins/invitatory-christmas");
+    assert_ne!(hymn(Date::new(2026, 12, 26)), "ordinary/matins/hymn-christmas");
+    assert_ne!(inv(Date::new(2026, 5, 26)), "ordinary/matins/invitatory-ascension");
+    assert_ne!(hymn(Date::new(2026, 5, 26)), "ordinary/matins/hymn-ascension");
+
+    // Ash Wednesday keeps weekday Psalter; Lent I Sunday & Lenten feria use Lent proper.
+    assert_eq!(inv(m.ash_wednesday), "ordinary/matins/invitatory-wednesday");
+    assert_eq!(hymn(m.ash_wednesday), "ordinary/matins/hymn-wednesday");
+    assert_eq!(inv(m.lent1), "ordinary/matins/invitatory-lent-sunday");
+    assert_eq!(hymn(m.lent1), "ordinary/matins/hymn-lent");
+    assert_eq!(inv(m.lent1.add_days(1)), "ordinary/matins/invitatory-lent-sunday");
+    assert_eq!(hymn(m.lent1.add_days(1)), "ordinary/matins/hymn-lent");
+
+    // Passiontide, Easter, Low Sunday, Paschal feria, Ascension, Pentecost, Trinity, Corpus Christi.
+    assert_eq!(inv(m.passion_sunday), "ordinary/matins/invitatory-passiontide");
+    assert_eq!(hymn(m.passion_sunday), "ordinary/matins/hymn-passiontide");
+    assert_eq!(inv(m.easter), "ordinary/matins/invitatory-easter");
+    assert_eq!(hymn(m.easter), "ordinary/matins/hymn-easter");
+    assert_eq!(inv(m.low_sunday), "ordinary/matins/invitatory-easter");
+    assert_eq!(hymn(m.low_sunday), "ordinary/matins/hymn-easter");
+    assert_eq!(inv(Date::new(2026, 4, 21)), "ordinary/matins/invitatory-paschal-feria");
+    assert_eq!(hymn(Date::new(2026, 4, 21)), "ordinary/matins/hymn-easter");
+    assert_eq!(inv(m.ascension), "ordinary/matins/invitatory-ascension");
+    assert_eq!(hymn(m.ascension), "ordinary/matins/hymn-ascension");
+    assert_eq!(inv(m.ascension.add_days(8)), "ordinary/matins/invitatory-ascension");
+    assert_eq!(hymn(m.ascension.add_days(8)), "ordinary/matins/hymn-ascension");
+    assert_eq!(inv(m.pentecost), "ordinary/matins/invitatory-pentecost");
+    assert_eq!(hymn(m.pentecost), "ordinary/matins/hymn-pentecost");
+    assert_eq!(inv(m.trinity_sunday), "ordinary/matins/invitatory-trinity");
+    assert_eq!(inv(m.corpus_christi), "ordinary/matins/invitatory-corpus-christi");
+    assert_eq!(hymn(m.corpus_christi), "ordinary/matins/hymn-corpus-christi");
+}
+
+#[test]
+fn common_of_saints_invitatories_hymns_and_epiphany_octave_gospel() {
+    let inv = |m, d| kinds(&compose(Date::new(2026, m, d), PrayerForm::Private).unwrap(), ElementType::Invitatory)[0].source_ref.clone();
+    let hymn = |m, d| kinds(&compose(Date::new(2026, m, d), PrayerForm::Private).unwrap(), ElementType::Hymn)[0].source_ref.clone();
+
+    // Apostles & Evangelists: out of Paschaltide vs. in Paschaltide.
+    assert_eq!(inv(6, 29), "ordinary/matins/invitatory-common-apostles");
+    assert_eq!(hymn(6, 29), "ordinary/matins/hymn-common-apostles");
+    let mark = compose(Date::new(2026, 4, 25), PrayerForm::Private).unwrap();
+    let mark_inv = kinds(&mark, ElementType::Invitatory)[0];
+    assert_eq!(mark_inv.source_ref, "ordinary/matins/invitatory-common-apostles");
+    assert!(mark_inv.text.contains("O come, let us worship, alleluia."));
+    assert_eq!(kinds(&mark, ElementType::Hymn)[0].source_ref, "ordinary/matins/hymn-common-apostles-pt");
+
+    // Martyrs: out of Paschaltide vs. in Paschaltide (Paschal doxology).
+    assert_eq!(inv(8, 10), "ordinary/matins/invitatory-common-martyrs");
+    assert_eq!(hymn(8, 10), "ordinary/matins/hymn-common-martyr");
+    assert_eq!(inv(4, 23), "ordinary/matins/invitatory-common-martyrs-pt");
+    assert_eq!(hymn(4, 23), "ordinary/matins/hymn-common-martyr-pt");
+
+    // Octave Day of Holy Innocents (2027-01-04, Monday) is plural Martyrs, not singular Martyr.
+    let jan4_2027 = compose(Date::new(2027, 1, 4), PrayerForm::Private).unwrap();
+    assert_eq!(kinds(&jan4_2027, ElementType::Invitatory)[0].source_ref, "ordinary/matins/invitatory-common-martyrs");
+    assert_ne!(kinds(&jan4_2027, ElementType::Hymn)[0].source_ref, "ordinary/matins/hymn-common-martyr");
+
+    // Saturday Office of BVM (Jul 11) uses Saturday BVM invitatory + Common BVM hymn.
+    assert_eq!(inv(7, 11), "ordinary/matins/invitatory-saturday-bvm");
+    assert_eq!(hymn(7, 11), "ordinary/matins/hymn-common-bvm");
+
+    // Holy Women invitatory substitutes the saint's proper name for "N." (St. Anne, 2027-07-26).
+    let anne = compose(Date::new(2027, 7, 26), PrayerForm::Private).unwrap();
+    let anne_inv = kinds(&anne, ElementType::Invitatory)[0];
+    assert_eq!(anne_inv.source_ref, "ordinary/matins/invitatory-common-holy-women");
+    assert!(!anne_inv.text.contains("N."));
+    assert!(anne_inv.text.contains("Anne"));
+
+    // Confessors (St. Martin, Nov 11), Dedication, and Feasts of the Blessed Virgin Mary.
+    assert_eq!(inv(11, 11), "ordinary/matins/invitatory-common-confessors");
+    assert_eq!(hymn(11, 11), "ordinary/matins/hymn-common-confessor");
+    assert_eq!(inv(11, 9), "ordinary/matins/invitatory-common-dedication");
+    assert_eq!(hymn(11, 9), "ordinary/matins/hymn-common-dedication");
+    assert_eq!(inv(9, 8), "ordinary/matins/invitatory-common-bvm");
+    assert_eq!(hymn(9, 8), "ordinary/matins/hymn-common-bvm");
+
+    // Common of Saints 12-lesson feasts use their Common Nocturn I & II psalms, antiphons, and versicles.
+    let peter_paul = compose(Date::new(2026, 6, 29), PrayerForm::Private).unwrap();
+    let pp_psalms: Vec<&str> = kinds(&peter_paul, ElementType::Psalm).iter().map(|e| e.source_ref.as_str()).collect();
+    assert_eq!(
+        &pp_psalms[1..],
+        &[
+            "psalms/019",
+            "psalms/034",
+            "psalms/045",
+            "psalms/047",
+            "psalms/061",
+            "psalms/064",
+            "psalms/075",
+            "psalms/096",
+            "psalms/097",
+            "psalms/098",
+            "psalms/099",
+            "psalms/101",
+        ]
+    );
+    let pp_ants: Vec<&str> = kinds(&peter_paul, ElementType::Antiphon).iter().map(|e| e.source_ref.as_str()).collect();
+    assert!(pp_ants.contains(&"ordinary/matins/common-apostles-ant-1"));
+    assert!(pp_ants.contains(&"ordinary/matins/common-apostles-ant-12"));
+
+    let nat_bvm = compose(Date::new(2026, 9, 8), PrayerForm::Private).unwrap();
+    let bvm_psalms: Vec<&str> = kinds(&nat_bvm, ElementType::Psalm).iter().map(|e| e.source_ref.as_str()).collect();
+    assert_eq!(bvm_psalms[1], "psalms/008");
+    assert_eq!(bvm_psalms[7], "psalms/085");
+
+    // Octave Day of the Epiphany (Jan 13): Matins Gospel (John 1:29-34).
+    let jan13 = compose(Date::new(2026, 1, 13), PrayerForm::Private).unwrap();
+    let gospels: Vec<_> = kinds(&jan13, ElementType::Lesson).into_iter().filter(|e| e.slot_ref == "matins-gospel").collect();
+    assert_eq!(gospels.len(), 1);
+    assert_eq!(gospels[0].source_ref, "scripture/gospels/epiphany-octave-day");
+}
+
+#[test]
+fn advent_and_septuagesima_weekdays_render_ferial_kjv_lessons_and_advent3_invitatory() {
+    let m = MoveableDates::compute(2026);
+    // Advent I Tuesday (2026-12-01): 3 Isaiah lessons + Advent I-II invitatory.
+    let adv1_tue = compose(Date::new(2026, 12, 1), PrayerForm::Private).unwrap();
+    let lessons = kinds(&adv1_tue, ElementType::Lesson);
+    assert_eq!(lessons.len(), 3);
+    assert_eq!(lessons[0].source_ref, "scripture/ferias/advent-1-tue-i");
+    assert_eq!(lessons[2].source_ref, "scripture/ferias/advent-1-tue-iii");
+    assert_eq!(kinds(&adv1_tue, ElementType::Invitatory)[0].source_ref, "ordinary/matins/invitatory-advent");
+
+    // Advent III Sunday (2026-12-13) and Thursday (2026-12-17): Advent III invitatory + Isaiah lessons.
+    let adv3_sun = compose(Date::new(2026, 12, 13), PrayerForm::Private).unwrap();
+    assert_eq!(kinds(&adv3_sun, ElementType::Invitatory)[0].source_ref, "ordinary/matins/invitatory-advent-3");
+    let adv3_thu = compose(Date::new(2026, 12, 17), PrayerForm::Private).unwrap();
+    assert_eq!(kinds(&adv3_thu, ElementType::Invitatory)[0].source_ref, "ordinary/matins/invitatory-advent-3");
+    let adv3_lessons = kinds(&adv3_thu, ElementType::Lesson);
+    assert_eq!(adv3_lessons.len(), 3);
+    assert_eq!(adv3_lessons[0].source_ref, "scripture/ferias/advent-3-thu-i");
+
+    // Advent Ember Wednesday (2026-12-16): skips ferial Isaiah (takes Gospel homily).
+    let ember_wed = compose(Date::new(2026, 12, 16), PrayerForm::Private).unwrap();
+    assert!(kinds(&ember_wed, ElementType::Lesson).is_empty());
+
+    // Septuagesima Monday: 3 Genesis lessons.
+    let sept_mon = compose(m.septuagesima.add_days(1), PrayerForm::Private).unwrap();
+    let sept_lessons = kinds(&sept_mon, ElementType::Lesson);
+    assert_eq!(sept_lessons.len(), 3);
+    assert_eq!(sept_lessons[0].source_ref, "scripture/ferias/septuagesima-mon-i");
+    assert_eq!(sept_lessons[2].source_ref, "scripture/ferias/septuagesima-mon-iii");
+
+    // Weekday All Saints' Day (2027-11-01, Monday) renders proper Rev. 7 (4 lessons), NOT ferial Ezekiel.
+    let all_saints_mon = compose(Date::new(2027, 11, 1), PrayerForm::Private).unwrap();
+    let as_lessons: Vec<_> =
+        kinds(&all_saints_mon, ElementType::Lesson).into_iter().filter(|e| e.slot_ref.starts_with("lesson-")).collect();
+    assert_eq!(as_lessons.len(), 4);
+    assert_eq!(as_lessons[0].source_ref, "scripture/propers/all-saints-i");
+
+    // Major Lord/Sanctoral feasts render proper Nocturn I Scripture (Corpus Christi, St. John Baptist, St. Michael).
+    for (date, expected_first) in [
+        (Date::new(2026, 1, 1), "scripture/propers/circumcision-i"),
+        (m.corpus_christi, "scripture/propers/corpus-christi-i"),
+        (Date::new(2026, 6, 24), "scripture/propers/nativity-john-baptist-i"),
+        (Date::new(2026, 8, 6), "scripture/propers/transfiguration-i"),
+        (Date::new(2026, 9, 29), "scripture/propers/common-angel-i"),
+    ] {
+        let hour = compose(date, PrayerForm::Private).unwrap();
+        let l: Vec<_> = kinds(&hour, ElementType::Lesson).into_iter().filter(|e| e.slot_ref.starts_with("lesson-")).collect();
+        assert_eq!(l.len(), 4, "{date}");
+        assert_eq!(l[0].source_ref, expected_first, "{date}");
+    }
+
+    // Epiphany I Wednesday (2026-01-14): 3 lessons from 1 Corinthians.
+    let jan14 = compose(Date::new(2026, 1, 14), PrayerForm::Private).unwrap();
+    let epiph_lessons = kinds(&jan14, ElementType::Lesson);
+    assert_eq!(epiph_lessons.len(), 3);
+    assert_eq!(epiph_lessons[0].source_ref, "scripture/ferias/epiphany-1-wed-i");
+    assert_eq!(epiph_lessons[2].source_ref, "scripture/ferias/epiphany-1-wed-iii");
+}
+
+#[test]
+fn each_blessing_stands_before_its_own_lesson() {
+    // Where the lessons are not in the corpus, each blessing is followed by its lesson's place,
+    // "But thou, O Lord", and its responsory's place (Breviary pp. 9, 14–15, 22). I Sunday of
+    // Advent, whose Second Nocturn lessons are not yet in the corpus.
+    let hour = compose(Date::new(2026, 11, 29), PrayerForm::Private).unwrap();
+    let n2 = hour.sections.iter().find(|s| s.label == "Second Nocturn").unwrap();
+    let refs: Vec<&str> = n2.elements.iter().map(|e| e.source_ref.as_str()).skip_while(|r| !r.contains("absolution")).collect();
+    let lesson = ["ordinary/matins/lesson-placeholder", "ordinary/matins/tu-autem", "ordinary/matins/responsory-placeholder"];
+    assert_eq!(refs[1..3], ["ordinary/matins/ask-blessing-private", "ordinary/matins/blessing-5"]);
+    assert_eq!(refs[3..6], lesson);
+    assert_eq!(refs[6..8], ["ordinary/matins/ask-blessing-private", "ordinary/matins/blessing-6"]);
+    assert_eq!(refs.iter().filter(|r| **r == "ordinary/matins/lesson-placeholder").count(), 4);
+    let places: Vec<&str> =
+        n2.elements.iter().filter(|e| e.source_ref == "ordinary/matins/lesson-placeholder").map(|e| e.text.as_str()).collect();
+    assert!(places[0].contains("Lesson V ") && places[0].starts_with("[Preview TODO"), "{}", places[0]);
+    assert!(places[1].starts_with("Here is read Lesson VI "), "{}", places[1]);
+}
+
+#[test]
+fn a_sunday_precents_its_antiphons_to_the_asterisk() {
+    // "On Sundays & in Offices of Semi-double & Simple rite" the antiphon is said before the
+    // psalms only to the asterisk, entire after them (Breviary p. 4). I Sunday of Advent.
+    let hour = compose(Date::new(2026, 11, 29), PrayerForm::Private).unwrap();
+    assert!(hour.decisions.iter().any(|d| d.outcome == "announced"));
+    let n1 = hour.sections.iter().find(|s| s.label == "First Nocturn").unwrap();
+    assert!(n1.elements.iter().any(|e| e.kind == ElementType::Antiphon && e.announce));
+}
+
+#[test]
+fn the_hymn_is_headed_once() {
+    // The hymn element carries its own "Hymn" heading, so its section is unlabelled, as Lauds'
+    // is; a labelled section drew the heading twice. Christmas Eve, Advent's Verbum supernum.
+    let hour = compose(Date::new(2026, 12, 24), PrayerForm::Private).unwrap();
+    let section = hour.sections.iter().find(|s| s.elements.iter().any(|e| e.slot_ref == "hymn")).expect("the hymn");
+    assert_eq!(section.label, "");
+    assert!(hour.sections.iter().all(|s| s.label != "Hymn"));
+}

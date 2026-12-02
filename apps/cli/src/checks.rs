@@ -35,15 +35,20 @@ pub fn cmd_validate(data: &FsData, args: &[String], out: &mut dyn Write) -> Resu
     Err(REPORTED.into())
 }
 
-/// `audit [-year N]`: placeholders and missing propers, then the composition
-/// sweep of one year.
+/// `audit [-year N] [--include-matins]`: placeholders and missing propers, then the composition
+/// sweep of one year (and Matins coverage when `--include-matins` is passed).
 pub fn cmd_audit(data: &FsData, args: &[String], out: &mut dyn Write) -> Result<(), String> {
-    let flags = crate::args::Flags::parse(args, &["year"])?;
+    let flags = crate::args::Flags::parse_with_bools(args, &["year"], &["include-matins"])?;
     let year = flags.int("year", crate::commands::today().year())?;
     let report = tools::audit::run(data)?;
     write!(out, "{}", tools::audit::format_report(&report)).map_err(|e| e.to_string())?;
     let sweep = tools::audit::sweep::sweep_year(data, year).map_err(|e| format!("running sweep: {e}"))?;
-    write!(out, "{}", tools::audit::sweep::format_sweep(&sweep)).map_err(|e| e.to_string())
+    write!(out, "{}", tools::audit::sweep::format_sweep(&sweep)).map_err(|e| e.to_string())?;
+    if flags.bool("include-matins") {
+        let matins = tools::audit::sweep::sweep_matins_year(data, year).map_err(|e| format!("running matins sweep: {e}"))?;
+        write!(out, "{}", tools::audit::sweep::format_matins_coverage(&matins)).map_err(|e| e.to_string())?;
+    }
+    Ok(())
 }
 
 /// `lint`: mechanical findings fail; advisory ones are printed for triage.

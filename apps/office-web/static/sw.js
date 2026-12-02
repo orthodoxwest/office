@@ -568,6 +568,11 @@ self.addEventListener("fetch", function (event) {
     return;
   }
 
+  // The unlisted previews (Matins) are network only: never offered offline.
+  if (url.pathname.indexOf("/preview/") === 0) {
+    return;
+  }
+
   // ICS feed is personalized and always network.
   if (url.pathname === "/office.ics") {
     return;

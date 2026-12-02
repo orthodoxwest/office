@@ -119,6 +119,10 @@ impl OfficeCore {
         martyrology: bool,
         chant: bool,
     ) -> Result<HourView, OfficeError> {
+        // The engine composes Matins for the CLI; the apps show only the hours the fronts publish.
+        if !HOUR_NAMES.contains(&hour.as_str()) {
+            return Err(failed(format!("unknown hour: {hour}")));
+        }
         let date =
             Date::parse(&format!("{year:04}-{month:02}-{day:02}")).ok_or_else(|| failed(format!("invalid date {year}-{month}-{day}")))?;
         let form = PrayerForm::parse(&form).map_err(failed)?;
@@ -2026,6 +2030,7 @@ pub enum BlockKind {
     Paragraph,
     ChantLine,
     Versicle,
+    Blessing,
     Response,
     All,
     Speaker,
@@ -2056,6 +2061,7 @@ impl From<render_blocks::BlockKind> for BlockKind {
             K::Paragraph => BlockKind::Paragraph,
             K::ChantLine => BlockKind::ChantLine,
             K::Versicle => BlockKind::Versicle,
+            K::Blessing => BlockKind::Blessing,
             K::Response => BlockKind::Response,
             K::All => BlockKind::All,
             K::Speaker => BlockKind::Speaker,
@@ -2144,6 +2150,7 @@ pub fn hour_light_total_ms() -> u32 {
 pub enum RunStyle {
     Plain,
     Mediant,
+    Flex,
     Cross,
     Prayed,
     Secret,
@@ -2161,6 +2168,7 @@ impl From<render_blocks::RunStyle> for RunStyle {
         match s {
             S::Plain => RunStyle::Plain,
             S::Mediant => RunStyle::Mediant,
+            S::Flex => RunStyle::Flex,
             S::Cross => RunStyle::Cross,
             S::Prayed => RunStyle::Prayed,
             S::Secret => RunStyle::Secret,
