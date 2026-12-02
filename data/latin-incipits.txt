@@ -319,3 +319,8 @@ canticles/isaiah-62      = Non vocaberis ultra Derelicta
 canticles/tobit-13b      = Exaltabo Deum meum
 canticles/isaiah-2       = Erit in novissimis diebus
 canticles/jeremiah-7     = Audite verbum Domini, omnis Juda
+
+# Christmas & Epiphany Nocturn III canticles.
+canticles/isaiah-9       = Populus qui ambulabat in tenebris
+canticles/isaiah-26      = Urbs fortitudinis nostræ Sion
+canticles/isaiah-66      = Lætamini cum Jerusalem
