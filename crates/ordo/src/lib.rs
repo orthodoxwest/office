@@ -3,7 +3,8 @@
 
 use calendar::{Feast, MoveableDates, Rank, Weekday};
 use liturgy::PrayerForm;
-use office::summary::{CommSummary, HourSummary, summarize_hour};
+use office::matins::MatinsForm;
+use office::summary::{CommSummary, HourSummary, MatinsSummary, summarize_hour, summarize_matins};
 use office::{Day, Engine, VespersOwner};
 
 fn day_abbrev(wd: Weekday) -> &'static str {
@@ -131,6 +132,9 @@ pub fn format_day(day: &Day, engine: Option<&Engine>, moveable: &MoveableDates) 
             .collect()
     };
 
+    if let Some(matins) = engine.and_then(|e| matins_summary(day, e, moveable)) {
+        lines.push(format!("{INDENT}Matins  {}", matins_line(&matins)));
+    }
     if let Some(lauds) = compose("lauds") {
         let ben = if lauds.gospel_ant.is_empty() { String::new() } else { format!("Ben. {}", lauds.gospel_ant) };
         lines.push(format!(
@@ -169,6 +173,37 @@ pub fn format_day(day: &Day, engine: Option<&Engine>, moveable: &MoveableDates) 
         }
     }
     lines.join("\n")
+}
+
+/// The day's Matins, composed and digested; `None` when it does not compose.
+fn matins_summary(day: &Day, engine: &Engine, moveable: &MoveableDates) -> Option<MatinsSummary> {
+    let hour = engine.compose_hour("matins", day, moveable, PrayerForm::Private).ok()?;
+    Some(summarize_matins(&hour, day, moveable))
+}
+
+/// The ordo's Matins line: the lessons, *Te Deum* in a twelve-lesson office, then the
+/// invitatory (by its opening) and the hymn (by its Latin first line).
+fn matins_line(m: &MatinsSummary) -> String {
+    let te_deum = match m.form {
+        MatinsForm::TwelveLesson if m.te_deum => "Te Deum",
+        MatinsForm::TwelveLesson => "No Te Deum",
+        MatinsForm::Dead | MatinsForm::Triduum | MatinsForm::ThreeLesson | MatinsForm::OneLesson => "",
+    };
+    let invitatory =
+        if m.invitatory_incipit.is_empty() { String::new() } else { format!("Invit. {}", data_format::quote(&m.invitatory_incipit)) };
+    let hymn = if m.hymn_title.is_empty() { String::new() } else { format!("Hymn {}", m.hymn_title) };
+    join_bar(&[m.lessons_label(), te_deum, &invitatory, &hymn])
+}
+
+/// The rubrics TSV's spelling of the Matins form.
+fn matins_lessons_cell(form: MatinsForm) -> &'static str {
+    match form {
+        MatinsForm::TwelveLesson => "12",
+        MatinsForm::ThreeLesson => "3",
+        MatinsForm::OneLesson => "1",
+        MatinsForm::Dead => "dead",
+        MatinsForm::Triduum => "triduum",
+    }
 }
 
 /// A year's text ordo: the Tabula, then each month's days.
@@ -215,7 +250,7 @@ pub fn format_tabula(year: i32) -> String {
 /// order and spelling are a contract with `scripts/ordo-compare.py`.
 pub fn rubrics_tsv(days: &[Day], engine: &Engine, moveable: &MoveableDates) -> Result<String, String> {
     let mut out = String::from(
-        "date\tcelebration\tlauds_preces\tlauds_suffrage\tlauds_comms\thours_preces\tvespers_preces\tvespers_suffrage\tvespers_comms\tbenedictus_ant\tmagnificat_ant\tlauds_comm_collects\tvespers_comm_collects\n",
+        "date\tcelebration\tlauds_preces\tlauds_suffrage\tlauds_comms\thours_preces\tvespers_preces\tvespers_suffrage\tvespers_comms\tbenedictus_ant\tmagnificat_ant\tlauds_comm_collects\tvespers_comm_collects\tmatins_lessons\tmatins_te_deum\tmatins_invitatory\tmatins_hymn\n",
     );
     // A name may itself hold ";" ("Ss Nazarius & Celsus, Martyrs; St Victor…"); written as ","
     // so the names split one to one with the collect keys.
@@ -233,6 +268,10 @@ pub fn rubrics_tsv(days: &[Day], engine: &Engine, moveable: &MoveableDates) -> R
         let lauds = summarize("lauds")?;
         let prime = summarize("prime")?;
         let vespers = summarize("vespers")?;
+        let matins = engine
+            .compose_hour("matins", day, moveable, PrayerForm::Private)
+            .map(|h| summarize_matins(&h, day, moveable))
+            .map_err(|e| format!("composing matins for {}: {e}", day.date))?;
         let row = [
             day.date.to_string(),
             celebration.to_string(),
@@ -247,6 +286,10 @@ pub fn rubrics_tsv(days: &[Day], engine: &Engine, moveable: &MoveableDates) -> R
             vespers.gospel_ant_full,
             collects(&lauds.comms),
             collects(&vespers.comms),
+            matins_lessons_cell(matins.form).to_string(),
+            matins.te_deum.to_string(),
+            matins.invitatory,
+            matins.hymn,
         ];
         out.push_str(&row.join("\t"));
         out.push('\n');

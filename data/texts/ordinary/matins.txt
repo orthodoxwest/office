@@ -1385,7 +1385,8 @@ Hail, Mary, full of grace; * The Lord is with thee.
 
 [hymn-common-apostles]
 # SOURCE: John Mason Neale (1851), altered in Hymns Ancient and Modern (1861); St. Benedict Breviary p. 33*
-^Aeterna Christi munera
+Aeterna Christi munera
+
 The eternal gifts of Christ the King,
 The Apostles' glory let us sing;
 And all with hearts of gladness raise
@@ -1415,7 +1416,8 @@ Amen.
 
 [hymn-common-apostles-pt]
 # SOURCE: John Mason Neale, Hymnal Noted (1851) / Hymns Ancient and Modern (1861); St. Benedict Breviary p. 41*
-^Tristes erant Apostoli
+Tristes erant Apostoli
+
 The Apostles' hearts were full of pain
 For their dear Lord so lately slain,
 By rebel servants doomed to die
@@ -1450,7 +1452,8 @@ Amen.
 
 [hymn-common-martyr]
 # SOURCE: Hymns Ancient and Modern (1861), #441 (after John Mason Neale, 1851); St. Benedict Breviary p. 43*
-^Deus, tuorum militum
+Deus, tuorum militum
+
 O God, thy soldiers' great reward,
 Their portion, crown, and faithful Lord;
 From all transgressions set us free
@@ -1480,7 +1483,8 @@ Amen.
 
 [hymn-common-martyr-pt]
 # SOURCE: Hymns Ancient and Modern (1861), #441 (after John Mason Neale, 1851), with Paschal doxology; St. Benedict Breviary pp. 43*, 62*
-^Deus, tuorum militum
+Deus, tuorum militum
+
 O God, thy soldiers' great reward,
 Their portion, crown, and faithful Lord;
 From all transgressions set us free
@@ -1510,7 +1514,8 @@ Amen.
 
 [hymn-common-confessor]
 # SOURCE: Laurence Housman, English Hymnal (1906), #188; St. Benedict Breviary pp. 66*, 77*
-^Iste Confessor
+Iste Confessor
+
 He whose confession God of old accepted,
 Whom through the ages all now hold in honour,
 Gaining his guerdon this day came to enter
@@ -1540,7 +1545,8 @@ Amen.
 
 [hymn-common-confessor-mtv]
 # SOURCE: Laurence Housman, English Hymnal (1906), #188 (m.t.v. stanza 1); St. Benedict Breviary pp. 66*, 77*
-^Iste Confessor
+Iste Confessor
+
 He whose confession God of old accepted,
 Whom through the ages all now hold in honour,
 Gaining his guerdon on this day receiveth
@@ -1570,7 +1576,8 @@ Amen.
 
 [hymn-common-dedication]
 # SOURCE: John Mason Neale, Hymnal Noted (1851) / English Hymnal (1906), #169; St. Benedict Breviary p. 93*
-^Urbs Jerusalem beata
+Urbs Jerusalem beata
+
 Blessed City, heavenly Salem,
 Vision dear of peace and love,
 Who of living stones upbuilded,
@@ -1610,7 +1617,8 @@ Amen.
 
 [hymn-common-bvm]
 # SOURCE: John Mason Neale, Hymnal Noted (1851) / English Hymnal (1906), #214; St. Benedict Breviary p. 114*
-^Quem terra, pontus, aethera
+Quem terra, pontus, aethera
+
 The God whom earth, and sea, and sky,
 Adore, and laud, and magnify,
 Who o'er their threefold fabric reigns,
