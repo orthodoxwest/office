@@ -146,3 +146,133 @@ R. Let them also be merry and joyful.
 # SOURCE: Monastic Diurnal.pdf, p. 203 (Little Hours versicle; replaces a derived short responsory)
 V. The righteous live for evermore.
 R. Their reward also is with the Lord.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 177 (The Holy Innocents, Martyrs, Responsory i)
+R. An hundred forty and four thousand which were redeemed from the earth, these are they which are not defiled with women. * For they are virgins; therefore are they reigning with God, and the Lamb of God is with them.
+V. These are they which came out of great tribulation, and have washed their robes, and made them white in the Blood of the Lamb.
+R. For they are virgins; therefore are they reigning with God, and the Lamb of God is with them.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 178 (The Holy Innocents, Martyrs, Responsory ii)
+R. I heard under the altar of God the voices of them that were slain, saying: * How long dost thou not avenge our blood? And it was said unto them from God: Rest yet for a little season, until the number of your brethren be fulfilled.
+V. I saw under the altar of God the souls of them which were slain for the Word of God, and for the testimony which they held, and they cried with a loud voice, saying.
+R. How long dost thou not avenge our blood? And it was said unto them from God: Rest yet for a little season, until the number of your brethren be fulfilled.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 178 (The Holy Innocents, Martyrs, Responsory iii)
+R. They worship him that liveth for ever and ever, * And cast their crowns before the throne of the Lord their God.
+V. And they fall down on their faces before the throne, and worship him that liveth for ever and ever.
+R. And cast their crowns before the throne of the Lord their God.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 178 (The Holy Innocents, Martyrs, Responsory iv)
+R. I looked, and lo, a Lamb stood on the mount Sion, and thousands of Saints with him, * Having his Name and his Father's Name written in their foreheads.
+V. These are they which take up the cross, and follow the Lamb whithersoever he goeth.
+R. Having his Name and his Father's Name written in their foreheads.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Having his Name and his Father's Name written in their foreheads.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 179 (The Holy Innocents, Martyrs, Responsory v)
+R. The blood of the Saints have they shed like water on every side of Jerusalem. * And there was no man to bury them.
+V. The dead bodies of thy servants have they given to be meat unto the fowls of the air, and the flesh of thy Saints unto the beasts of the land.
+R. And there was no man to bury them.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 179 (The Holy Innocents, Martyrs, Responsory vi)
+R. These are Saints, who suffered for thy sake, O Lord; take vengeance for them. * For day by day they cry unto thee.
+V. Avenge, O Lord, the blood of thy Saints, which is shed.
+R. For day by day they cry unto thee.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 179 (The Holy Innocents, Martyrs, Responsory vii)
+R. These are they which have not defiled their garments, * They shall walk with me in white, for they are worthy.
+V. These are they which are not defiled with women, for they are virgins.
+R. They shall walk with me in white, for they are worthy.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 179–180 (The Holy Innocents, Martyrs, Responsory viii)
+R. They shall walk with me in white, for they are worthy. * And I will not blot out their names from the book of life.
+V. These are they which are not defiled with women, for they are virgins.
+R. And I will not blot out their names from the book of life.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And I will not blot out their names from the book of life.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 180 (The Holy Innocents, Martyrs, Responsory ix)
+R. The Saints sung a new song before the throne of God and the Lamb; * And their voices resounded on earth.
+V. These were redeemed from among men, being the firstfruits unto God, and to the Lamb, and in their mouth was found no guile.
+R. And their voices resounded on earth.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 180 (The Holy Innocents, Martyrs, Responsory x)
+R. I saw under the altar of God the souls of them that were slain for the Word of God, which they held, and they cried with a loud voice: * Avenge, O Lord, the blood of thy Saints, which is shed.
+V. Under the throne of God all the Saints cry aloud.
+R. Avenge, O Lord, the blood of thy Saints, which is shed.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 181 (The Holy Innocents, Martyrs, Responsory xi)
+R. What are these that are arrayed in white robes? And whence came they? And he said to me: * These are they which came out of great tribulation, and have washed their robes, and made them white in the Blood of the Lamb.
+V. I saw under the altar of God the souls of them which were slain for the Word of God, and for the testimony which they held.
+R. These are they which came out of great tribulation, and have washed their robes, and made them white in the Blood of the Lamb.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 181 (The Holy Innocents, Martyrs, Responsory xii)
+R. Before the throne of God all the Saints cry: Avenge our blood, * O our God.
+V. Avenge, O Lord, the blood of thy Saints, which is shed.
+R. O our God.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. O our God.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 177 (The Holy Innocents, Martyrs, Lesson i)
+!Jer. 31:15-23
+Thus saith the Lord; A voice was heard in Ramah, lamentation, and bitter weeping; Rachel weeping for her children refused to be comforted for her children, because they were not. Thus saith the Lord; Refrain thy voice from weeping, and thine eyes from tears: for thy work shall be rewarded, saith the Lord; and they shall come again from the land of the enemy. And there is hope in thine end, saith the Lord, that thy children shall come again to their own border.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 177–178 (The Holy Innocents, Martyrs, Lesson ii)
+I have surely heard Ephraim bemoaning himself thus; Thou hast chastised me, and I was chastised, as a bullock unaccustomed to the yoke: turn thou me, and I shall be turned; for thou art the Lord my God. Surely after that I was turned, I repented; and after that I was instructed, I smote upon my thigh: I was ashamed, yea, even confounded, because I did bear the reproach of my youth.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 178 (The Holy Innocents, Martyrs, Lesson iii)
+Is Ephraim my dear son? is he a pleasant child? for since I spake against him, I do earnestly remember him still: therefore my bowels are troubled for him; I will surely have mercy upon him, saith the Lord. Set thee up waymarks, make thee high heaps: set thine heart toward the highway, even the way which thou wentest: turn again, O virgin of Israel, turn again to these thy cities.
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 178 (The Holy Innocents, Martyrs, Lesson iv)
+How long wilt thou go about, O thou backsliding daughter? For the Lord hath created a new thing in the earth. A woman shall compass a man. Thus saith the Lord of hosts, the God of Israel; As yet they shall use this speech in the land of Judah and in the cities thereof, when I shall bring again their captivity; The Lord bless thee, O habitation of justice, and mountain of holiness.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 179 (The Holy Innocents, Martyrs, Lesson v; Sermon by S. Augustine, Bishop, Sermon 220; 1 on the Innocents)
+To-day, beloved brethren, we are celebrating the birthday of those children, who, as the Gospel tells us, were slain by the cruel king Herod. Let the world rejoice with great gladness, because she is the fecund parent of this great and powerful army of heavenly soldiers. The heathen foe could never have benefited these little ones by his goodwill as much as he did by his hatred.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 179 (The Holy Innocents, Martyrs, Lesson vi)
+This day's holy festival shows that in proportion as his wickedness abounded towards these blessed little ones, so was the grace of blessedness poured forth upon them. Blessed art thou, O Bethlehem in the land of Juda; in thee was perpetuated the wicked crime of Herod the king; his massacre of these children: and therefore hast thou been found worthy to offer to God in one offering a white-robed multitude of innocent children.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 179 (The Holy Innocents, Martyrs, Lesson vii)
+Most fittingly do we keep the festival of their birthday, for their birth from this world into life eternal is more blessed than that from their mothers' wombs. They attained unto life eternal and joined the ranks of the blessed before they had tasted life here on earth.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 179 (The Holy Innocents, Martyrs, Lesson viii)
+The precious death of other martyrs deserves praise for its testimony—those who have fought a good fight and finished their course; but death gave glory to these Innocents at the opening of their life, by closing it immediately. Herod in his wickedness snatched these sucklings from their mothers' breasts; rightly are they called the flowers of martyrdom, for they sprang up in the midst of the winter of unbelief, as the first opening buds of the Church, and were nipped by the frost of persecution.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 180 (The Holy Innocents, Martyrs, Lesson ix; Homily by S. Jerome, Priest, Bk. 1. Comm. on Matt. Ch. 2. v. 13)
+!Matt. 2:13
+The angel of the Lord appeareth to Joseph in a dream, saying, Arise, and take the young child and his mother, and flee into Egypt, and be thou there until I bring thee word.
+
+When Joseph took the Child and his Mother and fled into Egypt, he took them by night, in darkness: because he left the night of ignorance to those unbelievers from whom he fled. But on his return to Judaea, neither night nor darkness are mentioned in the Gospel, because at the end of the world the Jews will receive the light of faith, as though receiving Christ returning from Egypt.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 180 (The Holy Innocents, Martyrs, Lesson x)
+That it might be fulfilled which was spoken of the Lord by the prophet, saying, Out of Egypt have I called my son. Let those who deny the truth of the Hebrew Scriptures ask where this is to be found in the Septuagint version. Though they do not find it there, yet we declare that it was written in the Book of Hosea, as the copies which we have recently published prove.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 180–181 (The Holy Innocents, Martyrs, Lesson xi)
+Then was fulfilled that which was spoken by Jeremy the prophet, saying, In Rama was there a voice heard, lamentation, and weeping, and great mourning, Rachel weeping for her children. Rachel gave birth to Benjamin, and his tribe is not of Bethlehem. The question is, then, why should Rachel weep for the children of Juda, that is, of Bethlehem, as though they were her own?
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 181 (The Holy Innocents, Martyrs, Lesson xii)
+This is soon answered: because she is buried in Ephrata, near Bethlehem, and the name of Mother has become associated with the resting place of her maternal body: or else because the two tribes of Juda and Benjamin had been joined together, and Herod had commanded that all the children, not only of Bethlehem, but in all the adjoining territory, should be slain.

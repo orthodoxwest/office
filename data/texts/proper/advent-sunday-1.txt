@@ -118,3 +118,213 @@ Fear not, Mary, * for thou hast found favour with the Lord: behold, thou shalt c
 [magnificat-antiphon-first]
 # SOURCE: Monastic Diurnal.pdf, p. 158
 Behold, the Name of the Lord * cometh from afar: and his glory filleth all the earth.
+
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 98 (I Sunday in Advent, Responsory i)
+R. I look from afar, and behold I see the Power of God coming, and a cloud covering all the land. * Go ye out to meet him, and say: Tell us if thou art he That shall reign over God's people Israel.
+V. High and low, rich and poor, one with another.
+R. Go ye out to meet him, and say:
+V. Hear, O thou Shepherd of Israel, thou that leadest Joseph like a sheep.
+R. Tell us if thou art he.
+V. Lift up your heads, O ye gates, and be ye lift up, ye everlasting doors, and the King of glory shall come in.
+R. That shall reign over God's people Israel.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. I look from afar, and behold I see the Power of God coming, and a cloud covering all the land. Go ye out to meet him, and say: Tell us if thou art he that shall reign over God's people Israel.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 98 (I Sunday in Advent, Responsory ii)
+R. I saw in the night visions, and behold the Son of Man came with the clouds of heaven: and there was given unto him a kingdom and glory: * That all people and nations and languages should serve him.
+V. His dominion is an everlasting dominion, which shall not pass away, and his kingdom, that which shall not be destroyed.
+R. That all people and nations and languages should serve him.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 98-99 (I Sunday in Advent, Responsory iii)
+R. The Angel Gabriel was sent to Mary, a Virgin espoused to Joseph, to bring unto her the Word of the Lord: and when the Virgin saw the light, she was afraid: Fear not, Mary, for thou hast found favour with the Lord: * Behold, thou shalt conceive, and bring forth a Son, and he shall be called the Son of the Highest.
+V. The Lord God shall give unto him the throne of his father David, and he shall reign over the house of Jacob for ever.
+R. Behold, thou shalt conceive, and bring forth a Son, and he shall be called the Son of the Highest.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 99 (I Sunday in Advent, Responsory iv)
+R. Receive the Word, O Virgin Mary, which is brought thee from the Lord by the Angel: conceive and bear him who is both God and man: * That thou mayest be called blessed among all women.
+V. For thou shalt bear a Son, yet shalt thou remain unspotted in thy Virginity: thou shalt bring to pass great things, and shalt be a Mother-ever-Virgin.
+R. That thou mayest be called blessed among all women.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. That thou mayest be called blessed among all women.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 99 (I Sunday in Advent, Responsory v)
+R. Hail, Mary, full of grace, the Lord is with thee: * The Holy Ghost shall come upon thee, and the power of the Highest shall overshadow thee: therefore also that holy thing which shall be born of thee shall be called the Son of God.
+V. How shall this be, seeing I know not a man? And the Angel answered and said unto her.
+R. The Holy Ghost shall come upon thee, and the power of the Highest shall overshadow thee: therefore also that holy thing which shall be born of thee shall be called the Son of God.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 100 (I Sunday in Advent, Responsory vi)
+R. We look for the Saviour, the Lord Jesus Christ, * Who shall change our vile body that it may be fashioned like unto his glorious body.
+V. We should live soberly, righteously and godly in this present world, looking for that blessed hope, and the glorious appearing of the great God.
+R. Who shall change our vile body that it may be fashioned like unto his glorious body.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 100 (I Sunday in Advent, Responsory vii)
+R. O my Lord, send, I pray thee, him whom thou wilt send: see the affliction of thy people: * As thou hast promised, come and deliver us.
+V. Hear, O Shepherd of Israel, thou that leadest Joseph like a sheep, thou that sittest upon the Cherubyn.
+R. As thou hast promised, come and deliver us.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 100 (I Sunday in Advent, Responsory viii)
+R. Sing, O heavens, and be joyful, O earth, and break forth into singing, O mountains, for our Lord shall come: * And he will have mercy upon his afflicted.
+V. In his time shall the righteous flourish; yea, and abundance of peace.
+R. And he will have mercy upon his afflicted.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And he will have mercy upon his afflicted.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 101 (I Sunday in Advent, Responsory ix)
+R. Behold a virgin shall conceive and bear a son, saith the Lord: * And his name shall be called Wonderful, Counsellor, the Mighty God.
+V. He shall sit upon the throne of David, and of his kingdom there shall be no end.
+R. And his name shall be called Wonderful, Counsellor, the Mighty God.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, pp. 101-102 (I Sunday in Advent, Responsory x)
+R. Hear the word of the Lord, O ye nations, and declare it in the ends of the earth: * And in the isles afar off, and say: Our Saviour shall come.
+V. Declare it and make it known: lift up your voice and cry aloud.
+R. And in the isles afar off, and say: Our Saviour shall come.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 102 (I Sunday in Advent, Responsory xi)
+R. Behold, the days come, saith the Lord, that I will raise unto David a righteous branch, and a king shall reign and prosper, and shall execute judgment and justice in the earth: * And this is the name whereby he shall be called: the Lord our righteousness.
+V. In his days Judah shall be saved and Israel shall dwell safely.
+R. And this is the name whereby he shall be called: the Lord our righteousness.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 102 (I Sunday in Advent, Responsory xii)
+R. There shall no stranger pass through Jerusalem any more: * For in that day the mountains shall drop down new wine and the hills shall flow with milk and honey, saith the Lord.
+V. God shall come from Lebanon and the Holy One from the thickly wooded mountain.
+R. For in that day the mountains shall drop down new wine and the hills shall flow with milk and honey, saith the Lord.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. For in that day the mountains shall drop down new wine and the hills shall flow with milk and honey, saith the Lord.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 99 (I Sunday in Advent, Lesson v)
+# Sermon by S. Leo the Great, Serm. xix; On the December Fast. Bk. 8. Ch. 1
+Our Saviour himself instructed his disciples concerning the times and seasons of the coming of the kingdom of God and the end of the world, and he hath given the same teaching to the whole Church in saying by the mouth of his Apostle: Take heed lest your hearts be weighed down through surfeiting and drunkenness and the cares of this life. Dearly beloved, we know that this warning applies more especially to us, for though the day which our Lord foretold is at present hidden from us, yet we doubt not that it is near.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 99-100 (I Sunday in Advent, Lesson vi)
+Let every man, then, make himself ready against the coming of the Lord, lest it find him a slave to gluttony, or entangled in worldly cares. For we see by daily experience, dearly beloved, that fulness of drink blunts the keenness of the mind, and excess of food weakens the will. Moreover, the pleasure of eating is opposed to the health of the body, unless temperance withstands desire, and the momentary pleasure of indulgence is checked by the thought of future discomfort.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 100 (I Sunday in Advent, Lesson vii)
+Although the body has no desires apart from the soul, and its feelings come from the same source as its movements: yet it is the function of the soul to deny things to the body which is subject to it, and, acting on its interior conviction, to keep back the outer man from things unseemly. Then will the soul, more often free from bodily lusts, sit at leisure in the inner court of the mind, meditating on divine wisdom. There, where the turmoil of earthly cares is stilled, will it feed on holy thoughts and find joy in pleasures that will never end.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 100 (I Sunday in Advent, Lesson viii)
+If in this life it is difficult to persevere, it is possible, nevertheless, oftentimes to begin again, in order that we may be occupied more frequently and more intently with spiritual things rather than carnal ones. When we overcome greater obstacles by better efforts, even temporal actions lead on to incorruptible riches.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 101 (I Sunday in Advent, Lesson ix)
+!Matt. 21:1, 2
+When they drew nigh unto Jerusalem, and were come to Bethphage, unto the mount of Olives, then sent Jesus two disciples, saying unto them, Go into the village over against you.
+
+Homily by S. Augustine Bishop, Homily 51 on S. John
+
+Blessed is he that cometh in the name of the Lord, the King of Israel; is rather to be so taken, that, In the name of the Lord, should be understood to mean, in the name of God the Father: although it may be also taken to mean, in his own name, because he too is Lord. Whence also it is written elsewhere: The Lord rained from the Lord. But his own words are a better guide for our understanding, where he saith: I am come in the name of my Father, and ye have not received me; another will come in his own name, him ye will receive. For Christ is the Master of humility, as he that, Humbled himself, being made obedient unto death, even the death of the cross. We are not to imagine, then, that he forgoeth his Godhead, what times as he teacheth us humility: in that, he is equal with the Father; in this, like unto us: thereby that he is equal with the Father, he created us that we should have our being: thereby that he is like unto us, he redeemed us, that we should not lose our being.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 101 (I Sunday in Advent, Lesson x)
+Thus lauded him the multitude: Hosanna, blessed is he that cometh in the name of the Lord, the King of Israel! Well might it be a mental crucifying for the envy of the rulers of the Jews to endure, when so great a multitude was shouting out Christ their King! But what was it for the Lord to be King of Israel? what great matter for the King of all worlds to become King of men? For Christ was not King of Israel, for exacting of tribute, or arming a host with the sword, and visibly subduing enemies; but King of Israel, that he should rule minds, that he should counsel for eternity, that he should bring unto the kingdom of heaven them that believe, hope, and love. Being then Son of God, the Word by which all things were made, that it should be his will to be King of Israel is a condescension, not preferment, a betokening of mercy, not an increasing of power. For he who was called on earth King of the Jews, is in heaven Lord of Angels.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 102 (I Sunday in Advent, Lesson xi)
+And Jesus found a young ass, and sat thereon. To this fact is applied a prophetic testimony, that it might appear that the malignant rulers of the Jews did not read aright him in whom the things that they read were having their fulfilment. Jesus, then, found a young ass and sat thereon; as it is written, Fear not, daughter of Zion: behold, thy King cometh, sitting on an ass's colt. In that people, then, was the Daughter of Zion; Jerusalem is the same as Zion. I say, in that reprobate and blind people was nevertheless the Daughter of Zion, to whom it should be said: Fear not: behold, thy King cometh, sitting on an ass's colt.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 102 (I Sunday in Advent, Lesson xii)
+This Daughter of Zion, to whom these things are spoken of God, was in those sheep which heard the voice of the Shepherd; was in that multitude which with so great devotion praised the Lord at his coming, with so great a train escorted him. To her it was said: Fear not: acknowledge him who from thee is receiving praise, and be not alarmed when he suffereth; because that Blood is then shedding, by which thy sin may be blotted out, and thy life restored. But by the ass's colt, On which no man had sat, (for this we find in the other Evangelists,) we understand the people of the Gentiles, which had not received the law of the Lord: by the ass, however, (for both the beasts were brought to the Lord,) his congregation which was coming out of the people Israel, not altogether unbroken, but which knew her Master's crib.
+
+[responsory-i-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 106 (Monday in I Week in Advent, Responsory i; Sunday R. iv without Gloria)
+R. Receive the Word, O Virgin Mary, which is brought thee from the Lord by the Angel: conceive and bear him who is both God and man: * That thou mayest be called blessed among all women.
+V. For thou shalt bear a Son, yet shalt thou remain unspotted in thy Virginity: thou shalt bring to pass great things, and shalt be a Mother-ever-Virgin.
+R. That thou mayest be called blessed among all women.
+
+[responsory-ii-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 106 (Monday in I Week in Advent, Responsory ii; Sunday R. viii without Gloria)
+R. Sing, O heavens, and be joyful, O earth, and break forth into singing, O mountains, for our Lord shall come: * And he will have mercy upon his afflicted.
+V. In his time shall the righteous flourish; yea, and abundance of peace.
+R. And he will have mercy upon his afflicted.
+
+[responsory-iii-monday]
+@use proper/advent-sunday-1/responsory-xii
+
+[responsory-i-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 107 (Tuesday in I Week in Advent, Responsory i)
+R. O mountains of Israel, ye shall shoot forth your branches, and yield your fruit to my people of Israel; * for they are at hand to come.
+V. Drop down, ye heavens, from above, and let the skies pour down righteousness: let the earth open, and let them bring forth salvation.
+R. For they are at hand to come.
+
+[responsory-ii-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 107 (Tuesday in I Week in Advent, Responsory ii)
+R. Let the mountains break forth into singing, and the hills bring forth righteousness. * For the Lord the Light of the world cometh with power.
+V. Out of Sion shall go forth the law, and the word of the Lord from Jerusalem.
+R. For the Lord the Light of the world cometh with power.
+
+[responsory-iii-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, pp. 107-108 (Tuesday in I Week in Advent, Responsory iii)
+R. Behold I the Lord your God, come from the South * To visit you in peace.
+V. I will look again upon you, and make you to increase: ye shall be multiplied, and I will establish my covenant with you.
+R. To visit you in peace.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. To visit you in peace.
+
+[responsory-i-wednesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 108 (Wednesday in I Week in Advent, Responsory i)
+R. Christ our King cometh, * And John hath testified of him, that he is the Lamb that should come.
+V. The kings shall shut their mouths at him, to him shall the Gentiles seek.
+R. And John hath testified of him, that he is the Lamb that should come.
+
+[responsory-ii-wednesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 108 (Wednesday in I Week in Advent, Responsory ii)
+R. Long ago Ezekiel prophesied: I saw the gate shut; behold God went forth from it before the ages for the salvation of the world: * And it was shut again, for it is a figure of the Virgin, in that after childbirth, she remained a Virgin still.
+V. The Lord alone shall enter by the gate that thou sawest.
+R. And it was shut again, for it is a figure of the Virgin, in that after childbirth, she remained a Virgin still.
+
+[responsory-iii-wednesday]
+# SOURCE: St. Benedict Breviary.pdf, pp. 108-109 (Wednesday in I Week in Advent, Responsory iii; with Gloria)
+R. Behold, the days come, saith the Lord, that I will raise unto David a righteous branch, and a king shall reign and prosper, and shall execute judgment and justice in the earth: * And this is the name whereby he shall be called: The Lord our righteousness.
+V. In his days Judah shall be saved and Israel shall dwell safely.
+R. And this is the name whereby he shall be called: The Lord our righteousness.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. The Lord our righteousness.
+
+[responsory-i-thursday]
+@use proper/advent-sunday-1/responsory-ii
+
+[responsory-ii-thursday]
+@use proper/advent-sunday-1/responsory-iii
+
+[responsory-iii-thursday]
+@use proper/advent-sunday-1/responsory-iv
+
+[responsory-i-friday]
+@use proper/advent-sunday-1/responsory-vi
+
+[responsory-ii-friday]
+@use proper/advent-sunday-1/responsory-v
+
+[responsory-iii-friday]
+# SOURCE: St. Benedict Breviary.pdf, p. 111 (Friday in I Week in Advent, Responsory iii; Sunday R. vii with Gloria)
+R. O my Lord, send, I pray thee, him whom thou wilt send: see the affliction of thy people: * As thou hast promised, come And deliver us.
+V. Hear, O thou Shepherd of Israel, thou that leadest Joseph like a sheep, thou that sittest upon the cherubim.
+R. As thou hast promised, come And deliver us.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And deliver us.
+
+[responsory-i-saturday]
+@use proper/advent-sunday-1/responsory-ix
+
+[responsory-ii-saturday]
+@use proper/advent-sunday-1/responsory-x
+
+[responsory-iii-saturday]
+@use proper/advent-sunday-1/responsory-iii-wednesday

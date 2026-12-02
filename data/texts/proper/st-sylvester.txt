@@ -111,3 +111,25 @@ Grant, we beseech thee, Almighty God: that the reverend solemnity of blessed Syl
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[responsory-i]
+@use proper/christmas/responsory-ii
+
+[responsory-ii]
+@use proper/christmas/responsory-iii
+
+[responsory-iii]
+@use commons/confessor-bishop/responsory-i
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 193 (S. Sylvester, B.C., Lesson i)
+!Rom. 2:1-13
+Therefore thou art inexcusable, O man, whosoever thou art that judgest: for wherein thou judgest another, thou condemnest thyself; for thou that judgest doest the same things. But we are sure that the judgment of God is according to truth against them which commit such things. And thinkest thou this, O man, that judgest them which do such things, and doest the same, that thou shalt escape the judgment of God? Or despisest thou the riches of his goodness and forbearance and longsuffering; not knowing that the goodness of God leadeth thee to repentance?
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 193 (S. Sylvester, B.C., Lesson ii)
+But after thy hardness and impenitent heart treasurest up unto thyself wrath against the day of wrath and revelation of the righteous judgment of God; who will render to every man according to his deeds: to them who by patient continuance in well doing seek for glory and honour and immortality, eternal life: but unto them that are contentious, and do not obey the truth, but obey unrighteousness, indignation and wrath, tribulation and anguish, upon every soul of man that doeth evil, of the Jew first, and also of the Gentile; but glory, honour, and peace, to every man that worketh good, to the Jew first, and also to the Gentile: for there is no respect of persons with God. For as many as have sinned without law shall also perish without law: and as many as have sinned in the law shall be judged by the law; (for not the hearers of the law are just before God, but the doers of the law shall be justified.)
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 193–194 (S. Sylvester, B.C., Lesson iii)
+Sylvester was a Roman and his father's name was Rufinus. While persecution was raging, he hid on Mount Soracte. At the age of thirty he was made a priest. On the death of Melchiades he was made Pope in his place, during the reign of Constantine, who had previously given peace to the Church, and ratified it by law. Sylvester so enkindled Constantine's zeal for building churches and propagating the Christian Religion that the Emperor built many churches and enriched them most bounteously. Sylvester presided at the first Council of Nicaea, and himself confirmed the condemnation of Arius. Distinguished for his holy life and his benevolence towards the poor, he departed this life in peace, and was buried in the Cemetery of Priscilla.

@@ -379,11 +379,13 @@ fn triduum_matins_composes_tenebrae_without_gloria_patri_or_blessings() {
         assert!(kinds(&hour, ElementType::Invitatory).is_empty(), "{date} must omit invitatory");
         assert!(kinds(&hour, ElementType::Hymn).is_empty(), "{date} must omit hymn");
         let lessons = kinds(&hour, ElementType::Lesson);
-        assert_eq!(lessons.len(), 6, "{date} should have 3 Lamentations + 3 Epistles");
+        assert_eq!(lessons.len(), 9, "{date} should have 3 Lamentations + 3 Augustine + 3 Epistles");
         assert_eq!(lessons[0].source_ref, first_lesson, "{date}");
-        assert_eq!(lessons[5].source_ref, last_lesson, "{date}");
+        assert_eq!(lessons[8].source_ref, last_lesson, "{date}");
         let n2 = hour.sections.iter().find(|s| s.label == "Second Nocturn").unwrap();
-        assert!(n2.elements.iter().any(|e| e.text.contains("Treatise of St. Augustine")), "{date}");
+        assert!(n2.elements.iter().any(|e| e.kind == ElementType::Lesson && e.source_ref.ends_with("/lesson-iv")), "{date}");
+        assert!(n2.elements.iter().any(|e| e.kind == ElementType::Responsory), "{date}");
+        assert!(!n2.elements.iter().any(|e| e.text.contains("Preview TODO")), "{date}");
     }
 }
 
@@ -484,7 +486,7 @@ fn nocturn_1_renders_kjv_initia_on_major_sundays_and_feasts() {
     ] {
         let hour = compose(date, PrayerForm::Private).unwrap();
         let lessons: Vec<_> = kinds(&hour, ElementType::Lesson).into_iter().filter(|e| e.slot_ref.starts_with("lesson-")).collect();
-        assert_eq!(lessons.len(), 4, "{date}");
+        assert!(lessons.len() >= 4, "{date}");
         assert_eq!(lessons[0].label, "Lesson I");
         assert_eq!(lessons[0].incipit, expected_book);
         assert_eq!(lessons[0].source_ref, format!("{expected_prefix}-i"));
@@ -817,9 +819,11 @@ fn advent_and_septuagesima_weekdays_render_ferial_kjv_lessons_and_advent3_invita
     assert_eq!(adv3_lessons.len(), 3);
     assert_eq!(adv3_lessons[0].source_ref, "scripture/ferias/advent-3-thu-i");
 
-    // Advent Ember Wednesday (2026-12-16): skips ferial Isaiah (takes Gospel homily).
+    // Advent Ember Wednesday (2026-12-16): skips ferial Isaiah (takes 3-lesson Gospel homily).
     let ember_wed = compose(Date::new(2026, 12, 16), PrayerForm::Private).unwrap();
-    assert!(kinds(&ember_wed, ElementType::Lesson).is_empty());
+    let ember_lessons = kinds(&ember_wed, ElementType::Lesson);
+    assert_eq!(ember_lessons.len(), 3);
+    assert_eq!(ember_lessons[0].source_ref, "proper/advent-ember-wednesday/lesson-i");
 
     // Septuagesima Monday: 3 Genesis lessons.
     let sept_mon = compose(m.septuagesima.add_days(1), PrayerForm::Private).unwrap();
@@ -859,10 +863,16 @@ fn advent_and_septuagesima_weekdays_render_ferial_kjv_lessons_and_advent3_invita
 
 #[test]
 fn each_blessing_stands_before_its_own_lesson() {
-    // Where the lessons are not in the corpus, each blessing is followed by its lesson's place,
-    // "But thou, O Lord", and its responsory's place (Breviary pp. 9, 14–15, 22). I Sunday of
-    // Advent, whose Second Nocturn lessons are not yet in the corpus.
-    let hour = compose(Date::new(2026, 11, 29), PrayerForm::Private).unwrap();
+    // Each blessing is followed by its lesson, "But thou, O Lord", and its responsory
+    // (Breviary pp. 9, 14–15, 22). I Sunday of Advent renders populated Nocturn II lessons/RR.
+    let adv1 = compose(Date::new(2026, 11, 29), PrayerForm::Private).unwrap();
+    let adv_n2 = adv1.sections.iter().find(|s| s.label == "Second Nocturn").unwrap();
+    let adv_refs: Vec<&str> = adv_n2.elements.iter().map(|e| e.source_ref.as_str()).skip_while(|r| !r.contains("absolution")).collect();
+    assert_eq!(adv_refs[1..3], ["ordinary/matins/ask-blessing-private", "ordinary/matins/blessing-5"]);
+    assert_eq!(adv_refs[3..6], ["proper/advent-sunday-1/lesson-v", "ordinary/matins/tu-autem", "proper/advent-sunday-1/responsory-v"]);
+
+    // Where the lessons are not yet in the corpus (Trinity V), placeholders keep the same positions.
+    let hour = compose(Date::new(2026, 7, 5), PrayerForm::Private).unwrap();
     let n2 = hour.sections.iter().find(|s| s.label == "Second Nocturn").unwrap();
     let refs: Vec<&str> = n2.elements.iter().map(|e| e.source_ref.as_str()).skip_while(|r| !r.contains("absolution")).collect();
     let lesson = ["ordinary/matins/lesson-placeholder", "ordinary/matins/tu-autem", "ordinary/matins/responsory-placeholder"];
@@ -963,5 +973,76 @@ mod lesson_tiers {
         assert!(corpus::is_omitted(&text), "{text}");
         let t = texts(&[("commons/martyr/lesson-v", "@omit"), ("seasonal/pentecost/lesson-v", "Seasonal.")]);
         assert!(corpus::is_omitted(&resolve_matins_slot(&martyr(None), "lesson-v", &t).0));
+    }
+}
+
+mod milestone_2_wiring {
+    use calendar::{Category, Date, MoveableDates, Season};
+    use liturgy::{ElementType, PrayerForm};
+
+    use super::{compose, kinds, year_days};
+    use crate::matins::resolve_matins_slot;
+    use crate::testutil::{celebrating, date, day, feast, texts};
+
+    #[test]
+    fn tenebrae_resolves_proper_nocturn_ii_lessons_and_responsories() {
+        let maundy_date = MoveableDates::compute(2026).good_friday.add_days(-1);
+        let maundy = compose(maundy_date, PrayerForm::Private).unwrap();
+        let n2 = maundy.sections.iter().find(|s| s.label == "Second Nocturn").unwrap();
+        assert!(
+            n2.elements.iter().any(|e| e.source_ref == "proper/holy-thursday/lesson-iv"),
+            "expected proper/holy-thursday/lesson-iv in Nocturn II"
+        );
+        let resps = kinds(&maundy, ElementType::Responsory);
+        assert_eq!(resps.len(), 9);
+        assert_eq!(resps[0].source_ref, "proper/holy-thursday/responsory-i");
+        assert_eq!(resps[8].source_ref, "proper/holy-thursday/responsory-ix");
+    }
+
+    #[test]
+    fn temporal_week_id_weekday_outranks_seasonal_default() {
+        let t = texts(&[
+            ("proper/advent-sunday-1/responsory-i-monday", "R. Advent I Mon * resp.\nV. V.\nR. resp."),
+            ("seasonal/advent/responsory-i-monday", "R. Seasonal Mon.\nV. V.\nR. Mon."),
+            ("seasonal/advent/responsory-i", "R. Seasonal.\nV. V.\nR. Seasonal."),
+        ]);
+        let mut d = day(date(2026, 11, 30), Season::Advent);
+        d.temporal_week_id = Some("advent-sunday-1".to_string());
+        let (text, key) = resolve_matins_slot(&d, "responsory-i", &t);
+        assert_eq!(key, "proper/advent-sunday-1/responsory-i-monday");
+        assert!(text.contains("Advent I Mon"), "{text}");
+
+        // On Sunday, temporal_week_id weekday lookup does not apply; falls through to seasonal.
+        let mut sun = day(date(2026, 11, 29), Season::Advent);
+        sun.temporal_week_id = Some("advent-sunday-1".to_string());
+        let (_, key) = resolve_matins_slot(&sun, "responsory-i", &t);
+        assert_eq!(key, "seasonal/advent/responsory-i");
+    }
+
+    #[test]
+    fn nativity_and_epiphany_octave_days_resolve_via_proper_id() {
+        let days = year_days(2026);
+        let dec29 = &days[Date::new(2026, 12, 29).ordinal() as usize - 1];
+        assert_eq!(dec29.within_octave_of.as_deref(), Some("christmas"));
+        let dec30 = &days[Date::new(2026, 12, 30).ordinal() as usize - 1];
+        assert_eq!(dec30.within_octave_of.as_deref(), Some("christmas"));
+
+        let jan7 = &days[Date::new(2026, 1, 7).ordinal() as usize - 1];
+        assert_eq!(jan7.within_octave_of.as_deref(), Some("epiphany"));
+        let cel = jan7.celebration.as_deref().unwrap();
+        assert_eq!(cel.proper_id.as_deref(), Some("epiphany-octave-set-1"));
+
+        let t = texts(&[("proper/epiphany-octave-set-1/lesson-i", "!Epistle\nOctave set 1 lesson.")]);
+        let (text, key) = resolve_matins_slot(jan7, "lesson-i", &t);
+        assert_eq!(key, "proper/epiphany-octave-set-1/lesson-i");
+        assert_eq!(text, "!Epistle\nOctave set 1 lesson.");
+
+        // Also check Tenebrae proper resolution with synthetic Holy Thursday celebration.
+        let t_ht =
+            texts(&[("proper/holy-thursday/lesson-iv", "Augustine IV."), ("proper/holy-thursday/responsory-i", "R. In monte * Oliveti.")]);
+        let ht = celebrating(date(2026, 4, 2), Season::Passiontide, feast("holy-thursday", Some(Category::Lord)));
+        assert_eq!(crate::proper::lookup_feast_proper_text(&ht, "matins", "lesson-iv", &t_ht).0, "Augustine IV.");
+        assert_eq!(crate::proper::lookup_feast_proper_text(&ht, "matins", "responsory-i", &t_ht).0, "R. In monte * Oliveti.");
+        let _ = kinds(&compose(Date::new(2026, 4, 2), PrayerForm::Private).unwrap(), ElementType::Lesson);
     }
 }

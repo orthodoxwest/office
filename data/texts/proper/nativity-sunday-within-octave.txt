@@ -116,3 +116,115 @@ R. The Word was made flesh, * Alleluia, alleluia.
 [lauds-psalmody]
 # SOURCE: Monastic Diurnal p. 206 (Lauds psalmody)
 @use psalmody/lauds/festal
+
+[responsory-i]
+@use proper/christmas/responsory-ii
+
+[responsory-ii]
+@use proper/christmas/responsory-iii
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 184 (Sunday within the Octave of the Nativity, Responsory iii; as Christmas iv without Gloria Patri)
+R. Very God is come down from heaven, begotten of the Father, and hath entered into the Virgin's womb, and hath appeared visibly unto us clothed in human flesh received from our first parent: * And he who is both God and man, Light and Life, the Creator of the world, hath passed through the closed portal.
+V. The Lord cometh forth as a bridegroom out of his chamber.
+R. And he who is both God and man, Light and Life, the Creator of the world, hath passed through the closed portal.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 184 (Sunday within the Octave of the Nativity, Responsory iv)
+R. O great mystery and wondrous sacrament, that beasts may see the new-born Lord lying in a manger. * O blessed Virgin, whose womb was worthy to bear the Lord Christ.
+V. Hail, Mary, full of grace, the Lord is with thee.
+R. O blessed Virgin, whose womb was worthy to bear the Lord Christ.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. O blessed Virgin, whose womb was worthy to bear the Lord Christ.
+
+[responsory-v]
+@use proper/christmas/responsory-vi
+
+[responsory-vi]
+@use proper/christmas/responsory-vii
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 185 (Sunday within the Octave of the Nativity, Responsory vii; as Christmas viii without Gloria Patri)
+R. The Angel said unto the shepherds: I bring you tidings of great joy, which shall be to all people: for unto you is born in the city of David a Saviour, * Which is Christ the Lord.
+V. Ye shall find the Babe wrapped in swaddling clothes, lying in a manger.
+R. Which is Christ the Lord.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 185–186 (Sunday within the Octave of the Nativity, Responsory viii)
+R. Behold the Lamb of God, behold him that taketh away the sin of the world, behold him of whom I said unto you: There cometh one after me which is preferred before me: * The latchet of whose shoes I am not worthy to unloose.
+V. He that is of the earth speaketh of the things of the earth, but he that cometh from heaven is above all things.
+R. The latchet of whose shoes I am not worthy to unloose.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. The latchet of whose shoes I am not worthy to unloose.
+
+[responsory-ix]
+@use proper/christmas/responsory-x
+
+[responsory-x]
+@use proper/christmas/responsory-xi
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 187 (Sunday within the Octave of the Nativity, Responsory xi; as Christmas xii without Gloria Patri)
+R. And the Word was made flesh, and dwelt among us: * And we beheld his glory, the glory as of the Only-begotten of the Father, full of grace and truth.
+V. In the beginning was the Word, and the Word was with God, and the Word was God.
+R. And we beheld his glory, the glory as of the Only-begotten of the Father, full of grace and truth.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 187 (Sunday within the Octave of the Nativity, Responsory xii)
+R. Unto us a Child is born, and his name shall be called the mighty God. He shall sit upon the throne of his father David, and reign, * And the government shall be upon his shoulder.
+V. Of the increase of his government and peace there shall be no end.
+R. And the government shall be upon his shoulder.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And the government shall be upon his shoulder.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 183 (Sunday within the Octave of the Nativity, Lesson i)
+!Rom. 1:1-19
+Paul, a servant of Jesus Christ, called to be an apostle, separated unto the gospel of God, (which he had promised afore by his prophets in the holy scriptures), concerning his Son Jesus Christ our Lord, which was made of the seed of David according to the flesh; and declared to be the Son of God with power, according to the spirit of holiness, by the resurrection from the dead: by whom we have received grace and apostleship, for obedience to the faith among all nations, for his name: among whom are ye also the called of Jesus Christ: to all that be in Rome, beloved of God, called to be Saints: Grace to you and peace from God our Father, and the Lord Jesus Christ.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 183–184 (Sunday within the Octave of the Nativity, Lesson ii)
+First, I thank my God through Jesus Christ for you all, that your faith is spoken of throughout the whole world. For God is my witness, whom I serve with my spirit in the gospel of his Son, that without ceasing I make mention of you always in my prayers; making request, if by any means now at length I might have a prosperous journey by the will of God to come unto you.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 184 (Sunday within the Octave of the Nativity, Lesson iii)
+For I long to see you, that I may impart unto you some spiritual gift, to the end ye may be established; that is, that I may be comforted together with you by the mutual faith both of you and me. Now I would not have you ignorant, brethren, that oftentimes I purposed to come unto you, (but was let hitherto), that I might have some fruit among you also, even as among other Gentiles.
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 184 (Sunday within the Octave of the Nativity, Lesson iv)
+I am debtor both to the Greeks, and to the Barbarians; both to the wise, and to the unwise. So, as much as in me is, I am ready to preach the gospel to you that are at Rome also. For I am not ashamed of the gospel of Christ: for it is the power of God unto salvation to every one that believeth; to the Jew first, and also to the Greek. For therein is the righteousness of God revealed from faith to faith: as it is written, The just shall live by faith. For the wrath of God is revealed from heaven against all ungodliness and unrighteousness of men, who hold the truth in unrighteousness; because that which may be known of God is manifest in them; for God hath shewed it unto them.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 184–185 (Sunday within the Octave of the Nativity, Lesson v; Sermon by S. Leo the Great, Sermon 29; 9 on the Lord's Nativity)
+Dearly beloved, the magnitude of the works of God exceeds by far the power of human speech: yet hard as it is to discourse on these wonders, we cannot keep silence. The saying of the prophet, Who shall declare his generation? points to the Human Nature as well as to the Divine Essence of Jesus Christ the Son of God.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 185 (Sunday within the Octave of the Nativity, Lesson vi)
+Unless faith first believes, no words can explain how the two natures were united in one person. Here is room for everlasting praise, because the entire fulness of everlasting praise is not sufficient to overflow it. Come, let us rejoice, in that this great mystery of mercy is beyond the power of expression; let us realize that it is good to be overpowered, when the heights of our salvation are so far above our powers of utterance.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 185 (Sunday within the Octave of the Nativity, Lesson vii)
+No-one comes nearer to understanding the truth than he who grasps the fact that in divine matters the further he advances the further he must realize the distance to be towards the object of his search. For he who thinks that he is within reach of his goal will not attain to it, but rather will fail in his search. To save us from being distressed by the confines of our weakness, we are given the help of the voices of the Prophets and Evangelists; they teach us, and enkindle our hearts, so that we seem to see the Lord's Nativity, by which the Word was made flesh, not as a past event but as ever present before us.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 185 (Sunday within the Octave of the Nativity, Lesson viii)
+The Angels' tidings to the shepherds while they were keeping watch over their flocks fill our ears also: so may we, as we watch over the Lord's sheep, ever hear the heavenly message ringing in our inmost hearts; even as on this day's festival it cries: Behold I bring you good tidings of great joy which shall be to all people. For unto you is born this day in the city of David a Saviour which is Christ the Lord.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 186 (Sunday within the Octave of the Nativity, Lesson ix; Homily by S. Chrysostom, Hom. 5 on S. Matt.)
+!Matt. 1:18
+When as his mother Mary was espoused to Joseph, before they came together, she was found with child of the Holy Ghost.
+
+Now all this was done, that it might be fulfilled which was spoken of the Lord by the Prophet. In a tone worthy of the Wonder, with all his might he hath uttered his voice, saying, Now all this was done. For when he saw the sea and the abyss of the love of God towards man, and that actually come to pass, which had never been looked for, and nature's laws broken, and reconciliations made, him that is above all come down to him that is lower than all, and the middle walls of partition broken, and the impediments removed, and many more things than these done besides; in one word he hath put before us the miracle, saying, Now all this was done, that it might be fulfilled which was spoken of the Lord. For, Think not, saith he, That these things are now determined upon; they were prefigured of old. Which same thing, Paul also every where labours to prove.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 186 (Sunday within the Octave of the Nativity, Lesson x)
+And the Angel proceeds to refer Joseph to Isaiah; in order that even if he should, when awakened, forget his own words, as newly spoken, he might by being reminded of those of the Prophet, with which he had been nourished up continually, retain likewise the substance of what he had said. And to the woman he mentioned none of these things, as being a damsel and unskilled in them, but to the husband, as being a righteous man, and one who studied the prophets, from them he reasons. And before this he saith, Mary thy wife; but now, when he had brought the Prophet before him, he then trusts him with the name of Virginity; for Joseph would not have continued thus unshaken, when he heard from him of a Virgin, unless he had first heard it also from Isaiah.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 187 (Sunday within the Octave of the Nativity, Lesson xi)
+For indeed it was nothing novel that he was to hear out of the prophets, but what was familiar to him, and had been for a long time the subject of his meditations. For this cause the Angel, to make what he said easy to be received, brings in Isaiah. And neither here does he stop, but connects the discourse with God. For he doth not call the saying Isaiah's, but that of the God of all things. For this cause he said not, That it might be fulfilled which was spoken of Isaiah, but, Which was spoken of the Lord. For the mouth indeed was Isaiah's, but the oracle was wafted from above.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 187 (Sunday within the Octave of the Nativity, Lesson xii)
+What then saith this oracle? Behold a Virgin shall be with child, and shall bring forth a Son, and they shall call his name Emmanuel. How was it then, one may say, that his name was not called Emmanuel, but Jesus Christ? Because he said not, Thou shalt call, but, They shall call; that is, the multitude, and the issue of events. For here he puts the event as a name: and this is customary in Scripture, to substitute the events that take place for names. Therefore, to say, They shall call him Emmanuel, means nothing else, than that they shall see God amongst men. For he hath indeed always been amongst men, but never so manifestly.

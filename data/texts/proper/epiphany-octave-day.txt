@@ -3,3 +3,77 @@
 
 [collect]
 O God, whose only-begotten Son hath appeared in the substance of our flesh: grant, we beseech thee, that we may be worthy to be inwardly renewed by him whom we recognize as outwardly like unto us.
+
+[responsory-i]
+@use proper/epiphany/responsory-i
+
+[responsory-ii]
+@use proper/epiphany/responsory-ii
+
+[responsory-iii]
+@use proper/epiphany/responsory-iii
+
+[responsory-iv]
+@use proper/epiphany/responsory-iv
+
+[responsory-v]
+@use proper/epiphany/responsory-v
+
+[responsory-vi]
+@use proper/epiphany/responsory-vi
+
+[responsory-vii]
+@use proper/epiphany/responsory-vii
+
+[responsory-viii]
+@use proper/epiphany/responsory-viii
+
+[responsory-ix]
+@use proper/epiphany/responsory-ix
+
+[responsory-x]
+@use proper/epiphany/responsory-x
+
+[responsory-xi]
+@use proper/epiphany/responsory-xi
+
+[responsory-xii]
+@use proper/epiphany/responsory-xii
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 238 (Octave of the Epiphany, Lesson v)
+# Sermon by S. Gregory Nazianzen, On the Holy Light
+I cannot contain myself for joy: I am elated and buoyed up. Heedless of my own weakness I strive to take up the office, or rather the service, of the great John, and though I am not a forerunner, I do come from the desert. Christ is enlightened, or rather, by his brightness he enlightens us: Christ is baptized; let us go down into the waters with him, that we may also come up with him.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 238 (Octave of the Epiphany, Lesson vi)
+John is baptizing, and Jesus comes to him, to sanctify the Baptist, and to do more than that, to drown the old Adam in the waters, and above all, to hallow the waters of Jordan: he who is Spirit and Flesh gives to all who are ever to be baptized the sanctification of water and of the Spirit. The Baptist will not receive him, but Jesus strives with him. I, says John, have need to be baptized of thee. The candle speaks to the Sun, the voice talks to the Word.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 238 (Octave of the Epiphany, Lesson vii)
+Jesus came up out of the water, bringing up with him the sunken world, and he saw the heavens, not divided, but opened; after he himself had closed them long ago against Adam and ourselves, when paradise was shut and guarded by a fiery sword.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 238 (Octave of the Epiphany, Lesson viii)
+And the Holy Spirit testifies of him who is of one Substance with himself. From heaven the witness comes; it comes from him unto whom it bears witness.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, pp. 238-239 (Octave of the Epiphany, Lesson ix)
+!John 1:29-34
+John seeth Jesus coming unto him, and saith, Behold the Lamb of God, which taketh away the sin of the world.
+
+Homily by S. Augustine, Bishop (Hom. 6 on John)
+
+Before the Lord came to be baptized by John in Jordan, John knew him, as is plain from those words in which he says, Comest thou to me to be baptized? I have need to be baptized of thee. Yea, but he knew him to be the Lord, knew him to be the Son of God. How do we prove that he knew already that it was he who should baptize with the Holy Ghost? Before he came to the river, when many were running together to John to be baptized he saith unto them, I indeed baptize you with water; but he who cometh after me is mightier than I, whose shoe's latchet I am not worthy to unloose; he shall baptize you with the Holy Ghost, and with fire: already he knew this also.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 239 (Octave of the Epiphany, Lesson x)
+What then did he learn by the dove, so that (which God forbid we should think) he may not afterwards be found a liar; what but this, that there was to be this peculiarity in Christ, that although many ministers, whether righteous or unrighteous, should baptize, yet the sanctity of baptism would be ascribed to him only on whom the dove descended, and of whom it was said, This is he which baptizeth with the Holy Ghost? Peter may baptize, still this is HE which baptizeth; Paul may baptize, still this is HE which baptizeth; Judas may baptize, still this is HE which baptizeth.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 239 (Octave of the Epiphany, Lesson xi)
+For if the sanctity of baptism depend upon the various degrees of merit of the persons who baptize, then because the merits are diverse, the baptisms will be diverse also; and the better the minister is supposed to be, so much the better will the thing received be accounted. Even the Saints themselves, (understand, brethren), the good men who belong to the dove, who have part and lot in the city of Jerusalem, even the good themselves in the Church, of whom the Apostle saith, The Lord knoweth them that are his, are variously endued with grace: they are not all alike in merit: some are holier than others, some are better than others.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 239 (Octave of the Epiphany, Lesson xii)
+Why then, if one man, for example, be baptized by this righteous saint, another by another of inferior merit with God, of an inferior grade, of inferior continence, of inferior life, why, notwithstanding, is that which they have received one, and the like, and equal, unless because, This is he which baptizeth?

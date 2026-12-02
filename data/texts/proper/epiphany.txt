@@ -204,3 +204,191 @@ R. In the beauty of holiness, alleluia.
 [commemoration-antiphon-sunday-second-vespers]
 # SOURCE: 2021-2024 and 2026 ordos (II Vespers of the Sunday within the Octave, Comm. Oct. "The wise men")
 @use proper/epiphany/magnificat-antiphon-first
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 221 (Epiphany, Responsory i)
+R. To-day when the Lord was baptized in Jordan, the heavens were opened; and lo, the Spirit like a dove descending and lighting upon him, and the voice of the Father saying: * This is my beloved Son, in whom I am well pleased.
+V. The Holy Ghost descended in a bodily shape like a dove upon him, and a voice came from heaven, saying,
+R. This is my beloved Son, in whom I am well pleased.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 222 (Epiphany, Responsory ii)
+R. The Holy Ghost was seen like a dove, the Father's voice was heard: * This is my beloved Son, in whom I am well pleased.
+V. The heavens were opened unto him, and the voice of the Father declared:
+R. This is my beloved Son, in whom I am well pleased.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 222 (Epiphany, Responsory iii)
+R. The kings of Tharsis and of the isles shall give presents: * The kings of Arabia and Saba shall bring gifts to the Lord God.
+V. All they from Sheba shall come: they shall bring gold and incense.
+R. The kings of Arabia and Saba shall bring gifts to the Lord God.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 222 (Epiphany, Responsory iv)
+R. This day which is breaking is holy: come, ye nations, and worship the Lord. * To-day a great light is come down upon earth.
+V. This is the day which the Lord hath made: we will rejoice and be glad in it.
+R. To-day a great light is come down upon earth.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. To-day a great light is come down upon earth.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 224 (Epiphany, Responsory v)
+R. Arise, shine, O Jerusalem, for thy light is come: * And the glory of the Lord is risen upon thee.
+V. And the Gentiles shall come to thy light, and kings to the brightness of thy rising.
+R. And the glory of the Lord is risen upon thee.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 224 (Epiphany, Responsory vi)
+R. All they from Sheba shall come: they shall bring gold and incense, and they shall shew forth the praises of the Lord. * Alleluia, alleluia, alleluia.
+V. The kings of Tharsis and of the isles shall give presents, the kings of Arabia and Saba shall bring gifts.
+R. Alleluia, alleluia, alleluia.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 224 (Epiphany, Responsory vii)
+R. There came wise men from the east to Jerusalem, saying, Where is he that is born? For we have seen his star, * And are come to worship the Lord.
+V. We have seen his star in the east.
+R. And are come to worship the Lord.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 225 (Epiphany, Responsory viii)
+R. Herod enquired of the wise men: What sign have ye seen concerning him that is born King? We have seen a star shining, the brightness whereof enlightens the world. * And we have known, and are come to worship the Lord.
+V. There came wise men from the east, seeking the face of the Lord, and saying,
+R. And we have known, and are come to worship the Lord.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And we have known, and are come to worship the Lord.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 225 (Epiphany, Responsory ix)
+R. The star which the wise men saw in the east went before them, till it came and stood over where the young Child was: * And when they saw the star, they rejoiced with exceeding great joy.
+V. And when they were come into the house, they saw the young Child with Mary his Mother, and fell down and worshipped him.
+R. And when they saw the star, they rejoiced with exceeding great joy.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 226 (Epiphany, Responsory x)
+R. When the wise men saw the star, they rejoiced with exceeding great joy: * And when they were come into the house, they saw the young Child with Mary his Mother, and fell down and worshipped him: and when they had opened their treasures, they presented unto him gifts, gold, frankincense, and myrrh.
+V. The star which the wise men saw in the east went before them, till it came and stood over where the young child was.
+R. And when they were come into the house, they saw the young Child with Mary his Mother, and fell down and worshipped him: and when they had opened their treasures, they presented unto him gifts, gold, frankincense, and myrrh.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 226 (Epiphany, Responsory xi)
+R. Thy light is come, O Jerusalem, and the glory of the Lord is risen upon thee. * And the Gentiles shall come to thy light, and kings to the brightness of thy rising.
+V. Thy sons shall come from far, and thy daughters shall be nursed at thy side.
+R. And the Gentiles shall come to thy light, and kings to the brightness of thy rising.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 227 (Epiphany, Responsory xii)
+R. This is the wondrous day on which the Saviour of the world was manifested, he whom Prophets foretold and Angels announced: * Whose star the wise men saw with exceeding great joy and presented unto him gifts.
+V. This day which is breaking is holy: come, ye nations, and worship the Lord.
+R. Whose star the wise men saw with exceeding great joy and presented unto him gifts.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Whose star the wise men saw with exceeding great joy and presented unto him gifts.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, pp. 223-224 (Epiphany, Lesson v)
+# Sermon by S. Leo the Great, II on the Epiphany
+Rejoice in the Lord, beloved, and again I say, rejoice. For while the solemn festival of the Birth of Christ is only just past, the feast of his Manifestation now dawns upon us: he who on that day was born of the Virgin, is on this acknowledged by the world. For the Word was made flesh, and when Jesus was born he so ordered the commencement of his undertaking on our behalf that he was manifested unto the believers, and hidden from his persecutors.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 224 (Epiphany, Lesson vi)
+Truly the heavens declared the glory of God, and the sound of Truth was gone out into all lands, when the host of herald Angels appeared to proclaim the Saviour, and when the prevenient star led the wise men to come and worship him; so that from the rising of the sun unto the going down of the same the birth of the true King might be blazoned forth, and the true faith be made known through the wise men to the kingdoms of the east, and not be hidden from the Roman Empire.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 224 (Epiphany, Lesson vii)
+Raging Herod attempted to extinguish the first rays of the light of the King whom he feared so greatly, and all unknowingly ministered unto the Dispensation: bent on his infamous deed, he caused the massacre of the Innocents in his attempt to murder the child that he did not know. Thus spread far and wide the story of the wondrous coming of the Ruler whose birth had been proclaimed from heaven; the strangeness of the signs from heaven and the wickedness of the cruel persecutor made the news spread all the more quickly and into even more corners. Through Herod's wicked deed the Saviour was borne away to Egypt, and a nation given over to inherent errors was prepared by hidden grace for its salvation that was nigh at hand; although it had not yet cast away its superstition, yet did it receive the Truth as its guest.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 224-225 (Epiphany, Lesson viii)
+In the Adoration of the Magi, dearly beloved, let us recognize the origin of our calling and of our faith; and let us celebrate the beginnings of our blessed hope with joyful hearts. For it is from thence that we make our entrance into our eternal heritage: from thence the hidden sayings of the Scriptures reveal Christ to us; and Truth, whom the Jews in their blindness received not, sheds forth his light upon all the nations. Let us celebrate this most holy Day with great worship then, this day on which the Author of our salvation has appeared. Our God, whom the wise men worshipped as a Child in the cradle, let us worship as Almighty in heaven. And as they presented to the Lord gifts of mystic meaning from their treasures, so let us bring forth offerings meet unto God from our hearts.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 225 (Epiphany, Lesson ix)
+!Matt. 2:1-12
+Now when Jesus was born in Bethlehem of Judæa in the days of Herod the king, behold, there came wise men from the east to Jerusalem, saying, Where is he that is born King of the Jews?
+
+Homily by S. Gregory the Great (Hom. 10 on the Gospels)
+
+You have heard in the Gospel Lesson, beloved brethren, how the earthly king was troubled when the heavenly King was born: naturally the depths of the earth are confounded when the heights of heaven are revealed. Yet why was it, we must ask, that when our Redeemer was born, an Angel appeared to the shepherds in Judæa, and no Angel, but a star, led the wise men from the east to worship him?
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, pp. 225-226 (Epiphany, Lesson x)
+It is but fitting that a reasonable being, that is, an Angel, should bring the tidings to the Jews, who possessed the use of reason: but the Gentiles were unenlightened and incapable of reasoning, and so they were led to the knowledge of God by means, not of a voice, but of a sign. It is said by S. Paul, Prophesying serveth not for them that believe not, but for them which believe; and, A sign is not for them that believe but to them that believe not. So the prophesying was given to the believers, and not to the unbelievers: and to those unbelievers was given the sign, which was not given to the believers.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 226 (Epiphany, Lesson xi)
+It is to be observed that, when our Redeemer was of age, it was the Apostles who preached him to the Gentiles, and while he was a Babe and not yet speaking by means of his human body, it was the star that proclaimed him to the nations. It is in accordance with reason that the Lord's doctrine should be made known to us by his own speech when he was old enough to speak, and that, while he was yet too young, the dumb elements should themselves be his preachers. But the remarkable thing is this, that in spite of all the signs that were shown both at the Lord's birth and at his death, the hearts of the Jews were so hardened that neither by the gift of prophecies nor by miracles could they come to believe in him.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 226 (Epiphany, Lesson xii)
+All the elements bore witness of the coming of their Creator. Let me express their witness in human speech: The sky knew its God, and straightway sent forth a star. The sea knew him, and offered itself as a roadway under the soles of his feet. The earth knew him, and quaked when he was dying. The sun knew him, and hid its radiant light. The rocks and the walls knew him, and were rent at the time of his death. Hell acknowledged him, and gave back to him those that it held in death. And now, when all the inanimate elements recognize their Lord, even to this very day the hearts of the Jews show no sign of acknowledging that he is God, and, harder than rocks, they will not be rent by repentance.
+
+[responsory-i-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 228 (Within the Octave of the Epiphany, Monday and Thursday, Responsory i)
+R. Three are the precious gifts which the wise men presented unto the Lord on this day, and they contain divine mysteries: * Gold shows the might of a King, frankincense a great High Priest, and myrrh the Lord's burial.
+V. The wise men worshipped the Author of our salvation in the manger, and out of their treasures presented unto him gifts of mystic meaning.
+R. Gold shows the might of a King, frankincense a great High Priest, and myrrh the Lord's burial.
+
+[responsory-ii-monday]
+@use proper/epiphany/responsory-ii
+
+[responsory-iii-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 228 (Within the Octave of the Epiphany, Monday and Thursday, Responsory iii)
+R. The kings of Tharsis and of the isles shall give presents: * The kings of Arabia and Saba shall bring gifts to the Lord God.
+V. All they from Sheba shall come: they shall bring gold and incense.
+R. The kings of Arabia and Saba shall bring gifts to the Lord God.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. The kings of Arabia and Saba shall bring gifts to the Lord God.
+
+[responsory-i-thursday]
+@use proper/epiphany/responsory-i-monday
+
+[responsory-ii-thursday]
+@use proper/epiphany/responsory-ii
+
+[responsory-iii-thursday]
+@use proper/epiphany/responsory-iii-monday
+
+[responsory-i-tuesday]
+@use proper/epiphany/responsory-v
+
+[responsory-ii-tuesday]
+@use proper/epiphany/responsory-vi
+
+[responsory-iii-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 229 (Within the Octave of the Epiphany, Tuesday and Friday, Responsory iii)
+R. There came wise men from the east to Jerusalem, saying, Where is he that is born? For we have seen his star, * And are come to worship the Lord.
+V. We have seen his star in the east.
+R. And are come to worship the Lord.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And are come to worship the Lord.
+
+[responsory-i-friday]
+@use proper/epiphany/responsory-v
+
+[responsory-ii-friday]
+@use proper/epiphany/responsory-vi
+
+[responsory-iii-friday]
+@use proper/epiphany/responsory-iii-tuesday
+
+[responsory-i-wednesday]
+@use proper/epiphany/responsory-ix
+
+[responsory-ii-wednesday]
+@use proper/epiphany/responsory-x
+
+[responsory-iii-wednesday]
+# SOURCE: St. Benedict Breviary.pdf, pp. 229, 226 (Within the Octave of the Epiphany, Wednesday and Saturday, Responsory iii)
+R. Thy light is come, O Jerusalem, and the glory of the Lord is risen upon thee. * And the Gentiles shall come to thy light, and kings to the brightness of thy rising.
+V. Thy sons shall come from far, and thy daughters shall be nursed at thy side.
+R. And the Gentiles shall come to thy light, and kings to the brightness of thy rising.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And the Gentiles shall come to thy light, and kings to the brightness of thy rising.
+
+[responsory-i-saturday]
+@use proper/epiphany/responsory-ix
+
+[responsory-ii-saturday]
+@use proper/epiphany/responsory-x
+
+[responsory-iii-saturday]
+@use proper/epiphany/responsory-iii-wednesday

@@ -118,3 +118,189 @@ Come, O Lord, in peace, * visit us with thy salvation, that we may rejoice befor
 # Spelled out with 1-3 because I Vespers on Saturday reads only the -vespers set
 # (proper.rs, step 0.8); "omitting the fourth" (Diurnal p. 162).
 @use proper/advent-sunday-2/psalm-antiphon-5
+
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 113 (II Sunday in Advent, Responsory i)
+R. Thy salvation cometh quickly, O Jerusalem: why art thou wasted with sorrow? Is there no counsellor in thee, that pangs have taken thee? * Fear not, for I will save thee and deliver thee.
+V. For I am the Lord thy God, the Holy One of Israel, thy Saviour.
+R. Fear not, for I will save thee and deliver thee.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 113 (II Sunday in Advent, Responsory ii)
+R. Behold the Lord shall come, and all his Saints with him, and it shall come to pass in that day that the light shall be great: and they shall go out from Jerusalem like clean water: and the Lord shall be King for ever. * Over all the earth.
+V. Behold the Lord cometh with an host: and in his hand are the kingdom, and power and dominion.
+R. Over all the earth.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 114 (II Sunday in Advent, Responsory iii)
+R. O thou city of Jerusalem, weep not, for the Lord hath repented him concerning thee: * And he will take away from thee all distress.
+V. Behold the Lord God will come with strong hand, and his arm shall rule.
+R. And he will take away from thee all distress.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 114 (II Sunday in Advent, Responsory iv)
+R. Christ our King cometh, * And John hath testified of him, that he is the Lamb that should come.
+V. The kings shall shut their mouths at him, to him shall the Gentiles seek.
+R. And John hath testified of him, that he is the Lamb that should come.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And John hath testified of him, that he is the Lamb that should come.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 114 (II Sunday in Advent, Responsory v)
+R. Behold there cometh the Lord, our Defender, the Holy One of Israel, * Wearing a royal crown upon his head.
+V. And his dominion shall be from sea even to sea, and from the river even to the ends of the earth.
+R. Wearing a royal crown upon his head.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 114-115 (II Sunday in Advent, Responsory vi)
+R. As one whom his mother comforteth, so will I comfort you, saith the Lord: my help also cometh unto you out of Jerusalem, the city which I have chosen. * And when ye see this your heart shall rejoice.
+V. I will place salvation in Sion, and in Jerusalem my glory.
+R. And when ye see this your heart shall rejoice.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 115 (II Sunday in Advent, Responsory vii)
+R. Thou shalt yet plant vines upon thy mountains, O Jerusalem: thou shalt sing for joy, for the day of the Lord cometh: arise, O Sion, and turn unto the Lord thy God: rejoice and be glad, O Jacob. * For thy Saviour cometh from the midst of the nations.
+V. Sing aloud for joy, O daughter of Sion: shout with gladness, O daughter of Jerusalem.
+R. For thy Saviour cometh from the midst of the nations.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 115 (II Sunday in Advent, Responsory viii)
+R. Behold the Lord shall come and all his Saints with him: then the eyes of the blind shall be opened, and the ears of the deaf shall be unstopped; then shall the lame man leap as an hart, * And the tongue of the dumb shall sing.
+V. Behold the Lord shall come with strength, and his arm shall rule for him.
+R. And the tongue of the dumb shall sing.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And the tongue of the dumb shall sing.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 116 (II Sunday in Advent, Responsory ix)
+R. The Lord shall go forth out of Samaria into the gate that looketh toward the East: and he shall come into Bethlehem, walking upon the waters of the Redemption of Judah. * Then shall every one be saved: for behold he cometh.
+V. And in mercy shall his throne be established, and he shall sit upon it in truth.
+R. Then shall every one be saved: for behold he cometh.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 116 (II Sunday in Advent, Responsory x)
+R. Make haste, O Lord, make no tarrying: * And deliver thy people.
+V. O Lord, come, and make no tarrying: loose the bonds of thy people.
+R. And deliver thy people.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 116 (II Sunday in Advent, Responsory xi)
+R. Behold the Lord cometh down with glory, and his host is with him. * To visit his people in peace, and to establish them in life everlasting.
+V. Behold our Lord cometh with an host.
+R. To visit his people in peace, and to establish them in life everlasting.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 117 (II Sunday in Advent, Responsory xii)
+R. The Root of Jesse, which shall rise to judge the Gentiles, in him shall the Gentiles trust: * And his name shall be blessed throughout all ages.
+V. Out of the stem of Jesse shall come forth a leader, and a branch shall grow out of his roots.
+R. And his name shall be blessed throughout all ages.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And his name shall be blessed throughout all ages.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 114 (II Sunday in Advent, Lesson v)
+# From the Exposition by S. Jerome, Priest, on the Prophet Isaiah, Book 4 on Ch. 11, v. 6 of Isaiah
+And there shall come forth a rod out of the stem of Jesse. The whole of the first part of the Book of Isaiah up to the vision, or burden, of Babylon, that Isaiah the son of Amoz saw, is all one prophecy of Christ: but it seems best to divide up our exposition, for if we were to propound and treat of it all at once it might confuse the reader. The Jews interpret the rod and flower of the stem of Jesse as the Lord himself, as they see in the rod the power, and in the flower the beauty, of his rule.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 114 (II Sunday in Advent, Lesson vi)
+On the other hand, we understand the rod out of the stem of Jesse to mean holy Mary the Virgin, as she may be compared to a young stem on which no fruit has ever hung, as we read above: Behold a virgin shall conceive and bear a son. And the flower we understand to mean our Lord and Saviour, who says in the Song of Solomon: I am the rose of Sharon and the lily of the valleys.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 115 (II Sunday in Advent, Lesson vii)
+The Spirit of the Lord shall rest upon this flower, who will suddenly spring forth from the stem and root of Jesse through Mary the Virgin, for in him all the fulness of the Godhead is pleased to dwell bodily. It shall not be a portion of the Spirits, as in the case of the Saints, but as it is written in the Hebrew Gospel read by the Nazarenes: The whole fountain of the Holy Ghost shall be poured forth upon him; where the Spirit of the Lord is, there is liberty.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 115 (II Sunday in Advent, Lesson viii)
+In that same volume of Matthew we read that what is written in the following passage: Behold my Son, whom I have chosen, mine elect one, in whom my soul delighted, I will put my Spirit upon him, he shall set forth judgment to the Gentiles, is to be referred to the understanding of the Saviour in whom the Spirit of the Lord rests, that is, has dwelt with an eternal habitation.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, pp. 115-116 (II Sunday in Advent, Lesson ix)
+!Luke 21:25
+Jesus said unto his disciples: There shall be signs in the sun, and in the moon, and in the stars; and upon the earth distress of nations.
+
+Homily by S. Gregory the Great, Homily 1 on the Gospels
+
+Our Lord and Saviour wanted to find us ready for his coming, and so he denounced beforehand those evil things that would come to pass in the growing-old of the world, with the intent of curbing our earth-bound desires. We are told of the great catastrophes that will take place in the last days, so that if we will not fear God in the time of peace, then at least we may fear our doom at the approach of these catastrophes and his judgment.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 116 (II Sunday in Advent, Lesson x)
+My brethren, in a few verses before this Gospel Lesson, our Lord gives his warning, saying: Nation shall rise against nation, and kingdom against kingdom: and great earthquakes shall be in divers places, and famines, and pestilences. Then, after a few more sayings he adds these words that you have just heard: And there shall be signs in the sun, and in the moon, and in the stars; and upon the earth distress of nations with perplexity; the sea and the waves roaring. We recognize that some of these things have already come to pass, and we tremble at the near approach of others.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 116 (II Sunday in Advent, Lesson xi)
+Now the rise of nation against nation and oppression spread through all the earth has become an actuality in our own days, over and above what we read of in books; and you know how often we have heard of earthquakes destroying cities in other parts of the world. We are always suffering from outbreaks of pestilence. Although the signs in the sun and in the moon and in the stars are not yet plainly visible, yet the changes in atmospheric conditions indicate that they may not be long in coming.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 116 (II Sunday in Advent, Lesson xii)
+As yet there has been no new upheaval of waves and sea. Inasmuch however, as so many things which have been foretold have already been fulfilled, there is no doubt but that those few still remaining will also come to pass. For what has already happened shows clearly what will certainly come. We tell you of these things, dearest brethren, to stir up your minds to watchful care, that they slumber not through carelessness, nor wax faint through ignorance, but that fear may give them eagerness, and eagerness strength in well-doing.
+
+[responsory-i-monday]
+@use proper/advent-sunday-1/responsory-i-monday
+
+[responsory-ii-monday]
+@use proper/advent-sunday-1/responsory-ii-monday
+
+[responsory-iii-monday]
+@use proper/advent-sunday-1/responsory-xii
+
+[responsory-i-tuesday]
+@use proper/advent-sunday-1/responsory-i-tuesday
+
+[responsory-ii-tuesday]
+@use proper/advent-sunday-1/responsory-ii-tuesday
+
+[responsory-iii-tuesday]
+@use proper/advent-sunday-1/responsory-iii-tuesday
+
+[responsory-i-wednesday]
+@use proper/advent-sunday-1/responsory-i-wednesday
+
+[responsory-ii-wednesday]
+@use proper/advent-sunday-1/responsory-ii-wednesday
+
+[responsory-iii-wednesday]
+@use proper/advent-sunday-1/responsory-iii-wednesday
+
+[responsory-i-thursday]
+@use proper/advent-sunday-2/responsory-i
+
+[responsory-ii-thursday]
+@use proper/advent-sunday-2/responsory-ii
+
+[responsory-iii-thursday]
+# SOURCE: St. Benedict Breviary.pdf, p. 121 (Thursday in II Week in Advent, Responsory iii; Sunday R. iii with Gloria)
+R. O thou city of Jerusalem, weep not, for the Lord hath repented him concerning thee: * And he will take away from thee all distress.
+V. Behold the Lord God will come with strong hand, and his arm shall rule.
+R. And he will take away from thee all distress.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And he will take away from thee all distress.
+
+[responsory-i-friday]
+@use proper/advent-sunday-2/responsory-v
+
+[responsory-ii-friday]
+@use proper/advent-sunday-2/responsory-vi
+
+[responsory-iii-friday]
+# SOURCE: St. Benedict Breviary.pdf, pp. 122-123 (Friday in II Week in Advent, Responsory iii; Sunday R. vii with Gloria)
+R. Thou shalt yet plant vines upon thy mountains, O Jerusalem: thou shalt sing for joy, for the day of the Lord cometh: arise, O Sion, and turn unto the Lord thy God: rejoice and be glad, O Jacob. * For thy Saviour cometh from the midst of the nations.
+V. Sing aloud for joy, O daughter of Sion: shout with gladness, O daughter of Jerusalem.
+R. For thy Saviour cometh from the midst of the nations.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. For thy Saviour cometh from the midst of the nations.
+
+[responsory-i-saturday]
+@use proper/advent-sunday-2/responsory-ix
+
+[responsory-ii-saturday]
+@use proper/advent-sunday-2/responsory-x
+
+[responsory-iii-saturday]
+# SOURCE: St. Benedict Breviary.pdf, pp. 123-124 (Saturday in II Week in Advent, Responsory iii; Sunday R. xi with Gloria)
+R. Behold the Lord cometh down with glory, and his host is with him. * To visit his people in peace, and to establish them in life everlasting.
+V. Behold our Lord cometh with an host.
+R. To visit his people in peace, and to establish them in life everlasting.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. To visit his people in peace, and to establish them in life everlasting.

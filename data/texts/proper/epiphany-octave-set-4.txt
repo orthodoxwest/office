@@ -5,3 +5,20 @@ Many nations * shall come from afar, bearing their gifts, alleluia.
 [magnificat-antiphon]
 # SOURCE: monastic diurnal, p. 228 (Within the Octave of the Epiphany, V Day)
 All they from Sheba * shall come: they shall bring gold and incense, alleluia, alleluia.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 232-233 (V Day within the Octave of the Epiphany, Lesson i)
+!Matt. 2:1-12
+Now when Jesus was born in Bethlehem of Judæa in the days of Herod the king, behold, there came wise men from the east to Jerusalem, saying, Where is he that is born King of the Jews?
+
+Homily by S. Jerome, Priest (Bk. 1 Comm. on Matt. Ch. 2)
+
+For we have seen his star in the east. The star rose in the east, so that the birth of Christ could be revealed to the Gentiles, to the confusion of the Jews; they knew that he would come, because they had the prophecy of Balaam, whose successors they were: see the Book of Numbers. The wise men were led to Judæa by the sign of the star for this reason: that the priests, being asked by the wise men where Christ was born, might be inexcusable in their ignorance of his coming.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 232-233 (V Day within the Octave of the Epiphany, Lesson ii)
+And they said unto him, In Bethlehem of Judæa. This is a mistake of the copyists. In my opinion the Hebrew version accords with what the Evangelist originally said, namely, Judah, and not Judæa. Is there a Bethlehem in any other nation, that would account for this description? for Judæa being specially mentioned here? But Judah is named, because there is another Bethlehem in Galilee: see the Book of Joshua. Finally, the passage quoted from Micah the Prophet does itself prove this, as it says, Thou Bethlehem, of Judah.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 232-233 (V Day within the Octave of the Epiphany, Lesson iii)
+And when they had opened their treasures, they presented unto him gifts; gold, and frankincense, and myrrh. Juvencus the Priest has aptly expressed the mystic meaning of these gifts, in one verse: Frankincense, gold, and myrrh they bring, As gifts to God, and Man, and King. And being warned of God in a dream that they should not return to Herod, they departed into their own country another way. Because they had presented gifts to God, the warning they received came, not from an Angel, but from God himself, an even greater privilege than that of Joseph. They returned into their own country another way, and were thus kept free from contact with the unbelieving Jews.

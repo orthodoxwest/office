@@ -124,3 +124,77 @@ O Lord, we beseech thee mercifully to receive the prayers of thy people who call
 [lauds-psalmody]
 # SOURCE: Monastic Diurnal p. 229 (Lauds psalmody)
 @use psalmody/lauds/festal
+
+[responsory-i]
+@use proper/epiphany/responsory-i
+
+[responsory-ii]
+@use proper/epiphany/responsory-ii
+
+[responsory-iii]
+@use proper/epiphany/responsory-iii
+
+[responsory-iv]
+@use proper/epiphany/responsory-iv
+
+[responsory-v]
+@use proper/epiphany/responsory-v
+
+[responsory-vi]
+@use proper/epiphany/responsory-vi
+
+[responsory-vii]
+@use proper/epiphany/responsory-vii
+
+[responsory-viii]
+@use proper/epiphany/responsory-viii
+
+[responsory-ix]
+@use proper/epiphany/responsory-ix
+
+[responsory-x]
+@use proper/epiphany/responsory-x
+
+[responsory-xi]
+@use proper/epiphany/responsory-xi
+
+[responsory-xii]
+@use proper/epiphany/responsory-xii
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, pp. 235-236 (Sunday within the Octave of the Epiphany, Lesson v)
+# Sermon by S. Leo the Great, Sermon 34; 4 on the Epiphany
+It is meet and right, dearly beloved, and our godly service, that we should rejoice with all our hearts on those days that proclaim the working of divine mercy, and that we should celebrate with due solemnity those things that have been done for our salvation. The seasons of the year, in their continual recurrence, summon us to this devotion, and now, after only a short interval since the coeternal Son of God the Father was born of the Virgin, there comes this festival of the Epiphany, consecrated by the manifestation of the Lord.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 236 (Sunday within the Octave of the Epiphany, Lesson vi)
+Divine providence has established a great bulwark for our faith in this festival: for while we recall in solemn veneration how the infant Saviour was worshipped from his very birth, it is proved from the Scriptures that Christ was born with the very nature of Man.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 236 (Sunday within the Octave of the Epiphany, Lesson vii)
+This it is that justifies the wicked, this it is that makes sinners into saints: if it is believed that in the same our Lord Jesus Christ there is both very God and very Man: God, in that he is equal to God the Father before all ages; Man, in that in the last days he is united to man in the form of a servant.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 236 (Sunday within the Octave of the Epiphany, Lesson viii)
+For the strengthening of this faith which was made firm against all errors, the great love of the divine counsel brought it to pass that the people dwelling in the far regions of the East, who excelled in observation of the stars, should receive the sign of the birth of the child who was to reign over Israel. For a new star of surpassing brightness appeared to the Magi: and by its brilliancy it filled the minds of those beholding it with such wonder, that they believed that they must in no wise disregard what was proclaimed with such evidence.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 236 (Sunday within the Octave of the Epiphany, Lesson ix)
+!Luke 2:41-52
+Now his parents went to Jerusalem every year at the feast of the passover. And when he was twelve years old, they went up to Jerusalem, after the custom of the feast.
+
+Homily by S. Ambrose, Bishop (Bk. 2 on Luke 2)
+
+When he was twelve years old, as we read, the Lord's discourses began. This was to be the number of the Apostles who would preach the faith. Not without reason was he found in the temple after three days; he who, forgetful of his parents according to the flesh, was at the same time, as man according to the flesh, filled with the wisdom and grace of God. It was to be a sign that after the three days of his triumphant Passion, he who was believed to be dead would show himself to our faith as risen, enthroned in heaven with divine majesty.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, pp. 236-237 (Sunday within the Octave of the Epiphany, Lesson x)
+How is it that ye sought me? There are two generations in Christ: one paternal, the other maternal. That from his Father is more exalted; but in his maternal one he descends to our servitude and necessities. And therefore whatever happens that transcends nature, transcends age, transcends experience, must not be attributed to human ability, but must be referred to divine power.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 237 (Sunday within the Octave of the Epiphany, Lesson xi)
+On another occasion his Mother urged him to his ministry, but here his Mother is rebuked, because she is making human demands. But while he is here described as twelve years old, there he is said to have had disciples. Observe that his Mother who marvelled at the miracles of his youth, had learned to call on his mightier nature for his ministry.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 237 (Sunday within the Octave of the Epiphany, Lesson xii)
+And he came to Nazareth, and was subject unto them. For how could he be the teacher of virtue, did he not fulfil the duty of piety? And why should we marvel that he who was about his Father's business was subject to his Mother? For this is the subjection of piety, not of infirmity. Nevertheless, the serpent yet comes out of its cruel lair, and spits forth poison from its breast. The heretic affirms that since the Son says that he has been sent, then the Father is greater: he calls the Son imperfect, since there is a greater: he asserts that he who is sent has need of help. Surely he needed no human help to submit to his Mother's command?
