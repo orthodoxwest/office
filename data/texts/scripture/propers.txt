@@ -220,3 +220,196 @@ But the prince of the kingdom of Persia withstood me one and twenty days: but, l
 # SOURCE: King James Version (1611), Daniel 10:17-21
 !Dan. 10:17-21
 For how can the servant of this my lord talk with this my lord? for as for me, straightway there remained no strength in me, neither is there breath left in me. Then there came again and touched me one like the appearance of a man, and he strengthened me, and said, O man greatly beloved, fear not: peace be unto thee, be strong, yea, be strong. And when he had spoken unto me, I was strengthened, and said, Let my lord speak; for thou hast strengthened me. Then said he, Knowest thou wherefore I am come unto thee? and now will I return to fight with the prince of Persia: and when I am gone forth, lo, the prince of Grecia shall come. But I will shew thee that which is noted in the scripture of truth: and there is none that holdeth with me in these things, but Michael your prince.
+
+# --- Sacred Triduum: Maundy Thursday (Lamentations 1; 1 Corinthians 11) ---
+
+[tenebrae-thursday-i]
+# SOURCE: King James Version (1611), Lamentations 1:1-5; Monastic Diurnal pp. 287-288
+!Lam. 1:1-5
+Here beginneth the Lamentation of Jeremiah the Prophet.
+
+Aleph. How doth the city sit solitary, that was full of people! how is she become as a widow! she that was great among the nations, and princess among the provinces, how is she become tributary!
+
+Beth. She weepeth sore in the night, and her tears are on her cheeks: among all her lovers she hath none to comfort her: all her friends have dealt treacherously with her, they are become her enemies.
+
+Ghimel. Judah is gone into captivity because of affliction, and because of great servitude: she dwelleth among the heathen, she findeth no rest: all her persecutors overtook her between the straits.
+
+Daleth. The ways of Zion do mourn, because none come to the solemn feasts: all her gates are desolate: her priests sigh, her virgins are afflicted, and she is in bitterness.
+
+He. Her adversaries are the chief, her enemies prosper; for the Lord hath afflicted her for the multitude of her transgressions: her children are gone into captivity before the enemy.
+
+Jerusalem, Jerusalem, return unto the Lord thy God.
+
+[tenebrae-thursday-ii]
+# SOURCE: King James Version (1611), Lamentations 1:6-9; Monastic Diurnal pp. 288-289
+!Lam. 1:6-9
+Vau. And from the daughter of Zion all her beauty is departed: her princes are become like harts that find no pasture, and they are gone without strength before the pursuer.
+
+Zain. Jerusalem remembered in the days of her affliction and of her miseries all her pleasant things that she had in the days of old, when her people fell into the hand of the enemy, and none did help her: the adversaries saw her, and did mock at her sabbaths.
+
+Heth. Jerusalem hath grievously sinned; therefore she is removed: all that honoured her despise her, because they have seen her nakedness: yea, she sigheth, and turneth backward.
+
+Teth. Her filthiness is in her skirts; she remembereth not her last end; therefore she came down wonderfully: she had no comforter. O Lord, behold my affliction: for the enemy hath magnified himself.
+
+Jerusalem, Jerusalem, return unto the Lord thy God.
+
+[tenebrae-thursday-iii]
+# SOURCE: King James Version (1611), Lamentations 1:10-14; Monastic Diurnal pp. 289-290
+!Lam. 1:10-14
+Jod. The adversary hath spread out his hand upon all her pleasant things: for she hath seen that the heathen entered into her sanctuary, whom thou didst command that they should not enter into thy congregation.
+
+Caph. All her people sigh, they seek bread; they have given their pleasant things for meat to relieve the soul: see, O Lord, and consider; for I am become vile.
+
+Lamed. Is it nothing to you, all ye that pass by? behold, and see if there be any sorrow like unto my sorrow, which is done unto me, wherewith the Lord hath afflicted me in the day of his fierce anger.
+
+Mem. From above hath he sent fire into my bones, and it prevaileth against them: he hath spread a net for my feet, he hath turned me back: he hath made me desolate and faint all the day.
+
+Nun. The yoke of my transgressions is bound by his hand: they are wreathed, and come up upon my neck: he hath made my strength to fall, the Lord hath delivered me into their hands, from whom I am not able to rise up.
+
+Jerusalem, Jerusalem, return unto the Lord thy God.
+
+[tenebrae-thursday-vii]
+# SOURCE: King James Version (1611), 1 Corinthians 11:17-22; Monastic Diurnal pp. 301-302
+!1 Cor. 11:17-22
+Now in this that I declare unto you I praise you not, that ye come together not for the better, but for the worse. For first of all, when ye come together in the church, I hear that there be divisions among you; and I partly believe it. For there must be also heresies among you, that they which are approved may be made manifest among you. When ye come together therefore into one place, this is not to eat the Lord's supper. For in eating every one taketh before other his own supper: and one is hungry, and another is drunken. What? have ye not houses to eat and to drink in? or despise ye the church of God, and shame them that have not? What shall I say to you? shall I praise you in this? I praise you not.
+
+[tenebrae-thursday-viii]
+# SOURCE: King James Version (1611), 1 Corinthians 11:23-26; Monastic Diurnal p. 303
+@use scripture/propers/corpus-christi-ii
+
+[tenebrae-thursday-ix]
+# SOURCE: King James Version (1611), 1 Corinthians 11:27-34; Monastic Diurnal pp. 303-304
+!1 Cor. 11:27-34
+Wherefore whosoever shall eat this bread, and drink this cup of the Lord, unworthily, shall be guilty of the body and blood of the Lord. But let a man examine himself, and so let him eat of that bread, and drink of that cup. For he that eateth and drinketh unworthily, eateth and drinketh damnation to himself, not discerning the Lord's body. For this cause many are weak and sickly among you, and many sleep. For if we would judge ourselves, we should not be judged. But when we are judged, we are chastened of the Lord, that we should not be condemned with the world. Wherefore, my brethren, when ye come together to eat, tarry one for another. And if any man hunger, let him eat at home; that ye come not together unto condemnation. And the rest will I set in order when I come.
+
+# --- Sacred Triduum: Good Friday (Lamentations 2-3; Hebrews 4-5) ---
+
+[tenebrae-friday-i]
+# SOURCE: King James Version (1611), Lamentations 2:8-11; Monastic Diurnal pp. 319-320
+!Lam. 2:8-11
+Heth. The Lord hath purposed to destroy the wall of the daughter of Zion: he hath stretched out a line, he hath not withdrawn his hand from destroying: therefore he made the rampart and the wall to lament; they languished together.
+
+Teth. Her gates are sunk into the ground; he hath destroyed and broken her bars: her king and her princes are among the Gentiles: the law is no more; her prophets also find no vision from the Lord.
+
+Jod. The elders of the daughter of Zion sit upon the ground, and keep silence: they have cast up dust upon their heads; they have girded themselves with sackcloth: the virgins of Jerusalem hang down their heads to the ground.
+
+Caph. Mine eyes do fail with tears, my bowels are troubled, my liver is poured upon the earth, for the destruction of the daughter of my people; because the children and the sucklings swoon in the streets of the city.
+
+Jerusalem, Jerusalem, return unto the Lord thy God.
+
+[tenebrae-friday-ii]
+# SOURCE: King James Version (1611), Lamentations 2:12-15; Monastic Diurnal pp. 320-321
+!Lam. 2:12-15
+Lamed. They say to their mothers, Where is corn and wine? when they swooned as the wounded in the streets of the city, when their soul was poured out into their mothers' bosom.
+
+Mem. What thing shall I take to witness for thee? what thing shall I liken to thee, O daughter of Jerusalem? what shall I equal to thee, that I may comfort thee, O virgin daughter of Zion? for thy breach is great like the sea: who can heal thee?
+
+Nun. Thy prophets have seen vain and foolish things for thee: and they have not discovered thine iniquity, to turn away thy captivity; but have seen for thee false burdens and causes of banishment.
+
+Samech. All that pass by clap their hands at thee; they hiss and wag their head at the daughter of Jerusalem, saying, Is this the city that men call The perfection of beauty, The joy of the whole earth?
+
+Jerusalem, Jerusalem, return unto the Lord thy God.
+
+[tenebrae-friday-iii]
+# SOURCE: King James Version (1611), Lamentations 3:1-9; Monastic Diurnal pp. 321-322
+!Lam. 3:1-9
+Aleph. I am the man that hath seen affliction by the rod of his wrath.
+
+Aleph. He hath led me, and brought me into darkness, but not into light.
+
+Aleph. Surely against me is he turned; he turneth his hand against me all the day.
+
+Beth. My flesh and my skin hath he made old; he hath broken my bones.
+
+Beth. He hath builded against me, and compassed me with gall and travail.
+
+Beth. He hath set me in dark places, as they that be dead of old.
+
+Ghimel. He hath hedged me about, that I cannot get out: he hath made my chain heavy.
+
+Ghimel. Also when I cry and shout, he shutteth out my prayer.
+
+Ghimel. He hath inclosed my ways with hewn stone, he hath made my paths crooked.
+
+Jerusalem, Jerusalem, return unto the Lord thy God.
+
+[tenebrae-friday-vii]
+# SOURCE: King James Version (1611), Hebrews 4:11-15; Monastic Diurnal p. 334
+!Heb. 4:11-15
+Let us labour therefore to enter into that rest, lest any man fall after the same example of unbelief. For the word of God is quick, and powerful, and sharper than any twoedged sword, piercing even to the dividing asunder of soul and spirit, and of the joints and marrow, and is a discerner of the thoughts and intents of the heart. Neither is there any creature that is not manifest in his sight: but all things are naked and opened unto the eyes of him with whom we have to do. Seeing then that we have a great high priest, that is passed into the heavens, Jesus the Son of God, let us hold fast our profession. For we have not an high priest which cannot be touched with the feeling of our infirmities; but was in all points tempted like as we are, yet without sin.
+
+[tenebrae-friday-viii]
+# SOURCE: King James Version (1611), Hebrews 4:16; 5:1-3; Monastic Diurnal p. 335
+!Heb. 4:16; 5:1-3
+Let us therefore come boldly unto the throne of grace, that we may obtain mercy, and find grace to help in time of need. For every high priest taken from among men is ordained for men in things pertaining to God, that he may offer both gifts and sacrifices for sins: who can have compassion on the ignorant, and on them that are out of the way; for that he himself also is compassed with infirmity. And by reason hereof he ought, as for the people, so also for himself, to offer for sins.
+
+[tenebrae-friday-ix]
+# SOURCE: King James Version (1611), Hebrews 5:4-10; Monastic Diurnal pp. 335-336
+!Heb. 5:4-10
+And no man taketh this honour unto himself, but he that is called of God, as was Aaron. So also Christ glorified not himself to be made an high priest; but he that said unto him, Thou art my Son, to day have I begotten thee. As he saith also in another place, Thou art a priest for ever after the order of Melchisedec. Who in the days of his flesh, when he had offered up prayers and supplications with strong crying and tears unto him that was able to save him from death, and was heard in that he feared; though he were a Son, yet learned he obedience by the things which he suffered; and being made perfect, he became the author of eternal salvation unto all them that obey him; called of God an high priest after the order of Melchisedec.
+
+# --- Sacred Triduum: Holy Saturday (Lamentations 3-5; Hebrews 9) ---
+
+[tenebrae-saturday-i]
+# SOURCE: King James Version (1611), Lamentations 3:22-30; Monastic Diurnal pp. 342-343
+!Lam. 3:22-30
+Heth. It is of the Lord's mercies that we are not consumed, because his compassions fail not.
+
+Heth. They are new every morning: great is thy faithfulness.
+
+Heth. The Lord is my portion, saith my soul; therefore will I hope in him.
+
+Teth. The Lord is good unto them that wait for him, to the soul that seeketh him.
+
+Teth. It is good that a man should both hope and quietly wait for the salvation of the Lord.
+
+Teth. It is good for a man that he bear the yoke in his youth.
+
+Jod. He sitteth alone and keepeth silence, because he hath borne it upon him.
+
+Jod. He putteth his mouth in the dust; if so be there may be hope.
+
+Jod. He giveth his cheek to him that smiteth him: he is filled full with reproach.
+
+Jerusalem, Jerusalem, return unto the Lord thy God.
+
+[tenebrae-saturday-ii]
+# SOURCE: King James Version (1611), Lamentations 4:1-6; Monastic Diurnal pp. 343-344
+!Lam. 4:1-6
+Aleph. How is the gold become dim! how is the most fine gold changed! the stones of the sanctuary are poured out in the top of every street.
+
+Beth. The precious sons of Zion, comparable to fine gold, how are they esteemed as earthen pitchers, the work of the hands of the potter!
+
+Ghimel. Even the sea monsters draw out the breast, they give suck to their young ones: the daughter of my people is become cruel, like the ostriches in the wilderness.
+
+Daleth. The tongue of the sucking child cleaveth to the roof of his mouth for thirst: the young children ask bread, and no man breaketh it unto them.
+
+He. They that did feed delicately are desolate in the streets: they that were brought up in scarlet embrace dunghills.
+
+Vau. For the punishment of the iniquity of the daughter of my people is greater than the punishment of the sin of Sodom, that was overthrown as in a moment, and no hands stayed on her.
+
+Jerusalem, Jerusalem, return unto the Lord thy God.
+
+[tenebrae-saturday-iii]
+# SOURCE: King James Version (1611), Lamentations 5:1-11; Monastic Diurnal pp. 344-345
+!Lam. 5:1-11
+Here beginneth the Prayer of Jeremiah the Prophet.
+
+Remember, O Lord, what is come upon us: consider, and behold our reproach. Our inheritance is turned to strangers, our houses to aliens. We are orphans and fatherless, our mothers are as widows. We have drunken our water for money; our wood is sold unto us. Our necks are under persecution: we labour, and have no rest. We have given the hand to the Egyptians, and to the Assyrians, to be satisfied with bread. Our fathers have sinned, and are not; and we have borne their iniquities. Servants have ruled over us: there is none that doth deliver us out of their hand. We gat our bread with the peril of our lives because of the sword of the wilderness. Our skin was black like an oven because of the terrible famine. They ravished the women in Zion, and the maids in the cities of Judah.
+
+Jerusalem, Jerusalem, return unto the Lord thy God.
+
+[tenebrae-saturday-vii]
+# SOURCE: King James Version (1611), Hebrews 9:11-14; Monastic Diurnal p. 352
+!Heb. 9:11-14
+But Christ being come an high priest of good things to come, by a greater and more perfect tabernacle, not made with hands, that is to say, not of this building; neither by the blood of goats and calves, but by his own blood he entered in once into the holy place, having obtained eternal redemption for us. For if the blood of bulls and of goats, and the ashes of an heifer sprinkling the unclean, sanctifieth to the purifying of the flesh: how much more shall the blood of Christ, who through the eternal Spirit offered himself without spot to God, purge your conscience from dead works to serve the living God?
+
+[tenebrae-saturday-viii]
+# SOURCE: King James Version (1611), Hebrews 9:15-18; Monastic Diurnal p. 353
+!Heb. 9:15-18
+And for this cause he is the mediator of the new testament, that by means of death, for the redemption of the transgressions that were under the first testament, they which are called might receive the promise of eternal inheritance. For where a testament is, there must also of necessity be the death of the testator. For a testament is of force after men are dead: otherwise it is of no strength at all while the testator liveth. Whereupon neither the first testament was dedicated without blood.
+
+[tenebrae-saturday-ix]
+# SOURCE: King James Version (1611), Hebrews 9:19-22; Monastic Diurnal p. 354
+!Heb. 9:19-22
+For when Moses had spoken every precept to all the people according to the law, he took the blood of calves and of goats, with water, and scarlet wool, and hyssop, and sprinkled both the book, and all the people, saying, This is the blood of the testament which God hath enjoined unto you. Moreover he sprinkled with blood both the tabernacle, and all the vessels of the ministry. And almost all things are by the law purged with blood; and without shedding of blood is no remission.
