@@ -2070,3 +2070,72 @@ Light perpetual * shall shine upon thy Saints, O Lord, and an ageless eternity, 
 # SOURCE: King James Version (Isaiah 35:10); St. Benedict Breviary p. 42* (Apostles & Martyrs in Paschaltide)
 V. Everlasting joy shall be upon their heads, O Lord, alleluia.
 R. They shall obtain joy and gladness, alleluia.
+
+# Common of the Dedication of a Church (pp. 93*-104*)
+
+[common-dedication-ant-1]
+# SOURCE: 1662 Book of Common Prayer (Psalm 5:7); St. Benedict Breviary p. 93*
+I will come * into thine house, O Lord, and I will worship toward thy holy temple.
+
+[common-dedication-ant-2]
+# SOURCE: 1662 Book of Common Prayer (Psalm 11:4); St. Benedict Breviary p. 94*
+The Lord * is in his holy temple: the Lord's seat is in heaven.
+
+[common-dedication-ant-3]
+# SOURCE: 1662 Book of Common Prayer (Psalm 24:7); St. Benedict Breviary p. 94*
+Lift up * your heads, O ye gates, and be ye lift up, ye everlasting doors.
+
+[common-dedication-ant-4]
+# SOURCE: 1662 Book of Common Prayer (Psalm 29:2); St. Benedict Breviary p. 95*
+Worship the Lord * in his holy temple.
+
+[common-dedication-ant-5]
+# SOURCE: King James Version (Genesis 28:21-22); St. Benedict Breviary p. 95*
+The Lord * shall be my God, and this stone shall be God's house.
+
+[common-dedication-ant-6]
+# SOURCE: King James Version (Exodus 17:15); St. Benedict Breviary p. 96*
+Moses * built an altar for the Lord his God.
+
+[common-dedication-versicle-1]
+# SOURCE: 1662 Book of Common Prayer (Psalm 93:6); St. Benedict Breviary p. 96*
+V. Holiness becometh thine house.
+R. O Lord, for ever.
+
+[common-dedication-ant-7]
+# SOURCE: 1662 Book of Common Prayer (Psalm 84:4); St. Benedict Breviary p. 98*
+Blessed are they * that dwell in thy house, O Lord: they will be alway praising thee.
+
+[common-dedication-ant-8]
+# SOURCE: King James Version (Genesis 28:17); St. Benedict Breviary p. 99*
+This is none other * but the house of God, and this is the gate of heaven.
+
+[common-dedication-ant-9]
+# SOURCE: Traditional Western Breviary (1 Corinthians 3:17); St. Benedict Breviary p. 99*
+The temple of the Lord * is holy, the foundation is God's, and the building is his.
+
+[common-dedication-ant-10]
+# SOURCE: 1662 Book of Common Prayer (Psalm 91:1); St. Benedict Breviary p. 100*
+Whoso dwelleth * under the defence of the Most High, shall abide under the shadow of the Almighty.
+
+[common-dedication-ant-11]
+# SOURCE: King James Version (Genesis 28:18); St. Benedict Breviary p. 100*
+Jacob rose up, * and set up the stone for a pillar, and poured oil upon the top of it.
+
+[common-dedication-ant-12]
+# SOURCE: King James Version (Ezekiel 3:12); St. Benedict Breviary p. 101*
+Blessed * be the glory of the Lord from his holy place.
+
+[common-dedication-versicle-2]
+# SOURCE: King James Version (Isaiah 56:7); St. Benedict Breviary p. 102*
+V. My house.
+R. Shall be called the house of prayer.
+
+[common-dedication-ant-13]
+# SOURCE: King James Version (Genesis 28:12, 16); St. Benedict Breviary p. 103*
+Jacob saw a ladder, * and the top of it reached to heaven, and behold the Angels of God ascending and descending on it; and he said, Surely this place is holy, alleluia.
+
+[common-dedication-versicle-3]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 104*
+V. This is the house of the Lord, strongly built.
+R. It is well founded upon a sure rock.
