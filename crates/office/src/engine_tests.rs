@@ -33,7 +33,10 @@ fn seasonal_hymn_endings_replace_only_iambic_dimeter_quatrains() {
 
 /// Every scriptural canticle in the corpus is named as the Diurnal heads it
 /// where its text is printed, by its singer, in its title block; the Te Deum
-/// takes its traditional title ("The Ambrosian Hymn").
+/// takes its traditional title ("The Ambrosian Hymn"). A Matins canticle the
+/// Diurnal does not print keeps the St. Benedict Breviary's heading, which
+/// names the book where it gives no singer ("Song from the Book of Wisdom",
+/// p. 37*; "Song from Ecclesiasticus", p. 48*).
 #[test]
 fn canticles_take_the_diurnals_names() {
     let texts = crate::testutil::live_texts();
@@ -51,8 +54,9 @@ fn canticles_take_the_diurnals_names() {
     let refs = texts.corpus.references();
     let keys: Vec<&str> = refs.iter().filter(|r| r.starts_with("canticles/")).copied().collect();
     assert!(keys.contains(&"canticles/magnificat"), "{keys:?}");
-    let unnamed: Vec<&&str> =
-        keys.iter().filter(|r| **r != "canticles/te-deum" && !label(r).starts_with("The\u{a0}Song\u{a0}of\u{a0}")).collect();
+    assert_eq!(label("canticles/wisdom-3"), "Song\u{a0}from\u{a0}the Book\u{a0}of\u{a0}Wisdom");
+    let named = |l: &str| l.starts_with("The\u{a0}Song\u{a0}of\u{a0}") || l.starts_with("Song\u{a0}from\u{a0}");
+    let unnamed: Vec<&&str> = keys.iter().filter(|r| **r != "canticles/te-deum" && !named(&label(r))).collect();
     assert!(unnamed.is_empty(), "canticles without the Diurnal's name: {unnamed:?}");
 }
 
