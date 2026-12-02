@@ -192,7 +192,14 @@ impl Server {
             let content = etag::content(&bytes);
             let tag = etag::tag(&context, &content);
             if etag::holds_content(headers, &content) {
-                return etag::not_modified(&tag);
+                // As the page would have been sent: its caching and indexing rules.
+                let mut resp = etag::not_modified(&tag);
+                for name in [header::CACHE_CONTROL, header::HeaderName::from_static("x-robots-tag")] {
+                    if let Some(value) = parts.headers.get(&name) {
+                        resp.headers_mut().insert(name, value.clone());
+                    }
+                }
+                return resp;
             }
             resp = Response::from_parts(parts, Body::from(bytes));
             // The tag names the reader's cookies, so the page varies with them.
@@ -454,7 +461,16 @@ mod routing_tests {
                 let content = tag.trim_end_matches('"').rsplit_once('-').unwrap().1.to_string();
                 let carried = get(path, "tz=America/New_York", Some(&format!("\"other\", W/\"0000000000000000-{content}\""))).await;
                 let differs = get(path, "tz=America/New_York", Some("W/\"0000000000000000-0000000000000000\"")).await;
+                // A tag names its reader's context: another reader's cookies, or another address,
+                // are never answered "not modified" by the context alone.
+                let context = tag.trim_start_matches("W/\"").split_once('-').unwrap().0.to_string();
+                let elsewhere = format!("W/\"{context}-0000000000000000\"");
+                let london = get(path, "tz=Europe/London", Some(&elsewhere)).await;
+                let other =
+                    get(&format!("{path}{}x=1", if path.contains('?') { '&' } else { '?' }), "tz=America/New_York", Some(&elsewhere)).await;
                 if hour() == before {
+                    assert_eq!(london.0, StatusCode::OK, "{path}: another time zone");
+                    assert_eq!(other.0, StatusCode::OK, "{path}: another address");
                     break (tag, again, carried, differs);
                 }
             };

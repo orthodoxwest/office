@@ -159,18 +159,55 @@ function fetchPage(cache, u) {
       });
     }
     return revalidate(new Request(u), held).then(function (resp) {
-      return resp.status === 304 ? cache.put(u, held) : putIfOk(cache, u, resp);
+      return resp.status === 304 ? cache.put(u, retagged(held, resp)) : putIfOk(cache, u, resp);
     });
   });
 }
 
-// dropOldBuckets deletes every page bucket but this version's, once its pages
-// have been carried over or fetched.
-function dropOldBuckets() {
+// retagged is a held copy under the tag a 304 gave it, as a 304 updates a
+// stored response's headers: a copy carried from an earlier build then names
+// this build's context, which the server answers before composing the page.
+function retagged(held, notModified) {
+  var tag = notModified.headers.get("ETag");
+  if (!tag) {
+    return held;
+  }
+  var headers = new Headers(held.headers);
+  headers.set("ETag", tag);
+  return new Response(held.body, { status: held.status, statusText: held.statusText, headers: headers });
+}
+
+// The buckets older than this version, which activate lists and the top-up
+// drops once their pages are carried over or fetched. Only buckets listed at
+// activation are dropped: an older worker still finishing a run must never
+// drop the bucket a newer one is installing.
+var OLD_BUCKETS_KEY = "/__old-buckets";
+
+function listOldBuckets() {
   return caches.keys().then(function (names) {
-    return Promise.all(names.map(function (name) {
-      return name !== CACHE && name !== META_CACHE ? caches.delete(name) : false;
-    }));
+    var old = names.filter(function (name) {
+      return name !== CACHE && name !== META_CACHE;
+    });
+    return caches.open(META_CACHE).then(function (meta) {
+      return meta.put(OLD_BUCKETS_KEY, new Response(JSON.stringify({ version: VERSION, buckets: old })));
+    });
+  });
+}
+
+function dropOldBuckets() {
+  return caches.open(META_CACHE).then(function (meta) {
+    return meta.match(OLD_BUCKETS_KEY).then(function (resp) {
+      return resp ? resp.json() : null;
+    }).then(function (list) {
+      if (!list || list.version !== VERSION) {
+        return;
+      }
+      return Promise.all(list.buckets.map(function (name) {
+        return name !== CACHE ? caches.delete(name) : false;
+      })).then(function () {
+        return meta.delete(OLD_BUCKETS_KEY);
+      });
+    });
   });
 }
 
@@ -256,7 +293,9 @@ self.addEventListener("activate", function (event) {
   // The previous version's bucket stays until precacheUpcoming has carried
   // its unchanged pages over (fetchPage), and is dropped when that run ends.
   event.waitUntil(
-    self.clients.claim().then(function () {
+    listOldBuckets().then(function () {
+      return self.clients.claim();
+    }).then(function () {
       precacheUpcoming();
     })
   );
@@ -478,8 +517,9 @@ function cacheFirst(req) {
 
 // staleWhileRevalidate serves a cached page immediately and refreshes it from
 // the network in the background. Safe for dated liturgical pages within a
-// versioned Cache bucket: activate deletes office-OLD on deploy, so HTML never
-// pairs with the previous deploy's CSS. Revalidation always uses cache:"reload"
+// versioned Cache bucket: only this version's bucket is read, and a page is
+// carried into it from an earlier one only when the server says its bytes are
+// unchanged, so HTML never pairs with the previous deploy's CSS. Revalidation always uses cache:"reload"
 // so a post-deploy HTML body is not re-poisoned from the browser HTTP cache.
 function staleWhileRevalidate(req, url) {
   return caches.open(CACHE).then(function (cache) {
@@ -491,8 +531,9 @@ function staleWhileRevalidate(req, url) {
 
     return cacheMatchFirst(cache, candidates).then(function (cached) {
       if (cached) {
+        var copy = cached.clone();
         revalidate(req, cached).then(function (resp) {
-          return putIfOk(cache, storeKey, resp);
+          return resp.status === 304 ? cache.put(storeKey, retagged(copy, resp)) : putIfOk(cache, storeKey, resp);
         }).catch(function () {});
         return cached;
       }
