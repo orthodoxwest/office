@@ -743,6 +743,7 @@ pub(crate) fn resolve_matins_slot(day: &Day, slot: &str, t: &OfficeTexts) -> (St
     }
     if let Some(week) = &day.temporal_week_id
         && day.date.weekday() != Weekday::Sunday
+        && is_temporal_or_octave_day(day)
     {
         let key = format!("proper/{week}/{slot}-{}", day.civil_weekday_name());
         let text = t.get(&key);

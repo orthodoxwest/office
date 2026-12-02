@@ -1020,6 +1020,18 @@ mod milestone_2_wiring {
     }
 
     #[test]
+    fn weekday_homily_serves_ferias_but_not_a_saint_in_the_same_week() {
+        let t = texts(&[("proper/lent-sunday-2/lesson-i-thursday", "!Matt. 15:21-28\nLenten Thursday homily.")]);
+        let mut feria = day(date(2026, 3, 12), Season::Lent);
+        feria.temporal_week_id = Some("lent-sunday-2".to_string());
+        assert!(resolve_matins_slot(&feria, "lesson-i", &t).0.contains("Lenten Thursday homily."));
+
+        let mut saint = celebrating(date(2026, 3, 12), Season::Lent, feast("st-gregory-great", Some(Category::Confessor)));
+        saint.temporal_week_id = Some("lent-sunday-2".to_string());
+        assert!(resolve_matins_slot(&saint, "lesson-i", &t).0.is_empty());
+    }
+
+    #[test]
     fn nativity_and_epiphany_octave_days_resolve_via_proper_id() {
         let days = year_days(2026);
         let dec29 = &days[Date::new(2026, 12, 29).ordinal() as usize - 1];
