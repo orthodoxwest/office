@@ -148,34 +148,37 @@ jobs:
         id: sim
         run: apps/ios/screenshots.sh devices >> "$GITHUB_OUTPUT"
 
-      # ios.yml's core, by its key, when master built one from the same inputs (this job can only
-      # read caches, so it saves none).
+      # ios.yml's core, by its key, when master built one from the same inputs (read-only restore
+      # so pull_request_target never writes PR-built artifacts into master's cache scope).
       - name: Restore the Rust core
         id: core
-        uses: actions/cache@v6.1.0
+        uses: actions/cache/restore@v6.1.0
         with:
           path: |
             apps/ios/build/OfficeCore.xcframework
             apps/ios/build/generated
             apps/ios/build/include
-          key: ios-core-sim-1.100.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'crates/**', 'apps/mobile-ffi/**', 'data/**', 'apps/office-web/static/**', 'apps/office-web/templates/**', 'apps/ios/build-core.sh') }}
+          key: ios-core-sim-1.100.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'crates/**', 'apps/mobile-ffi/**', 'data/**', 'apps/office-web/static/fonts/eb-garamond-lyrics.nmet', 'apps/ios/build-core.sh') }}
 
       # Only the simulator's target, as ios.yml.
       - name: Set up Rust
         if: steps.core.outputs.cache-hit != 'true'
-        uses: dtolnay/rust-toolchain@1.100.0
+        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc
         with:
+          toolchain: 1.100.0
           targets: aarch64-apple-ios-sim
 
-      # ios.yml's cache, by name: this job can only read caches, and under its own job's key it
-      # never found one, so its core build ran cold, 11 to 13 minutes instead of 2½.
+      # ios.yml's cache, by name: read-only so pull_request_target never mutates master's cache.
       - name: Cache Cargo
         if: steps.core.outputs.cache-hit != 'true'
         uses: Swatinem/rust-cache@v2.9.3
         with:
           shared-key: ios-simulator
+          save-if: false
 
       - name: Install XcodeGen
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
         run: brew install xcodegen
 
       - name: Build the Rust core and its Swift bindings
@@ -189,50 +192,56 @@ jobs:
         working-directory: apps/ios
         run: xcodegen generate
 
-      # ios.yml runs the tests; the screenshots need only the app.
-      # The phone boots only now, with the core built: booted at the start, it and the iPad made
-      # the toolchain, the Cargo cache and the core's build five to ten times slower. xcodebuild
-      # lists no simulator at all, only placeholders, and fails while the image is still making
-      # its simulator runtime ready (seen on macos-26 with a booting phone), so the build waits
-      # for the boot to finish. The iPad boots behind the phone's shots (screenshots.sh shoot).
-      - name: Boot the phone
-        env:
-          PHONE: ${{ steps.sim.outputs.phone }}
-        run: |
-          start=$SECONDS
-          apps/ios/screenshots.sh booted "$PHONE"
-          echo "booted after $((SECONDS - start))s of waiting"
-          xcrun simctl list runtimes
-
-      - name: Build the app
+      - name: Build the app and snapshot tests
         working-directory: apps/ios
-        env:
-          PHONE: ${{ steps.sim.outputs.phone }}
         run: |
           mkdir -p build/review
-          if ! xcodebuild build -project Office.xcodeproj -scheme Office \
-            -destination "id=$PHONE" \
+          if ! xcodebuild build-for-testing -project Office.xcodeproj -scheme Office \
+            -destination 'generic/platform=iOS Simulator' ARCHS=arm64 \
             -derivedDataPath build/dd > build/review/xcodebuild.log 2>&1; then
-            grep -E "error:|: error|FAILED|failed|Undefined symbol" build/review/xcodebuild.log | head -n 120
+            grep -E "error:|: error|FAILED|failed|Undefined symbol" build/review/xcodebuild.log | head -n 120 || true
             tail -n 40 build/review/xcodebuild.log
             exit 1
           fi
 
-      # Pillow, for the shots' blank test while they are taken (screenshots.sh) and the
-      # comparison after.
-      - name: Set up the snapshot tools
-        run: |
-          python3 -m venv "$RUNNER_TEMP/snapshots"
-          "$RUNNER_TEMP/snapshots/bin/pip" install --quiet --require-hashes --only-binary :all: \
-            -r scripts/ios-snapshots-requirements.txt
-
-      - name: Render screenshots
+      - name: Render phone and iPad screenshots via SnapshotTests
         working-directory: apps/ios
         env:
-          SNAPSHOT_PYTHON: ${{ runner.temp }}/snapshots/bin/python
           PHONE: ${{ steps.sim.outputs.phone }}
           IPAD: ${{ steps.sim.outputs.ipad }}
-        run: ./screenshots.sh shoot "$PHONE" "$IPAD" build/dd/Build/Products/Debug-iphonesimulator/Office.app build/review
+          TEST_RUNNER_TZ: America/New_York
+        run: |
+          xctestrun=$(ls build/dd/Build/Products/*.xctestrun | head -n 1)
+
+          # SnapshotTests pins appearance and Dynamic Type in-process; calling `xcrun simctl ui`
+          # right after boot stalls for 4–8+ minutes on Xcode 27 simulators.
+          ./screenshots.sh booted "$PHONE"
+          if ! xcodebuild test-without-building -xctestrun "$xctestrun" \
+            -only-testing:OfficeTests/SnapshotTests/testRenderPhoneSnapshots \
+            -testLanguage en -testRegion US \
+            -destination "id=$PHONE" > build/review/xcodebuild-phone.log 2>&1; then
+            grep -E "error:|: error|FAILED|failed|Assertion Failure" build/review/xcodebuild-phone.log | head -n 120 || true
+            tail -n 40 build/review/xcodebuild-phone.log
+            exit 1
+          fi
+          data=$(xcrun simctl get_app_container "$PHONE" org.orthodoxwest.office data)
+          cp -R "$data/tmp/review/." build/review/
+          xcrun simctl shutdown "$PHONE" || true
+
+          ./screenshots.sh booted "$IPAD"
+          if ! xcodebuild test-without-building -xctestrun "$xctestrun" \
+            -only-testing:OfficeTests/SnapshotTests/testRenderIPadSnapshots \
+            -testLanguage en -testRegion US \
+            -destination "id=$IPAD" > build/review/xcodebuild-ipad.log 2>&1; then
+            grep -E "error:|: error|FAILED|failed|Assertion Failure" build/review/xcodebuild-ipad.log | head -n 120 || true
+            tail -n 40 build/review/xcodebuild-ipad.log
+            exit 1
+          fi
+          data=$(xcrun simctl get_app_container "$IPAD" org.orthodoxwest.office data)
+          cp -R "$data/tmp/review/." build/review/
+          xcrun simctl shutdown "$IPAD" || true
+
+          ./screenshots.sh write-env "$PHONE" "$IPAD" build/review/environment.json
 
       # Only the shots that changed are taken anew: the rest keep their baselines' bytes.
       - name: Compare with the checked-in baselines

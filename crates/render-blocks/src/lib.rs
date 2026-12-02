@@ -21,11 +21,12 @@ use corpus::lines::{
 };
 use corpus::typography::{soften_drop_cap_opening, typeset};
 use liturgy::{
-    ChantScore, ElementType, OfficeElement, OfficeHour, PostureAnchor, PostureCue, RubricSpan, ScoreSpan, VoiceSpan, posture_cues_at,
-    split_words,
+    ChantScore, ElementType, INVITATORY_ANTIPHON, OfficeElement, OfficeHour, PostureAnchor, PostureCue, RubricSpan, ScoreSpan, VoiceSpan,
+    posture_cues_at, split_words,
 };
 use presentation::gloss::{
-    ANTIPHON_GLOSS, Gloss, GlossRun, ORDO_COMMEMORATION_GLOSS, POSTURE_GLOSS, PSALM_NUMBER_GLOSS, gloss_runs, heading_gloss,
+    ANTIPHON_GLOSS, Gloss, GlossRun, INVITATORY_GLOSS, ORDO_COMMEMORATION_GLOSS, POSTURE_GLOSS, PSALM_NUMBER_GLOSS, gloss_runs,
+    heading_gloss,
 };
 
 /// What a block is, which decides its paragraph style.
@@ -69,8 +70,12 @@ pub enum BlockKind {
     Paragraph,
     /// A sung line of a Marian antiphon.
     ChantLine,
-    /// A versicle; the marker is ℣. or "Blessing.".
+    /// A versicle; the marker is ℣.
     Versicle,
+    /// A blessing; the marker is "Blessing.", run in before its words in the rubrics' small red
+    /// as the Monastic Diurnal prints it (p. 147), the words on the edge the ℣/℟ lines' words
+    /// share, as the web's `.blessing-line`.
+    Blessing,
     /// A response; the marker is ℟., or empty for a short responsory's opening.
     Response,
     /// A line said by all; the marker is "All:".
@@ -109,6 +114,8 @@ pub enum RunStyle {
     Plain,
     /// The pointing asterisk between half-verses, bound to the half it ends.
     Mediant,
+    /// The flex †, and the invitatory's divisions: muted as the mediant is, but on the line.
+    Flex,
     /// The ✠ sign of the cross.
     Cross,
     /// Words quoted in a rubric for recitation, set as prayer, not rubric.
@@ -300,6 +307,9 @@ fn space_between(prev: BlockKind, prev_starts: bool, cur: &Block) -> Space {
         // A psalm after another under one antiphon, or a canticle after the opening versicles.
         (_, K::ItemLabel) => Space::Group,
         (K::Speaker, _) => Space::Line,
+        // A blessing close under the ℣ that asks it, though Matins sets the two as elements of
+        // their own (the ask is the leader's).
+        (K::Versicle, K::Blessing) => Space::Line,
         // A closing antiphon sits close under its psalm.
         (_, K::Antiphon) if cur.starts_element && psalm_end => Space::Bind,
         // An antiphon opens a group of psalmody: the threshold from what came before, the
@@ -384,6 +394,9 @@ pub fn element_blocks(elems: &[OfficeElement]) -> Vec<Block> {
         }
         i += 1;
     }
+    for block in &mut out {
+        quiet_flexes(&mut block.runs);
+    }
     space_blocks(&mut out);
     out
 }
@@ -433,6 +446,28 @@ pub fn section_heading(label: &str) -> Block {
     Block::new(BlockKind::Heading, runs)
 }
 
+/// A psalm's, canticle's or invitatory's label with its numbering and Latin
+/// incipit; none when it has no label.
+fn psalm_label(elem: &OfficeElement) -> Option<Block> {
+    if elem.label.is_empty() {
+        return None;
+    }
+    let mut runs = match elem.psalm_label_parts() {
+        Some((word, greek, "")) => vec![Run::new(word, RunStyle::Plain), Run::new(typeset(greek), RunStyle::Numeral)],
+        Some((word, greek, hebrew)) => vec![
+            Run::new(word, RunStyle::Plain),
+            Run::new(format!("{}\u{a0}", typeset(greek)), RunStyle::Numeral),
+            Run::with_quiet_gloss(typeset(hebrew), RunStyle::HebrewNumeral, Some(&PSALM_NUMBER_GLOSS)),
+        ],
+        None => text_runs(&elem.label),
+    };
+    if !elem.incipit.is_empty() {
+        runs.push(Run::new("\u{a0}· ", RunStyle::Plain));
+        runs.push(Run::with_quiet_gloss(typeset(&elem.incipit), RunStyle::Latin, Some(&presentation::gloss::PSALM_INCIPIT_GLOSS)));
+    }
+    Some(Block::new(BlockKind::ItemLabel, runs))
+}
+
 fn push_element(out: &mut Vec<Block>, elem: &OfficeElement, doxology: Option<&OfficeElement>) {
     match elem.kind {
         ElementType::Heading => out.push(section_heading(&elem.text)),
@@ -461,25 +496,8 @@ fn push_element(out: &mut Vec<Block>, elem: &OfficeElement, doxology: Option<&Of
                 let kind = if announced { BlockKind::AnnouncementNote } else { BlockKind::AntiphonNote };
                 out.push(Block { kind, ..rubric_block(&unrepeated) });
             }
-            if !elem.label.is_empty() {
-                let mut runs = match elem.psalm_label_parts() {
-                    Some((word, greek, "")) => vec![Run::new(word, RunStyle::Plain), Run::new(typeset(greek), RunStyle::Numeral)],
-                    Some((word, greek, hebrew)) => vec![
-                        Run::new(word, RunStyle::Plain),
-                        Run::new(format!("{}\u{a0}", typeset(greek)), RunStyle::Numeral),
-                        Run::with_quiet_gloss(typeset(hebrew), RunStyle::HebrewNumeral, Some(&PSALM_NUMBER_GLOSS)),
-                    ],
-                    None => text_runs(&elem.label),
-                };
-                if !elem.incipit.is_empty() {
-                    runs.push(Run::new("\u{a0}· ", RunStyle::Plain));
-                    runs.push(Run::with_quiet_gloss(
-                        typeset(&elem.incipit),
-                        RunStyle::Latin,
-                        Some(&presentation::gloss::PSALM_INCIPIT_GLOSS),
-                    ));
-                }
-                out.push(Block::new(BlockKind::ItemLabel, runs));
+            if let Some(label) = psalm_label(elem) {
+                out.push(label);
             }
             psalm_verses(out, &elem.text, &elem.postures, elem.unrepeated.as_ref().map_or(0, |u| u.words));
             if let Some(doxology) = doxology.filter(|d| !d.text.is_empty()) {
@@ -499,7 +517,46 @@ fn push_element(out: &mut Vec<Block>, elem: &OfficeElement, doxology: Option<&Of
         ElementType::Versicle | ElementType::Response | ElementType::Blessing | ElementType::Doxology | ElementType::Dialogue => {
             liturgical_block(out, &elem.text, Mode::PreserveLines, false);
         }
-        ElementType::ShortResponsory => {
+        ElementType::Invitatory => {
+            if let Some(label) = psalm_label(elem) {
+                out.push(label);
+            }
+            // The psalm's strophes are set as a psalm's verses, the first on the initial
+            // (as render-html's). The antiphon is marked "Ant." on its first saying only;
+            // its repeats are antiphons with no marker, opening where "Ant." stands.
+            let mut first_strophe = true;
+            let mut first_antiphon = true;
+            for line in elem.text.split('\n').filter(|l| !l.trim().is_empty()) {
+                match line.strip_prefix(INVITATORY_ANTIPHON) {
+                    Some(antiphon) if first_antiphon => {
+                        first_antiphon = false;
+                        let mut block = Block::marked(BlockKind::Antiphon, "Ant.", chant_runs(antiphon));
+                        block.marker_gloss = Some(&INVITATORY_GLOSS);
+                        out.push(block);
+                    }
+                    Some(antiphon) => out.push(Block::new(BlockKind::Antiphon, chant_runs(antiphon))),
+                    None if first_strophe => {
+                        first_strophe = false;
+                        let mut block = Block::new(BlockKind::Verse, cross_runs(&soften_drop_cap_opening(line), RunStyle::Plain));
+                        block.drop_cap = true;
+                        out.push(block);
+                    }
+                    None => out.push(Block::new(BlockKind::Verse, cross_runs(line, RunStyle::Plain))),
+                }
+            }
+        }
+        ElementType::Lesson => {
+            if !elem.label.is_empty() {
+                out.push(section_heading(&elem.label));
+            }
+            if !elem.incipit.is_empty() {
+                out.push(Block::new(BlockKind::ChapterRef, text_runs(&elem.incipit)));
+            }
+            let start = out.len();
+            liturgical_block(out, &elem.text, Mode::Flow, false);
+            mark_opening(out, start, |b| b.kind == BlockKind::Paragraph);
+        }
+        ElementType::ShortResponsory | ElementType::Responsory => {
             let start = out.len();
             liturgical_block(out, &elem.text, Mode::PreserveLines, true);
             mark_opening(out, start, |b| b.kind == BlockKind::Response && b.marker.is_empty());
@@ -571,6 +628,29 @@ fn cross_runs(s: &str, style: RunStyle) -> Vec<Run> {
         }
     }
     runs
+}
+
+/// Each † in plain text its own `Flex` run, muted as the web's `.flex`.
+fn quiet_flexes(runs: &mut Vec<Run>) {
+    if !runs.iter().any(|r| r.style == RunStyle::Plain && r.text.contains('†')) {
+        return;
+    }
+    let mut out = Vec::with_capacity(runs.len() + 4);
+    for run in runs.drain(..) {
+        if run.style != RunStyle::Plain || !run.text.contains('†') {
+            out.push(run);
+            continue;
+        }
+        for (i, part) in run.text.split('†').enumerate() {
+            if i > 0 {
+                out.push(Run::new("†", RunStyle::Flex));
+            }
+            if !part.is_empty() {
+                out.push(Run { text: part.to_string(), ..run.clone() });
+            }
+        }
+    }
+    *runs = out;
 }
 
 /// The pointing asterisk, a no-break space binding it to the half it ends.
@@ -747,7 +827,7 @@ fn sigil_line(kind: LineKind) -> Option<(BlockKind, &'static str)> {
     match kind {
         LineKind::Versicle => Some((BlockKind::Versicle, "℣.")),
         LineKind::Response => Some((BlockKind::Response, "℟.")),
-        LineKind::Blessing => Some((BlockKind::Versicle, "Blessing.")),
+        LineKind::Blessing => Some((BlockKind::Blessing, "Blessing.")),
         LineKind::All => Some((BlockKind::All, "All:")),
         LineKind::Prose | LineKind::Gap | LineKind::ScriptureRef => None,
     }

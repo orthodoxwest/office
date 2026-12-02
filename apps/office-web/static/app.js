@@ -638,7 +638,7 @@ function usageHabitTokens(scope, weekFirst) {
 }
 // An hour whose beacon did not arrive (no network, or no answer), said on the next that does.
 function usageMissed(scope) {
-  if (["lauds", "prime", "terce", "sext", "none", "vespers", "compline"].indexOf(scope) < 0) return;
+  if (["matins", "lauds", "prime", "terce", "sext", "none", "vespers", "compline"].indexOf(scope) < 0) return;
   try {
     localStorage.setItem(USAGE_OFFLINE_KEY, "1");
   } catch {
@@ -1210,7 +1210,7 @@ function plainClickOpensHere(e, link) {
   // for chrome without treating unknown pages as "stale yesterday".
   function documentDateSlug() {
     var pathMatch = location.pathname.match(
-      /^\/(?:lauds|prime|terce|sext|none|vespers|compline)\/(\d{4}-\d{2}-\d{2})\/?$/
+      /^\/(?:preview\/matins|lauds|prime|terce|sext|none|vespers|compline)\/(\d{4}-\d{2}-\d{2})\/?$/
     );
     if (pathMatch) {
       return pathMatch[1];
@@ -1237,6 +1237,9 @@ function plainClickOpensHere(e, link) {
   // The page's own kind of page, dated: an hour stays that hour.
   function datedHrefForPage(slug) {
     var path = location.pathname.replace(/\/$/, "");
+    if (path === "/preview/matins" || path.indexOf("/preview/matins/") === 0) {
+      return "/preview/matins/" + slug;
+    }
     var hourMatch = path.match(/^\/(lauds|prime|terce|sext|none|vespers|compline)/);
     if (hourMatch) {
       return "/" + hourMatch[1] + "/" + slug;
@@ -4476,7 +4479,7 @@ function plainClickOpensHere(e, link) {
     // tap makes the Menu's change, which takes no stills.
     // KEEP: this gate was measured on a phone (the still was lost in the
     // plainest transition a page can ask for), not guessed; no rule of ours
-    // can mend it. ux.spec.js: "the crown makes the Menu's change in an
+    // can mend it. crown-and-theme.spec.js: "the crown makes the Menu's change in an
     // Android app's own browser".
     var plain = /; wv\)/.test(navigator.userAgent || "");
     if (plain) {
@@ -5286,7 +5289,7 @@ function plainClickOpensHere(e, link) {
         var held = document.getAnimations().filter(function (a) {
           return (a.animationName || "").indexOf("crown-") === 0 && a.playState === "running";
         });
-        // KEEP (ux.spec.js: "the crown's first act is held at the turn
+        // KEEP (crown-and-theme.spec.js: "the crown's first act is held at the turn
         // where the glass has it").
         // Held where the glass has them, not where this thread last saw
         // them: these run on the compositor, which has gone on drawing
@@ -5770,7 +5773,7 @@ function plainClickOpensHere(e, link) {
       // day (no sky is played over Good Friday or All Souls), and a page
       // with a panel open over it.
       // KEEP: every one of these takes the plain path and sets no crown-
-      // class at all. ux.spec.js: "the crown plays nothing for a reader who
+      // class at all. crown-and-theme.spec.js: "the crown plays nothing for a reader who
       // asked for stillness or contrast, on a black day, or under forced
       // colours".
       if (!document.startViewTransition || (still && still.matches) || (contrast && contrast.matches) ||
@@ -5934,7 +5937,8 @@ function plainClickOpensHere(e, link) {
 // preloads, crawlers, or a scrape of the dated archive.
 (function () {
   var scope = "site";
-  var hours = ["lauds", "prime", "terce", "sext", "none", "vespers", "compline"];
+  // Matins (its preview included) is counted as an hour (presentation::usage::OFFICE_SCOPES).
+  var hours = ["matins", "lauds", "prime", "terce", "sext", "none", "vespers", "compline"];
   var hour = hours.find(function (name) { return document.body.classList.contains("page-" + name); });
   if (hour) {
     scope = hour;

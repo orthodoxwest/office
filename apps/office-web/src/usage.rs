@@ -139,7 +139,7 @@ fn eastern() -> jiff::tz::TimeZone {
 
 /// The reporting day of an instant: its civil date in America/New_York.
 fn eastern_day(now: jiff::Timestamp) -> Date {
-    let z = now.to_zoned(eastern());
+    let z = now.to_zoned_datetime(eastern());
     Date::new(i32::from(z.year()), i32::from(z.month()), i32::from(z.day()))
 }
 
@@ -288,6 +288,7 @@ CREATE TABLE IF NOT EXISTS seen (
             let r = &mut result[i];
             match scope.as_str() {
                 "site" => r.users = n,
+                "matins" => r.matins = n,
                 "ordo" => r.ordo = n,
                 "reminders" => r.reminders = n,
                 s if dimension_key(s).is_some() || build_of(s).is_some() => {
@@ -426,8 +427,8 @@ fn settle_periods(mut dimensions: Vec<String>, held: [(bool, bool); 2]) -> Vec<S
 
 /// Seconds from `now` to the start of the reporting day `days` after today's, New York's midnight.
 fn until_day(now: jiff::Timestamp, days: i64) -> i64 {
-    let z = now.to_zoned(eastern());
-    let next = z.date().checked_add(jiff::Span::new().days(days)).ok().and_then(|d| d.to_zoned(eastern()).ok());
+    let z = now.to_zoned_datetime(eastern());
+    let next = z.date().checked_add(jiff::Span::new().days(days)).ok().and_then(|d| d.to_zoned_datetime(eastern()).ok());
     next.map_or(86_400 * days, |n| (n.timestamp().as_second() - now.as_second()).max(1))
 }
 
@@ -438,7 +439,7 @@ fn until_midnight(now: jiff::Timestamp) -> i64 {
 
 /// Seconds from `now` to the end of the reporting week (Monday's start) or month.
 fn until_period_end(now: jiff::Timestamp, key: &str) -> i64 {
-    let today = now.to_zoned(eastern()).date();
+    let today = now.to_zoned_datetime(eastern()).date();
     let days = match key {
         "week" => 7 - i64::from(today.weekday().to_monday_zero_offset()),
         _ => i64::from(today.days_in_month() - today.day()) + 1,
@@ -684,7 +685,7 @@ mod tests {
     }
 
     fn eastern_at(y: i16, m: i8, d: i8, h: i8, min: i8) -> jiff::Timestamp {
-        jiff::civil::date(y, m, d).at(h, min, 0, 0).to_zoned(eastern()).unwrap().timestamp()
+        jiff::civil::date(y, m, d).at(h, min, 0, 0).to_zoned_datetime(eastern()).unwrap().timestamp()
     }
 
     fn count(store: &Store, sql: &str) -> i64 {
@@ -794,6 +795,29 @@ mod tests {
         assert_eq!(store.daily(tomorrow, 1).unwrap()[0].dimensions.get("offices:1"), Some(&1));
         // A beacon cannot claim a count of its own.
         assert!(parse_event("lauds offices:7").unwrap().dimensions.is_empty());
+    }
+
+    // Matins is counted as it is opened, its settings with it, but a reader's day and habits are
+    // read from the seven hours.
+    #[test]
+    fn matins_is_counted_beside_the_seven() {
+        let db = TempDb::new("matins");
+        let store = db.open();
+        let now = eastern_at(2026, 12, 1, 6, 0);
+        for (browser, body) in [
+            ("a", "matins prayer-form:priest chant:on visit:first version:2 timely:matins"),
+            ("a", "matins prayer-form:priest chant:on visit:first version:2"),
+            ("a", "lauds prayer-form:priest visit:first version:2"),
+            ("b", "matins prayer-form:private visit:returning version:2"),
+        ] {
+            let event = parse_event(body).unwrap();
+            store.record(now, browser, &event.scope, &event.dimensions).unwrap();
+        }
+        let row = &store.daily(now, 1).unwrap()[0];
+        let got = |scope: &str| row.dimensions.get(scope).copied().unwrap_or(0);
+        assert_eq!((row.users, row.matins, row.hours[0]), (2, 2, 1));
+        assert_eq!((got("prayer-form:priest"), got("prayer-form:private"), got("chant:on")), (1, 1, 1));
+        assert_eq!((got("offices:1"), got("new-offices:1"), got("reported:matins"), got("timely:matins")), (1, 1, 0, 0));
     }
 
     // The hours a reporting client opened are the denominator of those it opened at their time

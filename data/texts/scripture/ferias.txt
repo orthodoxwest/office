@@ -1,0 +1,1493 @@
+# Benedictine Matins Ferial Nocturn I Scripture Continuations (1611 King James Version)
+# Three-lesson weekday readings for Advent (Isaiah) and Septuagesima-Quinquagesima (Genesis).
+
+# --- Advent Week I (Isaiah 1-7) ---
+
+[advent-1-mon-i]
+# SOURCE: King James Version (1611), Isaiah 1:16-18; St. Benedict Breviary pp. 105-106
+!Isa. 1:16-18
+Wash you, make you clean; put away the evil of your doings from before mine eyes; cease to do evil; learn to do well; seek judgment, relieve the oppressed, judge the fatherless, plead for the widow. Come now, and let us reason together, saith the Lord: though your sins be as scarlet, they shall be as white as snow; though they be red like crimson, they shall be as wool.
+
+[advent-1-mon-ii]
+# SOURCE: King James Version (1611), Isaiah 1:19-23; St. Benedict Breviary p. 106
+!Isa. 1:19-23
+If ye be willing and obedient, ye shall eat the good of the land: but if ye refuse and rebel, ye shall be devoured with the sword: for the mouth of the Lord hath spoken it. How is the faithful city become an harlot! it was full of judgment; righteousness lodged in it; but now murderers. Thy silver is become dross, thy wine mixed with water: thy princes are rebellious, and companions of thieves: every one loveth gifts, and followeth after rewards: they judge not the fatherless, neither doth the cause of the widow come unto them.
+
+[advent-1-mon-iii]
+# SOURCE: King James Version (1611), Isaiah 1:24-28; St. Benedict Breviary p. 106
+!Isa. 1:24-28
+Therefore saith the Lord, the Lord of hosts, the mighty One of Israel, Ah, I will ease me of mine adversaries, and avenge me of mine enemies: and I will turn my hand upon thee, and purely purge away thy dross, and take away all thy tin: and I will restore thy judges as at the first, and thy counsellors as at the beginning: afterward thou shalt be called, The city of righteousness, the faithful city. Zion shall be redeemed with judgment, and her converts with righteousness. And the destruction of the transgressors and of the sinners shall be together, and they that forsake the Lord shall be consumed.
+
+[advent-1-tue-i]
+# SOURCE: King James Version (1611), Isaiah 2:1-4
+!Isa. 2:1-4
+The word that Isaiah the son of Amoz saw concerning Judah and Jerusalem. And it shall come to pass in the last days, that the mountain of the Lord's house shall be established in the top of the mountains, and shall be exalted above the hills; and all nations shall flow unto it. And many people shall go and say, Come ye, and let us go up to the mountain of the Lord, to the house of the God of Jacob; and he will teach us of his ways, and we will walk in his paths: for out of Zion shall go forth the law, and the word of the Lord from Jerusalem. And he shall judge among the nations, and shall rebuke many people: and they shall beat their swords into plowshares, and their spears into pruninghooks: nation shall not lift up sword against nation, neither shall they learn war any more.
+
+[advent-1-tue-ii]
+# SOURCE: King James Version (1611), Isaiah 2:5-9
+!Isa. 2:5-9
+O house of Jacob, come ye, and let us walk in the light of the Lord. Therefore thou hast forsaken thy people the house of Jacob, because they be replenished from the east, and are soothsayers like the Philistines, and they please themselves in the children of strangers. Their land also is full of silver and gold, neither is there any end of their treasures; their land is also full of horses, neither is there any end of their chariots: their land also is full of idols; they worship the work of their own hands, that which their own fingers have made: and the mean man boweth down, and the great man humbleth himself: therefore forgive them not.
+
+[advent-1-tue-iii]
+# SOURCE: King James Version (1611), Isaiah 2:10-16
+!Isa. 2:10-16
+Enter into the rock, and hide thee in the dust, for fear of the Lord, and for the glory of his majesty. The lofty looks of man shall be humbled, and the haughtiness of men shall be bowed down, and the Lord alone shall be exalted in that day. For the day of the Lord of hosts shall be upon every one that is proud and lofty, and upon every one that is lifted up; and he shall be brought low: and upon all the cedars of Lebanon, that are high and lifted up, and upon all the oaks of Bashan, and upon all the high mountains, and upon all the hills that are lifted up, and upon every high tower, and upon every fenced wall, and upon all the ships of Tarshish, and upon all pleasant pictures.
+
+[advent-1-wed-i]
+# SOURCE: King James Version (1611), Isaiah 3:1-4
+!Isa. 3:1-4
+For, behold, the Lord, the Lord of hosts, doth take away from Jerusalem and from Judah the stay and the staff, the whole stay of bread, and the whole stay of water, the mighty man, and the man of war, the judge, and the prophet, and the prudent, and the ancient, the captain of fifty, and the honourable man, and the counsellor, and the cunning artificer, and the eloquent orator. And I will give children to be their princes, and babes shall rule over them.
+
+[advent-1-wed-ii]
+# SOURCE: King James Version (1611), Isaiah 3:5-8
+!Isa. 3:5-8
+And the people shall be oppressed, every one by another, and every one by his neighbour: the child shall behave himself proudly against the ancient, and the base against the honourable. When a man shall take hold of his brother of the house of his father, saying, Thou hast clothing, be thou our ruler, and let this ruin be under thy hand: in that day shall he swear, saying, I will not be an healer; for in my house is neither bread nor clothing: make me not a ruler of the people. For Jerusalem is ruined, and Judah is fallen: because their tongue and their doings are against the Lord, to provoke the eyes of his glory.
+
+[advent-1-wed-iii]
+# SOURCE: King James Version (1611), Isaiah 3:9-11
+!Isa. 3:9-11
+The shew of their countenance doth witness against them; and they declare their sin as Sodom, they hide it not. Woe unto their soul! for they have rewarded evil unto themselves. Say ye to the righteous, that it shall be well with him: for they shall eat the fruit of their doings. Woe unto the wicked! it shall be ill with him: for the reward of his hands shall be given him.
+
+[advent-1-thu-i]
+# SOURCE: King James Version (1611), Isaiah 4:1-3
+!Isa. 4:1-3
+And in that day seven women shall take hold of one man, saying, We will eat our own bread, and wear our own apparel: only let us be called by thy name, to take away our reproach. In that day shall the branch of the Lord be beautiful and glorious, and the fruit of the earth shall be excellent and comely for them that are escaped of Israel. And it shall come to pass, that he that is left in Zion, and he that remaineth in Jerusalem, shall be called holy, even every one that is written among the living in Jerusalem.
+
+[advent-1-thu-ii]
+# SOURCE: King James Version (1611), Isaiah 5:1-4
+!Isa. 5:1-4
+Now will I sing to my wellbeloved a song of my beloved touching his vineyard. My wellbeloved hath a vineyard in a very fruitful hill: and he fenced it, and gathered out the stones thereof, and planted it with the choicest vine, and built a tower in the midst of it, and also made a winepress therein: and he looked that it should bring forth grapes, and it brought forth wild grapes. And now, O inhabitants of Jerusalem, and men of Judah, judge, I pray you, betwixt me and my vineyard. What could have been done more to my vineyard, that I have not done in it? wherefore, when I looked that it should bring forth grapes, brought it forth wild grapes?
+
+[advent-1-thu-iii]
+# SOURCE: King James Version (1611), Isaiah 5:5-7
+!Isa. 5:5-7
+And now go to; I will tell you what I will do to my vineyard: I will take away the hedge thereof, and it shall be eaten up; and break down the wall thereof, and it shall be trodden down: and I will lay it waste: it shall not be pruned, nor digged; but there shall come up briers and thorns: I will also command the clouds that they rain no rain upon it. For the vineyard of the Lord of hosts is the house of Israel, and the men of Judah his pleasant plant: and he looked for judgment, but behold oppression; for righteousness, but behold a cry.
+
+[advent-1-fri-i]
+# SOURCE: King James Version (1611), Isaiah 6:1-4
+!Isa. 6:1-4
+In the year that king Uzziah died I saw also the Lord sitting upon a throne, high and lifted up, and his train filled the temple. Above it stood the seraphims: each one had six wings; with twain he covered his face, and with twain he covered his feet, and with twain he did fly. And one cried unto another, and said, Holy, holy, holy, is the Lord of hosts: the whole earth is full of his glory. And the posts of the door moved at the voice of him that cried, and the house was filled with smoke.
+
+[advent-1-fri-ii]
+# SOURCE: King James Version (1611), Isaiah 6:5-7
+!Isa. 6:5-7
+Then said I, Woe is me! for I am undone; because I am a man of unclean lips, and I dwell in the midst of a people of unclean lips: for mine eyes have seen the King, the Lord of hosts. Then flew one of the seraphims unto me, having a live coal in his hand, which he had taken with the tongs from off the altar: and he laid it upon my mouth, and said, Lo, this hath touched thy lips; and thine iniquity is taken away, and thy sin purged.
+
+[advent-1-fri-iii]
+# SOURCE: King James Version (1611), Isaiah 6:8-10
+!Isa. 6:8-10
+Also I heard the voice of the Lord, saying, Whom shall I send, and who will go for us? Then said I, Here am I; send me. And he said, Go, and tell this people, Hear ye indeed, but understand not; and see ye indeed, but perceive not. Make the heart of this people fat, and make their ears heavy, and shut their eyes; lest they see with their eyes, and hear with their ears, and understand with their heart, and convert, and be healed.
+
+[advent-1-sat-i]
+# SOURCE: King James Version (1611), Isaiah 7:1-4
+!Isa. 7:1-4
+And it came to pass in the days of Ahaz the son of Jotham, the son of Uzziah, king of Judah, that Rezin the king of Syria, and Pekah the son of Remaliah, king of Israel, went up toward Jerusalem to war against it, but could not prevail against it. And it was told the house of David, saying, Syria is confederate with Ephraim. And his heart was moved, and the heart of his people, as the trees of the wood are moved with the wind. Then said the Lord unto Isaiah, Go forth now to meet Ahaz, thou, and Shearjashub thy son, at the end of the conduit of the upper pool in the highway of the fuller's field; and say unto him, Take heed, and be quiet; fear not, neither be fainthearted for the two tails of these smoking firebrands, for the fierce anger of Rezin with Syria, and of the son of Remaliah.
+
+[advent-1-sat-ii]
+# SOURCE: King James Version (1611), Isaiah 7:10-12
+!Isa. 7:10-12
+Moreover the Lord spake again unto Ahaz, saying, Ask thee a sign of the Lord thy God; ask it either in the depth, or in the height above. But Ahaz said, I will not ask, neither will I tempt the Lord.
+
+[advent-1-sat-iii]
+# SOURCE: King James Version (1611), Isaiah 7:13-15
+!Isa. 7:13-15
+And he said, Hear ye now, O house of David; Is it a small thing for you to weary men, but will ye weary my God also? Therefore the Lord himself shall give you a sign; Behold, a virgin shall conceive, and bear a son, and shall call his name Immanuel. Butter and honey shall he eat, that he may know to refuse the evil, and choose the good.
+
+# --- Advent Week II (Isaiah 13-25) ---
+
+[advent-2-mon-i]
+# SOURCE: King James Version (1611), Isaiah 13:1-4
+!Isa. 13:1-4
+The burden of Babylon, which Isaiah the son of Amoz did see. Lift ye up a banner upon the high mountain, exalt the voice unto them, shake the hand, that they may go into the gates of the nobles. I have commanded my sanctified ones, I have also called my mighty ones for mine anger, even them that rejoice in my highness. The noise of a multitude in the mountains, like as of a great people; a tumultuous noise of the kingdoms of nations gathered together: the Lord of hosts mustereth the host of the battle.
+
+[advent-2-mon-ii]
+# SOURCE: King James Version (1611), Isaiah 13:5-8
+!Isa. 13:5-8
+They come from a far country, from the end of heaven, even the Lord, and the weapons of his indignation, to destroy the whole land. Howl ye; for the day of the Lord is at hand; it shall come as a destruction from the Almighty. Therefore shall all hands be faint, and every man's heart shall melt: and they shall be afraid: pangs and sorrows shall take hold of them; they shall be in pain as a woman that travaileth: they shall be amazed one at another; their faces shall be as flames.
+
+[advent-2-mon-iii]
+# SOURCE: King James Version (1611), Isaiah 13:9-11
+!Isa. 13:9-11
+Behold, the day of the Lord cometh, cruel both with wrath and fierce anger, to lay the land desolate: and he shall destroy the sinners thereof out of it. For the stars of heaven and the constellations thereof shall not give their light: the sun shall be darkened in his going forth, and the moon shall not cause her light to shine. And I will punish the world for their evil, and the wicked for their iniquity; and I will cause the arrogancy of the proud to cease, and will lay low the haughtiness of the terrible.
+
+[advent-2-tue-i]
+# SOURCE: King James Version (1611), Isaiah 14:1-4
+!Isa. 14:1-4
+For the Lord will have mercy on Jacob, and will yet choose Israel, and set them in their own land: and the strangers shall be joined with them, and they shall cleave to the house of Jacob. And the people shall take them, and bring them to their place: and the house of Israel shall possess them in the land of the Lord for servants and handmaids: and they shall take them captives, whose captives they were; and they shall rule over their oppressors. And it shall come to pass in the day that the Lord shall give thee rest from thy sorrow, and from thy fear, and from the hard bondage wherein thou wast made to serve, that thou shalt take up this proverb against the king of Babylon, and say, How hath the oppressor ceased! the golden city ceased!
+
+[advent-2-tue-ii]
+# SOURCE: King James Version (1611), Isaiah 14:5-9
+!Isa. 14:5-9
+The Lord hath broken the staff of the wicked, and the sceptre of the rulers. He who smote the people in wrath with a continual stroke, he that ruled the nations in anger, is persecuted, and none hindereth. The whole earth is at rest, and is quiet: they break forth into singing. Yea, the fir trees rejoice at thee, and the cedars of Lebanon, saying, Since thou art laid down, no feller is come up against us. Hell from beneath is moved for thee to meet thee at thy coming: it stirreth up the dead for thee, even all the chief ones of the earth; it hath raised up from their thrones all the kings of the nations.
+
+[advent-2-tue-iii]
+# SOURCE: King James Version (1611), Isaiah 14:12-15
+!Isa. 14:12-15
+How art thou fallen from heaven, O Lucifer, son of the morning! how art thou cut down to the ground, which didst weaken the nations! For thou hast said in thine heart, I will ascend into heaven, I will exalt my throne above the stars of God: I will sit also upon the mount of the congregation, in the sides of the north: I will ascend above the heights of the clouds; I will be like the most High. Yet thou shalt be brought down to hell, to the sides of the pit.
+
+[advent-2-wed-i]
+# SOURCE: King James Version (1611), Isaiah 16:1-3
+!Isa. 16:1-3
+Send ye the lamb to the ruler of the land from Sela to the wilderness, unto the mount of the daughter of Zion. For it shall be, that, as a wandering bird cast out of the nest, so the daughters of Moab shall be at the fords of Arnon. Take counsel, execute judgment; make thy shadow as the night in the midst of the noonday; hide the outcasts; bewray not him that wandereth.
+
+[advent-2-wed-ii]
+# SOURCE: King James Version (1611), Isaiah 16:4, 5
+!Isa. 16:4, 5
+Let mine outcasts dwell with thee, Moab; be thou a covert to them from the face of the spoiler: for the extortioner is at an end, the spoiler ceaseth, the oppressors are consumed out of the land. And in mercy shall the throne be established: and he shall sit upon it in truth in the tabernacle of David, judging, and seeking judgment, and hasting righteousness.
+
+[advent-2-wed-iii]
+# SOURCE: King James Version (1611), Isaiah 16:6-8
+!Isa. 16:6-8
+We have heard of the pride of Moab; he is very proud: even of his haughtiness, and his pride, and his wrath: but his lies shall not be so. Therefore shall Moab howl for Moab, every one shall howl: for the foundations of Kirhareseth shall ye mourn; surely they are stricken. For the fields of Heshbon languish, and the vine of Sibmah: the lords of the heathen have broken down the principal plants thereof, they are come even unto Jazer, they wandered through the wilderness: her branches are stretched out, they are gone over the sea.
+
+[advent-2-thu-i]
+# SOURCE: King James Version (1611), Isaiah 19:1-4
+!Isa. 19:1-4
+The burden of Egypt. Behold, the Lord rideth upon a swift cloud, and shall come into Egypt: and the idols of Egypt shall be moved at his presence, and the heart of Egypt shall melt in the midst of it. And I will set the Egyptians against the Egyptians: and they shall fight every one against his brother, and every one against his neighbour; city against city, and kingdom against kingdom. And the spirit of Egypt shall fail in the midst thereof; and I will destroy the counsel thereof: and they shall seek to the idols, and to the charmers, and to them that have familiar spirits, and to the wizards. And the Egyptians will I give over into the hand of a cruel lord; and a fierce king shall rule over them, saith the Lord, the Lord of hosts.
+
+[advent-2-thu-ii]
+# SOURCE: King James Version (1611), Isaiah 19:5-8
+!Isa. 19:5-8
+And the waters shall fail from the sea, and the river shall be wasted and dried up. And they shall turn the rivers far away; and the brooks of defence shall be emptied and dried up: the reeds and flags shall wither. The paper reeds by the brooks, by the mouth of the brooks, and every thing sown by the brooks, shall wither, be driven away, and be no more. The fishers also shall mourn, and all they that cast angle into the brooks shall lament, and they that spread nets upon the waters shall languish.
+
+[advent-2-thu-iii]
+# SOURCE: King James Version (1611), Isaiah 19:11-13
+!Isa. 19:11-13
+Surely the princes of Zoan are fools, the counsel of the wise counsellors of Pharaoh is become brutish: how say ye unto Pharaoh, I am the son of the wise, the son of ancient kings? Where are they? where are thy wise men? and let them tell thee now, and let them know what the Lord of hosts hath purposed upon Egypt. The princes of Zoan are become fools, the princes of Noph are deceived; they have also seduced Egypt, even they that are the stay of the tribes thereof.
+
+[advent-2-fri-i]
+# SOURCE: King James Version (1611), Isaiah 24:1-5
+!Isa. 24:1-5
+Behold, the Lord maketh the earth empty, and maketh it waste, and turneth it upside down, and scattereth abroad the inhabitants thereof. And it shall be, as with the people, so with the priest; as with the servant, so with his master; as with the maid, so with her mistress; as with the buyer, so with the seller; as with the lender, so with the borrower; as with the taker of usury, so with the giver of usury to him. The land shall be utterly emptied, and utterly spoiled: for the Lord hath spoken this word. The earth mourneth and fadeth away, the world languisheth and fadeth away, the haughty people of the earth do languish. The earth also is defiled under the inhabitants thereof; because they have transgressed the laws, changed the ordinance, broken the everlasting covenant.
+
+[advent-2-fri-ii]
+# SOURCE: King James Version (1611), Isaiah 24:6-10
+!Isa. 24:6-10
+Therefore hath the curse devoured the earth, and they that dwell therein are desolate: therefore the inhabitants of the earth are burned, and few men left. The new wine mourneth, the vine languisheth, all the merryhearted do sigh. The mirth of tabrets ceaseth, the noise of them that rejoice endeth, the joy of the harp ceaseth. They shall not drink wine with a song; strong drink shall be bitter to them that drink it. The city of confusion is broken down: every house is shut up, that no man may come in.
+
+[advent-2-fri-iii]
+# SOURCE: King James Version (1611), Isaiah 24:11-16
+!Isa. 24:11-16
+There is a crying for wine in the streets; all joy is darkened, the mirth of the land is gone. In the city is left desolation, and the gate is smitten with destruction. When thus it shall be in the midst of the land among the people, there shall be as the shaking of an olive tree, and as the gleaning grapes when the vintage is done. They shall lift up their voice, they shall sing for the majesty of the Lord, they shall cry aloud from the sea. Wherefore glorify ye the Lord in the fires, even the name of the Lord God of Israel in the isles of the sea. From the uttermost part of the earth have we heard songs, even glory to the righteous. But I said, My leanness, my leanness, woe unto me! the treacherous dealers have dealt treacherously; yea, the treacherous dealers have dealt very treacherously.
+
+[advent-2-sat-i]
+# SOURCE: King James Version (1611), Isaiah 25:1-4
+!Isa. 25:1-4
+O Lord, thou art my God; I will exalt thee, I will praise thy name; for thou hast done wonderful things; thy counsels of old are faithfulness and truth. For thou hast made of a city an heap; of a defenced city a ruin: a palace of strangers to be no city; it shall never be built. Therefore shall the strong people glorify thee, the city of the terrible nations shall fear thee. For thou hast been a strength to the poor, a strength to the needy in his distress, a refuge from the storm, a shadow from the heat, when the blast of the terrible ones is as a storm against the wall.
+
+[advent-2-sat-ii]
+# SOURCE: King James Version (1611), Isaiah 25:6-8
+!Isa. 25:6-8
+And in this mountain shall the Lord of hosts make unto all people a feast of fat things, a feast of wines on the lees, of fat things full of marrow, of wines on the lees well refined. And he will destroy in this mountain the face of the covering cast over all people, and the vail that is spread over all nations. He will swallow up death in victory; and the Lord God will wipe away tears from off all faces; and the rebuke of his people shall he take away from off all the earth: for the Lord hath spoken it.
+
+[advent-2-sat-iii]
+# SOURCE: King James Version (1611), Isaiah 25:9-12
+!Isa. 25:9-12
+And it shall be said in that day, Lo, this is our God; we have waited for him, and he will save us: this is the Lord; we have waited for him, we will be glad and rejoice in his salvation. For in this mountain shall the hand of the Lord rest, and Moab shall be trodden down under him, even as straw is trodden down for the dunghill. And he shall spread forth his hands in the midst of them, as he that swimmeth spreadeth forth his hands to swim: and he shall bring down their pride together with the spoils of their hands. And the fortress of the high fort of thy walls shall he bring down, lay low, and bring to the ground, even to the dust.
+
+# --- Advent Week III (non-Ember weekdays: Isaiah 28, 30, 33) ---
+
+[advent-3-mon-i]
+# SOURCE: King James Version (1611), Isaiah 28:1-4
+!Isa. 28:1-4
+Woe to the crown of pride, to the drunkards of Ephraim, whose glorious beauty is a fading flower, which are on the head of the fat valleys of them that are overcome with wine! Behold, the Lord hath a mighty and strong one, which as a tempest of hail and a destroying storm, as a flood of mighty waters overflowing, shall cast down to the earth with the hand. The crown of pride, the drunkards of Ephraim, shall be trodden under feet: and the glorious beauty, which is on the head of the fat valley, shall be a fading flower, and as the hasty fruit before the summer; which when he that looketh upon it seeth, while it is yet in his hand he eateth it up.
+
+[advent-3-mon-ii]
+# SOURCE: King James Version (1611), Isaiah 28:5-8
+!Isa. 28:5-8
+In that day shall the Lord of hosts be for a crown of glory, and for a diadem of beauty, unto the residue of his people, and for a spirit of judgment to him that sitteth in judgment, and for strength to them that turn the battle to the gate. But they also have erred through wine, and through strong drink are out of the way; the priest and the prophet have erred through strong drink, they are swallowed up of wine, they are out of the way through strong drink; they err in vision, they stumble in judgment. For all tables are full of vomit and filthiness, so that there is no place clean.
+
+[advent-3-mon-iii]
+# SOURCE: King James Version (1611), Isaiah 28:16-18
+!Isa. 28:16-18
+Therefore thus saith the Lord God, Behold, I lay in Zion for a foundation a stone, a tried stone, a precious corner stone, a sure foundation: he that believeth shall not make haste. Judgment also will I lay to the line, and righteousness to the plummet: and the hail shall sweep away the refuge of lies, and the waters shall overflow the hiding place. And your covenant with death shall be disannulled, and your agreement with hell shall not stand; when the overflowing scourge shall pass through, then ye shall be trodden down by it.
+
+[advent-3-tue-i]
+# SOURCE: King James Version (1611), Isaiah 30:18-21
+!Isa. 30:18-21
+And therefore will the Lord wait, that he may be gracious unto you, and therefore will he be exalted, that he may have mercy upon you: for the Lord is a God of judgment: blessed are all they that wait for him. For the people shall dwell in Zion at Jerusalem: thou shalt weep no more: he will be very gracious unto thee at the voice of thy cry; when he shall hear it, he will answer thee. And though the Lord give you the bread of adversity, and the water of affliction, yet shall not thy teachers be removed into a corner any more, but thine eyes shall see thy teachers: and thine ears shall hear a word behind thee, saying, This is the way, walk ye in it, when ye turn to the right hand, and when ye turn to the left.
+
+[advent-3-tue-ii]
+# SOURCE: King James Version (1611), Isaiah 30:22-25
+!Isa. 30:22-25
+Ye shall defile also the covering of thy graven images of silver, and the ornament of thy molten images of gold: thou shalt cast them away as a menstruous cloth; thou shalt say unto it, Get thee hence. Then shall he give the rain of thy seed, that thou shalt sow the ground withal; and bread of the increase of the earth, and it shall be fat and plenteous: in that day shall thy cattle feed in large pastures. The oxen likewise and the young asses that ear the ground shall eat clean provender, which hath been winnowed with the shovel and with the fan. And there shall be upon every high mountain, and upon every high hill, rivers and streams of waters in the day of the great slaughter, when the towers fall.
+
+[advent-3-tue-iii]
+# SOURCE: King James Version (1611), Isaiah 30:26-28
+!Isa. 30:26-28
+Moreover the light of the moon shall be as the light of the sun, and the light of the sun shall be sevenfold, as the light of seven days, in the day that the Lord bindeth up the breach of his people, and healeth the stroke of their wound. Behold, the name of the Lord cometh from far, burning with his anger, and the burden thereof is heavy: his lips are full of indignation, and his tongue as a devouring fire: and his breath, as an overflowing stream, shall reach to the midst of the neck, to sift the nations with the sieve of vanity: and there shall be a bridle in the jaws of the people, causing them to err.
+
+[advent-3-thu-i]
+# SOURCE: King James Version (1611), Isaiah 33:1-4
+!Isa. 33:1-4
+Woe to thee that spoilest, and thou wast not spoiled; and dealest treacherously, and they dealt not treacherously with thee! when thou shalt cease to spoil, thou shalt be spoiled; and when thou shalt make an end to deal treacherously, they shall deal treacherously with thee. O Lord, be gracious unto us; we have waited for thee: be thou their arm every morning, our salvation also in the time of trouble. At the noise of the tumult the people fled; at the lifting up of thyself the nations were scattered. And your spoil shall be gathered like the gathering of the caterpiller: as the running to and fro of locusts shall he run upon them.
+
+[advent-3-thu-ii]
+# SOURCE: King James Version (1611), Isaiah 33:5-8
+!Isa. 33:5-8
+The Lord is exalted; for he dwelleth on high: he hath filled Zion with judgment and righteousness. And wisdom and knowledge shall be the stability of thy times, and strength of salvation: the fear of the Lord is his treasure. Behold, their valiant ones shall cry without: the ambassadors of peace shall weep bitterly. The highways lie waste, the wayfaring man ceaseth: he hath broken the covenant, he hath despised the cities, he regardeth no man.
+
+[advent-3-thu-iii]
+# SOURCE: King James Version (1611), Isaiah 33:13-16
+!Isa. 33:13-16
+Hear, ye that are far off, what I have done; and, ye that are near, acknowledge my might. The sinners in Zion are afraid; fearfulness hath surprised the hypocrites. Who among us shall dwell with the devouring fire? who among us shall dwell with everlasting burnings? He that walketh righteously, and speaketh uprightly; he that despiseth the gain of oppressions, that shaketh his hands from holding of bribes, that stoppeth his ears from hearing of blood, and shutteth his eyes from seeing evil; he shall dwell on high: his place of defence shall be the munitions of rocks: bread shall be given him; his waters shall be sure.
+
+# --- Advent Week IV (Isaiah 41, 42, 51, 64, 66) ---
+
+[advent-4-mon-i]
+# SOURCE: King James Version (1611), Isaiah 41:1-4
+!Isa. 41:1-4
+Keep silence before me, O islands; and let the people renew their strength: let them come near; then let them speak: let us come near together to judgment. Who raised up the righteous man from the east, called him to his foot, gave the nations before him, and made him rule over kings? he gave them as the dust to his sword, and as driven stubble to his bow. He pursued them, and passed safely; even by the way that he had not gone with his feet. Who hath wrought and done it, calling the generations from the beginning? I the Lord, the first, and with the last; I am he.
+
+[advent-4-mon-ii]
+# SOURCE: King James Version (1611), Isaiah 41:8-10
+!Isa. 41:8-10
+But thou, Israel, art my servant, Jacob whom I have chosen, the seed of Abraham my friend. Thou whom I have taken from the ends of the earth, and called thee from the chief men thereof, and said unto thee, Thou art my servant; I have chosen thee, and not cast thee away. Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee; yea, I will uphold thee with the right hand of my righteousness.
+
+[advent-4-mon-iii]
+# SOURCE: King James Version (1611), Isaiah 41:11-14
+!Isa. 41:11-14
+Behold, all they that were incensed against thee shall be ashamed and confounded: they shall be as nothing; and they that strive with thee shall perish. Thou shalt seek them, and shalt not find them, even them that contended with thee: they that war against thee shall be as nothing, and as a thing of nought. For I the Lord thy God will hold thy right hand, saying unto thee, Fear not; I will help thee. Fear not, thou worm Jacob, and ye men of Israel; I will help thee, saith the Lord, and thy redeemer, the Holy One of Israel.
+
+[advent-4-tue-i]
+# SOURCE: King James Version (1611), Isaiah 42:1-4
+!Isa. 42:1-4
+Behold my servant, whom I uphold; mine elect, in whom my soul delighteth; I have put my spirit upon him: he shall bring forth judgment to the Gentiles. He shall not cry, nor lift up, nor cause his voice to be heard in the street. A bruised reed shall he not break, and the smoking flax shall he not quench: he shall bring forth judgment unto truth. He shall not fail nor be discouraged, till he have set judgment in the earth: and the isles shall wait for his law.
+
+[advent-4-tue-ii]
+# SOURCE: King James Version (1611), Isaiah 42:5-8
+!Isa. 42:5-8
+Thus saith God the Lord, he that created the heavens, and stretched them out; he that spread forth the earth, and that which cometh out of it; he that giveth breath unto the people upon it, and spirit to them that walk therein: I the Lord have called thee in righteousness, and will hold thine hand, and will keep thee, and give thee for a covenant of the people, for a light of the Gentiles; to open the blind eyes, to bring out the prisoners from the prison, and them that sit in darkness out of the prison house. I am the Lord: that is my name: and my glory will I not give to another, neither my praise to graven images.
+
+[advent-4-tue-iii]
+# SOURCE: King James Version (1611), Isaiah 42:9-13
+!Isa. 42:9-13
+Behold, the former things are come to pass, and new things do I declare: before they spring forth I tell you of them. Sing unto the Lord a new song, and his praise from the end of the earth, ye that go down to the sea, and all that is therein; the isles, and the inhabitants thereof. Let the wilderness and the cities thereof lift up their voice, the villages that Kedar doth inhabit: let the inhabitants of the rock sing, let them shout from the top of the mountains. Let them give glory unto the Lord, and declare his praise in the islands. The Lord shall go forth as a mighty man, he shall stir up jealousy like a man of war: he shall cry, yea, roar; he shall prevail against his enemies.
+
+[advent-4-wed-i]
+# SOURCE: King James Version (1611), Isaiah 51:1-3
+!Isa. 51:1-3
+Hearken to me, ye that follow after righteousness, ye that seek the Lord: look unto the rock whence ye are hewn, and to the hole of the pit whence ye are digged. Look unto Abraham your father, and unto Sarah that bare you: for I called him alone, and blessed him, and increased him. For the Lord shall comfort Zion: he will comfort all her waste places; and he will make her wilderness like Eden, and her desert like the garden of the Lord; joy and gladness shall be found therein, thanksgiving, and the voice of melody.
+
+[advent-4-wed-ii]
+# SOURCE: King James Version (1611), Isaiah 51:4-6
+!Isa. 51:4-6
+Hearken unto me, my people; and give ear unto me, O my nation: for a law shall proceed from me, and I will make my judgment to rest for a light of the people. My righteousness is near; my salvation is gone forth, and mine arms shall judge the people; the isles shall wait upon me, and on mine arm shall they trust. Lift up your eyes to the heavens, and look upon the earth beneath: for the heavens shall vanish away like smoke, and the earth shall wax old like a garment, and they that dwell therein shall die in like manner: but my salvation shall be for ever, and my righteousness shall not be abolished.
+
+[advent-4-wed-iii]
+# SOURCE: King James Version (1611), Isaiah 51:7-11
+!Isa. 51:7-11
+Hearken unto me, ye that know righteousness, the people in whose heart is my law; fear ye not the reproach of men, neither be ye afraid of their revilings. For the moth shall eat them up like a garment, and the worm shall eat them like wool: but my righteousness shall be for ever, and my salvation from generation to generation. Awake, awake, put on strength, O arm of the Lord; awake, as in the ancient days, in the generations of old. Art thou not it that hath cut Rahab, and wounded the dragon? Art thou not it which hath dried the sea, the waters of the great deep; that hath made the depths of the sea a way for the ransomed to pass over? Therefore the redeemed of the Lord shall return, and come with singing unto Zion; and everlasting joy shall be upon their head: they shall obtain gladness and joy; and sorrow and mourning shall flee away.
+
+[advent-4-thu-i]
+# SOURCE: King James Version (1611), Isaiah 64:1-4
+!Isa. 64:1-4
+Oh that thou wouldest rend the heavens, that thou wouldest come down, that the mountains might flow down at thy presence, as when the melting fire burneth, the fire causeth the waters to boil, to make thy name known to thine adversaries, that the nations may tremble at thy presence! When thou didst terrible things which we looked not for, thou camest down, the mountains flowed down at thy presence. For since the beginning of the world men have not heard, nor perceived by the ear, neither hath the eye seen, O God, beside thee, what he hath prepared for him that waiteth for him.
+
+[advent-4-thu-ii]
+# SOURCE: King James Version (1611), Isaiah 64:5-7
+!Isa. 64:5-7
+Thou meetest him that rejoiceth and worketh righteousness, those that remember thee in thy ways: behold, thou art wroth; for we have sinned: in those is continuance, and we shall be saved. But we are all as an unclean thing, and all our righteousnesses are as filthy rags; and we all do fade as a leaf; and our iniquities, like the wind, have taken us away. And there is none that calleth upon thy name, that stirreth up himself to take hold of thee: for thou hast hid thy face from us, and hast consumed us, because of our iniquities.
+
+[advent-4-thu-iii]
+# SOURCE: King James Version (1611), Isaiah 64:8-11
+!Isa. 64:8-11
+But now, O Lord, thou art our father; we are the clay, and thou our potter; and we all are the work of thy hand. Be not wroth very sore, O Lord, neither remember iniquity for ever: behold, see, we beseech thee, we are all thy people. Thy holy cities are a wilderness, Zion is a wilderness, Jerusalem a desolation. Our holy and our beautiful house, where our fathers praised thee, is burned up with fire: and all our pleasant things are laid waste.
+
+[advent-4-fri-i]
+# SOURCE: King James Version (1611), Isaiah 66:5-8
+!Isa. 66:5-8
+Hear the word of the Lord, ye that tremble at his word; Your brethren that hated you, that cast you out for my name's sake, said, Let the Lord be glorified: but he shall appear to your joy, and they shall be ashamed. A voice of noise from the city, a voice from the temple, a voice of the Lord that rendereth recompence to his enemies. Before she travailed, she brought forth; before her pain came, she was delivered of a man child. Who hath heard such a thing? who hath seen such things? Shall the earth be made to bring forth in one day? or shall a nation be born at once? for as soon as Zion travailed, she brought forth her children.
+
+[advent-4-fri-ii]
+# SOURCE: King James Version (1611), Isaiah 66:9-12
+!Isa. 66:9-12
+Shall I bring to the birth, and not cause to bring forth? saith the Lord: shall I cause to bring forth, and shut the womb? saith thy God. Rejoice ye with Jerusalem, and be glad with her, all ye that love her: rejoice for joy with her, all ye that mourn for her: that ye may suck, and be satisfied with the breasts of her consolations; that ye may milk out, and be delighted with the abundance of her glory. For thus saith the Lord, Behold, I will extend peace to her like a river, and the glory of the Gentiles like a flowing stream: then shall ye suck, ye shall be borne upon her sides, and be dandled upon her knees.
+
+[advent-4-fri-iii]
+# SOURCE: King James Version (1611), Isaiah 66:13-16
+!Isa. 66:13-16
+As one whom his mother comforteth, so will I comfort you; and ye shall be comforted in Jerusalem. And when ye see this, your heart shall rejoice, and your bones shall flourish like an herb: and the hand of the Lord shall be known toward his servants, and his indignation toward his enemies. For, behold, the Lord will come with fire, and with his chariots like a whirlwind, to render his anger with fury, and his rebuke with flames of fire. For by fire and by his sword will the Lord plead with all flesh: and the slain of the Lord shall be many.
+
+# --- Septuagesima Week (Genesis 1-5) ---
+
+[septuagesima-mon-i]
+# SOURCE: King James Version (1611), Genesis 1:27-31; St. Benedict Breviary p. 292
+!Gen. 1:27-31
+So God created man in his own image, in the image of God created he him; male and female created he them. And God blessed them, and God said unto them, Be fruitful, and multiply, and replenish the earth, and subdue it: and have dominion over the fish of the sea, and over the fowl of the air, and over every living thing that moveth upon the earth. And God said, Behold, I have given you every herb bearing seed, which is upon the face of all the earth, and every tree, in the which is the fruit of a tree yielding seed; to you it shall be for meat. And to every beast of the earth, and to every fowl of the air, and to every thing that creepeth upon the earth, wherein there is life, I have given every green herb for meat: and it was so. And God saw every thing that he had made, and, behold, it was very good. And the evening and the morning were the sixth day.
+
+[septuagesima-mon-ii]
+# SOURCE: King James Version (1611), Genesis 2:1-6; St. Benedict Breviary pp. 292-293
+!Gen. 2:1-6
+Thus the heavens and the earth were finished, and all the host of them. And on the seventh day God ended his work which he had made; and he rested on the seventh day from all his work which he had made. And God blessed the seventh day, and sanctified it: because that in it he had rested from all his work which God created and made. These are the generations of the heavens and of the earth when they were created, in the day that the Lord God made the earth and the heavens, and every plant of the field before it was in the earth, and every herb of the field before it grew: for the Lord God had not caused it to rain upon the earth, and there was not a man to till the ground. But there went up a mist from the earth, and watered the whole face of the ground.
+
+[septuagesima-mon-iii]
+# SOURCE: King James Version (1611), Genesis 2:7-10; St. Benedict Breviary p. 293
+!Gen. 2:7-10
+And the Lord God formed man of the dust of the ground, and breathed into his nostrils the breath of life; and man became a living soul. And the Lord God planted a garden eastward in Eden; and there he put the man whom he had formed. And out of the ground made the Lord God to grow every tree that is pleasant to the sight, and good for food; the tree of life also in the midst of the garden, and the tree of knowledge of good and evil. And a river went out of Eden to water the garden; and from thence it was parted, and became into four heads.
+
+[septuagesima-tue-i]
+# SOURCE: King James Version (1611), Genesis 2:15-18; St. Benedict Breviary p. 293
+!Gen. 2:15-18
+And the Lord God took the man, and put him into the garden of Eden to dress it and to keep it. And the Lord God commanded the man, saying, Of every tree of the garden thou mayest freely eat: but of the tree of the knowledge of good and evil, thou shalt not eat of it: for in the day that thou eatest thereof thou shalt surely die. And the Lord God said, It is not good that the man should be alone; I will make him an help meet for him.
+
+[septuagesima-tue-ii]
+# SOURCE: King James Version (1611), Genesis 2:19-21
+!Gen. 2:19-21
+And out of the ground the Lord God formed every beast of the field, and every fowl of the air; and brought them unto Adam to see what he would call them: and whatsoever Adam called every living creature, that was the name thereof. And Adam gave names to all cattle, and to the fowl of the air, and to every beast of the field; but for Adam there was not found an help meet for him. And the Lord God caused a deep sleep to fall upon Adam, and he slept: and he took one of his ribs, and closed up the flesh instead thereof.
+
+[septuagesima-tue-iii]
+# SOURCE: King James Version (1611), Genesis 2:22-24
+!Gen. 2:22-24
+And the rib, which the Lord God had taken from man, made he a woman, and brought her unto the man. And Adam said, This is now bone of my bones, and flesh of my flesh: she shall be called Woman, because she was taken out of Man. Therefore shall a man leave his father and his mother, and shall cleave unto his wife: and they shall be one flesh.
+
+[septuagesima-wed-i]
+# SOURCE: King James Version (1611), Genesis 3:1-5
+!Gen. 3:1-5
+Now the serpent was more subtil than any beast of the field which the Lord God had made. And he said unto the woman, Yea, hath God said, Ye shall not eat of every tree of the garden? And the woman said unto the serpent, We may eat of the fruit of the trees of the garden: but of the fruit of the tree which is in the midst of the garden, God hath said, Ye shall not eat of it, neither shall ye touch it, lest ye die. And the serpent said unto the woman, Ye shall not surely die: for God doth know that in the day ye eat thereof, then your eyes shall be opened, and ye shall be as gods, knowing good and evil.
+
+[septuagesima-wed-ii]
+# SOURCE: King James Version (1611), Genesis 3:6-9
+!Gen. 3:6-9
+And when the woman saw that the tree was good for food, and that it was pleasant to the eyes, and a tree to be desired to make one wise, she took of the fruit thereof, and did eat, and gave also unto her husband with her; and he did eat. And the eyes of them both were opened, and they knew that they were naked; and they sewed fig leaves together, and made themselves aprons. And they heard the voice of the Lord God walking in the garden in the cool of the day: and Adam and his wife hid themselves from the presence of the Lord God amongst the trees of the garden. And the Lord God called unto Adam, and said unto him, Where art thou?
+
+[septuagesima-wed-iii]
+# SOURCE: King James Version (1611), Genesis 3:10-13
+!Gen. 3:10-13
+And he said, I heard thy voice in the garden, and I was afraid, because I was naked; and I hid myself. And he said, Who told thee that thou wast naked? Hast thou eaten of the tree, whereof I commanded thee that thou shouldest not eat? And the man said, The woman whom thou gavest to be with me, she gave me of the tree, and I did eat. And the Lord God said unto the woman, What is this that thou hast done? And the woman said, The serpent beguiled me, and I did eat.
+
+[septuagesima-thu-i]
+# SOURCE: King James Version (1611), Genesis 3:14-16
+!Gen. 3:14-16
+And the Lord God said unto the serpent, Because thou hast done this, thou art cursed above all cattle, and above every beast of the field; upon thy belly shalt thou go, and dust shalt thou eat all the days of thy life: and I will put enmity between thee and the woman, and between thy seed and her seed; it shall bruise thy head, and thou shalt bruise his heel. Unto the woman he said, I will greatly multiply thy sorrow and thy conception; in sorrow thou shalt bring forth children; and thy desire shall be to thy husband, and he shall rule over thee.
+
+[septuagesima-thu-ii]
+# SOURCE: King James Version (1611), Genesis 3:17-19
+!Gen. 3:17-19
+And unto Adam he said, Because thou hast hearkened unto the voice of thy wife, and hast eaten of the tree, of which I commanded thee, saying, Thou shalt not eat of it: cursed is the ground for thy sake; in sorrow shalt thou eat of it all the days of thy life; thorns also and thistles shall it bring forth to thee; and thou shalt eat the herb of the field; in the sweat of thy face shalt thou eat bread, till thou return unto the ground; for out of it wast thou taken: for dust thou art, and unto dust shalt thou return.
+
+[septuagesima-thu-iii]
+# SOURCE: King James Version (1611), Genesis 3:20-24
+!Gen. 3:20-24
+And Adam called his wife's name Eve; because she was the mother of all living. Unto Adam also and to his wife did the Lord God make coats of skins, and clothed them. And the Lord God said, Behold, the man is become as one of us, to know good and evil: and now, lest he put forth his hand, and take also of the tree of life, and eat, and live for ever: therefore the Lord God sent him forth from the garden of Eden, to till the ground from whence he was taken. So he drove out the man; and he placed at the east of the garden of Eden Cherubims, and a flaming sword which turned every way, to keep the way of the tree of life.
+
+[septuagesima-fri-i]
+# SOURCE: King James Version (1611), Genesis 4:1-7
+!Gen. 4:1-7
+And Adam knew Eve his wife; and she conceived, and bare Cain, and said, I have gotten a man from the Lord. And she again bare his brother Abel. And Abel was a keeper of sheep, but Cain was a tiller of the ground. And in process of time it came to pass, that Cain brought of the fruit of the ground an offering unto the Lord. And Abel, he also brought of the firstlings of his flock and of the fat thereof. And the Lord had respect unto Abel and to his offering: but unto Cain and to his offering he had not respect. And Cain was very wroth, and his countenance fell. And the Lord said unto Cain, Why art thou wroth? and why is thy countenance fallen? If thou doest well, shalt thou not be accepted? and if thou doest not well, sin lieth at the door. And unto thee shall be his desire, and thou shalt rule over him.
+
+[septuagesima-fri-ii]
+# SOURCE: King James Version (1611), Genesis 4:8-11
+!Gen. 4:8-11
+And Cain talked with Abel his brother: and it came to pass, when they were in the field, that Cain rose up against Abel his brother, and slew him. And the Lord said unto Cain, Where is Abel thy brother? And he said, I know not: Am I my brother's keeper? And he said, What hast thou done? the voice of thy brother's blood crieth unto me from the ground. And now art thou cursed from the earth, which hath opened her mouth to receive thy brother's blood from thy hand.
+
+[septuagesima-fri-iii]
+# SOURCE: King James Version (1611), Genesis 4:12-16
+!Gen. 4:12-16
+When thou tillest the ground, it shall not henceforth yield unto thee her strength; a fugitive and a vagabond shalt thou be in the earth. And Cain said unto the Lord, My punishment is greater than I can bear. Behold, thou hast driven me out this day from the face of the earth; and from thy face shall I be hid; and I shall be a fugitive and a vagabond in the earth; and it shall come to pass, that every one that findeth me shall slay me. And the Lord said unto him, Therefore whosoever slayeth Cain, vengeance shall be taken on him sevenfold. And the Lord set a mark upon Cain, lest any finding him should kill him. And Cain went out from the presence of the Lord, and dwelt in the land of Nod, on the east of Eden.
+
+[septuagesima-sat-i]
+# SOURCE: King James Version (1611), Genesis 5:1-5
+!Gen. 5:1-5
+This is the book of the generations of Adam. In the day that God created man, in the likeness of God made he him; male and female created he them; and blessed them, and called their name Adam, in the day when they were created. And Adam lived an hundred and thirty years, and begat a son in his own likeness, after his image; and called his name Seth: and the days of Adam after he had begotten Seth were eight hundred years: and he begat sons and daughters: and all the days that Adam lived were nine hundred and thirty years: and he died.
+
+[septuagesima-sat-ii]
+# SOURCE: King James Version (1611), Genesis 5:18-21
+!Gen. 5:18-21
+And Jared lived an hundred sixty and two years, and he begat Enoch: and Jared lived after he begat Enoch eight hundred years, and begat sons and daughters: and all the days of Jared were nine hundred sixty and two years: and he died. And Enoch lived sixty and five years, and begat Methuselah.
+
+[septuagesima-sat-iii]
+# SOURCE: King James Version (1611), Genesis 5:22-24
+!Gen. 5:22-24
+And Enoch walked with God after he begat Methuselah three hundred years, and begat sons and daughters: and all the days of Enoch were three hundred sixty and five years: and Enoch walked with God: and he was not; for God took him.
+
+# --- Sexagesima Week (Genesis 6-11) ---
+
+[sexagesima-mon-i]
+# SOURCE: King James Version (1611), Genesis 6:17, 18
+!Gen. 6:17, 18
+And, behold, I, even I, do bring a flood of waters upon the earth, to destroy all flesh, wherein is the breath of life, from under heaven; and every thing that is in the earth shall die. But with thee will I establish my covenant; and thou shalt come into the ark, thou, and thy sons, and thy wife, and thy sons' wives with thee.
+
+[sexagesima-mon-ii]
+# SOURCE: King James Version (1611), Genesis 6:19, 20
+!Gen. 6:19, 20
+And of every living thing of all flesh, two of every sort shalt thou bring into the ark, to keep them alive with thee; they shall be male and female. Of fowls after their kind, and of cattle after their kind, of every creeping thing of the earth after his kind, two of every sort shall come unto thee, to keep them alive.
+
+[sexagesima-mon-iii]
+# SOURCE: King James Version (1611), Genesis 6:21, 22
+!Gen. 6:21, 22
+And take thou unto thee of all food that is eaten, and thou shalt gather it to thee; and it shall be for food for thee, and for them. Thus did Noah; according to all that God commanded him, so did he.
+
+[sexagesima-tue-i]
+# SOURCE: King James Version (1611), Genesis 7:1-5
+!Gen. 7:1-5
+And the Lord said unto Noah, Come thou and all thy house into the ark; for thee have I seen righteous before me in this generation. Of every clean beast thou shalt take to thee by sevens, the male and his female: and of beasts that are not clean by two, the male and his female. Of fowls also of the air by sevens, the male and the female; to keep seed alive upon the face of all the earth. For yet seven days, and I will cause it to rain upon the earth forty days and forty nights; and every living substance that I have made will I destroy from off the face of the earth. And Noah did according unto all that the Lord commanded him.
+
+[sexagesima-tue-ii]
+# SOURCE: King James Version (1611), Genesis 7:6-10
+!Gen. 7:6-10
+And Noah was six hundred years old when the flood of waters was upon the earth. And Noah went in, and his sons, and his wife, and his sons' wives with him, into the ark, because of the waters of the flood. Of clean beasts, and of beasts that are not clean, and of fowls, and of every thing that creepeth upon the earth, there went in two and two unto Noah into the ark, the male and the female, as God had commanded Noah. And it came to pass after seven days, that the waters of the flood were upon the earth.
+
+[sexagesima-tue-iii]
+# SOURCE: King James Version (1611), Genesis 7:11-14
+!Gen. 7:11-14
+In the six hundredth year of Noah's life, in the second month, the seventeenth day of the month, the same day were all the fountains of the great deep broken up, and the windows of heaven were opened. And the rain was upon the earth forty days and forty nights. In the selfsame day entered Noah, and Shem, and Ham, and Japheth, the sons of Noah, and Noah's wife, and the three wives of his sons with them, into the ark; they, and every beast after his kind, and all the cattle after their kind, and every creeping thing that creepeth upon the earth after his kind, and every fowl after his kind, every bird of every sort.
+
+[sexagesima-wed-i]
+# SOURCE: King James Version (1611), Genesis 8:1-5
+!Gen. 8:1-5
+And God remembered Noah, and every living thing, and all the cattle that was with him in the ark: and God made a wind to pass over the earth, and the waters asswaged; the fountains also of the deep and the windows of heaven were stopped, and the rain from heaven was restrained; and the waters returned from off the earth continually: and after the end of the hundred and fifty days the waters were abated. And the ark rested in the seventh month, on the seventeenth day of the month, upon the mountains of Ararat. And the waters decreased continually until the tenth month: in the tenth month, on the first day of the month, were the tops of the mountains seen.
+
+[sexagesima-wed-ii]
+# SOURCE: King James Version (1611), Genesis 8:6-10
+!Gen. 8:6-10
+And it came to pass at the end of forty days, that Noah opened the window of the ark which he had made: and he sent forth a raven, which went forth to and fro, until the waters were dried up from off the earth. Also he sent forth a dove from him, to see if the waters were abated from off the face of the ground; but the dove found no rest for the sole of her foot, and she returned unto him into the ark, for the waters were on the face of the whole earth: then he put forth his hand, and took her, and pulled her in unto him into the ark. And he stayed yet other seven days; and again he sent forth the dove out of the ark.
+
+[sexagesima-wed-iii]
+# SOURCE: King James Version (1611), Genesis 8:11-14
+!Gen. 8:11-14
+And the dove came in to him in the evening; and, lo, in her mouth was an olive leaf pluckt off: so Noah knew that the waters were abated from off the earth. And he stayed yet other seven days; and sent forth the dove; which returned not again unto him any more. And it came to pass in the six hundredth and first year, in the first month, the first day of the month, the waters were dried up from off the earth: and Noah removed the covering of the ark, and looked, and, behold, the face of the ground was dry. And in the second month, on the seven and twentieth day of the month, was the earth dried.
+
+[sexagesima-thu-i]
+# SOURCE: King James Version (1611), Genesis 9:1-6
+!Gen. 9:1-6
+And God blessed Noah and his sons, and said unto them, Be fruitful, and multiply, and replenish the earth. And the fear of you and the dread of you shall be upon every beast of the earth, and upon every fowl of the air, upon all that moveth upon the earth, and upon all the fishes of the sea; into your hand are they delivered. Every moving thing that liveth shall be meat for you; even as the green herb have I given you all things. But flesh with the life thereof, which is the blood thereof, shall ye not eat. And surely your blood of your lives will I require; at the hand of every beast will I require it, and at the hand of man; at the hand of every man's brother will I require the life of man. Whoso sheddeth man's blood, by man shall his blood be shed: for in the image of God made he man.
+
+[sexagesima-thu-ii]
+# SOURCE: King James Version (1611), Genesis 9:8-11
+!Gen. 9:8-11
+And God spake unto Noah, and to his sons with him, saying, And I, behold, I establish my covenant with you, and with your seed after you; and with every living creature that is with you, of the fowl, of the cattle, and of every beast of the earth with you; from all that go out of the ark, to every beast of the earth. And I will establish my covenant with you; neither shall all flesh be cut off any more by the waters of a flood; neither shall there any more be a flood to destroy the earth.
+
+[sexagesima-thu-iii]
+# SOURCE: King James Version (1611), Genesis 9:12-17
+!Gen. 9:12-17
+And God said, This is the token of the covenant which I make between me and you and every living creature that is with you, for perpetual generations: I do set my bow in the cloud, and it shall be for a token of a covenant between me and the earth. And it shall come to pass, when I bring a cloud over the earth, that the bow shall be seen in the cloud: and I will remember my covenant, which is between me and you and every living creature of all flesh; and the waters shall no more become a flood to destroy all flesh. And the bow shall be in the cloud; and I will look upon it, that I may remember the everlasting covenant between God and every living creature of all flesh that is upon the earth. And God said unto Noah, This is the token of the covenant, which I have established between me and all flesh that is upon the earth.
+
+[sexagesima-fri-i]
+# SOURCE: King James Version (1611), Genesis 9:18-21
+!Gen. 9:18-21
+And the sons of Noah, that went forth of the ark, were Shem, and Ham, and Japheth: and Ham is the father of Canaan. These are the three sons of Noah: and of them was the whole earth overspread. And Noah began to be an husbandman, and he planted a vineyard: and he drank of the wine, and was drunken; and he was uncovered within his tent.
+
+[sexagesima-fri-ii]
+# SOURCE: King James Version (1611), Genesis 9:22-25
+!Gen. 9:22-25
+And Ham, the father of Canaan, saw the nakedness of his father, and told his two brethren without. And Shem and Japheth took a garment, and laid it upon both their shoulders, and went backward, and covered the nakedness of their father; and their faces were backward, and they saw not their father's nakedness. And Noah awoke from his wine, and knew what his younger son had done unto him. And he said, Cursed be Canaan; a servant of servants shall he be unto his brethren.
+
+[sexagesima-fri-iii]
+# SOURCE: King James Version (1611), Genesis 9:26-29
+!Gen. 9:26-29
+And he said, Blessed be the Lord God of Shem; and Canaan shall be his servant. God shall enlarge Japheth, and he shall dwell in the tents of Shem; and Canaan shall be his servant. And Noah lived after the flood three hundred and fifty years. And all the days of Noah were nine hundred and fifty years: and he died.
+
+[sexagesima-sat-i]
+# SOURCE: King James Version (1611), Genesis 11:1-4
+!Gen. 11:1-4
+And the whole earth was of one language, and of one speech. And it came to pass, as they journeyed from the east, that they found a plain in the land of Shinar; and they dwelt there. And they said one to another, Go to, let us make brick, and burn them throughly. And they had brick for stone, and slime had they for morter. And they said, Go to, let us build us a city and a tower, whose top may reach unto heaven; and let us make us a name, lest we be scattered abroad upon the face of the whole earth.
+
+[sexagesima-sat-ii]
+# SOURCE: King James Version (1611), Genesis 11:5-7
+!Gen. 11:5-7
+And the Lord came down to see the city and the tower, which the children of men builded. And the Lord said, Behold, the people is one, and they have all one language; and this they begin to do: and now nothing will be restrained from them, which they have imagined to do. Go to, let us go down, and there confound their language, that they may not understand one another's speech.
+
+[sexagesima-sat-iii]
+# SOURCE: King James Version (1611), Genesis 11:8, 9
+!Gen. 11:8, 9
+So the Lord scattered them abroad from thence upon the face of all the earth: and they left off to build the city. Therefore is the name of it called Babel; because the Lord did there confound the language of all the earth: and from thence did the Lord scatter them abroad upon the face of all the earth.
+
+# --- Quinquagesima Week (Genesis 12-13) ---
+
+[quinquagesima-mon-i]
+# SOURCE: King James Version (1611), Genesis 13:1-5
+!Gen. 13:1-5
+And Abram went up out of Egypt, he, and his wife, and all that he had, and Lot with him, into the south. And Abram was very rich in cattle, in silver, and in gold. And he went on his journeys from the south even to Bethel, unto the place where his tent had been at the beginning, between Bethel and Hai; unto the place of the altar, which he had made there at the first: and there Abram called on the name of the Lord. And Lot also, which went with Abram, had flocks, and herds, and tents.
+
+[quinquagesima-mon-ii]
+# SOURCE: King James Version (1611), Genesis 13:6-9
+!Gen. 13:6-9
+And the land was not able to bear them, that they might dwell together: for their substance was great, so that they could not dwell together. And there was a strife between the herdmen of Abram's cattle and the herdmen of Lot's cattle: and the Canaanite and the Perizzite dwelled then in the land. And Abram said unto Lot, Let there be no strife, I pray thee, between me and thee, and between my herdmen and thy herdmen; for we be brethren. Is not the whole land before thee? separate thyself, I pray thee, from me: if thou wilt take the left hand, then I will go to the right; or if thou depart to the right hand, then I will go to the left.
+
+[quinquagesima-mon-iii]
+# SOURCE: King James Version (1611), Genesis 13:10-15
+!Gen. 13:10-15
+And Lot lifted up his eyes, and beheld all the plain of Jordan, that it was well watered every where, before the Lord destroyed Sodom and Gomorrah, even as the garden of the Lord, like the land of Egypt, as thou comest unto Zoar. Then Lot chose him all the plain of Jordan; and Lot journeyed east: and they separated themselves the one from the other. Abram dwelled in the land of Canaan, and Lot dwelled in the cities of the plain, and pitched his tent toward Sodom. But the men of Sodom were wicked and sinners before the Lord exceedingly. And the Lord said unto Abram, after that Lot was separated from him, Lift up now thine eyes, and look from the place where thou art northward, and southward, and eastward, and westward: for all the land which thou seest, to thee will I give it, and to thy seed for ever.
+
+[quinquagesima-tue-i]
+# SOURCE: King James Version (1611), Genesis 14:13-16
+!Gen. 14:13-16
+And there came one that had escaped, and told Abram the Hebrew; for he dwelt in the plain of Mamre the Amorite, brother of Eshcol, and brother of Aner: and these were confederate with Abram. And when Abram heard that his brother was taken captive, he armed his trained servants, born in his own house, three hundred and eighteen, and pursued them unto Dan. And he divided himself against them, he and his servants, by night, and smote them, and pursued them unto Hobah, which is on the left hand of Damascus. And he brought back all the goods, and also brought again his brother Lot, and his goods, and the women also, and the people.
+
+[quinquagesima-tue-ii]
+# SOURCE: King James Version (1611), Genesis 14:17-20
+!Gen. 14:17-20
+And the king of Sodom went out to meet him after his return from the slaughter of Chedorlaomer, and of the kings that were with him, at the valley of Shaveh, which is the king's dale. And Melchizedek king of Salem brought forth bread and wine: and he was the priest of the most high God. And he blessed him, and said, Blessed be Abram of the most high God, possessor of heaven and earth: and blessed be the most high God, which hath delivered thine enemies into thy hand. And he gave him tithes of all.
+
+[quinquagesima-tue-iii]
+# SOURCE: King James Version (1611), Genesis 14:21-24
+!Gen. 14:21-24
+And the king of Sodom said unto Abram, Give me the persons, and take the goods to thyself. And Abram said to the king of Sodom, I have lift up mine hand unto the Lord, the most high God, the possessor of heaven and earth, that I will not take from a thread even to a shoelatchet, and that I will not take any thing that is thine, lest thou shouldest say, I have made Abram rich: save only that which the young men have eaten, and the portion of the men which went with me, Aner, Eshcol, and Mamre; let them take their portion.
+
+# --- November Week I (Ezekiel) ---
+
+[november-1-mon-i]
+# SOURCE: King James Version (1611), Ezekiel 2:1-4
+!Ezek. 2:1-4
+And he said unto me, Son of man, stand upon thy feet, and I will speak unto thee. And the spirit entered into me when he spake unto me, and set me upon my feet, that I heard him that spake unto me. And he said unto me, Son of man, I send thee to the children of Israel, to a rebellious nation that hath rebelled against me: they and their fathers have transgressed against me, even unto this very day. For they are impudent children and stiffhearted. I do send thee unto them; and thou shalt say unto them, Thus saith the Lord God.
+
+[november-1-mon-ii]
+# SOURCE: King James Version (1611), Ezekiel 2:5-7
+!Ezek. 2:5-7
+And they, whether they will hear, or whether they will forbear, (for they are a rebellious house,) yet shall know that there hath been a prophet among them. And thou, son of man, be not afraid of them, neither be afraid of their words, though briers and thorns be with thee, and thou dost dwell among scorpions: be not afraid of their words, nor be dismayed at their looks, though they be a rebellious house. And thou shalt speak my words unto them, whether they will hear, or whether they will forbear: for they are most rebellious.
+
+[november-1-mon-iii]
+# SOURCE: King James Version (1611), Ezekiel 2:8-10
+!Ezek. 2:8-10
+But thou, son of man, hear what I say unto thee; Be not thou rebellious like that rebellious house: open thy mouth, and eat that I give thee. And when I looked, behold, an hand was sent unto me; and, lo, a roll of a book was therein; and he spread it before me; and it was written within and without: and there was written therein lamentations, and mourning, and woe.
+
+[november-1-tue-i]
+# SOURCE: King James Version (1611), Ezekiel 3:1-4
+!Ezek. 3:1-4
+Moreover he said unto me, Son of man, eat that thou findest; eat this roll, and go speak unto the house of Israel. So I opened my mouth, and he caused me to eat that roll. And he said unto me, Son of man, cause thy belly to eat, and fill thy bowels with this roll that I give thee. Then did I eat it; and it was in my mouth as honey for sweetness. And he said unto me, Son of man, go, get thee unto the house of Israel, and speak with my words unto them.
+
+[november-1-tue-ii]
+# SOURCE: King James Version (1611), Ezekiel 3:5-8
+!Ezek. 3:5-8
+For thou art not sent to a people of a strange speech and of an hard language, but to the house of Israel; not to many people of a strange speech and of an hard language, whose words thou canst not understand. Surely, had I sent thee to them, they would have hearkened unto thee. But the house of Israel will not hearken unto thee; for they will not hearken unto me: for all the house of Israel are impudent and hardhearted. Behold, I have made thy face strong against their faces, and thy forehead strong against their foreheads.
+
+[november-1-tue-iii]
+# SOURCE: King James Version (1611), Ezekiel 3:9-11
+!Ezek. 3:9-11
+As an adamant harder than flint have I made thy forehead: fear them not, neither be dismayed at their looks, though they be a rebellious house. Moreover he said unto me, Son of man, all my words that I shall speak unto thee receive in thine heart, and hear with thine ears. And go, get thee to them of the captivity, unto the children of thy people, and speak unto them, and tell them, Thus saith the Lord God; whether they will hear, or whether they will forbear.
+
+[november-1-wed-i]
+# SOURCE: King James Version (1611), Ezekiel 7:1-4
+!Ezek. 7:1-4
+Moreover the word of the Lord came unto me, saying, Also, thou son of man, thus saith the Lord God unto the land of Israel; An end, the end is come upon the four corners of the land. Now is the end come upon thee, and I will send mine anger upon thee, and will judge thee according to thy ways, and will recompense upon thee all thine abominations. And mine eye shall not spare thee, neither will I have pity: but I will recompense thy ways upon thee, and thine abominations shall be in the midst of thee: and ye shall know that I am the Lord.
+
+[november-1-wed-ii]
+# SOURCE: King James Version (1611), Ezekiel 7:5-8
+!Ezek. 7:5-8
+Thus saith the Lord God; An evil, an only evil, behold, is come. An end is come, the end is come: it watcheth for thee; behold, it is come. The morning is come unto thee, O thou that dwellest in the land: the time is come, the day of trouble is near, and not the sounding again of the mountains. Now will I shortly pour out my fury upon thee, and accomplish mine anger upon thee: and I will judge thee according to thy ways, and will recompense thee for all thine abominations.
+
+[november-1-wed-iii]
+# SOURCE: King James Version (1611), Ezekiel 7:9-12
+!Ezek. 7:9-12
+And mine eye shall not spare, neither will I have pity: I will recompense thee according to thy ways and thine abominations that are in the midst of thee; and ye shall know that I am the Lord that smiteth. Behold the day, behold, it is come: the morning is gone forth; the rod hath blossomed, pride hath budded. Violence is risen up into a rod of wickedness: none of them shall remain, nor of their multitude, nor of any of theirs: neither shall there be wailing for them. The time is come, the day draweth near: let not the buyer rejoice, nor the seller mourn: for wrath is upon all the multitude thereof.
+
+[november-1-thu-i]
+# SOURCE: King James Version (1611), Ezekiel 11:14-16
+!Ezek. 11:14-16
+Again the word of the Lord came unto me, saying, Son of man, thy brethren, even thy brethren, the men of thy kindred, and all the house of Israel wholly, are they unto whom the inhabitants of Jerusalem have said, Get you far from the Lord: unto us is this land given in possession. Therefore say, Thus saith the Lord God; Although I have cast them far off among the heathen, and although I have scattered them among the countries, yet will I be to them as a little sanctuary in the countries where they shall come.
+
+[november-1-thu-ii]
+# SOURCE: King James Version (1611), Ezekiel 11:17-19
+!Ezek. 11:17-19
+Therefore say, Thus saith the Lord God; I will even gather you from the people, and assemble you out of the countries where ye have been scattered, and I will give you the land of Israel. And they shall come thither, and they shall take away all the detestable things thereof and all the abominations thereof from thence. And I will give them one heart, and I will put a new spirit within you; and I will take the stony heart out of their flesh, and will give them an heart of flesh:
+
+[november-1-thu-iii]
+# SOURCE: King James Version (1611), Ezekiel 11:20, 21
+!Ezek. 11:20, 21
+That they may walk in my statutes, and keep mine ordinances, and do them: and they shall be my people, and I will be their God. But as for them whose heart walketh after the heart of their detestable things and their abominations, I will recompense their way upon their own heads, saith the Lord God.
+
+[november-1-fri-i]
+# SOURCE: King James Version (1611), Ezekiel 18:1-4
+!Ezek. 18:1-4
+The word of the Lord came unto me again, saying, What mean ye, that ye use this proverb concerning the land of Israel, saying, The fathers have eaten sour grapes, and the children's teeth are set on edge? As I live, saith the Lord God, ye shall not have occasion any more to use this proverb in Israel. Behold, all souls are mine; as the soul of the father, so also the soul of the son is mine: the soul that sinneth, it shall die.
+
+[november-1-fri-ii]
+# SOURCE: King James Version (1611), Ezekiel 18:20-23
+!Ezek. 18:20-23
+The soul that sinneth, it shall die. The son shall not bear the iniquity of the father, neither shall the father bear the iniquity of the son: the righteousness of the righteous shall be upon him, and the wickedness of the wicked shall be upon him. But if the wicked will turn from all his sins that he hath committed, and keep all my statutes, and do that which is lawful and right, he shall surely live, he shall not die. All his transgressions that he hath committed, they shall not be mentioned unto him: in his righteousness that he hath done he shall live. Have I any pleasure at all that the wicked should die? saith the Lord God: and not that he should return from his ways, and live?
+
+[november-1-fri-iii]
+# SOURCE: King James Version (1611), Ezekiel 18:30-32
+!Ezek. 18:30-32
+Therefore I will judge you, O house of Israel, every one according to his ways, saith the Lord God. Repent, and turn yourselves from all your transgressions; so iniquity shall not be your ruin. Cast away from you all your transgressions, whereby ye have transgressed; and make you a new heart and a new spirit: for why will ye die, O house of Israel? For I have no pleasure in the death of him that dieth, saith the Lord God: wherefore turn yourselves, and live ye.
+
+[november-1-sat-i]
+# SOURCE: King James Version (1611), Ezekiel 33:1-5
+!Ezek. 33:1-5
+Again the word of the Lord came unto me, saying, Son of man, speak to the children of thy people, and say unto them, When I bring the sword upon a land, if the people of the land take a man of their coasts, and set him for their watchman: if when he seeth the sword come upon the land, he blow the trumpet, and warn the people; then whosoever heareth the sound of the trumpet, and taketh not warning; if the sword come, and take him away, his blood shall be upon his own head. He heard the sound of the trumpet, and took not warning; his blood shall be upon him. But he that taketh warning shall deliver his soul.
+
+[november-1-sat-ii]
+# SOURCE: King James Version (1611), Ezekiel 33:7-9
+!Ezek. 33:7-9
+So thou, O son of man, I have set thee a watchman unto the house of Israel; therefore thou shalt hear the word at my mouth, and warn them from me. When I say unto the wicked, O wicked man, thou shalt surely die; if thou dost not speak to warn the wicked from his way, that wicked man shall die in his iniquity; but his blood will I require at thine hand. Nevertheless, if thou warn the wicked of his way to turn from it; if he do not turn from his way, he shall die in his iniquity; but thou hast delivered thy soul.
+
+[november-1-sat-iii]
+# SOURCE: King James Version (1611), Ezekiel 33:10-12
+!Ezek. 33:10-12
+Therefore, O thou son of man, speak unto the house of Israel; Thus ye speak, saying, If our transgressions and our sins be upon us, and we pine away in them, how should we then live? Say unto them, As I live, saith the Lord God, I have no pleasure in the death of the wicked; but that the wicked turn from his way and live: turn ye, turn ye from your evil ways; for why will ye die, O house of Israel? Therefore, thou son of man, say unto the children of thy people, The righteousness of the righteous shall not deliver him in the day of his transgression: as for the wickedness of the wicked, he shall not fall thereby in the day that he turneth from his wickedness; neither shall the righteous be able to live for his righteousness in the day that he sinneth.
+
+# --- November Week II (Ezekiel 34-47) ---
+
+[november-2-mon-i]
+# SOURCE: King James Version (1611), Ezekiel 34:1-4
+!Ezek. 34:1-4
+And the word of the Lord came unto me, saying, Son of man, prophesy against the shepherds of Israel, prophesy, and say unto them, Thus saith the Lord God unto the shepherds; Woe be to the shepherds of Israel that do feed themselves! should not the shepherds feed the flocks? Ye eat the fat, and ye clothe you with the wool, ye kill them that are fed: but ye feed not the flock. The diseased have ye not strengthened, neither have ye healed that which was sick, neither have ye bound up that which was broken, neither have ye brought again that which was driven away, neither have ye sought that which was lost; but with force and with cruelty have ye ruled them.
+
+[november-2-mon-ii]
+# SOURCE: King James Version (1611), Ezekiel 34:11-14
+!Ezek. 34:11-14
+For thus saith the Lord God; Behold, I, even I, will both search my sheep, and seek them out. As a shepherd seeketh out his flock in the day that he is among his sheep that are scattered; so will I seek out my sheep, and will deliver them out of all places where they have been scattered in the cloudy and dark day. And I will bring them out from the people, and gather them from the countries, and will bring them to their own land, and feed them upon the mountains of Israel by the rivers, and in all the inhabited places of the country. I will feed them in a good pasture, and upon the high mountains of Israel shall their fold be: there shall they lie in a good fold, and in a fat pasture shall they feed upon the mountains of Israel.
+
+[november-2-mon-iii]
+# SOURCE: King James Version (1611), Ezekiel 34:15-17
+!Ezek. 34:15-17
+I will feed my flock, and I will cause them to lie down, saith the Lord God. I will seek that which was lost, and bring again that which was driven away, and will bind up that which was broken, and will strengthen that which was sick: but I will destroy the fat and the strong; I will feed them with judgment. And as for you, O my flock, thus saith the Lord God; Behold, I judge between cattle and cattle, between the rams and the he goats.
+
+[november-2-tue-i]
+# SOURCE: King James Version (1611), Ezekiel 36:22-24
+!Ezek. 36:22-24
+Therefore say unto the house of Israel, Thus saith the Lord God; I do not this for your sakes, O house of Israel, but for mine holy name's sake, which ye have profaned among the heathen, whither ye went. And I will sanctify my great name, which was profaned among the heathen, which ye have profaned in the midst of them; and the heathen shall know that I am the Lord, saith the Lord God, when I shall be sanctified in you before their eyes. For I will take you from among the heathen, and gather you out of all countries, and will bring you into your own land.
+
+[november-2-tue-ii]
+# SOURCE: King James Version (1611), Ezekiel 36:25-27
+!Ezek. 36:25-27
+Then will I sprinkle clean water upon you, and ye shall be clean: from all your filthiness, and from all your idols, will I cleanse you. A new heart also will I give you, and a new spirit will I put within you: and I will take away the stony heart out of your flesh, and I will give you an heart of flesh. And I will put my spirit within you, and cause you to walk in my statutes, and ye shall keep my judgments, and do them.
+
+[november-2-tue-iii]
+# SOURCE: King James Version (1611), Ezekiel 36:28-31
+!Ezek. 36:28-31
+And ye shall dwell in the land that I gave to your fathers; and ye shall be my people, and I will be your God. I will also save you from all your uncleannesses: and I will call for the corn, and will increase it, and lay no famine upon you. And I will multiply the fruit of the tree, and the increase of the field, that ye shall receive no more reproach of famine among the heathen. Then shall ye remember your own evil ways, and your doings that were not good, and shall lothe yourselves in your own sight for your iniquities and for your abominations.
+
+[november-2-fri-i]
+# SOURCE: King James Version (1611), Ezekiel 44:1-3
+!Ezek. 44:1-3
+Then he brought me back the way of the gate of the outward sanctuary which looketh toward the east; and it was shut. Then said the Lord unto me; This gate shall be shut, it shall not be opened, and no man shall enter in by it; because the Lord, the God of Israel, hath entered in by it, therefore it shall be shut. It is for the prince; the prince, he shall sit in it to eat bread before the Lord; he shall enter by the way of the porch of that gate, and shall go out by the way of the same.
+
+[november-2-fri-ii]
+# SOURCE: King James Version (1611), Ezekiel 44:4-6
+!Ezek. 44:4-6
+Then brought he me the way of the north gate before the house: and I looked, and, behold, the glory of the Lord filled the house of the Lord: and I fell upon my face. And the Lord said unto me, Son of man, mark well, and behold with thine eyes, and hear with thine ears all that I say unto thee concerning all the ordinances of the house of the Lord, and all the laws thereof; and mark well the entering in of the house, with every going forth of the sanctuary. And thou shalt say to the rebellious, even to the house of Israel, Thus saith the Lord God; O ye house of Israel, let it suffice you of all your abominations.
+
+[november-2-fri-iii]
+# SOURCE: King James Version (1611), Ezekiel 44:15-17
+!Ezek. 44:15-17
+But the priests the Levites, the sons of Zadok, that kept the charge of my sanctuary when the children of Israel went astray from me, they shall come near to me to minister unto me, and they shall stand before me to offer unto me the fat and the blood, saith the Lord God: they shall enter into my sanctuary, and they shall come near to my table, to minister unto me, and they shall keep my charge. And it shall come to pass, that when they enter in at the gates of the inner court, they shall be clothed with linen garments; and no wool shall come upon them, whiles they minister in the gates of the inner court, and within.
+
+# --- November Week III (Daniel) ---
+
+[november-3-mon-i]
+# SOURCE: King James Version (1611), Daniel 2:31-35
+!Dan. 2:31-35
+Thou, O king, sawest, and behold a great image. This great image, whose brightness was excellent, stood before thee; and the form thereof was terrible. This image's head was of fine gold, his breast and his arms of silver, his belly and his thighs of brass, his legs of iron, his feet part of iron and part of clay. Thou sawest till that a stone was cut out without hands, which smote the image upon his feet that were of iron and clay, and brake them to pieces. Then was the iron, the clay, the brass, the silver, and the gold, broken to pieces together, and became like the chaff of the summer threshingfloors; and the wind carried them away, that no place was found for them: and the stone that smote the image became a great mountain, and filled the whole earth.
+
+[november-3-mon-ii]
+# SOURCE: King James Version (1611), Daniel 2:36-40
+!Dan. 2:36-40
+This is the dream; and we will tell the interpretation thereof before the king. Thou, O king, art a king of kings: for the God of heaven hath given thee a kingdom, power, and strength, and glory. And wheresoever the children of men dwell, the beasts of the field and the fowls of the heaven hath he given into thine hand, and hath made thee ruler over them all. Thou art this head of gold. And after thee shall arise another kingdom inferior to thee, and another third kingdom of brass, which shall bear rule over all the earth. And the fourth kingdom shall be strong as iron: forasmuch as iron breaketh in pieces and subdueth all things: and as iron that breaketh all these, shall it break in pieces and bruise.
+
+[november-3-mon-iii]
+# SOURCE: King James Version (1611), Daniel 2:44-46
+!Dan. 2:44-46
+And in the days of these kings shall the God of heaven set up a kingdom, which shall never be destroyed: and the kingdom shall not be left to other people, but it shall break in pieces and consume all these kingdoms, and it shall stand for ever. Forasmuch as thou sawest that the stone was cut out of the mountain without hands, and that it brake in pieces the iron, the brass, the clay, the silver, and the gold; the great God hath made known to the king what shall come to pass hereafter: and the dream is certain, and the interpretation thereof sure. Then the king Nebuchadnezzar fell upon his face, and worshipped Daniel, and commanded that they should offer an oblation and sweet odours unto him.
+
+[november-3-tue-i]
+# SOURCE: King James Version (1611), Daniel 3:14-18
+!Dan. 3:14-18
+Nebuchadnezzar spake and said unto them, Is it true, O Shadrach, Meshach, and Abednego, do not ye serve my gods, nor worship the golden image which I have set up? Now if ye be ready that at what time ye hear the sound of the cornet, flute, harp, sackbut, psaltery, and dulcimer, and all kinds of musick, ye fall down and worship the image which I have made; well: but if ye worship not, ye shall be cast the same hour into the midst of a burning fiery furnace; and who is that God that shall deliver you out of my hands? Shadrach, Meshach, and Abednego, answered and said to the king, O Nebuchadnezzar, we are not careful to answer thee in this matter. If it be so, our God whom we serve is able to deliver us from the burning fiery furnace, and he will deliver us out of thine hand, O king. But if not, be it known unto thee, O king, that we will not serve thy gods, nor worship the golden image which thou hast set up.
+
+[november-3-tue-ii]
+# SOURCE: King James Version (1611), Daniel 3:19-23
+!Dan. 3:19-23
+Then was Nebuchadnezzar full of fury, and the form of his visage was changed against Shadrach, Meshach, and Abednego: therefore he spake, and commanded that they should heat the furnace one seven times more than it was wont to be heated. And he commanded the most mighty men that were in his army to bind Shadrach, Meshach, and Abednego, and to cast them into the burning fiery furnace. Then these men were bound in their coats, their hosen, and their hats, and their other garments, and were cast into the midst of the burning fiery furnace. Therefore because the king's commandment was urgent, and the furnace exceeding hot, the flame of the fire slew those men that took up Shadrach, Meshach, and Abednego. And these three men, Shadrach, Meshach, and Abednego, fell down bound into the midst of the burning fiery furnace.
+
+[november-3-tue-iii]
+# SOURCE: King James Version (1611), Daniel 3:24-27
+!Dan. 3:24-27
+Then Nebuchadnezzar the king was astonied, and rose up in haste, and spake, and said unto his counsellors, Did not we cast three men bound into the midst of the fire? They answered and said unto the king, True, O king. He answered and said, Lo, I see four men loose, walking in the midst of the fire, and they have no hurt; and the form of the fourth is like the Son of God. Then Nebuchadnezzar came near to the mouth of the burning fiery furnace, and spake, and said, Shadrach, Meshach, and Abednego, ye servants of the most high God, come forth, and come hither. Then Shadrach, Meshach, and Abednego, came forth of the midst of the fire. And the princes, governors, and captains, and the king's counsellors, being gathered together, saw these men, upon whose bodies the fire had no power, nor was an hair of their head singed, neither were their coats changed, nor the smell of fire had passed on them.
+
+[november-3-wed-i]
+# SOURCE: King James Version (1611), Daniel 5:1-5
+!Dan. 5:1-5
+Belshazzar the king made a great feast to a thousand of his lords, and drank wine before the thousand. Belshazzar, whiles he tasted the wine, commanded to bring the golden and silver vessels which his father Nebuchadnezzar had taken out of the temple which was in Jerusalem; that the king, and his princes, his wives, and his concubines, might drink therein. Then they brought the golden vessels that were taken out of the temple of the house of God which was at Jerusalem; and the king, and his princes, his wives, and his concubines, drank in them. They drank wine, and praised the gods of gold, and of silver, of brass, of iron, of wood, and of stone. In the same hour came forth fingers of a man's hand, and wrote over against the candlestick upon the plaister of the wall of the king's palace: and the king saw the part of the hand that wrote.
+
+[november-3-wed-ii]
+# SOURCE: King James Version (1611), Daniel 5:22-25
+!Dan. 5:22-25
+And thou his son, O Belshazzar, hast not humbled thine heart, though thou knewest all this; but hast lifted up thyself against the Lord of heaven; and they have brought the vessels of his house before thee, and thou, and thy lords, thy wives, and thy concubines, have drunk wine in them; and thou hast praised the gods of silver, and gold, of brass, iron, wood, and stone, which see not, nor hear, nor know: and the God in whose hand thy breath is, and whose are all thy ways, hast thou not glorified: then was the part of the hand sent from him; and this writing was written. And this is the writing that was written, MENE, MENE, TEKEL, UPHARSIN.
+
+[november-3-wed-iii]
+# SOURCE: King James Version (1611), Daniel 5:26-30
+!Dan. 5:26-30
+This is the interpretation of the thing: MENE; God hath numbered thy kingdom, and finished it. TEKEL; Thou art weighed in the balances, and art found wanting. PERES; Thy kingdom is divided, and given to the Medes and Persians. Then commanded Belshazzar, and they clothed Daniel with scarlet, and put a chain of gold about his neck, and made a proclamation concerning him, that he should be the third ruler in the kingdom. In that night was Belshazzar the king of the Chaldeans slain.
+
+[november-3-thu-i]
+# SOURCE: King James Version (1611), Daniel 6:10-13
+!Dan. 6:10-13
+Now when Daniel knew that the writing was signed, he went into his house; and his windows being open in his chamber toward Jerusalem, he kneeled upon his knees three times a day, and prayed, and gave thanks before his God, as he did aforetime. Then these men assembled, and found Daniel praying and making supplication before his God. Then they came near, and spake before the king concerning the king's decree; Hast thou not signed a decree, that every man that shall ask a petition of any God or man within thirty days, save of thee, O king, shall be cast into the den of lions? The king answered and said, The thing is true, according to the law of the Medes and Persians, which altereth not. Then answered they and said before the king, That Daniel, which is of the children of the captivity of Judah, regardeth not thee, O king, nor the decree that thou hast signed, but maketh his petition three times a day.
+
+[november-3-thu-ii]
+# SOURCE: King James Version (1611), Daniel 6:16-19
+!Dan. 6:16-19
+Then the king commanded, and they brought Daniel, and cast him into the den of lions. Now the king spake and said unto Daniel, Thy God whom thou servest continually, he will deliver thee. And a stone was brought, and laid upon the mouth of the den; and the king sealed it with his own signet, and with the signet of his lords; that the purpose might not be changed concerning Daniel. Then the king went to his palace, and passed the night fasting: neither were instruments of musick brought before him: and his sleep went from him. Then the king arose very early in the morning, and went in haste unto the den of lions.
+
+[november-3-thu-iii]
+# SOURCE: King James Version (1611), Daniel 6:20-23
+!Dan. 6:20-23
+And when he came to the den, he cried with a lamentable voice unto Daniel: and the king spake and said to Daniel, O Daniel, servant of the living God, is thy God, whom thou servest continually, able to deliver thee from the lions? Then said Daniel unto the king, O king, live for ever. My God hath sent his angel, and hath shut the lions' mouths, that they have not hurt me: forasmuch as before him innocency was found in me; and also before thee, O king, have I done no hurt. Then was the king exceeding glad for him, and commanded that they should take Daniel up out of the den. So Daniel was taken up out of the den, and no manner of hurt was found upon him, because he believed in his God.
+
+[november-3-fri-i]
+# SOURCE: King James Version (1611), Daniel 7:9-11
+!Dan. 7:9-11
+I beheld till the thrones were cast down, and the Ancient of days did sit, whose garment was white as snow, and the hair of his head like the pure wool: his throne was like the fiery flame, and his wheels as burning fire. A fiery stream issued and came forth from before him: thousand thousands ministered unto him, and ten thousand times ten thousand stood before him: the judgment was set, and the books were opened. I beheld then because of the voice of the great words which the horn spake: I beheld even till the beast was slain, and his body destroyed, and given to the burning flame.
+
+[november-3-fri-ii]
+# SOURCE: King James Version (1611), Daniel 7:13-15
+!Dan. 7:13-15
+I saw in the night visions, and, behold, one like the Son of man came with the clouds of heaven, and came to the Ancient of days, and they brought him near before him. And there was given him dominion, and glory, and a kingdom, that all people, nations, and languages, should serve him: his dominion is an everlasting dominion, which shall not pass away, and his kingdom that which shall not be destroyed. I Daniel was grieved in my spirit in the midst of my body, and the visions of my head troubled me.
+
+[november-3-fri-iii]
+# SOURCE: King James Version (1611), Daniel 7:16-18
+!Dan. 7:16-18
+I came near unto one of them that stood by, and asked him the truth of all this. So he told me, and made me know the interpretation of the things. These great beasts, which are four, are four kings, which shall arise out of the earth. But the saints of the most High shall take the kingdom, and possess the kingdom for ever, even for ever and ever.
+
+[november-3-sat-i]
+# SOURCE: King James Version (1611), Daniel 9:1-4
+!Dan. 9:1-4
+In the first year of Darius the son of Ahasuerus, of the seed of the Medes, which was made king over the realm of the Chaldeans; in the first year of his reign I Daniel understood by books the number of the years, whereof the word of the Lord came to Jeremiah the prophet, that he would accomplish seventy years in the desolations of Jerusalem. And I set my face unto the Lord God, to seek by prayer and supplications, with fasting, and sackcloth, and ashes: and I prayed unto the Lord my God, and made my confession, and said, O Lord, the great and dreadful God, keeping the covenant and mercy to them that love him, and to them that keep his commandments.
+
+[november-3-sat-ii]
+# SOURCE: King James Version (1611), Daniel 9:17-19
+!Dan. 9:17-19
+Now therefore, O our God, hear the prayer of thy servant, and his supplications, and cause thy face to shine upon thy sanctuary that is desolate, for the Lord's sake. O my God, incline thine ear, and hear; open thine eyes, and behold our desolations, and the city which is called by thy name: for we do not present our supplications before thee for our righteousnesses, but for thy great mercies. O Lord, hear; O Lord, forgive; O Lord, hearken and do; defer not, for thine own sake, O my God: for thy city and thy people are called by thy name.
+
+[november-3-sat-iii]
+# SOURCE: King James Version (1611), Daniel 9:24-26
+!Dan. 9:24-26
+Seventy weeks are determined upon thy people and upon thy holy city, to finish the transgression, and to make an end of sins, and to make reconciliation for iniquity, and to bring in everlasting righteousness, and to seal up the vision and prophecy, and to anoint the most Holy. Know therefore and understand, that from the going forth of the commandment to restore and to build Jerusalem unto the Messiah the Prince shall be seven weeks, and threescore and two weeks: the street shall be built again, and the wall, even in troublous times. And after threescore and two weeks shall Messiah be cut off, but not for himself: and the people of the prince that shall come shall destroy the city and the sanctuary; and the end thereof shall be with a flood, and unto the end of the war desolations are determined.
+
+# --- November Week IV (Minor Prophets: Hosea, Joel, Amos, Obadiah, Jonah, Micah) ---
+
+[november-4-mon-i]
+# SOURCE: King James Version (1611), Hosea 4:1-3
+!Hosea 4:1-3
+Hear the word of the Lord, ye children of Israel: for the Lord hath a controversy with the inhabitants of the land, because there is no truth, nor mercy, nor knowledge of God in the land. By swearing, and lying, and killing, and stealing, and committing adultery, they break out, and blood toucheth blood. Therefore shall the land mourn, and every one that dwelleth therein shall languish, with the beasts of the field, and with the fowls of heaven; yea, the fishes of the sea also shall be taken away.
+
+[november-4-mon-ii]
+# SOURCE: King James Version (1611), Hosea 6:1-3
+!Hosea 6:1-3
+Come, and let us return unto the Lord: for he hath torn, and he will heal us; he hath smitten, and he will bind us up. After two days will he revive us: in the third day he will raise us up, and we shall live in his sight. Then shall we know, if we follow on to know the Lord: his going forth is prepared as the morning; and he shall come unto us as the rain, as the latter and former rain unto the earth.
+
+[november-4-mon-iii]
+# SOURCE: King James Version (1611), Hosea 14:1-4
+!Hosea 14:1-4
+O Israel, return unto the Lord thy God; for thou hast fallen by thine iniquity. Take with you words, and turn to the Lord: say unto him, Take away all iniquity, and receive us graciously: so will we render the calves of our lips. Asshur shall not save us; we will not ride upon horses: neither will we say any more to the work of our hands, Ye are our gods: for in thee the fatherless findeth mercy. I will heal their backsliding, I will love them freely: for mine anger is turned away from him.
+
+[november-4-tue-i]
+# SOURCE: King James Version (1611), Joel 2:1-3
+!Joel 2:1-3
+Blow ye the trumpet in Zion, and sound an alarm in my holy mountain: let all the inhabitants of the land tremble: for the day of the Lord cometh, for it is nigh at hand; a day of darkness and of gloominess, a day of clouds and of thick darkness, as the morning spread upon the mountains: a great people and a strong; there hath not been ever the like, neither shall be any more after it, even to the years of many generations. A fire devoureth before them; and behind them a flame burneth: the land is as the garden of Eden before them, and behind them a desolate wilderness; yea, and nothing shall escape them.
+
+[november-4-tue-ii]
+# SOURCE: King James Version (1611), Joel 2:12-14
+!Joel 2:12-14
+Therefore also now, saith the Lord, turn ye even to me with all your heart, and with fasting, and with weeping, and with mourning: and rend your heart, and not your garments, and turn unto the Lord your God: for he is gracious and merciful, slow to anger, and of great kindness, and repenteth him of the evil. Who knoweth if he will return and repent, and leave a blessing behind him; even a meat offering and a drink offering unto the Lord your God?
+
+[november-4-tue-iii]
+# SOURCE: King James Version (1611), Joel 2:28-32
+!Joel 2:28-32
+And it shall come to pass afterward, that I will pour out my spirit upon all flesh; and your sons and your daughters shall prophesy, your old men shall dream dreams, your young men shall see visions: and also upon the servants and upon the handmaids in those days will I pour out my spirit. And I will shew wonders in the heavens and in the earth, blood, and fire, and pillars of smoke. The sun shall be turned into darkness, and the moon into blood, before the great and the terrible day of the Lord come. And it shall come to pass, that whosoever shall call on the name of the Lord shall be delivered: for in mount Zion and in Jerusalem shall be deliverance, as the Lord hath said, and in the remnant whom the Lord shall call.
+
+[november-4-wed-i]
+# SOURCE: King James Version (1611), Amos 1:1-4
+!Amos 1:1-4
+The words of Amos, who was among the herdmen of Tekoa, which he saw concerning Israel in the days of Uzziah king of Judah, and in the days of Jeroboam the son of Joash king of Israel, two years before the earthquake. And he said, The Lord will roar from Zion, and utter his voice from Jerusalem; and the habitations of the shepherds shall mourn, and the top of Carmel shall wither. Thus saith the Lord; For three transgressions of Damascus, and for four, I will not turn away the punishment thereof; because they have threshed Gilead with threshing instruments of iron: but I will send a fire into the house of Hazael, which shall devour the palaces of Benhadad.
+
+[november-4-wed-ii]
+# SOURCE: King James Version (1611), Amos 5:14-17
+!Amos 5:14-17
+Seek good, and not evil, that ye may live: and so the Lord, the God of hosts, shall be with you, as ye have spoken. Hate the evil, and love the good, and establish judgment in the gate: it may be that the Lord God of hosts will be gracious unto the remnant of Joseph. Therefore the Lord, the God of hosts, the Lord, saith thus; Wailing shall be in all streets; and they shall say in all the highways, Alas! alas! and they shall call the husbandman to mourning, and such as are skilful of lamentation to wailing. And in all vineyards shall be wailing: for I will pass through thee, saith the Lord.
+
+[november-4-wed-iii]
+# SOURCE: King James Version (1611), Amos 9:11-15
+!Amos 9:11-15
+In that day will I raise up the tabernacle of David that is fallen, and close up the breaches thereof; and I will raise up his ruins, and I will build it as in the days of old: that they may possess the remnant of Edom, and of all the heathen, which are called by my name, saith the Lord that doeth this. Behold, the days come, saith the Lord, that the plowman shall overtake the reaper, and the treader of grapes him that soweth seed; and the mountains shall drop sweet wine, and all the hills shall melt. And I will bring again the captivity of my people of Israel, and they shall build the waste cities, and inhabit them; and they shall plant vineyards, and drink the wine thereof; they shall also make gardens, and eat the fruit of them. And I will plant them upon their land, and they shall no more be pulled up out of their land which I have given them, saith the Lord thy God.
+
+[november-4-thu-i]
+# SOURCE: King James Version (1611), Obadiah 1:1-4
+!Obad. 1:1-4
+The vision of Obadiah. Thus saith the Lord God concerning Edom; We have heard a rumour from the Lord, and an ambassador is sent among the heathen, Arise ye, and let us rise up against her in battle. Behold, I have made thee small among the heathen: thou art greatly despised. The pride of thine heart hath deceived thee, thou that dwellest in the clefts of the rock, whose habitation is high; that saith in his heart, Who shall bring me down to the ground? Though thou exalt thyself as the eagle, and though thou set thy nest among the stars, thence will I bring thee down, saith the Lord.
+
+[november-4-thu-ii]
+# SOURCE: King James Version (1611), Obadiah 1:15-17
+!Obad. 1:15-17
+For the day of the Lord is near upon all the heathen: as thou hast done, it shall be done unto thee: thy reward shall return upon thine own head. For as ye have drunk upon my holy mountain, so shall all the heathen drink continually, yea, they shall drink, and they shall swallow down, and they shall be as though they had not been. But upon mount Zion shall be deliverance, and there shall be holiness; and the house of Jacob shall possess their possessions.
+
+[november-4-thu-iii]
+# SOURCE: King James Version (1611), Obadiah 1:19-21
+!Obad. 1:19-21
+And they of the south shall possess the mount of Esau; and they of the plain the Philistines: and they shall possess the fields of Ephraim, and the fields of Samaria: and Benjamin shall possess Gilead. And the captivity of this host of the children of Israel shall possess that of the Canaanites, even unto Zarephath; and the captivity of Jerusalem, which is in Sepharad, shall possess the cities of the south. And saviours shall come up on mount Zion to judge the mount of Esau; and the kingdom shall be the Lord's.
+
+[november-4-fri-i]
+# SOURCE: King James Version (1611), Jonah 1:1-4
+!Jonah 1:1-4
+Now the word of the Lord came unto Jonah the son of Amittai, saying, Arise, go to Nineveh, that great city, and cry against it; for their wickedness is come up before me. But Jonah rose up to flee unto Tarshish from the presence of the Lord, and went down to Joppa; and he found a ship going to Tarshish: so he paid the fare thereof, and went down into it, to go with them unto Tarshish from the presence of the Lord. But the Lord sent out a great wind into the sea, and there was a mighty tempest in the sea, so that the ship was like to be broken.
+
+[november-4-fri-ii]
+# SOURCE: King James Version (1611), Jonah 3:1-5
+!Jonah 3:1-5
+And the word of the Lord came unto Jonah the second time, saying, Arise, go unto Nineveh, that great city, and preach unto it the preaching that I bid thee. So Jonah arose, and went unto Nineveh, according to the word of the Lord. Now Nineveh was an exceeding great city of three days' journey. And Jonah began to enter into the city a day's journey, and he cried, and said, Yet forty days, and Nineveh shall be overthrown. So the people of Nineveh believed God, and proclaimed a fast, and put on sackcloth, from the greatest of them even to the least of them.
+
+[november-4-fri-iii]
+# SOURCE: King James Version (1611), Jonah 3:8-10
+!Jonah 3:8-10
+But let man and beast be covered with sackcloth, and cry mightily unto God: yea, let them turn every one from his evil way, and from the violence that is in their hands. Who can tell if God will turn and repent, and turn away from his fierce anger, that we perish not? And God saw their works, that they turned from their evil way; and God repented of the evil, that he had said that he would do unto them; and he did it not.
+
+[november-4-sat-i]
+# SOURCE: King James Version (1611), Micah 1:1-4
+!Mic. 1:1-4
+The word of the Lord that came to Micah the Morasthite in the days of Jotham, Ahaz, and Hezekiah, kings of Judah, which he saw concerning Samaria and Jerusalem. Hear, all ye people; hearken, O earth, and all that therein is: and let the Lord God be witness against you, the Lord from his holy temple. For, behold, the Lord cometh forth out of his place, and will come down, and tread upon the high places of the earth. And the mountains shall be molten under him, and the valleys shall be cleft, as wax before the fire, and as the waters that are poured down a steep place.
+
+[november-4-sat-ii]
+# SOURCE: King James Version (1611), Micah 5:2-4
+!Mic. 5:2-4
+But thou, Bethlehem Ephratah, though thou be little among the thousands of Judah, yet out of thee shall he come forth unto me that is to be ruler in Israel; whose goings forth have been from of old, from everlasting. Therefore will he give them up, until the time that she which travaileth hath brought forth: then the remnant of his brethren shall return unto the children of Israel. And he shall stand and feed in the strength of the Lord, in the majesty of the name of the Lord his God; and they shall abide: for now shall he be great unto the ends of the earth.
+
+[november-4-sat-iii]
+# SOURCE: King James Version (1611), Micah 7:18-20
+!Mic. 7:18-20
+Who is a God like unto thee, that pardoneth iniquity, and passeth by the transgression of the remnant of his heritage? he retaineth not his anger for ever, because he delighteth in mercy. He will turn again, he will have compassion upon us; he will subdue our iniquities; and thou wilt cast all their sins into the depths of the sea. Thou wilt perform the truth to Jacob, and the mercy to Abraham, which thou hast sworn unto our fathers from the days of old.
+
+# --- November Week V (Minor Prophets: Nahum, Habakkuk, Zephaniah, Haggai, Zechariah, Malachi) ---
+
+[november-5-mon-i]
+# SOURCE: King James Version (1611), Nahum 1:1-4
+!Nah. 1:1-4
+The burden of Nineveh. The book of the vision of Nahum the Elkoshite. God is jealous, and the Lord revengeth; the Lord revengeth, and is furious; the Lord will take vengeance on his adversaries, and he reserveth wrath for his enemies. The Lord is slow to anger, and great in power, and will not at all acquit the wicked: the Lord hath his way in the whirlwind and in the storm, and the clouds are the dust of his feet. He rebuketh the sea, and maketh it dry, and drieth up all the rivers: Bashan languisheth, and Carmel, and the flower of Lebanon languisheth.
+
+[november-5-mon-ii]
+# SOURCE: King James Version (1611), Nahum 1:5-8
+!Nah. 1:5-8
+The mountains quake at him, and the hills melt, and the earth is burned at his presence, yea, the world, and all that dwell therein. Who can stand before his indignation? and who can abide in the fierceness of his anger? his fury is poured out like fire, and the rocks are thrown down by him. The Lord is good, a strong hold in the day of trouble; and he knoweth them that trust in him. But with an overrunning flood he will make an utter end of the place thereof, and darkness shall pursue his enemies.
+
+[november-5-mon-iii]
+# SOURCE: King James Version (1611), Nahum 1:13-15
+!Nah. 1:13-15
+For now will I break his yoke from off thee, and will burst thy bonds in sunder. And the Lord hath given a commandment concerning thee, that no more of thy name be sown: out of the house of thy gods will I cut off the graven image and the molten image: I will make thy grave; for thou art vile. Behold upon the mountains the feet of him that bringeth good tidings, that publisheth peace! O Judah, keep thy solemn feasts, perform thy vows: for the wicked shall no more pass through thee; he is utterly cut off.
+
+[november-5-tue-i]
+# SOURCE: King James Version (1611), Habakkuk 1:1-4
+!Hab. 1:1-4
+The burden which Habakkuk the prophet did see. O Lord, how long shall I cry, and thou wilt not hear! even cry out unto thee of violence, and thou wilt not save! Why dost thou shew me iniquity, and cause me to behold grievance? for spoiling and violence are before me: and there are that raise up strife and contention. Therefore the law is slacked, and judgment doth never go forth: for the wicked doth compass about the righteous; therefore wrong judgment proceedeth.
+
+[november-5-tue-ii]
+# SOURCE: King James Version (1611), Habakkuk 2:1-4
+!Hab. 2:1-4
+I will stand upon my watch, and set me upon the tower, and will watch to see what he will say unto me, and what I shall answer when I am reproved. And the Lord answered me, and said, Write the vision, and make it plain upon tables, that he may run that readeth it. For the vision is yet for an appointed time, but at the end it shall speak, and not lie: though it tarry, wait for it; because it will surely come, it will not tarry. Behold, his soul which is lifted up is not upright in him: but the just shall live by his faith.
+
+[november-5-tue-iii]
+# SOURCE: King James Version (1611), Habakkuk 3:17-19
+!Hab. 3:17-19
+Although the fig tree shall not blossom, neither shall fruit be in the vines; the labour of the olive shall fail, and the fields shall yield no meat; the flock shall be cut off from the fold, and there shall be no herd in the stalls: yet I will rejoice in the Lord, I will joy in the God of my salvation. The Lord God is my strength, and he will make my feet like hinds' feet, and he will make me to walk upon mine high places.
+
+[november-5-wed-i]
+# SOURCE: King James Version (1611), Zephaniah 1:1-3
+!Zeph. 1:1-3
+The word of the Lord which came unto Zephaniah the son of Cushi, the son of Gedaliah, the son of Amariah, the son of Hizkiah, in the days of Josiah the son of Amon, king of Judah. I will utterly consume all things from off the land, saith the Lord. I will consume man and beast; I will consume the fowls of the heaven, and the fishes of the sea, and the stumblingblocks with the wicked; and I will cut off man from off the land, saith the Lord.
+
+[november-5-wed-ii]
+# SOURCE: King James Version (1611), Zephaniah 1:14-16
+!Zeph. 1:14-16
+The great day of the Lord is near, it is near, and hasteth greatly, even the voice of the day of the Lord: the mighty man shall cry there bitterly. That day is a day of wrath, a day of trouble and distress, a day of wasteness and desolation, a day of darkness and gloominess, a day of clouds and thick darkness, a day of the trumpet and alarm against the fenced cities, and against the high towers.
+
+[november-5-wed-iii]
+# SOURCE: King James Version (1611), Zephaniah 3:14-17
+!Zeph. 3:14-17
+Sing, O daughter of Zion; shout, O Israel; be glad and rejoice with all the heart, O daughter of Jerusalem. The Lord hath taken away thy judgments, he hath cast out thine enemy: the king of Israel, even the Lord, is in the midst of thee: thou shalt not see evil any more. In that day it shall be said to Jerusalem, Fear thou not: and to Zion, Let not thine hands be slack. The Lord thy God in the midst of thee is mighty; he will save, he will rejoice over thee with joy; he will rest in his love, he will joy over thee with singing.
+
+[november-5-thu-i]
+# SOURCE: King James Version (1611), Haggai 1:1-4
+!Hag. 1:1-4
+In the second year of Darius the king, in the sixth month, in the first day of the month, came the word of the Lord by Haggai the prophet unto Zerubbabel the son of Shealtiel, governor of Judah, and to Joshua the son of Josedech, the high priest, saying, Thus speaketh the Lord of hosts, saying, This people say, The time is not come, the time that the Lord's house should be built. Then came the word of the Lord by Haggai the prophet, saying, Is it time for you, O ye, to dwell in your cieled houses, and this house lie waste?
+
+[november-5-thu-ii]
+# SOURCE: King James Version (1611), Haggai 2:4-7
+!Hag. 2:4-7
+Yet now be strong, O Zerubbabel, saith the Lord; and be strong, O Joshua, son of Josedech, the high priest; and be strong, all ye people of the land, saith the Lord, and work: for I am with you, saith the Lord of hosts: according to the word that I covenanted with you when ye came out of Egypt, so my spirit remaineth among you: fear ye not. For thus saith the Lord of hosts; Yet once, it is a little while, and I will shake the heavens, and the earth, and the sea, and the dry land; and I will shake all nations, and the desire of all nations shall come: and I will fill this house with glory, saith the Lord of hosts.
+
+[november-5-thu-iii]
+# SOURCE: King James Version (1611), Haggai 2:8, 9
+!Hag. 2:8, 9
+The silver is mine, and the gold is mine, saith the Lord of hosts. The glory of this latter house shall be greater than of the former, saith the Lord of hosts: and in this place will I give peace, saith the Lord of hosts.
+
+[november-5-fri-i]
+# SOURCE: King James Version (1611), Zechariah 1:1-4
+!Zech. 1:1-4
+In the eighth month, in the second year of Darius, came the word of the Lord unto Zechariah, the son of Berechiah, the son of Iddo the prophet, saying, The Lord hath been sore displeased with your fathers. Therefore say thou unto them, Thus saith the Lord of hosts; Turn ye unto me, saith the Lord of hosts, and I will turn unto you, saith the Lord of hosts. Be ye not as your fathers, unto whom the former prophets have cried, saying, Thus saith the Lord of hosts; Turn ye now from your evil ways, and from your evil doings: but they did not hear, nor hearken unto me, saith the Lord.
+
+[november-5-fri-ii]
+# SOURCE: King James Version (1611), Zechariah 2:10-13
+!Zech. 2:10-13
+Sing and rejoice, O daughter of Zion: for, lo, I come, and I will dwell in the midst of thee, saith the Lord. And many nations shall be joined to the Lord in that day, and shall be my people: and I will dwell in the midst of thee, and thou shalt know that the Lord of hosts hath sent me unto thee. And the Lord shall inherit Judah his portion in the holy land, and shall choose Jerusalem again. Be silent, O all flesh, before the Lord: for he is raised up out of his holy habitation.
+
+[november-5-fri-iii]
+# SOURCE: King James Version (1611), Zechariah 9:9, 10
+!Zech. 9:9, 10
+Rejoice greatly, O daughter of Zion; shout, O daughter of Jerusalem: behold, thy King cometh unto thee: he is just, and having salvation; lowly, and riding upon an ass, and upon a colt the foal of an ass. And I will cut off the chariot from Ephraim, and the horse from Jerusalem, and the battle bow shall be cut off: and he shall speak peace unto the heathen: and his dominion shall be from sea even to sea, and from the river even to the ends of the earth.
+
+[november-5-sat-i]
+# SOURCE: King James Version (1611), Malachi 1:1-4
+!Mal. 1:1-4
+The burden of the word of the Lord to Israel by Malachi. I have loved you, saith the Lord. Yet ye say, Wherein hast thou loved us? Was not Esau Jacob's brother? saith the Lord: yet I loved Jacob, and I hated Esau, and laid his mountains and his heritage waste for the dragons of the wilderness. Whereas Edom saith, We are impoverished, but we will return and build the desolate places; thus saith the Lord of hosts, They shall build, but I will throw down; and they shall call them, The border of wickedness, and, The people against whom the Lord hath indignation for ever.
+
+[november-5-sat-ii]
+# SOURCE: King James Version (1611), Malachi 3:1-4
+!Mal. 3:1-4
+Behold, I will send my messenger, and he shall prepare the way before me: and the Lord, whom ye seek, shall suddenly come to his temple, even the messenger of the covenant, whom ye delight in: behold, he shall come, saith the Lord of hosts. But who may abide the day of his coming? and who shall stand when he appeareth? for he is like a refiner's fire, and like fullers' sope: and he shall sit as a refiner and purifier of silver: and he shall purify the sons of Levi, and purge them as gold and silver, that they may offer unto the Lord an offering in righteousness. Then shall the offering of Judah and Jerusalem be pleasant unto the Lord, as in the days of old, and as in former years.
+
+[november-5-sat-iii]
+# SOURCE: King James Version (1611), Malachi 4:1-3
+!Mal. 4:1-3
+For, behold, the day cometh, that shall burn as an oven; and all the proud, yea, and all that do wickedly, shall be stubble: and the day that cometh shall burn them up, saith the Lord of hosts, that it shall leave them neither root nor branch. But unto you that fear my name shall the Sun of righteousness arise with healing in his wings; and ye shall go forth, and grow up as calves of the stall. And ye shall tread down the wicked; for they shall be ashes under the soles of your feet in the day that I shall do this, saith the Lord of hosts.
+
+# --- Epiphany Week I (1 Corinthians) ---
+
+[epiphany-1-mon-i]
+# SOURCE: King James Version (1611), 1 Corinthians 2:1-5
+!1 Cor. 2:1-5
+And I, brethren, when I came to you, came not with excellency of speech or of wisdom, declaring unto you the testimony of God. For I determined not to know any thing among you, save Jesus Christ, and him crucified. And I was with you in weakness, and in fear, and in much trembling. And my speech and my preaching was not with enticing words of man's wisdom, but in demonstration of the Spirit and of power: that your faith should not stand in the wisdom of men, but in the power of God.
+
+[epiphany-1-mon-ii]
+# SOURCE: King James Version (1611), 1 Corinthians 2:6-9
+!1 Cor. 2:6-9
+Howbeit we speak wisdom among them that are perfect: yet not the wisdom of this world, nor of the princes of this world, that come to nought: but we speak the wisdom of God in a mystery, even the hidden wisdom, which God ordained before the world unto our glory: which none of the princes of this world knew: for had they known it, they would not have crucified the Lord of glory. But as it is written, Eye hath not seen, nor ear heard, neither have entered into the heart of man, the things which God hath prepared for them that love him.
+
+[epiphany-1-mon-iii]
+# SOURCE: King James Version (1611), 1 Corinthians 2:10-12
+!1 Cor. 2:10-12
+But God hath revealed them unto us by his Spirit: for the Spirit searcheth all things, yea, the deep things of God. For what man knoweth the things of a man, save the spirit of man which is in him? even so the things of God knoweth no man, but the Spirit of God. Now we have received, not the spirit of the world, but the spirit which is of God; that we might know the things that are freely given to us of God.
+
+[epiphany-1-tue-i]
+# SOURCE: King James Version (1611), 1 Corinthians 3:1-5
+!1 Cor. 3:1-5
+And I, brethren, could not speak unto you as unto spiritual, but as unto carnal, even as unto babes in Christ. I have fed you with milk, and not with meat: for hitherto ye were not able to bear it, neither yet now are ye able. For ye are yet carnal: for whereas there is among you envying, and strife, and divisions, are ye not carnal, and walk as men? For while one saith, I am of Paul; and another, I am of Apollos; are ye not carnal? Who then is Paul, and who is Apollos, but ministers by whom ye believed, even as the Lord gave to every man?
+
+[epiphany-1-tue-ii]
+# SOURCE: King James Version (1611), 1 Corinthians 3:6-10
+!1 Cor. 3:6-10
+I have planted, Apollos watered; but God gave the increase. So then neither is he that planteth any thing, neither he that watereth; but God that giveth the increase. Now he that planteth and he that watereth are one: and every man shall receive his own reward according to his own labour. For we are labourers together with God: ye are God's husbandry, ye are God's building. According to the grace of God which is given unto me, as a wise masterbuilder, I have laid the foundation, and another buildeth thereon. But let every man take heed how he buildeth thereupon.
+
+[epiphany-1-tue-iii]
+# SOURCE: King James Version (1611), 1 Corinthians 3:11-15
+!1 Cor. 3:11-15
+For other foundation can no man lay than that is laid, which is Jesus Christ. Now if any man build upon this foundation gold, silver, precious stones, wood, hay, stubble; every man's work shall be made manifest: for the day shall declare it, because it shall be revealed by fire; and the fire shall try every man's work of what sort it is. If any man's work abide which he hath built thereupon, he shall receive a reward. If any man's work shall be burned, he shall suffer loss: but he himself shall be saved; yet so as by fire.
+
+[epiphany-1-wed-i]
+# SOURCE: King James Version (1611), 1 Corinthians 4:1-4
+!1 Cor. 4:1-4
+Let a man so account of us, as of the ministers of Christ, and stewards of the mysteries of God. Moreover it is required in stewards, that a man be found faithful. But with me it is a very small thing that I should be judged of you, or of man's judgment: yea, I judge not mine own self. For I know nothing by myself; yet am I not hereby justified: but he that judgeth me is the Lord.
+
+[epiphany-1-wed-ii]
+# SOURCE: King James Version (1611), 1 Corinthians 4:5-7
+!1 Cor. 4:5-7
+Therefore judge nothing before the time, until the Lord come, who both will bring to light the hidden things of darkness, and will make manifest the counsels of the hearts: and then shall every man have praise of God. And these things, brethren, I have in a figure transferred to myself and to Apollos for your sakes; that ye might learn in us not to think of men above that which is written, that no one of you be puffed up for one against another. For who maketh thee to differ from another? and what hast thou that thou didst not receive? now if thou didst receive it, why dost thou glory, as if thou hadst not received it?
+
+[epiphany-1-wed-iii]
+# SOURCE: King James Version (1611), 1 Corinthians 4:14-17
+!1 Cor. 4:14-17
+I write not these things to shame you, but as my beloved sons I warn you. For though ye have ten thousand instructors in Christ, yet have ye not many fathers: for in Christ Jesus I have begotten you through the gospel. Wherefore I beseech you, be ye followers of me. For this cause have I sent unto you Timotheus, who is my beloved son, and faithful in the Lord, who shall bring you into remembrance of my ways which be in Christ, as I teach every where in every church.
+
+[epiphany-1-thu-i]
+# SOURCE: King James Version (1611), 1 Corinthians 6:1-4
+!1 Cor. 6:1-4
+Dare any of you, having a matter against another, go to law before the unjust, and not before the saints? Do ye not know that the saints shall judge the world? and if the world shall be judged by you, are ye unworthy to judge the smallest matters? Know ye not that we shall judge angels? how much more things that pertain to this life? If then ye have judgments of things pertaining to this life, set them to judge who are least esteemed in the church.
+
+[epiphany-1-thu-ii]
+# SOURCE: King James Version (1611), 1 Corinthians 6:12-15
+!1 Cor. 6:12-15
+All things are lawful unto me, but all things are not expedient: all things are lawful for me, but I will not be brought under the power of any. Meats for the belly, and the belly for meats: but God shall destroy both it and them. Now the body is not for fornication, but for the Lord; and the Lord for the body. And God hath both raised up the Lord, and will also raise up us by his own power. Know ye not that your bodies are the members of Christ? shall I then take the members of Christ, and make them the members of an harlot? God forbid.
+
+[epiphany-1-thu-iii]
+# SOURCE: King James Version (1611), 1 Corinthians 6:18-20
+!1 Cor. 6:18-20
+Flee fornication. Every sin that a man doeth is without the body; but he that committeth fornication sinneth against his own body. What? know ye not that your body is the temple of the Holy Ghost which is in you, which ye have of God, and ye are not your own? For ye are bought with a price: therefore glorify God in your body, and in your spirit, which are God's.
+
+[epiphany-1-fri-i]
+# SOURCE: King James Version (1611), 1 Corinthians 12:1-6
+!1 Cor. 12:1-6
+Now concerning spiritual gifts, brethren, I would not have you ignorant. Ye know that ye were Gentiles, carried away unto these dumb idols, even as ye were led. Wherefore I give you to understand, that no man speaking by the Spirit of God calleth Jesus accursed: and that no man can say that Jesus is the Lord, but by the Holy Ghost. Now there are diversities of gifts, but the same Spirit. And there are differences of administrations, but the same Lord. And there are diversities of operations, but it is the same God which worketh all in all.
+
+[epiphany-1-fri-ii]
+# SOURCE: King James Version (1611), 1 Corinthians 12:7-11
+!1 Cor. 12:7-11
+But the manifestation of the Spirit is given to every man to profit withal. For to one is given by the Spirit the word of wisdom; to another the word of knowledge by the same Spirit; to another faith by the same Spirit; to another the gifts of healing by the same Spirit; to another the working of miracles; to another prophecy; to another discerning of spirits; to another divers kinds of tongues; to another the interpretation of tongues: but all these worketh that one and the selfsame Spirit, dividing to every man severally as he will.
+
+[epiphany-1-fri-iii]
+# SOURCE: King James Version (1611), 1 Corinthians 12:12-14
+!1 Cor. 12:12-14
+For as the body is one, and hath many members, and all the members of that one body, being many, are one body: so also is Christ. For by one Spirit are we all baptized into one body, whether we be Jews or Gentiles, whether we be bond or free; and have been all made to drink into one Spirit. For the body is not one member, but many.
+
+[epiphany-1-sat-i]
+# SOURCE: King James Version (1611), 1 Corinthians 13:1-3
+!1 Cor. 13:1-3
+Though I speak with the tongues of men and of angels, and have not charity, I am become as sounding brass, or a tinkling cymbal. And though I have the gift of prophecy, and understand all mysteries, and all knowledge; and though I have all faith, so that I could remove mountains, and have not charity, I am nothing. And though I bestow all my goods to feed the poor, and though I give my body to be burned, and have not charity, it profiteth me nothing.
+
+[epiphany-1-sat-ii]
+# SOURCE: King James Version (1611), 1 Corinthians 13:4-7
+!1 Cor. 13:4-7
+Charity suffereth long, and is kind; charity envieth not; charity vaunteth not itself, is not puffed up, doth not behave itself unseemly, seeketh not her own, is not easily provoked, thinketh no evil; rejoiceth not in iniquity, but rejoiceth in the truth; beareth all things, believeth all things, hopeth all things, endureth all things.
+
+[epiphany-1-sat-iii]
+# SOURCE: King James Version (1611), 1 Corinthians 13:8-13
+!1 Cor. 13:8-13
+Charity never faileth: but whether there be prophecies, they shall fail; whether there be tongues, they shall cease; whether there be knowledge, it shall vanish away. For we know in part, and we prophesy in part. But when that which is perfect is come, then that which is in part shall be done away. When I was a child, I spake as a child, I understood as a child, I thought as a child: but when I became a man, I put away childish things. For now we see through a glass, darkly; but then face to face: now I know in part; but then shall I know even as also I am known. And now abideth faith, hope, charity, these three; but the greatest of these is charity.
+
+# --- Epiphany Week II (2 Corinthians) ---
+
+[epiphany-2-mon-i]
+# SOURCE: King James Version (1611), 2 Corinthians 2:1-4
+!2 Cor. 2:1-4
+But I determined this with myself, that I would not come again to you in heaviness. For if I make you sorry, who is he then that maketh me glad, but the same which is made sorry by me? And I wrote this same unto you, lest, when I came, I should have sorrow from them of whom I ought to rejoice; having confidence in you all, that my joy is the joy of you all. For out of much affliction and anguish of heart I wrote unto you with many tears; not that ye should be grieved, but that ye might know the love which I have more abundantly unto you.
+
+[epiphany-2-mon-ii]
+# SOURCE: King James Version (1611), 2 Corinthians 2:14-17
+!2 Cor. 2:14-17
+Now thanks be unto God, which always causeth us to triumph in Christ, and maketh manifest the savour of his knowledge by us in every place. For we are unto God a sweet savour of Christ, in them that are saved, and in them that perish: to the one we are the savour of death unto death; and to the other the savour of life unto life. And who is sufficient for these things? For we are not as many, which corrupt the word of God: but as of sincerity, but as of God, in the sight of God speak we in Christ.
+
+[epiphany-2-mon-iii]
+# SOURCE: King James Version (1611), 2 Corinthians 3:1-5
+!2 Cor. 3:1-5
+Do we begin again to commend ourselves? or need we, as some others, epistles of commendation to you, or letters of commendation from you? Ye are our epistle written in our hearts, known and read of all men: forasmuch as ye are manifestly declared to be the epistle of Christ ministered by us, written not with ink, but with the Spirit of the living God; not in tables of stone, but in fleshy tables of the heart. And such trust have we through Christ to God-ward: not that we are sufficient of ourselves to think any thing as of ourselves; but our sufficiency is of God.
+
+[epiphany-2-tue-i]
+# SOURCE: King James Version (1611), 2 Corinthians 3:6-9
+!2 Cor. 3:6-9
+Who also hath made us able ministers of the new testament; not of the letter, but of the spirit: for the letter killeth, but the spirit giveth life. But if the ministration of death, written and engraven in stones, was glorious, so that the children of Israel could not stedfastly behold the face of Moses for the glory of his countenance; which glory was to be done away: how shall not the ministration of the spirit be rather glorious? For if the ministration of condemnation be glory, much more doth the ministration of righteousness exceed in glory.
+
+[epiphany-2-tue-ii]
+# SOURCE: King James Version (1611), 2 Corinthians 3:12-15
+!2 Cor. 3:12-15
+Seeing then that we have such hope, we use great plainness of speech: and not as Moses, which put a vail over his face, that the children of Israel could not stedfastly look to the end of that which is abolished: but their minds were blinded: for until this day remaineth the same vail untaken away in the reading of the old testament; which vail is done away in Christ. But even unto this day, when Moses is read, the vail is upon their heart.
+
+[epiphany-2-tue-iii]
+# SOURCE: King James Version (1611), 2 Corinthians 3:16-18
+!2 Cor. 3:16-18
+Nevertheless when it shall turn to the Lord, the vail shall be taken away. Now the Lord is that Spirit: and where the Spirit of the Lord is, there is liberty. But we all, with open face beholding as in a glass the glory of the Lord, are changed into the same image from glory to glory, even as by the Spirit of the Lord.
+
+[epiphany-2-wed-i]
+# SOURCE: King James Version (1611), 2 Corinthians 4:1-4
+!2 Cor. 4:1-4
+Therefore seeing we have this ministry, as we have received mercy, we faint not; but have renounced the hidden things of dishonesty, not walking in craftiness, nor handling the word of God deceitfully; but by manifestation of the truth commending ourselves to every man's conscience in the sight of God. But if our gospel be hid, it is hid to them that are lost: in whom the god of this world hath blinded the minds of them which believe not, lest the light of the glorious gospel of Christ, who is the image of God, should shine unto them.
+
+[epiphany-2-wed-ii]
+# SOURCE: King James Version (1611), 2 Corinthians 4:5-9
+!2 Cor. 4:5-9
+For we preach not ourselves, but Christ Jesus the Lord; and ourselves your servants for Jesus' sake. For God, who commanded the light to shine out of darkness, hath shined in our hearts, to give the light of the knowledge of the glory of God in the face of Jesus Christ. But we have this treasure in earthen vessels, that the excellency of the power may be of God, and not of us. We are troubled on every side, yet not distressed; we are perplexed, but not in despair; persecuted, but not forsaken; cast down, but not destroyed.
+
+[epiphany-2-wed-iii]
+# SOURCE: King James Version (1611), 2 Corinthians 4:16-18
+!2 Cor. 4:16-18
+For which cause we faint not; but though our outward man perish, yet the inward man is renewed day by day. For our light affliction, which is but for a moment, worketh for us a far more exceeding and eternal weight of glory; while we look not at the things which are seen, but at the things which are not seen: for the things which are seen are temporal; but the things which are not seen are eternal.
+
+[epiphany-2-thu-i]
+# SOURCE: King James Version (1611), 2 Corinthians 5:1-5
+!2 Cor. 5:1-5
+For we know that if our earthly house of this tabernacle were dissolved, we have a building of God, an house not made with hands, eternal in the heavens. For in this we groan, earnestly desiring to be clothed upon with our house which is from heaven: if so be that being clothed we shall not be found naked. For we that are in this tabernacle do groan, being burdened: not for that we would be unclothed, but clothed upon, that mortality might be swallowed up of life. Now he that hath wrought us for the selfsame thing is God, who also hath given unto us the earnest of the Spirit.
+
+[epiphany-2-thu-ii]
+# SOURCE: King James Version (1611), 2 Corinthians 5:6-10
+!2 Cor. 5:6-10
+Therefore we are always confident, knowing that, whilst we are at home in the body, we are absent from the Lord: (for we walk by faith, not by sight:) we are confident, I say, and willing rather to be absent from the body, and to be present with the Lord. Wherefore we labour, that, whether present or absent, we may be accepted of him. For we must all appear before the judgment seat of Christ; that every one may receive the things done in his body, according to that he hath done, whether it be good or bad.
+
+[epiphany-2-thu-iii]
+# SOURCE: King James Version (1611), 2 Corinthians 5:17-21
+!2 Cor. 5:17-21
+Therefore if any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new. And all things are of God, who hath reconciled us to himself by Jesus Christ, and hath given to us the ministry of reconciliation; to wit, that God was in Christ, reconciling the world unto himself, not imputing their trespasses unto them; and hath committed unto us the word of reconciliation. Now then we are ambassadors for Christ, as though God did beseech you by us: we pray you in Christ's stead, be ye reconciled to God. For he hath made him to be sin for us, who knew no sin; that we might be made the righteousness of God in him.
+
+[epiphany-2-fri-i]
+# SOURCE: King James Version (1611), 2 Corinthians 6:1-4
+!2 Cor. 6:1-4
+We then, as workers together with him, beseech you also that ye receive not the grace of God in vain. (For he saith, I have heard thee in a time accepted, and in the day of salvation have I succoured thee: behold, now is the accepted time; behold, now is the day of salvation.) Giving no offence in any thing, that the ministry be not blamed: but in all things approving ourselves as the ministers of God, in much patience, in afflictions, in necessities, in distresses.
+
+[epiphany-2-fri-ii]
+# SOURCE: King James Version (1611), 2 Corinthians 6:14-16
+!2 Cor. 6:14-16
+Be ye not unequally yoked together with unbelievers: for what fellowship hath righteousness with unrighteousness? and what communion hath light with darkness? And what concord hath Christ with Belial? or what part hath he that believeth with an infidel? And what agreement hath the temple of God with idols? for ye are the temple of the living God; as God hath said, I will dwell in them, and walk in them; and I will be their God, and they shall be my people.
+
+[epiphany-2-fri-iii]
+# SOURCE: King James Version (1611), 2 Corinthians 7:1-3
+!2 Cor. 7:1-3
+Having therefore these promises, dearly beloved, let us cleanse ourselves from all filthiness of the flesh and spirit, perfecting holiness in the fear of God. Receive us; we have wronged no man, we have corrupted no man, we have defrauded no man. I speak not this to condemn you: for I have said before, that ye are in our hearts to die and live with you.
+
+[epiphany-2-sat-i]
+# SOURCE: King James Version (1611), 2 Corinthians 9:6-8
+!2 Cor. 9:6-8
+But this I say, He which soweth sparingly shall reap also sparingly; and he which soweth bountifully shall reap also bountifully. Every man according as he purposeth in his heart, so let him give; not grudgingly, or of necessity: for God loveth a cheerful giver. And God is able to make all grace abound toward you; that ye, always having all sufficiency in all things, may abound to every good work.
+
+[epiphany-2-sat-ii]
+# SOURCE: King James Version (1611), 2 Corinthians 12:7-10
+!2 Cor. 12:7-10
+And lest I should be exalted above measure through the abundance of the revelations, there was given to me a thorn in the flesh, the messenger of Satan to buffet me, lest I should be exalted above measure. For this thing I besought the Lord thrice, that it might depart from me. And he said unto me, My grace is sufficient for thee: for my strength is made perfect in weakness. Most gladly therefore will I rather glory in my infirmities, that the power of Christ may rest upon me. Therefore I take pleasure in infirmities, in reproaches, in necessities, in persecutions, in distresses for Christ's sake: for when I am weak, then am I strong.
+
+[epiphany-2-sat-iii]
+# SOURCE: King James Version (1611), 2 Corinthians 13:11-14
+!2 Cor. 13:11-14
+Finally, brethren, farewell. Be perfect, be of good comfort, be of one mind, live in peace; and the God of love and peace shall be with you. Greet one another with an holy kiss. All the saints salute you. The grace of the Lord Jesus Christ, and the love of God, and the communion of the Holy Ghost, be with you all. Amen.
+
+# --- Epiphany Week III (Galatians) ---
+
+[epiphany-3-mon-i]
+# SOURCE: King James Version (1611), Galatians 2:1-4
+!Gal. 2:1-4
+Then fourteen years after I went up again to Jerusalem with Barnabas, and took Titus with me also. And I went up by revelation, and communicated unto them that gospel which I preach among the Gentiles, but privately to them which were of reputation, lest by any means I should run, or had run, in vain. But neither Titus, who was with me, being a Greek, was compelled to be circumcised: and that because of false brethren unawares brought in, who came in privily to spy out our liberty which we have in Christ Jesus, that they might bring us into bondage.
+
+[epiphany-3-mon-ii]
+# SOURCE: King James Version (1611), Galatians 2:16-18
+!Gal. 2:16-18
+Knowing that a man is not justified by the works of the law, but by the faith of Jesus Christ, even we have believed in Jesus Christ, that we might be justified by the faith of Christ, and not by the works of the law: for by the works of the law shall no flesh be justified. But if, while we seek to be justified by Christ, we ourselves also are found sinners, is therefore Christ the minister of sin? God forbid. For if I build again the things which I destroyed, I make myself a transgressor.
+
+[epiphany-3-mon-iii]
+# SOURCE: King James Version (1611), Galatians 2:19-21
+!Gal. 2:19-21
+For I through the law am dead to the law, that I might live unto God. I am crucified with Christ: nevertheless I live; yet not I, but Christ liveth in me: and the life which I now live in the flesh I live by the faith of the Son of God, who loved me, and gave himself for me. I do not frustrate the grace of God: for if righteousness come by the law, then Christ is dead in vain.
+
+[epiphany-3-tue-i]
+# SOURCE: King James Version (1611), Galatians 3:1-5
+!Gal. 3:1-5
+O foolish Galatians, who hath bewitched you, that ye should not obey the truth, before whose eyes Jesus Christ hath been evidently set forth, crucified among you? This only would I learn of you, Received ye the Spirit by the works of the law, or by the hearing of faith? Are ye so foolish? having begun in the Spirit, are ye now made perfect by the flesh? Have ye suffered so many things in vain? if it be yet in vain. He therefore that ministereth to you the Spirit, and worketh miracles among you, doeth he it by the works of the law, or by the hearing of faith?
+
+[epiphany-3-tue-ii]
+# SOURCE: King James Version (1611), Galatians 3:6-9
+!Gal. 3:6-9
+Even as Abraham believed God, and it was accounted to him for righteousness. Know ye therefore that they which are of faith, the same are the children of Abraham. And the scripture, foreseeing that God would justify the heathen through faith, preached before the gospel unto Abraham, saying, In thee shall all nations be blessed. So then they which be of faith are blessed with faithful Abraham.
+
+[epiphany-3-tue-iii]
+# SOURCE: King James Version (1611), Galatians 3:26-29
+!Gal. 3:26-29
+For ye are all the children of God by faith in Christ Jesus. For as many of you as have been baptized into Christ have put on Christ. There is neither Jew nor Greek, there is neither bond nor free, there is neither male nor female: for ye are all one in Christ Jesus. And if ye be Christ's, then are ye Abraham's seed, and heirs according to the promise.
+
+[epiphany-3-wed-i]
+# SOURCE: King James Version (1611), Galatians 4:1-5
+!Gal. 4:1-5
+Now I say, That the heir, as long as he is a child, differeth nothing from a servant, though he be lord of all; but is under tutors and governors until the time appointed of the father. Even so we, when we were children, were in bondage under the elements of the world: but when the fulness of the time was come, God sent forth his Son, made of a woman, made under the law, to redeem them that were under the law, that we might receive the adoption of sons.
+
+[epiphany-3-wed-ii]
+# SOURCE: King James Version (1611), Galatians 4:6-9
+!Gal. 4:6-9
+And because ye are sons, God hath sent forth the Spirit of his Son into your hearts, crying, Abba, Father. Wherefore thou art no more a servant, but a son; and if a son, then an heir of God through Christ. Howbeit then, when ye knew not God, ye did service unto them which by nature are no gods. But now, after that ye have known God, or rather are known of God, how turn ye again to the weak and beggarly elements, whereunto ye desire again to be in bondage?
+
+[epiphany-3-wed-iii]
+# SOURCE: King James Version (1611), Galatians 4:26-31
+!Gal. 4:26-31
+But Jerusalem which is above is free, which is the mother of us all. For it is written, Rejoice, thou barren that bearest not; break forth and cry, thou that travailest not: for the desolate hath many more children than she which hath an husband. Now we, brethren, as Isaac was, are the children of promise. But as then he that was born after the flesh persecuted him that was born after the Spirit, even so it is now. Nevertheless what saith the scripture? Cast out the bondwoman and her son: for the son of the bondwoman shall not be heir with the son of the freewoman. So then, brethren, we are not children of the bondwoman, but of the free.
+
+[epiphany-3-thu-i]
+# SOURCE: King James Version (1611), Galatians 5:1-6
+!Gal. 5:1-6
+Stand fast therefore in the liberty wherewith Christ hath made us free, and be not entangled again with the yoke of bondage. Behold, I Paul say unto you, that if ye be circumcised, Christ shall profit you nothing. For I testify again to every man that is circumcised, that he is a debtor to do the whole law. Christ is become of no effect unto you, whosoever of you are justified by the law; ye are fallen from grace. For we through the Spirit wait for the hope of righteousness by faith. For in Jesus Christ neither circumcision availeth any thing, nor uncircumcision; but faith which worketh by love.
+
+[epiphany-3-thu-ii]
+# SOURCE: King James Version (1611), Galatians 5:13-16
+!Gal. 5:13-16
+For, brethren, ye have been called unto liberty; only use not liberty for an occasion to the flesh, but by love serve one another. For all the law is fulfilled in one word, even in this; Thou shalt love thy neighbour as thyself. But if ye bite and devour one another, take heed that ye be not consumed one of another. This I say then, Walk in the Spirit, and ye shall not fulfil the lust of the flesh.
+
+[epiphany-3-thu-iii]
+# SOURCE: King James Version (1611), Galatians 5:22-26
+!Gal. 5:22-26
+But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith, meekness, temperance: against such there is no law. And they that are Christ's have crucified the flesh with the affections and lusts. If we live in the Spirit, let us also walk in the Spirit. Let us not be desirous of vain glory, provoking one another, envying one another.
+
+[epiphany-3-fri-i]
+# SOURCE: King James Version (1611), Galatians 6:1-5
+!Gal. 6:1-5
+Brethren, if a man be overtaken in a fault, ye which are spiritual, restore such an one in the spirit of meekness; considering thyself, lest thou also be tempted. Bear ye one another's burdens, and so fulfil the law of Christ. For if a man think himself to be something, when he is nothing, he deceiveth himself. But let every man prove his own work, and then shall he have rejoicing in himself alone, and not in another. For every man shall bear his own burden.
+
+[epiphany-3-fri-ii]
+# SOURCE: King James Version (1611), Galatians 6:6-10
+!Gal. 6:6-10
+Let him that is taught in the word communicate unto him that teacheth in all good things. Be not deceived; God is not mocked: for whatsoever a man soweth, that shall he also reap. For he that soweth to his flesh shall of the flesh reap corruption; but he that soweth to the Spirit shall of the Spirit reap life everlasting. And let us not be weary in well doing: for in due season we shall reap, if we faint not. As we have therefore opportunity, let us do good unto all men, especially unto them who are of the household of faith.
+
+[epiphany-3-fri-iii]
+# SOURCE: King James Version (1611), Galatians 6:14-18
+!Gal. 6:14-18
+But God forbid that I should glory, save in the cross of our Lord Jesus Christ, by whom the world is crucified unto me, and I unto the world. For in Christ Jesus neither circumcision availeth any thing, nor uncircumcision, but a new creature. And as many as walk according to this rule, peace be on them, and mercy, and upon the Israel of God. From henceforth let no man trouble me: for I bear in my body the marks of the Lord Jesus. Brethren, the grace of our Lord Jesus Christ be with your spirit. Amen.
+
+[epiphany-3-sat-i]
+# SOURCE: King James Version (1611), Galatians 1:13, 14
+!Gal. 1:13, 14
+For ye have heard of my conversation in time past in the Jews' religion, how that beyond measure I persecuted the church of God, and wasted it: and profited in the Jews' religion above many my equals in mine own nation, being more exceedingly zealous of the traditions of my fathers.
+
+[epiphany-3-sat-ii]
+# SOURCE: King James Version (1611), Galatians 1:15-19
+!Gal. 1:15-19
+But when it pleased God, who separated me from my mother's womb, and called me by his grace, to reveal his Son in me, that I might preach him among the heathen; immediately I conferred not with flesh and blood: neither went I up to Jerusalem to them which were apostles before me; but I went into Arabia, and returned again unto Damascus. Then after three years I went up to Jerusalem to see Peter, and abode with him fifteen days. But other of the apostles saw I none, save James the Lord's brother.
+
+[epiphany-3-sat-iii]
+# SOURCE: King James Version (1611), Galatians 1:20-24
+!Gal. 1:20-24
+Now the things which I write unto you, behold, before God, I lie not. Afterwards I came into the regions of Syria and Cilicia; and was unknown by face unto the churches of Judaea which were in Christ: but they had heard only, That he which persecuted us in times past now preacheth the faith which once he destroyed. And they glorified God in me.
+
+# --- Epiphany Week IV (Ephesians) ---
+
+[epiphany-4-mon-i]
+# SOURCE: King James Version (1611), Ephesians 2:1-5
+!Ephes. 2:1-5
+And you hath he quickened, who were dead in trespasses and sins; wherein in time past ye walked according to the course of this world, according to the prince of the power of the air, the spirit that now worketh in the children of disobedience: among whom also we all had our conversation in times past in the lusts of our flesh, fulfilling the desires of the flesh and of the mind; and were by nature the children of wrath, even as others. But God, who is rich in mercy, for his great love wherewith he loved us, even when we were dead in sins, hath quickened us together with Christ, (by grace ye are saved;)
+
+[epiphany-4-mon-ii]
+# SOURCE: King James Version (1611), Ephesians 2:6-10
+!Ephes. 2:6-10
+And hath raised us up together, and made us sit together in heavenly places in Christ Jesus: that in the ages to come he might shew the exceeding riches of his grace in his kindness toward us through Christ Jesus. For by grace are ye saved through faith; and that not of yourselves: it is the gift of God: not of works, lest any man should boast. For we are his workmanship, created in Christ Jesus unto good works, which God hath before ordained that we should walk in them.
+
+[epiphany-4-mon-iii]
+# SOURCE: King James Version (1611), Ephesians 2:19-22
+!Ephes. 2:19-22
+Now therefore ye are no more strangers and foreigners, but fellowcitizens with the saints, and of the household of God; and are built upon the foundation of the apostles and prophets, Jesus Christ himself being the chief corner stone; in whom all the building fitly framed together groweth unto an holy temple in the Lord: in whom ye also are builded together for an habitation of God through the Spirit.
+
+[epiphany-4-tue-i]
+# SOURCE: King James Version (1611), Ephesians 3:1-6
+!Ephes. 3:1-6
+For this cause I Paul, the prisoner of Jesus Christ for you Gentiles, if ye have heard of the dispensation of the grace of God which is given me to you-ward: how that by revelation he made known unto me the mystery; (as I wrote afore in few words, whereby, when ye read, ye may understand my knowledge in the mystery of Christ) which in other ages was not made known unto the sons of men, as it is now revealed unto his holy apostles and prophets by the Spirit; that the Gentiles should be fellowheirs, and of the same body, and partakers of his promise in Christ by the gospel.
+
+[epiphany-4-tue-ii]
+# SOURCE: King James Version (1611), Ephesians 3:14-17
+!Ephes. 3:14-17
+For this cause I bow my knees unto the Father of our Lord Jesus Christ, of whom the whole family in heaven and earth is named, that he would grant you, according to the riches of his glory, to be strengthened with might by his Spirit in the inner man; that Christ may dwell in your hearts by faith; that ye, being rooted and grounded in love,
+
+[epiphany-4-tue-iii]
+# SOURCE: King James Version (1611), Ephesians 3:18-21
+!Ephes. 3:18-21
+May be able to comprehend with all saints what is the breadth, and length, and depth, and height; and to know the love of Christ, which passeth knowledge, that ye might be filled with all the fulness of God. Now unto him that is able to do exceeding abundantly above all that we ask or think, according to the power that worketh in us, unto him be glory in the church by Christ Jesus throughout all ages, world without end. Amen.
+
+[epiphany-4-wed-i]
+# SOURCE: King James Version (1611), Ephesians 4:1-6
+!Ephes. 4:1-6
+I therefore, the prisoner of the Lord, beseech you that ye walk worthy of the vocation wherewith ye are called, with all lowliness and meekness, with longsuffering, forbearing one another in love; endeavouring to keep the unity of the Spirit in the bond of peace. There is one body, and one Spirit, even as ye are called in one hope of your calling; one Lord, one faith, one baptism, one God and Father of all, who is above all, and through all, and in you all.
+
+[epiphany-4-wed-ii]
+# SOURCE: King James Version (1611), Ephesians 4:7-12
+!Ephes. 4:7-12
+But unto every one of us is given grace according to the measure of the gift of Christ. Wherefore he saith, When he ascended up on high, he led captivity captive, and gave gifts unto men. (Now that he ascended, what is it but that he also descended first into the lower parts of the earth? He that descended is the same also that ascended up far above all heavens, that he might fill all things.) And he gave some, apostles; and some, prophets; and some, evangelists; and some, pastors and teachers; for the perfecting of the saints, for the work of the ministry, for the edifying of the body of Christ.
+
+[epiphany-4-wed-iii]
+# SOURCE: King James Version (1611), Ephesians 4:22-28
+!Ephes. 4:22-28
+That ye put off concerning the former conversation the old man, which is corrupt according to the deceitful lusts; and be renewed in the spirit of your mind; and that ye put on the new man, which after God is created in righteousness and true holiness. Wherefore putting away lying, speak every man truth with his neighbour: for we are members one of another. Be ye angry, and sin not: let not the sun go down upon your wrath: neither give place to the devil. Let him that stole steal no more: but rather let him labour, working with his hands the thing which is good, that he may have to give to him that needeth.
+
+[epiphany-4-thu-i]
+# SOURCE: King James Version (1611), Ephesians 5:1-5
+!Ephes. 5:1-5
+Be ye therefore followers of God, as dear children; and walk in love, as Christ also hath loved us, and hath given himself for us an offering and a sacrifice to God for a sweetsmelling savour. But fornication, and all uncleanness, or covetousness, let it not be once named among you, as becometh saints; neither filthiness, nor foolish talking, nor jesting, which are not convenient: but rather giving of thanks. For this ye know, that no whoremonger, nor unclean person, nor covetous man, who is an idolater, hath any inheritance in the kingdom of Christ and of God.
+
+[epiphany-4-thu-ii]
+# SOURCE: King James Version (1611), Ephesians 5:8-14
+!Ephes. 5:8-14
+For ye were sometimes darkness, but now are ye light in the Lord: walk as children of light: (for the fruit of the Spirit is in all goodness and righteousness and truth;) proving what is acceptable unto the Lord. And have no fellowship with the unfruitful works of darkness, but rather reprove them. For it is a shame even to speak of those things which are done of them in secret. But all things that are reproved are made manifest by the light: for whatsoever doth make manifest is light. Wherefore he saith, Awake thou that sleepest, and arise from the dead, and Christ shall give thee light.
+
+[epiphany-4-thu-iii]
+# SOURCE: King James Version (1611), Ephesians 5:15-21
+!Ephes. 5:15-21
+See then that ye walk circumspectly, not as fools, but as wise, redeeming the time, because the days are evil. Wherefore be ye not unwise, but understanding what the will of the Lord is. And be not drunk with wine, wherein is excess; but be filled with the Spirit; speaking to yourselves in psalms and hymns and spiritual songs, singing and making melody in your heart to the Lord; giving thanks always for all things unto God and the Father in the name of our Lord Jesus Christ; submitting yourselves one to another in the fear of God.
+
+[epiphany-4-fri-i]
+# SOURCE: King James Version (1611), Ephesians 6:1-4
+!Ephes. 6:1-4
+Children, obey your parents in the Lord: for this is right. Honour thy father and mother; which is the first commandment with promise; that it may be well with thee, and thou mayest live long on the earth. And, ye fathers, provoke not your children to wrath: but bring them up in the nurture and admonition of the Lord.
+
+[epiphany-4-fri-ii]
+# SOURCE: King James Version (1611), Ephesians 6:10-13
+!Ephes. 6:10-13
+Finally, my brethren, be strong in the Lord, and in the power of his might. Put on the whole armour of God, that ye may be able to stand against the wiles of the devil. For we wrestle not against flesh and blood, but against principalities, against powers, against the rulers of the darkness of this world, against spiritual wickedness in high places. Wherefore take unto you the whole armour of God, that ye may be able to withstand in the evil day, and having done all, to stand.
+
+[epiphany-4-fri-iii]
+# SOURCE: King James Version (1611), Ephesians 6:14-18
+!Ephes. 6:14-18
+Stand therefore, having your loins girt about with truth, and having on the breastplate of righteousness; and your feet shod with the preparation of the gospel of peace; above all, taking the shield of faith, wherewith ye shall be able to quench all the fiery darts of the wicked. And take the helmet of salvation, and the sword of the Spirit, which is the word of God: praying always with all prayer and supplication in the Spirit, and watching thereunto with all perseverance and supplication for all saints.
+
+[epiphany-4-sat-i]
+# SOURCE: King James Version (1611), Ephesians 1:15-18
+!Ephes. 1:15-18
+Wherefore I also, after I heard of your faith in the Lord Jesus, and love unto all the saints, cease not to give thanks for you, making mention of you in my prayers; that the God of our Lord Jesus Christ, the Father of glory, may give unto you the spirit of wisdom and revelation in the knowledge of him: the eyes of your understanding being enlightened; that ye may know what is the hope of his calling, and what the riches of the glory of his inheritance in the saints,
+
+[epiphany-4-sat-ii]
+# SOURCE: King James Version (1611), Ephesians 1:19-23
+!Ephes. 1:19-23
+And what is the exceeding greatness of his power to us-ward who believe, according to the working of his mighty power, which he wrought in Christ, when he raised him from the dead, and set him at his own right hand in the heavenly places, far above all principality, and power, and might, and dominion, and every name that is named, not only in this world, but also in that which is to come: and hath put all things under his feet, and gave him to be the head over all things to the church, which is his body, the fulness of him that filleth all in all.
+
+[epiphany-4-sat-iii]
+# SOURCE: King James Version (1611), Ephesians 6:21-24
+!Ephes. 6:21-24
+But that ye also may know my affairs, and how I do, Tychicus, a beloved brother and faithful minister in the Lord, shall make known to you all things: whom I have sent unto you for the same purpose, that ye might know our affairs, and that he might comfort your hearts. Peace be to the brethren, and love with faith, from God the Father and the Lord Jesus Christ. Grace be with all them that love our Lord Jesus Christ in sincerity. Amen.
+
+# --- Epiphany Week V (Philippians & Colossians) ---
+
+[epiphany-5-mon-i]
+# SOURCE: King James Version (1611), Philippians 2:1-4
+!Phil. 2:1-4
+If there be therefore any consolation in Christ, if any comfort of love, if any fellowship of the Spirit, if any bowels and mercies, fulfil ye my joy, that ye be likeminded, having the same love, being of one accord, of one mind. Let nothing be done through strife or vainglory; but in lowliness of mind let each esteem other better than themselves. Look not every man on his own things, but every man also on the things of others.
+
+[epiphany-5-mon-ii]
+# SOURCE: King James Version (1611), Philippians 2:5-8
+!Phil. 2:5-8
+Let this mind be in you, which was also in Christ Jesus: who, being in the form of God, thought it not robbery to be equal with God: but made himself of no reputation, and took upon him the form of a servant, and was made in the likeness of men: and being found in fashion as a man, he humbled himself, and became obedient unto death, even the death of the cross.
+
+[epiphany-5-mon-iii]
+# SOURCE: King James Version (1611), Philippians 2:9-13
+!Phil. 2:9-13
+Wherefore God also hath highly exalted him, and given him a name which is above every name: that at the name of Jesus every knee should bow, of things in heaven, and things in earth, and things under the earth; and that every tongue should confess that Jesus Christ is Lord, to the glory of God the Father. Wherefore, my beloved, as ye have always obeyed, not as in my presence only, but now much more in my absence, work out your own salvation with fear and trembling. For it is God which worketh in you both to will and to do of his good pleasure.
+
+[epiphany-5-tue-i]
+# SOURCE: King James Version (1611), Philippians 3:7-11
+!Phil. 3:7-11
+But what things were gain to me, those I counted loss for Christ. Yea doubtless, and I count all things but loss for the excellency of the knowledge of Christ Jesus my Lord: for whom I have suffered the loss of all things, and do count them but dung, that I may win Christ, and be found in him, not having mine own righteousness, which is of the law, but that which is through the faith of Christ, the righteousness which is of God by faith: that I may know him, and the power of his resurrection, and the fellowship of his sufferings, being made conformable unto his death; if by any means I might attain unto the resurrection of the dead.
+
+[epiphany-5-tue-ii]
+# SOURCE: King James Version (1611), Philippians 3:12-16
+!Phil. 3:12-16
+Not as though I had already attained, either were already perfect: but I follow after, if that I may apprehend that for which also I am apprehended of Christ Jesus. Brethren, I count not myself to have apprehended: but this one thing I do, forgetting those things which are behind, and reaching forth unto those things which are before, I press toward the mark for the prize of the high calling of God in Christ Jesus. Let us therefore, as many as be perfect, be thus minded: and if in any thing ye be otherwise minded, God shall reveal even this unto you. Nevertheless, whereto we have already attained, let us walk by the same rule, let us mind the same thing.
+
+[epiphany-5-tue-iii]
+# SOURCE: King James Version (1611), Philippians 3:17-21
+!Phil. 3:17-21
+Brethren, be followers together of me, and mark them which walk so as ye have us for an ensample. (For many walk, of whom I have told you often, and now tell you even weeping, that they are the enemies of the cross of Christ: whose end is destruction, whose God is their belly, and whose glory is in their shame, who mind earthly things.) For our conversation is in heaven; from whence also we look for the Saviour, the Lord Jesus Christ: who shall change our vile body, that it may be fashioned like unto his glorious body, according to the working whereby he is able even to subdue all things unto himself.
+
+[epiphany-5-wed-i]
+# SOURCE: King James Version (1611), Philippians 4:4-7
+!Phil. 4:4-7
+Rejoice in the Lord alway: and again I say, Rejoice. Let your moderation be known unto all men. The Lord is at hand. Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God. And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.
+
+[epiphany-5-wed-ii]
+# SOURCE: King James Version (1611), Philippians 4:8-10
+!Phil. 4:8-10
+Finally, brethren, whatsoever things are true, whatsoever things are honest, whatsoever things are just, whatsoever things are pure, whatsoever things are lovely, whatsoever things are of good report; if there be any virtue, and if there be any praise, think on these things. Those things, which ye have both learned, and received, and heard, and seen in me, do: and the God of peace shall be with you. But I rejoiced in the Lord greatly, that now at the last your care of me hath flourished again; wherein ye were also careful, but ye lacked opportunity.
+
+[epiphany-5-wed-iii]
+# SOURCE: King James Version (1611), Philippians 4:11-14
+!Phil. 4:11-14
+Not that I speak in respect of want: for I have learned, in whatsoever state I am, therewith to be content. I know both how to be abased, and I know how to abound: every where and in all things I am instructed both to be full and to be hungry, both to abound and to suffer need. I can do all things through Christ which strengtheneth me. Notwithstanding ye have well done, that ye did communicate with my affliction.
+
+[epiphany-5-thu-i]
+# SOURCE: King James Version (1611), Colossians 1:1-6
+!Col. 1:1-6
+Paul, an apostle of Jesus Christ by the will of God, and Timotheus our brother, to the saints and faithful brethren in Christ which are at Colosse: Grace be unto you, and peace, from God our Father and the Lord Jesus Christ. We give thanks to God and the Father of our Lord Jesus Christ, praying always for you, since we heard of your faith in Christ Jesus, and of the love which ye have to all the saints, for the hope which is laid up for you in heaven, whereof ye heard before in the word of the truth of the gospel; which is come unto you, as it is in all the world; and bringeth forth fruit, as it doth also in you, since the day ye heard of it, and knew the grace of God in truth.
+
+[epiphany-5-thu-ii]
+# SOURCE: King James Version (1611), Colossians 1:12-17
+!Col. 1:12-17
+Giving thanks unto the Father, which hath made us meet to be partakers of the inheritance of the saints in light: who hath delivered us from the power of darkness, and hath translated us into the kingdom of his dear Son: in whom we have redemption through his blood, even the forgiveness of sins: who is the image of the invisible God, the firstborn of every creature: for by him were all things created, that are in heaven, and that are in earth, visible and invisible, whether they be thrones, or dominions, or principalities, or powers: all things were created by him, and for him: and he is before all things, and by him all things consist.
+
+[epiphany-5-thu-iii]
+# SOURCE: King James Version (1611), Colossians 1:18-20
+!Col. 1:18-20
+And he is the head of the body, the church: who is the beginning, the firstborn from the dead; that in all things he might have the preeminence. For it pleased the Father that in him should all fulness dwell; and, having made peace through the blood of his cross, by him to reconcile all things unto himself; by him, I say, whether they be things in earth, or things in heaven.
+
+[epiphany-5-fri-i]
+# SOURCE: King James Version (1611), Colossians 2:6-10
+!Col. 2:6-10
+As ye have therefore received Christ Jesus the Lord, so walk ye in him: rooted and built up in him, and stablished in the faith, as ye have been taught, abounding therein with thanksgiving. Beware lest any man spoil you through philosophy and vain deceit, after the tradition of men, after the rudiments of the world, and not after Christ. For in him dwelleth all the fulness of the Godhead bodily. And ye are complete in him, which is the head of all principality and power.
+
+[epiphany-5-fri-ii]
+# SOURCE: King James Version (1611), Colossians 2:11-15
+!Col. 2:11-15
+In whom also ye are circumcised with the circumcision made without hands, in putting off the body of the sins of the flesh by the circumcision of Christ: buried with him in baptism, wherein also ye are risen with him through the faith of the operation of God, who hath raised him from the dead. And you, being dead in your sins and the uncircumcision of your flesh, hath he quickened together with him, having forgiven you all trespasses; blotting out the handwriting of ordinances that was against us, which was contrary to us, and took it out of the way, nailing it to his cross; and having spoiled principalities and powers, he made a shew of them openly, triumphing over them in it.
+
+[epiphany-5-fri-iii]
+# SOURCE: King James Version (1611), Colossians 3:1-4
+!Col. 3:1-4
+If ye then be risen with Christ, seek those things which are above, where Christ sitteth on the right hand of God. Set your affection on things above, not on things on the earth. For ye are dead, and your life is hid with Christ in God. When Christ, who is our life, shall appear, then shall ye also appear with him in glory.
+
+[epiphany-5-sat-i]
+# SOURCE: King James Version (1611), Colossians 3:12-15
+!Col. 3:12-15
+Put on therefore, as the elect of God, holy and beloved, bowels of mercies, kindness, humbleness of mind, meekness, longsuffering; forbearing one another, and forgiving one another, if any man have a quarrel against any: even as Christ forgave you, so also do ye. And above all these things put on charity, which is the bond of perfectness. And let the peace of God rule in your hearts, to the which also ye are called in one body; and be ye thankful.
+
+[epiphany-5-sat-ii]
+# SOURCE: King James Version (1611), Colossians 3:16, 17
+!Col. 3:16, 17
+Let the word of Christ dwell in you richly in all wisdom; teaching and admonishing one another in psalms and hymns and spiritual songs, singing with grace in your hearts to the Lord. And whatsoever ye do in word or deed, do all in the name of the Lord Jesus, giving thanks to God and the Father by him.
+
+[epiphany-5-sat-iii]
+# SOURCE: King James Version (1611), Colossians 4:2-6
+!Col. 4:2-6
+Continue in prayer, and watch in the same with thanksgiving; withal praying also for us, that God would open unto us a door of utterance, to speak the mystery of Christ, for which I am also in bonds: that I may make it manifest, as I ought to speak. Walk in wisdom toward them that are without, redeeming the time. Let your speech be alway with grace, seasoned with salt, that ye may know how ye ought to answer every man.
+
+# --- Epiphany Week VI (Thessalonians, Timothy, Titus & Hebrews) ---
+
+[epiphany-6-mon-i]
+# SOURCE: King James Version (1611), 1 Thessalonians 1:1-5
+!1 Thess. 1:1-5
+Paul, and Silvanus, and Timotheus, unto the church of the Thessalonians which is in God the Father and in the Lord Jesus Christ: Grace be unto you, and peace, from God our Father, and the Lord Jesus Christ. We give thanks to God always for you all, making mention of you in our prayers; remembering without ceasing your work of faith, and labour of love, and patience of hope in our Lord Jesus Christ, in the sight of God and our Father; knowing, brethren beloved, your election of God. For our gospel came not unto you in word only, but also in power, and in the Holy Ghost, and in much assurance; as ye know what manner of men we were among you for your sake.
+
+[epiphany-6-mon-ii]
+# SOURCE: King James Version (1611), 1 Thessalonians 1:6-10
+!1 Thess. 1:6-10
+And ye became followers of us, and of the Lord, having received the word in much affliction, with joy of the Holy Ghost: so that ye were ensamples to all that believe in Macedonia and Achaia. For from you sounded out the word of the Lord not only in Macedonia and Achaia, but also in every place your faith to God-ward is spread abroad; so that we need not to speak any thing. For they themselves shew of us what manner of entering in we had unto you, and how ye turned to God from idols to serve the living and true God; and to wait for his Son from heaven, whom he raised from the dead, even Jesus, which delivered us from the wrath to come.
+
+[epiphany-6-mon-iii]
+# SOURCE: King James Version (1611), 1 Thessalonians 4:1-5
+!1 Thess. 4:1-5
+Furthermore then we beseech you, brethren, and exhort you by the Lord Jesus, that as ye have received of us how ye ought to walk and to please God, so ye would abound more and more. For ye know what commandments we gave you by the Lord Jesus. For this is the will of God, even your sanctification, that ye should abstain from fornication: that every one of you should know how to possess his vessel in sanctification and honour; not in the lust of concupiscence, even as the Gentiles which know not God.
+
+[epiphany-6-tue-i]
+# SOURCE: King James Version (1611), 1 Thessalonians 5:1-6
+!1 Thess. 5:1-6
+But of the times and the seasons, brethren, ye have no need that I write unto you. For yourselves know perfectly that the day of the Lord so cometh as a thief in the night. For when they shall say, Peace and safety; then sudden destruction cometh upon them, as travail upon a woman with child; and they shall not escape. But ye, brethren, are not in darkness, that that day should overtake you as a thief. Ye are all the children of light, and the children of the day: we are not of the night, nor of darkness. Therefore let us not sleep, as do others; but let us watch and be sober.
+
+[epiphany-6-tue-ii]
+# SOURCE: King James Version (1611), 1 Thessalonians 5:14-18
+!1 Thess. 5:14-18
+Now we exhort you, brethren, warn them that are unruly, comfort the feebleminded, support the weak, be patient toward all men. See that none render evil for evil unto any man; but ever follow that which is good, both among yourselves, and to all men. Rejoice evermore. Pray without ceasing. In every thing give thanks: for this is the will of God in Christ Jesus concerning you.
+
+[epiphany-6-tue-iii]
+# SOURCE: King James Version (1611), 1 Thessalonians 5:19-24
+!1 Thess. 5:19-24
+Quench not the Spirit. Despise not prophesyings. Prove all things; hold fast that which is good. Abstain from all appearance of evil. And the very God of peace sanctify you wholly; and I pray God your whole spirit and soul and body be preserved blameless unto the coming of our Lord Jesus Christ. Faithful is he that calleth you, who also will do it.
+
+[epiphany-6-wed-i]
+# SOURCE: King James Version (1611), 2 Thessalonians 1:1-4
+!2 Thess. 1:1-4
+Paul, and Silvanus, and Timotheus, unto the church of the Thessalonians in God our Father and the Lord Jesus Christ: Grace unto you, and peace, from God our Father and the Lord Jesus Christ. We are bound to thank God always for you, brethren, as it is meet, because that your faith groweth exceedingly, and the charity of every one of you all toward each other aboundeth; so that we ourselves glory in you in the churches of God for your patience and faith in all your persecutions and tribulations that ye endure.
+
+[epiphany-6-wed-ii]
+# SOURCE: King James Version (1611), 2 Thessalonians 2:13-17
+!2 Thess. 2:13-17
+But we are bound to give thanks alway to God for you, brethren beloved of the Lord, because God hath from the beginning chosen you to salvation through sanctification of the Spirit and belief of the truth: whereunto he called you by our gospel, to the obtaining of the glory of our Lord Jesus Christ. Therefore, brethren, stand fast, and hold the traditions which ye have been taught, whether by word, or our epistle. Now our Lord Jesus Christ himself, and God, even our Father, which hath loved us, and hath given us everlasting consolation and good hope through grace, comfort your hearts, and stablish you in every good word and work.
+
+[epiphany-6-wed-iii]
+# SOURCE: King James Version (1611), 2 Thessalonians 3:1-5
+!2 Thess. 3:1-5
+Finally, brethren, pray for us, that the word of the Lord may have free course, and be glorified, even as it is with you: and that we may be delivered from unreasonable and wicked men: for all men have not faith. But the Lord is faithful, who shall stablish you, and keep you from evil. And we have confidence in the Lord touching you, that ye both do and will do the things which we command you. And the Lord direct your hearts into the love of God, and into the patient waiting for Christ.
+
+[epiphany-6-thu-i]
+# SOURCE: King James Version (1611), 1 Timothy 1:1-4
+!1 Tim. 1:1-4
+Paul, an apostle of Jesus Christ by the commandment of God our Saviour, and Lord Jesus Christ, which is our hope; unto Timothy, my own son in the faith: Grace, mercy, and peace, from God our Father and Jesus Christ our Lord. As I besought thee to abide still at Ephesus, when I went into Macedonia, that thou mightest charge some that they teach no other doctrine, neither give heed to fables and endless genealogies, which minister questions, rather than godly edifying which is in faith: so do.
+
+[epiphany-6-thu-ii]
+# SOURCE: King James Version (1611), 1 Timothy 1:15-17
+!1 Tim. 1:15-17
+This is a faithful saying, and worthy of all acceptation, that Christ Jesus came into the world to save sinners; of whom I am chief. Howbeit for this cause I obtained mercy, that in me first Jesus Christ might shew forth all longsuffering, for a pattern to them which should hereafter believe on him to life everlasting. Now unto the King eternal, immortal, invisible, the only wise God, be honour and glory for ever and ever. Amen.
+
+[epiphany-6-thu-iii]
+# SOURCE: King James Version (1611), 2 Timothy 2:1-5
+!2 Tim. 2:1-5
+Thou therefore, my son, be strong in the grace that is in Christ Jesus. And the things that thou hast heard of me among many witnesses, the same commit thou to faithful men, who shall be able to teach others also. Thou therefore endure hardness, as a good soldier of Jesus Christ. No man that warreth entangleth himself with the affairs of this life; that he may please him who hath chosen him to be a soldier. And if a man also strive for masteries, yet is he not crowned, except he strive lawfully.
+
+[epiphany-6-fri-i]
+# SOURCE: King James Version (1611), Titus 1:1-4
+!Titus 1:1-4
+Paul, a servant of God, and an apostle of Jesus Christ, according to the faith of God's elect, and the acknowledging of the truth which is after godliness; in hope of eternal life, which God, that cannot lie, promised before the world began; but hath in due times manifested his word through preaching, which is committed unto me according to the commandment of God our Saviour; to Titus, mine own son after the common faith: Grace, mercy, and peace, from God the Father and the Lord Jesus Christ our Saviour.
+
+[epiphany-6-fri-ii]
+# SOURCE: King James Version (1611), Titus 2:11-15
+!Titus 2:11-15
+For the grace of God that bringeth salvation hath appeared to all men, teaching us that, denying ungodliness and worldly lusts, we should live soberly, righteously, and godly, in this present world; looking for that blessed hope, and the glorious appearing of the great God and our Saviour Jesus Christ; who gave himself for us, that he might redeem us from all iniquity, and purify unto himself a peculiar people, zealous of good works. These things speak, and exhort, and rebuke with all authority. Let no man despise thee.
+
+[epiphany-6-fri-iii]
+# SOURCE: King James Version (1611), Titus 3:4-7
+!Titus 3:4-7
+But after that the kindness and love of God our Saviour toward man appeared, not by works of righteousness which we have done, but according to his mercy he saved us, by the washing of regeneration, and renewing of the Holy Ghost; which he shed on us abundantly through Jesus Christ our Saviour; that being justified by his grace, we should be made heirs according to the hope of eternal life.
+
+[epiphany-6-sat-i]
+# SOURCE: King James Version (1611), Hebrews 2:1-4
+!Heb. 2:1-4
+Therefore we ought to give the more earnest heed to the things which we have heard, lest at any time we should let them slip. For if the word spoken by angels was stedfast, and every transgression and disobedience received a just recompence of reward; how shall we escape, if we neglect so great salvation; which at the first began to be spoken by the Lord, and was confirmed unto us by them that heard him; God also bearing them witness, both with signs and wonders, and with divers miracles, and gifts of the Holy Ghost, according to his own will?
+
+[epiphany-6-sat-ii]
+# SOURCE: King James Version (1611), Hebrews 2:9-11
+!Heb. 2:9-11
+But we see Jesus, who was made a little lower than the angels for the suffering of death, crowned with glory and honour; that he by the grace of God should taste death for every man. For it became him, for whom are all things, and by whom are all things, in bringing many sons unto glory, to make the captain of their salvation perfect through sufferings. For both he that sanctifieth and they who are sanctified are all of one: for which cause he is not ashamed to call them brethren.
+
+[epiphany-6-sat-iii]
+# SOURCE: King James Version (1611), Hebrews 4:14-16
+!Heb. 4:14-16
+Seeing then that we have a great high priest, that is passed into the heavens, Jesus the Son of God, let us hold fast our profession. For we have not an high priest which cannot be touched with the feeling of our infirmities; but was in all points tempted like as we are, yet without sin. Let us therefore come boldly unto the throne of grace, that we may obtain mercy, and find grace to help in time of need.

@@ -496,6 +496,42 @@ fn martyrology_reading_renders_paragraphs_without_chapter_heading() {
 }
 
 #[test]
+fn a_lesson_sets_its_heading_and_reference_over_flowing_text() {
+    let mut lesson = elem(ElementType::Lesson, "Let me alone, O Lord, for my days are vanity.");
+    lesson.label = "Lesson I".into();
+    lesson.incipit = "Job 7:16-21".into();
+    let got = render(&lesson);
+    has(&got, "<h2 class=\"section-heading\">Lesson I</h2>");
+    has(&got, "<p class=\"chapter-ref\">Job 7:16–21</p>");
+    has(&got, "Let me alone");
+    lacks(&got, "psalm-incipit");
+}
+
+#[test]
+fn an_invitatory_sets_its_antiphon_lines_as_antiphons() {
+    let mut invitatory = elem(
+        ElementType::Invitatory,
+        "Ant. The King unto whom all live, * O come, let us worship.\nO come, let us sing unto the Lord: † let us heartily rejoice.\nAnt. O come, let us worship.",
+    );
+    invitatory.label = "Psalm 94\u{a0}(95)".into();
+    let got = render(&invitatory);
+    // "Ant." marks the first saying only, its note naming the invitatory's repeats; the
+    // repeats stand unmarked, as the Diurnal prints them.
+    assert_eq!(got.matches("<p class=\"antiphon\">").count(), 1, "{got}");
+    assert_eq!(got.matches("<span aria-hidden=\"true\">Ant.</span>").count(), 1, "{got}");
+    has(&got, "data-gloss-title=\"Invitatory\"");
+    has(&got, "<p class=\"antiphon antiphon-repeat\">O come, let us worship.</p>");
+    // The psalm's strophes are set as a psalm's unnumbered verses, the first on the initial.
+    assert_eq!(got.matches("<div class=\"psalm-verses\"><p class=\"verse\">").count(), 1, "{got}");
+    lacks(&got, "plain-line");
+    has(&got, "<h3 class=\"item-label\">");
+    // Its label is set as a psalm's: the Septuagint number, the Hebrew one muted.
+    has(&got, "<span class=\"psalm-num\">94");
+    has(&got, "psalm-heb gloss-quiet");
+    lacks(&got, "Ant. The King");
+}
+
+#[test]
 fn composed_preces_creed_renders_silent_middle_and_spoken_tail() {
     let src = tools::fs::FsData::new("../../data");
     let engine = office::Engine::load(&src).unwrap();
@@ -627,5 +663,25 @@ fn screen_reader_liturgical_marks_are_clean() {
     has(
         &v,
         r#"Our help <span class="cross"><span aria-hidden="true">✠</span><span class="sr-only">, sign of the cross,</span></span> is in the Name"#,
+    );
+
+    let canticle =
+        render_psalm_verses("Canticle\n\nO GIVE ear * ye heavens.\n[section: Second Part]\n2. My doctrine * shall drop.", &[], 0);
+    has(&canticle, r#"<h4 class="canticle-section">Second Part</h4>"#);
+}
+
+/// "Blessing." runs in before its words as a small red label, not a sigil in the ℣/℟ column.
+#[test]
+fn a_blessing_runs_its_label_in() {
+    let html = render_liturgical_block(
+        "V. Lord, grant a blessing.\nBlessing. The Lord Almighty grant us a quiet night and a perfect end.\nR. Amen.",
+    );
+    has(&html, "<p class=\"blessing-line\"><span class=\"blessing-label\">Blessing.</span> The Lord Almighty grant us");
+    assert!(!html.contains("sigil-word"), "{html}");
+    let matins =
+        render(&elem(ElementType::Blessing, "Blessing. May the grace of the Holy Spirit enlighten our senses and hearts.\nR. Amen."));
+    has(
+        &matins,
+        "<div class=\"liturgical-block\"><p class=\"blessing-line\"><span class=\"blessing-label\">Blessing.</span> May the grace",
     );
 }

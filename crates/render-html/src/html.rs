@@ -5,7 +5,8 @@ use corpus::lines::{
     BlockKind, BlockLine, PsalmItem, hymn_rubric_stanza, hymn_rubric_text, marian_antiphon_part, parse_block, parse_hymn, parse_psalm,
 };
 use liturgy::{
-    ChantScore, ElementType, OfficeElement, PostureAnchor, PostureCue, RubricSpan, ScoreSpan, VoiceSpan, posture_cues_at, split_words,
+    ChantScore, ElementType, INVITATORY_ANTIPHON, OfficeElement, PostureAnchor, PostureCue, RubricSpan, ScoreSpan, VoiceSpan,
+    posture_cues_at, split_words,
 };
 
 pub(crate) use corpus::typography::soften_drop_cap_opening;
@@ -13,18 +14,17 @@ pub use corpus::typography::typeset;
 
 use crate::escape::html_escape_string;
 use presentation::gloss::{
-    ANTIPHON_GLOSS, CHAPTER_GLOSS, Gloss, GlossRun, ORDO_COMMEMORATION_GLOSS, POSTURE_GLOSS, PSALM_NUMBER_GLOSS, gloss_runs, heading_gloss,
+    ANTIPHON_GLOSS, CHAPTER_GLOSS, Gloss, GlossRun, INVITATORY_GLOSS, ORDO_COMMEMORATION_GLOSS, POSTURE_GLOSS, PSALM_NUMBER_GLOSS,
+    gloss_runs, heading_gloss,
 };
 
 fn quiet_gloss_attrs(gloss: &Gloss) -> String {
     format!(" class=\"gloss-quiet\" data-gloss-title=\"{}\" data-gloss=\"{}\"", esc_text(gloss.title), esc_text(gloss.note))
 }
 
-// Sigil column classes: a single mark (℣. / ℟.) takes the narrow gutter;
-// spelled-out words take their own class so CSS can move them above the text
-// on small screens.
+// Sigil column classes: a single mark (℣. / ℟.) takes the narrow gutter; "All:"
+// takes its own class so its extra width hangs into the margin.
 const SIGIL_CLASS: &str = "sigil";
-const SIGIL_WORD_CLASS: &str = "sigil sigil-word";
 const SIGIL_ALL_CLASS: &str = "sigil sigil-all";
 
 /// One preserved source line of a multi-line prayer (the Gloria Patri's two
@@ -67,6 +67,10 @@ fn esc_cross(s: &str) -> String {
     out.push_str(rest);
     out.replace('†', "<span class=\"flex\" aria-hidden=\"true\">†</span>")
 }
+
+/// A blessing's line: "Blessing." run in before its words in the rubrics' small red, as the
+/// Monastic Diurnal prints it (p. 147), the words on the edge the ℣/℟ lines' words share.
+const BLESSING_OPEN: &str = "<p class=\"blessing-line\"><span class=\"blessing-label\">Blessing.</span> ";
 
 /// A versicle/response/speaker sigil, naming ℣. and ℟. for screen readers and
 /// separating the sigil from the text that follows so words never concatenate.
@@ -164,40 +168,7 @@ fn render_office_element(elem: &OfficeElement, doxology: Option<&OfficeElement>)
                 sb.push_str(&render_rubric_spans(&unrepeated, "rubric unrepeated-note"));
             }
             sb.push_str(&format!("<div class=\"{}\">", elem.kind.as_str()));
-            if !elem.label.is_empty() {
-                sb.push_str("<h3 class=\"item-label\">");
-                match elem.psalm_label_parts() {
-                    Some((word, greek, hebrew)) => {
-                        sb.push_str(&esc_text(word));
-                        sb.push_str("<span class=\"psalm-num\">");
-                        sb.push_str(&esc_text(greek));
-                        if !hebrew.is_empty() {
-                            sb.push_str(&format!(
-                                "\u{a0}<span class=\"psalm-heb gloss-quiet\" data-gloss-title=\"{}\" data-gloss=\"{}\">",
-                                esc_text(PSALM_NUMBER_GLOSS.title),
-                                esc_text(PSALM_NUMBER_GLOSS.note)
-                            ));
-                            sb.push_str(&esc_text(hebrew));
-                            sb.push_str("</span>");
-                        }
-                        sb.push_str("</span>");
-                    }
-                    None => sb.push_str(&esc_text(&elem.label)),
-                }
-                if !elem.incipit.is_empty() {
-                    // The dot stays with the label; the space outside aria-hidden keeps the
-                    // spoken label and Latin title separated for screen readers.
-                    sb.push_str("<span class=\"label-sep\" aria-hidden=\"true\">\u{a0}·</span> ");
-                    sb.push_str(&format!(
-                        "<span class=\"psalm-incipit gloss-quiet\" lang=\"la\" data-gloss-title=\"{}\" data-gloss=\"{}\">",
-                        esc_text(presentation::gloss::PSALM_INCIPIT_GLOSS.title),
-                        esc_text(presentation::gloss::PSALM_INCIPIT_GLOSS.note),
-                    ));
-                    sb.push_str(&esc_text(&elem.incipit));
-                    sb.push_str("</span>");
-                }
-                sb.push_str("</h3>");
-            }
+            sb.push_str(&psalm_label_html(elem));
             sb.push_str(&render_psalm_verses(&elem.text, &elem.postures, elem.unrepeated.as_ref().map_or(0, |u| u.words)));
             if let Some(doxology) = doxology.filter(|d| !d.text.is_empty()) {
                 sb.push_str(&render_gloria_patri(&doxology.text, &doxology.postures));
@@ -227,7 +198,52 @@ fn render_office_element(elem: &OfficeElement, doxology: Option<&OfficeElement>)
         ElementType::Versicle | ElementType::Response | ElementType::Blessing | ElementType::Doxology | ElementType::Dialogue => {
             sb.push_str(&render_liturgical_block(&elem.text));
         }
-        ElementType::ShortResponsory => sb.push_str(&render_block(&elem.text, Mode::PreserveLines, true)),
+        ElementType::ShortResponsory | ElementType::Responsory => sb.push_str(&render_block(&elem.text, Mode::PreserveLines, true)),
+        ElementType::Invitatory => {
+            sb.push_str("<div class=\"psalm invitatory\">");
+            sb.push_str(&psalm_label_html(elem));
+            // The psalm's strophes are set as a psalm's verses, the first on the
+            // initial. The antiphon is marked "Ant." on its first saying only; its
+            // repeats stand unmarked, as the Diurnal prints them (pp. 82*–83*).
+            let mut verses_open = false;
+            let mut first_antiphon = true;
+            for line in elem.text.split('\n').filter(|l| !l.trim().is_empty()) {
+                match line.strip_prefix(INVITATORY_ANTIPHON) {
+                    Some(antiphon) if first_antiphon => {
+                        first_antiphon = false;
+                        sb.push_str(&format!(
+                            "<p class=\"antiphon\"><em{}><span aria-hidden=\"true\">Ant.</span><span class=\"sr-only\">Antiphon.</span></em> {}</p>",
+                            quiet_gloss_attrs(&INVITATORY_GLOSS),
+                            chant_line_html(antiphon)
+                        ))
+                    }
+                    Some(antiphon) => sb.push_str(&format!("<p class=\"antiphon antiphon-repeat\">{}</p>", chant_line_html(antiphon))),
+                    None if !verses_open => {
+                        verses_open = true;
+                        sb.push_str(&format!(
+                            "<div class=\"psalm-verses\"><p class=\"verse\">{}</p>",
+                            esc_cross(&soften_drop_cap_opening(line))
+                        ));
+                    }
+                    None => sb.push_str(&format!("<p class=\"verse\">{}</p>", esc_cross(line))),
+                }
+            }
+            if verses_open {
+                sb.push_str("</div>");
+            }
+            sb.push_str("</div>");
+        }
+        ElementType::Lesson => {
+            sb.push_str("<div class=\"lesson\">");
+            if !elem.label.is_empty() {
+                sb.push_str(&format!("<h2 class=\"section-heading\">{}</h2>", esc_text(&elem.label)));
+            }
+            if !elem.incipit.is_empty() {
+                sb.push_str(&format!("<p class=\"chapter-ref\">{}</p>", esc_text(&elem.incipit)));
+            }
+            sb.push_str(&render_flowing_block(&elem.text));
+            sb.push_str("</div>");
+        }
         ElementType::CorporateLordPrayer => sb.push_str(&render_corporate_lord_prayer(elem)),
         ElementType::Collect => {
             sb.push_str("<div class=\"collect\">");
@@ -277,6 +293,48 @@ fn render_office_element(elem: &OfficeElement, doxology: Option<&OfficeElement>)
     sb
 }
 
+/// A psalm's, canticle's or invitatory's label with its numbering and Latin
+/// incipit; nothing when it has no label.
+fn psalm_label_html(elem: &OfficeElement) -> String {
+    let mut sb = String::new();
+    if elem.label.is_empty() {
+        return sb;
+    }
+    sb.push_str("<h3 class=\"item-label\">");
+    match elem.psalm_label_parts() {
+        Some((word, greek, hebrew)) => {
+            sb.push_str(&esc_text(word));
+            sb.push_str("<span class=\"psalm-num\">");
+            sb.push_str(&esc_text(greek));
+            if !hebrew.is_empty() {
+                sb.push_str(&format!(
+                    "\u{a0}<span class=\"psalm-heb gloss-quiet\" data-gloss-title=\"{}\" data-gloss=\"{}\">",
+                    esc_text(PSALM_NUMBER_GLOSS.title),
+                    esc_text(PSALM_NUMBER_GLOSS.note)
+                ));
+                sb.push_str(&esc_text(hebrew));
+                sb.push_str("</span>");
+            }
+            sb.push_str("</span>");
+        }
+        None => sb.push_str(&esc_text(&elem.label)),
+    }
+    if !elem.incipit.is_empty() {
+        // The dot stays with the label; the space outside aria-hidden keeps the
+        // spoken label and Latin title separated for screen readers.
+        sb.push_str("<span class=\"label-sep\" aria-hidden=\"true\">\u{a0}·</span> ");
+        sb.push_str(&format!(
+            "<span class=\"psalm-incipit gloss-quiet\" lang=\"la\" data-gloss-title=\"{}\" data-gloss=\"{}\">",
+            esc_text(presentation::gloss::PSALM_INCIPIT_GLOSS.title),
+            esc_text(presentation::gloss::PSALM_INCIPIT_GLOSS.note),
+        ));
+        sb.push_str(&esc_text(&elem.incipit));
+        sb.push_str("</span>");
+    }
+    sb.push_str("</h3>");
+    sb
+}
+
 /// How every posture cue's run opens, so a page for several prayer forms can
 /// tag the cues only some of them take (see `leader::leader_sections`).
 pub(crate) const POSTURE_OPEN: &str = "<span class=\"posture gloss-quiet\"";
@@ -321,7 +379,7 @@ pub fn render_psalm_verses(text: &str, postures: &[PostureCue], unrepeated: usiz
         match item {
             PsalmItem::Section { heading } => {
                 sb.push_str("</div>");
-                sb.push_str(&format!("<p class=\"canticle-section\">{}</p>", esc_text(heading)));
+                sb.push_str(&format!("<h4 class=\"canticle-section\">{}</h4>", esc_text(heading)));
                 sb.push_str("<div class=\"psalm-verses\">");
                 drop_cap_next = true;
             }
@@ -526,7 +584,14 @@ fn render_voiced_block(text: &str, spoken_at: &[bool], mode: Mode) -> String {
             }
             BlockKind::Versicle => ("versicle-line", SIGIL_CLASS, "℣."),
             BlockKind::Response => ("response-line", SIGIL_CLASS, "℟."),
-            BlockKind::Blessing => ("versicle-line", SIGIL_WORD_CLASS, "Blessing."),
+            BlockKind::Blessing => {
+                flush(&mut sb, &mut prose, &mut prose_blocks, &mut pending_gap);
+                emit_gap(&mut sb, &mut pending_gap);
+                sb.push_str(BLESSING_OPEN);
+                emit_voiced(&mut sb, &line.text, line.offset, spoken_at);
+                sb.push_str("</p>");
+                continue;
+            }
             // An `All:` line is rendered as prose here.
             BlockKind::All | BlockKind::Prose => {
                 prose.push(line);
@@ -679,7 +744,12 @@ fn render_block(text: &str, mode: Mode, short_responsory: bool) -> String {
                 continue;
             }
             BlockKind::Response => ("response-line", SIGIL_CLASS, "℟."),
-            BlockKind::Blessing => ("versicle-line", SIGIL_WORD_CLASS, "Blessing."),
+            BlockKind::Blessing => {
+                flush(&mut sb, &mut prose, &mut prose_blocks, &mut pending_gap);
+                emit_gap(&mut sb, &mut pending_gap);
+                sb.push_str(&format!("{BLESSING_OPEN}{}</p>", chant_line_html(&line.text)));
+                continue;
+            }
             BlockKind::All => ("all-line", SIGIL_ALL_CLASS, "All:"),
             BlockKind::Prose => {
                 prose.push(line.text);

@@ -1783,6 +1783,15 @@ button.hour-meta-date[aria-expanded="true"] {
   text-align: center;
 }
 
+.preview-notice {
+  margin: 0.35rem auto 0.5rem;
+  max-width: 34rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-style: italic;
+}
+
 .not-today-notice .not-today-link {
   display: inline-block;
   color: var(--accent);
@@ -2628,6 +2637,12 @@ body.season-passiontide .hour-end-mark::after {
   margin-top: var(--space-line);
 }
 
+/* A blessing close under the ℣ that asks it, though Matins sets the ask (the
+   leader's) and the blessing as elements of their own. */
+:is(.elements, .session-prayers-content, [data-martyrology-variant], .leader-slot > [data-leaders]) > :is(.leader-slot, .liturgical-block) + .liturgical-block:has(> .blessing-line:first-child) {
+  margin-top: var(--space-line);
+}
+
 /* A heading, close to what it introduces, and closer still to a Marian
    antiphon's title, as the Hymn's heading to the hymn's. */
 :is(.elements, .session-prayers-content, [data-martyrology-variant], .leader-slot > [data-leaders]) > .section-heading + * {
@@ -3284,6 +3299,21 @@ body.season-passiontide .hour-end-mark::after {
   }
 }
 
+/* Matins' invitatory: Psalm 95's strophes are unnumbered, as the Diurnal and
+   the Breviary print them, so each keeps the opening's edge past the number
+   gutter (the apps' unnumbered verse), and the antiphon said between them
+   hangs its "Ant." to the left of it. */
+.invitatory .psalm-verses .verse {
+  padding-left: var(--verse-gutter);
+}
+
+/* The invitatory's repeats carry no "Ant.", as the Diurnal prints them. Each
+   opens where "Ant." stands, out from the strophes' edge, so the refrain steps
+   out of the psalm between its verses; a wrap hangs as the antiphon's does. */
+.antiphon.antiphon-repeat {
+  color: var(--text);
+}
+
 /* Numbered verses — flex so the number sits in a fixed-width gutter. The
    smaller number's own line box is shorter than the verse's, so stretched
    to the top it rode about a quarter em above the text, like a footnote
@@ -3328,6 +3358,13 @@ body.season-passiontide .hour-end-mark::after {
   top: 0.25em;
 }
 
+/* The flex † (and the invitatory's divisions, set with it) is a pointing mark
+   too, quiet as the mediant is. Garamond draws the dagger on the line, so it
+   stays where it falls. */
+.flex {
+  color: var(--muted);
+}
+
 /* The Gloria Patri's two verses, wherever they are said. Unnumbered, a
    wrapped half-verse met the left edge exactly as the second verse did, so
    the doxology read as three or four lines. A wrap steps inward, as a hymn
@@ -3349,6 +3386,7 @@ body.season-passiontide .hour-end-mark::after {
 .canticle-section {
   text-align: center;
   font-style: italic;
+  font-weight: normal;
   font-size: 0.85em;
   color: var(--muted);
 }
@@ -3439,7 +3477,7 @@ body.season-passiontide .hour-end-mark::after {
    Sizing this column to the corpus's one spelled-out label ("Blessing.",
    ~4.25rem) instead pushed *every* versicle in the app 4.65rem off the
    margin — a fifth of the measure on a phone, and three-quarters of it
-   empty air. The wide label now pays for its own width below. */
+   empty air. The blessing runs its label in instead (.blessing-line). */
 .sigil {
   flex: 0 0 1.4rem;
   width: 1.4rem;
@@ -3451,27 +3489,19 @@ body.season-passiontide .hour-end-mark::after {
   user-select: none;
 }
 
-/* Keep ℣/℟ and the spoken text on their common edges. A long label hangs
-   into the desktop margin; on phones it gets a line above its blessing. */
-.sigil-word {
-  flex-basis: 4.25rem;
-  width: 4.25rem;
-  margin-left: calc(1.4rem - 4.25rem);
+/* A blessing runs its "Blessing." in before its words, in the rubrics' small
+   red, as the Monastic Diurnal prints it (p. 147); the words keep the edge the
+   ℣/℟ lines share. Hung in the sigil column, the word was too wide for it: it
+   took a line of its own on phones and jutted into the margin on desktops. */
+.blessing-line {
+  padding-left: var(--verse-gutter);
 }
 
-@media (max-width: 999px) {
-  .versicle-line:has(> .sigil-word) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    padding-left: 1.8rem;
-  }
-
-  .sigil-word {
-    flex-basis: 100%;
-    width: auto;
-    margin: 0;
-    text-align: left;
-  }
+.blessing-label {
+  color: var(--rubric);
+  font-size: 0.9em;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 /* "All:" is wider than ℣./℟. Hang the extra width into the left margin so
@@ -13611,6 +13641,7 @@ body.page-home::before {
   .year-nav,
   .report-issue,
   .not-today-notice,
+  .preview-notice,
   .color-band,
   .hour-scroll-progress,
   .offline-indicator {
@@ -13731,13 +13762,14 @@ body.page-home::before {
     color: #888;
   }
 
-  /* ℣, ℟ and their spelled-out forms are rubrics too; the booklet sets them
-     in its rubric red, and grey here made them read as page furniture. */
+  /* ℣, ℟, "All:" and "Blessing." are rubrics too; the booklet sets them in
+     its rubric red, and grey here made them read as page furniture. */
   .rubric,
   .posture,
   .prayer-speaker,
   .cross,
   .sigil,
+  .blessing-label,
   .chapter-ref,
   .scripture-ref {
     color: #600;
@@ -13751,6 +13783,7 @@ body.page-home::before {
   }
 
   .mediant,
+  .flex,
   .psalm-verses .verse-num {
     color: #555;
   }
@@ -15084,7 +15117,7 @@ body.season-passiontide .crown-cross-ember {
 :root.crown-vt .page-home .crown-cross { view-transition-name: crown-cross; }
 :root.crown-vt.crown-new .page-home .home-back { view-transition-name: crown-back; }
 :root.crown-vt .page-home .home-prayer-card > h2 { view-transition-name: crown-frieze; }
-/* KEEP (ux.spec.js: "the crown's dusk moves its light one way" checks no
+/* KEEP (crown-and-theme.spec.js: "the crown's dusk moves its light one way" checks no
    part of the arch has a name).
    (The lining is not named: a still of it sits a fraction of a pixel off
    the live one wherever the screen's pixels are not a whole number to the

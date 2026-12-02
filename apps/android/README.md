@@ -45,8 +45,8 @@ native text, not a restyling of it (`.claude/skills/web-ui-design/SKILL.md`):
   every hour glossed (one to a line from 1000dp high), the whole at one computed scale
   (`nicheZoom`, the web's `--niche-zoom`), centred in the room with the chapel's light on it
   (`Niche.kt`); the ordo as the desktop table; the
-  Tabula's figures in one line and its tables side by side; from 1000dp "Blessing." hangs into
-  the margin as "All:" does, where below it stands above its words. `WideScreenshotTest` renders them
+  Tabula's figures in one line and its tables side by side; "Blessing." runs in before its
+  words at every width, as on the phone. `WideScreenshotTest` renders them
   at 1280×900, beside the web's desktop snapshots, and at a tablet's and a landscape phone's
   sizes.
 - **Hymns.** Each hymn's stanzas are centred in a column the width of its longest line, as the
@@ -225,20 +225,20 @@ clone of `master`.
 The **Publish to Play** workflow (`.github/workflows/play.yml`) builds the bundle from `master`
 and uploads it to Google Play.
 
-- **Every merge to `master` that changes the app** goes to Internal testing, with the release
-  notes since the last production release, once every check on the commit (CI, iOS, Android) has
-  passed (`scripts/ci_gate.py`); a commit with a red check is never uploaded. Internal testing
-  skips Google's review and reaches the maintainers as soon as the slowest check (usually iOS)
-  is done, so a bad build shows there first. Once a day the **Promote to
-  production** workflow (below) moves Internal's newest build up to Closed testing, which reaches
-  testers once Google's review passes (usually hours).
+- **Every merge to `master` that changes the app** goes straight to Closed testing (`alpha`), with
+  the release notes since the last production release, once every check on the commit (CI, iOS,
+  Android) has passed (`scripts/ci_gate.py`); a commit with a red check is never uploaded. Closed
+  testing reaches testers as soon as Google's review passes (usually hours), and a newer merge
+  replaces a release still in review. When Internal testing (`internal`) does not already hold a
+  tested build newer than production, the upload pins the same build there too, so Play's API can
+  still promote it after 24 hours even if newer merges have replaced Closed testing (for an
+  immediate unreviewed install on a phone, use the preview APK above).
 - **The release notes** ("What's new") are the note files under `release-notes/` that pull
   requests add for notable changes (`release-notes/README.md`), never anything taken from the
   merge. A testing upload carries every note added since the newest `android/` tag (what
   production last had out), so testers see what the public has yet to get; with none, the
   standing line "Corrections to the texts and improvements to the app." A note alone uploads
-  nothing; the next app change carries it. A manual run's notes replace them. Closed testing
-  gets the notes the build carried on Internal testing.
+  nothing; the next app change carries it. A manual run's notes replace them.
 - **The public** gets a build when the **Promote to production** workflow moves it there (below),
   or when you promote it in Play Console (*Closed testing → Promote release → Production*); either
   way it is the exact build testers have been running. A manual run of Publish to Play can also upload to any
@@ -262,34 +262,42 @@ done by hand in Play Console.
 ### Promoting to production
 
 The **Promote to production** workflow (`.github/workflows/play-promote.yml`,
-`scripts/play-promote.py`) moves builds up Play's tracks through the Play API, by version code,
-without rebuilding: from Internal testing to Closed testing, and from there to production. Its
-production release notes are the notes added since production's newest *completed* build, so
-each note goes out once on Android; a staged, halted or replaced release may never reach
-everyone, so its notes go again with the release after it. Each run then tags that completed
-build (`android/0.1.<code>`) as the record, in a job of its own that alone holds a token able to
-push.
+`scripts/play-promote.py`) promotes tested builds to production through the Play API, by version
+code, without rebuilding. Its production release notes are the notes added since production's
+newest *completed* build, so each note goes out once on Android; a staged, halted or replaced
+release may never reach everyone, so its notes go again with the release after it. Each run then
+tags that completed build (`android/0.1.<code>`) as the record, in a job of its own that alone
+holds a token able to push.
 
-- **Every day** at 15:00 UTC: a staged rollout the workflow started two days before is
-  finished (all users). Otherwise Closed testing's build, if it is newer than production's and
-  has been there a day (20 hours, as GitHub starts scheduled runs late), goes to 20% of users.
-  Then, once production has Closed testing's build (at any share), Internal testing's newest build
-  moves up to Closed testing. So testers get one build a day, the public a fifth of it a day
-  later and everyone two days after that. Google's review of each release (usually hours) comes
-  out of those stages.
-- **Why a day on Closed testing, not a day since upload:** Play's API can release only a build
-  some track still holds. Merges land more than once a day and each replaces the build on Internal
-  testing, so a build picked from older uploads is usually gone ("APK version codes could not be
-  found"), though Play Console still lists it. A build on Closed testing stays there until the
-  workflow moves the next one up, which waits until production has it.
+- **Every day** at 15:00 UTC: a staged rollout the workflow started two days before (at least 40
+  hours, leaving slack for GitHub's late scheduled starts) is finished (all users). Otherwise the
+  newest build on Closed testing or held on Internal testing that is newer than production's and
+  has been on Closed testing at least 24 hours goes to 20% of users. Then (unless production is
+  halted), Internal testing's hold is refreshed from Closed testing whenever nothing newer than
+  production is held, or Closed testing's newest build is already 24 hours old and newer than the
+  held one. Google's review of each release (usually hours) comes out of those stages.
+- **Why Internal testing holds one build back:** Play's API can release only a build some track
+  still holds. Merges land more than once a day and each replaces the build on Closed testing, so
+  a build picked from older uploads is usually gone ("APK version codes could not be found"),
+  though Play Console still lists it. Keeping one Closed-testing build pinned on Internal testing
+  (which never triggers Play review) lets its changes reach production after 24 hours even when
+  newer merges have already landed on Closed testing. Only Internal releases carrying a `tested
+  from` timestamp count as held Closed-testing builds.
 - **The Closed testing release's name** ("0.1.130 tested from 2026-11-13T15:00Z") records when
-  the workflow moved it there. A build put on Closed testing another way (by hand, or a manual
-  run of Publish to Play) has no such name and counts as a day old.
+  the build reached Closed testing, and is preserved when copied to Internal testing. A build put
+  on Closed testing another way (by hand, or a manual run of Publish to Play) has no such name and
+  counts as a day old.
 - **The staged release's name** in Play Console ("0.1.120 staged 2026-11-12T15:00Z") records when
   it started; that is how the next runs know its age.
 - **Halting** a rollout in Play Console (*Production → Halt rollout*), or starting one there,
-  stops the daily promotions until you resume, finish or replace it (a manual run can do any of
-  these by releasing a build).
+  stops the daily promotions (and freezes Internal testing's hold) until you resume, finish or
+  replace it (a manual run can do any of these by releasing a build).
+- **Stopping a bad held build:** Because Internal testing holds an older Closed-testing build back
+  so newer merges do not starve promotion, a bug fixed on Closed testing will not automatically
+  evict a held build that is about to reach 24 hours. To keep it from promoting at 15:00 UTC,
+  either promote the fixed Closed-testing build manually (*Promote to production*, below) or upload
+  a manual build to `internal` via Publish to Play (an unstamped manual `internal` upload evicts
+  the held build and is never promoted to production).
 - **A manual run** from the Actions tab releases Closed testing's newest build (or the version code
   given) now, to the share of users asked for; *Only say what would be released* reads Play and
   changes nothing.

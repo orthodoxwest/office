@@ -12,11 +12,152 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  check:
-    name: Check
+  changes:
+    name: Detect changes
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      pull-requests: read
+    outputs:
+      ux: ${{ steps.detect.outputs.ux }}
+      ux_matrix: ${{ steps.detect.outputs.ux_matrix }}
+      container: ${{ steps.detect.outputs.container }}
+      pw_version: ${{ steps.pw.outputs.version }}
+
+    steps:
+      - name: Determine which suites are needed
+        id: detect
+        uses: actions/github-script@v9.0.0
+        with:
+          script: |
+            const chromium = [
+              { suite: 'behavior-1', args: 'tests/ux --project=mobile-chromium --workers=4 --shard=1/3' },
+              { suite: 'behavior-2', args: 'tests/ux --project=mobile-chromium --workers=4 --shard=2/3' },
+              { suite: 'behavior-3', args: 'tests/ux --project=mobile-chromium --workers=4 --shard=3/3' },
+            ];
+            const webkit = context.eventName === 'pull_request'
+              ? [{ suite: 'webkit-smoke', args: 'tests/ux --project=mobile-webkit --workers=4 --grep @webkit' }]
+              : [
+                  { suite: 'webkit-1', args: 'tests/ux --project=mobile-webkit --workers=4 --shard=1/3' },
+                  { suite: 'webkit-2', args: 'tests/ux --project=mobile-webkit --workers=4 --shard=2/3' },
+                  { suite: 'webkit-3', args: 'tests/ux --project=mobile-webkit --workers=4 --shard=3/3' },
+                ];
+            const visual = [
+              { suite: 'visual', args: 'tests/visual.spec.js --project=mobile-chromium --workers=2' },
+            ];
+            core.setOutput('ux_matrix', JSON.stringify({ include: [...chromium, ...webkit, ...visual] }));
+
+            const uxAllowlist = [
+              /^crates\/(calendar|corpus|data-format|liturgy|office|ordo|presentation|render-html|tools)\//,
+              /^apps\/(cli|office-web)\//,
+              /^\.web-tools\//,
+              /^Cargo\.(toml|lock)$/,
+              /^Makefile$/,
+              /^\.github\/workflows\/ci\.yml$/,
+            ];
+            const containerAllowlist = [
+              /^Dockerfile$/,
+              /^\.dockerignore$/,
+              /^Cargo\.(toml|lock)$/,
+              /^crates\//,
+              /^apps\/(cli|office-web|mobile-ffi)\//,
+              /^data\//,
+              /^\.github\/workflows\/ci\.yml$/,
+            ];
+            const matches = (files, patterns) =>
+              files.some(f => patterns.some(p => p.test(f)));
+            const expandPaths = items =>
+              items.flatMap(f => (f.previous_filename ? [f.filename, f.previous_filename] : [f.filename]));
+
+            let files;
+            if (context.eventName === 'pull_request') {
+              const items = await github.paginate(github.rest.pulls.listFiles, {
+                ...context.repo,
+                pull_number: context.payload.pull_request.number,
+                per_page: 100,
+              });
+              if (items.length >= 3000) {
+                core.notice('Running all suites because the pull request file list may be truncated.');
+                core.setOutput('ux', 'true');
+                core.setOutput('container', 'true');
+                return;
+              }
+              files = expandPaths(items);
+            } else if (context.eventName === 'push') {
+              const before = context.payload.before;
+              if (!before || /^0+$/.test(before)) {
+                core.notice('Running all suites because this push has no comparison base.');
+                core.setOutput('ux', 'true');
+                core.setOutput('container', 'true');
+                return;
+              }
+              const comparison = await github.rest.repos.compareCommitsWithBasehead({
+                ...context.repo,
+                basehead: `${before}...${context.sha}`,
+                per_page: 100,
+              });
+              const items = comparison.data.files || [];
+              if (
+                (comparison.data.status !== 'ahead' && comparison.data.status !== 'identical') ||
+                items.length >= 300
+              ) {
+                core.notice('Running all suites because the push history diverged or changed-file list may be truncated.');
+                core.setOutput('ux', 'true');
+                core.setOutput('container', 'true');
+                return;
+              }
+              files = expandPaths(items);
+            } else {
+              core.setOutput('ux', 'true');
+              core.setOutput('container', 'true');
+              return;
+            }
+
+            const runUx = files.length === 0 || matches(files, uxAllowlist);
+            const runContainer =
+              context.eventName === 'push' ||
+              files.length === 0 ||
+              matches(files, containerAllowlist);
+
+            core.notice(runUx
+              ? 'Running UX tests because web, shared crate, or UX test files changed.'
+              : 'Skipping UX tests because no web or UX test files changed.');
+            core.notice(runContainer
+              ? 'Running container smoke test.'
+              : 'Skipping container smoke test because no runtime image inputs changed.');
+            core.setOutput('ux', runUx ? 'true' : 'false');
+            core.setOutput('container', runContainer ? 'true' : 'false');
+
+      # Derive the Playwright container tag from .web-tools/package-lock.json so
+      # Dependabot Playwright upgrades automatically match the browser image.
+      - name: Read Playwright version from lockfile
+        id: pw
+        if: steps.detect.outputs.ux == 'true'
+        uses: actions/github-script@v9.0.0
+        with:
+          script: |
+            const { data } = await github.rest.repos.getContent({
+              ...context.repo,
+              path: '.web-tools/package-lock.json',
+              ref: context.sha,
+            });
+            const lock = JSON.parse(Buffer.from(data.content, 'base64').toString('utf8'));
+            const version =
+              lock.packages?.['node_modules/playwright-core']?.version ||
+              lock.packages?.['node_modules/@playwright/test']?.version || '';
+            if (!/^\d+\.\d+\.\d+$/.test(version)) {
+              core.setFailed(`Invalid Playwright version in .web-tools/package-lock.json: ${version}`);
+              return;
+            }
+            core.setOutput('version', version);
+
+  fast-checks:
+    name: Checks & workflows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      GH_TOKEN: ${{ github.token }}
 
     steps:
       - uses: actions/checkout@v7.0.1
@@ -36,21 +177,16 @@ jobs:
       - name: Lint JavaScript
         run: make lint-js
 
-      - name: Test golden updater
-        run: python3 scripts/test_update_golden_workflow.py
+      - name: Set up Python test environment
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pytests"
+          "$RUNNER_TEMP/pytests/bin/pip" install --quiet --require-hashes --only-binary :all: \
+            -r scripts/ios-snapshots-requirements.txt
 
-  workflows:
-    name: Workflows
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    env:
-      GH_TOKEN: ${{ github.token }}
-
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
+      - name: Test Python tools and release notes
+        run: |
+          "$RUNNER_TEMP/pytests/bin/python" -m unittest discover -s scripts -p 'test_*.py'
+          python3 scripts/release_notes.py check
 
       # Fails when .github/workflows/actions.lock is out of step with the
       # workflows, or a locked commit no longer verifies upstream. After
@@ -64,6 +200,41 @@ jobs:
       - name: Audit the workflows
         run: pipx run zizmor==1.32.0 --min-severity low .github/workflows
 
+  # Built once on ubuntu-22.04 (matching the Playwright -jammy container's glibc
+  # and forward-compatible with ubuntu-latest's golden job) and shared across
+  # corpus/golden checks and UX.
+  build:
+    name: Build office
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc
+        with:
+          toolchain: 1.100.0
+
+      - name: Cache Cargo
+        uses: Swatinem/rust-cache@v2.9.3
+        with:
+          shared-key: office-release
+
+      - name: Build the release binary
+        run: make build
+
+      - name: Upload the office binary
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: office-bin
+          path: target/release/office
+          if-no-files-found: error
+          retention-days: 1
+
   rust:
     name: Rust
     runs-on: ubuntu-latest
@@ -76,10 +247,11 @@ jobs:
           persist-credentials: false
 
       - name: Set up Rust
-        uses: dtolnay/rust-toolchain@1.100.0
+        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc
         with:
+          toolchain: 1.100.0
           components: rustfmt, clippy
-          # Core crates must also build for the mobile apps.
+          # Core crates and mobile-ffi must also compile for the native apps.
           targets: aarch64-apple-ios, aarch64-linux-android
 
       - name: Cache Cargo
@@ -88,31 +260,18 @@ jobs:
       - name: Format, lint, and test
         run: make rust-check
 
-      - name: Python tools
-        run: |
-          python3 scripts/test_ordo_compare.py
-          python3 scripts/test_project_status.py
-          python3 scripts/test_static_contracts.py
-          python3 scripts/test_verify_psalms.py
-          python3 scripts/test_sweep_targets.py
-          python3 scripts/test_play_promote.py
-          python3 scripts/test_ci_gate.py
-          python3 scripts/test_release_notes.py
-          python3 scripts/test_appstore.py
-          python3 scripts/release_notes.py check
-          python3 scripts/test_diurnal_pages.py
-
-      - name: Validate and lint the corpus with Rust
-        run: make validate lint-texts
-
-      - name: Cross-compile the core crates for iOS and Android
+      - name: Check mobile core crates for iOS and Android
         run: |
           for target in aarch64-apple-ios aarch64-linux-android; do
-            cargo build -p data-format -p calendar -p corpus -p office --target "$target"
+            cargo check --locked \
+              -p data-format -p calendar -p corpus -p liturgy -p office \
+              -p presentation -p render-blocks -p mobile-ffi --lib \
+              --target "$target"
           done
 
   golden:
-    name: Golden tests
+    name: Corpus & golden tests
+    needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -123,9 +282,21 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: dtolnay/rust-toolchain@1.100.0
-      - uses: Swatinem/rust-cache@v2.9.3
-      - run: make build
+      - name: Download the office binary
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: office-bin
+          path: target/release
+
+      - name: Make the binary executable
+        run: |
+          chmod +x target/release/office
+          cp target/release/office office
+
+      - name: Validate and lint the corpus
+        run: |
+          ./office validate
+          ./office lint
 
       - name: Run golden tests
         id: golden
@@ -136,7 +307,7 @@ jobs:
         id: golden_diff
         if: steps.golden.outcome == 'failure'
         run: |
-          make golden
+          python3 scripts/golden.py
           DIFF=$(git diff tests/fixtures/golden/)
           git checkout -- tests/fixtures/golden/
           MAX=50000
@@ -150,7 +321,10 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Post or update golden failure comment
-        if: steps.golden.outcome == 'failure' && github.event_name == 'pull_request'
+        if: >-
+          steps.golden.outcome == 'failure' &&
+          github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository
         uses: actions/github-script@v9.0.0
         env:
           GOLDEN_DIFF: ${{ steps.golden_diff.outputs.diff }}
@@ -201,7 +375,10 @@ jobs:
             }
 
       - name: Resolve golden failure comment if tests now pass
-        if: steps.golden.outcome == 'success' && github.event_name == 'pull_request'
+        if: >-
+          steps.golden.outcome == 'success' &&
+          github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository
         uses: actions/github-script@v9.0.0
         with:
           script: |
@@ -230,147 +407,36 @@ jobs:
         if: steps.golden.outcome == 'failure'
         run: exit 1
 
-  # Decided on a bare runner so a data-only change never waits for the
-  # browser container just to learn it can skip.
-  ux-changes:
-    name: UX change detection
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: read
-    outputs:
-      run: ${{ steps.ux_changes.outputs.run }}
-
-    steps:
-      - name: Determine whether UX tests are needed
-        id: ux_changes
-        uses: actions/github-script@v9.0.0
-        with:
-          script: |
-            const isIgnored = filename =>
-              filename.startsWith('data/') ||
-              filename.startsWith('tests/fixtures/golden/') ||
-              filename.startsWith('release-notes/');
-
-            let files;
-            if (context.eventName === 'pull_request') {
-              files = await github.paginate(github.rest.pulls.listFiles, {
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                pull_number: context.payload.pull_request.number,
-                per_page: 100,
-              });
-              files = files.map(file => file.filename);
-            } else if (context.eventName === 'push') {
-              const before = context.payload.before;
-              if (!before || /^0+$/.test(before)) {
-                core.notice('Running UX tests because this push has no comparison base.');
-                core.setOutput('run', 'true');
-                return;
-              }
-
-              const comparison = await github.rest.repos.compareCommits({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                base: before,
-                head: context.sha,
-                per_page: 100,
-              });
-              files = (comparison.data.files || []).map(file => file.filename);
-
-              // GitHub truncates very large comparisons. Run conservatively if
-              // the result may not include every changed path.
-              if (files.length >= 300) {
-                core.notice('Running UX tests because the changed-file list may be truncated.');
-                core.setOutput('run', 'true');
-                return;
-              }
-            } else {
-              core.setOutput('run', 'true');
-              return;
-            }
-
-            const run = files.length === 0 || files.some(filename => !isIgnored(filename));
-            core.notice(run
-              ? 'Running UX tests because the change includes application or test files.'
-              : 'Skipping UX tests because only data, golden and release-note files changed.');
-            core.setOutput('run', run ? 'true' : 'false');
-
-  # Built once on a bare runner, which already has a C toolchain, and handed
-  # to every suite. The browser image has none, and installing one there
-  # meant apt and a toolchain download in each suite, any of which could
-  # fail on a mirror timeout. The runner must stay on the browser image's
-  # Ubuntu release (jammy) so the binary links against the same glibc.
-  ux-server:
-    name: UX server build
-    needs: ux-changes
-    if: needs.ux-changes.outputs.run == 'true'
-    runs-on: ubuntu-22.04
-    permissions:
-      contents: read
-
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-
-      - uses: dtolnay/rust-toolchain@1.100.0
-
-      - uses: Swatinem/rust-cache@v2.9.3
-
-      - name: Build the Rust server
-        run: make build
-
-      - name: Upload the server
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: ux-server
-          path: target/release/office
-          if-no-files-found: error
-          retention-days: 1
-
   # The behavior suite is CPU-bound on one runner (more than 4 workers buys
-  # nothing), so it is sharded across runners and the visual suite runs
-  # beside it.
+  # nothing), so it is sharded across runners and the visual suite runs beside
+  # it. Pull requests run the curated @webkit compatibility smoke subset while
+  # pushes to master (and webkit-nightly.yml) run all 3 full WebKit shards.
+  # The container image version is read from .web-tools/package-lock.json and
+  # stays on Jammy (matching build's ubuntu-22.04 glibc and the checked-in
+  # visual baselines) so no separate server build or apt install is needed.
   ux:
     name: UX ${{ matrix.suite }}
-    needs: [ux-changes, ux-server]
-    if: needs.ux-changes.outputs.run == 'true'
+    needs: [changes, build]
+    if: needs.changes.outputs.ux == 'true'
     runs-on: ubuntu-latest
     container:
-      image: mcr.microsoft.com/playwright:v1.63.0-jammy
+      image: mcr.microsoft.com/playwright:v${{ needs.changes.outputs.pw_version }}-jammy
     permissions:
       contents: read
       pull-requests: write
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - suite: behavior-1
-            args: tests/ux.spec.js --project=mobile-chromium --workers=4 --shard=1/3
-          - suite: behavior-2
-            args: tests/ux.spec.js --project=mobile-chromium --workers=4 --shard=2/3
-          - suite: behavior-3
-            args: tests/ux.spec.js --project=mobile-chromium --workers=4 --shard=3/3
-          # The same behaviour in Safari's engine.
-          - suite: webkit-1
-            args: tests/ux.spec.js --project=mobile-webkit --workers=4 --shard=1/3
-          - suite: webkit-2
-            args: tests/ux.spec.js --project=mobile-webkit --workers=4 --shard=2/3
-          - suite: webkit-3
-            args: tests/ux.spec.js --project=mobile-webkit --workers=4 --shard=3/3
-          - suite: visual
-            args: tests/visual.spec.js --project=mobile-chromium --workers=2
+      matrix: ${{ fromJSON(needs.changes.outputs.ux_matrix) }}
 
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
 
-      - name: Download the Rust server
+      - name: Download the office binary
         uses: actions/download-artifact@v8.0.2
         with:
-          name: ux-server
+          name: office-bin
           path: target/release
 
       - name: Make the server executable
@@ -388,9 +454,13 @@ jobs:
 
       - name: Run UX tests
         id: tests
+        shell: bash
         env:
           PLAYWRIGHT_SUITE: ${{ matrix.suite }}
-        run: npm --prefix .web-tools run test:ux -- ${{ matrix.args }}
+          PLAYWRIGHT_ARGS: ${{ matrix.args }}
+        run: |
+          read -r -a args <<< "$PLAYWRIGHT_ARGS"
+          npm --prefix .web-tools run test:ux -- "${args[@]}"
         # A visual mismatch still reports and prepares candidates below.
         continue-on-error: ${{ matrix.suite == 'visual' }}
 
@@ -417,7 +487,7 @@ jobs:
           github.event.pull_request.head.repo.full_name == github.repository
         env:
           PLAYWRIGHT_SUITE: visual-update
-        run: npm --prefix .web-tools run test:ux -- tests/visual.spec.js --workers=2 --update-snapshots=changed
+        run: npm --prefix .web-tools run test:ux -- tests/visual.spec.js --project=mobile-chromium --workers=2 --update-snapshots=changed
 
       - name: Upload visual snapshot candidates
         if: steps.candidates.outcome == 'success'
@@ -509,42 +579,10 @@ jobs:
         if: matrix.suite == 'visual' && steps.tests.outcome == 'failure'
         run: exit 1
 
-  # The single UX check to require: it passes when every suite passed or the
-  # change rightly skipped them, whatever the shard layout above.
-  ux-status:
-    name: UX
-    needs: [ux-changes, ux-server, ux]
-    if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
-    permissions: {}
-
-    steps:
-      - name: Summarize UX suites
-        env:
-          DETECTION: ${{ needs.ux-changes.result }}
-          RUN: ${{ needs.ux-changes.outputs.run }}
-          SERVER: ${{ needs.ux-server.result }}
-          SUITES: ${{ needs.ux.result }}
-        run: |
-          if [ "$DETECTION" != success ]; then
-            echo "::error::UX change detection finished as $DETECTION."
-            exit 1
-          fi
-          if [ "$RUN" != true ]; then
-            echo "Playwright skipped because only data and golden files changed." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          if [ "$SERVER" != success ]; then
-            echo "::error::UX server build finished as $SERVER; see the UX server build job."
-            exit 1
-          fi
-          if [ "$SUITES" != success ]; then
-            echo "::error::UX suites finished as $SUITES; see the UX jobs."
-            exit 1
-          fi
-
   container:
     name: Rust runtime image
+    needs: changes
+    if: needs.changes.outputs.container == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -594,3 +632,64 @@ jobs:
           curl --fail --silent http://127.0.0.1:18080/lauds/2026-03-11 > /dev/null
           curl --fail --silent 'http://127.0.0.1:18080/office.ics?lauds=06:45&tz=America/New_York' | grep 'BEGIN:VCALENDAR'
           curl --fail --silent http://127.0.0.1:18080/admin/usage > /dev/null
+
+  # Single CI check to require on master (#995): passes when every required job
+  # passed and every conditional job either passed or was rightly skipped.
+  ci:
+    name: CI
+    needs: [changes, fast-checks, build, rust, golden, ux, container]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions: {}
+
+    steps:
+      - name: Summarize CI checks
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          FAST: ${{ needs.fast-checks.result }}
+          BUILD: ${{ needs.build.result }}
+          RUST: ${{ needs.rust.result }}
+          GOLDEN: ${{ needs.golden.result }}
+          RUN_UX: ${{ needs.changes.outputs.ux }}
+          UX: ${{ needs.ux.result }}
+          RUN_CONTAINER: ${{ needs.changes.outputs.container }}
+          CONTAINER: ${{ needs.container.result }}
+        run: |
+          for pair in "changes:$CHANGES" "fast-checks:$FAST" "build:$BUILD" "rust:$RUST" "golden:$GOLDEN"; do
+            name=${pair%%:*}
+            res=${pair#*:}
+            if [ "$res" != success ]; then
+              echo "::error::$name finished as $res."
+              exit 1
+            fi
+          done
+          case "$RUN_UX" in
+            false)
+              echo "Playwright skipped because no web or UX test files changed." >> "$GITHUB_STEP_SUMMARY"
+              ;;
+            true)
+              if [ "$UX" != success ]; then
+                echo "::error::UX suites finished as $UX."
+                exit 1
+              fi
+              ;;
+            *)
+              echo "::error::Unexpected UX decision: '$RUN_UX'."
+              exit 1
+              ;;
+          esac
+          case "$RUN_CONTAINER" in
+            false)
+              echo "Container smoke test skipped because no runtime image inputs changed." >> "$GITHUB_STEP_SUMMARY"
+              ;;
+            true)
+              if [ "$CONTAINER" != success ]; then
+                echo "::error::Rust runtime image finished as $CONTAINER."
+                exit 1
+              fi
+              ;;
+            *)
+              echo "::error::Unexpected container decision: '$RUN_CONTAINER'."
+              exit 1
+              ;;
+          esac

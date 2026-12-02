@@ -116,7 +116,7 @@ or impose a redesign on an unrelated change.
   every animation after the first frame, clears the play's timers and
   writes each `currentTime` for the moment asked, so a frame is a function
   of that moment alone (the visual baselines `crown-dusk-*`/`crown-dawn-*`
-  and the light's smoothness checks in ux.spec.js). The ending beat runs
+  and the light's smoothness checks in .web-tools/tests/ux/crown-and-theme.spec.js). The ending beat runs
   from script after the stills go and is not held this way.
 - On a phone home's frontispiece is a painted panel with a pointed head:
   a steep four-centred arch rising 0.44 of the card's width, its haunches
@@ -164,7 +164,7 @@ or impose a redesign on an unrelated change.
   into balanced lines rather than crossing the lining. Higher up the head
   the date's and feast's measures are fitted to the arch: the hairline's
   width where each first line stands, less that air (the native apps take
-  it from `archChord`), and `ux.spec.js` probes the hairline itself. A
+  it from `archChord`), and `.web-tools/tests/ux/home-and-light.spec.js` probes the hairline itself. A
   trailing familiar name in parentheses (`presentation::split_alias`) is
   set in italic beside the name, or on a line of its own, never broken.
   The date's tap box keeps its line at the foot, with `--head-pad` less
@@ -409,7 +409,7 @@ or impose a redesign on an unrelated change.
 | Markup and view models | `crates/render-html/templates/`, `crates/render-html/src/` |
 | Client behavior | `apps/office-web/static/app.js` |
 | Offline behavior | `apps/office-web/static/sw.js`, `manifest.webmanifest` |
-| Browser checks | `.web-tools/tests/ux.spec.js`, `visual.spec.js` |
+| Browser checks | `.web-tools/tests/ux/*.spec.js`, `visual.spec.js` |
 
 ## Validation and delivery
 
@@ -433,7 +433,7 @@ an issue. Native code compiles only in CI here; confirm both app jobs passed.
 Run `npm --prefix .web-tools ci` once in a fresh checkout before `make test-ux`.
 Run `cargo test -p render-html -p office-web`, rebuild embedded assets,
 and run `make test-ux` for UI changes. CI runs behavior tests from
-`ux.spec.js`; add coverage there when warranted. Preserve meaningful
+`.web-tools/tests/ux/*.spec.js` (full Chromium + `@webkit` smoke on PRs; full WebKit on `master` and nightly); add coverage there when warranted. Preserve meaningful
 accessibility and visual checks, updating assertions only for deliberate
 behavior changes. Composition goldens are not HTML snapshots.
 

@@ -466,7 +466,20 @@ def extract_page_text(source: Path, page: int, layout: bool) -> str:
     return output.decode("utf-8", errors="replace")
 
 
-def render_pdf(source: Path, key: str, dpi: int) -> dict:
+def ocr_page_png(png: Path) -> str:
+    output = run_checked(["tesseract", str(png), "stdout", "--psm", "4"])
+    return output.decode("utf-8", errors="replace")
+
+
+def render_pdf(
+    source: Path,
+    key: str,
+    dpi: int,
+    *,
+    first_page: int | None = None,
+    last_page: int | None = None,
+    ocr_fallback: bool = False,
+) -> dict:
     if dpi <= 0:
         raise ValueError("dpi must be positive")
     source = source.resolve()
@@ -486,20 +499,27 @@ def render_pdf(source: Path, key: str, dpi: int) -> dict:
         raise RuntimeError(f"unbound cache artifacts exist for {key}; remove {destination} before rendering")
 
     count = pdf_page_count(source)
+    start = 1 if first_page is None else first_page
+    end = count if last_page is None else last_page
+    if start < 1 or end > count or start > end:
+        raise ValueError(f"invalid page range {start}..{end} for {count}-page PDF")
     manifest = {**expected, "page_count": count}
     # Bind the directory before the first expensive render. An interrupted run
     # can then resume safely, while unbound leftover PNGs are never reused.
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
     index_path = destination / "index.json"
+    existing_pages: dict[int, dict] = {}
     if index_path.exists():
         index = json.loads(index_path.read_text(encoding="utf-8"))
         if (index.get("pdf_sha256") == digest and index.get("dpi") == dpi and
-                index.get("page_count") == count and len(index.get("pages", [])) == count and
-                all((destination / f"{page:04d}.png").is_file() for page in range(1, count + 1))):
-            return index
+                index.get("page_count") == count):
+            if (start == 1 and end == count and len(index.get("pages", [])) == count and
+                    all((destination / f"{page:04d}.png").is_file() for page in range(1, count + 1))):
+                return index
+            existing_pages = {int(p["pdf_page"]): p for p in index.get("pages", []) if "pdf_page" in p}
 
-    for page in range(1, count + 1):
+    for page in range(start, end + 1):
         png = destination / f"{page:04d}.png"
         if png.exists():
             continue
@@ -511,19 +531,21 @@ def render_pdf(source: Path, key: str, dpi: int) -> dict:
         temporary = Path(str(prefix) + ".png")
         temporary.replace(png)
 
-    pages = []
-    for page in range(1, count + 1):
+    for page in range(start, end + 1):
         plain = extract_page_text(source, page, False)
         layout = extract_page_text(source, page, True)
-        pages.append({
+        if ocr_fallback and not plain.strip() and not layout.strip():
+            plain = ocr_page_png(destination / f"{page:04d}.png")
+            layout = plain
+        existing_pages[page] = {
             "pdf_page": page,
             "png": str((destination / f"{page:04d}.png").relative_to(ROOT)),
             "text": plain,
             "layout_text": layout,
             "printed_page": detect_printed_label(plain, layout),
             "inferred": False,
-        })
-    pages = repair_label_runs(pages)
+        }
+    pages = repair_label_runs([existing_pages[p] for p in sorted(existing_pages)])
     index = {**expected, "page_count": count, "pages": pages}
     index_path.write_text(json.dumps(index, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return index
@@ -558,6 +580,9 @@ def build_parser() -> argparse.ArgumentParser:
     render.add_argument("source_pdf", type=Path)
     render.add_argument("--key", required=True)
     render.add_argument("--dpi", type=int, default=150)
+    render.add_argument("--first", type=int, default=None, help="first PDF page to render (1-based)")
+    render.add_argument("--last", type=int, default=None, help="last PDF page to render (1-based)")
+    render.add_argument("--ocr", action="store_true", help="fall back to tesseract when a PDF page has no text layer")
     locate = subparsers.add_parser("locate", help="resolve a printed page label")
     locate.add_argument("key")
     locate.add_argument("printed_page")
@@ -577,7 +602,14 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         if args.command == "render":
-            index = render_pdf(args.source_pdf, args.key, args.dpi)
+            index = render_pdf(
+                args.source_pdf,
+                args.key,
+                args.dpi,
+                first_page=args.first,
+                last_page=args.last,
+                ocr_fallback=args.ocr,
+            )
             print(json.dumps({"key": args.key, "pages": index["page_count"], "index": str(cache_dir(args.key) / "index.json")}))
         elif args.command == "locate":
             print(json.dumps(locate_page(load_index(args.key), args.printed_page)))
