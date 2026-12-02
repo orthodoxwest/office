@@ -735,6 +735,30 @@ fn common_of_saints_invitatories_hymns_and_epiphany_octave_gospel() {
     assert!(easter_ants.contains(&"ordinary/matins/easter-ant-2"));
     assert_eq!(n3_ant(&easter), "ordinary/matins/easter-ant-3");
 
+    // Ascension, Pentecost, Trinity Sunday, and Corpus Christi.
+    let m2026 = MoveableDates::compute(2026);
+    let asc = compose(m2026.ascension, PrayerForm::Private).unwrap();
+    assert_eq!(kinds(&asc, ElementType::Psalm)[1].source_ref, "psalms/008");
+    assert_eq!(n3_ant(&asc), "ordinary/matins/ascension-ant-13");
+    assert_eq!(n3_vers(&asc), "ordinary/matins/nocturn-3-versicle-ascension");
+
+    let pent = compose(m2026.pentecost, PrayerForm::Private).unwrap();
+    assert_eq!(kinds(&pent, ElementType::Psalm)[1].source_ref, "psalms/001");
+    assert_eq!(n3_ant(&pent), "ordinary/matins/pentecost-ant-3");
+    assert_eq!(n3_vers(&pent), "ordinary/matins/pentecost-versicle-3");
+
+    let trin = compose(m2026.trinity_sunday, PrayerForm::Private).unwrap();
+    assert_eq!(kinds(&trin, ElementType::Psalm)[1].source_ref, "psalms/008");
+    assert_eq!(n3_ant(&trin), "ordinary/matins/trinity-ant-13");
+    assert_eq!(n3_vers(&trin), "ordinary/matins/trinity-versicle-3");
+
+    let cc = compose(m2026.corpus_christi, PrayerForm::Private).unwrap();
+    assert_eq!(kinds(&cc, ElementType::Psalm)[1].source_ref, "psalms/001");
+    assert_eq!(kinds(&cc, ElementType::Psalm)[7].source_ref, "psalms/043");
+    assert_eq!(n3_canticles(&cc), vec!["canticles/proverbs-9", "canticles/jeremiah-31", "canticles/wisdom-16"]);
+    assert_eq!(n3_ant(&cc), "ordinary/matins/corpus-christi-ant-13");
+    assert_eq!(n3_vers(&cc), "ordinary/matins/corpus-christi-versicle-3");
+
     // Octave Day of the Epiphany (Jan 13): Matins Gospel (John 1:29-34).
     let jan13 = compose(Date::new(2026, 1, 13), PrayerForm::Private).unwrap();
     let gospels: Vec<_> = kinds(&jan13, ElementType::Lesson).into_iter().filter(|e| e.slot_ref == "matins-gospel").collect();

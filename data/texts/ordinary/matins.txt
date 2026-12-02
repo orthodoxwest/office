@@ -2285,3 +2285,224 @@ The earth trembled * and was still, when God arose to judgment, alleluia.
 [easter-ant-3]
 # SOURCE: King James Version (Mark 16:6); St. Benedict Breviary p. 408
 Be not affrighted, * ye seek Jesus of Nazareth, which was crucified: he is risen, he is not here, alleluia.
+
+# Ascension of Our Lord (pp. 452-462)
+
+[ascension-ant-1]
+# SOURCE: 1662 Book of Common Prayer (Psalm 8:1); St. Benedict Breviary p. 452
+O God, thou hast set * thy glory above the heavens, alleluia.
+
+[ascension-ant-2]
+# SOURCE: 1662 Book of Common Prayer (Psalm 11:4); St. Benedict Breviary p. 453
+The Lord * is in his holy temple, the Lord's seat is in heaven, alleluia.
+
+[ascension-ant-3]
+# SOURCE: 1662 Book of Common Prayer (Psalm 19:6); St. Benedict Breviary p. 453
+He goeth forth * from the uttermost part of the heaven, and runneth about unto the end of it, alleluia.
+
+[ascension-ant-4]
+# SOURCE: 1662 Book of Common Prayer (Psalm 21:13); St. Benedict Breviary p. 454
+Be thou exalted, Lord, * in thine own strength; so will we sing and praise thy power, alleluia.
+
+[ascension-ant-5]
+# SOURCE: 1662 Book of Common Prayer (Psalm 24:7); St. Benedict Breviary p. 454
+Be ye lift up, * ye everlasting doors; and the King of glory shall come in, alleluia.
+
+[ascension-ant-6]
+# SOURCE: 1662 Book of Common Prayer (Psalm 30:1); St. Benedict Breviary p. 455
+I will magnify thee, * O Lord, for thou hast set me up, alleluia.
+
+[ascension-ant-7]
+# SOURCE: 1662 Book of Common Prayer (Psalm 46:10); St. Benedict Breviary p. 457
+I will be exalted * among the heathen, and I will be exalted in the earth, alleluia.
+
+[ascension-ant-8]
+# SOURCE: 1662 Book of Common Prayer (Psalm 47:5); St. Benedict Breviary p. 457
+God is gone up * with a merry noise, and the Lord with the sound of the trump, alleluia.
+
+[ascension-ant-9]
+# SOURCE: 1662 Book of Common Prayer (Psalm 96:11, 13); St. Benedict Breviary p. 458
+Let the heavens rejoice, * and let the earth be glad, for the Lord cometh, alleluia.
+
+[ascension-ant-10]
+# SOURCE: 1662 Book of Common Prayer (Psalm 97:9); St. Benedict Breviary p. 458
+Thou art exalted, * alleluia, far above all gods, alleluia.
+
+[ascension-ant-11]
+# SOURCE: 1662 Book of Common Prayer (Psalm 99:2); St. Benedict Breviary p. 459
+The Lord in Sion, * alleluia, is great and high, alleluia.
+
+[ascension-ant-12]
+# SOURCE: 1662 Book of Common Prayer (Psalm 103:19); St. Benedict Breviary p. 459
+The Lord hath prepared, * alleluia, his seat in heaven, alleluia.
+
+[ascension-ant-13]
+# SOURCE: King James Version (Mark 16:20); St. Benedict Breviary p. 462
+And they went forth * and preached everywhere, the Lord working with them and confirming the word with signs following, alleluia, alleluia.
+
+# Feast of Pentecost (pp. 480-489)
+
+[pentecost-ant-1]
+# SOURCE: King James Version (Acts 2:2); St. Benedict Breviary p. 480
+Suddenly * there came a sound from heaven as of a rushing mighty wind, alleluia, alleluia.
+
+[pentecost-versicle-1]
+# SOURCE: King James Version Apocrypha (Wisdom 1:7); St. Benedict Breviary p. 483
+V. The Spirit of the Lord filleth the world, alleluia.
+R. And that which containeth all things hath knowledge of the voice, alleluia.
+
+[pentecost-ant-2]
+# SOURCE: 1662 Book of Common Prayer (Psalm 68:28-29); St. Benedict Breviary p. 485
+Stablish the thing, O God, * which thou hast wrought in us, for thy temple's sake at Jerusalem, alleluia, alleluia.
+
+[pentecost-versicle-2]
+# SOURCE: King James Version (John 14:26); St. Benedict Breviary p. 488
+V. The Holy Ghost the Comforter, alleluia.
+R. Shall teach you all things, alleluia.
+
+[pentecost-ant-3]
+# SOURCE: 1662 Book of Common Prayer (Psalm 104:30); St. Benedict Breviary p. 489
+Send forth thy Spirit * and they shall be made: and thou shalt renew the face of the earth, alleluia, alleluia.
+
+[pentecost-versicle-3]
+# SOURCE: King James Version (Acts 2:4); St. Benedict Breviary p. 489
+V. They were all filled with the Holy Ghost, alleluia.
+R. And began to speak, alleluia.
+
+# Feast of the Most Holy Trinity (pp. 506-515)
+
+[trinity-ant-1]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 506
+Be present, * One God Almighty, Father, Son, and Holy Ghost.
+
+[trinity-ant-2]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 506
+We acknowledge thee, * One in Being, Three in Persons.
+
+[trinity-ant-3]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 507
+We testify * that thy Being, thy Life, and thine Understanding are One and eternally unchangeable.
+
+[trinity-ant-4]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 508
+We call upon thee, * we praise thee, we worship thee, O blessed Trinity.
+
+[trinity-ant-5]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 508
+Thou art our hope, * thou our salvation, thou our joy, O blessed Trinity.
+
+[trinity-ant-6]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 509
+Deliver us, * save us, quicken us, O blessed Trinity.
+
+[trinity-versicle-1]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 509
+V. Let us bless the Father, and the Son, with the Holy Ghost.
+R. Let us praise and exalt him above all for ever.
+
+[trinity-ant-7]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 511
+The Father is love, * the Son is grace, and the Holy Ghost is fellowship, O blessed Trinity.
+
+[trinity-ant-8]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 511
+The Father is true, * the Son is truth, the Holy Ghost is truth, O blessed Trinity.
+
+[trinity-ant-9]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 512
+The Being * of the Father and the Son and the Holy Ghost is One, O blessed Trinity.
+
+[trinity-ant-10]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 512
+Glory and honour * be to the God of Trinity in Unity, to the Father and the Son, with the Holy Ghost, throughout all ages.
+
+[trinity-ant-11]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 513
+In the Father * abideth eternity, in the Son equality, in the Holy Ghost the union of eternity with equality.
+
+[trinity-ant-12]
+# SOURCE: King James Version (Revelation 4:8); St. Benedict Breviary p. 514
+Holy, * holy, holy, Lord God Almighty, which was, and is, and is to come.
+
+[trinity-versicle-2]
+# SOURCE: Traditional Western Breviary (Song of the Three Children); St. Benedict Breviary p. 514
+V. Blessed art thou, O Lord, in the firmament of heaven.
+R. And to be praised and glorified above all for ever.
+
+[trinity-ant-13]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 515
+Let praise to God the Father, * and to the co-equal Son, and to thee, O Holy Spirit, resound unceasingly from the lips of all creation, for ever and ever.
+
+[trinity-versicle-3]
+# SOURCE: 1662 Book of Common Prayer (Psalm 33:6); St. Benedict Breviary p. 515
+V. By the Word of the Lord were the heavens made.
+R. And all the hosts of them by the breath of his mouth.
+
+# Corpus Christi (pp. 519-529)
+
+[corpus-christi-ant-1]
+# SOURCE: Traditional Western Breviary (Psalm 1:3, John 6:51); St. Benedict Breviary p. 519
+The Lord brought forth * fruit in the season of his death, whereof if any man eat, he shall live for ever.
+
+[corpus-christi-ant-2]
+# SOURCE: Traditional Western Breviary (Psalm 4:8-9); St. Benedict Breviary p. 520
+His faithful ones, * increased by his corn and wine, rest in the peace of Christ.
+
+[corpus-christi-ant-3]
+# SOURCE: Traditional Western Breviary (Psalm 16:5, 1 Corinthians 10:17); St. Benedict Breviary p. 520
+The Lord made us * one body, by partaking of one cup, which is not the communion of the blood of bulls, but of God himself.
+
+[corpus-christi-ant-4]
+# SOURCE: 1662 Book of Common Prayer (Psalm 20:3); St. Benedict Breviary p. 521
+The Lord * remember our offering, and accept our burnt sacrifice.
+
+[corpus-christi-ant-5]
+# SOURCE: 1662 Book of Common Prayer (Psalm 23:5); St. Benedict Breviary p. 521
+The table of the Lord * is prepared for us against all that trouble us.
+
+[corpus-christi-ant-6]
+# SOURCE: 1662 Book of Common Prayer (Psalm 42:5); St. Benedict Breviary p. 522
+Let the voice of praise * resound among such as keep holy day at the table of the Lord.
+
+[corpus-christi-versicle-1]
+# SOURCE: 1662 Book of Common Prayer (Psalm 78:25-26); St. Benedict Breviary p. 522
+V. Thou gavest them bread from heaven, alleluia.
+R. So man did eat Angels' food, alleluia.
+
+[corpus-christi-ant-7]
+# SOURCE: 1662 Book of Common Prayer (Psalm 43:4); St. Benedict Breviary p. 523
+I will go * unto the altar of God. I will receive Christ, who reneweth my joy and gladness.
+
+[corpus-christi-ant-8]
+# SOURCE: 1662 Book of Common Prayer (Psalm 81:17); St. Benedict Breviary p. 524
+The Lord hath fed * us with the finest wheat flour, and with honey out of the stony rock hath he satisfied us.
+
+[corpus-christi-ant-9]
+# SOURCE: Traditional Western Breviary (Psalm 84:2-3); St. Benedict Breviary p. 525
+From thy altar, * O Lord, we receive Christ, in whom our heart and soul rejoice.
+
+[corpus-christi-ant-10]
+# SOURCE: 1662 Book of Common Prayer (Psalm 85:12); St. Benedict Breviary p. 525
+The Lord shall shew * loving-kindness, and our land shall give her increase.
+
+[corpus-christi-ant-11]
+# SOURCE: Traditional Western Breviary (Psalm 87:3); St. Benedict Breviary p. 526
+Christ the Lord * will think upon them that know him; with his corn and wine hath he established them.
+
+[corpus-christi-ant-12]
+# SOURCE: 1662 Book of Common Prayer (Psalm 99:2, 6); St. Benedict Breviary p. 526
+The Lord * is great in Sion; Moses and Aaron are among his priests.
+
+[corpus-christi-versicle-2]
+# SOURCE: 1662 Book of Common Prayer (Psalm 81:17); St. Benedict Breviary p. 527
+V. He fed them with the finest wheat flour, alleluia.
+R. And with honey out of the stony rock did he satisfy them, alleluia.
+
+[corpus-christi-ant-13]
+# SOURCE: King James Version (John 6:54-55); St. Benedict Breviary p. 528
+My flesh * is meat indeed, and my blood is drink indeed. He that eateth my flesh, and drinketh my blood, hath eternal life, saith the Lord.
+
+[corpus-christi-versicle-3]
+# SOURCE: 1662 Book of Common Prayer (Psalm 104:15); St. Benedict Breviary p. 529
+V. Thou bringest bread out of the earth, alleluia.
+R. And wine that maketh glad the heart of man, alleluia.
