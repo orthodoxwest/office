@@ -2,8 +2,9 @@
 //!
 //! Composes all forms of Benedictine Matins:
 //! - Office of the Dead (`matins-dead.txt`, Monastic Diurnal pp. 81*–99*) on All Souls' Day;
-//! - Sacred Triduum: Tenebrae, anticipated the evening before; its proper office is not in the
-//!   corpus yet, so the hour carries only a rubric pointing to it;
+//! - Sacred Triduum: Tenebrae (Maundy Thursday, Good Friday, Holy Saturday; Monastic Diurnal
+//!   pp. 285–355), anticipated the evening before with three Nocturns of three psalms each
+//!   (without Gloria Patri), Lamentations in Nocturn I, and Epistles in Nocturn III;
 //! - Twelve-Lesson Offices (three Nocturns: 6 psalms, 6 psalms, 3 seasonal canticles; Te Deum,
 //!   Gospel, and Te decet laus) on Sundays, Doubles of I/II Class, Greater Doubles, and Easter and
 //!   Pentecost with the Monday and Tuesday after them;
@@ -60,6 +61,8 @@ pub const TE_DEUM: &str = "canticles/te-deum";
 const TE_DECET_LAUS: &str = "ordinary/matins/te-decet-laus";
 const GOSPEL_RUBRIC: &str = "ordinary/matins/gospel-rubric";
 const TENEBRAE_RUBRIC: &str = "ordinary/matins/tenebrae-rubric";
+const TENEBRAE_OPENING_RUBRIC: &str = "ordinary/matins/tenebrae-opening-rubric";
+const TENEBRAE_CLOSING_RUBRIC: &str = "ordinary/matins/tenebrae-closing-rubric";
 const LESSON_PLACEHOLDER: &str = "ordinary/matins/lesson-placeholder";
 const RESPONSORY_PLACEHOLDER: &str = "ordinary/matins/responsory-placeholder";
 const GOSPEL_ANNOUNCEMENT: &str = "ordinary/matins/gospel-announcement";
@@ -229,11 +232,7 @@ pub fn compose_matins(day: &Day, sections: &[HourSection], t: &OfficeTexts, move
 /// Te Deum / Gospel / Te decet laus, and Collect.
 fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: &OfficeTexts, moveable: Option<&MoveableDates>) {
     if form == MatinsForm::Triduum {
-        // Tenebrae: the Triduum's own Matins, anticipated the evening before with Lauds
-        // (2026 ordo, Apr 8–10: Monastic Diurnal pp. 285–313, 316–341, 341–359). Its psalms,
-        // lessons and responsories are not in the corpus yet, so no ferial psalter stands in.
-        let elems = vec![plain_element(ElementType::Rubric, TENEBRAE_RUBRIC, t)];
-        hour.sections.push(OfficeSection { label: "Tenebrae".into(), collapsible: false, bare: true, elements: elems });
+        compose_tenebrae(hour, day, t);
         return;
     }
     let paschal = day.is_paschaltide("matins");
@@ -444,6 +443,206 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
     let collect = HourElement { kind: "proper-collect".into(), reference: "collect".into() };
     append_hour_element(&mut collect_elems, day, "matins", &collect, t);
     hour.sections.push(OfficeSection { label: "Collect".into(), collapsible: false, bare: false, elements: collect_elems });
+}
+
+struct TenebraeNocturn {
+    label: &'static str,
+    psalms: [(&'static str, &'static str); 3],
+    versicle: &'static str,
+    lessons: [usize; 3],
+    lesson_keys: Option<[&'static str; 3]>,
+}
+
+const TENEBRAE_AUGUSTINE_NOTE: &str = "[Preview TODO: Lessons IV–VI (Treatise of St. Augustine on the Psalms) not yet in corpus.]";
+
+const TENEBRAE_THURSDAY: [TenebraeNocturn; 3] = [
+    TenebraeNocturn {
+        label: "First Nocturn",
+        psalms: [
+            ("ordinary/matins/tenebrae-thursday-ant-1", "psalms/069"),
+            ("ordinary/matins/tenebrae-thursday-ant-2", "psalms/070"),
+            ("ordinary/matins/tenebrae-thursday-ant-3", "psalms/071"),
+        ],
+        versicle: "ordinary/matins/tenebrae-thursday-versicle-1",
+        lessons: [1, 2, 3],
+        lesson_keys: Some([
+            "scripture/propers/tenebrae-thursday-i",
+            "scripture/propers/tenebrae-thursday-ii",
+            "scripture/propers/tenebrae-thursday-iii",
+        ]),
+    },
+    TenebraeNocturn {
+        label: "Second Nocturn",
+        psalms: [
+            ("ordinary/matins/tenebrae-thursday-ant-4", "psalms/072"),
+            ("ordinary/matins/tenebrae-thursday-ant-5", "psalms/073"),
+            ("ordinary/matins/tenebrae-thursday-ant-6", "psalms/074"),
+        ],
+        versicle: "ordinary/matins/tenebrae-thursday-versicle-2",
+        lessons: [4, 5, 6],
+        lesson_keys: None,
+    },
+    TenebraeNocturn {
+        label: "Third Nocturn",
+        psalms: [
+            ("ordinary/matins/tenebrae-thursday-ant-7", "psalms/075"),
+            ("ordinary/matins/tenebrae-thursday-ant-8", "psalms/076"),
+            ("ordinary/matins/tenebrae-thursday-ant-9", "psalms/077"),
+        ],
+        versicle: "ordinary/matins/tenebrae-thursday-versicle-3",
+        lessons: [7, 8, 9],
+        lesson_keys: Some([
+            "scripture/propers/tenebrae-thursday-vii",
+            "scripture/propers/tenebrae-thursday-viii",
+            "scripture/propers/tenebrae-thursday-ix",
+        ]),
+    },
+];
+
+const TENEBRAE_FRIDAY: [TenebraeNocturn; 3] = [
+    TenebraeNocturn {
+        label: "First Nocturn",
+        psalms: [
+            ("ordinary/matins/tenebrae-friday-ant-1", "psalms/002"),
+            ("ordinary/matins/tenebrae-friday-ant-2", "psalms/022"),
+            ("ordinary/matins/tenebrae-friday-ant-3", "psalms/027"),
+        ],
+        versicle: "ordinary/matins/tenebrae-friday-versicle-1",
+        lessons: [1, 2, 3],
+        lesson_keys: Some([
+            "scripture/propers/tenebrae-friday-i",
+            "scripture/propers/tenebrae-friday-ii",
+            "scripture/propers/tenebrae-friday-iii",
+        ]),
+    },
+    TenebraeNocturn {
+        label: "Second Nocturn",
+        psalms: [
+            ("ordinary/matins/tenebrae-friday-ant-4", "psalms/038"),
+            ("ordinary/matins/tenebrae-friday-ant-5", "psalms/040"),
+            ("ordinary/matins/tenebrae-friday-ant-6", "psalms/054"),
+        ],
+        versicle: "ordinary/matins/tenebrae-friday-versicle-2",
+        lessons: [4, 5, 6],
+        lesson_keys: None,
+    },
+    TenebraeNocturn {
+        label: "Third Nocturn",
+        psalms: [
+            ("ordinary/matins/tenebrae-friday-ant-7", "psalms/059"),
+            ("ordinary/matins/tenebrae-friday-ant-8", "psalms/088"),
+            ("ordinary/matins/tenebrae-friday-ant-9", "psalms/094"),
+        ],
+        versicle: "ordinary/matins/tenebrae-friday-versicle-3",
+        lessons: [7, 8, 9],
+        lesson_keys: Some([
+            "scripture/propers/tenebrae-friday-vii",
+            "scripture/propers/tenebrae-friday-viii",
+            "scripture/propers/tenebrae-friday-ix",
+        ]),
+    },
+];
+
+const TENEBRAE_SATURDAY: [TenebraeNocturn; 3] = [
+    TenebraeNocturn {
+        label: "First Nocturn",
+        psalms: [
+            ("ordinary/matins/tenebrae-saturday-ant-1", "psalms/004"),
+            ("ordinary/matins/tenebrae-saturday-ant-2", "psalms/015"),
+            ("ordinary/matins/tenebrae-saturday-ant-3", "psalms/016"),
+        ],
+        versicle: "ordinary/matins/tenebrae-saturday-versicle-1",
+        lessons: [1, 2, 3],
+        lesson_keys: Some([
+            "scripture/propers/tenebrae-saturday-i",
+            "scripture/propers/tenebrae-saturday-ii",
+            "scripture/propers/tenebrae-saturday-iii",
+        ]),
+    },
+    TenebraeNocturn {
+        label: "Second Nocturn",
+        psalms: [
+            ("ordinary/matins/tenebrae-saturday-ant-4", "psalms/024"),
+            ("ordinary/matins/tenebrae-saturday-ant-5", "psalms/027"),
+            ("ordinary/matins/tenebrae-saturday-ant-6", "psalms/030"),
+        ],
+        versicle: "ordinary/matins/tenebrae-saturday-versicle-2",
+        lessons: [4, 5, 6],
+        lesson_keys: None,
+    },
+    TenebraeNocturn {
+        label: "Third Nocturn",
+        psalms: [
+            ("ordinary/matins/tenebrae-saturday-ant-7", "psalms/054"),
+            ("ordinary/matins/tenebrae-saturday-ant-8", "psalms/076"),
+            ("ordinary/matins/tenebrae-saturday-ant-9", "psalms/088"),
+        ],
+        versicle: "ordinary/matins/tenebrae-saturday-versicle-3",
+        lessons: [7, 8, 9],
+        lesson_keys: Some([
+            "scripture/propers/tenebrae-saturday-vii",
+            "scripture/propers/tenebrae-saturday-viii",
+            "scripture/propers/tenebrae-saturday-ix",
+        ]),
+    },
+];
+
+/// Composes Tenebrae (Matins of the Sacred Triduum: Maundy Thursday, Good Friday, Holy Saturday;
+/// Monastic Diurnal pp. 285–355). Omits the Opening Versicles, Invitatory, Hymn, Gloria Patri,
+/// Absolutions, Blessings, Tu autem, Te Deum, Gospel, and Te decet laus.
+fn compose_tenebrae(hour: &mut OfficeHour, day: &Day, t: &OfficeTexts) {
+    let nocturns = match day.date.weekday() {
+        Weekday::Thursday => &TENEBRAE_THURSDAY,
+        Weekday::Friday => &TENEBRAE_FRIDAY,
+        Weekday::Saturday | Weekday::Sunday | Weekday::Monday | Weekday::Tuesday | Weekday::Wednesday => &TENEBRAE_SATURDAY,
+    };
+
+    hour.sections.push(OfficeSection {
+        label: "Tenebrae".into(),
+        collapsible: false,
+        bare: true,
+        elements: vec![
+            plain_element(ElementType::Rubric, TENEBRAE_RUBRIC, t),
+            plain_element(ElementType::Rubric, TENEBRAE_OPENING_RUBRIC, t),
+        ],
+    });
+
+    for nocturn in nocturns {
+        let mut elems = Vec::new();
+        for (idx, (ant_ref, psalm_ref)) in nocturn.psalms.iter().enumerate() {
+            let slot = format!("psalm-antiphon-{}", idx + 1);
+            elems.push(antiphon_element(ant_ref, &slot, t));
+            elems.push(psalm_element(psalm_ref, t));
+            elems.push(antiphon_element(ant_ref, &slot, t));
+        }
+        elems.push(plain_element(ElementType::Versicle, nocturn.versicle, t));
+        let pater = HourElement { kind: "secret-prayer".into(), reference: OUR_FATHER.into() };
+        append_hour_element(&mut elems, day, "matins", &pater, t);
+
+        if let Some(keys) = nocturn.lesson_keys {
+            for (&num, &key) in nocturn.lessons.iter().zip(keys.iter()) {
+                let roman = roman_lesson(num);
+                elems.push(lesson_element_numbered(&text_of(t, key), key, roman));
+                elems.push(numbered_rubric(RESPONSORY_PLACEHOLDER, &roman.to_uppercase(), t));
+            }
+        } else {
+            for (i, &num) in nocturn.lessons.iter().enumerate() {
+                let numeral = roman_lesson(num).to_uppercase();
+                let mut place = numbered_rubric(LESSON_PLACEHOLDER, &numeral, t);
+                if i == 0 {
+                    place.text = format!("{TENEBRAE_AUGUSTINE_NOTE} {}", place.text);
+                }
+                elems.push(place);
+                elems.push(numbered_rubric(RESPONSORY_PLACEHOLDER, &numeral, t));
+            }
+        }
+        hour.sections.push(OfficeSection { label: nocturn.label.into(), collapsible: false, bare: true, elements: elems });
+    }
+
+    let mut closing = vec![plain_element(ElementType::Rubric, TENEBRAE_CLOSING_RUBRIC, t)];
+    let collect = HourElement { kind: "proper-collect".into(), reference: "collect".into() };
+    append_hour_element(&mut closing, day, "matins", &collect, t);
+    hour.sections.push(OfficeSection { label: "Collect".into(), collapsible: false, bare: true, elements: closing });
 }
 
 fn append_nocturn_psalmody(
@@ -2217,6 +2416,63 @@ pub const REQUIRED_MATINS_KEYS: &[&str] = &[
     "ordinary/matins/short-responsory-thursday",
     "ordinary/matins/short-responsory-friday",
     "ordinary/matins/short-responsory-saturday",
+    "ordinary/matins/tenebrae-opening-rubric",
+    "ordinary/matins/tenebrae-closing-rubric",
+    "ordinary/matins/tenebrae-thursday-ant-1",
+    "ordinary/matins/tenebrae-thursday-ant-2",
+    "ordinary/matins/tenebrae-thursday-ant-3",
+    "ordinary/matins/tenebrae-thursday-versicle-1",
+    "ordinary/matins/tenebrae-thursday-ant-4",
+    "ordinary/matins/tenebrae-thursday-ant-5",
+    "ordinary/matins/tenebrae-thursday-ant-6",
+    "ordinary/matins/tenebrae-thursday-versicle-2",
+    "ordinary/matins/tenebrae-thursday-ant-7",
+    "ordinary/matins/tenebrae-thursday-ant-8",
+    "ordinary/matins/tenebrae-thursday-ant-9",
+    "ordinary/matins/tenebrae-thursday-versicle-3",
+    "ordinary/matins/tenebrae-friday-ant-1",
+    "ordinary/matins/tenebrae-friday-ant-2",
+    "ordinary/matins/tenebrae-friday-ant-3",
+    "ordinary/matins/tenebrae-friday-versicle-1",
+    "ordinary/matins/tenebrae-friday-ant-4",
+    "ordinary/matins/tenebrae-friday-ant-5",
+    "ordinary/matins/tenebrae-friday-ant-6",
+    "ordinary/matins/tenebrae-friday-versicle-2",
+    "ordinary/matins/tenebrae-friday-ant-7",
+    "ordinary/matins/tenebrae-friday-ant-8",
+    "ordinary/matins/tenebrae-friday-ant-9",
+    "ordinary/matins/tenebrae-friday-versicle-3",
+    "ordinary/matins/tenebrae-saturday-ant-1",
+    "ordinary/matins/tenebrae-saturday-ant-2",
+    "ordinary/matins/tenebrae-saturday-ant-3",
+    "ordinary/matins/tenebrae-saturday-versicle-1",
+    "ordinary/matins/tenebrae-saturday-ant-4",
+    "ordinary/matins/tenebrae-saturday-ant-5",
+    "ordinary/matins/tenebrae-saturday-ant-6",
+    "ordinary/matins/tenebrae-saturday-versicle-2",
+    "ordinary/matins/tenebrae-saturday-ant-7",
+    "ordinary/matins/tenebrae-saturday-ant-8",
+    "ordinary/matins/tenebrae-saturday-ant-9",
+    "ordinary/matins/tenebrae-saturday-versicle-3",
+    "psalms/069",
+    "scripture/propers/tenebrae-thursday-i",
+    "scripture/propers/tenebrae-thursday-ii",
+    "scripture/propers/tenebrae-thursday-iii",
+    "scripture/propers/tenebrae-thursday-vii",
+    "scripture/propers/tenebrae-thursday-viii",
+    "scripture/propers/tenebrae-thursday-ix",
+    "scripture/propers/tenebrae-friday-i",
+    "scripture/propers/tenebrae-friday-ii",
+    "scripture/propers/tenebrae-friday-iii",
+    "scripture/propers/tenebrae-friday-vii",
+    "scripture/propers/tenebrae-friday-viii",
+    "scripture/propers/tenebrae-friday-ix",
+    "scripture/propers/tenebrae-saturday-i",
+    "scripture/propers/tenebrae-saturday-ii",
+    "scripture/propers/tenebrae-saturday-iii",
+    "scripture/propers/tenebrae-saturday-vii",
+    "scripture/propers/tenebrae-saturday-viii",
+    "scripture/propers/tenebrae-saturday-ix",
 ];
 
 #[cfg(test)]

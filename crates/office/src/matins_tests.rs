@@ -345,14 +345,45 @@ fn friday_substitutes_psalms_76_and_92_when_lauds_is_festal() {
 }
 
 #[test]
-fn triduum_matins_points_to_tenebrae_without_the_ferial_psalter() {
+fn triduum_matins_composes_tenebrae_without_gloria_patri_or_blessings() {
     let m = MoveableDates::compute(2026);
-    for date in [m.good_friday.add_days(-1), m.good_friday, m.good_friday.add_days(1)] {
+    let cases: &[(Date, [&str; 9], &str, &str)] = &[
+        (
+            m.good_friday.add_days(-1),
+            ["psalms/069", "psalms/070", "psalms/071", "psalms/072", "psalms/073", "psalms/074", "psalms/075", "psalms/076", "psalms/077"],
+            "scripture/propers/tenebrae-thursday-i",
+            "scripture/propers/tenebrae-thursday-ix",
+        ),
+        (
+            m.good_friday,
+            ["psalms/002", "psalms/022", "psalms/027", "psalms/038", "psalms/040", "psalms/054", "psalms/059", "psalms/088", "psalms/094"],
+            "scripture/propers/tenebrae-friday-i",
+            "scripture/propers/tenebrae-friday-ix",
+        ),
+        (
+            m.good_friday.add_days(1),
+            ["psalms/004", "psalms/015", "psalms/016", "psalms/024", "psalms/027", "psalms/030", "psalms/054", "psalms/076", "psalms/088"],
+            "scripture/propers/tenebrae-saturday-i",
+            "scripture/propers/tenebrae-saturday-ix",
+        ),
+    ];
+    for &(date, expected_psalms, first_lesson, last_lesson) in cases {
         let hour = compose(date, PrayerForm::Private).unwrap();
-        assert!(hour.bare);
-        let elems: Vec<_> = hour.sections.iter().flat_map(|s| &s.elements).collect();
-        assert_eq!(elems.len(), 1, "{date}");
-        assert_eq!(elems[0].source_ref, "ordinary/matins/tenebrae-rubric");
+        assert!(hour.bare, "{date}");
+        let labels: Vec<&str> = hour.sections.iter().map(|s| s.label.as_str()).collect();
+        assert_eq!(labels, ["Tenebrae", "First Nocturn", "Second Nocturn", "Third Nocturn", "Collect"], "{date}");
+        let psalms: Vec<&str> = kinds(&hour, ElementType::Psalm).iter().map(|e| e.source_ref.as_str()).collect();
+        assert_eq!(psalms, expected_psalms, "{date}");
+        assert!(kinds(&hour, ElementType::Doxology).is_empty(), "{date} must omit Gloria Patri");
+        assert!(kinds(&hour, ElementType::Blessing).is_empty(), "{date} must omit blessings");
+        assert!(kinds(&hour, ElementType::Invitatory).is_empty(), "{date} must omit invitatory");
+        assert!(kinds(&hour, ElementType::Hymn).is_empty(), "{date} must omit hymn");
+        let lessons = kinds(&hour, ElementType::Lesson);
+        assert_eq!(lessons.len(), 6, "{date} should have 3 Lamentations + 3 Epistles");
+        assert_eq!(lessons[0].source_ref, first_lesson, "{date}");
+        assert_eq!(lessons[5].source_ref, last_lesson, "{date}");
+        let n2 = hour.sections.iter().find(|s| s.label == "Second Nocturn").unwrap();
+        assert!(n2.elements.iter().any(|e| e.text.contains("Treatise of St. Augustine")), "{date}");
     }
 }
 

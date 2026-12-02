@@ -2506,3 +2506,172 @@ My flesh * is meat indeed, and my blood is drink indeed. He that eateth my flesh
 # SOURCE: 1662 Book of Common Prayer (Psalm 104:15); St. Benedict Breviary p. 529
 V. Thou bringest bread out of the earth, alleluia.
 R. And wine that maketh glad the heart of man, alleluia.
+
+# --- Sacred Triduum: Tenebrae (Monastic Diurnal pp. 285-355) ---
+
+[tenebrae-opening-rubric]
+# SOURCE: Monastic Diurnal p. 285 (Maundy Thursday at Matins)
+Upon this and the two following days, Our Father, Hail Mary, and I believe having been said secretly and all else omitted, Matins are begun at once with the Antiphon on the first Psalm. Glory be to the Father is not said after the Psalms.
+
+[tenebrae-closing-rubric]
+# SOURCE: Monastic Diurnal p. 305 (Maundy Thursday at the end of Matins)
+If on this or the two following days Matins is separated from Lauds, the Collect Almighty God, we beseech thee, is added.
+
+# Maundy Thursday (Monastic Diurnal pp. 285-305)
+
+[tenebrae-thursday-ant-1]
+# SOURCE: 1662 Book of Common Prayer (Psalm 69:9); Monastic Diurnal p. 285
+The zeal of thine house * hath even eaten me; and the rebukes of them that rebuked thee are fallen upon me.
+
+[tenebrae-thursday-ant-2]
+# SOURCE: 1662 Book of Common Prayer (Psalm 70:2); Monastic Diurnal p. 286
+Let them be turned backward * and put to confusion that seek to do me evil.
+
+[tenebrae-thursday-ant-3]
+# SOURCE: 1662 Book of Common Prayer (Psalm 71:3); Monastic Diurnal p. 286
+Deliver me, * O my God, out of the hand of the ungodly.
+
+[tenebrae-thursday-versicle-1]
+# SOURCE: 1662 Book of Common Prayer (Psalm 70:2); Monastic Diurnal p. 287
+V. Let them be turned backward and put to confusion.
+R. That seek to do me evil.
+
+[tenebrae-thursday-ant-4]
+# SOURCE: 1662 Book of Common Prayer (Psalm 72:12); Monastic Diurnal p. 291
+The Lord * hath delivered the poor when he cried: the needy also, and him that had no helper.
+
+[tenebrae-thursday-ant-5]
+# SOURCE: 1662 Book of Common Prayer (Psalm 73:8); Monastic Diurnal p. 292
+They imagine wickedness, * and speak of wicked blasphemy: their talking is against the Most High.
+
+[tenebrae-thursday-ant-6]
+# SOURCE: 1662 Book of Common Prayer (Psalm 74:23); Monastic Diurnal p. 293
+Arise, O Lord, * and maintain my cause.
+
+[tenebrae-thursday-versicle-2]
+# SOURCE: 1662 Book of Common Prayer (Psalm 71:3); Monastic Diurnal p. 294
+V. Deliver me, O my God, out of the hand of the ungodly.
+R. Out of the hand of the unrighteous and cruel man.
+
+[tenebrae-thursday-ant-7]
+# SOURCE: 1662 Book of Common Prayer (Psalm 75:5-6); Monastic Diurnal p. 299
+I said to the wicked, * Deal not so madly: speak not unrighteously against the Lord.
+
+[tenebrae-thursday-ant-8]
+# SOURCE: 1662 Book of Common Prayer (Psalm 76:8-9); Monastic Diurnal p. 299
+The earth trembled * and was still, when God arose to judgment.
+
+[tenebrae-thursday-ant-9]
+# SOURCE: 1662 Book of Common Prayer (Psalm 77:2); Monastic Diurnal p. 300
+In the time * of my tribulation, I stretched out my hands unto the Lord.
+
+[tenebrae-thursday-versicle-3]
+# SOURCE: 1662 Book of Common Prayer (Psalm 74:23); Monastic Diurnal p. 301
+V. Arise, O Lord.
+R. And maintain my cause.
+
+# Good Friday (Monastic Diurnal pp. 316-336)
+
+[tenebrae-friday-ant-1]
+# SOURCE: 1662 Book of Common Prayer (Psalm 2:2); Monastic Diurnal p. 316
+The kings * of the earth stand up, and the rulers take counsel together against the Lord, and against his Anointed.
+
+[tenebrae-friday-ant-2]
+# SOURCE: 1662 Book of Common Prayer (Psalm 22:18); Monastic Diurnal p. 317
+They part my garments * among them, and cast lots upon my vesture.
+
+[tenebrae-friday-ant-3]
+# SOURCE: 1662 Book of Common Prayer (Psalm 27:14); Monastic Diurnal p. 318
+There are false witnesses * risen up against me, and such as speak wrong.
+
+[tenebrae-friday-versicle-1]
+# SOURCE: 1662 Book of Common Prayer (Psalm 22:18); Monastic Diurnal p. 318
+V. They part my garments among them.
+R. And cast lots upon my vesture.
+
+[tenebrae-friday-ant-4]
+# SOURCE: 1662 Book of Common Prayer (Psalm 38:12); Monastic Diurnal p. 323
+They also * that sought after my life laid snares for me.
+
+[tenebrae-friday-ant-5]
+# SOURCE: 1662 Book of Common Prayer (Psalm 40:17); Monastic Diurnal p. 324
+Let them be ashamed * and confounded together, that seek after my soul to destroy it.
+
+[tenebrae-friday-ant-6]
+# SOURCE: 1662 Book of Common Prayer (Psalm 54:3); Monastic Diurnal p. 325
+Strangers * are risen up against me, and tyrants seek after my soul.
+
+[tenebrae-friday-versicle-2]
+# SOURCE: 1662 Book of Common Prayer (Psalm 27:14); Monastic Diurnal p. 326
+V. There are false witnesses risen up against me.
+R. And such as speak wrong.
+
+[tenebrae-friday-ant-7]
+# SOURCE: 1662 Book of Common Prayer (Psalm 59:1); Monastic Diurnal p. 331
+Defend me, O Lord, * from them that rise up against me: for they are in possession of my soul.
+
+[tenebrae-friday-ant-8]
+# SOURCE: 1662 Book of Common Prayer (Psalm 88:7); Monastic Diurnal p. 332
+Thou hast put mine acquaintance * far away from me: I am so fast in prison that I cannot get forth.
+
+[tenebrae-friday-ant-9]
+# SOURCE: 1662 Book of Common Prayer (Psalm 94:21); Monastic Diurnal p. 333
+They gather them together * against the soul of the righteous, and condemn the innocent blood.
+
+[tenebrae-friday-versicle-3]
+# SOURCE: 1662 Book of Common Prayer (Psalm 109:1-2); Monastic Diurnal p. 334
+V. They have spoken against me with a deceitful tongue.
+R. They compassed me about also with words of hatred, and fought against me without a cause.
+
+# Holy Saturday / Easter Even (Monastic Diurnal pp. 341-355)
+
+[tenebrae-saturday-ant-1]
+# SOURCE: 1662 Book of Common Prayer (Psalm 4:9); Monastic Diurnal p. 341
+I will lay me * down in peace, and take my rest.
+
+[tenebrae-saturday-ant-2]
+# SOURCE: 1662 Book of Common Prayer (Psalm 15:1); Monastic Diurnal p. 341
+He shall dwell * in thy tabernacle: he shall rest upon thy holy hill.
+
+[tenebrae-saturday-ant-3]
+# SOURCE: 1662 Book of Common Prayer (Psalm 16:10); Monastic Diurnal p. 342
+My flesh also * shall rest in hope.
+
+[tenebrae-saturday-versicle-1]
+# SOURCE: 1662 Book of Common Prayer (Psalm 4:9); Monastic Diurnal p. 342
+V. I will lay me down in peace.
+R. And take my rest.
+
+[tenebrae-saturday-ant-4]
+# SOURCE: 1662 Book of Common Prayer (Psalm 24:7); Monastic Diurnal p. 346
+@use ordinary/matins/christmas-ant-3
+
+[tenebrae-saturday-ant-5]
+# SOURCE: 1662 Book of Common Prayer (Psalm 27:15); Monastic Diurnal p. 346
+I believe * verily to see the goodness of the Lord in the land of the living.
+
+[tenebrae-saturday-ant-6]
+# SOURCE: 1662 Book of Common Prayer (Psalm 30:3); Monastic Diurnal p. 347
+Thou, Lord, * hast brought my soul out of hell.
+
+[tenebrae-saturday-versicle-2]
+# SOURCE: 1662 Book of Common Prayer (Psalm 41:10); Monastic Diurnal p. 347
+V. But thou, O Lord, have mercy upon me.
+R. Raise thou me up again, and I shall reward them.
+
+[tenebrae-saturday-ant-7]
+# SOURCE: 1662 Book of Common Prayer (Psalm 54:4); Monastic Diurnal p. 351
+God is my helper, * the Lord is with them that uphold my soul.
+
+[tenebrae-saturday-ant-8]
+# SOURCE: 1662 Book of Common Prayer (Psalm 76:2); Monastic Diurnal p. 351
+At Salem * is his tabernacle, and his dwelling in Sion.
+
+[tenebrae-saturday-ant-9]
+# SOURCE: 1662 Book of Common Prayer (Psalm 88:3-4); Monastic Diurnal p. 352
+I have been * even as a man that hath no strength, free among the dead.
+
+[tenebrae-saturday-versicle-3]
+# SOURCE: 1662 Book of Common Prayer (Psalm 76:2); Monastic Diurnal p. 352
+V. At Salem is his tabernacle.
+R. And his dwelling in Sion.
