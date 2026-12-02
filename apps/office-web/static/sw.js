@@ -3,7 +3,9 @@
  * Served at /sw.js by the server, which stamps the version placeholder
  * below with a hash of the binary + data directory. A deploy that changes anything affecting
  * rendered pages therefore changes this file, reinstalls the worker, and
- * starts a fresh cache.
+ * starts a fresh cache. The pages the previous cache held are carried into it
+ * when the server says they are unchanged (fetchPage), so a deploy downloads
+ * only the pages it changed.
  *
  * Static assets are referenced with ?v=STAMP, a hash of each file's content
  * (the same URLs pages and style.css use; the server fills ASSET_STAMPS
@@ -144,11 +146,37 @@ function putIfOk(cache, req, resp) {
   return Promise.resolve(resp);
 }
 
+// fetchPage stores a page in this version's bucket. A copy that an earlier
+// version's bucket still holds (they are dropped only once the fortnight is
+// filled) is asked after by its ETag, whose second half names the page's
+// bytes: the server answers 304 Not Modified when a deploy left the page as it
+// was (etag.rs), and the copy is carried over rather than downloaded again.
+function fetchPage(cache, u) {
+  return caches.match(u).then(function (held) {
+    if (!held) {
+      return networkFetch(u).then(function (resp) {
+        return putIfOk(cache, u, resp);
+      });
+    }
+    return revalidate(new Request(u), held).then(function (resp) {
+      return resp.status === 304 ? cache.put(u, held) : putIfOk(cache, u, resp);
+    });
+  });
+}
+
+// dropOldBuckets deletes every page bucket but this version's, once its pages
+// have been carried over or fetched.
+function dropOldBuckets() {
+  return caches.keys().then(function (names) {
+    return Promise.all(names.map(function (name) {
+      return name !== CACHE && name !== META_CACHE ? caches.delete(name) : false;
+    }));
+  });
+}
+
 function precacheURLs(cache, urls) {
   return Promise.all(urls.map(function (u) {
-    return networkFetch(u).then(function (resp) {
-      return putIfOk(cache, u, resp);
-    }).catch(function () {
+    return fetchPage(cache, u).catch(function () {
       // Offline or transient failure during install: runtime path / next sync fills in.
     });
   }));
@@ -225,17 +253,10 @@ self.addEventListener("activate", function (event) {
   // Claim quickly; do not extend activate with the full 14-day precache (browsers
   // may kill long activate). precacheUpcoming is kicked fire-and-forget; the
   // page also posts {type:"precache"} after registration.
+  // The previous version's bucket stays until precacheUpcoming has carried
+  // its unchanged pages over (fetchPage), and is dropped when that run ends.
   event.waitUntil(
-    caches.keys().then(function (names) {
-      return Promise.all(names.map(function (name) {
-        if (name !== CACHE && name !== META_CACHE) {
-          return caches.delete(name);
-        }
-        return Promise.resolve(false);
-      }));
-    }).then(function () {
-      return self.clients.claim();
-    }).then(function () {
+    self.clients.claim().then(function () {
       precacheUpcoming();
     })
   );
@@ -615,11 +636,7 @@ function fetchInBatches(cache, urls, batchSize) {
   var batch = urls.slice(0, batchSize);
   var rest = urls.slice(batchSize);
   return Promise.all(batch.map(function (u) {
-    return networkFetch(u).then(function (resp) {
-      if (resp.ok) {
-        return cache.put(u, resp);
-      }
-    }).catch(function () {
+    return fetchPage(cache, u).catch(function () {
       // Offline or transient failure: skip; next sync will retry.
     });
   })).then(function () {
@@ -669,7 +686,7 @@ function runPrecache() {
       return resp ? resp.text() : "";
     }).then(function (existing) {
       if (existing === stampValue) {
-        return;
+        return dropOldBuckets();
       }
       return caches.open(CACHE).then(function (cache) {
         var urls = [];
@@ -696,7 +713,7 @@ function runPrecache() {
         });
       }).then(function () {
         return meta.put(stampKey, new Response(stampValue));
-      });
+      }).then(dropOldBuckets);
     });
   });
 }

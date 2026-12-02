@@ -211,6 +211,57 @@ test("the ordo's current month and frontispiece are saved for offline use", asyn
   } finally { await context.close(); }
 });
 
+test("a deploy carries the saved fortnight over, downloading only the pages it changed", async ({ browser, baseURL, browserName }) => {
+  test.skip(browserName !== "chromium", "Playwright reports a service worker's own requests only in Chromium");
+  const context = await browser.newContext({ serviceWorkers: "allow", baseURL });
+  try {
+    const page = await context.newPage();
+    const today = await serverTodaySlug(page);
+    await page.goto(`/lauds/${today}`);
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    // The fortnight is saved once the day's top-up has stamped itself.
+    const stamped = () => page.evaluate(async () => Boolean(await (await caches.open("office-meta")).match("/__precache-stamp")));
+    await expect.poll(stamped, { timeout: 60000 }).toBe(true);
+    // Stand the saved pages in an earlier version's bucket, under tags another build gave them
+    // (another context, the same bytes), as a deploy leaves them for the new worker.
+    const saved = await page.evaluate(async () => {
+      const current = (await caches.keys()).find((name) => name.startsWith("office-") && name !== "office-meta");
+      const from = await caches.open(current);
+      const earlier = await caches.open("office-earlier");
+      let pages = 0;
+      for (const request of await from.keys()) {
+        const response = await from.match(request);
+        const tag = response.headers.get("ETag");
+        if (!tag) continue;
+        const headers = new Headers(response.headers);
+        headers.set("ETag", tag.replace(/"[0-9a-f]+-/, '"0000000000000000-'));
+        await earlier.put(request, new Response(await response.blob(), { status: response.status, headers }));
+        pages++;
+      }
+      await caches.delete(current);
+      await (await caches.open("office-meta")).delete("/__precache-stamp");
+      return pages;
+    });
+    expect(saved).toBeGreaterThan(100);
+    const answers = [];
+    context.on("response", (response) => {
+      const url = new URL(response.url());
+      if (url.origin === new URL(baseURL).origin && !url.pathname.startsWith("/static/") && !url.pathname.startsWith("/api/")) {
+        answers.push({ path: url.pathname + url.search, status: response.status() });
+      }
+    });
+    await page.evaluate(async () => (await navigator.serviceWorker.ready).active.postMessage({ type: "precache" }));
+    await expect.poll(stamped, { timeout: 60000 }).toBe(true);
+    // The earlier bucket is dropped once its pages are carried over, and every saved hour of the
+    // days ahead was answered "not modified" rather than sent again.
+    expect(await page.evaluate(() => caches.has("office-earlier"))).toBe(false);
+    const ahead = answers.filter((a) => /^\/(lauds|prime|terce|sext|none|vespers|compline)\/\d{4}-\d{2}-\d{2}$/.test(a.path) && a.path.slice(-10) > today);
+    expect(ahead.length).toBeGreaterThan(80);
+    expect(ahead.filter((a) => a.status !== 304)).toEqual([]);
+    expect(await page.evaluate(async (path) => Boolean(await caches.match(path)), `/compline/${today}`)).toBe(true);
+  } finally { await context.close(); }
+});
+
 test("a page beyond the saved fortnight waits for a slow server, and offline answers at once", async ({ browser, baseURL, browserName }) => {
   test.skip(browserName === "webkit", "Playwright routes a service worker's own fetches only in Chromium, and its WebKit fails any navigation once context.setOffline(true) is set");
   const context = await browser.newContext({ serviceWorkers: "allow", baseURL });

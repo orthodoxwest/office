@@ -154,14 +154,12 @@ impl Server {
             route,
             Route::Reminders | Route::Privacy | Route::About | Route::Calendar | Route::Feast | Route::MatinsPreview | Route::Root
         ) && (method == Method::GET || method == Method::HEAD);
-        let tag = page.then(|| {
+        let context = page.then(|| {
             let target = uri.path_and_query().map(|p| p.as_str()).unwrap_or("/");
-            etag::page_tag(self.version(), &site, target, headers, web_time::now_in(&self.user_location(&req)), Server::local_year())
+            etag::context(self.version(), &site, target, headers, web_time::now_in(&self.user_location(&req)), Server::local_year())
         });
-        if let Some(tag) = &tag
-            && etag::matches(headers, tag)
-        {
-            return etag::not_modified(tag);
+        if let Some(held) = context.as_deref().and_then(|c| etag::held_in_context(headers, c)) {
+            return etag::not_modified(&held);
         }
         let mut resp = match route {
             Route::UsageEvent => usage::handle_event(self.usage.as_ref(), method, headers, host, self.canonical.as_deref(), body),
@@ -182,9 +180,21 @@ impl Server {
             Route::Sitemap => crawl::sitemap(&site, Server::local_year(), self.cache.feasts()),
             Route::Root => self.root(&req),
         };
-        if let Some(tag) = tag
+        if let Some(context) = context
             && resp.status() == StatusCode::OK
         {
+            // Composed: a copy from an earlier build with these very bytes is still the page.
+            let (parts, body) = resp.into_parts();
+            let bytes = match tokio::runtime::Handle::current().block_on(axum::body::to_bytes(body, usize::MAX)) {
+                Ok(bytes) => bytes,
+                Err(e) => return http::http_error(&format!("reading page: {e}"), StatusCode::INTERNAL_SERVER_ERROR),
+            };
+            let content = etag::content(&bytes);
+            let tag = etag::tag(&context, &content);
+            if etag::holds_content(headers, &content) {
+                return etag::not_modified(&tag);
+            }
+            resp = Response::from_parts(parts, Body::from(bytes));
             // The tag names the reader's cookies, so the page varies with them.
             http::set(&mut resp, header::ETAG, &tag);
             http::set(&mut resp, header::VARY, "Cookie");
@@ -430,7 +440,7 @@ mod routing_tests {
         // is asked again.
         let hour = || web_time::now_in(&web_time::load_location("America/New_York").unwrap()).1;
         for path in ["/lauds/2026-12-25", "/?date=2026-12-25", "/calendar/2026/12", "/feast/christmas", "/about"] {
-            let (tag, again) = loop {
+            let (tag, again, carried, differs) = loop {
                 let before = hour();
                 let (status, tag, _) = get(path, "tz=America/New_York", None).await;
                 let tag = tag.unwrap_or_else(|| panic!("{path} has no ETag"));
@@ -438,22 +448,24 @@ mod routing_tests {
                 assert!(tag.starts_with("W/\""), "{path}: {tag}");
                 // The copy held is answered "not modified", with nothing sent.
                 let again = get(path, "tz=America/New_York", Some(&tag)).await;
+                // A copy from another build (another context) whose bytes are this build's page
+                // is still the page; one whose bytes differ is sent again. A list of tags is read
+                // as RFC 9110 says.
+                let content = tag.trim_end_matches('"').rsplit_once('-').unwrap().1.to_string();
+                let carried = get(path, "tz=America/New_York", Some(&format!("\"other\", W/\"0000000000000000-{content}\""))).await;
+                let differs = get(path, "tz=America/New_York", Some("W/\"0000000000000000-0000000000000000\"")).await;
                 if hour() == before {
-                    break (tag, again);
+                    break (tag, again, carried, differs);
                 }
             };
             assert_eq!((again.0, again.1.as_deref(), again.2), (StatusCode::NOT_MODIFIED, Some(tag.as_str()), 0), "{path}");
-            // Another reader's cookies, or another page, is another copy.
-            let (status, _, _) = get(path, "tz=Europe/London", Some(&tag)).await;
-            assert_eq!(status, StatusCode::OK, "{path}: another time zone");
-            let (status, _, _) =
-                get(&format!("{path}{}x=1", if path.contains('?') { '&' } else { '?' }), "tz=America/New_York", Some(&tag)).await;
-            assert_eq!(status, StatusCode::OK, "{path}: another address");
+            assert_eq!(
+                (carried.0, carried.1.as_deref(), carried.2),
+                (StatusCode::NOT_MODIFIED, Some(tag.as_str()), 0),
+                "{path}: earlier build"
+            );
+            assert!(differs.0 == StatusCode::OK && differs.1.as_deref() == Some(tag.as_str()) && differs.2 > 0, "{path}: {differs:?}");
         }
-        // A list of tags, and a strong copy of the weak one, are compared as RFC 9110 says.
-        let mut headers = HeaderMap::new();
-        headers.insert(header::IF_NONE_MATCH, "\"other\", \"v-1\"".parse().unwrap());
-        assert!(etag::matches(&headers, "W/\"v-1\"") && !etag::matches(&headers, "W/\"v-2\""));
         // Only a page that was found carries a tag.
         let (status, tag, _) = get("/calendar/0001", "", None).await;
         assert_eq!((status, tag), (StatusCode::NOT_FOUND, None));
