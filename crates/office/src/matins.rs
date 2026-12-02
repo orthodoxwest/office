@@ -263,12 +263,18 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
     }
 
     // 2. First Nocturn (6 psalms, versicle, Lord's Prayer, Absolution, Lessons).
+    let common_psalmody = (form == MatinsForm::TwelveLesson).then(|| common_nocturn_psalmody(day)).flatten();
     let mut n1 = Vec::new();
-    let n1_psalms = nocturn_1_psalms(day, wd, t);
-    let n1_ants = nocturn_1_antiphons(wd);
+    let n1_psalms = common_psalmody.as_ref().map_or_else(|| nocturn_1_psalms(day, wd, t), |c| c.n1_psalms);
+    let n1_ants: &[(&'static str, usize)] = common_psalmody.as_ref().map_or_else(|| nocturn_1_antiphons(wd), |c| &c.n1_ants);
     append_nocturn_psalmody(&mut n1, &n1_psalms, n1_ants, paschal, t);
-    let n1_versicle =
-        if form == MatinsForm::TwelveLesson { nocturn_versicle_ref(day, 1, wd, paschal) } else { weekday_versicle_ref(day, wd, paschal) };
+    let n1_versicle = if let Some(c) = common_psalmody.as_ref() {
+        c.n1_versicle
+    } else if form == MatinsForm::TwelveLesson {
+        nocturn_versicle_ref(day, 1, wd, paschal)
+    } else {
+        weekday_versicle_ref(day, wd, paschal)
+    };
     n1.push(plain_element(ElementType::Versicle, n1_versicle, t));
     {
         append_partly_secret_pater(&mut n1, day, t);
@@ -307,8 +313,8 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
 
     // 3. Second Nocturn (6 psalms + either Lessons V–VIII or Ferial Chapter, Versicle, Kyrie, Pater).
     let mut n2 = Vec::new();
-    let n2_psalms = nocturn_2_psalms(day, wd, t);
-    let n2_single_alleluia = if wd == Weekday::Sunday {
+    let n2_psalms = common_psalmody.as_ref().map_or_else(|| nocturn_2_psalms(day, wd, t), |c| c.n2_psalms);
+    let n2_single_alleluia = if common_psalmody.is_some() || wd == Weekday::Sunday {
         paschal
     } else {
         // On weekdays Nocturn II is said under one "Alleluia" antiphon throughout the year
@@ -316,11 +322,15 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
         // (St. Benedict Breviary pp. 33–34).
         !matches!(day.season, Season::Septuagesima | Season::Lent | Season::Passiontide)
     };
-    let n2_ants: Vec<(&'static str, usize)> = nocturn_2_antiphons(day, wd, t).into_iter().map(|a| (a, 2)).collect();
+    let n2_ants: Vec<(&'static str, usize)> = if let Some(c) = common_psalmody.as_ref() {
+        c.n2_ants.to_vec()
+    } else {
+        nocturn_2_antiphons(day, wd, t).into_iter().map(|a| (a, 2)).collect()
+    };
     append_nocturn_psalmody(&mut n2, &n2_psalms, &n2_ants, n2_single_alleluia, t);
 
     if form == MatinsForm::TwelveLesson {
-        let n2_versicle = nocturn_versicle_ref(day, 2, wd, paschal);
+        let n2_versicle = common_psalmody.as_ref().map_or_else(|| nocturn_versicle_ref(day, 2, wd, paschal), |c| c.n2_versicle);
         n2.push(plain_element(ElementType::Versicle, n2_versicle, t));
         append_partly_secret_pater(&mut n2, day, t);
         n2.push(plain_element(ElementType::Prayer, "ordinary/matins/absolution-2", t));
@@ -645,6 +655,141 @@ fn weekday_invitatory_ref(wd: Weekday) -> &'static str {
         Weekday::Thursday => "ordinary/matins/invitatory-thursday",
         Weekday::Friday => "ordinary/matins/invitatory-friday",
         Weekday::Saturday => "ordinary/matins/invitatory-saturday",
+    }
+}
+
+struct CommonNocturnPsalmody {
+    n1_psalms: [&'static str; 6],
+    n1_ants: [(&'static str, usize); 6],
+    n1_versicle: &'static str,
+    n2_psalms: [&'static str; 6],
+    n2_ants: [(&'static str, usize); 6],
+    n2_versicle: &'static str,
+}
+
+fn common_nocturn_psalmody(day: &Day) -> Option<CommonNocturnPsalmody> {
+    if day.celebration.as_deref().is_some_and(traits::is_saturday_bvm) {
+        return None;
+    }
+    match saint_common_category(day)? {
+        Category::Apostle | Category::Evangelist => Some(CommonNocturnPsalmody {
+            n1_psalms: ["psalms/019", "psalms/034", "psalms/045", "psalms/047", "psalms/061", "psalms/064"],
+            n1_ants: [
+                ("ordinary/matins/common-apostles-ant-1", 1),
+                ("ordinary/matins/common-apostles-ant-2", 1),
+                ("ordinary/matins/common-apostles-ant-3", 1),
+                ("ordinary/matins/common-apostles-ant-4", 1),
+                ("ordinary/matins/common-apostles-ant-5", 1),
+                ("ordinary/matins/common-apostles-ant-6", 1),
+            ],
+            n1_versicle: "ordinary/matins/common-apostles-versicle-1",
+            n2_psalms: ["psalms/075", "psalms/096", "psalms/097", "psalms/098", "psalms/099", "psalms/101"],
+            n2_ants: [
+                ("ordinary/matins/common-apostles-ant-7", 1),
+                ("ordinary/matins/common-apostles-ant-8", 1),
+                ("ordinary/matins/common-apostles-ant-9", 1),
+                ("ordinary/matins/common-apostles-ant-10", 1),
+                ("ordinary/matins/common-apostles-ant-11", 1),
+                ("ordinary/matins/common-apostles-ant-12", 1),
+            ],
+            n2_versicle: "ordinary/matins/common-apostles-versicle-2",
+        }),
+        Category::Martyr | Category::BishopMartyr => Some(CommonNocturnPsalmody {
+            n1_psalms: ["psalms/001", "psalms/002", "psalms/004", "psalms/005", "psalms/008", "psalms/011"],
+            n1_ants: [
+                ("ordinary/matins/common-martyr-ant-1", 1),
+                ("ordinary/matins/common-martyr-ant-2", 1),
+                ("ordinary/matins/common-martyr-ant-3", 1),
+                ("ordinary/matins/common-martyr-ant-4", 1),
+                ("ordinary/matins/common-martyr-ant-5", 1),
+                ("ordinary/matins/common-martyr-ant-6", 1),
+            ],
+            n1_versicle: "ordinary/matins/common-martyr-versicle-1",
+            n2_psalms: ["psalms/015", "psalms/021", "psalms/024", "psalms/064", "psalms/065", "psalms/092"],
+            n2_ants: [
+                ("ordinary/matins/common-martyr-ant-7", 1),
+                ("ordinary/matins/common-martyr-ant-8", 1),
+                ("ordinary/matins/common-martyr-ant-9", 1),
+                ("ordinary/matins/common-martyr-ant-10", 1),
+                ("ordinary/matins/common-martyr-ant-11", 1),
+                ("ordinary/matins/common-martyr-ant-12", 1),
+            ],
+            n2_versicle: "ordinary/matins/common-martyr-versicle-2",
+        }),
+        Category::Martyrs => Some(CommonNocturnPsalmody {
+            n1_psalms: ["psalms/001", "psalms/002", "psalms/011", "psalms/015", "psalms/016", "psalms/024"],
+            n1_ants: [
+                ("ordinary/matins/common-martyrs-ant-1", 1),
+                ("ordinary/matins/common-martyrs-ant-2", 1),
+                ("ordinary/matins/common-martyrs-ant-3", 1),
+                ("ordinary/matins/common-martyrs-ant-4", 1),
+                ("ordinary/matins/common-martyrs-ant-5", 1),
+                ("ordinary/matins/common-martyrs-ant-6", 1),
+            ],
+            n1_versicle: "ordinary/matins/common-martyrs-versicle-1",
+            n2_psalms: ["psalms/033", "psalms/034", "psalms/046", "psalms/061", "psalms/064", "psalms/079"],
+            n2_ants: [
+                ("ordinary/matins/common-martyrs-ant-7", 1),
+                ("ordinary/matins/common-martyrs-ant-8", 1),
+                ("ordinary/matins/common-martyrs-ant-9", 1),
+                ("ordinary/matins/common-martyrs-ant-10", 1),
+                ("ordinary/matins/common-martyrs-ant-11", 1),
+                ("ordinary/matins/common-martyrs-ant-12", 1),
+            ],
+            n2_versicle: "ordinary/matins/common-martyrs-versicle-2",
+        }),
+        Category::ConfessorBishop | Category::ConfessorDoctor | Category::Confessor => Some(CommonNocturnPsalmody {
+            n1_psalms: ["psalms/001", "psalms/002", "psalms/004", "psalms/005", "psalms/008", "psalms/011"],
+            n1_ants: [
+                ("ordinary/matins/common-confessor-ant-1", 1),
+                ("ordinary/matins/common-confessor-ant-2", 1),
+                ("ordinary/matins/common-confessor-ant-3", 1),
+                ("ordinary/matins/common-confessor-ant-4", 1),
+                ("ordinary/matins/common-confessor-ant-5", 1),
+                ("ordinary/matins/common-confessor-ant-6", 1),
+            ],
+            n1_versicle: "ordinary/matins/common-confessor-versicle-1",
+            n2_psalms: ["psalms/015", "psalms/021", "psalms/024", "psalms/096", "psalms/097", "psalms/098"],
+            n2_ants: [
+                ("ordinary/matins/common-confessor-ant-7", 1),
+                ("ordinary/matins/common-confessor-ant-8", 1),
+                ("ordinary/matins/common-confessor-ant-9", 1),
+                ("ordinary/matins/common-confessor-ant-10", 1),
+                ("ordinary/matins/common-confessor-ant-11", 1),
+                ("ordinary/matins/common-confessor-ant-12", 1),
+            ],
+            n2_versicle: "ordinary/matins/common-confessor-versicle-2",
+        }),
+        Category::BlessedVirgin => Some(CommonNocturnPsalmody {
+            n1_psalms: ["psalms/008", "psalms/019", "psalms/024", "psalms/045", "psalms/046", "psalms/048"],
+            n1_ants: [
+                ("ordinary/matins/common-bvm-ant-1", 1),
+                ("ordinary/matins/common-bvm-ant-2", 1),
+                ("ordinary/matins/common-bvm-ant-3", 1),
+                ("ordinary/matins/common-bvm-ant-4", 1),
+                ("ordinary/matins/common-bvm-ant-5", 1),
+                ("ordinary/matins/common-bvm-ant-6", 1),
+            ],
+            n1_versicle: "ordinary/matins/common-bvm-versicle-1",
+            n2_psalms: ["psalms/085", "psalms/087", "psalms/096", "psalms/097", "psalms/098", "psalms/099"],
+            n2_ants: [
+                ("ordinary/matins/common-bvm-ant-7", 1),
+                ("ordinary/matins/common-bvm-ant-8", 1),
+                ("ordinary/matins/common-bvm-ant-9", 1),
+                ("ordinary/matins/common-bvm-ant-10", 1),
+                ("ordinary/matins/common-bvm-ant-11", 1),
+                ("ordinary/matins/common-bvm-ant-12", 1),
+            ],
+            n2_versicle: "ordinary/matins/common-bvm-versicle-2",
+        }),
+        Category::Virgin
+        | Category::VirginMartyr
+        | Category::HolyWoman
+        | Category::Dedication
+        | Category::Lord
+        | Category::Angel
+        | Category::Feria
+        | Category::Sunday => None,
     }
 }
 
@@ -1333,6 +1478,95 @@ pub const REQUIRED_MATINS_KEYS: &[&str] = &[
     "ordinary/matins/hymn-common-confessor-mtv",
     "ordinary/matins/hymn-common-dedication",
     "ordinary/matins/hymn-common-bvm",
+    "ordinary/matins/common-apostles-ant-1",
+    "ordinary/matins/common-apostles-ant-2",
+    "ordinary/matins/common-apostles-ant-3",
+    "ordinary/matins/common-apostles-ant-4",
+    "ordinary/matins/common-apostles-ant-5",
+    "ordinary/matins/common-apostles-ant-6",
+    "ordinary/matins/common-apostles-ant-7",
+    "ordinary/matins/common-apostles-ant-8",
+    "ordinary/matins/common-apostles-ant-9",
+    "ordinary/matins/common-apostles-ant-10",
+    "ordinary/matins/common-apostles-ant-11",
+    "ordinary/matins/common-apostles-ant-12",
+    "ordinary/matins/common-apostles-versicle-1",
+    "ordinary/matins/common-apostles-versicle-2",
+    "ordinary/matins/common-martyr-ant-1",
+    "ordinary/matins/common-martyr-ant-2",
+    "ordinary/matins/common-martyr-ant-3",
+    "ordinary/matins/common-martyr-ant-4",
+    "ordinary/matins/common-martyr-ant-5",
+    "ordinary/matins/common-martyr-ant-6",
+    "ordinary/matins/common-martyr-ant-7",
+    "ordinary/matins/common-martyr-ant-8",
+    "ordinary/matins/common-martyr-ant-9",
+    "ordinary/matins/common-martyr-ant-10",
+    "ordinary/matins/common-martyr-ant-11",
+    "ordinary/matins/common-martyr-ant-12",
+    "ordinary/matins/common-martyr-versicle-1",
+    "ordinary/matins/common-martyr-versicle-2",
+    "ordinary/matins/common-martyrs-ant-1",
+    "ordinary/matins/common-martyrs-ant-2",
+    "ordinary/matins/common-martyrs-ant-3",
+    "ordinary/matins/common-martyrs-ant-4",
+    "ordinary/matins/common-martyrs-ant-5",
+    "ordinary/matins/common-martyrs-ant-6",
+    "ordinary/matins/common-martyrs-ant-7",
+    "ordinary/matins/common-martyrs-ant-8",
+    "ordinary/matins/common-martyrs-ant-9",
+    "ordinary/matins/common-martyrs-ant-10",
+    "ordinary/matins/common-martyrs-ant-11",
+    "ordinary/matins/common-martyrs-ant-12",
+    "ordinary/matins/common-martyrs-versicle-1",
+    "ordinary/matins/common-martyrs-versicle-2",
+    "ordinary/matins/common-confessor-ant-1",
+    "ordinary/matins/common-confessor-ant-2",
+    "ordinary/matins/common-confessor-ant-3",
+    "ordinary/matins/common-confessor-ant-4",
+    "ordinary/matins/common-confessor-ant-5",
+    "ordinary/matins/common-confessor-ant-6",
+    "ordinary/matins/common-confessor-ant-7",
+    "ordinary/matins/common-confessor-ant-8",
+    "ordinary/matins/common-confessor-ant-9",
+    "ordinary/matins/common-confessor-ant-10",
+    "ordinary/matins/common-confessor-ant-11",
+    "ordinary/matins/common-confessor-ant-12",
+    "ordinary/matins/common-confessor-versicle-1",
+    "ordinary/matins/common-confessor-versicle-2",
+    "ordinary/matins/common-bvm-ant-1",
+    "ordinary/matins/common-bvm-ant-2",
+    "ordinary/matins/common-bvm-ant-3",
+    "ordinary/matins/common-bvm-ant-4",
+    "ordinary/matins/common-bvm-ant-5",
+    "ordinary/matins/common-bvm-ant-6",
+    "ordinary/matins/common-bvm-ant-7",
+    "ordinary/matins/common-bvm-ant-8",
+    "ordinary/matins/common-bvm-ant-9",
+    "ordinary/matins/common-bvm-ant-10",
+    "ordinary/matins/common-bvm-ant-11",
+    "ordinary/matins/common-bvm-ant-12",
+    "ordinary/matins/common-bvm-versicle-1",
+    "ordinary/matins/common-bvm-versicle-2",
+    "psalms/001",
+    "psalms/002",
+    "psalms/004",
+    "psalms/005",
+    "psalms/008",
+    "psalms/011",
+    "psalms/015",
+    "psalms/016",
+    "psalms/019",
+    "psalms/021",
+    "psalms/024",
+    "psalms/064",
+    "psalms/065",
+    "psalms/075",
+    "psalms/096",
+    "psalms/097",
+    "psalms/098",
+    "psalms/099",
+    "psalms/101",
     "ordinary/matins/absolution-1",
     "ordinary/matins/absolution-2",
     "ordinary/matins/absolution-3",

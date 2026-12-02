@@ -605,6 +605,35 @@ fn common_of_saints_invitatories_hymns_and_epiphany_octave_gospel() {
     assert_eq!(inv(9, 8), "ordinary/matins/invitatory-common-bvm");
     assert_eq!(hymn(9, 8), "ordinary/matins/hymn-common-bvm");
 
+    // Common of Saints 12-lesson feasts use their Common Nocturn I & II psalms, antiphons, and versicles.
+    let peter_paul = compose(Date::new(2026, 6, 29), PrayerForm::Private).unwrap();
+    let pp_psalms: Vec<&str> = kinds(&peter_paul, ElementType::Psalm).iter().map(|e| e.source_ref.as_str()).collect();
+    assert_eq!(
+        &pp_psalms[1..],
+        &[
+            "psalms/019",
+            "psalms/034",
+            "psalms/045",
+            "psalms/047",
+            "psalms/061",
+            "psalms/064",
+            "psalms/075",
+            "psalms/096",
+            "psalms/097",
+            "psalms/098",
+            "psalms/099",
+            "psalms/101",
+        ]
+    );
+    let pp_ants: Vec<&str> = kinds(&peter_paul, ElementType::Antiphon).iter().map(|e| e.source_ref.as_str()).collect();
+    assert!(pp_ants.contains(&"ordinary/matins/common-apostles-ant-1"));
+    assert!(pp_ants.contains(&"ordinary/matins/common-apostles-ant-12"));
+
+    let nat_bvm = compose(Date::new(2026, 9, 8), PrayerForm::Private).unwrap();
+    let bvm_psalms: Vec<&str> = kinds(&nat_bvm, ElementType::Psalm).iter().map(|e| e.source_ref.as_str()).collect();
+    assert_eq!(bvm_psalms[1], "psalms/008");
+    assert_eq!(bvm_psalms[7], "psalms/085");
+
     // Octave Day of the Epiphany (Jan 13): Matins Gospel (John 1:29-34).
     let jan13 = compose(Date::new(2026, 1, 13), PrayerForm::Private).unwrap();
     let gospels: Vec<_> = kinds(&jan13, ElementType::Lesson).into_iter().filter(|e| e.slot_ref == "matins-gospel").collect();
