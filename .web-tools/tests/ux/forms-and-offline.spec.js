@@ -211,6 +211,72 @@ test("the ordo's current month and frontispiece are saved for offline use", asyn
   } finally { await context.close(); }
 });
 
+test("a deploy carries the saved fortnight over, downloading only the pages it changed", async ({ browser, baseURL, browserName }) => {
+  test.skip(browserName !== "chromium", "Playwright reports a service worker's own requests only in Chromium");
+  const context = await browser.newContext({ serviceWorkers: "allow", baseURL });
+  try {
+    const page = await context.newPage();
+    const today = await serverTodaySlug(page);
+    await page.goto(`/lauds/${today}`);
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    // The fortnight is saved once the day's top-up has stamped itself and dropped the buckets
+    // older than its own.
+    const stamped = () => page.evaluate(async () => {
+      const meta = await caches.open("office-meta");
+      return Boolean(await meta.match("/__precache-stamp")) && !(await meta.match("/__old-buckets"));
+    });
+    await expect.poll(stamped, { timeout: 60000 }).toBe(true);
+    // Stand the saved pages in an earlier version's bucket, under tags another build gave them
+    // (another context, the same bytes), as a deploy leaves them for the new worker, which
+    // lists it at activation. Beside them, a newer version's bucket, as a deploy that is
+    // installing while this worker finishes its run: never this worker's to drop.
+    const saved = await page.evaluate(async () => {
+      const current = (await caches.keys()).find((name) => name.startsWith("office-") && name !== "office-meta");
+      const from = await caches.open(current);
+      const earlier = await caches.open("office-earlier");
+      const pages = [];
+      for (const request of await from.keys()) {
+        const response = await from.match(request);
+        const tag = response.headers.get("ETag");
+        if (!tag) continue;
+        const headers = new Headers(response.headers);
+        headers.set("ETag", tag.replace(/"[0-9a-f]+-/, '"0000000000000000-'));
+        await earlier.put(request, new Response(await response.blob(), { status: response.status, headers }));
+        pages.push(new URL(request.url).pathname);
+      }
+      await caches.delete(current);
+      await (await caches.open("office-newer")).put("/newer", new Response("newer"));
+      const meta = await caches.open("office-meta");
+      await meta.delete("/__precache-stamp");
+      const version = current.slice("office-".length);
+      await meta.put("/__old-buckets", new Response(JSON.stringify({ version, buckets: ["office-earlier"] })));
+      return pages;
+    });
+    expect(saved.length).toBeGreaterThan(100);
+    const answers = [];
+    context.on("response", (response) => {
+      const url = new URL(response.url());
+      if (url.origin === new URL(baseURL).origin && !url.pathname.startsWith("/static/") && !url.pathname.startsWith("/api/")) {
+        answers.push({ path: url.pathname + url.search, status: response.status() });
+      }
+    });
+    await page.evaluate(async () => (await navigator.serviceWorker.ready).active.postMessage({ type: "precache" }));
+    await expect.poll(stamped, { timeout: 60000 }).toBe(true);
+    // The earlier bucket is dropped once its pages are carried over, and every saved hour of the
+    // days ahead was answered "not modified" rather than sent again.
+    expect(await page.evaluate(() => caches.has("office-earlier"))).toBe(false);
+    expect(await page.evaluate(() => caches.has("office-newer"))).toBe(true);
+    // Of the pages saved earlier (a day that came into the window since was not).
+    const ahead = answers.filter((a) => saved.includes(a.path) && /^\/(lauds|prime|terce|sext|none|vespers|compline)\/\d{4}-\d{2}-\d{2}$/.test(a.path) && a.path.slice(-10) > today);
+    expect(ahead.length).toBeGreaterThan(80);
+    expect(ahead.filter((a) => a.status !== 304)).toEqual([]);
+    // A carried copy takes the tag the 304 gave it, this build's.
+    const carriedTag = await page.evaluate(async (path) => (await caches.match(path)).headers.get("ETag"), `/compline/${today}`);
+    expect(carriedTag).toMatch(/^W\/"[0-9a-f]{16}-[0-9a-f]{16}"$/);
+    expect(carriedTag).not.toContain("0000000000000000-");
+  } finally { await context.close(); }
+});
+
 test("a page beyond the saved fortnight waits for a slow server, and offline answers at once", async ({ browser, baseURL, browserName }) => {
   test.skip(browserName === "webkit", "Playwright routes a service worker's own fetches only in Chromium, and its WebKit fails any navigation once context.setOffline(true) is set");
   const context = await browser.newContext({ serviceWorkers: "allow", baseURL });
