@@ -262,6 +262,8 @@ class FakeApi:
                 if isinstance(answer, Exception):
                     raise answer
                 return answer() if callable(answer) else answer
+            if path.startswith("/v1/appStoreVersions/") and path.endswith("/appStoreVersionPhasedRelease"):
+                return {"data": None}
             if path.startswith("/v1/appStoreVersions/") and path.endswith("/build"):
                 return {"data": {"type": "builds", "id": "b800", "attributes": {"version": "800"}}}
             if path.startswith("/v1/appStoreVersions/") and path.count("/") == 3:
@@ -516,6 +518,40 @@ class MainTest(unittest.TestCase):
         expected = STORE.next_marketing_version(STORE.floor_version(), self.READS[f"/v1/apps/{APP}/appStoreVersions"]["data"],
                                                 [prerelease("1.0.0")])
         self.assertEqual(out.strip(), expected)
+        self.assertEqual(api.writes, [])
+
+    def test_submitting_finishes_the_live_versions_phased_release(self):
+        reads = dict(self.READS)
+        reads[f"/v1/apps/{APP}/appStoreVersions"] = {"data": [ON_SALE]}
+        reads["/v1/reviewSubmissions"] = {"data": []}
+        reads["/v1/builds"] = builds_response((825, "1.0.1", 30, "VALID", "IN_BETA_TESTING"))
+        reads["/v1/appStoreVersions/new-appStoreVersions/appStoreVersionLocalizations"] = {"data": [LOCALIZATION]}
+        live = f"/v1/appStoreVersions/{ON_SALE['id']}/appStoreVersionPhasedRelease"
+        for phased_state, finished in [("ACTIVE", True), ("PAUSED", True), ("COMPLETE", False), ("INACTIVE", False)]:
+            with self.subTest(phased_state=phased_state):
+                reads[live] = {"data": {"type": "appStoreVersionPhasedReleases", "id": "p9",
+                                        "attributes": {"phasedReleaseState": phased_state}}}
+                api, _, err = self.run_main(["auto"], reads)
+                finish = [(m, b) for m, p, b in api.writes if p == "/v1/appStoreVersionPhasedReleases/p9"]
+                self.assertEqual(finish, [("PATCH", {"data": {"type": "appStoreVersionPhasedReleases", "id": "p9",
+                                                               "attributes": {"phasedReleaseState": "COMPLETE"}}})]
+                                 if finished else [])
+                if finished:
+                    # Only once the new version is sent.
+                    self.assertEqual(writes(api)[-2:], [("PATCH", "/v1/reviewSubmissions/new-reviewSubmissions"),
+                                                        ("PATCH", "/v1/appStoreVersionPhasedReleases/p9")])
+                api, _, err = self.run_main(["auto", "--dry-run"], reads)
+                self.assertEqual(api.writes, [])
+                self.assertEqual("finishing 1.0.0's phased release" in err, finished)
+
+    def test_nothing_to_submit_leaves_the_phased_release_running(self):
+        reads = dict(self.READS)
+        reads[f"/v1/apps/{APP}/appStoreVersions"] = {"data": [ON_SALE]}
+        reads["/v1/reviewSubmissions"] = {"data": []}
+        reads["/v1/builds"] = builds_response()
+        reads[f"/v1/appStoreVersions/{ON_SALE['id']}/appStoreVersionPhasedRelease"] = {"data": {
+            "type": "appStoreVersionPhasedReleases", "id": "p9", "attributes": {"phasedReleaseState": "ACTIVE"}}}
+        api, _, _ = self.run_main(["auto"], reads)
         self.assertEqual(api.writes, [])
 
     def test_dry_run_writes_nothing(self):

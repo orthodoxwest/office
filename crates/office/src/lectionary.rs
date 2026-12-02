@@ -186,6 +186,87 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
                     resumed_initium: false,
                 };
             }
+            "circumcision" | "nativity-sunday-within-octave" => {
+                return ScriptureAppointment {
+                    cycle: ScriptureCycle::Christmas,
+                    book: "The Epistle of St. Paul to the Romans",
+                    corpus_prefix: Some("scripture/propers/circumcision"),
+                    is_initium: c.id == "nativity-sunday-within-octave",
+                    resumed_initium: false,
+                };
+            }
+            "holy-name-jesus" => {
+                return ScriptureAppointment {
+                    cycle: ScriptureCycle::Christmas,
+                    book: "The Acts of the Apostles",
+                    corpus_prefix: Some("scripture/propers/holy-name-jesus"),
+                    is_initium: false,
+                    resumed_initium: false,
+                };
+            }
+            "epiphany-octave-day" => {
+                return ScriptureAppointment {
+                    cycle: ScriptureCycle::Epiphany,
+                    book: "The Book of the Prophet Isaiah",
+                    corpus_prefix: Some("scripture/propers/epiphany-octave-day"),
+                    is_initium: false,
+                    resumed_initium: false,
+                };
+            }
+            "corpus-christi" | "corpus-christi-octave-day" => {
+                return ScriptureAppointment {
+                    cycle: ScriptureCycle::Kings,
+                    book: "The First Epistle of St. Paul to the Corinthians",
+                    corpus_prefix: Some("scripture/propers/corpus-christi"),
+                    is_initium: false,
+                    resumed_initium: false,
+                };
+            }
+            "nativity-john-baptist" | "nativity-john-baptist-octave-day" => {
+                return ScriptureAppointment {
+                    cycle: seasonal_cycle_for(day, m),
+                    book: "The Book of the Prophet Jeremiah",
+                    corpus_prefix: Some("scripture/propers/nativity-john-baptist"),
+                    is_initium: false,
+                    resumed_initium: false,
+                };
+            }
+            "transfiguration" => {
+                return ScriptureAppointment {
+                    cycle: seasonal_cycle_for(day, m),
+                    book: "The Second Epistle General of St. Peter",
+                    corpus_prefix: Some("scripture/propers/transfiguration"),
+                    is_initium: false,
+                    resumed_initium: false,
+                };
+            }
+            "exaltation-holy-cross" | "finding-holy-cross" => {
+                return ScriptureAppointment {
+                    cycle: seasonal_cycle_for(day, m),
+                    book: "The Epistle of St. Paul to the Galatians",
+                    corpus_prefix: Some("scripture/propers/holy-cross"),
+                    is_initium: false,
+                    resumed_initium: false,
+                };
+            }
+            "christ-the-king" => {
+                return ScriptureAppointment {
+                    cycle: seasonal_cycle_for(day, m),
+                    book: "The Epistle of St. Paul to the Colossians",
+                    corpus_prefix: Some("scripture/propers/christ-the-king"),
+                    is_initium: false,
+                    resumed_initium: false,
+                };
+            }
+            "all-saints" | "all-saints-octave-day" => {
+                return ScriptureAppointment {
+                    cycle: ScriptureCycle::November,
+                    book: "The Revelation of St. John",
+                    corpus_prefix: Some("scripture/propers/all-saints"),
+                    is_initium: false,
+                    resumed_initium: false,
+                };
+            }
             _ => {}
         }
         // 1b. Twelve-lesson feasts of Saints and Dedication take Common Nocturn I Scripture
@@ -363,12 +444,70 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
             };
             let is_epiph_sunday = is_sunday_office || day.celebration.as_deref().is_some_and(|c| c.id == "epiphany-sunday-1");
             let resumed = !is_epiph_sunday && sunday_prefix.is_some() && weekday_resumes_impeded_sunday_initium(day);
-            let prefix = if is_epiph_sunday || resumed { sunday_prefix } else { None };
+            let is_vigil_or_octave = day.celebration.as_deref().is_some_and(|c| {
+                calendar::traits::is_vigil(c) || c.id == "epiphany-octave-day" || c.octave_of.as_deref() == Some("epiphany")
+            });
+            let ferial_prefix = if !is_epiph_sunday && !resumed && !is_vigil_or_octave {
+                match (epiph_id, wd) {
+                    (Some("epiphany-sunday-1" | "epiphany-sunday-within-octave"), Weekday::Monday) => {
+                        Some("scripture/ferias/epiphany-1-mon")
+                    }
+                    (Some("epiphany-sunday-1" | "epiphany-sunday-within-octave"), Weekday::Tuesday) => {
+                        Some("scripture/ferias/epiphany-1-tue")
+                    }
+                    (Some("epiphany-sunday-1" | "epiphany-sunday-within-octave"), Weekday::Wednesday) => {
+                        Some("scripture/ferias/epiphany-1-wed")
+                    }
+                    (Some("epiphany-sunday-1" | "epiphany-sunday-within-octave"), Weekday::Thursday) => {
+                        Some("scripture/ferias/epiphany-1-thu")
+                    }
+                    (Some("epiphany-sunday-1" | "epiphany-sunday-within-octave"), Weekday::Friday) => {
+                        Some("scripture/ferias/epiphany-1-fri")
+                    }
+                    (Some("epiphany-sunday-1" | "epiphany-sunday-within-octave"), Weekday::Saturday) => {
+                        Some("scripture/ferias/epiphany-1-sat")
+                    }
+                    (Some("epiphany-sunday-2"), Weekday::Monday) => Some("scripture/ferias/epiphany-2-mon"),
+                    (Some("epiphany-sunday-2"), Weekday::Tuesday) => Some("scripture/ferias/epiphany-2-tue"),
+                    (Some("epiphany-sunday-2"), Weekday::Wednesday) => Some("scripture/ferias/epiphany-2-wed"),
+                    (Some("epiphany-sunday-2"), Weekday::Thursday) => Some("scripture/ferias/epiphany-2-thu"),
+                    (Some("epiphany-sunday-2"), Weekday::Friday) => Some("scripture/ferias/epiphany-2-fri"),
+                    (Some("epiphany-sunday-2"), Weekday::Saturday) => Some("scripture/ferias/epiphany-2-sat"),
+                    (Some("epiphany-sunday-3"), Weekday::Monday) => Some("scripture/ferias/epiphany-3-mon"),
+                    (Some("epiphany-sunday-3"), Weekday::Tuesday) => Some("scripture/ferias/epiphany-3-tue"),
+                    (Some("epiphany-sunday-3"), Weekday::Wednesday) => Some("scripture/ferias/epiphany-3-wed"),
+                    (Some("epiphany-sunday-3"), Weekday::Thursday) => Some("scripture/ferias/epiphany-3-thu"),
+                    (Some("epiphany-sunday-3"), Weekday::Friday) => Some("scripture/ferias/epiphany-3-fri"),
+                    (Some("epiphany-sunday-3"), Weekday::Saturday) => Some("scripture/ferias/epiphany-3-sat"),
+                    (Some("epiphany-sunday-4"), Weekday::Monday) => Some("scripture/ferias/epiphany-4-mon"),
+                    (Some("epiphany-sunday-4"), Weekday::Tuesday) => Some("scripture/ferias/epiphany-4-tue"),
+                    (Some("epiphany-sunday-4"), Weekday::Wednesday) => Some("scripture/ferias/epiphany-4-wed"),
+                    (Some("epiphany-sunday-4"), Weekday::Thursday) => Some("scripture/ferias/epiphany-4-thu"),
+                    (Some("epiphany-sunday-4"), Weekday::Friday) => Some("scripture/ferias/epiphany-4-fri"),
+                    (Some("epiphany-sunday-4"), Weekday::Saturday) => Some("scripture/ferias/epiphany-4-sat"),
+                    (Some("epiphany-sunday-5"), Weekday::Monday) => Some("scripture/ferias/epiphany-5-mon"),
+                    (Some("epiphany-sunday-5"), Weekday::Tuesday) => Some("scripture/ferias/epiphany-5-tue"),
+                    (Some("epiphany-sunday-5"), Weekday::Wednesday) => Some("scripture/ferias/epiphany-5-wed"),
+                    (Some("epiphany-sunday-5"), Weekday::Thursday) => Some("scripture/ferias/epiphany-5-thu"),
+                    (Some("epiphany-sunday-5"), Weekday::Friday) => Some("scripture/ferias/epiphany-5-fri"),
+                    (Some("epiphany-sunday-5"), Weekday::Saturday) => Some("scripture/ferias/epiphany-5-sat"),
+                    (Some("epiphany-sunday-6"), Weekday::Monday) => Some("scripture/ferias/epiphany-6-mon"),
+                    (Some("epiphany-sunday-6"), Weekday::Tuesday) => Some("scripture/ferias/epiphany-6-tue"),
+                    (Some("epiphany-sunday-6"), Weekday::Wednesday) => Some("scripture/ferias/epiphany-6-wed"),
+                    (Some("epiphany-sunday-6"), Weekday::Thursday) => Some("scripture/ferias/epiphany-6-thu"),
+                    (Some("epiphany-sunday-6"), Weekday::Friday) => Some("scripture/ferias/epiphany-6-fri"),
+                    (Some("epiphany-sunday-6"), Weekday::Saturday) => Some("scripture/ferias/epiphany-6-sat"),
+                    _ => None,
+                }
+            } else {
+                None
+            };
+            let prefix = if is_epiph_sunday || resumed { sunday_prefix } else { ferial_prefix };
             ScriptureAppointment {
                 cycle: ScriptureCycle::Epiphany,
                 book,
                 corpus_prefix: prefix,
-                is_initium: prefix.is_some(),
+                is_initium: (is_epiph_sunday || resumed) && sunday_prefix.is_some(),
                 resumed_initium: resumed,
             }
         }
@@ -856,7 +995,8 @@ fn common_nocturn_1_scripture(category: Category) -> Option<(&'static str, &'sta
         Category::HolyWoman => Some(("The Book of Proverbs", "scripture/commons/holy-woman")),
         Category::BlessedVirgin => Some(("The Book of Proverbs", "scripture/commons/bvm")),
         Category::Dedication => Some(("The Revelation of St. John", "scripture/commons/dedication")),
-        Category::Lord | Category::Angel | Category::Feria | Category::Sunday => None,
+        Category::Angel => Some(("The Book of Daniel", "scripture/propers/common-angel")),
+        Category::Lord | Category::Feria | Category::Sunday => None,
     }
 }
 
@@ -1418,6 +1558,154 @@ pub const REQUIRED_LECTIONARY_KEYS: &[&str] = &[
     "scripture/ferias/november-5-sat-i",
     "scripture/ferias/november-5-sat-ii",
     "scripture/ferias/november-5-sat-iii",
+    "scripture/ferias/epiphany-1-mon-i",
+    "scripture/ferias/epiphany-1-mon-ii",
+    "scripture/ferias/epiphany-1-mon-iii",
+    "scripture/ferias/epiphany-1-tue-i",
+    "scripture/ferias/epiphany-1-tue-ii",
+    "scripture/ferias/epiphany-1-tue-iii",
+    "scripture/ferias/epiphany-1-wed-i",
+    "scripture/ferias/epiphany-1-wed-ii",
+    "scripture/ferias/epiphany-1-wed-iii",
+    "scripture/ferias/epiphany-1-thu-i",
+    "scripture/ferias/epiphany-1-thu-ii",
+    "scripture/ferias/epiphany-1-thu-iii",
+    "scripture/ferias/epiphany-1-fri-i",
+    "scripture/ferias/epiphany-1-fri-ii",
+    "scripture/ferias/epiphany-1-fri-iii",
+    "scripture/ferias/epiphany-1-sat-i",
+    "scripture/ferias/epiphany-1-sat-ii",
+    "scripture/ferias/epiphany-1-sat-iii",
+    "scripture/ferias/epiphany-2-mon-i",
+    "scripture/ferias/epiphany-2-mon-ii",
+    "scripture/ferias/epiphany-2-mon-iii",
+    "scripture/ferias/epiphany-2-tue-i",
+    "scripture/ferias/epiphany-2-tue-ii",
+    "scripture/ferias/epiphany-2-tue-iii",
+    "scripture/ferias/epiphany-2-wed-i",
+    "scripture/ferias/epiphany-2-wed-ii",
+    "scripture/ferias/epiphany-2-wed-iii",
+    "scripture/ferias/epiphany-2-thu-i",
+    "scripture/ferias/epiphany-2-thu-ii",
+    "scripture/ferias/epiphany-2-thu-iii",
+    "scripture/ferias/epiphany-2-fri-i",
+    "scripture/ferias/epiphany-2-fri-ii",
+    "scripture/ferias/epiphany-2-fri-iii",
+    "scripture/ferias/epiphany-2-sat-i",
+    "scripture/ferias/epiphany-2-sat-ii",
+    "scripture/ferias/epiphany-2-sat-iii",
+    "scripture/ferias/epiphany-3-mon-i",
+    "scripture/ferias/epiphany-3-mon-ii",
+    "scripture/ferias/epiphany-3-mon-iii",
+    "scripture/ferias/epiphany-3-tue-i",
+    "scripture/ferias/epiphany-3-tue-ii",
+    "scripture/ferias/epiphany-3-tue-iii",
+    "scripture/ferias/epiphany-3-wed-i",
+    "scripture/ferias/epiphany-3-wed-ii",
+    "scripture/ferias/epiphany-3-wed-iii",
+    "scripture/ferias/epiphany-3-thu-i",
+    "scripture/ferias/epiphany-3-thu-ii",
+    "scripture/ferias/epiphany-3-thu-iii",
+    "scripture/ferias/epiphany-3-fri-i",
+    "scripture/ferias/epiphany-3-fri-ii",
+    "scripture/ferias/epiphany-3-fri-iii",
+    "scripture/ferias/epiphany-3-sat-i",
+    "scripture/ferias/epiphany-3-sat-ii",
+    "scripture/ferias/epiphany-3-sat-iii",
+    "scripture/ferias/epiphany-4-mon-i",
+    "scripture/ferias/epiphany-4-mon-ii",
+    "scripture/ferias/epiphany-4-mon-iii",
+    "scripture/ferias/epiphany-4-tue-i",
+    "scripture/ferias/epiphany-4-tue-ii",
+    "scripture/ferias/epiphany-4-tue-iii",
+    "scripture/ferias/epiphany-4-wed-i",
+    "scripture/ferias/epiphany-4-wed-ii",
+    "scripture/ferias/epiphany-4-wed-iii",
+    "scripture/ferias/epiphany-4-thu-i",
+    "scripture/ferias/epiphany-4-thu-ii",
+    "scripture/ferias/epiphany-4-thu-iii",
+    "scripture/ferias/epiphany-4-fri-i",
+    "scripture/ferias/epiphany-4-fri-ii",
+    "scripture/ferias/epiphany-4-fri-iii",
+    "scripture/ferias/epiphany-4-sat-i",
+    "scripture/ferias/epiphany-4-sat-ii",
+    "scripture/ferias/epiphany-4-sat-iii",
+    "scripture/ferias/epiphany-5-mon-i",
+    "scripture/ferias/epiphany-5-mon-ii",
+    "scripture/ferias/epiphany-5-mon-iii",
+    "scripture/ferias/epiphany-5-tue-i",
+    "scripture/ferias/epiphany-5-tue-ii",
+    "scripture/ferias/epiphany-5-tue-iii",
+    "scripture/ferias/epiphany-5-wed-i",
+    "scripture/ferias/epiphany-5-wed-ii",
+    "scripture/ferias/epiphany-5-wed-iii",
+    "scripture/ferias/epiphany-5-thu-i",
+    "scripture/ferias/epiphany-5-thu-ii",
+    "scripture/ferias/epiphany-5-thu-iii",
+    "scripture/ferias/epiphany-5-fri-i",
+    "scripture/ferias/epiphany-5-fri-ii",
+    "scripture/ferias/epiphany-5-fri-iii",
+    "scripture/ferias/epiphany-5-sat-i",
+    "scripture/ferias/epiphany-5-sat-ii",
+    "scripture/ferias/epiphany-5-sat-iii",
+    "scripture/ferias/epiphany-6-mon-i",
+    "scripture/ferias/epiphany-6-mon-ii",
+    "scripture/ferias/epiphany-6-mon-iii",
+    "scripture/ferias/epiphany-6-tue-i",
+    "scripture/ferias/epiphany-6-tue-ii",
+    "scripture/ferias/epiphany-6-tue-iii",
+    "scripture/ferias/epiphany-6-wed-i",
+    "scripture/ferias/epiphany-6-wed-ii",
+    "scripture/ferias/epiphany-6-wed-iii",
+    "scripture/ferias/epiphany-6-thu-i",
+    "scripture/ferias/epiphany-6-thu-ii",
+    "scripture/ferias/epiphany-6-thu-iii",
+    "scripture/ferias/epiphany-6-fri-i",
+    "scripture/ferias/epiphany-6-fri-ii",
+    "scripture/ferias/epiphany-6-fri-iii",
+    "scripture/ferias/epiphany-6-sat-i",
+    "scripture/ferias/epiphany-6-sat-ii",
+    "scripture/ferias/epiphany-6-sat-iii",
+    "scripture/propers/circumcision-i",
+    "scripture/propers/circumcision-ii",
+    "scripture/propers/circumcision-iii",
+    "scripture/propers/circumcision-iv",
+    "scripture/propers/holy-name-jesus-i",
+    "scripture/propers/holy-name-jesus-ii",
+    "scripture/propers/holy-name-jesus-iii",
+    "scripture/propers/holy-name-jesus-iv",
+    "scripture/propers/epiphany-octave-day-i",
+    "scripture/propers/epiphany-octave-day-ii",
+    "scripture/propers/epiphany-octave-day-iii",
+    "scripture/propers/epiphany-octave-day-iv",
+    "scripture/propers/corpus-christi-i",
+    "scripture/propers/corpus-christi-ii",
+    "scripture/propers/corpus-christi-iii",
+    "scripture/propers/corpus-christi-iv",
+    "scripture/propers/nativity-john-baptist-i",
+    "scripture/propers/nativity-john-baptist-ii",
+    "scripture/propers/nativity-john-baptist-iii",
+    "scripture/propers/nativity-john-baptist-iv",
+    "scripture/propers/transfiguration-i",
+    "scripture/propers/transfiguration-ii",
+    "scripture/propers/transfiguration-iii",
+    "scripture/propers/transfiguration-iv",
+    "scripture/propers/holy-cross-i",
+    "scripture/propers/holy-cross-ii",
+    "scripture/propers/holy-cross-iii",
+    "scripture/propers/holy-cross-iv",
+    "scripture/propers/christ-the-king-i",
+    "scripture/propers/christ-the-king-ii",
+    "scripture/propers/christ-the-king-iii",
+    "scripture/propers/christ-the-king-iv",
+    "scripture/propers/all-saints-i",
+    "scripture/propers/all-saints-ii",
+    "scripture/propers/all-saints-iii",
+    "scripture/propers/all-saints-iv",
+    "scripture/propers/common-angel-i",
+    "scripture/propers/common-angel-ii",
+    "scripture/propers/common-angel-iii",
+    "scripture/propers/common-angel-iv",
 ];
 
 /// Records machine-readable lectionary decisions for `office review explain`.
@@ -1535,7 +1823,7 @@ mod tests {
         // so Ezekiel's November initium is resumed on Tuesday Nov 3.
         let (days26, m26) = load_year(2026);
         let nov1 = resolve_scripture(&days26[Date::new(2026, 11, 1).ordinal() as usize - 1], Some(&m26));
-        assert_eq!(nov1.corpus_prefix, None);
+        assert_eq!(nov1.corpus_prefix, Some("scripture/propers/all-saints"));
         assert!(!nov1.is_initium);
         let nov3 = resolve_scripture(&days26[Date::new(2026, 11, 3).ordinal() as usize - 1], Some(&m26));
         assert!(nov3.resumed_initium);
