@@ -1057,4 +1057,12 @@ mod milestone_2_wiring {
         assert_eq!(crate::proper::lookup_feast_proper_text(&ht, "matins", "responsory-i", &t_ht).0, "R. In monte * Oliveti.");
         let _ = kinds(&compose(Date::new(2026, 4, 2), PrayerForm::Private).unwrap(), ElementType::Lesson);
     }
+
+    #[test]
+    fn octave_days_use_parent_festal_nocturn_psalmody() {
+        // Corpus Christi Octave Day (2026-06-18) has id "corpus-christi-octave-day".
+        let cc_oct = compose(Date::new(2026, 6, 18), PrayerForm::Private).unwrap();
+        let ants: Vec<&str> = kinds(&cc_oct, ElementType::Antiphon).iter().map(|e| e.source_ref.as_str()).collect();
+        assert!(ants.contains(&"ordinary/matins/corpus-christi-ant-1"), "{ants:?}");
+    }
 }

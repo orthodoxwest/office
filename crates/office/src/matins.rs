@@ -966,7 +966,7 @@ fn festal_nocturn_psalmody(day: &Day, paschal: bool) -> Option<CommonNocturnPsal
                     keep_paschal_ants: false,
                 });
             }
-            "epiphany" | "octave-day-epiphany" => {
+            "epiphany" | "epiphany-octave-day" | "octave-day-epiphany" => {
                 return Some(CommonNocturnPsalmody {
                     n1_psalms: ["psalms/029", "psalms/046", "psalms/047", "psalms/048", "psalms/066", "psalms/072"],
                     n1_ants: &[
@@ -1008,7 +1008,7 @@ fn festal_nocturn_psalmody(day: &Day, paschal: bool) -> Option<CommonNocturnPsal
                     keep_paschal_ants: true,
                 });
             }
-            "ascension" | "octave-day-ascension" => {
+            "ascension" | "ascension-octave-day" | "octave-day-ascension" => {
                 return Some(CommonNocturnPsalmody {
                     n1_psalms: ["psalms/008", "psalms/011", "psalms/019", "psalms/021", "psalms/024", "psalms/030"],
                     n1_ants: &[
@@ -1078,7 +1078,7 @@ fn festal_nocturn_psalmody(day: &Day, paschal: bool) -> Option<CommonNocturnPsal
                     keep_paschal_ants: false,
                 });
             }
-            "corpus-christi" | "octave-day-corpus-christi" => {
+            "corpus-christi" | "corpus-christi-octave-day" | "octave-day-corpus-christi" => {
                 return Some(CommonNocturnPsalmody {
                     n1_psalms: ["psalms/001", "psalms/004", "psalms/016", "psalms/020", "psalms/023", "psalms/042"],
                     n1_ants: &[
