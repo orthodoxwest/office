@@ -634,6 +634,75 @@ fn common_of_saints_invitatories_hymns_and_epiphany_octave_gospel() {
     assert_eq!(bvm_psalms[1], "psalms/008");
     assert_eq!(bvm_psalms[7], "psalms/085");
 
+    // Common of Saints 12-lesson feasts use their Common Nocturn III canticles, antiphon, and versicle.
+    let n3_canticles = |hour: &OfficeHour| -> Vec<String> {
+        let n3 = hour.sections.iter().find(|s| s.label == "Third Nocturn").unwrap();
+        n3.elements.iter().filter(|e| e.kind == ElementType::Canticle).map(|e| e.source_ref.clone()).collect()
+    };
+    let n3_ant = |hour: &OfficeHour| -> String {
+        let n3 = hour.sections.iter().find(|s| s.label == "Third Nocturn").unwrap();
+        n3.elements.iter().find(|e| e.kind == ElementType::Antiphon).unwrap().source_ref.clone()
+    };
+    let n3_vers = |hour: &OfficeHour| -> String {
+        let n3 = hour.sections.iter().find(|s| s.label == "Third Nocturn").unwrap();
+        n3.elements.iter().find(|e| e.kind == ElementType::Versicle && e.source_ref.contains("versicle")).unwrap().source_ref.clone()
+    };
+
+    assert_eq!(n3_canticles(&peter_paul), vec!["canticles/isaiah-61a", "canticles/wisdom-3", "canticles/wisdom-10"]);
+    assert_eq!(n3_ant(&peter_paul), "ordinary/matins/common-apostles-ant-13");
+    assert_eq!(n3_vers(&peter_paul), "ordinary/matins/common-apostles-versicle-3");
+
+    let laurence = compose(Date::new(2026, 8, 10), PrayerForm::Private).unwrap();
+    assert_eq!(n3_canticles(&laurence), vec!["canticles/sirach-14", "canticles/jeremiah-17", "canticles/sirach-31"]);
+    assert_eq!(n3_ant(&laurence), "ordinary/matins/common-martyr-ant-13");
+    assert_eq!(n3_vers(&laurence), "ordinary/matins/common-martyr-versicle-3");
+
+    let innocents = compose(Date::new(2026, 12, 28), PrayerForm::Private).unwrap();
+    assert_eq!(n3_canticles(&innocents), vec!["canticles/wisdom-3a", "canticles/wisdom-3", "canticles/wisdom-10"]);
+    assert_eq!(n3_ant(&innocents), "ordinary/matins/common-martyrs-ant-13");
+    assert_eq!(n3_vers(&innocents), "ordinary/matins/common-martyrs-versicle-3");
+
+    let martin = compose(Date::new(2026, 11, 11), PrayerForm::Private).unwrap();
+    assert_eq!(n3_canticles(&martin), vec!["canticles/sirach-14", "canticles/jeremiah-17", "canticles/sirach-31"]);
+    assert_eq!(n3_ant(&martin), "ordinary/matins/common-confessor-ant-13");
+    assert_eq!(n3_vers(&martin), "ordinary/matins/common-confessor-versicle-3");
+
+    assert_eq!(n3_canticles(&nat_bvm), vec!["canticles/sirach-39", "canticles/isaiah-61b", "canticles/isaiah-62"]);
+    assert_eq!(n3_ant(&nat_bvm), "ordinary/matins/common-bvm-ant-13");
+    assert_eq!(n3_vers(&nat_bvm), "ordinary/matins/common-bvm-versicle-3");
+
+    // Common of Virgins (St. Scholastica, Feb 10) & Common of Holy Women (St. Anne, 2027-07-26).
+    let scholastica = compose(Date::new(2026, 2, 10), PrayerForm::Private).unwrap();
+    let sch_ants: Vec<&str> = kinds(&scholastica, ElementType::Antiphon).iter().map(|e| e.source_ref.as_str()).collect();
+    assert!(sch_ants.contains(&"ordinary/matins/common-virgin-ant-2"));
+    assert!(sch_ants.contains(&"ordinary/matins/common-virgin-ant-12"));
+    assert_eq!(n3_canticles(&scholastica), vec!["canticles/sirach-39", "canticles/isaiah-61b", "canticles/isaiah-62"]);
+    assert_eq!(n3_ant(&scholastica), "ordinary/matins/common-virgin-ant-13");
+    assert_eq!(n3_vers(&scholastica), "ordinary/matins/common-bvm-versicle-3");
+
+    let anne_ants: Vec<&str> = kinds(&anne, ElementType::Antiphon).iter().map(|e| e.source_ref.as_str()).collect();
+    assert!(anne_ants.contains(&"ordinary/matins/common-holy-women-ant-2"));
+    assert!(!anne_ants.contains(&"ordinary/matins/common-virgin-ant-2"));
+    assert_eq!(n3_canticles(&anne), vec!["canticles/sirach-39", "canticles/isaiah-61b", "canticles/isaiah-62"]);
+    assert_eq!(n3_ant(&anne), "ordinary/matins/common-holy-women-ant-13");
+
+    // Confessor not a Bishop (St. Benedict, Mar 21) uses Psalm 37:32 versicle, not Bishop's priestly versicle.
+    let benedict = compose(Date::new(2026, 3, 21), PrayerForm::Private).unwrap();
+    assert_eq!(n3_vers(&benedict), "ordinary/matins/common-confessor-not-bishop-versicle-3");
+
+    // Paschaltide 12-lesson Apostles & Martyrs (St. Mark Apr 25, St. George Apr 23) use Paschal Nocturn III antiphon & versicle.
+    assert_eq!(n3_ant(&mark), "ordinary/matins/common-paschal-saints-ant-13");
+    assert_eq!(n3_vers(&mark), "ordinary/matins/common-paschal-saints-versicle-3");
+    let george = compose(Date::new(2026, 4, 23), PrayerForm::Private).unwrap();
+    assert_eq!(n3_ant(&george), "ordinary/matins/common-paschal-saints-ant-13");
+    assert_eq!(n3_vers(&george), "ordinary/matins/common-paschal-saints-versicle-3");
+
+    // Three-lesson sanctoral feasts (Dec 2) and Saturday Office of BVM (Jul 11) stay on the ferial Psalter.
+    let dec2 = compose(Date::new(2026, 12, 2), PrayerForm::Private).unwrap();
+    assert_eq!(kinds(&dec2, ElementType::Psalm)[1].source_ref, "psalms/060");
+    let sat_bvm = compose(Date::new(2026, 7, 11), PrayerForm::Private).unwrap();
+    assert_eq!(kinds(&sat_bvm, ElementType::Psalm)[1].source_ref, "psalms/102");
+
     // Octave Day of the Epiphany (Jan 13): Matins Gospel (John 1:29-34).
     let jan13 = compose(Date::new(2026, 1, 13), PrayerForm::Private).unwrap();
     let gospels: Vec<_> = kinds(&jan13, ElementType::Lesson).into_iter().filter(|e| e.slot_ref == "matins-gospel").collect();
