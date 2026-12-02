@@ -101,3 +101,52 @@
 [commemoration-versicle-vespers]
 # SOURCE: Monastic Diurnal pp. 2*-3* (Common of Martyrs in Paschaltide, commemorations); alias to existing Common text
 @use commons/bishop-martyr-paschal/versicle-vespers
+
+
+[responsory-i]
+@use commons/martyr-paschal/responsory-i
+
+[responsory-ii]
+@use commons/martyr-paschal/responsory-ii
+
+[responsory-iii]
+@use commons/martyr-paschal/responsory-iii
+
+[responsory-iv]
+@use commons/martyr-paschal/responsory-iv
+
+[responsory-v]
+@use commons/martyr-paschal/responsory-v
+
+[responsory-vi]
+@use commons/martyr-paschal/responsory-vi
+
+[responsory-vii]
+@use commons/martyr-paschal/responsory-vii
+
+[responsory-viii]
+@use commons/martyr-paschal/responsory-viii
+
+[responsory-ix]
+@use commons/martyr-paschal/responsory-ix
+
+[responsory-x]
+@use commons/martyr-paschal/responsory-x
+
+[responsory-xi]
+@use commons/martyr-paschal/responsory-xi
+
+[responsory-xii]
+@use commons/martyr-paschal/responsory-xii
+
+[lesson-v]
+@use commons/martyr-paschal/lesson-v
+
+[lesson-vi]
+@use commons/martyr-paschal/lesson-vi
+
+[lesson-vii]
+@use commons/martyr-paschal/lesson-vii
+
+[lesson-viii]
+@use commons/martyr-paschal/lesson-viii

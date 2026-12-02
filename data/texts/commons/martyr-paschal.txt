@@ -162,3 +162,101 @@ R. God hath chosen you to him to be his inheritance, alleluia.
 [commemoration-versicle-vespers]
 # SOURCE: Monastic Diurnal pp. 2*-3* (Common of Martyrs in Paschaltide, commemorations); alias to existing Common text
 @use commons/martyr-paschal/versicle-vespers
+
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 62* (Common of One or Many Martyrs in Paschaltide, Responsory i)
+R. Blessed is the man that feareth the Lord, alleluia: * He hath great delight in his commandments, alleluia, alleluia, alleluia.
+V. Riches and plenteousness shall be in his house, and his righteousness endureth for ever.
+R. He hath great delight in his commandments, alleluia, alleluia, alleluia.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 63* (Common of One or Many Martyrs in Paschaltide, Responsory ii)
+R. Your sorrow, alleluia, * Shall be turned into joy, alleluia, alleluia.
+V. The world shall rejoice but ye shall be sorrowful, but your sorrow.
+R. Shall be turned into joy, alleluia, alleluia.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 63* (Common of One or Many Martyrs in Paschaltide, Responsory iii)
+R. Right dear in the sight of the Lord, alleluia, * Is the death of his Saints, alleluia.
+V. The Lord keepeth all their bones, so that not one of them is broken.
+R. Is the death of his Saints, alleluia.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 63* (Common of One or Many Martyrs in Paschaltide, Responsory iv)
+R. From the mouth of the wise proceedeth honey, alleluia, the sweetness of honey is under his tongue, alleluia. * His lips drop as the honeycomb, alleluia, alleluia.
+V. Wisdom doth abide in his heart, and out of his mouth cometh understanding.
+R. His lips drop as the honeycomb, alleluia, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. His lips drop as the honeycomb, alleluia, alleluia.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 64* (Common of One or Many Martyrs in Paschaltide, Responsory v)
+R. Light perpetual shall shine upon thy Saints, O Lord, * And an ageless eternity, alleluia, alleluia.
+V. Everlasting joy shall be upon their heads, they shall obtain joy and gladness.
+R. And an ageless eternity, alleluia, alleluia.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 64* (Common of One or Many Martyrs in Paschaltide, Responsory vi)
+R. Unto his servants, alleluia, * Shall God be gracious alleluia.
+V. The Lord will avenge his people, and to his servants.
+R. Shall God be gracious alleluia.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 64* (Common of One or Many Martyrs in Paschaltide, Responsory vii)
+R. Daughters of Jerusalem, come forth and behold the Martyrs with the diadems wherewith the Lord hath crowned them * In the day of solemnity and rejoicing, alleluia.
+V. For he hath made fast the bars of thy gates, and hath blessed thy children within thee.
+R. In the day of solemnity and rejoicing, alleluia.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 64* (Common of One or Many Martyrs in Paschaltide, Responsory viii)
+R. The righteous shall rejoice in the Lord, and put his trust in him, * And all they that are true of heart shall rejoice, alleluia, alleluia.
+V. Be glad, O ye righteous, and rejoice in the Lord.
+R. And all they that are true of heart shall rejoice, alleluia, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And all they that are true of heart shall rejoice, alleluia, alleluia.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 65* (Common of One or Many Martyrs in Paschaltide, Responsory ix)
+R. I am the true Vine, ye are the branches. * He that abideth in me, the same bringeth forth much fruit, alleluia, alleluia.
+V. As the Father hath loved me, so have I loved you.
+R. He that abideth in me, the same bringeth forth much fruit, alleluia, alleluia.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 65* (Common of One or Many Martyrs in Paschaltide, Responsory x)
+R. Her Nazarites are purer than snow, alleluia, they shine with the glory of God, alleluia. * They are whiter than milk, alleluia, alleluia.
+V. Purer than snow, whiter than milk, they are more ruddy in body than rubies, their polishing is of sapphire.
+R. They are whiter than milk, alleluia, alleluia.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 65* (Common of One or Many Martyrs in Paschaltide, Responsory xi)
+R. The righteous shall blossom as the lily, * And as a rose plant in Jericho shall they grow before the face of the Lord, alleluia.
+V. The righteous live for evermore, their reward also is with the Lord.
+R. And as a rose plant in Jericho shall they grow before the face of the Lord, alleluia.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 65* (Common of One or Many Martyrs in Paschaltide, Responsory xii)
+R. Rejoice in the Lord, O ye righteous, * For it becometh well the just to be thankful, alleluia, alleluia.
+V. Sing unto the Lord a new song, sing praises lustily unto him with a good courage.
+R. For it becometh well the just to be thankful, alleluia, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. For it becometh well the just to be thankful, alleluia, alleluia.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 63* (Common of One or Many Martyrs in Paschaltide, Lesson v)
+# Sermon by S. Ambrose, Bishop, Sermon 6
+It is right and fitting, brethren, that after the Church's Paschal rejoicing we should celebrate our gladness with the holy Martyrs, and that we should proclaim the glory of the Lord's Resurrection to those who share his Passion. Those who were partakers of his shame should also share his gladness. As the blessed Apostle says, As ye are partakers of the sufferings, so shall ye be also of the consolation, and, If we suffer, we shall also reign with him. He who has suffered evil for Christ's sake shall also receive glory with him.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 64* (Common of One or Many Martyrs in Paschaltide, Lesson vi)
+Let us proclaim to the holy Martyrs, I say, the grace of the Lord's passover: let us tell them that as he opened his own sealed sepulchre, so will he open theirs; so that while we speak of his dead body and of how the blood grew warm again in the veins, and of how he suddenly appeared alive once more, their members too, now cold, may be warmed by the warmth of immortality.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 64* (Common of One or Many Martyrs in Paschaltide, Lesson vii)
+The same dispensation that raised the Lord to life again will also raise the Martyrs. As they experienced his way of suffering, so will they experience life, as it is written in the Psalm, Thou shalt shew me the path of life. This is said of the person of the risen Saviour: for after his death he returned from hell to heaven, and began to shew the way of life, that had not previously been revealed.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 64* (Common of One or Many Martyrs in Paschaltide, Lesson viii)
+Before the coming of Christ the way of life had not been revealed, for up to the time of his Resurrection no-one had trod that trackless path. But since his Resurrection it has been worn by many feet; as the holy Evangelist said, Many bodies of the Saints arose with him, and went into the holy city. Whence the Lord said of his Resurrection, Thou hast shewn me the path of life; and we too may now say to him, Thou hast shown us the path of life. For he has shewn us the path of life, by revealing to us the way of life. He has shewn me the path of life by teaching me faith, mercy, justice, chastity; for these are the roads that lead to salvation.
+
+# NOTE: Nocturn III Gospel Homily (Lessons ix-xii) on p. 65* points to St. Mark (April 25) or Vigil of SS. Simon & Jude.

@@ -59,6 +59,18 @@ commons/apostle-paschal/psalm-antiphon-2,eebae0d7adbd,Monastic Diurnal.pdf,"Comm
 commons/apostle-paschal/psalm-antiphon-3,2b1e1c6548ad,Monastic Diurnal.pdf,"Common of Apostles in Paschaltide, At Lauds and the Hours, Ant. 3; PDF pages 731",18*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes codex attestation citing draft archdiocesan Vespers book p. 565.
 commons/apostle-paschal/psalm-antiphon-4,24c32d1354e3,diurnal,,18*,verified,codex,2026-09-17,Word-for-word after normalization
 commons/apostle-paschal/psalm-antiphon-5,6e01446eb2d4,diurnal,,18*,verified,codex,2026-09-05,Word-for-word after normalization
+commons/apostle-paschal/responsory-i,192eb1c3a512,St. Benedict Breviary.pdf,,41*,verified,gemini,2026-12-02,
+commons/apostle-paschal/responsory-ii,9f92a618f473,St. Benedict Breviary.pdf,,41*,verified,gemini,2026-12-02,
+commons/apostle-paschal/responsory-iii,1a5f0def25e7,St. Benedict Breviary.pdf,,"41*, 42*",verified,gemini,2026-12-02,
+commons/apostle-paschal/responsory-iv,7327f363a24d,St. Benedict Breviary.pdf,,42*,verified,gemini,2026-12-02,
+commons/apostle-paschal/responsory-ix,ce7cd3001ba7,St. Benedict Breviary.pdf,,"42*, 43*",verified,gemini,2026-12-02,
+commons/apostle-paschal/responsory-v,78685b7d1276,St. Benedict Breviary.pdf,,42*,verified,gemini,2026-12-02,
+commons/apostle-paschal/responsory-vi,62674c24bb0f,St. Benedict Breviary.pdf,,42*,verified,gemini,2026-12-02,
+commons/apostle-paschal/responsory-vii,616d7007be88,St. Benedict Breviary.pdf,,42*,verified,gemini,2026-12-02,
+commons/apostle-paschal/responsory-viii,28171da4a755,St. Benedict Breviary.pdf,,42*,verified,gemini,2026-12-02,
+commons/apostle-paschal/responsory-x,d9c340b192f7,St. Benedict Breviary.pdf,,43*,verified,gemini,2026-12-02,
+commons/apostle-paschal/responsory-xi,ea953b1a9fbd,St. Benedict Breviary.pdf,,43*,verified,gemini,2026-12-02,
+commons/apostle-paschal/responsory-xii,59577d4c5c0c,St. Benedict Breviary.pdf,,43*,verified,gemini,2026-12-02,
 commons/apostle-paschal/short-responsory-lauds,847d683f2cfc,diurnal,,18*,verified,codex,2026-09-17,Word-for-word after normalization
 commons/apostle-paschal/short-responsory-vespers,cc3fcf4d4352,diurnal,,16*,verified,codex,2026-09-17,Word-for-word after normalization
 commons/apostle-paschal/versicle-first-vespers,8f0223c692d3,diurnal,,17*,verified,codex,2026-09-17,Independent page-image readings agree; monastic-diurnal/0730.png; replaces draft-book reading missing first Alleluia.
@@ -70,6 +82,10 @@ commons/apostle/chapter-lauds,82e5eec6fc87,Monastic Diurnal.pdf,"Common of Apost
 commons/apostle/chapter-none,3c0a5120bd29,Monastic Diurnal.pdf,"Common of Apostles out of Paschaltide, At None, Chapter Acts 5:41; PDF pages 725",12*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 12*.
 commons/apostle/chapter-sext,4c22fa4eab8a,Monastic Diurnal.pdf,"Common of Apostles out of Paschaltide, At Sext, Chapter Acts 5:12; PDF pages 725",12*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 12*.
 commons/apostle/hymn-lauds,411b7172eb3a,Monastic Diurnal.pdf,"Common of Apostles out of Paschaltide, At Lauds, Hymn Exsultet caelum laudibus; PDF pages 724",11*,verified,claude,2026-09-29,Direct page-image review; corrected to the printed wording. Supersedes codex attestation citing draft archdiocesan Vespers book p. 230-231.
+commons/apostle/lesson-v,692c79ddc2b8,St. Benedict Breviary.pdf,,36*,verified,gemini,2026-12-02,
+commons/apostle/lesson-vi,d6d9f071dbbb,St. Benedict Breviary.pdf,,36*,verified,gemini,2026-12-02,
+commons/apostle/lesson-vii,1d30ed32d2f2,St. Benedict Breviary.pdf,,36*,verified,gemini,2026-12-02,
+commons/apostle/lesson-viii,f3005f2ab1f8,St. Benedict Breviary.pdf,,37*,verified,gemini,2026-12-02,
 commons/apostle/magnificat-antiphon,104c97a1216d,diurnal,"Common of Apostles in Paschaltide, At II Vespers",16*,verified,codex,2026-09-08,Word-for-word after normalization
 commons/apostle/magnificat-antiphon-first,19ade77096dd,diurnal,"Common of Apostles out of Paschaltide, At I Vespers",10*,verified,codex,2026-09-08,Word-for-word after normalization
 commons/apostle/psalm-antiphon-1,c6041b6635df,Monastic Diurnal.pdf,"Common of Apostles out of Paschaltide, At Lauds and the Hours, Ant. 1; PDF pages 723",10*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes codex attestation citing draft archdiocesan Lauds book p. 603.
@@ -81,6 +97,18 @@ commons/apostle/psalm-antiphon-3-vespers,185db24345f9,diurnal,"Common of Apostle
 commons/apostle/psalm-antiphon-4,dd9685c3b942,diurnal,"Common of Apostles out of Paschaltide, At Lauds",10*,verified,codex,2026-09-08,Word-for-word after normalization
 commons/apostle/psalm-antiphon-4-first-vespers,d8c01a0143cf,Monastic Diurnal.pdf,"Common of Apostles out of Paschaltide, At I Vespers, Ant. 4 (Ps 113); PDF pages 722, 723","9*, 10*",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes codex attestation citing draft archdiocesan Vespers book p. 542.
 commons/apostle/psalm-antiphon-4-vespers,54e7e85d54a6,diurnal,"Common of Apostles out of Paschaltide, At II Vespers",14*,verified,codex,2026-09-08,Word-for-word after normalization
+commons/apostle/responsory-i,7ea113acb8b6,St. Benedict Breviary.pdf,,34*,verified,gemini,2026-12-02,
+commons/apostle/responsory-ii,cfe96132e75d,St. Benedict Breviary.pdf,,34*,verified,gemini,2026-12-02,
+commons/apostle/responsory-iii,c6c42b0192e9,St. Benedict Breviary.pdf,,35*,verified,gemini,2026-12-02,
+commons/apostle/responsory-iv,ffdcbb2b9e92,St. Benedict Breviary.pdf,,35*,verified,gemini,2026-12-02,
+commons/apostle/responsory-ix,2648d8185ef7,St. Benedict Breviary.pdf,,38*,verified,gemini,2026-12-02,
+commons/apostle/responsory-v,e84f92275073,St. Benedict Breviary.pdf,,36*,verified,gemini,2026-12-02,
+commons/apostle/responsory-vi,4addc453fc29,St. Benedict Breviary.pdf,,36*,verified,gemini,2026-12-02,
+commons/apostle/responsory-vii,0a5fc6da7c33,St. Benedict Breviary.pdf,,"36*, 37*",verified,gemini,2026-12-02,
+commons/apostle/responsory-viii,8f73e312eff6,St. Benedict Breviary.pdf,,37*,verified,gemini,2026-12-02,
+commons/apostle/responsory-x,575da4041bf5,St. Benedict Breviary.pdf,,38*,verified,gemini,2026-12-02,
+commons/apostle/responsory-xi,399d7d1d4724,St. Benedict Breviary.pdf,,38*,verified,gemini,2026-12-02,
+commons/apostle/responsory-xii,702a27e92d8b,St. Benedict Breviary.pdf,,38*,verified,gemini,2026-12-02,
 commons/apostle/versicle-lauds,c3fdc4e4c6fe,Monastic Diurnal.pdf,"Common of Apostles out of Paschaltide, At Lauds, V. after Hymn; PDF pages 724",11*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes codex attestation citing draft archdiocesan Lauds book p. 610.
 commons/apostle/versicle-none,ae84a36d62ac,Monastic Diurnal.pdf,"Common of Apostles out of Paschaltide, At None, versicle; PDF pages 725",12*,verified,claude,2026-09-29,"Direct page-image review; the diurnal prints only this V./R. at the Little Hour. Replaces commons/apostle/short-responsory-none, a short responsory the app reduced to its opening pair."
 commons/apostle/vigil-collect,0bafff901ec3,diurnal,On Vigils of Apostles,7*,verified,claude,2026-09-28,word-for-word from printed page image
@@ -109,6 +137,14 @@ commons/blessed-virgin/chapter-sext,51549ae918fc,Monastic Diurnal.pdf,"Common of
 commons/blessed-virgin/collect,0a4f14534f64,Monastic Diurnal.pdf,"Common of Feasts B.V.M., At Lauds, Collect (continues onto 67*); PDF pages 779, 780","66*, 67*",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 66*.
 commons/blessed-virgin/hymn-lauds,4fe818a3e3da,Monastic Diurnal.pdf,"Common of Feasts B.V.M., At Lauds, Hymn O gloriosa Domina; PDF pages 779",66*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 66*.
 commons/blessed-virgin/hymn-vespers,1d033d0f71db,Monastic Diurnal.pdf,"Common of Feasts B.V.M., At I Vespers, Hymn Ave, maris stella; PDF pages 777",64*,verified,claude,2026-09-29,Direct page-image review; corrected to the printed wording. Supersedes codex attestation citing draft archdiocesan Vespers book p. 692.
+commons/blessed-virgin/lesson-ix,9e9bc9732f42,St. Benedict Breviary.pdf,,119*,verified,gemini,2026-12-02,
+commons/blessed-virgin/lesson-v,b81303fd7114,St. Benedict Breviary.pdf,,116*,verified,gemini,2026-12-02,
+commons/blessed-virgin/lesson-vi,cb779be6b6c5,St. Benedict Breviary.pdf,,116*-117*,verified,gemini,2026-12-02,
+commons/blessed-virgin/lesson-vii,4b3ca84cbf8b,St. Benedict Breviary.pdf,,117*,verified,gemini,2026-12-02,
+commons/blessed-virgin/lesson-viii,268d057046eb,St. Benedict Breviary.pdf,,117*,verified,gemini,2026-12-02,
+commons/blessed-virgin/lesson-x,85bf39d462c0,St. Benedict Breviary.pdf,,119*,verified,gemini,2026-12-02,
+commons/blessed-virgin/lesson-xi,4f4e0e4dfd53,St. Benedict Breviary.pdf,,120*,verified,gemini,2026-12-02,
+commons/blessed-virgin/lesson-xii,0cec61128a2e,St. Benedict Breviary.pdf,,120*,verified,gemini,2026-12-02,
 commons/blessed-virgin/magnificat-antiphon,08aade08e09d,Monastic Diurnal.pdf,"Common of Feasts B.V.M., At II Vespers, Ant. on Magnificat; PDF pages 780",67*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 67*.
 commons/blessed-virgin/magnificat-antiphon-first,24075e6d546f,Monastic Diurnal.pdf,"Common of Feasts B.V.M., At I Vespers, Ant. on Magnificat; PDF pages 778",65*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 65*.
 commons/blessed-virgin/psalm-antiphon-1,b553dbbb3803,Monastic Diurnal.pdf,"Common of Feasts B.V.M., At Lauds and the Hours, Ant. 1; PDF pages 778",65*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 65*.
@@ -116,6 +152,18 @@ commons/blessed-virgin/psalm-antiphon-2,6ff291720a26,Monastic Diurnal.pdf,"Commo
 commons/blessed-virgin/psalm-antiphon-3,2e990f263591,Monastic Diurnal.pdf,"Common of Feasts B.V.M., At Lauds and the Hours, Ant. 3; PDF pages 778",65*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 65*.
 commons/blessed-virgin/psalm-antiphon-4,61e13288e9ed,Monastic Diurnal.pdf,"Common of Feasts B.V.M., At Lauds and the Hours, Ant. 4; PDF pages 778",65*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 65*.
 commons/blessed-virgin/psalm-antiphon-5,3e5d0756ac85,Monastic Diurnal.pdf,"Common of Feasts B.V.M., At Lauds and the Hours, Ant. 5; PDF pages 778",65*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 65*.
+commons/blessed-virgin/responsory-i,4e2d5a2c04cf,St. Benedict Breviary.pdf,,115*,verified,gemini,2026-12-02,
+commons/blessed-virgin/responsory-ii,436fd86c8af9,St. Benedict Breviary.pdf,,115*,verified,gemini,2026-12-02,
+commons/blessed-virgin/responsory-iii,f1279aeea6a0,St. Benedict Breviary.pdf,,115*,verified,gemini,2026-12-02,
+commons/blessed-virgin/responsory-iv,c3c8066fe012,St. Benedict Breviary.pdf,,116*,verified,gemini,2026-12-02,
+commons/blessed-virgin/responsory-ix,02c45ef1fbc0,St. Benedict Breviary.pdf,,119*,verified,gemini,2026-12-02,
+commons/blessed-virgin/responsory-v,ea6a9d6794e9,St. Benedict Breviary.pdf,,116*,verified,gemini,2026-12-02,
+commons/blessed-virgin/responsory-vi,796e1d6a6ebf,St. Benedict Breviary.pdf,,117*,verified,gemini,2026-12-02,
+commons/blessed-virgin/responsory-vii,5ea736082c6c,St. Benedict Breviary.pdf,,117*,verified,gemini,2026-12-02,
+commons/blessed-virgin/responsory-viii,ae038ab0d2e9,St. Benedict Breviary.pdf,,117*,verified,gemini,2026-12-02,
+commons/blessed-virgin/responsory-x,4df35d6a5bb0,St. Benedict Breviary.pdf,,120*,verified,gemini,2026-12-02,
+commons/blessed-virgin/responsory-xi,7e210c291c55,St. Benedict Breviary.pdf,,120*,verified,gemini,2026-12-02,
+commons/blessed-virgin/responsory-xii,f27d27b9ad9e,St. Benedict Breviary.pdf,,120*,verified,gemini,2026-12-02,
 commons/blessed-virgin/short-responsory-lauds,14508eeeb35c,diurnal,"Common of Feasts B.V.M., At Lauds",65*,verified,claude,2026-08-20,
 commons/blessed-virgin/versicle-lauds,c2e21ab641bb,Monastic Diurnal.pdf,"Common of Feasts B.V.M., At Lauds, V. after Hymn O gloriosa Domina; PDF pages 779",66*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes codex attestation citing draft archdiocesan Lauds book p. 725.
 commons/blessed-virgin/versicle-none,9cef917b4788,diurnal,,67*,verified,codex,2026-09-14,Word-for-word after normalization
@@ -143,6 +191,14 @@ commons/confessor-bishop/commemoration-versicle,2eb3198c7903,Monastic Diurnal.pd
 commons/confessor-bishop/hymn-lauds,692c682798f3,Monastic Diurnal.pdf,"Common of a Confessor and Bishop, At Lauds, Hymn Jesu, Redemptor omnium; PDF pages 749",36*,verified,claude,2026-09-29,Direct page-image review; corrected to the printed wording. Supersedes codex attestation citing draft archdiocesan Lauds book p. 659.
 commons/confessor-bishop/hymn-vespers,a097cbb44cda,A Noted Hymnary for the Anglican Breviary,,109,verified,codex,2026-07-17,
 commons/confessor-bishop/hymn-vespers-mtv,718ef71fcec3,diurnal,,34*,verified,claude,2026-11-15,"Changed last two lines of the first stanza read from p. 34*; the rest is hymn-vespers word for word (A Noted Hymnary for the Anglican Breviary p. 109), whose wording differs slightly from the Diurnal's (""feast day"", ""a portion""); kept identical to it outside the changed lines."
+commons/confessor-bishop/lesson-ix,15ac1554830b,St. Benedict Breviary.pdf,,71*,verified,gemini,2026-12-02,
+commons/confessor-bishop/lesson-v,5018b7facdbc,St. Benedict Breviary.pdf,,69*,verified,gemini,2026-12-02,
+commons/confessor-bishop/lesson-vi,c52795ea4e35,St. Benedict Breviary.pdf,,69*,verified,gemini,2026-12-02,
+commons/confessor-bishop/lesson-vii,68e1958406bc,St. Benedict Breviary.pdf,,69*,verified,gemini,2026-12-02,
+commons/confessor-bishop/lesson-viii,a35a57177447,St. Benedict Breviary.pdf,,69*–70*,verified,gemini,2026-12-02,
+commons/confessor-bishop/lesson-x,39ea239abc1e,St. Benedict Breviary.pdf,,71*,verified,gemini,2026-12-02,
+commons/confessor-bishop/lesson-xi,63ef328e33f4,St. Benedict Breviary.pdf,,71*–72*,verified,gemini,2026-12-02,
+commons/confessor-bishop/lesson-xii,0e6d7e51d803,St. Benedict Breviary.pdf,,72*,verified,gemini,2026-12-02,
 commons/confessor-bishop/magnificat-antiphon,67446e2341cd,Monastic Diurnal.pdf,"Common of a Confessor and Bishop, At II Vespers, Ant. on Magnificat; PDF pages 754",41*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 41*.
 commons/confessor-bishop/magnificat-antiphon-first,b5bfec8b77da,Monastic Diurnal.pdf,"Common of a Confessor and Bishop, At I Vespers, Ant. on Magnificat; PDF pages 748",35*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 35*.
 commons/confessor-bishop/psalm-antiphon-1,5f2c5cecc139,Monastic Diurnal.pdf,"Common of a Confessor and Bishop, At Lauds and the Hours, Ant. 1; PDF pages 748",35*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 35*.
@@ -151,6 +207,18 @@ commons/confessor-bishop/psalm-antiphon-3,f040b13e3078,Monastic Diurnal.pdf,"Com
 commons/confessor-bishop/psalm-antiphon-4,d67ea0b829ab,Monastic Diurnal.pdf,"Common of a Confessor and Bishop, At Lauds and the Hours, Ant. 4; PDF pages 748",35*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 35*.
 commons/confessor-bishop/psalm-antiphon-4-septuagesima,721c3f239941,draft archdiocesan Lauds book,,654,verified,codex,2026-07-18,
 commons/confessor-bishop/psalm-antiphon-5,393916e9cbdb,Monastic Diurnal.pdf,"Common of a Confessor and Bishop, At Lauds and the Hours, Ant. 5; PDF pages 748",35*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 35*.
+commons/confessor-bishop/responsory-i,56d502a8e2bb,St. Benedict Breviary.pdf,,67*,verified,gemini,2026-12-02,
+commons/confessor-bishop/responsory-ii,24787ad0cc8d,St. Benedict Breviary.pdf,,67*,verified,gemini,2026-12-02,
+commons/confessor-bishop/responsory-iii,18850764cdab,St. Benedict Breviary.pdf,,68*,verified,gemini,2026-12-02,
+commons/confessor-bishop/responsory-iv,81d2f46af5d1,St. Benedict Breviary.pdf,,68*,verified,gemini,2026-12-02,
+commons/confessor-bishop/responsory-ix,d2b9125a8a73,St. Benedict Breviary.pdf,,71*,verified,gemini,2026-12-02,
+commons/confessor-bishop/responsory-v,5738cb67d3e4,St. Benedict Breviary.pdf,,69*,verified,gemini,2026-12-02,
+commons/confessor-bishop/responsory-vi,aa11b38301b3,St. Benedict Breviary.pdf,,69*,verified,gemini,2026-12-02,
+commons/confessor-bishop/responsory-vii,f7af337cb6fb,St. Benedict Breviary.pdf,,69*,verified,gemini,2026-12-02,
+commons/confessor-bishop/responsory-viii,d6bff67977df,St. Benedict Breviary.pdf,,70*,verified,gemini,2026-12-02,
+commons/confessor-bishop/responsory-x,81fd92cbc5c7,St. Benedict Breviary.pdf,,71*,verified,gemini,2026-12-02,
+commons/confessor-bishop/responsory-xi,376b25e01187,St. Benedict Breviary.pdf,,72*,verified,gemini,2026-12-02,
+commons/confessor-bishop/responsory-xii,01d8f1c861c4,St. Benedict Breviary.pdf,,72*,verified,gemini,2026-12-02,
 commons/confessor-bishop/short-responsory-lauds,2fe31c9a9d5f,Monastic Diurnal.pdf,"Common of a Confessor and Bishop, At Lauds, Short R. after Chapter Ecclus. 44:17; PDF pages 748",35*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes codex attestation citing draft archdiocesan Lauds book p. 658.
 commons/confessor-bishop/short-responsory-vespers,db53a1ad31b3,Monastic Diurnal.pdf,"Common of a Confessor and Bishop, At I Vespers, Short R. (II Vespers as at I Vespers); PDF pages 746, 747","33*, 34*",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes codex attestation citing draft archdiocesan Vespers book p. 627.
 commons/confessor-bishop/versicle-lauds,7f005e8bb43e,Monastic Diurnal.pdf,"Common of a Confessor and Bishop, At Lauds, V. after Hymn; PDF pages 749",36*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes codex attestation citing draft archdiocesan Lauds book p. 659.
@@ -162,8 +230,17 @@ commons/confessor-doctor-paschal/short-responsory-lauds,f20feaae4780,Monastic Di
 commons/confessor-doctor-paschal/short-responsory-vespers,fa327f871acd,Monastic Diurnal.pdf,"commons/confessor-doctor-paschal/short-responsory-vespers; PDF pages 747, 85","34*, 39",verified,codex,2026-09-27,"Direct page-image review; wording confirmed, allowing typographic and corpus-format normalization."
 commons/confessor-doctor/collect,c9b49aa443a0,Monastic Diurnal.pdf,"Common of a Confessor and Bishop, For a Doctor, Collect; PDF pages 750",37*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 37*.
 commons/confessor-doctor/hymn-lauds,4552f91da760,A Noted Hymnary for the Anglican Breviary,,108,verified,codex,2026-07-17,
+commons/confessor-doctor/lesson-ix,a75f8f5c1fb0,St. Benedict Breviary.pdf,,74*–75*,verified,gemini,2026-12-02,
+commons/confessor-doctor/lesson-v,ae866e6a97ac,St. Benedict Breviary.pdf,,74*,verified,gemini,2026-12-02,
+commons/confessor-doctor/lesson-vi,3c06b6fad1f1,St. Benedict Breviary.pdf,,74*,verified,gemini,2026-12-02,
+commons/confessor-doctor/lesson-vii,8f04b2e12349,St. Benedict Breviary.pdf,,74*,verified,gemini,2026-12-02,
+commons/confessor-doctor/lesson-viii,8f1ef6f78207,St. Benedict Breviary.pdf,,74*,verified,gemini,2026-12-02,
+commons/confessor-doctor/lesson-x,949f8179e524,St. Benedict Breviary.pdf,,75*,verified,gemini,2026-12-02,
+commons/confessor-doctor/lesson-xi,aa9a6f6bf584,St. Benedict Breviary.pdf,,75*,verified,gemini,2026-12-02,
+commons/confessor-doctor/lesson-xii,553fa66830f4,St. Benedict Breviary.pdf,,75*,verified,gemini,2026-12-02,
 commons/confessor-doctor/magnificat-antiphon,fb08e396290a,Monastic Diurnal.pdf,"Common of a Confessor and Bishop, For a Doctor, at both Vespers, Ant. on Magnificat; PDF pages 748",35*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 35*.
 commons/confessor-doctor/psalm-antiphon-5,393916e9cbdb,Monastic Diurnal.pdf,"Common of a Confessor and Bishop, At Lauds and the Hours, Ant. 5; PDF pages 748",35*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 35*.
+commons/confessor-doctor/responsory-x,6be216f05b5c,St. Benedict Breviary.pdf,,75*,verified,gemini,2026-12-02,
 commons/confessor-doctor/versicle-none,5bc7711b9bc6,Monastic Diurnal.pdf,"Common of a Confessor Bishop (Doctors use it; non-bishop doctors tracked in #491), Common of a Confessor and Bishop, At None, versicle; PDF pages 750",37*,verified,claude,2026-09-29,"Direct page-image review; the diurnal prints only this V./R. at the Little Hour. Replaces commons/confessor-doctor/short-responsory-none, a short responsory the app reduced to its opening pair."
 commons/confessor-doctor/versicle-sext,a7a726e7d96a,Monastic Diurnal.pdf,"Common of a Confessor Bishop (Doctors use it; non-bishop doctors tracked in #491), Common of a Confessor and Bishop, At Sext, versicle; PDF pages 750",37*,verified,claude,2026-09-29,"Direct page-image review; the diurnal prints only this V./R. at the Little Hour. Replaces commons/confessor-doctor/short-responsory-sext, a short responsory the app reduced to its opening pair."
 commons/confessor-doctor/versicle-terce,2eb3198c7903,Monastic Diurnal.pdf,"Common of a Confessor Bishop (Doctors use it; non-bishop doctors tracked in #491), Common of a Confessor and Bishop, At Terce, versicle; PDF pages 750",37*,verified,claude,2026-09-29,"Direct page-image review; the diurnal prints only this V./R. at the Little Hour. Replaces commons/confessor-doctor/short-responsory-terce, a short responsory the app reduced to its opening pair."
@@ -193,6 +270,14 @@ commons/confessor/collect-doctor,c9b49aa443a0,diurnal,,45*,verified,claude,2026-
 commons/confessor/hymn-lauds,99e3cf6f5463,A Noted Hymnary for the Anglican Breviary,,110,verified,codex,2026-07-17,
 commons/confessor/hymn-vespers,a6720922767d,A Noted Hymnary for the Anglican Breviary,,109,verified,codex,2026-07-17,
 commons/confessor/hymn-vespers-mtv,2a4924438436,diurnal,,42*,verified,claude,2026-11-15,"Changed last two lines of the first stanza read from p. 42*; the rest is hymn-vespers word for word (A Noted Hymnary for the Anglican Breviary p. 109), whose wording differs slightly from the Diurnal's (""feast day"", ""Only""); kept identical to it outside the changed lines."
+commons/confessor/lesson-ix,d705022dee71,St. Benedict Breviary.pdf,,81*,verified,gemini,2026-12-02,
+commons/confessor/lesson-v,b05e087beec3,St. Benedict Breviary.pdf,,79*–80*,verified,gemini,2026-12-02,
+commons/confessor/lesson-vi,f44ba49a9e29,St. Benedict Breviary.pdf,,80*,verified,gemini,2026-12-02,
+commons/confessor/lesson-vii,4394468e8092,St. Benedict Breviary.pdf,,80*,verified,gemini,2026-12-02,
+commons/confessor/lesson-viii,62a9ca24c050,St. Benedict Breviary.pdf,,80*,verified,gemini,2026-12-02,
+commons/confessor/lesson-x,59164684c57b,St. Benedict Breviary.pdf,,81*,verified,gemini,2026-12-02,
+commons/confessor/lesson-xi,850e6c836fc1,St. Benedict Breviary.pdf,,81*–82*,verified,gemini,2026-12-02,
+commons/confessor/lesson-xii,00542d200a95,St. Benedict Breviary.pdf,,82*,verified,gemini,2026-12-02,
 commons/confessor/magnificat-antiphon,45aa1c5fe883,Monastic Diurnal.pdf,"Common of a Confessor not a Bishop, At II Vespers, Ant. on Magnificat; PDF pages 759",46*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 46*.
 commons/confessor/magnificat-antiphon-doctor,fb08e396290a,diurnal,,43*,verified,claude,2026-09-30,Direct page-image review (PDF pages 756 and 759); same antiphon printed for both Vespers.
 commons/confessor/magnificat-antiphon-first,827a688a00e4,Monastic Diurnal.pdf,"Common of a Confessor not a Bishop, At I Vespers, Ant. on Magnificat; PDF pages 755",42*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 42*.
@@ -205,6 +290,15 @@ commons/confessor/psalm-antiphon-3-vespers,4062862213bb,Monastic Diurnal.pdf,"Co
 commons/confessor/psalm-antiphon-4,17171e20fd54,Monastic Diurnal.pdf,"Common of a Confessor not a Bishop, At Lauds and the Hours, Ant. 4; PDF pages 756",43*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 43*.
 commons/confessor/psalm-antiphon-4-vespers,393916e9cbdb,Monastic Diurnal.pdf,"Common of a Confessor not a Bishop, At Lauds Ant. 5 (4th at Vespers since Lauds 4th is omitted); PDF pages 756",43*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes codex attestation citing draft archdiocesan Commons Vespers book p. 681.
 commons/confessor/psalm-antiphon-5,393916e9cbdb,Monastic Diurnal.pdf,"Common of a Confessor not a Bishop, At Lauds and the Hours, Ant. 5; PDF pages 756",43*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 43*.
+commons/confessor/responsory-ii,15cf83d7524e,St. Benedict Breviary.pdf,,78*,verified,gemini,2026-12-02,
+commons/confessor/responsory-iii,ad347d9e5423,St. Benedict Breviary.pdf,,79*,verified,gemini,2026-12-02,
+commons/confessor/responsory-iv,78ef52f2aa44,St. Benedict Breviary.pdf,,79*,verified,gemini,2026-12-02,
+commons/confessor/responsory-ix,bd70434c7449,St. Benedict Breviary.pdf,,81*,verified,gemini,2026-12-02,
+commons/confessor/responsory-v,b68a08395bba,St. Benedict Breviary.pdf,,80*,verified,gemini,2026-12-02,
+commons/confessor/responsory-vii,95b9235c50f9,St. Benedict Breviary.pdf,,80*,verified,gemini,2026-12-02,
+commons/confessor/responsory-viii,3c26d7558e71,St. Benedict Breviary.pdf,,81*,verified,gemini,2026-12-02,
+commons/confessor/responsory-xi,1d5cc5f49938,St. Benedict Breviary.pdf,,82*,verified,gemini,2026-12-02,
+commons/confessor/responsory-xii,4b14e08f5469,St. Benedict Breviary.pdf,,82*,verified,gemini,2026-12-02,
 commons/confessor/short-responsory-vespers,1e87fe1dad24,Monastic Diurnal.pdf,"Common of a Confessor not a Bishop, At I Vespers, Short R. (II Vespers: all as at I Vespers); PDF pages 754, 759","41*, 46*",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes an @use alias of a retired Little Hours responsory.
 commons/confessor/versicle-first-vespers,2eb3198c7903,diurnal,,42*,verified,codex,2026-09-05,Word-for-word after normalization
 commons/confessor/versicle-none,3f672a6a4cfa,Monastic Diurnal.pdf,"Common of a Confessor not a Bishop, At None, versicle; PDF pages 759",46*,verified,claude,2026-09-29,"Direct page-image review; the diurnal prints only this V./R. at the Little Hour. Replaces commons/confessor/short-responsory-none, a short responsory the app reduced to its opening pair."
@@ -217,6 +311,14 @@ commons/dedication/chapter-sext,e5cc3093f372,Monastic Diurnal.pdf,"Common of the
 commons/dedication/collect,fe1772b4d2de,Monastic Diurnal.pdf,"Common of the Dedication of a Church, On the Anniversary of the Dedication and throughout the Octave, Collect; PDF pages 772, 773","59*, 60*",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 59*.
 commons/dedication/hymn-lauds,3b352079cbe9,Monastic Diurnal.pdf,"Common of the Dedication of a Church, At Lauds, Hymn Angularis fundamentum; PDF pages 771, 772","58*, 59*",verified,claude,2026-09-29,Direct page-image review; corrected to the printed wording. Supersedes codex attestation citing draft archdiocesan Lauds book p. 705-706.
 commons/dedication/hymn-vespers,b210ac6c63b3,Monastic Diurnal.pdf,commons/dedication/hymn-vespers; PDF pages 770,57*,verified,codex,2026-09-27,Direct page-image review; corrected to the printed wording.
+commons/dedication/lesson-ix,843fdb1861e4,St. Benedict Breviary.pdf,,104*,verified,gemini,2026-12-02,
+commons/dedication/lesson-v,e50132a765f1,St. Benedict Breviary.pdf,,102*,verified,gemini,2026-12-02,
+commons/dedication/lesson-vi,346373363cf4,St. Benedict Breviary.pdf,,102*,verified,gemini,2026-12-02,
+commons/dedication/lesson-vii,9a47a49e1b9c,St. Benedict Breviary.pdf,,102*,verified,gemini,2026-12-02,
+commons/dedication/lesson-viii,513eee515454,St. Benedict Breviary.pdf,,103*,verified,gemini,2026-12-02,
+commons/dedication/lesson-x,aa70d5b35f7b,St. Benedict Breviary.pdf,,105*,verified,gemini,2026-12-02,
+commons/dedication/lesson-xi,9236be4b733a,St. Benedict Breviary.pdf,,105*,verified,gemini,2026-12-02,
+commons/dedication/lesson-xii,408c821c08a5,St. Benedict Breviary.pdf,,105*,verified,gemini,2026-12-02,
 commons/dedication/magnificat-antiphon,421473020c7e,Monastic Diurnal.pdf,"Common of the Dedication of a Church, At II Vespers, Ant. on Magnificat; PDF pages 774",61*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 61*.
 commons/dedication/magnificat-antiphon-first,ef02ead8fc06,Monastic Diurnal.pdf,"Common of the Dedication of a Church, At I Vespers, Ant. on Magnificat; PDF pages 770, 771","57*, 58*",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 57*.
 commons/dedication/psalm-antiphon-1,3cf12ace2ff6,Monastic Diurnal.pdf,"Common of the Dedication of a Church, At Lauds and the Hours, Ant. 1; PDF pages 771",58*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 58*.
@@ -224,6 +326,18 @@ commons/dedication/psalm-antiphon-2,125def5c0d3b,Monastic Diurnal.pdf,"Common of
 commons/dedication/psalm-antiphon-3,5973b336a93a,Monastic Diurnal.pdf,"Common of the Dedication of a Church, At Lauds, Ant. 3; PDF pages 771",58*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 58*.
 commons/dedication/psalm-antiphon-4,594eaf7de778,Monastic Diurnal.pdf,"Common of the Dedication of a Church, At Lauds, Ant. 4; PDF pages 771",58*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 58*.
 commons/dedication/psalm-antiphon-5,dfc8f2cff904,Monastic Diurnal.pdf,"Common of the Dedication of a Church, At Lauds, Ant. 5; PDF pages 771",58*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 58*.
+commons/dedication/responsory-i,cb9a6ec867a6,St. Benedict Breviary.pdf,,97*,verified,gemini,2026-12-02,
+commons/dedication/responsory-ii,a93dfae0f9f2,St. Benedict Breviary.pdf,,97*,verified,gemini,2026-12-02,
+commons/dedication/responsory-iii,b862cd7d1928,St. Benedict Breviary.pdf,,97*,verified,gemini,2026-12-02,
+commons/dedication/responsory-iv,e5b1b8fee6aa,St. Benedict Breviary.pdf,,98*,verified,gemini,2026-12-02,
+commons/dedication/responsory-ix,20770b8c4297,St. Benedict Breviary.pdf,,104*,verified,gemini,2026-12-02,
+commons/dedication/responsory-v,37630a73ac71,St. Benedict Breviary.pdf,,102*,verified,gemini,2026-12-02,
+commons/dedication/responsory-vi,c0b0da5a9dca,St. Benedict Breviary.pdf,,102*,verified,gemini,2026-12-02,
+commons/dedication/responsory-vii,8ea9022968f8,St. Benedict Breviary.pdf,,"102*, 103*",verified,gemini,2026-12-02,
+commons/dedication/responsory-viii,7333b41cd275,St. Benedict Breviary.pdf,,103*,verified,gemini,2026-12-02,
+commons/dedication/responsory-x,5a6e3524df7b,St. Benedict Breviary.pdf,,105*,verified,gemini,2026-12-02,
+commons/dedication/responsory-xi,9eb53fa07757,St. Benedict Breviary.pdf,,105*,verified,gemini,2026-12-02,
+commons/dedication/responsory-xii,09b2fcfab1b2,St. Benedict Breviary.pdf,,105*,verified,gemini,2026-12-02,
 commons/dedication/short-responsory-lauds,0a3b14519bee,Monastic Diurnal.pdf,"Common of the Dedication of a Church, At Lauds, Short R. after chapter Rev. 21:2; PDF pages 771",58*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes an @use alias of a retired Little Hours responsory.
 commons/dedication/short-responsory-vespers,99f6cc1e2ec3,Monastic Diurnal.pdf,"Common of the Dedication of a Church, At I Vespers, Short R. after chapter Rev. 21:2 (II Vespers all as at I Vespers, p. 55*); PDF pages 769, 774","56*, 61*",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes an @use alias of a retired Little Hours responsory.
 commons/dedication/versicle-lauds,4dfce1df4e4a,Monastic Diurnal.pdf,"Common of the Dedication of a Church, At Lauds, versicle after hymn; PDF pages 772",59*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 59*.
@@ -255,12 +369,27 @@ commons/holy-woman/chapter-none,e403eb8b1637,Monastic Diurnal.pdf,"Common of Hol
 commons/holy-woman/chapter-sext,7d369bddb34a,Monastic Diurnal.pdf,"Common of Holy Women not Virgins, At Sext, For a Saint neither Virgin nor Martyr, Chapter Prov. 31:20, 21; PDF pages 767",54*,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the claude attestation of 2026-09-29: Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 54*.
 commons/holy-woman/collect,0a1bca0b1e1b,Monastic Diurnal.pdf,"Common of Holy Women not Virgins, For a Saint neither Virgin nor Martyr, Collect; PDF pages 766",53*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 53*.
 commons/holy-woman/hymn-lauds,491c920f6f69,Monastic Diurnal.pdf,"Common of Holy Women not Virgins, At Lauds, Hymn Fortem virili pectore; PDF pages 765, 766","52*, 53*",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes codex attestation citing draft archdiocesan Lauds book p. 694.
+commons/holy-woman/lesson-ix,34122bd6ba3c,St. Benedict Breviary.pdf,,90*-91*,verified,gemini,2026-12-02,
+commons/holy-woman/lesson-v,573f7d4761cf,St. Benedict Breviary.pdf,,89*,verified,gemini,2026-12-02,
+commons/holy-woman/lesson-vi,6ce84e19f89c,St. Benedict Breviary.pdf,,89*-90*,verified,gemini,2026-12-02,
+commons/holy-woman/lesson-vii,461575c3bdec,St. Benedict Breviary.pdf,,90*,verified,gemini,2026-12-02,
+commons/holy-woman/lesson-viii,34f4a61d0c43,St. Benedict Breviary.pdf,,90*,verified,gemini,2026-12-02,
+commons/holy-woman/lesson-x,0bdd5132e87a,St. Benedict Breviary.pdf,,91*,verified,gemini,2026-12-02,
+commons/holy-woman/lesson-xi,7d1e76a7e5e7,St. Benedict Breviary.pdf,,91*,verified,gemini,2026-12-02,
+commons/holy-woman/lesson-xii,35f8c7176479,St. Benedict Breviary.pdf,,92*,verified,gemini,2026-12-02,
 commons/holy-woman/magnificat-antiphon,2ef7defcd072,Monastic Diurnal.pdf,"Common of Holy Women not Virgins, At II Vespers, Ant. on Magnificat; PDF pages 768",55*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 55*.
 commons/holy-woman/psalm-antiphon-1,b553dbbb3803,Monastic Diurnal.pdf,"Common of Holy Women not Virgins, At Lauds and the Hours, Ant. 1; PDF pages 764",51*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 51*.
 commons/holy-woman/psalm-antiphon-2,668c49b11233,Monastic Diurnal.pdf,"Common of Holy Women not Virgins, At Lauds, Ant. 2; PDF pages 765",52*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 52*.
 commons/holy-woman/psalm-antiphon-3,61e13288e9ed,Monastic Diurnal.pdf,"Common of Holy Women not Virgins, At Lauds, Ant. 3; PDF pages 765",52*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 52*.
 commons/holy-woman/psalm-antiphon-4,79fdada64859,Monastic Diurnal.pdf,"Common of Holy Women not Virgins, At Lauds, Ant. 4; PDF pages 765",52*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 52*.
 commons/holy-woman/psalm-antiphon-5,738553933d8a,Monastic Diurnal.pdf,"Common of Holy Women not Virgins, At Lauds, Ant. 5; PDF pages 765",52*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 52*.
+commons/holy-woman/responsory-iv,cde07f0853bc,St. Benedict Breviary.pdf,,89*,verified,gemini,2026-12-02,
+commons/holy-woman/responsory-ix,f449e68fb028,St. Benedict Breviary.pdf,,91*,verified,gemini,2026-12-02,
+commons/holy-woman/responsory-vii,71652a454fcf,St. Benedict Breviary.pdf,,90*,verified,gemini,2026-12-02,
+commons/holy-woman/responsory-viii,3769d4ba3db9,St. Benedict Breviary.pdf,,90*,verified,gemini,2026-12-02,
+commons/holy-woman/responsory-x,47e7f0a8f488,St. Benedict Breviary.pdf,,91*,verified,gemini,2026-12-02,
+commons/holy-woman/responsory-xi,4057469f0162,St. Benedict Breviary.pdf,,91*,verified,gemini,2026-12-02,
+commons/holy-woman/responsory-xii,21e044e69918,St. Benedict Breviary.pdf,,92*,verified,gemini,2026-12-02,
 commons/holy-woman/short-responsory-vespers,f22a1754ebfa,Monastic Diurnal.pdf,commons/holy-woman/short-responsory-vespers,"51*, 39",verified,codex,2026-09-27,"Direct page-image reading, normalized wording unchanged. Printed short responsory on p.51*; full repetitions and doxology follow the explicit example on p.39."
 commons/holy-woman/versicle-lauds,c2e21ab641bb,diurnal,,53*,verified,codex,2026-09-05,Word-for-word after normalization
 commons/holy-woman/versicle-none,9cef917b4788,Monastic Diurnal.pdf,"Common of Holy Women not Virgins, At None, versicle; PDF pages 768",55*,verified,claude,2026-09-29,"Direct page-image review; the diurnal prints only this V./R. at the Little Hour. Replaces commons/holy-woman/short-responsory-none, a short responsory the app reduced to its opening pair."
@@ -268,6 +397,22 @@ commons/holy-woman/versicle-sext,e29a17c77619,Monastic Diurnal.pdf,"Common of Ho
 commons/holy-woman/versicle-terce,b8f11348e186,Monastic Diurnal.pdf,"Common of Holy Women not Virgins, At Terce, versicle; PDF pages 767",54*,verified,claude,2026-09-29,"Direct page-image review; the diurnal prints only this V./R. at the Little Hour. Replaces commons/holy-woman/short-responsory-terce, a short responsory the app reduced to its opening pair."
 commons/martyr-paschal/hymn-lauds,ba5bc629b13f,A Noted Hymnary for the Anglican Breviary,,102,verified,codex,2026-07-17,
 commons/martyr-paschal/hymn-vespers,d73c4ed00b9c,A Noted Hymnary for the Anglican Breviary,,98,verified,codex,2026-07-17,
+commons/martyr-paschal/lesson-v,d25d375a655b,St. Benedict Breviary.pdf,,63*,verified,gemini,2026-12-02,
+commons/martyr-paschal/lesson-vi,8953bbbf71f5,St. Benedict Breviary.pdf,,64*,verified,gemini,2026-12-02,
+commons/martyr-paschal/lesson-vii,08e2a724c090,St. Benedict Breviary.pdf,,64*,verified,gemini,2026-12-02,
+commons/martyr-paschal/lesson-viii,cc2f3d29ec7b,St. Benedict Breviary.pdf,,64*,verified,gemini,2026-12-02,
+commons/martyr-paschal/responsory-i,192eb1c3a512,St. Benedict Breviary.pdf,,62*,verified,gemini,2026-12-02,
+commons/martyr-paschal/responsory-ii,9f92a618f473,St. Benedict Breviary.pdf,,63*,verified,gemini,2026-12-02,
+commons/martyr-paschal/responsory-iii,1a5f0def25e7,St. Benedict Breviary.pdf,,63*,verified,gemini,2026-12-02,
+commons/martyr-paschal/responsory-iv,d6da4462ac71,St. Benedict Breviary.pdf,,63*,verified,gemini,2026-12-02,
+commons/martyr-paschal/responsory-ix,fb4b2a21b271,St. Benedict Breviary.pdf,,65*,verified,gemini,2026-12-02,
+commons/martyr-paschal/responsory-v,78685b7d1276,St. Benedict Breviary.pdf,,64*,verified,gemini,2026-12-02,
+commons/martyr-paschal/responsory-vi,89784c37c04c,St. Benedict Breviary.pdf,,64*,verified,gemini,2026-12-02,
+commons/martyr-paschal/responsory-vii,d6a65ef46cc0,St. Benedict Breviary.pdf,,64*,verified,gemini,2026-12-02,
+commons/martyr-paschal/responsory-viii,5ab58ed13ba3,St. Benedict Breviary.pdf,,64*,verified,gemini,2026-12-02,
+commons/martyr-paschal/responsory-x,d9c340b192f7,St. Benedict Breviary.pdf,,65*,verified,gemini,2026-12-02,
+commons/martyr-paschal/responsory-xi,947996917a97,St. Benedict Breviary.pdf,,65*,verified,gemini,2026-12-02,
+commons/martyr-paschal/responsory-xii,43909671eb28,St. Benedict Breviary.pdf,,65*,verified,gemini,2026-12-02,
 commons/martyr-paschal/versicle-first-vespers,8f0223c692d3,diurnal,,19*,verified,codex,2026-09-14,Word-for-word after normalization
 commons/martyr-paschal/versicle-lauds,bc4ea7de3148,diurnal,,19*,verified,codex,2026-09-17,Word-for-word after normalization
 commons/martyr/benedictus-antiphon,2cdcdf816c2e,Monastic Diurnal.pdf,"Common of One Martyr out of Paschaltide, At Lauds, Ant. on Benedictus; PDF pages 735",22*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes codex attestation citing draft archdiocesan Lauds book p. 637.
@@ -276,6 +421,14 @@ commons/martyr/collect-alternate,680c870ccce9,Monastic Diurnal.pdf,"Common of On
 commons/martyr/commemoration-antiphon,7f954147b4e5,Monastic Diurnal.pdf,commons/martyr/commemoration-antiphon; PDF pages 734,21*,verified,codex,2026-09-27,Direct page-image review; corrected to the printed wording.
 commons/martyr/hymn-lauds,99242af760ab,Monastic Diurnal.pdf,"Common of One Martyr out of Paschaltide, At Lauds, Hymn Martyr Dei qui unicum; PDF pages 734, 735","21*, 22*",verified,claude,2026-09-29,Direct page-image review; corrected to the printed wording. Supersedes codex attestation citing draft archdiocesan Lauds book p. 628.
 commons/martyr/hymn-vespers,b0527e2f1ed0,Monastic Diurnal.pdf,"Common of One Martyr out of Paschaltide, At I Vespers, Hymn Deus, tuorum militum (II Vespers: all as at I Vespers, p. 23*); PDF pages 733, 734","20*, 21*",verified,claude,2026-09-29,Direct page-image review; corrected to the printed wording. Supersedes codex attestation citing draft archdiocesan Vespers book p. 584.
+commons/martyr/lesson-ix,e7190b02c145,St. Benedict Breviary.pdf,,48*-49*,verified,gemini,2026-12-02,
+commons/martyr/lesson-v,81418a8970c6,St. Benedict Breviary.pdf,,46*,verified,gemini,2026-12-02,
+commons/martyr/lesson-vi,0be8a0dd60df,St. Benedict Breviary.pdf,,46*-47*,verified,gemini,2026-12-02,
+commons/martyr/lesson-vii,33b3650ded74,St. Benedict Breviary.pdf,,47*,verified,gemini,2026-12-02,
+commons/martyr/lesson-viii,b03f81c0e9f5,St. Benedict Breviary.pdf,,47*,verified,gemini,2026-12-02,
+commons/martyr/lesson-x,4e313d3d14a7,St. Benedict Breviary.pdf,,49*,verified,gemini,2026-12-02,
+commons/martyr/lesson-xi,e8517ccbb8a7,St. Benedict Breviary.pdf,,49*,verified,gemini,2026-12-02,
+commons/martyr/lesson-xii,b33d69583c44,St. Benedict Breviary.pdf,,50*,verified,gemini,2026-12-02,
 commons/martyr/magnificat-antiphon,cfe5a8841c78,Monastic Diurnal.pdf,"Common of One Martyr out of Paschaltide, At II Vespers, Ant. on Magnificat (23*); also Commemorations, At II Vespers (2*); PDF pages 715, 736","2*, 23*",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 2*.
 commons/martyr/magnificat-antiphon-first,85e3df01ce17,Monastic Diurnal.pdf,"Common of One Martyr out of Paschaltide, At I Vespers, Ant. on Magnificat; PDF pages 734, 714","21*, 1*",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 21*.
 commons/martyr/psalm-antiphon-1,7f954147b4e5,diurnal,,21*,verified,codex,2026-09-17,Word-for-word after normalization
@@ -283,6 +436,18 @@ commons/martyr/psalm-antiphon-2,229457252426,diurnal,,21*,verified,codex,2026-09
 commons/martyr/psalm-antiphon-3,3eba22c63d65,diurnal,,21*,verified,codex,2026-09-17,Word-for-word after normalization
 commons/martyr/psalm-antiphon-4,d45834f2b1a2,Monastic Diurnal.pdf,commons/martyr/psalm-antiphon-4; PDF pages 734,21*,verified,codex,2026-09-27,"Direct page-image review; wording confirmed, allowing typographic and corpus-format normalization."
 commons/martyr/psalm-antiphon-5,cfb588b074a8,diurnal,,21*,verified,codex,2026-09-17,Word-for-word after normalization
+commons/martyr/responsory-i,2cff9f57efce,St. Benedict Breviary.pdf,,44*,verified,gemini,2026-12-02,
+commons/martyr/responsory-ii,15cf83d7524e,St. Benedict Breviary.pdf,,45*,verified,gemini,2026-12-02,
+commons/martyr/responsory-iii,ad347d9e5423,St. Benedict Breviary.pdf,,45*,verified,gemini,2026-12-02,
+commons/martyr/responsory-iv,2ca69da53289,St. Benedict Breviary.pdf,,45*,verified,gemini,2026-12-02,
+commons/martyr/responsory-ix,2c32716426dc,St. Benedict Breviary.pdf,,49*,verified,gemini,2026-12-02,
+commons/martyr/responsory-v,6da2c95149bf,St. Benedict Breviary.pdf,,46*,verified,gemini,2026-12-02,
+commons/martyr/responsory-vi,c1cf45b9ba23,St. Benedict Breviary.pdf,,47*,verified,gemini,2026-12-02,
+commons/martyr/responsory-vii,740000e60e14,St. Benedict Breviary.pdf,,47*,verified,gemini,2026-12-02,
+commons/martyr/responsory-viii,6234579e969d,St. Benedict Breviary.pdf,,47*,verified,gemini,2026-12-02,
+commons/martyr/responsory-x,879fa2ca29da,St. Benedict Breviary.pdf,,49*,verified,gemini,2026-12-02,
+commons/martyr/responsory-xi,48834dfa533c,St. Benedict Breviary.pdf,,49*,verified,gemini,2026-12-02,
+commons/martyr/responsory-xii,b89859074d03,St. Benedict Breviary.pdf,,50*,verified,gemini,2026-12-02,
 commons/martyr/short-responsory-lauds,1981436935d4,Monastic Diurnal.pdf,"Common of One Martyr out of Paschaltide, At Lauds, Short R. after Chapter James 1:12; PDF pages 734",21*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes codex attestation citing draft archdiocesan Lauds book p. 628.
 commons/martyr/short-responsory-vespers,40d478dbb58d,Monastic Diurnal.pdf,"Common of One Martyr out of Paschaltide, At I Vespers, Short R. (II Vespers all as at I Vespers, p. 23*); PDF pages 733",20*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes codex attestation citing draft archdiocesan Vespers book p. 584.
 commons/martyr/versicle-first-vespers,151889c05cfb,diurnal,,21*,verified,codex,2026-09-17,Word-for-word after normalization
@@ -299,6 +464,14 @@ commons/martyrs/commemoration-antiphon,3dcffd2b7273,Monastic Diurnal.pdf,commons
 commons/martyrs/commemoration-versicle,f5807562ecaa,Monastic Diurnal.pdf,"Common of Many Martyrs out of Paschaltide, At Lauds, V. (26*); Commemorations, Many Martyrs At Lauds and At II Vespers (2*); PDF pages 739, 715","26*, 2*",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 26*.
 commons/martyrs/hymn-lauds,44ec4fe35abd,Monastic Diurnal.pdf,"Common of Many Martyrs out of Paschaltide, At Lauds, Hymn Rex gloriose Martyrum; PDF pages 739",26*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes codex attestation citing draft archdiocesan Lauds book p. 638.
 commons/martyrs/hymn-vespers,d946556388bb,Monastic Diurnal.pdf,"commons/martyrs/hymn-vespers; PDF pages 737, 738","24*, 25*",verified,codex,2026-09-27,Direct page-image review; corrected to the printed wording.
+commons/martyrs/lesson-ix,6f618f26b638,St. Benedict Breviary.pdf,,57*-58*,verified,gemini,2026-12-02,
+commons/martyrs/lesson-v,18b95256b63a,St. Benedict Breviary.pdf,,55*-56*,verified,gemini,2026-12-02,
+commons/martyrs/lesson-vi,49edbc4603e1,St. Benedict Breviary.pdf,,56*,verified,gemini,2026-12-02,
+commons/martyrs/lesson-vii,5b46fb70ca23,St. Benedict Breviary.pdf,,56*,verified,gemini,2026-12-02,
+commons/martyrs/lesson-viii,fe555a477b77,St. Benedict Breviary.pdf,,56*,verified,gemini,2026-12-02,
+commons/martyrs/lesson-x,16b89e929364,St. Benedict Breviary.pdf,,58*,verified,gemini,2026-12-02,
+commons/martyrs/lesson-xi,7b68c66b0989,St. Benedict Breviary.pdf,,58*-59*,verified,gemini,2026-12-02,
+commons/martyrs/lesson-xii,77367dd812d9,St. Benedict Breviary.pdf,,59*,verified,gemini,2026-12-02,
 commons/martyrs/magnificat-antiphon,65ef00a539f0,Monastic Diurnal.pdf,"Common of Many Martyrs out of Paschaltide, At II Vespers, Ant. on Magnificat; PDF pages 743, 744, 715","30*, 31*, 2*",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 30*.
 commons/martyrs/magnificat-antiphon-first,b3efdfda9bb2,Monastic Diurnal.pdf,"Common of Many Martyrs out of Paschaltide, At I Vespers, Ant. on Magnificat; PDF pages 738, 739, 715","25*, 26*, 2*",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 25*.
 commons/martyrs/psalm-antiphon-1,390e205c48e2,Monastic Diurnal.pdf,"Common of Many Martyrs out of Paschaltide, At Lauds and the Hours, Ant. 1; PDF pages 738",25*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 25*.
@@ -310,6 +483,18 @@ commons/martyrs/psalm-antiphon-3-vespers,6f6efed84871,Monastic Diurnal.pdf,commo
 commons/martyrs/psalm-antiphon-4,e08f91eaf1dd,Monastic Diurnal.pdf,"Common of Many Martyrs out of Paschaltide, At Lauds, Ant. 4; PDF pages 738",25*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 25*.
 commons/martyrs/psalm-antiphon-4-vespers,e273794c8aeb,Monastic Diurnal.pdf,commons/martyrs/psalm-antiphon-4-vespers; PDF pages 743,30*,verified,codex,2026-09-27,"Direct page-image review; wording confirmed, allowing typographic and corpus-format normalization."
 commons/martyrs/psalm-antiphon-5,9781f2055d4a,Monastic Diurnal.pdf,"Common of Many Martyrs out of Paschaltide, At Lauds, Ant. 5; PDF pages 738",25*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 25*.
+commons/martyrs/responsory-i,431ed1ef558c,St. Benedict Breviary.pdf,,54*,verified,gemini,2026-12-02,
+commons/martyrs/responsory-ii,0e794a69f76e,St. Benedict Breviary.pdf,,54*,verified,gemini,2026-12-02,
+commons/martyrs/responsory-iii,e471bfd9bfc6,St. Benedict Breviary.pdf,,54*-55*,verified,gemini,2026-12-02,
+commons/martyrs/responsory-iv,8cf69c8765e1,St. Benedict Breviary.pdf,,55*,verified,gemini,2026-12-02,
+commons/martyrs/responsory-ix,a8b74213c108,St. Benedict Breviary.pdf,,58*,verified,gemini,2026-12-02,
+commons/martyrs/responsory-v,08d7024bd8ce,St. Benedict Breviary.pdf,,56*,verified,gemini,2026-12-02,
+commons/martyrs/responsory-vi,d9eecea296a2,St. Benedict Breviary.pdf,,56*,verified,gemini,2026-12-02,
+commons/martyrs/responsory-vii,3a42808c32b2,St. Benedict Breviary.pdf,,56*,verified,gemini,2026-12-02,
+commons/martyrs/responsory-viii,b27197e3c65d,St. Benedict Breviary.pdf,,56*-57*,verified,gemini,2026-12-02,
+commons/martyrs/responsory-x,0be78f6eb89c,St. Benedict Breviary.pdf,,58*,verified,gemini,2026-12-02,
+commons/martyrs/responsory-xi,eb7d11777054,St. Benedict Breviary.pdf,,59*,verified,gemini,2026-12-02,
+commons/martyrs/responsory-xii,121f825f9f79,St. Benedict Breviary.pdf,,59*,verified,gemini,2026-12-02,
 commons/martyrs/short-responsory-lauds,d4c0e996bfd6,Monastic Diurnal.pdf,"Common of Many Martyrs out of Paschaltide, At Lauds, Short R.; PDF pages 739",26*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 26*.
 commons/martyrs/short-responsory-vespers,08dd03f9d2f2,Monastic Diurnal.pdf,"Common of Many Martyrs out of Paschaltide, At I Vespers, Short R. (II Vespers: rest as at I Vespers, p. 30*); PDF pages 737",24*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes codex attestation citing draft archdiocesan Vespers book p. 600.
 commons/martyrs/versicle-first-vespers,6e4d900a617f,diurnal,,27*,verified,codex,2026-09-14,Word-for-word after normalization
@@ -338,11 +523,31 @@ commons/virgin-martyr/commemoration-antiphon,9aefee5c9bf6,Monastic Diurnal.pdf,"
 commons/virgin-martyr/commemoration-antiphon-many,03ae77b33379,Monastic Diurnal.pdf,"Common of Virgins, If there are several Virgin Martyrs, I Vespers and Lauds","47*, 49*",verified,claude,2026-11-26,Page-image reading of the scan
 commons/virgin-martyr/commemoration-versicle-many,dae3e0ceffff,Monastic Diurnal.pdf,"Common of Virgins, If there are several Virgin Martyrs, I Vespers and Lauds","47*, 49*",verified,claude,2026-11-26,Page-image reading of the scan
 commons/virgin-martyr/hymn-lauds,eab7f65a6317,Monastic Diurnal.pdf,"Common of Virgins, At Lauds, Hymn Jesu, corona virginum; PDF pages 761",48*,verified,claude,2026-09-29,Direct page-image review; corrected to the printed wording. Supersedes codex attestation citing Copy of OCP Ferial Lauds.pdf p. 143.
+commons/virgin-martyr/lesson-ix,916fec1cfb8d,St. Benedict Breviary.pdf,,705,verified,gemini,2026-12-02,
+commons/virgin-martyr/lesson-v,8e4e3b50ec1c,St. Benedict Breviary.pdf,,85*,verified,gemini,2026-12-02,
+commons/virgin-martyr/lesson-vi,de1700295efb,St. Benedict Breviary.pdf,,85*,verified,gemini,2026-12-02,
+commons/virgin-martyr/lesson-vii,7e39636f6124,St. Benedict Breviary.pdf,,85*,verified,gemini,2026-12-02,
+commons/virgin-martyr/lesson-viii,83499cc5af82,St. Benedict Breviary.pdf,,86*,verified,gemini,2026-12-02,
+commons/virgin-martyr/lesson-x,209e409f1fe5,St. Benedict Breviary.pdf,,705-706,verified,gemini,2026-12-02,
+commons/virgin-martyr/lesson-xi,18d16e39d67c,St. Benedict Breviary.pdf,,706,verified,gemini,2026-12-02,
+commons/virgin-martyr/lesson-xii,55923fa4f4c1,St. Benedict Breviary.pdf,,706,verified,gemini,2026-12-02,
 commons/virgin-martyr/magnificat-antiphon,e2c43b6a5907,Monastic Diurnal.pdf,"Common of Virgins, At I Vespers (47*) and At II Vespers (50*), Ant. on Magnificat; PDF pages 760, 763, 717","47*, 50*, 4*",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 47*.
 commons/virgin-martyr/psalm-antiphon,6b327b4edc43,Monastic Diurnal.pdf,"Common of Virgins, At Lauds and the Hours, Ant. 1; PDF pages 760",47*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 47*.
 commons/virgin-martyr/psalm-antiphon-3,660f2f688394,Monastic Diurnal.pdf,"Common of Virgins, At Lauds, Ant. 3; PDF pages 760",47*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 47*.
 commons/virgin-martyr/psalm-antiphon-4,79fdada64859,Monastic Diurnal.pdf,"Common of Virgins, At Lauds, Ant. 4; PDF pages 760",47*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 47*.
 commons/virgin-martyr/psalm-antiphon-5,738553933d8a,Monastic Diurnal.pdf,"Common of Virgins, At Lauds, Ant. 5; PDF pages 760",47*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 47*.
+commons/virgin-martyr/responsory-i,54c075962cf3,St. Benedict Breviary.pdf,,84*,verified,gemini,2026-12-02,
+commons/virgin-martyr/responsory-ii,bd5d97da6db0,St. Benedict Breviary.pdf,,84*,verified,gemini,2026-12-02,
+commons/virgin-martyr/responsory-iii,661be430c384,St. Benedict Breviary.pdf,,84*,verified,gemini,2026-12-02,
+commons/virgin-martyr/responsory-iv,a2a9fce3f798,St. Benedict Breviary.pdf,,84*,verified,gemini,2026-12-02,
+commons/virgin-martyr/responsory-ix,c0eecde6fe6a,St. Benedict Breviary.pdf,,86*,verified,gemini,2026-12-02,
+commons/virgin-martyr/responsory-v,a75e3ceaa04c,St. Benedict Breviary.pdf,,85*,verified,gemini,2026-12-02,
+commons/virgin-martyr/responsory-vi,444f951aece3,St. Benedict Breviary.pdf,,85*,verified,gemini,2026-12-02,
+commons/virgin-martyr/responsory-vii,2a9cd96a68c5,St. Benedict Breviary.pdf,,85*-86*,verified,gemini,2026-12-02,
+commons/virgin-martyr/responsory-viii,65a0feaf2fac,St. Benedict Breviary.pdf,,86*,verified,gemini,2026-12-02,
+commons/virgin-martyr/responsory-x,c5ddcd907de5,St. Benedict Breviary.pdf,,86*,verified,gemini,2026-12-02,
+commons/virgin-martyr/responsory-xi,ab0375737e0f,St. Benedict Breviary.pdf,,86*,verified,gemini,2026-12-02,
+commons/virgin-martyr/responsory-xii,cf39cc34c583,St. Benedict Breviary.pdf,,86*,verified,gemini,2026-12-02,
 commons/virgin-martyr/short-responsory-lauds,8e9d2ac055be,Monastic Diurnal.pdf,"Common of Virgins, At Lauds, Short R. (out of Paschaltide); PDF pages 760",47*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 47*.
 commons/virgin-martyr/short-responsory-vespers,f22a1754ebfa,diurnal,"Common of Virgins, At I Vespers",46*,verified,claude,2026-08-20,
 commons/virgin-martyr/versicle-first-vespers,b8f11348e186,diurnal,"Common of Virgins, At I Vespers",46*,verified,claude,2026-08-20,
@@ -355,6 +560,7 @@ commons/virgin/benedictus-antiphon,bc006942d0e8,Monastic Diurnal.pdf,commons/vir
 commons/virgin/chapter-none,3e029307f2ed,Monastic Diurnal.pdf,"Common of Virgins, At None, For a Virgin not a Martyr, Chapter Wisdom 4:1; PDF pages 763",50*,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the claude attestation of 2026-09-29: Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 50*.
 commons/virgin/collect,968874baae95,Monastic Diurnal.pdf,"Common of Virgins, For a Virgin not a Martyr, Collect; PDF pages 762",49*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 49*.
 commons/virgin/hymn-lauds,8f0dd013bd63,A Noted Hymnary for the Anglican Breviary,,112,verified,codex,2026-07-17,
+commons/virgin/responsory-i,6f754ba3cc42,St. Benedict Breviary.pdf,,84*,verified,gemini,2026-12-02,
 commons/virgin/versicle-lauds,c2e21ab641bb,diurnal,,48*,verified,codex,2026-09-05,Word-for-word after normalization
 commons/virgin/versicle-none,9cef917b4788,Monastic Diurnal.pdf,"Common of Virgins, At None (For a Virgin not a Martyr), versicle; PDF pages 763",50*,verified,claude,2026-09-29,"Direct page-image review; the diurnal prints only this V./R. at the Little Hour. Replaces commons/virgin/short-responsory-none, a short responsory the app reduced to its opening pair."
 commons/virgin/versicle-sext,e29a17c77619,Monastic Diurnal.pdf,"Common of Virgins, At Sext, versicle; PDF pages 763",50*,verified,claude,2026-09-29,"Direct page-image review; the diurnal prints only this V./R. at the Little Hour. Replaces commons/virgin/short-responsory-sext, a short responsory the app reduced to its opening pair."
