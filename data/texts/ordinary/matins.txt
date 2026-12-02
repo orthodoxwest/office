@@ -2006,8 +2006,8 @@ V. Exceedingly honoured are thy friends, O God.
 R. Firmly stablished is their princedom.
 
 [common-martyr-ant-13]
-# SOURCE: King James Version (Matthew 16:24); St. Benedict Breviary p. 48*
-If any man * will come after me, let him deny himself, and take up his cross, and follow me.
+# SOURCE: King James Version (Matthew 16:24); St. Benedict Breviary p. 47*
+If any man will come after me, * let him deny himself, and take up his cross, and follow me.
 
 [common-martyr-versicle-3]
 # SOURCE: 1662 Book of Common Prayer (Psalm 21:5); St. Benedict Breviary p. 48*
@@ -2041,6 +2041,24 @@ At midnight * there was a cry made, Behold, the Bridegroom cometh; go ye out to 
 A garden enclosed * art thou, O Mother of God, a spring shut up, a fountain sealed: arise, my love, my fair one, and come away.
 
 [common-bvm-versicle-3]
-# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 119* (and p. 86*)
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 119* (and pp. 86*, 90*)
 V. God hath chosen her, and preferred her.
 R. He hath made her to dwell in his tabernacle.
+
+[common-confessor-not-bishop-versicle-3]
+# SOURCE: 1662 Book of Common Prayer (Psalm 37:32); St. Benedict Breviary p. 81*
+V. The law of his God is in his heart.
+R. And his goings shall not slide.
+
+[common-holy-women-ant-13]
+# SOURCE: King James Version (Matthew 13:46); St. Benedict Breviary p. 90*
+When she had found one pearl of great price, * she went and sold all that she had, and bought it.
+
+[common-paschal-saints-ant-13]
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 42* (Apostles & Martyrs in Paschaltide)
+Light perpetual * shall shine upon thy Saints, O Lord, and an ageless eternity, alleluia.
+
+[common-paschal-saints-versicle-3]
+# SOURCE: King James Version (Isaiah 35:10); St. Benedict Breviary p. 42* (Apostles & Martyrs in Paschaltide)
+V. Everlasting joy shall be upon their heads, O Lord, alleluia.
+R. They shall obtain joy and gladness, alleluia.

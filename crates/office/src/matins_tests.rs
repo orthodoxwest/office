@@ -684,7 +684,24 @@ fn common_of_saints_invitatories_hymns_and_epiphany_octave_gospel() {
     assert!(anne_ants.contains(&"ordinary/matins/common-holy-women-ant-2"));
     assert!(!anne_ants.contains(&"ordinary/matins/common-virgin-ant-2"));
     assert_eq!(n3_canticles(&anne), vec!["canticles/sirach-39", "canticles/isaiah-61b", "canticles/isaiah-62"]);
-    assert_eq!(n3_ant(&anne), "ordinary/matins/common-virgin-ant-13");
+    assert_eq!(n3_ant(&anne), "ordinary/matins/common-holy-women-ant-13");
+
+    // Confessor not a Bishop (St. Benedict, Mar 21) uses Psalm 37:32 versicle, not Bishop's priestly versicle.
+    let benedict = compose(Date::new(2026, 3, 21), PrayerForm::Private).unwrap();
+    assert_eq!(n3_vers(&benedict), "ordinary/matins/common-confessor-not-bishop-versicle-3");
+
+    // Paschaltide 12-lesson Apostles & Martyrs (St. Mark Apr 25, St. George Apr 23) use Paschal Nocturn III antiphon & versicle.
+    assert_eq!(n3_ant(&mark), "ordinary/matins/common-paschal-saints-ant-13");
+    assert_eq!(n3_vers(&mark), "ordinary/matins/common-paschal-saints-versicle-3");
+    let george = compose(Date::new(2026, 4, 23), PrayerForm::Private).unwrap();
+    assert_eq!(n3_ant(&george), "ordinary/matins/common-paschal-saints-ant-13");
+    assert_eq!(n3_vers(&george), "ordinary/matins/common-paschal-saints-versicle-3");
+
+    // Three-lesson sanctoral feasts (Dec 2) and Saturday Office of BVM (Jul 11) stay on the ferial Psalter.
+    let dec2 = compose(Date::new(2026, 12, 2), PrayerForm::Private).unwrap();
+    assert_eq!(kinds(&dec2, ElementType::Psalm)[1].source_ref, "psalms/060");
+    let sat_bvm = compose(Date::new(2026, 7, 11), PrayerForm::Private).unwrap();
+    assert_eq!(kinds(&sat_bvm, ElementType::Psalm)[1].source_ref, "psalms/102");
 
     // Octave Day of the Epiphany (Jan 13): Matins Gospel (John 1:29-34).
     let jan13 = compose(Date::new(2026, 1, 13), PrayerForm::Private).unwrap();
