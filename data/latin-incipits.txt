@@ -324,3 +324,7 @@ canticles/jeremiah-7     = Audite verbum Domini, omnis Juda
 canticles/isaiah-9       = Populus qui ambulabat in tenebris
 canticles/isaiah-26      = Urbs fortitudinis nostræ Sion
 canticles/isaiah-66      = Lætamini cum Jerusalem
+
+# Corpus Christi Nocturn III canticles.
+canticles/proverbs-9     = Sapientia ædificavit sibi domum
+canticles/wisdom-16      = Angelorum esca nutrivisti populum tuum
