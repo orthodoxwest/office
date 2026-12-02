@@ -270,7 +270,7 @@ R. And went forth to meet the Bridegroom.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 85* (Common of Virgins, Lesson v)
-# Sermon by S. Ambrose, Bishop, Bk. 1 on Virgins
+~Sermon by S. Ambrose, Bishop, Bk. 1 on Virgins
 To-day is a Virgin's birthday, and the love of chastity calls us to discourse on virginity, lest in passing it by we might seem to slight that which is its main strength. Virginity is to be praised, not because we find that the Martyrs possess it, but because it makes Martyrs. Who can conceive by human reasoning what nature does not include in her laws: or who can express in human speech what is above the ways of nature?
 
 [lesson-vi]
@@ -290,7 +290,7 @@ Who will deny that this life flows down from heaven, since it is not easy to fin
 !Matt. 25:1-13
 Jesus spake this parable unto his disciples: The kingdom of heaven shall be likened unto ten virgins which took their lamps, and went forth to meet the bridegroom.
 
-Homily by S. Gregory the Great (Hom. 12 on the Gospels)
+~Homily by S. Gregory the Great (Hom. 12 on the Gospels)
 
 Often I exhort you, beloved brethren, to flee from evil doings, and to avoid the wickedness of this world, but to-day's lesson from the Holy Gospel forces me to tell you that even in the good things that you do, you should keep close guard over yourselves, lest applause or human reward should be sought in your righteous works; lest the desire for praise creep in, and what looks well outwardly be inwardly void of reward.
 

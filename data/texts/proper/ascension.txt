@@ -298,7 +298,7 @@ R. And when he is come, he will guide you into all truth, alleluia.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 460 (Ascension, Lesson v)
-# Sermon by S. Leo the Great, Sermon 73 on the Ascension of Our Lord
+~Sermon by S. Leo the Great, Sermon 73 on the Ascension of Our Lord
 Since the glorious resurrection of the Lord Jesus Christ, by which the Divine Omnipotence raised up in three days the true temple of God which the wicked Jews had destroyed, the number of forty days, dearly beloved, has now been fulfilled; those holy days ordained by divine providence for our use and instruction: thus during this space of time the Lord permitted his bodily presence to remain, so that faith in the resurrection might be reinforced with the needful proofs.
 
 [lesson-vi]
@@ -318,7 +318,7 @@ Wherefore let the Ascension of Christ cause us too to soar aloft. For where the 
 !Mark 16:14
 Jesus appeared unto the eleven as they sat at meat, and upbraided them with their unbelief and hardness of heart, because they believed not them which had seen him after he was risen.
 
-Homily by S. Gregory the Great (Hom. 29 on the Gospels)
+~Homily by S. Gregory the Great (Hom. 29 on the Gospels)
 
 The disciples were slow to believe in the resurrection of the Lord: it was not due to their weakness but rather, so that future generations might be strong. It is through their doubting, that so many proofs of the resurrection are given to us, and as we read of them, through this doubt our belief is confirmed. The witness of Mary Magdalene, who believed immediately, means less to me than that of Thomas, who doubted for so long. For through his doubting, he touched the prints of the wounds, and removed the wounds of doubt from our hearts.
 

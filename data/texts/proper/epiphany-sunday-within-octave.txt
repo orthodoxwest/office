@@ -163,7 +163,7 @@ O Lord, we beseech thee mercifully to receive the prayers of thy people who call
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, pp. 235-236 (Sunday within the Octave of the Epiphany, Lesson v)
-# Sermon by S. Leo the Great, Sermon 34; 4 on the Epiphany
+~Sermon by S. Leo the Great, Sermon 34; 4 on the Epiphany
 It is meet and right, dearly beloved, and our godly service, that we should rejoice with all our hearts on those days that proclaim the working of divine mercy, and that we should celebrate with due solemnity those things that have been done for our salvation. The seasons of the year, in their continual recurrence, summon us to this devotion, and now, after only a short interval since the coeternal Son of God the Father was born of the Virgin, there comes this festival of the Epiphany, consecrated by the manifestation of the Lord.
 
 [lesson-vi]
@@ -183,7 +183,7 @@ For the strengthening of this faith which was made firm against all errors, the 
 !Luke 2:41-52
 Now his parents went to Jerusalem every year at the feast of the passover. And when he was twelve years old, they went up to Jerusalem, after the custom of the feast.
 
-Homily by S. Ambrose, Bishop (Bk. 2 on Luke 2)
+~Homily by S. Ambrose, Bishop (Bk. 2 on Luke 2)
 
 When he was twelve years old, as we read, the Lord's discourses began. This was to be the number of the Apostles who would preach the faith. Not without reason was he found in the temple after three days; he who, forgetful of his parents according to the flesh, was at the same time, as man according to the flesh, filled with the wisdom and grace of God. It was to be a sign that after the three days of his triumphant Passion, he who was believed to be dead would show himself to our faith as risen, enthroned in heaven with divine majesty.
 

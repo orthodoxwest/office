@@ -202,7 +202,7 @@ R. For thine is the kingdom of heaven.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 89* (Common of Holy Women not Virgins, Lesson v)
-# From the Book by S. Ambrose, Bishop, On Widows
+~From the Book by S. Ambrose, Bishop, On Widows
 I look upon this fertile soil of the Church, now bright with the fresh young flowers of virginity, now yielding harvest of ripe and stately widowhood, and again abounding in fruit from the married state. Though diverse in kind, the fruits of the soil are but one, nor are there more garden lilies than there are stalks laden with ears of corn, and harvests of grain; and there are more plots of ground ready to receive seed than there are spaces lying fallow after bearing fruit. So widowhood, so often commended in the thoughts of the Apostle, is to be recognized as good.
 
 [lesson-vi]
@@ -222,7 +222,7 @@ Similarly this widow—a veteran who has fulfilled her term of service in the ra
 !Matt. 13:44-52
 Jesus spake this parable unto his disciples: The kingdom of heaven is like unto treasure hid in a field;
 
-Homily by S. Gregory the Great (Hom. 11 on the Gospels)
+~Homily by S. Gregory the Great (Hom. 11 on the Gospels)
 
 The kingdom of heaven is here likened unto earthly things, beloved brethren, so that, from those things that it has recognized, the mind might rise to things unknown, which it did not recognize. Moreover, from visible things it can take flight to invisible ones, and can be kindled by contact with the things of every-day life; and from those things which are notably estimable, it may love things which are unfamiliar. Behold then, the kingdom of heaven is like unto treasure hid in a field; the which, when a man hath found, he hideth, and for joy thereof, goeth and selleth all that he hath, and buyeth that field.
 

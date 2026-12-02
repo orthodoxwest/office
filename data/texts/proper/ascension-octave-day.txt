@@ -17,7 +17,7 @@ But speaking the truth in love, may grow up into him in all things, which is the
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 474 (Octave of the Ascension, Lesson v)
-# Sermon by S. Augustine, Bishop, Sermon on the Lord's Ascension
+~Sermon by S. Augustine, Bishop, Sermon on the Lord's Ascension
 All the wonderful works, dearly beloved, that our Lord Jesus Christ wrought in this world in the frailty of our nature, are profitable for us: for, in bringing humanity up to the stars, he showed that the heavens may be opened to believers, and in raising the conquest of death to the heavens, he revealed to the conquerors whither to follow.
 
 [lesson-vi]
@@ -37,7 +37,7 @@ Therefore those poisonous eastern errors are altogether to be abhorred, which by
 !Mark 16:14-20
 Jesus appeared unto the eleven as they sat at meat, and upbraided them with their unbelief and hardness of heart, because they believed not them which had seen him after he was risen.
 
-Homily by S. Gregory the Great (Hom. 29 on the Gospels)
+~Homily by S. Gregory the Great (Hom. 29 on the Gospels)
 
 Habakkuk heralds the Lord's glorious Ascension with the words, The sun was lifted up on high, and the moon stood still in her habitation. Who does he mean by the sun, but the Lord; who by the moon, but the Church? For until the Lord ascended into heaven, his Church was utterly terrified of the world, but after his Ascension she flourished, and preached openly what she believed in her heart. Therefore, The sun was lifted up on high, and the moon stood still in her habitation; and when Christ ascended up on high, his holy Church grew strong in her ministry of the Word.
 

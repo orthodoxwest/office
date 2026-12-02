@@ -159,6 +159,7 @@ R. Fools and evil men hate wisdom: and are guilty in their thoughts.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 388 (Palm Sunday, Lesson v; Sermon by S. Leo the Great, Sermon 11 on the Lord's Passion)
+~Sermon by S. Leo the Great, Sermon 11 on the Lord's Passion
 The festival that we had so greatly desired, that the whole world is awaiting, the festival of the Lord's Passion, is now upon us: amidst our great spiritual rejoicing we cannot keep silence. Hard as it is to discourse so often on the subject of the same festival fittingly and worthily: yet the priest is not at liberty to deny to his faithful people his bounden duty of a sermon on so great a mystery of the Divine mercy: the very fact that the subject is an ineffable mystery makes it easier to speak of it; for when something can never be adequately expressed, there must needs ever be room for further words.
 
 [responsory-v]
@@ -200,6 +201,7 @@ R. Hear me, O Lord my God.
 [lesson-ix]
 # SOURCE: St. Benedict Breviary.pdf, p. 390 (Palm Sunday, Lesson ix; Homily by S. Ambrose, Bishop, Bk. 9 on Luke Ch. 19. v. 29)
 !Matt. 21:1
+~Homily by S. Ambrose, Bishop, Bk. 9 on Luke Ch. 19. v. 29
 When Jesus drew nigh unto Jerusalem, and was come to Bethphage, unto the mount of Olives, then sent he two disciples, saying unto them.
 
 It is fitting that the Lord, when he had left the Jews and was about to dwell in the Gentiles' hearts, went up into the temple. For the true temple is that one which is built up on faith, not on courses of stones. Therefore the men who hated him were abandoned, and those who loved him were chosen. For this reason did he go to the mount of Olives: to plant the olive branches on the heights of virtue, those olive branches whose mother is the heavenly Jerusalem.

@@ -340,7 +340,7 @@ R. Lord, that I may receive my sight.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, pp. 308-309 (Quinquagesima Sunday, Lesson v)
-# Sermon by S. Ambrose, Bishop, On the Patriarch Abraham, Bk. 1, Ch. 2
+~Sermon by S. Ambrose, Bishop, On the Patriarch Abraham, Bk. 1, Ch. 2
 A great man indeed was Abraham, distinguished by the marks of many virtues. Philosophy could not by its prayers equal him. Indeed what philosophy conceived is less than he actually achieved: and simple faith in the truth is greater than the boastful lying of eloquence. Therefore let us consider what was the nature of the devotion in that man.
 
 [lesson-vi]
@@ -360,7 +360,7 @@ But because he had previously dwelt in another land, namely the land of the Chal
 !Luke 18:31
 Jesus took unto him the twelve, and said unto them, Behold, we go up to Jerusalem, and all things that are written by the prophets concerning the Son of man shall be accomplished.
 
-Homily by S. Gregory the Great, Hom. 2 on the Gospels
+~Homily by S. Gregory the Great, Hom. 2 on the Gospels
 
 Our Redeemer foresaw that his disciples would be troubled in heart by his passion, and so he warned them long beforehand both of the humiliation of his passion, and of the glory of his resurrection, with the intent that when they were to see him dying, they might also believe that he would rise again. But the disciples were still worldly-minded and incapable of understanding the implication of his words, and so he resorted to a miracle. Before their eyes a blind man received his sight: thus, while they could not comprehend the mystery of his words, by his divine act, they were confirmed in the faith.
 
@@ -422,7 +422,7 @@ R. That I may return again in safety unto the house of my master.
 !Matt. 8:5, 6
 When Jesus was entered into Capernaum, there came unto him a centurion, beseeching him, and saying, Lord, my servant lieth at home sick of the palsy, grievously tormented.
 
-Homily by S. Augustine, Bishop, Harmony of the Gospels, Bk. 2, Ch. 20
+~Homily by S. Augustine, Bishop, Harmony of the Gospels, Bk. 2, Ch. 20
 
 Let us proceed to consider whether Matthew and Luke are at one in the account of this servant. Matthew's words, then, are these: There came unto him a centurion, beseeching him, and saying, My servant lieth at home sick of the palsy. Now this seems to be inconsistent with the version presented by Luke, which runs thus: And when he heard of Jesus, he sent unto him the elders of the Jews, beseeching him that he would come and heal his servant. And when they came to Jesus, they besought him instantly, saying, That he was worthy for whom he should do this: for he loveth our nation, and he hath built us a synagogue. Then Jesus went with them. And when he was now not far from the house, the centurion sent friends to him, saying unto him, Lord, trouble not thyself; for I am not worthy that thou shouldest enter under my roof: wherefore neither thought I myself worthy to come unto thee: but say in a word, and my servant shall be healed.
 
@@ -460,7 +460,7 @@ R. Take now thy son Isaac, whom thou lovest, and offer him for a burnt offering 
 !Matt. 5:43
 Jesus said unto his disciples: Ye have heard that it hath been said, Thou shalt love thy neighbour, and hate thine enemy.
 
-Homily by S. Jerome, Priest, Bk. 1 Comm. on Matt. Ch. 5
+~Homily by S. Jerome, Priest, Bk. 1 Comm. on Matt. Ch. 5
 
 But I say unto you, Love your enemies, bless them that curse you. Many men consider God's commandments in the light of their own feebleness, and not in the strength and virility of the saints; and so they think these commandments impossible to put into practice. They say that not to hate their enemies is the best that they can do, and that to rise to loving them is to command more than human nature can bear. It must be made clear, then, that Christ did not command the impossible, but perfection. This David achieved with Saul and Absalom: so did Stephen the Martyr, in praying for his enemies while they were stoning him: and Paul wished to be accursed from Christ, for the sake of his persecutors. This, Jesus both taught and practised, saying, Father, forgive them, for they know not what they do.
 
@@ -497,7 +497,7 @@ R. That I may return again in safety unto the house of my master.
 !Mark 6:47
 When even was come, the ship was in the midst of the sea, and Jesus alone on the land.
 
-Homily by S. Bede the Venerable, Priest, Bk. 2 on S. Mark, Ch. 6
+~Homily by S. Bede the Venerable, Priest, Bk. 2 on S. Mark, Ch. 6
 
 The toil of the disciples in rowing, and the wind contrary to them, is a figure of the various toils of Holy Church. She, amidst the waves of the contrary world, and the blasts of unclean spirits, strives to reach the harbour of the heavenly fatherland, as the safe shore for her anchorage. It is fittingly said that the ship was in the midst of the sea, and he alone on the dry land: sometimes the Church is not merely afflicted, but is so befouled by the pressure of the Gentiles, that it seems as though, were it possible, her Redeemer had temporarily abandoned her.
 

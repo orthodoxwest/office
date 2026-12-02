@@ -99,6 +99,7 @@ R. Thanks be to God.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 445–446 (V Sunday after Easter, Lesson v; From the Book by S. Ambrose, Bishop, on Faith in the Resurrection, On the Decease of his Brother Satyrus)
+~From the Book by S. Ambrose, Bishop, on Faith in the Resurrection, On the Decease of his Brother Satyrus
 Since the Wisdom of God could not die, and what could not die could not rise again; flesh, which could die, was taken, so that while that died, as it is wont to do, it might also rise again. For there could not have been a resurrection, except through man. For since by man came death, by man came also the resurrection of the dead. Therefore as man he rose again, since as man he died: man was raised up, but God was raising him. Man then according to the flesh, God now over all things. For now we no longer know Christ according to the flesh, but through the grace of that flesh we declare that we know him, The first-fruits of them that slept, and the first begotten of the dead.
 
 [responsory-v]
@@ -128,6 +129,7 @@ We must realize what a grievous sacrilege it is not to believe in the resurrecti
 [lesson-ix]
 # SOURCE: St. Benedict Breviary.pdf, p. 446–447 (V Sunday after Easter, Lesson ix; Homily by S. Augustine, Bishop, Hom. 102 on John)
 !John 16:23
+~Homily by S. Augustine, Bishop, Hom. 102 on John
 Jesus said unto his disciples: Verily, verily, I say unto you, Whatsoever ye shall ask the Father in my name, he will give it you.
 
 The words of the Lord which we are now to treat are these: Verily, verily, I say unto you, If ye shall ask any thing of the Father in my name, he will give it you. It has been said already in the former parts of this discourse of our Lord, with regard to those who ask some things of the Father in Christ's name and do not receive, that that thing is not asked in the name of the Saviour, whatever it be that is asked contrary to the meaning of salvation. For not the sound of letters and syllables, but what that sound signifies, and what by that sound is rightly and truly understood, this it is that he must be taken to say when he saith, In my name.
@@ -159,6 +161,7 @@ Until now, saith he, ye have asked nothing in my name: ask, and ye shall receive
 [lesson-i-monday]
 # SOURCE: St. Benedict Breviary.pdf, p. 448 (Rogation Monday, Lesson i; Homily by S. Ambrose, Bishop, Bk. 7 on Luke 11)
 !Luke 11:5-13
+~Homily by S. Ambrose, Bishop, Bk. 7 on Luke 11
 Jesus said unto his disciples: Which of you shall have a friend, and shall go unto him at midnight, and say unto him, Friend, lend me three loaves.
 
 This is another instance of the teaching that prayer is to be offered at all times, not only by day, but also by night. For behold, the man who sought out his friend at midnight and asked three loaves of him and persisted in his request, was not denied his prayer. What are these three loaves, except the food of the heavenly mystery? And if you love the Lord your God, you will be able to obtain it, and not only for yourself, but for others as well. For what greater friend have we than he who gave his body for us?
@@ -183,6 +186,7 @@ If David praised God seven times a day, and was always present at the morning an
 [lesson-i-wednesday]
 # SOURCE: St. Benedict Breviary.pdf, p. 449–450 (Rogation Wednesday / Vigil of the Ascension, Lesson i; Homily by S. Augustine, Bishop, Hom. 104 on John)
 !John 17:1-11
+~Homily by S. Augustine, Bishop, Hom. 104 on John
 Jesus lifted up his eyes to heaven, and said, Father, the hour is come; glorify thy Son.
 
 The Lord, the Only-begotten and co-eternal with the Father, if, in the form of a servant and from the form of a servant, need were that he should pray, might have prayed in silence: but then it was his will, while exhibiting himself to the Father in the attitude of prayer, to remember that he was our teacher. Accordingly, the prayer which he made for us, he hath also made known to us: because being so great a master, not only what he saith in discoursing to his disciples, but also what he saith to the Father in praying for them, is their edification. And if theirs, who were there to hear these things when they were said, doubtless ours also, who should read them when put in writing.

@@ -303,7 +303,7 @@ R. A sower went out to sow his seed.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 299 (Sexagesima Sunday, Lesson v)
-# From the Book by S. Ambrose, Bishop; On Noah and the Ark, Ch. 4
+~From the Book by S. Ambrose, Bishop; On Noah and the Ark, Ch. 4
 We read that God was angry. Although he was well aware, that is, he knew, that man, placed in this worldly domain, bearing flesh, could not be without sin, (the world is, as it were, a ground for sin, and the flesh is a decoy for seduction), yet men were rushing heedlessly into moral error from which they had no desire to recall themselves, although they had minds capable of reasoning, and their bodies were infused with power of soul.
 
 [lesson-vi]
@@ -323,7 +323,7 @@ In condemnation of the rest of mankind, and as an expression of the divine mercy
 !Luke 8:4
 When much people were gathered together, and were come to Jesus out of every city, he spake by a parable: A sower went out to sow his seed.
 
-Homily by S. Gregory the Great, Hom. 15 on the Gospels
+~Homily by S. Gregory the Great, Hom. 15 on the Gospels
 
 This lesson that you have heard, beloved brethren, needs no explanation; but take heed of its warning. What Truth himself has expounded, human frailty does not presume to discuss. Yet there is matter for careful consideration in this explanation given by the Lord: if we ourselves were to tell you that the seed is the word; the field, the world; the birds, the devil; the thorns, riches; you might perhaps entertain doubts as to whether you should believe us.
 

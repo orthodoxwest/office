@@ -262,7 +262,7 @@ R. They shall bear thee in their hands, that thou hurt not thy foot against a st
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 323 (I Sunday in Lent, Lesson v)
-# Sermon by S. Leo the Great, Sermon 42
+~Sermon by S. Leo the Great, Sermon 42
 I am going to preach on that holiest and greatest of fasts, and with what more appropriate words can I begin, than with those that have just been read from the Apostle, in whom Christ was speaking, Behold now is the acceptable time, behold now is the day of salvation. Although there is no time that is not laden with the gifts of God, and though we have free access to his mercy through his grace at all times: yet now more especially should our minds be roused in faith, and moved to greater zeal in things spiritual, as the day of our Redemption comes round again, urging us to every work of piety: thus purified in body and soul, may we celebrate that greatest of all mysteries, the Passion of the Lord.
 
 [lesson-vi]
@@ -282,7 +282,7 @@ We will indeed be worthy of the derision of the unbelievers, and the tongues of 
 !Matt. 4:1, 2
 Then was Jesus led up of the spirit into the wilderness to be tempted of the devil. And when he had fasted forty days and forty nights he was afterward an hungred.
 
-Homily by S. Gregory the Great, Hom. 16 on the Gospels
+~Homily by S. Gregory the Great, Hom. 16 on the Gospels
 
 Some people are wont to ask by what spirit Jesus was led up into the wilderness, because of the following words, The devil taketh him up into the holy city, and again, The devil taketh him up into an exceeding high mountain. But truly and without a doubt, we may believe that he was led up into the wilderness by the Holy Spirit, and that his own Spirit led him there, where the evil spirit might find him and tempt him.
 
@@ -303,7 +303,7 @@ We must recognize that there are three degrees of temptation; suggestion, deligh
 !Matt. 25:31, 32
 Jesus said unto his disciples: When the Son of man shall come in his glory, and all the holy Angels with him, then shall he sit upon the throne of his glory: and before him shall be gathered all nations.
 
-Homily by S. Augustine, Bishop, On Faith and Works, Ch. 15
+~Homily by S. Augustine, Bishop, On Faith and Works, Ch. 15
 
 If without keeping the commandments it is possible to come unto life by faith alone which without works is dead, how then can that be true which he shall say to those who are to be on his left hand: Depart from me into everlasting fire prepared for the devil and his angels: not chiding them for not believing in him, but for omitting to do good works? For, lest anyone should promise himself eternal life by reason of his faith, which without works is dead, for this reason he said that all nations would be separated which had hitherto been mingled together sharing the same pasture: that it might be plain that those who would say to him, Lord, when saw we thee suffering such and such a thing and did not minister unto thee; those were the ones who believed in him, but did not take pains to do good works, trusting that they could attain unto life eternal by means of that same dead faith.
 
@@ -341,7 +341,7 @@ R. Spare, O Lord, spare thy people, and give not thine heritage to reproach.
 !Matt. 21:10
 When Jesus was come into Jerusalem, all the city was moved, saying, Who is this?
 
-Homily by S. Bede the Venerable, Priest, Homily 63
+~Homily by S. Bede the Venerable, Priest, Homily 63
 
 By cursing the barren fig tree, the Lord performed in type what he was soon after to reveal more plainly in the casting out of the wicked traders from the temple. The tree did no sin in that it bore no fruit, for the season of its harvest had not come: but the priests sinned, because they were conducting worldly trade in the house of the Lord, and they failed to yield the fruit of piety, which they owed the Lord, and for which he hungered. The Lord withered up the cursed fig tree, that men might see it, or at least hear about it, and so realize that they stand in so much the greater condemnation under the divine judgment, insomuch as they flatter themselves with high sounding declamations of their religion, without the fruit of good works, like the empty rustlings of profuse foliage.
 
@@ -378,7 +378,7 @@ R. That we may rejoice with our Lord on the day of his Resurrection.
 !Matt. 15:21
 Jesus went thence, and departed into the coasts of Tyre and Sidon.
 
-Homily by S. Jerome, Priest, Bk. 2 Comm. on Matt. Ch. 15
+~Homily by S. Jerome, Priest, Bk. 2 Comm. on Matt. Ch. 15
 
 He turned away from his false accusers, the scribes and pharisees, and passed over into the coasts of Tyre and Sidon. And a woman of Canaan came out of the same coasts, to call on him and beseech him to heal her daughter. Note that the daughter of Canaan was the fifteenth person to be healed. Have mercy upon me, O Lord, thou Son of David. Hence she knew to call him Son of David, because she had already come out of those coasts; she had changed her home and her faith, and had put away the errors of Tyre and Sidon.
 

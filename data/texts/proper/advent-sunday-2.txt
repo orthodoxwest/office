@@ -200,7 +200,7 @@ R. And his name shall be blessed throughout all ages.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 114 (II Sunday in Advent, Lesson v)
-# From the Exposition by S. Jerome, Priest, on the Prophet Isaiah, Book 4 on Ch. 11, v. 6 of Isaiah
+~From the Exposition by S. Jerome, Priest, on the Prophet Isaiah, Book 4 on Ch. 11, v. 6 of Isaiah
 And there shall come forth a rod out of the stem of Jesse. The whole of the first part of the Book of Isaiah up to the vision, or burden, of Babylon, that Isaiah the son of Amoz saw, is all one prophecy of Christ: but it seems best to divide up our exposition, for if we were to propound and treat of it all at once it might confuse the reader. The Jews interpret the rod and flower of the stem of Jesse as the Lord himself, as they see in the rod the power, and in the flower the beauty, of his rule.
 
 [lesson-vi]
@@ -220,7 +220,7 @@ In that same volume of Matthew we read that what is written in the following pas
 !Luke 21:25
 Jesus said unto his disciples: There shall be signs in the sun, and in the moon, and in the stars; and upon the earth distress of nations.
 
-Homily by S. Gregory the Great, Homily 1 on the Gospels
+~Homily by S. Gregory the Great, Homily 1 on the Gospels
 
 Our Lord and Saviour wanted to find us ready for his coming, and so he denounced beforehand those evil things that would come to pass in the growing-old of the world, with the intent of curbing our earth-bound desires. We are told of the great catastrophes that will take place in the last days, so that if we will not fear God in the time of peace, then at least we may fear our doom at the approach of these catastrophes and his judgment.
 

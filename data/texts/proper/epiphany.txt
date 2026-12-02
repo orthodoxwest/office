@@ -285,7 +285,7 @@ R. Whose star the wise men saw with exceeding great joy and presented unto him g
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, pp. 223-224 (Epiphany, Lesson v)
-# Sermon by S. Leo the Great, II on the Epiphany
+~Sermon by S. Leo the Great, II on the Epiphany
 Rejoice in the Lord, beloved, and again I say, rejoice. For while the solemn festival of the Birth of Christ is only just past, the feast of his Manifestation now dawns upon us: he who on that day was born of the Virgin, is on this acknowledged by the world. For the Word was made flesh, and when Jesus was born he so ordered the commencement of his undertaking on our behalf that he was manifested unto the believers, and hidden from his persecutors.
 
 [lesson-vi]
@@ -305,7 +305,7 @@ In the Adoration of the Magi, dearly beloved, let us recognize the origin of our
 !Matt. 2:1-12
 Now when Jesus was born in Bethlehem of Judæa in the days of Herod the king, behold, there came wise men from the east to Jerusalem, saying, Where is he that is born King of the Jews?
 
-Homily by S. Gregory the Great (Hom. 10 on the Gospels)
+~Homily by S. Gregory the Great (Hom. 10 on the Gospels)
 
 You have heard in the Gospel Lesson, beloved brethren, how the earthly king was troubled when the heavenly King was born: naturally the depths of the earth are confounded when the heights of heaven are revealed. Yet why was it, we must ask, that when our Redeemer was born, an Angel appeared to the shepherds in Judæa, and no Angel, but a star, led the wise men from the east to worship him?
 

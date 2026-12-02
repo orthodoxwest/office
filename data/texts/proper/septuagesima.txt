@@ -232,7 +232,7 @@ R. Thorns also and thistles shall it bring forth to thee.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 288 (Septuagesima Sunday, Lesson v)
-# From the Book on Faith, Hope, and Charity, by S. Augustine, Bishop
+~From the Book on Faith, Hope, and Charity, by S. Augustine, Bishop
 God had threatened man with the punishment of death if he sinned; thus gifting him with free will, as yet to rule him by his control, and affright him with destruction; and placed him in the happiness of paradise as in the shadow of a life, from whence by observing righteousness he might ascend to better things.
 
 [lesson-vi]
@@ -252,7 +252,7 @@ Even as it pertaineth to the just anger of God, whatsoever the wicked willingly 
 !Matt. 20:1
 Jesus spake this parable unto his disciples: The kingdom of heaven is like unto a man that is an householder, which went out early in the morning to hire labourers into his vineyard.
 
-Homily by S. Gregory the Great, Hom. 19 on the Gospels
+~Homily by S. Gregory the Great, Hom. 19 on the Gospels
 
 The kingdom of heaven is said to be like unto a man that is an householder which went out to hire labourers into his vineyard. Who has more right to the title of householder than our Maker, who rules those whom he has made, and is Master of his elect in this world as though they were his household servants? He has his vineyard too, the Catholic Church, from righteous Abel unto the last of the elect to be born into the world, is ever bringing forth her holy ones, as so many new shoots.
 

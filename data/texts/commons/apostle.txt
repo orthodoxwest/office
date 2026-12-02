@@ -191,7 +191,7 @@ R. They drank the cup of the Lord, and were made the friends of God.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 36* (Common of Apostles Out of Paschaltide, Lesson v)
-# Sermon by S. Gregory the Great, Hom. 30 on the Gospels
+~Sermon by S. Gregory the Great, Hom. 30 on the Gospels
 It is written, By his spirit the Lord hath garnished the heavens. Now these heavenly adornments are the powers of the preachers, for so Paul has described them: For to one is given by the Spirit the word of wisdom; to another the word of knowledge by the same Spirit; to another faith by the same Spirit; to another the gifts of healing by the same Spirit; to another the working of miracles; to another prophecy; to another discerning of spirits; to another divers kinds of tongues; to another the interpretation of tongues; but all these worketh that one and the selfsame Spirit, dividing to every man severally as he will.
 
 [responsory-v]

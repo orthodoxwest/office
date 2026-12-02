@@ -206,7 +206,7 @@ R. For in that day the mountains shall drop down new wine and the hills shall fl
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 99 (I Sunday in Advent, Lesson v)
-# Sermon by S. Leo the Great, Serm. xix; On the December Fast. Bk. 8. Ch. 1
+~Sermon by S. Leo the Great, Serm. xix; On the December Fast. Bk. 8. Ch. 1
 Our Saviour himself instructed his disciples concerning the times and seasons of the coming of the kingdom of God and the end of the world, and he hath given the same teaching to the whole Church in saying by the mouth of his Apostle: Take heed lest your hearts be weighed down through surfeiting and drunkenness and the cares of this life. Dearly beloved, we know that this warning applies more especially to us, for though the day which our Lord foretold is at present hidden from us, yet we doubt not that it is near.
 
 [lesson-vi]
@@ -226,7 +226,7 @@ If in this life it is difficult to persevere, it is possible, nevertheless, ofte
 !Matt. 21:1, 2
 When they drew nigh unto Jerusalem, and were come to Bethphage, unto the mount of Olives, then sent Jesus two disciples, saying unto them, Go into the village over against you.
 
-Homily by S. Augustine Bishop, Homily 51 on S. John
+~Homily by S. Augustine Bishop, Homily 51 on S. John
 
 Blessed is he that cometh in the name of the Lord, the King of Israel; is rather to be so taken, that, In the name of the Lord, should be understood to mean, in the name of God the Father: although it may be also taken to mean, in his own name, because he too is Lord. Whence also it is written elsewhere: The Lord rained from the Lord. But his own words are a better guide for our understanding, where he saith: I am come in the name of my Father, and ye have not received me; another will come in his own name, him ye will receive. For Christ is the Master of humility, as he that, Humbled himself, being made obedient unto death, even the death of the cross. We are not to imagine, then, that he forgoeth his Godhead, what times as he teacheth us humility: in that, he is equal with the Father; in this, like unto us: thereby that he is equal with the Father, he created us that we should have our being: thereby that he is like unto us, he redeemed us, that we should not lose our being.
 

@@ -319,6 +319,7 @@ R. Alleluia.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 407 (Sunday of the Resurrection, Lesson v; Sermon by S. Gregory Nazianzen, Bishop, Sermon on Easter)
+~Sermon by S. Gregory Nazianzen, Bishop, Sermon on Easter
 The Passover of the Lord, the Passover, and again, in honour of the Holy Trinity, I say, the Passover. This is to us the festival of all festivals and the celebration of all celebrations, not only among the feasts that pertain unto men and are established upon earth, but even among those that belong to Christ himself, and are celebrated to his glory, for this feast outshines all others, even as the sun outshines the stars. Yesterday the Lamb was slain and the doorposts anointed, while Egypt bewailed her first-born, but the Angel of death has passed us by, (for the sign was even to him a thing of terror and awe,) for we were protected by the Precious Blood.
 
 [responsory-v]
@@ -362,6 +363,7 @@ R. He that abideth in me and I in him, the same bringeth forth much fruit, allel
 [lesson-ix]
 # SOURCE: St. Benedict Breviary.pdf, p. 408–409 (Sunday of the Resurrection, Lesson ix; Homily by S. Gregory the Great, Hom. 21 on the Gospels)
 !John 20:1
+~Homily by S. Gregory the Great, Hom. 21 on the Gospels
 On the first day of the week cometh Mary Magdalene early, when it was yet dark, unto the sepulchre, and seeth the stone taken away from the sepulchre.
 
 You have heard, beloved brethren, how the holy women who had followed the Lord, came to the sepulchre with sweet spices, that they might zealously care for him, even in death, whom they had loved when he was living. But these things signify something in holy Church which we must do. And so it is necessary for us to hear what was done then, so that as we ponder over it we see what we have to do by way of imitation. Therefore if we, who believe in him who died, seek the Lord, bearing the good odour of virtues together with the repute of good works, then do we come to his sepulchre bringing sweet spices.

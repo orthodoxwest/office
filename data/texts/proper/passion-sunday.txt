@@ -249,6 +249,7 @@ R. For thou art my hope.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 376 (Passion Sunday, Lesson v; Sermon by S. Leo the Great, Sermon 9 on Lent)
+~Sermon by S. Leo the Great, Sermon 9 on Lent
 We know, dearly beloved, that the Paschal mystery is pre-eminent among all the great Christian festivals: indeed all the other seasons form a preparation for a reverent and worthy approach to this one: but these days of Passiontide demand our greatest devotion, for we know that they immediately precede that supreme sacrament of the Divine mercy. The Apostles, through the teaching of the Holy Spirit, fittingly ordered a strict fast to be observed during these days: that, by sharing in the sufferings of the cross of Christ, we also might participate in some way in that which he suffered for us, as the Apostle says, If so be that we suffer with him, we may be also glorified together. Sure and steadfast is the hope of promised blessedness for one who is a partaker of the sufferings of the Lord.
 
 [responsory-v]
@@ -290,6 +291,7 @@ R. Persecute him and take him, for there is none to deliver him. Go not far from
 [lesson-ix]
 # SOURCE: St. Benedict Breviary.pdf, p. 377 (Passion Sunday, Lesson ix; Homily by S. Gregory the Great, Hom. 18 on the Gospels)
 !John 8:46
+~Homily by S. Gregory the Great, Hom. 18 on the Gospels
 Jesus said unto the multitudes of the Jews, Which of you convinceth me of sin? And if I say the truth, why do ye not believe me?
 
 Think of the gentleness of God, beloved brethren. He had come to remit sins, and he said, Which of you convinceth me of sin? He did not disdain to show by reasoning that he was without sin, he who by virtue of his divinity was able to justify sinners. But terrible indeed is the saying that follows: He that is of God heareth God's words: ye therefore hear them not, because ye are not of God. For if he who is of God hears God's words, and whoever is not of him cannot hear his words: let each one ask himself whether the words of God sound in the ears of his heart: and let him thus know whose he is.
@@ -335,6 +337,7 @@ R. This thou hast seen, O Lord: hold not thy tongue, then, go not far from me, O
 [lesson-i-monday]
 # SOURCE: St. Benedict Breviary.pdf, p. 381 (Monday in Passion Week, Lesson i; Homily by S. Augustine, Bishop, Hom. 31 on John)
 !John 7:32-39
+~Homily by S. Augustine, Bishop, Hom. 31 on John
 The Pharisees and the chief priests sent officers to take Jesus.
 
 To apprehend whom? Him while as yet he would not? Because therefore they could not apprehend him while he would not, they were sent to hear him, teaching. Teaching what? Then said Jesus, Yet a little while I am with you. What ye wish to do now, ye shall do, but not now, because now I am not willing. Why am I now as yet not willing? Because yet a little while I am with you, and then I go to him that sent me. It behoveth me to fulfil my Dispensation, and so to come to my Passion.
@@ -360,6 +363,7 @@ For they saw themselves bound by a huge crime of impiety, when they killed him w
 [lesson-i-tuesday]
 # SOURCE: St. Benedict Breviary.pdf, p. 382 (Tuesday in Passion Week, Lesson i; Homily by S. Augustine, Bishop, Hom. 28 on John)
 !John 7:1-13
+~Homily by S. Augustine, Bishop, Hom. 28 on John
 Jesus walked in Galilee: for he would not walk in Jewry, because the Jews sought to kill him.
 
 In this section of the Gospel, my brethren, our Lord Jesus Christ hath, as man, very much commended himself unto our faith. Indeed he ever aimeth at this, in his words and deeds, that he should be believed to be God and Man: God that made us; Man that sought us; God with the Father, always; Man with us, from time. For he should not have sought man whom he had made, were not himself made the thing he had made. But remember this, and do not let it go from your hearts, that Christ was in such sort made Man, that he ceased not to be God. Remaining God, he took unto him Man, he that made man.
@@ -393,6 +397,7 @@ R. Deliver me, O Lord.
 [lesson-i-wednesday]
 # SOURCE: St. Benedict Breviary.pdf, p. 383 (Wednesday in Passion Week, Lesson i; Homily by S. Augustine, Bishop, Hom. 48 on John)
 !John 10:22-38
+~Homily by S. Augustine, Bishop, Hom. 48 on John
 It was at Jerusalem the feast of the dedication, and it was winter. And Jesus walked in the temple in Solomon's porch.
 
 The Encœnia was the feast of the dedication of the temple. For cœnon is Greek for new. Whenever anything new is dedicated, they call it encœnia. In fact, the word is now in common use: when a man puts on a new coat he is said to encœniare (to handsel) it. The day, namely, on which the temple was dedicated, the Jews kept as an annual solemnity: this same holy-day they were keeping at the time when the Lord spake what has been read.
@@ -418,6 +423,7 @@ They were chilled from the charity of loving, and were burning with the lust of 
 [lesson-i-thursday]
 # SOURCE: St. Benedict Breviary.pdf, p. 384 (Thursday in Passion Week, Lesson i; Homily by S. Gregory the Great, Hom. 33 on the Gospels)
 !Luke 7:36-50
+~Homily by S. Gregory the Great, Hom. 33 on the Gospels
 One of the Pharisees desired Jesus that he would eat with him. And he went into the Pharisee's house, and sat down to meat.
 
 When I think of Mary Magdalene and her penitence, I feel more inclined to weep than to discourse upon it. For would not the tears of this repentant sinner soften even a heart of stone, and move it to penitence by her example? For she knew what she was doing, and would not do it by half measures. She came into a banquet, she came unbidden, she shed tears at a feast. You may learn how poignant was her grief, when you see that she was not ashamed to weep at a feast.
@@ -443,6 +449,7 @@ But behold, when she saw the stains of her infamy, she ran to the fountain of me
 [lesson-i-friday]
 # SOURCE: St. Benedict Breviary.pdf, p. 385 (Friday in Passion Week, Lesson i; Homily by S. Augustine, Bishop, Hom. 49 on John)
 !John 11:47-54
+~Homily by S. Augustine, Bishop, Hom. 49 on John
 The chief priests and the Pharisees gathered a council against Jesus, and said, What do we? For this man doeth many miracles.
 
 The chief priests and Pharisees gathered a council, and said, What do we? And yet they said not, Let us believe. For these lost undone men thought more how they might do him hurt to his undoing, than how they might consult their own interests, that they might not themselves be undone: and yet they feared, and did in a sort consult. For they said, What do we? For this man doeth many miracles. If we let him thus alone, all men will believe on him: and the Romans will come and take away both our place and our nation. They feared to lose their temporal things; eternal life they thought not of, and so lost both.
@@ -468,6 +475,7 @@ And one of them, named Caiaphas, being the high priest of that year, said unto t
 [lesson-i-saturday]
 # SOURCE: St. Benedict Breviary.pdf, p. 386 (Saturday in Passion Week, Lesson i; Homily by S. Augustine, Bishop, Hom. 50 on John)
 !John 12:10-36
+~Homily by S. Augustine, Bishop, Hom. 50 on John
 The chief priests consulted that they might put Lazarus also to death: because that by reason of him many of the Jews went away, and believed on Jesus.
 
 At sight of Lazarus, the raised from the dead; because so great a miracle of the Lord was with so great evidence noised abroad, with so great manifestation declared, that it was impossible for them either to conceal it or to deny it: see what they devised. But the chief priests thought how they might put Lazarus also to death: because that by reason of him many of the Jews went away, and believed on Jesus. O foolish thought, and blind rage! If the Lord Christ had power to raise him being dead, had he not power to raise him being put to death? In putting Lazarus to death, could ye put away the Lord's power? If it seems to you that a dead man put to death is one thing, a man put to death another: behold, the Lord did both: both Lazarus who was dead, and himself who was put to death, he raised to life again.

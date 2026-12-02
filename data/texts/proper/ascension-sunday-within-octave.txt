@@ -142,7 +142,7 @@ R. And to my God, and your God, alleluia.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 468 (Sunday within the Octave of the Ascension, Lesson v)
-# Sermon by S. Augustine, Bishop, On the Ascension of Our Lord
+~Sermon by S. Augustine, Bishop, On the Ascension of Our Lord
 Our Saviour, beloved brethren, has ascended into heaven: then let us not be troubled here on earth. If our mind be with him, we shall also be at peace here. Meanwhile, let us ascend with Christ in heart, and then when his promised day comes, we shall follow him in body. However, we must realize, brethren, that neither pride, nor avarice, nor luxury, ascend with Christ: none of our sins ascend with our Physician. And therefore, if we wish to ascend, to follow our Physician, we must lay aside our sins and offences.
 
 [lesson-vi]
@@ -162,7 +162,7 @@ Christ rose again, to give us hope that man, who is mortal, shall rise. He gave 
 !John 15:26, 27; 16:1-4
 Jesus said unto his disciples: When the Comforter is come, whom I will send unto you from the Father, he shall testify of me.
 
-Homily by S. Augustine, Bishop (Hom. 92 on John)
+~Homily by S. Augustine, Bishop (Hom. 92 on John)
 
 The Lord Jesus in the discourse which he spake to his disciples after the supper, now close upon his Passion, as being about to go and leave them in regard of bodily Presence, yet by spiritual Presence to be with all his own, even unto the end of the world, exhorted them to bear the persecutions of the ungodly, whom he designates by the term, World, out of which world, however, he saith he had elected the disciples themselves, that they might know that by the grace of God they are what they are, but by their own fault have been what they have been.
 
