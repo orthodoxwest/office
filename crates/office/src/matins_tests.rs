@@ -703,6 +703,15 @@ fn common_of_saints_invitatories_hymns_and_epiphany_octave_gospel() {
     let sat_bvm = compose(Date::new(2026, 7, 11), PrayerForm::Private).unwrap();
     assert_eq!(kinds(&sat_bvm, ElementType::Psalm)[1].source_ref, "psalms/102");
 
+    // Common of the Dedication of a Church (Nov 9, Dedication of St. John Lateran).
+    let ded = compose(Date::new(2026, 11, 9), PrayerForm::Private).unwrap();
+    let ded_psalms: Vec<&str> = kinds(&ded, ElementType::Psalm).iter().map(|e| e.source_ref.as_str()).collect();
+    assert_eq!(ded_psalms[1], "psalms/005");
+    assert_eq!(ded_psalms[7], "psalms/084");
+    assert_eq!(n3_canticles(&ded), vec!["canticles/tobit-13b", "canticles/isaiah-2", "canticles/jeremiah-7"]);
+    assert_eq!(n3_ant(&ded), "ordinary/matins/common-dedication-ant-13");
+    assert_eq!(n3_vers(&ded), "ordinary/matins/common-dedication-versicle-3");
+
     // Octave Day of the Epiphany (Jan 13): Matins Gospel (John 1:29-34).
     let jan13 = compose(Date::new(2026, 1, 13), PrayerForm::Private).unwrap();
     let gospels: Vec<_> = kinds(&jan13, ElementType::Lesson).into_iter().filter(|e| e.slot_ref == "matins-gospel").collect();

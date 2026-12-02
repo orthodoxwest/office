@@ -316,3 +316,6 @@ canticles/sirach-31      = Beatus dives, qui inventus est sine macula
 canticles/sirach-39      = Audite me, divini fructus
 canticles/isaiah-61b     = Gaudens gaudebo in Domino
 canticles/isaiah-62      = Non vocaberis ultra Derelicta
+canticles/tobit-13b      = Exaltabo Deum meum
+canticles/isaiah-2       = Erit in novissimis diebus
+canticles/jeremiah-7     = Audite verbum Domini, omnis Juda

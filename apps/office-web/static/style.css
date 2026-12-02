@@ -1792,6 +1792,35 @@ button.hour-meta-date[aria-expanded="true"] {
   font-style: italic;
 }
 
+.matins-jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 0.9rem;
+  margin: 0.65rem auto 0.25rem;
+  max-width: 34rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.matins-jump-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.2rem 0.1rem;
+  border-bottom: 1px solid transparent;
+}
+
+.matins-jump-nav a:hover,
+.matins-jump-nav a:focus-visible {
+  color: var(--accent);
+  border-bottom-color: var(--gold-line);
+}
+
+.matins-sec-anchor {
+  scroll-margin-top: 1.5rem;
+}
+
 .not-today-notice .not-today-link {
   display: inline-block;
   color: var(--accent);
@@ -13642,6 +13671,7 @@ body.page-home::before {
   .report-issue,
   .not-today-notice,
   .preview-notice,
+  .matins-jump-nav,
   .color-band,
   .hour-scroll-progress,
   .offline-indicator {
