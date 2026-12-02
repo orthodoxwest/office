@@ -347,6 +347,38 @@ mod tests {
         assert!(late.contains(r#"<a class="pray-now" href="&#x2f;compline&#x2f;2026-11-12">Pray Compline</a>"#));
     }
 
+    // Each column of the daily usage table is its own count: Matins under Matins, Lauds under Lauds.
+    #[test]
+    fn usage_day_table_columns_line_up() {
+        use crate::usage::{Corrections, UsageDay, usage_data};
+        let pages = Pages::new(|name| static_url(name, "test")).unwrap();
+        let today = UsageDay {
+            day: "2026-12-01".into(),
+            users: 90,
+            matins: 11,
+            hours: [21, 22, 23, 24, 25, 26, 27],
+            ordo: 31,
+            reminders: 32,
+            ..UsageDay::default()
+        };
+        let data = usage_data(vec![today], 7, Some("2026-12-01"), &presentation::usage::DIMENSIONS, &Corrections::default());
+        let html = pages.usage(&data).unwrap();
+        let table = &html[html.find(r#"<table class="usage-table usage-days">"#).unwrap()..];
+        let table = &table[..table.find("</table>").unwrap()];
+        let head = &table[..table.find("</thead>").unwrap()];
+        let row = &table[table.find("usage-today").unwrap()..];
+        let heads: Vec<&str> = head.split("<th scope=\"col\"").skip(1).map(|th| th.split("</th>").next().unwrap()).collect();
+        let cells: Vec<&str> = row.split("<td").skip(1).map(|td| td.split("</td>").next().unwrap().rsplit('>').next().unwrap()).collect();
+        assert_eq!(heads.len(), cells.len() + 1, "a heading for the date and one over each count: {heads:?} {cells:?}");
+        let under = |name: &str| {
+            cells[heads.iter().position(|h| h.ends_with(&format!("<span>{name}</span>")) || h.ends_with(&format!(">{name}"))).unwrap() - 1]
+        };
+        for (name, want) in [("Matins", "11"), ("Lauds", "21"), ("Compline", "27"), ("Ordo", "31"), ("Reminders", "32"), ("Readers", "90")]
+        {
+            assert_eq!(under(name), want, "{name}");
+        }
+    }
+
     #[test]
     fn colophon_names_only_the_apps_that_are_in_a_store() {
         use crate::view::{AboutData, Chrome};
