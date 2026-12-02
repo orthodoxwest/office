@@ -706,6 +706,33 @@ fn append_summer_short_lesson(elems: &mut Vec<OfficeElement>, wd: Weekday, t: &O
     elems.push(sr);
 }
 
+/// A Matins lesson or responsory slot (`lesson-i`..`lesson-xii`, `responsory-i`..`responsory-xii`),
+/// by tier: the feast's own Proper (its ProperID, Paschal and redirect forms), then the Common of
+/// Saints (its Paschal form in Eastertide; "N." is the saint's name), then the season's weekday
+/// appointment for a feria, Sunday or day within an octave (Lenten, Ember, Vigil and Octave
+/// weekday Gospel homilies), which stands above the occurring Scripture the caller falls back to.
+/// A tier holding `@omit` ends the search, so a lower tier never fills what a higher one omits.
+/// Empty when no tier has the slot.
+pub(crate) fn resolve_matins_slot(day: &Day, slot: &str, t: &OfficeTexts) -> (String, String) {
+    let found = crate::proper::lookup_feast_proper_text(day, "matins", slot, t);
+    if !found.0.is_empty() {
+        return found;
+    }
+    if let Some(c) = day.celebration.as_deref()
+        && !crate::proper::is_synthesized_feria(c)
+    {
+        let (text, key) = crate::proper::lookup_commons_text(c.category, day.saints_season("matins"), "matins", slot, t);
+        if !text.is_empty() {
+            let name = crate::proper::feast_proper_name(c);
+            return (crate::proper::substitute_proper_name(&text, &name), key);
+        }
+    }
+    if is_temporal_or_octave_day(day) && crate::proper::seasonal_appointment_applies(day, "matins", slot, t) {
+        return crate::proper::lookup_seasonal_text(day, "matins", slot, t);
+    }
+    (String::new(), String::new())
+}
+
 /// Each lesson with the blessing before it, "But thou, O Lord" after it, and its responsory
 /// (St. Benedict Breviary pp. 9, 14–15, 22). Where the day's lesson is not in the corpus, a
 /// rubric stands in its place and in its responsory's, so each blessing still sits before its own
@@ -725,7 +752,7 @@ fn append_lessons_or_blessings(
     for (&num, &blessing_ref) in numbers.iter().zip(blessings.iter()) {
         let roman = roman_lesson(num);
         let lesson_slot = format!("lesson-{roman}");
-        let (mut lesson_text, mut lesson_src) = crate::proper::lookup_feast_proper_text(day, "matins", &lesson_slot, t);
+        let (mut lesson_text, mut lesson_src) = resolve_matins_slot(day, &lesson_slot, t);
         if (lesson_text.is_empty() || corpus::is_omitted(&lesson_text))
             && let Some(prefix) = scripture_prefix
         {
@@ -749,7 +776,7 @@ fn append_lessons_or_blessings(
         }
         elems.push(plain_element(ElementType::Versicle, TU_AUTEM, t));
         let resp_slot = format!("responsory-{roman}");
-        let (resp_text, resp_src) = crate::proper::lookup_feast_proper_text(day, "matins", &resp_slot, t);
+        let (resp_text, resp_src) = resolve_matins_slot(day, &resp_slot, t);
         if !resp_text.is_empty() && !corpus::is_omitted(&resp_text) {
             let mut r = OfficeElement::new(ElementType::Responsory, resp_text);
             r.slot_ref = resp_slot;

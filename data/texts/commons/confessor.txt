@@ -248,3 +248,107 @@ Amen.
 
 [chapter-terce]
 @use commons/confessor/chapter-lauds
+
+[responsory-i]
+@use commons/confessor-bishop/responsory-i
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 78* (Common of a Confessor not a Bishop, Responsory ii)
+R. The righteous shall grow as the lily, * And he shall flourish in the presence of the Lord for ever.
+V. Such as are planted in the house of the Lord shall flourish in the courts of the house of our God.
+R. And he shall flourish in the presence of the Lord for ever.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 79* (Common of a Confessor not a Bishop, Responsory iii)
+R. This is he which knew righteousness and saw great wonders, and made his prayer unto the Most High: * And he is numbered among the Saints.
+V. This is he which hated his life in this world, and is come unto life eternal.
+R. And he is numbered among the Saints.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 79* (Common of a Confessor not a Bishop, Responsory iv)
+R. O Lord, thou hast prevented him with the blessings of goodness, * Thou hast set upon his head a crown of pure gold.
+V. He asked life of thee, and thou gavest it him, O Lord.
+R. Thou hast set upon his head a crown of pure gold.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Thou hast set upon his head a crown of pure gold.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 80* (Common of a Confessor not a Bishop, Responsory v)
+R. The Lord made him honourable, defended him from his enemies, and kept him safe from those that lay in wait. * And gave him perpetual glory.
+V. The Lord guided the righteous in right paths, and shewed him the kingdom of God.
+R. And gave him perpetual glory.
+
+[responsory-vi]
+@use commons/confessor-bishop/responsory-ix
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 80* (Common of a Confessor not a Bishop, Responsory vii)
+R. This man did according unto all that God commanded him: and God said unto him: Enter thou into my rest: * For thee have I seen righteous before me among all people.
+V. This is he which hated his life in this world, and is come unto life eternal.
+R. For thee have I seen righteous before me among all people.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 81* (Common of a Confessor not a Bishop, Responsory viii)
+R. O Lord, thou hast given him his heart's desire. * And hast not denied him the request of his lips.
+V. He asked life of thee, and thou gavest it him, O Lord.
+R. And hast not denied him the request of his lips.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And hast not denied him the request of his lips.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 81* (Common of a Confessor not a Bishop, Responsory ix)
+R. This is he which wrought great wonders before God, and praised the Lord with all his heart. * May he pray for all people that their sins may be forgiven.
+V. Behold a man without blame, a worshipper of God in truth, keeping himself from every evil deed and abiding still in his innocency.
+R. May he pray for all people that their sins may be forgiven.
+
+[responsory-x]
+@use commons/confessor-bishop/responsory-x
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 82* (Common of a Confessor not a Bishop, Responsory xi)
+R. Blessed is the man that is found without blemish and hath not gone after gold: * His goods shall be established.
+V. Who might offend, and hath not offended, or done evil, and hath not done it.
+R. His goods shall be established.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 82* (Common of a Confessor not a Bishop, Responsory xii)
+R. O Holy commemoration of blessed N. O the inestimable joy of love! whilst he despised the pomp of the world * He was joined to life eternal.
+V. For whom to live was Christ, to die was gain.
+R. He was joined to life eternal.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. He was joined to life eternal.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 79*–80* (Common of a Confessor not a Bishop, Lesson v; Sermon by S. Chrysostom, Serm. 6 On S. Philogonius)
+The birthday of blessed N., whose feast we are celebrating, rightly calls for an account of his deeds. On this day did our Saint pass to a life of tranquility free from all disturbance; his ship has reached those calm waters whence he need no longer fear shipwreck or any other trouble, disturbance, or sorrow. What wonder is it that that place is free from all trouble of soul, when Paul, speaking to those still living in this world, said, Rejoice evermore. Pray without ceasing.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 80* (Common of a Confessor not a Bishop, Lesson vi)
+If even here in this life, where we are burdened with sickness, persecutions, untimely death, calumnies, jealousies, anger, envyings, treachery, with daily anxieties, with one affliction after another, with countless sorrows pressing upon us from all sides, if even here Paul said that it is possible to be always rejoicing, if we will but raise our heads above the waves of worldly matters and order our life aright; how much more readily when we have gone forth from this life shall we be partakers of this rejoicing, when all these things shall have been done away, ill health, diseases, grounds for sins, those baneful words, Mine, and Thine, all that draws us into evil in this life of ours, and causes endless strife.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 80* (Common of a Confessor not a Bishop, Lesson vii)
+And above all, for this reason do I rejoice in the felicity of our Saint: although he has now gone from hence, and is no longer a citizen in our midst, yet is he now enrolled as a member of the heavenly citizenship, which is of God. He has gone away from our Church here and has come unto the Church of the firstborn which are written in heaven; he has left our earthly festivals behind him, and now he is celebrating with the Angels.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 80* (Common of a Confessor not a Bishop, Lesson viii)
+And now hear Paul telling us about the celestial city, and the Church, and the festival: Ye are come unto the city of the living God, the heavenly Jerusalem, to the general assembly and church of the firstborn, which are written in heaven, and to an innumerable company of Angels.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 81* (Common of a Confessor not a Bishop, Lesson ix; Homily by S. Gregory the Great, Hom. 13 on the Gospels)
+!Luke 12:35
+Jesus said unto his disciples: Let your loins be girded about, and your lights burning.
+
+This Lesson from the Holy Gospel, beloved brethren, lies before you as an open plain. But lest it might seem as a high plateau to some, let us run through it briefly, in such a way that its exposition may be made known to those who do not understand, while it may not be burdensome to those who do. The Lord says, Let your loins be girded about. Now we gird up our loins when we bridle the lusts of the flesh by means of continence.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 81* (Common of a Confessor not a Bishop, Lesson x)
+But it is not enough to refrain from evil, unless we also seek to labour in the sweat of good works: thus the Lord continues, And your lights burning in your hands. We do hold our lights burning in our hands when we give a shining example to our neighbours by means of good works. The Lord says of these good works, Let your light so shine before men, that they may see your good works, and glorify your Father which is in heaven.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 81*–82* (Common of a Confessor not a Bishop, Lesson xi)
+We are commanded to do two things, both to gird up our loins, and to hold up our lights, in other words, to be chaste in body, and to preserve the light of truth in our work. It is quite impossible to please our Redeemer with only one without the other of these two things. No man can please him by doing good and yet not bridling the iniquity of lust; nor can anyone please him by excelling in chastity while omitting the exercise of good works. Chastity is no great thing without good works, nor is a good work of any account without chastity. Moreover, whoever he may be who accomplishes both of these things, let him wait, and strive in hope towards his heavenly fatherland, and never let him refrain from sin merely for the sake of the honours of this world.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 82* (Common of a Confessor not a Bishop, Lesson xii)
+And ye yourselves like unto men that wait for their lord when he will return from the wedding: that when he cometh and knocketh, they may open unto him immediately. The Lord comes, when he draws nigh at the Judgment; he knocks, when he shows by means of the dire visitation of sickness that death is at hand. We open unto him immediately, if we receive him with love. The man who does not want to open to the Judge's knock is the one who is afraid to leave his body and see him, remembering that he has despised his Judge, and now he is afraid of him. But he who is steadfast in faith and in work opens to the knock immediately, and receives his Judge with joy; and when the hour of death arrives, he rejoices in the glory of his reward.

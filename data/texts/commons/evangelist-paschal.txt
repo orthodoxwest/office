@@ -97,3 +97,40 @@
 [commemoration-versicle-vespers]
 # SOURCE: monastic diurnal, pp. 17*-19* (Apostles and Evangelists in Paschaltide)
 @use commons/evangelist-paschal/versicle-vespers
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 40* (Common of Evangelists, "All as in the Common of Apostles ... In Paschaltide")
+@use commons/apostle-paschal/responsory-i
+
+[responsory-ii]
+@use commons/apostle-paschal/responsory-ii
+
+[responsory-iii]
+@use commons/apostle-paschal/responsory-iii
+
+[responsory-iv]
+@use commons/apostle-paschal/responsory-iv
+
+[responsory-v]
+@use commons/apostle-paschal/responsory-v
+
+[responsory-vi]
+@use commons/apostle-paschal/responsory-vi
+
+[responsory-vii]
+@use commons/apostle-paschal/responsory-vii
+
+[responsory-viii]
+@use commons/apostle-paschal/responsory-viii
+
+[responsory-ix]
+@use commons/apostle-paschal/responsory-ix
+
+[responsory-x]
+@use commons/apostle-paschal/responsory-x
+
+[responsory-xi]
+@use commons/apostle-paschal/responsory-xi
+
+[responsory-xii]
+@use commons/apostle-paschal/responsory-xii

@@ -162,3 +162,98 @@ R. Firmly stablished is their princedom.
 [vigil-collect]
 # SOURCE: Monastic Diurnal.pdf, p. 7* (On Vigils of Apostles)
 Grant, we beseech thee, Almighty God: that the reverend solemnity of thy blessed Apostle N., to which we are drawing nigh, may both increase our devotion and set forward our salvation.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 34* (Common of Apostles Out of Paschaltide, Responsory i)
+R. Behold, I send you forth as sheep in the midst of wolves, saith the Lord: * Be ye therefore wise as serpents and harmless as doves.
+V. While ye have light, believe in the light, that ye may be the children of light.
+R. Be ye therefore wise as serpents and harmless as doves.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 34* (Common of Apostles Out of Paschaltide, Responsory ii)
+R. Take my yoke upon you, saith the Lord, And learn of me, for I am meek and lowly in heart. * For my yoke is easy and my burden is light.
+V. And ye shall find rest unto your souls.
+R. For my yoke is easy and my burden is light.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 35* (Common of Apostles Out of Paschaltide, Responsory iii)
+R. When ye stand before kings and governors, take no thought how or what ye shall speak: * For it shall be given you in that same hour what ye shall speak.
+V. For it is not ye that speak, but the Spirit of your Father which speaketh in you.
+R. For it shall be given you in that same hour what ye shall speak.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 35* (Common of Apostles Out of Paschaltide, Responsory iv)
+R. They were found without blemish before the Lord, and from each other they were not divided. * They drank the cup of the Lord, and were made the friends of God.
+V. Their flesh they gave up to torment for God's sake; now are they crowned and receive palms.
+R. They drank the cup of the Lord, and were made the friends of God.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. They drank the cup of the Lord, and were made the friends of God.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 36* (Common of Apostles Out of Paschaltide, Lesson v)
+# Sermon by S. Gregory the Great, Hom. 30 on the Gospels
+It is written, By his spirit the Lord hath garnished the heavens. Now these heavenly adornments are the powers of the preachers, for so Paul has described them: For to one is given by the Spirit the word of wisdom; to another the word of knowledge by the same Spirit; to another faith by the same Spirit; to another the gifts of healing by the same Spirit; to another the working of miracles; to another prophecy; to another discerning of spirits; to another divers kinds of tongues; to another the interpretation of tongues; but all these worketh that one and the selfsame Spirit, dividing to every man severally as he will.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 36* (Common of Apostles Out of Paschaltide, Responsory v)
+R. I saw a great people who had received glorious garments of the Lord, and the Angel of the Lord spake in me, saying: * These men are holy, for they are the friends of God.
+V. I saw a strong Angel of God flying through the midst of heaven, crying with a loud voice and saying:
+R. These men are holy, for they are the friends of God.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 36* (Common of Apostles Out of Paschaltide, Lesson vi)
+Each of these good gifts of preaching is an adornment of heaven. Again it is written, By the word of the Lord were the heavens made. The Word of the Lord is the Son of the Father. But to show that it was the Holy and Undivided Trinity who made these heavens (and the word heavens here means the holy Apostles), the work of God the Holy Spirit is also described: And all the hosts of them by the breath of his mouth. Therefore the power of the heavens is derived from the Spirit: for they would never have set at nought the powers of this world had the power of the Holy Spirit not strengthened them.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 36* (Common of Apostles Out of Paschaltide, Responsory vi)
+R. Blessed are ye when men shall revile you and persecute you, and shall say all manner of evil against you falsely for my sake. * Rejoice and be exceeding glad, for great is your reward in heaven.
+V. When men shall hate you, and when they shall separate you from their company, and shall reproach you, and cast out your name as evil for the Son of Man's sake.
+R. Rejoice and be exceeding glad, for great is your reward in heaven.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 36* (Common of Apostles Out of Paschaltide, Lesson vii)
+Now we know what sort of men these teachers of Holy Church were, before the coming of the Spirit: and we see what they became after his coming. And now, as we sit close by the sacred body of the Shepherd of the Church, the maid servant who kept the door could tell us how weak and timid he was before the coming of the Spirit. He was so overcome by the voice of one woman that in his terror of death he denied Life.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 36*-37* (Common of Apostles Out of Paschaltide, Responsory vii)
+R. These men are conquerors and friends of God, who despised the orders of governors, and earned the everlasting reward: * Now are they crowned and receive palms.
+V. These are they which came out of great tribulation, and have washed their robes in the blood of the Lamb.
+R. Now are they crowned and receive palms.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 37* (Common of Apostles Out of Paschaltide, Lesson viii)
+Consider moreover that Peter denied the Lord when he was a prisoner upon earth, while the thief confessed him as he hung upon the cross. But let us hear how strong this timid man became after the coming of the Spirit: the rulers and elders were assembled together, and threatened to scourge the Apostles if they dared to teach in the name of Jesus, but Peter answered with great boldness, We ought to obey God rather than men.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 37* (Common of Apostles Out of Paschaltide, Responsory viii)
+R. Thou shalt make them princes in all lands: they shall remember thy Name, O Lord. * Throughout all generations.
+V. Exceedingly honoured are thy friends, O God; firmly stablished is their princedom.
+R. Throughout all generations.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Throughout all generations.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 38* (Common of Apostles Out of Paschaltide, Responsory ix)
+R. These are they who, while yet they lived in the flesh, planted the Church in their own blood. * They drank the cup of the Lord, and became the friends of God.
+V. Their sound is gone out into all lands, and their words into the ends of the world.
+R. They drank the cup of the Lord, and became the friends of God.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 38* (Common of Apostles Out of Paschaltide, Responsory x)
+R. These men are Saints, whom the Lord hath chosen in love unfeigned, and hath given them everlasting glory. * By whose teaching the Church is illumined, as the moon by the light of the sun.
+V. The Saints through faith subdued kingdoms, wrought righteousness.
+R. By whose teaching the Church is illumined, as the moon by the light of the sun.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 38* (Common of Apostles Out of Paschaltide, Responsory xi)
+R. Who are these which fly as a cloud, * And as the doves to their windows?
+V. Their sound is gone out into all lands, and their words into the ends of the world.
+R. And as the doves to their windows.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 38* (Common of Apostles Out of Paschaltide, Responsory xii)
+R. There is neither speech, nor language, but their voices are heard among them. * Their sound is gone out into all lands, and their words into the ends of the world.
+V. Exceedingly honoured are thy friends, O God: firmly stablished is their princedom.
+R. Their sound is gone out into all lands, and their words into the ends of the world.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Their sound is gone out into all lands, and their words into the ends of the world.
