@@ -186,6 +186,87 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
                     resumed_initium: false,
                 };
             }
+            "circumcision" | "nativity-sunday-within-octave" => {
+                return ScriptureAppointment {
+                    cycle: ScriptureCycle::Christmas,
+                    book: "The Epistle of St. Paul to the Romans",
+                    corpus_prefix: Some("scripture/propers/circumcision"),
+                    is_initium: c.id == "nativity-sunday-within-octave",
+                    resumed_initium: false,
+                };
+            }
+            "holy-name-jesus" => {
+                return ScriptureAppointment {
+                    cycle: ScriptureCycle::Christmas,
+                    book: "The Acts of the Apostles",
+                    corpus_prefix: Some("scripture/propers/holy-name-jesus"),
+                    is_initium: false,
+                    resumed_initium: false,
+                };
+            }
+            "epiphany-octave-day" => {
+                return ScriptureAppointment {
+                    cycle: ScriptureCycle::Epiphany,
+                    book: "The Book of the Prophet Isaiah",
+                    corpus_prefix: Some("scripture/propers/epiphany-octave-day"),
+                    is_initium: false,
+                    resumed_initium: false,
+                };
+            }
+            "corpus-christi" | "corpus-christi-octave-day" => {
+                return ScriptureAppointment {
+                    cycle: ScriptureCycle::Kings,
+                    book: "The First Epistle of St. Paul to the Corinthians",
+                    corpus_prefix: Some("scripture/propers/corpus-christi"),
+                    is_initium: false,
+                    resumed_initium: false,
+                };
+            }
+            "nativity-john-baptist" | "nativity-john-baptist-octave-day" => {
+                return ScriptureAppointment {
+                    cycle: seasonal_cycle_for(day, m),
+                    book: "The Book of the Prophet Jeremiah",
+                    corpus_prefix: Some("scripture/propers/nativity-john-baptist"),
+                    is_initium: false,
+                    resumed_initium: false,
+                };
+            }
+            "transfiguration" => {
+                return ScriptureAppointment {
+                    cycle: seasonal_cycle_for(day, m),
+                    book: "The Second Epistle General of St. Peter",
+                    corpus_prefix: Some("scripture/propers/transfiguration"),
+                    is_initium: false,
+                    resumed_initium: false,
+                };
+            }
+            "exaltation-holy-cross" | "finding-holy-cross" => {
+                return ScriptureAppointment {
+                    cycle: seasonal_cycle_for(day, m),
+                    book: "The Epistle of St. Paul to the Galatians",
+                    corpus_prefix: Some("scripture/propers/holy-cross"),
+                    is_initium: false,
+                    resumed_initium: false,
+                };
+            }
+            "christ-the-king" => {
+                return ScriptureAppointment {
+                    cycle: seasonal_cycle_for(day, m),
+                    book: "The Epistle of St. Paul to the Colossians",
+                    corpus_prefix: Some("scripture/propers/christ-the-king"),
+                    is_initium: false,
+                    resumed_initium: false,
+                };
+            }
+            "all-saints" | "all-saints-octave-day" => {
+                return ScriptureAppointment {
+                    cycle: ScriptureCycle::November,
+                    book: "The Revelation of St. John",
+                    corpus_prefix: Some("scripture/propers/all-saints"),
+                    is_initium: false,
+                    resumed_initium: false,
+                };
+            }
             _ => {}
         }
         // 1b. Twelve-lesson feasts of Saints and Dedication take Common Nocturn I Scripture
@@ -914,7 +995,8 @@ fn common_nocturn_1_scripture(category: Category) -> Option<(&'static str, &'sta
         Category::HolyWoman => Some(("The Book of Proverbs", "scripture/commons/holy-woman")),
         Category::BlessedVirgin => Some(("The Book of Proverbs", "scripture/commons/bvm")),
         Category::Dedication => Some(("The Revelation of St. John", "scripture/commons/dedication")),
-        Category::Lord | Category::Angel | Category::Feria | Category::Sunday => None,
+        Category::Angel => Some(("The Book of Daniel", "scripture/propers/common-angel")),
+        Category::Lord | Category::Feria | Category::Sunday => None,
     }
 }
 
@@ -1584,6 +1666,46 @@ pub const REQUIRED_LECTIONARY_KEYS: &[&str] = &[
     "scripture/ferias/epiphany-6-sat-i",
     "scripture/ferias/epiphany-6-sat-ii",
     "scripture/ferias/epiphany-6-sat-iii",
+    "scripture/propers/circumcision-i",
+    "scripture/propers/circumcision-ii",
+    "scripture/propers/circumcision-iii",
+    "scripture/propers/circumcision-iv",
+    "scripture/propers/holy-name-jesus-i",
+    "scripture/propers/holy-name-jesus-ii",
+    "scripture/propers/holy-name-jesus-iii",
+    "scripture/propers/holy-name-jesus-iv",
+    "scripture/propers/epiphany-octave-day-i",
+    "scripture/propers/epiphany-octave-day-ii",
+    "scripture/propers/epiphany-octave-day-iii",
+    "scripture/propers/epiphany-octave-day-iv",
+    "scripture/propers/corpus-christi-i",
+    "scripture/propers/corpus-christi-ii",
+    "scripture/propers/corpus-christi-iii",
+    "scripture/propers/corpus-christi-iv",
+    "scripture/propers/nativity-john-baptist-i",
+    "scripture/propers/nativity-john-baptist-ii",
+    "scripture/propers/nativity-john-baptist-iii",
+    "scripture/propers/nativity-john-baptist-iv",
+    "scripture/propers/transfiguration-i",
+    "scripture/propers/transfiguration-ii",
+    "scripture/propers/transfiguration-iii",
+    "scripture/propers/transfiguration-iv",
+    "scripture/propers/holy-cross-i",
+    "scripture/propers/holy-cross-ii",
+    "scripture/propers/holy-cross-iii",
+    "scripture/propers/holy-cross-iv",
+    "scripture/propers/christ-the-king-i",
+    "scripture/propers/christ-the-king-ii",
+    "scripture/propers/christ-the-king-iii",
+    "scripture/propers/christ-the-king-iv",
+    "scripture/propers/all-saints-i",
+    "scripture/propers/all-saints-ii",
+    "scripture/propers/all-saints-iii",
+    "scripture/propers/all-saints-iv",
+    "scripture/propers/common-angel-i",
+    "scripture/propers/common-angel-ii",
+    "scripture/propers/common-angel-iii",
+    "scripture/propers/common-angel-iv",
 ];
 
 /// Records machine-readable lectionary decisions for `office review explain`.
@@ -1701,7 +1823,7 @@ mod tests {
         // so Ezekiel's November initium is resumed on Tuesday Nov 3.
         let (days26, m26) = load_year(2026);
         let nov1 = resolve_scripture(&days26[Date::new(2026, 11, 1).ordinal() as usize - 1], Some(&m26));
-        assert_eq!(nov1.corpus_prefix, None);
+        assert_eq!(nov1.corpus_prefix, Some("scripture/propers/all-saints"));
         assert!(!nov1.is_initium);
         let nov3 = resolve_scripture(&days26[Date::new(2026, 11, 3).ordinal() as usize - 1], Some(&m26));
         assert!(nov3.resumed_initium);
