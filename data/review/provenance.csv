@@ -1382,6 +1382,7 @@ ordinary/matins/nocturn-3-versicle-paschal,f6774de5642f,King James Version (1611
 ordinary/matins/nocturn-3-versicle-passiontide,daf5736a2ffa,1662 Book of Common Prayer,nocturn-3-versicle-passiontide,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 26:9). Not in the St. Benedict Breviary psalter: p. 18 gives the Passiontide Nocturn III antiphon and versicle from the Proper of the Season; this versicle stands in until the seasonal propers are added
 ordinary/matins/nocturn-3-versicle-sunday,44ea6b744a9e,1662 Book of Common Prayer,nocturn-3-versicle-sunday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 21:13; St. Benedict Breviary p. 18)
 ordinary/matins/opening-lips,372aaf9baba9,1662 Book of Common Prayer,opening-lips,Matins,verified,reviewer,2026-12-01,"1662 Book of Common Prayer (Morning Prayer); Rule of St. Benedict ch. 9; appointed in the St. Benedict Breviary, p. 1"
+ordinary/matins/opening-lips-rubric,5387be870589,diurnal-rubrics.pdf,"General Rubrics, p. xxix; St. Benedict Breviary p. 1",29,verified,gemini,2026-12-03,
 ordinary/matins/pentecost-ant-1,f1561f48c4d9,King James Version (1611),pentecost-ant-1,"Ascension, Pentecost, Trinity, Corpus Christi",verified,reviewer,2026-12-02,King James Version (Acts 2:2); St. Benedict Breviary p. 480
 ordinary/matins/pentecost-ant-2,8a4c8c04b16f,1662 Book of Common Prayer,pentecost-ant-2,"Ascension, Pentecost, Trinity, Corpus Christi",verified,reviewer,2026-12-02,1662 Book of Common Prayer (Psalm 68:28-29); St. Benedict Breviary p. 485
 ordinary/matins/pentecost-ant-3,014346d0b9ff,1662 Book of Common Prayer,pentecost-ant-3,"Ascension, Pentecost, Trinity, Corpus Christi",verified,reviewer,2026-12-02,1662 Book of Common Prayer (Psalm 104:30); St. Benedict Breviary p. 489
@@ -5246,7 +5247,7 @@ proper/st-andrew/responsory-x,dec333c9129f,St. Benedict Breviary.pdf,,678,verifi
 proper/st-andrew/responsory-xi,c2e45ea573a0,St. Benedict Breviary.pdf,,679,verified,gemini,2026-12-03,
 proper/st-andrew/responsory-xii,cfbd76bd2fc6,St. Benedict Breviary.pdf,,679,verified,gemini,2026-12-03,
 proper/st-anne/collect,34daf8cad2b5,diurnal,,575,verified,bwaldrep,2026-07-25,
-proper/st-anne/hymn-matins,e3af37710d4c,St. Benedict Breviary.pdf,,917,verified,gemini,2026-12-03,
+proper/st-anne/hymn-matins,f4e5f599c341,St. Benedict Breviary.pdf,,917,verified,gemini,2026-12-03,Expanded slash line-breaks into stanza lines matching p. 917.
 proper/st-anne/invitatory,bc71496fe3b1,St. Benedict Breviary.pdf,,917,verified,gemini,2026-12-03,
 proper/st-anne/lesson-i,13cae4ed811a,St. Benedict Breviary.pdf,,917-918,verified,gemini,2026-12-03,
 proper/st-anne/lesson-ii,beebda9483fd,St. Benedict Breviary.pdf,,918,verified,gemini,2026-12-03,
@@ -5874,7 +5875,7 @@ proper/st-raphael-archangel/chapter-none,a601a697ab2c,Monastic Diurnal.pdf,"Oct 
 proper/st-raphael-archangel/chapter-sext,9b012e0f24ff,Monastic Diurnal.pdf,"Oct 24, St Raphael, At Sext, Chapter Tobit 12:14, 15; PDF pages 678",634,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the claude attestation of 2026-09-29: Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 634.
 proper/st-raphael-archangel/collect,bbebd09d51cd,Monastic Diurnal.pdf,"Oct 24, St Raphael, At Lauds, Collect; PDF pages 678",634,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 634.
 proper/st-raphael-archangel/hymn-lauds,f45778d7d1d4,Monastic Diurnal.pdf,"Oct 24, St Raphael, At Lauds, Hymn Christe, sanctorum; PDF pages 677, 678","633, 634",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 633-634.
-proper/st-raphael-archangel/hymn-matins,3c2ed13ae8e3,St. Benedict Breviary.pdf,,1027,verified,gemini,2026-12-03,
+proper/st-raphael-archangel/hymn-matins,150d8178db74,St. Benedict Breviary.pdf,,1027,verified,gemini,2026-12-03,Expanded slash line-breaks into stanza lines matching p. 1027.
 proper/st-raphael-archangel/hymn-vespers,624030ada62b,Monastic Diurnal.pdf,"Oct 24, St Raphael, At I Vespers, Hymn Tibi, Christe, splendor Patris (II Vespers: Hymn as above at I Vespers); PDF pages 676",632,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 632.
 proper/st-raphael-archangel/invitatory,d4b78b50d4d9,St. Benedict Breviary.pdf,,1027,verified,gemini,2026-12-03,
 proper/st-raphael-archangel/lesson-i,22efd17aa584,St. Benedict Breviary.pdf,,1028,verified,gemini,2026-12-03,
@@ -6152,6 +6153,7 @@ proper/vigil-nativity/chapter-lauds,0c784618d7d2,Monastic Diurnal.pdf,"Christmas
 proper/vigil-nativity/chapter-none,d45db6d9a46c,Monastic Diurnal.pdf,"Christmas Eve, At None, Chapter Rom. 1:5, 6; PDF pages 229",183,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the claude attestation of 2026-09-29: Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 183.
 proper/vigil-nativity/chapter-sext,f113915165e4,Monastic Diurnal.pdf,"Christmas Eve, At Sext, Chapter Rom. 1:4; PDF pages 229",183,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the claude attestation of 2026-09-29: Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 183.
 proper/vigil-nativity/collect,3712bfe31700,Monastic Diurnal.pdf,proper/vigil-nativity/collect,"182, 183",verified,codex,2026-09-26,Direct page-image reading; normalized wording also agrees with independent Sonnet reading.
+proper/vigil-nativity/invitatory,f044fe305128,St. Benedict Breviary.pdf,,146-147,verified,gemini,2026-12-03,
 proper/vigil-nativity/lesson-i,23626019505c,St. Benedict Breviary.pdf,,147,verified,gemini,2026-12-02,
 proper/vigil-nativity/lesson-ii,3bcb46ebb34a,St. Benedict Breviary.pdf,,147,verified,gemini,2026-12-02,
 proper/vigil-nativity/lesson-iii,6b359e3cf4ed,St. Benedict Breviary.pdf,,147,verified,gemini,2026-12-02,

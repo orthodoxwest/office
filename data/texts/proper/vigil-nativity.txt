@@ -241,3 +241,7 @@ V. Of the increase of his government and peace there shall be no end.
 R. And the.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. And the.
+
+[invitatory]
+# SOURCE: St. Benedict Breviary.pdf, pp. 146-147 (Vigil of the Nativity of Our Lord)
+This day ye shall know that the Lord cometh, * And in the morning, then ye shall see his glory.
