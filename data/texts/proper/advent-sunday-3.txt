@@ -211,7 +211,23 @@ But because the salvation of our souls is not only secured by fasting, let us co
 # SOURCE: St. Benedict Breviary.pdf, p. 127 (III Sunday in Advent, Lesson viii)
 Let us fast therefore on Wednesday and Friday; now on the sabbath let us keep vigil together at the tomb of S. Peter the Apostle, by whose merits may we be able to obtain that which we ask, through our Lord Jesus Christ, who with the Father and the Holy Spirit liveth and reigneth, world without end. Amen.
 
+# Nocturn III: the Western Rite reads this Sunday the Gospel and Homily the Breviary prints
+# for Advent IV (Western Rite Supplement p. (4): "Gospel and Homily as for Advent IV, p. 139").
+# The book's own Lessons ix-xii stay below as book-lesson-ix..xii. Responsories do not move.
+
 [lesson-ix]
+@use proper/advent-sunday-4/book-lesson-ix
+
+[lesson-x]
+@use proper/advent-sunday-4/book-lesson-x
+
+[lesson-xi]
+@use proper/advent-sunday-4/book-lesson-xi
+
+[lesson-xii]
+@use proper/advent-sunday-4/book-lesson-xii
+
+[book-lesson-ix]
 # SOURCE: St. Benedict Breviary.pdf, p. 127 (III Sunday in Advent, Lesson ix)
 !Matt. 11:2, 3
 When John had heard in the prison the works of Christ, he sent two of his disciples, and said unto him, Art thou he that should come, or do we look for another?
@@ -220,15 +236,15 @@ When John had heard in the prison the works of Christ, he sent two of his discip
 
 The sight of all these signs and wonders ought to call forth praise, and not be a stumbling block. But to the minds of the unbelievers it became a stumbling block when, after all his miracles, they saw him dying. As Paul says: But we preach Christ crucified, unto the Jews a stumbling block, and unto the Greeks foolishness.
 
-[lesson-x]
+[book-lesson-x]
 # SOURCE: St. Benedict Breviary.pdf, p. 128 (III Sunday in Advent, Lesson x)
 It does indeed seem foolish to man that the Author of life should die for men. And man makes a stumbling block of that very act that really puts him more fully in God's debt. For God deserves more honour from men in proportion to the humiliations that he receives on behalf of men.
 
-[lesson-xi]
+[book-lesson-xi]
 # SOURCE: St. Benedict Breviary.pdf, p. 128 (III Sunday in Advent, Lesson xi)
 What is meant by: And blessed is he, whosoever shall not be offended in me; except an open proclamation of the abjection and humiliation of his death? It is as though he were to say plainly: I do indeed work miracles, but I am not ashamed to suffer insults. Therefore when the time comes for me to die for men, let them take care, lest after worshipping me for my miracles, they despise me in my death.
 
-[lesson-xii]
+[book-lesson-xii]
 # SOURCE: St. Benedict Breviary.pdf, p. 128 (III Sunday in Advent, Lesson xii)
 Let us hear what Jesus said to the crowds about John, after John's disciples had gone away: What went ye out into the wilderness for to see? A reed shaken with the wind? He points his meaning by denying, not by affirming, this. A reed bends over as soon as a breeze even touches it. And by the reed did he not mean our worldly minds? For as soon as they are touched by praise or blame, they immediately bend to one side or the other.
 

@@ -238,7 +238,10 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
     let paschal = day.is_paschaltide("matins");
     let wd = day.date.weekday();
     let scripture = crate::lectionary::resolve_scripture(day, moveable);
-    let gospel = (form == MatinsForm::TwelveLesson).then(|| crate::lectionary::resolve_gospel(day, moveable)).flatten();
+    // The Gospel after the Te Deum is the one whose homily Lesson ix reads (p. 23).
+    let gospel = (form == MatinsForm::TwelveLesson)
+        .then(|| crate::lectionary::matins_gospel(day, moveable, &t.corpus, &resolve_matins_slot(day, "lesson-ix", t).0))
+        .flatten();
     crate::lectionary::record_lectionary_decisions(&mut hour.decisions, &scripture, gospel.as_ref());
 
     // 1. Invitatory & Hymn.
@@ -446,20 +449,20 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
             });
         }
         let mut gospel_elems = Vec::new();
-        if let Some(g) = gospel
-            && !t.get(g.key).is_empty()
+        if let Some(g) = &gospel
+            && !t.get(&g.key).is_empty()
         {
             let kind_word = if g.is_beginning { "Beginning" } else { "Continuation" };
             let announce = format!("V. The {kind_word} of the holy Gospel according to {}.\nR. Glory be to thee, O Lord.", g.evangelist);
             let mut ann = OfficeElement::new(ElementType::Versicle, announce);
             ann.slot_ref = "gospel-announcement".to_string();
             gospel_elems.push(ann);
-            let (cite, body) = extract_chapter_ref(&text_of(t, g.key));
+            let (cite, body) = extract_chapter_ref(&text_of(t, &g.key));
             let mut ge = OfficeElement::new(ElementType::Lesson, format!("{body}\nR. Amen."));
             ge.incipit = cite;
             ge.slot_ref = "matins-gospel".to_string();
-            ge.source_ref = g.key.to_string();
-            ge.source_refs = vec![g.key.to_string()];
+            ge.source_ref = g.key.clone();
+            ge.source_refs = vec![g.key.clone()];
             gospel_elems.push(ge);
         } else {
             // "The Continuation (or The Beginning) of the holy Gospel according to N. R. Glory be

@@ -537,11 +537,11 @@ fn nocturn_1_renders_kjv_initia_on_major_sundays_and_feasts() {
 fn matins_gospel_renders_after_te_deum_on_sundays_and_feasts() {
     let m = MoveableDates::compute(2026);
     for (date, expected_key, expected_evangelist) in [
-        (Date::new(2026, 12, 25), "scripture/gospels/nativity", "St. Luke"),
+        (Date::new(2026, 12, 25), "scripture/gospels/christmas", "St. Matthew"),
         (m.easter, "scripture/gospels/easter-sunday", "St. Mark"),
         (m.low_sunday, "scripture/gospels/low-sunday", "St. John"),
         (m.pentecost, "scripture/gospels/pentecost-sunday", "St. John"),
-        (m.trinity_sunday, "scripture/gospels/trinity-sunday", "St. Matthew"),
+        (m.trinity_sunday, "scripture/gospels/trinity-sunday", "St. John"),
         (m.advent1.add_days(-7), "scripture/gospels/pentecost-last", "St. Matthew"),
     ] {
         let hour = compose(date, PrayerForm::Private).unwrap();
@@ -560,6 +560,94 @@ fn matins_gospel_renders_after_te_deum_on_sundays_and_feasts() {
         assert!(gospels[0].text.ends_with("\nR. Amen."), "{date}: missing R. Amen.");
         assert!(hour.decisions.iter().any(|d| d.rule == "matins:gospel" && d.outcome == expected_key));
     }
+}
+
+/// The Lesson ix and the Gospel read after the Te Deum.
+fn homily_and_gospel(hour: &OfficeHour) -> (&liturgy::OfficeElement, &liturgy::OfficeElement) {
+    let lessons = kinds(hour, ElementType::Lesson);
+    let ix = *lessons.iter().find(|e| e.slot_ref == "lesson-ix").expect("Lesson ix");
+    let gospel = *lessons.iter().find(|e| e.slot_ref == "matins-gospel").expect("Matins Gospel");
+    (ix, gospel)
+}
+
+#[test]
+fn matins_gospel_is_the_gospel_of_the_homily() {
+    // The Conception: Luke 1:26-28 after the homily on Luke 1:26 (St. Benedict Breviary p. 690),
+    // not the Common's Luke 11:27-28.
+    let dec8 = compose(Date::new(2026, 12, 8), PrayerForm::Private).unwrap();
+    let (ix, gospel) = homily_and_gospel(&dec8);
+    assert_eq!(ix.incipit, "Luke 1:26");
+    assert_eq!(gospel.incipit, "Luke 1:26-28");
+    assert_eq!(gospel.source_ref, "scripture/gospels/conception-bvm");
+    assert!(gospel.text.starts_with("And in the sixth month the angel Gabriel"));
+    let dec8_section = dec8.sections.iter().find(|s| s.label == "The Holy Gospel").unwrap();
+    assert!(dec8_section.elements[0].text.starts_with("V. The Continuation of the holy Gospel according to St. Luke."));
+    // St. Stephen: Matt. 23:34-39 (p. 170), not the Common of a Martyr's.
+    let dec26 = compose(Date::new(2026, 12, 26), PrayerForm::Private).unwrap();
+    assert_eq!(homily_and_gospel(&dec26).1.incipit, "Matt. 23:34-39");
+    // Christmas: "The Beginning of the holy Gospel according to S. Matthew", 1:1-16 (p. 164).
+    let xmas = compose(Date::new(2026, 12, 25), PrayerForm::Private).unwrap();
+    assert_eq!(homily_and_gospel(&xmas).1.incipit, "Matt. 1:1-16");
+    let xmas_section = xmas.sections.iter().find(|s| s.label == "The Holy Gospel").unwrap();
+    assert!(xmas_section.elements[0].text.starts_with("V. The Beginning of the holy Gospel according to St. Matthew."));
+}
+
+#[test]
+fn advent_sundays_read_the_western_rite_homilies() {
+    // Western Rite Supplement p. (4): each Advent Sunday reads the Gospel and Homily the book
+    // prints for the next; Advent IV reads the Supplement's own. The 2026 ordo: Advent I
+    // "Lessons ix-xii (115f)", II "(127f)", III "(139f)", IV "p. (4-5)". Responsories stay.
+    let m = MoveableDates::compute(2026);
+    for (week, citation, gospel) in [
+        (0, "Luke 21:25", "scripture/gospels/advent-1"),
+        (1, "Matt. 11:2, 3", "scripture/gospels/advent-2"),
+        (2, "John 1:19", "scripture/gospels/advent-3"),
+        (3, "Luke 3:1", "scripture/gospels/advent-4"),
+    ] {
+        let date = m.advent1.add_days(7 * week);
+        let hour = compose(date, PrayerForm::Private).unwrap();
+        let (ix, g) = homily_and_gospel(&hour);
+        assert_eq!(ix.incipit, citation, "{date}");
+        assert_eq!(g.source_ref, gospel, "{date}");
+        let n = week + 1;
+        let resp_ix = kinds(&hour, ElementType::Responsory).into_iter().find(|e| e.slot_ref == "responsory-ix").unwrap();
+        assert!(resp_ix.source_ref.starts_with(&format!("proper/advent-sunday-{n}/")), "{date}: {}", resp_ix.source_ref);
+    }
+}
+
+/// Twelve-lesson offices whose Gospel cannot yet follow the homily, each with the reason.
+const GOSPEL_OF_ANOTHER_HOMILY: &[&str] = &[
+    // The Supplement that gives St. Tikhon's office (Lesson ix on Luke 12:32) is not at hand.
+    "st-tikhon-moscow",
+];
+
+#[test]
+fn every_twelve_lesson_gospel_reads_the_homily_verse() {
+    use crate::lectionary::GospelCitation;
+    let mut wrong = Vec::new();
+    for year in [2026, 2027, 2030] {
+        for day in year_days(year) {
+            let id = day.celebration.as_deref().map_or("", |c| c.id.as_str()).to_string();
+            if GOSPEL_OF_ANOTHER_HOMILY.iter().any(|known| id.strip_prefix(known).is_some_and(|rest| rest.is_empty() || rest == "-resumed"))
+            {
+                continue;
+            }
+            let hour = compose(day.date, PrayerForm::Private).unwrap();
+            let lessons = kinds(&hour, ElementType::Lesson);
+            let (Some(ix), Some(g)) =
+                (lessons.iter().find(|e| e.slot_ref == "lesson-ix"), lessons.iter().find(|e| e.slot_ref == "matins-gospel"))
+            else {
+                continue;
+            };
+            let (Some(homily), Some(gospel)) = (GospelCitation::parse(&ix.incipit), GospelCitation::parse(&g.incipit)) else {
+                continue;
+            };
+            if !gospel.covers_start_of(&homily) {
+                wrong.push(format!("{} {id}: Lesson ix {} but Gospel {}", day.date, ix.incipit, g.incipit));
+            }
+        }
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
 }
 
 #[test]

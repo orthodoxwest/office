@@ -283,7 +283,32 @@ Therefore be watchful in all things; for there is no small punishment decreed fo
 # SOURCE: St. Benedict Breviary.pdf, p. 536 (Sunday within the Octave of Corpus Christi, Lesson viii)
 Who should be more spotless than he who partakes of such a sacrifice? And surely purer than a sunbeam should be the hand distributing this flesh, the mouth filled with this spiritual fire, the tongue reddened by this exceedingly awe-inspiring blood? Consider what tremendous honour is conferred upon you, at what table you are a guest. Angels tremble when they see him, nor do they dare to look on him, because of the dazzling splendour emanating from him; on him do we feed, to him we are united, and we are made of one body and of one flesh with Christ. Who can express the noble acts of the Lord, or shew forth all his praise? What shepherd feeds his flock with his own blood? And why do I say shepherd? Many are the mothers who after the pains of childbirth give their children to strangers to nurse: yet he would not suffer this, but he feeds us with his own blood, and in every way unites us to himself.
 
+# Nocturn III: the Homily of II Sunday after Trinity (II after Pentecost), on the Gospel of the day,
+# Luke 14:16-24 (pp. 636-637; 2026 ordo, June 14: "As on the Feast, except: Lessons i-viii (534-6) /
+# Lessons ix-xii (636-7)"). The Sunday within the Octave's own Lessons ix-xii (p. 536) stay below as
+# book-lesson-ix..xii.
+
 [lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 636 (II Sunday after Trinity / II after Pentecost, Lesson ix)
+!Luke 14:16
+Jesus spake this parable unto the Pharisees: A certain man made a great supper, and bade many.
+
+~Homily by S. Gregory the Great, Hom. 36 on the Gospels
+There is this difference to be found, beloved brethren, between delights of the body and delights of the heart: with bodily delights, when we are without them we greatly desire them; but when we devour them our enjoyment soon turns to distaste through satiety. With spiritual delights, on the contrary, when we are without them we have no taste for them, but when we have them we desire them: then the more we taste of them, the more we desire them, and the more we desire them, the more we partake of them.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 636 (II Sunday after Trinity / II after Pentecost, Lesson x)
+With bodily delights, appetite is pleasing, participation displeasing; with spiritual ones, there is at first but little appetite, but participation brings pleasure. In the former, appetite begets abundance, abundance distaste: but in the latter, while appetite procures abundance, abundance in turn procures appetite. For spiritual delights increase the mind's desire at the same time that they satisfy it: because the more they are experienced, the more does the mind become aware how much it loves them; what we do not possess cannot be loved, because it has not been experienced. For who can love what he has not known?
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 636 (II Sunday after Trinity / II after Pentecost, Lesson xi)
+Hence the Psalmist says, O taste and see, how gracious the Lord is. As though he were to say openly, You cannot realize his sweetness, if you have never tasted it, but only let the food of Life touch the palate of your heart, and you will discover its sweetness and be able to love it. Now man lost these delights when he sinned in Eden; and went out from there, when he shut his mouth against the food of everlasting sweetness.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 636-637 (II Sunday after Trinity / II after Pentecost, Lesson xii)
+Whence we also, born in this land of exile, have lost our taste for this food, and we know not what we ought to desire. And the longer the soul refrains from tasting that sweet food, the more this disease of distaste increases: until the soul will at length lose all appetite for inward delights through being so long unaccustomed to partaking of them. Therefore we waste away through our distaste, and are worn out by long and ruinous abstinence, and, not wishing to taste the inward sweetness that has been offered to us, we are so wretched that we love the famine which encompasses us.
+
+[book-lesson-ix]
 # SOURCE: St. Benedict Breviary.pdf, p. 536 (Sunday within the Octave of Corpus Christi, Lesson ix)
 !Luke 16:19
 Jesus spake this parable unto his disciples: There was a certain rich man, which was clothed in purple and fine linen, and fared sumptuously every day: and there was a certain beggar named Lazarus.
@@ -292,15 +317,15 @@ Jesus spake this parable unto his disciples: There was a certain rich man, which
 ~Homily by S. John Chrysostom (Hom. 77 on John)
 The rich man saw Lazarus as well as Abraham, and Lazarus said nothing to him, but Abraham spake for him; and thus it will be in the case of the poor who are now despised by us. We shall not see them stretching out their hands in pitiful state, but being in rest; and we shall take the state which was theirs (and would that it were that state only, and not one much more grievous) as a punishment. For neither did the rich man desire to be filled with crumbs there, but was scorched and tormented sharply, and was told, Thou in thy lifetime receivedst thy good things, and likewise Lazarus evil things.
 
-[lesson-x]
+[book-lesson-x]
 # SOURCE: St. Benedict Breviary.pdf, p. 536 (Sunday within the Octave of Corpus Christi, Lesson x)
 Let us not then deem wealth any great thing; it will help us on our way to punishment, if we take not heed, just as, if we take heed, poverty also becomes to us an addition of enjoyment and rest. For we both put off our sins if we bear it with thankfulness, and gain great boldness before God.
 
-[lesson-xi]
+[book-lesson-xi]
 # SOURCE: St. Benedict Breviary.pdf, pp. 536-537 (Sunday within the Octave of Corpus Christi, Lesson xi)
 Let us then not be ever seeking security here, in order that we may enjoy security there; but let us accept the labours that are in behalf of virtue, and cut off superfluities, and seek nothing more than we need, and spend all our substance on those who want. Since what excuse can we have, when God promises heaven to us, and we will not even give him bread? when he indeed for thee maketh the sun to rise, and supplieth all the ministry of creation, but thou dost not even give him a garment, nor allow him to share thy roof? But why speak I of sun and moon? He hath set his Body before thee, he hath given thee his Precious Blood; and dost thou not even impart to him of thy cup?
 
-[lesson-xii]
+[book-lesson-xii]
 # SOURCE: St. Benedict Breviary.pdf, p. 537 (Sunday within the Octave of Corpus Christi, Lesson xii)
 But hast thou done so once? This is not mercy; as long as, having the means, thou helpest not, thou hast not yet fulfilled the whole duty. Thus the virgins who had the lamps, had oil, but not in abundance. Why, thou oughtest, even didst thou give from thine own, not to be so miserly, but now when thou givest what is thy Lord's, why countest thou every little?
 

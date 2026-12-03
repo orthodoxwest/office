@@ -211,7 +211,30 @@ No-one comes nearer to understanding the truth than he who grasps the fact that 
 # SOURCE: St. Benedict Breviary.pdf, p. 185 (Sunday within the Octave of the Nativity, Lesson viii)
 The Angels' tidings to the shepherds while they were keeping watch over their flocks fill our ears also: so may we, as we watch over the Lord's sheep, ever hear the heavenly message ringing in our inmost hearts; even as on this day's festival it cries: Behold I bring you good tidings of great joy which shall be to all people. For unto you is born this day in the city of David a Saviour which is Christ the Lord.
 
+# Nocturn III: the Western Rite reads the Supplement's Homily on Luke 2:33-40 (pp. (5)-(6); 2024 ordo,
+# Dec. 29: "Nocturn III Lessons, pp. (5-6)"); the book's own Lessons ix-xii stay below as book-lesson-ix..xii.
+
 [lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. (5) (Western Rite Supplement, Sunday within the Octave of the Nativity, Lesson ix)
+!Luke 2:33
+Joseph and his mother marvelled at those things which were spoken of him.
+
+~Homily by S. Ambrose, Bishop, Bk. 2 on Luke 2
+The Lord's Birth bestows an abundance of grace on all mankind, and prophecy is withheld only from the unbelieving, not from the just. Simeon foretold the rise and fall of many in Israel, and saw that many would come to our Lord Jesus Christ, that the thoughts of the righteous and the wicked should be revealed. He saw that by the nature of our actions the true and righteous Judge would reveal either our punishment or our reward.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. (5)-(6) (Western Rite Supplement, Sunday within the Octave of the Nativity, Lesson x)
+Yea, a sword shall pierce through thine own soul also. There is no evidence, either written or handed down by tradition, that Mary's departure from this life was preceded by a violent death. Now an actual sword can only pierce through the body, not through the soul. This shows the wisdom of Mary, in that she was far from being unaware of the divine mystery.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. (6) (Western Rite Supplement, Sunday within the Octave of the Nativity, Lesson xi)
+For the Word of God is quick, and powerful, and sharper than any twoedged sword, piercing even to the dividing asunder of soul and spirit, and of the joints and marrow, and is a discerner of the thoughts and intents of the heart; because all things are naked and open unto the Son of God, neither is there any conscience hidden from his sight.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. (6) (Western Rite Supplement, Sunday within the Octave of the Nativity, Lesson xii)
+So Simeon prophesied, and the Virgin had prophesied, and one in the wedded state had prophesied, and now it behoved a widow to prophesy, so that no state of life nor sex should be wanting. Therefore Anna is brought forward, and, with her long years of widowhood and her virtuous life, we may well believe in her worthiness to proclaim the coming of the Saviour of the world. We have already written about her merits in another place, in our address to widows; we shall not repeat it again here, as we must move on to other things.
+
+[book-lesson-ix]
 # SOURCE: St. Benedict Breviary.pdf, p. 186 (Sunday within the Octave of the Nativity, Lesson ix; Homily by S. Chrysostom, Hom. 5 on S. Matt.)
 !Matt. 1:18
 When as his mother Mary was espoused to Joseph, before they came together, she was found with child of the Holy Ghost.
@@ -219,14 +242,14 @@ When as his mother Mary was espoused to Joseph, before they came together, she w
 ~Homily by S. Chrysostom, Hom. 5 on S. Matt.
 Now all this was done, that it might be fulfilled which was spoken of the Lord by the Prophet. In a tone worthy of the Wonder, with all his might he hath uttered his voice, saying, Now all this was done. For when he saw the sea and the abyss of the love of God towards man, and that actually come to pass, which had never been looked for, and nature's laws broken, and reconciliations made, him that is above all come down to him that is lower than all, and the middle walls of partition broken, and the impediments removed, and many more things than these done besides; in one word he hath put before us the miracle, saying, Now all this was done, that it might be fulfilled which was spoken of the Lord. For, Think not, saith he, That these things are now determined upon; they were prefigured of old. Which same thing, Paul also every where labours to prove.
 
-[lesson-x]
+[book-lesson-x]
 # SOURCE: St. Benedict Breviary.pdf, p. 186 (Sunday within the Octave of the Nativity, Lesson x)
 And the Angel proceeds to refer Joseph to Isaiah; in order that even if he should, when awakened, forget his own words, as newly spoken, he might by being reminded of those of the Prophet, with which he had been nourished up continually, retain likewise the substance of what he had said. And to the woman he mentioned none of these things, as being a damsel and unskilled in them, but to the husband, as being a righteous man, and one who studied the prophets, from them he reasons. And before this he saith, Mary thy wife; but now, when he had brought the Prophet before him, he then trusts him with the name of Virginity; for Joseph would not have continued thus unshaken, when he heard from him of a Virgin, unless he had first heard it also from Isaiah.
 
-[lesson-xi]
+[book-lesson-xi]
 # SOURCE: St. Benedict Breviary.pdf, p. 187 (Sunday within the Octave of the Nativity, Lesson xi)
 For indeed it was nothing novel that he was to hear out of the prophets, but what was familiar to him, and had been for a long time the subject of his meditations. For this cause the Angel, to make what he said easy to be received, brings in Isaiah. And neither here does he stop, but connects the discourse with God. For he doth not call the saying Isaiah's, but that of the God of all things. For this cause he said not, That it might be fulfilled which was spoken of Isaiah, but, Which was spoken of the Lord. For the mouth indeed was Isaiah's, but the oracle was wafted from above.
 
-[lesson-xii]
+[book-lesson-xii]
 # SOURCE: St. Benedict Breviary.pdf, p. 187 (Sunday within the Octave of the Nativity, Lesson xii)
 What then saith this oracle? Behold a Virgin shall be with child, and shall bring forth a Son, and they shall call his name Emmanuel. How was it then, one may say, that his name was not called Emmanuel, but Jesus Christ? Because he said not, Thou shalt call, but, They shall call; that is, the multitude, and the issue of events. For here he puts the event as a name: and this is customary in Scripture, to substitute the events that take place for names. Therefore, to say, They shall call him Emmanuel, means nothing else, than that they shall see God amongst men. For he hath indeed always been amongst men, but never so manifestly.
