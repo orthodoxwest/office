@@ -72,61 +72,53 @@ The Lord who made us, * O come, let us worship.
 The Lord our God, * O come, let us worship.
 
 [hymn-sunday-winter]
-# SOURCE: John Mason Neale, Hymnal Noted (1851), public domain (Primo dierum omnium); St. Benedict Breviary p. 3
+# SOURCE: St. Benedict Breviary.pdf, p. 3 (Sunday, Hymn at Matins: Primo dierum)
+# The Breviary's own translation, replacing Neale's Hymnal Noted translation.
 Primo dierum omnium
 
-On this the day that saw the earth
-From utter darkness first have birth;
-The day its Maker rose again,
-And vanquished death, and burst our chain:
+This day the first of days was made,
+When God in light the world arrayed;
+Or when his Word arose again
+And, conquering death, gave life to men.
 
-Away with sleep and slothful ease!
-We raise our hearts and bend our knees,
-And early seek the Lord of all,
-According to the Prophet's call.
+Slumber and sloth drive far away;
+Earlier arise to greet the day,
+And ere its dawn in heaven unfold
+The heart's desire to God be told.
 
-That he may grant us that we crave;
-May stretch his strong right arm to save;
-And, purging out each sinful stain,
-Restore us to his home again.
+Unto our prayer that he attend,
+His all-creating power extend
+And still renew us, lest we miss
+Through earthly stain our heavenly bliss.
 
-Assembled here this holy day,
-This holiest hour we raise the lay:
-And oh that he to whom we sing
-May now reward our offering!
+That us, who here this day repair
+To keep the Apostles' time of prayer,
+And hymn the quiet hours of morn,
+With blessed gifts he may adorn.
 
-O Father of unclouded light!
-We pray thee, kneeling in thy sight,
-From all defilement to be freed,
-And every sinful act and deed:
+For this, Redeemer, thee we pray
+That thou wilt wash our sins away,
+And of thy loving-kindness grant
+Whate'er of good our spirits want:
 
-That this our body's mortal frame
-May know no sin, and fear no shame,
-Whereby the fires of hell may rise
-To torture us in fiercer wise.
+That exiles here awhile in flesh
+Some earnest may our souls refresh
+Of that pure life for which we long,
+Some foretaste of the heavenly song.
 
-We therefore, Saviour, cry to thee
-To wash out our iniquity:
-And give us of thy boundless grace
-The blessings of the heavenly place.
-
-That we, thence exiled by our sin,
-Hereafter may be welcomed in:
-That blessed time awaiting now,
-With hymns of glory here below.
-
-O Father, that we ask be done
-Through Jesus Christ, thine only Son,
+O Father, that we ask be done,
+Through Jesus Christ, thine only Son;
 Who, with the Holy Ghost and thee,
-Shall live and reign eternally.
+Doth live and reign eternally.
 
 Amen.
 
 [hymn-sunday-summer]
-# SOURCE: Percy Dearmer, The English Hymnal (1906), No. 165, public domain (Nocte surgentes); St. Benedict Breviary p. 4
+# SOURCE: St. Benedict Breviary.pdf, p. 4 (Sunday, Hymn at Matins: Nocte surgentes)
+# The Breviary prints Dearmer's English Hymnal translation; its first line reads "now the night (day) is over".
 Nocte surgentes
 
-Father, we praise thee, now the night is over,
+Father we praise thee, now the night is over,
 Active and watchful, stand we all before thee;
 Singing we offer prayer and meditation:
 Thus we adore thee.
@@ -144,188 +136,194 @@ Through all creation.
 Amen.
 
 [hymn-monday]
-# SOURCE: John Mason Neale, Hymnal Noted (1851), public domain (Somno refectis artubus); St. Benedict Breviary p. 24
+# SOURCE: St. Benedict Breviary.pdf, p. 24 (Monday, Hymn at Matins: Somno refectis)
+# The Breviary's own translation, replacing Neale's Hymnal Noted translation.
 Somno refectis artubus
 
-Our limbs refreshed with slumber now,
-And sloth cast off, in prayer we bow:
-And while we sing thy praises dear,
-O Father, be thou present here!
+With limbs refreshed by rest again
+We rise to thee, and sleep disdain:
+Vouchsafe, O Father, graciously
+To look on us who sing to thee.
 
-To thee our earliest morning song,
-To thee our hearts' full powers belong:
-And thou, O Holy One, prevent
-Each following action and intent.
+Our tongues' first sound doth thee proclaim;
+Our minds to thee first kindle flame:
+Ensuing thence, O Holy One,
+Be all our acts in thee begun.
 
-As shades at morning flee away,
-And night before the star of day,
-So each transgression of the night
-Be purged by thee, celestial Light!
+As now the dark to light gives way,
+And night gives place to dawn of day;
+So may the errors of the night
+Be shattered by the gift of light.
 
-Cut off, we pray thee, each offence,
-And every lust of thought and sense;
-That by their lips who thee adore
-Thou mayst be praised for evermore.
+O hear us, as to thee we pray
+That all our faults be cut away;
+So may the tongues that sing to thee
+Resound thy praise perpetually.
 
-O Father, that we ask be done
+O Father, that we ask be done,
 Through Jesus Christ, thine only Son,
-Who, with the Holy Ghost and thee,
-Shall live and reign eternally.
+Who, with the Holy Ghost and thee
+Doth live and reign eternally.
 
 Amen.
 
 [hymn-tuesday]
-# SOURCE: John Mason Neale, Hymnal Noted (1851), public domain (Consors paterni luminis); St. Benedict Breviary p. 42
+# SOURCE: St. Benedict Breviary.pdf, p. 42 (Tuesday, Hymn at Matins: Consors paterni)
+# The Breviary's own translation, replacing Neale's Hymnal Noted translation.
 Consors paterni luminis
 
-O Light of light, by love inclined,
-Jesus, Redeemer of mankind,
-With loving-kindness deign to hear
-From far and near thy people's prayer.
+Thou Light of light, and Day of days,
+Co-mingling with the Father's rays;
+Singing, we break the night with chant,
+Beseeching thee; our prayers to grant.
 
-When by the dreadful tempter's wile
-Man fell, and lost his native soil,
-To save our souls from endless night
-Thou camest down, O Light of light!
+The shadows of our minds dispel
+And put to flight the hounds of hell,
+Let tempting sleep be thrust away
+Lest slothfulness our souls dismay.
 
-For this, O Saviour, thee we pray
-To wash our many sins away;
-Drive out the darkness of the mind,
-And give thy light to us the blind.
+So, Christ, have mercy on us all,
+Who, trusting thee, believing, fall
+In prayer, entreating clemency,
+And hymn thee with our psalmody.
 
-O Father, that we ask be done
+O Father, that we ask be done,
 Through Jesus Christ, thine only Son,
-Who, with the Holy Ghost and thee,
-Shall live and reign eternally.
+Who, with the Holy Ghost and thee
+Doth live and reign eternally.
 
 Amen.
 
 [hymn-wednesday]
-# SOURCE: Edward Caswall, Lyra Catholica (1849), public domain (Rerum Creator optime); St. Benedict Breviary p. 51
+# SOURCE: St. Benedict Breviary.pdf, p. 51 (Wednesday, Hymn at Matins: Rerum Creator)
+# The Breviary's own translation, replacing Caswall's Lyra Catholica translation.
 Rerum Creator optime
 
-Who madest all and dost control,
-Lord, with thy touch divine,
-Cast out the slumbers of the soul,
-The rest that is not thine.
+O Ruler and Creator, see
+Thy people here, and set us free
+From weight of sleep and dreaming's bane
+As we arise in prayer again.
 
-Look down, eternal Holiness,
-And wash the sins away,
-Of those, who, rising to confess,
-Outstrip the lingering day.
+O holy Christ, we pray thee, spare
+Thy sinful ones, and grant our prayer,
+Who break the quiet night to raise
+Our glad confession of thy praise.
 
-Our hearts and hands by night, O Lord,
-We lift them in our need;
-As holy Psalmist gives the word,
-And holy Paul the deed.
+Our hands and minds to thee belong;
+By night we offer them in song,
+As once of old the Prophet taught,
+And Paul in very deed hath wrought.
 
-Each sin to thee of years gone by,
-Each hidden stain lies bare;
-We shrink not from thine awful eye,
-But pray that thou wouldst spare.
+Thou seest every act of sin,
+Nor hide we all the ill within;
+With contrite hearts to thee we pray
+That thou wouldst purge our sins away.
 
-O Father, that we ask be done
+O Father, that we ask be done,
 Through Jesus Christ, thine only Son,
-Who, with the Holy Ghost and thee,
-Shall live and reign eternally.
+Who, with the Holy Ghost and thee
+Doth live and reign eternally.
 
 Amen.
 
 [hymn-thursday]
-# SOURCE: John Mason Neale, Hymnal Noted (1851), public domain (Nox atra rerum contegit); St. Benedict Breviary p. 61
+# SOURCE: St. Benedict Breviary.pdf, p. 61 (Thursday, Hymn at Matins: Nox atra rerum)
+# The Breviary's own translation, replacing Neale's Hymnal Noted translation.
 Nox atra rerum contegit
 
-All tender lights, all hues divine
-The night has swept away:
-Shine on us, Lord, and we shall shine
-Bright in an inward day.
+As night with darksome folds unfurled
+Conceals the colours of the world:
+Thee we implore and thee confess
+The Judge of hearts' true righteousness.
 
-The spots of guilt, sin's wages base,
-Searcher of hearts, we own:
-Wash us and robe us in thy grace,
-Who didst for sins atone.
+Grant us to leave our guilt behind,
+And wash thou clean our soiled mind,
+And give us grace, O Christ, we pray,
+That far from sin we steer our way.
 
-The sluggard soul, that bears their mark,
-Shrinks in its silent lair,
-Or gropes amid its cavern dark
-For thee, who art not there.
+Behold our mind in sin's decay,
+By sin's corrosion worn away;
+It strives to shake off shades of wrong
+And flee to thee, to thee belong.
 
-Redeemer! send thy piercing rays,
-That we may bear to be
-Set in the light of thy pure gaze,
-And yet rejoice in thee.
+As thou dispellest Nature's night
+Do thou restore our inward light,
+That we at last may find our rest
+In that glad brightness of the blest.
 
-O Father, that we ask be done
+O Father, that we ask be done,
 Through Jesus Christ, thine only Son,
-Who, with the Holy Ghost and thee,
-Shall live and reign eternally.
+Who, with the Holy Ghost and thee
+Doth live and reign eternally.
 
 Amen.
 
 [hymn-friday]
-# SOURCE: John Mason Neale, Hymnal Noted (1851), public domain (Tu Trinitatis Unitas); St. Benedict Breviary p. 72
+# SOURCE: St. Benedict Breviary.pdf, p. 72 (Friday, Hymn at Matins: Tu Trinitatis)
+# The Breviary's own translation, replacing Neale's Hymnal Noted translation.
 Tu Trinitatis Unitas
 
-O Three in One, and One in Three,
-Who rulest all things rightfully,
-Give ear to us, who rise to pay
-Our hymns of praise before the day.
+Thou Trinity in Unity
+Who rulest all things mightily,
+Bow down to hear the songs of praise
+Which we, thy wakeful servants, raise.
 
-Let us arise in watchful night,
-And break the bonds of slumber light;
-And ask the heavenly Physician's aid
-For every wound our sin hath made.
+We leave our beds and flock to thee
+While night's dark hours flow silently,
+And stand before thee to implore:
+Thy healing grace upon us pour.
 
-That if the foe's deceitful snare
-Hath stained our souls with nightly care,
-Thy heavenly glory may restore
-And make us clean for evermore.
+And if by night in Satan's snare
+We may have stumbled, unaware,
+Still let thy glorious power and might
+Destroy our ill; thy heaven-sent light.
 
-Let no base thought our hearts defile,
-No slothful languor us beguile;
-Nor let our spirits feel the smart
-Of guilty conscience in the heart.
+Let not our flesh defilement know,
+Nor torpor make our hearts sink low;
+Keep from our spirit tainting sin
+That cools the holy flame within.
 
-Wherefore, O Redeemer, thee we pray
-To fill our souls with light of day;
-That through the courses of the light
-We fall not from thy holy sight.
+For this, Redeemer, thee we pray,
+Upon us pour thy heavenly ray,
+That as our daily course we run
+No evil actions may be done.
 
-O Father, that we ask be done
+O Father, that we ask be done,
 Through Jesus Christ, thine only Son,
-Who, with the Holy Ghost and thee,
-Shall live and reign eternally.
+Who, with the Holy Ghost and thee
+Doth live and reign eternally.
 
 Amen.
 
 [hymn-saturday]
-# SOURCE: Edward Caswall, Lyra Catholica (1849), public domain (Summae Deus clementiae); St. Benedict Breviary p. 82
+# SOURCE: St. Benedict Breviary.pdf, p. 82 (Saturday, Hymn at Matins: Summae Deus)
+# The Breviary's own translation, replacing Caswall's Lyra Catholica translation.
 Summae Deus clementiae
 
-Great God of boundless mercy hear;
-Thou Ruler of this earthly sphere;
-In substance One, in Persons Three,
-Dread Trinity in Unity!
+O God of mercy passing thought,
+Who hast the world contrived and wrought:
+In power, essential Unity,
+In Person, blessed Trinity:
 
 Do thou in love accept our lays
-Of mingled penitence and praise;
+Of mingled penitence and praise:
 And set our hearts from error free,
 More fully to rejoice in thee.
 
 Our reins and hearts in pity heal,
-And with thy chastening fires anneal;
+And with thy chastening fires anneal:
 Gird thou our loins, each passion quell,
 And every harmful lust expel.
 
-Now as our anthems, upward borne,
-Awake the silence of the morn,
-Enrich us with thy gifts of grace,
-From heaven, thy blissful dwelling-place!
+And as we now the hours of night
+With songs united put to flight,
+Bestow, with thine abundant hand,
+The gifts of our blest fatherland.
 
-O Father, that we ask be done
+O Father, that we ask be done,
 Through Jesus Christ, thine only Son,
-Who, with the Holy Ghost and thee,
-Shall live and reign eternally.
+Who, with the Holy Ghost and thee
+Doth live and reign eternally.
 
 Amen.
 

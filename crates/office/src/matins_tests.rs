@@ -307,7 +307,7 @@ fn matins_hymns_are_headed_by_their_latin_first_line() {
     let hour = compose(Date::new(2026, 11, 16), PrayerForm::Private).unwrap();
     let hymn = &kinds(&hour, ElementType::Hymn)[0];
     assert_eq!(hymn.label, "Somno refectis artubus");
-    assert!(hymn.text.starts_with("Our limbs refreshed"));
+    assert!(hymn.text.starts_with("With limbs refreshed by rest again"));
 }
 
 #[test]
