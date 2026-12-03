@@ -13,3 +13,40 @@ What woman, * having ten pieces of silver, if she lose one piece, doth not light
 [magnificat-antiphon-first]
 # SOURCE: Antiphons on the Magnificat for Saturday Vespers Throughout the Year.docx, p. 1 (Cognoverunt)
 And all Israel knew * from Dan even to Beer-sheba, that Samuel was established to be a prophet of the Lord.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, pp. 557-558 (II Sunday after Trinity, Lesson v)
+~Exposition by S. Gregory the Great on the Books of the Kings, Bk. 4 Ch. 5 on I Kings Ch. 10 (I Samuel Ch. 10)
+Then Samuel took a vial of oil, and poured it upon his head. Clearly this anointing expresses what has now become a custom in holy Church: for he who is made one of her princes receives the sacrament of anointing. Now, since this anointing is a sacrament, he who is thus promoted is well anointed outwardly, if he is inwardly strengthened by sacramental power. First, then, let us consider the virtues of oil.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 557-558 (II Sunday after Trinity, Lesson vi)
+Oil is superior to other liquids, in that it feeds flame and is wont to heal wounds. It therefore signifies mercy, as it is written of the Lord, His mercy is over all his works. In that it feeds flame, it signifies preaching which enlightens the minds of the elect. But in that wounds are healed by oil, itis clearly shown that the wounds of sin are to be wiped out.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 557-558 (II Sunday after Trinity, Lesson vii)
+Let the head of the king be anointed, then, that his mind may be filled with the spiritual grace of a teacher. Let him have oil through his anointing, let him have abundant mercy, which he should prefer to all other virtues. Let him have oil, so that while he kindles within himself the flame of the Holy Spirit, he may j enlighten others by means of the Word. Likewise let him have the oil of healing, that he may dispense wisdom, and by it wipe out the stains of sins, and restore the sick in mind to health.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 557-558 (II Sunday after Trinity, Lesson viii)
+But Saul was anointed from a vial, not to signify teaching, but to indicate his, future. For a vial is a very, small vessel. Why was it that, Saul was anointed from a vial of oil, if not because he was eventually to be cast out? For after he had refused to obey, God, he heard from Samuel, because thou hast rejected the word of the Lord, he hath also rejected thee from being king. As the vial held but little oil, so he who was to be cast away received but little spiritual grace. This may also be taken to apply to the rulers of holy Church. For many of them receive the high dignity of the prelacy who are not perfect in the love of God and of their neighbours.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, pp. 637-638 (III Sunday after Trinity / III after Pentecost, Lesson ix)
+!Luke 15:1, 2
+Then drew near unto Jesus all the publicans and sinners for to hear him.
+
+~Homily by S. Gregory the Great, Homily 35 on the Gospels
+You have heard in the Gospel lesson, my brethren, that the publicans and sinners drew near unto the Redeemer; and they were received, so that they not only spoke with him, they even ate with him. And when the Pharisees saw this, they were scornful. You may gather from this that true righteousness is compassionate, whereas false righteousness is scornful.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, pp. 637-638 (III Sunday after Trinity / III after Pentecost, Lesson x)
+However, the righteous also are wont to be scornful towards sinners. But one kind of scorn springs from a form of pride, whereas the other comes from zeal for discipline. They are scornful, indeed, but not as scorners; they are disappointed, but not without hope; they are moved to inflict punishment, but they do not cease to love: for though they outwardly pour forth reproaches for the sake of discipline, yet do they inwardly maintain the gentleness of charity.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 637-638 (III Sunday after Trinity / III after Pentecost, Lesson xi)
+They often have a higher opinion of those they correct than they have of themselves; they think that those whom they judge are better men than they are. Clearly, in such a case, they both guard those under their care through discipline, and themselves through humility. On the other hand, those who are wont to be haughty through false righteousness, despise everyone else and show no mercy to the weak; and, since they will not believe that they are sinners themselves, for that very reason they become worse sinners.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 637-638 (III Sunday after Trinity / III after Pentecost, Lesson xii)
+Clearly, to be numbered among these are those Pharisees who criticized the Lord for receiving sinners; in dryness of heart they rebuked the very fountain of mercy. But they were sick, so sick that they were unaware of it. To make them realize that they were sick, the heavenly physician tends them with a gentle emedy, laying before them this gracious parable, and reduces the swelling of the wound in their hearts.

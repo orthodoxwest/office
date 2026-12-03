@@ -3672,10 +3672,26 @@ proper/pentecost-sunday-1/magnificat-antiphon,ad2804dc822f,diurnal,"Trinity Sund
 proper/pentecost-sunday-1/magnificat-antiphon-first,9e3848664e1c,diurnal,"Trinity Sunday, I Vespers, Commemoration of I Sunday after Pentecost",403,verified,claude,2026-09-28,word-for-word from printed page image
 proper/pentecost-sunday-10/benedictus-antiphon,acac951e2b16,diurnal,"Sundays after Pentecost, 10 Sunday, Ant. on Benedictus",435,verified,claude,2026-09-28,word-for-word from printed page image
 proper/pentecost-sunday-10/collect,114ea732b585,Monastic Diurnal.pdf,"X Sunday after Pentecost [XI Trinity], Collect; PDF pages 481",435,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 435.
+proper/pentecost-sunday-10/lesson-ix,3a390857fb72,St. Benedict Breviary.pdf,,649-650,verified,gemini,2026-12-03,
+proper/pentecost-sunday-10/lesson-v,d1f5ba099081,St. Benedict Breviary.pdf,,571-572,verified,gemini,2026-12-03,
+proper/pentecost-sunday-10/lesson-vi,d1f25dc0c22d,St. Benedict Breviary.pdf,,571-572,verified,gemini,2026-12-03,
+proper/pentecost-sunday-10/lesson-vii,5044ba7b75bd,St. Benedict Breviary.pdf,,571-572,verified,gemini,2026-12-03,
+proper/pentecost-sunday-10/lesson-viii,af13b0259812,St. Benedict Breviary.pdf,,571-572,verified,gemini,2026-12-03,
+proper/pentecost-sunday-10/lesson-x,f7015dfb5cbe,St. Benedict Breviary.pdf,,649-650,verified,gemini,2026-12-03,
+proper/pentecost-sunday-10/lesson-xi,723bbf67b233,St. Benedict Breviary.pdf,,649-650,verified,gemini,2026-12-03,
+proper/pentecost-sunday-10/lesson-xii,1ee2cab015a3,St. Benedict Breviary.pdf,,649-650,verified,gemini,2026-12-03,
 proper/pentecost-sunday-10/magnificat-antiphon,c48b3afa540e,diurnal,"Sundays after Pentecost, 10 Sunday, Ant. on Magnificat",435,verified,claude,2026-09-28,word-for-word from printed page image
 proper/pentecost-sunday-10/magnificat-antiphon-first,0ae6f39254bd,diurnal,Antiphons on Saturdays after Pentecost,423,verified,claude,2026-09-28,word-for-word from printed page image
 proper/pentecost-sunday-11/benedictus-antiphon,53ace529934c,diurnal,"Sundays after Pentecost, 11 Sunday, Ant. on Benedictus",435,verified,claude,2026-09-28,word-for-word from printed page image
 proper/pentecost-sunday-11/collect,3aae5edc6824,diurnal,,435,verified,codex,2026-09-09,Word-for-word after normalization
+proper/pentecost-sunday-11/lesson-ix,854e897a71fd,St. Benedict Breviary.pdf,,650-651,verified,gemini,2026-12-03,
+proper/pentecost-sunday-11/lesson-v,34226947a3fb,St. Benedict Breviary.pdf,,572-573,verified,gemini,2026-12-03,
+proper/pentecost-sunday-11/lesson-vi,b8e956b33aa2,St. Benedict Breviary.pdf,,572-573,verified,gemini,2026-12-03,
+proper/pentecost-sunday-11/lesson-vii,2c8b40bc9774,St. Benedict Breviary.pdf,,572-573,verified,gemini,2026-12-03,
+proper/pentecost-sunday-11/lesson-viii,f14f454e6811,St. Benedict Breviary.pdf,,572-573,verified,gemini,2026-12-03,
+proper/pentecost-sunday-11/lesson-x,bc9d0c0627bc,St. Benedict Breviary.pdf,,650-651,verified,gemini,2026-12-03,
+proper/pentecost-sunday-11/lesson-xi,0bcde6a92c91,St. Benedict Breviary.pdf,,650-651,verified,gemini,2026-12-03,
+proper/pentecost-sunday-11/lesson-xii,c2145112f03e,St. Benedict Breviary.pdf,,650-651,verified,gemini,2026-12-03,
 proper/pentecost-sunday-11/magnificat-antiphon,a3d9a48301b5,diurnal,"Sundays after Pentecost, 11 Sunday, Ant. on Magnificat",435,verified,claude,2026-09-28,word-for-word from printed page image
 proper/pentecost-sunday-11/magnificat-antiphon-first,63019e6133de,diurnal,Antiphons on Saturdays after Pentecost,423,verified,claude,2026-09-28,word-for-word from printed page image
 proper/pentecost-sunday-12/benedictus-antiphon,83800b1f9f2f,diurnal,"Sundays after Pentecost, 12 Sunday, Ant. on Benedictus",436,verified,claude,2026-09-28,word-for-word from printed page image
@@ -3752,30 +3768,86 @@ proper/pentecost-sunday-24/collect,4b0a507d0941,Monastic Diurnal.pdf,"XXIV and L
 proper/pentecost-sunday-24/magnificat-antiphon,2eb19dec4d32,diurnal,"Sundays after Pentecost, 24 Sunday, Ant. on Magnificat",442,verified,claude,2026-09-28,word-for-word from printed page image
 proper/pentecost-sunday-3/benedictus-antiphon,e944ef34ade3,diurnal,"Sundays after Pentecost, 3 Sunday, Ant. on Benedictus",430,verified,claude,2026-09-28,word-for-word from printed page image
 proper/pentecost-sunday-3/collect,9f5f9200d901,diurnal,,430,verified,codex,2026-09-05,Word-for-word after normalization
+proper/pentecost-sunday-3/lesson-ix,1ba5e6fb87aa,St. Benedict Breviary.pdf,,637-638,verified,gemini,2026-12-03,
+proper/pentecost-sunday-3/lesson-v,d9b647737244,St. Benedict Breviary.pdf,,557-558,verified,gemini,2026-12-03,
+proper/pentecost-sunday-3/lesson-vi,e11860fa4eb2,St. Benedict Breviary.pdf,,557-558,verified,gemini,2026-12-03,
+proper/pentecost-sunday-3/lesson-vii,27b4f8c80993,St. Benedict Breviary.pdf,,557-558,verified,gemini,2026-12-03,
+proper/pentecost-sunday-3/lesson-viii,5a1e28faf997,St. Benedict Breviary.pdf,,557-558,verified,gemini,2026-12-03,
+proper/pentecost-sunday-3/lesson-x,504cdef4522f,St. Benedict Breviary.pdf,,637-638,verified,gemini,2026-12-03,
+proper/pentecost-sunday-3/lesson-xi,d08b501507b8,St. Benedict Breviary.pdf,,637-638,verified,gemini,2026-12-03,
+proper/pentecost-sunday-3/lesson-xii,30577ca555dc,St. Benedict Breviary.pdf,,637-638,verified,gemini,2026-12-03,
 proper/pentecost-sunday-3/magnificat-antiphon,31c6ed53783e,diurnal,"Sundays after Pentecost, 3 Sunday, Ant. on Magnificat",431,verified,claude,2026-09-28,word-for-word from printed page image
 proper/pentecost-sunday-3/magnificat-antiphon-first,7bdb44aa2d03,diurnal,Antiphons on Saturdays after Pentecost,422,verified,claude,2026-09-28,word-for-word from printed page image
 proper/pentecost-sunday-4/benedictus-antiphon,8cbe4b315eee,diurnal,"Sundays after Pentecost, 4 Sunday, Ant. on Benedictus",432,verified,claude,2026-09-28,word-for-word from printed page image
 proper/pentecost-sunday-4/collect,390f46aa1be9,Monastic Diurnal.pdf,"IV Sunday after Pentecost [V Trinity], Collect; PDF pages 478",432,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 432.
+proper/pentecost-sunday-4/lesson-ix,f4f0e5ebdf60,St. Benedict Breviary.pdf,,640-641,verified,gemini,2026-12-03,
+proper/pentecost-sunday-4/lesson-v,3c128ddb1a43,St. Benedict Breviary.pdf,,559-560,verified,gemini,2026-12-03,
+proper/pentecost-sunday-4/lesson-vi,656d6f3d8377,St. Benedict Breviary.pdf,,559-560,verified,gemini,2026-12-03,
+proper/pentecost-sunday-4/lesson-vii,adc48ef22751,St. Benedict Breviary.pdf,,559-560,verified,gemini,2026-12-03,
+proper/pentecost-sunday-4/lesson-viii,c86f404dba96,St. Benedict Breviary.pdf,,559-560,verified,gemini,2026-12-03,
+proper/pentecost-sunday-4/lesson-x,370f6d7ff3d3,St. Benedict Breviary.pdf,,640-641,verified,gemini,2026-12-03,
+proper/pentecost-sunday-4/lesson-xi,5059dc096afb,St. Benedict Breviary.pdf,,640-641,verified,gemini,2026-12-03,
+proper/pentecost-sunday-4/lesson-xii,97557069ee9f,St. Benedict Breviary.pdf,,640-641,verified,gemini,2026-12-03,
 proper/pentecost-sunday-4/magnificat-antiphon,1550e51efed6,diurnal,"Sundays after Pentecost, 4 Sunday, Ant. on Magnificat",432,verified,claude,2026-09-28,word-for-word from printed page image
 proper/pentecost-sunday-4/magnificat-antiphon-first,83d0b3f5288d,diurnal,Antiphons on Saturdays after Pentecost,422,verified,claude,2026-09-28,word-for-word from printed page image
 proper/pentecost-sunday-5/benedictus-antiphon,64d16a49426d,diurnal,"Sundays after Pentecost, 5 Sunday, Ant. on Benedictus",432,verified,claude,2026-09-28,word-for-word from printed page image
 proper/pentecost-sunday-5/collect,baf007192c28,diurnal,,432,verified,codex,2026-09-05,Word-for-word after normalization
+proper/pentecost-sunday-5/lesson-ix,3f3d8a7a0178,St. Benedict Breviary.pdf,,642-643,verified,gemini,2026-12-03,
+proper/pentecost-sunday-5/lesson-v,893d39aae31b,St. Benedict Breviary.pdf,,561-562,verified,gemini,2026-12-03,
+proper/pentecost-sunday-5/lesson-vi,2548c8d077d3,St. Benedict Breviary.pdf,,561-562,verified,gemini,2026-12-03,
+proper/pentecost-sunday-5/lesson-vii,2c5ae653a712,St. Benedict Breviary.pdf,,561-562,verified,gemini,2026-12-03,
+proper/pentecost-sunday-5/lesson-viii,557ab238b870,St. Benedict Breviary.pdf,,561-562,verified,gemini,2026-12-03,
+proper/pentecost-sunday-5/lesson-x,00e48d5b9c8e,St. Benedict Breviary.pdf,,642-643,verified,gemini,2026-12-03,
+proper/pentecost-sunday-5/lesson-xi,f442b8db813e,St. Benedict Breviary.pdf,,642-643,verified,gemini,2026-12-03,
+proper/pentecost-sunday-5/lesson-xii,f2f6f517cc4c,St. Benedict Breviary.pdf,,642-643,verified,gemini,2026-12-03,
 proper/pentecost-sunday-5/magnificat-antiphon,28c8354181a2,diurnal,"Sundays after Pentecost, 5 Sunday, Ant. on Magnificat",432,verified,claude,2026-09-28,word-for-word from printed page image
 proper/pentecost-sunday-5/magnificat-antiphon-first,d7b88cd50354,diurnal,Antiphons on Saturdays after Pentecost,422,verified,claude,2026-09-28,word-for-word from printed page image
 proper/pentecost-sunday-6/benedictus-antiphon,e512f38aa1fb,diurnal,"Sundays after Pentecost, 6 Sunday, Ant. on Benedictus",433,verified,claude,2026-09-28,word-for-word from printed page image
 proper/pentecost-sunday-6/collect,8413b33b9c94,diurnal,,432,verified,codex,2026-09-09,Word-for-word after normalization
+proper/pentecost-sunday-6/lesson-ix,96ae74cfa2fc,St. Benedict Breviary.pdf,,643-644,verified,gemini,2026-12-03,
+proper/pentecost-sunday-6/lesson-v,3651245a1979,St. Benedict Breviary.pdf,,563-564,verified,gemini,2026-12-03,
+proper/pentecost-sunday-6/lesson-vi,264311962376,St. Benedict Breviary.pdf,,563-564,verified,gemini,2026-12-03,
+proper/pentecost-sunday-6/lesson-vii,d3771d866f1a,St. Benedict Breviary.pdf,,563-564,verified,gemini,2026-12-03,
+proper/pentecost-sunday-6/lesson-viii,beb5a3d755c5,St. Benedict Breviary.pdf,,563-564,verified,gemini,2026-12-03,
+proper/pentecost-sunday-6/lesson-x,1a88b4124e21,St. Benedict Breviary.pdf,,643-644,verified,gemini,2026-12-03,
+proper/pentecost-sunday-6/lesson-xi,013b773e4429,St. Benedict Breviary.pdf,,643-644,verified,gemini,2026-12-03,
+proper/pentecost-sunday-6/lesson-xii,0db5e3e7faed,St. Benedict Breviary.pdf,,643-644,verified,gemini,2026-12-03,
 proper/pentecost-sunday-6/magnificat-antiphon,79cc14342938,diurnal,"Sundays after Pentecost, 6 Sunday, Ant. on Magnificat",433,verified,claude,2026-09-28,word-for-word from printed page image
 proper/pentecost-sunday-6/magnificat-antiphon-first,6d4d84c17638,diurnal,Antiphons on Saturdays after Pentecost,422,verified,claude,2026-09-28,word-for-word from printed page image
 proper/pentecost-sunday-7/benedictus-antiphon,8fed6c00fc1f,diurnal,"Sundays after Pentecost, 7 Sunday, Ant. on Benedictus",433,verified,claude,2026-09-28,word-for-word from printed page image
 proper/pentecost-sunday-7/collect,b9fe5a66eb25,Monastic Diurnal.pdf,"VII Sunday after Pentecost [VIII Trinity], Collect (begins foot of col. 1, continues col. 2); PDF pages 479",433,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 433.
+proper/pentecost-sunday-7/lesson-ix,5d5fdfaaea5d,St. Benedict Breviary.pdf,,645-646,verified,gemini,2026-12-03,
+proper/pentecost-sunday-7/lesson-v,5dc2363968ce,St. Benedict Breviary.pdf,,565-566,verified,gemini,2026-12-03,
+proper/pentecost-sunday-7/lesson-vi,17580b487e2d,St. Benedict Breviary.pdf,,565-566,verified,gemini,2026-12-03,
+proper/pentecost-sunday-7/lesson-vii,3f3d5929bf5f,St. Benedict Breviary.pdf,,565-566,verified,gemini,2026-12-03,
+proper/pentecost-sunday-7/lesson-viii,cee4412ff188,St. Benedict Breviary.pdf,,565-566,verified,gemini,2026-12-03,
+proper/pentecost-sunday-7/lesson-x,4dd4f36bde87,St. Benedict Breviary.pdf,,645-646,verified,gemini,2026-12-03,
+proper/pentecost-sunday-7/lesson-xi,7a68e9380cdc,St. Benedict Breviary.pdf,,645-646,verified,gemini,2026-12-03,
+proper/pentecost-sunday-7/lesson-xii,71a1de765905,St. Benedict Breviary.pdf,,645-646,verified,gemini,2026-12-03,
 proper/pentecost-sunday-7/magnificat-antiphon,2dd8b5790d7b,diurnal,"Sundays after Pentecost, 7 Sunday, Ant. on Magnificat",433,verified,claude,2026-09-28,word-for-word from printed page image
 proper/pentecost-sunday-7/magnificat-antiphon-first,230bcde333fe,diurnal,Antiphons on Saturdays after Pentecost,423,verified,claude,2026-09-28,word-for-word from printed page image
 proper/pentecost-sunday-8/benedictus-antiphon,e68155608574,diurnal,"Sundays after Pentecost, 8 Sunday, Ant. on Benedictus",434,verified,claude,2026-09-28,word-for-word from printed page image
 proper/pentecost-sunday-8/collect,48bdeff63821,diurnal,,433,verified,codex,2026-09-09,Word-for-word after normalization
+proper/pentecost-sunday-8/lesson-ix,07ce86497dc8,St. Benedict Breviary.pdf,,646-647,verified,gemini,2026-12-03,
+proper/pentecost-sunday-8/lesson-v,6c54a2edc205,St. Benedict Breviary.pdf,,567-568,verified,gemini,2026-12-03,
+proper/pentecost-sunday-8/lesson-vi,d544912271df,St. Benedict Breviary.pdf,,567-568,verified,gemini,2026-12-03,
+proper/pentecost-sunday-8/lesson-vii,18847c4b4ad3,St. Benedict Breviary.pdf,,567-568,verified,gemini,2026-12-03,
+proper/pentecost-sunday-8/lesson-viii,a093873184fc,St. Benedict Breviary.pdf,,567-568,verified,gemini,2026-12-03,
+proper/pentecost-sunday-8/lesson-x,7d57a284aa79,St. Benedict Breviary.pdf,,646-647,verified,gemini,2026-12-03,
+proper/pentecost-sunday-8/lesson-xi,e10224e9ac3c,St. Benedict Breviary.pdf,,646-647,verified,gemini,2026-12-03,
+proper/pentecost-sunday-8/lesson-xii,25afa615c25a,St. Benedict Breviary.pdf,,646-647,verified,gemini,2026-12-03,
 proper/pentecost-sunday-8/magnificat-antiphon,0e0572703198,diurnal,"Sundays after Pentecost, 8 Sunday, Ant. on Magnificat",434,verified,claude,2026-09-28,word-for-word from printed page image
 proper/pentecost-sunday-8/magnificat-antiphon-first,03bbc8df9acf,diurnal,Antiphons on Saturdays after Pentecost,423,verified,claude,2026-09-28,word-for-word from printed page image
 proper/pentecost-sunday-9/benedictus-antiphon,ce9e1195622a,diurnal,"Sundays after Pentecost, 9 Sunday, Ant. on Benedictus",434,verified,claude,2026-09-28,word-for-word from printed page image
 proper/pentecost-sunday-9/collect,330b47763798,Monastic Diurnal.pdf,"IX Sunday after Pentecost [X Trinity], Collect; PDF pages 480",434,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 434.
+proper/pentecost-sunday-9/lesson-ix,2088bd65c779,St. Benedict Breviary.pdf,,648,verified,gemini,2026-12-03,
+proper/pentecost-sunday-9/lesson-v,85aed079dc56,St. Benedict Breviary.pdf,,569,verified,gemini,2026-12-03,
+proper/pentecost-sunday-9/lesson-vi,613f7fe90209,St. Benedict Breviary.pdf,,569,verified,gemini,2026-12-03,
+proper/pentecost-sunday-9/lesson-vii,f9f8045289c3,St. Benedict Breviary.pdf,,569,verified,gemini,2026-12-03,
+proper/pentecost-sunday-9/lesson-viii,ec7f870a9dce,St. Benedict Breviary.pdf,,569,verified,gemini,2026-12-03,
+proper/pentecost-sunday-9/lesson-x,15cc3042b35d,St. Benedict Breviary.pdf,,648,verified,gemini,2026-12-03,
+proper/pentecost-sunday-9/lesson-xi,7527da7210a0,St. Benedict Breviary.pdf,,648,verified,gemini,2026-12-03,
+proper/pentecost-sunday-9/lesson-xii,89c4b5217794,St. Benedict Breviary.pdf,,648,verified,gemini,2026-12-03,
 proper/pentecost-sunday-9/magnificat-antiphon,6e0988985284,diurnal,"Sundays after Pentecost, 9 Sunday, Ant. on Magnificat",434,verified,claude,2026-09-28,word-for-word from printed page image
 proper/pentecost-sunday-9/magnificat-antiphon-first,fbfb6f6c1f8d,diurnal,Antiphons on Saturdays after Pentecost,423,verified,claude,2026-09-28,word-for-word from printed page image
 proper/pentecost/benedictus-antiphon,947ffcdb05e3,Monastic Diurnal.pdf,"The Feast of Pentecost, At Lauds, Ant. on Benedictus; PDF pages 443",397,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes codex attestation citing draft archdiocesan Lauds book p. 310.
