@@ -217,20 +217,11 @@ When Zacharias * went into the temple, there appeared unto him the Angel Gabriel
 # SOURCE: 2026 ordo pp. 75-76; Monastic Diurnal pp. 541-542 (octave commemoration at Vespers)
 @use proper/nativity-john-baptist/magnificat-antiphon
 
-[lesson-i]
-# SOURCE: St. Benedict Breviary.pdf, p. 848 (Nativity of S. John Baptist, Lesson i)
-!Jer. 1:1-10
-The words of Jeremiah the son of Hilkiah, of the priests that were in Anathoth in the land of Benjamin: to whom the word of the Lord came in the days of Josiah the son of Amon king of Judah, in the thirteenth year of his reign. It came also in the days of Jehoiakim the son of Josiah king of Judah, unto the end of the eleventh year of Zedekiah the son of Josiah king of Judah, unto the carrying away of Jerusalem captive in the fifth month.
-
 [responsory-i]
 # SOURCE: St. Benedict Breviary.pdf, p. 848 (Nativity of S. John Baptist, Responsory i)
 R. There was a man sent from God whose name was John: * The same came for a witness to bear witness of the light, and to make ready a people prepared for the Lord.
 V. John was in the wilderness preaching the baptism of repentance.
 R. The same came for a witness to bear witness of the light, and to make ready a people prepared for the Lord.
-
-[lesson-ii]
-# SOURCE: St. Benedict Breviary.pdf, p. 848 (Nativity of S. John Baptist, Lesson ii)
-Then the word of the Lord came unto me, saying, Before I formed thee in the belly I knew thee; and before thou camest forth out of the womb I sanctified thee, and I ordained thee a prophet unto the nations. Then said I, Ah, Lord God! behold, I cannot speak: for I am a child. But the Lord said unto me, Say not, I am a child: for thou shalt go to all that I shall send thee, and whatsoever I command thee thou shalt speak.
 
 [responsory-ii]
 # SOURCE: St. Benedict Breviary.pdf, p. 848 (Nativity of S. John Baptist, Responsory ii)
@@ -238,20 +229,11 @@ R. Elisabeth, the wife of Zacharias, brought forth a mighty son, John the Baptis
 V. There was a man sent from God whose name was John.
 R. Who made straight in the desert a highway for our God.
 
-[lesson-iii]
-# SOURCE: St. Benedict Breviary.pdf, p. 848 (Nativity of S. John Baptist, Lesson iii)
-Be not afraid of their faces: for I am with thee to deliver thee, saith the Lord. Then the Lord put forth his hand, and touched my mouth. And the Lord said unto me, Behold, I have put my words in thy mouth. See, I have this day set thee over the nations and over the kingdoms, to root out, and to pull down, and to destroy, and to throw down, to build, and to plant.
-
 [responsory-iii]
 # SOURCE: St. Benedict Breviary.pdf, p. 848 (Nativity of S. John Baptist, Responsory iii)
 R. Before I formed thee in the belly I knew thee; and before thou camest forth out of the womb I sanctified thee: * And I ordained thee a prophet unto the nations.
 V. Beloved of God and men, whose memorial is blessed.
 R. And I ordained thee a prophet unto the nations.
-
-[lesson-iv]
-# SOURCE: St. Benedict Breviary.pdf, p. 848 (Nativity of S. John Baptist, Lesson iv)
-!Jer. 1:17-19
-Thou therefore gird up thy loins, and arise, and speak unto them all that I command thee: be not dismayed at their faces, lest I confound thee before them. For, behold, I have made thee this day a defenced city, and an iron pillar, and brasen walls against the whole land, against the kings of Judah, against the princes thereof, against the priests thereof, and against the people of the land. And they shall fight against thee; but they shall not prevail against thee; for I am with thee, saith the Lord, to deliver thee.
 
 [responsory-iv]
 # SOURCE: St. Benedict Breviary.pdf, p. 849 (Nativity of S. John Baptist, Responsory iv)
