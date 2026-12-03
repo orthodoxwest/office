@@ -1,0 +1,17 @@
+[lesson-i]
+@use proper/christmas-octave-set-5/lesson-i
+
+[lesson-ii]
+@use proper/christmas-octave-set-5/lesson-ii
+
+[lesson-iii]
+@use proper/christmas-octave-set-5/lesson-iii
+
+[responsory-i]
+@use proper/christmas-octave-set-5/responsory-i
+
+[responsory-ii]
+@use proper/christmas-octave-set-5/responsory-ii
+
+[responsory-iii]
+@use proper/christmas-octave-set-5/responsory-iii

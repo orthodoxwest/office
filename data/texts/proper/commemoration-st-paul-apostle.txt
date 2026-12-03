@@ -177,3 +177,93 @@ Ye which have followed me * shall sit upon twelve thrones, judging the twelve tr
 [commemoration-antiphon-lauds]
 # SOURCE: Monastic Diurnal p. 549; the 2021, 2022 and 2024 ordos commemorate St Paul at Lauds with "Ye which have followed me"
 @use proper/commemoration-st-paul-apostle/benedictus-antiphon
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 864–865 (Commemoration of S. Paul, Apostle, Lesson i)
+!Acts 13:1-13
+Now there were in the church that was at Antioch certain prophets and teachers; as Barnabas and Simeon that was called Niger, and Lucius of Cyrene, and Manaen, which had been brought up with Herod the tetrarch, and Saul. As they ministered to the Lord, and fasted, the Holy Ghost said, Separate me Barnabas and Saul for the work whereunto I have called them. And when they had fasted and prayed, and laid their hands on them, they sent them away. So they, being sent forth by the Holy Ghost, departed unto Seleucia; and from thence they sailed to Cyprus.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 865 (Commemoration of S. Paul, Apostle, Lesson ii)
+And when they were at Salamis, they preached the word of God in the synagogues of the Jews: and they had also John to their minister. And when they had gone through the isle unto Paphos, they found a certain sorcerer, a false prophet, a Jew, whose name was Bar-jesus: which was with the deputy of the country, Sergius Paulus, a prudent man; who called for Barnabas and Saul, and desired to hear the word of God.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 865 (Commemoration of S. Paul, Apostle, Lesson iii)
+But Elymas the sorcerer (for so is his name by interpretation) withstood them, seeking to turn away the deputy from the faith. Then Saul, (who also is called Paul,) filled with the Holy Ghost, set his eyes on him, and said, O full of all subtilty and all mischief, thou child of the devil, thou enemy of all righteousness, wilt thou not cease to pervert the right ways of the Lord? And now, behold, the hand of the Lord is upon thee, and thou shalt be blind, not seeing the sun for a season.
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 865 (Commemoration of S. Paul, Apostle, Lesson iv)
+And immediately there fell on him a mist and a darkness; and he went about seeking some to lead him by the hand. Then the deputy, when he saw what was done, believed, being astonished at the doctrine of the Lord. Now when Paul and his company loosed from Paphos, they came to Perga in Pamphylia: and John departing from them returned to Jerusalem.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 865 (Commemoration of S. Paul, Apostle, Lesson v)
+~From the Book by S. Augustine, Bishop, On Grace and Free Will, Bk. 1, Ch. 6
+Paul the Apostle had no merits of his own: indeed, he had many demerits. But after he had received the grace of God who renders good for evil, let us see what he said in a letter to Timothy when his passion was at hand: For I am now ready to be offered, and the time of my departure is at hand. I have fought a good fight, I have finished my course, I have kept the faith. He is here recalling his merits, as his crown is to follow upon them, just as grace had followed upon his demerits.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 865–866 (Commemoration of S. Paul, Apostle, Lesson vi)
+Then listen to what follows: Henceforth there is laid up for me a crown of righteousness, which the Lord, the righteous judge, shall give me at that day. To whom would he give a crown, as the righteous Judge, had he not given grace, as the merciful Father? And how should it be a crown of righteousness, had not grace come first, which makes the ungodly righteous? How should it be given as a reward, unless grace had first been given freely?
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 866 (Commemoration of S. Paul, Apostle, Lesson vii)
+Accordingly, consider those merits of Paul the Apostle, on account of which he said the righteous Judge would give him a crown, and let us see whether these merits were really his own, that is, sprung from himself, or whether they were gifts of God. I have fought a good fight, I have finished my course, I have kept the faith. To begin with, those good works would have been worth nothing, had not good thoughts come first. Listen, therefore, to what Paul says of these thoughts. For when writing to the Corinthians he said: Not that we are sufficient of ourselves to think any thing as of ourselves; but our sufficiency is of God. Now let us examine these points separately.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 866 (Commemoration of S. Paul, Apostle, Lesson viii)
+I have fought a good fight, he said. And I ask in whose strength he fought, whether it was his own, or was given him from on high? But it is impossible that so great a teacher of the law should not know the law of God, as it is written in Deuteronomy: And thou say in thine heart, My power and the might of mine hand hath gotten me this wealth. But thou shalt remember the Lord thy God: for it is he that giveth thee power to get wealth. And again, what is the use of a fight, except to gain the victory? And who gives the victory, except he of whom Paul himself says: Thanks be to God, which giveth us the victory through our Lord Jesus Christ?
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 866 (Commemoration of S. Paul, Apostle, Lesson ix)
+!Matt. 10:16
+Jesus said unto his disciples: Behold, I send you forth as sheep in the midst of wolves.
+
+~Homily by S. John Chrysostom, Hom. 33 on Matt.
+Be not thou troubled, (so he speaks,) that sending you among wolves, I command you to be like sheep and like doves. For I might indeed have done the contrary, and have suffered you to undergo nothing terrible, nor as sheep to be exposed to wolves; I might have rendered you more formidable than lions; but it is expedient that so it should be. This makes you all the more glorious; this proclaims also my power. (This he said also unto Paul: My grace is sufficient for thee, for my strength is made perfect in weakness.) It is I, now mark it, who have caused you so to be.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 866–867 (Commemoration of S. Paul, Apostle, Lesson x)
+But let us see what manner of wisdom he here requires. That of the serpent, he says. For even as that animal gives up everything, and if its very body must be cut off, doth not very earnestly defend it, so that it may save its head; in like manner do thou also, he saith, give up everything but the Faith; though goods, body, life itself must be yielded. For that is the head and the root; and if that be preserved, though thou lose all, thou wilt recover all with so much the more splendour.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 867 (Commemoration of S. Paul, Apostle, Lesson xi)
+On this account, then, he neither commanded to be merely a simple and single hearted sort of person, nor merely wise; but hath mixed up both of these, so that they may become virtue. And if in men's actual deeds thou wouldst see this result, read the book of the Acts of the Apostles, and thou wilt see how often, when the people of the Jews had risen up against them and were sharpening their teeth, these men, imitating the dove and answering with suitable meekness, did away with their wrath, quenched their madness, broke their impetuosity.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 867 (Commemoration of S. Paul, Apostle, Lesson xii)
+As when they said: Did we not straitly command you that ye should not speak in this name? although able to work any number of miracles, they neither said nor did anything harsh, but answered for themselves with all meekness, saying: Whether it be right to hearken unto you more than unto God judge ye. Hast thou seen the harmlessness of the dove? Behold the wisdom of the serpent: For we cannot but speak the things which we know and have heard.
+
+[responsory-i]
+@use proper/conversion-st-paul/responsory-i
+
+[responsory-ii]
+@use proper/conversion-st-paul/responsory-ii
+
+[responsory-iii]
+@use proper/conversion-st-paul/responsory-iii
+
+[responsory-iv]
+@use proper/conversion-st-paul/responsory-iv
+
+[responsory-v]
+@use proper/conversion-st-paul/responsory-v
+
+[responsory-vi]
+@use proper/conversion-st-paul/responsory-vi
+
+[responsory-vii]
+@use proper/conversion-st-paul/responsory-vii
+
+[responsory-viii]
+@use proper/conversion-st-paul/responsory-viii
+
+[responsory-ix]
+@use proper/conversion-st-paul/responsory-ix
+
+[responsory-x]
+@use proper/conversion-st-paul/responsory-x
+
+[responsory-xi]
+@use proper/conversion-st-paul/responsory-xi
+
+[responsory-xii]
+@use proper/conversion-st-paul/responsory-xii

@@ -157,3 +157,7 @@ O God, who hast vouchsafed to enlighten thy Church by the wondrous learning and 
 #
 # [psalm-antiphon-5-first-vespers]
 # I Vespers override for psalm antiphon 5.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 842–843 (St. Ephrem Syrus, Lesson iii)
+Ephrem was a Syrian, the son of a citizen of Nisibis. In his youth he betook himself to the holy bishop James, who baptized him, and in a short while he attained such sanctity and learning that he was made a master of the flourishing school at Nisibis. He was ordained deacon of the church at Edessa, but refused the priesthood, out of humility. He shone with the splendour of all the virtues. He produced many elaborate literary works to banish the innumerable errors then troubling the Church of God. All his works were so infused with the splendour of learning that even while he was yet living he was given the great honour of being regarded as a Doctor of the Church.

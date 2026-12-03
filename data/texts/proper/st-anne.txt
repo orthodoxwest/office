@@ -116,3 +116,154 @@ O God, who didst bestow such grace upon blessed Anne that she became the worthy 
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[invitatory]
+# SOURCE: St. Benedict Breviary.pdf, p. 917 (SS. Joachim & Anne, Invitatory)
+Christ the King, the Son of David, * O come, let us worship.
+
+[hymn-matins]
+# SOURCE: St. Benedict Breviary.pdf, p. 917 (SS. Joachim & Anne, Hymn at Matins: Gaude, mater Anna)
+Gaude, mater Anna
+Mother Anne, be joyful; / Sing, O mother holy, / Since thou art the parent / Of God's Mother lowly.
+
+Praise thy wondrous daughter; / Joachim, too, raises / To the Virgin Mary / His paternal praises.
+
+For in her our planet / First hath benediction / Which in hapless Eva / Suffered malediction.
+
+Therefore take the praises / Joyous hearts are paying; / And from all defilement / Cleanse us by thy praying.
+
+Father, Son eternal, / Holy Ghost supernal, / With one praise we bless thee, / Three in One confess thee.
+Amen.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, pp. 917–918 (SS. Joachim & Anne, Lesson i)
+!Jer. 33:12-17
+Thus saith the Lord of hosts; Again in this place, which is desolate without man and without beast, and in all the cities thereof, shall be an habitation of shepherds causing their flocks to lie down. In the cities of the mountains, in the cities of the vale, and in the cities of the south, and in the land of Benjamin, and in the places about Jerusalem, and in the cities of Judah, shall the flocks pass again under the hands of him that telleth them, saith the Lord. Behold, the days come, saith the Lord, that I will perform that good thing which I have promised unto the house of Israel and to the house of Judah.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 918 (SS. Joachim & Anne, Responsory i)
+R. Yet a little while, and the indignation shall cease: * And in that day his burden shall be taken away from off our shoulder, and his yoke from off our neck.
+V. The humble shall consider this, and be glad: seek ye after God, and your soul shall live.
+R. And in that day his burden shall be taken away from off our shoulder, and his yoke from off our neck.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 918 (SS. Joachim & Anne, Lesson ii)
+In those days, and at that time, will I cause the Branch of righteousness to grow up unto David, and he shall execute judgment and righteousness in the land. In those days shall Judah be saved, and Jerusalem shall dwell safely: and this is the name wherewith she shall be called, The Lord our righteousness. For thus saith the Lord: David shall never want a man to sit upon the throne of the house of Israel.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 918 (SS. Joachim & Anne, Responsory ii)
+R. Behold, the Root of Jesse shall come up for the salvation of the people, to it shall the Gentiles seek: * And his name shall be glorious.
+V. God shall come from Lebanon, and the Holy One from the thickly wooded mountain.
+R. And his name shall be glorious.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 918 (SS. Joachim & Anne, Lesson iii)
+!Jer. 33:19-26
+And the word of the Lord came unto Jeremiah, saying, Thus saith the Lord; If ye can break my covenant of the day, and my covenant of the night, and that there should not be day and night in their season; then may also my covenant be broken with David my servant, that he should not have a son to reign upon his throne; and with the Levites the priests, my ministers. As the host of heaven cannot be numbered, neither the sand measured: so will I multiply the seed of David my servant, and the Levites that minister unto me.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 918 (SS. Joachim & Anne, Responsory iii)
+R. Why dost thou tarry, O Lord? Come, and free thy people. * For all Israel awaiteth thee.
+V. O Lord, come, and make no tarrying, loose the bonds of thy people.
+R. For all Israel awaiteth thee.
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 918 (SS. Joachim & Anne, Lesson iv)
+Moreover the word of the Lord came to Jeremiah, saying, Considerest thou not what this people have spoken, saying, The two families which the Lord hath chosen, he hath even cast them off? thus they have despised my people, that they should be no more a nation before them. Thus saith the Lord; If my covenant be not with day and night, and if I have not appointed the ordinances of heaven and earth; then will I cast away the seed of Jacob, and David my servant, so that I will not take any of his seed to be rulers over the seed of Abraham, Isaac and Jacob: for I will cause their captivity to return, and have mercy on them.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, pp. 918–919 (SS. Joachim & Anne, Responsory iv)
+R. O bright stem of David, shining like a ray of the sun, * From which came forth Joachim and Anne, radiant with wondrous merit.
+V. In truth worthy and noble offspring, greatly to be honoured throughout the world.
+R. From which came forth Joachim and Anne, radiant with wondrous merit.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. From which came forth Joachim and Anne, radiant with wondrous merit.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 919 (SS. Joachim & Anne, Lesson v; Sermon by S. John Damascene, On the Falling Asleep of the Holy Mother of God)
+~Sermon by S. John Damascene, On the Falling Asleep of the Holy Mother of God
+Joachim and Anne were the parents of the most blessed Virgin. Since Joachim was led as a sheep by the Lord God, he lacked nothing that was excellent. But let no man think that I speak of things which are pleasing to most men and for which the hearts of the covetous are wont to thirst: which things are neither of their own nature lasting, nor do they make their owner a more righteous man, in whatever abundance they may come to him. Of such sort the pleasures of this world are found to be, which cannot possess a sure and constant power, but suddenly fall away and dissolve in the very hour in which they are born.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 919 (SS. Joachim & Anne, Responsory v)
+R. O happy Joachim, thou didst beget an offspring who was to bring forth the world's Redeemer: * Rejoice, and entreat for us with the Queen of heaven.
+V. Happy father of a still happier daughter, who gave birth to the Incarnate, Only-begotten Son of God.
+R. Rejoice, and entreat for us with the Queen of heaven.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 919–920 (SS. Joachim & Anne, Lesson vi)
+May these things be far from us! By no means does it behove us to be moved by them, nor is such the duty of those that fear God. Assuredly those things are good which are sought out and loved by men of sound judgment; they endure for ever, and both delight the Divine Majesty and will bring forth ripe fruit for those that possess them. Good things of this kind are clearly the virtues which will bring forth their fruit in due season, that is, eternal life in the age to come, to all those who foster them worthily and bestow labour upon them according to their strength. Labour, indeed, goes first. Eternal happiness will follow.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 920 (SS. Joachim & Anne, Responsory vi)
+R. Blessed and worthy of great honour are those who have God for their portion, for whom the kingdom was prepared from the beginning, * Whose souls are in the hand of God.
+V. The righteous cry, and the Lord heareth them: and delivereth them out of all their troubles.
+R. Whose souls are in the hand of God.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 920 (SS. Joachim & Anne, Lesson vii)
+Joachim was wont to feed his inmost thoughts in the place of pasture, that is, he lingered in contemplation of the sacred sayings. He restored his soul beside the refreshing waters of divine grace, and turning his soul wholly from forbidden things by this rule of conduct, he directed it in the paths of righteousness. Moreover, his wife Anne was united with him no less in character than in the bond of wedlock.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 920 (SS. Joachim & Anne, Responsory vii)
+R. Venerable and worthy before God, Joachim and Anne brought forth blessed Mary, * And they gave great thanks unto the Lord continually.
+V. The glorious parents were given heavenly reward, the inviolate Mother of Christ the Saviour.
+R. And they gave great thanks unto the Lord continually.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 920 (SS. Joachim & Anne, Lesson viii)
+Joachim married that most virtuous and praiseworthy woman, Anne. Just as in former times another Anne had, by prayer and promise, borne Samuel, although she had been suffering from the affliction of barrenness, similarly this Anne, by prayer and promise, received from God the Mother of God, so that in the matter of childbearing she was far from being inferior to the other virtuous wives. Therefore Grace, (for that is the meaning of the name, Anne) bore the Queen (for thus is the name, Mary, interpreted), and indeed she was made Queen of all things created since she was the Mother of their Creator. 
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 920 (SS. Joachim & Anne, Responsory viii)
+R. O noble, health-giving and venerable Anne, thy fruit is the Virgin Mary, * Mother of the Lord, Solace of the world, Shadow of the weary, and Hope of the afflicted.
+V. Rejoice and be glad, O blessed parents, for she is your offspring.
+R. Mother of the Lord, Solace of the world, Shadow of the weary, and Hope of the afflicted.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Mother of the Lord, Solace of the world, Shadow of the weary, and Hope of the afflicted.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, pp. 920–921 (SS. Joachim & Anne, Lesson ix; Homily by S. Leo the Great, Serm. 4 on the Lord's Nativity)
+!Matt. 1:1
+The book of the generation of Jesus Christ, the son of David, the son of Abraham. Abraham begat Isaac; and Isaac begat Jacob.
+
+~Homily by S. Leo the Great, Serm. 4 on the Lord's Nativity
+Always, dearly beloved, hath the Divine Goodness shown itself in different ways and in many fashions to the human race, and hath mercifully given many gifts of its providence in past ages: but in these latter days it hath exceeded all the abundance of its wonted loving-kindness, when in Christ, mercy to sinners, truth for the erring, and life for the dead, came down in very person: that the Word, co-eternal and co-equal with the Father in the unity of the Godhead, might take the nature of our humiliation, and God begotten of God, might be born of human flesh.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 921 (SS. Joachim & Anne, Responsory ix)
+R. I have made a covenant with my chosen, I have sworn unto David my servant: * I will preserve thy seed for evermore.
+V. I will set up thy throne from generation to generation.
+R. I will preserve thy seed for evermore.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 921 (SS. Joachim & Anne, Lesson x)
+This had indeed been promised from the foundation of the world and had always been prophesied by many signs and words. But what portion of mankind would those types and veiled mysteries save, were not Christ by his coming fulfilling those far and hidden promises! And what was then profitable to a few believers as about to come to pass, has now come about, to the benefit of countless faithful souls. Therefore we are no longer brought to the faith by signs and shadows, but strengthened by the Gospel story, we adore that which we believe has been wrought. Since we have attained to our knowledge of the truth by means of prophecies, we may in no wise doubt that which we know to have been foretold by such mighty oracles.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 921 (SS. Joachim & Anne, Responsory x)
+R. Unto the godly there ariseth up light in the darkness: * The Lord is merciful, loving, and righteous.
+V. He hath made straight the path of the righteous, and prepared a way for his Saints.
+R. The Lord is merciful, loving, and righteous.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 921 (SS. Joachim & Anne, Lesson xi)
+Hence this word which the Lord spake to Abraham: In thy seed shall all the nations be blessed. Hence David sings the promise of God with prophetic soul, saying, The Lord sware, and will not repent, Of the fruit of thy body shall I set upon thy seat. And again the Lord spake through Isaiah, Behold, a virgin shall conceive and bear a son, and shall call his name Immanuel, which is, being interpreted, God with us. And again, There shall come forth a rod out of the stem of Jesse, and a flower shall grow out of his roots. Without a doubt in this rod is the Virgin Mary predicted, who was of the stock of Jesse and David, who conceived by the Holy Ghost and brought forth a new flower of human flesh, remaining after child-birth still a virgin.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 922 (SS. Joachim & Anne, Responsory xi)
+R. How sweet is the mercy of God, which raised venerable Joachim and Anne from earthly dwelling places unto heavenly mansions, * Where in company with the holy Virgin Mary they praise God without end.
+V. Receive, O ye blessed and worthy of God, the offerings of prayer, ye who are translated unto the glory of heaven.
+R. Where in company with the holy Virgin Mary they praise God without end.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 922 (SS. Joachim & Anne, Lesson xii)
+Let the righteous, therefore, exult before God, and let the sons of men, believing in their hearts, confess his wonders with praise: for in this act of God our low estate recognises how much its Author esteems it. He bestowed much indeed on human nature, in that he made us in his own image: but he gave far more for our restoration, when God himself assumed the form of a servant. Of a truth, whatever the Creator bestows upon the creature comes from the same loving-kindness; but it is less wonderful that the creature should advance towards divine things, than that God should descend to human ones.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 922 (SS. Joachim & Anne, Responsory xii)
+R. Round about thee, O Lord, is light that never faileth, and there hast thou set shining mansions: * Wherein the souls of the Saints may rest.
+V. Great is the Lord, and highly to be praised, in the city of our God, even upon his holy hill.
+R. Wherein the souls of the Saints may rest.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Wherein the souls of the Saints may rest.

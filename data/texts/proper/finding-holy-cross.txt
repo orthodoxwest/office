@@ -196,3 +196,136 @@ R. Thanks be to God.
 [hymn-doxology-vespers]
 # SOURCE: Monastic Diurnal.pdf, pp. 520-521: Vexilla Regis, "the last stanza is never changed."
 @omit
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 806-807 (Finding of the Holy Cross, Lesson i)
+!Gal. 3:10-14
+For as many as are of the works of the law are under the curse: for it is written, Cursed is every one that continueth not in all things which are written in the book of the law to do them. But that no man is justified by the law in the sight of God, it is evident: for, The just shall live by faith. And the law is not of faith: but, The man that doeth them shall live in them. Christ hath redeemed us from the curse of the law, being made a curse for us: for it is written: Cursed is every one that hangeth on a tree: that the blessing of Abraham might come on the Gentiles through Jesus Christ; that we might receive the promise of the Spirit through faith.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 807 (Finding of the Holy Cross, Responsory i)
+R. Holy Church doth revere this glorious day, whereon the Tree of triumph was revealed: * The Tree on which our Saviour did burst the chains of death and crush the serpent, alleluia, alleluia, alleluia.
+V. He that hung upon the Tree, the Word of the Father, found for us the way of salvation.
+R. The Tree.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 807 (Finding of the Holy Cross, Lesson ii)
+!Phil. 2:5-11
+Let this mind be in you, which was also in Christ Jesus: who, being in the form of God, thought it not robbery to be equal with God: but made himself of no reputation, and took upon him the form of a servant and was made in the likeness of men: and being found in fashion as a man, he humbled himself, and became obedient unto death, even the death of the cross. Wherefore God also hath highly exalted him, and given him a name which is above every name: that at the name of Jesus every knee should bow, of things in heaven, and things in earth, and things under the earth; and that every tongue should confess that Jesus Christ is Lord, to the glory of God the Father.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 807 (Finding of the Holy Cross, Responsory ii)
+R. Faithful Cross, above all other, one and only noble Tree: none in foliage, none in blossom, none in fruit thy peer may be: * Sweetest wood and sweetest iron, sweetest weight is hung on thee, alleluia.
+V. Thou alone excellest all cedars in stature.
+R. Sweetest wood.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 807 (Finding of the Holy Cross, Lesson iii)
+!Col. 2:9-15
+In Christ dwelleth all the fulness of the Godhead bodily. And ye are complete in him, which is the head of all principality and power: in whom also ye are circumcised with the circumcision made without hands, in putting off the body of the sins of the flesh by the circumcision of Christ: buried with him in baptism, wherein also ye are risen with him through the faith of the operation of God, who hath raised him from the dead.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 807-808 (Finding of the Holy Cross, Responsory iii)
+R. This is that most noble Tree, planted in the midst of the garden, * Whereon the Author of our salvation by his own death did overcome the death of all men, alleluia, alleluia.
+V. O Cross, bright with surpassing beauty, for which Helena, the mother of Constantine, did so diligently search until she found it.
+R. Whereon.
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 808 (Finding of the Holy Cross, Lesson iv)
+And you, being dead in your sins and the uncircumcision of your flesh, hath he quickened together with him, having forgiven you all trespasses; blotting out the handwriting of ordinances that was against us, which was contrary to us, and took it out of the way, nailing it to his cross; and having spoiled principalities and powers, he made a shew of them openly, triumphing over them in it.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 808 (Finding of the Holy Cross, Responsory iv)
+R. O Cross, truly blessed, * Which alone was counted worthy to bear the Lord and King of heaven, alleluia.
+V. O glorious and wondrous Cross, O Cross worthy of all veneration.
+R. Which alone.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Which alone.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 811 (Finding of the Holy Cross, Lesson v)
+After the famous victory that Constantine gained over Maxentius, when the standard of the Cross was given him from heaven, his mother Helena had a dream which made her go to Jerusalem and eagerly search for the Cross; there she caused to be overthrown the marble statue of Venus that had been set up by the Gentiles on the spot where Christ the Lord had suffered, about a hundred and eighty years previously. She did likewise at the place of the Saviour’s manger and of the Resurrection, removing an image of Adonis from the former and of Jupiter from the latter.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 811 (Finding of the Holy Cross, Responsory v)
+R. But as for us, it behoveth us to glory in the Cross of our Lord Jesus Christ, in whom is our salvation, life and resurrection: * By whom we are saved and set free, alleluia.
+V. We venerate thy Cross, O Lord; and call to mind thy glorious Passion.
+R. By whom.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 811 (Finding of the Holy Cross, Lesson vi)
+When the site of the Cross had thus been cleansed, three crosses, deeply buried in the ground, were dug up, and the title of the Lord’s Cross was also found near them; it was not clear to which of the three it had been fastened, but a miracle removed all doubt. For Macarius, Bishop of Jerusalem, after praying to God, applied each cross to a woman who was suffering from a grievous disease; the first two were of no effect, but at the touch of the third she was healed immediately.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 811-812 (Finding of the Holy Cross, Responsory vi)
+R. This holy Relic revealed from heaven hath confirmed the Gospel of Christ. * Divine miracles are seen, such as were prefigured in the rod of Moses, alleluia, alleluia.
+V. At the touch of the Cross the dead are raised up, and the wonderful works of God are made manifest.
+R. Divine miracles.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 812 (Finding of the Holy Cross, Lesson vii)
+When Helena had found the Cross of salvation she built a magnificent church on the site, in which she laid a part of the Cross enclosed in a silver case. She brought another part to her son Constantine; This was laid in the Church of Holy Cross in Jerusalem at Rome, built on the site of the Sessorian palace.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 812 (Finding of the Holy Cross, Responsory vii)
+R. This sign of the Cross shall be in heaven, when the Lord shall come to judgment: * Then shall the secrets of our hearts be made manifest, alleluia, alleluia.
+V. When the Son of man shall sit upon the throne of his majesty, and shall begin to judge the world by fire.
+R. Then shall.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 812 (Finding of the Holy Cross, Lesson viii)
+She also brought her son the nails with which the most holy body of Jesus Christ had been fastened; Constantine passed a law whereby from thenceforth the cross was never to be used as an instrument of punishment. Accordingly, that which had formerly been an object of shame and derision among men began to be a thing of glory and veneration.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 812 (Finding of the Holy Cross, Responsory viii)
+R. By the sign of the Cross deliver us, alleluia, * From our enemies, O our God, alleluia, alleluia.
+V. Save us, O Christ our Saviour, by the virtue of the Cross.
+R. From our.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. From our.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 812 (Finding of the Holy Cross, Lesson ix)
+!John 3:1
+There was a man of the Pharisees, named Nicodemus, a ruler of the Jews: the same came to Jesus by night, and said unto him, Rabbi, we know that thou art a teacher come from God.
+
+~Homily by S. Augustine, Bishop, Hom. 11 on John
+This Nicodemus was one of those who believed in his name, seeing the signs and wonders which he did. For above he had said this: Now when he was in Jerusalem at the Passover on the feast day, many believed in his name; wherefore believed? he goes on and saith, Seeing the signs which he did.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 812-813 (Finding of the Holy Cross, Responsory ix)
+R. Sweet the wood, sweet the iron, bearing so sweet a burden: * Thou only wert counted worthy to uphold the world’s ransom, alleluia.
+V. This sign of the Cross shall be in heaven, when the Lord shall come to judgment.
+R. Thou only.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 813 (Finding of the Holy Cross, Lesson x)
+And of Nicodemus what saith he? There was a ruler of the Jews, by name Nicodemus: the same came to him by night, and saith to him, Rabbi, we know that thou art come, a Teacher. Consequently he too had believed in his name. And whence had he believed? He goes on to say, For no man can do these signs which thou doest, unless God be with him.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 813 (Finding of the Holy Cross, Responsory x)
+R. As Moses lifted up the serpent in the wilderness, even so must the Son of man be lifted up: * That whosoever believeth in him should not perish, but have eternal life, alleluia.
+V. For God sent not his Son into the world to condemn the world, but that the world through him might be saved.
+R. That whosoever.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 813 (Finding of the Holy Cross, Lesson xi)
+If then Nicodemus was one of those many which had believed in his name, let us now in the person of this Nicodemus mark why Jesus did not trust himself to them. Jesus answered and said unto him, Verily, verily, I say unto thee, Except a man be born again, he cannot see the kingdom of God. Consequently, they to whom Jesus trusteth himself are none other than they which be born again. Lo, these men had believed or trusted on him, and Jesus did not trust or commit himself to them. Such are all catechumens: the same already believe and trust in the name of Christ, but Jesus does not trust himself to them.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 813 (Finding of the Holy Cross, Responsory xi)
+R. We venerate the Cross, O Lord, and call to mind thy glorious Passion: * Have mercy upon us, thou who didst suffer for us, alleluia.
+V. We adore thee, O Christ, and we bless thee, because by thy Cross thou hast redeemed the world.
+R. Have.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 813 (Finding of the Holy Cross, Lesson xii)
+Mark well, and understand, beloved. If we shall say to a catechumen, Believest thou on Christ? He answers, I believe, and signs himself with the cross: already he beareth Christ’s cross on his forehead, and is not ashamed of the cross of his Lord. Lo, he hath believed in his name. Ask him, Eatest thou the flesh of the Son of Man, and drinkest thou the blood of the Son of man? He knows not what we say, because Jesus hath not trusted (or committed) himself to him.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 813 (Finding of the Holy Cross, Responsory xii)
+R. Behold the Cross of the Lord, flee away, ye adversaries: the Lion of the tribe of Judah, * The Root of David hath prevailed, alleluia, alleluia.
+V. O blessed Cross, on which hath triumphed the King of Angels.
+R. The Root.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. The Root.

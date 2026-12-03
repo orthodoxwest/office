@@ -9,3 +9,40 @@ The kingdom of heaven * is like unto a grain of mustard seed, which is the least
 [magnificat-antiphon]
 # SOURCE: monastic diurnal, pp. 234–235 (VI Sunday after the Epiphany)
 The kingdom of heaven * is like unto leaven, which a woman took and hid in three measures of meal, until the whole was leavened.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 280 (VI Sunday after the Epiphany, Lesson v)
+~Sermon by S. Athanasius, Bishop, Discourse 1 against the Arians, Ch. 13
+Had the heretics known the person, and the subject, and the season of the Apostle's words, they would not have expounded of Christ's Divinity what belongs to his Manhood, nor in their folly have committed so great an act of irreligion. Now this will be readily seen if one expounds properly the beginning of this passage. For the Apostle says, God who at sundry times and diverse manners spake in times past unto the fathers by the prophets, hath in these last days spoken unto us by his Son.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 280 (VI Sunday after the Epiphany, Lesson vi)
+Then again shortly after he says, When he had by himself purged our sins, he sat down on the right hand of the Majesty on high, having become so much better than the angels, as he hath by inheritance obtained a more excellent name than they. It appears then that the Apostle's words make mention of that time when God spoke unto us by his Son, and when a purging of sins took place. Now when did he speak unto us by his Son, and when did purging of sins take place? and when did he become Man? when, but subsequently to the prophets in the last days?
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 280 (VI Sunday after the Epiphany, Lesson vii)
+Next, proceeding with his account of the economy in which we were concerned, and speaking of the last times, he is naturally led to observe that not even in the former times was God silent with men, but spoke to them by the prophets. And whereas the prophets ministered, and the law was spoken by angels, while the Son too came on earth, and that in order to minister, he was forced to add, Become so much better than the angels, wishing to shew that, as much as the son excels a servant, so much also the ministry of the Son is better than the ministry of servants.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 280 (VI Sunday after the Epiphany, Lesson viii)
+Contrasting then the old ministry and the new, the Apostle deals freely with the Jews, writing and saying, Become so much better than the angels. This is why throughout he uses no comparison, such as, become greater, or, more honourable, lest we should think of him and them as one in kind, but, better, is his word, by way of marking the difference of the Son's nature from things generated.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, pp. 281-282 (VI Sunday after the Epiphany, Lesson ix)
+!Matt. 24:23
+Jesus said unto his disciples: If any man shall say unto you, Lo, here is Christ, or there; believe it not.
+
+~Homily by S. Athanasius, Bishop, Letter to the Bishops of Egypt, Ch. 1
+All things whatsoever our Lord and Saviour Jesus Christ, as Luke wrote, both hath done and taught, he effected after having appeared for our salvation; for he came, as John saith, not to condemn the world, but that the world through him might be saved. And among the rest we have especially to admire this instance of his goodness, that he was not silent concerning those who should fight against us, but plainly told us beforehand, that, when those things should come to pass, we might straightway be found with minds established by his teaching.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, pp. 281-282 (VI Sunday after the Epiphany, Lesson x)
+For he said, There shall arise false prophets and false Christs, and shall shew great signs and wonders; insomuch that, if it were possible, they shall deceive the very elect. Behold, I have told you before. Manifold indeed and beyond human conception are the instructions and gifts of grace which he has laid up in us; as the pattern of heavenly conversation, power against demons, the adoption of sons, and that exceeding great and singular grace, the knowledge of the Father and of the Word himself, and the gift of the Holy Ghost.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 281-282 (VI Sunday after the Epiphany, Lesson xi)
+But the mind of man is prone to evil exceedingly; moreover, our adversary the devil, envying us the possession of such great blessings, goeth about to snatch away the seed of the word which is sown within us. Wherefore as if by his prophetic warnings he would seal up his instructions in our hearts as his own peculiar treasure, the Lord said, Take heed that no man deceive you: for many shall come in my name, saying, I am he; and the time draweth near; and they shall deceive many: go ye not therefore after them. This is a great gift which the Word has bestowed upon us, that we should not be deceived by appearances, but that, howsoever these things are concealed, we should all the more distinguish them by the grace of the Spirit.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 281-282 (VI Sunday after the Epiphany, Lesson xii)
+For whereas the inventor of wickedness and great spirit of evil, the devil, is utterly hateful, and as soon as he shews himself is rejected of all men, as a serpent, as a dragon, as a lion seeking whom he may seize upon and devour, therefore he conceals and covers what he really is, and craftily personates that name which men desire, so that deceiving by a false appearance, he may thenceforth fix fast in his own chains those whom he has led astray. And as if one that desired to kidnap the children of others during the absence of their parents, should personate their appearance, and so putting a cheat on the affections of the offspring, should carry them far away and destroy them; in like manner this evil and wily spirit the devil, having no confidence in himself, and knowing the love which men bear to the truth, personates its appearance, and so spreads his own poison among those that follow after him.

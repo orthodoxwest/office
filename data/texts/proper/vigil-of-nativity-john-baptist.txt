@@ -1,3 +1,19 @@
 [collect]
 # SOURCE: Monastic Diurnal.pdf, p. 538 (June 23, Vigil of St John Baptist)
 Grant, we beseech thee, Almighty God, that thy household may walk in the way of salvation: and by following the exhortations of blessed John the Forerunner, may surely attain unto him whom he foretold, thy Son our Lord Jesus Christ.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 845 (Vigil of S. John Baptist, Lesson i)
+!Luke 1:5-17
+There was in the days of Herod, the king of Judaea, a certain priest named Zacharias, of the course of Abia: and his wife was of the daughters of Aaron, and her name was Elisabeth.
+
+~Homily by S. Ambrose, Bishop, Bk. 1 on Luke Ch. 1, v. 15
+Holy Scripture teaches us to praise not only those who are worthy of honour, but their parents as well; in order, as it were, that the inheritance of spotless purity which is passed on to those whom we desire to praise might shine the brighter. For what other intention had the holy Evangelist in this place but to make S. John the Baptist noble in his parentage as well as in his miracles, way of life, office, and passion? So, likewise, is Hannah the mother of Samuel praised; so did Isaac receive from his parents that nobility of godliness which he bequeathed to his descendants. Therefore Zacharias the priest was not only a priest, but was of the course of Abia, that is, noble even among noble families.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 845 (Vigil of S. John Baptist, Lesson ii)
+And his wife, says the Evangelist, was of the daughters of Aaron. Therefore the nobility of S. John was derived, not only from his parents, but from his ancestors as well, who were not distinguished as regards worldly power, but who were venerable in their religious succession. For it behoved the Forerunner of Christ to have such ancestors; that it might be seen that his preaching the faith of the Lord's coming was not a sudden conception, but had been received and infused into him by the law of nature. And, says the Evangelist, They were both righteous before God, walking in all the commandments and ordinances of the Lord blameless. What do they make of this, who, to console themselves for their own sins, consider it impossible for man to be without frequent sin, and who make use of that sentence in the Book of Job: Not one is clean, even though his life on earth be but one day?
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 845–846 (Vigil of S. John Baptist, Lesson iii)
+We must answer them first, What do they mean by a man without sin: whether they mean one who has never sinned at all, or one who has ceased to sin. For if they consider that to be without sin is never to have sinned at all, then I agree with them. For all have sinned, and come short of the glory of God. But if they deny that a man can avoid wrong-doing who has corrected his former fault and transformed the quality of his life in such a way that he can refrain from sin; I cannot agree with their opinion, since we read: Christ so loved the church, that he might present it to himself a glorious church, not having spot, or wrinkle, or any such thing: but that it should be holy and without blemish.

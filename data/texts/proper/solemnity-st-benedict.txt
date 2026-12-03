@@ -1,0 +1,176 @@
+# Proper scaffold for [solemnity-st-benedict]
+# Name: Solemnity of St Benedict
+# Rank: double-1st-class  Category: confessor
+# Commons fallback: commons/confessor/{ref}
+
+[collect]
+# SOURCE: St. Benedict Breviary.pdf, p. 899 (Solemnity of St. Benedict, Collect)
+O God, who didst vouchsafe to fill thy most blessed Confessor Benedict with the spirit of all the righteous: grant unto us thy servants who celebrate his Solemnity that, being filled with the same spirit, we may faithfully accomplish that which thou hast enabled us to promise. Through.
+
+[hymn-matins]
+# SOURCE: St. Benedict Breviary.pdf, p. 893 (Solemnity of St. Benedict, Hymn)
+Signifer invictissime
+O Benedict, invincible
+Commander in the holy fight
+Of warrior-saints, defend us now
+With prayer's strong arm of holy might.
+
+With those same conquering arms defeat
+The lion's roar, our ghostly foe,
+With which thou dravest once from thee
+The fearful blackbird long ago.
+
+With fresh wounds' force those wounds were cured,
+With nettles' sting and thorny brier;
+With mind divinely kindled thou
+Didst quench the flame with added fire.
+
+The Cross like crushing stone destroyed
+The fatal cup of poisoned wine;
+The cup of death could not prevail
+Against that strong, lifegiving sign.
+
+A brother's mind from prayer reft
+Was by a vagrant spirit led:
+Stability returned to him
+When from thy staff the demon fled.
+
+All laud to God the Father be;
+All praise, Eternal Son, to thee:
+All glory, as is ever meet,
+To God the Holy Paraclete. Amen.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 894 (Solemnity of St. Benedict, Lesson i)
+!Ecclus. 45:1-5
+Beloved of God and men, whose memorial is blessed. He made him like to the glorious saints, and magnified him, so that his enemies stood in fear of him. By his words he caused the wonders to cease, and he made him glorious in the sight of kings, and gave him a commandment for his people, and shewed him part of his glory. He sanctified him in his faithfulness and meekness, and chose him out of all men. He made him to hear his voice, and brought him into the dark cloud, and gave him commandments before his face, even the law of life and knowledge, that he might teach Jacob his covenants, and Israel his judgments.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 894 (Solemnity of St. Benedict, Responsory i)
+R. Go, and you will find a rock upon which three stones are placed against each other, hollow it out slightly. * Almighty God is able to bring forth water on the top of that mountain.
+V. They went, and found the mountain rock, as Benedict had foretold, already pouring.
+R. Almighty God is able to bring forth water on the top of that mountain.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 894 (Solemnity of St. Benedict, Lesson ii)
+!Ecclus. 47:8-10
+In all his works he praised the Holy One most high with words of glory; with his whole heart he sung songs, and loved him that made him. He set singers also before the altar, that by their voices they might make sweet melody, and daily sing praises in their songs. He beautified their feasts, and set in order the solemn times until the end, that they might praise his holy name, and that the temple might sound from morning.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 894 (Solemnity of St. Benedict, Responsory ii)
+R. A disciple of the man of God, Maurus by name, announced to the venerable Father * That he who persecuted him was dead.
+V. When Benedict the man of God heard this, he gave himself to grievous lamentations.
+R. That he who persecuted him was dead.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 894-895 (Solemnity of St. Benedict, Lesson iii)
+!Ecclus. 48:1, 5-7, 10
+Then stood up Elias the prophet as fire, and his word burned like a lamp. Who didst raise up a dead man from death, and his soul from the place of the dead, by the word of the most High: who broughtest kings to destruction, and honourable men from their bed: who heardest the rebuke of the Lord in Sinai, and in Horeb the judgment of vengeance: who wast ordained for reproofs in their times, to pacify the wrath of the Lord’s judgment, before it brake forth into fury, and to turn the heart of the father unto the son, and to restore the tribes of Jacob.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 894-895 (Solemnity of St. Benedict, Responsory iii)
+R. O Lord, regard not my sins but the faith of this man, who asks that his son may be brought to life again, and give thou again into this little body the life that thou hast taken away. And when his prayer was ended he revived, * And he delivered him to his father.
+V. As his soul returned, his whole body trembled, and under the eyes of all present, he was manifest alive.
+R. And he delivered him to his father.
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 895 (Solemnity of St. Benedict, Lesson iv)
+!Ecclus. 48:12-14
+Elias it was, who was covered with a whirlwind: and Eliseus was filled with his spirit: whilst he lived he was not moved with the presence of any prince, neither could any bring him into subjection. No word could overcome him; and after his death his body prophesied. He did wonders in his life, and at his death were his works marvellous.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 895 (Solemnity of St. Benedict, Responsory iv)
+R. Benedict the man of God handed back to the Goth the iron which leaped up from the depths, saying: * Here it is, work, and be not sad.
+V. Hardly had he thrown the handle into the lake, when the blade came back from the depths; and he gave it back to him, saying.
+R. Here it is, work, and be not sad.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Here it is, work, and be not sad.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, pp. 895-896 (Solemnity of St. Benedict, Lesson v)
+~Homily by S. Odo of Cluny, On the Life of S. Benedict
+The festal solemnity of most blessed Benedict shines forth, Christ the Lord being propitious, which is wont to increase the affection of devotion in the hearts of the faithful, and to bring spiritual joy. Rightly indeed do the same faithful rejoice together at the memory of so great a father: that that prophetic word may be fulfilled: Say to the just that it is well (Isa. 3:10). And again: The memory of the just is with praises (Prov. 10:7). For it is certain that Christian piety reveres each one of the saints the more venerably, the more highly it has known him to be adorned by God. Hence also it loves this father more specially by a certain divine instinct, and recounts his memory more sweetly.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, pp. 895-896 (Solemnity of St. Benedict, Responsory v)
+R. Moses was revealed in bringing forth water from the rock; Elisha in causing iron to swim; Peter in walking on the water; Elijah in the obedience of a raven; * David in grief over a fallen enemy.
+V. He was filled with the spirit of all the righteous.
+R. David in grief over a fallen enemy.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 896 (Solemnity of St. Benedict, Lesson vi)
+For not without reason is this saint compared to Moses, since not a few great works are done almost alike by both. And this privilege indeed is common to both, that both are legislators. That one persuaded the complaining crowds of the Hebrews to go out of Egypt; this one, as it were from the native darkness of carnal desires, brings many throngs of the people of acquisition, drawn away under his leading, into the land of the living. That one divided the Red Sea; this one, after Peter, by an unwonted miracle, made a disciple run upon the waters. That one in parched fields brought forth water from the rock for the thirsting people; this one from a dry crag drew forth a spring.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 896 (Solemnity of St. Benedict, Responsory vi)
+R. Lo, how great with God shines forth the power of Benedict, that gleaming jewel of monks. * Like Elisha, endowed with a double portion of the Holy Spirit, gloriously he wrought a fourfold miracle.
+V. In the poison outpoured, in discovering the flagon and the snake within, in the obedience of the raven, in the rejection of the fatal bread.
+R. Like Elisha, endowed with a double portion of the Holy Spirit, gloriously he wrought a fourfold miracle.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 896 (Solemnity of St. Benedict, Lesson vii)
+Nor are the cohorts of monks spread everywhere on earth ignorant of his so great loftiness, who follow his holy institution before others. It brings great joy to every sound wise man, that the heavenly providence has appointed for them such and so great a leader and preceptor, whom the whole world acknowledges worthy and fit to promulgate the law of the heavenly discipline. They rejoice therefore, and as following one going before, they hang upon his nod, and fix the eye of the heart on him. They hope, fighting under his leading, to be brought into the palace of the supernal King; and what they do not presume by their own merits, they trust to obtain by the intercession of the same their leader.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 896 (Solemnity of St. Benedict, Responsory vii)
+R. Rejoice we all in the Lord, celebrating the Solemnity of our holy Father Benedict: * God blessed him with all spiritual benediction, and through him shall many inherit a blessing.
+V. He shall shine for ever as the sun among the righteous, now in the Church, and hereafter in the kingdom of the Father.
+R. God blessed him with all spiritual benediction, and through him shall many inherit a blessing.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 896-897 (Solemnity of St. Benedict, Lesson viii)
+To this lamp therefore, as it were shining in the dark course of this life, they look back from time to time, and in it they see whither they should direct the step of work. The lamp therefore is most blessed Benedict: a lamp, I say, set for this upon a candlestick, that burning and shining, as Truth testifies of His forerunner, it may shine to all who are in the house of God. Let him be called also sun, because he shall shine as the sun with the just, both now in the Church, and then in the kingdom of their Father. Lastly let them see and rejoice how properly he is called Benedict, whom God has so blessed.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 896-897 (Solemnity of St. Benedict, Responsory viii)
+R. Thine eyes shall see thy Teacher: * For he prays for his people, and for the holy city Jerusalem.
+V. He showed himself most gracious among his people.
+R. For he prays for his people, and for the holy city Jerusalem.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. For he prays for his people, and for the holy city Jerusalem.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 897 (Solemnity of St. Benedict, Lesson ix)
+!Matt. 19:27
+Peter said unto Jesus, Behold, we have forsaken all, and followed thee; what shall we have therefore?
+
+~Homily by S. Bede the Venerable, Priest, Homily 17 on the Birthday of S. Benedict Biscop
+There will be two orders of the elect in the coming judgment: one of these will be judging with the Lord, as those mentioned in this passage, who have forsaken all, and followed him. The others will be judged by the Lord; although they do not leave all in the same way, yet each day they take care to give alms to the poor from whatever they possess: therefore they also will hear on the Day of Judgment, Come, ye blessed of my Father, inherit the kingdom prepared for you from the foundation of the world: for I was an hungred, and ye gave me meat: I was thirsty, and ye gave me drink; and so forth. Of these the Lord was mindful also earlier in this lesson, when a certain ruler asked him, What good thing shall I do, that I may have eternal life? And he said unto him, If thou wilt enter into life, keep the commandments. Hence, he who keeps the commandments enters into eternal life: but he who follows the counsels of the Lord, not only shall receive the life himself, but shall also with the Lord judge concerning the life of others.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 897 (Solemnity of St. Benedict, Responsory ix)
+R. Like Elias, O Father, thou didst bring forth rain from heaven, and madest oil to flow forth swiftly. * Thou didst raise the dead, and perform other miracles without number.
+V. Therefore we devoutly celebrate thy festival, O Benedict.
+R. Thou didst raise the dead, and perform other miracles without number.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, pp. 897-898 (Solemnity of St. Benedict, Lesson x)
+We learn from the Lord's words that there will also be two orders of the reprobate: one of them will consist of those who scorn to practise good works, although they are partakers of the Christian Mysteries; they will receive the sentence, Depart from me, ye cursed, into everlasting fire, prepared for the devil and his angels: for I was an hungred, and ye gave me no meat: I was thirsty, and ye gave me no drink. The other order of the reprobate will be those who have either never received the Faith and Mysteries of Christ, or else have indeed received them, but have fallen away through apostasy; unto whom he says, He that believeth not is condemned already, because he hath not believed in the name of the only-begotten Son of God.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 898 (Solemnity of St. Benedict, Responsory x)
+R. Pure in mind, and rapt out of thyself, thou didst see the whole world, although thou wast illuminated by the sole ray of God showing thee honour. * O blessed Benedict.
+V. Do thou, together with thyself, draw flocks of monks to saving knowledge.
+R. O blessed Benedict.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 898 (Solemnity of St. Benedict, Lesson xi)
+However, now that we have briefly considered these facts with due fear and trembling, let us turn our ears to hear those most joyful promises of our Lord and Saviour. Let us behold the great grace of his goodness: not only does he promise his followers the reward of eternal life, but also wondrous gifts in this present world. And every one, he says, that hath forsaken houses, or brethren, or sisters, or father, or mother, or wife, or children, or lands, for my name's sake shall receive an hundredfold, and shall inherit everlasting life.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 898 (Solemnity of St. Benedict, Responsory xi)
+R. We call to thy mind, holy Father, that dignity wherewith thy Lord deigned to honour and bless thee in thy so glorious departing. * Do thou therefore faithfully be with us in the hour of our death.
+V. That fortified by thy presence we may escape the snares of our enemies, and come to the joys of heaven, blessed for ever.
+R. Do thou therefore faithfully be with us in the hour of our death.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 898 (Solemnity of St. Benedict, Lesson xii)
+For he who has renounced earthly ties or possessions for the sake of becoming a faithful follower of Christ, the further he advances in his Master’s love, the greater number of those will he find who rejoice in affectionately welcoming him in their midst and sharing all they have with him. Truly are they partakers in his profession and life who delight to receive into their own homes and lands him who for Christ’s sake has become poor, and to cherish him with a wholly greater devotion of natural love than wife, or parent, or brother, or child.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 898 (Solemnity of St. Benedict, Responsory xii)
+R. A path spread with garments and gleaming with innumerable lamps * Stretched up to heaven.
+V. This is the way by which Benedict, beloved of the Lord, ascended eastwards from his cell, straight up to heaven.
+R. Stretched up to heaven.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Stretched up to heaven.

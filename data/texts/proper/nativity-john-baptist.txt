@@ -216,3 +216,118 @@ When Zacharias * went into the temple, there appeared unto him the Angel Gabriel
 [commemoration-antiphon-vespers]
 # SOURCE: 2026 ordo pp. 75-76; Monastic Diurnal pp. 541-542 (octave commemoration at Vespers)
 @use proper/nativity-john-baptist/magnificat-antiphon
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 848 (Nativity of S. John Baptist, Responsory i)
+R. There was a man sent from God whose name was John: * The same came for a witness to bear witness of the light, and to make ready a people prepared for the Lord.
+V. John was in the wilderness preaching the baptism of repentance.
+R. The same came for a witness to bear witness of the light, and to make ready a people prepared for the Lord.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 848 (Nativity of S. John Baptist, Responsory ii)
+R. Elisabeth, the wife of Zacharias, brought forth a mighty son, John the Baptist, the Lord's forerunner: * Who made straight in the desert a highway for our God.
+V. There was a man sent from God whose name was John.
+R. Who made straight in the desert a highway for our God.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 848 (Nativity of S. John Baptist, Responsory iii)
+R. Before I formed thee in the belly I knew thee; and before thou camest forth out of the womb I sanctified thee: * And I ordained thee a prophet unto the nations.
+V. Beloved of God and men, whose memorial is blessed.
+R. And I ordained thee a prophet unto the nations.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 849 (Nativity of S. John Baptist, Responsory iv)
+R. From the womb of my mother hath the Lord called me by my name, and he hath made my mouth like a sharp sword; in the shadow of his hand hath he hid me. * He made me a polished shaft.
+V. I shall be glorious in the eyes of the Lord, and my God shall be my strength.
+R. He made me a polished shaft.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. He made me a polished shaft.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 850 (Nativity of S. John Baptist, Lesson v)
+~Sermon by S. Maximus, Bishop, Hom. 67; On the Nativity of S. John Baptist
+The earthly birthday of S. John the Baptist, beloved brethren, has consecrated to-day's festival. For he was led by heavenly guidance even in this world, so that not only was he himself raised to the prophetic rank, but also by him the predictions of all the prophets were confirmed. Therefore not without reason do we now venerate him with special honour, who by special grace was the last of the prophets to foretell the Redeemer of the world, as he was the first to declare him.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 850 (Nativity of S. John Baptist, Responsory v)
+R. The Angel of the Lord came down to Zacharias, saying: Receive a son in thine old age: * And his name shall be called John the Baptist.
+V. This child shall be great in the sight of the Lord, for his hand is with him.
+R. And his name shall be called John the Baptist.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 850 (Nativity of S. John Baptist, Lesson vi)
+For while others foretold the coming of our Lord Jesus Christ in far off future days, John is the only prophet who merited to see him with his own eyes and to declare him as present. This is the man whom, by the inspiration of God, Isaiah foreknew and foretold, saying: The voice of him that crieth in the wilderness, prepare ye the way of the Lord. How fitting, beloved brethren, it is that blessed John should be called a voice, for he was sent to be the herald and the witness of the heavenly Word:
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 850–851 (Nativity of S. John Baptist, Responsory vi)
+R. This is the beloved Forerunner, a burning and shining light before the Lord: * For verily this is John who made straight in the desert a highway for our God, and, moreover, bore witness unto the Lamb of God, and enlightened the minds of men.
+V. He shall go before him in the spirit and power of Elias.
+R. For verily this is John who made straight in the desert a highway for our God, and, moreover, bore witness unto the Lamb of God, and enlightened the minds of men.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 851 (Nativity of S. John Baptist, Lesson vii)
+This is he whose birth and name and merit were foretold by the Angel Gabriel. This is he who, by the judgment of a heavenly verdict, was placed above all men, the Lord saying: Among them that are born of women there hath not risen a greater than John the Baptist. How well was it said, Among them that are born of women there is not a greater; because he himself was in all things greater than John, he who was born of a Virgin.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 851 (Nativity of S. John Baptist, Responsory vii)
+R. They made signs to his father, how he would have him called. And he asked for a writing table, and wrote, saying: * His name is John.
+V. The mouth of Zacharias was opened, and he prophesied, saying.
+R. His name is John.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 851 (Nativity of S. John Baptist, Lesson viii)
+When we have considered these things, dearly beloved, take note how much reverence, what great devotion, we ought to bestow upon this man, who, that he might be highly honoured, was foretold by the Holy Spirit, promised by an Angel, praised by the Lord, and consecrated by the perpetual glory of a holy death. For it was fitting that his mysterious birth should be followed by an admirable life; and that a death dedicated to God should close a perfect life. For these reasons, therefore, brethren, it is most fitting that to-day the Church of Christ throughout the whole world should with one accord celebrate the origins of his birth with a most joyful festival, since he, the most faithful witness, revealed to an astonished world that eternal joys were come among men.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 851 (Nativity of S. John Baptist, Responsory viii)
+R. Among them that are born of women there hath not risen a greater than John the Baptist: * For he hath prepared the way of the Lord in the desert.
+V. He came for a witness, to bear witness of the light.
+R. For he hath prepared the way of the Lord in the desert.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. For he hath prepared the way of the Lord in the desert.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 851–852 (Nativity of S. John Baptist, Lesson ix)
+!Luke 1:57
+Elisabeth's full time came that she should be delivered; and she brought forth a son. And her neighbours and her cousins heard how the Lord had shewed great mercy upon her; and they rejoiced with her.
+
+~Homily by S. Ambrose, Bishop, Bk. 2 on Luke Ch. 1
+Elisabeth brought forth a son, and her neighbours rejoiced with her. The birth of the Saints is a source of joy to many; for it is a benefit to all; for righteousness is a communal virtue. And therefore in the birth of the righteous man a token of his future life is foreshown, and the grace of the virtue-to-be is indicated by the neighbours' prophetic joy. Now it is fitting that mention should be made of the time that the prophet was in the womb, lest the presence of Mary should be passed over; but nothing is said of his childhood, for he knew not the limitations of childhood.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 852 (Nativity of S. John Baptist, Responsory ix)
+R. The Lord's forerunner cometh, of whom the Lord himself bore witness, saying: * Among them that are born of women there hath not risen a greater than John the Baptist.
+V. This is that prophet, and more than a prophet, of whom the Lord said.
+R. Among them that are born of women there hath not risen a greater than John the Baptist.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 852 (Nativity of S. John Baptist, Lesson x)
+And therefore in the Gospel we read of nothing more than his origin, the announcement, the leaping in the womb, the voice in the wilderness. For he knew not the age of childhood, who, subduing the laws of nature, transcending age, when still in his mother's womb, began with the measure of the age of the fulness of Christ. It is noteworthy that the Evangelist considered that it should be reported that many considered that the child should be called by the name of his father, Zacharias; so that you might notice that his mother would have none of the names of his kinsmen, but that one given him by the Holy Ghost which had been foretold to Zacharias by the Angel.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 852 (Nativity of S. John Baptist, Responsory x)
+R. The Angel Gabriel appeared unto Zacharias, and said to him: Thy wife Elisabeth shall bear thee a son, and thou shalt call his name John, * And many shall rejoice at his birth.
+V. He shall be great in the sight of the Lord, and shall drink neither wine nor strong drink.
+R. And many shall rejoice at his birth.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 852 (Nativity of S. John Baptist, Lesson xi)
+And indeed, being dumb, he could not tell his wife his son's name; but Elisabeth learned through prophecy what she had not learned from her husband. John, she said, is his name; that is, it is not for us to give a name to him who has already received a name from God. For he has his name, which we have acknowledged, but which we have not chosen.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 852 (Nativity of S. John Baptist, Responsory xi)
+R. He shall go before him in the spirit and power of Elias: * To turn the hearts of the fathers to the children, and the disobedient to the wisdom of the just; to make ready a people prepared for the Lord.
+V. He shall be great in the sight of the Lord, and he shall be filled with the Holy Ghost.
+R. To turn the hearts of the fathers to the children, and the disobedient to the wisdom of the just; to make ready a people prepared for the Lord.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 853 (Nativity of S. John Baptist, Lesson xii)
+To receive a name from God is one of the merits of the Saints. Thus Jacob was called Israel, because he saw God face to face. Thus our Lord Jesus was named before he was born; not the Angel, but the Father gave him his Name. Notice that the Angels declare what they hear, and not what they take upon themselves. And be not surprised that the woman declared what she did not hear, when the Holy Spirit revealed what he had told the Angel.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 853 (Nativity of S. John Baptist, Responsory xii)
+R. Thou, child, shalt be called the prophet of the Highest: * For thou shalt go before the face of the Lord to prepare his ways.
+V. To give knowledge of salvation unto his people for the remission of their sins.
+R. For thou shalt go before the face of the Lord to prepare his ways.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. For thou shalt go before the face of the Lord to prepare his ways.

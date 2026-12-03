@@ -1,0 +1,29 @@
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, pp. 191–192 (Sixth Day within the Octave of the Nativity, Lesson i; Homily by S. Ambrose, Bishop, Bk. 2 on Luke Ch. 2)
+!Luke 2:15-20
+The shepherds said one to another, Let us now go even unto Bethlehem, and see this thing which is come to pass, which the Lord hath made known unto us.
+
+~Homily by S. Ambrose, Bishop, Bk. 2 on Luke Ch. 2
+See how the shepherds come with haste, for no-one should look for Christ slothfully. See how the shepherds believe the Angel: and then can you be unwilling to believe the Father, the Son, and the Holy Ghost, the Angels and Prophets and Apostles? See how every word of the Scriptures is weighed and measured with care and purpose. They came with haste, it says, To see this Saying. For by, This Saying, when the Lord's Flesh is seen, the Word is seen, which is the Son.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 192 (Sixth Day within the Octave of the Nativity, Lesson ii)
+Think not this but a mean example offered to your belief, because shepherds are of humble station: their lack of education made their faith all the greater. The Lord sought out, not men from lecture halls and debating rooms, but simple, unlettered folk, who were incapable of embellishing and gilding what they heard. It is simplicity that is required: ambition is out of place.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 192 (Sixth Day within the Octave of the Nativity, Lesson iii)
+Do not imagine that because they were humble, the shepherds' sayings are to be made light of. Mary's faith is strengthened by them, and through them the people come together to worship God. All they that heard it wondered at those things which were told them by the shepherds. But Mary kept all these things, and pondered them in her heart. Let us learn from the chastity of the holy Virgin in all things: no less modest in speech than in body, she collected together all these proofs of the faith, and hid them in her heart.
+
+[responsory-i]
+@use proper/christmas/responsory-xi
+
+[responsory-ii]
+@use proper/nativity-sunday-within-octave/responsory-xi
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 192 (Sixth Day within the Octave of the Nativity, Responsory iii)
+R. O King of heaven, followed by such strange retinue: thou art lodged in a stable, who upholdest the world. * He lies in a manger, and reigns in heaven.
+V. Unto us is born this day in the city of David a Saviour which is Christ the Lord.
+R. He lies in a manger, and reigns in heaven.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. He lies in a manger, and reigns in heaven.
