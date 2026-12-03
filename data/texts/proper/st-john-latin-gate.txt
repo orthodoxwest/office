@@ -96,3 +96,40 @@ John the Apostle, * being cast into a caldron of boiling oil, by virtue of prote
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 814 (S. John at the Latin Gate, Lesson v)
+~From the Book by S. Jerome, Priest, Against Jovinian, Bk. 1
+John the Apostle, one of the Lord’s disciples and said to be the youngest of the Apostles, was a virgin when he first believed, and he remained a virgin. That is why our Lord loved him most, and why he lay on Jesus’ breast, and why Peter, who was a married man, did not dare to question our Lord but asked John to question him. After the Resurrection, when Mary Magdalene came and said that our Lord was risen, although both disciples ran to the sepulchre it was John who went in. When they were in the ship fishing on the lake of Genesareth and Jesus stood on the shore, while the disciples did not recognize him, the virgin alone knew the Virgin, and said to Peter: It is the Lord.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 814 (S. John at the Latin Gate, Lesson vi)
+John was an Apostle, and an Evangelist, and also a Prophet: an Apostle, for he wrote to the Churches as a teacher; an Evangelist, for he wrote one of the Gospels, which none of the other Apostles did, except Matthew; he was a Prophet, for in the Isle of Patmos, whither he had been banished by the emperor Domitian because he bore witness of the Lord, he had his vision of the Apocalypse, that contained unfathomable mysteries of things to come.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 814 (S. John at the Latin Gate, Lesson vii)
+It is told us by Tertullian that at Rome he was cast into a vessel of boiling oil, and emerged fresher and healthier than ever. His Gospel is very different from the others. Matthew begins as though writing of a man, The book of the generation of Jesus Christ, the son of David, the son of Abraham; Luke begins with the priesthood of Zacharias; Mark, with the prophecies of Malachi and Isaiah.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 814-815 (S. John at the Latin Gate, Lesson viii)
+The first has the face of a man, because of the genealogy; the second has the face of an ox, because of the priesthood: the third has the face of a lion, because of the voice crying in the wilderness, Prepare ye the way of the Lord, make his paths straight. But our John soars on high like an eagle and reaches the Father himself, saying, In the beginning was the Word, and the Word was with God, and the Word was God.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 815 (S. John at the Latin Gate, Lesson ix)
+!Matt. 20:20
+Then came to Jesus the mother of Zebedee’s children with her sons, worshipping him, and desiring a certain thing of him.
+
+~Homily by S. Jerome, Priest, Comm. on Matt. Bk. III. Ch. 20
+From whence did the mother of Zebedee’s children get this idea of the kingdom, that when the Lord said, The Son of man shall be betrayed unto the chief priests and unto the scribes, and they shall condemn him to death, and shall deliver him to the Gentiles to mock and to scourge and to crucify him; and when he has told his frightened disciples of the shame of his Passion, she was still asking for triumphant glory? I think that this is the reason for it: that after all these things the Lord said, And the third day he shall rise again. The woman thought that he would reign immediately after his Resurrection, and that the promise concerning the second advent would be fulfilled in the first; and with feminine cupidity she wanted things now, and had no thought for the future.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 815 (S. John at the Latin Gate, Lesson x)
+But when the Lord answered her petition with a question: What wilt thou? it was not from ignorance, but he spoke in that Person of his which was to be scourged and crucified. So in the case of the woman who had an issue of blood: Who touched me? And of Lazarus: Where have ye laid him? In the Old Testament too: Adam, where art thou? Again: I will go down and see what means this noise that comes to me; but that is not to say: That I may know. But the mother of Zebedee’s children made her petition through womanly error and motherly love, not knowing what she asked. Nor is it to be wondered at that she should be convicted of ignorance, since it was said that Peter desired three tabernacles to be made: Not knowing what he said.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 815-816 (S. John at the Latin Gate, Lesson xi)
+It was the mother who made the request, but the Lord replied to the disciples, well knowing that her prayer had sprung from her sons’ desire. Are ye able to drink of the cup that I shall drink of? In holy Scripture we understand by the cup his Passion, according to the words: O my Father, if it be possible, let this cup pass from me; and in the Psalm: what reward shall I give unto the Lord for all the benefits that he hath done unto me? I will receive the cup of salvation, and call upon the Name of the Lord. And he immediately reveals what cup it is to be: Right dear in the sight of the Lord is the death of his saints.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 816 (S. John at the Latin Gate, Lesson xii)
+It may be asked how the sons of Zebedee, namely, James and John, drank the cup of martyrdom, when Scripture tells us that only James the Apostle was beheaded by Herod, while John died a natural death. But we read in Church history that John, because he bore witness, was plunged into a vessel of boiling oil and from thence went forth as an athlete of Christ, and was straightway banished to the island of Patmos; thus we see that he lacked not martyrdom of soul, and that he did drink the cup of the confessors which the Three Children in the fiery furnace also drank, although the persecutor did not shed blood.

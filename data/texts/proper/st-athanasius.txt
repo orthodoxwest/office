@@ -108,3 +108,7 @@ O Lord, we beseech thee, hear the prayers which we offer thee on the solemnity o
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 805 (S. Athanasius, Lesson iii)
+Athanasius, Bishop of Alexandria, was one of the greatest champions of the Catholic religion. When he was still a deacon he checked the Arian heresy at the Council of Nicæa, and incurred such hatred from the Arians that from thenceforth they never ceased to plot against him. He was exiled, and came to Tréves in Gaul. The troubles that befell him during his banishment were amazing, while he was driven backwards and forwards over the face of the earth. As often as he was banished from his church, so often was he brought back again, by order of Pope Julius, and by the authority and decree of the Councils of Sardica and Jerusalem. Yet the Arians continued to molest him. At length, delivered by God’s providence from all these troubles and dangers, he died at Alexandria during the reign of Valens. Both his life and death were graced with miracles. He wrote many godly and inspired works to the glory of the Catholic Faith, and for forty six years piloted the Church at Alexandria, in the most saintly manner, through diverse vicissitudes.

@@ -97,3 +97,47 @@ R. God hath chosen you to him to be his inheritance, alleluia.
 #
 # [psalm-antiphon-3-vespers]
 # Vespers-only override for psalm antiphon 3.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 802 (SS. Philip and James, Lesson v)
+Philip was born at Bethsaida, and was one of the first of the twelve Apostles who were called by the Lord: it was from him that Nathaniel learned that the Messiah promised in the law had come, and Philip brought him to the Lord. His intimacy with Christ is shown by the fact that when certain of the Gentiles wished to see the Saviour they went to Philip; and the Lord, when he wished to feed the multitude in the wilderness, addressed Philip thus: Whence shall we buy bread, that these may eat? After he had received the Holy Ghost and had been allotted Scythia for his field for preaching the Gospel, he converted almost the entire population to the Christian faith. Finally, when he reached Hierapolis in Phrygia he was crucified and stoned for the name of Christ, on May 1st. His body was buried there by the Christians, but was later translated to Rome, together with that of blessed James the Apostle, and entombed in the Basilica of the Twelve Apostles.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 802 (SS. Philip and James, Lesson vi)
+James the brother of the Lord, surnamed the Just, never drank wine nor strong drink, abstained from flesh meat, and never cut his hair nor used ointments. He alone of the Apostles was permitted to enter the Holy of holies. He wore linen garments, and was so assiduous in prayer that his knees became hard as a camel’s. After the Ascension of Christ he was made Bishop of Jerusalem; the Prince of the Apostles sent to him to tell him that he had been freed from prison by an Angel.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 802 (SS. Philip and James, Lesson vii)
+When a dispute arose in the council at Jerusalem concerning the law and circumcision, James followed Peter’s opinion, and in an address to the brethren approved the calling of the Gentiles, and said that letters were to be written to the absent brethren telling them not to impose the Mosaic law on the Gentiles. The Apostle refers to him in the Epistle to the Galatians: But other of the Apostles saw I none, save James, the Lord’s brother.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 802-803 (SS. Philip and James, Lesson viii)
+James’ sanctity of life was such that men would strive with one another to try to touch the hem of his garment. At the age of ninety six, when he had governed the Church for thirty years in the most holy manner, steadfastly preaching Christ the Son of God, he was stoned and then led to the highest part of the temple and cast down. His legs were broken, and as he lay half dead he raised his hands to heaven and prayed for his persecutors with these words: Forgive them, O Lord, for they know not what they do. While he was praying he received a heavy blow on the head from a fuller’s club, and gave back his soul to God in the seventh year of Nero. He was buried near the temple, where he had been cast down. He wrote one of the seven General Epistles.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 803 (SS. Philip and James, Lesson ix)
+!John 14:1
+Jesus said unto his disciples: Let not your heart be troubled: ye believe in God, believe also in me.
+
+~Homily by S. Augustine, Bishop, Hom. 67 on S. John
+We must lift ourselves up to God, my brethren, with greater intentness, that as the words of the holy Gospel have now sounded in our ears, we may also to the best of our ability take them in with the mind. For the Lord Jesus saith: Let not your heart be troubled: ye believe in God, believe also in me. That they might not as men fear death, and therefore be troubled, he consoles them, assuring them that he also is God.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 803 (SS. Philip and James, Lesson x)
+Believe, says he, In God, and believe in me. For it follows, that if ye believe in God, ye ought also to believe in me: which would not follow, if Christ were not God. Believe in God, and believe in him to whom it is nature, not robbery, to be equal with God: for, He emptied himself, yet not losing the form of God, but, Taking the form of a servant. Ye fear death for this form of a servant: Let not your heart be troubled; the form of God shall raise that to life again.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 803 (SS. Philip and James, Lesson xi)
+But what is this that follows: In my Father’s house are many mansions, but, that they were also afraid for themselves? Wherefore it was meet to be said to them: Let not your heart be troubled. For which of them would not be afraid, when to Peter, the more confident and forward, it was said: The cock shall not crow, till thou hast denied me thrice?
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 803-804 (SS. Philip and James, Lesson xii)
+As if, then, they must perish from him, with good reason were they troubled: but when they are told: In my Father’s house are many mansions: if it were not so I would have told you. I go to prepare a place for you; they are refreshed from their perturbation, assured and confident that even after perils of temptations they shall dwell where Christ is, with God. For albeit one be stronger than another, one wiser than another, one more righteous than another, one holier than another: In the Father’s house are many mansions; none of them shall be estranged from that house: where there shall be a mansion for each according to his deserving.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 804 (SS. Philip and James, Responsory xii)
+R. Have I been so long time with you, and yet hast thou not known me, Philip? * He that hath seen me hath seen the Father, alleluia. Believest thou not that I am in the Father, and the Father in me, alleluia?
+V. Lord, shew us the Father, and it sufficeth us.
+R. He that.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. He that.
