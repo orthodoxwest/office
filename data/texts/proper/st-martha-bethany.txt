@@ -107,3 +107,43 @@
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[collect]
+# SOURCE: Supplement 1.pdf, p. 123 (St. Martha, Virgin, Collect)
+Graciously hear us, O God of our salvation: that, as we rejoice in the festival of blessed Martha thy Virgin; so we may be instructed in all godly and devout affection. Through.
+
+[lesson-v]
+# SOURCE: Supplement 1.pdf, p. 123 (St. Martha, Virgin, Lesson v)
+Martha, born of noble and wealthy parents, but more famous for her hospitality to Christ the Lord, after his Ascension into heaven, was seized by the Jews, with her brother, sister, and handmaid Marcella, and Maximinus, one of the seventy-two disciples of Christ the Lord, who had baptized all her household, and many other Christians; and put on a ship without sail or oars, and put out on the open sea for certain shipwreck:
+
+[lesson-vi]
+# SOURCE: Supplement 1.pdf, pp. 123–124 (St. Martha, Virgin, Lesson vi)
+But the ship, by God's piloting, was driven to Marseilles with all of them safe. By that miracle, and by their preaching, first the people of Marseilles, then of Aquitaine and the surrounding country, believed in Christ: and Lazarus was made Bishop of Marseilles, and Maximinus of Aquitaine.
+
+[lesson-vii]
+# SOURCE: Supplement 1.pdf, p. 124 (St. Martha, Virgin, Lesson vii)
+But Magdalene, accustomed to prayer and to being at the Lord's feet, in order to enjoy the better part which she had chosen of contemplating the heavenly beauty, betook herself to a vast cave in a very high mountain, where she lived for thirty years, apart from all contact with humanity, and daily throughout that time lifted up on high to hear the praises of the Angels in heaven.
+
+[lesson-viii]
+# SOURCE: Supplement 1.pdf, p. 124 (St. Martha, Virgin, Lesson viii)
+But Martha, having won the hearts of the people of Marseilles to a love and admiration of her remarkable charity and holiness of life, withdrew with several very virtuous women to a place remote from men; where she lived for a long time, greatly renowned for her piety and prudence, and at length, having foretold her death long before, being famous for miracles, she passed to the Lord on the twenty-ninth of July. Her body is greatly venerated at Tarascon.
+
+[lesson-ix]
+# SOURCE: Supplement 1.pdf, pp. 124–125 (St. Martha, Virgin, Lesson ix; Homily by S. Augustine, Bishop, Sermon 26 on the Lord's words)
+!Luke 10:38
+At that time: Jesus entered into a certain village: and a certain woman named Martha received him into her house. And the rest.
+
+~Homily by S. Augustine, Bishop, Sermon 26 on the Lord's words
+The words of our Lord Jesus Christ, which have just been read from the Gospel, that there is one thing towards which we should strive, when we labor in the midst of this world. But we strive still travelling, not yet remaining: still on the way, not yet in our homeland: still desiring, not yet enjoying. But let us strive, and let us strive without sloth, without ceasing, that one day we may be worthy to arrive. Martha and Mary were two sisters, both related not only in the flesh, but also in religion: both clave to the Lord, both together served the Lord as he was present in the flesh.
+
+[lesson-x]
+# SOURCE: Supplement 1.pdf, p. 125 (St. Martha, Virgin, Lesson x)
+For Martha received him, as travelers are wont to be received: and yet the handmaid received the Lord, the sick one the Saviour, the creature the Creator. But she, who was to be fed in spirit, received him to be fed in the flesh. For the Lord willed to take the form of a servant, and having taken the form of a servant, in it to be fed by servants, by condescension, not by compulsion. For this also was condescension, to let himself be fed.
+
+[lesson-xi]
+# SOURCE: Supplement 1.pdf, p. 125 (St. Martha, Virgin, Lesson xi)
+He had flesh, in which he indeed hungered and thirsted: but know ye not, that in the desert Angels ministered to his hunger? Therefore, he came to be fed because he willed to be fed. But why is this wonderful, if also he let a widow feed saint Elijah whom before he had fed by a ministering raven? Had he been short of food, when he sent him to the widow? By no means, but he chose to bless through his servant the devout widow for the kindness she showed him.
+
+[lesson-xii]
+# SOURCE: Supplement 1.pdf, pp. 125–126 (St. Martha, Virgin, Lesson xii)
+Therefore, thus was the Lord received as a guest, who came unto his own, and his own received him not: but as many as received him, to them gave he power to become the sons of God: adopting servants, and making them his children: redeeming captives, and making them fellow heirs. But let none of you perchance say: O blessed were they, who were worthy to receive Christ into their own home! Grieve not, murmur not, that thou wast born in a time when thou no longer seest the Lord in the flesh. He takes not that condescension away from thee. Inasmuch, he says, as ye have done it unto the least of these my brethren, ye have done it unto me. These few things, for lack of time, we have said about the Lord, being fed in the flesh, but feeding in the spirit.
