@@ -7,3 +7,28 @@ This kind * of evil spirit can come forth by nothing but by prayer and fasting.
 [collect-lauds]
 # SOURCE: diurnal p. 426
 We beseech thee, O Lord, let the assistance of thy loving mercy sustain our frailty: that what is wearing away by its own nature may be renewed by thy goodness.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 587-588 (September Ember Wednesday, Lesson i)
+!Mark 9:17
+One of the multitude answered and said unto Jesus: Master, I have brought unto thee my son, which hath a dumb spirit.
+
+~Homily by S. Bede the Venerable, Book 3 Ch. 8 on Mark 9
+This demoniac that our Lord healed when he came down from the mountain is described by Mark as deaf and dumb, while Matthew records that he was a lunatic. Now he is a figure of those of whom it is written, A fool changeth as the moon. These never remain in the same state, but are ever changing from one sin to another, waxing and waning. They are dumb, in that they do not confess their faith: in a measure deaf, in that they do not listen to the words of truth. Now they foam when they consume themselves in their folly: for it is the mark of imbeciles and simpletons and idiots to foam at the mouth. They gnash with their teeth when they are inflamed with violent anger: they pine away when they languish under the torpor of sloth, and live useless lives, not strengthened by any practice of virtue.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 588 (September Ember Wednesday, Lesson ii)
+One of the multitude said, I spake to thy disciples that they should cast him out, and they could not. He was finding fault with the disciples, although healing may be impossible, not through the weakness of the healers, but through lack of faith on the part of those who are to be healed, for our Lord has said, According to your faith be it unto you. He answereth them and saith, O faithless generation, how long shall I be with you? How long shall I suffer you? He who is meek and gentle, who as a lamb before the shearers did not open his mouth nor break out into angry words, is not now wearied out, but speaks as a physician would do, were he to see his patient acting against his instructions: How long am I to come to your house? How long am I to practise my skill, and order you to do one thing while you do another?
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 588-589 (September Ember Wednesday, Lesson iii)
+And he said unto them, this kind can come forth by nothing but by prayer and fasting. While teaching the Apostles how the worst kind of devil is to be driven out, he instructs all men in the way of life, for he would have us know that the gravest trials are to be overcome by prayer and fasting, whether they come from unclean spirits or from men. Moreover by this means alone can the Lord’s anger be appeased when it is kindled to avenge our sins. Now fasting is general abstinence, not only from food, but from all fleshly enticements; it is also the refraining from all evil passions. Similarly prayer, in a general sense consists not merely in the words by which we beseech the divine clemency, but in all that we do in the service of our Maker in devout faith.
+
+[responsory-i]
+@use proper/historia-september-3/responsory-ix
+
+[responsory-ii]
+@use proper/historia-september-3/responsory-x
+
+[responsory-iii]
+@use proper/historia-september-3/responsory-xi

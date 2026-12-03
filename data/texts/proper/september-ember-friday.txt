@@ -7,3 +7,28 @@ A woman * in the city, which was a sinner, stood at the Lord’s feet behind him
 [collect-lauds]
 # SOURCE: diurnal p. 426
 Grant, we beseech thee, Almighty God: that we who year by year devoutly keep these sacred observances, may please thee both in body and soul.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 589 (September Ember Friday, Lesson i)
+!Luke 7:36
+One of the Pharisees desired Jesus that he would eat with him. And he went into the Pharisee’s house, and sat down to meat.
+
+~Homily by S. Gregory the Great, Hom. 33 on the Gospels
+What is meant by the Pharisee, arrogant with false righteousness, but the people of the Jews; what by the woman which was a sinner coming and weeping at the Lord’s feet, but the converted Gentiles? She came with her alabaster box, poured out the ointment, stood behind him at his feet, washed his feet with tears, wiped them with her hair, and she did not cease to kiss those feet which she was anointing and wiping. We, then, are signified by that woman, if after we have sinned we return to the Lord with our whole heart and follow the example of her penitent grief. And what is meant by the ointment, except the savour of a good report? Whence Paul also says, We are unto God a sweet savour of Christ in every place.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 589 (September Ember Friday, Lesson ii)
+If then by righteous deeds we sprinkle the Church with the savour of a good report, what do we but pour out ointment on the Lord’s body? But the woman stood behind Jesus’ feet: we stood confronting the Lord’s feet when we were standing in sin, opposed to his ways. But if after sinning we are converted to true penitence, then we are now standing behind his feet: for we follow the footsteps of him whom we had been assailing. The woman washed his feet with tears, and we also do this, if we show compassion on any of the least of the Lord’s members, if we share the sufferings of his saints in tribulation, if we make their sorrows our own.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 589-590 (September Ember Friday, Lesson iii)
+Therefore we wipe the Lord’s feet with our hair when out of charity we share the sufferings of his saints, and also help them with things of our own of which we have no need; because the mind moved by compassion shows its sympathy with sorrow by the bounty which it bestows. And he washes the Redeemer’s feet but does not wipe them with his hair who shares his neighbour’s sorrow, but yet does not help with things of which he has no need. He weeps and does not wipe, who utters certain words of sorrow but does not remove the source of grief by ministering what is lacking. The woman kissed the feet that she was wiping. And we also shall do the same if we love with a good zeal those whom we support with our almsgiving: if our neighbour’s needs be not a burden to us; if his wants, which we supply, become not onerous to us; and if, as our hand bestows the needful help, our soul be not slothful in love.
+
+[responsory-i]
+@use proper/historia-september-3/responsory-v
+
+[responsory-ii]
+@use proper/historia-september-3/responsory-vi
+
+[responsory-iii]
+@use proper/historia-september-3/responsory-vii

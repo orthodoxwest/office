@@ -1,3 +1,57 @@
 [magnificat-antiphon-first]
 # SOURCE: Antiphons on the Magnificat for Saturday Vespers Throughout the Year.docx, p. 5 (Omnis sapientia)
 All wisdom * cometh from the Lord, and is with him for ever; and is before the ages.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, pp. 545-546 (Sundays in August, Responsory i)
+@use proper/historia-august-1/responsory-i
+
+[responsory-ii]
+@use proper/historia-august-1/responsory-ii
+
+[responsory-iii]
+@use proper/historia-august-1/responsory-iii
+
+[responsory-iv]
+@use proper/historia-august-1/responsory-iv
+
+[responsory-v]
+@use proper/historia-august-1/responsory-v
+
+[responsory-vi]
+@use proper/historia-august-1/responsory-vi
+
+[responsory-vii]
+@use proper/historia-august-1/responsory-vii
+
+[responsory-viii]
+@use proper/historia-august-1/responsory-viii
+
+[responsory-ix]
+@use proper/historia-august-1/responsory-ix
+
+[responsory-x]
+@use proper/historia-august-1/responsory-x
+
+[responsory-xi]
+@use proper/historia-august-1/responsory-xi
+
+[responsory-xii]
+@use proper/historia-august-1/responsory-xii
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 578 (III Sunday in August, Lesson v)
+~From the Book of Offices by S. Ambrose, Bishop, Ch. 28
+Great is the splendour of justice: for being brought into being for others rather than for itself, it assists our sense of unity and fellowship. It maintains its high estate, so that it holds all things in subjection to its ruling, affords help to others, brings wealth, refuses not service, undertakes perils not its own. Who would not long to hold fast this stronghold of virtue, unless he were weakening it by previous avarice and turning aside the strength of this mighty virtue. For so long as we are eager to increase our riches, heap up money, seize lands for our possessions, take the lead by our wealth, we strip ourselves of the idea of justice, and let go the service we owe to all men.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 578 (III Sunday in August, Lesson vi)
+The greatness of justice may be seen in this: that exception is allowed it neither for places, nor for persons, nor for times. It is even preserved for those who are our enemies. So that if either place or date for a battle is fixed with our enemies, it would be thought contrary to justice to anticipate it either in time or place. For it is of importance whether a man is captured in the course of battle and violent contest, or by means of some unfair advantage or external happening.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 578 (III Sunday in August, Lesson vii)
+If, therefore, justice prevails even in war, how much more ought it to be preserved in peace? The foundation, therefore, of justice, is faith; and he who, being just, accuses himself, sets justice above faith. For then his justice is manifest if he acknowledges the truth.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 578 (III Sunday in August, Lesson viii)
+Finally, the Lord said by Isaiah, I lay in Sion a foundation stone; that is, Christ the foundation of the Church. For the faith of all is Christ: but the Church is a kind of prototype of justice, a right shared by all men. In fellowship it prays, in fellowship it works, in fellowship it is tempted. In short, the man who denies his own self is himself just, himself worthy of Christ. And for that reason Paul also set Christ as the foundation, that upon him he might place the works of justice: for faith is the foundation.
