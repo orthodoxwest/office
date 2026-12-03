@@ -762,7 +762,7 @@ fn render_block(text: &str, mode: Mode, short_responsory: bool) -> String {
                 flush(&mut sb, &mut prose, &mut prose_blocks, &mut pending_gap);
                 emit_gap(&mut sb, &mut pending_gap);
                 sb.push_str(&format!(
-                    "<p class=\"response-line short-responsory-opening\"><span class=\"sr-only\">Responsory. </span><span class=\"sigil-text\">{}</span></p>",
+                    "<p class=\"response-line short-responsory-opening\"><span class=\"sigil-text\">{}</span></p>",
                     chant_line_html(&line.text)
                 ));
                 continue;
