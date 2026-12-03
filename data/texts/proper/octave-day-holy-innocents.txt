@@ -13,6 +13,10 @@ These are they * which were not defiled with women; for they are virgins: and th
 [collect]
 @use proper/holy-innocents/collect
 
+[hymn-matins]
+# SOURCE: St. Benedict Breviary.pdf, p. 213 (Octave of the Holy Innocents: "Invitatory & Hymn of Feast, p. 177")
+@use proper/holy-innocents/hymn-matins
+
 # [psalm-antiphon]
 # Single antiphon for all five psalms (fallback when psalm-antiphon-N is absent).
 #

@@ -256,11 +256,17 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
         // Headed by its Latin first line, as Lauds' and Vespers' hymns are.
         let mut text = text_of(t, hymn_ref);
         let mut hymn_refs = vec![hymn_ref.to_string()];
-        // A Common's hymn takes the day's ending; Paschaltide's Commons print their own.
+        // A Common's hymn takes the day's ending, unless the Breviary keeps its own; Paschaltide's
+        // Commons print their own, with the Ascensiontide ending from Ascension until Pentecost.
         if hymn_proper.is_none()
-            && !paschal
             && common_matins_hymn(day).is_some()
-            && let Some((with_ending, dox_ref)) = crate::engine::common_hymn_with_days_ending(day, &text, t)
+            && let Some((with_ending, dox_ref)) = if paschal {
+                ascensiontide_common_hymn(day, hymn_ref, &text, moveable, t)
+            } else if FIXED_ENDING_COMMON_HYMNS.contains(&hymn_ref) {
+                None
+            } else {
+                crate::engine::common_hymn_with_days_ending(day, &text, t)
+            }
         {
             text = with_ending;
             hymn_refs.push(dox_ref);
@@ -1532,6 +1538,42 @@ fn common_matins_invitatory(day: &Day) -> Option<&'static str> {
         Category::BlessedVirgin => Some("ordinary/matins/invitatory-common-bvm"),
         Category::Lord | Category::Angel | Category::Feria | Category::Sunday => None,
     }
+}
+
+/// The Common hymns whose ending "is never changed" (St. Benedict Breviary pp. 33*, 53*): the
+/// Apostles' and the Many Martyrs' *Aeterna Christi munera* keep it in Christmastide, through the
+/// Epiphany's Octave and in Paschaltide. St John's day (p. 175) and his Octave Day take the
+/// Apostles' hymn as the Common prints it, where St Stephen's (p. 166) says "with Christmas Doxology".
+const FIXED_ENDING_COMMON_HYMNS: [&str; 2] = ["ordinary/matins/hymn-common-apostles", "ordinary/matins/hymn-common-martyrs"];
+
+/// Paschaltide's Common hymns that the Breviary ends "From Ascension until Pentecost" with
+/// "All glory, Lord, to thee we pay, Ascending o'er the stars today" (Apostles p. 41*, One Martyr
+/// p. 62*); the Many Martyrs' keeps its own (p. 62*: "in the former case with Doxology").
+const ASCENSIONTIDE_ENDING_COMMON_HYMNS: [&str; 2] = ["ordinary/matins/hymn-common-apostles-pt", "ordinary/matins/hymn-common-martyr-pt"];
+const ASCENSIONTIDE_HYMN_ENDING: &str = "seasonal/easter/hymn-doxology-ascension";
+
+/// A Paschaltide Common hymn with its Ascensiontide ending, from Ascension Day until Pentecost.
+fn ascensiontide_common_hymn(
+    day: &Day,
+    hymn_ref: &str,
+    hymn: &str,
+    moveable: Option<&MoveableDates>,
+    t: &OfficeTexts,
+) -> Option<(String, String)> {
+    if !ASCENSIONTIDE_ENDING_COMMON_HYMNS.contains(&hymn_ref) {
+        return None;
+    }
+    let computed;
+    let m = match moveable {
+        Some(m) => m,
+        None => {
+            computed = MoveableDates::compute(day.date.year());
+            &computed
+        }
+    };
+    let ending = t.get(ASCENSIONTIDE_HYMN_ENDING);
+    (day.date >= m.ascension && day.date < m.pentecost && !ending.is_empty())
+        .then(|| (crate::engine::substitute_hymn_doxology(hymn, ending), ASCENSIONTIDE_HYMN_ENDING.to_string()))
 }
 
 fn common_matins_hymn(day: &Day) -> Option<&'static str> {
