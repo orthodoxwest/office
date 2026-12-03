@@ -9,3 +9,23 @@ Then said the lord * unto the servant, Pay me that thou owest. The servant there
 [magnificat-antiphon]
 # SOURCE: monastic diurnal, p. 440 (XXI Sunday after Pentecost)
 Thou wicked servant, * I forgave thee all that debt, because thou desiredst me: shouldest not thou also have had compassion on thy fellow-servant, even as I had pity on thee, alleluia.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 666 (XXII Sunday after Trinity / XXI after Pentecost, Lesson ix)
+!Matt. 18:21
+Peter said unto Jesus: Lord, how oft shall my brother sin against me, and I forgive him?
+
+~Homily by S. Jerome, Priest, Comm. on Matt. Ch. 18
+The Syrians, and more especially the Palestinians, are wont to illustrate every discourse with a parable; so that the listeners may grasp by means of comparison and example what they are not able to grasp by means of bare precept. Therefore the Lord instructs Peter under the figure of a lord and king, and his servant who owed his lord ten thousand talents and who sought and obtained pardon; thus teaching Peter that he also should forgive his fellow-servants their lesser offences.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 666 (XXII Sunday after Trinity / XXI after Pentecost, Lesson x)
+For if that lord and king so readily forgave his debtor-servant the ten thousand talents, how much more readily should servants forgive their fellow servants their lesser tresspasses? To make this plainer, we will give an example: if any of us were to commit adultery, or murder, or sacrilege; then these greater crimes, signified by the ten thousand talents, would be forgiven us if we sought pardon, provided that we also forgave lesser tresspasses.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 666 (XXII Sunday after Trinity / XXI after Pentecost, Lesson xi)
+But if we refuse to be pacified after receiving a slight, and keep up an endless quarrel because of an unkind word; would it not seem right to send us back to prison, and, according to the example that we have here set forward, to give us no pardon for our greater sins?
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 666–667 (XXII Sunday after Trinity / XXI after Pentecost, Lesson xii)
+So likewise shall my heavenly Father do also unto you if ye from your hearts forgive not every one his brother their trespasses. A terrible sentence, if the judgment of God may be turned and changed according to our mental attitude: if we will not forgive little things to our brethren, we shall not be forgiven grievous things by God. And because some one might say: I have nothing against him, he knows what he has done, and God will judge him; what he chooses to do is not my business, I myself have forgiven him: because of this, the Lord confirms his sentence, and removes the likelihood of any such false peace, saying: If ye from your hearts forgive not every one his brother their trespasses.

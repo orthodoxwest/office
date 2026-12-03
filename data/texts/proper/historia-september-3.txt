@@ -1,3 +1,93 @@
 [magnificat-antiphon-first]
 # SOURCE: Antiphons on the Magnificat for Saturday Vespers Throughout the Year.docx, p. 6 (Ne reminiscaris)
 Remember not, * Lord, our offences, nor the offences of our forefathers; neither take thou vengeance of our sins.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 547-548 (III Sunday in September, Responsory i)
+R. I entreat thee, O Lord, that thou wouldest take away from me this reproach, or take me out of the earth. * Remember not mine offences nor the offences of my fathers, neither take thou vengeance of my sins; for thou, O Lord, art a Redeemer unto all that hope in thee.
+V. O Lord, thou art just, and all thy works and all thy ways are mercy and truth. Remember me, and look on me, O Lord.
+R. Remember.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 548 (III Sunday in September, Responsory ii)
+R. Bless the Lord thy God alway, and desire of him that thy ways may be directed, * And that all thy paths and counsels may prosper.
+V. Seek faithfully and with all thy strength to do such things as please him.
+R. And that all.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 548 (III Sunday in September, Responsory iii)
+R. Fear not, my son, that we are made poor: * For thou hast much wealth if thou fear God.
+V. Depart from all sin, and do that which is pleasing in his sight.
+R. For thou.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 548 (III Sunday in September, Responsory iv)
+R. Be mindful of the Lord our God all thy days, * And let not thy will be set to sin, or to transgress his commandments.
+V. Give alms of thy substance, neither turn thy face from any poor.
+R. And let.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And let.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 548 (III Sunday in September, Responsory v)
+R. Why hast thou sent away our son? Is he not the staff of our hand? Be not greedy to add money to money: * But let it be as refuse in respect of our child.
+V. Now care I for nothing, my son, since I have let thee go, the light of mine eyes.
+R. But let.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 548 (III Sunday in September, Responsory vi)
+R. Bless the God of heaven, * And praise him for the things which he hath done unto you in the sight of all that live.
+V. Bless him and magnify him for ever, and speak of all his marvellous works.
+R. And praise.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 548 (III Sunday in September, Responsory vii)
+R. Now therefore give God thanks: for I go up to him that sent me. * Bless God, praise him and magnify him.
+V. Praise him for the things which he hath done unto you in the sight of all that live.
+R. Bless.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 548 (III Sunday in September, Responsory viii)
+R. Prayer is good with fasting and alms: * For alms shall purge away all sin.
+V. They that exercise them shall find mercy and eternal life.
+R. For alms.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. For alms.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 548 (III Sunday in September, Responsory ix)
+R. We have heard of the tribulation of those cities, which they have suffered, and we have fainted. Fear and confusion of mind are fallen upon us. Even the mountains will not give us a refuge. * Lord, have mercy.
+V. We have sinned with our forefathers, we have done unjustly and wrought iniquity.
+R. Lord.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 548 (III Sunday in September, Responsory x)
+R. Hearken, my sons, to your father: serve the Lord in truth, and seek diligently to do that which is pleasing unto him, and command your sons. * That they exercise righteousness and alms.
+V. That they be mindful of God, and bless him at all times, in truth and in all his power.
+R. That they.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 549 (III Sunday in September, Responsory xi)
+R. Blessed art thou of the Most High God, which hath this day brought to nought the enemies of thy people: * God turn these things to thee for a perpetual praise.
+V. Blessed be the Lord God, who hath created the heavens and the earth, which hath directed thee this day.
+R. God turn.
+
+[responsory-xii]
+@use seasonal/pentecost/responsory-xii
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 586-587 (III Sunday in September, Lesson v)
+~Sermon by S. Leo the Great, Sermon 94: On the September Fast
+I well know, dearly beloved, that most of you are devout in observing those things that pertain to the Christian faith, so that there is no need to urge you on with exhortations. For that which ancient tradition has decreed and custom has confirmed is neither passed over in instruction nor overlooked by piety. But since it is the part of our priestly office to encourage all our children who are gathered under our care, in that which is conducive to the welfare both of beginners and of the advanced, who are all equally dear to us; we urge you all to celebrate with lively faith, by means of discipline of soul and body, the fast that accompanies the return of the month of September.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 587 (III Sunday in September, Lesson vi)
+For this reason is the observance of the four Ember Seasons ordained, that, as these seasons come round again in the course of the year, we may realize how unceasingly we need to be purified; how, as long as we are tossed about by the changing fortunes of this life, there is ever need of fresh cleansing; that thus the sin which we have contracted through the weakness of the flesh and through evil desires, may be washed out by fasting and almsgiving.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 587 (III Sunday in September, Lesson vii)
+Let us hunger a little, dearly beloved, and take something from our accustomed fare, that it may be used to help the poor. Let the conscience of the charitable be gladdened with the fruit of generous giving, and while you give joyfully you will receive gladness from that giving. The love of thy neighbour is the love of God; of God who placed the fulness of the Law and the Prophets in this unity of twofold charity. So that no one should have any doubt as to the fact that in giving to man he is making an offering to God; our Lord and Saviour declared, when he was speaking of succouring the poor, In that ye have done it unto one of the least of these my brethren, ye have done it unto me.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 587 (III Sunday in September, Lesson viii)
+Therefore let us fast on Wednesday and Friday: and on Saturday let us keep vigil at the shrine of blessed Peter the Apostle: believing that we shall be aided by his prayers, so that by our fasting and devotion we may please the most merciful God.

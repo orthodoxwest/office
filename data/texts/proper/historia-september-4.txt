@@ -1,3 +1,93 @@
 [magnificat-antiphon-first]
 # SOURCE: Antiphons on the Magnificat for Saturday Vespers Throughout the Year.docx, p. 7 (Adonai)
 Adonai, * Lord God Almighty, great and wonderful, who hast given salvation by the hand of a woman; hear, we beseech thee, the prayers of thy servants.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 549 (IV Sunday in September, Responsory i)
+R. Adonai, Lord God Almighty, great and wonderful, who hast given salvation by the hand of a woman, * Hear, we beseech thee, the prayers of thy servants.
+V. Blessed art thou, O Lord, who failest none that put their trust in thee, and humblest such as boast in their own strength.
+R. Hear.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 549 (IV Sunday in September, Responsory ii)
+R. We have heard of the tribulation of those cities, which they have suffered, and we have fainted. Fear and confusion of mind are fallen upon us. Even the mountains will not give us a refuge. * Lord, have mercy.
+V. We have sinned with our forefathers, we have done unjustly and wrought iniquity.
+R. Lord.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 549 (IV Sunday in September, Responsory iii)
+R. Blessed art thou of the Most High God, which hath this day brought to nought the enemies of thy people: * God turn these things to thee for a perpetual praise.
+V. Blessed be the Lord God, who hath created the heavens and the earth, which hath directed thee this day.
+R. God turn.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 549 (IV Sunday in September, Responsory iv)
+R. Ye which be upon the watch towers, open the gates: the Almighty Lord hath shewed strength: * And hath gotten the victory over our enemies.
+V. Praise the Lord our God, who hath not forsaken them that hoped in him.
+R. And hath.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And hath.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 549 (IV Sunday in September, Responsory v)
+R. We know none other God, therefore we trust that * He will not despise us, nor any of our nation.
+V. Let us wait for salvation of him, and call upon him to help us.
+R. He will.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 549 (IV Sunday in September, Responsory vi)
+R. O Lord, Ruler of the heavens and the earth, Creator of the waters, King of every creature, * Graciously hear the prayers of thy servants.
+V. Thou, O Lord, who hearest the prayers of the humble and meek.
+R. Graciously.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 549-550 (IV Sunday in September, Responsory vii)
+R. O Lord God, that breakest the battles from of old, lift up thine arm against the Gentiles that devise evil against thy people. * And let thy right hand be glorified in us.
+V. Throw down their strength in thy power, and bring down their force in thy wrath.
+R. And let.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 550 (IV Sunday in September, Responsory viii)
+R. I have had no hope in any other but in thee, O God of Israel, who art angry, and wilt again shew mercy, * And forgivest all the sins of men when they are in affliction.
+V. O Lord God, maker of heaven and earth, look upon our low estate.
+R. And forgivest.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And forgivest.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 550 (IV Sunday in September, Responsory ix)
+R. Strengthen me, O Lord, for good: * Put thou in my mouth clear and well-sounding words.
+V. O Lord, King of all forces, turn back their device upon themselves.
+R. Put thou.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 550 (IV Sunday in September, Responsory x)
+R. Remember me for good, O Lord God, * And put not away my works of mercy, which I have wrought in the house of my God and in the times of his solemn rites.
+V. Remember me, O Lord my God.
+R. And put.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 550 (IV Sunday in September, Responsory xi)
+R. Praise ye the Lord our God, who hath not forsaken them that put their trust in him, and hath filled me with his loving-kindness, * Which he promised to the house of Israel.
+V. Put your trust in him, for he is good, and his mercy endureth for ever.
+R. Which he.
+
+[responsory-xii]
+@use seasonal/pentecost/responsory-xii
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 592 (IV Sunday in September, Lesson v)
+~From the Book by S. Ambrose, Bishop, On Elijah and Fasting, Ch. 9
+The mighty are forbidden to drink wine, lest they drink and forget wisdom. Those rulers did drink wine, even to drunkenness, who were eager to surrender to Holofernes, the chief captain of the army of the Assyrians: but the woman Judith drank not, but fasted all the days of her widowhood, save on the solemn feast days. Armed with this weapon, she went forth and foiled the whole Assyrian army. Strong in the counsel of sobriety, she beheaded Holofernes, preserved her honour, and gained the victory.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 592 (IV Sunday in September, Lesson vi)
+For this woman, girded with fasting, went forth into the enemy’s camp; Holofernes lay deadened with wine, so that he could not feel the wounding blow. Therefore one woman’s fasting overthrew the innumerable hosts of the Assyrians. Esther also became fairer through fasting: for the Lord increases the grace of the sober-minded. She delivered her whole race, that is, all the Jewish people, from the bitterness of persecution, for she made even the king subject to herself.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 592-593 (IV Sunday in September, Lesson vii)
+Therefore when Esther fasted for three days and washed her body with water, she won greater favour and procured vengeance. But Haman, when he boasted at the royal banquet, paid the price of his drunkenness while still indulging in it. Fasting is, therefore, the sacrifice of reconciliation and the increase of power, for it makes even women mightier by the growth of grace.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 593 (IV Sunday in September, Lesson viii)
+Fasting knows not usury, has no part with the extortioner: the table of fasting does not savour of usury. But yet fasting gives grace to those who partake of it: food gives more pleasure when taken in hunger, though when it is frequently served it becomes distasteful; and when it is constantly served it is not desired at all. Fasting is the sauce for food: the keener the appetite, the more is the meal enjoyed.

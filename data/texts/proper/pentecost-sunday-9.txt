@@ -13,3 +13,40 @@ Is it not written, * Mine house shall be called an house of prayer for all peopl
 [magnificat-antiphon-first]
 # SOURCE: Antiphons on the Magnificat for Saturday Vespers Throughout the Year.docx, p. 3 (Dum tolleret)
 When the Lord took up Elijah * by a whirlwind into heaven, Elisha cried, saying: My father, the chariot of Israel and the horses thereof.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 569 (VIII Sunday after Trinity / IX after Pentecost, Lesson v)
+~Sermon by S. Augustine, Bishop, Appendix, Sermon 40 on the Old Testament
+In the lessons that are being read on these days, beloved brethren, I have often warned you against following the letter that killeth and forsaking the spirit that giveth life. For thus said the Apostle, For the letter killeth, but the spirit giveth life. If we are content to understand only the literal words that we hear, then we receive little or no edification at all from the lessons from Holy Scripture.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 569 (VIII Sunday after Trinity / IX after Pentecost, Lesson vi)
+All these accounts that are read do but reveal the types and images of what was to come. In the Jews these things were denoted figuratively; in us, by the grace of God, they have been fulfilled. For blessed Elijah was a type of our Lord and Saviour. Just as Elijah suffered persecution from the Jews, so was our Lord, the true Elijah, rejected and despised by those same Jews.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 569 (VIII Sunday after Trinity / IX after Pentecost, Lesson vii)
+Elijah left his people; and Christ departed from the synagogue. Elijah went away into the wilderness; and Christ comes into the world. Elijah was fed in the desert through the ministration of ravens; and Christ is refreshed in the desert of this world by the faith of the Gentiles.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 569 (VIII Sunday after Trinity / IX after Pentecost, Lesson viii)
+Those ravens who ministered to blessed Elijah at the Lord's command are a figure of the Gentile peoples. And therefore it is said of the Gentile Church, I am black but comely, O ye daughters of Jerusalem. Why is the Church black but comely? She is black by nature, comely through grace. Why black? Behold, I was shapen in wickedness, and in sin hath my mother conceived me. Why comely? Thou shalt purge me with hyssop, and I shall be clean: thou shalt wash me, and I shall be whiter than snow.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 648 (X Sunday after Trinity / IX after Pentecost, Lesson ix)
+!Luke 19:41, 42
+When Jesus was come near Jerusalem, he beheld the city, and wept over it, saying, If thou hadst known, even thou, at least in this thy day, the things which belong unto thy peace!
+
+~Homily by S. Gregory the Great, Homily 39 on the Gospels
+No one who has read of the destruction of Jerusalem by the Roman rulers Vespasian and Titus can be unaware that the Lord, when he wept over Jerusalem, was describing this overthrow. For the Roman rulers are referred to when it is said, For the days shall come upon thee, that thine enemies shall cast a trench about thee.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 648 (X Sunday after Trinity / IX after Pentecost, Lesson x)
+And then what follows, And they shall not leave in thee one stone upon another, is even now witnessed to in the changed site of that city, which is now built in the place outside the gates where the Lord was crucified; whereas the ancient city was razed to the ground.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 648 (X Sunday after Trinity / IX after Pentecost, Lesson xi)
+We are then told what that sin of hers was, which brought upon her the punishment of destruction: Because thou knewest not the time of thy visitation. For the very Creator of men vouchsafed to visit her through the mystery of his Incarnation. But she was in no mind to fear and love him. Whence also the Prophet, rebuking the hardness of the human heart, brings the birds of the air to bear witness, saying, The stork in the heaven knoweth her appointed times; and the turtle and the crane and the swallow observe the time of their coming; but my people know not the judgment of the Lord.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 648 (X Sunday after Trinity / IX after Pentecost, Lesson xii)
+Our Redeemer wept over the ruin of the unfaithful city before that city was herself aware that it was coming. Rightly does the Lord tell her, as he weeps, If thou hadst known, even thou; meaning, Thou too wouldest weep, instead of rejoicing in ignorance of your approaching fate. Whence it follows, At least in this thy day, the things which belong unto thy peace. For, while she was giving herself up to the pleasures of the flesh, she did have in her day those things which should have been for her peace.

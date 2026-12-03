@@ -1,3 +1,56 @@
 [magnificat-antiphon-first]
 # SOURCE: Antiphons on the Magnificat for Saturday Vespers Throughout the Year.docx, p. 8 (Exaudiat Dominus)
 God be gracious unto you, * and hear your prayers, and be at one with you: and the Lord our God never forsake you in time of trouble.
+
+[responsory-i]
+@use proper/historia-october-1/responsory-i
+
+[responsory-ii]
+@use proper/historia-october-1/responsory-ii
+
+[responsory-iii]
+@use proper/historia-october-1/responsory-iii
+
+[responsory-iv]
+@use proper/historia-october-1/responsory-iv
+
+[responsory-v]
+@use proper/historia-october-1/responsory-v
+
+[responsory-vi]
+@use proper/historia-october-1/responsory-vi
+
+[responsory-vii]
+@use proper/historia-october-1/responsory-vii
+
+[responsory-viii]
+@use proper/historia-october-1/responsory-viii
+
+[responsory-ix]
+@use proper/historia-october-1/responsory-ix
+
+[responsory-x]
+@use proper/historia-october-1/responsory-x
+
+[responsory-xi]
+@use proper/historia-october-1/responsory-xi
+
+[responsory-xii]
+@use proper/historia-october-1/responsory-xii
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 601 (IV Sunday in October, Lesson v)
+~From the Treatise by S. John Chrysostom on Psalm 44
+We have heard with our ears, O God, our fathers have told us: what thou hast done in their time of old. A prophet speaks this Psalm, yet he is not speaking in his own person, but in that of the Maccabees, declaring and predicting what was to come to pass in their day. For such are the prophets: they run through all time, past, present and future.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 601–602 (IV Sunday in October, Lesson vi)
+But we must first say who the Maccabees were, and what they did and suffered, to make plainer the things that are here set forth. When Antiochus, surnamed Epiphanes, invaded Judaea, and laid waste all the land, and forced many then living there to transgress the laws of their fathers; the Maccabees remained uncontaminated under these trials.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 602 (IV Sunday in October, Lesson vii)
+And when war pressed hard, and they were unable to do anything to help themselves, then they went into hiding: and this the Apostles also did. For they did not always rush into the face of danger, but sometimes they withdrew by flight and by hiding.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 602 (IV Sunday in October, Lesson viii)
+But after a short respite, like eager whelps leaping from their caves and springing from their lairs, they resolved no longer to look to their own safety, but from thenceforth to save as many of their nation as they could: and going into the city and all the country round about, they gathered together as many as they could find who were yet strong and steadfast; and many also that were oppressed and fallen, and these they restored to their former state, and persuaded them to return to the law of their fathers.

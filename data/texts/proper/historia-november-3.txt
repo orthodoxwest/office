@@ -1,3 +1,110 @@
 [magnificat-antiphon-first]
 # SOURCE: Antiphons on the Magnificat for Saturday Vespers Throughout the Year.docx, p. 10 (Muro tuo)
 Encompass us, * O Lord, with thine impregnable wall: and with the arms of thy power defend us alway, O our God.
+
+[responsory-i]
+@use proper/historia-november-1/responsory-i
+
+[responsory-ii]
+@use proper/historia-november-1/responsory-ii
+
+[responsory-iii]
+@use proper/historia-november-1/responsory-iii
+
+[responsory-iv]
+@use proper/historia-november-1/responsory-iv
+
+[responsory-v]
+@use proper/historia-november-1/responsory-v
+
+[responsory-vi]
+@use proper/historia-november-1/responsory-vi
+
+[responsory-vii]
+@use proper/historia-november-1/responsory-vii
+
+[responsory-viii]
+@use proper/historia-november-1/responsory-viii
+
+[responsory-ix]
+@use proper/historia-november-1/responsory-ix
+
+[responsory-x]
+@use proper/historia-november-1/responsory-x
+
+[responsory-xi]
+@use proper/historia-november-1/responsory-xi
+
+[responsory-xii]
+@use proper/historia-november-1/responsory-xii
+
+[responsory-i-monday]
+@use proper/historia-november-1/responsory-i-monday
+
+[responsory-ii-monday]
+@use proper/historia-november-1/responsory-ii-monday
+
+[responsory-iii-monday]
+@use proper/historia-november-1/responsory-iii-monday
+
+[responsory-i-tuesday]
+@use proper/historia-november-1/responsory-i-tuesday
+
+[responsory-ii-tuesday]
+@use proper/historia-november-1/responsory-ii-tuesday
+
+[responsory-iii-tuesday]
+@use proper/historia-november-1/responsory-iii-tuesday
+
+[responsory-i-wednesday]
+@use proper/historia-november-1/responsory-i-wednesday
+
+[responsory-ii-wednesday]
+@use proper/historia-november-1/responsory-ii-wednesday
+
+[responsory-iii-wednesday]
+@use proper/historia-november-1/responsory-iii-wednesday
+
+[responsory-i-thursday]
+@use proper/historia-november-1/responsory-i-thursday
+
+[responsory-ii-thursday]
+@use proper/historia-november-1/responsory-ii-thursday
+
+[responsory-iii-thursday]
+@use proper/historia-november-1/responsory-iii-thursday
+
+[responsory-i-friday]
+@use proper/historia-november-1/responsory-i-friday
+
+[responsory-ii-friday]
+@use proper/historia-november-1/responsory-ii-friday
+
+[responsory-iii-friday]
+@use proper/historia-november-1/responsory-iii-friday
+
+[responsory-i-saturday]
+@use proper/historia-november-1/responsory-i-saturday
+
+[responsory-ii-saturday]
+@use proper/historia-november-1/responsory-ii-saturday
+
+[responsory-iii-saturday]
+@use proper/historia-november-1/responsory-iii-saturday
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 618 (III Sunday in November, Lesson v)
+~From the Book by S. Athanasius, Bishop, To Virgins
+If men should come to you and say: Do not fast often, lest it weaken your health; neither believe them nor listen to them: for it is the enemy who is suggesting this to you, through them. Remember how it is written, that when the Three Children, and Daniel, and other youths were led away captive by Nebuchadnezzar king of Babylon, and were ordered to eat the food and to drink the wine from the king's table; Daniel and the Three Children purposed not to be defiled in this way, but said to the eunuch who had charge of them: Give us of the seeds of the earth, and we shall eat. But the eunuch said to them: I fear my lord the king, who hath appointed your meat and your drink: for why should he see your faces worse liking than the children which are of your sort? then shall ye make me endanger my head to the king.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 618 (III Sunday in November, Lesson vi)
+Then they said to him: Prove thy servants ten days, and give us of the seeds of the earth. And he gave them pulse to eat, and water to drink; and he brought them in before the king, and their countenances appeared fairer than all the children which did eat the food from the king's table. Do you see, now, what fasting does? It heals diseases, it dries up bodily humours, it puts devils to flight, it banishes evil thoughts, it restores clarity of mind, it purifies the heart, it sanctifies the body; and finally, it leads men to the throne of God.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 618-619 (III Sunday in November, Lesson vii)
+Do not think this an idle saying: you have a testimony to its truth in the Gospels, put forward by our Saviour. For when his disciples asked him how unclean spirits were to be cast out, the Lord answered: This kind can come forth by nothing, but by prayer and fasting. If anyone is vexed by an unclean spirit, if he bear this in mind, and use this remedy, fasting, I say, then the evil spirit will immediately be vanquished, in dread of the power of fasting. For devils are greatly delighted by surfeiting, drunkenness, and bodily indulgence.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 619 (III Sunday in November, Lesson viii)
+Great is the power of fasting, and great and glorious are the things that are done thereby. How else could men perform such wonders, and how else is it that God, through them, bestows health on the sick? Clearly it is by means of their spiritual wrestlings and humility of soul, and their good conversation. For fasting is the food of Angels, and those who make use of it will come to be numbered with the Angels.

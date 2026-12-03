@@ -13,3 +13,40 @@ He hath done all things well: * he maketh both the deaf to hear, and the dumb to
 [magnificat-antiphon-first]
 # SOURCE: Antiphons on the Magnificat for Saturday Vespers Throughout the Year.docx, p. 4 (Obsecro, Domine, memento)
 I beseech thee, O Lord, * remember now how I have walked before thee in truth and with a perfect heart, and have done that which is good in thy sight.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, pp. 572-573 (X Sunday after Trinity / XI after Pentecost, Lesson v)
+~From the Exposition by S. Jerome, Priest, of the Prophet Isaiah, Bk. 11 Ch. 38
+Lest Hezekiah should be exalted in heart after his amazing triumphs and victory in the midst of the captivity, he was visited with bodily sickness and told that he was going to die; this was so that he might turn to the Lord and implore him to avert this sentence. We read of the same thing in the prophet Jonah, and David also was threatened in this way: the things that were foretold did not come to pass, not that God changes his sentence, but he acts in this way to summon man to self-knowledge. For the Lord repenteth him of the evil.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 572-573 (X Sunday after Trinity / XI after Pentecost, Lesson vi)
+And Hezekiah turned his face to the wall, because he was unable to go to the temple. Either he turned his face towards the wall of the temple, since Solomon had built it next to the palace; or else he simply turned to the wall lest his tears should be seen by those who stood by. And when he heard that he was going to die, he did not ask for life and many more years to live, but he left it to God to do what was pleasing in his judgment.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 572-573 (X Sunday after Trinity / XI after Pentecost, Lesson vii)
+He knew that Solomon had pleased God by not asking for a longer life; but when he is about to depart and go to God, he recounts his good works, how he has walked before him in truth and with a perfect heart. Happy is the conscience that at a time of affliction can recall its good works. Blessed are the pure in heart, for they shall see God. And yet it is written in another place, Who can say, I have made my heart clean? This is the explanation: he is said to be pure in heart because he destroyed the idols, opened the doors of the temple, broke in pieces the brazen serpent, and did all the other good works that are recorded in the Scriptures.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 572-573 (X Sunday after Trinity / XI after Pentecost, Lesson viii)
+Hezekiah wept sore when he perceived that the Lord's promise to David would fail at his death. For at that time he had no son; after his death Manasseh was twelve years old when he began to reign in Judah: from which it may be seen that Manasseh was born after the third of those extra years of life granted to Hezekiah. Therefore he gave vent to all this weeping because he thought that there was no hope of Christ being born of his seed. Others say that holy men fear death because they are in doubt as to their sentence, and are in ignorance as to which place they are to be sent in accordance with the sentence of God.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, pp. 650-651 (XII Sunday after Trinity / XI after Pentecost, Lesson ix)
+!Mark 7:31
+Jesus departed from the coasts of Tyre and Sidon, and came unto the sea of Galilee, through the midst of the coasts of Decapolis.
+
+~Homily by S. Gregory the Great, Hom. on Ezekiel, Bk. 1 Ch. 10
+Why is it, that when God the Creator of all things wished to heal the deaf and dumb man, he put his fingers into his ears, and he spit, and touched his tongue? What is meant by the fingers of the Redeemer, except the gifts of the Holy Spirit? Whence it is that he said in another place, after he had cast out a devil, If I with the finger of God cast out devils, no doubt the kingdom of God is come upon you. And this same thing is expressed by another Evangelist in the words If I cast out devils by the spirit of God, then the kingdom of God is come unto you. When these two passages are compared it may be seen that the Spirit is called the finger.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, pp. 650-651 (XII Sunday after Trinity / XI after Pentecost, Lesson x)
+Therefore to put his fingers into his ears was to lay open the way of obedience in the mind of the deaf man, through the gift of the Holy Spirit. But why did he spit and touch his tongue? Spittle from the mouth of the Redeemer is given us when we receive wisdom in speaking of divine mysteries. Spittle flows into the mouth from the head. So that when our tongue is touched by that wisdom, which is he himself, it is straightway enabled to preach the word.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 650-651 (XII Sunday after Trinity / XI after Pentecost, Lesson xi)
+And looking up to heaven, he sighed; not that he had any need to sigh, when he was bestowing what he prayed for, but he taught us to beseech him with sighs, since he reigns in heaven: to beseech him both that our ears may be opened through the gift of the Holy Spirit, and that our tongue may be loosed through his spittle, that is, through knowledge of the divine word, so that we may go forth to preach it to others.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 650-651 (XII Sunday after Trinity / XI after Pentecost, Lesson xii)
+And saith unto him, Ephphatha, that is, Be opened. And straightway his ears were opened and the string of his tongue was loosed. It must be noticed here, that when his ears were closed it was said, Be opened. But when the ears of a man's heart have been opened by obedience, it undoubtedly follows that the string of his tongue is also loosed, so that he may tell others that they also should do the good deeds which he has done. Whence it is fittingly added, And he spake plain. For he speaks plainly, when by his speaking he urges others to the performance of those good works which he, through obedience, has already done.

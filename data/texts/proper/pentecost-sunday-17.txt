@@ -9,3 +9,23 @@ Master, * which is the great commandment in the law? Jesus said unto him, Thou s
 [magnificat-antiphon]
 # SOURCE: monastic diurnal, p. 438 (XVII Sunday after Pentecost)
 What think ye of Christ? * whose son is he? They say unto him, The son of David. Jesus saith unto them, How then doth David in spirit call him Lord, saying, The Lord said unto my Lord, Sit thou on my right hand?
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 660 (XVIII Sunday after Trinity / XVII after Pentecost, Lesson ix)
+!Matt. 22:34, 35
+When the Pharisees heard that Jesus had put the Sadducees to silence, they were gathered together. Then one of them, which was a lawyer, asked him a question.
+
+~Homily by S. John Chrysostom, Hom. 72 on Matt.
+When the Sadducees are put to silence the Pharisees return to the attack, and when they ought to keep silence they take upon themselves to contend. They put forward one who professes to be learned in the law, who is eager, not to learn, but to tempt him, and he questions the Lord in this manner: Which is the first commandment in the law? Now since the first is, Thou shalt love the Lord thy God; they question him in this manner, because they think that he will add some alteration, by way of correction, to the commandment, for his own purposes, since he made himself God.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 660 (XVIII Sunday after Trinity / XVII after Pentecost, Lesson x)
+What, then, does Christ do? To show that they had descended to this behaviour because there was not a vestige of love in them and because they were consumed with envy: Thou shalt love the Lord thy God, he says; this is the first and great commandment. And the second is like unto it. Thou shalt love thy neighbour as thyself.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 660 (XVIII Sunday after Trinity / XVII after Pentecost, Lesson xi)
+Why is the second like unto it? Because the first leads to the second, and is, moreover, confirmed by it. For every one that doeth evil hateth the light, neither cometh to the light. And again: The foolish body hath said in his heart: There is no God. Then it continues: Corrupt are they, and become abominable in their wickedness. And again: The love of money is the root of all evil; which while some coveted after, they have erred from the faith. And, if ye love me, keep my commandments: of which commandments the head and root is: Thou shalt love the Lord thy God, and thy neighbour as thyself.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 660–661 (XVIII Sunday after Trinity / XVII after Pentecost, Lesson xii)
+If, therefore, to love God is to love our neighbour (For, If ye love me, O Peter, he said, feed my sheep); if the love of our neighbour makes us keep his commandments; then rightly does he say that on these hang all the law and the prophets. And just as before this, when he was questioned about the resurrection, he taught more than his tempters asked him; so in this place, when questioned about the first commandment, he immediately adds that the second is hardly less important than the first; for the second is like unto the first. Therefore he suggests in a veiled way that hatred is their motive for questioning him. For charity, he said, envieth not.

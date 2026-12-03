@@ -1,3 +1,110 @@
 [magnificat-antiphon-first]
 # SOURCE: Antiphons on the Magnificat for Saturday Vespers Throughout the Year.docx, p. 9 (Aspice Domine)
 Behold, O Lord, * how the city is become desolate that was full of precious treasure; she sitteth sorrowful that was great among the nations: none can comfort her but only thou, O our God.
+
+[responsory-i]
+@use proper/historia-november-1/responsory-i
+
+[responsory-ii]
+@use proper/historia-november-1/responsory-ii
+
+[responsory-iii]
+@use proper/historia-november-1/responsory-iii
+
+[responsory-iv]
+@use proper/historia-november-1/responsory-iv
+
+[responsory-v]
+@use proper/historia-november-1/responsory-v
+
+[responsory-vi]
+@use proper/historia-november-1/responsory-vi
+
+[responsory-vii]
+@use proper/historia-november-1/responsory-vii
+
+[responsory-viii]
+@use proper/historia-november-1/responsory-viii
+
+[responsory-ix]
+@use proper/historia-november-1/responsory-ix
+
+[responsory-x]
+@use proper/historia-november-1/responsory-x
+
+[responsory-xi]
+@use proper/historia-november-1/responsory-xi
+
+[responsory-xii]
+@use proper/historia-november-1/responsory-xii
+
+[responsory-i-monday]
+@use proper/historia-november-1/responsory-i-monday
+
+[responsory-ii-monday]
+@use proper/historia-november-1/responsory-ii-monday
+
+[responsory-iii-monday]
+@use proper/historia-november-1/responsory-iii-monday
+
+[responsory-i-tuesday]
+@use proper/historia-november-1/responsory-i-tuesday
+
+[responsory-ii-tuesday]
+@use proper/historia-november-1/responsory-ii-tuesday
+
+[responsory-iii-tuesday]
+@use proper/historia-november-1/responsory-iii-tuesday
+
+[responsory-i-wednesday]
+@use proper/historia-november-1/responsory-i-wednesday
+
+[responsory-ii-wednesday]
+@use proper/historia-november-1/responsory-ii-wednesday
+
+[responsory-iii-wednesday]
+@use proper/historia-november-1/responsory-iii-wednesday
+
+[responsory-i-thursday]
+@use proper/historia-november-1/responsory-i-thursday
+
+[responsory-ii-thursday]
+@use proper/historia-november-1/responsory-ii-thursday
+
+[responsory-iii-thursday]
+@use proper/historia-november-1/responsory-iii-thursday
+
+[responsory-i-friday]
+@use proper/historia-november-1/responsory-i-friday
+
+[responsory-ii-friday]
+@use proper/historia-november-1/responsory-ii-friday
+
+[responsory-iii-friday]
+@use proper/historia-november-1/responsory-iii-friday
+
+[responsory-i-saturday]
+@use proper/historia-november-1/responsory-i-saturday
+
+[responsory-ii-saturday]
+@use proper/historia-november-1/responsory-ii-saturday
+
+[responsory-iii-saturday]
+@use proper/historia-november-1/responsory-iii-saturday
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 611-612 (II Sunday in November, Lesson v)
+~From the Exposition by S. Jerome, Priest, on the Prophet Ezekiel, Bk. 7. Ch. 21
+The Prophet had said previously: They say of me, Doth he not speak parables? And the people demanded straightforward words. Therefore he now declares openly what the Lord had previously said by means of figures and parables, or, as others translate it, proverbs. The forest of the south, of the south wind and of the south field are Jerusalem, and her temple, the Holy of holies and all the land of Judæa; the fire which is to consume the forest is to be understood as the devouring sword which has been drawn from its sheath to cut off the righteous and the wicked. For this is the green tree and the dry; whence the Lord says: For if they do these things in a green tree, what shall be done in a dry?
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 612 (II Sunday in November, Lesson vi)
+Previously he had said: Set thy face toward the south, and drop thy word toward the south, and prophesy against the forest of the south field. But this saying was obscure, and the people did not understand the Prophet's words; so it was put more plainly the second time; the forest of the south field is Jerusalem; and all its unfruitful trees, unto whose roots the axe is being brought, are to be understood as her inhabitants; and the fire is to be interpreted as the sword.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 612 (II Sunday in November, Lesson vii)
+A third time the Prophet is commanded, that when they keep silence and do not ask why he prophesies these things, then he is to answer with those things that the Lord has spoken. Sigh therefore, and howl, he says, not with a weak voice, nor with a moderate grief, but with the breaking of thy loins, and from thine inmost being, and with bitterness of soul.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 612 (II Sunday in November, Lesson viii)
+Do this before their eyes, and it shall be when they shall ask you; why are you so broken with groaning, and what evil had befallen you, that you sigh in this manner; then you shall answer: I weep and cannot hide my sorrow of heart because that which I had always heard sounding in my ears is now to be fulfilled, and it comes; namely, the fierce army of Babylon is drawing on. And it shall come and surround Jerusalem, and every heart shall melt, and all hands shall be feeble, and men's minds shall be so holden with fear that none of them will dare to fight.
