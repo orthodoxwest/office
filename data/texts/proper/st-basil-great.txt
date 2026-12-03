@@ -108,3 +108,39 @@ O Lord, we beseech thee, hear the prayers which we offer thee on the solemnity o
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 840 (St. Basil the Great, Lesson v)
+Basil was one of the greatest Fathers of the Eastern Church, and came of a saintly family. His sister was S. Macrina, and his brother S. Gregory of Nyssa. He was born in the year 329, at Caesarea in Cappadocia; after studying at Constantinople and Athens, and acquiring a reputation both for scholarship and for eloquence, he was baptized, and renounced the world. He visited the monks and solitaries in Palestine and Egypt, and made a study of their ways of living. When he returned to his native land he became the founder of community life in Asia Minor, and drew many to follow him, both men and women.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 840 (St. Basil the Great, Lesson vi)
+Later he was ordained priest, and then became Archbishop of Caesarea. He was especially called to face the threats and claims of the emperor Julian the Apostate, and to face the Arian heresy. When the emperor threatened him with confiscation of goods, banishment, torture and death, unless he obeyed him, Basil boldly replied: Find out some more potent menace; he who possesses nothing can lose nothing; all you can take from me is the wretched garment that I wear, and the few books which are my only wealth. As to exile, the earth is the Lord's. As to death, that would be a mercy, it would admit me into life, for I am dead to this world.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 840–841 (St. Basil the Great, Lesson vii)
+Through divine intervention the emperor's decree for his banishment was never signed. Basil continued to rule his diocese for seven more years; but broken in health, burdened with opposition, heresies, jealousies and misunderstandings, he died at the age of fifty, seemingly a failure. Yet his liturgies, his letters, his rule for the religious life, his lofty and successful struggle against the Arian heresy prove it far otherwise, and Christendom has proclaimed him one of the greatest Fathers of the Eastern Church.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 841 (St. Basil the Great, Lesson viii)
+Basil was rightly named Great, for throughout his life he nobly defended, almost single-handed in the East, the unity of the Faith against the whole Arian party which was led by the emperor himself: and in the end Basil was victorious.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 841 (St. Basil the Great, Lesson ix)
+!Luke 14:26
+Jesus said unto the multitudes: If any man come to me, and hate not his father, and mother, and wife, and children, and brethren, and sisters, yea, and his own life also, he cannot be my disciple.
+
+~Homily by S. Basil the Great, From his Commentary on the Rule
+This is perfect renunciation: to press on towards God without being anxious about our own lives, and then we can laugh at death itself, if we put not our faith in our own selves. Now for the work of renunciation we need to begin first with external things, for instance, our property, vainglory, our way of life, or love of useless pleasures; indeed, our blessed Lord's disciples have set us an example in this, for James and John left their father Zebedee, their ship and all their tackle, their sole means of livelihood; and Matthew also rose up from the seat of custom and followed the Lord.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 841 (St. Basil the Great, Lesson x)
+The world was crucified unto Paul, and Paul unto the world. So, if anyone is moved with a vehement longing to follow Christ, he may no longer turn towards all that he holds dear in life, nor to the love of his parents and friends, for that would be contrary to the Lord's commandment, (given at an instance of this kind.) If any man come to me, and hate not his father, and his mother; and so on.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 841–842 (St. Basil the Great, Lesson xi)
+But why should we use our own reasonings, or even the examples of the Saints of old, to strengthen our argument, when we can set in the heart of it those words of the Lord himself, words that stirred holy and Godfearing souls, when he plainly and manifestly declared: Whosoever he be of you that forsaketh not all that he hath, he cannot be my disciple; and in another place when he first said: If thou wilt be perfect, go and sell all that thou hast, and give to the poor: he then added, Come, follow me.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 842 (St. Basil the Great, Lesson xii)
+Therefore, renunciation, as I have shown, is the unfastening of the chains of this earthly and temporal life, and the freeing of ourselves from human occupations, so that we may be brought more readily and eagerly along the road that reaches unto God. It is the preparing of our minds to acquire and use those things that are more to be desired than gold, yea, than much fine gold. Above all, it is the conversion of our human hearts to heavenly desires, so that we may say: Our conversation is in heaven; and, (the most important point) it is the first step in the climb towards our likeness to Christ, who, though he was rich, for our sakes became poor.

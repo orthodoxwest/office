@@ -153,3 +153,135 @@ Amen.
 #
 # [psalm-antiphon-3-vespers]
 # Vespers-only override for psalm antiphon 3.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 860 (SS. Peter & Paul, Apostles, Lesson i)
+!Acts 3:1-16
+Now Peter and John went N up together. into the temple at the hour of prayer, being the ninth hour, and a certain man lame from his mother's womb was carried, whom they laid daily at the gate of the temple which is called. Beautiful, to ask alms of them that entered into the temple; who seeing Peterand Johnabouttogo. into the temple asked an alms. And Peter, fastening his eyes upon him with John, said,: Look on us. And he gave heed unto them, expecting to receive something of them..
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 860 (SS. Peter & Paul, Apostles, Responsory i)
+R. Simon Peter, before I called thee out of the ship I knew thee, and made thee a captain over my people: * And I have given unto thee the keys of the kingdom of heaven.
+V. Whatsoever thou shalt bind on earth shall be bound in heaven: and whatsoever thou shalt loose on earth shall be loosed in heaven.
+R. And I have given unto thee the keys of the kingdom of heaven.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 860 (SS. Peter & Paul, Apostles, Lesson ii)
+Lesson ii Then Peter said, Silver and gold have I none; but such as I have give I thee: In the name of Jesus Christ of Nazareth rise up and walk. And he took him by the right hand, and lifted him up: and im- mediately his feet and ankle bones received strength. And he leaping up stood, and walked, and entered with them into the temple, walking, and leaping, and praising God.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 860 (SS. Peter & Paul, Apostles, Responsory ii)
+R. If thou lovest me, Simon Peter, feed my sheep. Lord, thou knowest that I love thee, * I will lay down my life for thy sake.
+V. If I should die with thee, I will not deny thee.
+R. I will lay down my life for thy sake.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 860 (SS. Peter & Paul, Apostles, Lesson iii)
+And all the people saw him walking and praising God: and they knew that it was he which sat for alms at the Beautiful gate of the temple: and they were filled with wonder and amazement at that. which had happened unto him. And as the lame man which was healed held Peter and John, | all the people ran together unto them in the porch that is called Solomon's, greatly wondering.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 860 (SS. Peter & Paul, Apostles, Responsory iii)
+R. Thou art Peter, and upon this rock I will build my church; and the gates of hell shall not prevail against it. * And I will give unto thee the keys of the kingdom of heaven.
+V. Whatsoever thou shalt bind on earth shall be bound in heaven, and whatsoever thou shalt loose on earth shall be loosed in heaven.
+R. And I will give unto thee the keys of the kingdom of heaven.
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 860–861 (SS. Peter & Paul, Apostles, Lesson iv)
+And when Peter saw it, he answered unto the people, Ye men of Israel, why marvel ye at this? or why look ye so earnestly on us, as though by our own power or holiness we had made this man to walk? The God of Abraham, and of Isaac, and of Jacob, the God of our fathers, . hath glorified his Son Jesus; whom ye delivered up, and denied him in the presence of Pilate, when he was determined to let him go. By: ye denied: the Holy''One and the -Just, and desired 'a murderer to be nted unto ou; and killed the Prince of ife, whom God hath th raised from the dead; whereof we are witnesses. And his name through faith in his name hath made this man strong, whom ye see and know: yea, the faith which is by him hath given him this perfect soundness in the presence of you all.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 861 (SS. Peter & Paul, Apostles, Responsory iv)
+R. Peter, lovest thou me? Lord, thou knowest that I love thee. * Feed my sheep.
+V. Simon, son of Jonas, lovest thou me more than these? Lord, thou knowest that I love thee.
+R. Feed my sheep.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Feed my sheep.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 861 (SS. Peter & Paul, Apostles, Lesson v)
+~Sermon by S. Leo the Great, Sermon 82, On the Birthday of the Holy Apostles Peter and Paul
+HE whole world, . dearly 'beloved, shares in the festivals of all the Saints; and the piety of the one Faith demands that whatever act is commemorated that pertains to the salvation of all, should also be celebrated with joy by all. Nevertheless, to-day's festival is to be. reverenced with special and singular rejoicing in this our city, over and above that reverence which it merits from the whole world: for: where the glorious departure of the foremost of the Apostles took place, there, on the day of their martyrdom, should be the greatest gladness. For these are the men through whom the Gospel of Christ shone upon you, O Rome; and you who were the teacher of error have become the disciple of truth.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 861 (SS. Peter & Paul, Apostles, Responsory v)
+R. Lord, if it be thou, bid me come unto thee on the water. * And Jesus stretched forth his hand, and caught him, and said unto him: O thou of little faith, wherefore didst thou doubt?
+V. But when he saw the wind boisterous, he was afraid, and beginning to sink, he cried, saying, Lord, save me.
+R. And Jesus stretched forth his hand, and caught him, and said unto him: O thou of little faith, wherefore didst thou doubt?
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 861 (SS. Peter & Paul, Apostles, Lesson vi)
+These are your fathers and your true shepherds, who, as touching the kingdom of heaven, founded you in a much better and happier way than did they by whose efforts your first bulwarks were laid; among whom he who gave you your name defiled you with his brother's blood. These are the men 'who raised 'you to this glory, that you have become a holy nation, a chosen people, a priestly and royal city, made the head of the world through the holy chair of blessed Peter, that your rule should extend further by the divine bounds of religion than by the earthly bounds of domination.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 862 (SS. Peter & Paul, Apostles, Responsory vi)
+R. Arise, O Peter, cast thy garment about thee, and receive strength for the saving of the nations. * The chains are fallen from off thy hands.
+V. The Angel of the Lord came upon him, and a light shined in the prison: and he smote Peter on the side, and raised him up, saying: Arise up quickly.
+R. The chains are fallen from off thy hands.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 862 (SS. Peter & Paul, Apostles, Lesson vii)
+For although, made great by many victories, you extended your imperial rule over land and sea; yet warlike toil subdued less to you than was subjected by Christian peace. For it was well-pleasing to the operation of the Divine dispensation that many kingdoms should be gathered together under one empire, so that the world-wide preaching might have a swift passage to the nations who were ruled by the one city.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 862 (SS. Peter & Paul, Apostles, Responsory vii)
+R. Thou art the shepherd of the sheep, the Prince of the Apostles, and unto thee hath God given all the kingdoms of the world: * And therefore unto thee hath he given the keys of the kingdom of heaven.
+V. Whatsoever thou shalt bind on earth shall be bound in heaven: and whatsoever thou shalt loose on earth shall be loosed in heaven.
+R. And therefore unto thee hath he given the keys of the kingdom of heaven.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 862 (SS. Peter & Paul, Apostles, Lesson viii)
+But this city, not knowing the Author of that power of hers, at the very time when she was ruling nearly every nation, was herself preserving all their errors; and in her own eyes she seemed to be most religious, because she rejected no false god. Hence, the more firmly she was held in 'the devil's bondage, so much the greater was the miracle of Christ's setting her free.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 862 (SS. Peter & Paul, Apostles, Responsory viii)
+R. Loose the fetters of earth, O Peter, at the command of God. * Thou who dost open the kingdom of heaven to the blessed.
+V. Whatsoever thou shalt bind on earth shall be bound in heaven: and whatsoever thou shalt loose on earth shall be loosed in heaven.
+R. Thou who dost open the kingdom of heaven to the blessed.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Thou who dost open the kingdom of heaven to the blessed.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 862 (SS. Peter & Paul, Apostles, Lesson ix)
+!Matt. 16:13
+When Jesus cam?e into the coasts of Caesarea Philippi, he asked his disciples, saying, Whom do men say that I the Son of man am?
+
+~Homily by S. Jerome, Priest, Bk. 3 Comm. on Matt. 16, v. 13
+Well did he ask, Whom do men say that I the Son of man am? because those who speak of the Son of man are men; while those that discern his Divinity are called, not men, but gods. And they said: Some say that thou art John the Baptist, some Elias. I am surprised that certain commentators seek the cause of each of these mistakes, and weave a lengthy argument as to why some should have thought our Lord Jesus Christ to have been John; some Elias; and others Jeremias, or one of the prophets; since they could have made the same mistake that Herod made concerning John, saying: It is John, whom I beheaded: he is risen from the dead: and therefore mighty works do shew forth themselves in him.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 863 (SS. Peter & Paul, Apostles, Responsory ix)
+R. Peter, I have prayed for thee, that thy faith fail not; * And when thou art converted, strengthen thy brethren.
+V. Flesh and blood hath not revealed it unto thee, but my Father which is in heaven.
+R. And when thou art converted, strengthen thy brethren.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 863 (SS. Peter & Paul, Apostles, Lesson x)
+But whom say ye that I am? Notice, careful reader, that according to the wording and context the Apostles are called, not men, but gods. For when he said: Whom do men say that I the Son of man am? he added: But whom say ye that I am? They, because they are men, hold a human opinion; ye, who are gods, who do ye think I am?
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 863 (SS. Peter & Paul, Apostles, Responsory x)
+R. Jesus asked his disciples, saying: Whom do men say that I the Son of man am? Peter answered and said, Thou art the Christ, the Son of the living God. * And I say also unto thee, That thou art Peter, and upon this rock I will build my church.
+V. Blessed art thou, Simon Bar-Jona: for flesh and blood hath not revealed it unto thee, but my Father which is in heaven.
+R. And I say also unto thee, That thou art Peter, and upon this rock I will build my church.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 863 (SS. Peter & Paul, Apostles, Lesson xi)
+Lesson xi Peter, in the name of all the Apostles, proclaims: Thou art the Christ, the Son of the living God. He calls him the living God to differentiate him from those other gods who are thought to be gods, but are dead. And Jesus answered and said unto him, Blessed art thou, Simon Bar-Jona. The Apostle testified of him, and he in turn testifies of the Apostle. Peter had said: Thou art the Christ, the Son of the living God; his true confession received the reward: Blessed art thou, Simon Bar-Jona. Why? For flesh and blood hath not revealed it unto thee, but my Father.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 863 (SS. Peter & Paul, Apostles, Responsory xi)
+R. He who did deliver the keys and the care of the flock, * He who did commit the government of heaven and earth unto Peter, to open that which was shut, and to loose that which was bound.
+V. May he be pleased to loose our fetters through his servant.
+R. He who did commit the government of heaven and earth unto Peter, to open that which was shut, and to loose that which was bound.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 863 (SS. Peter & Paul, Apostles, Lesson xii)
+What flesh and blood could not reveal, the grace of the Holy Spirit did reveal. Therefore his name was in keeping with his confession, because he received a revelation from the Holy Spirit, whose son he should also be called. For Bar-Jona in our language means, Son of a dove.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 864 (SS. Peter & Paul, Apostles, Responsory xii)
+R. Blessed art thou, Simon Bar-Jona, for flesh and blood hath not revealed it unto thee, but my Father which is in heaven, * Saith the Lord.
+V. And I say unto thee that thou art Peter, and upon this rock I will build my church.
+R. Saith the Lord.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Saith the Lord.
