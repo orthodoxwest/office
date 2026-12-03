@@ -1537,7 +1537,7 @@ Hail, Mary, full of grace; * The Lord is with thee.
 # --- Common of Saints Matins Hymns (pre-1929 public domain, St. Benedict Breviary) ---
 
 [hymn-common-apostles]
-# SOURCE: John Mason Neale (1851), altered in Hymns Ancient and Modern (1861); St. Benedict Breviary p. 33*
+# SOURCE: St. Benedict Breviary p. 33*, which prints this translation (John Mason Neale (1851), altered in Hymns Ancient and Modern (1861))
 Aeterna Christi munera
 
 The eternal gifts of Christ the King,
@@ -1568,7 +1568,7 @@ For ever and for evermore.
 Amen.
 
 [hymn-common-apostles-pt]
-# SOURCE: John Mason Neale, Hymnal Noted (1851) / Hymns Ancient and Modern (1861); St. Benedict Breviary p. 41*
+# SOURCE: St. Benedict Breviary p. 41*, which prints this translation (John Mason Neale, Hymnal Noted (1851) / Hymns Ancient and Modern (1861))
 Tristes erant Apostoli
 
 The Apostles' hearts were full of pain
@@ -1604,7 +1604,7 @@ And Holy Ghost eternally.
 Amen.
 
 [hymn-common-martyr]
-# SOURCE: Hymns Ancient and Modern (1861), #441 (after John Mason Neale, 1851); St. Benedict Breviary p. 43*
+# SOURCE: St. Benedict Breviary p. 43*, which prints this translation (Hymns Ancient and Modern (1861), #441 (after John Mason Neale, 1851))
 Deus, tuorum militum
 
 O God, thy soldiers' great reward,
@@ -1635,7 +1635,7 @@ For endless ages, as is meet.
 Amen.
 
 [hymn-common-martyr-pt]
-# SOURCE: Hymns Ancient and Modern (1861), #441 (after John Mason Neale, 1851), with Paschal doxology; St. Benedict Breviary pp. 43*, 62*
+# SOURCE: St. Benedict Breviary pp. 43*, 62*, which prints this translation (Hymns Ancient and Modern (1861), #441 (after John Mason Neale, 1851), with Paschal doxology)
 Deus, tuorum militum
 
 O God, thy soldiers' great reward,
@@ -1666,7 +1666,7 @@ To Father and to Paraclete.
 Amen.
 
 [hymn-common-confessor]
-# SOURCE: Laurence Housman, English Hymnal (1906), #188; St. Benedict Breviary pp. 66*, 77*
+# SOURCE: St. Benedict Breviary pp. 66*, 77*, which prints this translation (Laurence Housman, English Hymnal (1906), #188)
 Iste Confessor
 
 He whose confession God of old accepted,
@@ -1697,7 +1697,7 @@ Triune, eternal.
 Amen.
 
 [hymn-common-confessor-mtv]
-# SOURCE: Laurence Housman, English Hymnal (1906), #188 (m.t.v. stanza 1); St. Benedict Breviary pp. 66*, 77*
+# SOURCE: St. Benedict Breviary pp. 66*, 77*, which prints this translation (Laurence Housman, English Hymnal (1906), #188 (m.t.v. stanza 1))
 Iste Confessor
 
 He whose confession God of old accepted,
@@ -1728,7 +1728,7 @@ Triune, eternal.
 Amen.
 
 [hymn-common-dedication]
-# SOURCE: John Mason Neale, Hymnal Noted (1851) / English Hymnal (1906), #169; St. Benedict Breviary p. 93*
+# SOURCE: St. Benedict Breviary p. 93*, which prints this translation (John Mason Neale, Hymnal Noted (1851) / English Hymnal (1906), #169)
 Urbs Jerusalem beata
 
 Blessed City, heavenly Salem,
@@ -1769,7 +1769,7 @@ While unending ages run.
 Amen.
 
 [hymn-common-bvm]
-# SOURCE: John Mason Neale, Hymnal Noted (1851) / English Hymnal (1906), #214; St. Benedict Breviary p. 114*
+# SOURCE: St. Benedict Breviary p. 114*, which prints this translation (John Mason Neale, Hymnal Noted (1851) / English Hymnal (1906), #214)
 Quem terra, pontus, aethera
 
 The God whom earth, and sea, and sky,
