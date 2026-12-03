@@ -185,7 +185,30 @@ John the Apostle teaches us how this was fulfilled, saying: And we know that the
 # SOURCE: St. Benedict Breviary.pdf, p. 139 (IV Sunday in Advent, Lesson viii)
 God in his love for us, then, renews us in his image, and, so that he may find in us the fashion of his goodness, he gives us wherewithal we may do good, lighting up, as it were, the lamps of our minds, enkindling us with the fire of his love, that we may love, not him only, but all that he loves as well.
 
+# Nocturn III: the Western Rite reads the Gospel and Homily of the Supplement (pp. (4)-(5));
+# the book's own Lessons ix-xii (read on Advent III) stay below as book-lesson-ix..xii.
+
 [lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. (4) (Western Rite Supplement, Advent IV, Lesson ix)
+!Luke 3:1
+Now in the fifteenth year of the reign of Tiberius Caesar, Pontius Pilate being governor of Judaea.
+
+~Homily by S. Gregory the Great, Hom. 20 on the Gospels
+John said to the multitude that came forth to be baptized by him, O generation of vipers, who hath warned you to flee from the wrath to come? For the wrath to come is the punishment of extreme vengeance: this, the sinner who does not now hasten to cries of penitence, cannot then escape. And note, that evil offspring, imitating the deeds of their evil sires, are called a generation of vipers. For because they envy the good and persecute them, because to some they return evil rewards, because they seek out injuries for their kin, since in all this they follow the paths of their fathers according to the flesh, they are born as it were venomous sons of venomous sires.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. (4) (Western Rite Supplement, Advent IV, Lesson x)
+But since we have now sinned because we are entangled in the habit of evil custom, let him say what we should do that we may be able to flee from the wrath to come. There follows: Bring forth therefore fruits worthy of repentance. In these words note that the friend of the bridegroom enjoins not only that the fruits of repentance be brought forth: but fruits worthy of repentance. For it is one thing to produce the fruit of repentance, another to produce fruit worthy of repentance.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. (4) (Western Rite Supplement, Advent IV, Lesson xi)
+That we may speak concerning fruits worthy of repentance, know that whoever has committed no unlawful deeds is rightly granted to enjoy what is lawful: and he may so work the works of piety that if he so wishes he need not leave the things of the world. But if anyone has fallen into the sin of fornication, or perhaps, what is worse, into adultery, he must cut himself off from lawful pleasures, according as he remembers that he has committed things unlawful.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. (5) (Western Rite Supplement, Advent IV, Lesson xii)
+The fruit of good work must not be the same in the case of him who has sinned less and him who has sinned more. Or of him who has fallen in no sins, and of him who has fallen in some ill deeds, and of him who has sunk in many. For this reason therefore is the saying, Bring forth fruits worthy of repentance. Each man's conscience accepts that through repentance he secures the greater profit of good works precisely as by his sin he has brought upon himself the heavier loss.
+
+[book-lesson-ix]
 # SOURCE: St. Benedict Breviary.pdf, p. 139 (IV Sunday in Advent, Lesson ix)
 !John 1:19
 The Jews sent priests and Levites from Jerusalem to ask him, Who art thou?
@@ -194,15 +217,15 @@ The Jews sent priests and Levites from Jerusalem to ask him, Who art thou?
 
 In these words read to us, beloved brethren, the humility of John is commended: he was so full of virtue that he was believed to be the Christ, and yet he firmly held himself to be no more than what he was, and would not be persuaded by popular opinion into the vanity of thinking more highly of himself. He confessed, and denied not, but confessed, I am not the Christ. In saying: I am not; he gave a plain denial of that which he was not, without denying that which he was. This very act of speaking the truth made him a member of the One whose name he would not take on a false presumption.
 
-[lesson-x]
+[book-lesson-x]
 # SOURCE: St. Benedict Breviary.pdf, p. 140 (IV Sunday in Advent, Lesson x)
 By refusing to appropriate the name of Christ he was made a member of Christ: in humbly recognizing his own weakness he won for himself an actual share of the glory of Christ. As we read these words, a saying of our Lord's from another part of the Gospels comes to mind, and it has much bearing on the subject before us. In another place, when the disciples ask our Lord about the coming of Elias, he answers: Elias is come already, and they knew him not, but have done unto him whatsoever they listed. And, if you wish to know, John himself is Elias.
 
-[lesson-xi]
+[book-lesson-xi]
 # SOURCE: St. Benedict Breviary.pdf, p. 140 (IV Sunday in Advent, Lesson xi)
 When John was questioned, he said: I am not Elias. How is it, beloved brethren, that Truth himself affirms what the Prophet of the Truth denies? There is indeed a great difference between: This is he; on the one hand, and: I am not; on the other. How can he be the Prophet of the Truth if he is not in harmony with the words of this very Truth? But if this Truth is sought with subtlety, it will be found that what sounds like a contradiction is not really so at all.
 
-[lesson-xii]
+[book-lesson-xii]
 # SOURCE: St. Benedict Breviary.pdf, p. 140 (IV Sunday in Advent, Lesson xii)
 When the Angel told Zacharias about John, he said: He shall go before him in the spirit and power of Elias. This was said, because just as Elias will come before the second coming of our Lord, so John came before his first coming. As Elias will come as the forerunner of the Judge, so John became the fore-runner of the Redeemer. Therefore John was in the spirit, but not in the person, of Elias. What our Lord affirmed concerning the spirit, John denied concerning the person.
 

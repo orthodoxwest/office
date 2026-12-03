@@ -6,71 +6,71 @@ O Lord, * the King Almighty, the whole world is in thy power, and there is no ma
 # SOURCE: St. Benedict Breviary.pdf, p. 550 (V Sunday in September, Responsory i)
 R. O my Lord, Lord, the King Almighty, the whole world is in thy power, and there is no man that can gainsay thee: * Deliver us for thy Name’s sake.
 V. Hear our prayer, and turn our sorrow into joy.
-R. Deliver us.
+R. Deliver us for thy Name’s sake.
 
 [responsory-ii]
 # SOURCE: St. Benedict Breviary.pdf, p. 550 (V Sunday in September, Responsory ii)
 R. Strengthen me, O Lord, for good: * Put thou in my mouth clear and well-sounding words.
 V. O Lord, King of all forces, turn back their device upon themselves.
-R. Put thou.
+R. Put thou in my mouth clear and well-sounding words.
 
 [responsory-iii]
 # SOURCE: St. Benedict Breviary.pdf, p. 550 (V Sunday in September, Responsory iii)
 R. I have had no hope in any other but in thee, O God of Israel, who art angry, and wilt again shew mercy, * And forgivest all the sins of men when they are in affliction.
 V. O Lord God, maker of heaven and earth, look upon our low estate.
-R. And forgivest.
+R. And forgivest all the sins of men when they are in affliction.
 
 [responsory-iv]
 # SOURCE: St. Benedict Breviary.pdf, p. 550 (V Sunday in September, Responsory iv)
 R. Ye which be upon the watch towers, open the gates: the Almighty Lord hath shewed strength: * And hath gotten the victory over our enemies.
 V. Praise the Lord our God, who hath not forsaken them that hoped in him.
-R. And hath.
+R. And hath gotten the victory over our enemies.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. And hath.
+R. And hath gotten the victory over our enemies.
 
 [responsory-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 551 (V Sunday in September, Responsory v)
 R. Remember me for good, O Lord God, * And put not away my works of mercy, which I have wrought in the house of my God and in the times of his solemn rites.
 V. Remember me, O Lord my God.
-R. And put.
+R. And put not away my works of mercy, which I have wrought in the house of my God and in the times of his solemn rites.
 
 [responsory-vi]
 # SOURCE: St. Benedict Breviary.pdf, p. 551 (V Sunday in September, Responsory vi)
 R. We have heard of the tribulation of those cities, which they have suffered, and we have fainted. Fear and confusion of mind are fallen upon us. Even the mountains will not give us a refuge. * Lord, have mercy.
 V. We have sinned with our forefathers, we have done unjustly and wrought iniquity.
-R. Lord.
+R. Lord, have mercy.
 
 [responsory-vii]
 # SOURCE: St. Benedict Breviary.pdf, p. 551 (V Sunday in September, Responsory vii)
 R. Blessed art thou of the Most High God, which hath this day brought to nought the enemies of thy people: * God turn these things to thee for a perpetual praise.
 V. Blessed be the Lord God, who hath created the heavens and the earth, which hath directed thee this day.
-R. God turn.
+R. God turn these things to thee for a perpetual praise.
 
 [responsory-viii]
 # SOURCE: St. Benedict Breviary.pdf, p. 551 (V Sunday in September, Responsory viii)
 R. O Lord, Ruler of the heavens and the earth, Creator of the waters, King of every creature, * Graciously hear the prayers of thy servants.
 V. Thou, O Lord, who hearest the prayers of the humble and meek.
-R. Graciously.
+R. Graciously hear the prayers of thy servants.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. Graciously.
+R. Graciously hear the prayers of thy servants.
 
 [responsory-ix]
 # SOURCE: St. Benedict Breviary.pdf, p. 551 (V Sunday in September, Responsory ix)
 R. We know none other God, therefore we trust that * He will not despise us, nor any of our nation.
 V. Let us wait for salvation of him, and call upon him to help us.
-R. He will.
+R. He will not despise us, nor any of our nation.
 
 [responsory-x]
 # SOURCE: St. Benedict Breviary.pdf, p. 551 (V Sunday in September, Responsory x)
 R. O my Lord, thou only art our King: * Help me that am desolate.
 V. For my danger is in my hands.
-R. Help me.
+R. Help me that am desolate.
 
 [responsory-xi]
 # SOURCE: St. Benedict Breviary.pdf, p. 551 (V Sunday in September, Responsory xi)
 R. Praise ye the Lord our God, who hath not forsaken them that put their trust in him, and hath filled me with his loving-kindness, * Which he promised to the house of Israel.
 V. Put your trust in him, for he is good, and his mercy endureth for ever.
-R. Which he.
+R. Which he promised to the house of Israel.
 
 [responsory-xii]
 @use seasonal/pentecost/responsory-xii

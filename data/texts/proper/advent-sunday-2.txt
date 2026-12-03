@@ -215,7 +215,23 @@ The Spirit of the Lord shall rest upon this flower, who will suddenly spring for
 # SOURCE: St. Benedict Breviary.pdf, p. 115 (II Sunday in Advent, Lesson viii)
 In that same volume of Matthew we read that what is written in the following passage: Behold my Son, whom I have chosen, mine elect one, in whom my soul delighted, I will put my Spirit upon him, he shall set forth judgment to the Gentiles, is to be referred to the understanding of the Saviour in whom the Spirit of the Lord rests, that is, has dwelt with an eternal habitation.
 
+# Nocturn III: the Western Rite reads this Sunday the Gospel and Homily the Breviary prints
+# for Advent III (Western Rite Supplement p. (4): "Gospel and Homily as for Advent III, p. 127").
+# The book's own Lessons ix-xii stay below as book-lesson-ix..xii. Responsories do not move.
+
 [lesson-ix]
+@use proper/advent-sunday-3/book-lesson-ix
+
+[lesson-x]
+@use proper/advent-sunday-3/book-lesson-x
+
+[lesson-xi]
+@use proper/advent-sunday-3/book-lesson-xi
+
+[lesson-xii]
+@use proper/advent-sunday-3/book-lesson-xii
+
+[book-lesson-ix]
 # SOURCE: St. Benedict Breviary.pdf, pp. 115-116 (II Sunday in Advent, Lesson ix)
 !Luke 21:25
 Jesus said unto his disciples: There shall be signs in the sun, and in the moon, and in the stars; and upon the earth distress of nations.
@@ -224,15 +240,15 @@ Jesus said unto his disciples: There shall be signs in the sun, and in the moon,
 
 Our Lord and Saviour wanted to find us ready for his coming, and so he denounced beforehand those evil things that would come to pass in the growing-old of the world, with the intent of curbing our earth-bound desires. We are told of the great catastrophes that will take place in the last days, so that if we will not fear God in the time of peace, then at least we may fear our doom at the approach of these catastrophes and his judgment.
 
-[lesson-x]
+[book-lesson-x]
 # SOURCE: St. Benedict Breviary.pdf, p. 116 (II Sunday in Advent, Lesson x)
 My brethren, in a few verses before this Gospel Lesson, our Lord gives his warning, saying: Nation shall rise against nation, and kingdom against kingdom: and great earthquakes shall be in divers places, and famines, and pestilences. Then, after a few more sayings he adds these words that you have just heard: And there shall be signs in the sun, and in the moon, and in the stars; and upon the earth distress of nations with perplexity; the sea and the waves roaring. We recognize that some of these things have already come to pass, and we tremble at the near approach of others.
 
-[lesson-xi]
+[book-lesson-xi]
 # SOURCE: St. Benedict Breviary.pdf, p. 116 (II Sunday in Advent, Lesson xi)
 Now the rise of nation against nation and oppression spread through all the earth has become an actuality in our own days, over and above what we read of in books; and you know how often we have heard of earthquakes destroying cities in other parts of the world. We are always suffering from outbreaks of pestilence. Although the signs in the sun and in the moon and in the stars are not yet plainly visible, yet the changes in atmospheric conditions indicate that they may not be long in coming.
 
-[lesson-xii]
+[book-lesson-xii]
 # SOURCE: St. Benedict Breviary.pdf, p. 116 (II Sunday in Advent, Lesson xii)
 As yet there has been no new upheaval of waves and sea. Inasmuch however, as so many things which have been foretold have already been fulfilled, there is no doubt but that those few still remaining will also come to pass. For what has already happened shows clearly what will certainly come. We tell you of these things, dearest brethren, to stir up your minds to watchful care, that they slumber not through carelessness, nor wax faint through ignorance, but that fear may give them eagerness, and eagerness strength in well-doing.
 

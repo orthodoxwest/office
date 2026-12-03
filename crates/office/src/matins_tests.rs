@@ -86,7 +86,7 @@ fn three_nocturns_follow_the_invitatory_on_all_souls() {
     // Departed" one Nocturn may be said; on All Souls all three are.
     let hour = all_souls();
     let labels: Vec<&str> = hour.sections.iter().map(|s| s.label.as_str()).filter(|l| !l.is_empty()).collect();
-    assert_eq!(labels, ["Invitatory", "Nocturn I", "Nocturn II", "Nocturn III"]);
+    assert_eq!(labels, ["Invitatory", "First Nocturn", "Second Nocturn", "Third Nocturn", "Collect"]);
     assert!(kinds(&hour, ElementType::Hymn).is_empty(), "the Office of the Dead has no hymn at Matins");
     assert!(hour.decisions.iter().any(|d| d.rule == "context:office-form" && d.outcome == "office-of-the-dead"));
     let psalms: Vec<&str> = kinds(&hour, ElementType::Psalm).iter().map(|e| e.source_ref.as_str()).collect();
@@ -537,11 +537,11 @@ fn nocturn_1_renders_kjv_initia_on_major_sundays_and_feasts() {
 fn matins_gospel_renders_after_te_deum_on_sundays_and_feasts() {
     let m = MoveableDates::compute(2026);
     for (date, expected_key, expected_evangelist) in [
-        (Date::new(2026, 12, 25), "scripture/gospels/nativity", "St. Luke"),
+        (Date::new(2026, 12, 25), "scripture/gospels/christmas", "St. Matthew"),
         (m.easter, "scripture/gospels/easter-sunday", "St. Mark"),
         (m.low_sunday, "scripture/gospels/low-sunday", "St. John"),
         (m.pentecost, "scripture/gospels/pentecost-sunday", "St. John"),
-        (m.trinity_sunday, "scripture/gospels/trinity-sunday", "St. Matthew"),
+        (m.trinity_sunday, "scripture/gospels/trinity-sunday", "St. John"),
         (m.advent1.add_days(-7), "scripture/gospels/pentecost-last", "St. Matthew"),
     ] {
         let hour = compose(date, PrayerForm::Private).unwrap();
@@ -560,6 +560,94 @@ fn matins_gospel_renders_after_te_deum_on_sundays_and_feasts() {
         assert!(gospels[0].text.ends_with("\nR. Amen."), "{date}: missing R. Amen.");
         assert!(hour.decisions.iter().any(|d| d.rule == "matins:gospel" && d.outcome == expected_key));
     }
+}
+
+/// The Lesson ix and the Gospel read after the Te Deum.
+fn homily_and_gospel(hour: &OfficeHour) -> (&liturgy::OfficeElement, &liturgy::OfficeElement) {
+    let lessons = kinds(hour, ElementType::Lesson);
+    let ix = *lessons.iter().find(|e| e.slot_ref == "lesson-ix").expect("Lesson ix");
+    let gospel = *lessons.iter().find(|e| e.slot_ref == "matins-gospel").expect("Matins Gospel");
+    (ix, gospel)
+}
+
+#[test]
+fn matins_gospel_is_the_gospel_of_the_homily() {
+    // The Conception: Luke 1:26-28 after the homily on Luke 1:26 (St. Benedict Breviary p. 690),
+    // not the Common's Luke 11:27-28.
+    let dec8 = compose(Date::new(2026, 12, 8), PrayerForm::Private).unwrap();
+    let (ix, gospel) = homily_and_gospel(&dec8);
+    assert_eq!(ix.incipit, "Luke 1:26");
+    assert_eq!(gospel.incipit, "Luke 1:26-28");
+    assert_eq!(gospel.source_ref, "scripture/gospels/conception-bvm");
+    assert!(gospel.text.starts_with("And in the sixth month the angel Gabriel"));
+    let dec8_section = dec8.sections.iter().find(|s| s.label == "The Holy Gospel").unwrap();
+    assert!(dec8_section.elements[0].text.starts_with("V. The Continuation of the holy Gospel according to St. Luke."));
+    // St. Stephen: Matt. 23:34-39 (p. 170), not the Common of a Martyr's.
+    let dec26 = compose(Date::new(2026, 12, 26), PrayerForm::Private).unwrap();
+    assert_eq!(homily_and_gospel(&dec26).1.incipit, "Matt. 23:34-39");
+    // Christmas: "The Beginning of the holy Gospel according to S. Matthew", 1:1-16 (p. 164).
+    let xmas = compose(Date::new(2026, 12, 25), PrayerForm::Private).unwrap();
+    assert_eq!(homily_and_gospel(&xmas).1.incipit, "Matt. 1:1-16");
+    let xmas_section = xmas.sections.iter().find(|s| s.label == "The Holy Gospel").unwrap();
+    assert!(xmas_section.elements[0].text.starts_with("V. The Beginning of the holy Gospel according to St. Matthew."));
+}
+
+#[test]
+fn advent_sundays_read_the_western_rite_homilies() {
+    // Western Rite Supplement p. (4): each Advent Sunday reads the Gospel and Homily the book
+    // prints for the next; Advent IV reads the Supplement's own. The 2026 ordo: Advent I
+    // "Lessons ix-xii (115f)", II "(127f)", III "(139f)", IV "p. (4-5)". Responsories stay.
+    let m = MoveableDates::compute(2026);
+    for (week, citation, gospel) in [
+        (0, "Luke 21:25", "scripture/gospels/advent-1"),
+        (1, "Matt. 11:2, 3", "scripture/gospels/advent-2"),
+        (2, "John 1:19", "scripture/gospels/advent-3"),
+        (3, "Luke 3:1", "scripture/gospels/advent-4"),
+    ] {
+        let date = m.advent1.add_days(7 * week);
+        let hour = compose(date, PrayerForm::Private).unwrap();
+        let (ix, g) = homily_and_gospel(&hour);
+        assert_eq!(ix.incipit, citation, "{date}");
+        assert_eq!(g.source_ref, gospel, "{date}");
+        let n = week + 1;
+        let resp_ix = kinds(&hour, ElementType::Responsory).into_iter().find(|e| e.slot_ref == "responsory-ix").unwrap();
+        assert!(resp_ix.source_ref.starts_with(&format!("proper/advent-sunday-{n}/")), "{date}: {}", resp_ix.source_ref);
+    }
+}
+
+/// Twelve-lesson offices whose Gospel cannot yet follow the homily, each with the reason.
+const GOSPEL_OF_ANOTHER_HOMILY: &[&str] = &[
+    // The Supplement that gives St. Tikhon's office (Lesson ix on Luke 12:32) is not at hand.
+    "st-tikhon-moscow",
+];
+
+#[test]
+fn every_twelve_lesson_gospel_reads_the_homily_verse() {
+    use crate::lectionary::GospelCitation;
+    let mut wrong = Vec::new();
+    for year in [2026, 2027, 2030] {
+        for day in year_days(year) {
+            let id = day.celebration.as_deref().map_or("", |c| c.id.as_str()).to_string();
+            if GOSPEL_OF_ANOTHER_HOMILY.iter().any(|known| id.strip_prefix(known).is_some_and(|rest| rest.is_empty() || rest == "-resumed"))
+            {
+                continue;
+            }
+            let hour = compose(day.date, PrayerForm::Private).unwrap();
+            let lessons = kinds(&hour, ElementType::Lesson);
+            let (Some(ix), Some(g)) =
+                (lessons.iter().find(|e| e.slot_ref == "lesson-ix"), lessons.iter().find(|e| e.slot_ref == "matins-gospel"))
+            else {
+                continue;
+            };
+            let (Some(homily), Some(gospel)) = (GospelCitation::parse(&ix.incipit), GospelCitation::parse(&g.incipit)) else {
+                continue;
+            };
+            if !gospel.covers_start_of(&homily) {
+                wrong.push(format!("{} {id}: Lesson ix {} but Gospel {}", day.date, ix.incipit, g.incipit));
+            }
+        }
+    }
+    assert!(wrong.is_empty(), "{}", wrong.join("\n"));
 }
 
 #[test]
@@ -693,6 +781,16 @@ fn common_of_saints_invitatories_hymns_and_epiphany_octave_gospel() {
     assert_eq!(inv(11, 3), "proper/all-saints/invitatory");
     assert_eq!(hymn(11, 3), "proper/all-saints/hymn-matins");
 
+    // Feasts of Our Lord, the Cross and the Angels say their own Invitatory and Hymn, not the
+    // weekday's or Sunday's (#1073): Transfiguration (SBB p. 928), the Exaltation (p. 973, the
+    // Hymn "as for May 3") and Trinity Sunday's Hymn (p. 506).
+    assert_eq!(inv(8, 6), "proper/transfiguration/invitatory");
+    assert_eq!(hymn(8, 6), "proper/transfiguration/hymn-matins");
+    assert_eq!(inv(9, 14), "proper/exaltation-holy-cross/invitatory");
+    assert_eq!(hymn(9, 14), "proper/exaltation-holy-cross/hymn-matins");
+    assert_eq!(inv(6, 7), "ordinary/matins/invitatory-trinity");
+    assert_eq!(hymn(6, 7), "proper/trinity-sunday/hymn-matins");
+
     // Sundays after Easter take Easter's Invitatory; Vigil of Nativity takes its proper Invitatory (#1041).
     assert_eq!(inv(4, 26), "ordinary/matins/invitatory-easter");
     assert_eq!(inv(5, 10), "ordinary/matins/invitatory-easter");
@@ -755,7 +853,8 @@ fn common_of_saints_invitatories_hymns_and_epiphany_octave_gospel() {
 
     let innocents = compose(Date::new(2026, 12, 28), PrayerForm::Private).unwrap();
     assert_eq!(n3_canticles(&innocents), vec!["canticles/wisdom-3a", "canticles/wisdom-3", "canticles/wisdom-10"]);
-    assert_eq!(n3_ant(&innocents), "ordinary/matins/common-martyrs-ant-13");
+    // Its own antiphon over the Common's (St. Benedict Breviary p. 180).
+    assert_eq!(n3_ant(&innocents), "proper/holy-innocents/nocturn-3-antiphon");
     assert_eq!(n3_vers(&innocents), "ordinary/matins/common-martyrs-versicle-3");
 
     let martin = compose(Date::new(2026, 11, 11), PrayerForm::Private).unwrap();
@@ -1486,9 +1585,25 @@ fn pre_lent_and_lent_sundays_use_proper_nocturn_3_antiphons() {
 #[test]
 fn common_matins_hymns_cover_martyrs_virgins_and_holy_women() {
     let hymn = |date| kinds(&compose(date, PrayerForm::Private).unwrap(), ElementType::Hymn)[0].source_ref.clone();
-    assert_eq!(hymn(Date::new(2026, 2, 10)), "ordinary/matins/hymn-common-virgin");
+    // Many Martyrs (Breviary p. 53*): Ss Fabian & Sebastian, Ss John & Paul.
+    assert_eq!(hymn(Date::new(2026, 1, 20)), "ordinary/matins/hymn-common-martyrs");
+    assert_eq!(hymn(Date::new(2026, 6, 26)), "ordinary/matins/hymn-common-martyrs");
+    // Virgins (p. 83*): the whole hymn for a Virgin Martyr (St Agnes), stanzas 2 and 3 left out
+    // for a Virgin not a Martyr (St Martha).
     assert_eq!(hymn(Date::new(2026, 1, 21)), "ordinary/matins/hymn-common-virgin-martyr");
+    assert_eq!(hymn(Date::new(2026, 7, 29)), "ordinary/matins/hymn-common-virgin");
+    // Holy Women not Virgins (p. 88*): Ss Perpetua & Felicitas.
     assert_eq!(hymn(Date::new(2027, 3, 6)), "ordinary/matins/hymn-common-holy-women");
+    // St Scholastica has her own hymn, Hymnis angelicis (p. 730), not the Common's.
+    assert_eq!(hymn(Date::new(2026, 2, 10)), "proper/st-scholastica/hymn-matins");
+
+    let body = |date| kinds(&compose(date, PrayerForm::Private).unwrap(), ElementType::Hymn)[0].text.clone();
+    let (virgin_martyr, virgin) = (body(Date::new(2026, 1, 21)), body(Date::new(2026, 7, 29)));
+    assert!(virgin_martyr.contains("This holy Virgin gained a double blessing"));
+    assert!(virgin_martyr.contains("Death, and the friends of death"));
+    assert!(!virgin.contains("This holy Virgin gained a double blessing"));
+    assert!(!virgin.contains("Death, and the friends of death"));
+    assert!(virgin.contains("By her protection, gracious God"));
 }
 
 #[test]
@@ -1607,5 +1722,53 @@ fn benedict_blessing_11_vigil_commemoration_blessings_and_habakkuk_canticles() {
             .map(|e| e.source_ref.as_str())
             .collect();
         assert_eq!(cants, ["canticles/habakkuk-3a", "canticles/habakkuk-3b", "canticles/habakkuk-3c"], "date {d}");
+    }
+}
+
+/// A feast's own Matins antiphons and versicles replace the Common's slot by slot, its psalms
+/// kept (Conception of S. Mary the Virgin, St. Benedict Breviary pp. 684–688); the octave day
+/// takes them too, the three-lesson days within the octave only the invitatory and hymn, and the
+/// Sunday within the octave keeps its own office (2026 ordo, 9 and 13 December).
+#[test]
+fn conception_takes_its_own_invitatory_hymn_antiphons_and_versicles() {
+    let refs = |d: Date, kind| -> Vec<String> {
+        kinds(&compose(d, PrayerForm::Private).unwrap(), kind).iter().map(|e| e.source_ref.clone()).collect()
+    };
+    let own = |k: &str| format!("proper/conception-bvm/{k}");
+    for d in [Date::new(2026, 12, 8), Date::new(2026, 12, 15)] {
+        assert_eq!(refs(d, ElementType::Invitatory)[0], own("invitatory"), "{d}");
+        assert_eq!(refs(d, ElementType::Hymn), [own("hymn-matins"), "ordinary/matins/te-decet-laus".to_string()], "{d}");
+        let ants = refs(d, ElementType::Antiphon);
+        for n in 1..=12 {
+            assert_eq!(ants.iter().filter(|a| **a == own(&format!("matins-antiphon-{n}"))).count(), 2, "{d}: antiphon {n}");
+        }
+        assert_eq!(ants.iter().filter(|a| **a == own("nocturn-3-antiphon")).count(), 2, "{d}");
+        let versicles = refs(d, ElementType::Versicle);
+        for v in ["nocturn-1-versicle", "nocturn-2-versicle", "nocturn-3-versicle"] {
+            assert!(versicles.contains(&own(v)), "{d}: {v}");
+        }
+        let psalms = refs(d, ElementType::Psalm);
+        assert!(psalms.contains(&"psalms/008".to_string()) && psalms.contains(&"psalms/087".to_string()), "{d}: {psalms:?}");
+    }
+    let dec9 = Date::new(2026, 12, 9);
+    assert_eq!(refs(dec9, ElementType::Invitatory)[0], own("invitatory"));
+    assert_eq!(refs(dec9, ElementType::Hymn), [own("hymn-matins")]);
+    assert!(!refs(dec9, ElementType::Antiphon).iter().any(|a| a.contains("matins-antiphon")));
+    let dec13 = Date::new(2026, 12, 13);
+    assert_eq!(refs(dec13, ElementType::Invitatory)[0], "ordinary/matins/invitatory-advent-3");
+    assert_eq!(refs(dec13, ElementType::Hymn)[0], "ordinary/matins/hymn-advent");
+    assert!(!refs(dec13, ElementType::Antiphon).iter().any(|a| a.starts_with("proper/conception-bvm/")));
+}
+
+/// A generated final day of an octave says all as on the Feast (St. Benedict Breviary p. 238), not
+/// the weekday's invitatory and hymn.
+#[test]
+fn octave_days_take_the_feasts_invitatory_and_hymn() {
+    let first = |d: Date, kind| kinds(&compose(d, PrayerForm::Private).unwrap(), kind)[0].source_ref.clone();
+    for (d, feast) in
+        [(Date::new(2027, 1, 13), "epiphany"), (Date::new(2027, 6, 17), "ascension"), (Date::new(2027, 7, 8), "corpus-christi")]
+    {
+        assert_eq!(first(d, ElementType::Invitatory), format!("ordinary/matins/invitatory-{feast}"), "{d}");
+        assert_eq!(first(d, ElementType::Hymn), format!("ordinary/matins/hymn-{feast}"), "{d}");
     }
 }

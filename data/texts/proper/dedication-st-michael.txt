@@ -270,6 +270,7 @@ R. I will worship toward thy holy temple, and praise thy Name.
 [hymn-matins]
 # SOURCE: St. Benedict Breviary.pdf, p. 987 (S. Michael and All Angels, Hymn)
 Tibi Christe
+
 Thee, O Christ, the Father's splendour,
 Life and virtue of the heart,
 In the presence of the Angels
@@ -296,7 +297,9 @@ Laud and honour to the Son,
 Laud and honour to the Spirit,
 Ever Three, and ever One,
 Consubstantial, co-eternal,
-While unending ages run. Amen.
+While unending ages run.
+
+Amen.
 
 [responsory-i]
 # SOURCE: St. Benedict Breviary.pdf, pp. 988-989 (S. Michael and All Angels, Responsory i)
@@ -412,3 +415,7 @@ V. Angels rejoice, Archangels are glad, for Michael, God's messenger.
 R. By the grace of God prevailed as victor, and that old enemy lay in great ruin.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. By the grace of God prevailed as victor, and that old enemy lay in great ruin.
+
+[invitatory]
+# SOURCE: St. Benedict Breviary.pdf, p. 987 (S. Michael and All Angels, Invitatory)
+The Lord the King of the Archangels, * O come, let us worship.

@@ -6,71 +6,71 @@ Now when Job had heard * the words of the messengers, he endured with patience, 
 # SOURCE: St. Benedict Breviary.pdf, p. 546 (I Sunday in September, Responsory i)
 R. Shall we receive good at the hand of God, and shall we not receive evil? * The Lord gave, and the Lord hath taken away. As the Lord pleased, so hath it befallen. Blessed be the Name of the Lord.
 V. Naked came I out of my mother’s womb, and naked shall I return thither.
-R. The Lord.
+R. The Lord gave, and the Lord hath taken away. As the Lord pleased, so hath it befallen. Blessed be the Name of the Lord.
 
 [responsory-ii]
 # SOURCE: St. Benedict Breviary.pdf, p. 546 (I Sunday in September, Responsory ii)
 R. My sighing cometh before I eat, and my roarings are poured out like the waters. For the thing which I greatly feared is come upon me, and that which I was afraid of is come unto me. I was not in safety, neither had I rest, neither was I quiet: * Yet trouble came.
 V. Behold I cannot help myself, and they that were needful unto me have forsaken me.
-R. Yet trouble.
+R. Yet trouble came.
 
 [responsory-iii]
 # SOURCE: St. Benedict Breviary.pdf, p. 546 (I Sunday in September, Responsory iii)
 R. How forcible are right words! Do ye imagine to reprove words and dig a pit for your friend? * Now therefore be content. Look upon me.
 V. Yea, return again, my cause is righteous. Is there injustice on my tongue?
-R. Now.
+R. Now therefore be content. Look upon me.
 
 [responsory-iv]
 # SOURCE: St. Benedict Breviary.pdf, p. 546 (I Sunday in September, Responsory iv)
 R. My harp is turned to mourning, and my organ into the voice of them that weep. * Let me alone, O Lord, for my days are vanity.
 V. My skin is black upon me, and my bones are burnt up with the heat.
-R. Let me.
+R. Let me alone, O Lord, for my days are vanity.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. Let me.
+R. Let me alone, O Lord, for my days are vanity.
 
 [responsory-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 547 (I Sunday in September, Responsory v)
 R. My flesh is clothed with worms and clods of dust; my skin is broken and become loathsome. * O remember, Lord, that my life is wind.
 V. My days are swifter than a weaver’s shuttle, and are spent without hope.
-R. O remember.
+R. O remember, Lord, that my life is wind.
 
 [responsory-vi]
 # SOURCE: St. Benedict Breviary.pdf, p. 547 (I Sunday in September, Responsory vi)
 R. Are not my days few? Cease then, and let me alone, that I may take comfort a little, * Before I go whence I shall not return, even to the land of darkness and the shadow of death.
 V. Thine hands have made me, O Lord, and fashioned me together round about, yet thou dost destroy me.
-R. Before.
+R. Before I go whence I shall not return, even to the land of darkness and the shadow of death.
 
 [responsory-vii]
 # SOURCE: St. Benedict Breviary.pdf, p. 547 (I Sunday in September, Responsory vii)
 R. Hide not thy face from me, O Lord, withdraw thine hand far from me: * And let not thy dread make me afraid.
 V. O Lord, correct me, but with judgment, not in thine anger, lest thou bring me to nothing.
-R. And let.
+R. And let not thy dread make me afraid.
 
 [responsory-viii]
 # SOURCE: St. Benedict Breviary.pdf, p. 547 (I Sunday in September, Responsory viii)
 R. O that my grief were throughly weighed, * And my calamity laid in the balances together.
 V. For now it would be heavier than the sand of the sea: therefore my words are swallowed up.
-R. And my.
+R. And my calamity laid in the balances together.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. And my.
+R. And my calamity laid in the balances together.
 
 [responsory-ix]
 # SOURCE: St. Benedict Breviary.pdf, p. 547 (I Sunday in September, Responsory ix)
 R. O that thou wouldest hide me in the grave, that thou wouldest keep me secret, until thy wrath be past, O Lord. * That thou wouldest appoint me a set time, and remember me.
 V. Are thy days as the days of man, that thou enquirest after mine iniquity? And there is none that can deliver out of thine hand.
-R. That thou.
+R. That thou wouldest appoint me a set time, and remember me.
 
 [responsory-x]
 # SOURCE: St. Benedict Breviary.pdf, p. 547 (I Sunday in September, Responsory x)
 R. Doth God pervert judgment, or doth the Almighty prevent justice? Deliver me, O Lord, and set me beside thee, * And fight thou against them that fight against me.
 V. Lay hold upon the shield and buckler, and stand up to help me.
-R. And fight.
+R. And fight thou against them that fight against me.
 
 [responsory-xi]
 # SOURCE: St. Benedict Breviary.pdf, p. 547 (I Sunday in September, Responsory xi)
 R. My bones are pierced in me in the night season, my sinews take no rest: by the great force of them is my garment changed. * He hath cast me into the mire, and I am become like dust and ashes.
 V. Preserver of men, why hast thou set me over against thee, so that I am become a burden unto myself? Spare me, O Lord, for my days are nothing.
-R. He hath.
+R. He hath cast me into the mire, and I am become like dust and ashes.
 
 [responsory-xii]
 @use seasonal/pentecost/responsory-xii

@@ -206,7 +206,7 @@ For as many as are of the works of the law are under the curse: for it is writte
 # SOURCE: St. Benedict Breviary.pdf, p. 807 (Finding of the Holy Cross, Responsory i)
 R. Holy Church doth revere this glorious day, whereon the Tree of triumph was revealed: * The Tree on which our Saviour did burst the chains of death and crush the serpent, alleluia, alleluia, alleluia.
 V. He that hung upon the Tree, the Word of the Father, found for us the way of salvation.
-R. The Tree.
+R. The Tree on which our Saviour did burst the chains of death and crush the serpent, alleluia, alleluia, alleluia.
 
 [lesson-ii]
 # SOURCE: St. Benedict Breviary.pdf, p. 807 (Finding of the Holy Cross, Lesson ii)
@@ -217,7 +217,7 @@ Let this mind be in you, which was also in Christ Jesus: who, being in the form 
 # SOURCE: St. Benedict Breviary.pdf, p. 807 (Finding of the Holy Cross, Responsory ii)
 R. Faithful Cross, above all other, one and only noble Tree: none in foliage, none in blossom, none in fruit thy peer may be: * Sweetest wood and sweetest iron, sweetest weight is hung on thee, alleluia.
 V. Thou alone excellest all cedars in stature.
-R. Sweetest wood.
+R. Sweetest wood and sweetest iron, sweetest weight is hung on thee, alleluia.
 
 [lesson-iii]
 # SOURCE: St. Benedict Breviary.pdf, p. 807 (Finding of the Holy Cross, Lesson iii)
@@ -228,7 +228,7 @@ In Christ dwelleth all the fulness of the Godhead bodily. And ye are complete in
 # SOURCE: St. Benedict Breviary.pdf, p. 807-808 (Finding of the Holy Cross, Responsory iii)
 R. This is that most noble Tree, planted in the midst of the garden, * Whereon the Author of our salvation by his own death did overcome the death of all men, alleluia, alleluia.
 V. O Cross, bright with surpassing beauty, for which Helena, the mother of Constantine, did so diligently search until she found it.
-R. Whereon.
+R. Whereon the Author of our salvation by his own death did overcome the death of all men, alleluia, alleluia.
 
 [lesson-iv]
 # SOURCE: St. Benedict Breviary.pdf, p. 808 (Finding of the Holy Cross, Lesson iv)
@@ -238,9 +238,9 @@ And you, being dead in your sins and the uncircumcision of your flesh, hath he q
 # SOURCE: St. Benedict Breviary.pdf, p. 808 (Finding of the Holy Cross, Responsory iv)
 R. O Cross, truly blessed, * Which alone was counted worthy to bear the Lord and King of heaven, alleluia.
 V. O glorious and wondrous Cross, O Cross worthy of all veneration.
-R. Which alone.
+R. Which alone was counted worthy to bear the Lord and King of heaven, alleluia.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. Which alone.
+R. Which alone was counted worthy to bear the Lord and King of heaven, alleluia.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 811 (Finding of the Holy Cross, Lesson v)
@@ -250,7 +250,7 @@ After the famous victory that Constantine gained over Maxentius, when the standa
 # SOURCE: St. Benedict Breviary.pdf, p. 811 (Finding of the Holy Cross, Responsory v)
 R. But as for us, it behoveth us to glory in the Cross of our Lord Jesus Christ, in whom is our salvation, life and resurrection: * By whom we are saved and set free, alleluia.
 V. We venerate thy Cross, O Lord; and call to mind thy glorious Passion.
-R. By whom.
+R. By whom we are saved and set free, alleluia.
 
 [lesson-vi]
 # SOURCE: St. Benedict Breviary.pdf, p. 811 (Finding of the Holy Cross, Lesson vi)
@@ -260,7 +260,7 @@ When the site of the Cross had thus been cleansed, three crosses, deeply buried 
 # SOURCE: St. Benedict Breviary.pdf, p. 811-812 (Finding of the Holy Cross, Responsory vi)
 R. This holy Relic revealed from heaven hath confirmed the Gospel of Christ. * Divine miracles are seen, such as were prefigured in the rod of Moses, alleluia, alleluia.
 V. At the touch of the Cross the dead are raised up, and the wonderful works of God are made manifest.
-R. Divine miracles.
+R. Divine miracles are seen, such as were prefigured in the rod of Moses, alleluia, alleluia.
 
 [lesson-vii]
 # SOURCE: St. Benedict Breviary.pdf, p. 812 (Finding of the Holy Cross, Lesson vii)
@@ -270,7 +270,7 @@ When Helena had found the Cross of salvation she built a magnificent church on t
 # SOURCE: St. Benedict Breviary.pdf, p. 812 (Finding of the Holy Cross, Responsory vii)
 R. This sign of the Cross shall be in heaven, when the Lord shall come to judgment: * Then shall the secrets of our hearts be made manifest, alleluia, alleluia.
 V. When the Son of man shall sit upon the throne of his majesty, and shall begin to judge the world by fire.
-R. Then shall.
+R. Then shall the secrets of our hearts be made manifest, alleluia, alleluia.
 
 [lesson-viii]
 # SOURCE: St. Benedict Breviary.pdf, p. 812 (Finding of the Holy Cross, Lesson viii)
@@ -280,9 +280,9 @@ She also brought her son the nails with which the most holy body of Jesus Christ
 # SOURCE: St. Benedict Breviary.pdf, p. 812 (Finding of the Holy Cross, Responsory viii)
 R. By the sign of the Cross deliver us, alleluia, * From our enemies, O our God, alleluia, alleluia.
 V. Save us, O Christ our Saviour, by the virtue of the Cross.
-R. From our.
+R. From our enemies, O our God, alleluia, alleluia.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. From our.
+R. From our enemies, O our God, alleluia, alleluia.
 
 [lesson-ix]
 # SOURCE: St. Benedict Breviary.pdf, p. 812 (Finding of the Holy Cross, Lesson ix)
@@ -296,7 +296,7 @@ This Nicodemus was one of those who believed in his name, seeing the signs and w
 # SOURCE: St. Benedict Breviary.pdf, p. 812-813 (Finding of the Holy Cross, Responsory ix)
 R. Sweet the wood, sweet the iron, bearing so sweet a burden: * Thou only wert counted worthy to uphold the world’s ransom, alleluia.
 V. This sign of the Cross shall be in heaven, when the Lord shall come to judgment.
-R. Thou only.
+R. Thou only wert counted worthy to uphold the world’s ransom, alleluia.
 
 [lesson-x]
 # SOURCE: St. Benedict Breviary.pdf, p. 813 (Finding of the Holy Cross, Lesson x)
@@ -306,7 +306,7 @@ And of Nicodemus what saith he? There was a ruler of the Jews, by name Nicodemus
 # SOURCE: St. Benedict Breviary.pdf, p. 813 (Finding of the Holy Cross, Responsory x)
 R. As Moses lifted up the serpent in the wilderness, even so must the Son of man be lifted up: * That whosoever believeth in him should not perish, but have eternal life, alleluia.
 V. For God sent not his Son into the world to condemn the world, but that the world through him might be saved.
-R. That whosoever.
+R. That whosoever believeth in him should not perish, but have eternal life, alleluia.
 
 [lesson-xi]
 # SOURCE: St. Benedict Breviary.pdf, p. 813 (Finding of the Holy Cross, Lesson xi)
@@ -316,7 +316,7 @@ If then Nicodemus was one of those many which had believed in his name, let us n
 # SOURCE: St. Benedict Breviary.pdf, p. 813 (Finding of the Holy Cross, Responsory xi)
 R. We venerate the Cross, O Lord, and call to mind thy glorious Passion: * Have mercy upon us, thou who didst suffer for us, alleluia.
 V. We adore thee, O Christ, and we bless thee, because by thy Cross thou hast redeemed the world.
-R. Have.
+R. Have mercy upon us, thou who didst suffer for us, alleluia.
 
 [lesson-xii]
 # SOURCE: St. Benedict Breviary.pdf, p. 813 (Finding of the Holy Cross, Lesson xii)
@@ -326,6 +326,15 @@ Mark well, and understand, beloved. If we shall say to a catechumen, Believest t
 # SOURCE: St. Benedict Breviary.pdf, p. 813 (Finding of the Holy Cross, Responsory xii)
 R. Behold the Cross of the Lord, flee away, ye adversaries: the Lion of the tribe of Judah, * The Root of David hath prevailed, alleluia, alleluia.
 V. O blessed Cross, on which hath triumphed the King of Angels.
-R. The Root.
+R. The Root of David hath prevailed, alleluia, alleluia.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. The Root.
+R. The Root of David hath prevailed, alleluia, alleluia.
+
+[invitatory]
+# SOURCE: St. Benedict Breviary.pdf, p. 806 (Finding of the Holy Cross, Invitatory)
+Christ the crucified King, * O come, let us worship, alleluia.
+
+[hymn-matins]
+# SOURCE: St. Benedict Breviary.pdf, p. 806 (Finding of the Holy Cross, Hymn at Matins: Pange, lingua, gloriosi),
+# word for word the Passiontide Matins hymn.
+@use ordinary/matins/hymn-passiontide

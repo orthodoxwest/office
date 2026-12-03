@@ -351,3 +351,12 @@ V. Because of thy loving-kindness and truth; for thou hast magnified thy Name an
 R. And praise thy Name, O my God.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. And praise thy Name, O my God.
+
+[invitatory]
+# SOURCE: St. Benedict Breviary.pdf, p. 995 (Holy Guardian Angels, Invitatory)
+The Lord, the King of the Angels, * O come, let us worship.
+
+[hymn-matins]
+# SOURCE: St. Benedict Breviary.pdf, pp. 995-996 (Holy Guardian Angels, Hymn at Matins: Custodes hominum),
+# word for word the Diurnal's Vespers hymn.
+@use proper/guardian-angels/hymn-vespers

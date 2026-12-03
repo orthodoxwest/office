@@ -18,6 +18,8 @@ So sing we now, and such be our eternal song.
 
 [hymn-matins]
 # SOURCE: Supplement 1.pdf, p. 66 (Chair of St. Peter at Rome, Hymn)
+Quodcumque in orbe
+
 O Peter, whatsoever thou shalt bind on earth,
 It also shall be bound above the starry sky;
 And here what'er the entrusted power doth loose,

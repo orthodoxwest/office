@@ -114,6 +114,8 @@ O God, who hast hallowed this day by the triumph of blessed Venantius, thy Marty
 
 [hymn-matins]
 # SOURCE: Supplement 1.pdf, pp. 97-98 (St. Venantius, Hymn)
+Athleta Christi nobilis
+
 O Noble champion of the Lord!
 Well-armed against idolatry!
 For in thy fervent zeal for God

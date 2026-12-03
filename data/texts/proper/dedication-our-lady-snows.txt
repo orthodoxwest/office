@@ -104,7 +104,7 @@ I alone compassed the circuit of heaven and walked in the bottom of the deep. In
 # SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Responsory i)
 R. Happy art thou, O holy Virgin Mary, and worthy of all praise: * For from thee hath arisen the Sun of Righteousness, Christ our God, by whom we are saved and set free.
 V. Let us joyfully celebrate the Maternity of the blessed Virgin Mary.
-R. For from.
+R. For from thee hath arisen the Sun of Righteousness, Christ our God, by whom we are saved and set free.
 
 [lesson-ii]
 # SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Lesson ii)
@@ -114,7 +114,7 @@ So the Creator of all things gave me a commandment, and he that made me caused m
 # SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Responsory ii)
 R. Thou art found without spot of sin, O Mother of the Savior: * He who reigneth over heaven and earth, being made man, lay hid in thy womb.
 V. Blessed art thou among women, and blessed is the fruit of thy womb.
-R. He who.
+R. He who reigneth over heaven and earth, being made man, lay hid in thy womb.
 
 [lesson-iii]
 # SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Lesson iii)
@@ -124,7 +124,7 @@ So was I established in Sion. Likewise in the beloved city he gave me rest, and 
 # SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Responsory iii)
 R. Many daughters have done virtuously, but thou excellest them all: * Thou art beautiful and pleasant, O holy Mother of God, in thy felicity.
 V. May all acknowledge thy help, who celebrate thy holy Maternity.
-R. Thou art.
+R. Thou art beautiful and pleasant, O holy Mother of God, in thy felicity.
 
 [lesson-iv]
 # SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Lesson iv)
@@ -134,9 +134,9 @@ I gave a sweet smell like cinnamon and aspalathus, and I yielded a pleasant odor
 # SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Responsory iv)
 R. Blessed art thou, O Virgin Mary, who hast born the Lord, the Creator of the world: * Thou hast born him who made thee, and thou remainest a Virgin for ever.
 V. Hail Mary, full of grace, the Lord is with thee.
-R. Thou hast.
+R. Thou hast born him who made thee, and thou remainest a Virgin for ever.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. Thou hast.
+R. Thou hast born him who made thee, and thou remainest a Virgin for ever.
 
 [lesson-v]
 # SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Lesson v)
@@ -146,7 +146,7 @@ When Liberius was supreme Pontiff, John, a Roman Patrician, and his wife of equa
 # SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Responsory v)
 R. I was exalted like a cedar in Lebanon, and as a cypress tree upon the mountains of Hermon, like the best myrrh, * I yielded a pleasant odor.
 V. Like cinnamon and sweet balsam.
-R. I yielded.
+R. I yielded a pleasant odor.
 
 [lesson-vi]
 # SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Lesson vi)
@@ -156,7 +156,7 @@ Therefore on the fifth of August, at which time the most intense heat usually oc
 # SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Responsory vi)
 R. Who is she that goeth forth as the sun? comely as Jerusalem? * The daughters of Jerusalem saw her, and called her blessed; yea, and the queens praised her.
 V. She is as the flower of roses in the spring of the year, and lilies by the rivers of waters.
-R. The daughters.
+R. The daughters of Jerusalem saw her, and called her blessed; yea, and the queens praised her.
 
 [lesson-vii]
 # SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Lesson vii)
@@ -166,7 +166,7 @@ And so with solemn prayer of priests and people he sent to the hill covered in s
 # SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Responsory vii)
 R. When he beheld the daughter of Jerusalem adorned with her jewels, the King had pleasure in her beauty: * The daughters of Sion saw her, and praised her, and called her blessed, saying, Thy name is as ointment poured forth.
 V. Upon thy right hand did stand the queen in a vesture of gold, wrought about with divers colors.
-R. The daughters.
+R. The daughters of Sion saw her, and praised her, and called her blessed, saying, Thy name is as ointment poured forth.
 
 [lesson-viii]
 # SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Lesson viii)
@@ -176,15 +176,15 @@ But since now there were many Churches in the city under the name of Saint Mary 
 # SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Responsory viii)
 R. Full of grace are thy lips: * Because God hath blessed thee forever.
 V. All thy garments smell of myrrh, aloes, and cassia, out of the ivory palaces, whereby they have made thee glad. Kings’ daughters were among thy honorable women.
-R. Because God.
+R. Because God hath blessed thee forever.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. Because God.
+R. Because God hath blessed thee forever.
 
 [responsory-ix]
 # SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Responsory ix)
 R. O Holy and spotless virginity! I know not how to praise thee, * For thou hast born in thy breast him whom the heavens cannot contain.
 V. Blessed art thou among women, and blessed is the fruit of thy womb.
-R. For thou.
+R. For thou hast born in thy breast him whom the heavens cannot contain.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. For thou.
+R. For thou hast born in thy breast him whom the heavens cannot contain.
 

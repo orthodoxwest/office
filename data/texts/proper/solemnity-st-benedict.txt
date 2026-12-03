@@ -10,6 +10,7 @@ O God, who didst vouchsafe to fill thy most blessed Confessor Benedict with the 
 [hymn-matins]
 # SOURCE: St. Benedict Breviary.pdf, p. 893 (Solemnity of St. Benedict, Hymn)
 Signifer invictissime
+
 O Benedict, invincible
 Commander in the holy fight
 Of warrior-saints, defend us now

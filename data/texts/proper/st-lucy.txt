@@ -129,7 +129,7 @@ Lucy was a Virgin of Syracuse, noble by birth and by her Christian faith, which 
 # SOURCE: St. Benedict Breviary.pdf, p. 690-691 (S. Lucy, Responsory v)
 R. O Virgin Lucy, why dost thou ask of me that which thou thyself canst presently bestow upon thy mother? For thy faith has helped her, and behold, she is made whole: * Because in thy virginity thou hast prepared a dwelling place pleasing unto thy God.
 V. As through me the city of Catania has been glorified by Christ, so through thee shall the city of Syracuse be honoured.
-R. Because in.
+R. Because in thy virginity thou hast prepared a dwelling place pleasing unto thy God.
 
 [lesson-vi]
 # SOURCE: St. Benedict Breviary.pdf, p. 691 (S. Lucy, Lesson vi)
@@ -139,7 +139,7 @@ Now the Virgin’s parents had promised her in marriage, against her will, and w
 # SOURCE: St. Benedict Breviary.pdf, p. 691 (S. Lucy, Responsory vi)
 R. I besought my Lord Jesus Christ that this fire might not prevail against me: * And I obtained from my Lord a truce before my martyrdom.
 V. For the love that I had unto them, lo they take now my contrary part, but I give myself unto prayer.
-R. And I obtained.
+R. And I obtained from my Lord a truce before my martyrdom.
 
 [lesson-vii]
 # SOURCE: St. Benedict Breviary.pdf, p. 691 (S. Lucy, Lesson vii)
@@ -149,7 +149,7 @@ At that Paschasius asked her, Is the Holy Ghost in you, then? and she answered, 
 # SOURCE: St. Benedict Breviary.pdf, p. 691 (S. Lucy, Responsory vii)
 R. Grace was given her from the Lord in her conflict, for she was glorified before God and before men: * And the Lord of all hath loved her.
 V. God shall help her with his countenance: God is in the midst of her, therefore shall she not be removed.
-R. And the Lord.
+R. And the Lord of all hath loved her.
 
 [lesson-viii]
 # SOURCE: St. Benedict Breviary.pdf, p. 691 (S. Lucy, Lesson viii)
@@ -159,9 +159,9 @@ Whereupon the prefect ordered pitch, resin, and boiling oil to be poured upon he
 # SOURCE: St. Benedict Breviary.pdf, p. 692 (S. Lucy, Responsory viii)
 R. This is a wise Virgin, whom the Lord found watching, who, when she took her lamp, brought oil with her: * And when the Lord came, she went in with him to the marriage.
 V. At midnight there was a cry made, Behold, the Bridegroom cometh, go ye out to meet him.
-R. And when.
+R. And when the Lord came, she went in with him to the marriage.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. And when.
+R. And when the Lord came, she went in with him to the marriage.
 
 [lesson-ix]
 @use commons/holy-woman/lesson-ix
@@ -179,24 +179,24 @@ R. And when.
 # SOURCE: St. Benedict Breviary.pdf, p. 692 (S. Lucy, Responsory ix)
 R. Because of the word of truth, of meekness, and righteousness. * And thy right hand shall teach thee terrible things.
 V. In thy grace and in thy beauty, go forth, ride prosperously, and reign.
-R. And thy right hand.
+R. And thy right hand shall teach thee terrible things.
 
 [responsory-x]
 # SOURCE: St. Benedict Breviary.pdf, p. 692 (S. Lucy, Responsory x)
 R. Thou hast loved righteousness, and hated iniquity: * Wherefore God, even thy God, hath anointed thee with the oil of gladness.
 V. Because of the word of truth, of meekness, and righteousness.
-R. Wherefore.
+R. Wherefore God, even thy God, hath anointed thee with the oil of gladness.
 
 [responsory-xi]
 # SOURCE: St. Benedict Breviary.pdf, p. 692 (S. Lucy, Responsory xi)
 R. O ye wise Virgins, arise, and trim your lamps: * Behold, the Bridegroom cometh, go ye out to meet him.
 V. At midnight there was a cry made.
-R. Behold.
+R. Behold, the Bridegroom cometh, go ye out to meet him.
 
 [responsory-xii]
 # SOURCE: St. Benedict Breviary.pdf, p. 692 (S. Lucy, Responsory xii)
 R. The Virgins that be her fellows shall bear her company, and shall be brought unto the King: * With joy and gladness shall they be brought.
 V. In thy grace and in thy beauty, go forth, ride prosperously, and reign.
-R. With joy.
+R. With joy and gladness shall they be brought.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. With joy.
+R. With joy and gladness shall they be brought.

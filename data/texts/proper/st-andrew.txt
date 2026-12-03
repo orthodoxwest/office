@@ -120,7 +120,7 @@ For Christ is the end of the law for righteousness to every one that believeth. 
 # SOURCE: St. Benedict Breviary.pdf, p. 674 (S. Andrew, Responsory i)
 R. The Lord, walking by the sea of Galilee, saw Peter and Andrew casting a net into the sea, and he called them, saying: * Follow me, and I will make you fishers of men.
 V. For they were fishers, and he saith unto them.
-R. Follow me.
+R. Follow me, and I will make you fishers of men.
 
 [lesson-ii]
 # SOURCE: St. Benedict Breviary.pdf, p. 674-675 (S. Andrew, Lesson ii)
@@ -130,7 +130,7 @@ For with the heart man believeth unto righteousness; and with the mouth confessi
 # SOURCE: St. Benedict Breviary.pdf, p. 675 (S. Andrew, Responsory ii)
 R. As soon as blessed Andrew heard the voice of the Lord calling him, he left his nets, by which he was earning his living, * And followed him who gives the reward of eternal life.
 V. This is he who hung upon the cross for the love of Christ, and suffered for his law.
-R. And followed.
+R. And followed him who gives the reward of eternal life.
 
 [lesson-iii]
 # SOURCE: St. Benedict Breviary.pdf, p. 675 (S. Andrew, Lesson iii)
@@ -140,7 +140,7 @@ How then shall they call on him in whom they have not believed? and how shall th
 # SOURCE: St. Benedict Breviary.pdf, p. 675 (S. Andrew, Responsory iii)
 R. Andrew the good teacher and friend of God was led to the cross, and when he beheld it afar off he cried: Hail, O Cross: * Receive the disciple of him who hung on thee, my master Christ.
 V. Hail, O Cross, hallowed by the body of Christ, and adorned by his members as though with pearls.
-R. Receive the.
+R. Receive the disciple of him who hung on thee, my master Christ.
 
 [lesson-iv]
 # SOURCE: St. Benedict Breviary.pdf, p. 675 (S. Andrew, Lesson iv)
@@ -150,9 +150,9 @@ But I say, Have they not heard? Yes verily, their sound went into all the earth,
 # SOURCE: St. Benedict Breviary.pdf, p. 675 (S. Andrew, Responsory iv)
 R. When blessed Andrew beheld the cross, he cried out and said: Hail, O Cross, how long hast thou looked for me? * Await me, as thou didst my Lord and Master.
 V. O goodly Cross, so long desired, and now made ready for my eager spirit.
-R. Await.
+R. Await me, as thou didst my Lord and Master.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. Await.
+R. Await me, as thou didst my Lord and Master.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 676 (S. Andrew, Lesson v)
@@ -162,7 +162,7 @@ Andrew the Apostle was born in Bethsaida, a town in Galilee. He was the brother 
 # SOURCE: St. Benedict Breviary.pdf, p. 676 (S. Andrew, Responsory v)
 R. The man of God was led away to be crucified, but the people cried with a loud voice, saying: * The innocent blood of this just person is condemned without a cause.
 V. And when they led him out to crucify him, all the people ran together, and cried, saying.
-R. The innocent.
+R. The innocent blood of this just person is condemned without a cause.
 
 [lesson-vi]
 # SOURCE: St. Benedict Breviary.pdf, p. 676-677 (S. Andrew, Lesson vi)
@@ -172,7 +172,7 @@ Andrew then went to Patras in Achaia, and led many in that city to believe the G
 # SOURCE: St. Benedict Breviary.pdf, p. 677 (S. Andrew, Responsory vi)
 R. O goodly Cross, who hast received beauty and honour from the members of the Lord; take me from among men, and give me to my Master: * That through thee he may receive me, who through thee hath redeemed me.
 V. Blessed Andrew stretched forth his hands to heaven and prayed, saying:
-R. That through.
+R. That through thee he may receive me, who through thee hath redeemed me.
 
 [lesson-vii]
 # SOURCE: St. Benedict Breviary.pdf, p. 677 (S. Andrew, Lesson vii)
@@ -182,7 +182,7 @@ R. That through.
 # SOURCE: St. Benedict Breviary.pdf, p. 677 (S. Andrew, Responsory vii)
 R. All day long I have stretched forth my hands upon the cross unto a disobedient and gainsaying people, * Which walketh in a way that is not good, but after their own sins.
 V. O Lord God, to whom vengeance belongeth, thou Lord God to whom vengeance belongeth, shew thyself: arise, thou Judge of the world, and reward the proud after their deserving.
-R. Which walketh.
+R. Which walketh in a way that is not good, but after their own sins.
 
 [lesson-viii]
 # SOURCE: St. Benedict Breviary.pdf, p. 677 (S. Andrew, Lesson viii)
@@ -192,9 +192,9 @@ Andrew was led to the place of martyrdom, and when from afar he saw the cross, h
 # SOURCE: St. Benedict Breviary.pdf, p. 677 (S. Andrew, Responsory viii)
 R. Blessed Andrew cried from the cross, saying: Lord Jesus Christ, good Master, * Suffer me not to be taken down from the cross, unless thou first receive my spirit.
 V. For thou art my defender, O Christ, into thy hands I commend my spirit.
-R. Suffer me not.
+R. Suffer me not to be taken down from the cross, unless thou first receive my spirit.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. Suffer me not.
+R. Suffer me not to be taken down from the cross, unless thou first receive my spirit.
 
 [lesson-ix]
 # SOURCE: St. Benedict Breviary.pdf, p. 678 (S. Andrew, Lesson ix)
@@ -208,7 +208,7 @@ Ye have heard, beloved brethren, how at the sound of a single commandment Andrew
 # SOURCE: St. Benedict Breviary.pdf, p. 678 (S. Andrew, Responsory ix)
 R. Holy Andrew prayed, looking up to heaven, and cried with a loud voice, saying: Thou art my God whom I have seen: suffer me not to be taken down by the unjust judge: * For now I know the virtue of thy sacred cross.
 V. Thou art Christ my Master, whom I have known, whom I have confessed; in this thing hear me.
-R. For now I.
+R. For now I know the virtue of thy sacred cross.
 
 [lesson-x]
 # SOURCE: St. Benedict Breviary.pdf, p. 678 (S. Andrew, Lesson x)
@@ -218,7 +218,7 @@ He is now enthroned in heaven, he who now urges us to turn and follow him; he ha
 # SOURCE: St. Benedict Breviary.pdf, p. 678 (S. Andrew, Responsory x)
 R. When Andrew saw the cross, he cried out, saying: O wondrous Cross, O beloved Cross, O Cross enlightening the world: * Receive a disciple of Christ, that through thee he may receive me, who through thee by death redeemed me.
 V. O goodly Cross, that hast been honoured by the members of the Lord.
-R. Receive.
+R. Receive a disciple of Christ, that through thee he may receive me, who through thee by death redeemed me.
 
 [lesson-xi]
 # SOURCE: St. Benedict Breviary.pdf, p. 678-679 (S. Andrew, Lesson xi)
@@ -228,7 +228,7 @@ Then what shall we have to say for ourselves, beloved brethren, on the day of ju
 # SOURCE: St. Benedict Breviary.pdf, p. 679 (S. Andrew, Responsory xi)
 R. This man shewed himself most gentle among his people, and full of holiness and grace. * This is he who prayeth most zealously for the people, and for this land.
 V. For the love that I had unto them, lo, they take now my contrary part, but I give myself unto prayer.
-R. This is.
+R. This is he who prayeth most zealously for the people, and for this land.
 
 [lesson-xii]
 # SOURCE: St. Benedict Breviary.pdf, p. 679 (S. Andrew, Lesson xii)
@@ -238,6 +238,6 @@ But in this case, beloved brethren, we should consider their intention rather th
 # SOURCE: St. Benedict Breviary.pdf, p. 679 (S. Andrew, Responsory xii)
 R. The Lord loved Andrew who was as a sweet-smelling savour while he hung upon the cross; he found him worthy to be his Martyr, he whom he called to be his Apostle, while he was by the sea. * And therefore is he called the friend of God.
 V. Andrew, the servant of Christ, a worthy Apostle of God, was Peter’s brother and partaker in his passion.
-R. And therefore.
+R. And therefore is he called the friend of God.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. And therefore.
+R. And therefore is he called the friend of God.

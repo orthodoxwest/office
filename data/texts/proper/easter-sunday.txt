@@ -313,9 +313,9 @@ R. Ye seek Jesus; he is not here; for he is risen, as he said, he goeth before y
 # SOURCE: St. Benedict Breviary.pdf, p. 403 (Sunday of the Resurrection, Responsory iv)
 R. The good Shepherd is risen, who hath laid down his life for the sheep, and hath vouchsafed to die for his flock, * Alleluia, alleluia, alleluia.
 V. For Christ our Passover is sacrificed for us.
-R. Alleluia.
+R. Alleluia, alleluia, alleluia.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. Alleluia.
+R. Alleluia, alleluia, alleluia.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 407 (Sunday of the Resurrection, Lesson v; Sermon by S. Gregory Nazianzen, Bishop, Sermon on Easter)
@@ -361,9 +361,9 @@ V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. He that abideth in me and I in him, the same bringeth forth much fruit, alleluia, alleluia.
 
 [lesson-ix]
-# SOURCE: St. Benedict Breviary.pdf, p. 408–409 (Sunday of the Resurrection, Lesson ix; Homily by S. Gregory the Great, Hom. 21 on the Gospels)
-!John 20:1
-On the first day of the week cometh Mary Magdalene early, when it was yet dark, unto the sepulchre, and seeth the stone taken away from the sepulchre.
+# SOURCE: St. Benedict Breviary.pdf, p. (9) (Western Rite Supplement, Sunday of the Resurrection, Lesson ix: the Gospel of S. Mark, "Homily by S. Gregory the Great, as on p. 408"); pp. 408–409 (Homily by S. Gregory the Great, Hom. 21 on the Gospels)
+!Mark 16:1
+Mary Magdalene, and Mary the mother of James, and Salome, had bought sweet spices, that they might come and anoint Jesus.
 
 ~Homily by S. Gregory the Great, Hom. 21 on the Gospels
 You have heard, beloved brethren, how the holy women who had followed the Lord, came to the sepulchre with sweet spices, that they might zealously care for him, even in death, whom they had loved when he was living. But these things signify something in holy Church which we must do. And so it is necessary for us to hear what was done then, so that as we ponder over it we see what we have to do by way of imitation. Therefore if we, who believe in him who died, seek the Lord, bearing the good odour of virtues together with the repute of good works, then do we come to his sepulchre bringing sweet spices.

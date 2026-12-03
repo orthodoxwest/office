@@ -366,3 +366,34 @@ V. Above it stood the Seraphim: each one had six wings.
 R. And his train filled the temple.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. And his train filled the temple.
+
+[invitatory]
+# SOURCE: St. Benedict Breviary.pdf, p. 1020 (Feast of Our Lord Jesus Christ the King, Invitatory)
+Jesus Christ the King of kings: * O come, let us worship.
+
+[hymn-matins]
+# SOURCE: St. Benedict Breviary.pdf, p. 1020 (Feast of Our Lord Jesus Christ the King, Hymn at Matins: Aeterna Imago Altissimi)
+# The Breviary prints "creations' radiant morn"; read as the singular.
+Aeterna Imago Altissimi
+
+Bright Image of the heavenly King,
+God everlasting, Light of light,
+To thee, Redeemer, Lord, we sing
+The glory of thy royal might.
+
+The hope of all created things,
+Before creation's radiant morn
+The Father crowned thee King of Kings
+To rule the nations yet unborn.
+
+Fain would we kneel before thy throne;
+Thy rule all creatures must obey,
+For blessedness is theirs alone
+Who keep thy laws and own thy sway.
+
+Lord Jesus, be thou glorified,
+Ruling the lands in majesty,
+Enthroned at the Father's side
+With Holy Ghost eternally.
+
+Amen.

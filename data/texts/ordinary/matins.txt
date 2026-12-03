@@ -343,8 +343,11 @@ V. But thou, O Lord, have mercy upon us.
 R. Thanks be to God.
 
 [te-decet-laus]
-# SOURCE: Rule of St. Benedict ch. 11 (traditional public-domain prose translation of Te decet laus); St. Benedict Breviary p. 23
-To thee is due praise, to thee is due a hymn, to thee be glory, O God the Father, and the Son, with the Holy Spirit, for ever and ever. Amen.
+# SOURCE: St. Benedict Breviary p. 23 ("Then follows the Hymn:"), the metrical Te decet laus
+To thee we offer fitting praise,
+To thee our bounden hymn we raise;
+Glory to thee, the Father, Son,
+And Holy Ghost, for ever one. Amen.
 
 [absolution-1]
 # SOURCE: St. Benedict Breviary p. 9, Absolution I (Nocturn I; Monday and Thursday)
@@ -859,7 +862,7 @@ R. I will alway give * thanks unto the Lord.
 R. I will alway give * thanks unto the Lord.
 V. His praise shall ever be in my mouth.
 R. Thanks unto the Lord.
-V. Glory be to the Father, and to the Son, * and to the Holy Ghost.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. I will alway give * thanks unto the Lord.
 
 [short-responsory-tuesday]
@@ -868,7 +871,7 @@ R. Save me, O Lord, * for thy Name's sake.
 R. Save me, O Lord, * for thy Name's sake.
 V. And in thy mercy deliver me.
 R. For thy Name's sake.
-V. Glory be to the Father, and to the Son, * and to the Holy Ghost.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. Save me, O Lord, * for thy Name's sake.
 
 [short-responsory-wednesday]
@@ -877,7 +880,7 @@ R. In thee, O Lord, have I put my trust, * let me never be put to confusion.
 R. In thee, O Lord, have I put my trust, * let me never be put to confusion.
 V. But rid me and deliver me in thy righteousness.
 R. Let me never be put to confusion.
-V. Glory be to the Father, and to the Son, * and to the Holy Ghost.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. In thee, O Lord, have I put my trust, * let me never be put to confusion.
 
 [short-responsory-thursday]
@@ -886,7 +889,7 @@ R. Sing we merrily * unto God our strength.
 R. Sing we merrily * unto God our strength.
 V. Make a cheerful noise unto the God of Jacob.
 R. Unto God our strength.
-V. Glory be to the Father, and to the Son, * and to the Holy Ghost.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. Sing we merrily * unto God our strength.
 
 [short-responsory-friday]
@@ -895,7 +898,7 @@ R. I will sing of thy mercies, O Lord, * for ever.
 R. I will sing of thy mercies, O Lord, * for ever.
 V. I will make known thy faithfulness to all generations.
 R. For ever.
-V. Glory be to the Father, and to the Son, * and to the Holy Ghost.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. I will sing of thy mercies, O Lord, * for ever.
 
 [short-responsory-saturday]
@@ -904,7 +907,7 @@ R. Hear my prayer, * O Lord.
 R. Hear my prayer, * O Lord.
 V. And let my crying come unto thee.
 R. O Lord.
-V. Glory be to the Father, and to the Son, * and to the Holy Ghost.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. Hear my prayer, * O Lord.
 
 [short-lesson-paschal]
@@ -918,7 +921,7 @@ R. Then were the disciples glad, * Alleluia, alleluia.
 R. Then were the disciples glad, * Alleluia, alleluia.
 V. When they saw the Lord.
 R. Alleluia, alleluia.
-V. Glory be to the Father, and to the Son, * and to the Holy Ghost.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. Then were the disciples glad, * Alleluia, alleluia.
 
 # --- Weekday Nocturn II Ferial Chapters and Versicles (1611 KJV & 1662 BCP) ---

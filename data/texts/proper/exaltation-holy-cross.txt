@@ -335,7 +335,7 @@ R. Which alone was counted worthy to bear the Lord and King of heaven.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, pp. 973-978 (Exaltation of the Holy Cross, Lesson v)
-Towards the end of the reign of the emperor ‘ Phocas, Chosroas, King of Persia, conquered Egypt and Africa, took Jerusalem, where he slew thousands of Christians, and carried off to Persia the Cross of the Lord, which Helena had set up on Mount Calvary. Heraclius, who succeeded Phocas, moved by the: many hardships and calamities; of war, sued for peace, but. Chosroas was so puffed up by his victories that he could not obtain it, even on unfair terms. * Heraclius, in dire straits, earnestly implored help from God, giving himself to prayer and fasting; divinely inspired, he raised an army and joined battle, and overcame three of Chosroas’ generals with their three armies. 
+Towards the end of the reign of the emperor Phocas, Chosroas, King of Persia, conquered Egypt and Africa, took Jerusalem, where he slew thousands of Christians, and carried off to Persia the Cross of the Lord, which Helena had set up on Mount Calvary. Heraclius, who succeeded Phocas, moved by the many hardships and calamities of war, sued for peace, but Chosroas was so puffed up by his victories that he could not obtain it, even on unfair terms. Heraclius, in dire straits, earnestly implored help from God, giving himself to prayer and fasting; divinely inspired, he raised an army and joined battle, and overcame three of Chosroas’ generals with their three armies.
 
 [responsory-v]
 # SOURCE: St. Benedict Breviary.pdf, pp. 973-978 (Exaltation of the Holy Cross, Responsory v)
@@ -420,3 +420,11 @@ V. O blessed Cross, on which hath triumphed the King of Angels.
 R. The Root of David hath prevailed.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. The Root of David hath prevailed.
+
+[invitatory]
+# SOURCE: St. Benedict Breviary.pdf, p. 973 (Exaltation of the Holy Cross, Invitatory)
+Christ the King, uplifted upon the Cross for us, * O come, let us worship.
+
+[hymn-matins]
+# SOURCE: St. Benedict Breviary.pdf, p. 973: "Hymn as for May 3, p. 806" (Pange, lingua, gloriosi)
+@use ordinary/matins/hymn-passiontide

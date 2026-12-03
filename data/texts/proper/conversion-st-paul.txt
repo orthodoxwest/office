@@ -148,6 +148,8 @@ For the conversion of the Doctor of the Gentiles, * Let us praise our God.
 
 [hymn-matins]
 # SOURCE: St. Benedict Breviary.pdf, p. 708 (Conversion of S. Paul, Hymn)
+Doctor egregie Paule
+
 O by thy doctrine, Paul, thou sage illustrious,
 Guide us in virtue, raise our spirits heavenwards;
 Till perfect knowledge stream on us abundantly,

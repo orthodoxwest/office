@@ -181,7 +181,7 @@ The good shepherd gave his life for the sheep, so that he might change his body 
 # SOURCE: St. Benedict Breviary.pdf, p. 433 (II Sunday after Easter, Responsory x)
 R. The good Shepherd is risen, who hath laid down his life for the sheep, and hath vouchsafed to die for his flock, * Alleluia, alleluia, alleluia.
 V. For Christ our Passover is sacrificed for us.
-R. Alleluia.
+R. Alleluia, alleluia, alleluia.
 
 [lesson-xi]
 # SOURCE: St. Benedict Breviary.pdf, p. 433 (II Sunday after Easter, Lesson xi)
