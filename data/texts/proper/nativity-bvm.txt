@@ -208,7 +208,7 @@ R. For the Lord that is mighty hath done to me great things, and holy is his Nam
 
 [lesson-x]
 # SOURCE: St. Benedict Breviary.pdf, p. 972 (Nativity of S. Mary the Virgin, Lesson x)
-Son of David, son of Abraham. The order is inverted, but changed of necessity, for if he had placed Abraham first, and afterwards David, it t would have been necessary to trace back to Abraham again in order that the line of descent might be constructed.
+Son of David, son of Abraham. The order is inverted, but changed of necessity, for if he had placed Abraham first, and afterwards David, it would have been necessary to trace back to Abraham again in order that the line of descent might be constructed.
 
 [responsory-x]
 # SOURCE: St. Benedict Breviary.pdf, p. 972 (Nativity of S. Mary the Virgin, Responsory x)
