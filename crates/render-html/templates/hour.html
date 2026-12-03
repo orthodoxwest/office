@@ -123,7 +123,7 @@
     </div>
     {% if hour_name == "matins" %}
     {%- set nav_sections = leader_sections if leader_forms else sections %}
-    {%- set jump_labels = ["First Nocturn", "Second Nocturn", "Third Nocturn", "Nocturn I", "Nocturn II", "Nocturn III", "Te Deum", "Gospel", "Collect"] %}
+    {%- set jump_labels = ["First Nocturn", "Second Nocturn", "Third Nocturn", "Nocturn I", "Nocturn II", "Nocturn III", "Te Deum", "The Holy Gospel", "Gospel", "Collect"] %}
     {%- set jump_links %}{% for s in nav_sections %}{% if s.label in jump_labels %}<a href="#matins-sec-{{ loop.index0 }}">{{ s.label }}</a>{% endif %}{% endfor %}{% endset %}
     {% if jump_links %}
     <nav class="matins-jump-nav" aria-label="Jump to section">{{ jump_links|safe }}</nav>

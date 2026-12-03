@@ -404,14 +404,19 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
         hour.sections.push(OfficeSection { label: "Third Nocturn".into(), collapsible: false, bare: false, elements: n3 });
     }
 
-    // 5. Te Deum (when appointed), the Matins Gospel, and Te decet laus: every twelve-lesson
+    // 5. Te Deum (when appointed), then the Matins Gospel and Te decet laus: every twelve-lesson
     // office reads the Gospel and says Te decet laus, the Sundays from Septuagesima to Palm
     // Sunday included (Septuagesima, St. Benedict Breviary p. 291; pp. 22–23).
     if form == MatinsForm::TwelveLesson {
-        let mut td = Vec::new();
         if says_te_deum(day, form) {
-            td.push(canticle_element(TE_DEUM, t));
+            hour.sections.push(OfficeSection {
+                label: "Te Deum".into(),
+                collapsible: false,
+                bare: false,
+                elements: vec![canticle_element(TE_DEUM, t)],
+            });
         }
+        let mut gospel_elems = Vec::new();
         if let Some(g) = gospel
             && !t.get(g.key).is_empty()
         {
@@ -419,26 +424,24 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
             let announce = format!("V. The {kind_word} of the holy Gospel according to {}.\nR. Glory be to thee, O Lord.", g.evangelist);
             let mut ann = OfficeElement::new(ElementType::Versicle, announce);
             ann.slot_ref = "gospel-announcement".to_string();
-            td.push(ann);
+            gospel_elems.push(ann);
             let (cite, body) = extract_chapter_ref(&text_of(t, g.key));
             let mut ge = OfficeElement::new(ElementType::Lesson, format!("{body}\nR. Amen."));
-            ge.label = "The Holy Gospel".to_string();
             ge.incipit = cite;
             ge.slot_ref = "matins-gospel".to_string();
             ge.source_ref = g.key.to_string();
             ge.source_refs = vec![g.key.to_string()];
-            td.push(ge);
+            gospel_elems.push(ge);
         } else {
             // "The Continuation (or The Beginning) of the holy Gospel according to N. R. Glory be
             // to thee, O Lord." (p. 23).
-            td.push(plain_element(ElementType::Versicle, GOSPEL_ANNOUNCEMENT, t));
+            gospel_elems.push(plain_element(ElementType::Versicle, GOSPEL_ANNOUNCEMENT, t));
             let mut r = plain_element(ElementType::Rubric, GOSPEL_RUBRIC, t);
             r.text = format!("{} [Preview TODO: Matins Gospel for this feast not yet in corpus.]", r.text);
-            td.push(r);
+            gospel_elems.push(r);
         }
-        td.push(plain_element(ElementType::Prayer, TE_DECET_LAUS, t));
-        let label = if says_te_deum(day, form) { "Te Deum" } else { "Gospel" };
-        hour.sections.push(OfficeSection { label: label.into(), collapsible: false, bare: false, elements: td });
+        gospel_elems.push(plain_element(ElementType::Prayer, TE_DECET_LAUS, t));
+        hour.sections.push(OfficeSection { label: "The Holy Gospel".into(), collapsible: false, bare: false, elements: gospel_elems });
     }
 
     // 6. Collect (as at Lauds; without the greeting straight after Te decet laus, p. 23).

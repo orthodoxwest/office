@@ -234,9 +234,13 @@ fn render_office_element(elem: &OfficeElement, doxology: Option<&OfficeElement>)
             sb.push_str("</div>");
         }
         ElementType::Lesson => {
-            sb.push_str("<div class=\"lesson\">");
+            if elem.slot_ref == "matins-gospel" {
+                sb.push_str("<div class=\"lesson lesson-gospel\">");
+            } else {
+                sb.push_str("<div class=\"lesson\">");
+            }
             if !elem.label.is_empty() {
-                sb.push_str(&format!("<h2 class=\"section-heading\">{}</h2>", esc_text(&elem.label)));
+                sb.push_str(&format!("<h3 class=\"lesson-heading\">{}</h3>", esc_text(&elem.label)));
             }
             if !elem.incipit.is_empty() {
                 sb.push_str(&format!("<p class=\"chapter-ref\">{}</p>", esc_text(&elem.incipit)));
