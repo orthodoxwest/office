@@ -391,16 +391,36 @@ fn triduum_matins_composes_tenebrae_without_gloria_patri_or_blessings() {
 
 #[test]
 fn matins_posture_cues_follow_breviary_rubrics() {
-    // Ordinary Sunday Matins cues psalms (Sit/Stand/Bow) and Te Deum v. 20 (Kneel/Stand).
-    let sun = compose(Date::new(2026, 7, 5), PrayerForm::Private).unwrap();
-    assert!(kinds(&sun, ElementType::Psalm).iter().all(|p| !p.postures.is_empty()));
-    let te_deum = kinds(&sun, ElementType::Canticle).into_iter().find(|c| c.source_ref == "canticles/te-deum").unwrap();
-    assert_eq!(te_deum.postures.len(), 2);
-    assert_eq!(te_deum.postures[0].posture, liturgy::Posture::Kneel);
-    assert_eq!(te_deum.postures[1].posture, liturgy::Posture::Stand);
-    // The Office of the Dead stays uncued.
+    // Ordinary 12-, 3-, and 1-lesson Matins cue psalms (Sit/Stand/Bow) in every prayer form.
+    for (date, has_te_deum) in [(Date::new(2026, 7, 5), true), (Date::new(2026, 11, 10), false), (Date::new(2026, 7, 13), false)] {
+        for form in PrayerForm::ALL {
+            let hour = compose(date, form).unwrap();
+            assert!(kinds(&hour, ElementType::Psalm).iter().all(|p| !p.postures.is_empty()), "{date} {form:?}");
+            assert!(
+                hour.sections.iter().flat_map(|s| &s.elements).any(|e| e.source_ref == "ordinary/matins/invitatory-posture-rubric"),
+                "{date} {form:?}: missing invitatory posture rubric"
+            );
+            if has_te_deum {
+                let te_deum = kinds(&hour, ElementType::Canticle).into_iter().find(|c| c.source_ref == "canticles/te-deum").unwrap();
+                assert_eq!(te_deum.postures.len(), 2);
+                assert_eq!(te_deum.postures[0].posture, liturgy::Posture::Kneel);
+                assert_eq!(te_deum.postures[1].posture, liturgy::Posture::Stand);
+            }
+        }
+    }
+    // Small sign of the cross rubric sits before "O Lord, open thou my lips" without adding ✠ (#1049).
+    let mon = compose(Date::new(2026, 11, 10), PrayerForm::Private).unwrap();
+    let opening = mon.sections.iter().find(|s| s.label == "Opening Versicles").unwrap();
+    let lips_rubric_idx = opening.elements.iter().position(|e| e.source_ref == "ordinary/matins/opening-lips-rubric").unwrap();
+    let lips_idx = opening.elements.iter().position(|e| e.source_ref == "ordinary/matins/opening-lips").unwrap();
+    assert_eq!(lips_rubric_idx + 1, lips_idx);
+    assert!(!opening.elements[lips_idx].text.contains('✠'));
+
+    // The Office of the Dead and Triduum Tenebrae stay uncued (#992).
     let dead = all_souls();
     assert!(kinds(&dead, ElementType::Psalm).iter().all(|p| p.postures.is_empty()));
+    let maundy = compose(Date::new(2026, 4, 9), PrayerForm::Private).unwrap();
+    assert!(kinds(&maundy, ElementType::Psalm).iter().all(|p| p.postures.is_empty()));
 }
 
 #[test]
@@ -409,9 +429,26 @@ fn matins_composes_every_day_of_2026_in_every_prayer_form() {
     let moveable = MoveableDates::compute(2026);
     for day in &days {
         for form in PrayerForm::ALL {
-            engine().compose_hour("matins", day, &moveable, form).unwrap_or_else(|e| panic!("{} {form:?}: {e}", day.date));
+            let hour = engine().compose_hour("matins", day, &moveable, form).unwrap_or_else(|e| panic!("{} {form:?}: {e}", day.date));
+            for sec in &hour.sections {
+                for el in &sec.elements {
+                    assert!(!el.text.contains("[Text not found"), "{} {form:?}: {}", day.date, el.text);
+                    assert!(!el.text.contains("[Preview TODO"), "{} {form:?}: {}", day.date, el.text);
+                }
+            }
+            for inv in kinds(&hour, ElementType::Invitatory) {
+                assert!(!inv.text.contains("(N.)") && !inv.text.contains(" N."), "{} {form:?}: {}", day.date, inv.text);
+            }
         }
     }
+}
+
+#[test]
+fn summer_feast_within_common_octave_uses_one_lesson() {
+    // St. Irenaeus (Jul 3, Double) falls within the Octave of SS. Peter & Paul in summer -> OneLesson (#1018).
+    let irenaeus = compose(Date::new(2026, 7, 3), PrayerForm::Private).unwrap();
+    assert!(irenaeus.decisions.iter().any(|d| d.rule == "context:office-form" && d.outcome == "one-lesson"));
+    assert_eq!(kinds(&irenaeus, ElementType::Lesson).len(), 1);
 }
 
 fn source_refs(hour: &OfficeHour, kind: ElementType) -> Vec<String> {
@@ -623,20 +660,43 @@ fn common_of_saints_invitatories_hymns_and_epiphany_octave_gospel() {
     assert_eq!(inv(7, 11), "ordinary/matins/invitatory-saturday-bvm");
     assert_eq!(hymn(7, 11), "ordinary/matins/hymn-common-bvm");
 
-    // Holy Women invitatory substitutes the saint's proper name for "N." (St. Anne, 2027-07-26).
+    // SS. Joachim & Anne (Jul 26) uses its proper Invitatory & Hymn (SBB p. 917).
     let anne = compose(Date::new(2027, 7, 26), PrayerForm::Private).unwrap();
-    let anne_inv = kinds(&anne, ElementType::Invitatory)[0];
-    assert_eq!(anne_inv.source_ref, "ordinary/matins/invitatory-common-holy-women");
-    assert!(!anne_inv.text.contains("N."));
-    assert!(anne_inv.text.contains("Anne"));
+    assert_eq!(kinds(&anne, ElementType::Invitatory)[0].source_ref, "proper/st-anne/invitatory");
+    assert_eq!(kinds(&anne, ElementType::Hymn)[0].source_ref, "proper/st-anne/hymn-matins");
 
-    // Confessors (St. Martin, Nov 11), Dedication, and Feasts of the Blessed Virgin Mary.
-    assert_eq!(inv(11, 11), "ordinary/matins/invitatory-common-confessors");
+    // Holy Women invitatory substitutes the saint's proper name for "N." (#1042).
+    let magdalene = compose(Date::new(2026, 7, 22), PrayerForm::Private).unwrap();
+    let mag_inv = kinds(&magdalene, ElementType::Invitatory)[0];
+    assert_eq!(mag_inv.source_ref, "ordinary/matins/invitatory-common-holy-women");
+    assert!(!mag_inv.text.contains("N."));
+    assert!(mag_inv.text.contains("Mary Magdalene"));
+
+    let perpetua = compose(Date::new(2027, 3, 6), PrayerForm::Private).unwrap();
+    let perp_inv = kinds(&perpetua, ElementType::Invitatory)[0];
+    assert_eq!(perp_inv.source_ref, "ordinary/matins/invitatory-common-holy-women");
+    assert!(!perp_inv.text.contains("N."));
+    assert!(perp_inv.text.contains("Perpetua and Felicitas"));
+
+    // Confessors (St. Martin, Nov 11, uses proper Invitatory + Common Hymn), Dedication, BVM, and All Saints + Octave.
+    assert_eq!(inv(11, 11), "proper/st-martin-tours/invitatory");
     assert_eq!(hymn(11, 11), "ordinary/matins/hymn-common-confessor");
     assert_eq!(inv(11, 9), "ordinary/matins/invitatory-common-dedication");
     assert_eq!(hymn(11, 9), "ordinary/matins/hymn-common-dedication");
     assert_eq!(inv(9, 8), "ordinary/matins/invitatory-common-bvm");
     assert_eq!(hymn(9, 8), "ordinary/matins/hymn-common-bvm");
+    assert_eq!(inv(11, 1), "proper/all-saints/invitatory");
+    assert_eq!(hymn(11, 1), "proper/all-saints/hymn-matins");
+    assert_eq!(inv(11, 3), "proper/all-saints/invitatory");
+    assert_eq!(hymn(11, 3), "proper/all-saints/hymn-matins");
+
+    // Sundays after Easter take Easter's Invitatory; Vigil of Nativity takes its proper Invitatory (#1041).
+    assert_eq!(inv(4, 26), "ordinary/matins/invitatory-easter");
+    assert_eq!(inv(5, 10), "ordinary/matins/invitatory-easter");
+    assert_eq!(inv(5, 17), "ordinary/matins/invitatory-easter");
+    assert_eq!(inv(12, 24), "proper/vigil-nativity/invitatory");
+    let vigil_sun = compose(Date::new(2028, 12, 24), PrayerForm::Private).unwrap();
+    assert_eq!(kinds(&vigil_sun, ElementType::Invitatory)[0].source_ref, "proper/vigil-nativity/invitatory");
 
     // Common of Saints 12-lesson feasts use their Common Nocturn I & II psalms, antiphons, and versicles.
     let peter_paul = compose(Date::new(2026, 6, 29), PrayerForm::Private).unwrap();

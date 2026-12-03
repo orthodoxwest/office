@@ -243,11 +243,13 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
 
     // 1. Invitatory & Hymn.
     {
-        let inv_ref = matins_invitatory_ref(day, wd, moveable);
+        let inv_proper = lookup_matins_proper_key(day, "invitatory", t);
+        let inv_ref = inv_proper.as_deref().unwrap_or_else(|| matins_invitatory_ref(day, wd, moveable));
         let inv_elems = vec![plain_element(ElementType::Rubric, INVITATORY_POSTURE_RUBRIC, t), invitatory_element(inv_ref, day, t)];
         hour.sections.push(OfficeSection { label: "Invitatory".into(), collapsible: false, bare: false, elements: inv_elems });
 
-        let hymn_ref = matins_hymn_ref(day, wd, moveable);
+        let hymn_proper = lookup_matins_proper_key(day, "hymn-matins", t);
+        let hymn_ref = hymn_proper.as_deref().unwrap_or_else(|| matins_hymn_ref(day, wd, moveable));
         // Headed by its Latin first line, as Lauds' and Vespers' hymns are.
         let text = text_of(t, hymn_ref);
         let (title, body) = corpus::lines::split_hymn_title(&text);
@@ -1525,6 +1527,23 @@ fn common_matins_hymn(day: &Day) -> Option<&'static str> {
     }
 }
 
+fn lookup_matins_proper_key(day: &Day, slot: &str, t: &OfficeTexts) -> Option<String> {
+    let found = crate::proper::lookup_feast_proper_text(day, "matins", slot, t);
+    if !found.0.is_empty() && !corpus::is_omitted(&found.0) {
+        return Some(found.1);
+    }
+    if let Some(octave_id) = day.within_octave_of.as_deref()
+        && is_temporal_or_octave_day(day)
+    {
+        let key = format!("proper/{octave_id}/{slot}");
+        let text = t.get(&key);
+        if !text.is_empty() && !corpus::is_omitted(text) {
+            return Some(key);
+        }
+    }
+    None
+}
+
 /// Resolves the Matins Invitatory antiphon (Common of Saints and seasonal/festal propers matching
 /// the St. Benedict Breviary verbatim, falling back to the weekday/Sunday Psalter).
 fn matins_invitatory_ref(day: &Day, wd: Weekday, moveable: Option<&MoveableDates>) -> &'static str {
@@ -1573,6 +1592,7 @@ fn matins_invitatory_ref(day: &Day, wd: Weekday, moveable: Option<&MoveableDates
             Season::Advent => return "ordinary/matins/invitatory-advent",
             Season::Lent if day.date >= m.lent1 => return "ordinary/matins/invitatory-lent-sunday",
             Season::Passiontide => return "ordinary/matins/invitatory-passiontide",
+            Season::Easter if wd == Weekday::Sunday => return "ordinary/matins/invitatory-easter",
             Season::Easter => return "ordinary/matins/invitatory-paschal-feria",
             Season::Christmas | Season::Epiphany | Season::Septuagesima | Season::Lent | Season::Pentecost => {}
         }
