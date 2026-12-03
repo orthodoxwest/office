@@ -2297,7 +2297,7 @@ proper/commemoration-st-paul-apostle/collect,9a78b8b613ec,Monastic Diurnal.pdf,p
 proper/commemoration-st-paul-apostle/commemoration-antiphon,a3387c079b23,Monastic Diurnal.pdf,proper/commemoration-st-paul-apostle/commemoration-antiphon; PDF pages 511,465,verified,codex,2026-09-27,"Direct page-image review; wording confirmed, allowing typographic and corpus-format normalization."
 proper/commemoration-st-paul-apostle/commemoration-collect,9a78b8b613ec,Monastic Diurnal.pdf,proper/commemoration-st-paul-apostle/commemoration-collect; PDF pages 594,549,verified,codex,2026-09-27,Direct page-image review; corrected to the printed wording.
 proper/commemoration-st-paul-apostle/commemoration-versicle,e15223f03076,Monastic Diurnal.pdf,proper/commemoration-st-paul-apostle/commemoration-versicle; PDF pages 594,549,verified,codex,2026-09-27,"Direct page-image review; wording confirmed, allowing typographic and corpus-format normalization."
-proper/commemoration-st-paul-apostle/lesson-i,e65b7d687a5d,St. Benedict Breviary.pdf,,864–865,verified,gemini,2026-12-03,
+proper/commemoration-st-paul-apostle/lesson-i,5a6f2ea89da9,St. Benedict Breviary.pdf,,864–865,verified,gemini,2026-12-03,
 proper/commemoration-st-paul-apostle/lesson-ii,8b2aef0c92a1,St. Benedict Breviary.pdf,,865,verified,gemini,2026-12-03,
 proper/commemoration-st-paul-apostle/lesson-iii,2faefea115d0,St. Benedict Breviary.pdf,,865,verified,gemini,2026-12-03,
 proper/commemoration-st-paul-apostle/lesson-iv,ac9c19f6a542,St. Benedict Breviary.pdf,,865,verified,gemini,2026-12-03,
@@ -3806,7 +3806,7 @@ proper/nativity-john-baptist-octave-set-3/lesson-i,769d27133183,Supplement 1.pdf
 proper/nativity-john-baptist-octave-set-3/lesson-ii,864fedcf6faf,Supplement 1.pdf,,112,verified,gemini,2026-12-03,
 proper/nativity-john-baptist-octave-set-3/lesson-iii,70ef595de90e,Supplement 1.pdf,,112–113,verified,gemini,2026-12-03,
 proper/nativity-john-baptist-octave-set-4/lesson-i,7cc390a84c72,St. Benedict Breviary.pdf,,858,verified,gemini,2026-12-03,
-proper/nativity-john-baptist-octave-set-4/lesson-ii,c3124e52ad06,St. Benedict Breviary.pdf,,859,verified,gemini,2026-12-03,
+proper/nativity-john-baptist-octave-set-4/lesson-ii,eff2fb18ad17,St. Benedict Breviary.pdf,,859,verified,gemini,2026-12-03,
 proper/nativity-john-baptist/benedictus-antiphon,3306baae8582,diurnal,,541,verified,codex,2026-09-18,Word-for-word after normalization
 proper/nativity-john-baptist/chapter-lauds,13d5f916f848,diurnal,,540,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the codex attestation of 2026-09-17: Word-for-word after normalization
 proper/nativity-john-baptist/chapter-none,c00de2d587f1,Monastic Diurnal.pdf,"June 24, Nativity of St John Baptist, At None, Chapter Isaiah 49:7; PDF pages 587",542,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the claude attestation of 2026-09-29: Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 542.
@@ -3819,12 +3819,12 @@ proper/nativity-john-baptist/lesson-i,579737cc5a4b,St. Benedict Breviary.pdf,,84
 proper/nativity-john-baptist/lesson-ii,0b2b2ab74751,St. Benedict Breviary.pdf,,848,verified,gemini,2026-12-03,
 proper/nativity-john-baptist/lesson-iii,b857fe0f0429,St. Benedict Breviary.pdf,,848,verified,gemini,2026-12-03,
 proper/nativity-john-baptist/lesson-iv,ba18bd3a6ba4,St. Benedict Breviary.pdf,,848,verified,gemini,2026-12-03,
-proper/nativity-john-baptist/lesson-ix,916851aaca39,St. Benedict Breviary.pdf,,851–852,verified,gemini,2026-12-03,
-proper/nativity-john-baptist/lesson-v,1f64af63d338,St. Benedict Breviary.pdf,,850,verified,gemini,2026-12-03,
-proper/nativity-john-baptist/lesson-vi,3405e50bb8e8,St. Benedict Breviary.pdf,,850,verified,gemini,2026-12-03,
-proper/nativity-john-baptist/lesson-vii,461b5f0d9fcf,St. Benedict Breviary.pdf,,851,verified,gemini,2026-12-03,
-proper/nativity-john-baptist/lesson-viii,10eac8548d9d,St. Benedict Breviary.pdf,,851,verified,gemini,2026-12-03,
-proper/nativity-john-baptist/lesson-x,f6ee0f664d6b,St. Benedict Breviary.pdf,,852,verified,gemini,2026-12-03,
+proper/nativity-john-baptist/lesson-ix,366140091737,St. Benedict Breviary.pdf,,851–852,verified,gemini,2026-12-03,
+proper/nativity-john-baptist/lesson-v,7fb76c7a6539,St. Benedict Breviary.pdf,,850,verified,gemini,2026-12-03,
+proper/nativity-john-baptist/lesson-vi,8050a94e5c58,St. Benedict Breviary.pdf,,850,verified,gemini,2026-12-03,
+proper/nativity-john-baptist/lesson-vii,a19438e8f03c,St. Benedict Breviary.pdf,,851,verified,gemini,2026-12-03,
+proper/nativity-john-baptist/lesson-viii,68ec6241364f,St. Benedict Breviary.pdf,,851,verified,gemini,2026-12-03,
+proper/nativity-john-baptist/lesson-x,aef92f37e209,St. Benedict Breviary.pdf,,852,verified,gemini,2026-12-03,
 proper/nativity-john-baptist/lesson-xi,584f727cfd3e,St. Benedict Breviary.pdf,,852,verified,gemini,2026-12-03,
 proper/nativity-john-baptist/lesson-xii,ed5ded524b26,St. Benedict Breviary.pdf,,853,verified,gemini,2026-12-03,
 proper/nativity-john-baptist/magnificat-antiphon,a5229d1593dd,diurnal,,542,verified,codex,2026-09-18,Word-for-word after normalization
@@ -4681,17 +4681,17 @@ proper/ss-peter-paul/chapter-sext,268efdb149f5,Monastic Diurnal.pdf,"June 29, St
 proper/ss-peter-paul/collect,4c969fefb5d4,diurnal,,546,verified,codex,2026-09-05,Word-for-word after normalization
 proper/ss-peter-paul/hymn-lauds,0d172e0f2f3e,Monastic Diurnal.pdf,"June 29 Sts Peter and Paul, At Lauds, Hymn Jam, bone Pastor, Petre; PDF pages 590, 591","545, 546",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes claude attestation citing draft archdiocesan Lauds book p. 484-485.
 proper/ss-peter-paul/hymn-vespers,08696c675d59,Monastic Diurnal.pdf,"June 29 Sts Peter and Paul, At I Vespers, Hymn Aurea luce et decore roseo (II Vespers: hymn as at I Vespers, p. 547); PDF pages 589",544,verified,claude,2026-09-29,Direct page-image review; corrected to the printed wording. Supersedes claude attestation citing draft archdiocesan Vespers book p. 409-410.
-proper/ss-peter-paul/lesson-i,30f3cfb25261,St. Benedict Breviary.pdf,,860,verified,gemini,2026-12-03,
-proper/ss-peter-paul/lesson-ii,62aa3aeed4b6,St. Benedict Breviary.pdf,,860,verified,gemini,2026-12-03,
-proper/ss-peter-paul/lesson-iii,0db18fa32d5c,St. Benedict Breviary.pdf,,860,verified,gemini,2026-12-03,
-proper/ss-peter-paul/lesson-iv,1d2922c20c79,St. Benedict Breviary.pdf,,860–861,verified,gemini,2026-12-03,
-proper/ss-peter-paul/lesson-ix,8d0aa75da869,St. Benedict Breviary.pdf,,862,verified,gemini,2026-12-03,
-proper/ss-peter-paul/lesson-v,4b49d9d068a2,St. Benedict Breviary.pdf,,861,verified,gemini,2026-12-03,
-proper/ss-peter-paul/lesson-vi,8f6ccad27798,St. Benedict Breviary.pdf,,861,verified,gemini,2026-12-03,
+proper/ss-peter-paul/lesson-i,daddf2eb7ab0,St. Benedict Breviary.pdf,,860,verified,gemini,2026-12-03,
+proper/ss-peter-paul/lesson-ii,e3238a414fde,St. Benedict Breviary.pdf,,860,verified,gemini,2026-12-03,
+proper/ss-peter-paul/lesson-iii,341bb5e2c4ac,St. Benedict Breviary.pdf,,860,verified,gemini,2026-12-03,
+proper/ss-peter-paul/lesson-iv,a6cccb41918c,St. Benedict Breviary.pdf,,860–861,verified,gemini,2026-12-03,
+proper/ss-peter-paul/lesson-ix,bee6edbcda84,St. Benedict Breviary.pdf,,862,verified,gemini,2026-12-03,
+proper/ss-peter-paul/lesson-v,8a65b5351d74,St. Benedict Breviary.pdf,,861,verified,gemini,2026-12-03,
+proper/ss-peter-paul/lesson-vi,3922359c6888,St. Benedict Breviary.pdf,,861,verified,gemini,2026-12-03,
 proper/ss-peter-paul/lesson-vii,8b9591e8c1bd,St. Benedict Breviary.pdf,,862,verified,gemini,2026-12-03,
-proper/ss-peter-paul/lesson-viii,a881e7229b9d,St. Benedict Breviary.pdf,,862,verified,gemini,2026-12-03,
+proper/ss-peter-paul/lesson-viii,cd82267d9d58,St. Benedict Breviary.pdf,,862,verified,gemini,2026-12-03,
 proper/ss-peter-paul/lesson-x,e06785698994,St. Benedict Breviary.pdf,,863,verified,gemini,2026-12-03,
-proper/ss-peter-paul/lesson-xi,bfaae1c31b47,St. Benedict Breviary.pdf,,863,verified,gemini,2026-12-03,
+proper/ss-peter-paul/lesson-xi,4229184f0552,St. Benedict Breviary.pdf,,863,verified,gemini,2026-12-03,
 proper/ss-peter-paul/lesson-xii,385e55132285,St. Benedict Breviary.pdf,,863,verified,gemini,2026-12-03,
 proper/ss-peter-paul/magnificat-antiphon,23a36c8cf664,Monastic Diurnal.pdf,"June 29 Sts Peter and Paul, At II Vespers, Ant. on Magnificat; PDF pages 592",547,verified,claude,2026-09-29,Direct page-image review; corrected to the printed wording. Supersedes claude attestation citing draft archdiocesan Vespers book p. 420.
 proper/ss-peter-paul/magnificat-antiphon-first,52503eefbfc5,Monastic Diurnal.pdf,"June 29, Sts. Peter and Paul, At I Vespers, Ant. on Magnificat; PDF pages 590",545,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 545.
@@ -5536,7 +5536,7 @@ proper/vigil-of-assumption-bvm/collect,c7199e7a8028,diurnal,"August 14, Vigil of
 proper/vigil-of-nativity-john-baptist/collect,6608cff7d0a9,diurnal,"June 23, Vigil of St John Baptist",538,verified,claude,2026-09-28,word-for-word from printed page image
 proper/vigil-of-nativity-john-baptist/lesson-i,14e10f9e2225,St. Benedict Breviary.pdf,,845,verified,gemini,2026-12-03,
 proper/vigil-of-nativity-john-baptist/lesson-ii,34d487011122,St. Benedict Breviary.pdf,,845,verified,gemini,2026-12-03,
-proper/vigil-of-nativity-john-baptist/lesson-iii,c79260419f50,St. Benedict Breviary.pdf,,845–846,verified,gemini,2026-12-03,
+proper/vigil-of-nativity-john-baptist/lesson-iii,f7c9aaad32ff,St. Benedict Breviary.pdf,,845–846,verified,gemini,2026-12-03,
 proper/vigil-of-ss-peter-paul/collect,69ecbce7c3d4,diurnal,"June 28, Vigil of Sts Peter and Paul",543,verified,claude,2026-09-28,word-for-word from printed page image
 proper/vigil-of-ss-peter-paul/lesson-iii,4c7f7a17b28e,St. Benedict Breviary.pdf,,859,verified,gemini,2026-12-03,
 proper/vigil-of-ss-simon-jude/collect,c3594e454aab,diurnal,"October 27, Vigil of Sts Simon and Jude",635,verified,claude,2026-09-28,word-for-word from printed page image
