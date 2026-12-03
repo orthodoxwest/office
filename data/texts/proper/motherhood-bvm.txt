@@ -146,15 +146,13 @@ Amen.
 [lesson-i]
 # SOURCE: St. Benedict Breviary.pdf, Western Rite Supplement p. (35)-(36) (Maternity of S. Mary the Virgin, Lesson i)
 !Ecclus. 24:5-7
-ALONE compassed the I circuit of heaven, and walked in the bottom of
-
-(36) WESTERN RITE the deep. In the waves of the sea, and in all the earth, and in every people and nation, I got a possession. With all these I sought rest: and in whose inheritance shall I abide?
+I alone compassed the circuit of heaven, and walked in the bottom of the deep. In the waves of the sea, and in all the earth, and in every people and nation, I got a possession. With all these I sought rest: and in whose inheritance shall I abide?
 
 [responsory-i]
 # SOURCE: St. Benedict Breviary.pdf, Western Rite Supplement p. (36) (Maternity of S. Mary the Virgin, Responsory i)
 R. Happy art thou, O holy Virgin Mary, and worthy of all praise: * For from thee hath arisen the Sun of Righteousness, Christ our God, by whom we are saved and set free.
 V. Let us joyfully celebrate the Maternity of the blessed Virgin Mary.
-R. For from.
+R. For from thee hath arisen the Sun of Righteousness, Christ our God, by whom we are saved and set free.
 
 [lesson-ii]
 # SOURCE: St. Benedict Breviary.pdf, Western Rite Supplement p. (36) (Maternity of S. Mary the Virgin, Lesson ii)
@@ -167,65 +165,57 @@ gave me a commandment, and he that made me caused my tabernacle to rest, and sai
 # SOURCE: St. Benedict Breviary.pdf, Western Rite Supplement p. (36) (Maternity of S. Mary the Virgin, Responsory ii)
 R. Thou art found without spot of sin, O Mother of the Saviour: * He who reigneth over heaven and earth, being made man, lay hid in thy womb.
 V. Blessed art thou among women, and blessed is the fruit of thy womb.
-R. He who.
+R. He who reigneth over heaven and earth, being made man, lay hid in thy womb.
 
 [lesson-iii]
 # SOURCE: St. Benedict Breviary.pdf, Western Rite Supplement p. (36) (Maternity of S. Mary the Virgin, Lesson iii)
 !Ecclus. 24:10-14
 S° was I established in Sion.
 
-Likewise in the beloved city he gave me rest, and in Jerusalem was my power. And I took root in an honourable people, even in the portion of the Lord’s inheritance. And I was exalted like a cedar in Libanus, and as a cyprus tree upon the mountains of Hermon. I was exalted like a palm tree in En-gaddi, and as a rose
-
-E SUPPLEMENT plant in Jericho, as a fair olive tree in a pleasant field, and grew up as a plane tree by the water.
+Likewise in the beloved city he gave me rest, and in Jerusalem was my power. And I took root in an honourable people, even in the portion of the Lord’s inheritance. And I was exalted like a cedar in Libanus, and as a cyprus tree upon the mountains of Hermon. I was exalted like a palm tree in En-gaddi, and as a rose plant in Jericho, as a fair olive tree in a pleasant field, and grew up as a plane tree by the water.
 
 [responsory-iii]
 # SOURCE: St. Benedict Breviary.pdf, Western Rite Supplement p. (36) (Maternity of S. Mary the Virgin, Responsory iii)
 R. Many daughters have done virtuously, but thou excellest them all: * Thou art beautiful and pleasant, O holy Mother of God, in thy felicity.
 V. May all acknowledge thy help, who celebrate thy holy Maternity.
-R. Thou art.
+R. Thou art beautiful and pleasant, O holy Mother of God, in thy felicity.
 
 [lesson-iv]
 # SOURCE: St. Benedict Breviary.pdf, Western Rite Supplement p. (36) (Maternity of S. Mary the Virgin, Lesson iv)
 !Ecclus. 24:15-17
-Igave a sweet smell like
+I gave a sweet smell like
 
-cinnamon and aspalathus, and I yielded a pleasant odour like the best myrrh, as galbanum, and onyx, and sweet storax, and as the fume of frankincense _ in the tabernacle. As the turpentine tree I stretched out my branches, and my branches are the branches of honour and grace. As the vine brought [ 'orth pleasant savour.
+cinnamon and aspalathus, and I yielded a pleasant odour like the best myrrh, as galbanum, and onyx, and sweet storax, and as the fume of frankincense in the tabernacle. As the turpentine tree I stretched out my branches, and my branches are the branches of honour and grace. As the vine brought forth pleasant savour.
 
 [responsory-iv]
 # SOURCE: St. Benedict Breviary.pdf, Western Rite Supplement p. (36) (Maternity of S. Mary the Virgin, Responsory iv)
 R. Blessed art thou, O Virgin Mary, who hast borne the Lord, the Creator of the world: * Thou hast borne him who made thee, and thou remainest a Virgin for ever.
 V. Hail, Mary, full of grace, the Lord is with thee.
-R. Thou hast.
+R. Thou hast borne him who made thee, and thou remainest a Virgin for ever.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. Thou hast.
+R. Thou hast borne him who made thee, and thou remainest a Virgin for ever.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, Western Rite Supplement p. (36)-(37) (Maternity of S. Mary the Virgin, Lesson v)
 ~Sermon by S. Leo the Great, Sermon 1 on the Lord's Nativity
-ROYAL Virgin of the A stem of Jesse is chosen,
-
-who in order to become pregnant with the holy Child, was to conceive the divine and human Offspring in mind _before conceiving in body. And
-
-WESTERN RITE | lest;: being 'unaware of the heavenly counsel, she should be troubled at the strange tidings, she learned from her conversation with the Angel what’ was to be performed.in her through the operation. of the Holy Ghost,: nor did she think it a loss to her maiden honour that she would soon be the Mother of God. For. why should she be without hope in the novelty _of -her! conception,. when the operation: of divine power 'had been promised 'to her? © The faith of her belief'is confirmed by the testimony of a foregoing miracle. ' Unhoped-for ' fruitfulness is given to’ Elisabeth, that there’ might: be: no doubt that he who had given conception':to. the barren would also fre rit to «the,. Virgin. Therefore the’ Word,' the Son of God, who was. in,the beginning with.God, by. whom all « things’ were made and without:: whom was nothing made, in order to.set man free from eternal death, was made man.
+A royal Virgin of the stem of Jesse is chosen, who in order to become pregnant with the holy Child, was to conceive the divine and human Offspring in mind before conceiving in body. And lest, being unaware of the heavenly counsel, she should be troubled at the strange tidings, she learned from her conversation with the Angel what was to be performed in her through the operation of the Holy Ghost, nor did she think it a loss to her maiden honour that she would soon be the Mother of God. For why should she be without hope in the novelty of her conception, when the operation of divine power had been promised to her? The faith of her belief is confirmed by the testimony of a foregoing miracle. Unhoped-for fruitfulness is given to Elisabeth, that there might be no doubt that he who had given conception to the barren would also give it to the Virgin. Therefore the Word, the Son of God, who was in the beginning with God, by whom all things were made and without whom was nothing made, in order to set man free from eternal death, was made man.
 
 [responsory-v]
 # SOURCE: St. Benedict Breviary.pdf, Western Rite Supplement p. (37) (Maternity of S. Mary the Virgin, Responsory v)
 R. Let us celebrate worthily the Maternity of the glorious Virgin Mary: * Whose lowliness the Lord regarded, when at the message of the Angel she conceived the Saviour of the world.
 V. Let us sing glory unto Christ on this holy festival of the wondrous Mother of God.
-R. Whose.
+R. Whose lowliness the Lord regarded, when at the message of the Angel she conceived the Saviour of the world.
 
 [lesson-vi]
 # SOURCE: St. Benedict Breviary.pdf, Western Rite Supplement p. (37) (Maternity of S. Mary the Virgin, Lesson vi)
 ~Sermon 2 on the Lord's Nativity
-'7 ESUS} Christ 'entered this “J > lower” realm, descending from his *heavenly throne
-
-SUPPLEMENT G7) and leaving not- his Father’s glory, and is begotten in accordance with a new order, a new birth. A new order, because invisible in his own nature he is made -visible in ours: incomprehensible, he willed to be comprehended: remaining before time, he began to be in time. He is begotten in accordance with a” new nativity: conceived’ by the Virgin he is born of the Virgin, without concupiscense 'of paternal flesh, without injury to his Mother's 'integrity: such a birth befits the future Saviour of men, who would have the nature of: human substance in himself, and yet know not the stain of human flesh. Unlike in origin, yet like in nature, his was a birth without the use and custom of mankind: for it was contingent on" divine power' that the Virgin conceived, the Virgin bore, and Virgin she remained. -
+Jesus Christ entered this lower realm, descending from his heavenly throne and leaving not his Father’s glory, and is begotten in accordance with a new order, a new birth. A new order, because invisible in his own nature he is made visible in ours: incomprehensible, he willed to be comprehended: remaining before time, he began to be in time. He is begotten in accordance with a new nativity: conceived by the Virgin he is born of the Virgin, without concupiscence of paternal flesh, without injury to his Mother's integrity: such a birth befits the future Saviour of men, who would have the nature of human substance in himself, and yet know not the stain of human flesh. Unlike in origin, yet like in nature, his was a birth without the use and custom of mankind: for it was contingent on divine power that the Virgin conceived, the Virgin bore, and Virgin she remained.
 
 [responsory-vi]
 # SOURCE: St. Benedict Breviary.pdf, Western Rite Supplement p. (37) (Maternity of S. Mary the Virgin, Responsory vi)
 R. Blessed art thou, O Daughter of the Lord, for through thee we have received the fruit of life: * For thou alone without compare wast pleasing to our Lord Jesus Christ.
 V. Despise not our supplications in our needs, but deliver us from all dangers, O holy Mother of God.
-R. For thou.
+R. For thou alone without compare wast pleasing to our Lord Jesus Christ.
 
 [lesson-vii]
 # SOURCE: St. Benedict Breviary.pdf, Western Rite Supplement p. (37)-(38) (Maternity of S. Mary the Virgin, Lesson vii)
@@ -235,23 +225,23 @@ In the year 1931, amid the applause of the whole Western world, solemn rites wer
 # SOURCE: St. Benedict Breviary.pdf, Western Rite Supplement p. (38) (Maternity of S. Mary the Virgin, Responsory vii)
 R. Blessed art thou among women, and blessed is the fruit of thy womb: * And whence is this to me, that the Mother of my Lord should come to me?
 V. For he hath regarded the lowliness of his handmaiden for he that is mighty hath done to me great things.
-R. And whence.
+R. And whence is this to me, that the Mother of my Lord should come to me?
 
 [lesson-viii]
 # SOURCE: St. Benedict Breviary.pdf, Western Rite Supplement p. (38) (Maternity of S. Mary the Virgin, Lesson viii)
-Ths restoration, narrating
+This restoration, narrating
 
 the true history of the oecumenical Council of Ephesus, reignited fully and faithfully the ineffable prerogative of the divine Motherhood of the blessed Virgin Mary in such a way that the doctrine of this lofty mystery sunk deeper into the hearts of the
 
-E SUPPLEMENT Christian people. The restoration likewise set forth ary the Mother of God, blesse among all women, and the Family of Nazareth, as the most noble example above all others to be followed, as well for the dignity and holiness of chaste betrothal, as for the holy education that should be given to youth. Finally, in orer that no liturgical memorial should be lacking, the feast of the divine Motherhood of the blessed Virgin Mary was instituted, with a proper Mass and Office, under the rite of a double of the second class.
+Christian people. The restoration likewise set forth Mary the Mother of God, blessed among all women, and the Family of Nazareth, as the most noble example above all others to be followed, as well for the dignity and holiness of chaste betrothal, as for the holy education that should be given to youth. Finally, in order that no liturgical memorial should be lacking, the feast of the divine Motherhood of the blessed Virgin Mary was instituted, with a proper Mass and Office, under the rite of a double of the second class.
 
 [responsory-viii]
 # SOURCE: St. Benedict Breviary.pdf, Western Rite Supplement p. (38) (Maternity of S. Mary the Virgin, Responsory viii)
 R. Let us celebrate devoutly the Maternity of the blessed Virgin Mary, * That she may intercede for us to the Lord Jesus Christ.
 V. With joy let us celebrate devoutly the Maternity of the blessed Virgin Mary.
-R. That she.
+R. That she may intercede for us to the Lord Jesus Christ.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. That she.
+R. That she may intercede for us to the Lord Jesus Christ.
 
 [lesson-ix]
 # SOURCE: St. Benedict Breviary.pdf, Western Rite Supplement p. (38)-(39) (Maternity of S. Mary the Virgin, Lesson ix)
@@ -259,49 +249,47 @@ R. That she.
 As they returned, the child Jesus tarried behind in Jerusalem; and Joseph and his mother knew not of it.
 
 ~Homily by S. Philaret of Moscow
-Why is it that the righteous Elizabeth, as soon as she saw the Virgin Mary coming to her, and heard from 4 her lips the greeting usual in,, visitors, was directly filled ( with soy? It was because, as |, Elizabeth herself explains, she « recognised in Mary the Mother of the Lord. “And whence p is this to me,” said she, “that }, the Mother of my Lord should |. come to me?” And why also;, does the gnurch 0 greatly re- 5 joice in the holy Vir; 1s 'and bless her with such rap’ i ture?... There is scomingly h no necessity to seek any other;, answer than the one, which is already to be found in the prophetic spirit of Elizabeth: ary is the Mother of our Lord.
+Why is it that the righteous Elizabeth, as soon as she saw the Virgin Mary coming to her, and heard from her lips the greeting usual in visitors, was directly filled with joy? It was because, as Elizabeth herself explains, she recognised in Mary the Mother of the Lord. “And whence is this to me,” said she, “that the Mother of my Lord should come to me?” And why also does the Church so greatly rejoice in the holy Virgin Mary, and bless her with such rapture?... There is seemingly no necessity to seek any other answer than the one, which is already to be found in the prophetic spirit of Elizabeth: Mary is the Mother of our Lord.
 
 [responsory-ix]
 # SOURCE: St. Benedict Breviary.pdf, Western Rite Supplement p. (39) (Maternity of S. Mary the Virgin, Responsory ix)
 R. Blessed art thou, O Virgin Mary, Mother of God, for thou hast believed the Lord: there hath been a performance in thee of those things which were told thee: * Therefore God hath blessed thee for ever.
 V. Full of grace are thy lips: intercede for us to the Lord our God.
-R. Therefore.
+R. Therefore God hath blessed thee for ever.
 
 [lesson-x]
 # SOURCE: St. Benedict Breviary.pdf, Western Rite Supplement p. (39) (Maternity of S. Mary the Virgin, Lesson x)
-Hy is it that the Mother
+How is it that the Mother
 
-of the Lord also should be subjected to the same lot as his brethren? She is not his supposed, but his true Mother according to humanity; and never has ne lowered his high digni y unbelief in him, as the true Son of God.
+of the Lord also should be subjected to the same lot as his brethren? She is not his supposed, but his true Mother according to humanity; and never has she lowered this high dignity by unbelief in him, as the true Son of God.
 
-SUPPLEMENT (39) That faith alone, by which she received him, before his sarthly birth and conception, at the time of the Archangel’s annunciation, that faith alone, already surpassed the faith of all other believers. When Jesus, still an ae in e er, is acknowledge by the Shepherds as Saviour
+That faith alone, by which she received him, before his earthly birth and conception, at the time of the Archangel’s annunciation, that faith alone, already surpassed the faith of all other believers. When Jesus, still an infant in the manger, is acknowledged by the Shepherds as Saviour, Christ and Lord, by what, if
 
-ist and Lord, by what, if
+not by faith, is Mary impelled “to keep all these things, and ponder them in her heart?”
 
-not by faith, is Mary impelled 'to keep all these things, and ponder them in her heart?”
-
-efore that by his miracles he had “manifested forth his glory, and his disciples believed on him,” the Mother of Jesus already believed so strongly in his miraculous might, t it was she who prevailed upon him to work his first miracle in Cana of Galilee.
+Before that by his miracles he had “manifested forth his glory, and his disciples believed on him,” the Mother of Jesus already believed so strongly in his miraculous might, that it was she who prevailed upon him to work his first miracle in Cana of Galilee.
 
 [responsory-x]
 # SOURCE: St. Benedict Breviary.pdf, Western Rite Supplement p. (39) (Maternity of S. Mary the Virgin, Responsory x)
 R. Rejoice with me, all ye that love the Lord, for although I was lowly I pleased the Most High. * And from my womb I have brought forth God and man.
 V. All generations shall call me blessed, for the Lord hath regarded the lowliness of his handmaiden.
-R. And from.
+R. And from my womb I have brought forth God and man.
 
 [lesson-xi]
 # SOURCE: St. Benedict Breviary.pdf, Western Rite Supplement p. (39)-(40) (Maternity of S. Mary the Virgin, Lesson xi)
-When Our Lord, still young in years, but full of the consciousness of his mission, was drawn away from his converse with the | teachers of the law of God s ignorant parents, who, by his ignorant parents, wh, understood this not and came _ to carry him away from the | temple; then he, although objecting to this procee of _ his parents, nevertheless “was subject unto them.” And at ’ the end, when the sufferings
+When Our Lord, still young in years, but full of the consciousness of his mission, was drawn away from his converse with the teachers of the law of God by his ignorant parents, who understood this not and came to carry him away from the temple; then he, although objecting to this proceeding of his parents, nevertheless “was subject unto them.” And at ’ the end, when the sufferings
 
-(40) of the cross were rending his soul and body;... neither the tortures of entire hell, nor the cares of the universe, of all time and eternity, were able to stifle in him the sense of lawful duty sowactt his Mother. This duty, the fulfilling o which ceased for him with his earthly life, he then transferred to John, whose chastity and love had made him worthy to be the servant of the ’ irgin-Mother, and thereby int s part of the law, as we as in all others, he showed us that perfection, which makes the respect towards parents and the care of them, extend throughout all the circumstances of life, unto the grave, beyond the grave.
+of the cross were rending his soul and body;... neither the tortures of entire hell, nor the cares of the universe, of all time and eternity, were able to stifle in him the sense of lawful duty towards his Mother. This duty, the fulfilling of which ceased for him with his earthly life, he then transferred to John, whose chastity and love had made him worthy to be the servant of the Virgin-Mother, and thereby in this part of the law, as well as in all others, he showed us that perfection, which makes the respect towards parents and the care of them, extend throughout all the circumstances of life, unto the grave, beyond the grave.
 
 [responsory-xi]
 # SOURCE: St. Benedict Breviary.pdf, Western Rite Supplement p. (40) (Maternity of S. Mary the Virgin, Responsory xi)
 R. All generations shall call me blessed, * For the Lord that is mighty hath done to me great things, and holy is his name.
 V. And his mercy is on them that fear him, from generation to generation.
-R. For the.
+R. For the Lord that is mighty hath done to me great things, and holy is his name.
 
 [lesson-xii]
 # SOURCE: St. Benedict Breviary.pdf, Western Rite Supplement p. (40) (Maternity of S. Mary the Virgin, Lesson xii)
-Be attentive and learn; observe and imitate. Whenever parents, kinsfolk, teachers, superiors, require of you that which is contrary to your own judgment, but which is necessary or useful, then ought you to sacrifice your own inclination to the duty of obedience. Remember _Jesus then, the Wisdom of God, who was subject unto Joseph the carpenter. And whenever your parents require your service at a time when you are yourselves in want then gather together your last strength, forget your own sorrow to lighten their woe, share with em your last crumb and
+Be attentive and learn; observe and imitate. Whenever parents, kinsfolk, teachers, superiors, require of you that which is contrary to your own judgment, but which is necessary or useful, then ought you to sacrifice your own inclination to the duty of obedience. Remember Jesus then, the Wisdom of God, who was subject unto Joseph the carpenter. And whenever your parents require your service at a time when you are yourselves in want then gather together your last strength, forget your own sorrow to lighten their woe, share with them your last crumb and
 
 your last drop.
 
@@ -309,6 +297,6 @@ your last drop.
 # SOURCE: St. Benedict Breviary.pdf, Western Rite Supplement p. (40) (Maternity of S. Mary the Virgin, Responsory xii)
 R. O holy and spotless virginity! I know not how to praise thee. * For thou hast borne in thy breast him whom the heavens cannot contain.
 V. Blessed art thou among women, and blessed is the fruit of thy womb.
-R. For thou.
+R. For thou hast borne in thy breast him whom the heavens cannot contain.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. For thou.
+R. For thou hast borne in thy breast him whom the heavens cannot contain.

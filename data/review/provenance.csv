@@ -2227,12 +2227,12 @@ proper/christ-the-king/collect,dd458345ab6c,diurnal,,631,verified,codex,2026-09-
 proper/christ-the-king/commemoration-versicle,a017333648c4,Monastic Diurnal.pdf,"Christ the King (Last Sunday in October), At Lauds, versicle after hymn; PDF pages 674",630,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 630.
 proper/christ-the-king/hymn-lauds,297d53e90ad6,Monastic Diurnal.pdf,proper/christ-the-king/hymn-lauds; PDF pages 674,630,verified,codex,2026-09-27,Direct page-image review; corrected to the printed wording.
 proper/christ-the-king/hymn-vespers,da0343a2687c,Monastic Diurnal.pdf,"Last Sunday in October (Christ the King), I Vespers, Hymn Te saeculorum Principem; PDF pages 672, 673","628, 629",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing office-hymns.zip.
-proper/christ-the-king/lesson-ix,76e849c09b11,St. Benedict Breviary.pdf,,1025,verified,gemini,2026-12-03,
-proper/christ-the-king/lesson-v,2cf66bd95090,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
-proper/christ-the-king/lesson-vi,178c8c48d9cc,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
-proper/christ-the-king/lesson-vii,8765132420f1,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
-proper/christ-the-king/lesson-viii,0a451dcc8590,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
-proper/christ-the-king/lesson-x,b3c5ebdf8285,St. Benedict Breviary.pdf,,1026,verified,gemini,2026-12-03,
+proper/christ-the-king/lesson-ix,40782d75646a,St. Benedict Breviary.pdf,,1025,verified,gemini,2026-12-03,
+proper/christ-the-king/lesson-v,372e2672e700,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
+proper/christ-the-king/lesson-vi,1d87d5a6196e,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
+proper/christ-the-king/lesson-vii,e3863124c796,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
+proper/christ-the-king/lesson-viii,d328ecba2dee,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
+proper/christ-the-king/lesson-x,9a5cb21abe5a,St. Benedict Breviary.pdf,,1026,verified,gemini,2026-12-03,
 proper/christ-the-king/lesson-xi,f9e49103ec15,St. Benedict Breviary.pdf,,1026,verified,gemini,2026-12-03,
 proper/christ-the-king/lesson-xii,9b57a79fe564,St. Benedict Breviary.pdf,,1026,verified,gemini,2026-12-03,
 proper/christ-the-king/magnificat-antiphon,7c7088cd6d5d,Monastic Diurnal.pdf,proper/christ-the-king/magnificat-antiphon,632,verified,codex,2026-09-26,Direct page-image reading; normalized wording also agrees with independent Sonnet reading.
@@ -2246,18 +2246,18 @@ proper/christ-the-king/psalm-antiphon-3-first-vespers,fdd0b9345280,Monastic Diur
 proper/christ-the-king/psalm-antiphon-4,e1f99c97884d,Monastic Diurnal.pdf,proper/christ-the-king/psalm-antiphon-4,629,verified,codex,2026-09-26,Direct page-image reading; normalized wording also agrees with independent Sonnet reading.
 proper/christ-the-king/psalm-antiphon-4-first-vespers,afecfcb901ac,Monastic Diurnal.pdf,proper/christ-the-king/psalm-antiphon-4-first-vespers,627,verified,codex,2026-09-26,Direct page-image reading; normalized wording also agrees with independent Sonnet reading.
 proper/christ-the-king/psalm-antiphon-5,559308ad4c59,Monastic Diurnal.pdf,proper/christ-the-king/psalm-antiphon-5,629,verified,codex,2026-09-26,Direct page-image reading; normalized wording also agrees with independent Sonnet reading.
-proper/christ-the-king/responsory-i,329ab5280e6f,St. Benedict Breviary.pdf,,1021,verified,gemini,2026-12-03,
-proper/christ-the-king/responsory-ii,933ddd994748,St. Benedict Breviary.pdf,,1021,verified,gemini,2026-12-03,
-proper/christ-the-king/responsory-iii,0a220bc0f83c,St. Benedict Breviary.pdf,,1021-1022,verified,gemini,2026-12-03,
-proper/christ-the-king/responsory-iv,aa1de30bd993,St. Benedict Breviary.pdf,,1022,verified,gemini,2026-12-03,
-proper/christ-the-king/responsory-ix,45d89b7930e8,St. Benedict Breviary.pdf,,1025,verified,gemini,2026-12-03,
-proper/christ-the-king/responsory-v,f344723e5345,St. Benedict Breviary.pdf,,1023,verified,gemini,2026-12-03,
-proper/christ-the-king/responsory-vi,d6b4c2b67252,St. Benedict Breviary.pdf,,1023,verified,gemini,2026-12-03,
-proper/christ-the-king/responsory-vii,6f8000e08eb4,St. Benedict Breviary.pdf,,1023,verified,gemini,2026-12-03,
-proper/christ-the-king/responsory-viii,d7c5043b650b,St. Benedict Breviary.pdf,,1024,verified,gemini,2026-12-03,
-proper/christ-the-king/responsory-x,47bdd665a868,St. Benedict Breviary.pdf,,1026,verified,gemini,2026-12-03,
-proper/christ-the-king/responsory-xi,38f600ff20a4,St. Benedict Breviary.pdf,,1026,verified,gemini,2026-12-03,
-proper/christ-the-king/responsory-xii,af5f4287ca9c,St. Benedict Breviary.pdf,,1026-1027,verified,gemini,2026-12-03,
+proper/christ-the-king/responsory-i,9dd25385e4f2,St. Benedict Breviary.pdf,,1021,verified,gemini,2026-12-03,
+proper/christ-the-king/responsory-ii,5b8a7fce9a4d,St. Benedict Breviary.pdf,,1021,verified,gemini,2026-12-03,
+proper/christ-the-king/responsory-iii,7ddfd54646dc,St. Benedict Breviary.pdf,,1021-1022,verified,gemini,2026-12-03,
+proper/christ-the-king/responsory-iv,d5989892489d,St. Benedict Breviary.pdf,,1022,verified,gemini,2026-12-03,
+proper/christ-the-king/responsory-ix,e7593a6d437d,St. Benedict Breviary.pdf,,1025,verified,gemini,2026-12-03,
+proper/christ-the-king/responsory-v,605de81d48d5,St. Benedict Breviary.pdf,,1023,verified,gemini,2026-12-03,
+proper/christ-the-king/responsory-vi,2fb275ebfc60,St. Benedict Breviary.pdf,,1023,verified,gemini,2026-12-03,
+proper/christ-the-king/responsory-vii,4ea1e2f86e11,St. Benedict Breviary.pdf,,1023,verified,gemini,2026-12-03,
+proper/christ-the-king/responsory-viii,2ecc9a1f731f,St. Benedict Breviary.pdf,,1024,verified,gemini,2026-12-03,
+proper/christ-the-king/responsory-x,2e84abfdbf80,St. Benedict Breviary.pdf,,1026,verified,gemini,2026-12-03,
+proper/christ-the-king/responsory-xi,55ab095a4037,St. Benedict Breviary.pdf,,1026,verified,gemini,2026-12-03,
+proper/christ-the-king/responsory-xii,d8706a6a07dd,St. Benedict Breviary.pdf,,1026-1027,verified,gemini,2026-12-03,
 proper/christ-the-king/short-responsory-lauds,fc587563745a,Monastic Diurnal.pdf,"proper/christ-the-king/short-responsory-lauds; PDF pages 673, 85","629, 39",verified,codex,2026-09-27,"Direct page-image review; wording confirmed, allowing typographic and corpus-format normalization."
 proper/christ-the-king/short-responsory-vespers,53cc56f6ddc3,Monastic Diurnal.pdf,"proper/christ-the-king/short-responsory-vespers; PDF pages 672, 85","628, 39",verified,codex,2026-09-27,"Direct page-image review; wording confirmed, allowing typographic and corpus-format normalization."
 proper/christ-the-king/versicle-first-vespers,d0ca4bd4c446,Monastic Diurnal.pdf,,629,verified,claude,2026-11-16,Moved from proper/christ-the-king/versicle-vespers: the I Vespers versicle (Diurnal p. 629; draft Vespers book p. 521).
@@ -3244,18 +3244,18 @@ proper/guardian-angels/chapter-sext,662fad8a494e,Monastic Diurnal.pdf,"October 2
 proper/guardian-angels/collect,11308c76aac6,Monastic Diurnal.pdf,"October 2, Holy Guardian Angels, At Lauds, Collect; PDF pages 659",615,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 615.
 proper/guardian-angels/hymn-lauds,aaa9969d5a06,diurnal,"Holy Guardian Angels, At Lauds",614-615,verified,claude,2026-09-29,word-for-word from printed page image; the printed rubric before the ending is encoded as hymn-doxology-lauds @omit rather than rendered
 proper/guardian-angels/hymn-vespers,64f86dcc2ef5,Monastic Diurnal.pdf,"October 2, Holy Guardian Angels, At I Vespers, Hymn Custodes hominum (II Vespers: Hymn as at I Vespers, p. 616); PDF pages 657",613,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 613.
-proper/guardian-angels/lesson-i,9ef2e8728fbb,St. Benedict Breviary.pdf,,996,verified,gemini,2026-12-03,
-proper/guardian-angels/lesson-ii,489215daabcd,St. Benedict Breviary.pdf,,996-997,verified,gemini,2026-12-03,
-proper/guardian-angels/lesson-iii,81c2a00ac739,St. Benedict Breviary.pdf,,997,verified,gemini,2026-12-03,
-proper/guardian-angels/lesson-iv,4643cbe0a10d,St. Benedict Breviary.pdf,,997,verified,gemini,2026-12-03,
-proper/guardian-angels/lesson-ix,161621e622a3,St. Benedict Breviary.pdf,,999-1000,verified,gemini,2026-12-03,
-proper/guardian-angels/lesson-v,0b6de5471ef8,St. Benedict Breviary.pdf,,998,verified,gemini,2026-12-03,
-proper/guardian-angels/lesson-vi,761ab67a101d,St. Benedict Breviary.pdf,,998-999,verified,gemini,2026-12-03,
-proper/guardian-angels/lesson-vii,fceff48d6f89,St. Benedict Breviary.pdf,,999,verified,gemini,2026-12-03,
-proper/guardian-angels/lesson-viii,55fed81a9a0e,St. Benedict Breviary.pdf,,999,verified,gemini,2026-12-03,
-proper/guardian-angels/lesson-x,5e9a8d1ccde6,St. Benedict Breviary.pdf,,1000,verified,gemini,2026-12-03,
-proper/guardian-angels/lesson-xi,5d72009c721a,St. Benedict Breviary.pdf,,1000-1001,verified,gemini,2026-12-03,
-proper/guardian-angels/lesson-xii,ab5a39c65bfa,St. Benedict Breviary.pdf,,1001,verified,gemini,2026-12-03,
+proper/guardian-angels/lesson-i,8eea6de7db5f,St. Benedict Breviary.pdf,,996,verified,gemini,2026-12-03,
+proper/guardian-angels/lesson-ii,283342479c1b,St. Benedict Breviary.pdf,,996-997,verified,gemini,2026-12-03,
+proper/guardian-angels/lesson-iii,df7cb250adc9,St. Benedict Breviary.pdf,,997,verified,gemini,2026-12-03,
+proper/guardian-angels/lesson-iv,6d9ffd79fc25,St. Benedict Breviary.pdf,,997,verified,gemini,2026-12-03,
+proper/guardian-angels/lesson-ix,6624f468cfaf,St. Benedict Breviary.pdf,,999-1000,verified,gemini,2026-12-03,
+proper/guardian-angels/lesson-v,ce5b3caf9cc4,St. Benedict Breviary.pdf,,998,verified,gemini,2026-12-03,
+proper/guardian-angels/lesson-vi,d03a3a8eea1a,St. Benedict Breviary.pdf,,998-999,verified,gemini,2026-12-03,
+proper/guardian-angels/lesson-vii,ff0ebe56fbc5,St. Benedict Breviary.pdf,,999,verified,gemini,2026-12-03,
+proper/guardian-angels/lesson-viii,036216b57068,St. Benedict Breviary.pdf,,999,verified,gemini,2026-12-03,
+proper/guardian-angels/lesson-x,dcd9af01ea1e,St. Benedict Breviary.pdf,,1000,verified,gemini,2026-12-03,
+proper/guardian-angels/lesson-xi,493e193fc59a,St. Benedict Breviary.pdf,,1000-1001,verified,gemini,2026-12-03,
+proper/guardian-angels/lesson-xii,086b3f2a1cde,St. Benedict Breviary.pdf,,1001,verified,gemini,2026-12-03,
 proper/guardian-angels/magnificat-antiphon,f03e66b67193,Monastic Diurnal.pdf,"October 2, Holy Guardian Angels, At II Vespers, Ant. on Magnificat; PDF pages 660",616,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 616.
 proper/guardian-angels/magnificat-antiphon-first,7f8fc8ca7529,diurnal,"Guardian Angels, At I Vespers",614,verified,claude,2026-09-28,"word-for-word from printed page image (printed full stop, not the KJV question mark)"
 proper/guardian-angels/psalm-antiphon-1,1899b5e43072,Monastic Diurnal.pdf,"October 2, Holy Guardian Angels, At Lauds, Ant. 1; PDF pages 658",614,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 614.
@@ -3263,18 +3263,18 @@ proper/guardian-angels/psalm-antiphon-2,0c5ff8a28fe9,Monastic Diurnal.pdf,"Octob
 proper/guardian-angels/psalm-antiphon-3,99f9091294eb,Monastic Diurnal.pdf,"October 2, Holy Guardian Angels, At Lauds, Ant. 3; PDF pages 658",614,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 614.
 proper/guardian-angels/psalm-antiphon-4,fcac987e5321,Monastic Diurnal.pdf,"October 2, Holy Guardian Angels, At Lauds, Ant. 4; PDF pages 658",614,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 614.
 proper/guardian-angels/psalm-antiphon-5,62a6a56b5caa,Monastic Diurnal.pdf,"October 2, Holy Guardian Angels, At Lauds, Ant. 5; PDF pages 658",614,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 614.
-proper/guardian-angels/responsory-i,b3b4c643d600,St. Benedict Breviary.pdf,,996,verified,gemini,2026-12-03,
-proper/guardian-angels/responsory-ii,39eda1f51ee8,St. Benedict Breviary.pdf,,997,verified,gemini,2026-12-03,
-proper/guardian-angels/responsory-iii,487ea9c37004,St. Benedict Breviary.pdf,,997,verified,gemini,2026-12-03,
-proper/guardian-angels/responsory-iv,951ec2c32dc5,St. Benedict Breviary.pdf,,997,verified,gemini,2026-12-03,
-proper/guardian-angels/responsory-ix,0f198b1aed1f,St. Benedict Breviary.pdf,,1000,verified,gemini,2026-12-03,
-proper/guardian-angels/responsory-v,36626b3e7ec5,St. Benedict Breviary.pdf,,998,verified,gemini,2026-12-03,
-proper/guardian-angels/responsory-vi,307f70dfe299,St. Benedict Breviary.pdf,,998-999,verified,gemini,2026-12-03,
-proper/guardian-angels/responsory-vii,bb14a0ce5414,St. Benedict Breviary.pdf,,999,verified,gemini,2026-12-03,
-proper/guardian-angels/responsory-viii,5e7d61977690,St. Benedict Breviary.pdf,,999,verified,gemini,2026-12-03,
-proper/guardian-angels/responsory-x,a41afde56298,St. Benedict Breviary.pdf,,1000,verified,gemini,2026-12-03,
-proper/guardian-angels/responsory-xi,a91885380fe7,St. Benedict Breviary.pdf,,1000-1001,verified,gemini,2026-12-03,
-proper/guardian-angels/responsory-xii,1e4e73594fe2,St. Benedict Breviary.pdf,,1001,verified,gemini,2026-12-03,
+proper/guardian-angels/responsory-i,7a5830ef5dfd,St. Benedict Breviary.pdf,,996,verified,gemini,2026-12-03,
+proper/guardian-angels/responsory-ii,20c60b329a7c,St. Benedict Breviary.pdf,,997,verified,gemini,2026-12-03,
+proper/guardian-angels/responsory-iii,5526d099034f,St. Benedict Breviary.pdf,,997,verified,gemini,2026-12-03,
+proper/guardian-angels/responsory-iv,663bd42d4513,St. Benedict Breviary.pdf,,997,verified,gemini,2026-12-03,
+proper/guardian-angels/responsory-ix,fa165f5d58a2,St. Benedict Breviary.pdf,,1000,verified,gemini,2026-12-03,
+proper/guardian-angels/responsory-v,a10dbddb1e26,St. Benedict Breviary.pdf,,998,verified,gemini,2026-12-03,
+proper/guardian-angels/responsory-vi,63e2ede95f75,St. Benedict Breviary.pdf,,998-999,verified,gemini,2026-12-03,
+proper/guardian-angels/responsory-vii,c32dcb67dcff,St. Benedict Breviary.pdf,,999,verified,gemini,2026-12-03,
+proper/guardian-angels/responsory-viii,1b1cb8c1d389,St. Benedict Breviary.pdf,,999,verified,gemini,2026-12-03,
+proper/guardian-angels/responsory-x,68cc16f4af34,St. Benedict Breviary.pdf,,1000,verified,gemini,2026-12-03,
+proper/guardian-angels/responsory-xi,be6b19f58aaa,St. Benedict Breviary.pdf,,1000-1001,verified,gemini,2026-12-03,
+proper/guardian-angels/responsory-xii,af688118690a,St. Benedict Breviary.pdf,,1001,verified,gemini,2026-12-03,
 proper/guardian-angels/short-responsory-lauds,1571f3a59379,diurnal,"October 2, At Lauds",614,verified,claude,2026-08-20,
 proper/guardian-angels/short-responsory-vespers,8aba3cb98a7d,diurnal,"October 2, At I Vespers",613,verified,claude,2026-08-20,
 proper/guardian-angels/versicle-lauds,9c50d614fe3b,diurnal,"October 2, At Lauds",615,verified,claude,2026-08-20,
@@ -3594,18 +3594,18 @@ proper/holy-rosary-bvm/chapter-none,a746d9001060,diurnal,,621,verified,claude,20
 proper/holy-rosary-bvm/chapter-sext,40132489c11d,diurnal,,621,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the codex attestation of 2026-09-03: Word-for-word after normalization
 proper/holy-rosary-bvm/collect,6534351d4c77,diurnal,,621,verified,codex,2026-09-03,Word-for-word after normalization
 proper/holy-rosary-bvm/hymn-lauds,a7d3a391a54f,diurnal,,620,verified,codex,2026-09-03,Word-for-word after normalization
-proper/holy-rosary-bvm/lesson-i,8309040010e0,St. Benedict Breviary.pdf,,1005,verified,gemini,2026-12-03,
-proper/holy-rosary-bvm/lesson-ii,db90e1778d9a,St. Benedict Breviary.pdf,,1005,verified,gemini,2026-12-03,
-proper/holy-rosary-bvm/lesson-iii,cfcd4ba05340,St. Benedict Breviary.pdf,,1005,verified,gemini,2026-12-03,
-proper/holy-rosary-bvm/lesson-iv,af38fa12951b,St. Benedict Breviary.pdf,,1006,verified,gemini,2026-12-03,
-proper/holy-rosary-bvm/lesson-ix,7452bcd868ea,St. Benedict Breviary.pdf,,1008,verified,gemini,2026-12-03,
-proper/holy-rosary-bvm/lesson-v,56b87eb3b8c5,St. Benedict Breviary.pdf,,1006-1007,verified,gemini,2026-12-03,
-proper/holy-rosary-bvm/lesson-vi,5179e5f385e7,St. Benedict Breviary.pdf,,1007,verified,gemini,2026-12-03,
-proper/holy-rosary-bvm/lesson-vii,a05b0f780c37,St. Benedict Breviary.pdf,,1007,verified,gemini,2026-12-03,
-proper/holy-rosary-bvm/lesson-viii,dfa0452f395c,St. Benedict Breviary.pdf,,1007-1008,verified,gemini,2026-12-03,
-proper/holy-rosary-bvm/lesson-x,c6afcf9675f0,St. Benedict Breviary.pdf,,1008,verified,gemini,2026-12-03,
-proper/holy-rosary-bvm/lesson-xi,58227258a8e8,St. Benedict Breviary.pdf,,1009,verified,gemini,2026-12-03,
-proper/holy-rosary-bvm/lesson-xii,a1c59538ec5e,St. Benedict Breviary.pdf,,1009,verified,gemini,2026-12-03,
+proper/holy-rosary-bvm/lesson-i,0dab1963d3e9,St. Benedict Breviary.pdf,,1005,verified,gemini,2026-12-03,
+proper/holy-rosary-bvm/lesson-ii,fb2451cc88f9,St. Benedict Breviary.pdf,,1005,verified,gemini,2026-12-03,
+proper/holy-rosary-bvm/lesson-iii,532ce95f510f,St. Benedict Breviary.pdf,,1005,verified,gemini,2026-12-03,
+proper/holy-rosary-bvm/lesson-iv,e59cbd6bb95f,St. Benedict Breviary.pdf,,1006,verified,gemini,2026-12-03,
+proper/holy-rosary-bvm/lesson-ix,ab23e6cc9c7a,St. Benedict Breviary.pdf,,1008,verified,gemini,2026-12-03,
+proper/holy-rosary-bvm/lesson-v,868b4d08e468,St. Benedict Breviary.pdf,,1006-1007,verified,gemini,2026-12-03,
+proper/holy-rosary-bvm/lesson-vi,83b93c4cd751,St. Benedict Breviary.pdf,,1007,verified,gemini,2026-12-03,
+proper/holy-rosary-bvm/lesson-vii,ac8e5b2f52f8,St. Benedict Breviary.pdf,,1007,verified,gemini,2026-12-03,
+proper/holy-rosary-bvm/lesson-viii,ed7860720105,St. Benedict Breviary.pdf,,1007-1008,verified,gemini,2026-12-03,
+proper/holy-rosary-bvm/lesson-x,cb4c851f084c,St. Benedict Breviary.pdf,,1008,verified,gemini,2026-12-03,
+proper/holy-rosary-bvm/lesson-xi,b740817fd71b,St. Benedict Breviary.pdf,,1009,verified,gemini,2026-12-03,
+proper/holy-rosary-bvm/lesson-xii,044daedf5093,St. Benedict Breviary.pdf,,1009,verified,gemini,2026-12-03,
 proper/holy-rosary-bvm/magnificat-antiphon,64f3849da7a8,diurnal,,622,verified,codex,2026-09-03,Word-for-word after normalization
 proper/holy-rosary-bvm/magnificat-antiphon-first,a9969eeaa6c0,diurnal,,619,verified,codex,2026-09-11,Word-for-word after normalization
 proper/holy-rosary-bvm/psalm-antiphon-1,55b5bd72891b,diurnal,,619,verified,codex,2026-09-03,Word-for-word after normalization
@@ -3617,18 +3617,18 @@ proper/holy-rosary-bvm/psalm-antiphon-3-vespers,583137b6a985,Monastic Diurnal.pd
 proper/holy-rosary-bvm/psalm-antiphon-4,2411179d9816,diurnal,,619,verified,codex,2026-09-03,Word-for-word after normalization
 proper/holy-rosary-bvm/psalm-antiphon-4-vespers,2deb78ea9f97,Monastic Diurnal.pdf,"Holy Rosary of the B.V.M., At I Vespers, Ant. 4 (II Vespers all as at I, p. 622); PDF page 662",618,verified,claude,2026-11-10,Direct page-image reading; wording confirmed.
 proper/holy-rosary-bvm/psalm-antiphon-5,8d2299d6a1e9,diurnal,,619,verified,codex,2026-09-03,Word-for-word after normalization
-proper/holy-rosary-bvm/responsory-i,ec759358fc54,St. Benedict Breviary.pdf,,1005,verified,gemini,2026-12-03,
-proper/holy-rosary-bvm/responsory-ii,d86d50bb86ce,St. Benedict Breviary.pdf,,1005,verified,gemini,2026-12-03,
-proper/holy-rosary-bvm/responsory-iii,1c75888316cc,St. Benedict Breviary.pdf,,1005,verified,gemini,2026-12-03,
-proper/holy-rosary-bvm/responsory-iv,f92f73a90fd6,St. Benedict Breviary.pdf,,1006,verified,gemini,2026-12-03,
-proper/holy-rosary-bvm/responsory-ix,6adcb283ac12,St. Benedict Breviary.pdf,,1008,verified,gemini,2026-12-03,
-proper/holy-rosary-bvm/responsory-v,76ab2f49764c,St. Benedict Breviary.pdf,,1007,verified,gemini,2026-12-03,
-proper/holy-rosary-bvm/responsory-vi,244338bb1c0e,St. Benedict Breviary.pdf,,1007,verified,gemini,2026-12-03,
-proper/holy-rosary-bvm/responsory-vii,3c25d035a33b,St. Benedict Breviary.pdf,,1007,verified,gemini,2026-12-03,
-proper/holy-rosary-bvm/responsory-viii,a50b073f194d,St. Benedict Breviary.pdf,,1008,verified,gemini,2026-12-03,
-proper/holy-rosary-bvm/responsory-x,82f556b1bb4f,St. Benedict Breviary.pdf,,1008-1009,verified,gemini,2026-12-03,
-proper/holy-rosary-bvm/responsory-xi,851c69a08364,St. Benedict Breviary.pdf,,1009,verified,gemini,2026-12-03,
-proper/holy-rosary-bvm/responsory-xii,45dce38cb224,St. Benedict Breviary.pdf,,1009,verified,gemini,2026-12-03,
+proper/holy-rosary-bvm/responsory-i,2fcd72d0d6c6,St. Benedict Breviary.pdf,,1005,verified,gemini,2026-12-03,
+proper/holy-rosary-bvm/responsory-ii,5f44a951b275,St. Benedict Breviary.pdf,,1005,verified,gemini,2026-12-03,
+proper/holy-rosary-bvm/responsory-iii,e742f231eed6,St. Benedict Breviary.pdf,,1005,verified,gemini,2026-12-03,
+proper/holy-rosary-bvm/responsory-iv,9c8d183e81dd,St. Benedict Breviary.pdf,,1006,verified,gemini,2026-12-03,
+proper/holy-rosary-bvm/responsory-ix,d5484c082693,St. Benedict Breviary.pdf,,1008,verified,gemini,2026-12-03,
+proper/holy-rosary-bvm/responsory-v,d39718e8c380,St. Benedict Breviary.pdf,,1007,verified,gemini,2026-12-03,
+proper/holy-rosary-bvm/responsory-vi,a0231f4148bd,St. Benedict Breviary.pdf,,1007,verified,gemini,2026-12-03,
+proper/holy-rosary-bvm/responsory-vii,05ff73d65bd6,St. Benedict Breviary.pdf,,1007,verified,gemini,2026-12-03,
+proper/holy-rosary-bvm/responsory-viii,d00ed0a7dffe,St. Benedict Breviary.pdf,,1008,verified,gemini,2026-12-03,
+proper/holy-rosary-bvm/responsory-x,7d4938a25409,St. Benedict Breviary.pdf,,1008-1009,verified,gemini,2026-12-03,
+proper/holy-rosary-bvm/responsory-xi,5589ba56ddbd,St. Benedict Breviary.pdf,,1009,verified,gemini,2026-12-03,
+proper/holy-rosary-bvm/responsory-xii,d452b142afaa,St. Benedict Breviary.pdf,,1009,verified,gemini,2026-12-03,
 proper/holy-rosary-bvm/versicle-first-vespers,305e37b7d15f,diurnal,,619,verified,codex,2026-09-03,Word-for-word after normalization
 proper/holy-rosary-bvm/versicle-lauds,9cef917b4788,diurnal,,620,verified,codex,2026-09-03,Word-for-word after normalization
 proper/holy-saturday/benedictus-antiphon,d5cb19550893,diurnal,,359,verified,codex,2026-09-22,Word-for-word after normalization
@@ -4067,18 +4067,18 @@ proper/motherhood-bvm/collect,875e113a0915,draft archdiocesan Vespers book,Mothe
 proper/motherhood-bvm/hymn-lauds,a390afd341a8,draft archdiocesan Lauds book,"Motherhood of the B.V.M., Hymn at Lauds, Te, Mater alma Numinis",582-583,verified,claude,2026-09-28,"every stanza matches the DOCX word for word; case, punctuation, drop capitals and page-break headers normalized; a word split across the page break was read from the raw text"
 proper/motherhood-bvm/hymn-matins,2f62d46b52af,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
 proper/motherhood-bvm/invitatory,9084de08e249,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
-proper/motherhood-bvm/lesson-i,57c4b51d3532,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
+proper/motherhood-bvm/lesson-i,48b4e7b3bb93,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
 proper/motherhood-bvm/lesson-ii,904dc1865b7a,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
-proper/motherhood-bvm/lesson-iii,ced06955dee9,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
-proper/motherhood-bvm/lesson-iv,df9c4372e003,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
-proper/motherhood-bvm/lesson-ix,9143fb1449ed,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
-proper/motherhood-bvm/lesson-v,d625a525971e,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
-proper/motherhood-bvm/lesson-vi,42fce10e6916,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
+proper/motherhood-bvm/lesson-iii,7fc1c646f834,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
+proper/motherhood-bvm/lesson-iv,ea9edff231fc,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
+proper/motherhood-bvm/lesson-ix,fc67b395cfb4,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
+proper/motherhood-bvm/lesson-v,1b22f960c19c,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
+proper/motherhood-bvm/lesson-vi,e0b90aeb2714,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
 proper/motherhood-bvm/lesson-vii,45c79a08b8f0,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
-proper/motherhood-bvm/lesson-viii,3270053a39aa,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
-proper/motherhood-bvm/lesson-x,a73757119269,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
-proper/motherhood-bvm/lesson-xi,67b6ede1e5b5,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
-proper/motherhood-bvm/lesson-xii,40886884ae1f,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
+proper/motherhood-bvm/lesson-viii,c9c314bfeb30,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
+proper/motherhood-bvm/lesson-x,b8d9efe131de,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
+proper/motherhood-bvm/lesson-xi,cc6fdefe740a,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
+proper/motherhood-bvm/lesson-xii,0ee639d72f2e,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
 proper/motherhood-bvm/magnificat-antiphon,6bc3ea1f6d82,draft archdiocesan Vespers book,"II Vespers, Motherhood of the B.V.M.",517,verified,claude,2026-09-28,"wording matches the DOCX (v.26 Lauds / v.29 Vespers) word for word; case, punctuation, drop capitals and chant syllabification normalized"
 proper/motherhood-bvm/magnificat-antiphon-first,32606b0fe487,draft archdiocesan Vespers book,"I Vespers, Motherhood of the B.V.M.",517,verified,claude,2026-09-28,"wording matches the DOCX (v.26 Lauds / v.29 Vespers) word for word; case, punctuation, drop capitals and chant syllabification normalized"
 proper/motherhood-bvm/psalm-antiphon-1,26a8aaa576d6,draft archdiocesan Lauds book,Motherhood of the B.V.M.,575,verified,claude,2026-09-28,"wording matches the DOCX (v.26 Lauds / v.29 Vespers) word for word; case, punctuation, drop capitals and chant syllabification normalized"
@@ -4086,18 +4086,18 @@ proper/motherhood-bvm/psalm-antiphon-2,0eb141cd495c,draft archdiocesan Lauds boo
 proper/motherhood-bvm/psalm-antiphon-3,e5bc0c348da6,draft archdiocesan Lauds book,Motherhood of the B.V.M.,578,verified,claude,2026-09-28,"wording matches the DOCX (v.26 Lauds / v.29 Vespers) word for word; case, punctuation, drop capitals and chant syllabification normalized"
 proper/motherhood-bvm/psalm-antiphon-4,5e3ed2663464,draft archdiocesan Lauds book,Motherhood of the B.V.M.,578,verified,claude,2026-09-28,"wording matches the DOCX (v.26 Lauds / v.29 Vespers) word for word; case, punctuation, drop capitals and chant syllabification normalized"
 proper/motherhood-bvm/psalm-antiphon-4-first-vespers,d5eff678cd8d,draft archdiocesan Vespers book,Motherhood of the B.V.M.,514,verified,claude,2026-09-28,"wording matches the DOCX (v.26 Lauds / v.29 Vespers) word for word; case, punctuation, drop capitals and chant syllabification normalized"
-proper/motherhood-bvm/responsory-i,c9d08c59495c,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
-proper/motherhood-bvm/responsory-ii,16f62e1d49d2,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
-proper/motherhood-bvm/responsory-iii,3a5dd3bd210e,Supplement 1.pdf,,185,verified,gemini,2026-12-03,
-proper/motherhood-bvm/responsory-iv,4bbb71184013,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
-proper/motherhood-bvm/responsory-ix,bfcf55139a02,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
-proper/motherhood-bvm/responsory-v,e6b43ae53a6c,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
-proper/motherhood-bvm/responsory-vi,3203c0363f71,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
-proper/motherhood-bvm/responsory-vii,86984349dec6,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
-proper/motherhood-bvm/responsory-viii,5c63db66722e,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
-proper/motherhood-bvm/responsory-x,a236d359b55a,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
-proper/motherhood-bvm/responsory-xi,403c2fd7104b,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
-proper/motherhood-bvm/responsory-xii,d7a8606248a3,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
+proper/motherhood-bvm/responsory-i,3ee2e47c1522,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
+proper/motherhood-bvm/responsory-ii,b1b58dac6b99,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
+proper/motherhood-bvm/responsory-iii,c2781fea815e,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
+proper/motherhood-bvm/responsory-iv,d54ccdd71b9d,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
+proper/motherhood-bvm/responsory-ix,b7ad0becc651,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
+proper/motherhood-bvm/responsory-v,1400ffafd993,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
+proper/motherhood-bvm/responsory-vi,d019d6a41112,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
+proper/motherhood-bvm/responsory-vii,8792a06f2d8d,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
+proper/motherhood-bvm/responsory-viii,7c42c53f5be5,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
+proper/motherhood-bvm/responsory-x,436fd86c8af9,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
+proper/motherhood-bvm/responsory-xi,4df35d6a5bb0,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
+proper/motherhood-bvm/responsory-xii,18ddbef96f2c,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
 proper/motherhood-bvm/versicle-lauds,1a87c168e133,draft archdiocesan Lauds book,"Motherhood of the B.V.M., Versicle at Lauds",583,verified,claude,2026-09-28,"wording matches the DOCX (v.26 Lauds / v.29 Vespers) word for word; case, punctuation, drop capitals and chant syllabification normalized"
 proper/nativity-bvm/benedictus-antiphon,cd823e4052de,diurnal,"Nativity of the B.V.M., At Lauds",596,verified,codex,2026-09-08,Word-for-word after normalization
 proper/nativity-bvm/collect,adf8cda82c5f,diurnal,"Nativity of the B.V.M., At Lauds",596,verified,codex,2026-09-08,Word-for-word after normalization
@@ -4269,10 +4269,10 @@ proper/our-lady-of-sorrows-passion/versicle-sext,669604f1e58e,diurnal,,509,verif
 proper/our-lady-of-sorrows-passion/versicle-terce,5dd15225da45,diurnal,,508,verified,claude,2026-11-15,
 proper/our-lady-of-sorrows-passion/versicle-vespers,80c499a2f80a,diurnal,,504,verified,claude,2026-11-15,
 proper/our-lady-walsingham/lesson-ix,63a324d2cab4,Supplement 1.pdf,,196,verified,gemini,2026-12-03,
-proper/our-lady-walsingham/lesson-v,d8189002ebd2,Supplement 1.pdf,,195,verified,gemini,2026-12-03,
-proper/our-lady-walsingham/lesson-vi,4ece8628bce8,Supplement 1.pdf,,195-196,verified,gemini,2026-12-03,
-proper/our-lady-walsingham/lesson-vii,a4545e488d67,Supplement 1.pdf,,196,verified,gemini,2026-12-03,
-proper/our-lady-walsingham/lesson-viii,5a3b2195e831,Supplement 1.pdf,,196,verified,gemini,2026-12-03,
+proper/our-lady-walsingham/lesson-v,5a19ab11866a,Supplement 1.pdf,,195,verified,gemini,2026-12-03,
+proper/our-lady-walsingham/lesson-vi,b91a0806051c,Supplement 1.pdf,,195-196,verified,gemini,2026-12-03,
+proper/our-lady-walsingham/lesson-vii,b8a87155970c,Supplement 1.pdf,,196,verified,gemini,2026-12-03,
+proper/our-lady-walsingham/lesson-viii,9c4cdedeac1d,Supplement 1.pdf,,196,verified,gemini,2026-12-03,
 proper/our-lady-walsingham/magnificat-antiphon-first,24075e6d546f,Monastic Diurnal.pdf,"Common of Feasts of the B.V.M., I Vespers, Ant. on Magnificat 'O holy Mary'; PDF pages 778, 777","65*, 64*",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes claude attestation citing draft archdiocesan Vespers book p. 704.
 proper/palm-sunday/benedictus-antiphon,314d75b181a6,diurnal,,279,verified,codex,2026-09-22,Word-for-word after normalization
 proper/palm-sunday/chapter-lauds,062559bb4abc,Monastic Diurnal.pdf,"Palm Sunday, At Lauds, Chapter Phil. 2:5-8; PDF pages 325",279,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the claude attestation of 2026-09-29: Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 279.
@@ -5127,14 +5127,14 @@ proper/ss-philip-james/psalm-antiphon-4-first-vespers,42adc590208f,diurnal,,519,
 proper/ss-philip-james/responsory-xii,09bdae1a3c43,St. Benedict Breviary.pdf,,804,verified,gemini,2026-12-03,
 proper/ss-philip-james/versicle-first-vespers,8f0223c692d3,Monastic Diurnal.pdf,proper/ss-philip-james/versicle-first-vespers; PDF pages 730,17*,verified,codex,2026-09-27,"Direct page-image review; wording confirmed, allowing typographic and corpus-format normalization."
 proper/ss-simon-jude/collect,195559fb05c0,Monastic Diurnal.pdf,proper/ss-simon-jude/collect; PDF pages 680,636,verified,codex,2026-09-27,"Direct page-image review; wording confirmed, allowing typographic and corpus-format normalization."
-proper/ss-simon-jude/lesson-i,f8b08b4a7362,St. Benedict Breviary.pdf,,1036,verified,gemini,2026-12-03,
-proper/ss-simon-jude/lesson-ii,e2c4d493a98d,St. Benedict Breviary.pdf,,1036,verified,gemini,2026-12-03,
-proper/ss-simon-jude/lesson-iii,dc61ba7ae067,St. Benedict Breviary.pdf,,1036,verified,gemini,2026-12-03,
-proper/ss-simon-jude/lesson-iv,d5488af6ed93,St. Benedict Breviary.pdf,,1036,verified,gemini,2026-12-03,
-proper/ss-simon-jude/lesson-ix,adcee2ee2d24,St. Benedict Breviary.pdf,,1037,verified,gemini,2026-12-03,
-proper/ss-simon-jude/lesson-viii,4841251e749c,St. Benedict Breviary.pdf,,1037,verified,gemini,2026-12-03,
-proper/ss-simon-jude/lesson-x,3bbad8e8d7ca,St. Benedict Breviary.pdf,,1037,verified,gemini,2026-12-03,
-proper/ss-simon-jude/lesson-xi,e5cf2d86715d,St. Benedict Breviary.pdf,,1038,verified,gemini,2026-12-03,
+proper/ss-simon-jude/lesson-i,0e7b4ca4f909,St. Benedict Breviary.pdf,,1036,verified,gemini,2026-12-03,
+proper/ss-simon-jude/lesson-ii,dffc66f0ed3a,St. Benedict Breviary.pdf,,1036,verified,gemini,2026-12-03,
+proper/ss-simon-jude/lesson-iii,bdc68ccdac02,St. Benedict Breviary.pdf,,1036,verified,gemini,2026-12-03,
+proper/ss-simon-jude/lesson-iv,2182619272a3,St. Benedict Breviary.pdf,,1036,verified,gemini,2026-12-03,
+proper/ss-simon-jude/lesson-ix,0f2cb8a9f06a,St. Benedict Breviary.pdf,,1037,verified,gemini,2026-12-03,
+proper/ss-simon-jude/lesson-viii,8c120c3f9e07,St. Benedict Breviary.pdf,,1037,verified,gemini,2026-12-03,
+proper/ss-simon-jude/lesson-x,d8bd545d3807,St. Benedict Breviary.pdf,,1037,verified,gemini,2026-12-03,
+proper/ss-simon-jude/lesson-xi,41863c77acae,St. Benedict Breviary.pdf,,1038,verified,gemini,2026-12-03,
 proper/ss-simon-jude/lesson-xii,71b97117ddcd,St. Benedict Breviary.pdf,,1038,verified,gemini,2026-12-03,
 proper/ss-timothy-hippolytus-symphorian/commemoration-collect,abfe470ae221,Ordo-2026-Suppl-Collects.pdf,"English Missal for the Laity (1933), p. 737",PDF p. 15,verified,claude,2026-09-29,Page-image comparison with the supplement transcription; wording confirmed. Supersedes claude attestation citing the Vicariate Missal draft PDF p. 759.
 proper/st-agapitus/commemoration-collect,733d4023aefb,Ordo-2026-Suppl-Collects.pdf,"English Missal for the Laity (1933), p. 735",PDF p. 15,verified,claude,2026-09-29,Page-image comparison with the supplement transcription; wording confirmed. Supersedes claude attestation citing the Vicariate Missal draft PDF p. 758.
@@ -5358,7 +5358,7 @@ proper/st-benedict/short-responsory-vespers,d8f91e1f7937,diurnal,"March 21 St Be
 proper/st-boniface/collect,41fa57b6823c,Monastic Diurnal.pdf,"June 5, St Boniface, B.M., Collect",533–534,verified,claude,2026-11-26,Page-image reading of the scan; ordo-cited collect (scripts/ordo-compare.py collects)
 proper/st-boniface/lesson-iii,82762cd1980e,St. Benedict Breviary.pdf,,834-835,verified,gemini,2026-12-03,
 proper/st-callistus/collect,990f8895f35b,diurnal,,624,verified,codex,2026-09-05,Word-for-word after normalization
-proper/st-callistus/lesson-iii,23f718ac7b4d,St. Benedict Breviary.pdf,,1013,verified,gemini,2026-12-03,
+proper/st-callistus/lesson-iii,53646636810d,St. Benedict Breviary.pdf,,1013,verified,gemini,2026-12-03,
 proper/st-catherine-alexandria/collect,ff4bffd9b5a3,Ordo-2026-Suppl-Collects.pdf,"English Missal for the Laity (1933), p. 832",PDF p. 20,verified,claude,2026-09-29,Page-image comparison with the supplement transcription; corrected from the Vicariate Missal draft wording. Supersedes claude attestation citing the Vicariate Missal draft PDF p. 820.
 proper/st-cecilia/benedictus-antiphon,af8c0ad0700d,Monastic Diurnal.pdf,"Nov 22 St Cecilia, At Lauds, Ant. on Benedictus; PDF pages 710",666,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 666.
 proper/st-cecilia/collect,edb1d4bb13fa,Monastic Diurnal.pdf,"Nov 22 St Cecilia, At Lauds, Collect; PDF pages 710, 711","666, 667",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 666.
@@ -5730,14 +5730,14 @@ proper/st-lucy/responsory-x,793a96ff6be8,St. Benedict Breviary.pdf,,692,verified
 proper/st-lucy/responsory-xi,155ecd7419df,St. Benedict Breviary.pdf,,692,verified,gemini,2026-12-03,
 proper/st-lucy/responsory-xii,6390d4e8ae09,St. Benedict Breviary.pdf,,692,verified,gemini,2026-12-03,
 proper/st-luke/collect,ff669083329c,Monastic Diurnal.pdf,proper/st-luke/collect; PDF pages 670,626,verified,codex,2026-09-27,"Direct page-image review; wording confirmed, allowing typographic and corpus-format normalization."
-proper/st-luke/lesson-ix,68d956564cc4,St. Benedict Breviary.pdf,,1017,verified,gemini,2026-12-03,
+proper/st-luke/lesson-ix,d978598a1606,St. Benedict Breviary.pdf,,1017,verified,gemini,2026-12-03,
 proper/st-luke/lesson-v,d00d6547d6fe,St. Benedict Breviary.pdf,,1016,verified,gemini,2026-12-03,
-proper/st-luke/lesson-vi,ec1c559a0f7a,St. Benedict Breviary.pdf,,1016,verified,gemini,2026-12-03,
-proper/st-luke/lesson-vii,5b95d58ff0a8,St. Benedict Breviary.pdf,,1016,verified,gemini,2026-12-03,
-proper/st-luke/lesson-viii,84e89d8c89d3,St. Benedict Breviary.pdf,,1016-1017,verified,gemini,2026-12-03,
-proper/st-luke/lesson-x,a825d277a59b,St. Benedict Breviary.pdf,,1017,verified,gemini,2026-12-03,
+proper/st-luke/lesson-vi,d70468aa1b57,St. Benedict Breviary.pdf,,1016,verified,gemini,2026-12-03,
+proper/st-luke/lesson-vii,ca4ca6969a19,St. Benedict Breviary.pdf,,1016,verified,gemini,2026-12-03,
+proper/st-luke/lesson-viii,20b06187b8fa,St. Benedict Breviary.pdf,,1016-1017,verified,gemini,2026-12-03,
+proper/st-luke/lesson-x,286f78d610ba,St. Benedict Breviary.pdf,,1017,verified,gemini,2026-12-03,
 proper/st-luke/lesson-xi,6e4bffc8faf0,St. Benedict Breviary.pdf,,1017,verified,gemini,2026-12-03,
-proper/st-luke/lesson-xii,93d43a99cdd3,St. Benedict Breviary.pdf,,1017,verified,gemini,2026-12-03,
+proper/st-luke/lesson-xii,f41260c08c52,St. Benedict Breviary.pdf,,1017,verified,gemini,2026-12-03,
 proper/st-mark/collect,9dd405f5cc17,Monastic Diurnal.pdf,proper/st-mark/collect; PDF pages 559,513,verified,codex,2026-09-27,"Direct page-image review; wording confirmed, allowing typographic and corpus-format normalization."
 proper/st-mark/lesson-ix,20cfc43e4762,St. Benedict Breviary.pdf,,797,verified,gemini,2026-12-03,
 proper/st-mark/lesson-v,6f451f4c0189,St. Benedict Breviary.pdf,,797,verified,gemini,2026-12-03,
@@ -6187,9 +6187,9 @@ proper/vigil-of-nativity-john-baptist/lesson-iii,f7c9aaad32ff,St. Benedict Brevi
 proper/vigil-of-ss-peter-paul/collect,69ecbce7c3d4,diurnal,"June 28, Vigil of Sts Peter and Paul",543,verified,claude,2026-09-28,word-for-word from printed page image
 proper/vigil-of-ss-peter-paul/lesson-iii,4c7f7a17b28e,St. Benedict Breviary.pdf,,859,verified,gemini,2026-12-03,
 proper/vigil-of-ss-simon-jude/collect,c3594e454aab,diurnal,"October 27, Vigil of Sts Simon and Jude",635,verified,claude,2026-09-28,word-for-word from printed page image
-proper/vigil-of-ss-simon-jude/lesson-i,faad054988e4,St. Benedict Breviary.pdf,,1034,verified,gemini,2026-12-03,
-proper/vigil-of-ss-simon-jude/lesson-ii,9bf9de775c60,St. Benedict Breviary.pdf,,1034-1035,verified,gemini,2026-12-03,
-proper/vigil-of-ss-simon-jude/lesson-iii,b7f302075fc3,St. Benedict Breviary.pdf,,1035,verified,gemini,2026-12-03,
+proper/vigil-of-ss-simon-jude/lesson-i,7b2f42a57e85,St. Benedict Breviary.pdf,,1034,verified,gemini,2026-12-03,
+proper/vigil-of-ss-simon-jude/lesson-ii,827280f83e62,St. Benedict Breviary.pdf,,1034-1035,verified,gemini,2026-12-03,
+proper/vigil-of-ss-simon-jude/lesson-iii,0196a6f7f1f1,St. Benedict Breviary.pdf,,1035,verified,gemini,2026-12-03,
 proper/vigil-of-st-andrew/collect,2f2a5bb56539,diurnal,"November 29, Vigil of St Andrew",669,verified,claude,2026-09-28,word-for-word from printed page image
 proper/vigil-of-st-lawrence/collect,84a3e1f8af05,diurnal,"August 9, Vigil of St Laurence",585,verified,claude,2026-09-28,word-for-word from printed page image
 proper/vigil-of-st-matthias/lesson-iii,0eb29265eab4,St. Benedict Breviary.pdf,,736,verified,gemini,2026-12-03,
