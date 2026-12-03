@@ -187,3 +187,8 @@
 #
 # [psalm-antiphon-5-first-vespers]
 # I Vespers override for psalm antiphon 5.
+
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 695-696 (S. Hilary, Lesson iii)
+Hilary was born in Aquitaine, of noble parents. He excelled in learning and eloquence, and was made Bishop of Poitiers; he won great praise from his flock for fulfilling this office so admirably. He incurred the hatred of the Arians on account of his strenuous defence of the Catholic Faith, and was banished to Phrygia for four years. There, among other miracles, he restored a dead man to life. He wrote twelve books on the Trinity against the Arians, and led the whole of Gaul to condemn that heresy. He wrote many wonderfully learned books, and S. Jerome told Laeta that they could all be read without a shade of error being found in them, telling her that in reading Hilary's books she could run without stumbling. Hilary passed to heaven on the thirteenth of January in the year 369.
