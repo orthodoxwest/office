@@ -141,3 +141,154 @@ R. A preacher of the truth throughout all the world.
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[invitatory]
+# SOURCE: St. Benedict Breviary.pdf, p. 708 (Conversion of S. Paul, Invitatory)
+For the conversion of the Doctor of the Gentiles, * Let us praise our God.
+
+[hymn-matins]
+# SOURCE: St. Benedict Breviary.pdf, p. 708 (Conversion of S. Paul, Hymn)
+O by thy doctrine, Paul, thou sage illustrious,
+Guide us in virtue, raise our spirits heavenwards;
+Till perfect knowledge stream on us abundantly,
+And that which only is in part be done away.
+
+Glory eternal to the blessed Trinity,
+With laud and honour, virtue and supremacy,
+Trinal yet Onely, reigning in his majesty
+Both now and ever, through the ages infinite. Amen.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, pp. 708-709 (Conversion of S. Paul, Lesson i)
+!Acts 9:1-5
+And Saul, yet breathing out threatenings and slaughter against the disciples of the Lord, went unto the high priest, and desired of him letters to Damascus to the synagogues, that if he found any of this way, whether they were men or women, he might bring them bound unto Jerusalem. And as he journeyed, he came near Damascus: and suddenly there shined round about him a light from heaven: and he fell to the earth, and heard a voice saying unto him, Saul, Saul, why persecutest thou me? And he said, Who art thou, Lord? And the Lord said, I am Jesus whom thou persecutest: it is hard for thee to kick against the pricks.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 709 (Conversion of S. Paul, Responsory i)
+R. He that wrought effectually in Peter to the Apostleship, the same was mighty in me toward the Gentiles, * And they perceived the grace that was given unto me of the Lord Christ.
+V. The grace which was bestowed upon me was not in vain, but his grace abideth with me always.
+R. And they perceived the grace that was given unto me of the Lord Christ.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 709 (Conversion of S. Paul, Lesson ii)
+!Acts 9:6-9
+And he trembling and astonished said, Lord, what wilt thou have me to do? And the Lord said unto him, Arise, and go into the city, and it shall be told thee what thou must do. And the men which journeyed with him stood speechless, hearing a voice, but seeing no man. And Saul arose from the earth; and when his eyes were opened, he saw no man: but they led him by the hand, and brought him into Damascus. And he was three days without sight, and neither did eat nor drink.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 709 (Conversion of S. Paul, Responsory ii)
+R. I have fought a good fight, I have finished my course, I have kept the faith: * Henceforth there is laid up for me a crown of righteousness.
+V. I know whom I have believed, and am persuaded that he is able to keep that which I have committed unto him against that day.
+R. Henceforth there is laid up for me a crown of righteousness.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 709 (Conversion of S. Paul, Lesson iii)
+!Acts 9:10-12
+And there was a certain disciple at Damascus, named Ananias; and to him said the Lord in a vision, Ananias. And he said, Behold, I am here, Lord. And the Lord said unto him, Arise, and go into the street which is called Straight, and enquire in the house of Judas for one called Saul, of Tarsus: for, behold, he prayeth, and hath seen in a vision a man named Ananias coming in, and putting his hand on him, that he might receive his sight.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 709 (Conversion of S. Paul, Responsory iii)
+R. There is laid up for me a crown of righteousness, * Which the Lord, the righteous Judge, shall give me at that day.
+V. I know whom I have believed, and am persuaded that he is able to keep that which I have committed unto him against that day.
+R. Which the Lord, the righteous Judge, shall give me at that day.
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 709 (Conversion of S. Paul, Lesson iv)
+!Acts 9:13-16
+Then Ananias answered, Lord, I have heard by many of this man, how much evil he hath done to thy saints at Jerusalem: and here he hath authority from the chief priests to bind all that call on thy name. But the Lord said unto him, Go thy way: for he is a chosen vessel unto me, to bear my name before the Gentiles, and kings, and the children of Israel: for I will shew him how great things he must suffer for my name's sake.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 710 (Conversion of S. Paul, Responsory iv)
+R. For ye have heard of my conversation in time past in the Jews' religion: how I profited therein * Above many my equals in mine own nation.
+V. Being more exceedingly zealous of the traditions of my fathers.
+R. Above many my equals in mine own nation.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Above many my equals in mine own nation.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 710 (Conversion of S. Paul, Lesson v)
+~Sermon by S. Augustine, Bishop, Sermon 278, For the Conversion of S. Paul
+We are told to-day in the Lesson from the Acts of the Apostles, how Paul the Apostle, from being the persecutor of Christians, became the messenger of Christ. For Christ smote down his persecutor to make him his Doctor of the Church. He strikes him and heals him; he is dying, and behold, he lives. The Lamb was slain by the wolves, and behold, he makes the wolves into lambs. For what happened to Paul is clearly foretold by the Prophet, when Jacob the Patriarch blessed his sons: as he touched the son who was actually before him, he foresaw the son who was to come.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 710 (Conversion of S. Paul, Responsory v)
+R. Thou art a chosen vessel, O holy Apostle Paul, a preacher of the truth throughout all the world. * Through whom all nations have known the grace of God.
+V. Intercede for us to God who hath chosen thee.
+R. Through whom all nations have known the grace of God.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 711 (Conversion of S. Paul, Lesson vi)
+Now Paul, as he himself declares, was of the tribe of Benjamin. So when Jacob, blessing each of his sons in turn, came to Benjamin, he said, Benjamin shall ravin as a wolf. What follows? Shall it always be thus? Far from it. Jacob added, In the morning he shall devour the prey, and at night he shall divide the spoil. This was fulfilled in Paul the Apostle, just as it was prophesied of him.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 711 (Conversion of S. Paul, Responsory vi)
+R. By the grace of God I am what I am: * And his grace which was bestowed upon me was not in vain, but his grace abideth with me always.
+V. He that wrought effectually in Peter to the Apostleship, the same was mighty in me toward the Gentiles.
+R. And his grace which was bestowed upon me was not in vain, but his grace abideth with me always.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 711 (Conversion of S. Paul, Lesson vii)
+Now, by your leave, let us see how in the morning he is ravenous, and how in the evening he divides the spoil. Morning and evening, applied to him, mean before and after his conversion. So we could put it thus: Before his conversion he was ravenous; afterwards, he divided the spoil. This is the fierce wolf: Saul went unto the high priest and desired of him letters, that if he found any of this way, he might bring them bound unto Jerusalem.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 711 (Conversion of S. Paul, Responsory vii)
+R. Saul, who also is called Paul, a great preacher, * Was by God increased the more in strength, and confounded the Jews.
+V. Proving that this is very Christ, the Son of God.
+R. Was by God increased the more in strength, and confounded the Jews.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 711 (Conversion of S. Paul, Lesson viii)
+He went, breathing out threatenings and slaughter: this is his morning devouring the prey. Now when Stephen was stoned, he became the first martyr to lay down his life in Christ's Name; and most clearly Saul was present at the time. In fact, he was so confederate with those who were stoning that it was not enough for him to stone Stephen with his own hands. For it was as though his will moved the hands of all those who were casting the stones, while he held their clothes. He raged more fiercely by helping all of them, than by stoning with his own hands. Thus we see how in the morning he was ravenous. Now let us see how to the same degree in the evening he divided the spoil. The voice of Christ from heaven felled him to the earth, and at that decree from on high the ravenous wolf fell on his face, and he who was first smitten down was afterwards lifted up; he was first stricken, and then healed.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 711 (Conversion of S. Paul, Responsory viii)
+R. I know whom I have believed, and am persuaded that he is able to keep that which I have committed unto him * Against that day, the righteous Judge.
+V. There is laid up for me a crown of righteousness which the Lord shall give me.
+R. Against that day, the righteous Judge.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Against that day, the righteous Judge.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 712 (Conversion of S. Paul, Lesson ix)
+!Matt. 19:27
+Peter said unto Jesus, Behold, we have forsaken all, and followed thee; what shall we have therefore?
+
+~Homily by S. Bede the Venerable, Priest, Hom. 17 on the Birthday of S. Benedict Biscop
+He is a perfect man, who goes and sells all that he has and gives to the poor, and then comes and follows Christ; and he shall have treasure in heaven that faileth not. Peter's questioning called forth the reply from Jesus, Verily I say unto you, that ye which have followed me, in the regeneration when the Son of man shall sit in the throne of his glory, ye also shall sit upon twelve thrones, judging the twelve tribes of Israel.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 712 (Conversion of S. Paul, Responsory ix)
+R. O holy Apostle Paul, thou preacher of the truth, and Doctor of the Gentiles, * Intercede for us to God who hath chosen thee, that we may be made worthy of the grace of God.
+V. Thou art a chosen vessel, O holy Apostle Paul, a preacher of the truth.
+R. Intercede for us to God who hath chosen thee, that we may be made worthy of the grace of God.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 712 (Conversion of S. Paul, Lesson x)
+His teaching was that those who work for his Name's sake in this life should look for their reward in the next, or rather, in the regeneration, for though we were born into the fallen life of mortality, we are reborn into the immortal life of the resurrection. After all, it is only right that those who set at naught all earthly riches for Christ's sake should be made to sit as judges with him and be specially honoured by him, for no arguments could prevail against them, or turn them aside from following after him.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 712 (Conversion of S. Paul, Responsory x)
+R. In Damascus the governor under Aretas the king would have apprehended me, * But I was let down the wall by the brethren in a basket, and so escaped out of his hands, in the Name of the Lord.
+V. The God and Father of our Lord Jesus Christ knoweth that I lie not.
+R. But I was let down the wall by the brethren in a basket, and so escaped out of his hands, in the Name of the Lord.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 712-713 (Conversion of S. Paul, Lesson xi)
+It should not be thought that the twelve Apostles, including Matthias who was chosen in place of Judas the traitor, were the only ones to be judges. If this were so, then the tribe of Levi, which is the thirteenth, would not be judged, and Paul, the thirteenth Apostle, would be deprived of giving judgment;
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 713 (Conversion of S. Paul, Responsory xi)
+R. The great and holy Paul is a chosen vessel, verily he is worthy to be glorified, * For he was worthy to sit upon the twelfth throne.
+V. The voice of Christ called to him from heaven, and he fell to the earth, and the persecutor became a chosen vessel.
+R. For he was worthy to sit upon the twelfth throne.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 713 (Conversion of S. Paul, Lesson xii)
+THE words must be here understood to mean that all who have followed the example of the Apostles and left all and followed Christ will come and judge with him, just as the whole human race will stand before him to be judged. The number twelve is often used in Holy Scripture to denote universality. Therefore by the twelve thrones of the Apostles is meant all those who are to be the judges, and by the twelve tribes of Israel, those who are to be judged.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 713 (Conversion of S. Paul, Responsory xii)
+R. To me to live is Christ, and to die is gain: * God forbid that I should glory, save in the cross of our Lord Jesus Christ.
+V. By whom the world is crucified unto me, and I unto the world.
+R. God forbid that I should glory, save in the cross of our Lord Jesus Christ.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. God forbid that I should glory, save in the cross of our Lord Jesus Christ.

@@ -245,3 +245,101 @@ R. The mouth.
 #
 # [psalm-antiphon-5-first-vespers]
 # I Vespers override for psalm antiphon 5.
+
+[hymn-matins]
+# SOURCE: St. Benedict Breviary.pdf, p. 696 (S. Maurus, Hymn)
+In childhood Placidus was by his father given;
+Thus offered, he himself did freely yield to God.
+Since first he came, he ever shone with wondrous grace,
+A pattern to all zealous souls.
+
+His Abbot sent him forth to fill an earthen crock,
+He dips it in the lake, unwary, slips and falls,
+A wave then carries him a bow-shot from the shore,
+Out in the deep drowning is nigh.
+
+But Maurus, what is this, that hastening to the lake,
+Thou runnest o'er the waves as though thou wast on land?
+Wont to obey, 'tis thus thy holy father's voice
+Doth lead thee to a miracle.
+
+Straightway the lake restores Placidus safe again,
+But whose the merit? Did his Nursian father draw
+Him from the swirling depths, or was it Maurus' act?
+The child resolves their questioning.
+
+O Holy Trinity, through prayers of Placidus,
+Grant to thy monks that by the narrow path of Rule
+They may at length attain unto the courts of heaven,
+And mingle with celestial choirs. Amen.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, pp. 696-697 (S. Maurus, Lesson v)
+~From the Second Book of Dialogues by S. Gregory the Great, Ch. 3
+For a long time holy Benedict had been living in solitude, growing in virtue and in his miraculous powers, and hence many followers had gathered around him where he dwelt, in the service of almighty God: in fact there were so many of them that he built twelve monasteries, the Lord Jesus Christ helping him: in each he placed twelve monks, in accordance with the ordinances of the fathers, while he kept a few with him, those whom he thought would still learn more through being with him. Then noble and devout men from the city of Rome began to flock to him and bring him their sons to educate. Then it was that Eutychius brought Maurus, and the patrician Tertullus brought Placidus: of these two, young Maurus, as he grew strong in religious observance, began to take the place of assistant to his Master. Placidus was as yet a young child.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 697 (S. Maurus, Responsory v)
+R. Maurus, at a tender age, was brought to Subiaco by his father Eutychius, to be educated by S. Benedict, and he shone with virtues through following his master. * He was made like unto him.
+V. He watched, and followed the example that he had been set on the mountain.
+R. He was made like unto him.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 697 (S. Maurus, Lesson vi)
+At another time, a certain Goth, poor in spirit, renounced the world, and was gladly received by Benedict the man of God. One day he was given a certain iron tool like a sickle and told to make a place that was overgrown with brambles fit for cultivation. Now this place which he was given to clear lay alongside a lake, and while he was hacking away at the brambles with all his might, the iron head of the tool flew off the handle and fell into the lake, at a place where the water was so deep that there was no hope of retrieving it. On losing his tool, the Goth hastened to the monk Maurus in great distress, and told him of his misdeed, admitting his negligence, and doing penance. The monk Maurus in turn sought out Benedict the servant of God, and told him what had happened. When Benedict heard, he went to the lake, took the handle of the sickle out of the Goth's hand, and threw it into the lake, and the iron rose up from the depths and joined itself to the handle. Benedict handed the tool back to the Goth, saying, Here it is; go on with your work and grieve no more.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 697 (S. Maurus, Responsory vi)
+R. Saint Benedict loved blessed Maurus more dearly than all the rest, and said that in the service of almighty God * There was none like unto him in monastic observance.
+V. O most worthy disciple of our Father Benedict, receiving his spirit as an inheritance.
+R. There was none like unto him in monastic observance.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 697 (S. Maurus, Lesson vii)
+One day when the venerable Benedict was in his cell, the child Placidus, who became a monk of saintly life, was sent to the lake to fetch water; as he dipped the pitcher into the lake, he slipped and fell in. Then a wave bore him about a bow-shot from the shore. Now the man of God in his cell was immediately aware of this, and straightway he called Maurus, saying, Run, Brother Maurus, for that child who went to fetch water has fallen into the lake, and now a wave has carried him away.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 697 (S. Maurus, Responsory vii)
+R. Maurus was still in his boyhood, but he became so strong in religious observance that he became a mirror for monks. * He began to take the place of brilliant assistant to his venerable Master and Father.
+V. Even in his youth he attained perfection in monastic observance.
+R. He began to take the place of brilliant assistant to his venerable Master and Father.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 698 (S. Maurus, Lesson viii)
+Wondrous to relate, and unheard of since the time of Peter the Apostle! Maurus asked and received a blessing, and raced to do his Father's bidding, and, thinking he was on dry land, ran across the water to the place where the wave had carried the child, and, holding him by the hair, quickly returned with him. As soon as he reached the land he turned round and looked back; realizing that he had been running across the water and that he could not have imagined what had really happened, he was amazed and terrified. So he went back and told his Father. Now the venerable Benedict began to attribute it, not to his own merits, but to the boy's obedience; Maurus on the other hand said that he had acted only on his Father's order, and that there was no virtue in his action, since he had not realised that he was doing it. But the child who had been rescued entered as arbitrator in this friendly contest of mutual humility, saying, When I was drawn out of the water, I saw my Abbot's cowl over my head, and I thought that it was he who rescued me from the water. So wrote S. Gregory. Further, ancient tradition relates that the monk Maurus was sent to Gaul by our most holy Father. There, according to the same tradition, he founded the famous monastery of Glanfeuil, and after ruling it for many years, illustrious with holiness and miracles, in advanced old age he passed to God.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 698 (S. Maurus, Responsory viii)
+R. When Placidus fell into the lake, Maurus was borne over the waters on the wings of the spirit of God. * He obeyed his Father at the sound of his words.
+V. Many waters cannot quench love, neither can the floods drown it.
+R. He obeyed his Father at the sound of his words.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. He obeyed his Father at the sound of his words.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, pp. 698-699 (S. Maurus, Lesson ix)
+!Matt. 14:28, 29
+Peter answered and said, Lord, if it be thou, bid me come unto thee on the water. And he said, Come.
+
+~Homily by S. Jerome, Priest, Bk. 2, Comm. on S. Matt. Ch. 14
+Peter is always found ardent in faith. When the disciples were asked, who did men say Jesus was, he confessed him Son of God. He would have prevented our Lord's voluntarily going to his Passion; and although he did indeed err in judgment, yet did he not so in affection, for he was unwilling that he whom he had so recently confessed Son of God should die. He, the foremost among the chosen few, went up into the mountain with our Saviour, and he alone followed him in his passion. The sin of denial, that sudden lapse that came through sudden fright, he immediately washed away with tears of love. After the passion, when they were on the lake of Gennesaret and were fishing, and the Lord came and stood on the shore; though the other disciples came in a little ship, he could not bear to wait but immediately cast his fisher's coat about him, and cast himself into the waves.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 699 (S. Maurus, Lesson x)
+With that same ardent faith, then as always, while the other disciples were silent, Peter believed that he could do, by the will of his Master, what his Master himself could do by nature. Bid me come unto thee on the water. Do thou but command, and immediately the waves will become as firm ground: my body that is heavy by nature will become light. And when Peter was come down out of the ship, he walked on the water to go to Jesus. Let those who think that it was not the real body of the Lord, since it trod lightly on the air and yielding waves, then say how it was that Peter walked on the water, for they cannot deny that he was a man.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 699 (S. Maurus, Lesson xi)
+But when he saw the wind boisterous, he was afraid; and beginning to sink, he cried, saying, Lord, save me. Though the faith of his soul was ardent, his human weakness dragged him to the depths. He was left to sink only for a moment, so that his faith might be strengthened, and so that he might realize that he was upheld, not by his mere request, but by the power of the Lord. And immediately Jesus stretched forth his hand, and caught him, and said unto him, O thou of little faith, wherefore didst thou doubt? We have spoken before about the faith and ardent spirit of Peter the Apostle, and of his confident request to the Saviour, Lord, if it be thou, bid me come unto thee on the water; yet, because a moment later he was afraid, it was said unto him, O thou of little faith, wherefore didst thou doubt? Then what shall be said to us, who have not the smallest portion of this littleness of faith?
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 699-700 (S. Maurus, Lesson xii)
+Then they that were in the ship came and worshipped him, saying, Of a truth thou art the Son of God. At one sign, the sea became calm, and normally after so great a tempest this happens only gradually and by degrees—the sailors and the right-minded confessed him of a truth the Son of God: and do thou, Arius, declare to the Church that he is a creature?
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 700 (S. Maurus, Responsory xii)
+R. O holy commemoration of blessed Maurus. O the inestimable joy of love! who whilst he despised the pomp of the world * Was joined to life eternal.
+V. For whom to live was Christ, to die was gain.
+R. Was joined to life eternal.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Was joined to life eternal.

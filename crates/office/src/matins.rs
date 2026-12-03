@@ -728,6 +728,32 @@ fn append_summer_short_lesson(elems: &mut Vec<OfficeElement>, wd: Weekday, t: &O
 /// A tier holding `@omit` ends the search, so a lower tier never fills what a higher one omits.
 /// Empty when no tier has the slot.
 pub(crate) fn resolve_matins_slot(day: &Day, slot: &str, t: &OfficeTexts) -> (String, String) {
+    // Christmas Eve on Sunday (Breviary p. 148): Nocturns I–II take Advent IV's lessons and
+    // responsories; Nocturn III reads the Vigil's three lessons/responsories as IX–XI.
+    if day.celebration.as_deref().is_some_and(|c| c.id == "vigil-nativity") && day.date.weekday() == Weekday::Sunday {
+        if matches!(slot, "lesson-i" | "lesson-ii" | "lesson-iii" | "lesson-iv") {
+            return (String::new(), String::new());
+        }
+        let mapped = match slot {
+            "lesson-v" | "lesson-vi" | "lesson-vii" | "lesson-viii" | "responsory-i" | "responsory-ii" | "responsory-iii"
+            | "responsory-iv" | "responsory-v" | "responsory-vi" | "responsory-vii" | "responsory-viii" => {
+                Some(format!("proper/advent-sunday-4/{slot}"))
+            }
+            "lesson-ix" => Some("proper/vigil-nativity/lesson-i".to_string()),
+            "lesson-x" => Some("proper/vigil-nativity/lesson-ii".to_string()),
+            "lesson-xi" => Some("proper/vigil-nativity/lesson-iii".to_string()),
+            "responsory-ix" => Some("proper/vigil-nativity/responsory-i".to_string()),
+            "responsory-x" => Some("proper/vigil-nativity/responsory-ii".to_string()),
+            "responsory-xi" => Some("proper/vigil-nativity/responsory-iii".to_string()),
+            _ => None,
+        };
+        if let Some(key) = mapped {
+            let text = t.get(&key);
+            if !text.is_empty() {
+                return (text.to_string(), key);
+            }
+        }
+    }
     // In August–November, per-annum Sundays and ordinary ferias take their Nocturn II
     // sermons and responsories from the governing historia week before the Sunday's
     // Nocturn III proper (or the Trinity/Kings seasonal default).
@@ -756,6 +782,14 @@ pub(crate) fn resolve_matins_slot(day: &Day, slot: &str, t: &OfficeTexts) -> (St
     if let Some(c) = day.celebration.as_deref()
         && !crate::proper::is_synthesized_feria(c)
     {
+        if calendar::traits::is_vigil(c) && c.category == Some(Category::Apostle) && matches!(slot, "lesson-i" | "lesson-ii" | "lesson-iii")
+        {
+            let key = format!("commons/vigil-apostles/{slot}");
+            let text = t.get(&key);
+            if !text.is_empty() {
+                return (text.to_string(), key);
+            }
+        }
         let (text, key) = crate::proper::lookup_commons_text(c.category, day.saints_season("matins"), "matins", slot, t);
         if !text.is_empty() {
             let name = crate::proper::feast_proper_name(c);

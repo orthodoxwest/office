@@ -111,3 +111,7 @@
 [collect]
 # SOURCE: 2026 archdiocesan ordo, 6-7 Feb. (Comm. Romuald, Col. "We beseech thee" 45*)
 @use commons/confessor/collect-abbot
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 728–729 (St. Romuald, Abbot O.S.B., Lesson iii)
+Romuald was born at Ravenna, and was the son of a nobleman named Sergius. In his youth he retired to the nearby monastery of Classis to perform a penance, and while there an ardent longing for the Religious Life overcame him; it was strengthened by S. Apollinaris, whom he saw in a vision, and thus he became a monk. He gave himself assiduously to prayer and fasting, and such great joy shone in his face that others were kindled as they looked on him. He had a burning desire for martyrdom, and with this longing in his heart he set out for Pannonia (the modern Hungary), but he was smitten with a disease, and had to return. He founded the Order of the Camaldolese monks, for he had seen a vision in which he saw a ladder that reached to heaven, and these monks were ascending it like the Angels. He lived to the great age of a hundred and twenty years, and a hundred of these years were spent in a life of great austerity, devoted to God. In the year of salvation 1027 his soul sped to God, and his body was buried with great honour at Fabriano, in the church of the Order that he had founded.

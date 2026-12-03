@@ -65,12 +65,13 @@ static VERSE_RANGE_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?:^|[:, 
 /// Each book as the Monastic Diurnal names it over a chapter or canticle: a
 /// point after an abbreviation, and the short books written out. Ecclesiasticus
 /// is "Ecclus." pending the ruling asked in #694 ("Ecclus." or "Sir.").
-const SCRIPTURE_BOOKS: [&str; 62] = [
-    "Gen.", "Exod.", "Deut.", "1 Sam.", "2 Sam.", "1 Kings", "2 Kings", "1 Chron.", "Tobit", "Judith", "Esther", "Job", "Prov.", "Eccles.",
-    "Cant.", "Wisdom", "Ecclus.", "Isa.", "Jer.", "Lam.", "Ezek.", "Dan.", "Hosea", "Joel", "Amos", "Obad.", "Jonah", "Mic.", "Nah.",
-    "Hab.", "Zeph.", "Hag.", "Zech.", "Mal.", "1 Macc.", "2 Macc.", "Matt.", "Mark", "Luke", "John", "Acts", "Rom.", "1 Cor.", "2 Cor.",
-    "Gal.", "Ephes.", "Phil.", "Col.", "1 Thess.", "2 Thess.", "1 Tim.", "2 Tim.", "Titus", "Heb.", "James", "1 Pet.", "2 Pet.", "1 John",
-    "2 John", "3 John", "Jude", "Rev.",
+const SCRIPTURE_BOOKS: [&str; 74] = [
+    "Gen.", "Exod.", "Lev.", "Num.", "Deut.", "Josh.", "Judg.", "Ruth", "1 Sam.", "2 Sam.", "1 Kings", "2 Kings", "1 Chron.", "2 Chron.",
+    "1 Chr.", "2 Chr.", "Ezra", "Neh.", "Tobit", "Judith", "Esther", "Job", "Prov.", "Eccles.", "Cant.", "Wisdom", "Ecclus.", "Isa.",
+    "Jer.", "Lam.", "Bar.", "Ezek.", "Dan.", "Hosea", "Joel", "Amos", "Obad.", "Jonah", "Mic.", "Nah.", "Hab.", "Zeph.", "Hag.", "Zech.",
+    "Mal.", "1 Macc.", "2 Macc.", "Matt.", "Mark", "Luke", "John", "Acts", "Rom.", "1 Cor.", "2 Cor.", "Gal.", "Ephes.", "Phil.", "Col.",
+    "1 Thess.", "2 Thess.", "1 Tim.", "2 Tim.", "Titus", "Philem.", "Heb.", "James", "1 Pet.", "2 Pet.", "1 John", "2 John", "3 John",
+    "Jude", "Rev.",
 ];
 static INDEXED_ANTIPHON_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"/psalm-antiphon(-[0-9]+)?$").expect("valid regex"));
 
@@ -386,6 +387,8 @@ mod tests {
         assert!(mechanical("!2 John 1:1-5\nThe elder.").is_empty());
         assert!(mechanical("!3 John 1:1-4\nThe elder.").is_empty());
         assert!(mechanical("!Jude 1:1-4\nJude, the servant.").is_empty());
+        assert!(mechanical("!Lev. 12:1-8\nAnd the Lord spake.").is_empty());
+        assert!(mechanical("!Num. 6:22-27\nAnd the Lord spake.").is_empty());
     }
 
     #[test]

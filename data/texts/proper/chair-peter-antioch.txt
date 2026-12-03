@@ -143,3 +143,92 @@ Thou art the shepherd of the sheep, * O chief of the Apostles: unto thee were gi
 
 [versicle-none]
 @use commons/confessor-bishop/versicle-none
+
+[lesson-v]
+# SOURCE: Supplement 1.pdf, p. 79 (Chair of St. Peter at Antioch, Lesson v)
+~Sermon of S. Augustine, Bishop, Sermon 15 on the Saints
+The institution of today's solemnity received the name of Chair from our forefathers, because Peter, the first of the Apostles, is said to have received his Episcopal Chair today. Rightly therefore do the Churches observe the birthday of that Seat, which the Apostle received for the salvation of the Churches, as the Lord said: Thou art Peter, and upon this rock I will build my Church.
+
+[responsory-v]
+# SOURCE: Supplement 1.pdf, p. 79 (Chair of St. Peter at Antioch, Responsory v)
+R. Thou art the shepherd of the sheep, O Prince of the Apostles, and unto thee hath God given all the kingdoms of the world: * And therefore unto thee were given the keys of the kingdom of heaven.
+V. Whatsoever thou shalt bind on earth shall be bound in heaven: and whatsoever thou shalt loose on earth shall be loosed in heaven.
+R. And therefore unto thee were given the keys of the kingdom of heaven.
+
+[lesson-vi]
+# SOURCE: Supplement 1.pdf, p. 79–80 (Chair of St. Peter at Antioch, Lesson vi)
+And so the Lord named Peter as the foundation of the Church: and therefore rightly the Church honors this foundation, upon which the high building of the Church rises up. Wherefore appropriately does the Psalm say, which has been read: Let them exalt him in the congregation of the people: and praise him in the seat of the elders.
+
+[responsory-vi]
+# SOURCE: Supplement 1.pdf, p. 80 (Chair of St. Peter at Antioch, Responsory vi)
+R. Peter, I have prayed for thee, that thy faith fail not; * And when thou art converted, strengthen thy brethren.
+V. Flesh and blood hath not revealed it unto thee, but my Father which is in heaven.
+R. And when thou art converted, strengthen thy brethren.
+
+[lesson-vii]
+# SOURCE: Supplement 1.pdf, p. 80 (Chair of St. Peter at Antioch, Lesson vii)
+Blessed be God, who has commanded the blessed Apostle Peter to be exalted in the Church; for it is meet, that this foundation should be honored in the Church, by which it rises to heaven. In keeping today the birthday of this Chair, the office of priesthood is honored. The Churches pay one another this tribute, for the more the priestly office is honored, the more dignity the Church has.
+
+[responsory-vii]
+# SOURCE: Supplement 1.pdf, p. 80 (Chair of St. Peter at Antioch, Responsory vii)
+R. Peter, lovest thou me? Lord, thou knowest that I love thee. * Feed my sheep.
+V. Simon, son of Jonas, lovest thou me more than these? Lord, thou knowest that I love thee.
+R. Feed my sheep.
+
+[lesson-viii]
+# SOURCE: Supplement 1.pdf, p. 80 (Chair of St. Peter at Antioch, Lesson viii)
+Since religious observance has rightly introduced this solemnity into the Churches, I wonder why such a pernicious error has crept in amonst some unbelievers, that they place food and wine upon the tombs of the dead, as if souls departed from the body were in need of bodily food.
+
+[responsory-viii]
+# SOURCE: Supplement 1.pdf, p. 80 (Chair of St. Peter at Antioch, Responsory viii)
+R. Loose the fetters of earth, O Peter, at the command of God. * Thou who dost open the kingdom of heaven to the blessed.
+V. Whatsoever thou shalt bind on earth shall be bound in heaven: and whatsoever thou shalt loose on earth shall be loosed in heaven.
+R. Thou who dost open the kingdom of heaven to the blessed.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Thou who dost open the kingdom of heaven to the blessed.
+
+[lesson-ix]
+# SOURCE: Supplement 1.pdf, p. 80–81 (Chair of St. Peter at Antioch, Lesson ix)
+!Matt. 16:13-19
+At that time: Jesus came into the coasts of Caesarea Philippi and asked his disciples, saying: Whom do men say that I, the Son of man, am? And the rest.
+
+~Homily by Saint Leo, Pope, Sermon 3 on the anniversary of his own election
+The Lord asked the apostles, what men thought of him; and as long as they were expressing the obscure opinions of men, there was one common reply from them all. But when he asked what they themselves thought, he who was first in apostolic dignity was first to confess the Lord. And when he had said: Thou art Christ, the Son of the living God, Jesus answered him: Blessed art thou, Simon Bar-jona: for flesh and blood hath not revealed it unto thee, but my Father who is in heaven. That is: You are, therefore, blessed, because my Father has taught you; earthly opinion has not deceived you, but heavenly inspiration has instructed you; and not flesh and blood, but he, whose only-begotten Son I am, has revealed me to you.
+
+[responsory-ix]
+# SOURCE: Supplement 1.pdf, p. 81 (Chair of St. Peter at Antioch, Responsory ix)
+R. Jesus asked his disciples, saying: Whom do men say that I the son of man am? Peter answered and said, Thou art the Christ, the Son of the living God. * And I say also unto thee, That thou art Peter, and upon this rock I will build my Church.
+V. Blessed art thou, Simon Bar-jona: for flesh and blood hath not revealed it unto thee, but my Father which is in heaven.
+R. And I say also unto thee, That thou art Peter, and upon this rock I will build my Church.
+
+[lesson-x]
+# SOURCE: Supplement 1.pdf, p. 81 (Chair of St. Peter at Antioch, Lesson x)
+And I say also unto thee, he says; that is: As my Father has manifested to you my divinity, so I make known to you your excellence. That thou art Peter; that is: As I am the invulnerable rock, the cornerstone, who make both one, I the foundation beside which there can be laid no other, so you too are a rock, in my strength made hard, and I share with you the powers which are proper to me.
+
+[responsory-x]
+# SOURCE: Supplement 1.pdf, p. 81 (Chair of St. Peter at Antioch, Responsory x)
+R. The Lord chose thee for a priest unto himself, * To offer unto him the sacrifice of praise.
+V. Offer unto God thanksgiving, and pay thy vows unto the most high.
+R. To offer unto him the sacrifice of praise.
+
+[lesson-xi]
+# SOURCE: Supplement 1.pdf, p. 81 (Chair of St. Peter at Antioch, Lesson xi)
+And upon this rock I will build my Church, and the gates of hell shall not prevail against it; Upon this strength, he says, I will construct an eternal temple; and my Church which is to rise to the height of heaven, shall be founded upon the firmness of this faith. Against this confession the gates of hell shall never prevail, and the chains of death shall not take hold upon it, for these words are the words of life. Those who confess him, he raises to heaven; those who deny him, he buries in hell. And so he says to the most blessed Peter: I will give thee the keys of the kingdom of heaven. And whatsoever thou shalt bind on earth shall be bound in heaven: and whatsoever thou shalt loose on earth shall be loosed in heaven.
+
+[responsory-xi]
+# SOURCE: Supplement 1.pdf, p. 81 (Chair of St. Peter at Antioch, Responsory xi)
+R. He who did deliver the keys and the care of the flock, * He who did commit the government of heaven and earth unto Peter, to open that which was shut, and to loose that which was bound.
+V. May he be pleased to loose our fetters through his servant.
+R. He who did commit the government of heaven and earth unto Peter, to open that which was shut, and to loose that which was bound.
+
+[lesson-xii]
+# SOURCE: Supplement 1.pdf, p. 82 (Chair of St. Peter at Antioch, Lesson xii)
+This power, indeed, has also passed to the other apostles, and the institution of this decree has come down to all the princes of the Church: but it is not in vain that what is intended for all should be commended to one. For it is entrusted especially to Peter, because Peter is set before all the rulers of the Church as an example. Therefore, the privilege of Peter remains wherever judgment is given according to his justice. Nor is there too much severity remission, when nothing will be bound or loosed, except what blessed Peter shall have bound or loosed.
+
+[responsory-xii]
+# SOURCE: Supplement 1.pdf, p. 82 (Chair of St. Peter at Antioch, Responsory xii)
+R. Blessed art thou, Simon bar Jonah: for flesh and blood hath not revealed it unto thee, but my Father which is in heaven, * Saith the Lord.
+V. And I say unto thee, that thou art Peter, and upon this rock I shall build my Church.
+R. Saith the Lord.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Saith the Lord.

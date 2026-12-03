@@ -425,11 +425,13 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
         Season::Epiphany => {
             // Covers both Sunday and Saturday Jan 12 anticipation when Jan 13 falls on Sunday,
             // plus Mon–Sat of Epiphany I week (`temporal_week_id = "epiphany-sunday-within-octave"`).
+            // Anticipated Sundays and borrowed Epiphany VII–VIII (`pentecost-sunday-22`/`23`)
+            // resolve through `proper_id`, with VII–VIII taking Epiphany VI's Scripture cycle.
             let epiph_id = day
                 .celebration
                 .as_deref()
-                .map(|c| c.id.as_str())
-                .filter(|id| id.starts_with("epiphany-sunday-"))
+                .map(|c| c.proper_id.as_deref().unwrap_or(c.id.as_str()))
+                .filter(|id| id.starts_with("epiphany-sunday-") || matches!(*id, "pentecost-sunday-22" | "pentecost-sunday-23"))
                 .or(day.temporal_week_id.as_deref());
             let (book, sunday_prefix) = match epiph_id {
                 Some("epiphany-sunday-1" | "epiphany-sunday-within-octave") => {
@@ -439,10 +441,13 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
                 Some("epiphany-sunday-3") => ("The Epistle of St. Paul to the Galatians", Some("scripture/initia/epiphany-3")),
                 Some("epiphany-sunday-4") => ("The Epistle of St. Paul to the Ephesians", Some("scripture/initia/epiphany-4")),
                 Some("epiphany-sunday-5") => ("The Epistle of St. Paul to the Philippians", Some("scripture/initia/epiphany-5")),
-                Some("epiphany-sunday-6") => ("The Epistle of St. Paul to the Hebrews", Some("scripture/initia/epiphany-6")),
+                Some("epiphany-sunday-6" | "pentecost-sunday-22" | "pentecost-sunday-23") => {
+                    ("The Epistle of St. Paul to the Hebrews", Some("scripture/initia/epiphany-6"))
+                }
                 _ => ("The Epistle of St. Paul to the Romans", None),
             };
-            let is_epiph_sunday = is_sunday_office || day.celebration.as_deref().is_some_and(|c| c.id == "epiphany-sunday-1");
+            let is_epiph_sunday = is_sunday_office
+                || day.celebration.as_deref().is_some_and(|c| c.id == "epiphany-sunday-1" || c.id.ends_with("-anticipated"));
             let resumed = !is_epiph_sunday && sunday_prefix.is_some() && weekday_resumes_impeded_sunday_initium(day);
             let is_vigil_or_octave = day.celebration.as_deref().is_some_and(|c| {
                 calendar::traits::is_vigil(c) || c.id == "epiphany-octave-day" || c.octave_of.as_deref() == Some("epiphany")
@@ -491,12 +496,24 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
                     (Some("epiphany-sunday-5"), Weekday::Thursday) => Some("scripture/ferias/epiphany-5-thu"),
                     (Some("epiphany-sunday-5"), Weekday::Friday) => Some("scripture/ferias/epiphany-5-fri"),
                     (Some("epiphany-sunday-5"), Weekday::Saturday) => Some("scripture/ferias/epiphany-5-sat"),
-                    (Some("epiphany-sunday-6"), Weekday::Monday) => Some("scripture/ferias/epiphany-6-mon"),
-                    (Some("epiphany-sunday-6"), Weekday::Tuesday) => Some("scripture/ferias/epiphany-6-tue"),
-                    (Some("epiphany-sunday-6"), Weekday::Wednesday) => Some("scripture/ferias/epiphany-6-wed"),
-                    (Some("epiphany-sunday-6"), Weekday::Thursday) => Some("scripture/ferias/epiphany-6-thu"),
-                    (Some("epiphany-sunday-6"), Weekday::Friday) => Some("scripture/ferias/epiphany-6-fri"),
-                    (Some("epiphany-sunday-6"), Weekday::Saturday) => Some("scripture/ferias/epiphany-6-sat"),
+                    (Some("epiphany-sunday-6" | "pentecost-sunday-22" | "pentecost-sunday-23"), Weekday::Monday) => {
+                        Some("scripture/ferias/epiphany-6-mon")
+                    }
+                    (Some("epiphany-sunday-6" | "pentecost-sunday-22" | "pentecost-sunday-23"), Weekday::Tuesday) => {
+                        Some("scripture/ferias/epiphany-6-tue")
+                    }
+                    (Some("epiphany-sunday-6" | "pentecost-sunday-22" | "pentecost-sunday-23"), Weekday::Wednesday) => {
+                        Some("scripture/ferias/epiphany-6-wed")
+                    }
+                    (Some("epiphany-sunday-6" | "pentecost-sunday-22" | "pentecost-sunday-23"), Weekday::Thursday) => {
+                        Some("scripture/ferias/epiphany-6-thu")
+                    }
+                    (Some("epiphany-sunday-6" | "pentecost-sunday-22" | "pentecost-sunday-23"), Weekday::Friday) => {
+                        Some("scripture/ferias/epiphany-6-fri")
+                    }
+                    (Some("epiphany-sunday-6" | "pentecost-sunday-22" | "pentecost-sunday-23"), Weekday::Saturday) => {
+                        Some("scripture/ferias/epiphany-6-sat")
+                    }
                     _ => None,
                 }
             } else {
@@ -733,6 +750,16 @@ pub fn resolve_gospel(day: &Day, moveable: Option<&MoveableDates>) -> Option<Gos
             }
             "advent-sunday-4" => {
                 return Some(GospelAppointment { key: "scripture/gospels/advent-4", evangelist: "St. Luke", is_beginning: false });
+            }
+            "vigil-nativity" => {
+                return Some(GospelAppointment { key: "scripture/gospels/vigil-nativity", evangelist: "St. Matthew", is_beginning: false });
+            }
+            "nativity-sunday-within-octave" => {
+                return Some(GospelAppointment {
+                    key: "scripture/gospels/nativity-sunday-within-octave",
+                    evangelist: "St. Matthew",
+                    is_beginning: false,
+                });
             }
             "christmas" => {
                 return Some(GospelAppointment { key: "scripture/gospels/nativity", evangelist: "St. Luke", is_beginning: false });
@@ -1177,7 +1204,9 @@ pub const REQUIRED_LECTIONARY_KEYS: &[&str] = &[
     "scripture/gospels/advent-2",
     "scripture/gospels/advent-3",
     "scripture/gospels/advent-4",
+    "scripture/gospels/vigil-nativity",
     "scripture/gospels/nativity",
+    "scripture/gospels/nativity-sunday-within-octave",
     "scripture/gospels/epiphany",
     "scripture/gospels/epiphany-octave-day",
     "scripture/gospels/epiphany-1",
