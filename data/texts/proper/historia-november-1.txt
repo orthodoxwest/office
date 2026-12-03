@@ -1,3 +1,184 @@
 [magnificat-antiphon-first]
 # SOURCE: Antiphons on the Magnificat for Saturday Vespers Throughout the Year.docx, p. 9 (Vidi Dominum)
 I saw the Lord also * sitting upon a throne, high and lifted up, and his train filled the temple: the whole earth was full of the majesty of his glory.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 553 (Sundays in November, Responsory i)
+R. I saw the Lord sitting upon a throne, high and lifted up, and the whole earth was full of his glory: * And his train filled the temple.
+V. Above it stood the Seraphim: each one had six wings.
+R. And his train filled the temple.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 553 (Sundays in November, Responsory ii)
+R. Look down, O Lord, from the dwelling place of thy holiness and take thought for us. O my God, incline thine ear and hear. * Open thine eyes and behold our desolations.
+V. Hear, O thou Shepherd of Israel, thou that leadest Joseph like a sheep.
+R. Open thine eyes and behold our desolations.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 553 (Sundays in November, Responsory iii)
+R. Behold, O Lord, how doth the city sit solitary that was full of people! How is she become a widow! She that was great among the nations. * She hath none to comfort her, save thee, O our God.
+V. She weepeth sore in the night, and her tears are on her cheeks.
+R. She hath none to comfort her, save thee, O our God.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 553 (Sundays in November, Responsory iv)
+R. He hath redeemed his people and ransomed them; therefore they shall come and sing in the height of Zion, and shall rejoice in the goodness of the Lord, for wheat, and for wine, and for oil: * And they shall hunger no more.
+V. And their soul shall be as a watered garden.
+R. And they shall hunger no more.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And they shall hunger no more.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 553 (Sundays in November, Responsory v)
+R. I have set watchmen upon thy walls, O Jerusalem, * Which shall never hold their peace day nor night to praise the Name of the Lord.
+V. They shall proclaim my might unto the nations, and declare my glory unto the Gentiles.
+R. Which shall never hold their peace day nor night to praise the Name of the Lord.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 553 (Sundays in November, Responsory vi)
+R. Encompass us, O Lord, with thine impregnable wall, and with the arms of thy power defend us alway. * O Lord God of Israel, deliver them that cry unto thee.
+V. Deliver us also according to thy marvellous works, and give glory to thy Name.
+R. O Lord God of Israel, deliver them that cry unto thee.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 553-554 (Sundays in November, Responsory vii)
+R. We looked for peace, but no good came; and for a time of health, and behold trouble. We acknowledge, O Lord, our wickedness. * Forget us not for ever.
+V. O Lord our God, we have sinned, we have done ungodly, we have dealt unrighteously in all thy ordinances.
+R. Forget us not for ever.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 554 (Sundays in November, Responsory viii)
+R. I am straitened on every side, and know not what to choose. * It is better for me to fall into the hands of men, than to sin against the law of my God.
+V. For if I do this thing, it is death unto me: and if I do it not, I cannot escape thy hands.
+R. It is better for me to fall into the hands of men, than to sin against the law of my God.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. It is better for me to fall into the hands of men, than to sin against the law of my God.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 554 (Sundays in November, Responsory ix)
+R. Blessed is the people * Whom the Lord of hosts hath blessed, saying: O Israel, thou art the work of mine own hands, thou art mine own inheritance.
+V. Blessed is the nation whose God is the Lord, and the people whom he hath chosen for his own inheritance.
+R. Whom the Lord of hosts hath blessed, saying: O Israel, thou art the work of mine own hands, thou art mine own inheritance.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 554 (Sundays in November, Responsory x)
+R. My God hath sent his Angel, and hath shut the lions' mouths, * And they have not hurt me, forasmuch as before him innocency was found in me.
+V. God shall send forth his mercy and truth: my soul is among lions.
+R. And they have not hurt me, forasmuch as before him innocency was found in me.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 554 (Sundays in November, Responsory xi)
+R. He hath shewed thee, O man, what is good; and what doth the Lord require of thee, but to * Do justice and to love mercy and to walk humbly with thy God.
+V. Put thou thy trust in the Lord, and be doing good, and dwell in the land.
+R. Do justice and to love mercy and to walk humbly with thy God.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 554 (Sundays in November, Responsory xii)
+R. One Seraph cried unto another, and said, Holy, holy, holy is the Lord of hosts: * The whole earth is full of his glory.
+V. There are Three that bear record in heaven, the Father, the Word, and the Holy Ghost, and these Three are One.
+R. The whole earth is full of his glory.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. The whole earth is full of his glory.
+
+[responsory-i-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 554 (Ferias in November, Mondays, Responsory i)
+R. He hath redeemed his people and ransomed them; therefore they shall come and sing in the height of Zion, and shall rejoice in the goodness of the Lord, for wheat, and for wine, and for oil: * And they shall hunger no more.
+V. And their soul shall be as a watered garden.
+R. And they shall hunger no more.
+
+[responsory-ii-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 554 (Ferias in November, Mondays, Responsory ii)
+R. I am straitened on every side, and know not what to choose. * It is better for me to fall into the hands of men, than to sin against the law of my God.
+V. For if I do this thing, it is death unto me: and if I do it not, I cannot escape thy hands.
+R. It is better for me to fall into the hands of men, than to sin against the law of my God.
+
+[responsory-iii-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 554 (Ferias in November, Mondays, Responsory iii)
+R. My God hath sent his Angel, and hath shut the lions' mouths, * And they have not hurt me, forasmuch as before him innocency was found in me.
+V. God shall send forth his mercy and truth: my soul is among lions.
+R. And they have not hurt me, forasmuch as before him innocency was found in me.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And they have not hurt me, forasmuch as before him innocency was found in me.
+
+[responsory-i-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 555 (Ferias in November, Tuesdays, Responsory i)
+R. Before the face of thine anger, O God, the whole earth is troubled: * But thou, O Lord, have mercy, and make not an end utterly.
+V. O Lord our Governor, how excellent is thy name in all the world.
+R. But thou, O Lord, have mercy, and make not an end utterly.
+
+[responsory-ii-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 555 (Ferias in November, Tuesdays, Responsory ii)
+R. Fence thou this city, O Lord, and let thine Angels keep the walls therefore. * O Lord, hearken unto thy people with mercy.
+V. O Lord, let thine anger be turned away from thy people, and from thine holy city.
+R. O Lord, hearken unto thy people with mercy.
+
+[responsory-iii-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 555 (Ferias in November, Tuesdays, Responsory iii)
+R. O Lord God, have mercy upon the sinful nation, upon * The people laden with iniquity.
+V. Let it repent thee concerning the transgression of thy people.
+R. The people laden with iniquity.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. The people laden with iniquity.
+
+[responsory-i-wednesday]
+@use proper/historia-november-1/responsory-xi
+
+[responsory-ii-wednesday]
+@use proper/historia-november-1/responsory-ii-monday
+
+[responsory-iii-wednesday]
+@use proper/historia-november-1/responsory-iii-monday
+
+[responsory-i-thursday]
+@use proper/historia-november-1/responsory-i
+
+[responsory-ii-thursday]
+@use proper/historia-november-1/responsory-ii
+
+[responsory-iii-thursday]
+# SOURCE: St. Benedict Breviary.pdf, p. 555 (Ferias in November, Thursdays, Responsory iii)
+R. Behold, O Lord, how doth the city sit solitary that was full of people! How is she become a widow! She that was great among the nations. * She hath none to comfort her, save thee, O our God.
+V. She weepeth sore in the night, and her tears are on her cheeks.
+R. She hath none to comfort her, save thee, O our God.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. She hath none to comfort her, save thee, O our God.
+
+[responsory-i-friday]
+@use proper/historia-november-1/responsory-v
+
+[responsory-ii-friday]
+@use proper/historia-november-1/responsory-vi
+
+[responsory-iii-friday]
+# SOURCE: St. Benedict Breviary.pdf, p. 556 (Ferias in November, Fridays, Responsory iii)
+R. We looked for peace, but no good came; and for a time of health, and behold trouble. We acknowledge, O Lord, our wickedness. * Forget us not for ever.
+V. O Lord our God, we have sinned, we have done ungodly, we have dealt unrighteously in all thy ordinances.
+R. Forget us not for ever.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Forget us not for ever.
+
+[responsory-i-saturday]
+@use proper/historia-november-1/responsory-ix
+
+[responsory-ii-saturday]
+@use proper/historia-november-1/responsory-ii-monday
+
+[responsory-iii-saturday]
+@use proper/historia-november-1/responsory-iii-monday
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 605 (I Sunday in November, Lesson v)
+~From the Exposition by S. Gregory the Great on the Prophet Ezekiel, Bk. 1. Hom. 2
+It is the custom of the prophets to state the speaker, time, and place, before they begin to speak of the prophetic mystery, and in order to emphasize their message they first show the historical root, and then, in symbolic, allegorical form, produce the spiritual fruit. Thus Ezekiel indicates his age at the time of the prophecy, saying, And it came to pass in the thirtieth year, in the fourth month, on the fifth day of the month. He also gives the place, adding, As I was among the captives by the river Chebar, that the heavens were opened and I saw visions of God. He even indicates the chapter of history, as he continues, In the fifth day of the month, which was in the fifth year of king Jehoiachim's captivity. Then, by way of introducing himself as the narrator, he goes on to give his family origin, saying, The word of the Lord came to Ezekiel the priest, the son of Buzi.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 605 (I Sunday in November, Lesson vi)
+The first question that arises is this, Why did he say, And it came to pass in the thirtieth year, when he had said nothing before this? The word, And, is a conjunction, and obviously a sentence can be joined to another one only when there is something already there to be joined. If, then, he had said nothing previously, why does he say, And it came to pass, when there is no preceding phrase, when, in fact, this is the beginning? We may gather from this that the prophets perceive spiritual significance in those things which are to us wholly material, and that truths are apparent to them which are absent to us in our ignorance.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 605 (I Sunday in November, Lesson vii)
+In the minds of the prophets inward truths are associated with outward events, and so it comes about that they are able to express plainly and openly the word that they receive in their inner mind. This explains why Ezekiel, although he had said nothing previously, begins by saying, And it came to pass in the thirtieth year. For he joins the word that he hears outwardly to the word that he hears inwardly in his inner mind.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 606 (I Sunday in November, Lesson viii)
+He goes on to proclaim the word that he had already heard in his inner vision, and this is the reason why he begins by saying, And it came to pass. That word, And, connects his description of the outward events with what had been happening in his inner mind. Now this statement, that it was in the thirtieth year that he received the spirit of prophecy, reveals something worthy of consideration; namely, that the power to use our mind does not presuppose the power to teach the word, until we reach maturity. For the Lord himself when he was twelve years old chose to be found sitting in the midst of the temple, not teaching, but enquiring.

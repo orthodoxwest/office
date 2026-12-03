@@ -1,3 +1,110 @@
 [magnificat-antiphon-first]
 # SOURCE: Antiphons on the Magnificat for Saturday Vespers Throughout the Year.docx, p. 10 (Super muros tuos)
 I have set watchmen * upon thy walls, O Jerusalem, which shall never hold their peace day nor night, praising the Name of the Lord.
+
+[responsory-i]
+@use proper/historia-november-1/responsory-i
+
+[responsory-ii]
+@use proper/historia-november-1/responsory-ii
+
+[responsory-iii]
+@use proper/historia-november-1/responsory-iii
+
+[responsory-iv]
+@use proper/historia-november-1/responsory-iv
+
+[responsory-v]
+@use proper/historia-november-1/responsory-v
+
+[responsory-vi]
+@use proper/historia-november-1/responsory-vi
+
+[responsory-vii]
+@use proper/historia-november-1/responsory-vii
+
+[responsory-viii]
+@use proper/historia-november-1/responsory-viii
+
+[responsory-ix]
+@use proper/historia-november-1/responsory-ix
+
+[responsory-x]
+@use proper/historia-november-1/responsory-x
+
+[responsory-xi]
+@use proper/historia-november-1/responsory-xi
+
+[responsory-xii]
+@use proper/historia-november-1/responsory-xii
+
+[responsory-i-monday]
+@use proper/historia-november-1/responsory-i-monday
+
+[responsory-ii-monday]
+@use proper/historia-november-1/responsory-ii-monday
+
+[responsory-iii-monday]
+@use proper/historia-november-1/responsory-iii-monday
+
+[responsory-i-tuesday]
+@use proper/historia-november-1/responsory-i-tuesday
+
+[responsory-ii-tuesday]
+@use proper/historia-november-1/responsory-ii-tuesday
+
+[responsory-iii-tuesday]
+@use proper/historia-november-1/responsory-iii-tuesday
+
+[responsory-i-wednesday]
+@use proper/historia-november-1/responsory-i-wednesday
+
+[responsory-ii-wednesday]
+@use proper/historia-november-1/responsory-ii-wednesday
+
+[responsory-iii-wednesday]
+@use proper/historia-november-1/responsory-iii-wednesday
+
+[responsory-i-thursday]
+@use proper/historia-november-1/responsory-i-thursday
+
+[responsory-ii-thursday]
+@use proper/historia-november-1/responsory-ii-thursday
+
+[responsory-iii-thursday]
+@use proper/historia-november-1/responsory-iii-thursday
+
+[responsory-i-friday]
+@use proper/historia-november-1/responsory-i-friday
+
+[responsory-ii-friday]
+@use proper/historia-november-1/responsory-ii-friday
+
+[responsory-iii-friday]
+@use proper/historia-november-1/responsory-iii-friday
+
+[responsory-i-saturday]
+@use proper/historia-november-1/responsory-i-saturday
+
+[responsory-ii-saturday]
+@use proper/historia-november-1/responsory-ii-saturday
+
+[responsory-iii-saturday]
+@use proper/historia-november-1/responsory-iii-saturday
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 631 (V Sunday in November, Lesson v)
+~Sermon by S. Basil the Great on Psalm 33
+When the desire to sin attacks thee, I would that thou shouldest reflect upon that dread and awful judgment seat of Christ: on which he will sit as Judge on an high and lofty throne. Near by will stand every creature, trembling at the glorious sight of him. We must all be led there, one by one, ready to give account of those deeds which we have done in our lifetime.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 631 (V Sunday in November, Lesson vi)
+Then, by the side of those who have committed many evils in life, stand angels terrible and hideous, wearing fiery looks and breathing flames, set upon that one task, and displaying the hostility of their will, with countenance like night, because of their grief and their hatred of the human race.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 631 (V Sunday in November, Lesson vii)
+Reflect also upon the deep abyss, the impenetrable darkness, the fire bereft of glow, possessing indeed the power to burn, but without light: then the brood of worms, pouring in their venom and devouring flesh, eating and never filled, nor even feeling satiety, implanting pains unbearable.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 631 (V Sunday in November, Lesson viii)
+The prophet promised that he would teach this fear of the Lord: but he promised not without condition, but only to those who wished to hear him: not to those who have fallen far, but only to those who run seeking salvation: not to those who are alien from the promises, but to those who are reconciled and united to the Word himself by the baptism of filial adoption. Therefore did he say, Come ye; that is, Come to me as sons, by your good works, for by regeneration ye have become worthy to be made sons of light: Hearken, ye who have opened the ears of your heart: I will teach you the fear of the Lord: that fear, indeed, which we described above in our sermon.
