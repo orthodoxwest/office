@@ -2714,11 +2714,11 @@ body.season-passiontide .hour-end-mark::after {
 
 /* Within an element, a head binds to what it introduces: a heading to its
    title, closer still, then the title or label to the text. */
-:is(.hymn, .chapter, .psalm, .canticle, .marian-antiphon) > * + * {
+:is(.hymn, .chapter, .lesson, .psalm, .canticle, .marian-antiphon) > * + * {
   margin-top: var(--space-bind);
 }
 
-:is(.hymn, .chapter) > .section-heading + :is(.hymn-latin, .hymn-title, .chapter-ref) {
+:is(.hymn, .chapter, .lesson) > .section-heading + :is(.hymn-latin, .hymn-title, .chapter-ref) {
   margin-top: var(--space-line);
 }
 

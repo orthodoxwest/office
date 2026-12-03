@@ -196,7 +196,7 @@ R. For out of Sion shall go forth the law, and the word of the Lord from Jerusal
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 126 (III Sunday in Advent, Lesson v)
-# Sermon by S. Leo the Great, Sermon 13; 2 on the Fast of the Tenth Month
+~Sermon by S. Leo the Great, Sermon 13; 2 on the Fast of the Tenth Month
 Beloved, with pastoral tenderness we preach to you, as the season and our wonted devotion urges. We must keep the fast of the tenth month in which, in return for the completed gathering in of all the fruits, an offering of moderation is most worthily made to God their bounteous giver.
 
 [lesson-vi]
@@ -216,7 +216,7 @@ Let us fast therefore on Wednesday and Friday; now on the sabbath let us keep vi
 !Matt. 11:2, 3
 When John had heard in the prison the works of Christ, he sent two of his disciples, and said unto him, Art thou he that should come, or do we look for another?
 
-Homily by S. Gregory the Great, Homily 6 on the Gospels
+~Homily by S. Gregory the Great, Homily 6 on the Gospels
 
 The sight of all these signs and wonders ought to call forth praise, and not be a stumbling block. But to the minds of the unbelievers it became a stumbling block when, after all his miracles, they saw him dying. As Paul says: But we preach Christ crucified, unto the Jews a stumbling block, and unto the Greeks foolishness.
 

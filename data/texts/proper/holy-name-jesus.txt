@@ -294,6 +294,7 @@ R. And every tongue shall confess:
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 204 (Holy Name of Jesus, Lesson v; Sermon by S. Gregory of Nyssa, Doctor, Sermon 1 on the Song of Songs)
+~Sermon by S. Gregory of Nyssa, Doctor, Sermon 1 on the Song of Songs
 The following is signified through this verse, "Your name is ointment poured forth..." the unlimited divine nature cannot be accurately contained by a name; rather, every capacity seem to contain something great and befitting God's glory, are unable to grasp his reality. But starting from certain traces and sparks, as it were, our words aim at the unknown, and from what we can grasp we make conjectures by a kind of analogy about the ungraspable. Whatever name we may adopt to signify the perfume of divinity, it is not the perfume itself which we signify by our expressions; rather, we reveal just the slightest trace of the divine odor by means of our theological terms. As in the case of jars from which perfume has been poured out, the perfume's own nature is not known. From the slight traces left from the vapors in the jar we get some idea about the perfume that has been emptied.
 
 [lesson-vi]
@@ -313,6 +314,7 @@ Who can help but love such a beauty provided that he has an eye capable of reach
 !Luke 2:21
 When eight days were accomplished for the circumcising of the child, his name was called JESUS.
 
+~Sermon by S. Dimitri, Doctor, Sermon on the same Lesson
 To the adorable Infant was given at his circumcision the name Jesus, which had been brought from heaven by the Archangel Gabriel when he announced his conception to the most pure Virgin Mary, before he was conceived in the womb; that is, before the most holy Virgin received the words of the messenger, before she said: Behold the handmaid of the Lord; be it unto me according to thy word (Luke 1:38). For at these her words the Word of God straightway became flesh, dwelling in her most pure and most holy womb. Thus the most holy name Jesus, given by the Angel before the conception, was bestowed upon Christ the Lord at his circumcision, and served as tidings of our salvation; for the name Jesus signifieth salvation, as the same Angel declared when he appeared to Joseph in a dream, saying: Thou shalt call his name Jesus: for he shall save his people from their sins (Matt. 1:21).
 
 [lesson-x]

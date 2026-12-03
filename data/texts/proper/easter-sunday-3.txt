@@ -129,6 +129,7 @@ R. And upon the walls a guard of Angels kept watch, alleluia.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 436 (III Sunday after Easter, Lesson v; Sermon by S. Augustine, Bishop, Sermon 242)
+~Sermon by S. Augustine, Bishop, Sermon 242
 In these holy days of the Lord's resurrection, let us treat, as far as we are able, of that gift of the resurrection of the body. For this is our faith, this gift is promised us in the Body of our Lord Jesus Christ, and in him we have the first example. He willed, not only to tell us of our future hope, but even to show it to us. He came to the disciples, and they were terrified when they saw him, and supposed that they had seen a spirit, yet he gave them proof of the firmness of his body.
 
 [responsory-v]
@@ -174,6 +175,7 @@ R. Here worship God, alleluia, alleluia, alleluia.
 !John 16:16
 Jesus said unto his disciples: A little while, and ye shall not see me: and again, a little while, and ye shall see me, because I go to the Father.
 
+~Homily by S. Augustine, Bishop, Hom. 101 on John
 It is but a little while, the whole space through which the age of this world fleeteth by: as also the same Evangelist saith in his Epistle, It is the last hour. For that he has added, Because I go unto the Father, is to be referred to the former sentence, A little while, and ye shall see me no more; not to the latter where he saith, And again, a little while, and ye shall see me: for by going unto the Father, he would cause that they should not see him.
 
 [responsory-ix]

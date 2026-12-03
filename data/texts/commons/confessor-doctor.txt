@@ -188,6 +188,7 @@ R. And the Lord filled him with the spirit of wisdom and understanding.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 74* (Common of Doctors, Lesson v; From the Book of Morals by S. Gregory the Great, Book 9, Ch. 11)
+~From the Book of Morals by S. Gregory the Great, Book 9, Ch. 11
 Who, then, after the Oriones, are denoted by the title of the Hyades, saving the Doctors of Holy Church, who, when the Martyrs were taken away, came at that period to the world's knowledge, when faith shone the brighter, and the winter of infidelity being forced back, the sun of truth flowed deeper through the hearts of the faithful. These, when the storm of persecution was overpast, and the nights of infidelity consummated, then arose to Holy Church, when the year opened brighter in the springtime of belief.
 
 [lesson-vi]
@@ -207,6 +208,7 @@ Thus, while the Hyades come bringing showers, the sun is led on to the higher re
 !Matt. 5:13
 Jesus said unto his disciples: Ye are the salt of the earth: but if the salt have lost his savour, wherewith shall it be salted?
 
+~Homily by S. Chrysostom, Hom. 15 on Matt.
 Hear what he saith: Ye are the salt of the earth. Implying that of absolute necessity he enjoins all this. For, not for your own life apart, saith he, but for the whole world, shall your account be. For not to two cities, nor to ten or twenty, nor to a single nation am I sending you, as I sent the prophets; but to earth, and sea, and the whole world; and that in evil case.
 
 [lesson-x]

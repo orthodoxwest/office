@@ -320,6 +320,7 @@ R. He was joined to life eternal.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 79*–80* (Common of a Confessor not a Bishop, Lesson v; Sermon by S. Chrysostom, Serm. 6 On S. Philogonius)
+~Sermon by S. Chrysostom, Serm. 6 On S. Philogonius
 The birthday of blessed N., whose feast we are celebrating, rightly calls for an account of his deeds. On this day did our Saint pass to a life of tranquility free from all disturbance; his ship has reached those calm waters whence he need no longer fear shipwreck or any other trouble, disturbance, or sorrow. What wonder is it that that place is free from all trouble of soul, when Paul, speaking to those still living in this world, said, Rejoice evermore. Pray without ceasing.
 
 [lesson-vi]
@@ -339,6 +340,7 @@ And now hear Paul telling us about the celestial city, and the Church, and the f
 !Luke 12:35
 Jesus said unto his disciples: Let your loins be girded about, and your lights burning.
 
+~Homily by S. Gregory the Great, Hom. 13 on the Gospels
 This Lesson from the Holy Gospel, beloved brethren, lies before you as an open plain. But lest it might seem as a high plateau to some, let us run through it briefly, in such a way that its exposition may be made known to those who do not understand, while it may not be burdensome to those who do. The Lord says, Let your loins be girded about. Now we gird up our loins when we bridle the lusts of the flesh by means of continence.
 
 [lesson-x]

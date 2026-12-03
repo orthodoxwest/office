@@ -265,7 +265,7 @@ R. Even that their mouths should give forth all manner of tongues, alleluia.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 488 (The Feast of Pentecost, Lesson v)
-# Sermon by S. Leo the Great, Sermon 1 on Pentecost. Ch. 1
+~Sermon by S. Leo the Great, Sermon 1 on Pentecost. Ch. 1
 Dearly beloved, all Catholics know in their hearts that Pentecost is to be esteemed as one of the most important festivals. There is no question but that we owe great reverence to that day which the Holy Spirit has sanctified by his most excellent and wondrous Gift.
 
 [responsory-v]
@@ -311,7 +311,7 @@ R. He that believeth and is baptized shall be saved, alleluia, alleluia, allelui
 !John 14:15, 16
 Jesus said unto his disciples: If ye love me, keep my commandments. And I will pray the Father, and he shall give you another Comforter.
 
-Homily by S. Gregory the Great, Hom. 30 on the Gospels
+~Homily by S. Gregory the Great, Hom. 30 on the Gospels
 
 Beloved brethren, let us run through the words of the Gospel Lesson, but briefly, so that we may be able to spend longer in contemplation of the unforgettable events of this solemn festival. For on this day suddenly the Holy Spirit came with a rushing sound upon the disciples, changing their fleshly minds into the nature of his own love; and while outwardly fiery tongues appeared, inwardly their hearts were set ablaze; for they who received God in a vision of fire were inflamed with the bliss of love. For the Holy Spirit is Very Love: as John says, God is love.
 

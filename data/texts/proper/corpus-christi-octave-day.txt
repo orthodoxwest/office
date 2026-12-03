@@ -17,7 +17,7 @@ O sacred banquet, * wherein Christ is received, the memory of his Passion is ren
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 541 (Octave of Corpus Christi, Lesson v)
-# Sermon by S. Cyril, Bishop of Jerusalem (Mystagogical Catechesis IV)
+~Sermon by S. Cyril, Bishop of Jerusalem (Mystagogical Catechesis IV)
 This teaching of the blessed Paul is alone sufficient to give you a full assurance concerning those Divine Mysteries, which when ye are vouchsafed, ye are of the same body and blood with Christ. For he has just distinctly said, That our Lord Jesus Christ the same night in which he was betrayed, took bread, and when he had given thanks he brake it, and said, Take, eat: this is my body: and having taken the cup and given thanks he said, Take, drink, this is my blood. Since then he himself has declared and said of the bread, This is my body, who shall dare to doubt any longer? And since he has affirmed and said, This is my blood, who shall ever hesitate, saying that it is not his blood?
 
 [lesson-vi]
@@ -37,8 +37,8 @@ Christ on a certain occasion discoursing with the Jews said, Except ye eat my fl
 !John 6:55
 Jesus said unto the multitudes of the Jews: My flesh is meat indeed, and my blood is drink indeed.
 
-# Homily by S. Cyril, Bishop of Alexandria (Bk. 4, Ch. 2 on John 6, 57)
 
+~Homily by S. Cyril, Bishop of Alexandria (Bk. 4, Ch. 2 on John 6, 57)
 He that eateth my flesh, he said, and drinketh my blood, dwelleth in me, and I in him. Just as if someone were to pour one lot of melted wax into another, the obvious result would be that those lots would become entirely mingled together: so he who receives the flesh and blood of the Lord is so united to him that Christ is in him and he in Christ.
 
 [lesson-x]

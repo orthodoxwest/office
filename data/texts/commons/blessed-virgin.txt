@@ -254,7 +254,7 @@ R. Intercede for us to the Lord.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 116* (Common of Feasts of S. Mary the Virgin, Lesson v)
-# Sermon by S. Chrysostom, From Metaphrastes
+~Sermon by S. Chrysostom, From Metaphrastes
 The Son of God did not choose some rich or wealthy woman to be his Mother, but that blessed Virgin whose soul was adorned with virtues. The blessed Virgin preserved her chastity to a degree surpassing human nature, and accordingly she conceived Christ the Lord in her womb. So let us hasten to the most holy Mother of God, so that we may obtain the favour of her patronage. Fly, then, all ye virgins, to the Mother of the Lord; under her patronage she will preserve for you your most fair, treasured and incorruptible possession.
 
 [lesson-vi]
@@ -274,7 +274,7 @@ Hail, therefore, Mother, Heaven, Maiden, Virgin, Throne, the Flower, Glory and F
 !Luke 11:27, 28
 As Jesus spake these things, a certain woman of the company lifted up her voice, and said unto him, Blessed is the womb that bare thee, and the paps which thou hast sucked.
 
-Homily by S. Bede the Venerable, Priest (Bk. IV. Ch. 49 on S. Luke 11)
+~Homily by S. Bede the Venerable, Priest (Bk. IV. Ch. 49 on S. Luke 11)
 
 Here is a woman of great faith and devotion; at the very time that the scribes and pharisees were tempting and blaspheming the Lord, she acknowledged the Incarnation with such sincerity before them all, and with such faith confessed him, that she confounded both the calumnies of the dignitaries there present and the falsehood of the heretics who were to come. For just as the Jews who were there, by blaspheming the works of the Holy Spirit, were denying that Jesus was the true Son of the Father and consubstantial with him; so later, did the heretics deny that Mary ever Virgin, by the power of the Holy Spirit, gave the substance of her flesh to the Only-begotten Son of God when he was about to be born in human form; and by this denial they declared that he should not be acknowledged as the true Son of man and as consubstantial with his Mother.
 

@@ -170,7 +170,7 @@ R. Without descent nor end of life.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 138 (IV Sunday in Advent, Lesson v)
-# Sermon by S. Leo the Great, Sermon on the December Fast
+~Sermon by S. Leo the Great, Sermon on the December Fast
 Dearly beloved, if we study the origin of our creation with faith and wisdom, we find that man was made in the image of God, that he might imitate his Originator; if the form of Divine Goodness is reflected in us, as though in a mirror, then that is the natural, honourable purpose of our species. And indeed every day the grace of our Saviour renews us, so that what fell in the first Adam is raised up in the second.
 
 [lesson-vi]
@@ -190,7 +190,7 @@ God in his love for us, then, renews us in his image, and, so that he may find i
 !John 1:19
 The Jews sent priests and Levites from Jerusalem to ask him, Who art thou?
 
-Homily by S. Gregory the Great, Homily 7 on the Gospels
+~Homily by S. Gregory the Great, Homily 7 on the Gospels
 
 In these words read to us, beloved brethren, the humility of John is commended: he was so full of virtue that he was believed to be the Christ, and yet he firmly held himself to be no more than what he was, and would not be persuaded by popular opinion into the vanity of thinking more highly of himself. He confessed, and denied not, but confessed, I am not the Christ. In saying: I am not; he gave a plain denial of that which he was not, without denying that which he was. This very act of speaking the truth made him a member of the One whose name he would not take on a false presumption.
 

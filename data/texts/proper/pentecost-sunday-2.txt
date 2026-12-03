@@ -268,7 +268,7 @@ R. And wine that maketh glad the heart of man, alleluia.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, pp. 535-536 (Sunday within the Octave of Corpus Christi, Lesson v)
-# Sermon by S. John Chrysostom (Homily 60 to the People of Antioch)
+~Sermon by S. John Chrysostom (Homily 60 to the People of Antioch)
 Since the Word says, This is my body; let us both confess and believe him, and let us behold him with the eyes of our mind. For Christ gave us not sensible things, but altogether intelligible ones, although disguised in sensible form. It is the same in baptism: the gift is given through sensible matter, namely water, but that it is birth and renewal that is intelligibly effected. For if you were bodiless, he would have given you bodiless gifts. But since your soul is joined to your body, he gives you intelligible things in a sensible form. How many of you are saying, I wish I could see him in the flesh, see his face, his clothes, his shoes! Lo, you do see him, you touch him, you eat him. You want to see his clothes, while he indeed allows you not only to see him, but more than that, to eat and to touch and to receive him within you.
 
 [lesson-vi]
@@ -288,8 +288,8 @@ Who should be more spotless than he who partakes of such a sacrifice? And surely
 !Luke 16:19
 Jesus spake this parable unto his disciples: There was a certain rich man, which was clothed in purple and fine linen, and fared sumptuously every day: and there was a certain beggar named Lazarus.
 
-# Homily by S. John Chrysostom (Hom. 77 on John)
 
+~Homily by S. John Chrysostom (Hom. 77 on John)
 The rich man saw Lazarus as well as Abraham, and Lazarus said nothing to him, but Abraham spake for him; and thus it will be in the case of the poor who are now despised by us. We shall not see them stretching out their hands in pitiful state, but being in rest; and we shall take the state which was theirs (and would that it were that state only, and not one much more grievous) as a punishment. For neither did the rich man desire to be filled with crumbs there, but was scorched and tormented sharply, and was told, Thou in thy lifetime receivedst thy good things, and likewise Lazarus evil things.
 
 [lesson-x]

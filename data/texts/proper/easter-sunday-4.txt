@@ -127,6 +127,7 @@ R. To the Lord, alleluia, alleluia.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 441 (IV Sunday after Easter, Lesson v; From the Treatise by S. Cyprian, Bishop and Martyr, On the Benefit of Patience)
+~From the Treatise by S. Cyprian, Bishop and Martyr, On the Benefit of Patience
 Having to speak of patience, dearest brethren, and to set forth its fruits and blessings, how can I better begin, than by saying that I feel your patience to be necessary, even for this present hearing of me? Since now to hear me and learn of me cannot be done without patience. For it is then that wholesome words and reasoning are received with true profit, when the things spoken are listened to with patience. Nor do I find, dearest brethren, among the other paths of heavenly discipline, in which the school of our hope and faith is guided to the attainment of divine rewards, anything more excellent either for the aid of good living, or for the increase of glory, than that we who have attached ourselves to the precepts of the Lord, in the obedience of fear and devotion, should specially, in all carefulness, watch unto patience.
 
 [responsory-v]
@@ -172,6 +173,7 @@ R. And praise him, alleluia.
 !John 16:5
 Jesus said unto his disciples: Now I go my way to him that sent me; and none of you asketh me, Whither goest thou?
 
+~Homily by S. Augustine, Bishop, Hom. 94 on John
 When the Lord Jesus had foretold his disciples the persecutions they would suffer after his departure, he went on to say, But these things I said not unto you from the beginning, because I was with you: but now I go my way unto him that sent me. Where first we are to see whether he had foretold his future sufferings to them before this. But the other three Evangelists do sufficiently prove that he had foretold these things, before we come to the mention of the supper: and it was when this was over, that, according to John, he spake these words where he saith, But these things I said not unto you from the beginning, because I was with you.
 
 [responsory-ix]

@@ -287,7 +287,7 @@ R. How can this man give us his flesh to eat?
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 527 (Corpus Christi, Lesson v)
-# Sermon by S. Nicholas Cabasilas
+~Sermon by S. Nicholas Cabasilas
 O how great are the Mysteries! What a thing it is for Christ's mind to be mingled with ours, our will to be blended with His, our body with His Body and our blood with His Blood! What is our mind when the divine mind obtains control? What is our will when that blessed will has overcome it? What is our dust when it has been overpowered by His fire? That these things are so Paul shows when he claims that he has neither his own mind nor will nor life, but that all these have become Christ's for him. He states, "we have the mind of Christ" (1 Cor. 2:16), and "you desire proof that Christ is speaking in me" (2 Cor. 13:3), and "I yearn for you all with the affection of Christ Jesus" (Phil. 1:8). From this it is clear that he has the same will as Christ. To sum it all up, "it is no longer I who live, but Christ lives in me" (Gal. 2:20).
 
 [responsory-v]
@@ -298,7 +298,7 @@ R. Take, eat, this is my body.
 
 [lesson-vi]
 # SOURCE: St. Benedict Breviary.pdf, p. 527 (Corpus Christi, Lesson vi)
-# Sermon by S. Nikodemus & S. Damascene
+~Sermon by S. Nikodemus & S. Damascene
 So that which was missing, behold, He grants and grants continuously by means of the Holy Communion of the Mysteries: all the riches and blessings of His all-holy body and precious blood, all the worth and virtues of His deified soul, and all the natural perfections of His Divinity. For this reason the divine Damascene said: "This Mystery is called a 'receiving' (metalipsis) because through it we receive the Divinity of Jesus. And it is called 'Communion' because through it we enter into communion with Christ and are made partakers both of His flesh and of His Divinity."
 
 [responsory-vi]
@@ -309,7 +309,7 @@ R. Do this in remembrance of me.
 
 [lesson-vii]
 # SOURCE: St. Benedict Breviary.pdf, p. 527 (Corpus Christi, Lesson vii)
-# Sermon by S. Nicholas Cabasilas
+~Sermon by S. Nicholas Cabasilas
 That of which we partake is not something of His, but Himself. It is not some ray and light which we receive in our souls, but the very orb of the sun. So we dwell in Him and become indwelt and become one spirit with Him. The soul and the body and all their faculties forthwith become spiritual, for our souls, our bodies and blood, are united with His.
 
 [responsory-vii]
@@ -320,7 +320,7 @@ R. This is the bread which cometh down from heaven, that a man may eat thereof a
 
 [lesson-viii]
 # SOURCE: St. Benedict Breviary.pdf, p. 528 (Corpus Christi, Lesson viii)
-# Sermon by S. Sebastian of California
+~Sermon by S. Sebastian of California
 The teaching in the Gospels and in the Epistles concerning the Mystic Supper is clear and simple. Nothing may be added to or taken away from the explicit words of our Lord Jesus Christ. Since in the Eucharist this is the Body which for us is broken, and this is the Blood, which for us is poured out, it follows that we have a perpetual and visible sacrifice, as well as a communion. The Eucharist from the beginning in all ages was held to be something more than a mere service of praise or thanks. It was always recognized as a mystery, hence the later emphatic confirmation of this doctrine in the Orthodox East, which found its expression in the word Transubstantiation. This word does not define the manner (or mode of operation) in which the bread and wine are changed into the Body and Blood of the Lord; for this none can understand but God, but this much is signified by the word, that the bread truly, really, and substantially becomes the very true Body of the Lord, and the wine the very Blood of the Lord.
 
 [responsory-viii]
@@ -336,7 +336,7 @@ R. For we are all partakers of one bread and of one cup.
 !John 6:56
 Jesus said unto the multitudes of the Jews: My flesh is meat indeed, and my blood is drink indeed.
 
-Homily by S. Augustine, Bishop, Hom. 26 on John
+~Homily by S. Augustine, Bishop, Hom. 26 on John
 
 Seeing that in meat and drink men aim at this, that they hunger not nor thirst, this thing verily and indeed doth nought afford, save only this meat and drink which maketh them by whom it is taken to be immortal and incorruptible: to wit, the very fellowship of saints, where shall be peace and unity, full and perfect. For to this end (as also men of God who were before us have understood this matter) did our Lord Jesus Christ betoken unto us his body and blood in things which are out of many units reduced to some one whole. For out of many grains is several made into one, and several doth out of many berries flow into one.
 

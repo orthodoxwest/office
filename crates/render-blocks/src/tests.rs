@@ -787,3 +787,15 @@ fn an_invitatory_marks_its_first_saying_and_sets_its_strophes_as_verses() {
     assert_eq!(styles(&out[1]), [RunStyle::Plain, RunStyle::Flex, RunStyle::Plain]);
     assert_eq!(out[1].runs[1].text, "†");
 }
+
+#[test]
+fn lesson_attribution_emits_chapter_ref_block() {
+    let mut lesson = OfficeElement::new(ElementType::Lesson, "~Homily by S. Bede\nLet us consider.");
+    lesson.label = "Lesson IX".into();
+    lesson.incipit = "Luke 11:27, 28".into();
+    let out = blocks(&lesson);
+    assert_eq!(out[1].kind, BlockKind::ChapterRef);
+    assert_eq!(out[1].runs[0].text, "Luke 11:27, 28");
+    assert_eq!(out[2].kind, BlockKind::ChapterRef);
+    assert_eq!(out[2].runs[0].text, "Homily by S. Bede");
+}

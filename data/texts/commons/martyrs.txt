@@ -327,7 +327,7 @@ R. But they are in peace.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, pp. 55*-56* (Common of Many Martyrs out of Paschaltide, Lesson v)
-# Sermon by S. Augustine, Bishop, Sermon 2 on the Martyrs
+~Sermon by S. Augustine, Bishop, Sermon 2 on the Martyrs
 Whenever we celebrate a festival of the holy Martyrs, beloved brethren, we hope by their intercession to obtain the benefits in this life that will enable us, as we imitate those Martyrs, to attain unto life everlasting. The festivals of the Martyrs are celebrated with true rejoicing by those who follow the Martyrs' examples.
 
 [lesson-vi]
@@ -347,7 +347,7 @@ Someone may say, Who is able to follow the footsteps of the blessed Martyrs? To 
 !Luke 21:9
 Jesus said unto his disciples: When ye shall hear of wars and commotions, be not terrified: for these things must first come to pass; but the end is not by and by.
 
-Homily by S. Gregory the Great, Hom. 35 on the Gospels
+~Homily by S. Gregory the Great, Hom. 35 on the Gospels
 
 Our Lord and Redeemer informs us of the evil events that will take place before the end of the world, so that, through being forewarned, we may be less terrified when they come. Arrows are less deadly when we see them coming, and we shall be better able to bear the coming evil of the world if we are armed with the shield of foreknowledge. He tells us, When ye shall hear of wars and commotions, be not terrified: for these things must first come to pass; but the end is not by and by.
 

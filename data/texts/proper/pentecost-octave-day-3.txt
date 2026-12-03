@@ -28,7 +28,7 @@ And also upon the servants and upon the handmaids in those days will I pour out 
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 496 (Tuesday within the Octave of Pentecost, Lesson v)
-# Sermon by S. John Chrysostom, Sermon on Pentecost
+~Sermon by S. John Chrysostom, Sermon on Pentecost
 On this day earth became heaven for us, not by the coming down of the stars from the sky to the earth, but by the raising up of the Apostles to heaven; for the grace of the Holy Spirit was plenteously poured forth, and changed the whole world into heaven, not by altering its essential nature, but by directing its will aright.
 
 [lesson-vi]
@@ -48,7 +48,7 @@ And how was it that the bodies of the Three Children were not devoured by the fl
 !John 10:1, 2
 Jesus said unto the Pharisees: Verily, verily, I say unto you, He that entereth not by the door into the sheepfold, but climbeth up some other way, the same is a thief and a robber. But he that entereth in by the door is the shepherd of the sheep.
 
-Homily by S. Augustine, Bishop, Hom. 45 on John
+~Homily by S. Augustine, Bishop, Hom. 45 on John
 
 The Lord hath propounded in the lesson of to-day a similitude concerning his flock and the door by which is the entering into the sheepfold. Then let the pagans say: We lead good lives. If they enter not by the door, what profiteth them that whereof they glory? To each individual who leads a good life, the profit of it ought to be this, that it should be given him to live for ever: if it be not given a man to live for ever what doth his good life profit him?
 

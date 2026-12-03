@@ -359,7 +359,7 @@ R. Haste ye, and bring him hither, that he may live.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, pp. 350-351 (III Sunday in Lent, Lesson v)
-# Sermon by S. Ambrose, Bishop, On Joseph the Patriarch, Ch. 1
+~Sermon by S. Ambrose, Bishop, On Joseph the Patriarch, Ch. 1
 The way that the Saints lived provides a pattern to be copied in the lives of other men. And therefore have we received a full and ordered series in the Scriptures: as in our reading we make the acquaintance of Abraham, Isaac and Jacob, and of other righteous men, it is as though a certain path of innocence were revealed to us by their virtues, which we may follow by treading in their footsteps. As these have often been my subjects, we come to-day to the story of holy Joseph: very many were the virtues he possessed, yet above all did he wondrously excel in chastity.
 
 [lesson-vi]
@@ -379,7 +379,7 @@ Rightly is he to be admired, who so acted before the Gospel came, that when inju
 !Luke 11:14
 Jesus was casting out a devil, and it was dumb. And it came to pass, when the devil was gone out, the dumb spake; and the people wondered.
 
-Homily by S. Bede the Venerable, Priest, Bk. 4. Ch. 48 on Luke Ch. 11
+~Homily by S. Bede the Venerable, Priest, Bk. 4. Ch. 48 on Luke Ch. 11
 
 This demoniac, according to Matthew, was not only dumb, but it was also blind; and so it is said, He healed him, insomuch that the blind and dumb both spake and saw. Therefore three miracles were worked on the one man: blind, he saw: dumb, he spoke: possessed with a devil, he was freed. Now what was then done in the flesh is also fulfilled every day in the conversion of believers: for first, when the devil has been cast out, they see the light of faith, and then the mouths that were hitherto silent are loosed for the praise of God.
 
@@ -400,7 +400,7 @@ But if every kingdom divided against itself is brought to desolation, then is th
 !Luke 4:23
 Jesus said unto the Pharisees: Ye will surely say unto me this proverb, Physician, heal thyself: whatsoever we have heard done in Capernaum, do also here in thy country.
 
-Homily by S. Ambrose, Bishop, Bk. 4 on Luke Ch. 4
+~Homily by S. Ambrose, Bishop, Bk. 4 on Luke Ch. 4
 
 No little envy was shown, when, heedless of the charity due to a fellowcitizen, they turned what should have been an opportunity for grateful love into bitter hatred. Likewise it is here made plain, both by word and example, that it is in vain to hope for mercy from heaven if you are envious of the fruits of virtue in other men. For the Lord despises the envious, and will not show the miracles of his power to those who persecute others for their heavenly blessings. For indeed, the Lord's deeds in the flesh are examples of his Divinity. And his hidden works are revealed to us by means of those which are seen.
 
@@ -426,7 +426,7 @@ And many lepers were in Israel in the time of Eliseus the prophet; and none of t
 !Matt. 18:15
 Jesus said unto his disciples: If thy brother shall trespass against thee, go and tell him his fault between thee and him alone.
 
-Homily by S. Augustine, Bishop, Sermon 82 on the Words of the Gospel
+~Homily by S. Augustine, Bishop, Sermon 82 on the Words of the Gospel
 
 Why tell him his fault? Because he has hurt you by sinning against you? Far from it. If you do so for motives of self-love, your action is worthless: if you do so for his sake, then you do great good. In short, learn from these very words, for love of whom you should act: for yourself or for him. If he shall hear thee, says the Lord, Thou hast gained thy brother. Act, therefore, for his sake, that you may gain him. If you do so, you will gain him; should you not do so, he would be lost. How is it, then, that so many men make light of their trespasses, and say, I have done nothing very wrong: I have sinned only against my fellow man. Do not make light of it. You have sinned against man.
 
@@ -455,7 +455,7 @@ Then let no-one say, I have not sinned against God, but I have sinned against my
 !Matt. 15:1, 2
 There came to Jesus scribes and Pharisees which were of Jerusalem, saying, Why do thy disciples transgress the tradition of the elders?
 
-Homily by S. Jerome, Priest, Bk. 2 Comm. on Matt. Ch. 15
+~Homily by S. Jerome, Priest, Bk. 2 Comm. on Matt. Ch. 15
 
 The stupidity of the scribes and Pharisees is amazing. They rebuke the Son of God for not observing the laws and traditions of men: For they wash not their hands when they eat bread. The hands, that is the works, not indeed of the body but of the soul, must be washed before the Word of God becomes effective in them. But he answered and said unto them, Why do ye also transgress the commandment of God by your tradition? He refuted their false accusation by a true answer. Since, he says, You neglect the laws of God for the sake of the traditions of men, why do you think my disciples should be rebuked for considering the laws of the elders to be of little weight in comparison with keeping close to the ordinances of God?
 
@@ -481,7 +481,7 @@ The Lord, remembering the weakness, age and penury of parents, commanded sons to
 !Luke 4:38
 Jesus arose out of the synagogue, and entered into Simon's house. And Simon's wife's mother was taken with a great fever.
 
-Homily by S. Ambrose, Bishop, Bk. 4 on Luke Ch. 4
+~Homily by S. Ambrose, Bishop, Bk. 4 on Luke Ch. 4
 
 Behold the compassion of our Lord and Saviour: he is not angry with the Jews, nor offended with their evil doings, nor even when they are violently malicious does he leave them; on the contrary, heedless of the wrongs they do him, and regarding only his compassion towards them, by teaching one, freeing another, healing a third, he softens the heart of this unbelieving people. And rightly has Luke recounted the freeing of the man from an unclean spirit, and then gone on to speak of the healing of this woman. The Lord came to work his cure on both sexes, yet it was but fitting that he should heal first the one who was created first; afterwards he was not to overlook the one who had sinned more through levity of mind than through actual malice.
 
@@ -507,7 +507,7 @@ And rightly did the Lord begin on the Sabbath, that he might show himself to be 
 !John 4:5
 Jesus cometh to a city of Samaria, which is called Sychar, near to the parcel of ground that Jacob gave to his son Joseph.
 
-Homily by S. Augustine, Bishop, Hom. 15 on John
+~Homily by S. Augustine, Bishop, Hom. 15 on John
 
 Jesus therefore, being wearied with his journey, sat thus on the well: and it was about the sixth hour. Already the mysteries begin. For it is not without a meaning that Jesus is weary: not surely without a meaning that he is weary, who is the power of God: not surely without a meaning that he is weary, by whom the wearied are refreshed: not surely without a meaning that he is weary, by whose absence from us we are made weary, by whose presence we are made strong. Yet Jesus is weary; and weary from his journey; and sitteth; and it is beside a well that he sitteth; and it is at the sixth hour, that, wearied, he sitteth. All these things hint something, they would point to something, they put us upon the stretch of expectation, they bid us to knock. May he then open to us and you, who deigned so to exhort that he said, Knock, and it shall be opened unto you.
 
@@ -533,7 +533,7 @@ He then, as weak, nourisheth the weak as a hen her chickens; for to this hath he
 !John 8:1, 2
 Jesus went unto the mount of Olives. And early in the morning he came again into the temple.
 
-Homily by S. Augustine, Bishop, Hom. 33 on John
+~Homily by S. Augustine, Bishop, Hom. 33 on John
 
 Jesus went unto the mount of Olives, the mount, to wit, of Olivet, to the mount which was full of fruits, to the mount of unguent, to the mount of chrism. And indeed where did it become Christ to teach, if not in the mount of Olivet? Christ hath his name from Chrism, in Greek meaning what we call unction, anointing; and the reason why he hath anointed us, is, because he hath made us wrestlers against the devil. And at daybreak he came again into the temple, and all the people came to him, and he sat and taught them. And he was not laid hold upon, because he did not yet deign to suffer. Now then mark, where the Lord's enemies tempted his gentleness.
 

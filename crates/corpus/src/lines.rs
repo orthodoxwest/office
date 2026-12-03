@@ -139,6 +139,8 @@ pub enum BlockKind {
     Gap,
     /// A "!" reference line.
     ScriptureRef,
+    /// A "~" patristic lesson attribution line.
+    LessonAttribution,
     Versicle,
     Response,
     Blessing,
@@ -177,6 +179,12 @@ pub fn parse_block(text: &str) -> Vec<BlockLine> {
         }
         if let Some(r) = line.strip_prefix('!') {
             parsed.push(BlockLine { kind: BlockKind::ScriptureRef, text: r.to_string(), offset: start + 1 });
+            continue;
+        }
+        if let Some(a) = line.strip_prefix('~') {
+            let trimmed = a.trim_start();
+            let lead = a.len() - trimmed.len();
+            parsed.push(BlockLine { kind: BlockKind::LessonAttribution, text: trimmed.to_string(), offset: start + 1 + lead });
             continue;
         }
         if let Some((prefix, kind)) = BLOCK_SIGILS.iter().find(|(p, _)| line.starts_with(p)) {
@@ -344,10 +352,13 @@ mod tests {
         assert_eq!(block[6].text, "Kyrie, eleison.");
         assert_eq!(block[7].text, "May the Lord bless us.");
         // Offsets point at their text in the source (voice spans depend on it).
-        let source = "  Let us pray.\n\n\tV. O Lord, hear my prayer.\n!Psalm 102\n";
+        let source = "  Let us pray.\n\n\tV. O Lord, hear my prayer.\n!Psalm 102\n~Sermon by S. Leo\n";
         for line in parse_block(source).iter().filter(|l| l.kind != BlockKind::Gap) {
             assert_eq!(&source[line.offset..line.offset + line.text.len()], line.text);
         }
+        let attr = parse_block("~Sermon by S. Leo\nBody.");
+        assert_eq!(attr[0].kind, LessonAttribution);
+        assert_eq!(attr[0].text, "Sermon by S. Leo");
     }
 
     #[test]

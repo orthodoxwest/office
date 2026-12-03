@@ -223,7 +223,7 @@ R. Surely the Lord is in this place, and I knew it not.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 102* (Common of the Dedication of a Church, Lesson v)
-# Sermon by S. Augustine, Bishop, Sermon 229
+~Sermon by S. Augustine, Bishop, Sermon 229
 Beloved brethren, if, as we celebrate our Dedication Festival, we are ever striving in zeal and faithfulness, and are living in holiness and righteousness, then that which has gone into the building of this church is wholly fulfilled in our own spiritual temple. For he lied not who said, The temple of God is holy, which temple ye are; and again, Know ye not that your body is the temple of the Holy Ghost, which is in you?
 
 [responsory-v]
@@ -269,7 +269,7 @@ R. To enter into thy courts, O Lord.
 !Luke 19:1, 2
 Jesus entered and passed through Jericho. And behold, there was a man named Zacchæus, which was the chief among the publicans, and he was rich.
 
-Homily by S. Ambrose, Bishop, Bk. 8 on Luke
+~Homily by S. Ambrose, Bishop, Bk. 8 on Luke
 
 Zacchæus was small of stature, that is, exalted by no dignity of noble birth and poor in merit, like a nation of the Gentiles. When he heard of the coming of the Lord the Saviour, he was eager to behold him whom his own had not received. But no man sees Jesus without effort. No one can see Jesus while he stands firm upon the earth. And because he possessed not the prophets nor the law, but only the grace of nature, he climbed into a sycamore tree, doubtless erasing with his own footprints the vanity of the Jews, correcting also the errors of his past life: and therefore he received Jesus as his guest into the heart of his home.
 

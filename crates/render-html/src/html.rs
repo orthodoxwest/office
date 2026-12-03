@@ -582,6 +582,12 @@ fn render_voiced_block(text: &str, spoken_at: &[bool], mode: Mode) -> String {
                 sb.push_str(&format!("<p class=\"scripture-ref\">{}</p>", esc_text(&line.text)));
                 continue;
             }
+            BlockKind::LessonAttribution => {
+                flush(&mut sb, &mut prose, &mut prose_blocks, &mut pending_gap);
+                emit_gap(&mut sb, &mut pending_gap);
+                sb.push_str(&format!("<p class=\"chapter-ref lesson-attribution\">{}</p>", esc_text(&line.text)));
+                continue;
+            }
             BlockKind::Versicle => ("versicle-line", SIGIL_CLASS, "℣."),
             BlockKind::Response => ("response-line", SIGIL_CLASS, "℟."),
             BlockKind::Blessing => {
@@ -717,7 +723,7 @@ fn render_block(text: &str, mode: Mode, short_responsory: bool) -> String {
     // versicle, such as Compline's Keep us / Hide us, is an ordinary pair.
     let mut opening = short_responsory;
     for line in parse_block(text) {
-        let at_opening = opening && !matches!(line.kind, BlockKind::Gap | BlockKind::ScriptureRef);
+        let at_opening = opening && !matches!(line.kind, BlockKind::Gap | BlockKind::ScriptureRef | BlockKind::LessonAttribution);
         if at_opening {
             opening = false;
         }
@@ -731,6 +737,12 @@ fn render_block(text: &str, mode: Mode, short_responsory: bool) -> String {
                 flush(&mut sb, &mut prose, &mut prose_blocks, &mut pending_gap);
                 emit_gap(&mut sb, &mut pending_gap);
                 sb.push_str(&format!("<p class=\"scripture-ref\">{}</p>", esc_text(&line.text)));
+                continue;
+            }
+            BlockKind::LessonAttribution => {
+                flush(&mut sb, &mut prose, &mut prose_blocks, &mut pending_gap);
+                emit_gap(&mut sb, &mut pending_gap);
+                sb.push_str(&format!("<p class=\"chapter-ref lesson-attribution\">{}</p>", esc_text(&line.text)));
                 continue;
             }
             BlockKind::Versicle => ("versicle-line", SIGIL_CLASS, "℣."),

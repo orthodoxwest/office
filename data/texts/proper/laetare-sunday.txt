@@ -353,7 +353,7 @@ R. I rained down manna upon you from heaven, and ye have forgotten me, saith the
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 363 (IV Sunday in Lent, Lesson v)
-# Sermon by S. Basil the Great, Hom. 1 on Fasting
+~Sermon by S. Basil the Great, Hom. 1 on Fasting
 We know that it was through fasting that Moses went up into the mountain: nor would he have dared to approach that smoking summit and enter into the darkness, unless he were first strengthened by fasting. Through fasting he received the commandments written by the finger of God on tables of stone. Likewise upon the mountain fasting was the promoter of the giving of the law: but down below gluttony led the people to idolatry, and contaminated them. And the people sat down to eat and drink, and rose up to play. One bout of drunkenness rendered null and void forty days' toil and perseverance in fasting and prayer.
 
 [lesson-vi]
@@ -373,7 +373,7 @@ Fasting gives wisdom to law-makers: it is the best guardian of the soul, the saf
 !John 6:1, 2
 Jesus went over the sea of Galilee, which is the sea of Tiberias. And a great multitude followed him, because they saw his miracles which he did on them that were diseased.
 
-Homily by S. Augustine, Bishop, Hom. 24 on John
+~Homily by S. Augustine, Bishop, Hom. 24 on John
 
 The miracles wrought by our Lord Jesus Christ are indeed divine works, and admonitions of God to the human mind, that it should rise to the understanding of him by the things that are seen. For because he is not such a substance as can be seen with eyes, and his miracles, or marvellous works, in his governing the whole world and administering the universal creation, have by their very constancy become cheap in our regard, so that almost no man deigns to mark the marvellous and stupendous works of God exhibited in any grain of seed; in his mercy he hath reserved to himself certain works, which he should do at suitable time, beside the usual course and order of nature, that so they in whose regard his daily works have become cheap, might be amazed at the sight of works, not greater indeed, but unwonted.
 
@@ -394,7 +394,7 @@ Here then was something brought near to the senses, that by it the mind should b
 !John 2:13
 The Jews' passover was at hand, and Jesus went up to Jerusalem, and found in the temple those that sold oxen and sheep and doves.
 
-Homily by S. Augustine, Bishop, Hom. 10 on John
+~Homily by S. Augustine, Bishop, Hom. 10 on John
 
 What have we heard, brethren? Lo, that temple was yet but a figure, yet from it doth the Lord cast out all that sought their own, who had come to market. And what were those men selling there? Things which people had need of in the sacrifices of that time. For ye know, beloved, that there were sacrifices given to that people, according to its carnal temper and the heart of stone which was still in them, such as might keep them from abandoning themselves to idols; and they immolated there as sacrifices, oxen, sheep, and doves: this ye know, because ye have read it.
 
@@ -425,7 +425,7 @@ R. Be strong and of a good courage, and thou shalt bring my people into a land f
 !John 7:14
 About the midst of the feast Jesus went up into the temple, and taught.
 
-Homily by S. Augustine, Bishop, Hom. 29 on John
+~Homily by S. Augustine, Bishop, Hom. 29 on John
 
 He who kept himself secret, now taught: he openly spake, and was not laid hold upon. For that keeping himself secret was for the sake of the example; this openness was for the betokening of power. But when he taught, the Jews marvelled. All indeed, I suppose, marvelled, but not all were converted. And whence this marvelling? Because many knew where he was born, how brought up; they had never seen him learning letters, they heard him indeed reasoning of the law, producing testimonies of the law which no man could produce unless he had read, none could read unless he had learned letters; and that was why they marvelled. But their wonder served the Master for an occasion of more deeply winding the Truth into their minds. By reason, namely, of their wonder and their words, the Lord uttered a profound saying, worthy to be looked into and discussed with more than common diligence. On behalf of which I would have you, my beloved, to bend your minds not only to hear for yourselves, but to pray for us.
 
@@ -454,7 +454,7 @@ But now, my brethren, in the first place mark well the question, and so in due o
 !John 9:1, 2
 As Jesus passed by, he saw a man which was blind from his birth. And his disciples asked him, saying, Master, who did sin, this man, or his parents, that he was born blind?
 
-Homily by S. Augustine, Bishop, Hom. 44 on John
+~Homily by S. Augustine, Bishop, Hom. 44 on John
 
 Those acts of our Lord Jesus which are astonishingly marvellous are both works and words: works, because they are things done; words, because they are signs. If then we consider what is signified by this thing done, the blind man is mankind in general: for this blindness took place in the first man through sin, of whom we have all derived the origin not only of death, but also of iniquity. For if blindness is unbelief, and enlightenment faith, whom will Christ find a believer at his coming? Since indeed the Apostle, born as he was in the nation of the prophets, saith, We too were sometime by nature children of wrath, even as the rest. If children of wrath, children of vengeance, children of punishment, children of hell. How, by nature, unless, as by the sin of the first man, the taint has grown into us to be as nature? If the taint has grown into us to be as nature, then, in respect of the mind, every man is born blind.
 
@@ -480,7 +480,7 @@ Ye have heard a great mystery. Ask a man, Art thou Christian? He answereth, I am
 !Luke 7:11
 Jesus went into a city called Nain; and many of his disciples went with him, and much people.
 
-Homily by S. Ambrose, Bishop, Bk. 5 on Luke Ch. 7
+~Homily by S. Ambrose, Bishop, Bk. 5 on Luke Ch. 7
 
 This Gospel lesson flows with a twofold grace: first, we are to believe how readily the divine mercy stoops to the distress of a widow-mother especially to one who is broken by the sickness or death of an only son; and it was a funeral of considerable importance, as befitted her position, for much people of the city was with her. Secondly, it would appear that this widow, surrounded by a crowd of people, stands for more than a woman who by her tears deservedly obtained the resurrection of her young and only son: for holy Church calls her younger people back to life as they think on her tears at the time of a solemn funeral and last rites of burial: she may not weep for those who are due to rise again.
 
@@ -506,7 +506,7 @@ But although the last rites at the moment of death banish all hope of life, and 
 !John 11:1
 A certain man was sick, named Lazarus, of Bethany, the town of Mary and her sister Martha.
 
-Homily by S. Augustine, Bishop, Hom. 49 on John
+~Homily by S. Augustine, Bishop, Hom. 49 on John
 
 In the former lesson, ye remember, the Lord escaped from the hands of them who wished to stone him: and went away beyond Jordan, where John was once baptizing. Well, the Lord being there, Lazarus was taken sick at Bethany which was a town very near Jerusalem. It was that Mary which anointed the Lord with ointment and wiped his feet with her hair, whose brother Lazarus was sick. Therefore the sisters sent unto him, saying—We already understand to what place they sent, the place where the Lord was: because he was absent, beyond Jordan, to wit. They sent to the Lord, to announce the illness of their brother: in order that, if he should vouchsafe, he should come and release him of his sickness. The Lord delayed to heal, that he might raise to life again.
 
@@ -532,7 +532,7 @@ Some man will say, How should it be that by Lazarus a sinner was denoted, and ye
 !John 8:12
 Jesus spake unto the multitudes of the Jews, saying: I am the light of the world: he that followeth me shall not walk in darkness, but shall have the light of life.
 
-Homily by S. Augustine, Bishop, Hom. 34 on John
+~Homily by S. Augustine, Bishop, Hom. 34 on John
 
 What the Lord saith, I am the light of the world, I suppose is clear to them that have eyes wherewith to be made partakers of this light: but they who have not eyes, save in the flesh alone, marvel that it is said by the Lord Jesus Christ, I am the light of the world. And perchance there may not lack one to say in himself, May not the Lord Christ be this sun, which by its rising and setting maketh the day? For there have not been wanting heretics that thought this. The Manicheans have accounted this sun, which is visible to the eyes, exposed and public, not only for men, but even for beasts to see it, to be Christ the Lord!
 

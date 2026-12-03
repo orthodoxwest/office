@@ -304,7 +304,7 @@ R. The whole earth is full of his glory.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 514 (Trinity Sunday, Lesson v)
-# From the Book on the Faith by S. Fulgentius, Bishop, to Peter
+~From the Book on the Faith by S. Fulgentius, Bishop, to Peter
 The Faith which the holy Patriarchs and Prophets received before the Incarnation of the Divine Son of God, which the holy Apostles also heard from the same Lord clothed in flesh, the Faith which the holy Apostles were instructed by their Divine teacher, the Holy Spirit, not only to preach verbally, but also to leave in writing for the saving instruction of those who should come after them; this Faith proclaims one God in Trinity, that is, the Father, the Son, and the Holy Ghost.
 
 [lesson-vi]
@@ -324,7 +324,7 @@ None is in any way without the others: for none came before the others in eterni
 !John 3:1-15
 There was a man of the Pharisees, named Nicodemus, a ruler of the Jews: the same came to Jesus by night.
 
-Homily by S. Hilary, Bishop (Bk. xii on the Trinity)
+~Homily by S. Hilary, Bishop (Bk. xii on the Trinity)
 
 I cannot describe him, whose pleas for me I cannot describe. As in the revelation that thy Only-begotten was born of thee before times eternal, when we cease to struggle with ambiguities of language and difficulties of thought, the one certainty of his birth remains; so I hold fast in my consciousness the truth that thy Holy Spirit is from thee and through him, although I cannot by my intellect comprehend it. For in thy spiritual things I am dull as thy Only-begotten says, Marvel not that I said unto thee, Ye must be born again. The wind bloweth where it listeth, and thou hearest the sound thereof, but canst not tell whence it cometh, and whither it goeth: so is every one that is born of the Spirit.
 

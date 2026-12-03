@@ -269,7 +269,7 @@ R. Which the Lord hath promised to them that love him.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 46* (Common of One Martyr out of Paschaltide, Lesson v)
-# Sermon by S. Augustine, Bishop, Serm. on One Martyr.
+~Sermon by S. Augustine, Bishop, Serm. on One Martyr.
 The day comes round again for our celebration of the triumph of the blessed Martyr N.; and the Church, while rejoicing in his glory, urges us to follow in his footsteps: if we share in his sufferings, we shall also share in his glory. In his glorious contest there are two points that are especially worthy of note: namely, the callous brutality of his tormentors, and the unconquerable patience of the Martyr. The brutality of his tormentors, that we may abhor it; the patience of the Martyr, that we may imitate it. Hear the Psalmist crying out against his persecutors: Fret not thyself because of the ungodly, for they shall soon be cut down like the grass.
 
 [lesson-vi]
@@ -289,7 +289,7 @@ He contemplated—that is, in so far as human weakness can contemplate the myste
 !Luke 14:26
 Jesus said unto the multitudes: If any man come to me, and hate not his father, and mother, and wife, and children, and brethren, and sisters, yea, and his own life also, he cannot be my disciple.
 
-Homily by S. Gregory the Great, Hom. 37 on the Gospels
+~Homily by S. Gregory the Great, Hom. 37 on the Gospels
 
 When we consider the magnitude, beloved brethren, of the things that are promised us in heaven, all things on earth seem worthless in our sight. Worldly wealth, compared with heavenly joy, is not a help but a burden. Our life in time, compared with life everlasting, should be called death rather than life. Is not its daily failing, tending to final corruption, nothing but a lingering death?
 

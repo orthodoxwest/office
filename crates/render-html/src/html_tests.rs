@@ -685,3 +685,11 @@ fn a_blessing_runs_its_label_in() {
         "<div class=\"liturgical-block\"><p class=\"blessing-line\"><span class=\"blessing-label\">Blessing.</span> May the grace",
     );
 }
+
+#[test]
+fn lesson_attribution_renders_as_chapter_ref_subhead() {
+    let mut lesson = elem(ElementType::Lesson, "~Sermon by S. Leo the Great\nDearly beloved.");
+    lesson.label = "Lesson V".into();
+    let html = render(&lesson);
+    has(&html, "<p class=\"chapter-ref lesson-attribution\">Sermon by S. Leo the Great</p>");
+}

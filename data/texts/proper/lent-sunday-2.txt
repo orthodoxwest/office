@@ -354,7 +354,7 @@ R. Deliver me from the hand of my brother, for I fear him greatly.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 338 (II Sunday in Lent, Lesson v)
-# From the Book by S. Augustine, Bishop, Against Lying, Ch. 10
+~From the Book by S. Augustine, Bishop, Against Lying, Ch. 10
 Touching Jacob, that which he did at his mother's bidding, so as to seem to deceive his father, if with diligence and faith it be attended to, is no lie, but a mystery. The which if we shall call lies, all parables also, and figures designed for the signifying of all things soever, which are not to be taken according to their proper meaning, but in them is one thing to be understood from another, shall be said to be lies; which be far from us altogether.
 
 [lesson-vi]
@@ -374,7 +374,7 @@ The truthful signification, therefore, can in no wise rightly be called a lie. A
 !Matt. 15:21
 Jesus went thence, and departed into the coasts of Tyre and Sidon. And behold a woman of Canaan came out of the same coasts.
 
-Homily by S. Athanasius, Bishop, 7th Letter on Easter
+~Homily by S. Athanasius, Bishop, 7th Letter on Easter
 
 Our Saviour, when he called all men unto him, and said, If any man thirst, let him come to me and drink, immediately spoke of the faith without which a man cannot receive such food: He that believeth on me, as the Scripture saith, out of his belly shall flow rivers of living water. To this end he continually nourished his believing disciples with his words, and gave them life by the nearness of his Divinity, but to the Canaanite woman, because she was not yet a believer, he deigned not even a reply, although she stood greatly in need of this food from him. He did this not from scorn, far from it (for the Lord is loving to men and good, and on that account he went into the coasts of Tyre and Sidon); but because of her unbelief, and because she was of those who had not the word. And he did it righteously, my brethren; for there would have been nothing gained by her offering her supplication before believing, but by her faith she would support her petition.
 
@@ -395,7 +395,7 @@ And not only here, my brethren, is this bread the food of the righteous, neither
 !John 8:21
 Jesus said unto the multitude of the Jews: I go my way, and ye shall seek me, and shall die in your sins.
 
-Homily by S. Augustine, Bishop, Hom. 38 on John
+~Homily by S. Augustine, Bishop, Hom. 38 on John
 
 In the present Lesson, it was of his Passion, which rested not in a necessity for him, but in his own power, that he spoke to the Jews, saying, I go. For to Christ the Lord, death was a going to that place which he came from, and yet never quitted. I, saith he, go, and ye shall seek me: not of desire, but of hatred. For in fact, when he had withdrawn from the eyes of men, he was sought both by them which hated, and by them which loved him; those sought him by persecuting, these by desiring to have him. In the Psalms the Lord himself saith by the Prophet, Flight hath failed me, and there is none that seeketh after my soul: and again he saith in another place in a Psalm, Let them be ashamed, and confounded, that seek after my soul.
 
@@ -432,7 +432,7 @@ R. Be lord over thy brethren.
 !Matt. 23:1, 2
 Jesus spake to the multitude, and to his disciples, saying: The scribes and the Pharisees sit in Moses' seat: all therefore whatsoever they bid you observe, that observe and do; but do not ye after their works.
 
-Homily by S. Jerome, Priest, Comm. on Matt. Bk. 4. Ch. 23
+~Homily by S. Jerome, Priest, Comm. on Matt. Bk. 4. Ch. 23
 
 Who is gentler, who is kinder, than the Lord? He is tempted by the Pharisees, they are destroyed by their own craftiness, and according to the Psalmist, God shall suddenly shoot at them with a swift arrow, that they shall be wounded: and nevertheless, because of the honour of their name and priesthood, he urges the people to be subject unto them, and to take heed, not of their works, but of their teaching.
 
@@ -458,7 +458,7 @@ They make broad their phylacteries; and enlarge the borders of their garments, a
 !Matt. 20:17, 18
 Jesus going up to Jerusalem took the twelve disciples apart in the way, and said unto them, Behold, we go up to Jerusalem; and the Son of man shall be betrayed unto the chief priests and unto the scribes, and they shall condemn him to death.
 
-Homily by S. Ambrose, Bishop, On the Faith. Bk. 5. To Gratian
+~Homily by S. Ambrose, Bishop, On the Faith. Bk. 5. To Gratian
 
 Consider what it was that the mother of Zebedee's children was asking with and for her sons: for she is a mother indeed, so excessively anxious for the honour of her sons, but then she is totally unaware of the measure of her requests. And remember that she is a mother advanced in years, fervent in piety, and deprived of the comfort which at this time she would normally receive from the help and support of her grown children: she endures their absence from her, and prefers, rather than her own desires, her sons' reward for following Christ. For it was these sons, who, at the Lord's first call (as we read) left their nets and their father, and followed him.
 
@@ -484,7 +484,7 @@ Christ was mindful of the love of the mother, of her who would be consoled in he
 !Luke 16:19
 Jesus said unto the Pharisees: There was a certain rich man, which was clothed in purple and fine linen, and fared sumptuously every day.
 
-Homily by S. Gregory the Great, Hom. 40 on the Gospels
+~Homily by S. Gregory the Great, Hom. 40 on the Gospels
 
 Who, beloved brethren, who is meant by this rich man, which was clothed in purple and fine linen, and fared sumptuously every day, but the Jewish people, who kept the outward observances of religion, and who used the privileges of the law that they had received for their own consolation, and not for the common good? Whom, again, does Lazarus, full of sores, figuratively represent, but the Gentile nations? For when they were converted to God they were not ashamed to confess their sins, and so these were the sores in their skin. Indeed, it is through sores in the skin that poison is drawn from within the body, and breaks out.
 
@@ -510,7 +510,7 @@ The teaching of the law made them proud instead of loving, as though they were p
 !Matt. 21:33
 Jesus spake this parable unto the multitudes of the Jews: There was a certain householder, which planted a vineyard.
 
-Homily by S. Ambrose, Bishop, Bk. 9 on Luke Ch. 20
+~Homily by S. Ambrose, Bishop, Bk. 9 on Luke Ch. 20
 
 Many and various are the meanings derived from the term, Vineyard: but Isaiah recorded clearly that the vineyard of the Lord of hosts is the house of Israel. Who but God planted this vineyard? He it is who let it out to husbandmen and went into a far country: not that God went from place to place, he who is always present everywhere. But he is more readily present to the careful, and absent from the careless. He was away for a long time, lest he should seem too insistent in his demands. For the more generous the liberality, the more inexcusable is perversity.
 
@@ -536,7 +536,7 @@ He built a tower, raising, as it were, the spire of the law: and this vineyard t
 !Luke 15:11, 12
 Jesus spake this parable unto the scribes and Pharisees: A certain man had two sons: and the younger of them said to his father, Father, give me the portion of goods that falleth to me.
 
-Homily by S. Ambrose, Bishop, Bk. 7 on Luke Ch. 16
+~Homily by S. Ambrose, Bishop, Bk. 7 on Luke Ch. 16
 
 Notice that the divine patrimony is given to those that ask it. Neither think the father to blame in giving it to his younger son. For there is no weakness of age in the kingdom of God, nor does faith decline with years. And he who asked considered himself worthy to receive. Would that he had never gone away from his father, then had he never known the drawback of his age. Then leaving his father's house, he took his journey into a far country, and began to be in want. It is well said that he wasted his patrimony, he who withdrew from the Church.
 
