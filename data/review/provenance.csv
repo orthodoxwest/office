@@ -2684,7 +2684,7 @@ proper/dedication-st-michael/chapter-none,2f8f69e65882,diurnal,,611,verified,cla
 proper/dedication-st-michael/chapter-sext,47ac1a5ea252,diurnal,,611,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the codex attestation of 2026-09-13: Word-for-word after normalization
 proper/dedication-st-michael/collect,2ff2a2a5f57a,Monastic Diurnal.pdf,proper/dedication-st-michael/collect,610,verified,codex,2026-09-26,Direct page-image reading; normalized wording also agrees with independent Sonnet reading.
 proper/dedication-st-michael/hymn-lauds,403bc4b1bffd,Monastic Diurnal.pdf,proper/dedication-st-michael/hymn-lauds,"609, 610",verified,codex,2026-09-26,Direct page-image reading; normalized wording also agrees with independent Sonnet reading.
-proper/dedication-st-michael/hymn-matins,51df00e7304d,St. Benedict Breviary.pdf,,987,verified,gemini,2026-12-03,
+proper/dedication-st-michael/hymn-matins,41aaae3ac200,St. Benedict Breviary.pdf,,987,verified,claude,2026-12-03,
 proper/dedication-st-michael/hymn-vespers,b2768a650553,Monastic Diurnal.pdf,proper/dedication-st-michael/hymn-vespers,608,verified,codex,2026-09-26,Direct page-image reading; normalized wording also agrees with independent Sonnet reading.
 proper/dedication-st-michael/invitatory,3015e86b0586,St. Benedict Breviary.pdf,,987,verified,claude,2026-12-03,
 proper/dedication-st-michael/lesson-ix,9d74846fd065,St. Benedict Breviary.pdf,,989-993,verified,gemini,2026-12-03,
