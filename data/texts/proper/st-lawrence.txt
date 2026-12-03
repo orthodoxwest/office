@@ -232,3 +232,7 @@ V. I have offered myself to God as a sacrifice in the odour of sweetness.
 R. I have been burned, thanks be to God.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. I have been burned, thanks be to God.
+
+[invitatory]
+# SOURCE: St. Benedict Breviary.pdf, p. 935 (S. Laurence, Invitatory)
+Blessed Laurence, Martyr of Christ, receiveth the crown of his triumph in heaven: * O come, let us worship the Lord.

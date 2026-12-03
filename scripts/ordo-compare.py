@@ -924,8 +924,11 @@ MATINS_FAMILIES = [
 # (131*)") points to, and of the seasons' own invitatories and hymns, by the key's ending.
 COMMON_PAGES = [((33, 42), "apostle"), ((88, 88), "holy-women"), ((114, 116), "bvm"),
                 ((127, 128), "martyr"), ((129, 130), "confessor"), ((131, 131), "virgin")]
-SEASON_PAGES = {"advent": 97, "advent-3": 125, "christmas": 150, "lent": 321, "easter": 399,
-                "paschal-feria": 428, "ascension": 452, "pentecost": 480}
+SEASON_PAGES = {
+    "advent": 97, "advent-3": 125, "christmas": 150, "epiphany": 217, "lent": 321,
+    "passiontide": 374, "easter": 399, "paschal-feria": 428, "ascension": 452,
+    "pentecost": 480, "trinity": 506, "corpus-christi": 519,
+}
 WEEKDAY_MATINS_RE = re.compile(
     r"(?:invitatory|hymn)-(?:sunday|monday|tuesday|wednesday|thursday|friday|saturday)")
 
@@ -1052,6 +1055,8 @@ def matins_family_matches(printed, key, page=None):
     if printed == "proper":
         if ours in ("", "weekday"):
             return False
+        if page is not None and page not in SEASON_PAGES.values():
+            return not key.startswith("ordinary/")
         season = re.sub(r"^.*/(?:invitatory|hymn)-", "", key)
         return page is None or season not in SEASON_PAGES or SEASON_PAGES[season] == page
     return ours == printed

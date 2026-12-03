@@ -289,3 +289,21 @@ If he was so mighty to aid those who called upon him before his martyrdom, how m
 
 [responsory-xii]
 @use proper/ss-peter-paul/responsory-xii
+
+[hymn-matins]
+# SOURCE: St. Benedict Breviary.pdf, p. 923 (S. Peter's Chains, Hymn)
+Quodcumque vinclis
+
+Whate'er thou bindest here on earth in punishment
+Likewise remaineth firmly bound in paradise;
+What thou dost loosen here by thine authority
+Over the heavens ever hath its liberty:
+When this world endeth, thou shalt judge eternally.
+
+Glory, O Father, be to thee eternally;
+Grace and dominion to the Son adorable;
+Unto the Spirit, honour and authority;
+Praise to the holy undivided Trinity,
+Praise everlasting through the ages infinite.
+
+Amen.

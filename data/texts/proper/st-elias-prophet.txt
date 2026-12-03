@@ -94,3 +94,7 @@ Behold, I will * send you Elias the Prophet, before the coming of the great and 
 [magnificat-antiphon]
 # SOURCE: elias-propers-july20.pdf, p. 3 (At II Vespers, Mag. Ant.)
 Elias took his mantle * and struck the waters, and they were divided hither and thither, and he and Eliseus passed over on dry ground; and Elias went up by a whirlwind into heaven.
+
+[invitatory]
+# SOURCE: elias-propers-july20.pdf, p. 1 (At Matins, Invit.)
+The Lord, the King of Prophets, * O come, let us worship.

@@ -185,40 +185,13 @@ R. Wherein the King of kings sitteth upon a starry throne.
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
 
+[invitatory]
+# SOURCE: St. Benedict Breviary.pdf, p. 943 (Assumption of S. Mary the Virgin, Invitatory)
+O come, let us worship the King of kings, * To-day hath he taken to himself in heaven his Virgin Mother.
+
 [hymn-matins]
-# SOURCE: St. Benedict Breviary.pdf, p. (29) (Western Rite Supplement, Assumption of S. Mary the Virgin, Hymn)
-Surge! Jam terris
-
-Rise, for fierce winter from the earth is banished,
-Gay are the meadows, carpeted with flowers,
-Thou, full of grace, who didst become Life's Bearer,
-Rise up, O Mary.
-
-Thou, lustrous lily, rising from the thorn bush,
-Bruisest Death's author, single in thy triumph,
-And from Life's tree, denied to guilty forebears,
-Life's fruit thou pluckest.
-
-Ark wrought from wood that ne'er can be corrupted,
-Containing manna whence that virtue floweth
-By which once more the bones of men long-buried
-Rise up enlivened.
-
-Obedient handmaid of the mind's dominion,
-Flesh that doth suffer no taint to destroy it;
-But as the spirit's partner for all ages
-Soars up to heaven.
-
-Rise up, seek heaven on thy loved one leaning,
-Take thou the diadem of twelve stars woven,
-Receive the song thy sons for thee are chanting,
-Calling thee blessed.
-
-O Highest Trinity, be praised for ever,
-Who didst bestow the crown on thee, O Virgin,
-And hast enthroned thee as our Queen, providing
-Thee as our Mother.
-Amen.
+# SOURCE: St. Benedict Breviary.pdf, p. 943 ("All is said from the Common of S. Mary the Virgin, p. 114* except for the following:")
+@use ordinary/matins/hymn-common-bvm
 
 [lesson-i]
 # SOURCE: St. Benedict Breviary.pdf, p. (29) (Western Rite Supplement, Assumption of S. Mary the Virgin, Lesson i)

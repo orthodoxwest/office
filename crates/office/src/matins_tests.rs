@@ -769,8 +769,10 @@ fn common_of_saints_invitatories_hymns_and_epiphany_octave_gospel() {
     assert!(mark_inv.text.contains("O come, let us worship, alleluia."));
     assert_eq!(kinds(&mark, ElementType::Hymn)[0].source_ref, "ordinary/matins/hymn-common-apostles-pt");
 
-    // Martyrs: out of Paschaltide vs. in Paschaltide (Paschal doxology).
-    assert_eq!(inv(8, 10), "ordinary/matins/invitatory-common-martyrs");
+    // Martyrs: out of Paschaltide vs. in Paschaltide (Paschal doxology); St. Laurence has proper invitatory (#1073).
+    assert_eq!(inv(6, 22), "ordinary/matins/invitatory-common-martyrs");
+    assert_eq!(hymn(6, 22), "ordinary/matins/hymn-common-martyr");
+    assert_eq!(inv(8, 10), "proper/st-lawrence/invitatory");
     assert_eq!(hymn(8, 10), "ordinary/matins/hymn-common-martyr");
     assert_eq!(inv(4, 23), "ordinary/matins/invitatory-common-martyrs-pt");
     assert_eq!(hymn(4, 23), "ordinary/matins/hymn-common-martyr-pt");
@@ -808,8 +810,9 @@ fn common_of_saints_invitatories_hymns_and_epiphany_octave_gospel() {
     assert_eq!(hymn(11, 11), "ordinary/matins/hymn-common-confessor");
     assert_eq!(inv(11, 9), "ordinary/matins/invitatory-common-dedication");
     assert_eq!(hymn(11, 9), "ordinary/matins/hymn-common-dedication");
-    assert_eq!(inv(9, 8), "ordinary/matins/invitatory-common-bvm");
+    assert_eq!(inv(9, 8), "proper/nativity-bvm/invitatory");
     assert_eq!(hymn(9, 8), "ordinary/matins/hymn-common-bvm");
+    assert_eq!(inv(11, 21), "ordinary/matins/invitatory-common-bvm");
     assert_eq!(inv(11, 1), "proper/all-saints/invitatory");
     assert_eq!(hymn(11, 1), "proper/all-saints/hymn-matins");
     assert_eq!(inv(11, 3), "proper/all-saints/invitatory");
@@ -1805,4 +1808,48 @@ fn octave_days_take_the_feasts_invitatory_and_hymn() {
         assert_eq!(first(d, ElementType::Invitatory), format!("ordinary/matins/invitatory-{feast}"), "{d}");
         assert_eq!(first(d, ElementType::Hymn), format!("ordinary/matins/hymn-{feast}"), "{d}");
     }
+}
+
+#[test]
+fn proper_feast_invitatories_and_hymns_override_psalter_and_commons() {
+    let first = |d: Date, kind| kinds(&compose(d, PrayerForm::Private).unwrap(), kind)[0].clone();
+
+    // Apparition of St. Michael (2026-05-08): Paschaltide proper invitatory + Sept 29 hymn.
+    assert_eq!(first(Date::new(2026, 5, 8), ElementType::Invitatory).source_ref, "proper/apparition-st-michael/invitatory");
+    assert_eq!(first(Date::new(2026, 5, 8), ElementType::Hymn).source_ref, "proper/apparition-st-michael/hymn-matins");
+
+    // Sanctoral proper invitatories & hymns (#1073).
+    assert_eq!(first(Date::new(2026, 2, 2), ElementType::Invitatory).source_ref, "proper/purification-bvm/invitatory");
+    assert_eq!(first(Date::new(2026, 2, 2), ElementType::Hymn).source_ref, "ordinary/matins/hymn-common-bvm");
+    assert_eq!(first(Date::new(2026, 3, 19), ElementType::Invitatory).source_ref, "proper/st-joseph/invitatory");
+    assert_eq!(first(Date::new(2026, 3, 19), ElementType::Hymn).source_ref, "proper/st-joseph/hymn-matins");
+    assert_eq!(first(Date::new(2026, 3, 21), ElementType::Invitatory).source_ref, "ordinary/matins/invitatory-common-confessors");
+    assert_eq!(first(Date::new(2026, 3, 21), ElementType::Hymn).source_ref, "proper/st-benedict/hymn-matins");
+    assert_eq!(first(Date::new(2026, 3, 25), ElementType::Invitatory).source_ref, "proper/annunciation/invitatory");
+    assert_eq!(first(Date::new(2026, 3, 25), ElementType::Hymn).source_ref, "ordinary/matins/hymn-common-bvm");
+    assert_eq!(first(Date::new(2026, 4, 29), ElementType::Hymn).source_ref, "proper/solemnity-st-joseph/hymn-matins");
+    assert_eq!(first(Date::new(2026, 6, 24), ElementType::Invitatory).source_ref, "proper/nativity-john-baptist/invitatory");
+    assert_eq!(first(Date::new(2026, 6, 24), ElementType::Hymn).source_ref, "proper/nativity-john-baptist/hymn-matins");
+    assert_eq!(first(Date::new(2026, 6, 25), ElementType::Invitatory).source_ref, "proper/nativity-john-baptist/invitatory");
+    assert_eq!(first(Date::new(2026, 6, 25), ElementType::Hymn).source_ref, "proper/nativity-john-baptist/hymn-matins");
+    assert_eq!(first(Date::new(2026, 6, 30), ElementType::Invitatory).source_ref, "proper/commemoration-st-paul-apostle/invitatory");
+    assert_eq!(first(Date::new(2026, 6, 30), ElementType::Hymn).source_ref, "proper/commemoration-st-paul-apostle/hymn-matins");
+    assert_eq!(first(Date::new(2026, 7, 2), ElementType::Invitatory).source_ref, "proper/visitation-bvm/invitatory");
+    assert_eq!(first(Date::new(2026, 7, 20), ElementType::Invitatory).source_ref, "proper/st-elias-prophet/invitatory");
+    assert_eq!(first(Date::new(2026, 8, 1), ElementType::Invitatory).source_ref, "ordinary/matins/invitatory-common-apostles");
+    assert_eq!(first(Date::new(2026, 8, 1), ElementType::Hymn).source_ref, "proper/chains-st-peter/hymn-matins");
+    assert_eq!(first(Date::new(2026, 8, 10), ElementType::Invitatory).source_ref, "proper/st-lawrence/invitatory");
+    assert_eq!(first(Date::new(2026, 8, 10), ElementType::Hymn).source_ref, "ordinary/matins/hymn-common-martyr");
+
+    // Assumption & Octave (Aug 15, 17): SBB p. 943 proper invitatory + Common BVM Quem terra hymn.
+    for d in [Date::new(2026, 8, 15), Date::new(2026, 8, 17)] {
+        assert_eq!(first(d, ElementType::Invitatory).source_ref, "proper/assumption-bvm/invitatory", "{d}");
+        let h = first(d, ElementType::Hymn);
+        assert_eq!(h.source_ref, "proper/assumption-bvm/hymn-matins", "{d}");
+        assert!(h.text.contains("The God whom earth"), "{d}: expected Common BVM Quem terra");
+    }
+
+    assert_eq!(first(Date::new(2026, 9, 15), ElementType::Invitatory).source_ref, "proper/seven-sorrows-bvm/invitatory");
+    assert_eq!(first(Date::new(2026, 10, 7), ElementType::Invitatory).source_ref, "proper/holy-rosary-bvm/invitatory");
+    assert_eq!(first(Date::new(2026, 10, 7), ElementType::Hymn).source_ref, "proper/holy-rosary-bvm/hymn-matins");
 }
