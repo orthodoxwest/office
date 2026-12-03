@@ -119,7 +119,7 @@ JANUARY
            Vespers w · I fol. (St Maurus, Abbot) · Mag. O most blessed of men! · No Suff.
                Com. St Hilary, Bishop, Confessor & Doctor ("O Teacher right excellent")
  15  Fri  L  St Maurus, Abbot                           [gd]  w
-           Matins  XII Lessons · Te Deum · Invit. "The Lord, the King of the Confessors"
+           Matins  XII Lessons · Te Deum · Invit. "The Lord, the King of the Confessors" · Hymn Puellus Placidus, quem pater obtulit
            Lauds   w · Ben. O most blessed of men! · No Preces · No Suff.
            Hours   No Preces
            Vespers w · II prec. · Mag. To-day holy Maurus · No Suff.
@@ -147,7 +147,7 @@ JANUARY
  18  Mon     Chair of St Peter in Rome                  [gd]  w
            St Paul (com)
            St Prisca of Rome, Virgin Martyr (com)
-           Matins  XII Lessons · Te Deum · Invit. "Thou art the shepherd of the sheep, O chief…"
+           Matins  XII Lessons · Te Deum · Invit. "Thou art the shepherd of the sheep, O chief…" · Hymn Quodcumque in orbe
            Lauds   w · Ben. Whatsoever · No Preces · No Suff.
                Com. St Paul ("O holy Apostle Paul")
                Com. St Prisca of Rome, Virgin Martyr ("The kingdom of heaven")
@@ -205,7 +205,7 @@ JANUARY
                Com. St Timothy, Bishop & Martyr ("Whosoever will come after me")
  25  Mon     Conversion of St Paul                      [gd]  w
            St Peter (com)
-           Matins  XII Lessons · Te Deum · Invit. "For the conversion of the Doctor of the Gentiles"
+           Matins  XII Lessons · Te Deum · Invit. "For the conversion of the Doctor of the Gentiles" · Hymn Doctor egregie Paule
            Lauds   w · Ben. Ye which have followed me · No Preces · No Suff.
                Com. St Peter ("Thou art the shepherd of the sheep, O chief…")
            Hours   No Preces
@@ -975,7 +975,7 @@ MAY
            Hours   Preces
            Vespers r · I fol. (St Venantius, Martyr) · Mag. Light perpetual · No Suff.
  18  Tue     St Venantius, Martyr                       [d]   r
-           Matins  I Lesson · Invit. "Let the Saints be joyful in the Lord"
+           Matins  I Lesson · Invit. "Let the Saints be joyful in the Lord" · Hymn Athleta Christi nobilis
            Lauds   r · Ben. Daughters of Jerusalem · No Preces · No Suff.
            Hours   No Preces
            Vespers w · I fol. (Solemnity of St Joseph, Spouse of the Blessed Virgin Mary) · Mag. When Mary · No Suff.
@@ -1471,7 +1471,7 @@ JULY
            Hours   Preces
            Vespers w · I fol. (St Mary Magdalene, Penitent) · Mag. A woman · No Suff.
  22  Thu     St Mary Magdalene, Penitent                [gd]  w
-           Matins  XII Lessons · Te Deum · Invit. "For the witness of blessed Mary Magdalene"
+           Matins  XII Lessons · Te Deum · Invit. "For the witness of blessed Mary Magdalene" · Hymn Nardo Maria pistico
            Lauds   w · Ben. Mary therefore · No Preces · No Suff.
            Hours   No Preces
            Vespers w · II prec. · Mag. A woman · No Suff.
@@ -1882,7 +1882,7 @@ SEPTEMBER
  15  Wed  L§ Seven Sorrows of the B.V.M.                [2cl] w
            Ember Wednesday in September (f2)
            St Nicomedes, Martyr (com)
-           Matins  XII Lessons · Te Deum · Invit. "Holy Mary, Virgin Mother of God"
+           Matins  XII Lessons · Te Deum · Invit. "Holy Mary, Virgin Mother of God" · Hymn O quot undis lacrimarum
            Lauds   w · Ben. Come ye · No Preces · No Suff.
                Com. Ember Wednesday in September ("This kind")
                Com. St Nicomedes, Martyr ("He that hateth his life")
@@ -2065,7 +2065,7 @@ OCTOBER
            Vespers w · I fol. (Motherhood of the B.V.M.) · Mag. With peaceful joy · No Suff.
                Com. XVI Sunday after Pentecost ("When thou art bidden to")
  11  Mon     Motherhood of the B.V.M.                   [2cl] w
-           Matins  XII Lessons · Te Deum · Invit. "Let us celebrate the Maternity of the blessed Virgin…"
+           Matins  XII Lessons · Te Deum · Invit. "Let us celebrate the Maternity of the blessed Virgin…" · Hymn Caelo Redemptor praetulit
            Lauds   w · Ben. O holy Mary · No Preces · No Suff.
            Hours   No Preces
            Vespers w · II prec. · Mag. Thy Motherhood · No Suff.

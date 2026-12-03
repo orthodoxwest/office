@@ -117,6 +117,7 @@ Let us celebrate the Maternity of the blessed Virgin Mary, * Let us worship Chri
 [hymn-matins]
 # SOURCE: St. Benedict Breviary.pdf, Western Rite Supplement p. (35) (Maternity of S. Mary the Virgin, Hymn)
 Caelo Redemptor praetulit
+
 From heaven of old the Redeemer chose
 The blessed Virgin's holy womb
 From whence, assuming mortal flesh,

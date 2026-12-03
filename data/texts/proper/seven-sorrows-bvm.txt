@@ -287,6 +287,7 @@ R. Thanks be to God.
 [hymn-matins]
 # SOURCE: St. Benedict Breviary.pdf, p. 979 (Seven Sorrows of S. Mary the Virgin, Hymn)
 O quot undis lacrimarum
+
 What a flood of tears and sorrow,
 What an agony of pain,
 Overwhelmed the mourning Mother,

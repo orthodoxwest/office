@@ -233,79 +233,79 @@ Consider Matthew’s wisdom in not concealing the names of those who had the fir
 # SOURCE: St. Benedict Breviary.pdf, p. 929 (Transfiguration, Responsory i)
 R. Arise, shine, O Jerusalem, for thy light is come, * And the glory of the Lord is risen upon thee.
 V. And the Gentiles shall come to thy light, and kings to the brightness of thy rising.
-R. And the.
+R. And the glory of the Lord is risen upon thee.
 
 [responsory-ii]
 # SOURCE: St. Benedict Breviary.pdf, p. 929 (Transfiguration, Responsory ii)
 R. The Holy Ghost is shown forth in the bright cloud, and the voice of the Father is heard: * This is my beloved Son, in whom I am well pleased; hear ye him.
 V. There came a cloud, and the voice of the Father, saying.
-R. This is.
+R. This is my beloved Son, in whom I am well pleased; hear ye him.
 
 [responsory-iii]
 # SOURCE: St. Benedict Breviary.pdf, p. 929 (Transfiguration, Responsory iii)
 R. Behold what manner of love the Father hath bestowed upon us, * That we should be called the sons of God.
 V. We know that when he shall appear, we shall be like him, for we shall see him as he is.
-R. That we should.
+R. That we should be called the sons of God.
 
 [responsory-iv]
 # SOURCE: St. Benedict Breviary.pdf, p. 929-930 (Transfiguration, Responsory iv)
 R. Jesus taketh Peter, James, and John his brother, * And bringeth them up into an high mountain apart, and was transfigured before them.
 V. That beholding his Passion, they might not be dismayed, but might be confirmed in a stronger faith.
-R. And bringeth.
+R. And bringeth them up into an high mountain apart, and was transfigured before them.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. And bringeth.
+R. And bringeth them up into an high mountain apart, and was transfigured before them.
 
 [responsory-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 930 (Transfiguration, Responsory v)
 R. They shall be satisfied with the plenteousness of thy house: * And thou shalt give them drink of thy pleasures, as out of the river.
 V. For with thee is the well of life: and in thy light shall we see light.
-R. And thou shalt.
+R. And thou shalt give them drink of thy pleasures, as out of the river.
 
 [responsory-vi]
 # SOURCE: St. Benedict Breviary.pdf, p. 931 (Transfiguration, Responsory vi)
 R. Master, it is good for us to be here: * Let us make here three tabernacles; one for thee, and one for Moses, and one for Elias.
 V. For he wist not what to say.
-R. Let us.
+R. Let us make here three tabernacles; one for thee, and one for Moses, and one for Elias.
 
 [responsory-vii]
 # SOURCE: St. Benedict Breviary.pdf, p. 931 (Transfiguration, Responsory vii)
 R. But if the ministration of death, written and engraven in stones, was glorious, so that the children of Israel could not steadfastly behold the face of Moses for the glory of his countenance; which glory was to be done away: * How shall not the ministration of the spirit be rather glorious?
 V. For this man is counted worthy of more glory than Moses, inasmuch as he who hath builded the house hath more honour than the house.
-R. How shall.
+R. How shall not the ministration of the spirit be rather glorious?
 
 [responsory-viii]
 # SOURCE: St. Benedict Breviary.pdf, p. 931 (Transfiguration, Responsory viii)
 R. On this day the Lord Jesus, taking with him three disciples, went up alone into an high mountain to pray, and as he prayed he was transfigured before them, and his face did shine as the sun, * And his raiment was white as the light.
 V. That he might have also the testimony of the law and of the prophets, Moses and Elias appeared in glory.
-R. And his.
+R. And his raiment was white as the light.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. And his.
+R. And his raiment was white as the light.
 
 [responsory-ix]
 # SOURCE: St. Benedict Breviary.pdf, p. 932 (Transfiguration, Responsory ix)
 R. God hath called us with an holy calling, according to his grace which is now made manifest, * By the appearing of our Saviour Jesus Christ.
 V. Who hath abolished death, and hath brought life and immortality to light.
-R. By the.
+R. By the appearing of our Saviour Jesus Christ.
 
 [responsory-x]
 # SOURCE: St. Benedict Breviary.pdf, p. 932 (Transfiguration, Responsory x)
 R. God who commanded the light to shine out of darkness, hath shined in our hearts, * To give the light of the knowledge of the glory of God in the face of Jesus Christ.
 V. Unto the godly there ariseth up light in the darkness, he is merciful, loving and righteous.
-R. To give.
+R. To give the light of the knowledge of the glory of God in the face of Jesus Christ.
 
 [responsory-xi]
 # SOURCE: St. Benedict Breviary.pdf, p. 932-933 (Transfiguration, Responsory xi)
 R. And as they came down from the mountain, Jesus charged them, saying, Tell the vision to no man, * Until the Son of man be risen again from the dead.
 V. Lest his death should be prevented through the making known of this vision to the people.
-R. Until.
+R. Until the Son of man be risen again from the dead.
 
 [responsory-xii]
 # SOURCE: St. Benedict Breviary.pdf, p. 933 (Transfiguration, Responsory xii)
 R. As he prayed the fashion of his countenance was altered, and his raiment was white and glistering: * And there talked with him two men which were Moses and Elias, who appeared in glory.
 V. They spake of his decease which he should accomplish at Jerusalem.
-R. And there.
+R. And there talked with him two men which were Moses and Elias, who appeared in glory.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. And there.
+R. And there talked with him two men which were Moses and Elias, who appeared in glory.
 
 [invitatory]
 # SOURCE: St. Benedict Breviary.pdf, p. 928 (Transfiguration of Our Lord Jesus Christ, Invitatory)

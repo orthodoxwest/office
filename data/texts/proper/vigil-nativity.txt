@@ -238,9 +238,9 @@ Joseph, thou son of David, fear not to take unto thee Mary thy wife. As we have 
 # SOURCE: St. Benedict Breviary.pdf, p. 148 (Christmas Eve on Sunday, Responsory xii)
 R. Unto us shall a Child be born, and his name shall be called the Mighty God. He shall sit upon the throne of his father David, and shall reign, * And the government shall be upon his shoulder.
 V. Of the increase of his government and peace there shall be no end.
-R. And the.
+R. And the government shall be upon his shoulder.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. And the.
+R. And the government shall be upon his shoulder.
 
 [invitatory]
 # SOURCE: St. Benedict Breviary.pdf, pp. 146-147 (Vigil of the Nativity of Our Lord)

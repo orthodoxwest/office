@@ -187,6 +187,7 @@ A woman * in the city which was a sinner, when she knew that Jesus sat at meat i
 [hymn-matins]
 # SOURCE: St. Benedict Breviary.pdf, p. 909 (S. Mary Magdalene, Hymn at Matins: Nardo Maria pistico)
 Nardo Maria pistico
+
 The Lord's dear feet did Mary lave
 With her own tears; her hair she gave
 To wipe them dry; and then she poured

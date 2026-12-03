@@ -248,6 +248,8 @@ R. The mouth.
 
 [hymn-matins]
 # SOURCE: St. Benedict Breviary.pdf, p. 696 (S. Maurus, Hymn)
+Puellus Placidus, quem pater obtulit
+
 In childhood Placidus was by his father given;
 Thus offered, he himself did freely yield to God.
 Since first he came, he ever shone with wondrous grace,

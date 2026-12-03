@@ -148,7 +148,7 @@ Now the serpent was more subtil than any beast of the field which the Lord God h
 # SOURCE: St. Benedict Breviary.pdf, p. 685 (Conception B.V.M., Responsory i)
 R. By one man sin entered into the world, in whom all have sinned. * Fear not, Mary: for thou hast found favour with God.
 V. The Lord hath delivered thy soul from death, yea, the Lord was thine upholder against thine enemy.
-R. Fear.
+R. Fear not, Mary: for thou hast found favour with God.
 
 [lesson-ii]
 # SOURCE: St. Benedict Breviary.pdf, p. 685 (Conception B.V.M., Lesson ii)
@@ -158,7 +158,7 @@ And when the woman saw that the tree was good for food, and that it was pleasant
 # SOURCE: St. Benedict Breviary.pdf, p. 685 (Conception B.V.M., Responsory ii)
 R. Come unto me, all ye that be desirous of me, * And I will tell you what God hath done for my soul.
 V. The Lord liveth, who hath fulfilled in me his mercy.
-R. And I.
+R. And I will tell you what God hath done for my soul.
 
 [lesson-iii]
 # SOURCE: St. Benedict Breviary.pdf, p. 685 (Conception B.V.M., Lesson iii)
@@ -168,7 +168,7 @@ And the Lord God called unto Adam, and said unto him, Where art thou? And he sai
 # SOURCE: St. Benedict Breviary.pdf, p. 685 (Conception B.V.M., Responsory iii)
 R. My beloved is white like snow in Lebanon, her lips drop as the honeycomb: * Honey and milk are under her tongue.
 V. Come with me from Lebanon, my spouse, come and thou shalt be crowned with a crown of grace.
-R. Honey.
+R. Honey and milk are under her tongue.
 
 [lesson-iv]
 # SOURCE: St. Benedict Breviary.pdf, p. 685-686 (Conception B.V.M., Lesson iv)
@@ -178,9 +178,9 @@ And the Lord God said unto the serpent, Because thou hast done this, thou art cu
 # SOURCE: St. Benedict Breviary.pdf, p. 686 (Conception B.V.M., Responsory iv)
 R. God chose Mary, and forechose her, and created her in the Holy Ghost. * Therefore no defilement touched her.
 V. The Lord gave Mary the defence of his salvation, and upheld her with his right hand.
-R. Therefore.
+R. Therefore no defilement touched her.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. Therefore.
+R. Therefore no defilement touched her.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 686-687 (Conception B.V.M., Lessons v & vi)
@@ -193,7 +193,7 @@ Verily she is full, because, whereas to others it is given in part, into Mary th
 # SOURCE: St. Benedict Breviary.pdf, p. 686 (Conception B.V.M., Responsory v)
 R. I came out of the mouth of the Most High; he created me from the beginning before the world, and I shall never fail. I made the unfailing light to arise in the heavens. * When there were no depths I was brought forth.
 V. For the Lord created me in righteousness, and held my hand and preserved me.
-R. When there.
+R. When there were no depths I was brought forth.
 
 [lesson-vi]
 # SOURCE: St. Benedict Breviary.pdf, p. 687 (Conception B.V.M., Lesson vii)
@@ -203,7 +203,7 @@ Not undeservedly is she called to come from Lebanon, for Lebanon means shining w
 # SOURCE: St. Benedict Breviary.pdf, p. 687 (Conception B.V.M., Responsory vi)
 R. There can no defiled thing fall into her: * She is the brightness of the everlasting light, the unspotted mirror of the power of God.
 V. For she is more beautiful than the sun: being compared with the light, she is found before it.
-R. She is.
+R. She is the brightness of the everlasting light, the unspotted mirror of the power of God.
 
 [lesson-vii]
 # SOURCE: St. Benedict Breviary.pdf, p. 687-688 (Conception B.V.M., Lesson viii)
@@ -213,7 +213,7 @@ Verily it was a new thing, and a new manifestation of power surpassing all new t
 # SOURCE: St. Benedict Breviary.pdf, p. 687 (Conception B.V.M., Responsory vii)
 R. There appeared a great wonder in heaven: a woman clothed with the sun, and the moon under her feet, * And upon her head a crown of twelve stars.
 V. The Lord hath clothed her with the garments of salvation, with the robe of righteousness, and as a bride hath he adorned her with jewels.
-R. And upon.
+R. And upon her head a crown of twelve stars.
 
 [lesson-viii]
 # SOURCE: St. Benedict Breviary.pdf, Western Rite Supplement p. (17) (Conception B.V.M., Lesson viii)
@@ -224,9 +224,9 @@ The Orthodox Church, highly exalting the Mother of God in its hymns of praise, d
 # SOURCE: St. Benedict Breviary.pdf, p. 688 (Conception B.V.M., Responsory viii)
 R. O magnify the Lord with me, * For the mercy of the Lord is great upon me.
 V. The prince of this world hath nothing in me.
-R. For the.
+R. For the mercy of the Lord is great upon me.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. For the.
+R. For the mercy of the Lord is great upon me.
 
 [lesson-ix]
 # SOURCE: St. Benedict Breviary.pdf, p. 688 (Conception B.V.M., Lesson ix)
@@ -240,7 +240,7 @@ Hail, Mary, full of grace, holier than the saints, higher than the heavens, more
 # SOURCE: St. Benedict Breviary.pdf, p. 688 (Conception B.V.M., Responsory ix)
 R. A garden inclosed is my sister, my spouse, a spring shut up, a fountain sealed. * O Mary, thy plants are an orchard of pomegranates, with pleasant fruits.
 V. Open to me, my sister, my love, my dove, my undefiled.
-R. O Mary.
+R. O Mary, thy plants are an orchard of pomegranates, with pleasant fruits.
 
 [lesson-x]
 # SOURCE: St. Benedict Breviary.pdf, p. 688-689 (Conception B.V.M., Lesson x)
@@ -250,7 +250,7 @@ Hail, holy edifice, spotless and purest palace of God the highest King, decked a
 # SOURCE: St. Benedict Breviary.pdf, p. 689 (Conception B.V.M., Responsory x)
 R. My soul doth magnify the Lord: * For he that is mighty hath done to me great things, and holy is his Name.
 V. For, behold, from henceforth all generations shall call me blessed.
-R. For he.
+R. For he that is mighty hath done to me great things, and holy is his Name.
 
 [lesson-xi]
 # SOURCE: St. Benedict Breviary.pdf, p. 689 (Conception B.V.M., Lesson xi)
@@ -260,7 +260,7 @@ O most pure Virgin, worthy of all praise and service, gift devoted to God and su
 # SOURCE: St. Benedict Breviary.pdf, p. 689 (Conception B.V.M., Responsory xi)
 R. Who is so great a God as our God? * God forechose me, and made my way stainless.
 V. My spirit hath rejoiced in God my Saviour.
-R. God forechose.
+R. God forechose me, and made my way stainless.
 
 [lesson-xii]
 # SOURCE: St. Benedict Breviary.pdf, p. 689-690 (Conception B.V.M., Lesson xii)
@@ -270,6 +270,6 @@ Clothe priests with righteousness and the joy of a pure and true faith. For rule
 # SOURCE: St. Benedict Breviary.pdf, p. 690 (Conception B.V.M., Responsory xii)
 R. The Lord sheweth us the holy city Jerusalem, having the brightness of God: * And her light is like a stone most precious, as clear as crystal.
 V. The Lord hath desired the daughter of Jerusalem, adorned with her jewels.
-R. And her.
+R. And her light is like a stone most precious, as clear as crystal.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. And her.
+R. And her light is like a stone most precious, as clear as crystal.

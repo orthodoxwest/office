@@ -313,9 +313,9 @@ R. Ye seek Jesus; he is not here; for he is risen, as he said, he goeth before y
 # SOURCE: St. Benedict Breviary.pdf, p. 403 (Sunday of the Resurrection, Responsory iv)
 R. The good Shepherd is risen, who hath laid down his life for the sheep, and hath vouchsafed to die for his flock, * Alleluia, alleluia, alleluia.
 V. For Christ our Passover is sacrificed for us.
-R. Alleluia.
+R. Alleluia, alleluia, alleluia.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. Alleluia.
+R. Alleluia, alleluia, alleluia.
 
 [lesson-v]
 # SOURCE: St. Benedict Breviary.pdf, p. 407 (Sunday of the Resurrection, Lesson v; Sermon by S. Gregory Nazianzen, Bishop, Sermon on Easter)

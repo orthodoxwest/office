@@ -1430,13 +1430,13 @@ ordinary/matins/short-lesson-saturday,4ab722d01377,King James Version (1611),sho
 ordinary/matins/short-lesson-thursday,c2af3a7eef32,King James Version (1611),short-lesson-thursday,Matins,verified,reviewer,2026-12-01,"King James Version Apocrypha (1611), Wisdom 3:9; St. Benedict Breviary p. 68"
 ordinary/matins/short-lesson-tuesday,c75dd6e06015,King James Version (1611),short-lesson-tuesday,Matins,verified,reviewer,2026-12-01,"King James Version (1611), Proverbs 3:19-20; St. Benedict Breviary p. 47"
 ordinary/matins/short-lesson-wednesday,d464fabed8d7,King James Version (1611),short-lesson-wednesday,Matins,verified,reviewer,2026-12-01,"King James Version Apocrypha (1611), Wisdom 1:1-2; St. Benedict Breviary p. 56"
-ordinary/matins/short-responsory-friday,0b21c94d4feb,1662 Book of Common Prayer,short-responsory-friday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 89:1; St. Benedict Breviary p. 79)
-ordinary/matins/short-responsory-monday,11e0de89ffed,1662 Book of Common Prayer,short-responsory-monday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 34:1; St. Benedict Breviary p. 33)
-ordinary/matins/short-responsory-paschal,258f34e9d020,St. Benedict Breviary.pdf,,429,verified,gemini,2026-12-03,
-ordinary/matins/short-responsory-saturday,82001e896b83,1662 Book of Common Prayer,short-responsory-saturday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 102:1; St. Benedict Breviary p. 89)
-ordinary/matins/short-responsory-thursday,204857e5ffe7,1662 Book of Common Prayer,short-responsory-thursday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 81:1; St. Benedict Breviary p. 68)
-ordinary/matins/short-responsory-tuesday,514840734b76,1662 Book of Common Prayer,short-responsory-tuesday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 54:1; St. Benedict Breviary p. 47)
-ordinary/matins/short-responsory-wednesday,08be9354797c,1662 Book of Common Prayer,short-responsory-wednesday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 71:1; St. Benedict Breviary p. 56)
+ordinary/matins/short-responsory-friday,a8b4afaf1b5e,1662 Book of Common Prayer,,Matins,verified,claude,2026-12-03,Gloria verse given without the stray * (the book prints the Gloria plainly; the * belongs to the Diurnal's sung form).
+ordinary/matins/short-responsory-monday,4a0c08aafd22,1662 Book of Common Prayer,,Matins,verified,claude,2026-12-03,Gloria verse given without the stray * (the book prints the Gloria plainly; the * belongs to the Diurnal's sung form).
+ordinary/matins/short-responsory-paschal,68d99475c25c,St. Benedict Breviary.pdf,,429,verified,claude,2026-12-03,Gloria verse given without the stray * (the book prints the Gloria plainly; the * belongs to the Diurnal's sung form).
+ordinary/matins/short-responsory-saturday,e8120418b440,1662 Book of Common Prayer,,Matins,verified,claude,2026-12-03,Gloria verse given without the stray * (the book prints the Gloria plainly; the * belongs to the Diurnal's sung form).
+ordinary/matins/short-responsory-thursday,9a091dec75ea,1662 Book of Common Prayer,,Matins,verified,claude,2026-12-03,Gloria verse given without the stray * (the book prints the Gloria plainly; the * belongs to the Diurnal's sung form).
+ordinary/matins/short-responsory-tuesday,f4f754d49076,1662 Book of Common Prayer,,Matins,verified,claude,2026-12-03,Gloria verse given without the stray * (the book prints the Gloria plainly; the * belongs to the Diurnal's sung form).
+ordinary/matins/short-responsory-wednesday,2fd3551437bb,1662 Book of Common Prayer,,Matins,verified,claude,2026-12-03,Gloria verse given without the stray * (the book prints the Gloria plainly; the * belongs to the Diurnal's sung form).
 ordinary/matins/te-decet-laus,9296810b6db4,St. Benedict Breviary.pdf,,23,verified,claude,2026-12-03,"Metrical Te decet laus as printed after the Gospel (""Then follows the Hymn:""), read from the page image; replaces a prose translation that was not the Breviary's"
 ordinary/matins/tenebrae-closing-rubric,5db37bf73e47,Monastic Diurnal,tenebrae-closing-rubric,,verified,reviewer,2026-12-02,Sacred Triduum Tenebrae (Monastic Diurnal pp. 285-355)
 ordinary/matins/tenebrae-friday-ant-1,23f10fe27586,1662 Book of Common Prayer,tenebrae-friday-ant-1,,verified,reviewer,2026-12-02,Sacred Triduum Tenebrae (Monastic Diurnal pp. 285-355)
@@ -1661,7 +1661,7 @@ proper/advent-sunday-1/responsory-ii-monday,611ab2e1b0e6,St. Benedict Breviary.p
 proper/advent-sunday-1/responsory-ii-tuesday,d9a35ad0a3ac,St. Benedict Breviary.pdf,,107,verified,gemini,2026-12-02,
 proper/advent-sunday-1/responsory-ii-wednesday,4349e4180f31,St. Benedict Breviary.pdf,,108,verified,gemini,2026-12-02,
 proper/advent-sunday-1/responsory-iii,b4585be1d953,St. Benedict Breviary.pdf,,98-99,verified,gemini,2026-12-02,
-proper/advent-sunday-1/responsory-iii-friday,76be4d006825,St. Benedict Breviary.pdf,,111,verified,gemini,2026-12-02,
+proper/advent-sunday-1/responsory-iii-friday,69d15f40c3d2,St. Benedict Breviary.pdf,,111,verified,claude,2026-12-03,"Re-read from the page image (PDF p. 130): the respond's second cut mark falls before 'And deliver us', so the full repeat reads 'come and deliver us' and the Gloria takes 'And deliver us'."
 proper/advent-sunday-1/responsory-iii-tuesday,6facfad38451,St. Benedict Breviary.pdf,,107-108,verified,gemini,2026-12-02,
 proper/advent-sunday-1/responsory-iii-wednesday,5f024204478e,St. Benedict Breviary.pdf,,108-109,verified,gemini,2026-12-02,
 proper/advent-sunday-1/responsory-iv,c6909fd4b9ac,St. Benedict Breviary.pdf,,99,verified,gemini,2026-12-02,
@@ -2118,18 +2118,18 @@ proper/assumption-bvm/psalm-antiphon-2,35724bd00a5f,Monastic Diurnal.pdf,"Aug 15
 proper/assumption-bvm/psalm-antiphon-3,9f1d5a2758db,Monastic Diurnal.pdf,"August 15, Assumption, At Lauds, Ant. 3; PDF pages 633",589,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 589.
 proper/assumption-bvm/psalm-antiphon-4,b04f0eae69b0,diurnal,,589,verified,codex,2026-09-05,Word-for-word after normalization
 proper/assumption-bvm/psalm-antiphon-5,27047704d7b3,diurnal,,589,verified,codex,2026-09-17,Word-for-word after normalization
-proper/assumption-bvm/responsory-i,678695cc35f6,St. Benedict Breviary.pdf,,943,verified,gemini,2026-12-03,
-proper/assumption-bvm/responsory-ii,acf81309f747,St. Benedict Breviary.pdf,,944,verified,gemini,2026-12-03,
-proper/assumption-bvm/responsory-iii,5c933c4b1c58,St. Benedict Breviary.pdf,,944,verified,gemini,2026-12-03,
-proper/assumption-bvm/responsory-iv,a45ce108c642,St. Benedict Breviary.pdf,,944,verified,gemini,2026-12-03,
-proper/assumption-bvm/responsory-ix,d591ae3c1dd1,St. Benedict Breviary.pdf,,946,verified,gemini,2026-12-03,
-proper/assumption-bvm/responsory-v,43f3d62ed5ee,St. Benedict Breviary.pdf,,945,verified,gemini,2026-12-03,
-proper/assumption-bvm/responsory-vi,b53aa4afd018,St. Benedict Breviary.pdf,,945,verified,gemini,2026-12-03,
-proper/assumption-bvm/responsory-vii,719691cb5837,St. Benedict Breviary.pdf,,945,verified,gemini,2026-12-03,
-proper/assumption-bvm/responsory-viii,b306731aff0f,St. Benedict Breviary.pdf,,945-946,verified,gemini,2026-12-03,
-proper/assumption-bvm/responsory-x,52e13fe3df45,St. Benedict Breviary.pdf,,946,verified,gemini,2026-12-03,
-proper/assumption-bvm/responsory-xi,0260576d88a8,St. Benedict Breviary.pdf,,947,verified,gemini,2026-12-03,
-proper/assumption-bvm/responsory-xii,9cd55aa237e7,St. Benedict Breviary.pdf,,947,verified,gemini,2026-12-03,
+proper/assumption-bvm/responsory-i,bdd95270445d,St. Benedict Breviary.pdf,,943,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/assumption-bvm/responsory-ii,ea6a9d6794e9,St. Benedict Breviary.pdf,,944,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/assumption-bvm/responsory-iii,e52c075b7cf6,St. Benedict Breviary.pdf,,944,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/assumption-bvm/responsory-iv,2c65573381ca,St. Benedict Breviary.pdf,,944,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/assumption-bvm/responsory-ix,264d7bb09c5b,St. Benedict Breviary.pdf,,946,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/assumption-bvm/responsory-v,c87eff64beae,St. Benedict Breviary.pdf,,945,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/assumption-bvm/responsory-vi,9229519e7a95,St. Benedict Breviary.pdf,,945,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/assumption-bvm/responsory-vii,b6f355bbbe1f,St. Benedict Breviary.pdf,,945,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/assumption-bvm/responsory-viii,f20e8ba7e230,St. Benedict Breviary.pdf,,945-946,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/assumption-bvm/responsory-x,3c4e68b58efb,St. Benedict Breviary.pdf,,946,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/assumption-bvm/responsory-xi,71ec60af7806,St. Benedict Breviary.pdf,,947,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/assumption-bvm/responsory-xii,62f9e86f0b15,St. Benedict Breviary.pdf,,947,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
 proper/assumption-bvm/short-responsory-lauds,2dad3fb85c01,diurnal,,589,verified,codex,2026-09-17,Word-for-word after normalization
 proper/assumption-bvm/short-responsory-vespers,837a9407f08f,diurnal,,588,verified,codex,2026-09-17,Word-for-word after normalization
 proper/assumption-bvm/versicle-lauds,65002c4aac6d,Monastic Diurnal.pdf,"Aug 15 Assumption, At Lauds, V. after Hymn O gloriosa Domina; PDF pages 633",589,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes codex attestation citing draft archdiocesan Lauds book p. 528.
@@ -2152,18 +2152,18 @@ proper/beheading-john-baptist/psalm-antiphon-2,0b0791a0dbeb,Monastic Diurnal.pdf
 proper/beheading-john-baptist/psalm-antiphon-3,1674a6a94adf,Monastic Diurnal.pdf,"August 29, Beheading of St John Baptist, At Lauds, Ant. 3; PDF pages 638",594,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 594.
 proper/beheading-john-baptist/psalm-antiphon-4,27347f95cb3d,Monastic Diurnal.pdf,"August 29, Beheading of St John Baptist, At Lauds, Ant. 4; PDF pages 638",594,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 594.
 proper/beheading-john-baptist/psalm-antiphon-5,1309d6a58700,Monastic Diurnal.pdf,"August 29, Beheading of St John Baptist, At Lauds, Ant. 5; PDF pages 638",594,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 594.
-proper/beheading-john-baptist/responsory-i,8df050d00469,St. Benedict Breviary.pdf,,965,verified,gemini,2026-12-03,
-proper/beheading-john-baptist/responsory-ii,db0509f5a2db,St. Benedict Breviary.pdf,,965,verified,gemini,2026-12-03,
-proper/beheading-john-baptist/responsory-iii,db0027c4d053,St. Benedict Breviary.pdf,,965,verified,gemini,2026-12-03,
-proper/beheading-john-baptist/responsory-iv,06e6c45a4eff,St. Benedict Breviary.pdf,,965-966,verified,gemini,2026-12-03,
-proper/beheading-john-baptist/responsory-ix,c2ca31e6d16c,St. Benedict Breviary.pdf,,967,verified,gemini,2026-12-03,
-proper/beheading-john-baptist/responsory-v,96205db22b76,St. Benedict Breviary.pdf,,966,verified,gemini,2026-12-03,
-proper/beheading-john-baptist/responsory-vi,cc6975cd80c7,St. Benedict Breviary.pdf,,966,verified,gemini,2026-12-03,
-proper/beheading-john-baptist/responsory-vii,bcca23fc9438,St. Benedict Breviary.pdf,,966,verified,gemini,2026-12-03,
-proper/beheading-john-baptist/responsory-viii,69a7d0c888bf,St. Benedict Breviary.pdf,,967,verified,gemini,2026-12-03,
-proper/beheading-john-baptist/responsory-x,37637e228e18,St. Benedict Breviary.pdf,,967,verified,gemini,2026-12-03,
-proper/beheading-john-baptist/responsory-xi,a101f78159b0,St. Benedict Breviary.pdf,,968,verified,gemini,2026-12-03,
-proper/beheading-john-baptist/responsory-xii,b8df53fa0fa6,St. Benedict Breviary.pdf,,968,verified,gemini,2026-12-03,
+proper/beheading-john-baptist/responsory-i,ffdb1d77ec77,St. Benedict Breviary.pdf,,965,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/beheading-john-baptist/responsory-ii,bcc79f6592f7,St. Benedict Breviary.pdf,,965,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/beheading-john-baptist/responsory-iii,f905d3ff91fc,St. Benedict Breviary.pdf,,965,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/beheading-john-baptist/responsory-iv,b448d3b842ad,St. Benedict Breviary.pdf,,965-966,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/beheading-john-baptist/responsory-ix,f05c10fcc6eb,St. Benedict Breviary.pdf,,967,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/beheading-john-baptist/responsory-v,15cf83d7524e,St. Benedict Breviary.pdf,,966,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/beheading-john-baptist/responsory-vi,ad347d9e5423,St. Benedict Breviary.pdf,,966,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/beheading-john-baptist/responsory-vii,10a8654cca7e,St. Benedict Breviary.pdf,,966,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/beheading-john-baptist/responsory-viii,08be9a2b78ea,St. Benedict Breviary.pdf,,967,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/beheading-john-baptist/responsory-x,740000e60e14,St. Benedict Breviary.pdf,,967,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/beheading-john-baptist/responsory-xi,2aca2f2536a2,St. Benedict Breviary.pdf,,968,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/beheading-john-baptist/responsory-xii,8241365e2b39,St. Benedict Breviary.pdf,,968,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
 proper/chains-st-peter/benedictus-antiphon,da3f8f56db0b,diurnal,"St Peter’s Chains, At Lauds",579,verified,codex,2026-08-24,word-for-word from rendered printed page image; OCR witnesses DI-6912d65ec4cd-P0620-P0623
 proper/chains-st-peter/chapter-lauds,582ddada56e6,diurnal,"St Peter’s Chains, At Lauds",578,verified,codex,2026-08-24,word-for-word from rendered printed page image; OCR witness DI-6912d65ec4cd-P0622
 proper/chains-st-peter/chapter-none,21bae413cd1f,diurnal,"St Peter’s Chains, At None",579,verified,codex,2026-08-24,word-for-word from rendered printed page image; OCR witness DI-6912d65ec4cd-P0623
@@ -2223,7 +2223,7 @@ proper/chair-peter-rome/benedictus-antiphon,da3f8f56db0b,Supplement 1.pdf,,73,ve
 proper/chair-peter-rome/collect,3270107c1ce4,Supplement 1.pdf,,64,verified,gemini,2026-12-03,
 proper/chair-peter-rome/hymn-first-vespers,a6b9e8430092,Supplement 1.pdf,,64,verified,gemini,2026-12-03,
 proper/chair-peter-rome/hymn-lauds,c12f4219aca7,Supplement 1.pdf,,73,verified,gemini,2026-12-03,
-proper/chair-peter-rome/hymn-matins,a6b9e8430092,Supplement 1.pdf,,66,verified,gemini,2026-12-03,
+proper/chair-peter-rome/hymn-matins,5eac3f68a605,Supplement 1.pdf,,66,verified,claude,2026-12-03,Latin title added from the hymn's Roman Breviary incipit (the English translates it line for line); the Supplement 1 scan was not at hand to confirm its printed heading. English unchanged.
 proper/chair-peter-rome/hymn-vespers,a6b9e8430092,Supplement 1.pdf,,74-75,verified,gemini,2026-12-03,
 proper/chair-peter-rome/invitatory,5a8716d4a8c5,Supplement 1.pdf,,65,verified,gemini,2026-12-03,
 proper/chair-peter-rome/lesson-i,e1269641455d,Supplement 1.pdf,,66,verified,gemini,2026-12-03,
@@ -2523,18 +2523,18 @@ proper/conception-bvm/psalm-antiphon-2,b9342ed4fea3,diurnal,,448,verified,codex,
 proper/conception-bvm/psalm-antiphon-3,186b8def1aca,Monastic Diurnal.pdf,"Conception of the BVM, Lauds, Ant. 3; PDF pages 494",448,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes codex attestation citing draft archdiocesan Vespers book p. 245.
 proper/conception-bvm/psalm-antiphon-4,f7493e484f3a,diurnal,,448,verified,codex,2026-09-18,Word-for-word after normalization
 proper/conception-bvm/psalm-antiphon-5,3de5bfda7701,diurnal,,449,verified,codex,2026-09-18,Word-for-word after normalization
-proper/conception-bvm/responsory-i,c450acbbcc19,St. Benedict Breviary.pdf,,685,verified,gemini,2026-12-03,
-proper/conception-bvm/responsory-ii,5f0c1a7dfb96,St. Benedict Breviary.pdf,,685,verified,gemini,2026-12-03,
-proper/conception-bvm/responsory-iii,6b32d11daad3,St. Benedict Breviary.pdf,,685,verified,gemini,2026-12-03,
-proper/conception-bvm/responsory-iv,8fc77e1cf830,St. Benedict Breviary.pdf,,686,verified,gemini,2026-12-03,
-proper/conception-bvm/responsory-ix,beaeedf3009b,St. Benedict Breviary.pdf,,688,verified,gemini,2026-12-03,
-proper/conception-bvm/responsory-v,2320c972d425,St. Benedict Breviary.pdf,,686,verified,gemini,2026-12-03,
-proper/conception-bvm/responsory-vi,38d2f9a29a5c,St. Benedict Breviary.pdf,,687,verified,gemini,2026-12-03,
-proper/conception-bvm/responsory-vii,d689cd1ac6f6,St. Benedict Breviary.pdf,,687,verified,gemini,2026-12-03,
-proper/conception-bvm/responsory-viii,31c41c50d8d3,St. Benedict Breviary.pdf,,688,verified,gemini,2026-12-03,
-proper/conception-bvm/responsory-x,bc3a7df4215a,St. Benedict Breviary.pdf,,689,verified,gemini,2026-12-03,
-proper/conception-bvm/responsory-xi,d100cbd28777,St. Benedict Breviary.pdf,,689,verified,gemini,2026-12-03,
-proper/conception-bvm/responsory-xii,99c5df6ed571,St. Benedict Breviary.pdf,,690,verified,gemini,2026-12-03,
+proper/conception-bvm/responsory-i,6c4f05486f76,St. Benedict Breviary.pdf,,685,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/conception-bvm/responsory-ii,36985eb5c6ef,St. Benedict Breviary.pdf,,685,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/conception-bvm/responsory-iii,3859a4f8b45a,St. Benedict Breviary.pdf,,685,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/conception-bvm/responsory-iv,6902b6cbaf00,St. Benedict Breviary.pdf,,686,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/conception-bvm/responsory-ix,5ff17c3b6e39,St. Benedict Breviary.pdf,,688,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/conception-bvm/responsory-v,e40de6875245,St. Benedict Breviary.pdf,,686,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/conception-bvm/responsory-vi,ae80282cafe2,St. Benedict Breviary.pdf,,687,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/conception-bvm/responsory-vii,07a203219863,St. Benedict Breviary.pdf,,687,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/conception-bvm/responsory-viii,2e2eca4ffd8a,St. Benedict Breviary.pdf,,688,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/conception-bvm/responsory-x,c46b1a3ee5fd,St. Benedict Breviary.pdf,,689,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/conception-bvm/responsory-xi,323790d8820f,St. Benedict Breviary.pdf,,689,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/conception-bvm/responsory-xii,424ac3bf0c13,St. Benedict Breviary.pdf,,690,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
 proper/conception-bvm/short-responsory-lauds,50432ae9ce24,diurnal,,449,verified,codex,2026-09-18,Word-for-word after normalization
 proper/conception-bvm/short-responsory-vespers,4c99edeccad0,diurnal,,448,verified,codex,2026-09-18,Word-for-word after normalization
 proper/conception-bvm/versicle-lauds,2532ac9326a1,Monastic Diurnal.pdf,"Conception of the BVM, Lauds, V. after hymn; PDF pages 495",449,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes codex attestation citing draft archdiocesan Lauds book p. 367.
@@ -2546,7 +2546,7 @@ proper/conversion-st-paul/chapter-lauds,e18db150f77e,Monastic Diurnal.pdf,"Janua
 proper/conversion-st-paul/chapter-none,b4f654a53c8a,Monastic Diurnal.pdf,"January 25, At None, Chapter Acts 9:22; PDF pages 511",465,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 465.
 proper/conversion-st-paul/chapter-sext,453f7418e9a3,Monastic Diurnal.pdf,"January 25, At Sext, Chapter Acts 9:8, 9; PDF pages 511",465,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the claude attestation of 2026-09-29: Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 465.
 proper/conversion-st-paul/collect,b0f30c475c2a,Monastic Diurnal.pdf,"January 25, Collect; PDF pages 510",464,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 464.
-proper/conversion-st-paul/hymn-matins,1d873fc97367,St. Benedict Breviary.pdf,,708,verified,gemini,2026-12-03,
+proper/conversion-st-paul/hymn-matins,00cc6e26718c,St. Benedict Breviary.pdf,,708,verified,claude,2026-12-03,Latin title added as printed over the hymn on the same page; English unchanged.
 proper/conversion-st-paul/hymn-vespers,053bb252fcde,Monastic Diurnal.pdf,"Conversion of St Paul (Jan 25), I Vespers, Hymn Doctor egregie Paule; PDF pages 508, 509","462, 463",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes claude attestation citing draft archdiocesan Vespers book p. 262.
 proper/conversion-st-paul/invitatory,0d3a7d951d23,St. Benedict Breviary.pdf,,708,verified,gemini,2026-12-03,
 proper/conversion-st-paul/lesson-i,9fc9bd53332b,St. Benedict Breviary.pdf,,708-709,verified,gemini,2026-12-03,
@@ -2622,8 +2622,8 @@ proper/corpus-christi/collect-lauds,e215d7ae0432,Monastic Diurnal.pdf,"Corpus Ch
 proper/corpus-christi/hymn-lauds,53c731159356,Monastic Diurnal.pdf,"Corpus Christi, At Lauds, Hymn Verbum supernum prodiens; PDF pages 461, 462","415, 416",verified,claude,2026-09-29,Direct page-image review; corrected to the printed wording. Supersedes bwaldrep attestation citing Propers of Lauds & Vespers in the Octave of Corpus Christi.
 proper/corpus-christi/hymn-vespers,0aade2469ae2,Monastic Diurnal.pdf,"proper/corpus-christi/hymn-vespers; PDF pages 459, 460","413, 414",verified,claude,2026-11-19,"Direct page-image review. Two lines follow 00. Vespers for Saturdays & Major Feasts 2026 Jacob edit 06-30 v.29.pdf rather than the Diurnal: the last stanza's ""While unending ages run"" (Diurnal p. 414: ""While eternal ages run""; book p. 209) and ""Who from One with both is One"" (Diurnal: ""Who from Both with Both is One""; book p. 210, page image read)."
 proper/corpus-christi/lesson-ix,9352646ae848,St. Benedict Breviary.pdf,,529-530,verified,gemini,2026-12-02,
-proper/corpus-christi/lesson-v,4ed0438180c8,St. Benedict Breviary.pdf,,527,verified,gemini,2026-12-02,
-proper/corpus-christi/lesson-vi,bda6ac968ce2,St. Benedict Breviary.pdf,,527,verified,gemini,2026-12-02,
+proper/corpus-christi/lesson-v,01b777cbe479,St. Benedict Breviary.pdf,,527,verified,claude,2026-12-03,"Straight double quotes set as curly quotes, as elsewhere in the corpus; wording unchanged."
+proper/corpus-christi/lesson-vi,08c9b9e2ceb5,St. Benedict Breviary.pdf,,527,verified,claude,2026-12-03,"Straight double quotes set as curly quotes, as elsewhere in the corpus; wording unchanged."
 proper/corpus-christi/lesson-vii,5cb5951b9818,St. Benedict Breviary.pdf,,527,verified,gemini,2026-12-02,
 proper/corpus-christi/lesson-viii,6eafbc473829,St. Benedict Breviary.pdf,,528,verified,gemini,2026-12-02,
 proper/corpus-christi/lesson-x,871a8a34a752,St. Benedict Breviary.pdf,,530,verified,gemini,2026-12-02,
@@ -2669,22 +2669,22 @@ proper/dedication-our-lady-snows/lesson-vi,85304e7734fc,Supplement 1.pdf,,137-14
 proper/dedication-our-lady-snows/lesson-vii,4ddb47d22a87,Supplement 1.pdf,,137-143,verified,gemini,2026-12-03,
 proper/dedication-our-lady-snows/lesson-viii,7ec7aed66e26,Supplement 1.pdf,,137-143,verified,gemini,2026-12-03,
 proper/dedication-our-lady-snows/magnificat-antiphon-first,24075e6d546f,Monastic Diurnal.pdf,"Common of Feasts B.V.M., At I Vespers, Ant. on Magnificat (O holy Mary); PDF pages 778",65*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes claude attestation citing draft archdiocesan Vespers book p. 704.
-proper/dedication-our-lady-snows/responsory-i,c9d08c59495c,Supplement 1.pdf,,137-143,verified,gemini,2026-12-03,
-proper/dedication-our-lady-snows/responsory-ii,25e8cbf894cb,Supplement 1.pdf,,137-143,verified,gemini,2026-12-03,
-proper/dedication-our-lady-snows/responsory-iii,3a5dd3bd210e,Supplement 1.pdf,,137-143,verified,gemini,2026-12-03,
-proper/dedication-our-lady-snows/responsory-iv,c8a5f63dd756,Supplement 1.pdf,,137-143,verified,gemini,2026-12-03,
-proper/dedication-our-lady-snows/responsory-ix,c42bea72b48f,Supplement 1.pdf,,137-143,verified,gemini,2026-12-03,
-proper/dedication-our-lady-snows/responsory-v,037f9a25ffdc,Supplement 1.pdf,,137-143,verified,gemini,2026-12-03,
-proper/dedication-our-lady-snows/responsory-vi,bf381a7710f6,Supplement 1.pdf,,137-143,verified,gemini,2026-12-03,
-proper/dedication-our-lady-snows/responsory-vii,3d78416cba35,Supplement 1.pdf,,137-143,verified,gemini,2026-12-03,
-proper/dedication-our-lady-snows/responsory-viii,1f4b9bbe5a8b,Supplement 1.pdf,,137-143,verified,gemini,2026-12-03,
+proper/dedication-our-lady-snows/responsory-i,3ee2e47c1522,Supplement 1.pdf,,137-143,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/dedication-our-lady-snows/responsory-ii,b8c2f40faa88,Supplement 1.pdf,,137-143,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/dedication-our-lady-snows/responsory-iii,c2781fea815e,Supplement 1.pdf,,137-143,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/dedication-our-lady-snows/responsory-iv,03187e3f64b4,Supplement 1.pdf,,137-143,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/dedication-our-lady-snows/responsory-ix,e10f7b8733f2,Supplement 1.pdf,,137-143,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/dedication-our-lady-snows/responsory-v,a2f3e806bc30,Supplement 1.pdf,,137-143,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/dedication-our-lady-snows/responsory-vi,e953b32abecb,Supplement 1.pdf,,137-143,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/dedication-our-lady-snows/responsory-vii,48c3307e9caf,Supplement 1.pdf,,137-143,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/dedication-our-lady-snows/responsory-viii,b1682ecfc33b,Supplement 1.pdf,,137-143,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
 proper/dedication-st-michael/benedictus-antiphon,cef5614826dc,Monastic Diurnal.pdf,proper/dedication-st-michael/benedictus-antiphon,610,verified,codex,2026-09-26,Direct page-image reading; normalized wording also agrees with independent Sonnet reading.
 proper/dedication-st-michael/chapter-lauds,9bbd8a21779f,Monastic Diurnal.pdf,proper/dedication-st-michael/chapter-lauds,"609, 39",verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the codex attestation of 2026-09-26: Direct page-image reading; normalized wording matches the existing corpus. Chapter body and scripture reference read on the cited feast page; printed p.39 explicitly supplies the response after every Chapter.
 proper/dedication-st-michael/chapter-none,2f8f69e65882,diurnal,,611,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the codex attestation of 2026-09-13: Word-for-word after normalization
 proper/dedication-st-michael/chapter-sext,47ac1a5ea252,diurnal,,611,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the codex attestation of 2026-09-13: Word-for-word after normalization
 proper/dedication-st-michael/collect,2ff2a2a5f57a,Monastic Diurnal.pdf,proper/dedication-st-michael/collect,610,verified,codex,2026-09-26,Direct page-image reading; normalized wording also agrees with independent Sonnet reading.
 proper/dedication-st-michael/hymn-lauds,403bc4b1bffd,Monastic Diurnal.pdf,proper/dedication-st-michael/hymn-lauds,"609, 610",verified,codex,2026-09-26,Direct page-image reading; normalized wording also agrees with independent Sonnet reading.
-proper/dedication-st-michael/hymn-matins,41aaae3ac200,St. Benedict Breviary.pdf,,987,verified,claude,2026-12-03,
+proper/dedication-st-michael/hymn-matins,41aaae3ac200,St. Benedict Breviary.pdf,,987,verified,claude,2026-12-03,Latin title line set off by a blank line so it heads the hymn; Amen on its own line; wording unchanged
 proper/dedication-st-michael/hymn-vespers,b2768a650553,Monastic Diurnal.pdf,proper/dedication-st-michael/hymn-vespers,608,verified,codex,2026-09-26,Direct page-image reading; normalized wording also agrees with independent Sonnet reading.
 proper/dedication-st-michael/invitatory,3015e86b0586,St. Benedict Breviary.pdf,,987,verified,claude,2026-12-03,
 proper/dedication-st-michael/lesson-ix,9d74846fd065,St. Benedict Breviary.pdf,,989-993,verified,gemini,2026-12-03,
@@ -2767,7 +2767,7 @@ proper/easter-sunday-2/responsory-iv,2944844e91a3,St. Benedict Breviary.pdf,,431
 proper/easter-sunday-2/responsory-v,ce3f4579a5b0,St. Benedict Breviary.pdf,,431,verified,gemini,2026-12-02,
 proper/easter-sunday-2/responsory-vii,7868fd5332f8,St. Benedict Breviary.pdf,,432,verified,gemini,2026-12-02,
 proper/easter-sunday-2/responsory-viii,8faf7518dfaa,St. Benedict Breviary.pdf,,432,verified,gemini,2026-12-02,
-proper/easter-sunday-2/responsory-x,2f1d599fcd26,St. Benedict Breviary.pdf,,433,verified,gemini,2026-12-02,
+proper/easter-sunday-2/responsory-x,e513c9e0d8b1,St. Benedict Breviary.pdf,,433,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
 proper/easter-sunday-2/responsory-xi,27ce73806999,St. Benedict Breviary.pdf,,433,verified,gemini,2026-12-02,
 proper/easter-sunday-2/responsory-xii,74c658fa44af,St. Benedict Breviary.pdf,,434,verified,gemini,2026-12-02,
 proper/easter-sunday-3/benedictus-antiphon,38c54b9c26d9,Monastic Diurnal.pdf,"III Sunday after Easter, At Lauds, Ant. on Benedictus 'A little while, as above at Vespers' -> Saturday At Vespers, Ant. on Magnificat; PDF pages 426",380,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 380.
@@ -2804,7 +2804,7 @@ proper/easter-sunday-3/responsory-vii,ad946aefe91b,St. Benedict Breviary.pdf,,43
 proper/easter-sunday-3/responsory-viii,2adc3f33511d,St. Benedict Breviary.pdf,,437,verified,gemini,2026-12-02,
 proper/easter-sunday-3/responsory-x,adc68bbec6b0,St. Benedict Breviary.pdf,,438,verified,gemini,2026-12-02,
 proper/easter-sunday-3/responsory-xi,0ecdcbc8b614,St. Benedict Breviary.pdf,,438,verified,gemini,2026-12-02,
-proper/easter-sunday-3/responsory-xii,4d910cf6d713,St. Benedict Breviary.pdf,,439,verified,gemini,2026-12-02,
+proper/easter-sunday-3/responsory-xii,4e2ec682f00b,St. Benedict Breviary.pdf,,439,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
 proper/easter-sunday-4/benedictus-antiphon,b931d542a5e8,Monastic Diurnal.pdf,proper/easter-sunday-4/benedictus-antiphon; PDF pages 428,382,verified,codex,2026-09-27,"Direct page-image review; wording confirmed, allowing typographic and corpus-format normalization."
 proper/easter-sunday-4/benedictus-antiphon-friday,1f40b243c54f,Monastic Diurnal.pdf,"IV Week after the Octave of Easter, Friday, Ant. on Benedictus; PDF pages 430",384,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 384.
 proper/easter-sunday-4/benedictus-antiphon-monday,11577c39237b,Monastic Diurnal.pdf,"IV Week after the Octave of Easter, Monday, Ant. on Benedictus; PDF pages 430",384,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 384.
@@ -2919,7 +2919,7 @@ proper/easter-sunday/magnificat-antiphon,157a3af20a00,diurnal,,367,verified,code
 proper/easter-sunday/responsory-i,5fad2902792f,St. Benedict Breviary.pdf,,402,verified,gemini,2026-12-02,
 proper/easter-sunday/responsory-ii,49b65f5a0ba3,St. Benedict Breviary.pdf,,402,verified,gemini,2026-12-02,
 proper/easter-sunday/responsory-iii,694deb3735e7,St. Benedict Breviary.pdf,,403,verified,gemini,2026-12-02,
-proper/easter-sunday/responsory-iv,d9a973664849,St. Benedict Breviary.pdf,,403,verified,gemini,2026-12-02,
+proper/easter-sunday/responsory-iv,e6e1ff54d16a,St. Benedict Breviary.pdf,,403,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
 proper/easter-sunday/responsory-ix,27ce73806999,St. Benedict Breviary.pdf,,409,verified,gemini,2026-12-02,
 proper/easter-sunday/responsory-v,9193f14a3586,St. Benedict Breviary.pdf,,407,verified,gemini,2026-12-02,
 proper/easter-sunday/responsory-vi,ea953b1a9fbd,St. Benedict Breviary.pdf,,407,verified,gemini,2026-12-02,
@@ -3129,7 +3129,7 @@ proper/exaltation-holy-cross/lesson-ii,bd380d91687a,St. Benedict Breviary.pdf,,9
 proper/exaltation-holy-cross/lesson-iii,ef74eba13875,St. Benedict Breviary.pdf,,973-978,verified,gemini,2026-12-03,
 proper/exaltation-holy-cross/lesson-iv,10a035b9b56f,St. Benedict Breviary.pdf,,973-978,verified,gemini,2026-12-03,
 proper/exaltation-holy-cross/lesson-ix,60a6678f8deb,St. Benedict Breviary.pdf,,973-978,verified,gemini,2026-12-03,
-proper/exaltation-holy-cross/lesson-v,ea1a5dbc4fd8,St. Benedict Breviary.pdf,,973-978,verified,gemini,2026-12-03,
+proper/exaltation-holy-cross/lesson-v,f95888118983,St. Benedict Breviary.pdf,,973-978,verified,claude,2026-12-03,"Re-read from the page image (PDF p. 994): scan damage removed (stray quote before Phocas, stray colon, semicolon and full stop, and a stray *)."
 proper/exaltation-holy-cross/lesson-vi,fe800b6fa3f3,St. Benedict Breviary.pdf,,973-978,verified,gemini,2026-12-03,
 proper/exaltation-holy-cross/lesson-vii,474148658495,St. Benedict Breviary.pdf,,973-978,verified,gemini,2026-12-03,
 proper/exaltation-holy-cross/lesson-viii,ec3b42f58aa1,St. Benedict Breviary.pdf,,973-978,verified,gemini,2026-12-03,
@@ -3208,18 +3208,18 @@ proper/finding-holy-cross/psalm-antiphon-2,aad920150db2,diurnal,,522,verified,co
 proper/finding-holy-cross/psalm-antiphon-3,598ad0d0eb3b,Monastic Diurnal.pdf,proper/finding-holy-cross/psalm-antiphon-3; PDF pages 568,522,verified,codex,2026-09-27,"Direct page-image review; wording confirmed, allowing typographic and corpus-format normalization."
 proper/finding-holy-cross/psalm-antiphon-4,917eb558798a,diurnal,,522,verified,codex,2026-09-22,Word-for-word after normalization
 proper/finding-holy-cross/psalm-antiphon-5,28c8ba5d14c8,diurnal,,522,verified,codex,2026-09-22,Word-for-word after normalization
-proper/finding-holy-cross/responsory-i,37f43d4abbff,St. Benedict Breviary.pdf,,807,verified,gemini,2026-12-03,
-proper/finding-holy-cross/responsory-ii,cab09ac6dd15,St. Benedict Breviary.pdf,,807,verified,gemini,2026-12-03,
-proper/finding-holy-cross/responsory-iii,51dc4911c1bd,St. Benedict Breviary.pdf,,807-808,verified,gemini,2026-12-03,
-proper/finding-holy-cross/responsory-iv,801a7131b880,St. Benedict Breviary.pdf,,808,verified,gemini,2026-12-03,
-proper/finding-holy-cross/responsory-ix,812ffbae5571,St. Benedict Breviary.pdf,,812-813,verified,gemini,2026-12-03,
-proper/finding-holy-cross/responsory-v,c5c5fd8ca7be,St. Benedict Breviary.pdf,,811,verified,gemini,2026-12-03,
-proper/finding-holy-cross/responsory-vi,a4a8f8fae21a,St. Benedict Breviary.pdf,,811-812,verified,gemini,2026-12-03,
-proper/finding-holy-cross/responsory-vii,f4f8814d78fc,St. Benedict Breviary.pdf,,812,verified,gemini,2026-12-03,
-proper/finding-holy-cross/responsory-viii,0cb23702cc2c,St. Benedict Breviary.pdf,,812,verified,gemini,2026-12-03,
-proper/finding-holy-cross/responsory-x,f104943a2b4b,St. Benedict Breviary.pdf,,813,verified,gemini,2026-12-03,
-proper/finding-holy-cross/responsory-xi,0058cf48cd45,St. Benedict Breviary.pdf,,813,verified,gemini,2026-12-03,
-proper/finding-holy-cross/responsory-xii,b5c3a96dd1d8,St. Benedict Breviary.pdf,,813,verified,gemini,2026-12-03,
+proper/finding-holy-cross/responsory-i,5667c6466c78,St. Benedict Breviary.pdf,,807,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/finding-holy-cross/responsory-ii,b43cc0a63565,St. Benedict Breviary.pdf,,807,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/finding-holy-cross/responsory-iii,fcfcd7bb7bec,St. Benedict Breviary.pdf,,807-808,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/finding-holy-cross/responsory-iv,d2239f842f0b,St. Benedict Breviary.pdf,,808,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/finding-holy-cross/responsory-ix,ac161b774b8e,St. Benedict Breviary.pdf,,812-813,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/finding-holy-cross/responsory-v,2e4e63343e66,St. Benedict Breviary.pdf,,811,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/finding-holy-cross/responsory-vi,a4d268c0ab9c,St. Benedict Breviary.pdf,,811-812,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/finding-holy-cross/responsory-vii,2b3baf0dce78,St. Benedict Breviary.pdf,,812,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/finding-holy-cross/responsory-viii,341751850306,St. Benedict Breviary.pdf,,812,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/finding-holy-cross/responsory-x,50e475017939,St. Benedict Breviary.pdf,,813,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/finding-holy-cross/responsory-xi,63d7111eb81a,St. Benedict Breviary.pdf,,813,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/finding-holy-cross/responsory-xii,b77f44217f61,St. Benedict Breviary.pdf,,813,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
 proper/finding-holy-cross/short-responsory-lauds,8c84ce155a9a,Monastic Diurnal.pdf,"proper/finding-holy-cross/short-responsory-lauds; PDF pages 568, 85","522, 39",verified,codex,2026-09-27,"Direct page-image review; wording confirmed, allowing typographic and corpus-format normalization."
 proper/finding-holy-cross/short-responsory-vespers,b87857c04a2d,Monastic Diurnal.pdf,"proper/finding-holy-cross/short-responsory-vespers; PDF pages 566, 85","520, 39",verified,codex,2026-09-27,"Direct page-image review; wording confirmed, allowing typographic and corpus-format normalization."
 proper/finding-holy-cross/versicle-lauds,06012edd3d34,diurnal,,523,verified,codex,2026-09-22,Word-for-word after normalization
@@ -3239,19 +3239,19 @@ proper/finding-st-stephen/lesson-vii,50be370f02be,Supplement 1.pdf,,127-132,veri
 proper/finding-st-stephen/lesson-viii,c8c42313c50a,Supplement 1.pdf,,127-132,verified,gemini,2026-12-03,
 proper/finding-st-stephen/lesson-x,5fd2c7021d6e,Supplement 1.pdf,,127-132,verified,gemini,2026-12-03,
 proper/finding-st-stephen/lesson-xi,71743871ed74,Supplement 1.pdf,,127-132,verified,gemini,2026-12-03,
-proper/finding-st-stephen/lesson-xii,64f81726d8db,Supplement 1.pdf,,127-132,verified,gemini,2026-12-03,
-proper/finding-st-stephen/responsory-i,79571639132e,Supplement 1.pdf,,127-132,verified,gemini,2026-12-03,
-proper/finding-st-stephen/responsory-ii,71b49ab53e11,Supplement 1.pdf,,127-132,verified,gemini,2026-12-03,
-proper/finding-st-stephen/responsory-iii,ad214b78f846,Supplement 1.pdf,,127-132,verified,gemini,2026-12-03,
-proper/finding-st-stephen/responsory-iv,46b51db73b35,Supplement 1.pdf,,127-132,verified,gemini,2026-12-03,
-proper/finding-st-stephen/responsory-ix,c9005252af55,Supplement 1.pdf,,127-132,verified,gemini,2026-12-03,
-proper/finding-st-stephen/responsory-v,54d469aa7289,Supplement 1.pdf,,127-132,verified,gemini,2026-12-03,
-proper/finding-st-stephen/responsory-vi,2f655b279d59,Supplement 1.pdf,,127-132,verified,gemini,2026-12-03,
-proper/finding-st-stephen/responsory-vii,d45bd37cccb1,Supplement 1.pdf,,127-132,verified,gemini,2026-12-03,
-proper/finding-st-stephen/responsory-viii,66f271d11390,Supplement 1.pdf,,127-132,verified,gemini,2026-12-03,
-proper/finding-st-stephen/responsory-x,41aa85f1b4c3,Supplement 1.pdf,,127-132,verified,gemini,2026-12-03,
-proper/finding-st-stephen/responsory-xi,1ed6551c3058,Supplement 1.pdf,,127-132,verified,gemini,2026-12-03,
-proper/finding-st-stephen/responsory-xii,d5a0197ba565,Supplement 1.pdf,,127-132,verified,gemini,2026-12-03,
+proper/finding-st-stephen/lesson-xii,5403e6c0ef22,Supplement 1.pdf,,127-132,verified,claude,2026-12-03,"Scan damage removed: a stray full stop for the comma in 'son of Barachias, and not of Jehoiada?'; the Supplement scan was not at hand, so this is the sense of the sentence, not a page re-read."
+proper/finding-st-stephen/responsory-i,c60c6280cf5d,Supplement 1.pdf,,127-132,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/finding-st-stephen/responsory-ii,e129e9bc22c0,Supplement 1.pdf,,127-132,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/finding-st-stephen/responsory-iii,03eed1b4a3a8,Supplement 1.pdf,,127-132,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/finding-st-stephen/responsory-iv,1d541ff938d2,Supplement 1.pdf,,127-132,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/finding-st-stephen/responsory-ix,b5b9a0b3acd1,Supplement 1.pdf,,127-132,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/finding-st-stephen/responsory-v,fd945d438974,Supplement 1.pdf,,127-132,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/finding-st-stephen/responsory-vi,b5667533bd1f,Supplement 1.pdf,,127-132,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/finding-st-stephen/responsory-vii,f58992e697c2,Supplement 1.pdf,,127-132,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/finding-st-stephen/responsory-viii,9e524987f5cc,Supplement 1.pdf,,127-132,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/finding-st-stephen/responsory-x,1e7c4d6e9e22,Supplement 1.pdf,,127-132,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/finding-st-stephen/responsory-xi,a820a563a83e,Supplement 1.pdf,,127-132,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/finding-st-stephen/responsory-xii,97c3c9d30862,Supplement 1.pdf,,127-132,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
 proper/friday-after-ascension-octave/lesson-i,0201150d0957,St. Benedict Breviary.pdf,,476-477,verified,gemini,2026-12-02,
 proper/friday-after-ascension-octave/lesson-ii,c5a8f2dac55d,St. Benedict Breviary.pdf,,477,verified,gemini,2026-12-02,
 proper/friday-after-ascension-octave/lesson-iii,e54378467a3b,St. Benedict Breviary.pdf,,477,verified,gemini,2026-12-02,
@@ -3450,17 +3450,17 @@ proper/historia-september-1/lesson-vi,7bf3861bd128,St. Benedict Breviary.pdf,,58
 proper/historia-september-1/lesson-vii,b2491e47e09e,St. Benedict Breviary.pdf,,583,verified,gemini,2026-12-03,
 proper/historia-september-1/lesson-viii,fcad2ecd1876,St. Benedict Breviary.pdf,,583-584,verified,gemini,2026-12-03,
 proper/historia-september-1/magnificat-antiphon-first,703a6007af50,diurnal,Antiphons on Saturdays after Pentecost,425,verified,claude,2026-09-28,word-for-word from printed page image
-proper/historia-september-1/responsory-i,f3029b3c0497,St. Benedict Breviary.pdf,,546,verified,gemini,2026-12-03,
-proper/historia-september-1/responsory-ii,4a32c39e0c63,St. Benedict Breviary.pdf,,546,verified,gemini,2026-12-03,
-proper/historia-september-1/responsory-iii,0dbdae162b08,St. Benedict Breviary.pdf,,546,verified,gemini,2026-12-03,
-proper/historia-september-1/responsory-iv,229b30fdca20,St. Benedict Breviary.pdf,,546,verified,gemini,2026-12-03,
-proper/historia-september-1/responsory-ix,d897e0363eab,St. Benedict Breviary.pdf,,547,verified,gemini,2026-12-03,
-proper/historia-september-1/responsory-v,f8819aaff031,St. Benedict Breviary.pdf,,547,verified,gemini,2026-12-03,
-proper/historia-september-1/responsory-vi,cf399c07dfe9,St. Benedict Breviary.pdf,,547,verified,gemini,2026-12-03,
-proper/historia-september-1/responsory-vii,2a876182d6cb,St. Benedict Breviary.pdf,,547,verified,gemini,2026-12-03,
-proper/historia-september-1/responsory-viii,528e2aa84901,St. Benedict Breviary.pdf,,547,verified,gemini,2026-12-03,
-proper/historia-september-1/responsory-x,6390cfc7761e,St. Benedict Breviary.pdf,,547,verified,gemini,2026-12-03,
-proper/historia-september-1/responsory-xi,e064128ee98e,St. Benedict Breviary.pdf,,547,verified,gemini,2026-12-03,
+proper/historia-september-1/responsory-i,f8a0d888b544,St. Benedict Breviary.pdf,,546,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-1/responsory-ii,6cf90b24517e,St. Benedict Breviary.pdf,,546,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-1/responsory-iii,e3bad827d46a,St. Benedict Breviary.pdf,,546,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-1/responsory-iv,1f4b7f1888a9,St. Benedict Breviary.pdf,,546,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-1/responsory-ix,9675119ed368,St. Benedict Breviary.pdf,,547,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-1/responsory-v,321a8f70f1a5,St. Benedict Breviary.pdf,,547,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-1/responsory-vi,f2614711fc45,St. Benedict Breviary.pdf,,547,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-1/responsory-vii,36ede212dabb,St. Benedict Breviary.pdf,,547,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-1/responsory-viii,01ce1e1bcddb,St. Benedict Breviary.pdf,,547,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-1/responsory-x,09cef1f8cbc3,St. Benedict Breviary.pdf,,547,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-1/responsory-xi,62296f595a61,St. Benedict Breviary.pdf,,547,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
 proper/historia-september-2/lesson-v,72f0423850e5,St. Benedict Breviary.pdf,,584-585,verified,gemini,2026-12-03,
 proper/historia-september-2/lesson-vi,67721e4ee999,St. Benedict Breviary.pdf,,585,verified,gemini,2026-12-03,
 proper/historia-september-2/lesson-vii,f0ed429b46c1,St. Benedict Breviary.pdf,,585,verified,gemini,2026-12-03,
@@ -3471,49 +3471,49 @@ proper/historia-september-3/lesson-vi,25b9c26f898b,St. Benedict Breviary.pdf,,58
 proper/historia-september-3/lesson-vii,a1c2a8e9792d,St. Benedict Breviary.pdf,,587,verified,gemini,2026-12-03,
 proper/historia-september-3/lesson-viii,03c7f0a2285c,St. Benedict Breviary.pdf,,587,verified,gemini,2026-12-03,
 proper/historia-september-3/magnificat-antiphon-first,1be46c04db78,diurnal,Antiphons on Saturdays after Pentecost,425,verified,claude,2026-09-28,word-for-word from printed page image
-proper/historia-september-3/responsory-i,d11538197af5,St. Benedict Breviary.pdf,,547-548,verified,gemini,2026-12-03,
-proper/historia-september-3/responsory-ii,123510f69413,St. Benedict Breviary.pdf,,548,verified,gemini,2026-12-03,
-proper/historia-september-3/responsory-iii,276426d3dd2e,St. Benedict Breviary.pdf,,548,verified,gemini,2026-12-03,
-proper/historia-september-3/responsory-iv,7ed61e70d4ff,St. Benedict Breviary.pdf,,548,verified,gemini,2026-12-03,
-proper/historia-september-3/responsory-ix,80c317d3d3c4,St. Benedict Breviary.pdf,,548,verified,gemini,2026-12-03,
-proper/historia-september-3/responsory-v,ab86d70fd4ae,St. Benedict Breviary.pdf,,548,verified,gemini,2026-12-03,
-proper/historia-september-3/responsory-vi,ba66cad12438,St. Benedict Breviary.pdf,,548,verified,gemini,2026-12-03,
-proper/historia-september-3/responsory-vii,b6d8c7b86093,St. Benedict Breviary.pdf,,548,verified,gemini,2026-12-03,
-proper/historia-september-3/responsory-viii,de7f4bde1786,St. Benedict Breviary.pdf,,548,verified,gemini,2026-12-03,
-proper/historia-september-3/responsory-x,9c46c1294972,St. Benedict Breviary.pdf,,548,verified,gemini,2026-12-03,
-proper/historia-september-3/responsory-xi,f4adc630d2b6,St. Benedict Breviary.pdf,,549,verified,gemini,2026-12-03,
+proper/historia-september-3/responsory-i,b5eca9ffe7b8,St. Benedict Breviary.pdf,,547-548,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-3/responsory-ii,76598bbb442e,St. Benedict Breviary.pdf,,548,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-3/responsory-iii,1c73d545c4d1,St. Benedict Breviary.pdf,,548,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-3/responsory-iv,f26c57e9feb5,St. Benedict Breviary.pdf,,548,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-3/responsory-ix,0596240af300,St. Benedict Breviary.pdf,,548,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-3/responsory-v,034f343822f1,St. Benedict Breviary.pdf,,548,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-3/responsory-vi,eb87e9b23718,St. Benedict Breviary.pdf,,548,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-3/responsory-vii,4ade06e9a376,St. Benedict Breviary.pdf,,548,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-3/responsory-viii,aab9eb7e4db3,St. Benedict Breviary.pdf,,548,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-3/responsory-x,576dacd8d00b,St. Benedict Breviary.pdf,,548,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-3/responsory-xi,44571f7e33e3,St. Benedict Breviary.pdf,,549,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
 proper/historia-september-4/lesson-v,cb9a03c0ccdc,St. Benedict Breviary.pdf,,592,verified,gemini,2026-12-03,
 proper/historia-september-4/lesson-vi,87bd813582f7,St. Benedict Breviary.pdf,,592,verified,gemini,2026-12-03,
 proper/historia-september-4/lesson-vii,46c65043ae7f,St. Benedict Breviary.pdf,,592-593,verified,gemini,2026-12-03,
 proper/historia-september-4/lesson-viii,bbc2a15b5478,St. Benedict Breviary.pdf,,593,verified,gemini,2026-12-03,
 proper/historia-september-4/magnificat-antiphon-first,300ba5a06043,diurnal,Antiphons on Saturdays after Pentecost,426,verified,claude,2026-09-28,word-for-word from printed page image
-proper/historia-september-4/responsory-i,5d34fb44bac8,St. Benedict Breviary.pdf,,549,verified,gemini,2026-12-03,
-proper/historia-september-4/responsory-ii,80c317d3d3c4,St. Benedict Breviary.pdf,,549,verified,gemini,2026-12-03,
-proper/historia-september-4/responsory-iii,f4adc630d2b6,St. Benedict Breviary.pdf,,549,verified,gemini,2026-12-03,
-proper/historia-september-4/responsory-iv,b5adf26771cb,St. Benedict Breviary.pdf,,549,verified,gemini,2026-12-03,
-proper/historia-september-4/responsory-ix,7192dc5c33e4,St. Benedict Breviary.pdf,,550,verified,gemini,2026-12-03,
-proper/historia-september-4/responsory-v,0ad07d23a3e0,St. Benedict Breviary.pdf,,549,verified,gemini,2026-12-03,
-proper/historia-september-4/responsory-vi,958ffef231a7,St. Benedict Breviary.pdf,,549,verified,gemini,2026-12-03,
-proper/historia-september-4/responsory-vii,f69828e038ae,St. Benedict Breviary.pdf,,549-550,verified,gemini,2026-12-03,
-proper/historia-september-4/responsory-viii,6b54669e2188,St. Benedict Breviary.pdf,,550,verified,gemini,2026-12-03,
-proper/historia-september-4/responsory-x,ea9dfe0e57a0,St. Benedict Breviary.pdf,,550,verified,gemini,2026-12-03,
-proper/historia-september-4/responsory-xi,cd3b92949c57,St. Benedict Breviary.pdf,,550,verified,gemini,2026-12-03,
+proper/historia-september-4/responsory-i,2275ef4ef810,St. Benedict Breviary.pdf,,549,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-4/responsory-ii,0596240af300,St. Benedict Breviary.pdf,,549,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-4/responsory-iii,44571f7e33e3,St. Benedict Breviary.pdf,,549,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-4/responsory-iv,4bcb17886c78,St. Benedict Breviary.pdf,,549,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-4/responsory-ix,a405bc161244,St. Benedict Breviary.pdf,,550,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-4/responsory-v,fe727938ed7b,St. Benedict Breviary.pdf,,549,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-4/responsory-vi,a593ec55605e,St. Benedict Breviary.pdf,,549,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-4/responsory-vii,5e33dd8ce64c,St. Benedict Breviary.pdf,,549-550,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-4/responsory-viii,97d885cda114,St. Benedict Breviary.pdf,,550,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-4/responsory-x,20ccc1df99d4,St. Benedict Breviary.pdf,,550,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-4/responsory-xi,1d8df400d7b8,St. Benedict Breviary.pdf,,550,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
 proper/historia-september-5/lesson-v,06e695cab409,St. Benedict Breviary.pdf,,594,verified,gemini,2026-12-03,
 proper/historia-september-5/lesson-vi,189f15d71eac,St. Benedict Breviary.pdf,,594,verified,gemini,2026-12-03,
 proper/historia-september-5/lesson-vii,8d99e61d5937,St. Benedict Breviary.pdf,,594,verified,gemini,2026-12-03,
 proper/historia-september-5/lesson-viii,5acfaefab51e,St. Benedict Breviary.pdf,,594,verified,gemini,2026-12-03,
 proper/historia-september-5/magnificat-antiphon-first,c4090f45079a,diurnal,Antiphons on Saturdays after Pentecost,427,verified,claude,2026-09-28,word-for-word from printed page image
-proper/historia-september-5/responsory-i,1c1579817f1a,St. Benedict Breviary.pdf,,550,verified,gemini,2026-12-03,
-proper/historia-september-5/responsory-ii,7192dc5c33e4,St. Benedict Breviary.pdf,,550,verified,gemini,2026-12-03,
-proper/historia-september-5/responsory-iii,a73e6dc064b1,St. Benedict Breviary.pdf,,550,verified,gemini,2026-12-03,
-proper/historia-september-5/responsory-iv,b5adf26771cb,St. Benedict Breviary.pdf,,550,verified,gemini,2026-12-03,
-proper/historia-september-5/responsory-ix,0ad07d23a3e0,St. Benedict Breviary.pdf,,551,verified,gemini,2026-12-03,
-proper/historia-september-5/responsory-v,ea9dfe0e57a0,St. Benedict Breviary.pdf,,551,verified,gemini,2026-12-03,
-proper/historia-september-5/responsory-vi,80c317d3d3c4,St. Benedict Breviary.pdf,,551,verified,gemini,2026-12-03,
-proper/historia-september-5/responsory-vii,f4adc630d2b6,St. Benedict Breviary.pdf,,551,verified,gemini,2026-12-03,
-proper/historia-september-5/responsory-viii,0b259c16ec68,St. Benedict Breviary.pdf,,551,verified,gemini,2026-12-03,
-proper/historia-september-5/responsory-x,f1bd25d18014,St. Benedict Breviary.pdf,,551,verified,gemini,2026-12-03,
-proper/historia-september-5/responsory-xi,cd3b92949c57,St. Benedict Breviary.pdf,,551,verified,gemini,2026-12-03,
+proper/historia-september-5/responsory-i,57d4a45e07ab,St. Benedict Breviary.pdf,,550,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-5/responsory-ii,a405bc161244,St. Benedict Breviary.pdf,,550,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-5/responsory-iii,e4e76563f8a3,St. Benedict Breviary.pdf,,550,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-5/responsory-iv,4bcb17886c78,St. Benedict Breviary.pdf,,550,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-5/responsory-ix,fe727938ed7b,St. Benedict Breviary.pdf,,551,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-5/responsory-v,20ccc1df99d4,St. Benedict Breviary.pdf,,551,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-5/responsory-vi,0596240af300,St. Benedict Breviary.pdf,,551,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-5/responsory-vii,44571f7e33e3,St. Benedict Breviary.pdf,,551,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-5/responsory-viii,46b58433b57b,St. Benedict Breviary.pdf,,551,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-5/responsory-x,42696df213d3,St. Benedict Breviary.pdf,,551,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/historia-september-5/responsory-xi,1d8df400d7b8,St. Benedict Breviary.pdf,,551,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
 proper/holy-innocents/benedictus-antiphon,d0fecbb41021,Monastic Diurnal.pdf,"December 28, Holy Innocents, At Lauds, Ant. on Benedictus; PDF pages 248",202,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 202.
 proper/holy-innocents/chapter-lauds,8154394c844e,Monastic Diurnal.pdf,"December 28, Holy Innocents, At Lauds, Chapter Rev. 14:1; PDF pages 247",201,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the claude attestation of 2026-09-29: Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 201.
 proper/holy-innocents/chapter-none,b3c4804c38cf,Monastic Diurnal.pdf,"December 28, Holy Innocents, At None, Chapter Rev. 14:4, 5; PDF pages 249",203,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the claude attestation of 2026-09-29: Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 203.
@@ -3883,7 +3883,7 @@ proper/lent-sunday-1/lesson-ii-thursday,d41b8d1b4bfa,St. Benedict Breviary.pdf,,
 proper/lent-sunday-1/lesson-ii-tuesday,8c9eb6fc565b,St. Benedict Breviary.pdf,,329,verified,gemini,2026-12-02,
 proper/lent-sunday-1/lesson-iii-monday,2f1a3f4a48e3,St. Benedict Breviary.pdf,,328,verified,gemini,2026-12-02,
 proper/lent-sunday-1/lesson-iii-thursday,b17be5758b0d,St. Benedict Breviary.pdf,,332,verified,gemini,2026-12-02,
-proper/lent-sunday-1/lesson-iii-tuesday,d3787598c71b,St. Benedict Breviary.pdf,,329-330,verified,gemini,2026-12-02,
+proper/lent-sunday-1/lesson-iii-tuesday,df51c1c64fdd,St. Benedict Breviary.pdf,,329-330,verified,claude,2026-12-03,Re-read from the page image (PDF p. 348): closing parenthesis restored after 'such transactions'.
 proper/lent-sunday-1/lesson-ix,fc4b15b92ae2,St. Benedict Breviary.pdf,,324-325,verified,gemini,2026-12-02,
 proper/lent-sunday-1/lesson-v,8f2d28efb8f3,St. Benedict Breviary.pdf,,323,verified,gemini,2026-12-02,
 proper/lent-sunday-1/lesson-vi,c145794359d5,St. Benedict Breviary.pdf,,323,verified,gemini,2026-12-02,
@@ -4112,7 +4112,7 @@ proper/motherhood-bvm/benedictus-antiphon,f0ea287f032c,draft archdiocesan Lauds 
 proper/motherhood-bvm/chapter-lauds,56230ed9c1df,draft archdiocesan Lauds book,"Motherhood of the B.V.M., Chapter at Lauds",581,verified,claude,2026-10-13,"Reference restyled to the Diurnal's form (#694); wording unchanged from the claude attestation of 2026-09-28: wording matches the DOCX (v.26 Lauds / v.29 Vespers) word for word; case, punctuation, drop capitals and chant syllabification normalized"
 proper/motherhood-bvm/collect,875e113a0915,draft archdiocesan Vespers book,Motherhood of the B.V.M.,518,verified,claude,2026-09-28,"wording matches the DOCX (v.26 Lauds / v.29 Vespers) word for word; case, punctuation, drop capitals and chant syllabification normalized"
 proper/motherhood-bvm/hymn-lauds,a390afd341a8,draft archdiocesan Lauds book,"Motherhood of the B.V.M., Hymn at Lauds, Te, Mater alma Numinis",582-583,verified,claude,2026-09-28,"every stanza matches the DOCX word for word; case, punctuation, drop capitals and page-break headers normalized; a word split across the page break was read from the raw text"
-proper/motherhood-bvm/hymn-matins,2f62d46b52af,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
+proper/motherhood-bvm/hymn-matins,31fbe839221e,St. Benedict Breviary.pdf,,unknown,verified,claude,2026-12-03,"Latin title line set off by a blank line so it prints as the heading, not as verse 1; English unchanged."
 proper/motherhood-bvm/invitatory,9084de08e249,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
 proper/motherhood-bvm/lesson-i,48b4e7b3bb93,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
 proper/motherhood-bvm/lesson-ii,3f5992240e75,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,Polish pass: fixed OCR/line-break glitches against SBB/Supplement PNGs.
@@ -4974,7 +4974,7 @@ proper/seven-sorrows-bvm/chapter-none,13e625d5cf94,diurnal,,605,verified,claude,
 proper/seven-sorrows-bvm/collect,029569ba9282,diurnal,"Seven Sorrows of the B.V.M., At Lauds",604,verified,codex,2026-09-08,Word-for-word after normalization
 proper/seven-sorrows-bvm/hymn-doxology,7c032b61b182,Monastic Diurnal.pdf,"Seven Sorrows of the B.V.M., I Vespers, At the Hours the Hymns end; PDF page 646",602,verified,claude,2026-10-09,Direct page-image review; wording confirmed.
 proper/seven-sorrows-bvm/hymn-lauds,21ae601c7411,diurnal,"Seven Sorrows of the B.V.M., At Lauds",603,verified,codex,2026-09-08,Word-for-word after normalization
-proper/seven-sorrows-bvm/hymn-matins,2d6a8a3e0b75,St. Benedict Breviary.pdf,,979,verified,gemini,2026-12-03,
+proper/seven-sorrows-bvm/hymn-matins,82d77eb66130,St. Benedict Breviary.pdf,,979,verified,claude,2026-12-03,"Latin title line set off by a blank line so it prints as the heading, not as verse 1; English unchanged."
 proper/seven-sorrows-bvm/hymn-vespers,7ad4ac316d18,diurnal,"Seven Sorrows of the B.V.M., At I Vespers",601,verified,codex,2026-09-08,Word-for-word after normalization
 proper/seven-sorrows-bvm/lesson-i,ad7d5f44b4cd,St. Benedict Breviary.pdf,,784-982,verified,gemini,2026-12-03,
 proper/seven-sorrows-bvm/lesson-ii,142c4f873e4b,St. Benedict Breviary.pdf,,784-982,verified,gemini,2026-12-03,
@@ -5052,7 +5052,7 @@ proper/sexagesima/responsory-xi,b071e93e4e95,St. Benedict Breviary.pdf,,301,veri
 proper/sexagesima/responsory-xii,c3b27508cf4a,St. Benedict Breviary.pdf,,301-302,verified,gemini,2026-12-02,
 proper/sexagesima/versicle-lauds,b97da3621554,Monastic Diurnal.pdf,proper/sexagesima/versicle-lauds,40,verified,codex,2026-09-26,Direct page-image reading; normalized wording matches the existing corpus.
 proper/solemnity-st-benedict/collect,66a339027ee2,St. Benedict Breviary.pdf,,899,verified,gemini,2026-12-03,
-proper/solemnity-st-benedict/hymn-matins,99c84cea19af,St. Benedict Breviary.pdf,,893,verified,gemini,2026-12-03,
+proper/solemnity-st-benedict/hymn-matins,b308c92b5efb,St. Benedict Breviary.pdf,,893,verified,claude,2026-12-03,"Latin title line set off by a blank line so it prints as the heading, not as verse 1; English unchanged."
 proper/solemnity-st-benedict/lesson-i,d782eae09e4b,St. Benedict Breviary.pdf,,894,verified,gemini,2026-12-03,
 proper/solemnity-st-benedict/lesson-ii,f4df2addaf0c,St. Benedict Breviary.pdf,,894,verified,gemini,2026-12-03,
 proper/solemnity-st-benedict/lesson-iii,9367b34698af,St. Benedict Breviary.pdf,,894-895,verified,gemini,2026-12-03,
@@ -5175,7 +5175,7 @@ proper/ss-philip-james/psalm-antiphon-2,cf1b4684ca1d,diurnal,,519,verified,codex
 proper/ss-philip-james/psalm-antiphon-3,5238b9980196,diurnal,,519,verified,codex,2026-09-22,Word-for-word after normalization
 proper/ss-philip-james/psalm-antiphon-4,17010327ea3a,Monastic Diurnal.pdf,"May 1 Sts Philip and James, At Lauds and the Hours, Ant. 4; PDF pages 565",519,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes claude attestation citing draft archdiocesan Lauds book p. 450.
 proper/ss-philip-james/psalm-antiphon-4-first-vespers,42adc590208f,diurnal,,519,verified,codex,2026-09-22,Word-for-word after normalization
-proper/ss-philip-james/responsory-xii,09bdae1a3c43,St. Benedict Breviary.pdf,,804,verified,gemini,2026-12-03,
+proper/ss-philip-james/responsory-xii,5290083d7380,St. Benedict Breviary.pdf,,804,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
 proper/ss-philip-james/versicle-first-vespers,8f0223c692d3,Monastic Diurnal.pdf,proper/ss-philip-james/versicle-first-vespers; PDF pages 730,17*,verified,codex,2026-09-27,"Direct page-image review; wording confirmed, allowing typographic and corpus-format normalization."
 proper/ss-simon-jude/collect,195559fb05c0,Monastic Diurnal.pdf,proper/ss-simon-jude/collect; PDF pages 680,636,verified,codex,2026-09-27,"Direct page-image review; wording confirmed, allowing typographic and corpus-format normalization."
 proper/ss-simon-jude/lesson-i,e54378467a3b,St. Benedict Breviary.pdf,,1036,verified,gemini,2026-12-03,Polish pass: fixed OCR/line-break glitches against SBB/Supplement PNGs.
@@ -5285,18 +5285,18 @@ proper/st-andrew/psalm-antiphon-2,7008db95cbbf,Monastic Diurnal.pdf,proper/st-an
 proper/st-andrew/psalm-antiphon-3,77530a5b7bd9,diurnal,,444,verified,codex,2026-09-22,Word-for-word after normalization
 proper/st-andrew/psalm-antiphon-4,f05c16d3a103,diurnal,,444,verified,codex,2026-09-22,Word-for-word after normalization
 proper/st-andrew/psalm-antiphon-5,4a288e882d08,diurnal,,444,verified,codex,2026-09-22,Word-for-word after normalization
-proper/st-andrew/responsory-i,163c795c765c,St. Benedict Breviary.pdf,,674,verified,gemini,2026-12-03,
-proper/st-andrew/responsory-ii,92fc781d1a19,St. Benedict Breviary.pdf,,675,verified,gemini,2026-12-03,
-proper/st-andrew/responsory-iii,0bcc9d8a1d8d,St. Benedict Breviary.pdf,,675,verified,gemini,2026-12-03,
-proper/st-andrew/responsory-iv,363c556f3eab,St. Benedict Breviary.pdf,,675,verified,gemini,2026-12-03,
-proper/st-andrew/responsory-ix,94b9dc47d4f2,St. Benedict Breviary.pdf,,678,verified,gemini,2026-12-03,
-proper/st-andrew/responsory-v,34ad2b6ff243,St. Benedict Breviary.pdf,,676,verified,gemini,2026-12-03,
-proper/st-andrew/responsory-vi,ec508f5d9896,St. Benedict Breviary.pdf,,677,verified,gemini,2026-12-03,
-proper/st-andrew/responsory-vii,512afddf4f95,St. Benedict Breviary.pdf,,677,verified,gemini,2026-12-03,
-proper/st-andrew/responsory-viii,6a3f6d281306,St. Benedict Breviary.pdf,,677,verified,gemini,2026-12-03,
-proper/st-andrew/responsory-x,dec333c9129f,St. Benedict Breviary.pdf,,678,verified,gemini,2026-12-03,
-proper/st-andrew/responsory-xi,c2e45ea573a0,St. Benedict Breviary.pdf,,679,verified,gemini,2026-12-03,
-proper/st-andrew/responsory-xii,cfbd76bd2fc6,St. Benedict Breviary.pdf,,679,verified,gemini,2026-12-03,
+proper/st-andrew/responsory-i,48b1a41bb057,St. Benedict Breviary.pdf,,674,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/st-andrew/responsory-ii,9f4a5982be99,St. Benedict Breviary.pdf,,675,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/st-andrew/responsory-iii,9abc89bb6d36,St. Benedict Breviary.pdf,,675,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/st-andrew/responsory-iv,117dfbba2bfc,St. Benedict Breviary.pdf,,675,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/st-andrew/responsory-ix,78d8ae936596,St. Benedict Breviary.pdf,,678,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/st-andrew/responsory-v,f3c205c292d7,St. Benedict Breviary.pdf,,676,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/st-andrew/responsory-vi,612b18e39f31,St. Benedict Breviary.pdf,,677,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/st-andrew/responsory-vii,2db712d58d7d,St. Benedict Breviary.pdf,,677,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/st-andrew/responsory-viii,9f0614982298,St. Benedict Breviary.pdf,,677,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/st-andrew/responsory-x,1f19fc1054fb,St. Benedict Breviary.pdf,,678,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/st-andrew/responsory-xi,6ba8bc089e38,St. Benedict Breviary.pdf,,679,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/st-andrew/responsory-xii,0b202d0848e7,St. Benedict Breviary.pdf,,679,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
 proper/st-anne/collect,34daf8cad2b5,diurnal,,575,verified,bwaldrep,2026-07-25,
 proper/st-anne/hymn-matins,f4e5f599c341,St. Benedict Breviary.pdf,,917,verified,gemini,2026-12-03,Expanded slash line-breaks into stanza lines matching p. 917.
 proper/st-anne/invitatory,bc71496fe3b1,St. Benedict Breviary.pdf,,917,verified,gemini,2026-12-03,
@@ -5611,13 +5611,13 @@ proper/st-jerome/lesson-xi,63d0879d561f,St. Benedict Breviary.pdf,,993-995,verif
 proper/st-jerome/lesson-xii,9faeabb288cf,St. Benedict Breviary.pdf,,993-995,verified,gemini,2026-12-03,
 proper/st-joachim/benedictus-antiphon,fccc085ca612,Monastic Diurnal.pdf,proper/st-joachim/benedictus-antiphon; PDF pages 635,591,verified,codex,2026-09-27,"Direct page-image review; wording confirmed, allowing typographic and corpus-format normalization."
 proper/st-joachim/collect,30f02a64b4f4,Monastic Diurnal.pdf,proper/st-joachim/collect; PDF pages 635,591,verified,codex,2026-09-27,"Direct page-image review; wording confirmed, allowing typographic and corpus-format normalization."
-proper/st-joachim/lesson-ix,89b982f76ef3,Supplement 1.pdf,,151,verified,gemini,2026-12-03,
-proper/st-joachim/lesson-v,3d314962111c,Supplement 1.pdf,,149-150,verified,gemini,2026-12-03,
-proper/st-joachim/lesson-vi,cda240ab6bb0,Supplement 1.pdf,,150,verified,gemini,2026-12-03,
-proper/st-joachim/lesson-vii,e52d6e87308e,Supplement 1.pdf,,150,verified,gemini,2026-12-03,
-proper/st-joachim/lesson-viii,0f0bb229e8b5,Supplement 1.pdf,,150,verified,gemini,2026-12-03,
-proper/st-joachim/lesson-x,346b49d25a39,Supplement 1.pdf,,151,verified,gemini,2026-12-03,
-proper/st-joachim/lesson-xi,e9730600bb25,Supplement 1.pdf,,151-152,verified,gemini,2026-12-03,
+proper/st-joachim/lesson-ix,eff22b1bef22,Supplement 1.pdf,,151,verified,claude,2026-12-03,Scan damage removed: fragments of the Common of a Confessor's responsories from the facing column had been spliced onto the end of the lesson; the lesson's own wording is unchanged. The Supplement scan was not at hand; the cut text matches commons/confessor responsories word for word.
+proper/st-joachim/lesson-v,6c2536b4d17d,Supplement 1.pdf,,149-150,verified,claude,2026-12-03,Scan damage removed: fragments of the Common of a Confessor's responsories from the facing column had been spliced onto the end of the lesson; the lesson's own wording is unchanged. The Supplement scan was not at hand; the cut text matches commons/confessor responsories word for word.
+proper/st-joachim/lesson-vi,3833ca505026,Supplement 1.pdf,,150,verified,claude,2026-12-03,Scan damage removed: fragments of the Common of a Confessor's responsories from the facing column had been spliced onto the end of the lesson; the lesson's own wording is unchanged. The Supplement scan was not at hand; the cut text matches commons/confessor responsories word for word.
+proper/st-joachim/lesson-vii,7c56363ac272,Supplement 1.pdf,,150,verified,claude,2026-12-03,Scan damage removed: fragments of the Common of a Confessor's responsories from the facing column had been spliced onto the end of the lesson; the lesson's own wording is unchanged. The Supplement scan was not at hand; the cut text matches commons/confessor responsories word for word.
+proper/st-joachim/lesson-viii,0f2411f36df7,Supplement 1.pdf,,150,verified,claude,2026-12-03,Scan damage removed: fragments of the Common of a Confessor's responsories from the facing column had been spliced onto the end of the lesson; the lesson's own wording is unchanged. The Supplement scan was not at hand; the cut text matches commons/confessor responsories word for word.
+proper/st-joachim/lesson-x,07f8f1934c08,Supplement 1.pdf,,151,verified,claude,2026-12-03,Scan damage removed: fragments of the Common of a Confessor's responsories from the facing column had been spliced onto the end of the lesson; the lesson's own wording is unchanged. The Supplement scan was not at hand; the cut text matches commons/confessor responsories word for word.
+proper/st-joachim/lesson-xi,8656efaebb54,Supplement 1.pdf,,151-152,verified,claude,2026-12-03,Scan damage removed: fragments of the Common of a Confessor's responsories from the facing column had been spliced onto the end of the lesson; the lesson's own wording is unchanged. The Supplement scan was not at hand; the cut text matches commons/confessor responsories word for word.
 proper/st-joachim/lesson-xii,f9bd651d5f4c,Supplement 1.pdf,,152,verified,gemini,2026-12-03,
 proper/st-joachim/versicle-lauds,46c3e22ee9b2,Monastic Diurnal.pdf,proper/st-joachim/versicle-lauds; PDF pages 635,591,verified,codex,2026-09-27,"Direct page-image review; wording confirmed, allowing typographic and corpus-format normalization."
 proper/st-joachim/versicle-vespers,46c3e22ee9b2,diurnal,,591,verified,codex,2026-09-03,Word-for-word after normalization
@@ -5742,18 +5742,18 @@ proper/st-lawrence/psalm-antiphon-2,85eb38971fd6,diurnal,,586,verified,codex,202
 proper/st-lawrence/psalm-antiphon-3,441ca5cf4bc3,Monastic Diurnal.pdf,"Aug 10 St Laurence, At Lauds and the Hours, Ant. 3; PDF pages 630",586,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes codex attestation citing draft archdiocesan Lauds book p. 517.
 proper/st-lawrence/psalm-antiphon-4,d78365d864c5,diurnal,,586,verified,codex,2026-09-22,Word-for-word after normalization
 proper/st-lawrence/psalm-antiphon-5,fdc740c528b5,Monastic Diurnal.pdf,proper/st-lawrence/psalm-antiphon-5; PDF pages 630,586,verified,codex,2026-09-27,"Direct page-image review; wording confirmed, allowing typographic and corpus-format normalization."
-proper/st-lawrence/responsory-i,9e5873712131,St. Benedict Breviary.pdf,,935,verified,gemini,2026-12-03,
-proper/st-lawrence/responsory-ii,8760ef260503,St. Benedict Breviary.pdf,,935,verified,gemini,2026-12-03,
-proper/st-lawrence/responsory-iii,9edb94c28a68,St. Benedict Breviary.pdf,,936,verified,gemini,2026-12-03,
-proper/st-lawrence/responsory-iv,8e10f0793627,St. Benedict Breviary.pdf,,936,verified,gemini,2026-12-03,
-proper/st-lawrence/responsory-ix,5b615fa76b31,St. Benedict Breviary.pdf,,939,verified,gemini,2026-12-03,
-proper/st-lawrence/responsory-v,42fd4a18be0b,St. Benedict Breviary.pdf,,937,verified,gemini,2026-12-03,
-proper/st-lawrence/responsory-vi,68c3577dad63,St. Benedict Breviary.pdf,,937-938,verified,gemini,2026-12-03,
-proper/st-lawrence/responsory-vii,280a39a62b82,St. Benedict Breviary.pdf,,938,verified,gemini,2026-12-03,
-proper/st-lawrence/responsory-viii,9c2e5cf5c10a,St. Benedict Breviary.pdf,,938,verified,gemini,2026-12-03,
-proper/st-lawrence/responsory-x,fff54939a63b,St. Benedict Breviary.pdf,,939,verified,gemini,2026-12-03,
-proper/st-lawrence/responsory-xi,d2405332fec7,St. Benedict Breviary.pdf,,939,verified,gemini,2026-12-03,
-proper/st-lawrence/responsory-xii,47f3e2f79171,St. Benedict Breviary.pdf,,940,verified,gemini,2026-12-03,
+proper/st-lawrence/responsory-i,aaa910f64705,St. Benedict Breviary.pdf,,935,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/st-lawrence/responsory-ii,861ea3c382ca,St. Benedict Breviary.pdf,,935,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/st-lawrence/responsory-iii,ee5523a1d606,St. Benedict Breviary.pdf,,936,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/st-lawrence/responsory-iv,80ca792a9173,St. Benedict Breviary.pdf,,936,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/st-lawrence/responsory-ix,759b9d979577,St. Benedict Breviary.pdf,,939,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/st-lawrence/responsory-v,cc662bac6d3b,St. Benedict Breviary.pdf,,937,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/st-lawrence/responsory-vi,380daddc7645,St. Benedict Breviary.pdf,,937-938,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/st-lawrence/responsory-vii,e109028860c5,St. Benedict Breviary.pdf,,938,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/st-lawrence/responsory-viii,2f1d9b54e176,St. Benedict Breviary.pdf,,938,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/st-lawrence/responsory-x,a04538653db2,St. Benedict Breviary.pdf,,939,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/st-lawrence/responsory-xi,ac33d8b23a98,St. Benedict Breviary.pdf,,939,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/st-lawrence/responsory-xii,18ad6f168052,St. Benedict Breviary.pdf,,940,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
 proper/st-lawrence/versicle-first-vespers,151889c05cfb,Monastic Diurnal.pdf,"Aug 10 St Laurence, At I Vespers: 'Short R., Hymn, and V. as in the Common of One Martyr, p. 20*'; V. printed on 21* after hymn Deus tuorum militum; PDF pages 629, 734","585, 21*",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes claude attestation citing draft archdiocesan Vespers book p. 454.
 proper/st-lawrence/versicle-lauds,79ab01c744eb,diurnal,,586,verified,codex,2026-09-22,Word-for-word after normalization
 proper/st-lawrence/versicle-vespers,b6e308ad2d77,diurnal,,587,verified,codex,2026-09-22,Word-for-word after normalization
@@ -5772,14 +5772,14 @@ proper/st-lucy/psalm-antiphon-2,60bafaeb3be5,Monastic Diurnal.pdf,"December 13, 
 proper/st-lucy/psalm-antiphon-3,41456dfad770,Monastic Diurnal.pdf,"December 13, St Lucy, At Lauds, Ant. 3; PDF pages 497",451,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 451.
 proper/st-lucy/psalm-antiphon-4,e71e210759ff,Monastic Diurnal.pdf,"December 13, St Lucy, At Lauds, Ant. 4; PDF pages 497",451,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 451.
 proper/st-lucy/psalm-antiphon-5,9e30d9d38c06,Monastic Diurnal.pdf,"December 13, St Lucy, At Lauds, Ant. 5; PDF pages 497",451,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 451.
-proper/st-lucy/responsory-ix,5b7f12ec09de,St. Benedict Breviary.pdf,,692,verified,gemini,2026-12-03,
-proper/st-lucy/responsory-v,da753179afcf,St. Benedict Breviary.pdf,,690-691,verified,gemini,2026-12-03,
-proper/st-lucy/responsory-vi,ac733b014a56,St. Benedict Breviary.pdf,,691,verified,gemini,2026-12-03,
-proper/st-lucy/responsory-vii,68734a824563,St. Benedict Breviary.pdf,,691,verified,gemini,2026-12-03,
-proper/st-lucy/responsory-viii,572780d5080e,St. Benedict Breviary.pdf,,692,verified,gemini,2026-12-03,
-proper/st-lucy/responsory-x,793a96ff6be8,St. Benedict Breviary.pdf,,692,verified,gemini,2026-12-03,
-proper/st-lucy/responsory-xi,155ecd7419df,St. Benedict Breviary.pdf,,692,verified,gemini,2026-12-03,
-proper/st-lucy/responsory-xii,6390d4e8ae09,St. Benedict Breviary.pdf,,692,verified,gemini,2026-12-03,
+proper/st-lucy/responsory-ix,71d0f8052932,St. Benedict Breviary.pdf,,692,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/st-lucy/responsory-v,7dcedb59ed14,St. Benedict Breviary.pdf,,690-691,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/st-lucy/responsory-vi,336274b9bef8,St. Benedict Breviary.pdf,,691,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/st-lucy/responsory-vii,7bc637324724,St. Benedict Breviary.pdf,,691,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/st-lucy/responsory-viii,0437aa8c63c2,St. Benedict Breviary.pdf,,692,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/st-lucy/responsory-x,444f951aece3,St. Benedict Breviary.pdf,,692,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/st-lucy/responsory-xi,2a9cd96a68c5,St. Benedict Breviary.pdf,,692,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/st-lucy/responsory-xii,65a0feaf2fac,St. Benedict Breviary.pdf,,692,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
 proper/st-luke/collect,ff669083329c,Monastic Diurnal.pdf,proper/st-luke/collect; PDF pages 670,626,verified,codex,2026-09-27,"Direct page-image review; wording confirmed, allowing typographic and corpus-format normalization."
 proper/st-luke/lesson-ix,246c5fb2969f,St. Benedict Breviary.pdf,,1017,verified,gemini,2026-12-03,Polish pass: fixed OCR/line-break glitches against SBB/Supplement PNGs.
 proper/st-luke/lesson-v,ecd18cd651f0,St. Benedict Breviary.pdf,,1016,verified,gemini,2026-12-03,Polish pass: fixed OCR/line-break glitches against SBB/Supplement PNGs.
@@ -5838,7 +5838,7 @@ proper/st-mary-magdalene/chapter-none,da716fa384f8,Monastic Diurnal.pdf,"July 22
 proper/st-mary-magdalene/chapter-sext,b118cc0c931e,Monastic Diurnal.pdf,"July 22, St Mary Magdalene, At Sext, Chapter Cant. 8:6; PDF pages 614",570,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the claude attestation of 2026-09-29: Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 570.
 proper/st-mary-magdalene/collect,5b8ca19a5420,Monastic Diurnal,"St Mary Magdalene, At Lauds, Collect",569,verified,claude,2026-09-29,"Read from the maintainer's photograph of printed p. 569 (missing from the scan), saved as resources/books/Monastic Diurnal p569 (photo).jpg."
 proper/st-mary-magdalene/hymn-lauds,7bbfe6670e7f,Monastic Diurnal,"St Mary Magdalene, At Lauds, Hymn Aeterni Patris Unice",569,verified,claude,2026-09-29,"Read from the maintainer's photograph of printed p. 569 (missing from the scan), saved as resources/books/Monastic Diurnal p569 (photo).jpg. The printed rubric before the ending is encoded as hymn-doxology-lauds @omit rather than rendered."
-proper/st-mary-magdalene/hymn-matins,0bd4b2da63f1,St. Benedict Breviary.pdf,,909,verified,gemini,2026-12-03,
+proper/st-mary-magdalene/hymn-matins,1c19368541fb,St. Benedict Breviary.pdf,,909,verified,claude,2026-12-03,"Latin title line set off by a blank line so it prints as the heading, not as verse 1; English unchanged."
 proper/st-mary-magdalene/hymn-vespers,700e3f51d5f1,Monastic Diurnal.pdf,"July 22, St Mary Magdalene, At I Vespers, Hymn Pater superni luminis (II Vespers: All as at I Vespers); PDF pages 612, 613","567, 568",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 568.
 proper/st-mary-magdalene/lesson-i,b5476ba1389a,St. Benedict Breviary.pdf,,909,verified,gemini,2026-12-03,
 proper/st-mary-magdalene/lesson-ii,7a093ce45660,St. Benedict Breviary.pdf,,910,verified,gemini,2026-12-03,
@@ -5883,7 +5883,7 @@ proper/st-maurus/chapter-lauds,1d415c4eabfb,diurnal,"Jan 15 St Maurus, At Lauds,
 proper/st-maurus/chapter-none,474940a57951,diurnal,"Jan 15 St Maurus, At None, Chapter Heb. 11:9,10",458,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the claude attestation of 2026-10-09: word-for-word from printed page image
 proper/st-maurus/chapter-sext,5321594120ef,diurnal,"Jan 15 St Maurus, At Sext, Chapter Prov. 4:3,4",457-458,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the claude attestation of 2026-10-09: word-for-word from printed page image
 proper/st-maurus/collect,b409933e0370,diurnal,,457,verified,codex,2026-09-03,Word-for-word after normalization
-proper/st-maurus/hymn-matins,9d5097409c0e,St. Benedict Breviary.pdf,,696,verified,gemini,2026-12-03,
+proper/st-maurus/hymn-matins,188440d043fa,St. Benedict Breviary.pdf,,696,verified,claude,2026-12-03,Latin title added as printed over the hymn on the same page; English unchanged.
 proper/st-maurus/hymn-vespers,577f44f6cbd0,diurnal,"Jan 15 St Maurus, At I Vespers, Hymn Qui te, posthabitis",455-456,verified,claude,2026-10-09,word-for-word from printed page image; printed column-wrapped lines rejoined at the hanging indents
 proper/st-maurus/lesson-ix,36128300020b,St. Benedict Breviary.pdf,,698-699,verified,gemini,2026-12-03,
 proper/st-maurus/lesson-v,00a533516b42,St. Benedict Breviary.pdf,,696-697,verified,gemini,2026-12-03,
@@ -6084,7 +6084,7 @@ proper/st-tikhon-moscow/lesson-x,769c81b044c7,Supplement 1.pdf,,86-87,verified,g
 proper/st-tikhon-moscow/lesson-xi,d42fc58a405b,Supplement 1.pdf,,87,verified,gemini,2026-12-03,
 proper/st-timothy/lesson-iii,8dc2de872d45,St. Benedict Breviary.pdf,,707,verified,gemini,2026-12-03,
 proper/st-venantius/collect,2c2eba0aa44e,Ordo-2026-Suppl-Collects.pdf,"English Missal for the Laity (1933), pp. 622-623",PDF p. 10,verified,claude,2026-09-29,Page-image comparison with the supplement transcription; wording confirmed (both missals agree). Supersedes claude attestation citing the Vicariate Missal draft PDF pp. 679-680.
-proper/st-venantius/hymn-matins,58ef0bd00a80,Supplement 1.pdf,,97-98,verified,gemini,2026-12-03,
+proper/st-venantius/hymn-matins,b3de64eaca5e,Supplement 1.pdf,,97-98,verified,claude,2026-12-03,Latin title added from the hymn's Roman Breviary incipit (the English translates it line for line); the Supplement 1 scan was not at hand to confirm its printed heading. English unchanged.
 proper/st-venantius/lesson-v,d3e25b6df1f6,Supplement 1.pdf,,94-95,verified,gemini,2026-12-03,
 proper/st-venantius/lesson-vi,bc2b9aa0482e,Supplement 1.pdf,,95,verified,gemini,2026-12-03,
 proper/st-venantius/lesson-vii,96de767bd403,Supplement 1.pdf,,96,verified,gemini,2026-12-03,
@@ -6118,18 +6118,18 @@ proper/transfiguration/psalm-antiphon-2,0372a12d713a,diurnal,,582,verified,codex
 proper/transfiguration/psalm-antiphon-3,d9c0235dcec3,diurnal,,582,verified,codex,2026-09-22,Word-for-word after normalization
 proper/transfiguration/psalm-antiphon-4,de600b09a688,Monastic Diurnal.pdf,proper/transfiguration/psalm-antiphon-4,582,verified,codex,2026-09-26,Direct page-image reading; normalized wording matches the existing corpus.
 proper/transfiguration/psalm-antiphon-5,e5b79a861acb,diurnal,,582,verified,codex,2026-09-22,Word-for-word after normalization
-proper/transfiguration/responsory-i,c528a7f4a6e0,St. Benedict Breviary.pdf,,929,verified,gemini,2026-12-03,
-proper/transfiguration/responsory-ii,ecdc5aee22c4,St. Benedict Breviary.pdf,,929,verified,gemini,2026-12-03,
-proper/transfiguration/responsory-iii,5f5d2653e104,St. Benedict Breviary.pdf,,929,verified,gemini,2026-12-03,
-proper/transfiguration/responsory-iv,90ea328799df,St. Benedict Breviary.pdf,,929-930,verified,gemini,2026-12-03,
-proper/transfiguration/responsory-ix,17d9a43b61f0,St. Benedict Breviary.pdf,,932,verified,gemini,2026-12-03,
-proper/transfiguration/responsory-v,44ec58793476,St. Benedict Breviary.pdf,,930,verified,gemini,2026-12-03,
-proper/transfiguration/responsory-vi,f74ab727890b,St. Benedict Breviary.pdf,,931,verified,gemini,2026-12-03,
-proper/transfiguration/responsory-vii,c70a43195a5a,St. Benedict Breviary.pdf,,931,verified,gemini,2026-12-03,
-proper/transfiguration/responsory-viii,f96c70435fbb,St. Benedict Breviary.pdf,,931,verified,gemini,2026-12-03,
-proper/transfiguration/responsory-x,753f3e47bbf6,St. Benedict Breviary.pdf,,932,verified,gemini,2026-12-03,
-proper/transfiguration/responsory-xi,d5f7616f4d85,St. Benedict Breviary.pdf,,932-933,verified,gemini,2026-12-03,
-proper/transfiguration/responsory-xii,2016384c293d,St. Benedict Breviary.pdf,,933,verified,gemini,2026-12-03,
+proper/transfiguration/responsory-i,bff232622df1,St. Benedict Breviary.pdf,,929,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/transfiguration/responsory-ii,f59010520b84,St. Benedict Breviary.pdf,,929,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/transfiguration/responsory-iii,ce842a26834e,St. Benedict Breviary.pdf,,929,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/transfiguration/responsory-iv,954b1470f07d,St. Benedict Breviary.pdf,,929-930,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/transfiguration/responsory-ix,bcdc2fba5c2e,St. Benedict Breviary.pdf,,932,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/transfiguration/responsory-v,f2b4edfb320a,St. Benedict Breviary.pdf,,930,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/transfiguration/responsory-vi,c2d3d644d117,St. Benedict Breviary.pdf,,931,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/transfiguration/responsory-vii,a5da66a3222a,St. Benedict Breviary.pdf,,931,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/transfiguration/responsory-viii,1275129440f2,St. Benedict Breviary.pdf,,931,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/transfiguration/responsory-x,d817f18149fb,St. Benedict Breviary.pdf,,932,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/transfiguration/responsory-xi,6b70928b4ec5,St. Benedict Breviary.pdf,,932-933,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
+proper/transfiguration/responsory-xii,ec068007987f,St. Benedict Breviary.pdf,,933,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
 proper/transfiguration/short-responsory-lauds,fa0c87991d9a,Monastic Diurnal.pdf,proper/transfiguration/short-responsory-lauds,"582, 39",verified,codex,2026-09-26,Direct page-image reading; normalized wording matches the existing corpus. Full response repeats and doxology follow the explicitly printed short-responsory example on p.39; variable wording read on cited feast page.
 proper/transfiguration/short-responsory-vespers,339dfb54540b,Monastic Diurnal.pdf,proper/transfiguration/short-responsory-vespers,"581, 39",verified,codex,2026-09-26,Direct page-image reading; normalized wording matches the existing corpus. Full response repeats and doxology follow the explicitly printed short-responsory example on p.39; variable wording read on cited feast page.
 proper/transfiguration/versicle-lauds,e7e73acba057,diurnal,,583,verified,codex,2026-09-22,Word-for-word after normalization
@@ -6221,7 +6221,7 @@ proper/vigil-nativity/psalm-antiphon-5,bc7ae00679e8,Monastic Diurnal.pdf,proper/
 proper/vigil-nativity/responsory-i,dc8fcb21080f,St. Benedict Breviary.pdf,,147,verified,gemini,2026-12-02,
 proper/vigil-nativity/responsory-ii,f2b43d5b5d8c,St. Benedict Breviary.pdf,,147,verified,gemini,2026-12-02,
 proper/vigil-nativity/responsory-iii,ae3454d3c6cf,St. Benedict Breviary.pdf,,148,verified,gemini,2026-12-02,
-proper/vigil-nativity/responsory-xii,12687c4104b3,St. Benedict Breviary.pdf,,148,verified,gemini,2026-12-03,
+proper/vigil-nativity/responsory-xii,4beca2c73970,St. Benedict Breviary.pdf,,148,verified,claude,2026-12-03,Repeat cues expanded to the full repeat they stand for (the text after the respond's x mark); wording from the same page.
 proper/vigil-nativity/short-responsory-lauds,ac0156e38751,Monastic Diurnal.pdf,proper/vigil-nativity/short-responsory-lauds,"182, 39",verified,codex,2026-09-26,Direct page-image reading; normalized wording matches the existing corpus. Full response repeats and doxology follow the explicitly printed short-responsory example on p.39; variable wording read on cited feast page.
 proper/vigil-nativity/versicle-lauds,d79bec1a9cbb,Monastic Diurnal.pdf,proper/vigil-nativity/versicle-lauds,182,verified,codex,2026-09-26,Direct page-image reading; normalized wording also agrees with independent Sonnet reading.
 proper/vigil-nativity/versicle-none,d79bec1a9cbb,Monastic Diurnal.pdf,"Christmas Eve, At None, versicle; PDF pages 229",183,verified,claude,2026-09-29,"Direct page-image review; the diurnal prints only this V./R. at the Little Hour. Replaces proper/vigil-nativity/short-responsory-none, a short responsory the app reduced to its opening pair."
