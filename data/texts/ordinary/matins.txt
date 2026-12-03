@@ -1113,10 +1113,11 @@ The true God, One in Trinity and Trinity in Unity, * O come, let us worship.
 # SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 519 (Corpus Christi and Octave)
 Let us worship Christ the King, Lord of the Nations, * Who giveth richness of spirit to them that eat of him.
 
-# --- Seasonal Matins Hymns (pre-1929 public-domain translations matching St. Benedict Breviary verbatim) ---
+# --- Seasonal Matins Hymns (the St. Benedict Breviary's own translation) ---
 
 [hymn-advent]
-# SOURCE: Charles Bigg, The English Hymnal (1906), No. 3 (Verbum supernum); St. Benedict Breviary p. 97
+# SOURCE: St. Benedict Breviary.pdf, p. 97 (First Sunday in Advent, Hymn at Matins: Verbum supernum)
+# The Breviary's own translation, read from the page image; the same words as Charles Bigg, The English Hymnal (1906), No. 3 (Verbum supernum).
 Verbum supernum
 
 High Word of God, who once didst come,
@@ -1147,7 +1148,8 @@ Be praise with them and worship meet.
 Amen.
 
 [hymn-christmas]
-# SOURCE: John Mason Neale (1851), altered in The English Hymnal (1906), No. 17 (Christe, Redemptor Omnium); St. Benedict Breviary p. 150
+# SOURCE: St. Benedict Breviary.pdf, p. 150 (The Nativity of Our Lord, Hymn at Matins: Christe, Redemptor omnium)
+# The Breviary's own translation, read from the page image; the same words as John Mason Neale (1851), altered in The English Hymnal (1906), No. 17 (Christe, Redemptor Omnium).
 Christe, Redemptor Omnium
 
 Jesu, the Father's only Son,
@@ -1188,7 +1190,8 @@ From men and from the heavenly host.
 Amen.
 
 [hymn-epiphany]
-# SOURCE: John Mason Neale, Hymnal Noted (1851) / English Hymnal (1906), No. 38 (Hostis Herodes impie); St. Benedict Breviary p. 217
+# SOURCE: St. Benedict Breviary.pdf, p. 217 (The Epiphany of Our Lord, Hymn at Matins: Hostis Herodes impie)
+# The Breviary's own translation, read from the page image; the same words as John Mason Neale, Hymnal Noted (1851) / English Hymnal (1906), No. 38 (Hostis Herodes impie).
 Hostis Herodes impie
 
 Why, impious Herod, vainly fear
@@ -1219,7 +1222,8 @@ To Father and to Paraclete.
 Amen.
 
 [hymn-lent]
-# SOURCE: John Mason Neale, Hymnal Noted Part II (1854) / The English Hymnal (1906), No. 65 (Ex more docti); St. Benedict Breviary p. 321
+# SOURCE: St. Benedict Breviary.pdf, p. 321 (First Sunday in Lent, Hymn at Matins: Ex more docti)
+# The Breviary's own translation, read from the page image; the same words as John Mason Neale, Hymnal Noted Part II (1854) / The English Hymnal (1906), No. 65 (Ex more docti).
 Ex more docti
 
 The fast, as taught by holy lore,
@@ -1265,7 +1269,8 @@ May reap the fruits of penitence.
 Amen.
 
 [hymn-passiontide]
-# SOURCE: John Mason Neale, Hymnal Noted (1851) / English Hymnal (1906), No. 95 (Pange, lingua, gloriosi); St. Benedict Breviary pp. 380-381
+# SOURCE: St. Benedict Breviary.pdf, pp. 380-381 (Ferial Office in Passiontide, Hymn at Matins: Pange, lingua, gloriosi)
+# The Breviary's own translation, read from the page image; the same words as John Mason Neale, Hymnal Noted (1851) / English Hymnal (1906), No. 95 (Pange, lingua, gloriosi).
 Pange, lingua, gloriosi
 
 Sing, my tongue, the glorious battle,
@@ -1313,7 +1318,8 @@ While eternal ages run.
 Amen.
 
 [hymn-easter]
-# SOURCE: Compilers of Hymns Ancient and Modern (1861), after Edward Caswall (1849) (Rex sempiterne); St. Benedict Breviary p. 399
+# SOURCE: St. Benedict Breviary.pdf, p. 399 (Sunday of the Resurrection, Hymn at Matins: Rex sempiterne)
+# The Breviary's own translation, read from the page image; the same words as Compilers of Hymns Ancient and Modern (1861), after Edward Caswall (1849) (Rex sempiterne).
 Rex sempiterne
 
 O Christ, the heavens' eternal King,
@@ -1354,7 +1360,8 @@ To Father and to Paraclete.
 Amen.
 
 [hymn-ascension]
-# SOURCE: John Mason Neale, Hymnal Noted (1851) / English Hymnal (1906), No. 141 (Aeterne Rex altissime); St. Benedict Breviary p. 452
+# SOURCE: St. Benedict Breviary.pdf, p. 452 (Ascension of Our Lord, Hymn at Matins: Aeterne Rex altissime)
+# The Breviary's own translation, read from the page image; the same words as John Mason Neale, Hymnal Noted (1851) / English Hymnal (1906), No. 141 (Aeterne Rex altissime).
 Aeterne Rex altissime
 
 Eternal Monarch, King most high,
@@ -1390,7 +1397,8 @@ With Father and with Spirit One.
 Amen.
 
 [hymn-pentecost]
-# SOURCE: Percy Dearmer, The English Hymnal (1906), No. 150 (Jam Christus astra ascenderat); St. Benedict Breviary p. 480
+# SOURCE: St. Benedict Breviary.pdf, p. 480 (Feast of Pentecost, Hymn at Matins: Jam Christus astra ascenderat)
+# The Breviary's own translation, read from the page image; the same words as Percy Dearmer, The English Hymnal (1906), No. 150 (Jam Christus astra ascenderat).
 Jam Christus astra ascenderat
 
 When Christ our Lord had passed once more
@@ -1426,7 +1434,8 @@ The Spirit's gift for evermore.
 Amen.
 
 [hymn-corpus-christi]
-# SOURCE: J. D. Chambers (1857) / The English Hymnal (1906), No. 324 (Sacris Solemnis); St. Benedict Breviary p. 519
+# SOURCE: St. Benedict Breviary.pdf, p. 519 (Feast of the Most Holy Body of Christ, Hymn at Matins: Sacris solemnis)
+# The Breviary's own translation, read from the page image; the same words as J. D. Chambers (1857) / The English Hymnal (1906), No. 324 (Sacris Solemnis).
 Sacris Solemnis
 
 At this our solemn feast
