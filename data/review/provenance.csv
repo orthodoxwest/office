@@ -6,6 +6,9 @@ canticles/deuteronomy-32,adbab416459d,Monastic Diurnal.pdf,,"75, 76, 77, 78",ver
 canticles/exodus-15,e7447ba04937,Monastic Diurnal.pdf,,63–65,verified,claude,2026-11-30,"Mediant/flex audit (Nov 2026): every verse's * and † compared with the page images (pp. 63–65 and the Maundy Thursday printing, pp. 309–310); added the printed flex in vv. 8, 10, 18. Wording unchanged."
 canticles/ezekiel-36,1e808947a4cf,King James Version (1611),Matins Nocturn III Canticle,ezekiel-36,verified,reviewer,2026-12-01,"King James Version (1611), Ezekiel 36:24-28; Monastic Matins Sunday Nocturn III (Lent); appointed in the St. Benedict Breviary, p. 19"
 canticles/habakkuk-3,a9088189b7d1,Monastic Diurnal.pdf,,338-340,verified,claude,2026-11-30,"Mediant/flex audit (Nov 2026): every verse's * and † compared with the page images (pp. 69–71 and pp. 338–340); added the printed flex in vv. 2, 5, 8. Wording unchanged."
+canticles/habakkuk-3a,269115f38203,St. Benedict Breviary.pdf,,20,verified,gemini,2026-12-03,
+canticles/habakkuk-3b,fee2e3e60f34,St. Benedict Breviary.pdf,,20-21,verified,gemini,2026-12-03,
+canticles/habakkuk-3c,9e99a0bf7d88,St. Benedict Breviary.pdf,,21,verified,gemini,2026-12-03,
 canticles/hannah,41e8cba95746,Monastic Diurnal.pdf,,"57, 58",verified,claude,2026-11-30,"Mediant/flex audit (Nov 2026): every verse's * and † compared with the page images; added the printed flex in vv. 3, 14, 16 and moved v. 3's mediant from after 'Lord' to after 'thee' as printed. Wording unchanged."
 canticles/hosea-6,a45e4be10abd,King James Version (1611),Matins Nocturn III Canticle,hosea-6,verified,reviewer,2026-12-01,"King James Version (1611), Hosea 6:1-6; Monastic Matins Sunday Nocturn III (Paschaltide); appointed in the St. Benedict Breviary, p. 19"
 canticles/isaiah-12,b14a88cb433c,Monastic Diurnal.pdf,canticles/isaiah-12; PDF pages 93,47,verified,claude,2026-10-13,"Reference restyled to the Diurnal's form (#694); wording unchanged from the claude attestation of 2026-10-13: Name line read from the heading over the canticle, p. 47 (#697). Body unchanged from the codex attestation of 2026-09-27: Direct page-image review; corrected to the printed wording."
@@ -1068,6 +1071,7 @@ ordinary/matins/before-matins-rubric,b4939b3f3db8,St. Benedict Breviary,,p. 1,ve
 ordinary/matins/blessing-1,0b9b6d8edb20,St. Benedict Breviary,blessing-1,p. 9,verified,reviewer,2026-12-01,"Blessing 1; appointed in the St. Benedict Breviary, p. 9"
 ordinary/matins/blessing-10,c7878b7181a4,St. Benedict Breviary,blessing-10,p. 22,verified,reviewer,2026-12-01,"Blessing 10; appointed in the St. Benedict Breviary, p. 22"
 ordinary/matins/blessing-11,dea292cb30fa,St. Benedict Breviary,blessing-11,p. 22,verified,reviewer,2026-12-01,"Blessing 11; appointed in the St. Benedict Breviary, p. 22"
+ordinary/matins/blessing-11-benedict,6de3dcab685b,St. Benedict Breviary.pdf,,22,verified,gemini,2026-12-03,
 ordinary/matins/blessing-11-bvm,ae99f9823313,St. Benedict Breviary,blessing-11-bvm,p. 22,verified,reviewer,2026-12-01,"Blessing 11 (Feast of the B.V.M.); appointed in the St. Benedict Breviary, p. 22"
 ordinary/matins/blessing-11-saint,c37b7c49b974,St. Benedict Breviary,blessing-11-saint,p. 22,verified,reviewer,2026-12-01,"Blessing 11 (Feast of a Saint); appointed in the St. Benedict Breviary, p. 22"
 ordinary/matins/blessing-11-saint-woman,fc610a02c27e,St. Benedict Breviary,,p. 33,verified,claude,2026-12-01,"Blessing 11 at a woman saint's feast: the book's ""May he (or she or they) whose Feast we are keeping"", St. Benedict Breviary p. 33"
@@ -1255,8 +1259,12 @@ ordinary/matins/hymn-common-bvm,2dcf9a475deb,Hymnal Noted (1851) / English Hymna
 ordinary/matins/hymn-common-confessor,6cf044abc67f,English Hymnal (1906),hymn-common-confessor,66*,verified,reviewer,2026-12-01,"Laurence Housman, English Hymnal (1906), #188; St. Benedict Breviary pp. 66*, 77*"
 ordinary/matins/hymn-common-confessor-mtv,f8a05a1c52c1,English Hymnal (1906),hymn-common-confessor-mtv,66*,verified,reviewer,2026-12-01,"Laurence Housman, English Hymnal (1906), #188 (m.t.v. stanza 1); St. Benedict Breviary pp. 66*, 77*"
 ordinary/matins/hymn-common-dedication,eaee23a046f1,Hymnal Noted (1851) / English Hymnal (1906),hymn-common-dedication,Common of Saints,verified,reviewer,2026-12-01,"John Mason Neale, Hymnal Noted (1851) / English Hymnal (1906), #169; St. Benedict Breviary p. 93*"
+ordinary/matins/hymn-common-holy-women,40e4a38bcba7,St. Benedict Breviary.pdf,,88*,verified,gemini,2026-12-03,
 ordinary/matins/hymn-common-martyr,ed49eefa3963,Hymns Ancient and Modern (1861),hymn-common-martyr,43*,verified,reviewer,2026-12-01,"Hymns Ancient and Modern (1861), #441 (after John Mason Neale, 1851); St. Benedict Breviary p. 43*"
 ordinary/matins/hymn-common-martyr-pt,ac49dea3ce51,Hymns Ancient and Modern (1861),hymn-common-martyr-pt,62*,verified,reviewer,2026-12-01,"Hymns Ancient and Modern (1861), #441 (after John Mason Neale, 1851), with Paschal doxology; St. Benedict Breviary pp. 43*, 62*"
+ordinary/matins/hymn-common-martyrs,912a6b66aefa,St. Benedict Breviary.pdf,,53*,verified,gemini,2026-12-03,
+ordinary/matins/hymn-common-virgin,81129f37fa22,St. Benedict Breviary.pdf,,83*,verified,gemini,2026-12-03,
+ordinary/matins/hymn-common-virgin-martyr,839b9f4007e7,St. Benedict Breviary.pdf,,83*,verified,gemini,2026-12-03,
 ordinary/matins/hymn-corpus-christi,f7d707848037,Traditional Western Breviary,hymn-corpus-christi,Matins,verified,reviewer,2026-12-01,"J. D. Chambers (1857) / The English Hymnal (1906), No. 324 (Sacris Solemnis); St. Benedict Breviary p. 519"
 ordinary/matins/hymn-easter,a1ef17c84276,Hymns Ancient and Modern (1861),hymn-easter,399,verified,reviewer,2026-12-01,"Compilers of Hymns Ancient and Modern (1861), after Edward Caswall (1849) (Rex sempiterne); St. Benedict Breviary p. 399"
 ordinary/matins/hymn-epiphany,b943ee83ecca,Hymnal Noted (1851),hymn-epiphany,Matins,verified,reviewer,2026-12-01,"John Mason Neale, Hymnal Noted (1851) / English Hymnal (1906), No. 38 (Hostis Herodes impie); St. Benedict Breviary p. 217"
@@ -1302,6 +1310,7 @@ ordinary/matins/invitatory-trinity,3bfdba171fb7,Traditional Western Breviary,inv
 ordinary/matins/invitatory-tuesday,1991f70df974,1662 Book of Common Prayer,invitatory-tuesday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 95:1; St. Benedict Breviary p. 2)
 ordinary/matins/invitatory-wednesday,ee26a70f5a56,1662 Book of Common Prayer,invitatory-wednesday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 95:4; St. Benedict Breviary p. 2)
 ordinary/matins/lesson-placeholder,0c7a3142aaf2,St. Benedict Breviary,,"pp. 9, 14-15, 22",verified,claude,2026-12-01,"St. Benedict Breviary, pp. 9, 14-15, 22"
+ordinary/matins/nocturn-1-antiphon-1-advent,01cf52d24714,St. Benedict Breviary.pdf,,4,verified,gemini,2026-12-03,
 ordinary/matins/nocturn-1-antiphon-1-friday,903d07487aae,1662 Book of Common Prayer,nocturn-1-antiphon-1-friday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 86:1; St. Benedict Breviary p. 73)
 ordinary/matins/nocturn-1-antiphon-1-monday,215f91522c24,1662 Book of Common Prayer,nocturn-1-antiphon-1-monday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 33:1; St. Benedict Breviary p. 25)
 ordinary/matins/nocturn-1-antiphon-1-saturday,91bd54908bd4,1662 Book of Common Prayer,nocturn-1-antiphon-1-saturday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 102:1; St. Benedict Breviary p. 83)
@@ -1309,6 +1318,7 @@ ordinary/matins/nocturn-1-antiphon-1-sunday,9fd10250fd26,1662 Book of Common Pra
 ordinary/matins/nocturn-1-antiphon-1-thursday,b4e5d487a942,1662 Book of Common Prayer,nocturn-1-antiphon-1-thursday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 74:2; St. Benedict Breviary p. 62)
 ordinary/matins/nocturn-1-antiphon-1-tuesday,17cbb8c6944c,1662 Book of Common Prayer,nocturn-1-antiphon-1-tuesday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 46:1; St. Benedict Breviary p. 42)
 ordinary/matins/nocturn-1-antiphon-1-wednesday,231f4043c822,1662 Book of Common Prayer,nocturn-1-antiphon-1-wednesday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 60:11; St. Benedict Breviary p. 51)
+ordinary/matins/nocturn-1-antiphon-2-advent,4b8cfc47d56a,St. Benedict Breviary.pdf,,6,verified,gemini,2026-12-03,
 ordinary/matins/nocturn-1-antiphon-2-friday,38991721cc25,1662 Book of Common Prayer,nocturn-1-antiphon-2-friday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 89:50; St. Benedict Breviary p. 74)
 ordinary/matins/nocturn-1-antiphon-2-monday,50cda30e1abd,1662 Book of Common Prayer,nocturn-1-antiphon-2-monday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 35:1; St. Benedict Breviary p. 27)
 ordinary/matins/nocturn-1-antiphon-2-saturday,1868ae7f336a,1662 Book of Common Prayer,nocturn-1-antiphon-2-saturday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 104:1; St. Benedict Breviary p. 85)
@@ -1316,6 +1326,7 @@ ordinary/matins/nocturn-1-antiphon-2-sunday,cf210f099cf1,1662 Book of Common Pra
 ordinary/matins/nocturn-1-antiphon-2-thursday,853fd3613d2e,1662 Book of Common Prayer,nocturn-1-antiphon-2-thursday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 77:14; St. Benedict Breviary p. 64)
 ordinary/matins/nocturn-1-antiphon-2-tuesday,46621bf0d4c3,1662 Book of Common Prayer,nocturn-1-antiphon-2-tuesday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 48:1; St. Benedict Breviary p. 43)
 ordinary/matins/nocturn-1-antiphon-2-wednesday,e1894b3b0488,1662 Book of Common Prayer,nocturn-1-antiphon-2-wednesday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 66:7; St. Benedict Breviary p. 52)
+ordinary/matins/nocturn-1-antiphon-3-advent,8b98ab07635e,St. Benedict Breviary.pdf,,7,verified,gemini,2026-12-03,
 ordinary/matins/nocturn-1-antiphon-3-friday,63a29e053802,1662 Book of Common Prayer,nocturn-1-antiphon-3-friday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 94:2; St. Benedict Breviary p. 76)
 ordinary/matins/nocturn-1-antiphon-3-monday,bb170c15e29f,1662 Book of Common Prayer,nocturn-1-antiphon-3-monday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 37:5; St. Benedict Breviary p. 29)
 ordinary/matins/nocturn-1-antiphon-3-saturday,6603c6fb08ed,1662 Book of Common Prayer,nocturn-1-antiphon-3-saturday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 105:3; St. Benedict Breviary p. 86)
@@ -1325,6 +1336,7 @@ ordinary/matins/nocturn-1-antiphon-3-tuesday,36df5fff4b5f,1662 Book of Common Pr
 ordinary/matins/nocturn-1-antiphon-3-wednesday,2ece449a607c,1662 Book of Common Prayer,nocturn-1-antiphon-3-wednesday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 68:26; St. Benedict Breviary p. 53)
 ordinary/matins/nocturn-1-antiphon-4-monday,13894dc93bd2,St. Benedict Breviary,"Monday Nocturn I, antiphon of Psalm 38",p. 30,verified,claude,2026-12-01,"Wording of Psalm 38:1 (1662 BCP Coverdale); the antiphon over Psalm 38 alone, St. Benedict Breviary p. 30"
 ordinary/matins/nocturn-1-antiphon-4-thursday,0a2f6d74387c,St. Benedict Breviary,"Thursday Nocturn I, antiphon of Psalm 79",p. 67,verified,claude,2026-12-01,"As printed, St. Benedict Breviary p. 67 (cf. Psalm 79:9, 1662 BCP Coverdale)"
+ordinary/matins/nocturn-1-antiphon-paschal,4bb05c4dcfdf,St. Benedict Breviary.pdf,,4,verified,gemini,2026-12-03,
 ordinary/matins/nocturn-1-versicle-advent,008fb2ebfc51,1662 Book of Common Prayer,nocturn-1-versicle-advent,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 50:2-3; St. Benedict Breviary p. 9)
 ordinary/matins/nocturn-1-versicle-ascension,d4472f185bda,1662 Book of Common Prayer,,p. 32,verified,claude,2026-12-01,"Wording of Psalm 47:5 (1662 BCP Coverdale); within the Octave of the Ascension, St. Benedict Breviary p. 32"
 ordinary/matins/nocturn-1-versicle-friday,6fa0ea7f9427,1662 Book of Common Prayer,nocturn-1-versicle-friday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 88:1; St. Benedict Breviary p. 78)
@@ -1337,6 +1349,7 @@ ordinary/matins/nocturn-1-versicle-sunday,723c0769a6a1,1662 Book of Common Praye
 ordinary/matins/nocturn-1-versicle-thursday,742bec18df8e,1662 Book of Common Prayer,nocturn-1-versicle-thursday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 77:13; St. Benedict Breviary p. 68)
 ordinary/matins/nocturn-1-versicle-tuesday,4bc237ba2a9d,1662 Book of Common Prayer,nocturn-1-versicle-tuesday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 50:14; St. Benedict Breviary p. 46)
 ordinary/matins/nocturn-1-versicle-wednesday,654ce0a09b45,1662 Book of Common Prayer,,p. 55,verified,claude,2026-12-01,"Wording of Psalm 66:7 (1662 BCP Coverdale); appointed in the St. Benedict Breviary, p. 55"
+ordinary/matins/nocturn-2-antiphon-1-advent,748ac71c55f8,St. Benedict Breviary.pdf,,10,verified,gemini,2026-12-03,
 ordinary/matins/nocturn-2-antiphon-1-friday,8f66d52a3382,1662 Book of Common Prayer,nocturn-2-antiphon-1-friday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 96:2; St. Benedict Breviary p. 79)
 ordinary/matins/nocturn-2-antiphon-1-monday,1794fa188287,1662 Book of Common Prayer,nocturn-2-antiphon-1-monday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 39:1; St. Benedict Breviary p. 34)
 ordinary/matins/nocturn-2-antiphon-1-saturday,5cd1df2c5106,1662 Book of Common Prayer,nocturn-2-antiphon-1-saturday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 106:4; St. Benedict Breviary p. 89)
@@ -1344,6 +1357,7 @@ ordinary/matins/nocturn-2-antiphon-1-sunday,a917753256d4,1662 Book of Common Pra
 ordinary/matins/nocturn-2-antiphon-1-thursday,6cc7e115af97,1662 Book of Common Prayer,nocturn-2-antiphon-1-thursday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 81:1; St. Benedict Breviary p. 68)
 ordinary/matins/nocturn-2-antiphon-1-tuesday,2eb0a02f9c71,1662 Book of Common Prayer,nocturn-2-antiphon-1-tuesday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 53:7; St. Benedict Breviary p. 47)
 ordinary/matins/nocturn-2-antiphon-1-wednesday,3fbef605f88d,1662 Book of Common Prayer,nocturn-2-antiphon-1-wednesday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 69:33; St. Benedict Breviary p. 56)
+ordinary/matins/nocturn-2-antiphon-2-advent,b6f3f52e708e,St. Benedict Breviary.pdf,,11,verified,gemini,2026-12-03,
 ordinary/matins/nocturn-2-antiphon-2-friday,bea7d2744854,1662 Book of Common Prayer,nocturn-2-antiphon-2-friday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 98:1; St. Benedict Breviary p. 80)
 ordinary/matins/nocturn-2-antiphon-2-monday,db9b10e6acfa,1662 Book of Common Prayer,nocturn-2-antiphon-2-monday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 41:4; St. Benedict Breviary p. 35)
 ordinary/matins/nocturn-2-antiphon-2-saturday,8f05a8b628b5,1662 Book of Common Prayer,nocturn-2-antiphon-2-saturday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 107:6; St. Benedict Breviary p. 91)
@@ -1351,6 +1365,7 @@ ordinary/matins/nocturn-2-antiphon-2-sunday,e45f8805f906,1662 Book of Common Pra
 ordinary/matins/nocturn-2-antiphon-2-thursday,00abfec4734f,1662 Book of Common Prayer,nocturn-2-antiphon-2-thursday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 83:18; St. Benedict Breviary p. 70)
 ordinary/matins/nocturn-2-antiphon-2-tuesday,2e74dc94f27b,1662 Book of Common Prayer,nocturn-2-antiphon-2-tuesday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 55:2; St. Benedict Breviary p. 48)
 ordinary/matins/nocturn-2-antiphon-2-wednesday,5a6bd0060396,1662 Book of Common Prayer,nocturn-2-antiphon-2-wednesday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 70:1; St. Benedict Breviary p. 58)
+ordinary/matins/nocturn-2-antiphon-3-advent,eaf73d307500,St. Benedict Breviary.pdf,,12,verified,gemini,2026-12-03,
 ordinary/matins/nocturn-2-antiphon-3-friday,2e1736a1c3ba,1662 Book of Common Prayer,nocturn-2-antiphon-3-friday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 100:1; St. Benedict Breviary p. 81)
 ordinary/matins/nocturn-2-antiphon-3-monday,27bd488c8334,1662 Book of Common Prayer,nocturn-2-antiphon-3-monday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 45:1; St. Benedict Breviary p. 36)
 ordinary/matins/nocturn-2-antiphon-3-saturday,963eae1a3070,1662 Book of Common Prayer,nocturn-2-antiphon-3-saturday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 109:29; St. Benedict Breviary p. 93)
@@ -1358,28 +1373,45 @@ ordinary/matins/nocturn-2-antiphon-3-sunday,6bd8783664e0,1662 Book of Common Pra
 ordinary/matins/nocturn-2-antiphon-3-thursday,d2a129958406,1662 Book of Common Prayer,nocturn-2-antiphon-3-thursday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 85:1; St. Benedict Breviary p. 71)
 ordinary/matins/nocturn-2-antiphon-3-tuesday,f0b27afbb7b8,1662 Book of Common Prayer,nocturn-2-antiphon-3-tuesday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 58:1; St. Benedict Breviary p. 49)
 ordinary/matins/nocturn-2-antiphon-3-wednesday,ec5ebb1c1d05,1662 Book of Common Prayer,nocturn-2-antiphon-3-wednesday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 73:1; St. Benedict Breviary p. 59)
+ordinary/matins/nocturn-2-antiphon-paschal,f69a694c9e52,St. Benedict Breviary.pdf,,10,verified,gemini,2026-12-03,
 ordinary/matins/nocturn-2-chapter,0d29b02f96dd,King James Version (1611),nocturn-2-chapter,Matins,verified,reviewer,2026-12-01,"King James Version (1611), 1 Corinthians 16:13-14; St. Benedict Breviary p. 39"
 ordinary/matins/nocturn-2-chapter-advent,31cb2d23a02b,King James Version (1611),nocturn-2-chapter-advent,Matins,verified,reviewer,2026-12-01,"King James Version (1611), Titus 2:12-13; St. Benedict Breviary p. 39"
+ordinary/matins/nocturn-2-chapter-confessor,a5f1b7873ec9,St. Benedict Breviary.pdf,,41,verified,gemini,2026-12-03,
+ordinary/matins/nocturn-2-chapter-confessor-bishop,2d3849acef3d,St. Benedict Breviary.pdf,,40-41,verified,gemini,2026-12-03,
+ordinary/matins/nocturn-2-chapter-holy-woman,0bb8e15aca10,St. Benedict Breviary.pdf,,41,verified,gemini,2026-12-03,
 ordinary/matins/nocturn-2-chapter-lent,d522002ef9b6,King James Version (1611),nocturn-2-chapter-lent,Matins,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 1:16-18; St. Benedict Breviary p. 39"
+ordinary/matins/nocturn-2-chapter-martyr,348f02a82607,St. Benedict Breviary.pdf,,40,verified,gemini,2026-12-03,
+ordinary/matins/nocturn-2-chapter-martyr-pt,cf0ed2fba5f8,St. Benedict Breviary.pdf,,40,verified,gemini,2026-12-03,
+ordinary/matins/nocturn-2-chapter-martyrs,a7d256d273e4,St. Benedict Breviary.pdf,,40,verified,gemini,2026-12-03,
 ordinary/matins/nocturn-2-chapter-paschal,17eb9b3e1060,King James Version (1611),nocturn-2-chapter-paschal,Matins,verified,reviewer,2026-12-01,"King James Version (1611), Romans 6:4; St. Benedict Breviary p. 39"
 ordinary/matins/nocturn-2-chapter-passiontide,01888d5ef813,King James Version (1611),nocturn-2-chapter-passiontide,Matins,verified,reviewer,2026-12-01,"King James Version (1611), Jeremiah 11:18-19; St. Benedict Breviary p. 39"
+ordinary/matins/nocturn-2-chapter-saturday-bvm,7b2504e5ac1e,St. Benedict Breviary.pdf,,94,verified,gemini,2026-12-03,
 ordinary/matins/nocturn-2-chapter-versicle,a1fc76b88abb,1662 Book of Common Prayer,nocturn-2-chapter-versicle,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 84:4; St. Benedict Breviary p. 39)
 ordinary/matins/nocturn-2-chapter-versicle-advent,28d437c97883,Monastic Diurnal,nocturn-2-chapter-versicle-advent,Matins,verified,reviewer,2026-12-01,Monastic Diurnal (Advent versicle; St. Benedict Breviary p. 39)
+ordinary/matins/nocturn-2-chapter-versicle-confessor,715e6d5b7198,St. Benedict Breviary.pdf,,41,verified,gemini,2026-12-03,
 ordinary/matins/nocturn-2-chapter-versicle-lent,98d015a85ef5,1662 Book of Common Prayer,nocturn-2-chapter-versicle-lent,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 91:12; St. Benedict Breviary p. 39)
+ordinary/matins/nocturn-2-chapter-versicle-martyr,f5043139e43a,St. Benedict Breviary.pdf,,40,verified,gemini,2026-12-03,
+ordinary/matins/nocturn-2-chapter-versicle-martyr-pt,bc4ea7de3148,St. Benedict Breviary.pdf,,40,verified,gemini,2026-12-03,
+ordinary/matins/nocturn-2-chapter-versicle-martyrs,94d7f749a920,St. Benedict Breviary.pdf,,40,verified,gemini,2026-12-03,
 ordinary/matins/nocturn-2-chapter-versicle-paschal,bf6390095671,King James Version (1611),nocturn-2-chapter-versicle-paschal,Matins,verified,reviewer,2026-12-01,King James Version (Matthew 28:6; St. Benedict Breviary p. 39)
 ordinary/matins/nocturn-2-chapter-versicle-passiontide,d5317e8b3923,1662 Book of Common Prayer,nocturn-2-chapter-versicle-passiontide,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 140:1; St. Benedict Breviary p. 39)
+ordinary/matins/nocturn-2-chapter-versicle-saturday-bvm,cb1a6092cd1b,St. Benedict Breviary.pdf,,94,verified,gemini,2026-12-03,
+ordinary/matins/nocturn-2-chapter-versicle-virgin,54702b054907,St. Benedict Breviary.pdf,,41,verified,gemini,2026-12-03,
+ordinary/matins/nocturn-2-chapter-virgin,b23b1a41d3dd,St. Benedict Breviary.pdf,,41,verified,gemini,2026-12-03,
+ordinary/matins/nocturn-2-chapter-virgin-martyr,2c9bc5bc7702,St. Benedict Breviary.pdf,,41,verified,gemini,2026-12-03,
 ordinary/matins/nocturn-2-versicle-advent,950d329a8db3,King James Version (1611),nocturn-2-versicle-advent,Matins,verified,reviewer,2026-12-01,King James Version (Isaiah 16:1; St. Benedict Breviary p. 14)
 ordinary/matins/nocturn-2-versicle-ascension,cd3df5934dce,King James Version (1611),,p. 46,verified,claude,2026-12-01,"Wording of Ephesians 4:8 (KJV); within the Octave of the Ascension, St. Benedict Breviary p. 46"
 ordinary/matins/nocturn-2-versicle-lent,901e5c584b1d,1662 Book of Common Prayer,nocturn-2-versicle-lent,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 91:4; St. Benedict Breviary p. 14)
 ordinary/matins/nocturn-2-versicle-paschal,294a311782b7,King James Version (1611),nocturn-2-versicle-paschal,Matins,verified,reviewer,2026-12-01,King James Version (Luke 24:34; St. Benedict Breviary p. 14)
 ordinary/matins/nocturn-2-versicle-passiontide,b5729c9e874e,1662 Book of Common Prayer,nocturn-2-versicle-passiontide,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 22:21; St. Benedict Breviary p. 14)
 ordinary/matins/nocturn-2-versicle-sunday,4dc9093d1b9f,1662 Book of Common Prayer,nocturn-2-versicle-sunday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 119:62; St. Benedict Breviary p. 14)
+ordinary/matins/nocturn-3-antiphon-advent,15325bab9e27,St. Benedict Breviary.pdf,,15,verified,gemini,2026-12-03,
 ordinary/matins/nocturn-3-antiphon-sunday-septuagesima,4a9fe0fe5366,1662 Book of Common Prayer,nocturn-3-antiphon-sunday-septuagesima,Matins,verified,reviewer,2026-12-01,"1662 Book of Common Prayer (Isaiah 33:2). Not in the St. Benedict Breviary psalter: pp. 17-18 give the Septuagesima and Lent Nocturn III antiphons ""as in the Proper of the Season""; this antiphon stands in until the seasonal propers are added"
 ordinary/matins/nocturn-3-versicle-advent,7686fa26ba66,King James Version (1611),nocturn-3-versicle-advent,Matins,verified,reviewer,2026-12-01,King James Version (Micah 1:3; St. Benedict Breviary p. 16)
 ordinary/matins/nocturn-3-versicle-ascension,e99e7a01a784,King James Version (1611),,p. 55,verified,claude,2026-12-01,"Wording of John 20:17 (KJV); within the Octave of the Ascension, St. Benedict Breviary pp. 55, 88"
-ordinary/matins/nocturn-3-versicle-lent,12bd556439d9,1662 Book of Common Prayer,nocturn-3-versicle-lent,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 91:4-5). Not in the St. Benedict Breviary psalter: p. 18 gives the Lent Nocturn III antiphon and versicle from the Proper of the Season; this versicle stands in until the seasonal propers are added
+ordinary/matins/nocturn-3-versicle-lent,12bd556439d9,St. Benedict Breviary.pdf,,324,verified,gemini,2026-12-03,
 ordinary/matins/nocturn-3-versicle-paschal,f6774de5642f,King James Version (1611),nocturn-3-versicle-paschal,Matins,verified,reviewer,2026-12-01,King James Version (John 20:20; St. Benedict Breviary p. 20)
-ordinary/matins/nocturn-3-versicle-passiontide,daf5736a2ffa,1662 Book of Common Prayer,nocturn-3-versicle-passiontide,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 26:9). Not in the St. Benedict Breviary psalter: p. 18 gives the Passiontide Nocturn III antiphon and versicle from the Proper of the Season; this versicle stands in until the seasonal propers are added
+ordinary/matins/nocturn-3-versicle-passiontide,1939bfefcd8b,St. Benedict Breviary.pdf,,377,verified,gemini,2026-12-03,
 ordinary/matins/nocturn-3-versicle-sunday,44ea6b744a9e,1662 Book of Common Prayer,nocturn-3-versicle-sunday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 21:13; St. Benedict Breviary p. 18)
 ordinary/matins/opening-lips,372aaf9baba9,1662 Book of Common Prayer,opening-lips,Matins,verified,reviewer,2026-12-01,"1662 Book of Common Prayer (Morning Prayer); Rule of St. Benedict ch. 9; appointed in the St. Benedict Breviary, p. 1"
 ordinary/matins/opening-lips-rubric,5387be870589,diurnal-rubrics.pdf,"General Rubrics, p. xxix; St. Benedict Breviary p. 1",29,verified,gemini,2026-12-03,
@@ -1393,12 +1425,14 @@ ordinary/matins/responsory-placeholder,08ee89a5fcd3,St. Benedict Breviary,,"pp. 
 ordinary/matins/separated-from-lauds,02f2cde8f1e6,St. Benedict Breviary,,p. 23,verified,claude,2026-12-01,"St. Benedict Breviary, p. 23"
 ordinary/matins/short-lesson-friday,e378b11d2014,King James Version (1611),short-lesson-friday,Matins,verified,reviewer,2026-12-01,"King James Version Apocrypha (1611), Wisdom 1:6-7; St. Benedict Breviary p. 78"
 ordinary/matins/short-lesson-monday,3c6b4921be2d,King James Version (1611),short-lesson-monday,Matins,verified,reviewer,2026-12-01,"King James Version (1611), Lamentations 2:19; St. Benedict Breviary p. 33"
+ordinary/matins/short-lesson-paschal,e6b4cac6cab0,St. Benedict Breviary.pdf,,429,verified,gemini,2026-12-03,
 ordinary/matins/short-lesson-saturday,4ab722d01377,King James Version (1611),short-lesson-saturday,Matins,verified,reviewer,2026-12-01,"King James Version Apocrypha (1611), Ecclesiasticus 12:2-3; St. Benedict Breviary pp. 88-89"
 ordinary/matins/short-lesson-thursday,c2af3a7eef32,King James Version (1611),short-lesson-thursday,Matins,verified,reviewer,2026-12-01,"King James Version Apocrypha (1611), Wisdom 3:9; St. Benedict Breviary p. 68"
 ordinary/matins/short-lesson-tuesday,c75dd6e06015,King James Version (1611),short-lesson-tuesday,Matins,verified,reviewer,2026-12-01,"King James Version (1611), Proverbs 3:19-20; St. Benedict Breviary p. 47"
 ordinary/matins/short-lesson-wednesday,d464fabed8d7,King James Version (1611),short-lesson-wednesday,Matins,verified,reviewer,2026-12-01,"King James Version Apocrypha (1611), Wisdom 1:1-2; St. Benedict Breviary p. 56"
 ordinary/matins/short-responsory-friday,0b21c94d4feb,1662 Book of Common Prayer,short-responsory-friday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 89:1; St. Benedict Breviary p. 79)
 ordinary/matins/short-responsory-monday,11e0de89ffed,1662 Book of Common Prayer,short-responsory-monday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 34:1; St. Benedict Breviary p. 33)
+ordinary/matins/short-responsory-paschal,258f34e9d020,St. Benedict Breviary.pdf,,429,verified,gemini,2026-12-03,
 ordinary/matins/short-responsory-saturday,82001e896b83,1662 Book of Common Prayer,short-responsory-saturday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 102:1; St. Benedict Breviary p. 89)
 ordinary/matins/short-responsory-thursday,204857e5ffe7,1662 Book of Common Prayer,short-responsory-thursday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 81:1; St. Benedict Breviary p. 68)
 ordinary/matins/short-responsory-tuesday,514840734b76,1662 Book of Common Prayer,short-responsory-tuesday,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 54:1; St. Benedict Breviary p. 47)
@@ -3767,6 +3801,7 @@ proper/laetare-sunday/magnificat-antiphon-monday,4620bb502b0e,Monastic Diurnal.p
 proper/laetare-sunday/magnificat-antiphon-thursday,fe41968d6e82,Monastic Diurnal.pdf,"IV Week in Lent, Thursday, Ant. on Magnificat; PDF pages 314",268,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 268.
 proper/laetare-sunday/magnificat-antiphon-tuesday,012a408ca26f,Monastic Diurnal.pdf,"IV Week in Lent, Tuesday, Ant. on Magnificat; PDF pages 313",267,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 267.
 proper/laetare-sunday/magnificat-antiphon-wednesday,093bf9c67280,Monastic Diurnal.pdf,"IV Week in Lent, Wednesday, Ant. on Magnificat; PDF pages 313",267,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 267.
+proper/laetare-sunday/nocturn-3-antiphon,08f4726986cd,St. Benedict Breviary.pdf,,365,verified,gemini,2026-12-03,
 proper/laetare-sunday/psalm-antiphon-1,f73567235982,diurnal,,264,verified,codex,2026-09-22,Word-for-word after normalization
 proper/laetare-sunday/psalm-antiphon-2,7acf5fa09903,diurnal,,264,verified,codex,2026-09-22,Word-for-word after normalization
 proper/laetare-sunday/psalm-antiphon-3,beab6f65997b,diurnal,,264,verified,codex,2026-09-22,Word-for-word after normalization
@@ -3856,6 +3891,7 @@ proper/lent-sunday-1/magnificat-antiphon-monday,8db82ee96f51,Monastic Diurnal.pd
 proper/lent-sunday-1/magnificat-antiphon-thursday,94c3bfa571ee,Monastic Diurnal.pdf,"I Week in Lent, Thursday, Ant. on Magnificat; PDF pages 299",253,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 253.
 proper/lent-sunday-1/magnificat-antiphon-tuesday,7ea923a792bf,Monastic Diurnal.pdf,"I Week in Lent, Tuesday, Ant. on Magnificat; PDF pages 298",252,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 252.
 proper/lent-sunday-1/magnificat-antiphon-wednesday,01fac2086059,Monastic Diurnal.pdf,"I Week in Lent, Ember Wednesday, Ant. on Magnificat; PDF pages 299",253,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 253.
+proper/lent-sunday-1/nocturn-3-antiphon,47d86a337f84,St. Benedict Breviary.pdf,,324,verified,gemini,2026-12-03,
 proper/lent-sunday-1/psalm-antiphon-1,89bc01f137b4,diurnal,,247,verified,codex,2026-09-22,Word-for-word after normalization
 proper/lent-sunday-1/psalm-antiphon-2,3b4cf216adfc,diurnal,,247,verified,codex,2026-09-22,Word-for-word after normalization
 proper/lent-sunday-1/psalm-antiphon-3,830b2f3a4546,diurnal,,247,verified,codex,2026-09-22,Word-for-word after normalization
@@ -3936,6 +3972,7 @@ proper/lent-sunday-2/magnificat-antiphon-monday,5c12cafc4695,Monastic Diurnal.pd
 proper/lent-sunday-2/magnificat-antiphon-thursday,fcd06c1c1e3d,Monastic Diurnal.pdf,"II Week in Lent, Thursday, Ant. on Magnificat; PDF pages 304",258,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 258.
 proper/lent-sunday-2/magnificat-antiphon-tuesday,af0995b26a2b,Monastic Diurnal.pdf,"II Week in Lent, Tuesday, Ant. on Magnificat; PDF pages 303",257,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 257.
 proper/lent-sunday-2/magnificat-antiphon-wednesday,6b23ccee113b,Monastic Diurnal.pdf,"II Week in Lent, Wednesday, Ant. on Magnificat; PDF pages 304",258,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 258.
+proper/lent-sunday-2/nocturn-3-antiphon,94c3bfa571ee,St. Benedict Breviary.pdf,,339,verified,gemini,2026-12-03,
 proper/lent-sunday-2/psalm-antiphon-1,a4533b5513dd,Monastic Diurnal.pdf,proper/lent-sunday-2/psalm-antiphon-1; PDF pages 300,254,verified,codex,2026-09-27,"Direct page-image review; wording confirmed, allowing typographic and corpus-format normalization."
 proper/lent-sunday-2/psalm-antiphon-2,931c09905c5d,diurnal,,254,verified,codex,2026-09-22,Word-for-word after normalization
 proper/lent-sunday-2/psalm-antiphon-3,83012fba755a,Monastic Diurnal.pdf,proper/lent-sunday-2/psalm-antiphon-3; PDF pages 300,254,verified,codex,2026-09-27,"Direct page-image review; wording confirmed, allowing typographic and corpus-format normalization."
@@ -4014,6 +4051,7 @@ proper/lent-sunday-3/magnificat-antiphon-monday,250588240508,Monastic Diurnal.pd
 proper/lent-sunday-3/magnificat-antiphon-thursday,a13ecc3960e6,Monastic Diurnal.pdf,"III Week in Lent, Thursday, Ant. on Magnificat; PDF pages 309",263,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 263.
 proper/lent-sunday-3/magnificat-antiphon-tuesday,a6bd74b7d5d3,Monastic Diurnal.pdf,"III Week in Lent, Tuesday, Ant. on Magnificat; PDF pages 308",262,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 262.
 proper/lent-sunday-3/magnificat-antiphon-wednesday,90a3229826b7,Monastic Diurnal.pdf,"III Week in Lent, Wednesday, Ant. on Magnificat; PDF pages 308",262,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 262.
+proper/lent-sunday-3/nocturn-3-antiphon,fd6c94b5c32b,St. Benedict Breviary.pdf,,352,verified,gemini,2026-12-03,
 proper/lent-sunday-3/psalm-antiphon-1,92d104afb7a1,diurnal,,260,verified,codex,2026-09-22,Word-for-word after normalization
 proper/lent-sunday-3/psalm-antiphon-2,d4b8a471e4e7,diurnal,,260,verified,codex,2026-09-22,Word-for-word after normalization
 proper/lent-sunday-3/psalm-antiphon-3,760abccf0ce2,diurnal,,260,verified,codex,2026-09-22,Word-for-word after normalization
@@ -4289,6 +4327,7 @@ proper/palm-sunday/lesson-xi,620390cdbb00,St. Benedict Breviary.pdf,,391,verifie
 proper/palm-sunday/lesson-xii,b0b224ba8823,St. Benedict Breviary.pdf,,391,verified,gemini,2026-12-02,
 proper/palm-sunday/magnificat-antiphon,3941f454fef6,Monastic Diurnal.pdf,"Palm Sunday, At Vespers, Ant. on Magnificat; PDF pages 326, 327","280, 281",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 280-281.
 proper/palm-sunday/magnificat-antiphon-first,578f824e8471,Monastic Diurnal.pdf,"Saturday of Passion Week, At Vespers (I Vespers of Palm Sunday), Ant. on Magnificat; PDF pages 324",278,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 278.
+proper/palm-sunday/nocturn-3-antiphon,fda196926927,St. Benedict Breviary.pdf,,390,verified,gemini,2026-12-03,
 proper/palm-sunday/psalm-antiphon-1,9368faa1f266,diurnal,,278,verified,codex,2026-09-22,Word-for-word after normalization
 proper/palm-sunday/psalm-antiphon-2,c454ee8de1f6,diurnal,,278,verified,codex,2026-09-22,Word-for-word after normalization
 proper/palm-sunday/psalm-antiphon-3,722e8fbcd7af,diurnal,,279,verified,codex,2026-09-22,Word-for-word after normalization
@@ -4365,6 +4404,7 @@ proper/passion-sunday/magnificat-antiphon-monday,7880b076e460,Monastic Diurnal.p
 proper/passion-sunday/magnificat-antiphon-thursday,f33054d8d091,Monastic Diurnal.pdf,"Passion Week, Thursday, Ant. on Magnificat; PDF pages 323",277,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 277.
 proper/passion-sunday/magnificat-antiphon-tuesday,ef5b668e65d5,Monastic Diurnal.pdf,"Passion Week, Tuesday, Ant. on Magnificat; PDF pages 322",276,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 276.
 proper/passion-sunday/magnificat-antiphon-wednesday,3bad84f1c7fc,Monastic Diurnal.pdf,"Passion Week, Wednesday, Ant. on Magnificat (heading on 276, antiphon top of 277); PDF pages 322, 323","276, 277",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 277.
+proper/passion-sunday/nocturn-3-antiphon,90982a98ba9d,St. Benedict Breviary.pdf,,377,verified,gemini,2026-12-03,
 proper/passion-sunday/psalm-antiphon-1,ceff4554c162,Monastic Diurnal.pdf,"Passion Sunday, At Lauds, Ant. 1; PDF pages 316",270,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 270.
 proper/passion-sunday/psalm-antiphon-2,98c3d6ae1662,Monastic Diurnal.pdf,"Passion Sunday, At Lauds, Ant. 2; PDF pages 316",270,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 270.
 proper/passion-sunday/psalm-antiphon-3,bbaf1efc26a8,Monastic Diurnal.pdf,"Passion Sunday, At Lauds, Ant. 3; PDF pages 316",270,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 270.
@@ -4809,6 +4849,7 @@ proper/quinquagesima/magnificat-antiphon-monday,39f235fbd99b,Monastic Diurnal.pd
 proper/quinquagesima/magnificat-antiphon-thursday,41ad9076c263,Monastic Diurnal.pdf,"Thursday after Ash Wednesday, At Vespers, Ant. on Magnificat; PDF pages 291",245,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 245.
 proper/quinquagesima/magnificat-antiphon-tuesday,7ae43af98dad,Monastic Diurnal.pdf,"Quinquagesima week, Tuesday, Ant. on Magnificat; PDF pages 289",243,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 243.
 proper/quinquagesima/magnificat-antiphon-wednesday,230f98ddfca1,Monastic Diurnal.pdf,"Ash Wednesday, At Vespers, Ant. on Magnificat; PDF pages 290, 291","244, 245",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 244.
+proper/quinquagesima/nocturn-3-antiphon,3cddcf580d8d,St. Benedict Breviary.pdf,,310,verified,gemini,2026-12-03,
 proper/quinquagesima/psalm-antiphon-1,d8434895f5e7,diurnal,,241,verified,codex,2026-09-22,Word-for-word after normalization
 proper/quinquagesima/psalm-antiphon-2,29cb78613a04,diurnal,,241,verified,codex,2026-09-22,Word-for-word after normalization
 proper/quinquagesima/psalm-antiphon-3,1083d85cda7e,Monastic Diurnal.pdf,proper/quinquagesima/psalm-antiphon-3,241,verified,codex,2026-09-26,Direct page-image reading; normalized wording matches the existing corpus.
@@ -4897,6 +4938,7 @@ proper/septuagesima/magnificat-antiphon-monday,274bdf7cde5d,Monastic Diurnal.pdf
 proper/septuagesima/magnificat-antiphon-thursday,29a20bb2b531,Monastic Diurnal.pdf,"Week of Septuagesima, Thursday, Ant. on Magnificat; PDF pages 284",238,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 238.
 proper/septuagesima/magnificat-antiphon-tuesday,a43300c206cf,Monastic Diurnal.pdf,"Week of Septuagesima, Tuesday, Ant. on Magnificat; PDF pages 283",237,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 237.
 proper/septuagesima/magnificat-antiphon-wednesday,351818fc4a42,Monastic Diurnal.pdf,"Week of Septuagesima, Wednesday, Ant. on Magnificat; PDF pages 284",238,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 238.
+proper/septuagesima/nocturn-3-antiphon,dc4c2d50387b,St. Benedict Breviary.pdf,,290,verified,gemini,2026-12-03,
 proper/septuagesima/psalm-antiphon-1,c657bf4a5423,Monastic Diurnal.pdf,proper/septuagesima/psalm-antiphon-1,235,verified,codex,2026-09-26,Direct page-image reading; normalized wording matches the existing corpus.
 proper/septuagesima/psalm-antiphon-2,15cd3626ebe4,Monastic Diurnal.pdf,proper/septuagesima/psalm-antiphon-2,235,verified,codex,2026-09-26,Direct page-image reading; normalized wording matches the existing corpus.
 proper/septuagesima/psalm-antiphon-3,dee741909fbc,Monastic Diurnal.pdf,proper/septuagesima/psalm-antiphon-3,235,verified,codex,2026-09-26,Direct page-image reading; normalized wording matches the existing corpus.
@@ -4982,6 +5024,7 @@ proper/sexagesima/magnificat-antiphon-monday,0a4fbc150e23,Monastic Diurnal.pdf,"
 proper/sexagesima/magnificat-antiphon-thursday,dc56bc39c796,diurnal,,240,verified,codex,2026-09-11,Word-for-word after normalization
 proper/sexagesima/magnificat-antiphon-tuesday,74d72b1e8e2c,Monastic Diurnal.pdf,"Week of Sexagesima, Tuesday, Ant. on Magnificat; PDF pages 286",240,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 240.
 proper/sexagesima/magnificat-antiphon-wednesday,009d14d4200a,Monastic Diurnal.pdf,"Week of Sexagesima, Wednesday, Ant. on Magnificat; PDF pages 286",240,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 240.
+proper/sexagesima/nocturn-3-antiphon,d6ecbde3e37f,St. Benedict Breviary.pdf,,300,verified,gemini,2026-12-03,
 proper/sexagesima/psalm-antiphon-1,eec2c43c72b5,diurnal,,238,verified,codex,2026-09-22,Word-for-word after normalization
 proper/sexagesima/psalm-antiphon-2,1f086d0d2eb7,diurnal,,238,verified,codex,2026-09-22,Word-for-word after normalization
 proper/sexagesima/psalm-antiphon-3,a6d54fd13674,Monastic Diurnal.pdf,proper/sexagesima/psalm-antiphon-3,238,verified,codex,2026-09-26,Direct page-image reading; normalized wording matches the existing corpus.

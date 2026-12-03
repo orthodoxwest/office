@@ -917,7 +917,7 @@ MATINS_ONE_SHAPE_RE = re.compile(r"NocturnfromVita|Nocturnfrom[A-Za-z]+reading|N
 INVITATORY_RE = re.compile(r"Invit(?:\.|atory)\s*(&\s*Hymn)?\s*(?:\(m\.t\.v\.\)\s*)?([^/]*)")
 # The commons an ordo names its invitatory and hymn by, as families of the corpus keys.
 MATINS_FAMILIES = [
-    (r"Conf", "confessor"), (r"Mart", "martyr"), (r"Vir", "virgin"), (r"BVM", "bvm"),
+    (r"Conf", "confessor"), (r"Vir", "virgin"), (r"Mart", "martyr"), (r"BVM", "bvm"),
     (r"Nat", "christmas"), (r"Ap", "apostle"), (r"Holy\s*Wom", "holy-women"),
 ]
 # The Monastic Breviary's pages of the Commons, which a line naming only a page ("Invit. & Hymn

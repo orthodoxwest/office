@@ -347,3 +347,7 @@ R. And breathed into his nostrils the breath of life, and man became a living so
 [responsory-iii-saturday]
 # SOURCE: St. Benedict Breviary.pdf, p. 297 (Saturday after Septuagesima: RR. ix, x, xi of Sunday)
 @use proper/septuagesima/responsory-xi
+
+[nocturn-3-antiphon]
+# SOURCE: St. Benedict Breviary p. 290 (Septuagesima Sunday, Nocturn III Antiphon)
+Go ye also * into the vineyard, and whatsoever is right I will give you.

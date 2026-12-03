@@ -559,3 +559,7 @@ But as for us, unto whom Christ is the Lord and breath of life, we live under th
 
 [responsory-iii-saturday]
 @use proper/lent-sunday-2/responsory-xi
+
+[nocturn-3-antiphon]
+# SOURCE: St. Benedict Breviary p. 339 (II Sunday in Lent, Nocturn III Antiphon)
+O woman, * great is thy faith: be it unto thee even as thou wilt.

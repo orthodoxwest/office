@@ -654,7 +654,7 @@ fn common_of_saints_invitatories_hymns_and_epiphany_octave_gospel() {
     // Octave Day of Holy Innocents (2027-01-04, Monday) is plural Martyrs, not singular Martyr.
     let jan4_2027 = compose(Date::new(2027, 1, 4), PrayerForm::Private).unwrap();
     assert_eq!(kinds(&jan4_2027, ElementType::Invitatory)[0].source_ref, "ordinary/matins/invitatory-common-martyrs");
-    assert_ne!(kinds(&jan4_2027, ElementType::Hymn)[0].source_ref, "ordinary/matins/hymn-common-martyr");
+    assert_eq!(kinds(&jan4_2027, ElementType::Hymn)[0].source_ref, "ordinary/matins/hymn-common-martyrs");
 
     // Saturday Office of BVM (Jul 11) uses Saturday BVM invitatory + Common BVM hymn.
     assert_eq!(inv(7, 11), "ordinary/matins/invitatory-saturday-bvm");
@@ -1397,5 +1397,212 @@ mod milestone_5a_burndown {
         matthew_v.vigil_of = Some("st-matthew".to_string());
         let dm = celebrating(date(2026, 9, 20), Season::Pentecost, matthew_v);
         assert_eq!(resolve_matins_slot(&dm, "lesson-i", &t).1, "commons/vigil-apostles/lesson-i");
+    }
+}
+
+#[test]
+fn advent_and_paschal_sunday_nocturn_antiphons_follow_breviary_psalter() {
+    let ant_refs = |hour: &liturgy::OfficeHour, label: &str| -> Vec<String> {
+        hour.sections
+            .iter()
+            .find(|s| s.label == label)
+            .unwrap()
+            .elements
+            .iter()
+            .filter(|e| e.kind == ElementType::Antiphon)
+            .map(|e| e.source_ref.clone())
+            .collect()
+    };
+
+    // I Sunday in Advent (2026-11-29): proper Advent Sunday antiphons in all three nocturns.
+    let adv1 = compose(Date::new(2026, 11, 29), PrayerForm::Private).unwrap();
+    assert_eq!(
+        ant_refs(&adv1, "First Nocturn"),
+        [
+            "ordinary/matins/nocturn-1-antiphon-1-advent",
+            "ordinary/matins/nocturn-1-antiphon-1-advent",
+            "ordinary/matins/nocturn-1-antiphon-2-advent",
+            "ordinary/matins/nocturn-1-antiphon-2-advent",
+            "ordinary/matins/nocturn-1-antiphon-3-advent",
+            "ordinary/matins/nocturn-1-antiphon-3-advent",
+        ]
+    );
+    assert_eq!(
+        ant_refs(&adv1, "Second Nocturn"),
+        [
+            "ordinary/matins/nocturn-2-antiphon-1-advent",
+            "ordinary/matins/nocturn-2-antiphon-1-advent",
+            "ordinary/matins/nocturn-2-antiphon-2-advent",
+            "ordinary/matins/nocturn-2-antiphon-2-advent",
+            "ordinary/matins/nocturn-2-antiphon-3-advent",
+            "ordinary/matins/nocturn-2-antiphon-3-advent",
+        ]
+    );
+    assert_eq!(
+        ant_refs(&adv1, "Third Nocturn"),
+        ["ordinary/matins/nocturn-3-antiphon-advent", "ordinary/matins/nocturn-3-antiphon-advent"]
+    );
+
+    // II Sunday after Easter (2026-04-26): Paschaltide Sunday N1/N2 proper single antiphons, N3 Alleluia.
+    let easter2 = compose(Date::new(2026, 4, 26), PrayerForm::Private).unwrap();
+    assert_eq!(
+        ant_refs(&easter2, "First Nocturn"),
+        ["ordinary/matins/nocturn-1-antiphon-paschal", "ordinary/matins/nocturn-1-antiphon-paschal"]
+    );
+    assert_eq!(
+        ant_refs(&easter2, "Second Nocturn"),
+        ["ordinary/matins/nocturn-2-antiphon-paschal", "ordinary/matins/nocturn-2-antiphon-paschal"]
+    );
+    assert_eq!(ant_refs(&easter2, "Third Nocturn"), ["shared/formulas/paschal-psalm-antiphon", "shared/formulas/paschal-psalm-antiphon"]);
+}
+
+#[test]
+fn pre_lent_and_lent_sundays_use_proper_nocturn_3_antiphons() {
+    let m = MoveableDates::compute(2026);
+    let cases = [
+        (m.septuagesima, "proper/septuagesima/nocturn-3-antiphon", "ordinary/matins/nocturn-3-versicle-sunday"),
+        (m.sexagesima, "proper/sexagesima/nocturn-3-antiphon", "ordinary/matins/nocturn-3-versicle-sunday"),
+        (m.quinquagesima, "proper/quinquagesima/nocturn-3-antiphon", "ordinary/matins/nocturn-3-versicle-sunday"),
+        (m.lent1, "proper/lent-sunday-1/nocturn-3-antiphon", "ordinary/matins/nocturn-3-versicle-lent"),
+        (m.lent2, "proper/lent-sunday-2/nocturn-3-antiphon", "ordinary/matins/nocturn-3-versicle-lent"),
+        (m.lent3, "proper/lent-sunday-3/nocturn-3-antiphon", "ordinary/matins/nocturn-3-versicle-lent"),
+        (m.lent4, "proper/laetare-sunday/nocturn-3-antiphon", "ordinary/matins/nocturn-3-versicle-lent"),
+        (m.passion_sunday, "proper/passion-sunday/nocturn-3-antiphon", "ordinary/matins/nocturn-3-versicle-passiontide"),
+        (m.palm_sunday, "proper/palm-sunday/nocturn-3-antiphon", "ordinary/matins/nocturn-3-versicle-passiontide"),
+    ];
+    for (d, expected_ant, expected_vers) in cases {
+        let hour = compose(d, PrayerForm::Private).unwrap();
+        let n3 = hour.sections.iter().find(|s| s.label == "Third Nocturn").unwrap();
+        let ant = n3.elements.iter().find(|e| e.kind == ElementType::Antiphon).unwrap();
+        let vers = n3.elements.iter().find(|e| e.kind == ElementType::Versicle && e.source_ref.contains("versicle")).unwrap();
+        assert_eq!(ant.source_ref, expected_ant, "date {d}");
+        assert_eq!(vers.source_ref, expected_vers, "date {d}");
+    }
+}
+
+#[test]
+fn common_matins_hymns_cover_martyrs_virgins_and_holy_women() {
+    let hymn = |date| kinds(&compose(date, PrayerForm::Private).unwrap(), ElementType::Hymn)[0].source_ref.clone();
+    assert_eq!(hymn(Date::new(2026, 2, 10)), "ordinary/matins/hymn-common-virgin");
+    assert_eq!(hymn(Date::new(2026, 1, 21)), "ordinary/matins/hymn-common-virgin-martyr");
+    assert_eq!(hymn(Date::new(2027, 3, 6)), "ordinary/matins/hymn-common-holy-women");
+}
+
+#[test]
+fn nocturn_2_chapters_and_versicles_cover_saturday_bvm_and_commons() {
+    use crate::testutil::{celebrating, date, feast};
+    use calendar::{Category, Season};
+
+    let sat_bvm = compose(Date::new(2026, 7, 11), PrayerForm::Private).unwrap();
+    let n2 = sat_bvm.sections.iter().find(|s| s.label == "Second Nocturn").unwrap();
+    assert!(n2.elements.iter().any(|e| e.source_ref == "ordinary/matins/nocturn-2-chapter-saturday-bvm"));
+    assert!(n2.elements.iter().any(|e| e.source_ref == "ordinary/matins/nocturn-2-chapter-versicle-saturday-bvm"));
+
+    let check = |cat: Option<Category>, paschal: bool, exp_c: &str, exp_v: &str| {
+        let f = feast("test-saint", cat);
+        let d = celebrating(date(2026, 7, 15), Season::Pentecost, f);
+        assert_eq!(super::nocturn_2_chapter_and_versicle(&d, paschal), (exp_c, exp_v));
+    };
+    check(Some(Category::Martyr), false, "ordinary/matins/nocturn-2-chapter-martyr", "ordinary/matins/nocturn-2-chapter-versicle-martyr");
+    check(
+        Some(Category::Martyr),
+        true,
+        "ordinary/matins/nocturn-2-chapter-martyr-pt",
+        "ordinary/matins/nocturn-2-chapter-versicle-martyr-pt",
+    );
+    check(
+        Some(Category::Martyrs),
+        false,
+        "ordinary/matins/nocturn-2-chapter-martyrs",
+        "ordinary/matins/nocturn-2-chapter-versicle-martyrs",
+    );
+    check(
+        Some(Category::Martyrs),
+        true,
+        "ordinary/matins/nocturn-2-chapter-martyr-pt",
+        "ordinary/matins/nocturn-2-chapter-versicle-martyr-pt",
+    );
+    check(
+        Some(Category::ConfessorBishop),
+        false,
+        "ordinary/matins/nocturn-2-chapter-confessor-bishop",
+        "ordinary/matins/nocturn-2-chapter-versicle-confessor",
+    );
+    check(
+        Some(Category::Confessor),
+        false,
+        "ordinary/matins/nocturn-2-chapter-confessor",
+        "ordinary/matins/nocturn-2-chapter-versicle-confessor",
+    );
+    check(Some(Category::Virgin), false, "ordinary/matins/nocturn-2-chapter-virgin", "ordinary/matins/nocturn-2-chapter-versicle-virgin");
+    check(
+        Some(Category::VirginMartyr),
+        false,
+        "ordinary/matins/nocturn-2-chapter-virgin-martyr",
+        "ordinary/matins/nocturn-2-chapter-versicle-virgin",
+    );
+    check(
+        Some(Category::HolyWoman),
+        false,
+        "ordinary/matins/nocturn-2-chapter-holy-woman",
+        "ordinary/matins/nocturn-2-chapter-versicle-virgin",
+    );
+}
+
+#[test]
+fn paschaltide_one_lesson_feria_uses_paschal_short_lesson_and_respond() {
+    let mut found = false;
+    for day_offset in 0..35 {
+        let d = Date::new(2026, 4, 20).add_days(day_offset);
+        let hour = compose(d, PrayerForm::Private).unwrap();
+        if hour.decisions.iter().any(|dec| dec.rule == "context:office-form" && dec.outcome == "one-lesson") {
+            let lesson = kinds(&hour, ElementType::Lesson).into_iter().find(|e| e.slot_ref == "short-lesson").unwrap();
+            let resp = kinds(&hour, ElementType::ShortResponsory).into_iter().next().unwrap();
+            assert_eq!(lesson.source_ref, "ordinary/matins/short-lesson-paschal", "date {d}");
+            assert_eq!(resp.source_ref, "ordinary/matins/short-responsory-paschal", "date {d}");
+            found = true;
+            break;
+        }
+    }
+    assert!(found, "expected a one-lesson weekday in Paschaltide 2026");
+}
+
+#[test]
+fn benedict_blessing_11_vigil_commemoration_blessings_and_habakkuk_canticles() {
+    use crate::testutil::{celebrating, date, feast};
+    use calendar::{Category, Season};
+
+    // St. Benedict (2026-03-21) takes his own Blessing 11.
+    let ben = compose(Date::new(2026, 3, 21), PrayerForm::Private).unwrap();
+    let blessings: Vec<&str> = kinds(&ben, ElementType::Blessing).iter().map(|e| e.source_ref.as_str()).collect();
+    assert!(blessings.contains(&"ordinary/matins/blessing-11-benedict"));
+
+    let mut sol_ben = celebrating(date(2026, 7, 11), Season::Pentecost, feast("solemnity-st-benedict", Some(Category::Confessor)));
+    assert_eq!(super::blessing_11_ref(&sol_ben), "ordinary/matins/blessing-11-benedict");
+    if let Some(c) = sol_ben.cal.celebration.as_mut() {
+        std::sync::Arc::make_mut(c).id = "benedict-octave-day".into();
+        std::sync::Arc::make_mut(c).octave_of = Some("solemnity-st-benedict".into());
+    }
+    assert_eq!(super::blessing_11_ref(&sol_ben), "ordinary/matins/blessing-11-benedict");
+
+    // A three-lesson feast commemorating a Vigil uses Blessing 9 before Lesson I.
+    let mut saint_day = celebrating(date(2026, 8, 9), Season::Pentecost, feast("st-roman", Some(Category::Martyr)));
+    let mut vigil = feast("vigil-of-st-lawrence", Some(Category::Feria));
+    vigil.is_vigil = true;
+    saint_day.cal.commemorations.push(std::sync::Arc::new(vigil));
+    assert_eq!(
+        super::three_lesson_blessings(&saint_day, saint_day.date.weekday()),
+        ["ordinary/matins/blessing-9", "ordinary/matins/blessing-11-saint", "ordinary/matins/blessing-12"]
+    );
+
+    // 12-lesson feasts falling outside festal/common psalmody use Habakkuk 3 canticles in Nocturn III.
+    for d in [Date::new(2026, 8, 6), Date::new(2026, 11, 1)] {
+        let hour = compose(d, PrayerForm::Private).unwrap();
+        let cants: Vec<&str> = kinds(&hour, ElementType::Canticle)
+            .into_iter()
+            .filter(|e| e.source_ref.starts_with("canticles/habakkuk-"))
+            .map(|e| e.source_ref.as_str())
+            .collect();
+        assert_eq!(cants, ["canticles/habakkuk-3a", "canticles/habakkuk-3b", "canticles/habakkuk-3c"], "date {d}");
     }
 }

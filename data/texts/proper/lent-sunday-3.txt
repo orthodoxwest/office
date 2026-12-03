@@ -553,3 +553,7 @@ We understand, my brethren, the marvellous gentleness that was pre-eminently con
 
 [responsory-iii-saturday]
 @use proper/lent-sunday-3/responsory-xi
+
+[nocturn-3-antiphon]
+# SOURCE: St. Benedict Breviary p. 352 (III Sunday in Lent, Nocturn III Antiphon)
+If I, with the finger of God * cast out devils, no doubt the kingdom of God is come upon you.

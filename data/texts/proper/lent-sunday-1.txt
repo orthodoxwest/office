@@ -410,3 +410,7 @@ V. The priests shall weep between the porch and the altar, crying:
 R. Spare, O Lord, spare thy people, and give not thine heritage to reproach.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. Spare, O Lord, spare thy people, and give not thine heritage to reproach.
+
+[nocturn-3-antiphon]
+# SOURCE: St. Benedict Breviary p. 324 (I Sunday in Lent, Nocturn III Antiphon)
+Man shall not live * by bread alone, but by every word that proceedeth out of the mouth of God.
