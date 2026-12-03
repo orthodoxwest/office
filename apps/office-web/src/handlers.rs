@@ -591,11 +591,7 @@ impl Server {
             date_str: long_date(date),
             date_slug: date_str.clone(),
             date_jump_action: if preview { preview_hour_link(hour_name, "") } else { String::new() },
-            preview_notice: if preview {
-                "Preview — Matins is under review and unlisted. Use “Report a problem” below to share feedback.".into()
-            } else {
-                String::new()
-            },
+            preview_notice: if preview { "Preview — Matins is under review and unlisted.".into() } else { String::new() },
             prev_link: link_for(&date_slug(date.add_days(-1))),
             next_link: link_for(&date_slug(date.add_days(1))),
             today_link: link_for(&today_slug),
@@ -610,7 +606,8 @@ impl Server {
                 feast_href: if hour.feast.is_empty() {
                     String::new()
                 } else {
-                    feast_href(self.cache.feasts(), "", &hour.feast, date, &format!("{hour_name}-{date_str}"))
+                    let from = if preview { format!("preview-{hour_name}-{date_str}") } else { format!("{hour_name}-{date_str}") };
+                    feast_href(self.cache.feasts(), "", &hour.feast, date, &from)
                 },
                 feast: hour.feast.clone(),
                 season: season_str(&hour).into(),

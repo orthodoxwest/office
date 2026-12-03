@@ -1787,28 +1787,58 @@ button.hour-meta-date[aria-expanded="true"] {
   margin: 0.35rem auto 0.5rem;
   max-width: 34rem;
   text-align: center;
+  text-wrap: balance;
   color: var(--muted);
   font-size: 0.88rem;
   font-style: italic;
+}
+
+.preview-report-link {
+  color: var(--accent);
+  font-style: normal;
+  white-space: nowrap;
+  text-decoration: underline 1px var(--gold-line);
+  text-underline-offset: 0.25em;
+}
+
+.preview-report-link:hover,
+.preview-report-link:focus-visible {
+  color: var(--text);
 }
 
 .matins-jump-nav {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.35rem 0.9rem;
+  gap: 0.3rem 0.9rem;
   margin: 0.65rem auto 0.25rem;
-  max-width: 34rem;
-  font-size: 0.78rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  max-width: 38rem;
+  font-size: 0.88rem;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
 }
 
 .matins-jump-nav a {
+  position: relative;
   color: var(--muted);
   text-decoration: none;
   padding: 0.2rem 0.1rem;
   border-bottom: 1px solid transparent;
+}
+
+@media (pointer: coarse) {
+  .matins-jump-nav {
+    gap: 0.5rem 1.05rem;
+  }
+
+  .matins-jump-nav a::before {
+    content: "";
+    position: absolute;
+    left: -0.35rem;
+    right: -0.35rem;
+    top: calc((var(--touch-target) - 1.4em) / -2);
+    bottom: calc((var(--touch-target) - 1.4em) / -2);
+  }
 }
 
 .matins-jump-nav a:hover,
@@ -1817,8 +1847,12 @@ button.hour-meta-date[aria-expanded="true"] {
   border-bottom-color: var(--gold-line);
 }
 
-.matins-sec-anchor {
-  scroll-margin-top: 1.5rem;
+.elements > .section-heading[id] {
+  scroll-margin-top: calc(1.5rem + env(safe-area-inset-top, 0px));
+}
+
+.elements > .section-heading[id]:focus:not(:focus-visible) {
+  outline: none;
 }
 
 .not-today-notice .not-today-link {
@@ -3332,6 +3366,11 @@ body.season-passiontide .hour-end-mark::after {
    the Breviary print them, so each keeps the opening's edge past the number
    gutter (the apps' unnumbered verse), and the antiphon said between them
    hangs its "Ant." to the left of it. */
+.invitatory .antiphon {
+  width: 100%;
+  max-width: none;
+}
+
 .invitatory .psalm-verses .verse {
   padding-left: var(--verse-gutter);
 }
@@ -3341,6 +3380,15 @@ body.season-passiontide .hour-end-mark::after {
    out of the psalm between its verses; a wrap hangs as the antiphon's does. */
 .antiphon.antiphon-repeat {
   color: var(--text);
+  font-style: italic;
+}
+
+.invitatory .psalm-verses .antiphon-repeat {
+  margin-top: var(--space-bind);
+}
+
+.invitatory .psalm-verses .antiphon-repeat + .verse {
+  margin-top: var(--space-stanza);
 }
 
 /* Numbered verses — flex so the number sits in a fixed-width gutter. The
@@ -11866,6 +11914,8 @@ html {
   .home-date-nav > summary,
   .home-introduction,
   .not-today-link,
+  .preview-report-link,
+  .matins-jump-nav a,
   .feast-link,
   .hour-continuation a,
   .month-jump a,
@@ -11916,6 +11966,8 @@ html {
   .home-date-nav > summary,
   .home-introduction,
   .not-today-link,
+  .preview-report-link,
+  .matins-jump-nav a,
   .feast-link,
   .hour-continuation a,
   .month-jump a,
@@ -13713,7 +13765,8 @@ body.page-home::before {
     background: #fff;
   }
 
-  /* The prose pages print in the Nave's inks whatever the screen's theme. */
+  /* Every page prints in the Nave's inks whatever the screen's theme. */
+  :root,
   .about,
   .privacy {
     --text: #241c17;
@@ -13805,11 +13858,26 @@ body.page-home::before {
     color: #600;
   }
 
-  /* Keep short sung units together on paper. */
+  /* Keep short sung units together on paper; Matins's long psalms, invitatory,
+     and Te Deum break cleanly across pages instead of leaving blank voids. */
   .psalm,
   .canticle,
-  .hymn {
+  .hymn,
+  .short-responsory {
     page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .invitatory,
+  .page-matins :is(.psalm, .canticle) {
+    page-break-inside: auto;
+    break-inside: auto;
+  }
+
+  .lesson .plain-line,
+  .psalm-verses {
+    orphans: 3;
+    widows: 3;
   }
 
   .mediant,
