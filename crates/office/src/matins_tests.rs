@@ -231,7 +231,7 @@ fn te_deum_is_said_on_advent_sundays_and_omitted_from_septuagesima_to_palm_sunda
     let lent = compose(Date::new(2026, 3, 1), PrayerForm::Private).unwrap();
     let lent_cants: Vec<&str> = kinds(&lent, ElementType::Canticle).iter().map(|e| e.source_ref.as_str()).collect();
     assert_eq!(lent_cants, ["canticles/jeremiah-14", "canticles/lamentations-5", "canticles/ezekiel-36"]);
-    let gospel = lent.sections.iter().find(|s| s.label == "Gospel").expect("the Gospel section");
+    let gospel = lent.sections.iter().find(|s| s.label == "The Holy Gospel").expect("the Gospel section");
     let refs: Vec<&str> = gospel.elements.iter().map(|e| e.source_ref.as_str()).collect();
     assert_eq!(refs, ["", "scripture/gospels/lent-1", "ordinary/matins/te-decet-laus"]);
     let lent_collect = lent.sections.iter().find(|s| s.label == "Collect").unwrap();
@@ -547,9 +547,12 @@ fn matins_gospel_renders_after_te_deum_on_sundays_and_feasts() {
         let hour = compose(date, PrayerForm::Private).unwrap();
         let gospels: Vec<_> = kinds(&hour, ElementType::Lesson).into_iter().filter(|e| e.slot_ref == "matins-gospel").collect();
         assert_eq!(gospels.len(), 1, "{date}");
-        assert_eq!(gospels[0].label, "The Holy Gospel");
+        assert!(gospels[0].label.is_empty(), "{date}: Gospel section supplies the heading");
         assert_eq!(gospels[0].source_ref, expected_key);
-        let section = hour.sections.iter().find(|s| s.label == "Te Deum").unwrap();
+        let td_idx = hour.sections.iter().position(|s| s.label == "Te Deum").unwrap();
+        let gospel_idx = hour.sections.iter().position(|s| s.label == "The Holy Gospel").unwrap();
+        assert_eq!(gospel_idx, td_idx + 1, "{date}: The Holy Gospel follows Te Deum");
+        let section = &hour.sections[gospel_idx];
         assert!(
             section.elements.iter().any(|e| e.text.contains(expected_evangelist) && e.text.contains("Glory be to thee, O Lord.")),
             "{date}: missing Gospel announcement for {expected_evangelist}"

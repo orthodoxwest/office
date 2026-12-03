@@ -501,7 +501,7 @@ fn a_lesson_sets_its_heading_and_reference_over_flowing_text() {
     lesson.label = "Lesson I".into();
     lesson.incipit = "Job 7:16-21".into();
     let got = render(&lesson);
-    has(&got, "<h2 class=\"section-heading\">Lesson I</h2>");
+    has(&got, "<h3 class=\"lesson-heading\">Lesson I</h3>");
     has(&got, "<p class=\"chapter-ref\">Job 7:16–21</p>");
     has(&got, "Let me alone");
     lacks(&got, "psalm-incipit");

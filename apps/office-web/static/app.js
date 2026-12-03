@@ -271,6 +271,7 @@ document.documentElement.classList.add("js");
     ".chapter .liturgical-block .plain-line:first-child",
     ".chapter .liturgical-block .versicle-line:first-child .sigil-text",
     ".collect .liturgical-block .plain-line:first-child",
+    ".lesson-gospel .liturgical-block .plain-line:first-child",
     ".corporate-lord-prayer-officiant",
     ".short-responsory-opening .sigil-text",
     ".hymn-stanza-opening .hymn-line:first-child",

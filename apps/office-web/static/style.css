@@ -2752,8 +2752,14 @@ body.season-passiontide .hour-end-mark::after {
   margin-top: var(--space-bind);
 }
 
-:is(.hymn, .chapter, .lesson) > .section-heading + :is(.hymn-latin, .hymn-title, .chapter-ref) {
+:is(.hymn, .chapter, .lesson) > :is(.section-heading, .lesson-heading) + :is(.hymn-latin, .hymn-title, .chapter-ref) {
   margin-top: var(--space-line);
+}
+
+/* Bind Tu autem ("But thou, O Lord...") closely to the lesson it closes,
+   while keeping full stanza breathing room before the responsory below. */
+.lesson:not(.lesson-gospel) + .liturgical-block {
+  margin-top: var(--space-bind);
 }
 
 .psalm-verses > * + *,
@@ -2777,6 +2783,20 @@ body.season-passiontide .hour-end-mark::after {
 
 :is(.liturgical-block, .marian-antiphon) > .liturgical-gap + * {
   margin-top: 0;
+}
+
+/* Lesson attributions carry their own normalized rhythm regardless of source blank lines. */
+.liturgical-block > .liturgical-gap:has(+ .lesson-attribution),
+.liturgical-block > .lesson-attribution + .liturgical-gap {
+  display: none;
+}
+
+.liturgical-block > * + .lesson-attribution {
+  margin-top: var(--space-stanza);
+}
+
+.liturgical-block > .lesson-attribution + * {
+  margin-top: var(--space-bind);
 }
 
 /* A Marian antiphon's sung lines are one piece. */
@@ -2834,6 +2854,19 @@ body.season-passiontide .hour-end-mark::after {
   margin-inline: auto;
   padding-top: 0;
   border-top: none;
+}
+
+.lesson-heading {
+  font-size: 0.9em;
+  font-weight: normal;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.1em;
+  color: var(--titulus);
+  text-align: center;
+  text-wrap: balance;
+  line-height: 1.3;
+  max-width: 32rem;
+  margin-inline: auto;
 }
 
 /* Between the office's parts, one small painted cross as well as air. The
@@ -3488,6 +3521,7 @@ body.season-passiontide .hour-end-mark::after {
 .chapter .liturgical-block .plain-line:first-child::first-letter,
 .chapter .liturgical-block .versicle-line:first-child .sigil-text::first-letter,
 .collect .liturgical-block .plain-line:first-child::first-letter,
+.lesson-gospel .liturgical-block .plain-line:first-child::first-letter,
 .hymn-stanza-opening .hymn-line:first-child::first-letter,
 .marian-antiphon .chant-line-opening::first-letter,
 .corporate-lord-prayer-officiant::first-letter,
@@ -3507,12 +3541,14 @@ body.season-passiontide .hour-end-mark::after {
    letter of its line and stays at the margin. */
 .chapter .liturgical-block .plain-line:first-child:not(.initial-raised),
 .collect .liturgical-block .plain-line:first-child:not(.initial-raised),
+.lesson-gospel .liturgical-block .plain-line:first-child:not(.initial-raised),
 .corporate-lord-prayer-officiant:not(.initial-raised) {
   padding-left: var(--verse-gutter);
 }
 
 .chapter .liturgical-block .plain-line:first-child:not(.initial-raised)::first-letter,
 .collect .liturgical-block .plain-line:first-child:not(.initial-raised)::first-letter,
+.lesson-gospel .liturgical-block .plain-line:first-child:not(.initial-raised)::first-letter,
 .corporate-lord-prayer-officiant:not(.initial-raised)::first-letter {
   margin-left: calc(-1 * var(--verse-gutter) + var(--initial-hang, 0) * 1em);
 }
@@ -3533,6 +3569,13 @@ body.season-passiontide .hour-end-mark::after {
   line-height: 1.4;
   color: var(--rubric);
   text-align: center;
+}
+
+.lesson-attribution {
+  font-style: italic;
+  text-wrap: balance;
+  max-width: 32rem;
+  margin-inline: auto;
 }
 
 /* ── Liturgical-block (versicles, responses, prayers, chapters, Marian antiphons) ── */
@@ -10736,6 +10779,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 .chapter .liturgical-block .plain-line:first-child::first-letter,
 .chapter .liturgical-block .versicle-line:first-child .sigil-text::first-letter,
 .collect .liturgical-block .plain-line:first-child::first-letter,
+.lesson-gospel .liturgical-block .plain-line:first-child::first-letter,
 .hymn-stanza-opening .hymn-line:first-child::first-letter,
 .marian-antiphon .chant-line-opening::first-letter,
 .corporate-lord-prayer-officiant::first-letter,
@@ -10754,6 +10798,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   .chapter .liturgical-block .plain-line:first-child::first-letter,
   .chapter .liturgical-block .versicle-line:first-child .sigil-text::first-letter,
   .collect .liturgical-block .plain-line:first-child::first-letter,
+  .lesson-gospel .liturgical-block .plain-line:first-child::first-letter,
   .hymn-stanza-opening .hymn-line:first-child::first-letter,
   .marian-antiphon .chant-line-opening::first-letter,
   .corporate-lord-prayer-officiant::first-letter,
@@ -10797,6 +10842,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   .chapter .liturgical-block .plain-line:first-child,
   .chapter .liturgical-block .versicle-line:first-child .sigil-text,
   .collect .liturgical-block .plain-line:first-child,
+  .lesson-gospel .liturgical-block .plain-line:first-child,
   .hymn-stanza-opening .hymn-line:first-child,
   .marian-antiphon .chant-line-opening,
   .corporate-lord-prayer-officiant,
@@ -10809,6 +10855,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   .chapter .liturgical-block .plain-line:first-child::first-letter,
   .chapter .liturgical-block .versicle-line:first-child .sigil-text::first-letter,
   .collect .liturgical-block .plain-line:first-child::first-letter,
+  .lesson-gospel .liturgical-block .plain-line:first-child::first-letter,
   .hymn-stanza-opening .hymn-line:first-child::first-letter,
   .marian-antiphon .chant-line-opening::first-letter,
   .corporate-lord-prayer-officiant::first-letter,
@@ -10825,6 +10872,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   .psalm-verses .verse:first-child::first-letter,
   .chapter .liturgical-block .plain-line:first-child:not(.initial-raised)::first-letter,
   .collect .liturgical-block .plain-line:first-child:not(.initial-raised)::first-letter,
+  .lesson-gospel .liturgical-block .plain-line:first-child:not(.initial-raised)::first-letter,
   .corporate-lord-prayer-officiant:not(.initial-raised)::first-letter {
     margin-left: calc(-1 * var(--verse-gutter) + var(--initial-hang, 0) * var(--opening-em));
   }
@@ -10905,6 +10953,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 .chapter .liturgical-block .plain-line.initial-raised:first-child::first-letter,
 .chapter .liturgical-block .versicle-line:first-child .sigil-text.initial-raised::first-letter,
 .collect .liturgical-block .plain-line.initial-raised:first-child::first-letter,
+.lesson-gospel .liturgical-block .plain-line.initial-raised:first-child::first-letter,
 .corporate-lord-prayer-officiant.initial-raised::first-letter,
 .short-responsory-opening .sigil-text::first-letter {
   initial-letter: normal;
@@ -13807,6 +13856,7 @@ body.page-home::before {
   .elements > .antiphon:has(+ .unrepeated-note),
   .unrepeated-note,
   .section-heading,
+  .lesson-heading,
   .item-label,
   .hymn-title,
   .scripture-ref,
@@ -13952,6 +14002,7 @@ body.page-home::before {
   .chapter .liturgical-block .plain-line:first-child::first-letter,
   .chapter .liturgical-block .versicle-line:first-child .sigil-text::first-letter,
   .collect .liturgical-block .plain-line:first-child::first-letter,
+  .lesson-gospel .liturgical-block .plain-line:first-child::first-letter,
   .hymn-stanza-opening .hymn-line:first-child::first-letter,
   .marian-antiphon .chant-line-opening::first-letter,
   .corporate-lord-prayer-officiant::first-letter,
