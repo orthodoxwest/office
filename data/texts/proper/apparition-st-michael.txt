@@ -191,3 +191,11 @@ While John beheld * the sacred mystery, the Archangel Michael sounded the trumpe
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[invitatory]
+# SOURCE: md-vision-michael.pdf, p. 1 (The Vision of Saint Michael the Archangel, May 8, At Matins)
+The Lord the King of the Archangels, * O come, let us worship, alleluia.
+
+[hymn-matins]
+# SOURCE: md-vision-michael.pdf, p. 1 ("Hymn, Tibi Christe splendor Patris, as on Sept. 29.")
+@use proper/dedication-st-michael/hymn-matins

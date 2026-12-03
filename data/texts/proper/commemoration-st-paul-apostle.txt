@@ -267,3 +267,12 @@ As when they said: Did we not straitly command you that ye should not speak in t
 
 [responsory-xii]
 @use proper/conversion-st-paul/responsory-xii
+
+
+[invitatory]
+# SOURCE: St. Benedict Breviary.pdf, p. 864 (Commemoration of S. Paul, Invitatory: Common of Apostles)
+@use ordinary/matins/invitatory-common-apostles
+
+[hymn-matins]
+# SOURCE: St. Benedict Breviary.pdf, p. 864 ("All is said as on January 25, p. 708, except for the following:")
+@use proper/conversion-st-paul/hymn-matins

@@ -265,7 +265,7 @@ FEBRUARY
            Vespers w · I fol. (Purification of the Blessed Virgin Mary) · Mag. The ancient · No Suff.
                Com. St Ignatius of Antioch, Bishop & Martyr ("Whosoever will come after me")
   2  Tue     Purification of the Blessed Virgin Mary    [2cl] w
-           Matins  XII Lessons · Te Deum · Invit. "Holy Mary, Virgin Mother of God" · Hymn Quem terra, pontus, aethera
+           Matins  XII Lessons · Te Deum · Invit. "Behold the Lord the Ruler cometh into his holy…" · Hymn Quem terra, pontus, aethera
            Lauds   w · Ben. And when the parents · No Preces · No Suff.
            Hours   No Preces
            Vespers w · II prec. · Mag. To-day · No Suff.
@@ -402,7 +402,7 @@ FEBRUARY
                Com. St Paul ("O holy Apostle Paul")
  22  Mon     Chair of St Peter at Antioch               [2cl] w
            St Paul (com)
-           Matins  XII Lessons · Te Deum · Invit. "The Lord, the King of the Apostles" · Hymn Aeterna Christi munera
+           Matins  XII Lessons · Te Deum · Invit. "Thou art the shepherd of the sheep, O chief…" · Hymn Quodcumque in orbe
            Lauds   w · Ben. Whatsoever · No Preces · No Suff.
                Com. St Paul ("O holy Apostle Paul")
            Hours   No Preces
@@ -574,7 +574,7 @@ MARCH
                Com. Thursday after Ash Wednesday ("Lord, I am not worthy")
  19  Fri  L§ St Joseph, Spouse of the Blessed Virgin Mary [2cl] w
            Friday after Ash Wednesday (f2)
-           Matins  XII Lessons · Te Deum · Invit. "The Lord, the King of the Confessors" · Hymn Iste Confessor
+           Matins  XII Lessons · Te Deum · Invit. "Christ the Son of God, who deigned to be…" · Hymn Cælitum, Joseph, decus
            Lauds   w · Ben. Jesus himself · No Preces · No Suff.
                Com. Friday after Ash Wednesday ("When thou doest thine alms")
            Hours   No Preces
@@ -597,7 +597,7 @@ MARCH
                Com. I Sunday in Lent ("Behold, now")
  22  Mon  L§ St Benedict, Abbot                         [2cl] w
            Monday after Lent I (f2)
-           Matins  XII Lessons · Te Deum · Invit. "The Lord, the King of the Confessors" · Hymn Iste Confessor
+           Matins  XII Lessons · Te Deum · Invit. "The Lord, the King of the Confessors" · Hymn Quidquid antiqui
            Lauds   w · Ben. Benedict · No Preces · No Suff.
                Com. Monday after Lent I ("Come, ye blessed")
            Hours   No Preces
@@ -620,7 +620,7 @@ MARCH
                Com. St Gabriel the Archangel ("The Archangel Gabriel")
  25  Thu  L§ ANNUNCIATION OF THE BLESSED VIRGIN MARY    [1cl] w
            Thursday after Lent I (f2)
-           Matins  XII Lessons · Te Deum · Invit. "Holy Mary, Virgin Mother of God" · Hymn Quem terra, pontus, aethera
+           Matins  XII Lessons · Te Deum · Invit. "Hail, Mary, full of grace" · Hymn Quem terra, pontus, aethera
            Lauds   w · Ben. How shall this be · No Preces · No Suff.
                Com. Thursday after Lent I ("Jesus went thence")
            Hours   No Preces
@@ -981,7 +981,7 @@ MAY
            Vespers w · I fol. (Solemnity of St Joseph, Spouse of the Blessed Virgin Mary) · Mag. When Mary · No Suff.
                Com. St Venantius, Martyr ("O ye holy and righteous")
  19  Wed     SOLEMNITY OF ST JOSEPH, SPOUSE OF THE BLESSED VIRGIN MARY [1cl] w
-           Matins  XII Lessons · Te Deum · Invit. "The Lord, the King of the Confessors" · Hymn Iste Confessor
+           Matins  XII Lessons · Te Deum · Invit. "The Lord, the King of the Confessors" · Hymn Te, Joseph, celebrent
            Lauds   w · Ben. Joseph, thou son of David · No Preces · No Suff.
            Hours   No Preces
            Vespers w · II prec. · Mag. Son · No Suff.
@@ -1261,7 +1261,7 @@ JUNE
                Com. Nativity of St John the Baptist ("When Zacharias")
                Com. I Sunday after Pentecost ("Judge not")
  28  Mon     NATIVITY OF ST JOHN THE BAPTIST            [1cl] w
-           Matins  XII Lessons · Te Deum · Invit. "The Lord, the King of the Martyrs" · Hymn Deus, tuorum militum
+           Matins  XII Lessons · Te Deum · Invit. "The Lord, the King of the Forerunner" · Hymn Antra Deserta
            Lauds   w · Ben. The mouth of Zacharias · No Preces · No Suff.
            Hours   No Preces
            Vespers w · II prec. · Mag. The child · No Suff.
@@ -1274,7 +1274,7 @@ JUNE
  30  Wed     Commemoration of St Paul, Apostle          [gd]  w
            St Peter, Apostle (com)
            Day VII within the Octave of St John Baptist (sd)
-           Matins  XII Lessons · Te Deum · Invit. "The Lord, the King of the Apostles" · Hymn Aeterna Christi munera
+           Matins  XII Lessons · Te Deum · Invit. "The Lord, the King of the Apostles" · Hymn Doctor egregie Paule
            Lauds   w · Ben. Ye which have followed me · No Preces · No Suff.
                Com. St Peter, Apostle ("Thou art the shepherd of the sheep")
                Com. Day VII within the Octave of St John Baptist ("The mouth of Zacharias")
@@ -1365,7 +1365,7 @@ JULY
            Vespers w · I fol. (Visitation of the Blessed Virgin Mary) · Mag. Blessed art thou · No Suff.
                Com. Octave of Corpus Christi ("O sacred banquet")
   9  Fri  L  Visitation of the Blessed Virgin Mary      [2cl] w
-           Matins  XII Lessons · Te Deum · Invit. "Holy Mary, Virgin Mother of God" · Hymn Quem terra, pontus, aethera
+           Matins  XII Lessons · Te Deum · Invit. "Let us celebrate the Visitation of the Virgin Mary" · Hymn Quem terra, pontus, aethera
            Lauds   w · Ben. When Elisabeth · No Preces · No Suff.
            Hours   No Preces
            Vespers w · II prec. · Mag. All generations · No Suff.
@@ -1457,7 +1457,7 @@ JULY
                Com. St Margaret of Antioch, Virgin & Martyr ("Come, thou Bride of Christ")
  20  Tue     St Elias the Prophet                       [d]   w
            St Margaret of Antioch, Virgin & Martyr (com)
-           Matins  I Lesson · Invit. "The Lord, the King of the Confessors" · Hymn Iste Confessor
+           Matins  I Lesson · Invit. "The Lord, the King of Prophets" · Hymn Iste Confessor
            Lauds   w · Ben. Elias · No Preces · No Suff.
                Com. St Margaret of Antioch, Virgin & Martyr ("The kingdom of heaven")
            Hours   No Preces
@@ -1627,7 +1627,7 @@ AUGUST
            Hours   Preces
            Vespers r · I fol. (St Laurence, Deacon & Martyr) · Mag. Laurence the Deacon · No Suff.
  10  Tue     St Laurence, Deacon & Martyr               [2cl] r
-           Matins  XII Lessons · Te Deum · Invit. "The Lord, the King of the Martyrs" · Hymn Deus, tuorum militum
+           Matins  XII Lessons · Te Deum · Invit. "Blessed Laurence, Martyr of Christ, receiveth the crown of…" · Hymn Deus, tuorum militum
            Lauds   r · Ben. On the iron grate · No Preces · No Suff.
            Hours   No Preces
            Vespers r · II prec. · Mag. Blessed Laurence · No Suff.
@@ -1662,7 +1662,7 @@ AUGUST
                Com. VIII Sunday after Pentecost ("All wisdom")
  15  Sun     ASSUMPTION OF THE BLESSED VIRGIN MARY      [1cl] w
            VIII Sunday after Pentecost (sd)
-           Matins  XII Lessons · Te Deum · Invit. "Holy Mary, Virgin Mother of God" · Hymn Surge! Jam terris
+           Matins  XII Lessons · Te Deum · Invit. "O come, let us worship the King of kings" · Hymn Quem terra, pontus, aethera
            Lauds   w · Ben. Who is she · No Preces · No Suff.
                Com. VIII Sunday after Pentecost ("The lord said")
            Hours   No Preces
@@ -1676,7 +1676,7 @@ AUGUST
            Vespers w · II prec. · Mag. The world, and all things earthly · No Suff.
  17  Tue     Day III within the Octave of the Assumption [sd]  w
            Octave of St Laurence (com)
-           Matins  III Lessons · Invit. "Holy Mary, Virgin Mother of God" · Hymn Surge! Jam terris
+           Matins  III Lessons · Invit. "O come, let us worship the King of kings" · Hymn Quem terra, pontus, aethera
            Lauds   w · Ben. Who is she · No Preces · No Suff.
                Com. Octave of St Laurence ("On the iron grate")
            Hours   No Preces
@@ -1686,24 +1686,24 @@ AUGUST
  18  Wed     Day IV within the Octave of the Assumption [sd]  w
            St Helen, Empress (com)
            St Agapitus, Martyr (com)
-           Matins  III Lessons · Invit. "Holy Mary, Virgin Mother of God" · Hymn Surge! Jam terris
+           Matins  III Lessons · Invit. "O come, let us worship the King of kings" · Hymn Quem terra, pontus, aethera
            Lauds   w · Ben. Who is she · No Preces · No Suff.
                Com. St Helen, Empress ("Give her")
                Com. St Agapitus, Martyr ("The very hairs of your head")
            Hours   No Preces
            Vespers w · II prec. · Mag. On this day · No Suff.
  19  Thu     Day V within the Octave of the Assumption  [sd]  w
-           Matins  III Lessons · Invit. "Holy Mary, Virgin Mother of God" · Hymn Surge! Jam terris
+           Matins  III Lessons · Invit. "O come, let us worship the King of kings" · Hymn Quem terra, pontus, aethera
            Lauds   w · Ben. Who is she · No Preces · No Suff.
            Hours   No Preces
            Vespers w · II prec. · Mag. On this day · No Suff.
  20  Fri  L  Day VI within the Octave of the Assumption [sd]  w
-           Matins  III Lessons · Invit. "Holy Mary, Virgin Mother of God" · Hymn Surge! Jam terris
+           Matins  III Lessons · Invit. "O come, let us worship the King of kings" · Hymn Quem terra, pontus, aethera
            Lauds   w · Ben. Who is she · No Preces · No Suff.
            Hours   No Preces
            Vespers w · II prec. · Mag. On this day · No Suff.
  21  Sat     Day VII within the Octave of the Assumption [sd]  w
-           Matins  III Lessons · Invit. "Holy Mary, Virgin Mother of God" · Hymn Surge! Jam terris
+           Matins  III Lessons · Invit. "O come, let us worship the King of kings" · Hymn Quem terra, pontus, aethera
            Lauds   w · Ben. Who is she · No Preces · No Suff.
            Hours   No Preces
            Vespers g · I fol. (IX Sunday after Pentecost) · Mag. Wisdom crieth · No Suff.
@@ -1834,7 +1834,7 @@ SEPTEMBER
            Vespers w · I fol. (Nativity of the Blessed Virgin Mary) · Mag. Let us celebrate · No Suff.
   8  Wed     Nativity of the Blessed Virgin Mary        [2cl] w
            St Hadrian, Martyr (com)
-           Matins  XII Lessons · Te Deum · Invit. "Holy Mary, Virgin Mother of God" · Hymn Quem terra, pontus, aethera
+           Matins  XII Lessons · Te Deum · Invit. "Let us celebrate the Nativity of the Virgin Mary" · Hymn Quem terra, pontus, aethera
            Lauds   w · Ben. To-day let us celebrate · No Preces · No Suff.
                Com. St Hadrian, Martyr ("He that hateth his life")
            Hours   No Preces
@@ -1882,7 +1882,7 @@ SEPTEMBER
  15  Wed  L§ Seven Sorrows of the B.V.M.                [2cl] w
            Ember Wednesday in September (f2)
            St Nicomedes, Martyr (com)
-           Matins  XII Lessons · Te Deum · Invit. "Holy Mary, Virgin Mother of God" · Hymn O quot undis lacrimarum
+           Matins  XII Lessons · Te Deum · Invit. "Let us stand before the Cross, with Mary the…" · Hymn O quot undis lacrimarum
            Lauds   w · Ben. Come ye · No Preces · No Suff.
                Com. Ember Wednesday in September ("This kind")
                Com. St Nicomedes, Martyr ("He that hateth his life")
@@ -2039,7 +2039,7 @@ OCTOBER
   7  Thu     The Holy Rosary of the Blessed Virgin Mary [gd]  w
            Ss Sergius, Bacchus, Marcellus & Apuleius, Martyrs (com)
            St Mark of Rome, Bishop & Confessor (com)
-           Matins  XII Lessons · Te Deum · Invit. "Holy Mary, Virgin Mother of God" · Hymn Quem terra, pontus, aethera
+           Matins  XII Lessons · Te Deum · Invit. "Let us celebrate the Solemnity of the Rosary of…" · Hymn In monte Olivis
            Lauds   w · Ben. To-day let us celebrate · No Preces · No Suff.
                Com. Ss Sergius, Bacchus, Marcellus & Apuleius, Martyrs ("The very hairs of your head")
                Com. St Mark of Rome, Bishop & Confessor ("Well done")

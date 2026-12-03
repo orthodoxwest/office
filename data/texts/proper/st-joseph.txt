@@ -340,3 +340,33 @@ And thou shalt call His name Jesus. "Thou shalt call," as though you were His fa
 
 [lesson-xi]
 @use proper/vigil-nativity/lesson-iii
+
+[invitatory]
+# SOURCE: St. Benedict Breviary.pdf, p. 751 (S. Joseph, Invitatory)
+Christ the Son of God, who deigned to be thought the son of Joseph, * O come, let us worship.
+
+[hymn-matins]
+# SOURCE: St. Benedict Breviary.pdf, p. 751 (S. Joseph, Hymn)
+Cælitum, Joseph, decus
+
+Joseph, whose glory fills the Church with praises,
+Spouse of the Virgin, Jesus' foster-father,
+From the Almighty came thy high vocation,
+Best of protectors.
+
+When the Redeemer, whom the prophets' chorus
+Long had predicted, lay within the manger,
+Glad was thy spirit, while in adoration
+Lowly thou kneeledst.
+
+He, who as Monarch reigns o'er all creation,
+Feared in the deepest, worshipped in the highest,
+Veiling his Godhead, rendered meek subjection
+Unto thy bidding.
+
+Praise to the Godhead, Three in One for ever,
+Who with such honour wondrously hath blest thee;
+O may he grant us, hearing thy petition,
+Joys everlasting.
+
+Amen.

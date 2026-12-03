@@ -232,3 +232,11 @@ V. And I say unto thee, that thou art Peter, and upon this rock I shall build my
 R. Saith the Lord.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. Saith the Lord.
+
+[invitatory]
+# SOURCE: Supplement 1.pdf, p. 79 ("as above in the Chair at Rome, January 18", p. 65)
+@use proper/chair-peter-rome/invitatory
+
+[hymn-matins]
+# SOURCE: Supplement 1.pdf, p. 79 ("as above in the Chair at Rome, January 18", p. 66: Quodcumque vinclis super terram)
+@use proper/chair-peter-rome/hymn-matins

@@ -223,3 +223,7 @@ V. Blessed art thou among women, and blessed is the fruit of thy womb.
 R. For thou hast borne in thy breast him whom the heavens cannot contain.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. For thou hast borne in thy breast him whom the heavens cannot contain.
+
+[invitatory]
+# SOURCE: St. Benedict Breviary.pdf, p. 882 (Visitation of S. Mary the Virgin, Invitatory)
+Let us celebrate the Visitation of the Virgin Mary: * Let us worship Christ the Lord her Son.

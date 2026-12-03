@@ -297,3 +297,7 @@ And the Angel came in unto her. Mark the virtue of a virgin in her behaviour, ma
 [lesson-xii]
 # SOURCE: St. Benedict Breviary.pdf, p. 773 (Annunciation, Lesson xii)
 Now this mystery was not to be entrusted to men, but was to issue from the mouth of an Angel. To-day is heard for the first time: The Holy Ghost shall come upon thee. It is both heard and believed. Then she says: Behold the handmaid of the Lord: let it happen to me according to thy word. How humble she is! How she consecrates herself! She who is chosen to be the Mother of the Lord calls herself his handmaid, instead of exalting herself at the unexpected promise.
+
+[invitatory]
+# SOURCE: St. Benedict Breviary.pdf, p. 769 (Annunciation of S. Mary the Virgin, Invitatory)
+Hail, Mary, full of grace: * The Lord is with thee.

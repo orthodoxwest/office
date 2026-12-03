@@ -216,3 +216,7 @@ But, to show that, apart from them, he had a Father who begat him without a moth
 [lesson-viii]
 # SOURCE: Supplement 1.pdf, pp. 102-103 (Solemnity of St. Joseph, Lesson viii)
 But truly, neither of them would have attained unto the parenthood of this form of a servant, except they had become respectively husband and wife, albeit without any carnal intercourse. And hence, when the ancestors of Christ are recounted in direct line of succession, the genealogy was fittingly traced down to Joseph. Otherwise, it would have been a slur upon the male sex, which is wont to be accorded the greater dignity. At the same time the truth did not suffer, for both Joseph and Mary were of the seed of David, from which it was prophesied that Christ should come. Note how thus all the good things of marriage are found in these parents of Christ: offspring, fidelity, the marriage bond. The offspring we know, was the Lord Jesus himself; their fidelity is proved because there was no adultery; the marriage bond, because there was no divorce.
+
+[hymn-matins]
+# SOURCE: md-solemnity-joseph.pdf, p. 1 ("AT MATINS: All as in ... Additional Offices Supplement, p. (20)") + St. Benedict Breviary.pdf Index of Hymns p. (48) ("O Joseph, heavenly hosts .. (20)")
+@use proper/st-joseph/hymn-vespers

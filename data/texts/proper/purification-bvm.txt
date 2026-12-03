@@ -269,3 +269,7 @@ V. Blessed art thou, who didst believe; for there shall be a performance of thos
 R. When thou, a Virgin, didst give birth to God and Man, thou remainest a Virgin for ever.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. When thou, a Virgin, didst give birth to God and Man, thou remainest a Virgin for ever.
+
+[invitatory]
+# SOURCE: St. Benedict Breviary.pdf, p. 717 (Purification of S. Mary the Virgin, Invitatory)
+Behold the Lord the Ruler cometh into his holy temple. * Be glad and rejoice, O Sion, go forth to meet thy God.
