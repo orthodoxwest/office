@@ -42,7 +42,7 @@ JANUARY
            Vespers w · II prec. · Mag. Thou shalt call · No Suff.
   4  Mon     Octave Day of the Holy Innocents           [s]   r
            St Titus, Bishop & Confessor (com)
-           Matins  III Lessons · Invit. "The Lord, the King of the Martyrs" · Hymn Somno refectis artubus
+           Matins  III Lessons · Invit. "The Lord, the King of the Martyrs" · Hymn Aeterna Christi munera
            Lauds   r · Ben. These are they · No Preces · No Suff.
                Com. St Titus, Bishop & Confessor ("Well done")
            Hours   No Preces
@@ -166,13 +166,13 @@ JANUARY
            Hours   Preces
            Vespers r · I fol. (Ss Fabian (Bishop) & Sebastian, Martyrs) · Mag. For theirs is the kingdom of heaven · No Suff.
  20  Wed     Ss Fabian (Bishop) & Sebastian, Martyrs    [d]   r
-           Matins  III Lessons · Invit. "The Lord, the King of the Martyrs" · Hymn Rerum Creator optime
+           Matins  III Lessons · Invit. "The Lord, the King of the Martyrs" · Hymn Aeterna Christi munera
            Lauds   r · Ben. The very hairs of your head · No Preces · No Suff.
            Hours   No Preces
            Vespers r · I fol. (St Agnes of Rome, Virgin & Martyr) · Mag. Blessed Agnes · No Suff.
                Com. Ss Fabian (Bishop) & Sebastian, Martyrs ("In the heavenly kingdom")
  21  Thu     St Agnes of Rome, Virgin & Martyr          [gd]  r
-           Matins  XII Lessons · Te Deum · Invit. "The Lord, the King of the Virgins" · Hymn Nox atra rerum contegit
+           Matins  XII Lessons · Te Deum · Invit. "The Lord, the King of the Virgins" · Hymn Virginis Proles
            Lauds   r · Ben. Lo, that which I desired · No Preces · No Suff.
            Hours   No Preces
            Vespers r · II prec. · Mag. While the blessed Agnes · No Suff.
@@ -288,7 +288,7 @@ FEBRUARY
            Hours   Preces
            Vespers r · I fol. (St Agatha, Virgin & Martyr) · Mag. The blessed Agatha · No Suff.
   5  Fri  L  St Agatha, Virgin & Martyr                 [gd]  r
-           Matins  XII Lessons · Te Deum · Invit. "The Lord, the King of the Virgins" · Hymn Tu Trinitatis Unitas
+           Matins  XII Lessons · Te Deum · Invit. "The Lord, the King of the Virgins" · Hymn Virginis Proles
            Lauds   r · Ben. The multitude · No Preces · No Suff.
            Hours   No Preces
            Vespers r · II prec. · Mag. The blessed Agatha · No Suff.
@@ -327,7 +327,7 @@ FEBRUARY
            Hours   Preces
            Vespers w · I fol. (St Scholastica, Virgin) · Mag. Let all the multitude · No Suff.
  10  Wed     St Scholastica, Virgin                     [gd]  w
-           Matins  XII Lessons · Te Deum · Invit. "The Lord, the King of the Virgins" · Hymn Rerum Creator optime
+           Matins  XII Lessons · Te Deum · Invit. "The Lord, the King of the Virgins" · Hymn Virginis Proles
            Lauds   w · Ben. O how illustrious · No Preces · No Suff.
            Hours   No Preces
            Vespers w · II prec. · Mag. To-day · No Suff.
@@ -483,7 +483,7 @@ MARCH
            Vespers r · I fol. (Ss Perpetua & Felicitas, Martyrs) · Mag. For theirs is the kingdom of heaven · No Suff.
                Com. Friday after Septuagesima ("So the last")
   6  Sat     Ss Perpetua & Felicitas, Martyrs           [d]   r
-           Matins  III Lessons · Invit. "For the witness of blessed Perpetua and Felicitas" · Hymn Summae Deus clementiae
+           Matins  III Lessons · Invit. "For the witness of blessed Perpetua and Felicitas" · Hymn Hujus obtentu, Deus alma
            Lauds   r · Ben. For theirs is the kingdom of heaven · No Preces · No Suff.
                Com. Saturday before Sexagesima ("Give light, O Lord")
            Hours   No Preces
@@ -1532,7 +1532,7 @@ JULY
                Com. Ss Felix II (Bishop), Simplicius, Faustinus & Beatrice, Martyrs ("For theirs is the kingdom of heaven")
  29  Thu     St Martha of Bethany, Virgin               [d]   w
            Ss Felix II (Bishop), Simplicius, Faustinus & Beatrice, Martyrs (com)
-           Matins  I Lesson · Invit. "The Lord, the King of the Virgins" · Hymn Nox atra rerum contegit
+           Matins  I Lesson · Invit. "The Lord, the King of the Virgins" · Hymn Virginis Proles
            Lauds   w · Ben. The kingdom of heaven · No Preces · No Suff.
                Com. Ss Felix II (Bishop), Simplicius, Faustinus & Beatrice, Martyrs ("The very hairs of your head")
            Hours   No Preces
@@ -1891,7 +1891,7 @@ SEPTEMBER
                Com. Ss Cornelius & Cyprian, Bishops & Martyrs ("For theirs is the kingdom of heaven")
  16  Thu     Ss Cornelius & Cyprian, Bishops & Martyrs  [d]   r
            Ss Euphemia, Lucy & Geminian, Martyrs (com)
-           Matins  I Lesson · Invit. "The Lord, the King of the Martyrs" · Hymn Nox atra rerum contegit
+           Matins  I Lesson · Invit. "The Lord, the King of the Martyrs" · Hymn Aeterna Christi munera
            Lauds   r · Ben. The very hairs of your head · No Preces · No Suff.
                Com. Ss Euphemia, Lucy & Geminian, Martyrs ("The very hairs of your head")
            Hours   No Preces
@@ -1921,7 +1921,7 @@ SEPTEMBER
                Com. St Januarius & companions, Martyrs ("In the heavenly kingdom")
  20  Mon     St Eustace & companions, Martyrs           [d]   r
            Vigil of St Matthew (s)
-           Matins  I Lesson · Invit. "The Lord, the King of the Martyrs" · Hymn Somno refectis artubus
+           Matins  I Lesson · Invit. "The Lord, the King of the Martyrs" · Hymn Aeterna Christi munera
            Lauds   r · Ben. The very hairs of your head · No Preces · No Suff.
                Com. Vigil of St Matthew ("Blessed")
            Hours   No Preces
@@ -2025,7 +2025,7 @@ OCTOBER
            Hours   Preces
            Vespers r · I fol. (St Placidus & companions, Martyrs) · Mag. For theirs is the kingdom of heaven · No Suff.
   5  Tue     St Placidus & companions, Martyrs          [gd]  r
-           Matins  XII Lessons · Te Deum · Invit. "The Lord, the King of the Martyrs" · Hymn Consors paterni luminis
+           Matins  XII Lessons · Te Deum · Invit. "The Lord, the King of the Martyrs" · Hymn Aeterna Christi munera
            Lauds   r · Ben. The very hairs of your head · No Preces · No Suff.
            Hours   No Preces
            Vespers r · II prec. · Mag. In the heavenly kingdom · No Suff.
@@ -2373,7 +2373,7 @@ NOVEMBER
                Com. St Cecilia, Virgin & Martyr ("It is secret")
                Com. Presentation of the Blessed Virgin Mary ("O ever blessed Mother of God")
  22  Mon     St Cecilia, Virgin & Martyr                [d]   r
-           Matins  III Lessons · Invit. "The Lord, the King of the Virgins" · Hymn Somno refectis artubus
+           Matins  III Lessons · Invit. "The Lord, the King of the Virgins" · Hymn Virginis Proles
            Lauds   r · Ben. When the dawn of day was breaking · No Preces · No Suff.
            Hours   No Preces
            Vespers r · I fol. (St Clement I, Bishop & Martyr) · Mag. Let us all pray · No Suff.
@@ -2395,7 +2395,7 @@ NOVEMBER
            Hours   Preces
            Vespers r · I fol. (St Catherine of Alexandria, Virgin & Martyr) · Mag. Come, thou Bride of Christ · No Suff.
  25  Thu     St Catherine of Alexandria, Virgin & Martyr [d]   r
-           Matins  III Lessons · Invit. "The Lord, the King of the Virgins" · Hymn Nox atra rerum contegit
+           Matins  III Lessons · Invit. "The Lord, the King of the Virgins" · Hymn Virginis Proles
            Lauds   r · Ben. The kingdom of heaven · No Preces · No Suff.
            Hours   No Preces
            Vespers r · II prec. · Mag. Come, thou Bride of Christ · No Suff.
@@ -2537,7 +2537,7 @@ DECEMBER
  13  Mon  L§ St Lucy, Virgin & Martyr                   [gd]  r
            Day VI within Conception Octave (sd)
            St Herman of Alaska, Priest & Confessor (com)
-           Matins  XII Lessons · Te Deum · Invit. "The Lord, the King of the Virgins" · Hymn Somno refectis artubus
+           Matins  XII Lessons · Te Deum · Invit. "The Lord, the King of the Virgins" · Hymn Virginis Proles
            Lauds   r · Ben. A pillar art thou · No Preces · No Suff.
                Com. Day VI within Conception Octave ("The Lord God said")
                Com. Monday after Advent III ("There shall come forth")
@@ -2643,7 +2643,7 @@ DECEMBER
                Com. Day III within the Nativity Octave ("To-day")
  28  Tue     The Holy Innocents, Martyrs                [2cl] r
            Day IV within the Nativity Octave (sd)
-           Matins  XII Lessons · Te Deum · Invit. "The Lord, the King of the Martyrs" · Hymn Consors paterni luminis
+           Matins  XII Lessons · Te Deum · Invit. "The Lord, the King of the Martyrs" · Hymn Aeterna Christi munera
            Lauds   r · Ben. These are they · No Preces · No Suff.
                Com. Day IV within the Nativity Octave ("Glory")
            Hours   No Preces

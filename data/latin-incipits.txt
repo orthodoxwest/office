@@ -328,3 +328,8 @@ canticles/isaiah-66      = Lætamini cum Jerusalem
 # Corpus Christi Nocturn III canticles.
 canticles/proverbs-9     = Sapientia ædificavit sibi domum
 canticles/wisdom-16      = Angelorum esca nutrivisti populum tuum
+
+# Feasts Nocturn III canticles.
+canticles/habakkuk-3a    = Domine, audivi auditionem tuam
+canticles/habakkuk-3b    = Pro iniquitate vidi tentoria Æthiopiæ
+canticles/habakkuk-3c    = Egressus es in salutem populi tui

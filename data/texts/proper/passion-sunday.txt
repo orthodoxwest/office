@@ -497,3 +497,7 @@ Thus lauded him the multitude: Hosanna, Blessed is he that cometh in the name of
 
 [responsory-iii-saturday]
 @use proper/passion-sunday/responsory-xi
+
+[nocturn-3-antiphon]
+# SOURCE: St. Benedict Breviary p. 377 (Passion Sunday, Nocturn III Antiphon)
+I seek * not mine own glory: there is one that seeketh and judgeth.

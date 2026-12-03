@@ -410,3 +410,7 @@ Those riches are deceitful that cannot last for ever: those riches are deceitful
 [responsory-iii-saturday]
 # SOURCE: St. Benedict Breviary.pdf, p. 306 (Saturday after Sexagesima: RR. ix, x, xi of Sunday)
 @use proper/sexagesima/responsory-xi
+
+[nocturn-3-antiphon]
+# SOURCE: St. Benedict Breviary p. 300 (Sexagesima Sunday, Nocturn III Antiphon)
+The seed fell * on good ground, and sprang up, and bare fruit an hundredfold.

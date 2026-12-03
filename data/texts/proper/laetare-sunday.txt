@@ -552,3 +552,7 @@ There is then a Light which made this visible light: this let us love, this let 
 
 [responsory-iii-saturday]
 @use proper/laetare-sunday/responsory-xi
+
+[nocturn-3-antiphon]
+# SOURCE: St. Benedict Breviary p. 365 (IV Sunday in Lent, Nocturn III Antiphon)
+The Lord satisfied * five thousand men with five loaves and two fishes.

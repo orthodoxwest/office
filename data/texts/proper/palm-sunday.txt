@@ -241,3 +241,7 @@ Thus in Matthew we read both of an ass and of a colt; for as both sexes were rep
 R. When the people heard that Jesus was come to Jerusalem, they went forth to meet him. And a very great multitude spread their garments in the way: others strawed branches from the trees, and cried: * Hosanna to the Son of David: Blessed is he that cometh in the name of the Lord.
 V. And the multitude that went before, and that followed, cried with a loud voice.
 R. Hosanna to the Son of David: Blessed is he that cometh in the name of the Lord.
+
+[nocturn-3-antiphon]
+# SOURCE: St. Benedict Breviary p. 390 (Palm Sunday, Nocturn III Antiphon)
+Hosanna * to the Son of David: Blessed is he that cometh in the name of the Lord, the King of Israel; Hosanna in the highest.

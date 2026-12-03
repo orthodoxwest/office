@@ -436,6 +436,11 @@ R. Amen.
 Blessing. May the Virgin of virgins whose Feast we are keeping intercede for us to the Lord.
 R. Amen.
 
+[blessing-11-benedict]
+# SOURCE: St. Benedict Breviary p. 22, Blessing 11 (Feasts and Octave of St. Benedict)
+Blessing. May our glorious Father whose Feast we are keeping intercede for us to the Lord.
+R. Amen.
+
 [blessing-12]
 # SOURCE: St. Benedict Breviary p. 22, Blessing 12
 Blessing. May the King of Angels bring us to the society of the heavenly citizens.
@@ -495,6 +500,42 @@ Deliver me * in thy righteousness, O Lord.
 [nocturn-3-antiphon-sunday-septuagesima]
 # SOURCE: 1662 Book of Common Prayer (Isaiah 33:2); not in the St. Benedict Breviary psalter: pp. 17-18 give the Septuagesima and Lent Nocturn III antiphons "as in the Proper of the Season"; this antiphon stands in until the seasonal propers are added
 O Lord, be gracious unto us, * we have waited for thee.
+
+[nocturn-1-antiphon-1-advent]
+# SOURCE: St. Benedict Breviary p. 4 (Advent Sunday Nocturn I Antiphon 1)
+Behold, * the King most high cometh with great power to save the nations, alleluia.
+
+[nocturn-1-antiphon-2-advent]
+# SOURCE: St. Benedict Breviary p. 6 (Advent Sunday Nocturn I Antiphon 2)
+Strengthen ye * the weak hands: be strong, and say: Behold your God will come and save you, alleluia.
+
+[nocturn-1-antiphon-3-advent]
+# SOURCE: St. Benedict Breviary p. 7 (Advent Sunday Nocturn I Antiphon 3)
+Be strong, * fear not, behold your God will come with vengeance, even God with a recompense. He will come and save you.
+
+[nocturn-2-antiphon-1-advent]
+# SOURCE: St. Benedict Breviary p. 10 (Advent Sunday Nocturn II Antiphon 1)
+Rejoice greatly, * O daughter of Jerusalem: behold thy King cometh unto thee; fear not, O Sion, for thy salvation cometh quickly.
+
+[nocturn-2-antiphon-2-advent]
+# SOURCE: St. Benedict Breviary p. 11 (Advent Sunday Nocturn II Antiphon 2)
+Christ our King * cometh, whom John preached, saying: Behold the Lamb that should come.
+
+[nocturn-2-antiphon-3-advent]
+# SOURCE: St. Benedict Breviary p. 12 (Advent Sunday Nocturn II Antiphon 3)
+Behold I come * quickly, saith the Lord: and my reward is with me; to give to every man according as his work shall be.
+
+[nocturn-3-antiphon-advent]
+# SOURCE: St. Benedict Breviary p. 15 (Advent Sunday Nocturn III Antiphon)
+The Angel Gabriel * spake unto Mary, and said: Hail, thou that art full of grace, the Lord is with thee: blessed art thou among women.
+
+[nocturn-1-antiphon-paschal]
+# SOURCE: St. Benedict Breviary p. 4 (Paschaltide Sunday Nocturn I Antiphon)
+Alleluia, * the stone is rolled away, alleluia: from the door of the sepulchre, alleluia, alleluia.
+
+[nocturn-2-antiphon-paschal]
+# SOURCE: St. Benedict Breviary p. 10 (Paschaltide Sunday Nocturn II Antiphon)
+Alleluia, * woman, whom seekest thou? alleluia: seekest thou the living among the dead? alleluia, alleluia.
 
 # --- Weekday Nocturn I Antiphons (1662 BCP Coverdale Psalter) ---
 
@@ -729,7 +770,7 @@ V. He shall defend thee under his wings.
 R. And thou shalt be safe under his feathers.
 
 [nocturn-3-versicle-lent]
-# SOURCE: 1662 Book of Common Prayer (Psalm 91:4-5; St. Benedict Breviary)
+# SOURCE: St. Benedict Breviary p. 324 (I Sunday in Lent Nocturn III Versicle; also pp. 339, 352, 365)
 V. His faithfulness and truth shall be thy shield and buckler.
 R. Thou shalt not be afraid for any terror by night.
 
@@ -744,9 +785,9 @@ V. Save me, O Lord, from the lion's mouth.
 R. Thou hast heard me also from among the horns of the unicorns.
 
 [nocturn-3-versicle-passiontide]
-# SOURCE: 1662 Book of Common Prayer (Psalm 26:9; St. Benedict Breviary)
+# SOURCE: St. Benedict Breviary p. 377 (Passion Sunday Nocturn III Versicle; also p. 390)
 V. Shut not up my soul with the sinners, O God.
-R. Nor my life with the blood-thirsty.
+R. Nor my life with the bloodthirsty.
 
 [nocturn-1-versicle-ascension]
 # SOURCE: 1662 Book of Common Prayer (Psalm 47:5; St. Benedict Breviary p. 32, within the Octave of the Ascension)
@@ -866,6 +907,20 @@ R. O Lord.
 V. Glory be to the Father, and to the Son, * and to the Holy Ghost.
 R. Hear my prayer, * O Lord.
 
+[short-lesson-paschal]
+# SOURCE: King James Version (1611), Hosea 6:1-3; St. Benedict Breviary p. 429 (Paschaltide ferial short lesson)
+!Hosea 6:1-3
+Come, and let us return unto the Lord: for he hath torn, and he will heal us; he hath smitten, and he will bind us up. After two days he will revive us: in the third day he will raise us up, and we shall live in his sight. Then shall we know, if we follow on to know the Lord.
+
+[short-responsory-paschal]
+# SOURCE: King James Version (John 20:20); St. Benedict Breviary p. 429 (Paschaltide ferial short responsory)
+R. Then were the disciples glad, * Alleluia, alleluia.
+R. Then were the disciples glad, * Alleluia, alleluia.
+V. When they saw the Lord.
+R. Alleluia, alleluia.
+V. Glory be to the Father, and to the Son, * and to the Holy Ghost.
+R. Then were the disciples glad, * Alleluia, alleluia.
+
 # --- Weekday Nocturn II Ferial Chapters and Versicles (1611 KJV & 1662 BCP) ---
 
 [nocturn-2-chapter]
@@ -922,6 +977,90 @@ R. Thanks be to God.
 # SOURCE: King James Version (Matthew 28:6; St. Benedict Breviary p. 39)
 V. The Lord is risen, alleluia.
 R. As he said unto you, alleluia.
+
+[nocturn-2-chapter-martyr]
+# SOURCE: King James Version Apocrypha (1611), Ecclesiasticus 15:3; St. Benedict Breviary p. 40 (Common of One Martyr out of Paschaltide)
+!Ecclus. 15:3
+With the bread of life and understanding shall the Lord our God feed him, and give him the water of wisdom to drink.
+R. Thanks be to God.
+
+[nocturn-2-chapter-versicle-martyr]
+# SOURCE: 1662 Book of Common Prayer (Psalm 64:10); St. Benedict Breviary p. 40 (Common of One Martyr out of Paschaltide)
+V. The righteous shall rejoice in the Lord, and put his trust in him.
+R. And all they that are true of heart shall be glad.
+
+[nocturn-2-chapter-martyrs]
+# SOURCE: King James Version Apocrypha (1611), Wisdom 10:17; St. Benedict Breviary p. 40 (Common of Many Martyrs out of Paschaltide)
+!Wisdom 10:17
+The Lord rendered to the righteous a reward of their labours, guided them in a marvellous way, and was unto them for a cover by day, and a light of stars in the night-season.
+R. Thanks be to God.
+
+[nocturn-2-chapter-versicle-martyrs]
+# SOURCE: King James Version Apocrypha (1611), Wisdom 3:1; St. Benedict Breviary p. 40 (Common of Many Martyrs out of Paschaltide)
+V. The souls of the righteous are in the hand of God.
+R. And there shall no torment touch them.
+
+[nocturn-2-chapter-martyr-pt]
+# SOURCE: King James Version Apocrypha (1611), Wisdom 5:5; St. Benedict Breviary p. 40 (Common of One or Many Martyrs in Paschaltide)
+!Wisdom 5:5
+How is he numbered among the children of God, and his lot is among the Saints!
+R. Thanks be to God.
+
+[nocturn-2-chapter-versicle-martyr-pt]
+# SOURCE: 1662 Book of Common Prayer (Psalm 116:15); St. Benedict Breviary p. 40 (Common of One or Many Martyrs in Paschaltide)
+V. Right dear in the sight of the Lord, alleluia.
+R. Is the death of his Saints, alleluia.
+
+[nocturn-2-chapter-confessor-bishop]
+# SOURCE: King James Version Apocrypha (1611), Ecclesiasticus 44:19-21; St. Benedict Breviary pp. 40-41 (Common of a Confessor and Bishop)
+!Ecclus. 44:19-21
+In glory was there none like unto him, who kept the law of the Most High: therefore the Lord assured him by an oath that he would bless the nations in his seed.
+R. Thanks be to God.
+
+[nocturn-2-chapter-confessor]
+# SOURCE: King James Version Apocrypha (1611), Ecclesiasticus 39:5; St. Benedict Breviary p. 41 (Common of a Confessor not a Bishop)
+!Ecclus. 39:5
+The righteous man will give his heart to resort early to the Lord that made him, and will pray before the Most High.
+R. Thanks be to God.
+
+[nocturn-2-chapter-versicle-confessor]
+# SOURCE: Hosea 14:5; St. Benedict Breviary p. 41 (Common of Confessors)
+V. The righteous shall grow as the lily.
+R. And flourish for ever in the presence of the Lord.
+
+[nocturn-2-chapter-virgin]
+# SOURCE: King James Version (1611), 2 Corinthians 11:2; St. Benedict Breviary p. 41 (Common of Virgins)
+!2 Cor. 11:2
+I am jealous over you with godly jealousy: for I have espoused you to one husband, that I may present you as a chaste virgin to Christ.
+R. Thanks be to God.
+
+[nocturn-2-chapter-virgin-martyr]
+# SOURCE: King James Version Apocrypha (1611), Ecclesiasticus 51:3; St. Benedict Breviary p. 41 (Common of a Virgin Martyr only)
+!Ecclus. 51:3
+Thou hast delivered me according to the multitude of thy mercies and greatness of thy Name, from the teeth of them that were ready to devour me, and out of the hands of such as sought after my life, and from the manifold afflictions which I had.
+R. Thanks be to God.
+
+[nocturn-2-chapter-holy-woman]
+# SOURCE: King James Version (1611), Proverbs 31:20-21; St. Benedict Breviary p. 41 (Common of a Woman Saint, neither Virgin nor Martyr)
+!Prov. 31:20, 21
+She stretched out her hand to the poor: yea, she reached forth her hands to the needy; she is not afraid of the snow for her household.
+R. Thanks be to God.
+
+[nocturn-2-chapter-versicle-virgin]
+# SOURCE: 1662 Book of Common Prayer (Psalm 45:8); St. Benedict Breviary p. 41 (Common of Virgins and Holy Women)
+V. Thou hast loved righteousness and hated iniquity.
+R. Wherefore God, even thy God, hath anointed thee with the oil of gladness.
+
+[nocturn-2-chapter-saturday-bvm]
+# SOURCE: King James Version Apocrypha (1611), Ecclesiasticus 24:19-20; St. Benedict Breviary p. 94 (Office of S. Mary on Saturday)
+!Ecclus. 24:19, 20
+Come unto me, all ye that be desirous of me, and fill yourselves with my fruits. For my memorial is sweeter than honey, and mine inheritance than the honeycomb.
+R. Thanks be to God.
+
+[nocturn-2-chapter-versicle-saturday-bvm]
+# SOURCE: St. Benedict Breviary p. 94 (Office of S. Mary on Saturday)
+V. Thou art beautiful and pleasant.
+R. O holy Mother of God, in thy felicity.
 
 # --- Seasonal Matins Invitatories (verbatim St. Benedict Breviary / Traditional Western Breviary) ---
 
@@ -1647,6 +1786,100 @@ All honour, laud, and glory be,
 O Jesu, Virgin-born, to thee!
 All glory, as is ever meet,
 To Father and to Paraclete.
+
+Amen.
+
+[hymn-common-martyrs]
+# SOURCE: St. Benedict Breviary p. 53* (Common of Many Martyrs)
+Aeterna Christi munera
+
+The everlasting gifts of Christ,
+The Martyrs' victories we sing;
+With joyful hearts and minds, in song
+Our praises unto him we bring.
+
+Torture of body they despised,
+O'er worldly terror won the strife,
+And now, through swift release of death,
+Amidst the Blessed they have life.
+
+They're cast to flames and teeth of beasts,
+To torturers with cruel hand;
+They give their life, and stiffly then
+In hope of life eternal stand.
+
+Redeemer, we beseech thee, may
+Thy suppliant servants ever be
+In fellowship with Martyrs yoked,
+To sing thy praise eternally.
+
+Amen.
+
+[hymn-common-virgin-martyr]
+# SOURCE: St. Benedict Breviary p. 83* (Common of Virgins, for a Virgin Martyr)
+Virginis Proles
+
+Son of a Virgin, fashioning thy Mother,
+Virgin, she bore thee; Virgin still remaineth;
+Now, as a Virgin's triumph we are chanting,
+Hear our devotion!
+
+This holy Virgin gained a double blessing
+Striving to master frailty of her nature,
+With her weak body strongly overcoming
+All this world's fierceness.
+
+Death, and the friends of death, the rending tortures
+With their fierce raging, in no wise dismayed her
+She, by the shedding of her life-blood, entered
+Holiest heaven.
+
+By her protection, gracious God, O spare thou
+All our offences, all our faults remitting,
+So that with hearts made pure to sing thy praises,
+We too may hymn thee.
+
+Thou, the All-Father, thou the One-Begotten,
+Thou, Holy Spirit, Three in One co-equal,
+Glory be henceforth thine through all the ages,
+World without ending.
+
+Amen.
+
+[hymn-common-virgin]
+# SOURCE: St. Benedict Breviary p. 83* (Common of Virgins not Martyrs; stanzas 2 and 3 omitted)
+Virginis Proles
+
+Son of a Virgin, fashioning thy Mother,
+Virgin, she bore thee; Virgin still remaineth;
+Now, as a Virgin's triumph we are chanting,
+Hear our devotion!
+
+By her protection, gracious God, O spare thou
+All our offences, all our faults remitting,
+So that with hearts made pure to sing thy praises,
+We too may hymn thee.
+
+Thou, the All-Father, thou the One-Begotten,
+Thou, Holy Spirit, Three in One co-equal,
+Glory be henceforth thine through all the ages,
+World without ending.
+
+Amen.
+
+[hymn-common-holy-women]
+# SOURCE: St. Benedict Breviary p. 88* (Common of Holy Women not Virgins)
+Hujus obtentu, Deus alma
+
+By her protection, gracious God, O spare thou
+All our offences, all our faults remitting,
+So that with hearts made pure to sing thy praises,
+We too may hymn thee.
+
+Thou, the All-Father, thou the One-Begotten,
+Thou, Holy Spirit, Three in One co-equal,
+Glory be henceforth thine through all the ages,
+World without ending.
 
 Amen.
 
