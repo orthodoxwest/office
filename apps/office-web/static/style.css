@@ -1470,6 +1470,35 @@ tr.day-color-rose > td:first-child::before { --day-color: #c4607a; }
   }
 }
 
+.hour-scroll-tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  transform: translateX(-50%);
+  background: color-mix(in srgb, var(--muted) 42%, transparent);
+}
+
+.hour-scroll-tick.is-passed {
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
+}
+
+.matins-lauds-shortcut {
+  margin-top: var(--space-line);
+  font-size: 0.9rem;
+}
+
+.matins-lauds-shortcut a {
+  color: var(--accent);
+  text-decoration: underline 1px var(--gold-line);
+  text-underline-offset: 0.25em;
+}
+
+.matins-lauds-shortcut a:hover,
+.matins-lauds-shortcut a:focus-visible {
+  color: var(--text);
+}
+
 .home .octave-note {
   color: var(--muted);
   font-size: 0.9rem;
@@ -11965,6 +11994,7 @@ html {
   .not-today-link,
   .preview-report-link,
   .matins-jump-nav a,
+  .matins-lauds-shortcut a,
   .feast-link,
   .hour-continuation a,
   .month-jump a,
@@ -12017,6 +12047,7 @@ html {
   .not-today-link,
   .preview-report-link,
   .matins-jump-nav a,
+  .matins-lauds-shortcut a,
   .feast-link,
   .hour-continuation a,
   .month-jump a,
@@ -13773,6 +13804,7 @@ body.page-home::before {
   .not-today-notice,
   .preview-notice,
   .matins-jump-nav,
+  .matins-lauds-shortcut,
   .color-band,
   .hour-scroll-progress,
   .offline-indicator {

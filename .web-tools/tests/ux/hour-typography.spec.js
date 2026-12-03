@@ -1810,7 +1810,9 @@ test("Compline openings preserve words and align response columns around the ble
 test("Matins sets each blessing close under the ask before it", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 });
   await openDatedPage(page, "/preview/matins/2026-11-29");
-  const blessing = page.locator(".elements > .liturgical-block:has(> .blessing-line:first-child)").first();
+  const blessing = page
+    .locator('.elements > [data-leader-slot="matins-ask-blessing"] + .liturgical-block:has(> .blessing-line:first-child)')
+    .first();
   await expect(blessing.locator(".blessing-label")).toHaveText("Blessing.");
   const step = await blessing.evaluate(el => {
     const ask = [...el.previousElementSibling.querySelectorAll(".versicle-line")].find(l => l.offsetParent);

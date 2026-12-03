@@ -290,6 +290,13 @@ fn render_office_element(elem: &OfficeElement, doxology: Option<&OfficeElement>)
                 }
             } else if !elem.voice.is_empty() && elem.voice.iter().all(|s| s.role.is_none()) {
                 sb.push_str(&render_voice_block(&elem.voice, Mode::Flow));
+            } else if elem.source_ref.starts_with("ordinary/matins/absolution-") {
+                let rendered = render_flowing_block(&elem.text);
+                sb.push_str(&rendered.replacen(
+                    "<p class=\"plain-line\">",
+                    "<p class=\"blessing-line\"><span class=\"blessing-label\">Absolution.</span> ",
+                    1,
+                ));
             } else {
                 sb.push_str(&render_flowing_block(&elem.text));
             }
@@ -475,10 +482,11 @@ pub fn render_flowing_block(text: &str) -> String {
 }
 
 fn render_rubric(elem: &OfficeElement) -> String {
+    let class = if elem.source_ref == "ordinary/matins/separated-from-lauds" { "rubric matins-separated-rubric" } else { "rubric" };
     if elem.rubric_spans.is_empty() {
-        return format!("<p class=\"rubric\">{}</p>", rubric_text(&elem.text));
+        return format!("<p class=\"{class}\">{}</p>", rubric_text(&elem.text));
     }
-    render_rubric_spans(&elem.rubric_spans, "rubric")
+    render_rubric_spans(&elem.rubric_spans, class)
 }
 
 fn render_rubric_spans(spans: &[RubricSpan], class: &str) -> String {
