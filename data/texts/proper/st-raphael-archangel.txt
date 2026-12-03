@@ -295,7 +295,7 @@ Then Tobit called his son Tobias, and said unto him, My son, see that the man ha
 # SOURCE: St. Benedict Breviary.pdf, p. 1028 (S. Raphael, Archangel, Responsory i)
 R. The prayers of them both were heard before the majesty of the great God: * And holy Raphael the Angel of the Lord was sent to heal them both, whose prayers had been made at the same time in the presence of the Lord.
 V. Tobit and Sara in their troubles betook themselves to prayer with tears.
-R. And holy Raphael the Angel of the Lord was sent to heal them 'both, whose prayers had been made at the same time in the presence of the Lord.
+R. And holy Raphael the Angel of the Lord was sent to heal them both, whose prayers had been made at the same time in the presence of the Lord.
 
 [lesson-ii]
 # SOURCE: St. Benedict Breviary.pdf, pp. 1028–1029 (S. Raphael, Archangel, Lesson ii)
@@ -402,7 +402,7 @@ For it is the same with those who form a king's bodyguard: they are more splendi
 
 [responsory-xi]
 # SOURCE: St. Benedict Breviary.pdf, p. 1033 (S. Raphael, Archangel, Responsory xi)
-R. All Angels + praise thee in the highest, O holy Lord, saying: * To thee belong praise and honour, O Lord.
+R. All Angels praise thee in the highest, O holy Lord, saying: * To thee belong praise and honour, O Lord.
 V. Cherubim also and Seraphim cry: Holy, and all the heavenly host, saying.
 R. To thee belong praise and honour, O Lord.
 
