@@ -307,7 +307,7 @@ fn matins_hymns_are_headed_by_their_latin_first_line() {
     let hour = compose(Date::new(2026, 11, 16), PrayerForm::Private).unwrap();
     let hymn = &kinds(&hour, ElementType::Hymn)[0];
     assert_eq!(hymn.label, "Somno refectis artubus");
-    assert!(hymn.text.starts_with("Our limbs refreshed"));
+    assert!(hymn.text.starts_with("With limbs refreshed by rest again"));
 }
 
 #[test]
@@ -722,6 +722,39 @@ fn seasonal_invitatories_and_hymns_follow_breviary_routing() {
     assert_eq!(hymn(m.corpus_christi), "ordinary/matins/hymn-corpus-christi");
 }
 
+/// The Common hymns' endings at Matins are the St. Benedict Breviary's: St Stephen's takes the
+/// Christmas ending (p. 166), the Apostles' and the Many Martyrs' Aeterna Christi munera keep
+/// theirs, which "is never changed" (pp. 33*, 53*), and Paschaltide's Apostles' and One Martyr's
+/// hymns end "Ascending o'er the stars today" from Ascension until Pentecost (pp. 41*, 62*).
+#[test]
+fn common_hymn_endings_follow_the_breviary() {
+    let hymn = |y, m, d| kinds(&compose(Date::new(y, m, d), PrayerForm::Private).unwrap(), ElementType::Hymn)[0].clone();
+    const VIRGIN_BORN: &str = "O Jesu, Virgin-born, to thee;";
+    const ASCENDING: &str = "Ascending o'er the stars today;";
+
+    let stephen = hymn(2026, 12, 26);
+    assert_eq!(stephen.source_ref, "ordinary/matins/hymn-common-martyr");
+    assert!(stephen.text.contains(VIRGIN_BORN), "{}", stephen.text);
+
+    for (y, m, d) in [(2026, 12, 27), (2028, 1, 3)] {
+        let h = hymn(y, m, d);
+        assert_eq!(h.source_ref, "ordinary/matins/hymn-common-apostles");
+        assert!(h.text.contains("To thee, Redeemer, now we cry,") && !h.text.contains(VIRGIN_BORN), "{y}-{m}-{d}: {}", h.text);
+    }
+
+    // St Mark before the Ascension keeps the printed Paschal ending; St Barnabas (2027) and
+    // St Boniface (2038) after it take the Ascensiontide ending.
+    let mark = hymn(2026, 4, 25);
+    assert!(mark.text.contains("All praise be thine, O risen Lord,") && !mark.text.contains(ASCENDING), "{}", mark.text);
+    let barnabas = hymn(2027, 6, 11);
+    assert_eq!(barnabas.source_ref, "ordinary/matins/hymn-common-apostles-pt");
+    assert!(barnabas.text.contains("O Lord of all with us abide"), "{}", barnabas.text);
+    assert!(barnabas.text.contains(ASCENDING) && !barnabas.text.contains("O risen Lord"), "{}", barnabas.text);
+    let boniface = hymn(2038, 6, 5);
+    assert_eq!(boniface.source_ref, "ordinary/matins/hymn-common-martyr-pt");
+    assert!(boniface.text.contains(ASCENDING) && !boniface.text.contains("dead, again dost live"), "{}", boniface.text);
+}
+
 #[test]
 fn common_of_saints_invitatories_hymns_and_epiphany_octave_gospel() {
     let inv = |m, d| kinds(&compose(Date::new(2026, m, d), PrayerForm::Private).unwrap(), ElementType::Invitatory)[0].source_ref.clone();
@@ -742,10 +775,11 @@ fn common_of_saints_invitatories_hymns_and_epiphany_octave_gospel() {
     assert_eq!(inv(4, 23), "ordinary/matins/invitatory-common-martyrs-pt");
     assert_eq!(hymn(4, 23), "ordinary/matins/hymn-common-martyr-pt");
 
-    // Octave Day of Holy Innocents (2027-01-04, Monday) is plural Martyrs, not singular Martyr.
+    // Octave Day of Holy Innocents (2027-01-04, Monday) is plural Martyrs, not singular Martyr,
+    // and takes the "Invitatory & Hymn of Feast" (SBB p. 213): the Common's Invitatory, Audit tyrannus.
     let jan4_2027 = compose(Date::new(2027, 1, 4), PrayerForm::Private).unwrap();
     assert_eq!(kinds(&jan4_2027, ElementType::Invitatory)[0].source_ref, "ordinary/matins/invitatory-common-martyrs");
-    assert_eq!(kinds(&jan4_2027, ElementType::Hymn)[0].source_ref, "ordinary/matins/hymn-common-martyrs");
+    assert_eq!(kinds(&jan4_2027, ElementType::Hymn)[0].source_ref, "proper/octave-day-holy-innocents/hymn-matins");
 
     // Saturday Office of BVM (Jul 11) uses Saturday BVM invitatory + Common BVM hymn.
     assert_eq!(inv(7, 11), "ordinary/matins/invitatory-saturday-bvm");

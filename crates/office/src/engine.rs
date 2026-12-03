@@ -887,7 +887,7 @@ pub(crate) fn extract_chapter_ref(text: &str) -> (String, String) {
 
 /// Replaces a hymn's final verse stanza and closing Amen with the complete
 /// seasonal doxology. Amen may stand alone after a blank line.
-fn substitute_hymn_doxology(hymn: &str, doxology: &str) -> String {
+pub(crate) fn substitute_hymn_doxology(hymn: &str, doxology: &str) -> String {
     let Some(without_amen) = hymn.trim().strip_suffix("Amen.") else {
         return hymn.to_string();
     };
