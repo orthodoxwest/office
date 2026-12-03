@@ -293,7 +293,7 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
                         "ordinary/matins/blessing-3",
                         "ordinary/matins/blessing-4",
                     ],
-                    scripture.corpus_prefix,
+                    scripture.corpus_prefix.map(|p| (p, false)),
                     &n1_note,
                     t,
                 );
@@ -301,7 +301,15 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
             MatinsForm::ThreeLesson => {
                 let blessings = three_lesson_blessings(day, wd);
                 let n1_note = format!("[Preview TODO: Three lessons from {} not yet in corpus.]", scripture.book);
-                append_lessons_or_blessings(&mut n1, day, &[1, 2, 3], &blessings, scripture.corpus_prefix, &n1_note, t);
+                append_lessons_or_blessings(
+                    &mut n1,
+                    day,
+                    &[1, 2, 3],
+                    &blessings,
+                    scripture.corpus_prefix.map(|p| (p, scripture.resumed_initium)),
+                    &n1_note,
+                    t,
+                );
             }
             MatinsForm::OneLesson => {
                 append_summer_short_lesson(&mut n1, wd, t);
@@ -806,7 +814,15 @@ pub(crate) fn resolve_matins_slot(day: &Day, slot: &str, t: &OfficeTexts) -> (St
         if c.is_vigil
             && matches!(
                 c.vigil_of.as_deref(),
-                Some("st-andrew" | "st-matthias" | "st-james-greater" | "st-bartholomew" | "ss-simon-jude" | "st-thomas-apostle")
+                Some(
+                    "st-andrew"
+                        | "st-matthias"
+                        | "st-james-greater"
+                        | "st-bartholomew"
+                        | "st-matthew"
+                        | "ss-simon-jude"
+                        | "st-thomas-apostle"
+                )
             )
             && matches!(slot, "lesson-i" | "lesson-ii" | "lesson-iii")
         {
@@ -855,7 +871,7 @@ fn append_lessons_or_blessings(
     day: &Day,
     numbers: &[usize],
     blessings: &[&str],
-    scripture_prefix: Option<&str>,
+    scripture: Option<(&str, bool)>,
     missing_note: &str,
     t: &OfficeTexts,
 ) {
@@ -864,17 +880,16 @@ fn append_lessons_or_blessings(
     for (&num, &blessing_ref) in numbers.iter().zip(blessings.iter()) {
         let roman = roman_lesson(num);
         let lesson_slot = format!("lesson-{roman}");
-        let (mut lesson_text, mut lesson_src) = resolve_matins_slot(day, &lesson_slot, t);
-        if (lesson_text.is_empty() || corpus::is_omitted(&lesson_text))
-            && let Some(prefix) = scripture_prefix
-        {
+        let scripture_hit = scripture.and_then(|(prefix, prefer)| {
             let key = format!("{prefix}-{roman}");
             let text = t.get(&key);
-            if !text.is_empty() && !corpus::is_omitted(text) {
-                lesson_text = text.to_string();
-                lesson_src = key;
-            }
-        }
+            (!text.is_empty() && !corpus::is_omitted(text)).then(|| (text.to_string(), key, prefer))
+        });
+        let (lesson_text, lesson_src) = match (scripture_hit, resolve_matins_slot(day, &lesson_slot, t)) {
+            (Some((text, key, true)), _) => (text, key),
+            (Some((text, key, false)), (ref p, _)) if p.is_empty() || corpus::is_omitted(p) => (text, key),
+            (_, proper) => proper,
+        };
         let has_lesson = !lesson_text.is_empty() && !corpus::is_omitted(&lesson_text);
         elems.push(ask_blessing_element(t));
         elems.push(plain_element(ElementType::Blessing, blessing_ref, t));

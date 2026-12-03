@@ -187,3 +187,19 @@ Assist us, Almighty God, in these our supplications: and since thou dost give us
 #
 # [psalm-antiphon-5-first-vespers]
 # I Vespers override for psalm antiphon 5.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 964 (S. Augustine, Lesson v)
+Augustine was born at Tagaste in Africa of honourable parents. As a boy he far surpassed his fellows in the teachableness of his disposition, and quickly outran them all in his learning. In his youth, while at Carthage, he fell into the Manichæan heresy. He later went to Rome, and from thence to Milan, to teach rhetoric. There he frequently listened to Bishop Ambrose, and through him was fired with zeal for the Catholic Faith. He was baptized by Ambrose at the age of thirty-three. Returning to Africa, he united with his religion sanctity of life, and was ordained priest by Valerius, Bishop of Hippo, a man of marked holiness. At that time he founded a religious community, enjoying with his monks their common life and worship, and training them carefully in the discipline of the Apostolic life and doctrine.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 964 (S. Augustine, Lesson vi)
+Since the Manichæan heresy continued to flourish, he began to attack it more eagerly, and confounded the heresiarch Fortunatus. Valerius, moved by Augustine’s service to the faith, appointed him his assistant in the episcopal office. No man was more humble, more temperate than he. His bed and raiment were modest, his food that of the common people, and he ever seasoned it with holy reading or discussion. Such was his benevolence to the poor that when he had no other means he would break the sacred vessels to support their want. He avoided the company and acquaintance of women, among them even the daughters of his brother and sister. For he said that although women who were relatives were not open to suspicion, yet those who visited them might arouse suspicion.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 964-965 (S. Augustine, Lesson vii)
+He never ceased to preach the Word of God unless afflicted with grievous illness. He attacked the heretics unceasingly, both in person and in his writings. Nowhere did he suffer them to settle, and for the most part he freed Africa from the Manichees, Donatists, Pelagians and other heretics. He composed so many works of piety, subtlety and eloquence that he greatly enlightened Christian doctrine. It was Augustine who was followed by those men who were later to hand on theological teaching by method and disputation. While the Vandals were ravaging Africa by war and besieging Hippo for three months, Augustine fell ill of a fever.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 965 (S. Augustine, Lesson viii)
+When Augustine knew that his departure from this life was at hand, he caused the Penitential Psalms to be placed before him, and read them with streaming tears. He was wont to say that no man, even if he were not conscious of any sin, ought to go forth from this life without penitence. And so, with senses unimpaired, wrapt in prayer, with his brethren whom he had exhorted to charity standing by, he went forth on his way to heaven. He lived seventy-six years, thirty-six as bishop. His body was first brought to Sardinia, and later bought by Luitprand, King of the Lombards, and translated to Pavia, where it was buried with honour.

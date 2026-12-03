@@ -5,3 +5,118 @@
 [vespers-psalmody]
 # SOURCE: draft Sanctoral Cycle Vespers book, pp. 496–500 (Dedication of St Michael, II Vespers)
 @use psalmody/vespers/angels
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 988 (Dedication of S. Michael / Common of Angels, Responsory i)
+R. There was silence in heaven while the dragon fought against Michael the Archangel: * I heard the voice of thousands of thousands saying: Salvation, and honour, and power, unto God the Almighty.
+V. Thousand thousands ministered unto him, and ten thousand times ten thousand stood before him.
+R. I heard the voice of thousands of thousands saying: Salvation, and honour, and power, unto God the Almighty.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 988 (Dedication of S. Michael / Common of Angels, Responsory ii)
+R. An Angel stood at the altar of the temple, having a golden censer in his hand, and there was given unto him much incense: * And the smoke of the incense ascended up before the Lord out of the Angel's hand.
+V. Before the Angels will I sing praise unto thee; I will worship toward thy holy temple, and praise thy Name, O Lord.
+R. And the smoke of the incense ascended up before the Lord out of the Angel's hand.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 988 (Dedication of S. Michael / Common of Angels, Responsory iii)
+R. In the presence of the Angels will I sing praise unto thee. I will worship toward thy holy temple. * And praise thy Name, O my God.
+V. Because of thy lovingkindness and truth; for thou hast magnified thy Name and thy Word above all things.
+R. And praise thy Name, O my God.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 989 (Dedication of S. Michael / Common of Angels, Responsory iv)
+R. All Angels praise thee in the highest, O holy Lord, saying: * To thee belong praise and honour, O Lord.
+V. Cherubim also and Seraphim cry: Holy, and all the heavenly host, saying.
+R. To thee belong praise and honour, O Lord.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. To thee belong praise and honour, O Lord.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, pp. 989–990 (Dedication of S. Michael / Common of Angels, Lesson v; Sermon by S. Gregory the Great, Hom. 34 on the Gospels)
+~Sermon by S. Gregory the Great, Hom. 34 on the Gospels
+We declare that there are nine orders of Angels, for by the witness of holy Scripture we know that there are: Angels, Archangels, Virtues, Powers, Principalities, Dominions, Thrones, Cherubim and Seraphim. Nearly all the pages of holy Scripture bear witness to the existence of Angels and Archangels. Then, as is well known, the Books of the Prophets often speak of Cherubim and Seraphim. The Apostle Paul enumerates four more orders in his Epistle to the Ephesians, saying: Far above all Principality and Power and Virtue and Dominion. Again, writing to the Colossians, he says: Whether they be Thrones, or Dominions, or Principalities, or Powers. Therefore when Thrones are added to the four mentioned to the Ephesians, then there are five orders. When Angels and Archangels, Cherubim and Seraphim are added to these, then, without a doubt, nine orders of Angels are found.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 990 (Dedication of S. Michael / Common of Angels, Responsory v)
+R. This is Michael the Archangel, Leader of the Angel hosts: * Whose privilege it is to benefit the people, and whose prayer leads them to the kingdom of heaven.
+V. Archangel Michael, Prince of Paradise, whom hosts of Angels honour.
+R. Whose privilege it is to benefit the people, and whose prayer leads them to the kingdom of heaven.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 990 (Dedication of S. Michael / Common of Angels, Lesson vi)
+Now it must be realized that the name, Angel, is the title of their office, not of their nature. For these holy spirits in the heavenly fatherland are indeed always spirits, but by no means can they always be called Angels; for they are Angels only when messages are announced through them. Whence also it is said by means of the Psalmist: He made the spirits his Angels; as though he were to say openly: When he so wills, he makes messengers, or Angels, of those who have always been spirits.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 990 (Dedication of S. Michael / Common of Angels, Responsory vi)
+R. The Archangel Michael, to whom God had committed the souls of the righteous, came with a multitude of Angels, * To lead them to the joys of Paradise.
+V. O Lord, send forth thy Holy Spirit from heaven, the Spirit of wisdom and understanding.
+R. To lead them to the joys of Paradise.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 990 (Dedication of S. Michael / Common of Angels, Lesson vii)
+Those who announce lesser matters are called Angels; but those who announce momentous ones are called Archangels. For thus it is not simply an Angel, but Gabriel the Archangel who is sent to the Virgin Mary: for in the performance of this service it is fitting that the greatest of all Angels should come to announce the greatest of all messages. For this reason they are given individual names, so that these names may indicate the particular scope of their ministry. For Michael means, Who is like unto God? while Gabriel means, God's Fortitude, and Raphael means, God's Healing.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 990 (Dedication of S. Michael / Common of Angels, Responsory vii)
+R. At that time shall Michael stand up, the great Prince which standeth for the children of thy people: * And there shall be a time of trouble, such as never was since there was a nation even to that same time.
+V. And at that time thy people shall be delivered, every one that shall be found written in the book of life.
+R. And there shall be a time of trouble, such as never was since there was a nation even to that same time.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 990–991 (Dedication of S. Michael / Common of Angels, Lesson viii)
+And whenever anything mighty is to be done, Michael is called, to be sent; so that by his very name and deed we are to understand that none is able to do what pertains unto God to do. Whence also that ancient enemy who through pride desired to be like God, saying: I will ascend into heaven, I will exalt my throne above the stars of God; I will be like the most High; when at the end of the world he is left with nothing but his own strength, to perish in his final punishment; then he is called to combat with Michael the Archangel, as it is said by means of John: There was war in heaven: Michael and his Angels fought against the dragon. Gabriel, too, was sent to Mary, he who was called God's Fortitude; for he came to announce him who vouchsafed to appear in lowliness in order to overcome the powers of the air. And again, Raphael means, as we have said, God's Healing; for clearly, when he touched Tobit's eyes in his capacity of healing, he wiped away the shades of blindness.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 991 (Dedication of S. Michael / Common of Angels, Responsory viii)
+R. Michael and his Angels fought against the devil: * And that old enemy was vanquished by them.
+V. There was war in heaven, Michael and his Angels fought against the dragon.
+R. And that old enemy was vanquished by them.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And that old enemy was vanquished by them.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 991 (Dedication of S. Michael / Common of Angels, Lesson ix; Homily by S. Jerome, Priest, Bk. 3 Comm. on Matt. 18. v. 1)
+!Matt. 18:1
+The disciples came unto Jesus, saying: Who is the greatest in the kingdom of heaven?
+
+~Homily by S. Jerome, Priest, Bk. 3 Comm. on Matt. 18. v. 1
+After the finding of the piece of money, after the paying of the tribute, what means the sudden question of the Apostles: Who is the greatest in the kingdom of heaven? Because they had seen the same tribute paid for Peter and the Lord, they thought from the equality of the sum, that Peter was preferred to all the Apostles, for he had been made equal to the Lord in the payment of the tribute: therefore they ask, Who is the greatest in the kingdom of heaven? Jesus, perceiving their thoughts and understanding the reason for their error, chose to heal the desire for glory by the contrast of humility.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 991 (Dedication of S. Michael / Common of Angels, Responsory ix)
+R. Be not afraid of the Gentiles, but say in your hearts: O Lord, we must worship thee: * For his Angel is with you.
+V. An Angel stood at the altar of the temple, having in his hand a golden censer.
+R. For his Angel is with you.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, pp. 991–992 (Dedication of S. Michael / Common of Angels, Lesson x)
+Wherefore if thy hand or thy foot offend thee, cut them off, and cast them from thee. For it must needs be that offences come, but woe to that man, who, because it must needs be that it happen in the world, by his own fault makes it happen. Therefore let every affection be cut off, every tie of kinship be cut away, lest any single believer be exposed to offences through occasion offered by affection.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 992 (Dedication of S. Michael / Common of Angels, Responsory x)
+R. Michael the Archangel came to the help of God's people: * He stood to succour the souls of the righteous.
+V. An Angel stood at the altar of the temple, having in his hand a golden censer.
+R. He stood to succour the souls of the righteous.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 992 (Dedication of S. Michael / Common of Angels, Lesson xi)
+If, he says, there is anyone as close to thee as hand or foot or eye, and is anxious for thee and quick of perception, yet causes thee offence, and through dissimilarity of character is dragging thee to hell: it is better that thou be deprived of his company and of his worldly service; lest, while thou wishest to enrich thy kinsfolk and acquaintance, thou holdest the source of ruin.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 992 (Dedication of S. Michael / Common of Angels, Responsory xi)
+R. Now is come salvation, and strength, and the kingdom of our God, and the power of his Christ: * For the accuser of our brethren is cast down, which accused them before our God day and night, alleluia, alleluia.
+V. Therefore rejoice, ye heavens, and ye that dwell therein.
+R. For the accuser of our brethren is cast down, which accused them before our God day and night, alleluia, alleluia.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 992 (Dedication of S. Michael / Common of Angels, Lesson xii)
+For I say unto you, That in heaven their angels do always behold the face of my Father. He had said above that hand and foot and eye, all kinship and acquaintance which might cause offence should be cut off. Then he tempers the sternness of his words by adding a precept, saying: Take heed that ye despise not one of these little ones. While I enjoin sternness, he saith, yet I teach that mercy be mingled with it. For in heaven their angels do always behold the face of my Father. Great is the worth of souls, that each of them has from birth an Angel appointed as guardian. Hence we read in the Revelation of S. John: Unto the angel of the church of Ephesus write. The Apostle also enjoins that the heads of women be veiled in the churches because of the Angels.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 992 (Dedication of S. Michael / Common of Angels, Responsory xii)
+R. This is a true saying, and worthy of all acceptation: Michael the Archangel, who fought with the devil, * By the grace of God prevailed as victor, and that old enemy lay in great ruin.
+V. Angels rejoice, Archangels are glad, for Michael, God's messenger.
+R. By the grace of God prevailed as victor, and that old enemy lay in great ruin.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. By the grace of God prevailed as victor, and that old enemy lay in great ruin.

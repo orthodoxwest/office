@@ -111,3 +111,45 @@
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-v]
+# SOURCE: Supplement 1.pdf, p. 174 (St. Januarius, Lesson v)
+Januarius, Bishop of Beneventum, while Diocletian and Maximianus were raging against the Christians, was brought to Timothy, the governor of Campania, at Nola, because of his profession of Christian faith. There his constancy was variously tested, and he was thrown into a glowing furnace, and escaped unharmed, so that not even a garment or a hair was damaged by the flame. The governor, enraged at this, ordered the martyr's body to be stretched until the joints of nerves and limbs were loosed. Meanwhile Festus, his Deacon, and the Reader Desiderius were arrested, bound, and together with their Bishop dragged in front of the governor's chariot to Puteoli, and thrown together into the same prison in which were detained the Deacons Sosius of Misenum and Proculus of Puteoli, and the laymen Eutyches and Acutius, who had been condemned to the wild beasts.
+
+[responsory-v]
+# SOURCE: Supplement 1.pdf, pp. 174-175 (St. Januarius, Responsory v)
+R. Thy Saints, O Lord, have passed a wonderful way, serving thy peculiar commandments that were given unto them, that thy children might be found without hurt. * Dry land appeared, and out of the Red Sea a way without impediment.
+V. For he smote the stony rock indeed, that the waters gushed out and the streams flowed withal.
+R. Dry land appeared, and out of the Red Sea a way without impediment.
+
+[lesson-vi]
+# SOURCE: Supplement 1.pdf, p. 175 (St. Januarius, Lesson vi)
+The next day all were thrown to the wild beasts in the amphitheater: but they, forgetting their natural savagery, prostrated themselves at Januarius' feet. Timothy attributed this to magic spells and had pronounced sentence of death on the Martyrs of Christ, when he was struck with blindness. At the prayers of blessed Januarius, he received his sight again, and at that miracle, almost five thousand people accepted the faith of Christ. But the ungrateful judge was not at all placated by the benefit but was driven into a rage by the conversion of so great a multitude, and being much afraid of the emperors' decrees, commanded the holy Bishop with his companions to be beheaded with the sword.
+
+[responsory-vi]
+# SOURCE: Supplement 1.pdf, p. 175 (St. Januarius, Responsory vi)
+R. The Saints of God feared not the blows of the executioners but died for the name of Christ. * That they might dwell in the house of the Lord forever.
+V. They delivered up their bodies to be punished for God's sake.
+R. That they might dwell in the house of the Lord forever.
+
+[lesson-vii]
+# SOURCE: Supplement 1.pdf, p. 175 (St. Januarius, Lesson vii)
+The neighboring cities saw to the burying of their bodies, each being eager to adopt one of them as a certain patron with God. The Neapolitans, at a divine message, took off the body of Januarius: and it was translated first to Beneventum, to the monastery of Monte Vergine, and finally to Naples, and was entombed in the principal Church, becoming famous for many miracles.
+
+[responsory-vii]
+# SOURCE: Supplement 1.pdf, p. 175 (St. Januarius, Responsory vii)
+R. As gold in the furnace hath the Lord tried them and received them as a burnt offering; and he hath care for his elect. * For grace and mercy is to his Saints.
+V. They that put their trust in him shall understand the truth, and such as be faithful in love shall abide with him.
+R. For grace and mercy is to his Saints.
+
+[lesson-viii]
+# SOURCE: Supplement 1.pdf, p. 175 (St. Januarius, Lesson viii)
+But the most memorable was the extinguishing of the fireballs which on one occasion erupted from Mount Vesuvius, bringing fear of devastation not only nearby but also to more distant regions. It is remarkable also, that his blood which is kept, congealed, in a glass phial, when it is placed within sight of this Martyr's head, in a wonderful way becomes liquid and bubbles, just as if it had been recently shed, even to this present day.
+
+[responsory-viii]
+# SOURCE: Supplement 1.pdf, p. 175 (St. Januarius, Responsory viii)
+R. The Saints of God have fought a good fight: they went through fire and water and have been made whole, * And they have received crowns from the Lord their God.
+V. They endured sore trial in their bodies for Christ's sake.
+R. And they have received crowns from the Lord their God.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And they have received crowns from the Lord their God.

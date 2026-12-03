@@ -269,3 +269,143 @@ R. Out of the Angel's hand.
 #
 # [psalm-antiphon-5-first-vespers]
 # I Vespers override for psalm antiphon 5.
+
+[invitatory]
+# SOURCE: St. Benedict Breviary.pdf, p. 1027 (S. Raphael, Archangel, Invitatory)
+The Lord, the King of the Archangels, * O come, let us worship.
+
+[hymn-matins]
+# SOURCE: St. Benedict Breviary.pdf, p. 1027 (S. Raphael, Archangel, Hymn at Matins: Tibi, Christe, splendor Patris)
+Tibi, Christe, splendor Patris
+Thee, O Christ, the Father's splendour, / Life and virtue of the heart, / In the presence of the Angels / Sing we now with tuneful art: / Meetly in alternate chorus / Bearing our responsive part.
+
+Thus we praise with veneration / All the armies of the sky; / Chiefly him, the faithful healer / And companion heavenly, / Raphael, by whose princely virtue / Helpless bound the demons lie.
+
+By whose watchful care repelling, / King of everlasting grace, / Every ghostly adversary, / All things evil, all things base, / Grant us of thine only goodness / In thy Paradise a place.
+
+Glory to the Father sing we / With resounding voices sweet, / Glory unto Christ our Saviour, / Glory to the Paraclete: / Standing forth, One God and Trinal, / Ere the ages; as is meet.
+Amen.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 1028 (S. Raphael, Archangel, Lesson i)
+!Tobit 12:1-22
+Then Tobit called his son Tobias, and said unto him, My son, see that the man have his wages, which went with thee, and thou must give him more. And Tobias said unto him, O father, it is no harm to me to give him the half of those things which I have brought: for he hath brought me again to thee in safety, and made whole my wife, and brought me the money, and likewise healed thee. Then the old man said, It is due unto him. So he called the angel, and he said unto him, Take half of all that ye have brought, and go away in safety.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 1028 (S. Raphael, Archangel, Responsory i)
+R. The prayers of them both were heard before the majesty of the great God: * And holy Raphael the Angel of the Lord was sent to heal them both, whose prayers had been made at the same time in the presence of the Lord.
+V. Tobit and Sara in their troubles betook themselves to prayer with tears.
+R. And holy Raphael the Angel of the Lord was sent to heal them both, whose prayers had been made at the same time in the presence of the Lord.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 1028–1029 (S. Raphael, Archangel, Lesson ii)
+Then he took them both apart, and said unto them, Bless God, praise him, and magnify him, and praise him for the things which he hath done unto you in the sight of all that live. It is good to praise God, and exalt his name, and honourably to shew forth the works of God; therefore be not slack to praise him. It is good to keep close the secret of a king, but it is honourable to reveal the works of God. Do that which is good, and no evil shall touch you. Prayer is good with fasting and alms and righteousness. A little with righteousness is better than much with unrighteousness. It is better to give alms than to lay up gold: for alms doth deliver from death, and shall purge away all sin. Those that exercise alms and righteousness shall be filled with life: but they that sin are enemies to their own life.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1029 (S. Raphael, Archangel, Responsory ii)
+R. Tobias went forth and found a well-favoured young man, girded, and ready to journey; and he saluted him, and said: * From whence art thou, O good young man?
+V. And not knowing that he was an Angel of the Lord, he saluted him, and said.
+R. From whence art thou, O good young man?
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1029 (S. Raphael, Archangel, Lesson iii)
+Surely I will keep close nothing from you. For I said, It was good to keep close the secret of a king, but that it was honourable to reveal the works of God. Now therefore, when thou didst pray, and Sara thy daughter in law, I did bring the remembrance of your prayers before the Holy One: and when thou didst bury the dead, I was with thee likewise. And when thou didst not delay to rise up, and leave thy dinner, to go and cover the dead, thy good deed was not hid from me: but I was with thee. And now God hath sent me to heal thee and Sara thy daughter in law. I am Raphael, one of the seven holy angels, which present the prayers of the saints, and which go in and out before the glory of the Holy One.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1029 (S. Raphael, Archangel, Responsory iii)
+R. The Angel went in unto Tobit, and saluted him, and said: Joy be always with thee: * Be of good courage, for cure from God is at hand.
+V. And Tobit answering said: What joy shall be to me, who sit in darkness and see not the light of heaven?
+R. Be of good courage, for cure from God is at hand.
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 1029 (S. Raphael, Archangel, Lesson iv)
+Then they were both troubled, and fell upon their faces: for they feared. But he said unto them, Fear not, for it shall go well with you; praise God therefore. For not of any favour of mine, but by the will of our God I came; wherefore praise him for ever. All these days I did appear unto you; but I did neither eat nor drink, but ye did see a vision. Now therefore give God thanks: for I go up to him that sent me; but write all these things which are done in a book. And when they arose, they saw him no more. Then they confessed the great and wonderful works of God, and how the angel of the Lord had appeared unto them.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 1029 (S. Raphael, Archangel, Responsory iv)
+R. An Angel stood at the altar of the temple, having a golden censer in his hand, and there was given unto him much incense: * And the smoke of the incense ascended up before the Lord out of the Angel's hand.
+V. Before the Angels will I sing praise unto thee; I will worship toward thy holy temple, and praise thy Name, O Lord.
+R. And the smoke of the incense ascended up before the Lord out of the Angel's hand.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And the smoke of the incense ascended up before the Lord out of the Angel's hand.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 1030 (S. Raphael, Archangel, Lesson v; Homily by S. Bede, Allegorica interpretatio in Tobiam)
+~Homily by S. Bede, Allegorica interpretatio in Tobiam
+By the Archangel the divinity of our Saviour is not unfittingly signified, as his humanity is by Tobias. Therefore the Angel of the Lord, holy Raphael, whose name is interpreted the Medicine of God, was sent to deliver Tobit from blindness and Sara from the demon. So the Lord was sent into the world, who saith of himself: They that be whole need not a physician, but they that are sick. He came to redeem the Jewish people from the darkness of unbelief, and the Gentiles from the bondage of idolatry. Of him the prophet said: And his name shall be called the Angel of great counsel. When Tobias asked the Angel whence he was, he said: I am Azarias, the son of Ananias the Great. Azarias is interpreted The Lord is my helper, and Ananias, The grace of the Lord. So the Lord makes known to those who believe in him that he is the one for whose coming the prophet longed when he sang: Thou art my helper and my redeemer; O Lord, make no long tarrying. Of him also the Evangelist saith: And we beheld his glory, the glory as of the only-begotten of the Father, full of grace and truth.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 1030 (S. Raphael, Archangel, Responsory v)
+R. Tobit said unto the Angel: Of what tribe and family art thou? and he answered and said: * I am Azarias, the son of Ananias the Great.
+V. Dost thou seek for a tribe or a family, or an hired man to go with thy son? But lest I should make thee uneasy.
+R. I am Azarias, the son of Ananias the Great.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 1030–1031 (S. Raphael, Archangel, Lesson vi)
+Tobias set out with the Angel as his guide, and at the first halt he abode by the river Tigris. He went out to wash his feet, and behold, a monstrous fish came up to devour him. Here the mystery of the Lord's Passion is signified more plainly still. The monstrous fish sought to devour Tobias and was slain by him at the Angel's teaching.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 1031 (S. Raphael, Archangel, Responsory vi)
+R. Tobias went down to wash himself, and a fish leaped out of the river and would have devoured him. * But the Angel said unto him: Take the fish: and the young man laid hold of the fish, and drew it to land.
+V. And the Angel said unto him: Open the fish, and take the heart and the liver and the gall, and put them up safely.
+R. But the Angel said unto him: Take the fish: and the young man laid hold of the fish, and drew it to land.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1031 (S. Raphael, Archangel, Lesson vii)
+It signifies the ancient devourer of mankind, that is, the devil, who was taken by the power of the Godhead while he sought the death of the flesh in our Redeemer. The river Tigris, so swift in its course, signifies the downward course of our death and mortality. The monstrous fish lay hid in it, because the invisible seducer of mankind had the power of death. Tobias abode by the waters of the Tigris, because the Lord, appearing in the world, led his life among sinners and mortals. Yet no wave of sin touched him, and the prince of darkness at his coming found nothing of his own in him. Tobias went out to wash his feet, and the Lord underwent a death to which he owed nothing. So he might wash all the faithful, who are his members, from the contagion of sin and death. The Angel said to Tobias: Take him by the gill, and draw him to thee. The Lord laid hold upon the devil, and by dying he took and overcame the one who sought to take him in death. He took him by the gill, which lies where the head meets the body. So with the right hand of his power he severed that most wicked head from the body it had deceived.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1031 (S. Raphael, Archangel, Responsory vii)
+R. The Angel Raphael said unto Tobias: As soon as thou shalt come into thy house, forthwith worship the Lord thy God, and, giving thanks to him, go to thy father, and kiss him, * And immediately anoint his eyes with the gall of the fish which thou carriest with thee; for thou knowest that his eyes will straightway be opened, and thy father shall see the light of heaven and shall rejoice at the sight of thee.
+V. Take with thee some of the gall of the fish, for it will be needful.
+R. And immediately anoint his eyes with the gall of the fish which thou carriest with thee; for thou knowest that his eyes will straightway be opened, and thy father shall see the light of heaven and shall rejoice at the sight of thee.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 1031–1032 (S. Raphael, Archangel, Lesson viii)
+Then the Angel of the Lord said to him: Take out the entrails of this fish. The Lord took out the entrails of the fish when he laid open the wickedness of the devil more fully to the saints, and as it were drew out the secrets of his snares. He laid up the heart, because he wrapped up the devil's cunning in the holy books, as Paul saith: We are not ignorant of his devices. He laid up the gall also, because he willed that the fury of the devil's malice against mankind should be written and kept for our watchfulness. For these are necessary for useful medicines. The cunning and malice of the old enemy, once known, serve for our healing... When the Angel was about to return to heaven, he declared to them more openly who he was, why he had come, and that he would return to God. So the Lord opens more widely the gifts of the knowledge of himself, showing to all that he is in the Father, and the Father in him. The Angel therefore returns to God, while Tobias remains with his father. So the elect understand the Lord to be equal to the Father in his Godhead, and of one substance with us in his manhood.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1032 (S. Raphael, Archangel, Responsory viii)
+R. In the presence of the Angels will I sing praise unto thee. I will worship toward thy holy temple, * And praise thy Name, O my God.
+V. Because of thy lovingkindness and truth; for thou hast magnified thy Name and thy Word above all things.
+R. And praise thy Name, O my God.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And praise thy Name, O my God.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 1032 (S. Raphael, Archangel, Lesson ix; Homily by S. John Chrysostom, Hom. 35 (or 36) on John)
+!John 5:1
+There was a feast of the Jews; and Jesus went up to Jerusalem.
+
+~Homily by S. John Chrysostom, Hom. 35 (or 36) on John
+What manner of mystery is this? What does it reveal? For it is not written without a purpose: but the future is foretold in figure and similitude, lest the unexpected occurrence of a wondrous event should in any way disturb the faith of the hearers. What, then, is here described? In the future a baptism was to be given, full of power and of the greatest grace, a baptism that would wash away all sin, that would restore life to dead men. These facts, then, are depicted figuratively, in the pool and in all the other circumstances.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 1032 (S. Raphael, Archangel, Responsory ix)
+R. Bless ye the God of heaven, said the Angel Raphael, and praise him in the sight of all that live, * For the merciful things that he hath done unto you.
+V. Bless him and praise him, and tell of all his marvellous works.
+R. For the merciful things that he hath done unto you.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, pp. 1032–1033 (S. Raphael, Archangel, Lesson x)
+And first in this figure the water is set forth, which washes away stains of the body, and those things that are not actually dirty, though they were thought to be so, such as coming into contact with a corpse, or a leper, and such like; and it is to be seen that many things under the old law are cleansed by water, in accordance with this idea. But let us now return to the subject. First, defilements of the body are washed out, and then God heals various infirmities by means of water. For because God would bring us nearer to the grace of baptism, he not only cleanses defilements but also heals diseases. For those figures which come nearest to the reality, in baptism, the Passion, and others are seen more clearly than the older ones.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 1033 (S. Raphael, Archangel, Responsory x)
+R. It is time that I return to him that sent me, said the Angel Raphael: * Bless ye God for ever, and confess ye all his great and wondrous doings.
+V. Praise him in the sight of all that live for the merciful things that he hath done unto you.
+R. Bless ye God for ever, and confess ye all his great and wondrous doings.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 1033 (S. Raphael, Archangel, Lesson xi)
+For it is the same with those who form a king's bodyguard: they are more splendidly apparelled than those at the other end of his equipage. And the Angel came down and troubled the water, and imbued it with healing power; so that the Jews might learn that the Lord of Angels had far more power to heal all the diseases of the soul. But just as here it was not simply the natural property of the water that healed, (otherwise it would always have done so) but it happened through the work of an Angel; so it is not simply water that works on us, but after the water has received the grace of the Spirit, then it looses us from all sin.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 1033 (S. Raphael, Archangel, Responsory xi)
+R. All Angels praise thee in the highest, O holy Lord, saying: * To thee belong praise and honour, O Lord.
+V. Cherubim also and Seraphim cry: Holy, and all the heavenly host, saying.
+R. To thee belong praise and honour, O Lord.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1033 (S. Raphael, Archangel, Lesson xii)
+Around this pool lay a great multitude of impotent folk, of blind, halt, withered, waiting for the moving of the water. But then those who wished for healing were prevented by infirmity from receiving it, while now everyone is able to come forward. For an Angel does not trouble the water, but the Lord of Angels brings all things to pass. We may no longer say, While I am coming, another steppeth down before me. But even should the whole world come, the grace would not be used up, neither would its power nor effectual working come to an end. For as the sun's rays shine forth each day without burning out, and as they are spread abroad without losing any of their light: far less is the operation of the Spirit diminished by the multitudes who receive it. Now this miracle took place so that as men learned that water could heal bodily diseases, and as they became accustomed to this fact over a period of time; so they might the more readily believe that it could also heal diseases of the soul.

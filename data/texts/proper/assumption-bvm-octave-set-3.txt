@@ -1,0 +1,21 @@
+[lesson-i]
+# SOURCE: Supplement 1.pdf, p. 162-163 (Day 4 of the Octave of the Assumption, Lesson i)
+~Sermon by S. John Damascene, On the Falling Asleep of the Holy Mother of God, 2
+There is an ancient tradition that at the time of the falling asleep of the blessed and glorious Virgin, the Holy Apostles who were journeying throughout the world for the salvation of the Gentiles were caught up in a moment of time and gathered together at Jerusalem. When they were there, a vision of Angels was vouchsafed to them, and the singing of the heavenly powers was heard; and thus, with divine glory, she yielded her holy soul into the hands of God. But her body, which by an ineffable mystery had received God, was borne forth amidst the chants of Angels and Apostles and laid in a sepulcher in Gethsemane; there the Angels' singing was heard continuously for three days. Blessing May the Virgin of Virgins.
+
+[lesson-ii]
+# SOURCE: Supplement 1.pdf, p. 162-163 (Day 4 of the Octave of the Assumption, Lesson ii)
+After three days the Angels' singing ceased. Thomas had not been there with the other Apostles, for he had arrived only on the third day, and he wished to venerate the body that had received God. Therefore, the Apostles opened the tomb, but they could find no trace of her sacred body. Finding only the clothes which had shrouded it, from which a wonderful perfume arose, they closed the sepulcher again. Amazed by so marvelous a mystery, they could only conclude that he who was pleased to take flesh from the Virgin Mary and to be made Man, and be born, being God the Word and Lord of glory, he who had kept her virginity inviolate after childbirth, had also been pleased, after her going forth, to honor her spotless body that had been kept free from corruption by taking it away before the general and universal resurrection. Blessing May the King.
+
+[lesson-iii]
+# SOURCE: Supplement 1.pdf, p. 162-163 (Day 4 of the Octave of the Assumption, Lesson iii)
+There were present with the holy Apostles at that time holy Timothy, first Bishop of Ephesus, and Denys the Areopagite, as he himself testifies in that which he wrote to the above-mentioned Timothy, concerning blessed Hierotheus, who had also been present then, saying: For when, as thou knowest, we also and many of our holy brethren, came together with the God-inspired rulers in holy things, to gaze upon that body which had given Life its spring and received God, (there were present also James, the brother of the Lord, and Peter, the highest, and oldest, and most excellent of theologians,) and when we had seen the sacred body, were all pleased to sing hymns, every man as well as he could, to proclaim the unbounded goodness of the Divine Power. For S. Agapitus, Martyr, if he shall come on a Sunday or a translated feast.
+
+[responsory-i]
+@use proper/assumption-bvm/responsory-i
+
+[responsory-ii]
+@use proper/assumption-bvm/responsory-ii
+
+[responsory-iii]
+@use proper/assumption-bvm/responsory-iii

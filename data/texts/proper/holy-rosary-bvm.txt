@@ -1,6 +1,6 @@
 # Proper scaffold for [holy-rosary-bvm]
 # Name: The Holy Rosary of the Blessed Virgin Mary
-# Rank: greater-double  Category: blessed-virgin
+# Rank: greater-double Category: blessed-virgin
 #
 # Uncomment a section header and put text (or @use …) beneath it to activate.
 # Commented sections are not loaded. Do not leave an empty uncommented [key] —
@@ -183,65 +183,136 @@ R. Thanks be to God.
 I was exalted like a cedar in Libanus, * and as a cypress tree upon the mountains of Hermon. * I was exalted like a palm tree in Engaddi, and as a rose plant in Jericho.
 R. Thanks be to God.
 
-# [chapter-compline]
-# Proper chapter at Compline.
-#
-# [hymn-first-vespers]
-# Hymn at I Vespers when it differs from II Vespers.
-#
-# [hymn-prime]
-# Proper hymn at Prime.
-#
-# [hymn-terce]
-# Proper hymn at Terce.
-#
-# [hymn-sext]
-# Proper hymn at Sext.
-#
-# [hymn-none]
-# Proper hymn at None.
-#
-# [hymn-compline]
-# Proper hymn at Compline.
-#
-# [versicle-prime]
-# Proper versicle at Prime.
-#
-# [versicle-terce]
-# Proper versicle at this hour.
-#
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 1005 (Holy Rosary B.V.M., Lesson i)
+!Ecclus. 24:7-16
+With all these I sought rest: and in whose inheritance shall I abide? So the Creator of all things gave me a commandment, and he that made me caused my tabernacle to rest, and said, Let thy dwelling be in Jacob, and thine inheritance in Israel.
 
-# [versicle-sext]
-# Proper versicle at this hour.
-#
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 1005 (Holy Rosary B.V.M., Responsory i)
+R. Take the joyful psaltery in the great day of your Solemnity: * And exult to the Lord, our helper.
+V. Sing unto him a new song, proclaim his glory among the Gentiles.
+R. And exult to the Lord, our helper.
 
-# [versicle-none]
-# Proper versicle at this hour.
-#
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1005 (Holy Rosary B.V.M., Lesson ii)
+He created me from the beginning, before the world, and I shall never fail. In the holy tabernacle I served before him; and so was I established in Sion. Likewise in the beloved city he gave me rest, and in Jerusalem was my power. And I took root in an honourable people, even in the portion of the Lord’s inheritance.
 
-# [versicle-compline]
-# Proper versicle at Compline.
-#
-# [short-responsory-prime]
-# Proper short responsory at Prime.
-#
-# [short-responsory-terce]
-# Proper short responsory at Terce.
-#
-# [short-responsory-sext]
-# Proper short responsory at Sext.
-#
-# [short-responsory-none]
-# Proper short responsory at None.
-#
-# [short-responsory-first-vespers]
-# Short responsory at I Vespers when it differs from II Vespers.
-#
-# [short-responsory-compline]
-# Proper short responsory at Compline.
-#
-# [psalm-antiphon-5-vespers]
-# Vespers-only override for psalm antiphon 5.
-#
-# [psalm-antiphon-5-first-vespers]
-# I Vespers override for psalm antiphon 5.
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1005 (Holy Rosary B.V.M., Responsory ii)
+R. I saw her, when fair as a dove, she winged her flight above the rivers of waters. The priceless odours of her perfumes hung heavy in her garments. * She was as the flower of roses in the spring of the year, as lilies by the rivers of water.
+V. Upon thy right hand did stand the Queen in vesture of needlework, wrought about with divers colours.
+R. She was as the flower of roses in the spring of the year, as lilies by the rivers of water.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1005 (Holy Rosary B.V.M., Lesson iii)
+I was exalted like a cedar in Libanus, and as a cyprus tree upon the mountains of Hermon. I was exalted like a palm tree in En-gaddi, and as a rose plant in Jericho, as a fair olive-tree in a pleasant field, and grew up as a plane tree by the water. I gave a sweet smell like cinnamon and aspalathus, and I yielded a pleasant odour like the best myrrh, as galbanum, and onyx, and sweet storax, and as the fume of frankincense in the tabernacle. As the turpentine tree I stretched forth my branches, and my branches are the branches of honour and grace.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1005 (Holy Rosary B.V.M., Responsory iii)
+R. Who is she that goeth forth as the sun, comely as Jerusalem? * The daughters of Sion saw her and called her blessed, the queens also, and they praised her.
+V. She was as the flower of roses in the spring of the year, and lilies by the rivers of water.
+R. The daughters of Sion saw her and called her blessed, the queens also, and they praised her.
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 1006 (Holy Rosary B.V.M., Lesson iv)
+!Ecclus. 24:18-22
+I am the mother of fair love, and fear, and knowledge, and holy hope: I therefore, being eternal, am given to all children which are named of him. Come unto me, all that be desirous of me, and fill yourselves with my fruits. For my memorial is sweeter than honey, and mine inheritance than the honey-comb. They that eat me shall yet be hungry, and they that drink me shall yet be thirsty. He that obeyeth me shall never be confounded, and they that work by me shall not do amiss.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 1006 (Holy Rosary B.V.M., Responsory iv)
+R. Rejoice, O Virgin Mary: * Thou alone hast destroyed all heresies in the whole world.
+V. Take this rod in thy hand, whereby thou shalt work signs.
+R. Thou alone hast destroyed all heresies in the whole world.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Thou alone hast destroyed all heresies in the whole world.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 1006-1007 (Holy Rosary B.V.M., Lesson v)
+When the heresy of the Albigenses flourished throughout the region of Toulouse with impious blossom, and was sending forth deeper roots day by day, Priest Dominic, who had lately laid the foundation of the Order of preachers, gave himself wholly to the task of overturning it. That he might accomplish this the more effectually, he implored with fervent prayers the aid of the Blessed Virgin, whose dignity those errors shamelessly attacked, and to whom it was granted to slay all heresies throughout the whole world. By her (so tradition has handed down) he was advised to preach the Rosary to the people as a singular defence against heresies.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 1007 (Holy Rosary B.V.M., Responsory v)
+R. Thou art the glory of Jerusalem, thou art the joy of Israel: * Thou art the great honour of our nation.
+V. Because thou hast done manfully, and thine heart hath been strengthened, therefore shall the hand of the Lord strengthen thee, and blessed shalt thou be for ever.
+R. Thou art the great honour of our nation.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 1007 (Holy Rosary B.V.M., Lesson vi)
+The Rosary is a certain formula of prayer in which we distinguish fifteen decades of Angelic salutations, interspersed with the Lord’s Prayer, and as we recite them we venerate with loving meditation the mysteries of our Redemption.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 1007 (Holy Rosary B.V.M., Responsory vi)
+R. Thy right hand is become glorious in power: * Thy right hand, O Lord, hath dashed in pieces the enemy.
+V. In the greatness of thine excellency thou hast overthrown them that rose up against thee.
+R. Thy right hand, O Lord, hath dashed in pieces the enemy.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1007 (Holy Rosary B.V.M., Lesson vii)
+Henceforth innumerable fruits flowed out to the Christian Republic from this most healthful devotion.
+
+Among these is rightly reckoned the famous victory in which the Latin Christian princes and their subjects, together with 8,000 Greek Orthodox Christians fighting alongside them, overcame the powerful Muslim tyrants in the Gulf of Lepanto. For on the very day on which this victory was gained, the faithful around the world made fervent prayer to the Blessed Virgin through the Holy Rosary. To those prayers therefore, the victory is not undeservedly attributed.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1007 (Holy Rosary B.V.M., Responsory vii)
+R. There appeared a great wonder in heaven: a woman clothed with the sun, and the moon under her feet, * And upon her head a crown of twelve stars.
+V. For her sake our Lord hath wrought a wonderful work upon the earth.
+R. And upon her head a crown of twelve stars.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1007-1008 (Holy Rosary B.V.M., Lesson viii)
+Charles VI, Emperor-elect of the Romans, had also gained a victory, in 1716, in Hungary, over innumerable forces of the Turks. That date coincided with the Feast of the Dedication of Saint Mary of the Snows, and the victory was achieved almost at the very time when the confraternities of the Most Holy Rosary were, in the mother city, conducting with great devotion, and amid a huge concourse of people, their solemn public supplication, and pouring out fervent prayers to God for the overthrow of the Turks, humbly imploring the powerful aid of the Virgin Mother of God as Help of Christians.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1008 (Holy Rosary B.V.M., Responsory viii)
+R. Thou art fair and comely, O daughter of Jerusalem: * And terrible as an army with banners.
+V. Vouchsafe that I may praise thee, O holy Virgin. Give me strength against thine enemies.
+R. And terrible as an army with banners.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And terrible as an army with banners.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 1008 (Holy Rosary B.V.M., Lesson ix)
+!Luke 1:26, 27
+The angel Gabriel was sent from God unto a city of Galilee, named Nazareth, to a virgin espoused to a man whose name was Joseph, of the house of David; and the virgin’s name was Mary.
+
+~Homily by S. John Maximovitch
+The Virgin Mary, having given herself entirely up to God, even though she repulsed from herself every impulse to sin, still felt the weakness of human nature more powerfully than others and ardently desired the coming of the Saviour. In her humility she considered herself unworthy to be even the servant-girl of the Virgin who was to give him birth.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 1008 (Holy Rosary B.V.M., Responsory ix)
+R. As the vine brought I forth pleasant savour, * And my flowers are the fruit of honour and riches.
+V. I am the Mother of fair love, and fear, and knowledge, and holy hope.
+R. And my flowers are the fruit of honour and riches.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 1008 (Holy Rosary B.V.M., Lesson x)
+So that nothing might distract her from prayer and heedfulness to God, she gave to God a vow not to become married, in order to please only him her whole life long. Being betrothed to the elderly Joseph when her age no longer allowed her to remain in the Temple, she settled in his house in Nazareth. Here the Virgin was vouchsafed the coming of the Archangel Gabriel, who brought her the good tidings of the birth from her of the Son of the Most High.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 1008-1009 (Holy Rosary B.V.M., Responsory x)
+R. Rise up, my love, my fair one, and come away, for the winter is over and gone: * The flowers appear on the earth.
+V. The Lord shall shew loving-kindness, and our land shall give her increase.
+R. The flowers appear on the earth.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 1009 (Holy Rosary B.V.M., Lesson xi)
+Mary told no one of the appearance of the angel, but the angel himself revealed to Joseph concerning Mary's miraculous conception from the Holy Spirit. Having previously endured suspicion in silence, Mary now also listened in silence and kept in her heart the sayings concerning the greatness of her Son. She heard forty days later Symeon’s prayer of praise and the prophecy concerning the weapon which would pierce her soul. Later she saw how Jesus advanced in wisdom; she heard him at the age of twelve teaching in the Temple, and everything she kept in her heart. As no other person, she had the same feelings as Christ, unmurmuringly bearing the grief of a mother when she saw her Son persecuted and suffering.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 1009 (Holy Rosary B.V.M., Responsory xi)
+R. Happy indeed art thou, O holy Virgin Mary, and worthy of all praise: * For from thee hath arisen the Sun of Righteousness, Christ our God.
+V. Pray for the people, entreat for the clergy, intercede for all womenkind vowed unto God. May all acknowledge the help of thy prayer, who celebrate the festival of thy most holy Rosary.
+R. For from thee hath arisen the Sun of Righteousness, Christ our God.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1009 (Holy Rosary B.V.M., Lesson xii)
+The end of the earthly life of the Most Holy Mother of God was the beginning of her greatness. Being adorned with divine glory, she stands and will stand, both in the day of the Last Judgment and in the future age, at the right hand of the throne of her Son. She reigns with him and has boldness towards him as his Mother according to the flesh, and as one in spirit with him, as one who performed the will of God and instructed others. Merciful and full of love, she manifests her love towards her Son and God in love for the human race.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1009 (Holy Rosary B.V.M., Responsory xii)
+R. Fear not, Mary, for thou hast found favour with the Lord: * Behold, thou shalt conceive and bring forth a Son, and shalt call his name Jesus.
+V. The Holy Ghost shall come upon thee, and the power of the Highest shall overshadow thee.
+R. Behold, thou shalt conceive and bring forth a Son, and shalt call his name Jesus.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Behold, thou shalt conceive and bring forth a Son, and shalt call his name Jesus.

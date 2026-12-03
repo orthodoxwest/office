@@ -107,3 +107,45 @@
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-v]
+# SOURCE: Supplement 1.pdf, pp. 176-177 (St. Eustace and Companions, Lesson v)
+Eustace, also called Placidus, famous among the Romans for his family, wealth, and military glory, was found worthy under the Emperor Trajan of the title of Master of Soldiers: but one day as he was hunting, and pursuing a fleeing stag of wondrous size, he suddenly saw between the antlers of the beast, which had halted, a sublime and shining image of the Lord Christ, hanging on the cross, whose voice invited him to the prize of immortal life, and together with his wife Theopista, and his two small sons, Agapitus and Theopistus, he enrolled as a soldier of Christ.
+
+[responsory-v]
+# SOURCE: Supplement 1.pdf, p. 177 (St. Eustace and Companions, Responsory v)
+R. Thy Saints, O Lord, have passed a wonderful way, serving thy peculiar commandments that were given unto them, that thy children might be found without hurt. * Dry land appeared, and out of the Red Sea a way without impediment.
+V. For he smote the stony rock indeed, that the waters gushed out and the streams flowed withal.
+R. Dry land appeared, and out of the Red Sea a way without impediment.
+
+[lesson-vi]
+# SOURCE: Supplement 1.pdf, p. 177 (St. Eustace and Companions, Lesson vi)
+Then, returning to the original place of the vision as the Lord had commanded him, he heard Him foretell how many things he was henceforth to endure for His glory. Wherefore he suffered incredible calamities with wonderful patience, and in a short time was reduced to the most extreme poverty. And being compelled to steal away secretly, as he travelled, he mourned first his wife, and then his children also, pitifully taken from him.
+
+[responsory-vi]
+# SOURCE: Supplement 1.pdf, pp. 177-178 (St. Eustace and Companions, Responsory vi)
+R. The Saints of God feared not the blows of the executioners but died for the name of Christ. * That they might dwell in the house of the Lord forever.
+V. They delivered up their bodies to be punished for God's sake.
+R. That they might dwell in the house of the Lord forever.
+
+[lesson-vii]
+# SOURCE: Supplement 1.pdf, p. 178 (St. Eustace and Companions, Lesson vii)
+Overwhelmed by so great tribulations, he hid for a long time in a faraway region, acting as a farm steward; until he was revived by a voice from heaven, and receiving a new summons from Trajan, he was again given a military command. While on that expedition his children and wife were unexpectedly returned to him, and he entered the city as conqueror to the great applause of all. But a little later he was ordered to offer a sacrifice to the vain gods for the gaining of victory, and most firmly refused.
+
+[responsory-vii]
+# SOURCE: Supplement 1.pdf, p. 178 (St. Eustace and Companions, Responsory vii)
+R. As gold in the furnace hath the Lord tried them and received them as a burnt offering: and he hath care for his elect. * For grace and mercy is to his Saints.
+V. They that put their trust in him shall understand the truth, and such as be faithful in love shall abide with him.
+R. For grace and mercy is to his Saints.
+
+[lesson-viii]
+# SOURCE: Supplement 1.pdf, p. 178 (St. Eustace and Companions, Lesson viii)
+Having been tempted by various guiles to forswear the faith of Christ, but in vain, he was thrown with his wife and children to the lions: whose tameness infuriated the Emperor, and he commanded them to be put on a brazen bull glowing over a fire; where they completed their martyrdom, praising God, and ascended to heavenly blessedness on the twentieth of September; and their undamaged bodies were piously buried by the faithful, and later honorably transferred to a Church built in their name.
+
+[responsory-viii]
+# SOURCE: Supplement 1.pdf, p. 178 (St. Eustace and Companions, Responsory viii)
+R. The Saints of God have fought a good fight: they went through fire and water and have been made whole, * And they have received crowns from the Lord their God.
+V. They endured sore trial in their bodies for Christ's sake.
+R. And they have received crowns from the Lord their God.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And they have received crowns from the Lord their God.

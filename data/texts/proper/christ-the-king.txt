@@ -242,8 +242,127 @@ R. And of his peace there shall be no end.
 # SOURCE: monastic diurnal, p. 631 (Christ the King, At Terce)
 @use proper/christ-the-king/chapter-lauds
 
-# [commemoration-collect]
-# Collect for the commemoration (defaults to [collect] when omitted).
-#
-# [versicle-first-vespers]
-# Versicle at I Vespers when it differs from II Vespers.
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 1021 (Christ the King, Responsory i)
+R. He shall sit upon the throne of David, and upon his kingdom for ever: * And his Name shall be called the Mighty God, the Prince of Peace.
+V. And of the increase of his government and peace there shall be no end.
+R. And his Name shall be called the Mighty God, the Prince of Peace.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1021 (Christ the King, Responsory ii)
+R. I saw in the night visions, and, behold, one like the Son of Man came with the clouds of heaven: and there was given unto him dominion and glory and a kingdom: * That all peoples, nations, and languages should serve him.
+V. His dominion is an everlasting dominion, which shall not pass away, and his kingdom that which shall not be destroyed.
+R. That all peoples, nations, and languages should serve him.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1021-1022 (Christ the King, Responsory iii)
+R. Thou, Bethlehem Ephratah, though thou be little among the thousands of Judah, yet out of thee shall he come forth unto me that is to be ruler in Israel: * And this man shall be the peace.
+V. Whose goings forth have been of old, from everlasting: and he shall stand and feed in the strength of the Lord.
+R. And this man shall be the peace.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 1022 (Christ the King, Responsory iv)
+R. Rejoice greatly, O daughter of Sion: shout, O daughter of Jerusalem: behold, thy King cometh unto thee: he is just and having salvation: * He shall speak peace unto the heathen.
+V. His dominion shall be also from the one sea to the other: and from the flood unto the world's end.
+R. He shall speak peace unto the heathen.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. He shall speak peace unto the heathen.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, Western Rite Supplement p. (17)-(18) (Christ the King, Lesson v)
+~S. John of Kronstadt
+In the entire universe - in all worlds, visible and invisible to us, no matter how great and countless they are - in all this wondrous, wise, beautiful, living world mechanism, one wise, omnipotent, personal, beginningless, all-good, and all-unifying Power is clearly noticeable, which gave to all this infinite and varied mechanism unity, order, wonderful harmony and beauty, generally the same everywhere, constant and unchanging. On the earth we inhabit, in all animate and inanimate creations, the diversity and unity of genera and species in animals and plants, the unity and harmony of actions, customs, morals, instincts and general manifestations of life are also noticeable. Bees and ants work together, under the control and guidance of queen or king, preparing food and shelter for the winter; annual plants wither and disappear, but their species in the seed and embryonic state remain unchanged and, at a favorable, warm temperature, send out their shoots again and develop into the same beautiful and living forms as last year. In everything - small and great - in the flow of the stars and the actions of the elements, in all plants and animals, one all-creating, all-life giving, all-decorating, all-ruling Hand of the Invisible Creator and Provider is noticeable. This same all-ruling Hand rules over all nations, the entire human race; appointing kings and deposing, and in the place of some raises others.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 1023 (Christ the King, Responsory v)
+R. For he must reign, for God hath put all things under his feet: * So that God may be all in all.
+V. And when all things shall be subdued unto him, then shall the Son of Man be subject unto the Father.
+R. So that God may be all in all.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, Western Rite Supplement p. (18) (Christ the King, Lesson vi)
+The king is the image of God on earth, the Ruler of the universe. “Listen, kings, and understand; learn, judges of the ends of the earth; take heed, you who have multitudes and are proud before the nations: Dominion has been given to you from the Lord, and strength from the Most High, who will examine your deeds and test your intentions” (Wis. 6:1-3), cries the wise one, a king to those like him. Therefore, all the faithful are obliged to treat the Royal authority with reverence, according to the right and law of the Divine, and to obey the King not only for wrath, which is terrible especially in an Autocratic King, but also for conscience
+
+(Rom. 13:5), as the Apostle teaches, that is, according to each one’s own conviction in the sacred duty of obedience to the Tsar, as the prevailing one entrusted to the peoples for their good, for their creation, and not for their ruin, as the Leader and Leader of the People. The Tsar autocratically rules the people, as the image of the sole power of God, as the image of the King of Kings, as the Head of the State, this great political body, coherently organized and united by a single Head. All powers in the State, like radii in a circle, relate to the Sovereign as their center; or all people in the State, like fractions, receive one denominator in their King. The Sovereign in his Kingdom, like a soul in a body, communicates harmony of direction and action to all members of the great political body. Our Orthodox Church constantly prays to God, the Almighty King of Kings, for the salvation and prosperity of the Earthly King in everything, and for the subjugation of every enemy and adversary under His feet.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 1023 (Christ the King, Responsory vi)
+R. He hath made us kings and priests unto God and his Father, * To him be glory and dominion for ever and ever.
+V. For he is the First-begotten of the dead, and the Prince of the kings of the earth.
+R. To him be glory and dominion for ever and ever.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, Western Rite Supplement p. (18)-(19) (Christ the King, Lesson vii)
+~S. Hosius of Córdoba
+Intrude not, Emperor [Constantius], into Ecclesiastical matters, neither give commands unto us concerning them; but learn them from us. God has put into your hands the kingdom; to us He has entrusted the affairs of His Church; and as he who would steal the empire from you would resist the ordinance of God, so likewise fear on your part lest by taking upon yourself the government of the Church, you become guilty of a great offense. It is written, Render unto Cæsar the things that are Cæsar’s, and unto God the things that are God’s (Matthew 22:21). Neither therefore is it permitted unto us to exercise an earthly rule, nor have you, Sire, any authority to burn incense. These things I write unto you out of a concern for your salvation. With regard to the subject of your letters, this is my determination; I will not unite myself to the Arians; I anathematize their heresy. Neither will I subscribe against Athanasius, whom both we and the Church of the Romans and the whole Council pronounced to be guiltless.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1023 (Christ the King, Responsory vii)
+R. The kingdoms of this world are become the kingdoms of our Lord and of his Christ. * And he shall reign for ever and ever.
+V. All the kindreds of the nations shall worship before him, for the kingdom is the Lord's.
+R. And he shall reign for ever and ever.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, Western Rite Supplement p. (19) (Christ the King, Lesson viii)
+~From St. Theophylact of Ohrid, St. John Maximovitch, & Tsar St. Nicholas II
+Therefore saith St. Theophylact: the true king, knowing that, as of a house and of a temple the lower parts must be more secure, so indeed it befits the kingship also to stand securely, makes piety the foundation. Being so pious as not even to yield the first places to the priests; and so doing and saying all things, as knowing God the overseer of all and the hearer of all. And God-loving, he is recognized as being God-beloved: for loving God, by God he will be loved. Come hither and learn the pattern of kingship, as briefly as possible. There are three more universal conditions of rule: of which one is monarchy, and is called both lawful and kingship, being base and support of the people, according to the etymology of the name. And another is composed of many rulers, but these most lawful are called aristocrats. And a certain concourse of the whole people toward the administration of the polity, which they named the democratic-republic. And opposed to these sit three vices, doing violence to dignity. For kingship, tyranny lies in ambush; for aristocracy, oligarchy shoots at it when certain rich and violent men, pretending to be the best, rule; and for democracy, mob-rule sees opposite, a gathering of the confused multitude, both lawless and altogether disorderly.
+
+The King is the servant of God, the Anointed of God, owing to Him an account for the fates of the people entrusted to him, for all deeds and acts, not only personal, but also as Ruler. The malice of the enemies did not abate against King Nicholas. He was dangerous to them even then, for he was the bearer of the consciousness that the Supreme power must be submissive to God, and from Him receive sanctification and strengthening, follow the commandments of God. King Nicholas was the living embodiment of faith in the Providence of God, acting in the fates of kingdoms and peoples and directing rulers faithful to God to good and useful deeds.
+
+His Royal Highness, St. Nicholas II, His Final Words Before Martyrdom (Recorded by his daughter):
+
+Father asks to convey to all those who have remained loyal to Him and to those on whom they may have influence, that they not avenge Him, since He has forgiven all and prays for all, and that they not avenge themselves either, and that they remember that the evil which is now in the world will be yet stronger, but evil will not conquer evil, but only love!
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1024 (Christ the King, Responsory viii)
+R. The ten horns which thou sawest are ten kings. These shall make war with the Lamb, and the Lamb shall overcome them. * For he is the Lord of lords, and King of kings.
+V. For the Lord God omnipotent reigneth.
+R. For he is the Lord of lords, and King of kings.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. For he is the Lord of lords, and King of kings.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 1025 (Christ the King, Lesson ix)
+!John 18:33
+Pilate said unto Jesus: Art thou the King of the Jews? Jesus answered him, Sayest thou this thing of thyself, or did others tell it thee of me?
+
+~Homily by S. Augustine, Bishop, Hom. 51 on John
+What great matter was it for the King of all worlds to become King of men? For Christ was not King of Israel for exacting of tribute, or arming a host with the sword, and visibly subduing enemies; but King of Israel that he should rule minds, that he should counsel for eternity, that he should bring unto the kingdom of heaven them that believe, hope, and love. Being, then, Son of God, the Word by whom all things were made, that it should be his will to be King of Israel is a condescension, not preferment, a betokening of mercy, not an increasing of power. For he who was called on earth King of the Jews is in heaven Lord of Angels.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 1025 (Christ the King, Responsory ix)
+R. For thine is the power, thine is the kingdom, O Lord. Thou art above all nations. * Give peace in our time, O Lord.
+V. God, the Creator of all things, terrible and strong, just, and of great mercy.
+R. Give peace in our time, O Lord.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 1026 (Christ the King, Lesson x)
+But is Christ King of the Jews only, or also King of the Gentiles? Yea, of the Gentiles also. For when he said in the prophecy: But I am set by him as King upon Sion his holy mountain, preaching the precepts of the Lord, lest on account of the mount Sion, any should say that he was set as King only of the Jews, he hath straightway subjoined: The Lord hath said unto me, Thou art my Son; this day have I begotten thee. Ask of me, and I shall give thee the heathen for thine inheritance, and the uttermost parts of the earth for thy possession.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 1026 (Christ the King, Responsory x)
+R. Behold, the Lord shall come on a white cloud: * And thousands of Saints with him.
+V. And he hath on his vesture and on his thigh a Name written, King of kings and Lord of lords. He will come and will not tarry: if he should delay, wait ye for him, because he that shall come will come.
+R. And thousands of Saints with him.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 1026 (Christ the King, Lesson xi)
+Jesus answered: My kingdom is not of this world; if my kingdom were of this world, then would my servants fight, that I should not be delivered to the Jews; but now is my kingdom not from hence. This it is which it was the will of our Good Master that we should know: but first we were to be shown the vanity of the opinion concerning his kingdom, entertained by men, whether Gentiles or Jews, from whom Pilate had heard that: as if the reason why he must be punished by death, were that he had affected a kingdom to which he had no right; or because the reigning are wont to look with an evil eye upon those destined to reign; and there were indeed need to beware lest his kingdom should be adverse either to the Romans or to the Jews.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 1026 (Christ the King, Responsory xi)
+R. There is none like unto thee, O Lord: thou art great, and thy Name is great and mighty. * Who would not fear thee, O King of Nations?
+V. For indeed to thee doth it appertain: there is none like unto thee among all the wise men of the nations. Thou art the living God, and an everlasting King.
+R. Who would not fear thee, O King of Nations?
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1026 (Christ the King, Lesson xii)
+Now the Lord might have answered at once: My kingdom is not from hence; to the first question put by the governor, Art thou the King of the Jews? But in putting a question in return, namely, whether he spake this of himself, or had been told it by others, it was his will to show by Pilate’s reply that this had been laid up to him as a crime by the Jews in their conference with the governor: thus laying open to us, The thoughts of men, which he knew; that they are vain: and to them after Pilate’s answer, making a reply which was more reasonable and suitable both to Jews and to Gentiles: My kingdom is not of this world.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1026-1027 (Christ the King, Responsory xii)
+R. I saw the Lord sitting upon a throne, high and lifted up, and the whole earth was full of his glory. * And his train filled the temple.
+V. Above it stood the Seraphim: each one had six wings.
+R. And his train filled the temple.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And his train filled the temple.

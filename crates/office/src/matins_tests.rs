@@ -832,11 +832,11 @@ fn advent_and_septuagesima_weekdays_render_ferial_kjv_lessons_and_advent3_invita
     assert_eq!(sept_lessons[0].source_ref, "scripture/ferias/septuagesima-mon-i");
     assert_eq!(sept_lessons[2].source_ref, "scripture/ferias/septuagesima-mon-iii");
 
-    // Weekday All Saints' Day (2027-11-01, Monday) renders proper Rev. 7 (4 lessons), NOT ferial Ezekiel.
+    // Weekday All Saints' Day (2027-11-01, Monday) renders proper Rev. 7 (Nocturn I) + all 12 lessons, NOT ferial Ezekiel.
     let all_saints_mon = compose(Date::new(2027, 11, 1), PrayerForm::Private).unwrap();
     let as_lessons: Vec<_> =
         kinds(&all_saints_mon, ElementType::Lesson).into_iter().filter(|e| e.slot_ref.starts_with("lesson-")).collect();
-    assert_eq!(as_lessons.len(), 4);
+    assert_eq!(as_lessons.len(), 12);
     assert_eq!(as_lessons[0].source_ref, "scripture/propers/all-saints-i");
 
     // Major Lord/Sanctoral feasts render proper Nocturn I Scripture (Corpus Christi, St. John Baptist, St. Michael).
@@ -1292,5 +1292,50 @@ mod milestone_5a_burndown {
         f7.proper_id = Some("pentecost-sunday-23".to_string());
         let sun7 = celebrating(date(2027, 2, 21), Season::Epiphany, f7);
         assert_eq!(resolve_matins_slot(&sun7, "lesson-v", &t).1, "proper/epiphany-sunday-6/lesson-v");
+    }
+
+    #[test]
+    fn st_george_octave_and_angels_and_vigils_resolve_without_todos() {
+        // St. George Octave Day 2 (2026-04-24) -> proper/st-george-octave-set-1/lesson-i..iii
+        let george_oct = compose(Date::new(2026, 4, 24), PrayerForm::Private).unwrap();
+        let g_lessons = kinds(&george_oct, ElementType::Lesson);
+        assert_eq!(g_lessons.len(), 3);
+        assert_eq!(g_lessons[0].source_ref, "proper/st-george-octave-set-1/lesson-i");
+
+        // Apparition of St. Michael (2026-05-08) -> Nocturn I Scripture + commons/angel V-XII
+        let michael = compose(Date::new(2026, 5, 8), PrayerForm::Private).unwrap();
+        let m_lessons = kinds(&michael, ElementType::Lesson);
+        assert_eq!(m_lessons[0].source_ref, "scripture/propers/common-angel-i");
+        assert_eq!(m_lessons[4].source_ref, "commons/angel/lesson-v");
+        assert!(m_lessons.iter().all(|e| !e.text.contains("[Preview TODO")));
+
+        // St. Raphael (2026-10-24) -> proper/st-raphael-archangel/lesson-i..xii
+        let raphael = compose(Date::new(2026, 10, 24), PrayerForm::Private).unwrap();
+        let r_lessons = kinds(&raphael, ElementType::Lesson);
+        assert_eq!(r_lessons[0].source_ref, "proper/st-raphael-archangel/lesson-i");
+        assert_eq!(r_lessons[4].source_ref, "proper/st-raphael-archangel/lesson-v");
+        assert!(r_lessons.iter().all(|e| !e.text.contains("[Preview TODO")));
+
+        // Vigil of All Saints (2026-10-31) -> proper/vigil-of-all-saints/lesson-i..iii (@use commons/martyrs/lesson-ix..xi)
+        let all_saints_vigil = compose(Date::new(2026, 10, 31), PrayerForm::Private).unwrap();
+        let as_lessons = kinds(&all_saints_vigil, ElementType::Lesson);
+        assert_eq!(as_lessons[0].source_ref, "proper/vigil-of-all-saints/lesson-i");
+        assert!(as_lessons.iter().all(|e| !e.text.contains("[Preview TODO")));
+
+        // Vigil of St. Lawrence & Vigil of St. Matthew
+        let t = texts(&[
+            ("proper/vigil-of-st-lawrence/lesson-i", "One martyr homily"),
+            ("commons/vigil-apostles/lesson-i", "Apostle vigil homily"),
+        ]);
+        let mut lawrence_v = feast("vigil-of-st-lawrence", Some(Category::Feria));
+        lawrence_v.is_vigil = true;
+        let dl = celebrating(date(2026, 8, 9), Season::Pentecost, lawrence_v);
+        assert_eq!(resolve_matins_slot(&dl, "lesson-i", &t).1, "proper/vigil-of-st-lawrence/lesson-i");
+
+        let mut matthew_v = feast("vigil-of-st-matthew", Some(Category::Feria));
+        matthew_v.is_vigil = true;
+        matthew_v.vigil_of = Some("st-matthew".to_string());
+        let dm = celebrating(date(2026, 9, 20), Season::Pentecost, matthew_v);
+        assert_eq!(resolve_matins_slot(&dm, "lesson-i", &t).1, "commons/vigil-apostles/lesson-i");
     }
 }
