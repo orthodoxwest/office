@@ -71,7 +71,7 @@
     {%- set dg = "" if hour.feast_href else (hour.feast|day_name_gloss) %}
     <p class="hour-meta"><span class="hour-meta-line"><span class="hour-meta-part hour-meta-date">{{ date_str }}</span>{% if season %}<span class="hour-meta-sep" aria-hidden="true">&nbsp;&middot; </span><span class="sr-only">, </span><span class="hour-meta-part">{% if sg %}<span class="gloss-quiet" data-gloss-title="{{ sg.title }}" data-gloss="{{ sg.note }}">{{ season }}</span>{% else %}{{ season }}{% endif %}</span>{% endif %}</span>{% if hour.feast %}<span class="sr-only">. </span><span class="hour-meta-part hour-meta-feast">{% if hour.feast_href %}<a class="feast-link hour-feast-link" href="{{ hour.feast_href|url }}" title="About this feast">{{ hour.feast|typeset }}</a>{% elif dg %}<span class="gloss-quiet" data-gloss-title="{{ dg.title }}" data-gloss="{{ dg.note }}">{{ hour.feast|typeset }}</span>{% else %}{{ hour.feast|typeset }}{% endif %}</span>{% endif %}</p>
     {% if preview_notice %}
-    <p class="preview-notice">{{ preview_notice }}</p>
+    <p class="preview-notice">{{ preview_notice }}{% if leader_forms %} {% for f in leader_forms %}<a class="preview-report-link" data-leaders="{{ f.form }}" href="{{ f.report_url|url }}">Report a problem</a>{% endfor %}{% elif report_url %} <a class="preview-report-link" href="{{ report_url|url }}">Report a problem</a>{% endif %}</p>
     {% endif %}
     {# Always visible when not local today — recovery from an overnight tab
          must not require opening "Change date". Secondary Today stays in the form. #}
@@ -142,8 +142,7 @@
         <div class="session-prayers-content">{{ leader_section_html(section) }}</div>
       </details>
       {% else %}
-      {% if hour_name == "matins" and section.label %}<div class="matins-sec-anchor" id="matins-sec-{{ loop.index0 }}"></div>{% endif %}
-      {% if section.label %}{{ section_heading(section.label, section.bare) }}{% elif hour_name == "compline" and loop.index0 == 0 %}{{ section_heading("Opening") }}{% endif %}
+      {% if section.label %}{{ section_heading(section.label, section.bare, ("matins-sec-" ~ loop.index0) if hour_name == "matins" else "") }}{% elif hour_name == "compline" and loop.index0 == 0 %}{{ section_heading("Opening") }}{% endif %}
       {{ leader_section_html(section) }}
       {% endif %}
     {% endfor %}
@@ -155,8 +154,7 @@
         <div class="session-prayers-content">{{ section.html|safe }}</div>
       </details>
       {% else %}
-      {% if hour_name == "matins" and section.label %}<div class="matins-sec-anchor" id="matins-sec-{{ loop.index0 }}"></div>{% endif %}
-      {% if section.label %}{{ section_heading(section.label, section.bare) }}{% elif hour_name == "compline" and loop.index0 == 0 %}{{ section_heading("Opening") }}{% endif %}
+      {% if section.label %}{{ section_heading(section.label, section.bare, ("matins-sec-" ~ loop.index0) if hour_name == "matins" else "") }}{% elif hour_name == "compline" and loop.index0 == 0 %}{{ section_heading("Opening") }}{% endif %}
       {{ section.html|safe }}
       {% endif %}
     {% endfor %}

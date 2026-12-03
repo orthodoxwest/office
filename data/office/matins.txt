@@ -36,6 +36,9 @@ Ref = shared/formulas/opening-versicle
 Type = proper-opening-acclamation
 Ref = alleluia
 
+Type = rubric
+Ref = ordinary/matins/opening-lips-rubric
+
 Type = versicle
 Ref = ordinary/matins/opening-lips
 

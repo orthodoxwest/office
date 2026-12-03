@@ -114,21 +114,30 @@ pub fn render_section_heading(label: &str) -> String {
 /// A section heading; a bare section's (`OfficeSection::bare`) carries `section-bare`, from which
 /// the rest of the hour sets its initials in the muted ink (the bare sections close the hour).
 pub fn render_section_heading_in(label: &str, bare: bool) -> String {
+    render_section_heading_with_id(label, bare, None)
+}
+
+/// A section heading with an optional anchor `id` (for jump navigation).
+pub fn render_section_heading_with_id(label: &str, bare: bool, id: Option<&str>) -> String {
     let bare = if bare { " section-bare" } else { "" };
+    let id_attr = match id.filter(|s| !s.is_empty()) {
+        Some(id) => format!(" id=\"{}\" tabindex=\"-1\"", esc_text(id)),
+        None => String::new(),
+    };
     if let Some(name) = label.strip_prefix("Commemoration of ").filter(|n| !n.is_empty()) {
         // The Cross keeps its own note; any other is a commemorated feast or season.
         let kicker = heading_gloss(label).unwrap_or(&ORDO_COMMEMORATION_GLOSS);
         return format!(
-            "<h2 class=\"section-heading commemoration-heading{bare}\"><span class=\"commemoration-kicker gloss-quiet\" data-gloss-title=\"{}\" data-gloss=\"{}\">Commemoration of</span> <span class=\"commemoration-name\">{}</span></h2>",
+            "<h2 class=\"section-heading commemoration-heading{bare}\"{id_attr}><span class=\"commemoration-kicker gloss-quiet\" data-gloss-title=\"{}\" data-gloss=\"{}\">Commemoration of</span> <span class=\"commemoration-name\">{}</span></h2>",
             esc_text(kicker.title),
             esc_text(kicker.note),
             esc_text(name)
         );
     }
     if let Some(gloss) = heading_gloss(label) {
-        return format!("<h2 class=\"section-heading{bare}\"><span{}>{}</span></h2>", quiet_gloss_attrs(gloss), esc_text(label));
+        return format!("<h2 class=\"section-heading{bare}\"{id_attr}><span{}>{}</span></h2>", quiet_gloss_attrs(gloss), esc_text(label));
     }
-    format!("<h2 class=\"section-heading{bare}\">{}</h2>", esc_text(label))
+    format!("<h2 class=\"section-heading{bare}\"{id_attr}>{}</h2>", esc_text(label))
 }
 
 fn render_office_element(elem: &OfficeElement, doxology: Option<&OfficeElement>) -> String {
@@ -217,7 +226,10 @@ fn render_office_element(elem: &OfficeElement, doxology: Option<&OfficeElement>)
                             chant_line_html(antiphon)
                         ))
                     }
-                    Some(antiphon) => sb.push_str(&format!("<p class=\"antiphon antiphon-repeat\">{}</p>", chant_line_html(antiphon))),
+                    Some(antiphon) => sb.push_str(&format!(
+                        "<p class=\"antiphon antiphon-repeat\"><span class=\"sr-only\">Antiphon. </span>{}</p>",
+                        chant_line_html(antiphon)
+                    )),
                     None if !verses_open => {
                         verses_open = true;
                         sb.push_str(&format!(
@@ -240,7 +252,7 @@ fn render_office_element(elem: &OfficeElement, doxology: Option<&OfficeElement>)
                 sb.push_str("<div class=\"lesson\">");
             }
             if !elem.label.is_empty() {
-                sb.push_str(&format!("<h3 class=\"lesson-heading\">{}</h3>", esc_text(&elem.label)));
+                sb.push_str(&render_section_heading(&elem.label));
             }
             if !elem.incipit.is_empty() {
                 sb.push_str(&format!("<p class=\"chapter-ref\">{}</p>", esc_text(&elem.incipit)));

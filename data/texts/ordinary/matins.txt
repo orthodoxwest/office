@@ -2,6 +2,10 @@
 # Psalter, 1611 KJV / KJV Apocrypha, Monastic Diurnal, and pre-1929 public-domain
 # hymn translations).
 
+[opening-lips-rubric]
+# SOURCE: General Rubrics of the Monastic Breviary (diurnal-rubrics.pdf, p. xxix / PDF p. 29); St. Benedict Breviary p. 1
+Making the small sign of the Cross with the thumb upon the mouth, is said thrice:
+
 [opening-lips]
 # SOURCE: 1662 Book of Common Prayer (Morning Prayer); Rule of St. Benedict ch. 9; St. Benedict Breviary p. 1
 # Said thrice after Deus in adjutorium (St. Benedict Breviary p. 1).

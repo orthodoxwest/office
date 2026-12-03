@@ -55,6 +55,13 @@ fn back_link(from: &str, today: Date) -> LinkRow {
             return LinkRow { label: back_to_ordo_year(year), href: calendar_year_link(year) };
         }
     }
+    if let Some(rest) = from.strip_prefix("preview-")
+        && let Some((hour, slug)) = rest.split_once('-')
+        && hour == "matins"
+        && Date::parse(slug).is_some()
+    {
+        return LinkRow { label: title_case(hour), href: render_html::links::preview_hour_link(hour, slug) };
+    }
     if let Some((hour, slug)) = from.split_once('-')
         && HOUR_NAMES.contains(&hour)
         && Date::parse(slug).is_some()
