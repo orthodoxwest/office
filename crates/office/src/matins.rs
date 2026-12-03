@@ -779,10 +779,36 @@ pub(crate) fn resolve_matins_slot(day: &Day, slot: &str, t: &OfficeTexts) -> (St
     if !found.0.is_empty() {
         return found;
     }
+    if slot == "lesson-xii"
+        && let Some(feria) = &day.feria_commemoration
+    {
+        if crate::proper::is_synthesized_feria(feria) {
+            if let Some(week) = &day.temporal_week_id
+                && day.date.weekday() != Weekday::Sunday
+            {
+                let key = format!("proper/{week}/lesson-i-{}", day.civil_weekday_name());
+                let text = t.get(&key);
+                if !text.is_empty() {
+                    return (text.to_string(), key);
+                }
+            }
+        } else {
+            let key = format!("proper/{}/lesson-i", feria.id);
+            let text = t.get(&key);
+            if !text.is_empty() {
+                return (text.to_string(), key);
+            }
+        }
+    }
     if let Some(c) = day.celebration.as_deref()
         && !crate::proper::is_synthesized_feria(c)
     {
-        if calendar::traits::is_vigil(c) && c.category == Some(Category::Apostle) && matches!(slot, "lesson-i" | "lesson-ii" | "lesson-iii")
+        if c.is_vigil
+            && matches!(
+                c.vigil_of.as_deref(),
+                Some("st-andrew" | "st-matthias" | "st-james-greater" | "st-bartholomew" | "ss-simon-jude" | "st-thomas-apostle")
+            )
+            && matches!(slot, "lesson-i" | "lesson-ii" | "lesson-iii")
         {
             let key = format!("commons/vigil-apostles/{slot}");
             let text = t.get(&key);
@@ -801,6 +827,13 @@ pub(crate) fn resolve_matins_slot(day: &Day, slot: &str, t: &OfficeTexts) -> (St
         && is_temporal_or_octave_day(day)
     {
         let key = format!("proper/{week}/{slot}-{}", day.civil_weekday_name());
+        let text = t.get(&key);
+        if !text.is_empty() {
+            return (text.to_string(), key);
+        }
+    }
+    if day.season == Season::Epiphany && matches!(slot, "lesson-v" | "lesson-vi" | "lesson-vii" | "lesson-viii") {
+        let key = format!("proper/epiphany-sunday-6/{slot}");
         let text = t.get(&key);
         if !text.is_empty() {
             return (text.to_string(), key);

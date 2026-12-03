@@ -1244,10 +1244,53 @@ mod milestone_5a_burndown {
 
     #[test]
     fn apostle_vigils_fall_back_to_common_of_vigils_of_apostles() {
-        let t = texts(&[("commons/vigil-apostles/lesson-i", "!John 15:12-16\nGospel.\n\n~Homily by S. Gregory\nBody.")]);
-        let mut f = feast("vigil-of-st-andrew", Some(Category::Apostle));
+        let t = texts(&[
+            ("commons/vigil-apostles/lesson-i", "!John 15:12-16\nGospel.\n\n~Homily by S. Gregory\nBody."),
+            ("commons/vigil-apostles/lesson-iii", "Common lesson iii"),
+            ("proper/vigil-of-st-matthias/lesson-iii", "Matthias proper lesson iii"),
+        ]);
+        let mut f = feast("vigil-of-st-andrew", Some(Category::Feria));
         f.is_vigil = true;
+        f.vigil_of = Some("st-andrew".to_string());
         let d = celebrating(date(2026, 11, 29), Season::Pentecost, f);
         assert_eq!(resolve_matins_slot(&d, "lesson-i", &t).1, "commons/vigil-apostles/lesson-i");
+
+        let mut matthias = feast("vigil-of-st-matthias", Some(Category::Feria));
+        matthias.is_vigil = true;
+        matthias.vigil_of = Some("st-matthias".to_string());
+        let dm = celebrating(date(2026, 2, 23), Season::Septuagesima, matthias);
+        assert_eq!(resolve_matins_slot(&dm, "lesson-i", &t).1, "commons/vigil-apostles/lesson-i");
+        assert_eq!(resolve_matins_slot(&dm, "lesson-iii", &t).1, "proper/vigil-of-st-matthias/lesson-iii");
+    }
+
+    #[test]
+    fn lenten_twelve_lesson_feast_uses_commemorated_feria_for_lesson_xii() {
+        let t = texts(&[
+            ("proper/lent-1/lesson-i-wednesday", "Lenten Wednesday homily"),
+            ("proper/lent-ember-wednesday/lesson-i", "Ember Wednesday homily"),
+            ("commons/confessor-bishop/lesson-xii", "Common lesson xii"),
+            ("commons/confessor-bishop/responsory-xii", "Common responsory xii"),
+        ]);
+        let f = feast("st-gregory-great", Some(Category::ConfessorBishop));
+        let mut d = celebrating(date(2026, 3, 12), Season::Lent, f);
+        d.cal.temporal_week_id = Some("lent-1".to_string());
+        // 2026-03-11 is Wednesday; use 2026-03-11 for Wednesday test.
+        let mut dw = celebrating(date(2026, 3, 11), Season::Lent, feast("st-gregory-great", Some(Category::ConfessorBishop)));
+        dw.cal.temporal_week_id = Some("lent-1".to_string());
+        dw.cal.feria_commemoration = Some(std::sync::Arc::new(feast("privileged-lenten-feria", Some(Category::Feria))));
+        assert_eq!(resolve_matins_slot(&dw, "lesson-xii", &t).1, "proper/lent-1/lesson-i-wednesday");
+        assert_eq!(resolve_matins_slot(&dw, "responsory-xii", &t).1, "commons/confessor-bishop/responsory-xii");
+
+        d.cal.feria_commemoration = Some(std::sync::Arc::new(feast("lent-ember-wednesday", Some(Category::Feria))));
+        assert_eq!(resolve_matins_slot(&d, "lesson-xii", &t).1, "proper/lent-ember-wednesday/lesson-i");
+    }
+
+    #[test]
+    fn borrowed_epiphany_sunday_falls_back_to_epiphany_6_nocturn_ii() {
+        let t = texts(&[("proper/epiphany-sunday-6/lesson-v", "Epiphany 6 sermon v")]);
+        let mut f7 = feast("epiphany-sunday-7", Some(Category::Sunday));
+        f7.proper_id = Some("pentecost-sunday-23".to_string());
+        let sun7 = celebrating(date(2027, 2, 21), Season::Epiphany, f7);
+        assert_eq!(resolve_matins_slot(&sun7, "lesson-v", &t).1, "proper/epiphany-sunday-6/lesson-v");
     }
 }
