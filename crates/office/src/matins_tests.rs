@@ -832,11 +832,11 @@ fn advent_and_septuagesima_weekdays_render_ferial_kjv_lessons_and_advent3_invita
     assert_eq!(sept_lessons[0].source_ref, "scripture/ferias/septuagesima-mon-i");
     assert_eq!(sept_lessons[2].source_ref, "scripture/ferias/septuagesima-mon-iii");
 
-    // Weekday All Saints' Day (2027-11-01, Monday) renders proper Rev. 7 (4 lessons), NOT ferial Ezekiel.
+    // Weekday All Saints' Day (2027-11-01, Monday) renders proper Rev. 7 (Nocturn I) + all 12 lessons, NOT ferial Ezekiel.
     let all_saints_mon = compose(Date::new(2027, 11, 1), PrayerForm::Private).unwrap();
     let as_lessons: Vec<_> =
         kinds(&all_saints_mon, ElementType::Lesson).into_iter().filter(|e| e.slot_ref.starts_with("lesson-")).collect();
-    assert_eq!(as_lessons.len(), 4);
+    assert_eq!(as_lessons.len(), 12);
     assert_eq!(as_lessons[0].source_ref, "scripture/propers/all-saints-i");
 
     // Major Lord/Sanctoral feasts render proper Nocturn I Scripture (Corpus Christi, St. John Baptist, St. Michael).

@@ -114,21 +114,13 @@ The four holy creatures foreseen by the spirit of prophecy are described most su
 Through contemplation, which makes us rise up out of ourselves, we are, as it were, lifted up into the air. The four faces are but one: for if you ask what Matthew perceived concerning the Incarnation, it was indeed the same as was revealed to Mark, Luke and John. If you ask what John perceived, it was undoubtedly the same as Luke, Matthew and Mark. If you ask about Mark, that was the same as Matthew, John and Luke. If you then say: What of Luke? He perceived the same as John, Matthew and Mark.
 
 [lesson-ix]
-# SOURCE: St. Benedict Breviary.pdf, p. 797 (S. Mark, Lesson ix)
-!John 15:1
-Jesus said unto his disciples: I am the true vine, and my Father is the husbandman.
-
-~Homily by S. Augustine, Bishop, Hom. 81 on S. John
-Lest any should imagine that a branch can at least bear some little fruit, therefore, having said: The same bringeth forth much fruit; he adds not, Because without me ye can do little, but: Ye can do nothing. Be it little, then, or be it much, without him it cannot be done, without whom can nothing be done. If the branch bear little, the Husbandman purgeth it that it may bear more; yet, except it remain in the vine and live by the root, it cannot bear any fruit, how much or how little soever, of itself.
+@use proper/st-luke/lesson-ix
 
 [lesson-x]
-# SOURCE: St. Benedict Breviary.pdf, p. 798 (S. Mark, Lesson x)
-But although Christ would not be the vine except he were man; yet this grace he would not bestow upon the branches, except he were also God. Because, however, while there can be no life without his grace, yet death is in the power of free-will, therefore he saith: If any man abide not in me, he shall be cast out as a branch; and shall be withered, and men shall gather it, and cast it into the fire, and it is burned.
+@use proper/st-luke/lesson-x
 
 [lesson-xi]
-# SOURCE: St. Benedict Breviary.pdf, p. 798 (S. Mark, Lesson xi)
-So then, the wood of the vine is the more contemptible, if it abide not in the vine, the more glorious it is if it do abide; for, in fact, as the Lord saith by the prophet Ezekiel, the wood of the vine, being cut off is profitable for no uses of the husbandmen, is had in no account for the works of the carpenter. One of these two is fit for the vine-branch: either vine, or fire; if it be not in the vine, it shall be in the fire: therefore, that it may not be in the fire, let it be in the vine.
+@use proper/st-luke/lesson-xi
 
 [lesson-xii]
-# SOURCE: St. Benedict Breviary.pdf, p. 798 (S. Mark, Lesson xii)
-If ye abide in me, and my words abide in you, ye shall ask what ye will, and it shall be done unto you. For, abiding in Christ, how can they wish any thing but what befits Christ? how can they wish any thing while abiding in the Saviour, but what is not alien from salvation? It is one thing that we wish because we are in Christ, another that we wish because we are in this world. Thus, sometimes from our abiding in this world the thought steals into our minds to ask that which we know to be not expedient for us. But God forbid that it should be done for us if we abide in Christ, who doeth, when we ask, only that which is expedient for us.
+@use proper/st-luke/lesson-xii

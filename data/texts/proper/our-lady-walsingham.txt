@@ -42,7 +42,7 @@ The Lady Richeldis obeyed, and so a chapel, after the model of the Holy House at
 
 [lesson-vii]
 # SOURCE: Supplement 1.pdf, p. 196 (Our Lady of Walsingham, Lesson vii)
-In 1538, at the beginning of the English Reformation under King Henry VIII, the Shrine was closed by force and destroyed. The image of Our Lady was publicly burnt and the Holy Well blocked up with rubbish. The Shrine Church disappeared so completely that its exact site was forgotten. But although the miraculous Image of Our Lady was burnt, and the buildings all razed to the ground, the devotion could not be wholly stamped out. The faithful continued to visit Walsingham, even in the darkest days. Then, after four centuries of neglect, the Shrine at Walsingham was restored once more, largely through the dedicated eﬀorts of the Anglican Vicar of Walsingham, Father Alfred Hope Patten.
+In 1538, at the beginning of the English Reformation under King Henry VIII, the Shrine was closed by force and destroyed. The image of Our Lady was publicly burnt and the Holy Well blocked up with rubbish. The Shrine Church disappeared so completely that its exact site was forgotten. But although the miraculous Image of Our Lady was burnt, and the buildings all razed to the ground, the devotion could not be wholly stamped out. The faithful continued to visit Walsingham, even in the darkest days. Then, after four centuries of neglect, the Shrine at Walsingham was restored once more, largely through the dedicated efforts of the Anglican Vicar of Walsingham, Father Alfred Hope Patten.
 
 [responsory-vii]
 @use commons/blessed-virgin/responsory-vii
@@ -53,8 +53,3 @@ In 1922 a reproduction of the ancient Image from the medieval seal of the Priory
 
 [responsory-viii]
 @use commons/blessed-virgin/responsory-viii
-
-[lesson-ix]
-# SOURCE: Supplement 1.pdf, p. 196 (Our Lady of Walsingham, Introduction to Lesson ix)
-!Luke 2:25
-The Lesson from the Holy Gospel according to Luke: Behold, there was a man in Jerusalem, whose name was Simeon; and the same man was just and devout, waiting for the consolation of Israel: and the Holy Ghost was upon him.
