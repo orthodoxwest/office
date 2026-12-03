@@ -21,9 +21,9 @@ pub const ENDPOINT_HEADER: &str = "office-usage-endpoint";
 /// master's commits it was built from (`git rev-list --count HEAD`), which Android's version code
 /// and iOS's `CFBundleVersion` both are. So one number orders every build of either app, and a
 /// correction merged at master's Nth commit is in every build numbered N or more. The server
-/// counts a reader once a day under `build:<client>:<n>` ([`build_scope`]); the beacon's words
-/// stay a closed vocabulary. Builds from before it was sent say nothing, and are older than any
-/// build that does.
+/// counts a reader once a day under one `build:<client>:<n>` ([`build_scope`]), the newest it
+/// reported that day; the beacon's words stay a closed vocabulary. Builds from before it was sent
+/// say nothing, and are older than any build that does.
 pub const BUILD_HEADER: &str = "x-office-build";
 
 /// The scope a native app's beacon is counted under for its build: `build:android:2009`. None for
