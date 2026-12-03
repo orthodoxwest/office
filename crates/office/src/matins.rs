@@ -472,7 +472,11 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
             r.text = format!("{} [Preview TODO: Matins Gospel for this feast not yet in corpus.]", r.text);
             gospel_elems.push(r);
         }
-        gospel_elems.push(plain_element(ElementType::Prayer, TE_DECET_LAUS, t));
+        // A short metrical hymn (p. 23, "Then follows the Hymn:"), set in its lines and headed
+        // by its Latin first words, as the hour's other hymns are.
+        let mut te_decet = plain_element(ElementType::Hymn, TE_DECET_LAUS, t);
+        te_decet.label = "Te decet laus".to_string();
+        gospel_elems.push(te_decet);
         hour.sections.push(OfficeSection { label: "The Holy Gospel".into(), collapsible: false, bare: false, elements: gospel_elems });
     }
 

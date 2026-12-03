@@ -1737,7 +1737,7 @@ fn conception_takes_its_own_invitatory_hymn_antiphons_and_versicles() {
     let own = |k: &str| format!("proper/conception-bvm/{k}");
     for d in [Date::new(2026, 12, 8), Date::new(2026, 12, 15)] {
         assert_eq!(refs(d, ElementType::Invitatory)[0], own("invitatory"), "{d}");
-        assert_eq!(refs(d, ElementType::Hymn), [own("hymn-matins")], "{d}");
+        assert_eq!(refs(d, ElementType::Hymn), [own("hymn-matins"), "ordinary/matins/te-decet-laus".to_string()], "{d}");
         let ants = refs(d, ElementType::Antiphon);
         for n in 1..=12 {
             assert_eq!(ants.iter().filter(|a| **a == own(&format!("matins-antiphon-{n}"))).count(), 2, "{d}: antiphon {n}");
@@ -1756,7 +1756,7 @@ fn conception_takes_its_own_invitatory_hymn_antiphons_and_versicles() {
     assert!(!refs(dec9, ElementType::Antiphon).iter().any(|a| a.contains("matins-antiphon")));
     let dec13 = Date::new(2026, 12, 13);
     assert_eq!(refs(dec13, ElementType::Invitatory)[0], "ordinary/matins/invitatory-advent-3");
-    assert_eq!(refs(dec13, ElementType::Hymn), ["ordinary/matins/hymn-advent"]);
+    assert_eq!(refs(dec13, ElementType::Hymn)[0], "ordinary/matins/hymn-advent");
     assert!(!refs(dec13, ElementType::Antiphon).iter().any(|a| a.starts_with("proper/conception-bvm/")));
 }
 
