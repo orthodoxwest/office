@@ -108,3 +108,7 @@ O God of ineffable pity, who didst grant that the blessed King Edmund should con
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1067 (S. Edmund, Lesson iii)
+EDMUND was born of the noble race of the Old Saxons. He was a Christian worshipper from his early youth, and was chosen King of the East Angles by the voice of all his fellow-countrymen. It is not in us to say how good he was toward his subjects, and how stern toward evildoers. He went straight along the King’s highway, neither turning aside to the right hand by puffing himself up by his own good deeds, nor to the left hand by yielding to the weakness of human frailty. When Hinguar, Duke of the heathens of the north, came into East Anglia and the country-folk could not withstand the spoilers, he took King Edmund out of his kingly town of Hoxton, and when he had set him before him, he commanded him to forswear the Christian faith. When he would not, they bound him to a tree and most direfully hided him with stripes, but neither the keenness of the torture nor the threats of the tormentors could change his will. When the savages saw it, they were maddened, and pierced the king’s whole body with arrows. He was still alive when they took him away, and a headsman struck off his head with one blow. Holy Edmund offered himself up to God as a burnt-offering of a sweet savour on the twentieth day of November.

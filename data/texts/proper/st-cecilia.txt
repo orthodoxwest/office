@@ -96,3 +96,146 @@ It is secret, * O Valerian, what now I wish to tell thee: I have an Angel of God
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 1069 (S. Cecilia, Lesson i)
+!1 Cor. 7:25-40
+NOW concerning virgins I have no commandment of the Lord: yet I give my judgment, as one that hath obtained mercy of the Lord to be faithful. I suppose therefore that this is good for the present distress, I say, that it is good for a man so to be. Art thou bound unto a wife? seek not to be loosed. Art thou loosed from a wife? seek not a wife. But and if thou marry, thou hast not sinned; and if a virgin marry, she hath not sinned. Nevertheless such shall have trouble in the flesh: but I spare you.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 1070 (S. Cecilia, Responsory i)
+R. The music * played, and the Virgin Cecilia sang in her heart unto the Lord alone, saying:
+R. Lord, let my heart and my body be undefiled, that I be not ashamed.
+V. She fasted and prayed for two days and three days together, commending the cause of her fear unto the Lord.
+R. Lord, let.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1070 (S. Cecilia, Lesson ii)
+BUT this I say, brethren, the time is short: it remaineth that both they that have wives be as though they had none; and they that weep, as though they wept not; and they that rejoice, as though they rejoiced not; and they that buy, as though they possessed not; and they that use this world, as not abusing it: for the fashion of this world passeth away.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1070 (S. Cecilia, Responsory ii)
+R. O blessed * Cecilia, thou didst convert the two brethren, and overcome Almachius the judge.
+R. Thou didst point out Urban the Bishop by his angelic countenance.
+V. Thou didst serve the Lord like a busy bee.
+R. Thou didst point.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1070 (S. Cecilia, Lesson iii)
+BUT I would have you without carefulness. He that is unmarried careth for the things that belong to the Lord, how he may please the Lord: but he that is married careth for the things that are of the world, how he may please his wife. There is a difference also between a wife and a virgin. The unmarried woman careth for the things of the Lord, that she may be holy both in body and in spirit: but she that is married careth for the things of the world, how she may please her husband. And this I speak for your own profit; not that I may cast a snare upon you, but for that which is comely, and that ye may attend upon the Lord without distraction.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1070 (S. Cecilia, Responsory iii)
+R. The glorious * Virgin ever bore the Gospel of Christ in her breast and ceased not day nor night from
+R. Prayer and meditation.
+V. She spread forth her hands and prayed unto the Lord, and her heart was enkindled with fire from heaven.
+R. Prayer.
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 1070 (S. Cecilia, Lesson iv)
+BUT if any man think that he behaveth himself uncomely toward his virgin, if she pass the flower of her age, and need so require, let him do what he will, he sinneth not: let them marry. Nevertheless he that standeth stedfast in his heart, having no necessity, but hath power over his own will, and hath so decreed in his heart that he will keep his virgin, doeth well. So then he that giveth her in marriage doeth well; but he that giveth her not in marriage doeth better. The wife is bound by the law as long as her husband liveth; but if her husband be dead, she is at liberty to be married to whom she will; only in the Lord. But she is happier if she so abide, after my judgment: and I think also that I have the Spirit of God.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 1071 (S. Cecilia, Responsory iv)
+R. When the dawn * of day was breaking, Cecilia said:
+R. Forward, soldiers of Christ: cast off the works of darkness, and put on the armour of light.
+V. Cecilia bade farewell to the brothers, and exhorted them, saying:
+R. Forward.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Forward.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 1071 (S. Cecilia, Lesson v)
+~From the Acts of S. Cecilia
+THE Virgin Cecilia, of noble Roman birth, was brought up in the Christian faith, and vowed her virginity to God. Against her will she was given in marriage to Valerian, but on the first night of their wedding she addressed him thus: Valerian, I am under an Angel’s protection, and he guards my virginity: therefore do nothing to provoke God’s wrath against yourself. Valerian, disturbed by these words, did not dare to touch her: moreover, he said that he would believe in Christ if he could see the Angel.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 1071 (S. Cecilia, Responsory v)
+R. Cecilia * brought her body under with hair-cloth, and made supplication unto God:
+R. And called Tibertius and Valerian to crowns.
+V. This is a wise Virgin, and one of the number of the prudent.
+R. And called.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 1071 (S. Cecilia, Lesson vi)
+CECILIA told Valerian that it was impossible to see the Angel before baptism, and he was inflamed with such longing to see him that he replied that he was willing to be baptized. Cecilia instructed him, and sent him to Pope Urban, who was in hiding among the tombs of the martyrs on the Appian Way because of the persecution, and he was baptized by him. Returning to Cecilia, he found her at prayer, and beside her was an Angel, radiant in heavenly splendour.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 1072 (S. Cecilia, Responsory vi)
+R. He found * Cecilia praying in her chamber, and standing beside her was the Angel of the Lord:
+R. And when Valerian saw him he was seized with great terror.
+V. The Angel of the Lord descended from heaven, and a light shone in the chamber.
+R. And when.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1072 (S. Cecilia, Lesson vii)
+HE was amazed at the sight, but when he had recovered from his fear, he hastened to his brother, Tibertius. He also was instructed by Cecilia, and baptized by the same Urban, and he too was vouchsafed the sight of the Angel whom his brother had seen. Soon afterwards they both suffered martyrdom bravely under the prefect Almachius, who then ordered Cecilia’s arrest, and demanded of her where the property of Tibertius and Valerian was to be found. The Virgin replied that all their wealth had been given to the poor. The prefect was enraged, and ordered Cecilia to be brought back to her house and burnt in the bath.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1072 (S. Cecilia, Responsory vii)
+R. O Lord * Jesus Christ the Good Shepherd, Sower of the counsel of chastity, receive the fruit of the seed that thou didst sow in the heart of Cecilia.
+R. Thine handmaid Cecilia served thee like a busy bee.
+V. She received a husband like a raging lion, and she sent him to thee as meek as a lamb.
+R. Thine handmaid.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1072 (S. Cecilia, Lesson viii)
+ALTHOUGH she was there for a day and a night, the fire did her no harm. Then an executioner was sent, but after three strokes had proved vain and he could not sever her head, she was left half dead. Three days later, on October 16, she took her flight to heaven, adorned with the two-fold palm of virginity and martyrdom. Her body was buried in the cemetery of Callistus by the same Pope Urban, and a church of the name of S. Cecilia was consecrated in her house. Her body, together with those of Popes Urban and Lucius, of Tibertius, Valerian and Maximus, were brought into the City of Rome by Paschal I, and laid in the church of S. Cecilia.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1072 (S. Cecilia, Responsory viii)
+R. Come, thou Bride of Christ, * receive the crown which the Lord hath prepared for thee for ever; for love of whom thou didst pour forth thy blood,
+R. And enter into paradise with the Angels.
+V. Come, O thou my chosen one, and I will set my throne within thee, for the King hath had pleasure in thy beauty.
+R. And enter. V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And enter.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 1073 (S. Cecilia, Lesson ix; Homily by S. John Chrysostom)
+!Matt. 25:1-13
+JESUS spake this parable unto his disciples: The kingdom of heaven shall be likened unto ten virgins, which took their lamps, and went forth to meet the bridegroom.
+
+~Homily by S. John Chrysostom, Hom. 78, or 79, on Matt.
+WHY does the Lord set forth this parable under the subject of virgins instead of referring to all people without this discrimination? For he had spoken great things concerning virginity, saying: There be eunuchs which have made themselves eunuchs for the kingdom of heaven’s sake. He that is able to receive it, let him receive it. Nor was he unaware that virginity counted for much among the people, being, indeed, a thing higher than nature: and this is plain from the fact that in the Old Testament it was not practised by those holy men of old, and that in the New it is not ordered by any obligation of law. Whence also Paul says: Now concerning virgins I have no commandment of the Lord: yet I give my judgment, as one that hath obtained mercy of the Lord to be faithful. I suppose therefore that it is good for a man so to be.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 1073 (S. Cecilia, Responsory ix)
+R. Blessed Cecilia * said unto Tibertius: To-day I call thee my brother, for the love of God hath made thee *
+R. To cast away idols.
+V. For even as the love of God hath made thy brother to be my husband, so hath it made thee to be my brother and.
+R. To cast.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 1073 (S. Cecilia, Lesson x)
+THEREFORE because virginity is so great a thing, and is esteemed so highly among many people, he sets forth this parable lest any one should think that he has done all, and should neglect other matters; to show that virginity, even though it may have all else, will yet be cast out with the fornicators, if it lack the virtue of mercy. And deservedly does he reckon it with them when it is unfeeling and lacking in mercy. For the fornicator is bound by lust for bodies, but the other by lust for riches.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 1073 (S. Cecilia, Responsory x)
+R. Cecilia * hath sent me unto you, that ye may show me the holy bishop:
+R. For I have a secret message to deliver unto him.
+V. Then Valerian went his way, and found holy Urban by the sign which had been given him.
+R. For I.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 1073–1074 (S. Cecilia, Lesson xi)
+NOW bodily lust and the lust for riches are not on the same level, but bodily lust is a much more grievous and bitter thing. Therefore those who wrestle with a weaker enemy are less deserving of pardon if they are overcome. For that reason, moreover, he called them foolish, for after they had won a great contest they lost everything in an easier one. Now in this place the gift of virginity goes by the name of lamps; and by the oil is meant kindness, almsgiving, and giving aid to the needy.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 1074 (S. Cecilia, Responsory xi)
+R. Full of grace * are thy lips:
+R. Because God hath blessed thee for ever.
+V. In thy grace and in thy beauty, go forth, ride prosperously, and reign.
+R. Because.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1074 (S. Cecilia, Lesson xii)
+WHILE the Bridegroom tarried, they all slumbered and slept. For the purpose of leading the disciples away from the idea that they held, from expecting that his kingdom was soon to come, he showed the interval to be no short space of time. For they were hoping that it would be short. Therefore he often used to call them away from this manner of thinking. For this reason he also shows that death is a kind of sleep. They all slept, he says, and at midnight there was a cry made: either that he may continue with the same parable, or else he shows that the Resurrection will take place in the night. Paul also makes mention of the cry, saying: For the Lord himself shall descend from heaven with a shout, and with the voice of the archangel, and with the trump of God.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1074 (S. Cecilia, Responsory xii)
+R. In thy grace * and in thy beauty:
+R. Go forth, ride prosperously, and reign.
+V. Full of grace are thy lips, because God hath blessed thee for ever.
+R. Go forth.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Go forth.
