@@ -5966,6 +5966,7 @@ proper/st-scholastica/chapter-none,b2b34169b589,diurnal,,479,verified,claude,202
 proper/st-scholastica/chapter-sext,078fe77db46d,diurnal,,478,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the codex attestation of 2026-09-09: Word-for-word after normalization
 proper/st-scholastica/collect,3c875dad6a13,diurnal,,478,verified,codex,2026-09-09,Word-for-word after normalization
 proper/st-scholastica/hymn-lauds,2d6145a25be5,diurnal,,477,verified,codex,2026-09-15,Word-for-word after normalization
+proper/st-scholastica/hymn-matins,eed3f534f1ce,St. Benedict Breviary.pdf,,730,verified,claude,2026-12-03,
 proper/st-scholastica/hymn-vespers,9328a71f2d6d,diurnal,,475,verified,codex,2026-09-15,Word-for-word after normalization
 proper/st-scholastica/lesson-i,0b6c2790f064,St. Benedict Breviary.pdf,,731,verified,gemini,2026-12-03,
 proper/st-scholastica/lesson-ii,7a093ce45660,St. Benedict Breviary.pdf,,731,verified,gemini,2026-12-03,

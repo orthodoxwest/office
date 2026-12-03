@@ -1486,9 +1486,25 @@ fn pre_lent_and_lent_sundays_use_proper_nocturn_3_antiphons() {
 #[test]
 fn common_matins_hymns_cover_martyrs_virgins_and_holy_women() {
     let hymn = |date| kinds(&compose(date, PrayerForm::Private).unwrap(), ElementType::Hymn)[0].source_ref.clone();
-    assert_eq!(hymn(Date::new(2026, 2, 10)), "ordinary/matins/hymn-common-virgin");
+    // Many Martyrs (Breviary p. 53*): Ss Fabian & Sebastian, Ss John & Paul.
+    assert_eq!(hymn(Date::new(2026, 1, 20)), "ordinary/matins/hymn-common-martyrs");
+    assert_eq!(hymn(Date::new(2026, 6, 26)), "ordinary/matins/hymn-common-martyrs");
+    // Virgins (p. 83*): the whole hymn for a Virgin Martyr (St Agnes), stanzas 2 and 3 left out
+    // for a Virgin not a Martyr (St Martha).
     assert_eq!(hymn(Date::new(2026, 1, 21)), "ordinary/matins/hymn-common-virgin-martyr");
+    assert_eq!(hymn(Date::new(2026, 7, 29)), "ordinary/matins/hymn-common-virgin");
+    // Holy Women not Virgins (p. 88*): Ss Perpetua & Felicitas.
     assert_eq!(hymn(Date::new(2027, 3, 6)), "ordinary/matins/hymn-common-holy-women");
+    // St Scholastica has her own hymn, Hymnis angelicis (p. 730), not the Common's.
+    assert_eq!(hymn(Date::new(2026, 2, 10)), "proper/st-scholastica/hymn-matins");
+
+    let body = |date| kinds(&compose(date, PrayerForm::Private).unwrap(), ElementType::Hymn)[0].text.clone();
+    let (virgin_martyr, virgin) = (body(Date::new(2026, 1, 21)), body(Date::new(2026, 7, 29)));
+    assert!(virgin_martyr.contains("This holy Virgin gained a double blessing"));
+    assert!(virgin_martyr.contains("Death, and the friends of death"));
+    assert!(!virgin.contains("This holy Virgin gained a double blessing"));
+    assert!(!virgin.contains("Death, and the friends of death"));
+    assert!(virgin.contains("By her protection, gracious God"));
 }
 
 #[test]

@@ -297,6 +297,37 @@ R. Thanks be to God.
 # Keep the proper six-line ending printed on pp. 475–476.
 @omit
 
+[hymn-matins]
+# SOURCE: St. Benedict Breviary.pdf, p. 730 (S. Scholastica, Hymn at Matins: Hymnis angelicis ora)
+Hymnis angelicis ora
+
+Now we our voices raise in sweet angelic hymn,
+While earthly hills and vales in silent night grow dim;
+Scholastica calls forth a heavenly melody
+From souls of virgin purity.
+
+She, sprung from Nursian race, her stem nobility,
+As bride to Virgin Lamb more noble yet shall be;
+The fragrance of the Spouse she ever doth impart,
+The beauty of his wounded Heart.
+
+At their fraternal meal besought she zealously:
+For greater nourishment hungered her charity.
+And so with still more joy her brother truth outpoured
+While she more fervently implored.
+
+O peaceful hours of night, O time of quiet rest,
+When heavenly feasting so inebriates the breast,
+While words of loving zeal from one another flow;
+Thy will, O Jesus, they would know.
+
+O very Rest of heart, O wondrous Trinity
+Whose glance doth satiate with heavenly radiancy,
+May talk of thee be sweet, more sweet thee to attain,
+Sweetest eternally to gain.
+
+Amen.
+
 [lesson-i]
 # SOURCE: St. Benedict Breviary.pdf, p. 731 (St. Scholastica, Virgin, Lesson i)
 !Cant. 2:1-5
