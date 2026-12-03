@@ -9,3 +9,40 @@ There was a marriage * in Cana of Galilee, and Jesus was there with Mary his Mot
 [magnificat-antiphon]
 # SOURCE: monastic diurnal, p. 232 (II Sunday after the Epiphany)
 And when they wanted wine, * Jesus bade them to fill the water-pots with water; and it was turned into wine, alleluia.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, pp. 249-250 (II Sunday after the Epiphany, Lesson v)
+~Sermon by S. John Chrysostom, Preface to S. Paul's Epistles
+I keep hearing the epistles of blessed Paul read, and that twice every week, and often three or four times, whenever we are celebrating the memorials of the holy martyrs, gladly do I enjoy the spiritual trumpet, and get roused and warmed with desire at recognising the voice so dear to me, and seem to fancy him all but present to my sight, and behold him conversing with me. But I grieve and am pained, that all people do not know this man, as much as they ought to know him; but some are so far ignorant of him as not even to know for certain the number of his Epistles. And this comes not of incapacity, but of their not having the wish to be continually conversing with this blessed man.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 249-250 (II Sunday after the Epiphany, Lesson vi)
+For it is not through any natural readiness and sharpness of wit that even I am acquainted with as much as I know, if I do know anything, but owing to a continual cleaving to the man, and an earnest affection towards him. For, what belongs to men beloved, they who love them know above all others; because they are interested in them. And this also this blessed Apostle shews, in what he said to the Philippians; Even as it is meet for me to think this of you all, because I have you in my heart, both in my bonds, and in the defence and confirmation of the Gospel.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 249-250 (II Sunday after the Epiphany, Lesson vii)
+And so ye also, if ye be willing to apply to the reading of him with a ready mind, will need no other aid. For the word of Christ is true which saith, Seek, and ye shall find, knock, and it shall be opened to you.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 249-250 (II Sunday after the Epiphany, Lesson viii)
+But since the more part of those who here gather themselves to us, have taken upon themselves the bringing up of children, and the care of a wife, and the charge of a family, and for this cause cannot afford to give themselves wholly to this labour, be ye at all events roused to receiving those things which have been brought together by others, and bestow as much attention to the hearing of what is said as ye give to the gathering together of goods. For although it is unseemly to demand only so much of you, yet still one must be content if ye give as much.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 250 (II Sunday after the Epiphany, Lesson ix)
+!John 2:1, 2
+There was a marriage in Cana of Galilee; and the mother of Jesus was there: and both Jesus was called, and his disciples, to the marriage.
+
+~Homily by S. Augustine, Bishop, Hom. 9 on John
+The Lord, in coming to the marriage to which he had been invited, even setting aside the mystical signification, wished to assure us that he was the Author of marriage. For there were to be those, of whom the Apostle spoke, forbidding to marry, saying that marriage was wrong, and that it had the devil for its author: although the same Lord saith in the Gospel, on being asked whether it is lawful for a man to put away his wife for any cause, that it is not lawful save only for the cause of fornication. In which answer, if you remember, he saith, What God hath joined together, let no man put asunder.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 250 (II Sunday after the Epiphany, Lesson x)
+And they who are well instructed in the Catholic faith know that God was the Author of marriage, and that as the union of man and wife is from him, so divorce is from the devil. But in the case of fornication, it is lawful for a man to put away his wife, because the woman herself first chose to be wife no longer, while she kept not her conjugal fidelity to her husband.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 250 (II Sunday after the Epiphany, Lesson xi)
+Indeed, even those women, who vow virginity to God, although they hold a loftier place of honour and sanctity in the Church, are not without marriage; for they too, together with the whole Church, are concerned in a marriage, a marriage in which Christ is the Bridegroom.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 250 (II Sunday after the Epiphany, Lesson xii)
+For this cause, therefore, did the Lord come to the marriage to which he had been invited, namely, for the confirming of conjugal chastity, and setting forth the sacred import of marriage: for in that marriage also the bridegroom, to whom it was said, Thou hast kept the good wine until now, shadowed forth the person of Christ. For the good wine, that is to say, his Gospel, Christ hath kept until now.

@@ -2767,18 +2767,58 @@ proper/epiphany-sunday-1/responsory-xi,436fd86c8af9,Supplement 1.pdf,,16,verifie
 proper/epiphany-sunday-1/responsory-xii,5c2f6408d1d2,Supplement 1.pdf,,16,verified,gemini,2026-12-02,
 proper/epiphany-sunday-2/benedictus-antiphon,994b31822f5e,Monastic Diurnal.pdf,proper/epiphany-sunday-2/benedictus-antiphon; PDF pages 278,232,verified,codex,2026-09-27,"Direct page-image review; wording confirmed, allowing typographic and corpus-format normalization."
 proper/epiphany-sunday-2/collect,12857be26406,diurnal,,232,verified,codex,2026-09-05,Word-for-word after normalization
+proper/epiphany-sunday-2/lesson-ix,8fa8d85683b7,St. Benedict Breviary.pdf,,250,verified,gemini,2026-12-03,
+proper/epiphany-sunday-2/lesson-v,c7ecd08f8448,St. Benedict Breviary.pdf,,249-250,verified,gemini,2026-12-03,
+proper/epiphany-sunday-2/lesson-vi,3dfa7654bbe2,St. Benedict Breviary.pdf,,249-250,verified,gemini,2026-12-03,
+proper/epiphany-sunday-2/lesson-vii,51aca4ed5017,St. Benedict Breviary.pdf,,249-250,verified,gemini,2026-12-03,
+proper/epiphany-sunday-2/lesson-viii,6b0aedf78b71,St. Benedict Breviary.pdf,,249-250,verified,gemini,2026-12-03,
+proper/epiphany-sunday-2/lesson-x,322be271d6ab,St. Benedict Breviary.pdf,,250,verified,gemini,2026-12-03,
+proper/epiphany-sunday-2/lesson-xi,39507ec9e9ca,St. Benedict Breviary.pdf,,250,verified,gemini,2026-12-03,
+proper/epiphany-sunday-2/lesson-xii,3e90f76556cb,St. Benedict Breviary.pdf,,250,verified,gemini,2026-12-03,
 proper/epiphany-sunday-2/magnificat-antiphon,551e77aceee9,Monastic Diurnal.pdf,"II Sunday after the Epiphany, Ant. on Magnificat; PDF pages 278",232,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 232.
 proper/epiphany-sunday-3/benedictus-antiphon,21ea423b2db7,Monastic Diurnal.pdf,proper/epiphany-sunday-3/benedictus-antiphon; PDF pages 279,233,verified,codex,2026-09-27,"Direct page-image review; wording confirmed, allowing typographic and corpus-format normalization."
 proper/epiphany-sunday-3/collect,eee00068c86a,diurnal,,232,verified,codex,2026-09-05,Word-for-word after normalization
+proper/epiphany-sunday-3/lesson-ix,27b49f25c6ae,St. Benedict Breviary.pdf,,258-259,verified,gemini,2026-12-03,
+proper/epiphany-sunday-3/lesson-v,4886e3c57ce8,St. Benedict Breviary.pdf,,257-258,verified,gemini,2026-12-03,
+proper/epiphany-sunday-3/lesson-vi,aab4e8a9063a,St. Benedict Breviary.pdf,,257-258,verified,gemini,2026-12-03,
+proper/epiphany-sunday-3/lesson-vii,01d5f703efc3,St. Benedict Breviary.pdf,,257-258,verified,gemini,2026-12-03,
+proper/epiphany-sunday-3/lesson-viii,b08bd1fc1ccb,St. Benedict Breviary.pdf,,257-258,verified,gemini,2026-12-03,
+proper/epiphany-sunday-3/lesson-x,9f8c1d354239,St. Benedict Breviary.pdf,,258-259,verified,gemini,2026-12-03,
+proper/epiphany-sunday-3/lesson-xi,21d76e9ac817,St. Benedict Breviary.pdf,,258-259,verified,gemini,2026-12-03,
+proper/epiphany-sunday-3/lesson-xii,f81e47d5117f,St. Benedict Breviary.pdf,,258-259,verified,gemini,2026-12-03,
 proper/epiphany-sunday-3/magnificat-antiphon,6c93bfc29997,Monastic Diurnal.pdf,"III Sunday after the Epiphany, Ant. on Magnificat; PDF pages 279",233,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 233.
 proper/epiphany-sunday-4/benedictus-antiphon,d910d8e126da,Monastic Diurnal.pdf,proper/epiphany-sunday-4/benedictus-antiphon; PDF pages 279,233,verified,codex,2026-09-27,"Direct page-image review; wording confirmed, allowing typographic and corpus-format normalization."
 proper/epiphany-sunday-4/collect,163c58127d97,diurnal,,233,verified,codex,2026-09-11,Word-for-word after normalization and 0280.png; Saturday Collect at Vespers before IV Sunday
+proper/epiphany-sunday-4/lesson-ix,a133c4155367,St. Benedict Breviary.pdf,,266,verified,gemini,2026-12-03,
+proper/epiphany-sunday-4/lesson-v,da56f55c0f54,St. Benedict Breviary.pdf,,265-266,verified,gemini,2026-12-03,
+proper/epiphany-sunday-4/lesson-vi,360d16334cb2,St. Benedict Breviary.pdf,,265-266,verified,gemini,2026-12-03,
+proper/epiphany-sunday-4/lesson-vii,c0427a66bdc4,St. Benedict Breviary.pdf,,265-266,verified,gemini,2026-12-03,
+proper/epiphany-sunday-4/lesson-viii,77a7c0e4644d,St. Benedict Breviary.pdf,,265-266,verified,gemini,2026-12-03,
+proper/epiphany-sunday-4/lesson-x,b2fb087db651,St. Benedict Breviary.pdf,,266,verified,gemini,2026-12-03,
+proper/epiphany-sunday-4/lesson-xi,199d7a39cfc9,St. Benedict Breviary.pdf,,266,verified,gemini,2026-12-03,
+proper/epiphany-sunday-4/lesson-xii,8fe29f4160b6,St. Benedict Breviary.pdf,,266,verified,gemini,2026-12-03,
 proper/epiphany-sunday-4/magnificat-antiphon,e58236b750f8,Monastic Diurnal.pdf,"IV Sunday after the Epiphany, Ant. on Magnificat; PDF pages 279",233,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 233.
 proper/epiphany-sunday-5/benedictus-antiphon,ed54301a1b7e,Monastic Diurnal.pdf,proper/epiphany-sunday-5/benedictus-antiphon; PDF pages 280,234,verified,codex,2026-09-27,"Direct page-image review; wording confirmed, allowing typographic and corpus-format normalization."
 proper/epiphany-sunday-5/collect,c24c72d053bd,Monastic Diurnal.pdf,"proper/epiphany-sunday-5/collect; PDF pages 279, 280","233, 234",verified,codex,2026-09-27,Direct page-image review; corrected to the printed wording.
+proper/epiphany-sunday-5/lesson-ix,3dfe53ab0fc9,St. Benedict Breviary.pdf,,273-274,verified,gemini,2026-12-03,
+proper/epiphany-sunday-5/lesson-v,5eee775de0bc,St. Benedict Breviary.pdf,,273,verified,gemini,2026-12-03,
+proper/epiphany-sunday-5/lesson-vi,bd9b61bb7ff5,St. Benedict Breviary.pdf,,273,verified,gemini,2026-12-03,
+proper/epiphany-sunday-5/lesson-vii,93eae4090e8d,St. Benedict Breviary.pdf,,273,verified,gemini,2026-12-03,
+proper/epiphany-sunday-5/lesson-viii,4f40aa9439ab,St. Benedict Breviary.pdf,,273,verified,gemini,2026-12-03,
+proper/epiphany-sunday-5/lesson-x,7d181989f749,St. Benedict Breviary.pdf,,273-274,verified,gemini,2026-12-03,
+proper/epiphany-sunday-5/lesson-xi,a27df324bd1a,St. Benedict Breviary.pdf,,273-274,verified,gemini,2026-12-03,
+proper/epiphany-sunday-5/lesson-xii,1819397f44be,St. Benedict Breviary.pdf,,273-274,verified,gemini,2026-12-03,
 proper/epiphany-sunday-5/magnificat-antiphon,a82a8474014a,Monastic Diurnal.pdf,"V Sunday after the Epiphany, Ant. on Magnificat; PDF pages 280",234,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 234.
 proper/epiphany-sunday-6/benedictus-antiphon,db118249ec6c,Monastic Diurnal.pdf,proper/epiphany-sunday-6/benedictus-antiphon; PDF pages 280,234,verified,codex,2026-09-27,Direct page-image review; corrected to the printed wording.
 proper/epiphany-sunday-6/collect,5e1f9f8537cf,diurnal,,234,verified,codex,2026-09-11,"Word-for-word after normalization; Saturday Collect at Vespers before VI Sunday, not the PB collect"
+proper/epiphany-sunday-6/lesson-ix,d82dac06c3e6,St. Benedict Breviary.pdf,,281-282,verified,gemini,2026-12-03,
+proper/epiphany-sunday-6/lesson-v,83a8e0658fdf,St. Benedict Breviary.pdf,,280,verified,gemini,2026-12-03,
+proper/epiphany-sunday-6/lesson-vi,6e7a02727a48,St. Benedict Breviary.pdf,,280,verified,gemini,2026-12-03,
+proper/epiphany-sunday-6/lesson-vii,af79f486d37c,St. Benedict Breviary.pdf,,280,verified,gemini,2026-12-03,
+proper/epiphany-sunday-6/lesson-viii,6c46ea41161a,St. Benedict Breviary.pdf,,280,verified,gemini,2026-12-03,
+proper/epiphany-sunday-6/lesson-x,c99594cf36f0,St. Benedict Breviary.pdf,,281-282,verified,gemini,2026-12-03,
+proper/epiphany-sunday-6/lesson-xi,e878393ce1a3,St. Benedict Breviary.pdf,,281-282,verified,gemini,2026-12-03,
+proper/epiphany-sunday-6/lesson-xii,e353303968fd,St. Benedict Breviary.pdf,,281-282,verified,gemini,2026-12-03,
 proper/epiphany-sunday-6/magnificat-antiphon,5cfbbdb9f19b,Monastic Diurnal.pdf,"VI Sunday after the Epiphany, Ant. on Magnificat; PDF pages 280, 281","234, 235",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 234-235.
 proper/epiphany-sunday-within-octave/benedictus-antiphon,36dfc52ca087,Monastic Diurnal.pdf,"Sunday within the Octave of the Epiphany: I Vespers Ant. on Magnificat (p. 229), Lauds Ant. on Benedictus 'The Child Jesus, as above at Vespers' (p. 230); PDF pages 275, 276","229, 230",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 229-230.
 proper/epiphany-sunday-within-octave/chapter-lauds,d9ec1b6235bc,Monastic Diurnal.pdf,"proper/epiphany-sunday-within-octave/chapter-lauds; PDF pages 275, 276, 85","229, 230, 39",verified,claude,2026-10-13,"Reference restyled to the Diurnal's form (#694); wording unchanged from the codex attestation of 2026-09-27: Direct page-image review; wording confirmed, allowing typographic and corpus-format normalization."
@@ -4527,6 +4567,10 @@ proper/solemnity-st-joseph/chapter-sext,d38698f815dd,md-solemnity-joseph.pdf,"So
 proper/solemnity-st-joseph/collect,335ae06f5dab,md-solemnity-joseph.pdf,proper/solemnity-st-joseph/collect; PDF pages 3,unnumbered,verified,codex,2026-09-27,Direct page-image review; corrected to the printed wording.
 proper/solemnity-st-joseph/hymn-lauds,82d1dd905df2,md-solemnity-joseph.pdf,"proper/solemnity-st-joseph/hymn-lauds; PDF pages 2, 3","unnumbered, unnumbered",verified,codex,2026-09-27,Direct page-image review; corrected to the printed wording.
 proper/solemnity-st-joseph/hymn-vespers,d60c25ccf291,draft archdiocesan Vespers book,,168,verified,codex,2026-07-18,
+proper/solemnity-st-joseph/lesson-v,f2cbde5a5525,Supplement 1.pdf,,101,verified,gemini,2026-12-03,
+proper/solemnity-st-joseph/lesson-vi,d06c26c4c4a3,Supplement 1.pdf,,101-102,verified,gemini,2026-12-03,
+proper/solemnity-st-joseph/lesson-vii,12ea3f52739b,Supplement 1.pdf,,102,verified,gemini,2026-12-03,
+proper/solemnity-st-joseph/lesson-viii,444e14ee5e8a,Supplement 1.pdf,,102-103,verified,gemini,2026-12-03,
 proper/solemnity-st-joseph/magnificat-antiphon,78e4c5e43cf7,md-solemnity-joseph.pdf,"Solemnity of St Joseph, magnificat-antiphon",3,verified,claude,2026-09-23,"Direct page-image reading of the supplement; agrees with the corpus after normalizing capitalization, punctuation and pointing."
 proper/solemnity-st-joseph/magnificat-antiphon-first,b872312ac905,md-solemnity-joseph.pdf,"Solemnity of St Joseph, magnificat-antiphon-first",1,verified,claude,2026-09-23,"Direct page-image reading of the supplement; agrees with the corpus after normalizing capitalization, punctuation and pointing."
 proper/solemnity-st-joseph/psalm-antiphon-1,e490f16478ad,md-solemnity-joseph.pdf,"Solemnity of St Joseph, psalm-antiphon-1",2,verified,claude,2026-09-23,"Direct page-image reading of the supplement; agrees with the corpus after normalizing capitalization, punctuation and pointing."
@@ -4694,11 +4738,25 @@ proper/st-anne/collect,34daf8cad2b5,diurnal,,575,verified,bwaldrep,2026-07-25,
 proper/st-anthony-egypt/lesson-iii,305b3883f065,St. Benedict Breviary.pdf,,700-701,verified,gemini,2026-12-03,
 proper/st-athanasius/collect,23739796cf90,diurnal,,520,verified,codex,2026-09-02,Word-for-word after normalization
 proper/st-augustine-canterbury/collect,de0d542e4abb,diurnal,,528,verified,codex,2026-09-09,Word-for-word after normalization
+proper/st-augustine-canterbury/lesson-iii,d760681c733f,St. Benedict Breviary.pdf,,818,verified,gemini,2026-12-03,
 proper/st-augustine-hippo/collect,ed403e8d947a,diurnal,,593,verified,codex,2026-09-03,Word-for-word after normalization
 proper/st-barnabas/collect,3aa7272a85d9,diurnal,,535,verified,codex,2026-09-13,Word-for-word after normalization
+proper/st-barnabas/lesson-i,4d106571f927,St. Benedict Breviary.pdf,,837,verified,gemini,2026-12-03,
+proper/st-barnabas/lesson-ii,745e5c5f86a6,St. Benedict Breviary.pdf,,837,verified,gemini,2026-12-03,
+proper/st-barnabas/lesson-iii,6d1c014bee46,St. Benedict Breviary.pdf,,837,verified,gemini,2026-12-03,
+proper/st-barnabas/lesson-iv,3f6853db7ce8,St. Benedict Breviary.pdf,,837,verified,gemini,2026-12-03,
+proper/st-barnabas/lesson-ix,ba340b3cf94f,St. Benedict Breviary.pdf,,839,verified,gemini,2026-12-03,
+proper/st-barnabas/lesson-v,d0c2be1d2f35,St. Benedict Breviary.pdf,,837-838,verified,gemini,2026-12-03,
+proper/st-barnabas/lesson-vi,e8b245438a09,St. Benedict Breviary.pdf,,838,verified,gemini,2026-12-03,
+proper/st-barnabas/lesson-vii,fb171c64c2c8,St. Benedict Breviary.pdf,,838,verified,gemini,2026-12-03,
+proper/st-barnabas/lesson-viii,a7f6be97a41a,St. Benedict Breviary.pdf,,838,verified,gemini,2026-12-03,
+proper/st-barnabas/lesson-x,cbad08dcbe62,St. Benedict Breviary.pdf,,839,verified,gemini,2026-12-03,
+proper/st-barnabas/lesson-xi,6005a147229b,St. Benedict Breviary.pdf,,839,verified,gemini,2026-12-03,
+proper/st-barnabas/lesson-xii,80d80e2b64c0,St. Benedict Breviary.pdf,,839,verified,gemini,2026-12-03,
 proper/st-bartholomew/collect,fec50c1bccc5,Monastic Diurnal.pdf,proper/st-bartholomew/collect; PDF pages 636,592,verified,codex,2026-09-27,"Direct page-image review; wording confirmed, allowing typographic and corpus-format normalization."
 proper/st-basil-great/collect,b0659f89131a,diurnal,,536,verified,codex,2026-09-22,Word-for-word after normalization
 proper/st-bede-venerable/collect,c3ee8aef7130,diurnal,,528,verified,codex,2026-09-09,Word-for-word after normalization
+proper/st-bede-venerable/lesson-iii,d19ffc10e371,St. Benedict Breviary.pdf,,819,verified,gemini,2026-12-03,
 proper/st-benedict/benedictus-antiphon,5eea5a137011,diurnal,"St Benedict, At Lauds, Ant. on Benedictus",496,verified,claude,2026-09-28,word-for-word from printed page image
 proper/st-benedict/chapter-lauds,bb33e5850b10,diurnal,"St Benedict, At Lauds, Chapter",495,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the claude attestation of 2026-09-28: word-for-word from printed page image
 proper/st-benedict/chapter-none,adfc3016b416,diurnal,,497,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the codex attestation of 2026-09-03: Word-for-word after normalization
@@ -4739,6 +4797,7 @@ proper/st-benedict/responsory-xi,254c93ab5247,St. Benedict Breviary.pdf,,761,ver
 proper/st-benedict/responsory-xii,91603ad4e454,St. Benedict Breviary.pdf,,762,verified,gemini,2026-12-03,
 proper/st-benedict/short-responsory-vespers,d8f91e1f7937,diurnal,"March 21 St Benedict, At I Vespers, Short R.",493,verified,claude,2026-10-09,word-for-word from printed page image; abbreviated repeats as printed
 proper/st-boniface/collect,41fa57b6823c,Monastic Diurnal.pdf,"June 5, St Boniface, B.M., Collect",533–534,verified,claude,2026-11-26,Page-image reading of the scan; ordo-cited collect (scripts/ordo-compare.py collects)
+proper/st-boniface/lesson-iii,82762cd1980e,St. Benedict Breviary.pdf,,834-835,verified,gemini,2026-12-03,
 proper/st-callistus/collect,990f8895f35b,diurnal,,624,verified,codex,2026-09-05,Word-for-word after normalization
 proper/st-catherine-alexandria/collect,ff4bffd9b5a3,Ordo-2026-Suppl-Collects.pdf,"English Missal for the Laity (1933), p. 832",PDF p. 20,verified,claude,2026-09-29,Page-image comparison with the supplement transcription; corrected from the Vicariate Missal draft wording. Supersedes claude attestation citing the Vicariate Missal draft PDF p. 820.
 proper/st-cecilia/benedictus-antiphon,af8c0ad0700d,Monastic Diurnal.pdf,"Nov 22 St Cecilia, At Lauds, Ant. on Benedictus; PDF pages 710",666,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 666.
@@ -4759,6 +4818,7 @@ proper/st-clement-i/psalm-antiphon-3,899da7986f84,Monastic Diurnal.pdf,"Nov 23 S
 proper/st-clement-i/psalm-antiphon-4,b46ac4194402,Monastic Diurnal.pdf,"Nov 23 St Clement, At Lauds and the Hours, Ant. 4; PDF pages 711",667,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 667.
 proper/st-clement-i/psalm-antiphon-5,5197faf5b4eb,Monastic Diurnal.pdf,"Nov 23 St Clement, At Lauds and the Hours, Ant. 5; PDF pages 711",667,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 667.
 proper/st-columba-iona/collect,d4b4a293cbd9,Monastic Diurnal,"June 9, St Columba, Abbot",534–535,verified,codex,2026-09-16,Page-image reading with independent Claude Sonnet agreement; conclusion supplied by composer.
+proper/st-columba-iona/lesson-iii,d87a0a1693e4,St. Benedict Breviary.pdf,,835-836,verified,gemini,2026-12-03,
 proper/st-cuthbert/commemoration-collect,4fdc0e968c26,diurnal,,493,verified,codex,2026-09-03,Word-for-word after normalization
 proper/st-cyril-alexandria/collect,0b93aa232fe2,diurnal,,466,verified,codex,2026-09-03,Word-for-word after normalization
 proper/st-cyril-alexandria/lesson-iii,ad8900c852cf,St. Benedict Breviary.pdf,,715,verified,gemini,2026-12-03,
@@ -4859,6 +4919,7 @@ proper/st-gregory-great/responsory-vii,ed9124c0b5a2,St. Benedict Breviary.pdf,,7
 proper/st-gregory-great/responsory-viii,bbff0a276699,St. Benedict Breviary.pdf,,746-747,verified,gemini,2026-12-03,
 proper/st-gregory-great/responsory-x,6be216f05b5c,St. Benedict Breviary.pdf,,747,verified,gemini,2026-12-03,
 proper/st-gregory-great/responsory-xi,e13b74b9d109,St. Benedict Breviary.pdf,,748,verified,gemini,2026-12-03,
+proper/st-gregory-nazianzen/lesson-iii,6da81def6715,St. Benedict Breviary.pdf,,816-817,verified,gemini,2026-12-03,
 proper/st-helen/collect,594bd6fed864,diurnal,,591,verified,codex,2026-09-17,Independent page-image readings agree; cache monastic-diurnal/0635.png; comparison
 proper/st-hilary/lesson-iii,bea9d26a37be,St. Benedict Breviary.pdf,,695-696,verified,gemini,2026-12-03,
 proper/st-ignatius-antioch/lesson-iii,2df9822e0f3f,St. Benedict Breviary.pdf,,716,verified,gemini,2026-12-03,
@@ -5203,6 +5264,15 @@ proper/st-thomas-apostle/lesson-xii,d721c32fa0ce,St. Benedict Breviary.pdf,,694,
 proper/st-tikhon-moscow/collect,73527f186561,St Tikhon of Moscow supplement,"April 7, Saint Tikhon of Moscow, COLLECT (unnumbered)",,verified,codex,2026-09-16,Page-image reading by Codex agrees exactly with independent Claude Sonnet reading; Through cue omitted for generated conclusion. appointment: 2026 ordo p. 56.
 proper/st-timothy/lesson-iii,8dc2de872d45,St. Benedict Breviary.pdf,,707,verified,gemini,2026-12-03,
 proper/st-venantius/collect,2c2eba0aa44e,Ordo-2026-Suppl-Collects.pdf,"English Missal for the Laity (1933), pp. 622-623",PDF p. 10,verified,claude,2026-09-29,Page-image comparison with the supplement transcription; wording confirmed (both missals agree). Supersedes claude attestation citing the Vicariate Missal draft PDF pp. 679-680.
+proper/st-venantius/hymn-matins,58ef0bd00a80,Supplement 1.pdf,,97-98,verified,gemini,2026-12-03,
+proper/st-venantius/lesson-v,d3e25b6df1f6,Supplement 1.pdf,,94-95,verified,gemini,2026-12-03,
+proper/st-venantius/lesson-vi,bc2b9aa0482e,Supplement 1.pdf,,95,verified,gemini,2026-12-03,
+proper/st-venantius/lesson-vii,96de767bd403,Supplement 1.pdf,,96,verified,gemini,2026-12-03,
+proper/st-venantius/lesson-viii,c511092a584f,Supplement 1.pdf,,96-97,verified,gemini,2026-12-03,
+proper/st-venantius/responsory-v,78685b7d1276,Supplement 1.pdf,,95,verified,gemini,2026-12-03,
+proper/st-venantius/responsory-vi,d772d73049fc,Supplement 1.pdf,,95,verified,gemini,2026-12-03,
+proper/st-venantius/responsory-vii,412068f3ea12,Supplement 1.pdf,,96,verified,gemini,2026-12-03,
+proper/st-venantius/responsory-viii,5ab58ed13ba3,Supplement 1.pdf,,97,verified,gemini,2026-12-03,
 proper/transfiguration/benedictus-antiphon,e021dae35c4e,Monastic Diurnal.pdf,proper/transfiguration/benedictus-antiphon,583,verified,codex,2026-09-26,Direct page-image reading; normalized wording also agrees with independent Sonnet reading.
 proper/transfiguration/chapter-lauds,cfff82c372e7,Monastic Diurnal.pdf,proper/transfiguration/chapter-lauds,"582, 39",verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the codex attestation of 2026-09-26: Direct page-image reading; normalized wording matches the existing corpus. Chapter body and scripture reference read on the cited feast page; printed p.39 explicitly supplies the response after every Chapter.
 proper/transfiguration/chapter-none,8aae13b86c60,diurnal,,584,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the codex attestation of 2026-09-14: Word-for-word after normalization

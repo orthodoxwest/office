@@ -111,3 +111,74 @@
 [collect]
 # SOURCE: Full Vicariate Missal (Completed, Rough Draft), PDF pp. 679-680 (May 18, St Venantius, Collect)
 O God, who hast hallowed this day by the triumph of blessed Venantius, thy Martyr: graciously hear the prayers of thy people, and grant; that we who venerate his merits may imitate the constancy of his faith.
+
+[hymn-matins]
+# SOURCE: Supplement 1.pdf, pp. 97-98 (St. Venantius, Hymn)
+O Noble champion of the Lord!
+Well-armed against idolatry!
+For in thy fervent zeal for God
+Grim death had naught of fear for thee.
+
+When, bound with thongs, thy youthful form
+Thrown down, the rugged steep did tear,
+And jagged rock and rending thorn
+Thy young and tender flesh laid bare.
+
+Then, spent with toil, the savage crew,
+Now fainting, sinks with deadly thirst;
+And thou the Cross dost sign; and lo!
+From out of rock the waters burst.
+
+O saintly warrior-prince who thus
+Thy fierce tormenters couldst forgive;
+Pour thou the dew of grace on us,
+And bid our fainting spirits live.
+
+Praise to the Father, and the Son,
+And Holy Spirit, Three in One;
+O grant that, through thy Martyr's prayer,
+His blissful joy we all may share.
+
+[lesson-v]
+# SOURCE: Supplement 1.pdf, pp. 94-95 (St. Venantius, Lesson v)
+Venantius, of Camerino, being fifteen years old, was accused to Antiochus, who ruled Camerino under the Emperor Decian, of the christian religion, and appeared before the governor at the city gate: and he tested him for a long time with threats and promises, and then ordered him to be whipped and heavily chained: but being miraculously released from these by an Angel, he was afterwards burned with torches, and hung face down over a fire. Anastasius, the officer, was amazed at his constancy in his torments, and seeing him, released again by an Angel, walking in a white robe above the fire, he believed in Christ, was baptized by blessed Porphyrius the priest together with his family, and soon afterwards earned the palm of martyrdom with him.
+
+[responsory-v]
+# SOURCE: Supplement 1.pdf, p. 95 (St. Venantius, Responsory v)
+R. Light perpetual shall shine upon thy Saints, O Lord, * And an ageless eternity, alleluia, alleluia.
+V. Everlasting joy shall be upon their heads, they shall obtain joy and gladness.
+R. And an ageless eternity, alleluia, alleluia.
+
+[lesson-vi]
+# SOURCE: Supplement 1.pdf, p. 95 (St. Venantius, Lesson vi)
+But Venantius was brought before the governor, and tested by him again in vain, to make him desert the faith of Christ, and he was thrown into prison: where Attalus the herald was sent to tell him that he also had been a Christian, and had renounced that name because he knew that it was a vain invention of faith by which Christians gave up present things for an empty hope for the future. But the noble athlete of Christ, not unaware of the snares of the cunning enemy, utterly rejected the servant of the devil. So he was brought again to the governor, all his teeth were knocked out, his jaw was broken, and with these injuries, he was thrown into a dung pit. But being rescued by an Angel from there also, again he stood before a judge: who while Venantius was still speaking, fell from the judgment seat, and exclaiming these words, True is the God of Venantius; destroy our gods, he expired.
+
+[responsory-vi]
+# SOURCE: Supplement 1.pdf, p. 95 (St. Venantius, Responsory vi)
+R. Unto his servants, alleluia, * Shall God be gracious, alleluia.
+V. The Lord will avenge his people, and to his servants.
+R. Shall God be gracious, alleluia.
+
+[lesson-vii]
+# SOURCE: Supplement 1.pdf, p. 96 (St. Venantius, Lesson vii)
+When this was announced to the governor, immediately he ordered Venantius to be thrown to the lions: who, forgetting their natural ferocity, lay down at his feet. Meanwhile he instructed the populace in the Christian faith. So, he was taken from there and again put in prison. And when the next day Porphyrius reported to the governor, that he had seen in a dream peoples, whom Venantius was sprinkling with water, shining with a bright light, but the governor covered in deepest darkness, the angry governor commanded him to be beheaded instantly: then he ordered Venantius to be dragged through places covered in thorns and thistles until evening.
+
+[responsory-vii]
+# SOURCE: Supplement 1.pdf, p. 96 (St. Venantius, Responsory vii)
+R. Daughters of Jerusalem, come forth and behold the Martyrs with the diadems wherewith the Lord hath crowned them * In the day of solemnity and rejoicing, alleluia.
+V. For he hath made fast the bars of thy gates, and hath blessed thy children within thee.
+R. In the day of solemnity and rejoicing, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. In the day of solemnity and rejoicing, alleluia.
+
+[lesson-viii]
+# SOURCE: Supplement 1.pdf, pp. 96-97 (St. Venantius, Lesson viii)
+He was left half dead, but presented himself to the governor in the morning, and by his command was immediately cast down from a rock: but being divinely rescued from there also, again he was dragged through rough places for a mile: and there, the soldiers being parched with thirst, in a nearby enclosed valley, when Venantius had made the sign of the Cross, waters gushed forth from the rock, in which also he left the print of his knee, as even now may be seen in his Church. Moved by that miracle, many believed in Christ: and the governor commanded them all to be beheaded together with Venantius on the spot. At that moment there was such great lightning and earthquake, that the governor fled; but a few days later, not having been able to escape divine justice, he met a most shameful death. Meanwhile the Christians buried the bodies of Venantius and the others in an honorable place, and they are preserved to this day in the said Church of S. Venantius at Camerino.
+
+[responsory-viii]
+# SOURCE: Supplement 1.pdf, p. 97 (St. Venantius, Responsory viii)
+R. The righteous shall rejoice in the Lord, and put his trust in him, * And all they that are true of heart shall rejoice, alleluia, alleluia.
+V. Be glad, O ye righteous, and rejoice in the Lord.
+R. And all they that are true of heart shall rejoice, alleluia, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And all they that are true of heart shall rejoice, alleluia, alleluia.

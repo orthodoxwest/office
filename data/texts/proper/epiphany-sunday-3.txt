@@ -9,3 +9,40 @@ Lord, if thou wilt, * thou canst make me clean: then saith Jesus, I will; be tho
 [benedictus-antiphon]
 # SOURCE: Antiphons on the Benedictus for Sunday Lauds Throughout the Year.docx, p. 1 (Cum descentisset)
 When Jesus * was come down from the mountain, behold there came a leper and worshipped him, saying, Lord, if thou wilt, thou canst make me clean. And Jesus put forth his hand and touched him, saying: I will; be thou clean.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, pp. 257-258 (III Sunday after the Epiphany, Lesson v)
+~From the Exposition by S. Augustine, Bishop, on the Epistle to the Galatians, Preface
+This was the reason for the Apostle writing to the Galatians: to make them realize that the grace of God had so wrought in them that they were no longer under the law. For when the grace of the Gospel had been preached to them, there were not lacking certain of the party of the circumcision, Christians by name, who yet possessed not in themselves the benefits of that grace: these men still wished to live under the yoke of the law, which the Lord God had imposed because of those who served sin and not for the sake of the followers after righteousness, in other words, the law was a means of bringing their sins to light, not of taking them away. Nothing takes away sin, save only the grace of faith, which works by love.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 257-258 (III Sunday after the Epiphany, Lesson vi)
+The Galatians had been established in this grace, but the circumcision party wished them to be established by coming under the yoke of the law, asserting that the Gospel profited them nothing unless they would be circumcised and undergo the rest of the outward observance of the Jew's religion.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 257-258 (III Sunday after the Epiphany, Lesson vii)
+Because of this, the Galatians began to entertain doubts concerning the Apostle Paul, by whom they had had the Gospel preached to them, because his doctrine was not the same as that of the other Apostles, who insisted on submission to the Jewish law.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 257-258 (III Sunday after the Epiphany, Lesson viii)
+The same issue is raised in the Epistle to the Romans: however, there is this difference: in the Epistle to the Romans, the Apostle ends the contention and settles the strife that had arisen between the Jews on the one side and the believing Gentiles on the other: the Jews considered that the Gospel had been given to them as due reward for their merits in observing the law, and they grudged this reward being given to the uncircumcised on the grounds that they had not earned it: the Gentiles maintained that they were more deserving than the Jews, who were the murderers of the Lord. But in the Epistle to the Galatians, the Apostle is writing to those who had already been influenced by the authority of those belonging to the Jewish party, and who were being forced into observance of the law.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, pp. 258-259 (III Sunday after the Epiphany, Lesson ix)
+!Matt. 8:1, 2
+When Jesus was come down from the mountain, great multitudes followed him. And, behold, there came a leper and worshipped him.
+
+~Homily by S. Jerome, Priest, Comm. on Matt. 8, Ch. 1
+When the Lord came down from the mountain, multitudes met him, for they were not able to climb to the heights. And the first to meet him was a leper, for he could not yet, with his leprosy, hear upon the mountain the Saviour's manifold discourse. And note: he was the first person specially mentioned as healed. The second, was the centurion's servant: the third Peter's mother-in-law suffering from fever, in Capernaum: in the fourth place those who met him troubled by an evil spirit, their spirits he cast out with a word: and also he healed all that were sick.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, pp. 258-259 (III Sunday after the Epiphany, Lesson x)
+And behold, a leper, coming to him worshipped him saying, It is right that after the preaching and teaching there should be offered occasion for a sign, that by virtue of a miracle the sermon now over may be confirmed among the hearers. Lord, if thou wilt, thou canst make me clean. He who asks the will, doubts not the power.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 258-259 (III Sunday after the Epiphany, Lesson xi)
+And Jesus put forth his hand and touched him, saying, I will; be thou clean. As the Lord put forth his hand, immediately the leprosy fled. Consider also how lowly and without arrogance is the reply. He (the leper) had said, If thou wilt. The Lord replied, I will. He had first said, Thou canst make me clean; the Lord continues and says, Be thou clean. We must not therefore, as many of the Latinists think, join the words together and read, I will make thee clean; but take them separately, so that first he says I will; then he commands, Be thou clean.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 258-259 (III Sunday after the Epiphany, Lesson xii)
+And Jesus saith unto him, See thou tell no man. And truly what need was there to boast in speech of that which he plainly showed in his body? But go thy way, show thyself to the priest. For divers reasons he sends him to the priests. For it was enjoined in the law that those who had been cleansed of leprosy should offer gifts to the priests. Secondly, that those who say that the leper was cleansed should either believe on the Saviour, or not believe. If they believed, they would be saved: if they did not believe, they would be without excuse: and also, lest he should seem to be breaking the law, a charge often brought against him.

@@ -94,3 +94,59 @@ O God, who makest us glad through the merits and intercession of blessed Barnaba
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 837 (S. Barnabas, Lesson i)
+!Acts 13:43-45
+Now when the congregation was broken up, many of the Jews and religious proselytes followed Paul and Barnabas: who, speaking to them, persuaded them to continue in the grace of God. And the next sabbath day came almost the whole city together to hear the word of God. But when the Jews saw the multitudes, they were filled with envy, and spake against those things which were spoken by Paul; contradicting and blaspheming.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 837 (S. Barnabas, Lesson ii)
+!Acts 13:46, 47
+Then Paul and Barnabas waxed bold, and said; It was necessary that the word of God should first have been spoken to you: seeing ye put it from you, and judge yourselves unworthy of everlasting life, lo, we turn to the Gentiles. For so hath the Lord commanded us, saying, I have set thee to be a light of the Gentiles, that thou shouldest be for salvation unto the ends of the earth.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 837 (S. Barnabas, Lesson iii)
+!Acts 13:48-52
+And when the Gentiles heard this, they were glad, and glorified the word of the Lord: and as many as were ordained to eternal life believed. And the word of the Lord was 'published throughout all the region. But the Jews stirred up the devout and honourable women, and the chief men of the city, and raised persecution against Paul and Barnabas, and expelled them out of their coasts. But they shook off the dust of their feet against them, and came unto Iconium. And the disciples were filled with joy, and with the Holy Ghost.
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 837 (S. Barnabas, Lesson iv)
+!Acts 14:1-3
+And it came to pass in Iconium, that they went both together into the synagogue of the Jews, and so spake, that a great multitude both of the Jews and also of the Greeks believed. But the unbelieving Jews stirred up the Gentiles, and made their minds evil affected against the brethren. Long time therefore abode they speaking boldly in the Lord, which gave testimony unto the word of his grace, and granted signs and wonders to be done by their hands.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, pp. 837-838 (S. Barnabas, Lesson v)
+Joses, who by the Apostles was surnamed Barnabas, (which is, being interpreted, The son of consolation,) a Levite, and of the country of Cyprus, having land, sold it, and brought the money, and laid it at the apostles' feet. When Paul after his conversion, was come to Jerusalem, the disciples were all afraid of him, but Barnabas took him, and brought him to the apostles. When tidings that a great number believed and turned unto the Lord came unto the ears of the church which was in Jerusalem, they sent forth Barnabas, that he should go as far as Antioch. Who, when he came, and had seen the grace of God, was glad, and exhorted them all, that with purpose of heart they would cleave unto the Lord. For he was a good man, and full of the Holy Ghost and of faith: and much people was added unto the Lord.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 838 (S. Barnabas, Lesson vi)
+Then departed Barnabas to Tarsus, for to seek Saul: and when he had found him, he brought him unto Antioch. And it came to pass, that a whole year they assembled themselves with the church, and taught much people. And the disciples were called Christians first in Antioch. And in these days came prophets from Jerusalem unto Antioch. And there stood up one of them named Agabus, and signified by the Spirit that there should be a great dearth throughout all the world: which came to pass in the days of Claudius Cæsar. Then the disciples, every man according to his ability, determined to send relief unto the brethren which dwelt in Judaea: which also they did, and sent it to the elders by the hands of Barnabas and Saul. And Barnabas and Saul returned from Jerusalem, when they had fulfilled their ministry, and took with them John, whose surname was Mark.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 838 (S. Barnabas, Lesson vii)
+Now there were in the church that was at Antioch certain prophets and teachers with Paul and Barnabas, and as they ministered to the Lord, and fasted, the Holy Ghost said, Separate me Barnabas and Saul for the work whereunto I have called them. And when they had fasted and prayed, and laid their hands on them, they sent them away. So they, being sent forth by the Holy Ghost, departed unto Seleucia; and from thence they sailed to Cyprus. And they travelled through many cities and territories round about, preaching the Gospel with great gain to those that heard them.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 838 (S. Barnabas, Lesson viii)
+At length Barnabas separated from Paul, and took Mark, and sailed unto Cyprus. There, on June 11, about the time of the seventh year of Nero, Barnabas added the crown of martyrdom to the glory of the apostolate. During the reign of the emperor Zeno his body was found in the island of Cyprus, and on his breast was a copy of S. Matthew's Gospel, written in Barnabas' own hand.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 839 (S. Barnabas, Lesson ix)
+!John 15:12
+Jesus said unto his disciples: This is my commandment, That ye love one another, as I have loved you.
+
+~Homily by S. John Chrysostom, Hom. 77 on Matt.
+Seest thou that the love of God is intertwined with our own, and connected like a sort of chain? Wherefore it sometimes saith that there are two commandments, sometimes only one. For it is not possible that the man who hath taken hold on the first should not possess the second also.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 839 (S. Barnabas, Lesson x)
+For at one time he said, On this the Law and Prophets hang; and at another, Whatsoever ye would that men should do to you, do ye even so to them, for this is the Law and the Prophets. And, Love is the fulfilling of the Law. Which he saith also here; for if to abide proceeds from love, and love from the keeping of the commandments, and the commandment is that we love one another, then the abiding in God proceeds from love towards each other.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 839 (S. Barnabas, Lesson xi)
+And he doth not simply speak of love, but declareth also the manner, As I have loved you. Again he sheweth that his very departure was not of hatred but of love; as though he said, So that I ought rather to be admired on this account, for I lay down my life for you. Yet nowhere doth he say this in these words, but in a former place, by sketching the best shepherd, and here by exhorting them, and by shewing the greatness of his love, and himself, who he is.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 839 (S. Barnabas, Lesson xii)
+But wherefore doth he everywhere exalt love? Because this is the mark of the disciples, this the bond of virtue. On this account Paul saith such great things of it, as being a genuine disciple of Christ, and having had experience of it.
