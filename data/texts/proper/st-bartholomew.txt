@@ -94,3 +94,39 @@ Almighty everlasting God, who hast given unto us the holy and reverend joy of th
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 962 (S. Bartholomew, Lesson v)
+Bartholomew the Apostle was a Galilean. He came to India, the land appointed to him for preaching the Gospel of Jesus Christ, and he preached to the peoples there concerning the coming of the Lord Jesus Christ, according to the Gospel of S. Matthew.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 962 (S. Bartholomew, Lesson vi)
+When he had converted many to Jesus Christ in that region, and had endured many sufferings and hardships, he came into Greater Armenia. There he converted to the Christian Faith King Polymias with his wife and the inhabitants of twelve cities.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 962 (S. Bartholomew, Lesson vii)
+On this account he incurred such great ill-will of the priests of that nation, that they stirred up Astyages, brother of the king, against the Apostle; he ordered him to be flayed alive and then beheaded; by which martyrdom the Apostle gave back his soul to God.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 962 (S. Bartholomew, Lesson viii)
+His body was buried at Albanopolis, a city in Greater Armenia, where he met his passion. It was later translated to the island of Lipari, and from thence to Benevento. It was finally brought to Rome by the emperor Otto III, and placed in the Church dedicated to God in Bartholomew’s name on the island on the Tiber.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 962-963 (S. Bartholomew, Lesson ix)
+!Luke 22:24
+There was a strife among them, which of them should be accounted the greatest.
+
+~Homily by S. Cyril of Alexandria
+For the disciples had given way to a human infirmity, and were contending with one another, who of them is the chief, and superior to the rest. But even this arose, and was recorded for our benefit, that that which happened to the holy apostles may prove a reason for humility in us. For Christ immediately rebukes the malady, and like a vigorous physician cut away, by an earnest and deep-reaching commandment, the passion which had sprung up among them.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 963 (S. Bartholomew, Lesson x)
+Now it was from an unprofitable love of glory, the root of which is pride, that this vain and senseless ambition had, so to speak, shot up. For so to feel is highly worthy of the saints, and renders them glorious, and makes our piety to God more worthy of honour: it tears the net of the devil’s malice, and breaks his manifold snares, and rescues us from the pitfalls of depravity: and finally, it perfects us in the likeness of Christ the Saviour of us all.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 963 (S. Bartholomew, Lesson xi)
+And when Christ thus speaks, who can be so obdurate and unyielding as not to cast away all vaingloriousness, and banish from his mind the love of empty honour? For He Who is ministered to by the whole creation of rational and holy beings; Who is lauded by the seraphim; Who is tended by the services of the universe; He Who is the equal of God the Father in His throne and kingdom; taking a servant’s place, washed the holy apostles’ feet.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 963 (S. Bartholomew, Lesson xii)
+Let us therefore avoid the love of vainglory, and deliver ourselves from the blame attached to the desire of chieftainship. For so to act makes us like to Him Who submitted to empty Himself for our sakes, rather let our exaltation consist in humility, and our glorying in not loving glory; and let our desire be set upon those things which are well-pleasing to God, while we bear in mind what the wise man says to us, “The greater you are, humble yourself the more, and you shall find grace before the Lord.” For He rejects the proud, and counts the boastful as His enemies, but crowns with honours the meek and lowly in mind.

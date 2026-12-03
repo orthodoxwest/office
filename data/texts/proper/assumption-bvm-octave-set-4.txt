@@ -1,0 +1,21 @@
+[lesson-i]
+# SOURCE: Supplement 1.pdf, p. 165 (Day 5 of the Octave of the Assumption, Lesson i)
+~Sermon by S. John Damascene, Discourse 2 on the Dormition of the Theotokos
+near the end What shall we answer the tomb? Thou hast indeed rich and abiding grace, but divine power is not restricted by place, neither is the Mother of God's working. If it were confined to the tomb alone, few would be the richer. Now is it freely distributed in all parts of the world. Let us then make our memory serve as a storehouse of God's Mother. How shall this be? She is a virgin and a lover of virginity. She is pure and a lover of purity. If we purify our mind with the body, we shall possess her grace.
+
+[lesson-ii]
+# SOURCE: Supplement 1.pdf, p. 165 (Day 5 of the Octave of the Assumption, Lesson ii)
+She shuns all impurity and impure passions. She has a horror of intemperance, and a special hatred for fornication. She turns from its allurements as from the progeny of serpents. She looks upon all sin as death-inflicting, rejoicing in all good. Contraries are cured by contraries. She delights in fasting and continence and spiritual canticles, in purity, virginity, and wisdom. With these she is ever at peace, and takes them to her heart. She embraces peace and a meek spirit, and love, mercy, and humility as her children.
+
+[lesson-iii]
+# SOURCE: Supplement 1.pdf, p. 165 (Day 5 of the Octave of the Assumption, Lesson iii)
+In a word, she grieves over every sin, and is glad at all goodness as if it were her own. If we turn sway from our former sins in all earnestness, and love goodness with all our hearts, and make it our constant companion, she will frequently visit her servants, bringing all blessings with her, Christ her Son, the King and Lord who reigns in our hearts. To him be glory, praise, honor, power and magnificence, with the eternal Father and the Holy Spirit, now and for ever.
+
+[responsory-i]
+@use proper/assumption-bvm/responsory-i
+
+[responsory-ii]
+@use proper/assumption-bvm/responsory-ii
+
+[responsory-iii]
+@use proper/assumption-bvm/responsory-iii

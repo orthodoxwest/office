@@ -1,0 +1,21 @@
+[lesson-i]
+# SOURCE: Supplement 1.pdf, p. 156-158 (Day 3 of the Octave of the Assumption, Lesson i)
+~From S. Augustine, Bishop, Tractate 27 on John
+Brethren, we are certain, that all we, who are in the body of the Lord, and abide in him, as he also abides in us, must needs live among the wicked in this world until the end: not, I mean, among those wicked men, who blaspheme Christ: for they are now rarely found, who blaspheme with their tongues; but many with their lives. So it is necessary that we live amongst them until the end. But what is it that he says, He that abideth in me, and I in him? What is it, but what the Martyrs heard: He that endureth unto the end shall be saved?
+
+[lesson-ii]
+# SOURCE: Supplement 1.pdf, p. 156-158 (Day 3 of the Octave of the Assumption, Lesson ii)
+How did Saint Lawrence, whose feast day we celebrate today, abide in him? He abode unto temptation, he abode unto the tyrant's interrogation, he abode unto most bitter threatening, he abode unto death. It is too little; he abode unto cruel torture. For he was not killed speedily, but was tormented in the fire. He was permitted to live long: nay, he was not permitted to live long, but compelled to die slowly.
+
+[lesson-iii]
+# SOURCE: Supplement 1.pdf, p. 156-158 (Day 3 of the Octave of the Assumption, Lesson iii)
+Therefore in that long death, in those torments, because he had well eaten and well drunk, as it were satisfied by that banquet, and inebriated with that cup, he did not feel the torments. And the holy martyr Xystus, whose day we celebrated the fifth day ago, said to him: Grieve not, my son, (for he was a Bishop, the other a Deacon) grieve not, he said, after three days thou shalt follow me.
+
+[responsory-i]
+@use proper/assumption-bvm/responsory-i
+
+[responsory-ii]
+@use proper/assumption-bvm/responsory-ii
+
+[responsory-iii]
+@use proper/assumption-bvm/responsory-iii

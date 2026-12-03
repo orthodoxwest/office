@@ -184,3 +184,135 @@ R. Wherein the King of kings sitteth upon a starry throne.
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 943 (Assumption B.V.M., Lesson i)
+!Cant. 1:2-17
+Let him kiss me with the kisses of his mouth: for thy love is better than wine. Because of the savour of thy good ointments thy name is as ointment poured forth, therefore do the virgins love thee. Draw me, we will run after thee: the king hath brought me into his chambers: we will be glad and rejoice in thee, we will remember thy love more than wine: the upright love thee.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 943-944 (Assumption B.V.M., Lesson ii)
+I am black, but comely, O ye daughters of Jerusalem, as the tents of Kedar, as the curtains of Solomon. Look not upon me, because I am black, because the sun hath looked upon me: my mother’s children were angry with me; they made me the keeper of the vineyards; but mine own vineyard have I not kept. Tell me, O thou whom my soul loveth, where thou feedest, where thou makest thy flock to rest at noon: for why should I be as one that turneth aside by the flocks of thy companions?
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 944 (Assumption B.V.M., Lesson iii)
+If thou know not, O thou fairest among women, go thy way forth by the footsteps of the flock, and feed thy kids beside the shepherds’ tents. I have compared thee, O my love, to a company of horses in Pharaoh’s chariots. Thy cheeks are comely with rows of jewels, thy neck with chains of gold. We will make thee borders of gold with studs of silver.
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 944 (Assumption B.V.M., Lesson iv)
+While the king sitteth at his table, my spikenard sendeth forth the smell thereof. A bundle of myrrh is my well-beloved unto me; he shall lie all night betwixt my breasts. My beloved is unto me as a cluster of camphire in the vineyards of Engedi. Behold, thou art fair, my love; behold, thou art fair; thou hast dove’s eyes. Behold, thou art fair, my beloved, yea, pleasant: also our bed is green. The beams of our house are cedar, and our rafters of fir.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 944-945 (Assumption B.V.M., Lesson v)
+~Sermon by S. John Damascene, On the Falling Asleep of the Holy Mother of God
+To-day the holy and life-containing ark of the living God, who conceived the Creator in her womb, comes to rest in the temple of God that is not made with hands. David, her ancestor, dances with all his might, while Angel choirs make melody, Archangels honour her, Virtues glorify her, Principalities rejoice, powers are in gladness, Dominations are joyful, Thrones keep feast-day, Cherubim praise her, and Seraphim shew forth her glory.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 945 (Assumption B.V.M., Lesson vi)
+To-day the Eden of the second Adam became a living paradise, wherein our condemnation is annulled, wherein the Tree of Life is planted, wherein our nakedness has been truly hidden. To-day the spotless Virgin, who was never stained by any earthly sin, but was nourished on thoughts of heaven, returns not to the earth; but, since her soul was heaven-filled, in heaven is she brought to rest.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 945 (Assumption B.V.M., Lesson vii)
+For how can she, in whom was the true Life of all things, ever taste of death? Yet she obeyed the law ordained by him whom she bore, and as a daughter of the first Adam, submitted to the ancient sentence (for even her Son, who is Life Itself, did not refuse it); but as Mother of the living God she merited to be brought unto him. Eve, who consented to the serpent’s suggestion, was condemned to travail in pain, and to the sentence of death, and was borne to the depths of hell.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 945-946 (Assumption B.V.M., Lesson viii)
+But the Virgin is truly blessed. The Virgin who inclined her ear to the Word of God and was filled by the Holy Ghost; who at the message of the Archangel, without stain or spot of sin conceived the Son of God and brought forth without pain, and consecrated herself wholly to the service of God, how could corruption invade that body in which Life itself had been received? For her was prepared a straight, smooth and simple pathway to heaven. For, Where I am, there shall my servant be also, said Christ, the Truth and the Life; how much more should his Mother be there also?
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 946 (Assumption B.V.M., Lesson ix)
+!Luke 10:38
+Jesus entered into a certain village: and a certain woman named Martha received him into her house.
+
+~Homily by S. Augustine, Bishop, Sermon 104, on S. Luke's Gospel Ch. 10 v. 38
+When the holy Gospel was read, we heard that the Lord was given hospitality by a devout woman, and that she was called Martha. And when she was occupied in the duties of serving, her sister was sitting at the Lord’s feet, and listening to his words. The former was working, the latter was at ease: the former was expending, the latter was receiving.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 946 (Assumption B.V.M., Lesson x)
+Martha, however, encumbered about with much serving and activity, petitioned the Lord, and complained of her sister, because she was not helping her to serve. But the Lord answered Martha on Mary’s behalf, and he who had been petitioned to condemn her became her advocate. Martha, he said, thou art careful and troubled about many things: but one thing is needful; and Mary hath chosen that good part which shall not be taken away from her.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 946-947 (Assumption B.V.M., Lesson xi)
+We have heard the petition of the plaintiff, and the sentence of the judge. This sentence answered the plaintiff, and protected the defendant; for Mary was intent on the Lord’s sweet words. Martha was intent on how to serve the Lord’s meal. A banquet was prepared for the Lord by Martha, at which banquet Mary was already being regaled.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 947 (Assumption B.V.M., Lesson xii)
+Then, while Mary was sitting still, listening to those so sweet words, and so intently feeding on them in her heart, might we not well imagine that when her sister petitioned the Lord, he would say, Get up and help your sister? For she was remaining wondrously still; because the mind is greater than the stomach. She was exonerated, she remained even more at peace. How was she exonerated? Let us pay attention, let us take notice, let us examine into this as much as we can, so that we too may be fed.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 943 (Assumption B.V.M., Responsory i)
+R. I saw her, when fair as a dove, she winged her flight above the rivers of waters. The priceless odours of her perfumes hung heavy in her garments. * She was as the flower of roses in the spring of the year, as lilies by the rivers of waters.
+V. Who is this that cometh up out of the wilderness like pillars of smoke, perfumed with myrrh and frankincense?
+R. She was.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 944 (Assumption B.V.M., Responsory ii)
+R. I was exalted like a cedar in Lebanon, and as a cyprus tree upon the mountains of Hermon: like the best myrrh, * I yielded a pleasant odour.
+V. Like cinnamon and sweet balsam.
+R. I yielded.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 944 (Assumption B.V.M., Responsory iii)
+R. Who is she that goeth forth as the sun? comely as Jerusalem? * The daughters of Sion saw her and called her blessed, the queens also, and they praised her.
+V. She was as the flower of roses in the spring of the year, and lilies by the rivers of waters.
+R. The daughters.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 944 (Assumption B.V.M., Responsory iv)
+R. Thou art beloved of the Lord above all health and beauty, and art worthy to be called the Queen of Heaven: * The choirs of Angels, our companions and fellow-citizens, rejoice.
+V. For without compare, thou alone among women wast pleasing unto Christ.
+R. The choirs.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. The choirs.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 945 (Assumption B.V.M., Responsory v)
+R. When he beheld the daughter of Jerusalem adorned with her jewels, the King had pleasure in her beauty: * The daughters of Sion saw her, and praised her, and called her blessed, saying, Thy Name is as ointment poured forth.
+V. Upon thy right hand did stand the queen in a vesture of gold, wrought about with divers colours.
+R. The daughters.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 945 (Assumption B.V.M., Responsory vi)
+R. All generations shall call me blessed, * For he that is mighty hath done to me great things; and holy is his Name.
+V. And his mercy is on them that fear him, from generation to generation.
+R. For he.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 945 (Assumption B.V.M., Responsory vii)
+R. Blessed art thou, O Virgin Mary, who hast borne the Lord, the Creator of the world. * Thou hast borne him who made thee, and thou remainest a virgin for ever.
+V. Hail Mary, full of grace, the Lord is with thee.
+R. Thou hast.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 945-946 (Assumption B.V.M., Responsory viii)
+R. She is beautiful among the daughters of Jerusalem, even as thou hast seen her full of love and joy, * In her chambers and in the gardens of spices.
+V. This is she who cometh up from the wilderness, flowing with delights.
+R. In her.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. In her.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 946 (Assumption B.V.M., Responsory ix)
+R. Full of grace are thy lips: * Because God hath blessed thee for ever.
+V. All thy garments smell of myrrh, aloes, and cassia, out of the ivory palaces, whereby they have made thee glad. King’s daughters were among thy honourable women.
+R. Because.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 946 (Assumption B.V.M., Responsory x)
+R. Blessed art thou, O Virgin Mary, Mother of God, for thou hast believed the Lord: there hath been a performance in thee of those things which were told thee: behold, thou art exalted above choirs of Angels. * Intercede for us to the Lord.
+V. Hail, Mary, full of grace, the Lord is with thee.
+R. Intercede.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 947 (Assumption B.V.M., Responsory xi)
+R. On this day the Virgin Mary went up into heaven: rejoice, * Because she reigneth with Christ for ever and ever.
+V. Mary is taken up into heaven: the Angels triumph, exalting and blessing the Lord.
+R. Because.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 947 (Assumption B.V.M., Responsory xii)
+R. Happy indeed art thou, O holy Virgin Mary, and worthy of all praise: * For from thee hath arisen the Sun of Righteousness, Christ our God.
+V. Pray for the people, entreat for the clergy; intercede for all womankind vowed unto God. May all acknowledge the help of thy prayer, who celebrate thy holy Assumption.
+R. For from.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Christ our.

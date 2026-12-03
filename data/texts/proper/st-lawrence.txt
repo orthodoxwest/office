@@ -117,3 +117,118 @@ R. Who by the sign of the Cross enlightened the blind.
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 937 (S. Laurence, Lesson v)
+~Sermon by S. Leo the Great, Sermon 85: On the Birthday of S. Laurence
+When the power of the heathen was raging against Christ’s chosen members, and was especially seeking out those in priestly orders, the wicked persecutor bore down on the Levite Laurence, who was pre-eminent in distributing the Church’s substance, as well as in ministering the sacraments; the persecutor promised himself a two-fold booty from one man, for if he could make him hand over the holy funds, he would also make him an apostate from the true religion.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 937-938 (S. Laurence, Lesson vi)
+This man, then, was furnished with a double motive, greed for money, and hatred of the truth: avarice, for he would seize the treasure, wickedness, for he would rob Christ. He orders the spotless minister of the sanctuary to bring him the Church’s wealth, which he so greedily desires. The most chaste Levite, to show him where that treasure lay, brought him a great crowd of the holy poor, on whose food and clothing he had invested those resources so that they could never be lost; for they were all the more safe, for the holy way in which they had been spent.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 938 (S. Laurence, Lesson vii)
+Thus frustrated, the robber rages, and seething with hatred for a religion which had appointed such use for wealth, he tries to steal a higher treasure from him in whose hands he found no money; he attempts to rob him of that wealth which made him rich in holiness. He orders Laurence to renounce Christ, and prepares fearful tortures to overcome the Levite’s most steadfast strength of soul when the first tortures are of no avail worse ones follow. He orders his lacerated limbs, cut by many stripes, to be roasted over a fire; so that the torture should be more severe and the suffering prolonged, his body was to be turned from side to side on the gridiron, the bars of which were themselves burning hot by reason of the slow fire beneath.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 938 (S. Laurence, Lesson viii)
+O raging cruelty, gaining nothing, obtaining nothing! That which can die is withdrawn from thy tortures, and Laurence goes forth to heaven, while thou failest with thy flames. The love of Christ could not be overcome by flames. The fire which licked around him was slower than that which burned within. Thou didst rage, O persecutor of a martyr; thou didst rage, and by increasing his tortures thou didst help him to his palm. For what could thy imagination find that was not conducive to the victor’s glory, when the very instruments of torture turned to the honour of his triumph? Let us rejoice, therefore, with spiritual joy, beloved brethren, and in the most happy end of this illustrious man let us glory in the Lord, who is wonderful in his Saints, in whom he hath given us both help and example. He hath thus made his glory to shine throughout the world, that from the rising up of the sun unto the going down of the same, amidst the shining brightness of the Levitical lights, as Jerusalem is made glorious by Stephen, so Rome is made illustrious by Laurence.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 939 (S. Laurence, Lesson ix)
+!John 12:24
+Jesus said unto his disciples, Verily, verily, I say unto you, Except a corn of wheat fall into the ground and die, it abideth alone.
+
+~Homily by S. Augustine, Bishop, Hom. 51 on John
+He meant himself. That was the corn of wheat that must be mortified and multiplied: mortified by the Jews, multiplied by the faith of the nations. But now, exhorting men to follow in the footsteps of his Passion: He that loveth, says he, his life, shall lose it. Which may be understood in two ways. He that loveth, shall lose: that is, If thou lovest, lose: if thou desirest to keep life in Christ, fear not death for Christ.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 939 (S. Laurence, Lesson x)
+Also in another way: He that loveth his life shall lose it. Love not, lest thou lose: love it not in this life, lest thou lose it in life eternal. But this that I have put last seems more agreeable to the mind of the Gospel, for the Lord goes on to say: And he that hateth his life in this world shall keep it unto life eternal. Therefore in what was said above, He that loveth (in this world;) the same, of course, shall lose it. But he that hateth it, of course, in this world, the same shall keep it unto life eternal.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 939 (S. Laurence, Lesson xi)
+A great and marvellous thought, how to love one’s own soul should be to lose it: and to hate it, not to lose it! If thou hast loved it ill, then hast thou hated; if hated, well, thou hast loved. Happy they that hate their souls, to the keeping thereof, that they may not lose them by the loving thereof. But heed lest there steal upon thee a wish to make away with thyself, while thou takest it in that sense, that it is thy duty to hate thine own life in this world.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 940 (S. Laurence, Lesson xii)
+For hence certain malignant and perverse men, who are in their own persons a more cruel and wicked sort of murderers, give themselves to the flames, choke themselves in the waters, dash themselves in pieces by casting themselves headlong, and perish. Christ taught not this: nay, when the devil suggested that he should cast himself headlong, he answered, Get thee behind me, Satan: it is written, Thou shalt not tempt the Lord thy God. But to Peter he said, signifying by what death he should glorify God: When thou wast young, thou girdest thyself, and walkest whither thou wouldest: but when thou shalt be old, another shalt gird thee, and carry thee whither thou wouldest not. Where he hath said expressly enough, that not by himself, but by another must that man be put to death, who would follow in Christ’s footsteps.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 935 (S. Laurence, Responsory i)
+R. The Levite Laurence hath wrought a pious work, who by the sign of the cross enlightened the blind, * And distributed to the poor the riches of the Church.
+V. He hath dispersed abroad, he hath given to the poor, his righteousness endureth for ever.
+R. And.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 935 (S. Laurence, Responsory ii)
+R. My son, fear not, for I am with thee, saith the Lord. * Though thou pass through fire, thou shalt not be burned, neither shall the smell of burning be upon thee.
+V. I will deliver thee out of the hand of the wicked, and redeem thee from the hand of the strong.
+R. Though.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 936 (S. Laurence, Responsory iii)
+R. They laid him on the gridiron, and stretched out his limbs: Christ’s Levite mocked those who brought fuel: * Blessed Laurence, Martyr of Christ, intercede for us.
+V. The darkness is no darkness with me, but the night is as clear as the day.
+R. Blessed.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 936 (S. Laurence, Responsory iv)
+R. Blessed Laurence said: I have offered myself as a sacrifice * In the odour of sweetness.
+V. Rejoice greatly, for I have been counted worthy to be made a burnt-offering for Christ.
+R. In the.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. In the.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 937 (S. Laurence, Responsory v)
+R. Father, whither goest thou without thy son? Holy priest, where dost thou go without a deacon? * It hath never been thy use to offer sacrifice without a minister.
+V. What, therefore, in me hath displeased thee, father? Hast thou ever found me unworthy? Make trial, if he, to whom thou hast entrusted the ministration of the Lord’s Blood is indeed a worthy servant.
+R. It hath.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 937-938 (S. Laurence, Responsory vi)
+R. Holy Father, leave me not, for I have already spent the treasures which thou gavest me. * I do not leave thee, my son, nor forsake thee, but a sterner struggle awaits thee for the faith of Christ.
+V. We, as old men, are given an easier race to run, but for thee in youth there is kept a more glorious triumph over the tyrant: in three days time thou, the Levite, wilt follow me, the Priest.
+R. I do.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 938 (S. Laurence, Responsory vii)
+R. Blessed Laurence cried, saying: I worship my God, and him only do I serve. * And therefore I fear not your tortures.
+V. The darkness is no darkness with me, but the night is as clear as the day.
+R. And therefore.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 938 (S. Laurence, Responsory viii)
+R. The deacon Laurence was counted worthy to be a burnt-offering, and while he was burning he did not deny the Lord: * Therefore he was made a sacrifice of praise.
+V. When he was laid on the gridiron he did not deny God; and at the touch of the fire he confessed Christ.
+R. Therefore.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Therefore.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 939 (S. Laurence, Responsory ix)
+R. Upon the gridiron I denied thee not, O God: * And, tried by fire, I acknowledged thee to be the Lord Jesus Christ.
+V. Thou hast proved and visited mine heart in the night season.
+R. And, tried.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 939 (S. Laurence, Responsory x)
+R. O Hippolytus, if thou believest in the Lord Jesus Christ, * I both show thee treasures, and promise thee eternal life.
+V. Blessed Laurence said unto Hippolytus: If thou believest in the Lord Jesus Christ.
+R. I both.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 939 (S. Laurence, Responsory xi)
+R. Blessed Laurence said: Know, wretched man, how great is the power of the Lord: * For these coals do not cause me pain, but are cold to me.
+V. See, thou hast roasted me on one side, turn me and eat.
+R. For these.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 940 (S. Laurence, Responsory xii)
+R. Rejoice greatly, for I have been counted worthy to be made a burnt-offering for Christ: when I was accused, I did not deny Christ, when I was questioned, I confessed his Name. * I have been burned, thanks be to God.
+V. I have offered myself to God as a sacrifice in the odour of sweetness.
+R. I have.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. I have.
