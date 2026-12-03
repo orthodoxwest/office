@@ -9,3 +9,23 @@ As Jesus passed through * a certain village, there met him ten men that were lep
 [magnificat-antiphon]
 # SOURCE: monastic diurnal, p. 436 (XIII Sunday after Pentecost)
 And one of them, * when he saw that he was healed, turned back, and with a loud voice glorified God, alleluia.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 654 (XIV Sunday after Trinity / XIII after Pentecost, Lesson ix)
+!Luke 17:11, 12
+As Jesus went to Jerusalem, he passed through the midst of Samaria and Galilee. And as he entered a certain village, there met him ten men that were lepers.
+
+~Homily by S. Augustine, Bishop, Book of Questions, 2, Ch. 40
+Concerning those ten lepers whom the Lord cleansed when he said: Go, shew yourselves to the priests; we may ask why it was that he sent them to the priests, so that, as they went, they were cleansed. For with none of the others on whom he bestowed bodily blessings is it found that they were sent to the priests, except the lepers. For that man was also cleansed from leprosy, to whom he said: Go, and show thyself to the priest, and offer for thy cleansing, as Moses commanded, for a testimony unto them.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 654 (XIV Sunday after Trinity / XIII after Pentecost, Lesson x)
+Therefore it is to be asked what this leprosy signifies: for the men whom he delivered from it were said to be cleansed, not healed. Now it discolours the skin before it destroys health and the use of the members. Therefore it is not unreasonable to understand by lepers those men who have not the knowledge of the true faith, and so put forth various erroneous doctrines. For they do not hide their ignorance, but bring it forth to the light as the greatest knowledge, and proclaim it with high-sounding phrases.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 654 (XIV Sunday after Trinity / XIII after Pentecost, Lesson xi)
+Moreover there is no false doctrine that is not intermingled with some form of truth. Therefore when, in a man's discourse or argument, truth is unequally mixed with falsehood, then the different colours in one body are like leprosy, which causes different coloured spots to appear on the human body like the mingling of truth and falsehood.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 654 (XIV Sunday after Trinity / XIII after Pentecost, Lesson xii)
+Such men as these are so shunned by the Church, that, if it can be done, she banishes them far from her, so that they cry out to Christ with a loud voice, as did those ten which stood afar off, and lifted up their voices, and said: Jesus, Master, have mercy upon us. The fact that they called him Master, by which name I know not whether any others who besought the Lord for bodily healing, so called him, is, I think, sufficient to show that false doctrine was the leprosy which the good Master removed from them.

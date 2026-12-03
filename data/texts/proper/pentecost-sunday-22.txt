@@ -9,3 +9,23 @@ Master, * we know that thou art true, and teachest the way of God in truth, alle
 [magnificat-antiphon]
 # SOURCE: monastic diurnal, p. 440 (XXII Sunday after Pentecost)
 Render therefore * unto Caesar the things which are Caesar's: and unto God the things that are God's, alleluia.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 668 (XXIII Sunday after Trinity / XXII after Pentecost, Lesson ix)
+!Matt. 22:15
+The Pharisees went, and took counsel how they might entangle Jesus in his talk.
+
+~Homily by S. Hilary, Bishop, Comm. on Matt. Ch. 23
+The Pharisees were often put to confusion, and they could not find anything to charge him with from the things that he had done. There was no fault to be found in his words and deeds, yet out of sheer malice they busied themselves, seeking in everything grounds of accusation. Now he was calling all men away from worldly crimes and the superstitions set up by men, calling them to hope in the kingdom of God.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 668 (XXIII Sunday after Trinity / XXII after Pentecost, Lesson x)
+Therefore they tried him, by means of a craftily worded question, to see whether he would violate the secular law; namely, they asked whether it was right to give tribute to Caesar. But he, knowing the hidden depths of their reasoning, (for there is nothing of man's to which God is not a witness, of all those things that are hidden to man) ordered them to bring him a penny, and asked them whose was the image and superscription.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 668 (XXIII Sunday after Trinity / XXII after Pentecost, Lesson xi)
+The Pharisees answered, It was Caesar's. He said to them, They were to render unto Caesar the things which were Caesar's; and unto God the things that were God's. What a wonderful answer and perfect fulfilment of the divine commandment! He adjusts the balance between contempt of the world and the affront of offending Caesar; he frees souls devoted to God from all worldly cares and burdens, in decreeing that the things which are Caesar's are to be given to Caesar. For if nothing of his remains with us, then we are no longer in the position of having to render unto him the things which are his.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 668 (XXIII Sunday after Trinity / XXII after Pentecost, Lesson xii)
+But if we are concerned with those things which are his, if we are busied with things under his control, and subject ourselves like mercenaries to the administration of the inheritance of foreigners; then undoubtedly those things must be given to Caesar which are Caesar's, while we must render to God the things that belong to him: body, soul and will. For we receive these from him, and he is their Author and Maker: hence it is fitting that they should return wholly to him, as they should recall that their origin and development is from him.
