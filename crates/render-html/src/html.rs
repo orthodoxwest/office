@@ -252,7 +252,15 @@ fn render_office_element(elem: &OfficeElement, doxology: Option<&OfficeElement>)
                 sb.push_str("<div class=\"lesson\">");
             }
             if !elem.label.is_empty() {
-                sb.push_str(&render_section_heading(&elem.label));
+                if let Some(gloss) = heading_gloss(&elem.label) {
+                    sb.push_str(&format!(
+                        "<h3 class=\"lesson-heading\"><span{}>{}</span></h3>",
+                        quiet_gloss_attrs(gloss),
+                        esc_text(&elem.label)
+                    ));
+                } else {
+                    sb.push_str(&format!("<h3 class=\"lesson-heading\">{}</h3>", esc_text(&elem.label)));
+                }
             }
             if !elem.incipit.is_empty() {
                 sb.push_str(&format!("<p class=\"chapter-ref\">{}</p>", esc_text(&elem.incipit)));
