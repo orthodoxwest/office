@@ -1,0 +1,8 @@
+[lesson-i]
+@use proper/st-george-octave-set-1/lesson-i
+
+[lesson-ii]
+@use proper/st-george-octave-set-1/lesson-ii
+
+[lesson-iii]
+@use proper/st-george-octave-set-1/lesson-iii

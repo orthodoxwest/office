@@ -46,6 +46,26 @@ canticles/wisdom-16,91cddfc9f2be,King James Version Apocrypha (1611),wisdom-16,"
 canticles/wisdom-3,080fc08330a6,King James Version Apocrypha (1611),wisdom-3,Common of Saints,verified,reviewer,2026-12-02,"King James Version Apocrypha (1611), Wisdom 3:7-9; St. Benedict Breviary p. 37* (Common of Apostles and Many Martyrs)"
 canticles/wisdom-3a,ac1fc7406d64,King James Version Apocrypha (1611),wisdom-3a,Common of Saints,verified,reviewer,2026-12-02,"King James Version Apocrypha (1611), Wisdom 3:1-6; St. Benedict Breviary p. 57* (Common of Many Martyrs)"
 canticles/zephaniah-3,5adb2b57125b,King James Version (1611),Matins Nocturn III Canticle,zephaniah-3,verified,reviewer,2026-12-01,"King James Version (1611), Zephaniah 3:8-13; Monastic Matins Sunday Nocturn III (Paschaltide); appointed in the St. Benedict Breviary, p. 20"
+commons/angel/lesson-ix,5503f260784e,St. Benedict Breviary.pdf,,991,verified,gemini,2026-12-03,
+commons/angel/lesson-v,b12b44ce8f7e,St. Benedict Breviary.pdf,,989-990,verified,gemini,2026-12-03,
+commons/angel/lesson-vi,9635c3fac3c4,St. Benedict Breviary.pdf,,990,verified,gemini,2026-12-03,
+commons/angel/lesson-vii,66e36e348656,St. Benedict Breviary.pdf,,990,verified,gemini,2026-12-03,
+commons/angel/lesson-viii,5602a197c974,St. Benedict Breviary.pdf,,990-991,verified,gemini,2026-12-03,
+commons/angel/lesson-x,516bdbbaac0c,St. Benedict Breviary.pdf,,991-992,verified,gemini,2026-12-03,
+commons/angel/lesson-xi,02dac460a246,St. Benedict Breviary.pdf,,992,verified,gemini,2026-12-03,
+commons/angel/lesson-xii,260ee9e83cb0,St. Benedict Breviary.pdf,,992,verified,gemini,2026-12-03,
+commons/angel/responsory-i,e450a4f2a806,St. Benedict Breviary.pdf,,988,verified,gemini,2026-12-03,
+commons/angel/responsory-ii,c4c857f91552,St. Benedict Breviary.pdf,,988,verified,gemini,2026-12-03,
+commons/angel/responsory-iii,421eb96a4d6b,St. Benedict Breviary.pdf,,988,verified,gemini,2026-12-03,
+commons/angel/responsory-iv,bf65f0b4b3fb,St. Benedict Breviary.pdf,,989,verified,gemini,2026-12-03,
+commons/angel/responsory-ix,3504126065c8,St. Benedict Breviary.pdf,,991,verified,gemini,2026-12-03,
+commons/angel/responsory-v,d02f70abc316,St. Benedict Breviary.pdf,,990,verified,gemini,2026-12-03,
+commons/angel/responsory-vi,d2e543b33da7,St. Benedict Breviary.pdf,,990,verified,gemini,2026-12-03,
+commons/angel/responsory-vii,324e97e953cb,St. Benedict Breviary.pdf,,990,verified,gemini,2026-12-03,
+commons/angel/responsory-viii,394b4c87efac,St. Benedict Breviary.pdf,,991,verified,gemini,2026-12-03,
+commons/angel/responsory-x,8b96b50c2529,St. Benedict Breviary.pdf,,992,verified,gemini,2026-12-03,
+commons/angel/responsory-xi,50d147ca1603,St. Benedict Breviary.pdf,,992,verified,gemini,2026-12-03,
+commons/angel/responsory-xii,d7be4f4f150a,St. Benedict Breviary.pdf,,992,verified,gemini,2026-12-03,
 commons/apostle-paschal/benedictus-antiphon,d6a245da119f,Monastic Diurnal.pdf,"Common of Apostles in Paschaltide, At Lauds, Ant. on Benedictus; PDF pages 732",19*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 19*.
 commons/apostle-paschal/chapter-lauds,4b4f392b4143,diurnal,,18*,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the codex attestation of 2026-09-17: Word-for-word after normalization
 commons/apostle-paschal/chapter-none,9393ca95fffd,diurnal,,19*,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the codex attestation of 2026-09-17: Word-for-word after normalization
@@ -5053,6 +5073,9 @@ proper/st-gabriel-archangel/versicle-none,9c50d614fe3b,Monastic Diurnal.pdf,"Mar
 proper/st-gabriel-archangel/versicle-sext,5798ff53811a,Monastic Diurnal.pdf,"March 24, St Gabriel Archangel, At Sext, versicle; PDF pages 547",501,verified,claude,2026-09-29,"Direct page-image review; the diurnal prints only this V./R. at the Little Hour. Replaces proper/st-gabriel-archangel/short-responsory-sext, a short responsory the app reduced to its opening pair."
 proper/st-gabriel-archangel/versicle-terce,d0fa20313df6,Monastic Diurnal.pdf,"March 24, St Gabriel Archangel, At Terce, versicle; PDF pages 546",500,verified,claude,2026-09-29,"Direct page-image review; the diurnal prints only this V./R. at the Little Hour. Replaces proper/st-gabriel-archangel/short-responsory-terce, a short responsory the app reduced to its opening pair."
 proper/st-gabriel-archangel/versicle-vespers,9c50d614fe3b,diurnal,"St Gabriel, At II Vespers",501,verified,claude,2026-09-28,word-for-word from printed page image
+proper/st-george-octave-set-1/lesson-i,491b39a6b7a9,St. Benedict Breviary.pdf,,62*,verified,gemini,2026-12-03,
+proper/st-george-octave-set-1/lesson-ii,ace5627ef428,St. Benedict Breviary.pdf,,62*-63*,verified,gemini,2026-12-03,
+proper/st-george-octave-set-1/lesson-iii,19bc71d00ba4,St. Benedict Breviary.pdf,,63*,verified,gemini,2026-12-03,
 proper/st-george/collect,60e7f9750312,diurnal,,512,verified,codex,2026-09-05,Word-for-word after normalization
 proper/st-george/lesson-ix,34ca27eac504,St. Benedict Breviary.pdf,,795,verified,gemini,2026-12-03,
 proper/st-george/lesson-x,6120cbee54a2,St. Benedict Breviary.pdf,,795,verified,gemini,2026-12-03,
@@ -5363,7 +5386,21 @@ proper/st-raphael-archangel/chapter-none,a601a697ab2c,Monastic Diurnal.pdf,"Oct 
 proper/st-raphael-archangel/chapter-sext,9b012e0f24ff,Monastic Diurnal.pdf,"Oct 24, St Raphael, At Sext, Chapter Tobit 12:14, 15; PDF pages 678",634,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the claude attestation of 2026-09-29: Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 634.
 proper/st-raphael-archangel/collect,bbebd09d51cd,Monastic Diurnal.pdf,"Oct 24, St Raphael, At Lauds, Collect; PDF pages 678",634,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 634.
 proper/st-raphael-archangel/hymn-lauds,f45778d7d1d4,Monastic Diurnal.pdf,"Oct 24, St Raphael, At Lauds, Hymn Christe, sanctorum; PDF pages 677, 678","633, 634",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 633-634.
+proper/st-raphael-archangel/hymn-matins,3c2ed13ae8e3,St. Benedict Breviary.pdf,,1027,verified,gemini,2026-12-03,
 proper/st-raphael-archangel/hymn-vespers,624030ada62b,Monastic Diurnal.pdf,"Oct 24, St Raphael, At I Vespers, Hymn Tibi, Christe, splendor Patris (II Vespers: Hymn as above at I Vespers); PDF pages 676",632,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 632.
+proper/st-raphael-archangel/invitatory,d4b78b50d4d9,St. Benedict Breviary.pdf,,1027,verified,gemini,2026-12-03,
+proper/st-raphael-archangel/lesson-i,22efd17aa584,St. Benedict Breviary.pdf,,1028,verified,gemini,2026-12-03,
+proper/st-raphael-archangel/lesson-ii,d6f0ecf03ae1,St. Benedict Breviary.pdf,,1028-1029,verified,gemini,2026-12-03,
+proper/st-raphael-archangel/lesson-iii,6af64e69a027,St. Benedict Breviary.pdf,,1029,verified,gemini,2026-12-03,
+proper/st-raphael-archangel/lesson-iv,f58a919f8c31,St. Benedict Breviary.pdf,,1029,verified,gemini,2026-12-03,
+proper/st-raphael-archangel/lesson-ix,692ffa2dce82,St. Benedict Breviary.pdf,,1032,verified,gemini,2026-12-03,
+proper/st-raphael-archangel/lesson-v,d9056cd7b567,St. Benedict Breviary.pdf,,1030,verified,gemini,2026-12-03,
+proper/st-raphael-archangel/lesson-vi,a743ab8a9bc5,St. Benedict Breviary.pdf,,1030-1031,verified,gemini,2026-12-03,
+proper/st-raphael-archangel/lesson-vii,f212c1d35a08,St. Benedict Breviary.pdf,,1031,verified,gemini,2026-12-03,
+proper/st-raphael-archangel/lesson-viii,1bb9be44a418,St. Benedict Breviary.pdf,,1031-1032,verified,gemini,2026-12-03,
+proper/st-raphael-archangel/lesson-x,e2701b0e0063,St. Benedict Breviary.pdf,,1032-1033,verified,gemini,2026-12-03,
+proper/st-raphael-archangel/lesson-xi,5ca7ad9acaaa,St. Benedict Breviary.pdf,,1033,verified,gemini,2026-12-03,
+proper/st-raphael-archangel/lesson-xii,fb6e56579668,St. Benedict Breviary.pdf,,1033,verified,gemini,2026-12-03,
 proper/st-raphael-archangel/magnificat-antiphon,18bd0fa9115b,Monastic Diurnal.pdf,"Oct 24, St Raphael, At II Vespers, Ant. on Magnificat; PDF pages 679",635,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 635.
 proper/st-raphael-archangel/magnificat-antiphon-first,d1318d015b30,Monastic Diurnal.pdf,"Oct 24, St Raphael, At I Vespers, Ant. on Magnificat; PDF pages 677",633,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 633.
 proper/st-raphael-archangel/psalm-antiphon-1,2757069ae623,Monastic Diurnal.pdf,"Oct 24, St Raphael, At Lauds, Ant. 1; PDF pages 677",633,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 633.
@@ -5371,6 +5408,17 @@ proper/st-raphael-archangel/psalm-antiphon-2,9793bd35c44d,Monastic Diurnal.pdf,"
 proper/st-raphael-archangel/psalm-antiphon-3,effe16111863,Monastic Diurnal.pdf,"Oct 24, St Raphael, At Lauds, Ant. 3; PDF pages 677",633,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 633.
 proper/st-raphael-archangel/psalm-antiphon-4,23c087349e60,Monastic Diurnal.pdf,"Oct 24, St Raphael, At Lauds, Ant. 4; PDF pages 677",633,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 633.
 proper/st-raphael-archangel/psalm-antiphon-5,d7230dc16e57,Monastic Diurnal.pdf,"Oct 24, St Raphael, At Lauds, Ant. 5; PDF pages 677",633,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 633.
+proper/st-raphael-archangel/responsory-i,9798c77565b8,St. Benedict Breviary.pdf,,1028,verified,gemini,2026-12-03,
+proper/st-raphael-archangel/responsory-ii,73c4271aa348,St. Benedict Breviary.pdf,,1029,verified,gemini,2026-12-03,
+proper/st-raphael-archangel/responsory-iii,21a191127393,St. Benedict Breviary.pdf,,1029,verified,gemini,2026-12-03,
+proper/st-raphael-archangel/responsory-iv,703bdf37e2c5,St. Benedict Breviary.pdf,,1029,verified,gemini,2026-12-03,
+proper/st-raphael-archangel/responsory-ix,6d4bc507bf2e,St. Benedict Breviary.pdf,,1032,verified,gemini,2026-12-03,
+proper/st-raphael-archangel/responsory-v,502f98194ae7,St. Benedict Breviary.pdf,,1030,verified,gemini,2026-12-03,
+proper/st-raphael-archangel/responsory-vi,4f2d90ef472b,St. Benedict Breviary.pdf,,1031,verified,gemini,2026-12-03,
+proper/st-raphael-archangel/responsory-vii,0e7b1e8a2e74,St. Benedict Breviary.pdf,,1031,verified,gemini,2026-12-03,
+proper/st-raphael-archangel/responsory-viii,79e813d8e521,St. Benedict Breviary.pdf,,1032,verified,gemini,2026-12-03,
+proper/st-raphael-archangel/responsory-x,56fcd56e15d1,St. Benedict Breviary.pdf,,1033,verified,gemini,2026-12-03,
+proper/st-raphael-archangel/responsory-xi,0614c298860b,St. Benedict Breviary.pdf,,1033,verified,gemini,2026-12-03,
 proper/st-raphael-archangel/short-responsory-lauds,0a692d614a29,diurnal,"October 24, At Lauds",633,verified,claude,2026-08-20,
 proper/st-raphael-archangel/short-responsory-vespers,8aba3cb98a7d,diurnal,"October 24, At I Vespers",632,verified,claude,2026-08-20,
 proper/st-raphael-archangel/versicle-first-vespers,d0fa20313df6,diurnal,"October 24, At I Vespers",633,verified,claude,2026-08-20,

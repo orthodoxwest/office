@@ -806,7 +806,15 @@ pub(crate) fn resolve_matins_slot(day: &Day, slot: &str, t: &OfficeTexts) -> (St
         if c.is_vigil
             && matches!(
                 c.vigil_of.as_deref(),
-                Some("st-andrew" | "st-matthias" | "st-james-greater" | "st-bartholomew" | "ss-simon-jude" | "st-thomas-apostle")
+                Some(
+                    "st-andrew"
+                        | "st-matthias"
+                        | "st-james-greater"
+                        | "st-bartholomew"
+                        | "st-matthew"
+                        | "ss-simon-jude"
+                        | "st-thomas-apostle"
+                )
             )
             && matches!(slot, "lesson-i" | "lesson-ii" | "lesson-iii")
         {
