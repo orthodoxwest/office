@@ -105,3 +105,135 @@ R. Whose glorious life illumineth all the churches.
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, pp. 943-944 (Nativity of S. Mary the Virgin, Lesson i)
+!Cant. 1:2-17
+Let him kiss me with the kisses of his mouth: for thy love is better than wine. Because of the savour of thy good ointments thy name is as ointment poured forth, therefore do the virgins love thee. Draw me, we will run after thee: the king hath brought me into his chambers: we will be glad and rejoice in thee, we will remember thy love more than wine: the upright love thee.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 970 (Nativity of S. Mary the Virgin, Responsory i)
+R. To-day is born the blessed Virgin Mary of the lineage of David; * By whom the salvation of the world hath appeared to them that believe; whose glorious life hath given light unto the world.
+V. Let us joyfully celebrate the Nativity of the blessed Virgin Mary.
+R. By whom the salvation of the world hath appeared to them that believe; whose glorious life hath given light unto the world.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 943-944 (Nativity of S. Mary the Virgin, Lesson ii)
+I am black, but comely, O ye daughters of Jerusalem, as the tents of Kedar, as the curtains of Solomon. Look not upon me, because I am black, because the sun hath looked upon me: my mother’s children were angry with me; they made me the keeper of the vineyards; but mine own a vineyard have I not kept. Tell me, O thou whom my soul c loveth, where thou feedest, v where thou makest thy flock t to rest at noon: for why should t be as one that turneth aside by the flocks of thy companions?
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 970 (Nativity of S. Mary the Virgin, Responsory ii)
+R. Let us joyfully celebrate the Nativity of the blessed Virgin Mary, * That she may intercede for us unto the Lord Jesus Christ.
+V. Let us celebrate devoutly the Nativity of the blessed Virgin Mary.
+R. That she may intercede for us unto the Lord Jesus Christ.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 943-944 (Nativity of S. Mary the Virgin, Lesson iii)
+If thou know not, O thou fairest among women, go thy way forth by the footsteps of the flock, and feed thy kids beside the shepherds’ tents. I have compared thee, O my love, to a company of horses in Pharaoh’s chariots. Thy cheeks are comely with rows of jewels, thy neck with chains ’ of gold. We will make thee borders of gold with studs of silver.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 970 (Nativity of S. Mary the Virgin, Responsory iii)
+R. Let us call to mind the right worthy birth of the glorious Virgin Mary, * Whose lowliness the Lord regarded; who, by the message of an Angel, conceived the Saviour of the world.
+V. Let us celebrate devoutly the Nativity of the blessed Virgin Mary.
+R. Whose lowliness the Lord regarded; who, by the message of an Angel, conceived the Saviour of the world.
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, pp. 943-944 (Nativity of S. Mary the Virgin, Lesson iv)
+While the king sitteth at his table, my spikenard sendeth forth the smell thereof. A bundle of myrrh is my well-beloved unto me; he shall lie all night betwixt my breasts. My beloved is unto me as a cluster of camphire in the vineyards of Engedi. Behold, thou art fair, my love; behold, thou art fair; thou hast dove’s eyes. Behold, thou art fair, my beloved, yea, pleasant: also our bed is green. The beams of our house are cedar, and our rafters of fir.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 970 (Nativity of S. Mary the Virgin, Responsory iv)
+R. Sprung from a royal race, Mary shineth resplendent, * By whose prayers we ask devoutly that we may be aided both in mind and spirit.
+V. With heart and soul let us sing glory unto Christ on this holy festival of his exalted Mother.
+R. By whose prayers we ask devoutly that we may be aided both in mind and spirit.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. By whose prayers we ask devoutly that we may be aided both in mind and spirit.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 970 (Nativity of S. Mary the Virgin, Lesson v)
+~Sermon by S. Augustine, Bishop, On the Annunciation of Our Lady
+Beloved, this is the longed for day of the blessed and venerable ever-virgin Mary. Therefore let earth rejoice with exceeding joy, illumined by the birthday of so great a Virgin. For she is the flower of the field; from her has sprung the precious lily of the valley, through whose birth the nature of earthly day is changed and sin is destroyed.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 970 (Nativity of S. Mary the Virgin, Responsory v)
+R. The Nativity of the glorious Virgin Mary of the seed of Abraham, sprung from the tribe of Judah, and the noble stock of David: * Whose glorious life illumineth all the Churches.
+V. To-day is born the Virgin Mary of the lineage of David.
+R. Whose glorious life illumineth all the Churches.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 970 (Nativity of S. Mary the Virgin, Lesson vi)
+In her was cancelled that word concerning the woe of Eve: In sorrow shalt thou bring forth children; for in gladness she brought forth her Lord. Eve mourned: she exulted. Eve carried tears in her womb; Mary, joy. Eve brought forth a sinner: Mary the sinless One. The mother of our race brought punishment to the world: the Mother of our Lord brought salvation to the world.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 971 (Nativity of S. Mary the Virgin, Responsory vi)
+R. With gladness and due solemnity let us celebrate the Nativity of blessed Mary. * That she may intercede for us unto the Lord.
+V. With heart and soul let us sing glory unto Christ on this holy festival of Mary the Virgin Mother of God.
+R. That she may intercede for us unto the Lord.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 971 (Nativity of S. Mary the Virgin, Lesson vii)
+Eve was the source of sin: Mary of merit. Eve by bringing death was our undoing: Mary by bringing life was our profit. Eve wounded us: Mary healed us. Obedience is given in exchange for disobedience, faith atones for infidelity. Now let Mary play upon instruments, and let the timbrels sound between the quick fingers of the young mother. Let choirs sing with joy, and tuneful lays mingle in alternate strains.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 971 (Nativity of S. Mary the Virgin, Responsory vii)
+R. Thy Nativity, O Virgin Mother of God, hath brought tidings of joy unto the whole world: * For out of thee hath arisen the Sun of righteousness, Christ our God, who hath given us blessing, setting us free from the curse; and confounding death, he hath bestowed on us life everlasting.
+V. Blessed art thou among women; and blessed is the fruit of thy womb.
+R. For out of thee hath arisen the Sun of righteousness, Christ our God, who hath given us blessing, setting us free from the curse; and confounding death, he hath bestowed on us life everlasting.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 971 (Nativity of S. Mary the Virgin, Lesson viii)
+Hearken, therefore, how our Musician sang: My soul doth magnify the Lord, and my spirit hath rejoiced in God my Saviour. For he hath regarded the low estate of his handmaiden: for, behold, from henceforth all generations shall call me blessed. For he that is mighty hath done to me great things; and holy is his Name. Therefore the miraculous new birth conquered the prevailing error; and Mary's song silenced Eve's lament.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 971 (Nativity of S. Mary the Virgin, Responsory viii)
+R. With heart and soul let us sing glory unto Christ on this holy festival of Mary the Virgin Mother of God. * That she may intercede for us unto the Lord.
+V. With gladness and due solemnity let us celebrate the Nativity of blessed Mary.
+R. That she may intercede for us unto the Lord.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. That she may intercede for us unto the Lord.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 972 (Nativity of S. Mary the Virgin, Lesson ix)
+!Matt. 1:1, 2
+The book of the generation of Jesus Christ, the son of David, the son of Abraham. Abraham begat Isaac, and Isaac begat Jacob.
+
+~Homily by S. Jerome, Priest, Comm. on Matt. Bk. 1 v. 1
+We read in Isaiah, Who shall declare his generation? We must not therefore think that the Evangelist is contrary to the Prophet, because that which the one said was impossible of statement, the other begins to relate. One is speaking of the generation of the Godhead, the other of the Incarnation. But he begins from mortal persons, that we may learn to know God through man.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 972 (Nativity of S. Mary the Virgin, Responsory ix)
+R. All generations shall call me blessed, * For the Lord that is mighty hath done to me great things, and holy is his Name.
+V. And his mercy is on them that fear him, from generation to generation.
+R. For the Lord that is mighty hath done to me great things, and holy is his Name.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 972 (Nativity of S. Mary the Virgin, Lesson x)
+Son of David, son of Abraham. The order is inverted, but changed of necessity, for if he had placed Abraham first, and afterwards David, it t would have been necessary to trace back to Abraham again in order that the line of descent might be constructed.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 972 (Nativity of S. Mary the Virgin, Responsory x)
+R. Happy indeed art thou, O holy Virgin Mary, and worthy of all praise: * For from thee hath arisen the Sun of Righteousness, Christ our God.
+V. Pray for the people, entreat for the clergy, intercede for all womenkind vowed unto God. May all acknowledge the help of thy prayer, who celebrate thy holy Nativity.
+R. For from thee hath arisen the Sun of Righteousness, Christ our God.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 972 (Nativity of S. Mary the Virgin, Lesson xi)
+Therefore he passed over the others and named him son of these, because to these only was the promise concerning Christ made. To Abraham, in thy seed, he said, shall all the nations of the earth be blessed: that is Christ. To David, Of the fruit of thy body shall I set upon thy seat.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 972 (Nativity of S. Mary the Virgin, Responsory xi)
+R. To-day let us celebrate with due solemnity the Nativity of the ever-Virgin Mother of God. * From whose throne came forth the King of heaven.
+V. Sprung from a royal race, Mary shineth resplendent.
+R. From whose throne came forth the King of heaven.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 972 (Nativity of S. Mary the Virgin, Lesson xii)
+Now Judah begat Phares and Zara by Thamar. It is to be noted that in the Saviour’s lineage none of the holy women is included, but those whom the Scriptures censure: that he, who had come on behalf of sinners, being born of sinners might destroy the sins of all men. Whence also Ruth the Moabitess is placed among them that follow, and Bathsheba, wife of Uriah.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 972-973 (Nativity of S. Mary the Virgin, Responsory xii)
+R. O holy and spotless virginity! I know not how to praise thee, * For thou hast borne in thy breast him whom the heavens cannot contain.
+V. Blessed art thou among women, and blessed is the fruit of thy womb.
+R. For thou hast borne in thy breast him whom the heavens cannot contain.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. For thou hast borne in thy breast him whom the heavens cannot contain.

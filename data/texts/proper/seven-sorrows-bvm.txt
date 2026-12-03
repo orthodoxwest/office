@@ -283,3 +283,167 @@ R. Thanks be to God.
 #
 # [psalm-antiphon-5-first-vespers]
 # I Vespers override for psalm antiphon 5.
+
+[hymn-matins]
+# SOURCE: St. Benedict Breviary.pdf, p. 979 (Seven Sorrows of S. Mary the Virgin, Hymn)
+O quot undis lacrimarum
+What a flood of tears and sorrow,
+What an agony of pain,
+Overwhelmed the mourning Mother,
+When her Son, so lately slain,
+From the blood-stained Cross was lowered
+To her loving arms again.
+
+With her tears she bathed his body,
+Bruised and stricken yet most sweet;
+Underneath his heart the spear-wound;
+Pierced hands and crimsoned feet:
+Then, in deep maternal anguish,
+Kissed each wound-print, as was meet.
+
+By these tears of thine, O Mother,
+By the death of thy dear Son,
+By his cruel wounds empurpled,
+By the pain surpassed by none,
+Move our spirits to compassion
+Till our grief with thine is one.
+
+To the Father, Son, and Spirit,
+To the Trinity most high,
+Co-eternal and co-equal,
+Everlasting glory be;
+Praise unending, honour, blessing,
+Now and through eternity. Amen.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, pp. 979-982 (Seven Sorrows of S. Mary the Virgin, Lesson i)
+!Lam. 1:2, 20, 21
+She weepeth sore in the night, and her tears are on her cheeks: among all her lovers she hath none to comfort her: all her friends have dealt treacherously with her, they are become her enemies. Behold, O Lord; for I am in distress: my bowels are troubled; mine heart is turned within me; for I have grievously rebelled: abroad the sword bereaveth, at home there is as death. They have heard that I sigh: there is none to comfort me.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, pp. 980-982 (Seven Sorrows of S. Mary the Virgin, Responsory i)
+R. Simeon, a just and devout man, said unto Mary: * A sword shall pierce through thine own soul also.
+V. Call me not fair, but bitter, for the Almighty hath filled me with bitterness.
+R. A sword shall pierce through thine own soul also.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 979-982 (Seven Sorrows of S. Mary the Virgin, Lesson ii)
+!Lam. 2:13, 15-18
+What thing shall I take to witness for thee? what thing shall I liken to thee, O daughter of Jerusalem? what shall I equal to thee, that I may comfort thee, O virgin daughter of Zion? for thy breach is great like the sea: who can heal thee? All that pass by clap their hands at thee; they hiss and wag their head at the daughter of Jerusalem, saying, Is this the city that men call The perfection of beauty, The joy of the whole earth? All thine enemies have opened their mouth against thee: they hiss and gnash the teeth: they say, We have swallowed her up.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 980-982 (Seven Sorrows of S. Mary the Virgin, Responsory ii)
+R. Arise, and take the Child and his mother, and flee into Egypt: * And be there until I shall call thee.
+V. I have called my Son out of Egypt, that salvation may come unto Israel.
+R. And be there until I shall call thee.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 979-982 (Seven Sorrows of S. Mary the Virgin, Lesson iii)
+The Lord hath done that which he devised; he hath fulfilled his word that he had commanded in the days of old; he hath thrown down, and hath not pitied: and he hath caused thine enemy to rejoice over thee, he hath set up the horn of thine adversaries.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 980-982 (Seven Sorrows of S. Mary the Virgin, Responsory iii)
+R. Son, why hast thou thus dealt with us? * Thy father and I have sought thee sorrowing.
+V. How is it that ye sought me? I must be in my Father's house.
+R. Thy father and I have sought thee sorrowing.
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, pp. 979-982 (Seven Sorrows of S. Mary the Virgin, Lesson iv)
+Their heart cried unto the Lord, O wall of the daughter of Zion, let tears run down like a river day and night: give thyself no rest; let not the apple of thine eye cease.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, pp. 980-982 (Seven Sorrows of S. Mary the Virgin, Responsory iv)
+R. Stay me with flagons, comfort me with apples: * For I am sick of love.
+V. His left hand is under my head, and his right hand doth embrace me.
+R. For I am sick of love.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. For I am sick of love.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, pp. 784-785 (Seven Sorrows of S. Mary the Virgin, Lesson v)
+~Sermon by S. Dimitri of Rostov
+When Jesus saw his mother standing by the Cross, and the disciple whom he 2! loved, he saith unto his mother: Woman, behold thy son! hi Then saith he to the disciple: Behold thy mother! Here I will bi set down the words of S. John Chrysostom on the crucifixion th of the Lord and the lamentation of the most holy Mother of God. Why did the Mother N who bore the most pure One suffer beyond all bearing? For bs what cause? Because she is a 0: Mother! What sting did not tw wound her soul? What arrows br did not ‘pierce her heart? What in; spears did not rend her whole ve son. So she drew near to him and, standing by the Cross and weeping, she cried out with groaning.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, pp. 980-982 (Seven Sorrows of S. Mary the Virgin, Responsory v)
+R. A crowd of women, * Weeping and lamenting Jesus, followed him as he himself bare his Cross.
+V. Daughters of Jerusalem, weep for yourselves and for your children.
+R. Weeping and lamenting Jesus, followed him as he himself bare his Cross.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 784-785 (Seven Sorrows of S. Mary the Virgin, Lesson vi)
+Therefore the Blessed Virgin could not hold herself back with the women who stood with her about the Cross, sorrowing and weeping with her over this affliction, and she could not stand even a little way off. She had no strength to bear the trembling of her heart, and she desired to hear the last words of her beloved son. So she drew near to him ind, standing by the Cross ind weeping, she cried out with groaning.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 980-982 (Seven Sorrows of S. Mary the Virgin, Responsory vi)
+R. Then they came to the place which is called Calvary; there they crucified him. * Now there stood by the Cross of Jesus his Mother.
+V. Then the sword of sorrow pierced her blessed soul.
+R. Now there stood by the Cross of Jesus his Mother.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 784-785 (Seven Sorrows of S. Mary the Virgin, Lesson vii)
+My soul, says she, is torn as I see thee hanging upon a high tree in the midst of the whole world, between two evildoers. The one thou bringest into paradise, showing forth the image of the conversion of the Gentiles. The other blasphemeth, and him thou dost long endure, for he showeth forth the image of the hardiness of the Jews.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 980-982 (Seven Sorrows of S. Mary the Virgin, Responsory vii)
+R. Joseph of Arimathaea * Sought the body of Jesus, and his Mother received it in her arms, when taken down from the Cross.
+V. The mourning Shunamite supported her dead Son on her breast and on her knees.
+R. Sought the body of Jesus, and his Mother received it in her arms, when taken down from the Cross.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 784-785 (Seven Sorrows of S. Mary the Virgin, Lesson viii)
+Whither is thy beauty hidden, thou that art fairer than the children of men? How is the brightness of thine eyes darkened, O Eye that est up the deeps When jhe had said this, the Mother of God grew faint. She stood before the Cross, covering her face with her hands, and was bewildered in her anguish. But Jesus bowed his head to the right side, and gently turning his lips he said: Woman, behold thy son; and he pointed to his disciple John the Theologian. Meditate upon all these things, O right-believing soul, and pray to God with tears, saying: Lord, have mercy.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 980-982 (Seven Sorrows of S. Mary the Virgin, Responsory viii)
+R. The Lord's passion * Grieved with exceeding sorrow his Mother who was deeply moved by her mortal bereavement.
+V. The blade of the soldier's spear pierced both the side of the Saviour and the soul of the Virgin Mother.
+R. Grieved with exceeding sorrow his Mother who was deeply moved by her mortal bereavement.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Grieved with exceeding sorrow his Mother who was deeply moved by her mortal bereavement.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, pp. 979-982 (Seven Sorrows of S. Mary the Virgin, Lesson ix)
+!John 19:25
+There stood by the cross of Jesus his mother, and his mother’s sister, Mary the wife of Cleophas, andMary Magdalene.
+
+~Homily by S. Ambrose, Bishop, On the Institutions of a Virgin
+IS Mother stood by his H Cross. Men fied: she ™ boldly stood. Consider change earthly shame for holy s lor shame; although she could not change her steadfast soul. * BYWhat emotion hadst thou, O Mother of Sorrows? x While Joseph wrapped thy Son in his winding sheet and laid him in his sepulchre? Y. Behold and see if there be any sorrow like unto my sorrow. x While Joseph. ,
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, pp. 980-982 (Seven Sorrows of S. Mary the Virgin, Responsory ix)
+R. What emotion hadst thou, O Mother of Sorrows? * While Joseph wrapped thy Son in his winding sheet and laid him in his sepulchre?
+V. Behold and see if there be any sorrow like unto my sorrow.
+R. While Joseph wrapped thy Son in his winding sheet and laid him in his sepulchre?
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, pp. 979-982 (Seven Sorrows of S. Mary the Virgin, Lesson x)
+She looked with loving eyes at her Son's wounds, wounds which she knew would bring redemption to all. The Mother looked with no unworthy gaze, since she did not fear the snatching away of the loved spectacle. The Son hung upon the Cross: the Mother offered herself to the persecutors.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, pp. 980-982 (Seven Sorrows of S. Mary the Virgin, Responsory x)
+R. Mine eyes have grown dim with weeping, because he hath gone far from me. Behold, my people, * If there be any sorrow like unto my sorrow.
+V. All ye that pass by, regard and see.
+R. If there be any sorrow like unto my sorrow.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 979-982 (Seven Sorrows of S. Mary the Virgin, Lesson xi)
+From the same Bishop's Epistle to the Church of Vercello. Mary, the Mother of the Lord, stood beneath the Cross of her Son. No one but S. John the Evangelist has taught us this. Others have described the shaking of the world in the Passion of the Lord, the sky covered with dark night, the sun fleeing, the thief after loving confession received into heaven. John has taught what others taught not; namely, how hanging on the Cross, he turned to his Mother. It is a greater gift that, conquering his torments, he showed loving offices to his Mother, than that he bestowed the heavenly kingdom. For if it is a hallowed thing to give pardon to the thief, it is a mark of more abundant love that the Mother should be honoured by her Son with so great affection.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 980-982 (Seven Sorrows of S. Mary the Virgin, Responsory xi)
+R. Remember with thy whole heart the sighs of thy Mother: * That mercy and blessing may be fulfilled in us.
+V. Hail, noble-hearted Queen, first Rose of martyrs, and Lily of virgins.
+R. That mercy and blessing may be fulfilled in us.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 979-982 (Seven Sorrows of S. Mary the Virgin, Lesson xii)
+Behold, saith he, thy Son: Behold thy Mother. Christ was making his will from the Cross, and he divided the duties of piety between his Mother and his disciple. For the Lord made not only a public, but also a family will, and this will of his was sealed by John, the worthy witness of so great a Testator. For a good will is not of money, but of eternal life; one which is written not with ink, but with the Spirit of the Living God, who says, My tongue is the pen of a ready writer.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 980-982 (Seven Sorrows of S. Mary the Virgin, Responsory xii)
+R. Jesus loved John, * For his special mark of chastity made him worthy of greater love. He chose him for a virgin unto himself, and he remaineth a virgin for ever.
+V. At the end, when he was dying upon the Cross, he committed his Mother to him, as Virgin to virgin.
+R. For his special mark of chastity made him worthy of greater love. He chose him for a virgin unto himself, and he remaineth a virgin for ever.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. For his special mark of chastity made him worthy of greater love. He chose him for a virgin unto himself, and he remaineth a virgin for ever.

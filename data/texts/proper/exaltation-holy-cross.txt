@@ -289,3 +289,134 @@ R. Thanks be to God.
 #
 # [psalm-antiphon-5-first-vespers]
 # I Vespers override for psalm antiphon 5.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, pp. 973-978 (Exaltation of the Holy Cross, Lesson i)
+!Num. 21:1-9
+When king Arad the Canaanite, which dwelt in the south, heard tell spies; then he fought against Israel, and took some of them prisoners. And Israel vowed a vow unto the Lord, and said, If thou wilt indeed deliver this people into my hand, then I will utterly destroy their cities.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, pp. 973-978 (Exaltation of the Holy Cross, Responsory i)
+R. Holy Church doth revere this glorious day, whereon the Tree was triumphantly exalted: * The Tree on which our Saviour did burst the chains of death and crush the serpent.
+V. He that hung upon the Tree, the Word of the Father, found for us the way of salvation.
+R. The Tree on which our Saviour did burst the chains of death and crush the serpent.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 974 (Exaltation of the Holy Cross, Lesson ii)
+AND the Lord hearkened to “ the voice of Israel, and delivered up the Canaanites; and they utterly destroyed them and their cities: and-he called the name of the place Hormah. And they journeyed from mount Hor by the way of the Red sea, to compass the land of Edom.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 973-978 (Exaltation of the Holy Cross, Responsory ii)
+R. Faithful Cross, above all other, one and only noble Tree: none in foliage, none in blossom, none in fruit thy peer may be: * Sweetest wood and sweetest iron, sweetest weight is hung on thee.
+V. Thou alone excellest all cedars in stature.
+R. Sweetest wood and sweetest iron, sweetest weight is hung on thee.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 973-978 (Exaltation of the Holy Cross, Lesson iii)
+And the soul of the people was much discouraged because of the way. And the people spake against God, and against Moses, Wherefore have ye brought us up out of Egypt to die in the wilderness? for there is no bread, neither is there any water; and our soul loatheth this light bread. And the Lord sent fiery serpents among the people.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 973-978 (Exaltation of the Holy Cross, Responsory iii)
+R. This is that most noble Tree, planted in the midst of the garden, * Whereon the Author of our salvation by his own death did overcome the death of all men.
+V. O Cross, bright with surpassing beauty, which the emperor Heraclius regained with ardent zeal.
+R. Whereon the Author of our salvation by his own death did overcome the death of all men.
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, pp. 973-978 (Exaltation of the Holy Cross, Lesson iv)
+And they bit the people; and A much people of Israel died. Therefore the people came to Moses, and said, We have sinned, for we have spoken against the Lord, and against thee; pray unto the Lord, that he take away the serpents from us. And Moses prayed for the people. And the Lord said unto Moses, Make thee a fiery serpent, and set it upon a pole: and it shall come to pass, that every one that is bitten, when he looketh upon it, shall live. And Moses made a serpent of brass, and put it upon a pole, and it came to pass, that if a serpent had bitten any man, when he beheld the serpent of brass, he lived.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, pp. 973-978 (Exaltation of the Holy Cross, Responsory iv)
+R. O Cross, truly blessed, * Which alone was counted worthy to bear the Lord and King of heaven.
+V. O glorious and wondrous Cross, O Cross worthy of all veneration.
+R. Which alone was counted worthy to bear the Lord and King of heaven.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Which alone was counted worthy to bear the Lord and King of heaven.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, pp. 973-978 (Exaltation of the Holy Cross, Lesson v)
+Towards the end of the reign of the emperor ‘ Phocas, Chosroas, King of Persia, conquered Egypt and Africa, took Jerusalem, where he slew thousands of Christians, and carried off to Persia the Cross of the Lord, which Helena had set up on Mount Calvary. Heraclius, who succeeded Phocas, moved by the: many hardships and calamities; of war, sued for peace, but. Chosroas was so puffed up by his victories that he could not obtain it, even on unfair terms. * Heraclius, in dire straits, earnestly implored help from God, giving himself to prayer and fasting; divinely inspired, he raised an army and joined battle, and overcame three of Chosroas’ generals with their three armies. 
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, pp. 973-978 (Exaltation of the Holy Cross, Responsory v)
+R. But as for us, it behoveth us to glory in the Cross of our Lord Jesus Christ, in whom is our salvation, life and resurrection: * By whom we are saved and set free.
+V. We venerate thy Cross, O Lord, and call to mind thy glorious Passion.
+R. By whom we are saved and set free.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 973-978 (Exaltation of the Holy Cross, Lesson vi)
+Broken by these defeats, Chosroas took to flight, and, when about to cross the Tigris, he made his son Medarses a partner in his kingdom. But Chosroas’ elder son Siroes resented this slight, and plotted the murder both of his father and of his brother. This he carried into effect soon after their return from flight, and obtained the kingdom from Heraclius by accepting certain conditions, the first of which was that he should restore the Cross of Christ.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 973-978 (Exaltation of the Holy Cross, Responsory vi)
+R. The holy Relic revealed from heaven hath confirmed the Gospel of Christ: * Divine miracles are seen, such as were prefigured by the rod of Moses, alleluia, alleluia.
+V. At the touch of the Cross, the dead are raised up, and the wonderful works of God are made manifest.
+R. Divine miracles are seen, such as were prefigured by the rod of Moses, alleluia, alleluia.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 973-978 (Exaltation of the Holy Cross, Lesson vii)
+Therefore the Cross was received once more fourteen years after it had fallen into the hands of the Persians. Heraclius, returning to Jerusalem, with great pomp bore it on his own shoulders unto that Mount whither the Saviour had borne it. The event was marked by a famous miracle. Heraclius, adorned as he was with gold and jewels, was forced to halt at the gate before Mount Calvary. For the more he strove to go forward, the more he seemed to be held back.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 973-978 (Exaltation of the Holy Cross, Responsory vii)
+R. This sign of the Cross shall be in heaven, when the Lord shall come to judgment: * Then shall the secrets of our hearts be made manifest.
+V. When the Son of man shall sit upon the throne of his majesty, and shall begin to judge the world by fire.
+R. Then shall the secrets of our hearts be made manifest.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 973-978 (Exaltation of the Holy Cross, Lesson viii)
+Heraclius and all those with him were dumbfounded by this occurrence, but Zacharias, Patriarch of Jerusalem, spoke out, saying: See, O Emperor, lest in bearing the Cross in thy triumphal apparel, thou shouldst show too little of the poverty and humility of Jesus Christ. Then Heraclius laid aside his magnificent robes and took off his shoes, and, clad in lowly garments, easily finished the journey, and set the Cross on the same place on Mount Calvary from whence it had been removed by the Persians. Therefore the festival of the Exaltation of the Holy Cross, which was celebrated yearly on this day, began to be held in more glorious memory, because of the Cross being thus restored by Heraclius to the place where it had first been set up for the Saviour.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 973-978 (Exaltation of the Holy Cross, Responsory viii)
+R. By the sign of the Cross, deliver us, * From our enemies, O our God.
+V. Save us, O Christ our Saviour, by the virtue of the Cross.
+R. From our enemies, O our God.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. From our enemies, O our God.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, pp. 973-978 (Exaltation of the Holy Cross, Lesson ix)
+!John 12:31
+Jesus said unto the multitudes of the Jews: Now is the judgment of this world: now shall the prince of this world be cast out.
+
+~Homily by S. Leo the Great, Serm. 59; 8 on the Lord's Passion, Ch. 6 & 8
+When Christ is lifted up on the Cross, dearly beloved, let not that sight be before your eyes that was before the eyes of the wicked, of which it was said through Moses: And thy life shall hang in doubt before thee; and thou shalt fear day and night, and shalt have none assurance of thy life. For in the crucified Lord they were able to find nothing but their own wickedness, and they feared greatly, not with that fear which cometh by true faith, but with that fear with which an evil conscience is tormented.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, pp. 973-978 (Exaltation of the Holy Cross, Responsory ix)
+R. Sweet the wood, sweet the iron, bearing so sweet a burden: * Thou only wert counted worthy to uphold the world's ransom.
+V. This sign of the Cross shall be in heaven, when the Lord shall come to judgment.
+R. Thou only wert counted worthy to uphold the world's ransom.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, pp. 973-978 (Exaltation of the Holy Cross, Lesson x)
+But our understanding, which is enlightened by the spirit of truth, discerns with a pure r and open heart the glory of the Cross as it shines upon heaven and earth; and it perceives with an inward glance what our Lord meant, when, as his Passion was drawing near, he said: Now is the judgment of this world: now shall the prince of this world be cast out. And I, if I be lifted up from the earth, will draw all men unto me. O wondrous power of the Cross! O ineffable glory of the Passion, wherein is the judgment-seat of the Lord, the judgment of the world, and the power of the Crucified! Lord, thou didst draw all things unto thyself, and when all day long thou didst spread forth thy hands unto a disobedient and gainsaying people, the whole world saw that thy majesty was to be acknowledged.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, pp. 973-978 (Exaltation of the Holy Cross, Responsory x)
+R. As Moses lifted up the serpent in the wilderness, even so must the Son of man be lifted up: * That whosoever believeth in him should not perish, but have eternal life.
+V. For God sent not his Son into the world to condemn the world, but that the world through him might be saved.
+R. That whosoever believeth in him should not perish, but have eternal life.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 973-978 (Exaltation of the Holy Cross, Lesson xi)
+Lord, thou didst draw all things unto thyself, when, in abhorrence of the Jews’ crime, all the elements passed sentence: when the light of heaven was darkened, and day was turned into night, when the earth was moved with strange quakings, and all creation refused to serve the wicked. Lord, thou didst draw all things unto thyself, for the veil of the temple was rent, the Holy of holies recoiled from unworthy priests; that the type might be changed into the reality, prophecy into manifestation, and the Law into the Gospel.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 973-978 (Exaltation of the Holy Cross, Responsory xi)
+R. We venerate thy Cross, O Lord, and call to mind thy glorious Passion: * Have mercy upon us, thou who didst suffer for us.
+V. We adore thee, O Christ, and we bless thee, because by thy Cross thou hast redeemed the world.
+R. Have mercy upon us, thou who didst suffer for us.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 973-978 (Exaltation of the Holy Cross, Lesson xii)
+Lord, thou didst draw all things unto thyself, that what had been hidden in the one Jewish temple under shadows and symbols might be clearly and openly celebrated everywhere through the devout worship of all nations. For now the order of Levites is more illustrious, and the honour of the elders is greater, and the anointing of priests is more sacred: because thy Cross is the fount of all blessings, the cause of all grace; through which is given to those that believe strength for weakness, glory for shame, life for death. Moreover, the various carnal sacrifices have now come to an end, the one oblation of thy Body and Blood fulfils all forms of sacrifice: for thou art the true Lamb of God that takest away the sin of the world; and thus in thee all mysteries are consummated, — that, as there is one sacrifice — for many victims, so may there be one kingdom for all nations.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 973-978 (Exaltation of the Holy Cross, Responsory xii)
+R. Behold the Cross of the Lord, flee away, ye adversaries: the Lion of the tribe of Judah, * The Root of David hath prevailed.
+V. O blessed Cross, on which hath triumphed the King of Angels.
+R. The Root of David hath prevailed.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. The Root of David hath prevailed.
