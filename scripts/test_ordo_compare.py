@@ -332,7 +332,9 @@ class MatinsComparisonTest(unittest.TestCase):
         self.assertTrue(matches("proper", "ordinary/matins/invitatory-advent", 97))
         self.assertFalse(matches("proper", "ordinary/matins/invitatory-advent", 146))
         self.assertFalse(matches("proper", "ordinary/matins/invitatory-paschal-feria", 399))
-        self.assertTrue(matches("proper", "ordinary/matins/invitatory-common-bvm", 769))
+        # An unstarred proper page (769 Annunciation) is not answered by a Common/ordinary key.
+        self.assertFalse(matches("proper", "ordinary/matins/invitatory-common-bvm", 769))
+        self.assertTrue(matches("proper", "proper/annunciation/invitatory", 769))
 
     def test_findings_read_the_rubrics_columns(self):
         header = ("date\tcelebration\tlauds_preces\tlauds_suffrage\tlauds_comms\thours_preces"
