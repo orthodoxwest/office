@@ -86,7 +86,7 @@ fn three_nocturns_follow_the_invitatory_on_all_souls() {
     // Departed" one Nocturn may be said; on All Souls all three are.
     let hour = all_souls();
     let labels: Vec<&str> = hour.sections.iter().map(|s| s.label.as_str()).filter(|l| !l.is_empty()).collect();
-    assert_eq!(labels, ["Invitatory", "Nocturn I", "Nocturn II", "Nocturn III"]);
+    assert_eq!(labels, ["Invitatory", "First Nocturn", "Second Nocturn", "Third Nocturn", "Collect"]);
     assert!(kinds(&hour, ElementType::Hymn).is_empty(), "the Office of the Dead has no hymn at Matins");
     assert!(hour.decisions.iter().any(|d| d.rule == "context:office-form" && d.outcome == "office-of-the-dead"));
     let psalms: Vec<&str> = kinds(&hour, ElementType::Psalm).iter().map(|e| e.source_ref.as_str()).collect();

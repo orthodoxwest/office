@@ -343,8 +343,11 @@ V. But thou, O Lord, have mercy upon us.
 R. Thanks be to God.
 
 [te-decet-laus]
-# SOURCE: Rule of St. Benedict ch. 11 (traditional public-domain prose translation of Te decet laus); St. Benedict Breviary p. 23
-To thee is due praise, to thee is due a hymn, to thee be glory, O God the Father, and the Son, with the Holy Spirit, for ever and ever. Amen.
+# SOURCE: St. Benedict Breviary p. 23 ("Then follows the Hymn:"), the metrical Te decet laus
+To thee we offer fitting praise,
+To thee our bounden hymn we raise;
+Glory to thee, the Father, Son,
+And Holy Ghost, for ever one. Amen.
 
 [absolution-1]
 # SOURCE: St. Benedict Breviary p. 9, Absolution I (Nocturn I; Monday and Thursday)

@@ -307,10 +307,10 @@ R. The Lord our righteousness.
 @use proper/advent-sunday-1/responsory-iv
 
 [responsory-i-friday]
-@use proper/advent-sunday-1/responsory-vi
+@use proper/advent-sunday-1/responsory-v
 
 [responsory-ii-friday]
-@use proper/advent-sunday-1/responsory-v
+@use proper/advent-sunday-1/responsory-vi
 
 [responsory-iii-friday]
 # SOURCE: St. Benedict Breviary.pdf, p. 111 (Friday in I Week in Advent, Responsory iii; Sunday R. vii with Gloria)
