@@ -491,7 +491,9 @@ body {
   color: var(--text);
   background: var(--bg);
   margin: 0;
-  padding: 0 0 calc(1.5rem + env(safe-area-inset-bottom));
+  /* Below a display cutout, when the installed app runs fullscreen over one
+     (the color band, below, covers the cutout's strip). */
+  padding: env(safe-area-inset-top, 0px) 0 calc(1.5rem + env(safe-area-inset-bottom));
 }
 
 /* The reading measure sits on the page copy, not on <body>. The header keeps
@@ -1425,18 +1427,23 @@ tr.day-color-rose > td:first-child::before { --day-color: #c4607a; }
 
 /* Thin vestment-trim band across the top of home and hour pages in the day's
    color. Where the page is drawn under a display cutout (viewport-fit=cover:
-   the installed app in fullscreen on an Android phone with a notch) the band
-   grows by the top inset, so its 3px still show below the cutout. An
-   installed iPhone app starts below the status bar, since the layout sets no
-   translucent apple-mobile-web-app-status-bar-style: there the inset is 0
-   and the band is 3px. */
+   the installed app in fullscreen on an Android phone with a camera hole)
+   the band stands below the cutout, as the apps' does: the cutout's strip
+   above it is the page's own ground, which the page scrolls under, and the
+   body begins below it (above). Painting the whole strip in the day's color
+   put a cream block a status bar tall over a dark page, and hid the header
+   under it. An installed iPhone app starts below the status bar, since the
+   layout sets no translucent apple-mobile-web-app-status-bar-style: there
+   the inset is 0 and the band is 3px at the top. */
 .color-band {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
+  box-sizing: content-box;
   height: 3px;
-  height: calc(3px + env(safe-area-inset-top, 0px));
+  border-top: env(safe-area-inset-top, 0px) solid var(--bg);
+  background-clip: padding-box;
   z-index: 120;
 }
 
