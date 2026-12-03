@@ -1066,3 +1066,113 @@ mod milestone_2_wiring {
         assert!(ants.contains(&"ordinary/matins/corpus-christi-ant-1"), "{ants:?}");
     }
 }
+
+mod milestone_4_histories {
+    use calendar::{Category, Season};
+
+    use crate::matins::resolve_matins_slot;
+    use crate::testutil::{celebrating, date, day, feast, texts};
+
+    #[test]
+    fn august_through_november_sunday_takes_historia_for_nocturn_ii_and_responsories_and_proper_for_nocturn_iii() {
+        let t = texts(&[
+            ("proper/historia-august-3/lesson-v", "~Sermon by S. Ambrose\nAugust III five."),
+            ("proper/historia-august-3/responsory-i", "R. August I * resp.\nV. V.\nR. resp."),
+            ("proper/pentecost-sunday-12/lesson-v", "Trinity Sunday five."),
+            ("proper/pentecost-sunday-12/lesson-ix", "!Mark 7:31-37\nGospel.\n\n~Homily by S. Gregory\nHomily nine."),
+            ("seasonal/pentecost/responsory-i", "R. Kings * resp.\nV. V.\nR. resp."),
+        ]);
+        // 2026-08-16 is Sunday in August Week 3 (XII Sunday after Pentecost).
+        let sun = celebrating(date(2026, 8, 16), Season::Pentecost, feast("pentecost-sunday-12", Some(Category::Sunday)));
+        assert_eq!(resolve_matins_slot(&sun, "lesson-v", &t).1, "proper/historia-august-3/lesson-v");
+        assert_eq!(resolve_matins_slot(&sun, "responsory-i", &t).1, "proper/historia-august-3/responsory-i");
+        assert_eq!(resolve_matins_slot(&sun, "lesson-ix", &t).1, "proper/pentecost-sunday-12/lesson-ix");
+    }
+
+    #[test]
+    fn june_july_sunday_uses_pentecost_proper_and_kings_seasonal_responsories() {
+        let t = texts(&[
+            ("proper/pentecost-sunday-3/lesson-v", "Trinity II five."),
+            ("seasonal/pentecost/responsory-i", "R. Kings * resp.\nV. V.\nR. resp."),
+        ]);
+        // 2026-06-21 is Sunday in June (Kings, no historia_week_id).
+        let sun = celebrating(date(2026, 6, 21), Season::Pentecost, feast("pentecost-sunday-3", Some(Category::Sunday)));
+        assert_eq!(resolve_matins_slot(&sun, "lesson-v", &t).1, "proper/pentecost-sunday-3/lesson-v");
+        assert_eq!(resolve_matins_slot(&sun, "responsory-i", &t).1, "seasonal/pentecost/responsory-i");
+    }
+
+    #[test]
+    fn november_feria_takes_weekday_responsory_while_saint_octave_is_not_hijacked() {
+        let t = texts(&[
+            ("proper/historia-november-3/responsory-i-tuesday", "R. Nov Tue * resp.\nV. V.\nR. resp."),
+            ("proper/historia-november-3/responsory-i", "R. Nov Sun * resp.\nV. V.\nR. resp."),
+            ("proper/historia-august-3/responsory-i", "R. August * resp.\nV. V.\nR. resp."),
+            ("commons/blessed-virgin/responsory-i", "R. BVM * resp.\nV. V.\nR. resp."),
+        ]);
+        let tue = day(date(2026, 11, 10), Season::Pentecost);
+        assert_eq!(resolve_matins_slot(&tue, "responsory-i", &t).1, "proper/historia-november-3/responsory-i-tuesday");
+
+        let mut oct = celebrating(date(2026, 8, 17), Season::Pentecost, feast("assumption-octave-day-3", Some(Category::BlessedVirgin)));
+        oct.cal.within_octave_of = Some("assumption".to_string());
+        assert_eq!(resolve_matins_slot(&oct, "responsory-i", &t).1, "commons/blessed-virgin/responsory-i");
+    }
+
+    #[test]
+    fn resumed_epiphany_sunday_in_november_takes_historia_nocturn_ii_and_epiphany_nocturn_iii() {
+        let t = texts(&[
+            ("proper/historia-november-4/lesson-v", "Nov IV five."),
+            ("proper/epiphany-sunday-4/lesson-ix", "!Matt. 8:23-27\nGospel.\n\n~Homily\nBody."),
+        ]);
+        let mut f = feast("epiphany-sunday-4-resumed", Some(Category::Sunday));
+        f.proper_id = Some("epiphany-sunday-4".to_string());
+        let sun = celebrating(date(2026, 11, 15), Season::Pentecost, f);
+        assert_eq!(resolve_matins_slot(&sun, "lesson-v", &t).1, "proper/historia-november-4/lesson-v");
+        assert_eq!(resolve_matins_slot(&sun, "lesson-ix", &t).1, "proper/epiphany-sunday-4/lesson-ix");
+    }
+}
+
+#[test]
+#[ignore]
+fn matins_completeness_audit_28y() {
+    use std::collections::BTreeMap;
+
+    let eng = engine();
+    let data = CalendarData::load(&TestData("../../data".into())).unwrap();
+    let mut todos: BTreeMap<String, usize> = BTreeMap::new();
+    let mut missing_days = 0usize;
+    let mut total_days = 0usize;
+    for y in 2026..=2053 {
+        let cal = build_calendar(y, &data).unwrap();
+        let offices = resolve_office_days(&cal);
+        let m = MoveableDates::compute(y);
+        for (c, o) in cal.days.into_iter().zip(offices) {
+            total_days += 1;
+            let cel_id = c
+                .celebration
+                .as_ref()
+                .map_or_else(|| format!("feria:{}", c.season), |f| f.proper_id.clone().unwrap_or_else(|| f.id.clone()));
+            let d = Day::new(c, o);
+            let hour = eng.compose_hour("matins", &d, &m, PrayerForm::Private).unwrap();
+            let mut day_has_todo = false;
+            for s in &hour.sections {
+                for e in &s.elements {
+                    if e.text.contains("[Preview TODO") || e.text.contains("[Text not found") {
+                        day_has_todo = true;
+                        let tag = e.text.split(']').next().unwrap_or(&e.text);
+                        *todos.entry(format!("{cel_id} | {tag}]")).or_default() += 1;
+                    }
+                }
+            }
+            if day_has_todo {
+                missing_days += 1;
+            }
+        }
+    }
+    println!(
+        "28-year Matins audit (2026-2053): {total_days} days, {missing_days} days with TODO/missing slots, {} unique gaps:",
+        todos.len()
+    );
+    for (k, n) in &todos {
+        println!("  {n:4}x  {k}");
+    }
+}

@@ -728,6 +728,27 @@ fn append_summer_short_lesson(elems: &mut Vec<OfficeElement>, wd: Weekday, t: &O
 /// A tier holding `@omit` ends the search, so a lower tier never fills what a higher one omits.
 /// Empty when no tier has the slot.
 pub(crate) fn resolve_matins_slot(day: &Day, slot: &str, t: &OfficeTexts) -> (String, String) {
+    // In August–November, per-annum Sundays and ordinary ferias take their Nocturn II
+    // sermons and responsories from the governing historia week before the Sunday's
+    // Nocturn III proper (or the Trinity/Kings seasonal default).
+    if (crate::proper::is_per_annum_sunday(day.celebration.as_deref())
+        || (is_temporal_or_octave_day(day) && day.within_octave_of.is_none()))
+        && let Some(id) = crate::seasonal::historia_week_id(day.date)
+    {
+        let prefix = format!("proper/historia-{id}/");
+        if day.date.weekday() != Weekday::Sunday {
+            let key = format!("{prefix}{slot}-{}", day.civil_weekday_name());
+            let text = t.get(&key);
+            if !text.is_empty() {
+                return (text.to_string(), key);
+            }
+        }
+        let key = format!("{prefix}{slot}");
+        let text = t.get(&key);
+        if !text.is_empty() {
+            return (text.to_string(), key);
+        }
+    }
     let found = crate::proper::lookup_feast_proper_text(day, "matins", slot, t);
     if !found.0.is_empty() {
         return found;
