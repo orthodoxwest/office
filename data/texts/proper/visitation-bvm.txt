@@ -91,3 +91,135 @@ We beseech thee, O Lord, bestow upon us thy servants the gift of thy heavenly gr
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 882 (Visitation of S. Mary the Virgin, Lesson i)
+!Cant. 2:1-17
+I am the rose of Sharon, and the lily of the valleys. As the lily among thorns, so is my love among the daughters. As the apple tree among the trees of the wood, so is my beloved among the sons. I sat down under his shadow with great delight, and his fruit was sweet to my taste. He brought me to the banqueting house, and his banner over me was love. Stay me with flagons, comfort me with apples: for I am sick of love.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 882 (Visitation of S. Mary the Virgin, Responsory i)
+R. Rise up, my love, my fair one, and come away. For, lo, the winter is past, the rain is over and gone: * The voice of the turtle is heard in our land.
+V. Mary arose, and entered into the house of Zacharias, and saluted Elisabeth.
+R. The voice of the turtle is heard in our land.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 882-883 (Visitation of S. Mary the Virgin, Lesson ii)
+His left hand is under my head, and his right hand doth embrace me. I charge you, O ye daughters of Jerusalem, by the roes, and by the hinds of the field, that ye stir not up, nor awake my love, till he please. The voice of my beloved! behold, he cometh leaping upon the mountains, skipping upon the hills. My beloved is like a roe or a young hart: behold, he standeth behind our wall, he looketh forth at the windows, shewing himself through the lattice.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 882-883 (Visitation of S. Mary the Virgin, Responsory ii)
+R. Who is this that cometh up like the sun? This, comely as Jerusalem? * The daughters of Sion saw her and called her blessed, the queens also, and they praised her.
+V. And about her it was as the flower of roses in the spring, and lilies of the valleys.
+R. The daughters of Sion saw her and called her blessed, the queens also, and they praised her.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 882 (Visitation of S. Mary the Virgin, Lesson iii)
+My beloved spake, and said unto me, Rise up, my love, my fair one, and come away. For, lo, the winter is past, the rain is over and gone; the flowers appear on the earth; the time of the singing of birds is come, and the voice of the turtle is heard in our land; the fig tree putteth forth her green figs, and the vines with the tender grape give a good smell.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 882 (Visitation of S. Mary the Virgin, Responsory iii)
+R. Elisabeth was filled with the Holy Ghost: and she spake out with a loud voice, and said: Blessed art thou among women, and blessed is the fruit of thy womb. * And whence is this to me, that the Mother of my Lord should come to me?
+V. For, lo, as soon as the voice of thy salutation sounded in mine ears, the babe leaped in my womb for joy.
+R. And whence is this to me, that the Mother of my Lord should come to me?
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 883 (Visitation of S. Mary the Virgin, Lesson iv)
+Arise, my love, my fair one, and come away. O my dove, that art in the clefts of the rock, in the secret places of the stairs, let me see thy countenance, let me hear thy voice; for sweet is thy voice, and thy countenance is comely. Take us the foxes, the little foxes, that spoil the vines: for our vines have tender grapes. My beloved is mine, and I am his: he feedeth among the lilies. Until the day break, and the shadows flee away, turn, my beloved, and be thou like a roe or a young hart upon the mountains of Bether.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 883 (Visitation of S. Mary the Virgin, Responsory iv)
+R. My soul doth magnify the Lord, and my spirit hath rejoiced in God my Saviour. * For he hath regarded the lowliness of his handmaid.
+V. For, behold, from henceforth all generations shall call me blessed.
+R. For he hath regarded the lowliness of his handmaid.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. For he hath regarded the lowliness of his handmaid.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 883 (Visitation of S. Mary the Virgin, Lesson v)
+~Sermon by S. John Chrysostom (Metaphrastes: July)
+When our Redeemer came to us, he went straight to his friend John who was still in his mother's womb. And when John, from womb to womb, beheld him, shaking the barriers of nature, he cried out: I see the Lord who founded the barriers of nature, and I am not waiting for the time of birth. The space of nine months is not necessary, for he who is eternal is in me. I shall go forth from this dark dwelling-place, I shall proclaim my pent-up knowledge of wonderful things. I am a sign: let me point to the coming of Christ. I am a trumpet: let me proclaim the dispensation of the Son of God in flesh. Let me sound the trumpet, by it let me bless my father’s tongue, that it may speak. Let me sound the trumpet, that I may quicken my mother’s womb.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 883 (Visitation of S. Mary the Virgin, Responsory v)
+R. Behold, he cometh leaping upon the mountains, skipping upon the hills. * My beloved is like a roe or a young hart.
+V. He rejoiceth as a giant to run his course; he goeth forth from the uttermost part of the heaven.
+R. My beloved is like a roe or a young hart.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 883-884 (Visitation of S. Mary the Virgin, Lesson vi)
+Behold, beloved, what a new and wondrous mystery is here. He is not yet born, and he speaks by his leaps; he has not yet appeared, and he gives a warning; it is not yet given him to cry, and he is heard by his action; he is not yet brought to life, and he preaches God; he has not yet seen the light, and he reveals the Sun; he is not yet born, and he hastens to be the Forerunner. In the presence of the Lord he cannot be kept back; he cannot endure the restraint of natural barriers; but he strives to break out from the prison of the womb, and is eager to herald the coming of the Saviour. He who loosens bonds, he cries, is coming, and why do I stay bound, and held fast, so that I have to remain here? The Word comes, that he may order all things: and am I to remain still held? I shall go forth, I shall run before him, and proclaim to all: Behold the Lamb of God, which taketh away the sin of the world.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 883-884 (Visitation of S. Mary the Virgin, Responsory vi)
+R. Rejoice with me, all ye that love the Lord, for although I was lowly I pleased the Most High. * And from my womb I have brought forth God and man.
+V. All generations shall call me blessed, for the Lord hath regarded the lowliness of his handmaiden.
+R. And from my womb I have brought forth God and man.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 884 (Visitation of S. Mary the Virgin, Lesson vii)
+But tell us, O John, how you perceived and heard, when you were still shut up in the dark womb of your mother? how you beheld things divine? how you leaped and rejoiced? It is a great mystery, he said, that is here accomplished, and it is far removed from human understanding. It is fitting that I should do things new to nature, because of him who will do new things that are above nature.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 884 (Visitation of S. Mary the Virgin, Responsory vii)
+R. Blessed is she that believed: for there shall be a performance of those things which were told her from the Lord. And Mary said: * My soul doth magnify the Lord.
+V. O come hither, and hearken, and I will tell you what God hath done for my soul.
+R. My soul doth magnify the Lord.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 884 (Visitation of S. Mary the Virgin, Lesson viii)
+I see, although I am yet in the womb, because I see the Sun of Righteousness being carried in a womb. I hear with my ears, because I am born as the voice of the great Word. I cry out, because I contemplate the only-begotten Son of the Father clothed in flesh. I exult, because I see the Creator of the universe take the form of a man. I leap, because I think of the Redeemer of the world become Incarnate. I run before his coming, and by my confession, as it were, I go before him to you.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 884 (Visitation of S. Mary the Virgin, Responsory viii)
+R. To-day the blessed Virgin Mary of the house of David did visit Elisabeth, she through whom the salvation of the world appeared unto all believers, * Whose glorious life gave life to all the earth.
+V. Let us celebrate devoutly the Visitation of the blessed Virgin Mary.
+R. Whose glorious life gave life to all the earth.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Whose glorious life gave life to all the earth.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 885 (Visitation of S. Mary the Virgin, Lesson ix)
+!Luke 1:39, 40
+Mary arose in those days, and went into the hill country with haste, into a city of Juda; and entered into the house of Zacharias, and saluted Elisabeth.
+
+~Homily by S. Ambrose, Bishop, Bk. 2 on Luke Ch. 1
+It is to be perceived that the superior comes to the inferior, to bring aid to the inferior: Mary comes to Elisabeth, Christ to John. And it was the same later, for the Lord came to baptism, to sanctify the baptism of John. Also, Mary came in haste, and the benefits of the Divine Presence are made manifest. Notice the difference and the appropriateness of every word. Elisabeth was the first to hear the voice, but John was the first to realize the grace.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 885 (Visitation of S. Mary the Virgin, Responsory ix)
+R. All generations shall call me blessed, * For he that is mighty hath done to me great things; and holy is his Name.
+V. And his mercy is on them that fear him, from generation to generation.
+R. For he that is mighty hath done to me great things; and holy is his Name.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 885 (Visitation of S. Mary the Virgin, Lesson x)
+Elisabeth heard by natural means; John by reason of the mystery. She perceived the coming of Mary, he of the Lord. Mary and Elisabeth speak words of grace; Jesus and John work inwardly, and take up the mystery of godliness which their mothers had begun: by a double miracle the mothers prophesy through the spirit of their little ones. The babe leaped, the mother was filled. It was not the mother who was filled first, but the son; yet when the babe was filled with the Holy Ghost he filled his mother also.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 885 (Visitation of S. Mary the Virgin, Responsory x)
+R. Happy indeed art thou, O holy Virgin Mary, and worthy of all praise: * For from thee hath arisen the Sun of Righteousness, Christ our God.
+V. Pray for the people, entreat for the clergy, intercede for all womankind vowed unto God. May all acknowledge the help of thy prayer, who celebrate thy holy Visitation.
+R. For from thee hath arisen the Sun of Righteousness, Christ our God.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 885 (Visitation of S. Mary the Virgin, Lesson xi)
+And whence is this to me, that the mother of my Lord should come to me? That is: How is it that such great good should come to me, that the Mother of my Lord should come to me? I perceive the miracle, I acknowledge the mystery: The Mother of the Lord is pregnant with the Word, she is full of God. And Mary abode with her about three months, and returned to her own house. It is rightly shown that Mary both performed this kindness, and kept the mystic number.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 885 (Visitation of S. Mary the Virgin, Responsory xi)
+R. With joy let us celebrate the Visitation of holy Mary, * That she may intercede for us to the Lord Jesus Christ.
+V. We keep with great honour the Visitation of the glorious Virgin Mary.
+R. That she may intercede for us to the Lord Jesus Christ.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 886 (Visitation of S. Mary the Virgin, Lesson xii)
+For the cause of her remaining was not only that of friendship; it was also for the advantage of the prophet. For if at her first entrance so great an advantage was seen that at Mary’s salutation the babe leaped in the womb, and the mother was filled with the Holy Ghost: what great benefit should we think was bestowed upon him by his being in the presence of Mary for so long a time? Therefore was the prophet anointed, and trained like a good athlete, in his mother’s womb; for his strength was being prepared for a very great contest.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 886 (Visitation of S. Mary the Virgin, Responsory xii)
+R. O holy and spotless virginity! I know not how to praise thee; * For thou hast borne in thy breast him whom the heavens cannot contain.
+V. Blessed art thou among women, and blessed is the fruit of thy womb.
+R. For thou hast borne in thy breast him whom the heavens cannot contain.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. For thou hast borne in thy breast him whom the heavens cannot contain.
