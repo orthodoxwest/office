@@ -580,6 +580,13 @@ fn push_element(out: &mut Vec<Block>, elem: &OfficeElement, doxology: Option<&Of
                 }
             } else if !elem.voice.is_empty() && elem.voice.iter().all(|s| s.role.is_none()) {
                 voice_block(out, &elem.voice, Mode::Flow);
+            } else if elem.source_ref.starts_with("ordinary/matins/absolution-") {
+                let start = out.len();
+                liturgical_block(out, &elem.text, Mode::Flow, false);
+                if let Some(first) = out[start..].iter_mut().find(|b| b.kind == BlockKind::Paragraph) {
+                    first.kind = BlockKind::Blessing;
+                    first.marker = "Absolution.".into();
+                }
             } else {
                 liturgical_block(out, &elem.text, Mode::Flow, false);
             }
