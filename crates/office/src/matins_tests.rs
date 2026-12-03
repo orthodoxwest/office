@@ -1189,3 +1189,49 @@ fn matins_completeness_audit_28y() {
         println!("  {n:4}x  {k}");
     }
 }
+
+mod milestone_5a_burndown {
+    use calendar::{Category, Date, Season};
+    use liturgy::{ElementType, PrayerForm};
+
+    use super::{compose, kinds};
+    use crate::lectionary::{resolve_gospel, resolve_scripture};
+    use crate::matins::resolve_matins_slot;
+    use crate::testutil::{celebrating, date, feast, texts};
+
+    #[test]
+    fn anticipated_and_borrowed_epiphany_sundays_resolve_without_romans() {
+        let mut f5 = feast("epiphany-sunday-5-anticipated", Some(Category::Sunday));
+        f5.proper_id = Some("epiphany-sunday-5".to_string());
+        let sat = celebrating(date(2026, 2, 7), Season::Epiphany, f5);
+        assert_eq!(resolve_scripture(&sat, None).corpus_prefix, Some("scripture/initia/epiphany-5"));
+
+        let mut f7 = feast("epiphany-sunday-7", Some(Category::Sunday));
+        f7.proper_id = Some("pentecost-sunday-23".to_string());
+        let sun7 = celebrating(date(2027, 2, 21), Season::Epiphany, f7);
+        assert_eq!(resolve_scripture(&sun7, None).corpus_prefix, Some("scripture/initia/epiphany-6"));
+    }
+
+    #[test]
+    fn nativity_octave_sunday_and_vigil_nativity_have_gospels() {
+        let oct_sun = celebrating(date(2026, 12, 27), Season::Christmas, feast("nativity-sunday-within-octave", Some(Category::Lord)));
+        assert_eq!(resolve_gospel(&oct_sun, None).unwrap().key, "scripture/gospels/nativity-sunday-within-octave");
+
+        let vigil = celebrating(date(2028, 12, 24), Season::Advent, feast("vigil-nativity", Some(Category::Feria)));
+        assert_eq!(resolve_gospel(&vigil, None).unwrap().key, "scripture/gospels/vigil-nativity");
+
+        // On Sunday (2028-12-24), vigil-nativity renders its Matins Gospel without [Preview TODO].
+        let hour = compose(Date::new(2028, 12, 24), PrayerForm::Private).unwrap();
+        let gospel = kinds(&hour, ElementType::Lesson).into_iter().find(|e| e.slot_ref == "matins-gospel").unwrap();
+        assert_eq!(gospel.source_ref, "scripture/gospels/vigil-nativity");
+    }
+
+    #[test]
+    fn apostle_vigils_fall_back_to_common_of_vigils_of_apostles() {
+        let t = texts(&[("commons/vigil-apostles/lesson-i", "!John 15:12-16\nGospel.\n\n~Homily by S. Gregory\nBody.")]);
+        let mut f = feast("vigil-of-st-andrew", Some(Category::Apostle));
+        f.is_vigil = true;
+        let d = celebrating(date(2026, 11, 29), Season::Pentecost, f);
+        assert_eq!(resolve_matins_slot(&d, "lesson-i", &t).1, "commons/vigil-apostles/lesson-i");
+    }
+}

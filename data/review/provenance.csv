@@ -502,6 +502,9 @@ commons/martyrs/versicle-lauds,f5807562ecaa,Monastic Diurnal.pdf,"Common of Many
 commons/martyrs/versicle-none,61902d934a08,diurnal,,27*,verified,codex,2026-09-14,Word-for-word after normalization
 commons/martyrs/versicle-sext,d391726ed90e,diurnal,,27*,verified,codex,2026-09-14,Word-for-word after normalization
 commons/martyrs/versicle-vespers,f5807562ecaa,Monastic Diurnal.pdf,"Common of Many Martyrs out of Paschaltide, At II Vespers, V. before Ant. on Magnificat; PDF pages 743",30*,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes codex attestation citing draft archdiocesan Vespers book p. 602.
+commons/vigil-apostles/lesson-i,85e7ce937d54,St. Benedict Breviary.pdf,,32*,verified,gemini,2026-12-03,
+commons/vigil-apostles/lesson-ii,137d155f8330,St. Benedict Breviary.pdf,,32*,verified,gemini,2026-12-03,
+commons/vigil-apostles/lesson-iii,fc504e351895,St. Benedict Breviary.pdf,,32*-33*,verified,gemini,2026-12-03,
 commons/virgin-martyr-paschal/benedictus-antiphon,eb898de4ec06,Monastic Diurnal.pdf,commons/virgin-martyr-paschal/benedictus-antiphon,"48*, 6*",verified,codex,2026-09-26,"Direct page-image reading; normalized wording also agrees with independent Sonnet reading. Base text and explicit Paschal Alleluia rubric, printed p.6* paragraph 3, read directly from page images."
 commons/virgin-martyr-paschal/magnificat-antiphon,ab05aed93a42,Monastic Diurnal.pdf,commons/virgin-martyr-paschal/magnificat-antiphon,"47*, 6*",verified,codex,2026-09-26,"Direct page-image reading; normalized wording also agrees with independent Sonnet reading. Base text and explicit Paschal Alleluia rubric, printed p.6* paragraph 3, read directly from page images."
 commons/virgin-martyr-paschal/psalm-antiphon-1,75c9ba3e9bdd,Monastic Diurnal.pdf,commons/virgin-martyr-paschal/psalm-antiphon-1,"47*, 6*",verified,codex,2026-09-26,"Direct page-image reading; normalized wording also agrees with independent Sonnet reading. Base text and explicit Paschal Alleluia rubric, printed p.6* paragraph 3, read directly from page images."
@@ -5503,6 +5506,7 @@ scripture/gospels/lent-3,c4e82a5de199,King James Version (1611),Matins Gospel,Lu
 scripture/gospels/low-sunday,e89849a1996d,King James Version (1611),Matins Gospel,John 20:19-31,verified,reviewer,2026-12-01,"King James Version (1611), John 20:19-31"
 scripture/gospels/nativity,ba296bf40be4,King James Version (1611),Matins Gospel,Luke 2:1-14,verified,reviewer,2026-12-01,"King James Version (1611), Luke 2:1-14"
 scripture/gospels/nativity-st-john-baptist,83d850c36c65,King James Version (1611),Matins Gospel,Luke 1:57-68,verified,reviewer,2026-12-01,"King James Version (1611), Luke 1:57-68"
+scripture/gospels/nativity-sunday-within-octave,0432eb5efcf1,St. Benedict Breviary.pdf,,"186, 188",verified,gemini,2026-12-03,
 scripture/gospels/palm-sunday,fa1d553a381e,King James Version (1611),Matins Gospel,Matt. 21:1-9,verified,reviewer,2026-12-01,"King James Version (1611), Matthew 21:1-9"
 scripture/gospels/passion-sunday,76f9bb1b64f2,King James Version (1611),Matins Gospel,John 8:46-59,verified,reviewer,2026-12-01,"King James Version (1611), John 8:46-59"
 scripture/gospels/pentecost-10,78675326ea98,King James Version (1611),Matins Gospel,Luke 18:9-14,verified,reviewer,2026-12-01,"King James Version (1611), Luke 18:9-14"
@@ -5537,6 +5541,7 @@ scripture/gospels/septuagesima,243ce11a250a,King James Version (1611),Matins Gos
 scripture/gospels/sexagesima,24fe0e15ce11,King James Version (1611),Matins Gospel,Luke 8:4-15,verified,reviewer,2026-12-01,"King James Version (1611), Luke 8:4-15"
 scripture/gospels/st-joseph,d59635f010af,King James Version (1611),Matins Gospel,Matt. 1:18-21,verified,reviewer,2026-12-01,"King James Version (1611), Matthew 1:18-21"
 scripture/gospels/trinity-sunday,b13d45841263,King James Version (1611),Matins Gospel,Matt. 28:18-20,verified,reviewer,2026-12-01,"King James Version (1611), Matthew 28:18-20"
+scripture/gospels/vigil-nativity,d2305fad2c78,St. Benedict Breviary.pdf,,149,verified,gemini,2026-12-03,
 scripture/gospels/visitation-bvm,f7d016b1e7c3,King James Version (1611),Matins Gospel,Luke 1:39-47,verified,reviewer,2026-12-01,"King James Version (1611), Luke 1:39-47"
 scripture/initia/advent-1-i,9d6997427363,King James Version (1611),Nocturn I Initium,Isa. 1:1-3,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 1:1-3"
 scripture/initia/advent-1-ii,f83fe1dbd14d,King James Version (1611),Nocturn I Initium,Isa. 1:4-6,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 1:4-6"
