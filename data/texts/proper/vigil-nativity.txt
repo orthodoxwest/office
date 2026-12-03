@@ -187,3 +187,57 @@ V. To-morrow the iniquity of the earth shall be blotted out, and the Saviour of 
 R. And he will take away from thee all sickness.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. And he will take away from thee all sickness.
+
+[lesson-v]
+@use proper/advent-sunday-4/lesson-v
+
+[lesson-vi]
+@use proper/advent-sunday-4/lesson-vi
+
+[lesson-vii]
+@use proper/advent-sunday-4/lesson-vii
+
+[lesson-viii]
+@use proper/advent-sunday-4/lesson-viii
+
+[responsory-v]
+@use proper/advent-sunday-4/responsory-v
+
+[responsory-vi]
+@use proper/advent-sunday-4/responsory-vi
+
+[responsory-vii]
+@use proper/advent-sunday-4/responsory-vii
+
+[responsory-viii]
+@use proper/advent-sunday-4/responsory-viii
+
+[lesson-ix]
+@use proper/vigil-nativity/lesson-i
+
+[lesson-x]
+@use proper/vigil-nativity/lesson-ii
+
+[lesson-xi]
+@use proper/vigil-nativity/lesson-iii
+
+[responsory-ix]
+@use proper/vigil-nativity/responsory-i
+
+[responsory-x]
+@use proper/vigil-nativity/responsory-ii
+
+[responsory-xi]
+@use proper/vigil-nativity/responsory-iii
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 148 (Christmas Eve on Sunday, Lesson xii)
+Joseph, thou son of David, fear not to take unto thee Mary thy wife. As we have already said above, betrothed virgins were spoken of as wives, which thing the book against Helvedius more fully explains. The Angel spoke by the gentle means of a dream, that he might make clear the righteousness of silence. Be it noted, at the same time, that Joseph is called the son of David, that Mary also might be shown to be of David’s line.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 148 (Christmas Eve on Sunday, Responsory xii)
+R. Unto us shall a Child be born, and his name shall be called the Mighty God. He shall sit upon the throne of his father David, and shall reign, * And the government shall be upon his shoulder.
+V. Of the increase of his government and peace there shall be no end.
+R. And the.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And the.

@@ -120,3 +120,83 @@ Hear us, O God our Saviour: that as we rejoice in the festival of blessed Lucy, 
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 690 (S. Lucy, Lesson v)
+Lucy was a Virgin of Syracuse, noble by birth and by her Christian faith, which she received in infancy. She went to Catania with her mother who was suffering from an issue of blood, to venerate the body of blessed Agatha; after praying at the tomb with devout supplications, she obtained her mother’s cure through Agatha’s intercession. Thereupon she besought her mother to allow her to give to Christ’s poor the wealth that she would have received as her dowry. Accordingly, on returning to Syracuse she distributed among the poor all the money that she had collected from the sale of her property.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 690-691 (S. Lucy, Responsory v)
+R. O Virgin Lucy, why dost thou ask of me that which thou thyself canst presently bestow upon thy mother? For thy faith has helped her, and behold, she is made whole: * Because in thy virginity thou hast prepared a dwelling place pleasing unto thy God.
+V. As through me the city of Catania has been glorified by Christ, so through thee shall the city of Syracuse be honoured.
+R. Because in.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 691 (S. Lucy, Lesson vi)
+Now the Virgin’s parents had promised her in marriage, against her will, and when her future husband discovered what she had done with her dowry, he accused her before the prefect Paschasius, of being a Christian. With neither entreaties nor threats could Paschasius induce her to worship idols: indeed, the more he tried to shake her faith, the more ardent she became in her praise of the Christian religion. Words will cease, he said, when it comes to being scourged. Words will never be lacking to the servants of God, replied the virgin, for Christ the Lord has told them, And ye shall be brought before governors and kings for my sake, for a testimony against them and the Gentiles. But when they deliver you up, take no thought how or what ye shall speak: for it shall be given you in that same hour what ye shall speak. For it is not ye that speak, but the Holy Ghost which speaketh in you.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 691 (S. Lucy, Responsory vi)
+R. I besought my Lord Jesus Christ that this fire might not prevail against me: * And I obtained from my Lord a truce before my martyrdom.
+V. For the love that I had unto them, lo they take now my contrary part, but I give myself unto prayer.
+R. And I obtained.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 691 (S. Lucy, Lesson vii)
+At that Paschasius asked her, Is the Holy Ghost in you, then? and she answered, All those who live in chastity and piety are the temples of the Holy Ghost. Then, said he, I shall order you to be taken to a brothel, so that the Holy Ghost will leave you. The virgin answered, If you order me to be violated against my will, then in addition to my reward for chastity, I shall gain the crown of martyrdom. At that Paschasius was inflamed with wrath, and ordered Lucy to be dragged away to the place of prostitution: but by divine intervention, the virgin stood so firmly that no force could move her from the place where she stood.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 691 (S. Lucy, Responsory vii)
+R. Grace was given her from the Lord in her conflict, for she was glorified before God and before men: * And the Lord of all hath loved her.
+V. God shall help her with his countenance: God is in the midst of her, therefore shall she not be removed.
+R. And the Lord.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 691 (S. Lucy, Lesson viii)
+Whereupon the prefect ordered pitch, resin, and boiling oil to be poured upon her where she stood, and set alight: but the flame did her no harm at all, and after many cruel tortures her throat was pierced with a sword. On receiving the wound, Lucy foretold the peace of the Church, that was to come after the death of Diocletian and Maximian, and she gave back her spirit to God on December 13. Her body was buried at Syracuse, and later translated to Constantinople, and finally to Venice.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 692 (S. Lucy, Responsory viii)
+R. This is a wise Virgin, whom the Lord found watching, who, when she took her lamp, brought oil with her: * And when the Lord came, she went in with him to the marriage.
+V. At midnight there was a cry made, Behold, the Bridegroom cometh, go ye out to meet him.
+R. And when.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And when.
+
+[lesson-ix]
+@use commons/holy-woman/lesson-ix
+
+[lesson-x]
+@use commons/holy-woman/lesson-x
+
+[lesson-xi]
+@use commons/holy-woman/lesson-xi
+
+[lesson-xii]
+@use commons/holy-woman/lesson-xii
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 692 (S. Lucy, Responsory ix)
+R. Because of the word of truth, of meekness, and righteousness. * And thy right hand shall teach thee terrible things.
+V. In thy grace and in thy beauty, go forth, ride prosperously, and reign.
+R. And thy right hand.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 692 (S. Lucy, Responsory x)
+R. Thou hast loved righteousness, and hated iniquity: * Wherefore God, even thy God, hath anointed thee with the oil of gladness.
+V. Because of the word of truth, of meekness, and righteousness.
+R. Wherefore.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 692 (S. Lucy, Responsory xi)
+R. O ye wise Virgins, arise, and trim your lamps: * Behold, the Bridegroom cometh, go ye out to meet him.
+V. At midnight there was a cry made.
+R. Behold.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 692 (S. Lucy, Responsory xii)
+R. The Virgins that be her fellows shall bear her company, and shall be brought unto the King: * With joy and gladness shall they be brought.
+V. In thy grace and in thy beauty, go forth, ride prosperously, and reign.
+R. With joy.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. With joy.
