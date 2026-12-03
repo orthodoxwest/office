@@ -226,3 +226,117 @@ Then Joseph, * being raised from sleep, did as the Angel of the Lord had bidden 
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 752 (S. Joseph, Responsory i)
+R. The Lord was with Joseph, and gave him favour in the sight of the keeper of the prison: * And the keeper committed to Joseph's hand all the prisoners.
+V. And whatsoever they did there, he was the doer of it; because the Lord was with him, and that which he did, the Lord made it to prosper.
+R. And the keeper committed to Joseph's hand all the prisoners.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 752 (S. Joseph, Responsory ii)
+R. And when all the land of Egypt was famished, the people cried unto the king for bread, and he said unto them: * Go unto Joseph, what he saith to you, do.
+V. And the famine was over all the face of the earth, and Joseph opened the storehouses and sold unto the Egyptians.
+R. Go unto Joseph, what he saith to you, do.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 752 (S. Joseph, Responsory iii)
+R. The Lord hath made me as a father to the king, and lord of all his house; fear not; * For God hath sent me before you into Egypt to save your lives.
+V. Come unto me, and I will give you the good of the land of Egypt, and ye shall eat the fat of the land.
+R. For God hath sent me before you into Egypt to save your lives.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 753 (S. Joseph, Responsory iv)
+R. The blessings of thy father prevailed over the blessings of his fathers, * So that the Desire of the everlasting hills should come.
+V. Let them be on the head of Joseph, and on the crown of the head of the Nazarite among his brethren.
+R. So that the Desire of the everlasting hills should come.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. So that the Desire of the everlasting hills should come.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 753 (S. Joseph, Responsory v)
+R. The Angel of the Lord appeared unto Joseph, saying: Joseph, thou son of David, fear not to take unto thee Mary thy wife: * For that which is conceived in her is of the Holy Ghost.
+V. And she shall bring forth a Son, and thou shalt call his name Jesus.
+R. For that which is conceived in her is of the Holy Ghost.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 754 (S. Joseph, Responsory vi)
+R. Joseph went up from Galilee, out of the city of Nazareth, into Judæa, unto the city of David, which is called Bethlehem: * Because he was of the house and lineage of David.
+V. To be taxed with Mary, his espoused wife.
+R. Because he was of the house and lineage of David.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 754 (S. Joseph, Responsory vii)
+R. Arise, and take the young Child and his Mother, and flee into Egypt: * And be thou there until I bring thee word.
+V. That it might be fulfilled which was spoken of the Lord by the prophet, saying: Out of Egypt have I called my Son.
+R. And be thou there until I bring thee word.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 754 (S. Joseph, Responsory viii)
+R. When the parents brought the child Jesus into the temple to do for him after the custom of the law, * Simeon took him up in his arms, and blessed God.
+V. And Joseph and his mother marvelled at those things which were spoken of him.
+R. Simeon took him up in his arms, and blessed God.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Simeon took him up in his arms, and blessed God.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, pp. 754-755 (S. Joseph, Responsory ix)
+R. The parents of Jesus went to Jerusalem every year at the Feast of the Passover; and when they had fulfilled the days, as they returned, the child Jesus tarried behind in Jerusalem, * And Joseph and his Mother knew not of it.
+V. But they supposing him to have been of the company, sought him among their kinsfolk and acquaintance.
+R. And Joseph and his Mother knew not of it.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 755 (S. Joseph, Responsory x)
+R. The Mother of Jesus said unto him: Son, why hast thou thus dealt with us? * Behold, thy father and I have sought thee sorrowing.
+V. And he said unto them: How is it that ye sought me? Wist ye not that I must be about my Father's business?
+R. Behold, thy father and I have sought thee sorrowing.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 755 (S. Joseph, Responsory xi)
+R. Jesus went down with them, and came to Nazareth: * And was subject unto them.
+V. He increased in wisdom and stature, and in favour with God and man.
+R. And was subject unto them.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 752 (S. Joseph, Lesson i)
+!Gen. 39:1-5
+And Joseph was brought down to Egypt; and Potiphar, an officer of Pharaoh, captain of the guard, an Egyptian, bought him of the hands of the Ishmeelites, which had brought him down thither. And the Lord was with Joseph, and he was a prosperous man; and he was in the house of his master the Egyptian. And his master saw that the Lord was with him, and that the Lord made all that he did to prosper in his hand.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 752 (S. Joseph, Lesson ii)
+And Joseph found grace in his sight, and he served him: and he made him overseer over his house, and all that he had he put into his hand. And it came to pass from the time that he had made him overseer in his house, and over all that he had, that the Lord blessed the Egyptian's house for Joseph's sake.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 752 (S. Joseph, Lesson iii)
+!Gen. 41:37-44
+And Joseph's counsel was good in the eyes of Pharaoh, and in the eyes of all his servants. And Pharaoh said unto his servants, Can we find such a one as this is, a man in whom the Spirit of God is? And Pharaoh said unto Joseph, Forasmuch as God hath shewed thee all this, there is none so discreet and wise as thou art: thou shalt be over my house, and according unto thy word shall all my people be ruled: only in the throne will I be greater than thou.
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, pp. 752-753 (S. Joseph, Lesson iv)
+And Pharaoh said unto Joseph, See, I have set thee over all the land of Egypt. And Pharaoh took off his ring from his hand, and put it upon Joseph's hand, and arrayed him in vestures of fine linen, and put a gold chain about his neck; and he made him to ride in the second chariot which he had; and they cried before him, Bow the knee: and he made him ruler over all the land of Egypt. And Pharaoh said unto Joseph, I am Pharaoh, and without thee shall no man lift up his hand or foot in all the land of Egypt.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 753 (S. Joseph, Lesson v)
+~Homily by S. Theophylact
+Why did God permit her to be betrothed, and thus give men any cause at all for suspicion that Joseph had come together with her? So that she would have a protector in hardships; for Joseph took care of her during the flight to Egypt and preserved her. She was betrothed for another reason: to escape the notice of the devil. For the devil had heard that the Virgin would conceive, and was keeping the Virgin under his surveillance. So that the deceiver might be deceived, Joseph betrothed the Ever-virgin, outwardly appearing to be her spouse, but not so in actual deed.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 754 (S. Joseph, Lesson vi)
+How, then, was Joseph righteous since he intended to cover up her sin and thus to transgress the law? The answer is, first, that he was righteous for intending to do this very thing. He did not wish to be harsh, but in his great goodness took compassion on her, showing himself to be above the law, and already living in a manner superior to the decrees of the law.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 754 (S. Joseph, Lesson vii)
+When the righteous one was uncertain, then the angel appeared in order to show him what to do. The angel appeared to him in a dream, because Joseph had great faith. With the shepherds the angel conversed openly, as they were rough country men; but the angel spoke to Joseph, who was righteous, even in his sleep.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 754 (S. Joseph, Lesson viii)
+And thou shalt call His name Jesus. "Thou shalt call," as though you were His father, and as the protector of the Virgin. For you must not think, Joseph, that because the conception is of the Holy Spirit that you can leave the Virgin helpless, but rather you will serve her in all things.
+
+[lesson-ix]
+@use proper/vigil-nativity/lesson-i
+
+[lesson-x]
+@use proper/vigil-nativity/lesson-ii
+
+[lesson-xi]
+@use proper/vigil-nativity/lesson-iii

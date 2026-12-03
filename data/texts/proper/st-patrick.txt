@@ -93,3 +93,21 @@ O God, who didst send blessed Patrick, thy Bishop and Confessor, to preach thy g
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 749 (S. Patrick, Lesson v)
+Patrick is believed to have been born at Kilpatrick, near Dumbarton, in Scotland, towards the end of the fourth century. Although his parents were Christian, he lived without much thought of God in his childhood. In his own words: I knew not the true God, and I was brought a captive to Ireland with many thousand men, as we deserved, for we had forsaken God, and had not kept his commandments, and were disobedient to the priests, who admonished us for our salvation. And the Lord showed me my unbelief, and had pity on my youth and ignorance.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 749 (S. Patrick, Lesson vi)
+Patrick escaped from captivity, and went to blessed Martin of Tours. At this time he received a vision of a man bringing him a letter. And, says Patrick, As I read the commandment of the epistle, beginning: The voice of the Irish, I thought I heard them crying: We entreat thee, holy youth, come and henceforth walk among us. And my heart was greatly touched so that I could not read any more.
+
+He then spent many years preparing for his apostolate to the Irish; he was ordained Priest, and later consecrated Bishop, and eventually set sail for Ireland.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 749 (S. Patrick, Lesson vii)
+Patrick landed at Wicklow, and although he met with great opposition, his labours for the spread of the Gospel bore much fruit. At length he came to Tara, the heathen stronghold. It was Easter Eve, and he kindled the Paschal fire. On an opposite hill the heathen festival of the sun was in progress, attended by the princes of the land; all other fires were forbidden that night, until the pagan ritual had been performed. As Patrick's flame shone out the heathen king was filled with anger, and galloped over to have him seized, but Patrick preached the Gospel with such power that the king allowed him to preach and baptize throughout the land.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 749 (S. Patrick, Lesson viii)
+Tradition relates that it was at this meeting with the king that Patrick stooped down and picked a shamrock, revealing its triple leaf as a symbol of the Trinity. He held two Synods at Armagh, where he established the metropolitan See, and where he died, on March 17, in the latter half of the fifth century.
