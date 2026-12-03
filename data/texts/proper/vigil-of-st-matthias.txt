@@ -1,3 +1,7 @@
 [collect]
 # SOURCE: Monastic Diurnal.pdf, p. 481 (Vigil of St Matthias, as in the Common of Apostles, p. 7*)
 @use commons/apostle/vigil-collect
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 736 (Vigil of St. Matthias, Lesson iii)
+After our blessed Lord's Ascension His disciples met together, with Mary His mother and the eleven apostles, in an upper room at Jerusalem. The little company numbered no more than one hundred and twenty souls. They were waiting for the promised coming of the Holy Ghost, and they persevered in prayer. Meanwhile there was a solemn act to be performed on the part of the Church, which could not be postponed. The place of the fallen Judas must be filled up, that the elect number of the apostles might be complete. St. Peter arose to announce the divine decree. That which the Holy Ghost had spoken by the mouth of David concerning Judas, he said, must be fulfilled. Of him it had been written, "His bishopric let another take." A choice, therefore, was to be made of one among those who had been their companions from the beginning, who could bear witness to the Resurrection of Jesus. Two were named of equal merit, Joseph called Barsabas, and Matthias.

@@ -296,3 +296,136 @@ R. Thanks be to God.
 [hymn-doxology-vespers]
 # Keep the proper six-line ending printed on pp. 475–476.
 @omit
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 731 (St. Scholastica, Virgin, Lesson i)
+!Cant. 2:1-5
+I am the rose of Sharon, and the lily of the valleys. As the lily among thorns, so is my love among the daughters. As the apple tree among the trees of the wood, so is my beloved among the sons. I sat down under his shadow with great delight, and his fruit was sweet to my taste. He brought me to the banqueting house, and his banner over me was love. Stay me with flagons, comfort me with apples: for I am sick of love.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 731 (St. Scholastica, Virgin, Responsory i)
+R. Gracious Scholastica, sister of the most holy Father Benedict, * Dedicated from infancy to Almighty God, departed not from the way of righteousness.
+V. Praise the Name of the Lord, ye children, praise the Name of the Lord.
+R. Dedicated from infancy to Almighty God, departed not from the way of righteousness.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 731 (St. Scholastica, Virgin, Lesson ii)
+!Cant. 8:1-7
+O that thou wert as my brother, that sucked the breasts of my mother! when I should find thee without, I would kiss thee; yea, I should not be despised. I would lead thee, and bring thee into my mother's house, who would instruct me: I would cause thee to drink of spiced wine of the juice of my pomegranate.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 731 (St. Scholastica, Virgin, Responsory ii)
+R. Desirous of being taught by the example of his venerable life and by his holy conversation, she was wont to visit him once every year, * And the man of God used to instruct her in heavenly doctrine.
+V. Blessed is the man who heareth his words and keepeth those things which have been written.
+R. And the man of God used to instruct her in heavenly doctrine.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 731 (St. Scholastica, Virgin, Lesson iii)
+His left hand should be under my head, and his right hand should embrace me. I charge you, O daughters of Jerusalem, that ye stir not up, nor awake my love, until he please. Who is this that cometh up from the wilderness, leaning upon her beloved?
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 731 (St. Scholastica, Virgin, Responsory iii)
+R. The holy Virgin Scholastica as a watered garden * Was filled with the perpetual dew of heavenly graces.
+V. Like a fountain whereof the waters fail not.
+R. Was filled with the perpetual dew of heavenly graces.
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 731 (St. Scholastica, Virgin, Lesson iv)
+Set me as a seal upon thine heart, as a seal upon thine arm: for love is strong as death; jealousy is cruel as the grave: the coals thereof are coals of fire, which hath a most vehement flame. Many waters cannot quench love, neither can the floods drown it: if a man would give all the substance of his house for love, it would utterly be contemned.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 731–732 (St. Scholastica, Virgin, Responsory iv)
+R. Whilst they sat at table his venerable sister besought the servant of God, * That they might remain together the whole night conversing of the joys of heaven.
+V. But the servant of God, marvelling at her urgent request, answered that he could not remain away from his cell.
+R. That they might remain together the whole night conversing of the joys of heaven.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. That they might remain together the whole night conversing of the joys of heaven.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 732 (St. Scholastica, Virgin, Lesson v)
+~From the Second Book of Dialogues by S. Gregory the Great, Ch. 33
+Scholastica, sister of the blessed Father Benedict, dedicated to God from infancy, was wont to visit him once every year. The man of God used to go down to meet her at a place belonging to the monastery, not far from the gate. One day she came according to her custom and her venerable brother went to her with his monks. All day long they spent in praising God and in holy conversation, and then, when night began to fall, they ate food together. Whilst they still sat at table and continued their converse till the hour grew late, the holy nun, his sister, besought him, saying, I entreat thee, depart not from me this night, that we may stay till morning conversing of the joys of heaven. But he answered, What is this thou sayest, my sister? In no wise can I remain away from my cell. Now the night was calm and clear, and not a cloud was to be seen in the sky.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 732 (St. Scholastica, Virgin, Responsory v)
+R. One day she came according to her custom, and her venerable brother went to her with his monks. * All day long they spent in praising God, and then they ate food.
+V. Behold how good and joyful a thing it is, brethren, to dwell together in unity.
+R. All day long they spent in praising God, and then they ate food.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 732–733 (St. Scholastica, Virgin, Lesson vi)
+When the holy nun heard her brother's refusal, she joined her hands together, placed them on the table, and bowing low her head upon them, made supplication to Almighty God. When she raised her head from the table, so violent a storm of thunder and lightning burst forth, and such torrents of rain, that neither the venerable Benedict nor the brethren with him could set foot beyond the threshold of the place where they had met. The holy nun, indeed, with head bowed down on her hands, had shed such abundance of tears upon the table that by them she had turned the sky to rain. The storm followed on her prayer with not a moment between; for so exactly did prayer and storm fall together that the thunder came as she raised her head, so that in one and the same instant she raised her head and brought down the rain.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 733 (St. Scholastica, Virgin, Responsory vi)
+R. And when after shedding abundance of tears, she raised her head, lightning and thunder burst forth in a marvellous way. * Hence the venerable Benedict and his companions spent the whole night in praising God.
+V. So powerful were the tears of the blessed nun that they turned the clear sky to rain.
+R. Hence the venerable Benedict and his companions spent the whole night in praising God.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 733 (St. Scholastica, Virgin, Lesson vii)
+Then the man of God, seeing himself, by reason of lightning and thunder and torrential rain, unable to return to the monastery, and grieved thereat, began to complain to his sister, saying, God pardon thee, Sister, what is this thou hast done? She answers, I besought thee, but thou wouldest not hear me: I besought the Lord, and he did hear me! Now go, if thou art able, bid me farewell, and return to the monastery. But he, unable to go forth, remained against his will, where willingly he would not have stayed. So it was, that they kept vigil together the whole night, speaking of the life in God to their mutual comfort and joy.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 733 (St. Scholastica, Virgin, Responsory vii)
+R. The Lord gave her her heart's desire. * From the Lord she obtained what she could not obtain from her brother.
+V. The Lord is good to all them that hope in him and to the soul that seeketh him.
+R. From the Lord she obtained what she could not obtain from her brother.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 733 (St. Scholastica, Virgin, Lesson viii)
+On the next day the venerable woman departed to her own cell, and the man of God returned to the monastery. Three days later, in his cell, he lifted up his eyes to heaven, and lo! he saw the soul of his sister, already gone forth from the body, ascend into heaven in the likeness of a dove. Whereupon, rejoicing with her in her glory so great, he gave thanks to Almighty God in hymns of praise, and announced her passing to the brethren, and sent them to bear her body to the monastery, and to lay it in the tomb which he had prepared for himself. Whence it came to pass that as their minds had been united in God, so their bodies rested together in the grave.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 734 (St. Scholastica, Virgin, Responsory viii)
+R. Whilst the Bridegroom tarried, Scholastica mourned, saying: * O that I had wings like a dove, for then would I flee away and be at rest.
+V. So my beloved said unto me: Rise up, my love, my fair one, and come away.
+R. O that I had wings like a dove, for then would I flee away and be at rest.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. O that I had wings like a dove, for then would I flee away and be at rest.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 734 (St. Scholastica, Virgin, Lesson ix)
+!Matt. 25:1
+Jesus spake this parable unto his disciples: The kingdom of heaven shall be likened unto ten virgins, which took their lamps, and went forth to meet the bridegroom.
+
+~Homily by S. Hilary, Bishop, Comm. on Matt. Ch. 25
+The bridegroom and the bride signify our Lord, who is both God and Man. For the spirit is the bridegroom of the flesh, and the flesh is the bride of the spirit. Then at the last, at the sound of the trump, they go forth to meet the bridegroom only; for already the two were one, for the humiliation of the flesh had passed into spiritual glory. Now in the first stage we are prepared by the duties of this life to attain to the resurrection from the dead. So the lamps signify the lights of shining souls, who were made to shine by the sacrament of baptism. The oil is the fruit of good works. The vessels are our human bodies within which has been hidden the treasure of a good conscience. Those who sell are those who are in need of the compassion of the faithful, and in exchange for having their wants satisfied, supply to them the wares they demand, namely the consciousness of good works done. For the material that feeds the light which never fails is that which must be bought and stored in abundance by the fruits of compassion.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 734 (St. Scholastica, Virgin, Responsory ix)
+R. Holy Benedict three days later, in his cell, lifted up his eyes to heaven, and saw the soul of his sister already gone forth from the body * Ascend into the secret places of heaven in the likeness of a dove.
+V. Rejoicing with her in her glory so great, he gave thanks to Almighty God in hymns of praise, and announced her passing to the brethren.
+R. Ascend into the secret places of heaven in the likeness of a dove.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 734–735 (St. Scholastica, Virgin, Lesson x)
+The marriage is the putting on of immortality, the consummation of a new union between corruption and incorruption. The tarrying of the bridegroom is a time of penitence. The sleeping of those who await him signifies the believers' rest, and the temporary death of all in the time of penitence. The cry at midnight whilst none is aware is the sound of the trump proclaiming the coming of the Lord, arousing all to go forth to meet the bridegroom. The taking up of the lamps signifies the return of the souls to the bodies, and their light, the consciousness of good works contained in the vessels, which are their bodies.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 735 (St. Scholastica, Virgin, Responsory x)
+R. The soul of Scholastica appeared in the likeness of a dove: her brother's heart rejoiced greatly with hymns of praise. * Blessed be such a going forth, and still more blessed such an entering in.
+V. Father Benedict remained overflowing with heavenly joy.
+R. Blessed be such a going forth, and still more blessed such an entering in.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 735 (St. Scholastica, Virgin, Lesson xi)
+The prudent virgins are they who seize the opportunity of working whilst in the body and so are ready to meet the Lord the very moment he arrives. The foolish ones are they who, careless and dissolute, take thought only for the things of this present life, and, forgetful of the promises of God, do not look beyond to any hope of the resurrection. Moreover, inasmuch as the foolish virgins were not able to go forth to meet the bridegroom because their lamps had gone out, they asked the wise to give them of their oil. But they answered that they could not give them any, lest peradventure there should not be enough for all. In truth, no one can be aided by another's works or merits, for each must buy oil for himself for his lamp. Therefore they urged them to go and buy for themselves, so that they might perchance, even though late, by obeying the commandments of God, be found worthy to meet the bridegroom with lamps lit.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 735 (St. Scholastica, Virgin, Responsory xi)
+R. The soul of Scholastica went forth like a dove from the ark of her body, bearing an olive branch, the symbol of peace and grace. * She flew into heaven.
+V. When she found no place where she could rest her foot.
+R. She flew into heaven.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 735–736 (St. Scholastica, Virgin, Lesson xii)
+Whilst they lingered the bridegroom came, and the wise who were found ready with their lamps burning went in together with him to the marriage: that is, they entered immediately on the Lord's arrival into the splendour of his heavenly glory. And inasmuch as now the time of penitence had passed, the foolish virgins approached and asked that the doors should be opened to them. But the bridegroom answered, I know you not! For they were absent from their posts when he arrived, they did not come at the sound of the trump arousing them; nor did they join the company when it went in: but, lingering and unworthy, they lost their opportunity of entering into the marriage.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 736 (St. Scholastica, Virgin, Responsory xii)
+R. Thou who in the likeness of a dove didst learn to-day how to ascend into heaven, * Make us so innocently to live, that we may be able to love with thee what thou hast loved.
+V. Thou who as a child wast covered with a sacred veil and knewest the things of heaven.
+R. Make us so innocently to live, that we may be able to love with thee what thou hast loved.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Make us so innocently to live, that we may be able to love with thee what thou hast loved.
