@@ -3501,6 +3501,14 @@ proper/holy-name-jesus/versicle-sext,beb3b0eff9b8,Monastic Diurnal.pdf,"The Holy
 proper/holy-name-jesus/versicle-terce,a75751452321,Monastic Diurnal.pdf,"The Holy Name of Jesus, At Terce, versicle; PDF pages 263",217,verified,claude,2026-09-29,"Direct page-image review; the diurnal prints only this V./R. at the Little Hour. Replaces proper/holy-name-jesus/short-responsory-terce, a short responsory the app reduced to its opening pair."
 proper/holy-name-jesus/versicle-vespers,a75751452321,Monastic Diurnal.pdf,proper/holy-name-jesus/versicle-vespers,215,verified,codex,2026-09-26,Direct page-image reading; normalized wording also agrees with independent Sonnet reading.
 proper/holy-name-mary/collect,4fef18bb1d49,Monastic Breviary Matins supplement,"Holy Name of Mary, Collect",(35),verified,muse,2026-09-13,Two-reader agreement 1.0 (muse + claude-sonnet) on issue #323 photo.
+proper/holy-name-mary/lesson-ix,d7e2d12c34e7,St. Benedict Breviary.pdf,,"Western Rite Supplement, p. (34)",verified,gemini,2026-12-03,
+proper/holy-name-mary/lesson-v,c69b41500de1,St. Benedict Breviary.pdf,,"Western Rite Supplement, p. (33)",verified,gemini,2026-12-03,
+proper/holy-name-mary/lesson-vi,ae05f3b94590,St. Benedict Breviary.pdf,,"Western Rite Supplement, p. (33)",verified,gemini,2026-12-03,
+proper/holy-name-mary/lesson-vii,007e0bf130b2,St. Benedict Breviary.pdf,,"Western Rite Supplement, p. (33)",verified,gemini,2026-12-03,
+proper/holy-name-mary/lesson-viii,8cddbdd5c5df,St. Benedict Breviary.pdf,,"Western Rite Supplement, pp. (33)-(34)",verified,gemini,2026-12-03,
+proper/holy-name-mary/lesson-x,f26d7708b17d,St. Benedict Breviary.pdf,,"Western Rite Supplement, p. (34)",verified,gemini,2026-12-03,
+proper/holy-name-mary/lesson-xi,a66908b06cb7,St. Benedict Breviary.pdf,,"Western Rite Supplement, p. (34)",verified,gemini,2026-12-03,
+proper/holy-name-mary/lesson-xii,5c7556ea56dd,St. Benedict Breviary.pdf,,"Western Rite Supplement, p. (35)",verified,gemini,2026-12-03,
 proper/holy-rosary-bvm/benedictus-antiphon,5a4585e3e62a,diurnal,,620,verified,codex,2026-09-03,Word-for-word after normalization
 proper/holy-rosary-bvm/chapter-lauds,02114c06871a,diurnal,,619,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the codex attestation of 2026-09-03: Word-for-word after normalization
 proper/holy-rosary-bvm/chapter-none,a746d9001060,diurnal,,621,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the codex attestation of 2026-09-03: Word-for-word after normalization

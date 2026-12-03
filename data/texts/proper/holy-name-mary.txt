@@ -96,3 +96,40 @@ Grant, we beseech thee, Almighty God: that thy faithful servants who rejoice und
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. (33) (Western Rite Supplement, Holy Name of Mary, Lesson v)
+~Homily by S. John of Kronstadt
+My brothers, pray to the Mother of God when the storm of enmity and anger arises in your house. She, who is all-merciful and all-powerful, can easily pacify the hearts of men. Peace and love proceed from the one God, as from their Source, and the Theotokos is united with God. 
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. (33) (Western Rite Supplement, Holy Name of Mary, Lesson vi)
+When the storm of temptations assaileth us, when sorrows and pain are visited upon us, when patience faileth within us and our soul is troubled, let us run to the image of the allpure Virgin and, pouring forth tears before her, cry out from our hearts: Stretching forth thy God-bearing hands unto us, lead us up from the depths of evil, that with grateful lips we may cry: Alleluia! ... Like unto a divinely guided star, thy precious image traversed the lands and its cities, O Lady.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. (33) (Western Rite Supplement, Holy Name of Mary, Lesson vii)
+To whom, then, shall we flee in our sorrow, to whom shall we stretch forth our hands, if not to thee, O all-good one? Therefore, with contrite hearts we cry to thee: Rejoice, thou who dost appease thy Son for us! Rejoice, thou who dost allay the righteous wrath of God! Rejoice, washing away of our transgressions! Rejoice, intercessor for the forgiveness of the sinful! Rejoice, thou who for us dost light the unfailing beacon of hope! Rejoice, thou who dost pilot those who sail the sea of life! Rejoice, thou who in thy care forsakest none! Rejoice, O Mistress, who ever revealest signs of thy mercy unto the world!
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, pp. (33)-(34) (Western Rite Supplement, Holy Name of Mary, Lesson viii)
+Pray thou fervently that the world be saved, O Blessed Virgin, for it is in need of thine aid, the snares of the evil one being spread over all the face of the earth, the nations raging and storms of temptations rising up against the Church of God. Wherefore, as thou once didst in Cana of Galilee, speak thou a word to thy Son and God, that he transform the water of temptations and sorrows into the wine of compunction and divine gladness, that we may continually chant unto him: Alleluia! Be thou an invincible rampart for us, O immaculate one, withstanding the legions of enemies, visible and invisible, and fighting mightily for us who with love sing to thee such things as these: Rejoice, thou who for us dost ever stretch forth thy God-bearing hands unto God!
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. (34) (Western Rite Supplement, Holy Name of Mary, Lesson ix)
+!Luke 1:26, 27
+The Angel Gabriel was sent from God unto a city of Galilee, named Nazareth, to a virgin espoused to a man whose name was Joseph, of the house of David; and the virgin’s name was Mary.
+
+~Homily by S. Peter Chrysologus, Sermon 142 On the Annunciation
+You have heard to-day, beloved brethren, of an Angel discoursing with a woman concerning the restoration of man. You have heard the discourse on how man might return to life by the same road on which he had fallen upon death. The Angel discourses, he discourses with Mary on salvation, for with Eve an angel had discoursed upon ruin. You have heard the Angel building the temple of divine majesty with ineffable skill from the mire of our flesh. You have heard of God placed on earth and man in heaven by an incomprehensible mystery. You have heard of God and man mingled together in one body in a way that is unheard of to reason. You have heard of the frail nature of our flesh being strengthened to bear the whole glory of the Deity.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. (34) (Western Rite Supplement, Holy Name of Mary, Lesson x)
+Finally, lest the fine sand of our body should give way under the great weight of the heavenly building, and lest, in the Virgin, the slender stem that was to bear the fruit of the whole race of mankind should snap; the Angel’s voice at once puts fear to flight, saying, Fear not, Mary.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. (34) (Western Rite Supplement, Holy Name of Mary, Lesson xi)
+The dignity of the Virgin is announced by her name, before the cause; for the Hebrew word, Mary, is the Latin title, Marian (regal). Therefore the Angel calls her regal, so that the disquietude pertaining to a servile state may depart from the Mother of the Ruler, for the authority of her Offspring caused and brought to pass that she should be born and called regal. Fear not, Mary, for thou hast found grace. That is true, because one who has found grace knows not fear: Thou hast found grace.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. (35) (Western Rite Supplement, Holy Name of Mary, Lesson xii)
+Blessed is she who alone among mankind was found worthy to hear before all, Thou hast found grace. How much grace? As much as he had said: Full of grace. And truly was she full, as a great shower that was to pour out on, and inundate, creation: Thou hast found grace with God. As he says this, the Angel himself marvels, at so great a woman, and that all men should merit life through the woman: the Angel is amazed that the whole Godhead should come forth through the narrow entrance of the virginal womb, the Godhead to whom all creation together is small. For this does the Angel linger, for this deservedly does he produce the thing to be heard, scarcely, even after long hesitation, does he fully bring the sense to light.
