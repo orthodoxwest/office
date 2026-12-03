@@ -41,7 +41,7 @@ JANUARY
   4  Sun     Most Holy Name of Jesus                    [2cl] w
            Octave Day of the Holy Innocents (s)
            St Titus, Bishop & Confessor (com)
-           Matins  XII Lessons · Te Deum · Invit. "Let us worship the Lord" · Hymn Primo dierum omnium
+           Matins  XII Lessons · Te Deum · Invit. "The wonderful name of Jesus, which is above every…" · Hymn Jesu Rex admirabilis
            Lauds   w · Ben. He gave himself · No Preces · No Suff.
                Com. Octave Day of the Holy Innocents ("These are they")
                Com. St Titus, Bishop & Confessor ("Well done")
@@ -878,7 +878,7 @@ MAY
   3  Sun     Finding of the Holy Cross                  [2cl] r
            III Sunday after Easter (sd)
            Ss Alexander, Eventius & Theodulus, Martyrs; & St Juvenalis, Bishop & Confessor (com)
-           Matins  XII Lessons · Te Deum · Invit. "Let us worship the Lord" · Hymn Primo dierum omnium
+           Matins  XII Lessons · Te Deum · Invit. "Christ the crucified King" · Hymn Pange, lingua, gloriosi
            Lauds   r · Ben. Thou alone · No Preces · No Suff.
                Com. III Sunday after Easter ("A little while")
                Com. Ss Alexander, Eventius & Theodulus, Martyrs; & St Juvenalis, Bishop & Confessor ("Daughters of Jerusalem")
@@ -1123,7 +1123,7 @@ JUNE
                Com. I Sunday after Pentecost ("Speak, Lord")
   7  Sun     THE FEAST OF THE MOST HOLY TRINITY         [1cl] w
            I Sunday after Pentecost (sd)
-           Matins  XII Lessons · Te Deum · Invit. "The true God, One in Trinity and Trinity in…" · Hymn Primo dierum omnium
+           Matins  XII Lessons · Te Deum · Invit. "The true God, One in Trinity and Trinity in…" · Hymn Summae Deus clementiae
            Lauds   w · Ben. Blessed be · No Preces · No Suff.
                Com. I Sunday after Pentecost ("Be ye therefore")
            Hours   No Preces
@@ -1601,7 +1601,7 @@ AUGUST
                Com. Dedication of Our Lady of the Snows ("O holy Mary")
   6  Thu     The Transfiguration of Our Lord Jesus Christ [2cl] w
            Ss Sixtus II (Bishop & Martyr), Felicissimus & Agapitus (Deacons), Martyrs (com)
-           Matins  XII Lessons · Te Deum · Invit. "The Lord who made us" · Hymn Nox atra rerum contegit
+           Matins  XII Lessons · Te Deum · Invit. "Christ the King of glory in the highest" · Hymn Quicumque Christum
            Lauds   w · Ben. And behold a voice · No Preces · No Suff.
                Com. Ss Sixtus II (Bishop & Martyr), Felicissimus & Agapitus (Deacons), Martyrs ("The very hairs of your head")
            Hours   No Preces
@@ -1873,7 +1873,7 @@ SEPTEMBER
            Vespers g · II prec. · Mag. A great prophet · No Suff.
                Com. Exaltation of the Holy Cross ("O Cross")
  14  Mon     Exaltation of the Holy Cross               [gd]  r
-           Matins  XII Lessons · Te Deum · Invit. "O come" · Hymn Somno refectis artubus
+           Matins  XII Lessons · Te Deum · Invit. "Christ the King, uplifted upon the Cross for us" · Hymn Pange, lingua, gloriosi
            Lauds   r · Ben. Thou alone · No Preces · No Suff.
            Hours   No Preces
            Vespers w · I fol. (Seven Sorrows of the B.V.M.) · Mag. Look not · No Suff.
@@ -1984,7 +1984,7 @@ SEPTEMBER
            Hours   Preces
            Vespers w · I fol. (Dedication of St Michael the Archangel) · Mag. While John beheld · No Suff.
  29  Tue     DEDICATION OF ST MICHAEL THE ARCHANGEL     [1cl] w
-           Matins  XII Lessons · Te Deum · Invit. "Let us heartily rejoice"
+           Matins  XII Lessons · Te Deum · Invit. "The Lord the King of the Archangels"
            Lauds   w · Ben. There was silence in heaven · No Preces · No Suff.
            Hours   No Preces
            Vespers w · II prec. · Mag. O Prince most glorious · No Suff.
@@ -2008,7 +2008,7 @@ OCTOBER
            Hours   Preces
            Vespers w · I fol. (Holy Guardian Angels) · Mag. They are all · No Suff.
   2  Fri  L  Holy Guardian Angels                       [gd]  w
-           Matins  XII Lessons · Te Deum · Invit. "Let us worship the Lord" · Hymn Tu Trinitatis Unitas
+           Matins  XII Lessons · Te Deum · Invit. "The Lord, the King of the Angels" · Hymn Custodes hominum
            Lauds   w · Ben. And the Angel · No Preces · No Suff.
            Hours   No Preces
            Vespers w · II prec. · Mag. Ye holy Angels · No Suff.
@@ -2159,7 +2159,7 @@ OCTOBER
                Com. XXI Sunday after Pentecost ("God be gracious unto you")
  25  Sun     THE FEAST OF OUR LORD JESUS CHRIST THE KING [1cl] w
            XXI Sunday after Pentecost (sd)
-           Matins  XII Lessons · Te Deum · Invit. "Let us worship the Lord" · Hymn Primo dierum omnium
+           Matins  XII Lessons · Te Deum · Invit. "Jesus Christ the King of kings" · Hymn Aeterna Imago Altissimi
            Lauds   w · Ben. Unto God and his Father · No Preces · No Suff.
                Com. XXI Sunday after Pentecost ("Then said the lord")
            Hours   No Preces

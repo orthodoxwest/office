@@ -329,3 +329,12 @@ V. O blessed Cross, on which hath triumphed the King of Angels.
 R. The Root.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. The Root.
+
+[invitatory]
+# SOURCE: St. Benedict Breviary.pdf, p. 806 (Finding of the Holy Cross, Invitatory)
+Christ the crucified King, * O come, let us worship, alleluia.
+
+[hymn-matins]
+# SOURCE: St. Benedict Breviary.pdf, p. 806 (Finding of the Holy Cross, Hymn at Matins: Pange, lingua, gloriosi),
+# word for word the Passiontide Matins hymn.
+@use ordinary/matins/hymn-passiontide

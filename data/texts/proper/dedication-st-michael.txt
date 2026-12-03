@@ -412,3 +412,7 @@ V. Angels rejoice, Archangels are glad, for Michael, God's messenger.
 R. By the grace of God prevailed as victor, and that old enemy lay in great ruin.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. By the grace of God prevailed as victor, and that old enemy lay in great ruin.
+
+[invitatory]
+# SOURCE: St. Benedict Breviary.pdf, p. 987 (S. Michael and All Angels, Invitatory)
+The Lord the King of the Archangels, * O come, let us worship.

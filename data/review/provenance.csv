@@ -2261,7 +2261,9 @@ proper/christ-the-king/chapter-sext,b71f7c1ba47b,Monastic Diurnal.pdf,"Christ th
 proper/christ-the-king/collect,dd458345ab6c,diurnal,,631,verified,codex,2026-09-05,Word-for-word after normalization
 proper/christ-the-king/commemoration-versicle,a017333648c4,Monastic Diurnal.pdf,"Christ the King (Last Sunday in October), At Lauds, versicle after hymn; PDF pages 674",630,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 630.
 proper/christ-the-king/hymn-lauds,297d53e90ad6,Monastic Diurnal.pdf,proper/christ-the-king/hymn-lauds; PDF pages 674,630,verified,codex,2026-09-27,Direct page-image review; corrected to the printed wording.
+proper/christ-the-king/hymn-matins,5631cf70332a,St. Benedict Breviary.pdf,,1020,verified,claude,2026-12-03,
 proper/christ-the-king/hymn-vespers,da0343a2687c,Monastic Diurnal.pdf,"Last Sunday in October (Christ the King), I Vespers, Hymn Te saeculorum Principem; PDF pages 672, 673","628, 629",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing office-hymns.zip.
+proper/christ-the-king/invitatory,29a3c566da7b,St. Benedict Breviary.pdf,,1020,verified,claude,2026-12-03,
 proper/christ-the-king/lesson-ix,72f2a241c654,St. Benedict Breviary.pdf,,1025,verified,gemini,2026-12-03,
 proper/christ-the-king/lesson-v,85d4bbddec4d,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,Polish pass: fixed OCR/line-break glitches against SBB/Supplement PNGs.
 proper/christ-the-king/lesson-vi,1d87d5a6196e,St. Benedict Breviary.pdf,,unknown,verified,gemini,2026-12-03,
@@ -2684,6 +2686,7 @@ proper/dedication-st-michael/collect,2ff2a2a5f57a,Monastic Diurnal.pdf,proper/de
 proper/dedication-st-michael/hymn-lauds,403bc4b1bffd,Monastic Diurnal.pdf,proper/dedication-st-michael/hymn-lauds,"609, 610",verified,codex,2026-09-26,Direct page-image reading; normalized wording also agrees with independent Sonnet reading.
 proper/dedication-st-michael/hymn-matins,51df00e7304d,St. Benedict Breviary.pdf,,987,verified,gemini,2026-12-03,
 proper/dedication-st-michael/hymn-vespers,b2768a650553,Monastic Diurnal.pdf,proper/dedication-st-michael/hymn-vespers,608,verified,codex,2026-09-26,Direct page-image reading; normalized wording also agrees with independent Sonnet reading.
+proper/dedication-st-michael/invitatory,3015e86b0586,St. Benedict Breviary.pdf,,987,verified,claude,2026-12-03,
 proper/dedication-st-michael/lesson-ix,9d74846fd065,St. Benedict Breviary.pdf,,989-993,verified,gemini,2026-12-03,
 proper/dedication-st-michael/lesson-v,b12b44ce8f7e,St. Benedict Breviary.pdf,,989-993,verified,gemini,2026-12-03,
 proper/dedication-st-michael/lesson-vi,9635c3fac3c4,St. Benedict Breviary.pdf,,989-993,verified,gemini,2026-12-03,
@@ -3120,6 +3123,7 @@ proper/exaltation-holy-cross/chapter-sext,6c0545ba166a,Monastic Diurnal.pdf,"Sep
 proper/exaltation-holy-cross/collect,6c0b63f79a43,diurnal,"Exaltation of the Holy Cross, At Lauds",600,verified,codex,2026-09-08,Word-for-word after normalization
 proper/exaltation-holy-cross/hymn-lauds,b4f3df875407,Monastic Diurnal.pdf,"Exaltation, At Lauds: 'Hymn Lustris sex qui jam peractis, as on the Feast of the Finding of the Holy Cross, p. 522'; printed May 3, pp. 522-523; PDF pages 643, 568, 569","599, 522, 523",verified,claude,2026-09-29,Direct page-image review; corrected to the printed wording. Supersedes codex attestation citing draft archdiocesan Lauds book p. 547-549.
 proper/exaltation-holy-cross/hymn-vespers,6158946e9065,Monastic Diurnal.pdf,"September 14, At I Vespers, Hymn Vexilla Regis prodeunt; PDF pages 642",598,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes codex attestation citing draft archdiocesan Vespers book p. 482-483.
+proper/exaltation-holy-cross/invitatory,8ef1a017bb7e,St. Benedict Breviary.pdf,,973,verified,claude,2026-12-03,
 proper/exaltation-holy-cross/lesson-i,af37320ba000,St. Benedict Breviary.pdf,,973-978,verified,gemini,2026-12-03,
 proper/exaltation-holy-cross/lesson-ii,bd380d91687a,St. Benedict Breviary.pdf,,973-978,verified,gemini,2026-12-03,
 proper/exaltation-holy-cross/lesson-iii,ef74eba13875,St. Benedict Breviary.pdf,,973-978,verified,gemini,2026-12-03,
@@ -3184,6 +3188,7 @@ proper/finding-holy-cross/commemoration-antiphon-easter,6457229ee88d,draft archd
 proper/finding-holy-cross/commemoration-versicle,82344825b400,Monastic Diurnal.pdf,"September 14, Exaltation of the Holy Cross, I Vespers, V. after hymn (non-paschal form); PDF pages 642",598,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes codex attestation citing draft archdiocesan Vespers book p. 483.
 proper/finding-holy-cross/commemoration-versicle-easter,b3a8fd311c36,Monastic Diurnal.pdf,"May 3, Finding of the Holy Cross, I Vespers V. after hymn (p. 521) and II Vespers V. (p. 525); PDF pages 567, 571","521, 525",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes codex attestation citing draft archdiocesan Vespers book p. 381.
 proper/finding-holy-cross/hymn-vespers,0bfeabab349c,diurnal,"Finding of the Holy Cross, At I Vespers, Vexilla Regis",520-521,verified,claude,2026-09-28,word-for-word from printed page image
+proper/finding-holy-cross/invitatory,3666f9c17d09,St. Benedict Breviary.pdf,,806,verified,claude,2026-12-03,
 proper/finding-holy-cross/lesson-i,a9b2c87f2594,St. Benedict Breviary.pdf,,806-807,verified,gemini,2026-12-03,
 proper/finding-holy-cross/lesson-ii,cc02a8b819e1,St. Benedict Breviary.pdf,,807,verified,gemini,2026-12-03,
 proper/finding-holy-cross/lesson-iii,5fa162aaeb11,St. Benedict Breviary.pdf,,807,verified,gemini,2026-12-03,
@@ -3279,6 +3284,7 @@ proper/guardian-angels/chapter-sext,662fad8a494e,Monastic Diurnal.pdf,"October 2
 proper/guardian-angels/collect,11308c76aac6,Monastic Diurnal.pdf,"October 2, Holy Guardian Angels, At Lauds, Collect; PDF pages 659",615,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 615.
 proper/guardian-angels/hymn-lauds,aaa9969d5a06,diurnal,"Holy Guardian Angels, At Lauds",614-615,verified,claude,2026-09-29,word-for-word from printed page image; the printed rubric before the ending is encoded as hymn-doxology-lauds @omit rather than rendered
 proper/guardian-angels/hymn-vespers,64f86dcc2ef5,Monastic Diurnal.pdf,"October 2, Holy Guardian Angels, At I Vespers, Hymn Custodes hominum (II Vespers: Hymn as at I Vespers, p. 616); PDF pages 657",613,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 613.
+proper/guardian-angels/invitatory,cb07d2711d8b,St. Benedict Breviary.pdf,,995,verified,claude,2026-12-03,
 proper/guardian-angels/lesson-i,8eea6de7db5f,St. Benedict Breviary.pdf,,996,verified,gemini,2026-12-03,
 proper/guardian-angels/lesson-ii,283342479c1b,St. Benedict Breviary.pdf,,996-997,verified,gemini,2026-12-03,
 proper/guardian-angels/lesson-iii,df7cb250adc9,St. Benedict Breviary.pdf,,997,verified,gemini,2026-12-03,
@@ -3575,7 +3581,9 @@ proper/holy-name-jesus/chapter-none,25c00506e50c,Monastic Diurnal.pdf,"Holy Name
 proper/holy-name-jesus/chapter-sext,955e138b80d0,Monastic Diurnal.pdf,"Holy Name of Jesus, At Sext, Chapter Phil. 2:10, 11; PDF pages 263",217,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the claude attestation of 2026-09-29: Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 217.
 proper/holy-name-jesus/collect,46c60283e7b1,Monastic Diurnal.pdf,"Holy Name of Jesus, At Lauds, Collect; PDF pages 263",217,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 217.
 proper/holy-name-jesus/hymn-lauds,776aa8c5a4de,Monastic Diurnal.pdf,"The Holy Name of Jesus, At Lauds, Hymn Jesu, decus angelicum; PDF pages 262, 263","216, 217",verified,claude,2026-09-29,Direct page-image review; corrected to the printed wording. Supersedes claude attestation citing draft archdiocesan Lauds book p. 121-122.
+proper/holy-name-jesus/hymn-matins,5ddcdf1ac7d5,St. Benedict Breviary.pdf,,201,verified,claude,2026-12-03,
 proper/holy-name-jesus/hymn-vespers,c223781f018c,Monastic Diurnal.pdf,"The Holy Name of Jesus, At I Vespers, Hymn Jesu, dulcis memoria; PDF pages 261",215,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes claude attestation citing draft archdiocesan Vespers book p. 106.
+proper/holy-name-jesus/invitatory,74e85822f8d4,St. Benedict Breviary.pdf,,201,verified,claude,2026-12-03,
 proper/holy-name-jesus/lesson-ix,c33d96a5b539,St. Benedict Breviary.pdf,,205–206,verified,gemini,2026-12-02,
 proper/holy-name-jesus/lesson-v,9263e3126308,St. Benedict Breviary.pdf,,204,verified,gemini,2026-12-02,
 proper/holy-name-jesus/lesson-vi,312e4de1c615,St. Benedict Breviary.pdf,,204,verified,gemini,2026-12-02,
@@ -6092,7 +6100,9 @@ proper/transfiguration/chapter-sext,d7b4fcce8ae4,Monastic Diurnal.pdf,proper/tra
 proper/transfiguration/collect,55802e4274d6,Monastic Diurnal.pdf,"Aug 6, Transfiguration, At Lauds, Collect; PDF pages 627",583,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 583.
 proper/transfiguration/hymn-doxology,4ccb3425819b,Monastic Diurnal.pdf,"Transfiguration, I Vespers, The Hymns end thus at all the Hours; PDF page 626",582,verified,claude,2026-10-09,Direct page-image review; wording confirmed.
 proper/transfiguration/hymn-lauds,27b101b16fb7,Monastic Diurnal.pdf,proper/transfiguration/hymn-lauds,583,verified,codex,2026-09-26,Direct page-image reading; normalized wording also agrees with independent Sonnet reading.
+proper/transfiguration/hymn-matins,f3633e422b99,St. Benedict Breviary.pdf,,928,verified,claude,2026-12-03,
 proper/transfiguration/hymn-vespers,34cc68ff9a4b,Monastic Diurnal.pdf,proper/transfiguration/hymn-vespers,"581, 582",verified,codex,2026-09-26,Direct page-image reading; normalized wording also agrees with independent Sonnet reading.
+proper/transfiguration/invitatory,9665a36cf539,St. Benedict Breviary.pdf,,928,verified,claude,2026-12-03,
 proper/transfiguration/lesson-ix,f14701fcccc8,St. Benedict Breviary.pdf,,932,verified,gemini,2026-12-03,
 proper/transfiguration/lesson-v,af8da870a8e7,St. Benedict Breviary.pdf,,930,verified,gemini,2026-12-03,
 proper/transfiguration/lesson-vi,7a3cfe36cb3d,St. Benedict Breviary.pdf,,930-931,verified,gemini,2026-12-03,
@@ -6132,6 +6142,7 @@ proper/trinity-sunday/chapter-none,f2ab0b727533,Monastic Diurnal.pdf,"Trinity Su
 proper/trinity-sunday/chapter-sext,8385dc26f856,Monastic Diurnal.pdf,"Trinity Sunday, At Sext, Chapter 2 Cor. 13:14; PDF pages 454",408,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the claude attestation of 2026-09-29: Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 408.
 proper/trinity-sunday/collect,6bf38ef5abda,Monastic Diurnal.pdf,"Trinity Sunday, At Lauds, Collect; PDF pages 450",404,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 404.
 proper/trinity-sunday/hymn-lauds,5d85a5eaf10b,Monastic Diurnal.pdf,"Trinity Sunday, At Lauds, Hymn Tu, Trinitatis Unitas; PDF pages 450",404,verified,claude,2026-09-29,Direct page-image review; corrected to the printed wording. Supersedes claude attestation citing draft archdiocesan Lauds book p. 319.
+proper/trinity-sunday/hymn-matins,71184c9c6632,St. Benedict Breviary.pdf,,506,verified,claude,2026-12-03,
 proper/trinity-sunday/hymn-vespers,1499f2c6f9f3,Monastic Diurnal.pdf,proper/trinity-sunday/hymn-vespers; PDF pages 190,144,verified,codex,2026-09-27,"Direct page-image review; wording confirmed, allowing typographic and corpus-format normalization."
 proper/trinity-sunday/lesson-ix,eda3de9be415,St. Benedict Breviary.pdf,,515-516,verified,gemini,2026-12-02,
 proper/trinity-sunday/lesson-v,34492009c57b,St. Benedict Breviary.pdf,,514,verified,gemini,2026-12-02,

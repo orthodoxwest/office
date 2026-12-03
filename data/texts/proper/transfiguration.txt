@@ -306,3 +306,39 @@ V. They spake of his decease which he should accomplish at Jerusalem.
 R. And there.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. And there.
+
+[invitatory]
+# SOURCE: St. Benedict Breviary.pdf, p. 928 (Transfiguration of Our Lord Jesus Christ, Invitatory)
+Christ the King of glory in the highest, * O come, let us worship.
+
+[hymn-matins]
+# SOURCE: St. Benedict Breviary.pdf, p. 928 (Transfiguration of Our Lord Jesus Christ, Hymn at Matins: Quicumque Christum)
+# The Breviary's own translation, not the Diurnal's at Vespers; its last stanza is the feast's.
+Quicumque Christum
+
+All ye who yearn the Christ to see,
+Uplift your eyes exultingly,
+Eternal glory's symbol there
+To your astonished gaze lies bare.
+
+Exceeding bright the mystery
+To us revealed, that knows no end,
+Celestial, everlasting, high,
+And older far than heaven or hell.
+
+We there the Gentiles' King behold,
+And King of his own Israel;
+To Abraham once promised,
+And all his seed, whilst ages ran.
+
+To him, foretold by prophets old,
+Again by prophets witnessed here,
+The Father's greater witness bids
+Us listen and with faith adore.
+
+To thee, O Lord, be glory given,
+Revealing thus thyself to-day,
+With Father and with Spirit one,
+For ever and for evermore.
+
+Amen.

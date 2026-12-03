@@ -693,6 +693,16 @@ fn common_of_saints_invitatories_hymns_and_epiphany_octave_gospel() {
     assert_eq!(inv(11, 3), "proper/all-saints/invitatory");
     assert_eq!(hymn(11, 3), "proper/all-saints/hymn-matins");
 
+    // Feasts of Our Lord, the Cross and the Angels say their own Invitatory and Hymn, not the
+    // weekday's or Sunday's (#1073): Transfiguration (SBB p. 928), the Exaltation (p. 973, the
+    // Hymn "as for May 3") and Trinity Sunday's Hymn (p. 506).
+    assert_eq!(inv(8, 6), "proper/transfiguration/invitatory");
+    assert_eq!(hymn(8, 6), "proper/transfiguration/hymn-matins");
+    assert_eq!(inv(9, 14), "proper/exaltation-holy-cross/invitatory");
+    assert_eq!(hymn(9, 14), "proper/exaltation-holy-cross/hymn-matins");
+    assert_eq!(inv(6, 7), "ordinary/matins/invitatory-trinity");
+    assert_eq!(hymn(6, 7), "proper/trinity-sunday/hymn-matins");
+
     // Sundays after Easter take Easter's Invitatory; Vigil of Nativity takes its proper Invitatory (#1041).
     assert_eq!(inv(4, 26), "ordinary/matins/invitatory-easter");
     assert_eq!(inv(5, 10), "ordinary/matins/invitatory-easter");
