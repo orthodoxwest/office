@@ -864,15 +864,28 @@ fn advent_and_septuagesima_weekdays_render_ferial_kjv_lessons_and_advent3_invita
 #[test]
 fn each_blessing_stands_before_its_own_lesson() {
     // Each blessing is followed by its lesson, "But thou, O Lord", and its responsory
-    // (Breviary pp. 9, 14–15, 22). I Sunday of Advent renders populated Nocturn II lessons/RR.
+    // (Breviary pp. 9, 14–15, 22). I Sunday of Advent and Trinity V render populated Nocturn II lessons/RR.
     let adv1 = compose(Date::new(2026, 11, 29), PrayerForm::Private).unwrap();
     let adv_n2 = adv1.sections.iter().find(|s| s.label == "Second Nocturn").unwrap();
     let adv_refs: Vec<&str> = adv_n2.elements.iter().map(|e| e.source_ref.as_str()).skip_while(|r| !r.contains("absolution")).collect();
     assert_eq!(adv_refs[1..3], ["ordinary/matins/ask-blessing-private", "ordinary/matins/blessing-5"]);
     assert_eq!(adv_refs[3..6], ["proper/advent-sunday-1/lesson-v", "ordinary/matins/tu-autem", "proper/advent-sunday-1/responsory-v"]);
 
-    // Where the lessons are not yet in the corpus (Trinity V), placeholders keep the same positions.
-    let hour = compose(Date::new(2026, 7, 5), PrayerForm::Private).unwrap();
+    let tr5 = compose(Date::new(2026, 7, 5), PrayerForm::Private).unwrap();
+    let tr5_n2 = tr5.sections.iter().find(|s| s.label == "Second Nocturn").unwrap();
+    let tr5_refs: Vec<&str> = tr5_n2.elements.iter().map(|e| e.source_ref.as_str()).skip_while(|r| !r.contains("absolution")).collect();
+    assert_eq!(tr5_refs[1..3], ["ordinary/matins/ask-blessing-private", "ordinary/matins/blessing-5"]);
+    assert_eq!(tr5_refs[3..6], ["proper/pentecost-sunday-5/lesson-v", "ordinary/matins/tu-autem", "seasonal/pentecost/responsory-v"]);
+
+    // Where the lessons are not in the corpus, placeholders keep the exact same positions.
+    let tr5_day = &year_days(2026)[Date::new(2026, 7, 5).ordinal() as usize - 1];
+    let mut body = crate::hourdef::HourSection::new("body");
+    body.elements.push(crate::hourdef::HourElement::new("matins-body", ""));
+    let synth = crate::testutil::texts(&[
+        ("ordinary/matins/lesson-placeholder", "Here is read Lesson N as appointed for the day, ending:"),
+        ("ordinary/matins/responsory-placeholder", "Then Responsory N as appointed for the day."),
+    ]);
+    let hour = crate::matins::compose_matins(tr5_day, &[body], &synth, None);
     let n2 = hour.sections.iter().find(|s| s.label == "Second Nocturn").unwrap();
     let refs: Vec<&str> = n2.elements.iter().map(|e| e.source_ref.as_str()).skip_while(|r| !r.contains("absolution")).collect();
     let lesson = ["ordinary/matins/lesson-placeholder", "ordinary/matins/tu-autem", "ordinary/matins/responsory-placeholder"];
