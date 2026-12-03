@@ -731,6 +731,9 @@ pub(crate) fn resolve_matins_slot(day: &Day, slot: &str, t: &OfficeTexts) -> (St
     // Christmas Eve on Sunday (Breviary p. 148): Nocturns I–II take Advent IV's lessons and
     // responsories; Nocturn III reads the Vigil's three lessons/responsories as IX–XI.
     if day.celebration.as_deref().is_some_and(|c| c.id == "vigil-nativity") && day.date.weekday() == Weekday::Sunday {
+        if matches!(slot, "lesson-i" | "lesson-ii" | "lesson-iii" | "lesson-iv") {
+            return (String::new(), String::new());
+        }
         let mapped = match slot {
             "lesson-v" | "lesson-vi" | "lesson-vii" | "lesson-viii" | "responsory-i" | "responsory-ii" | "responsory-iii"
             | "responsory-iv" | "responsory-v" | "responsory-vi" | "responsory-vii" | "responsory-viii" => {

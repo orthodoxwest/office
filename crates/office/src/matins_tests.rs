@@ -1220,10 +1220,19 @@ mod milestone_5a_burndown {
         let vigil = celebrating(date(2028, 12, 24), Season::Advent, feast("vigil-nativity", Some(Category::Feria)));
         assert_eq!(resolve_gospel(&vigil, None).unwrap().key, "scripture/gospels/vigil-nativity");
 
-        // On Sunday (2028-12-24), vigil-nativity renders its Matins Gospel without [Preview TODO].
+        // On Sunday (2028-12-24), vigil-nativity renders its Matins Gospel without [Preview TODO],
+        // and Lesson I is Advent IV Isaiah (never vigil-nativity/lesson-i).
         let hour = compose(Date::new(2028, 12, 24), PrayerForm::Private).unwrap();
-        let gospel = kinds(&hour, ElementType::Lesson).into_iter().find(|e| e.slot_ref == "matins-gospel").unwrap();
+        let lessons = kinds(&hour, ElementType::Lesson);
+        assert_eq!(lessons[0].source_ref, "scripture/sundays/advent-4-i");
+        let gospel = lessons.into_iter().find(|e| e.slot_ref == "matins-gospel").unwrap();
         assert_eq!(gospel.source_ref, "scripture/gospels/vigil-nativity");
+
+        let mut vigil_day = celebrating(date(2028, 12, 24), Season::Advent, feast("vigil-nativity", Some(Category::Feria)));
+        vigil_day.cal.temporal_week_id = Some("advent-sunday-4".to_string());
+        let t_dup = texts(&[("proper/vigil-nativity/lesson-i", "Vigil homily")]);
+        assert!(resolve_matins_slot(&vigil_day, "lesson-i", &t_dup).0.is_empty());
+        assert_eq!(resolve_matins_slot(&vigil_day, "lesson-ix", &t_dup).1, "proper/vigil-nativity/lesson-i");
     }
 
     #[test]
