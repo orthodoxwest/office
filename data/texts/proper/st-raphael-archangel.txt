@@ -277,13 +277,35 @@ The Lord, the King of the Archangels, * O come, let us worship.
 [hymn-matins]
 # SOURCE: St. Benedict Breviary.pdf, p. 1027 (S. Raphael, Archangel, Hymn at Matins: Tibi, Christe, splendor Patris)
 Tibi, Christe, splendor Patris
-Thee, O Christ, the Father's splendour, / Life and virtue of the heart, / In the presence of the Angels / Sing we now with tuneful art: / Meetly in alternate chorus / Bearing our responsive part.
 
-Thus we praise with veneration / All the armies of the sky; / Chiefly him, the faithful healer / And companion heavenly, / Raphael, by whose princely virtue / Helpless bound the demons lie.
+Thee, O Christ, the Father's splendour,
+Life and virtue of the heart,
+In the presence of the Angels
+Sing we now with tuneful art:
+Meetly in alternate chorus
+Bearing our responsive part.
 
-By whose watchful care repelling, / King of everlasting grace, / Every ghostly adversary, / All things evil, all things base, / Grant us of thine only goodness / In thy Paradise a place.
+Thus we praise with veneration
+All the armies of the sky;
+Chiefly him, the faithful healer
+And companion heavenly,
+Raphael, by whose princely virtue
+Helpless bound the demons lie.
 
-Glory to the Father sing we / With resounding voices sweet, / Glory unto Christ our Saviour, / Glory to the Paraclete: / Standing forth, One God and Trinal, / Ere the ages; as is meet.
+By whose watchful care repelling,
+King of everlasting grace,
+Every ghostly adversary,
+All things evil, all things base,
+Grant us of thine only goodness
+In thy Paradise a place.
+
+Glory to the Father sing we
+With resounding voices sweet,
+Glory unto Christ our Saviour,
+Glory to the Paraclete:
+Standing forth, One God and Trinal,
+Ere the ages; as is meet.
+
 Amen.
 
 [lesson-i]

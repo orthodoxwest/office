@@ -124,15 +124,32 @@ Christ the King, the Son of David, * O come, let us worship.
 [hymn-matins]
 # SOURCE: St. Benedict Breviary.pdf, p. 917 (SS. Joachim & Anne, Hymn at Matins: Gaude, mater Anna)
 Gaude, mater Anna
-Mother Anne, be joyful; / Sing, O mother holy, / Since thou art the parent / Of God's Mother lowly.
 
-Praise thy wondrous daughter; / Joachim, too, raises / To the Virgin Mary / His paternal praises.
+Mother Anne, be joyful;
+Sing, O mother holy,
+Since thou art the parent
+Of God's Mother lowly.
 
-For in her our planet / First hath benediction / Which in hapless Eva / Suffered malediction.
+Praise thy wondrous daughter;
+Joachim, too, raises
+To the Virgin Mary
+His paternal praises.
 
-Therefore take the praises / Joyous hearts are paying; / And from all defilement / Cleanse us by thy praying.
+For in her our planet
+First hath benediction
+Which in hapless Eva
+Suffered malediction.
 
-Father, Son eternal, / Holy Ghost supernal, / With one praise we bless thee, / Three in One confess thee.
+Therefore take the praises
+Joyous hearts are paying;
+And from all defilement
+Cleanse us by thy praying.
+
+Father, Son eternal,
+Holy Ghost supernal,
+With one praise we bless thee,
+Three in One confess thee.
+
 Amen.
 
 [lesson-i]
