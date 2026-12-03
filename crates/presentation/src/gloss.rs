@@ -112,7 +112,31 @@ pub const COMMEMORATION_OF_CROSS_GLOSS: Gloss = Gloss {
 pub const POSTURE_GLOSS: Gloss = Gloss {
     term: "Posture cue",
     title: "Posture cue",
-    note: "Choir directions (Sit., Stand., Bow.) for praying in community; optional when praying alone.",
+    note: "Choir directions (Sit., Stand., Bow., Kneel.) for praying in community; optional when praying alone.",
+};
+
+pub const INVITATORY_HEADING_GLOSS: Gloss = Gloss {
+    term: "Invitatory",
+    title: "Invitatory",
+    note: "Psalm 94 (95) sung with a seasonal refrain calling the faithful to worship at the opening of Matins.",
+};
+
+pub const NOCTURN_GLOSS: Gloss = Gloss {
+    term: "Nocturn",
+    title: "Nocturn",
+    note: "A night watch of Matins, made up of psalms with their antiphons followed by Scripture or patristic lessons and responsories.",
+};
+
+pub const TE_DEUM_GLOSS: Gloss = Gloss {
+    term: "Te Deum",
+    title: "Te Deum",
+    note: "The ancient hymn of praise (“We praise thee, O God”) sung at the close of Matins on Sundays and feasts outside penitential seasons.",
+};
+
+pub const HOLY_GOSPEL_GLOSS: Gloss = Gloss {
+    term: "The Holy Gospel",
+    title: "The Holy Gospel",
+    note: "The Gospel appointed for the day, proclaimed at the close of festive and Sunday Matins.",
 };
 
 /// Returns a quiet gloss for an hour's section heading when the term is specialized liturgical vocabulary.
@@ -127,6 +151,10 @@ pub fn heading_gloss(label: &str) -> Option<&'static Gloss> {
         "Final Antiphon of the Blessed Virgin Mary" => Some(&MARIAN_ANTIPHON_GLOSS),
         "Opening Versicles" | "The Versicle" => Some(&VERSICLE_GLOSS),
         "Commemoration of the Cross" => Some(&COMMEMORATION_OF_CROSS_GLOSS),
+        "Invitatory" => Some(&INVITATORY_HEADING_GLOSS),
+        "First Nocturn" | "Second Nocturn" | "Third Nocturn" | "Nocturn I" | "Nocturn II" | "Nocturn III" => Some(&NOCTURN_GLOSS),
+        "Te Deum" => Some(&TE_DEUM_GLOSS),
+        "Gospel" | "The Holy Gospel" => Some(&HOLY_GOSPEL_GLOSS),
         _ => None,
     }
 }

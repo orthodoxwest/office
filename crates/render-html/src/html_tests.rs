@@ -301,7 +301,10 @@ fn rubric_marks_its_glossed_term_with_the_note() {
 #[test]
 fn short_responsory_drops_only_first_response_sigil() {
     let html = short_responsory("R. The Lord hath set his love upon me.\nV. He shall deliver me.\nR. The Lord hath set his love upon me.");
-    has(&html, r#"class="response-line short-responsory-opening"><span class="sigil-text">The Lord"#);
+    has(
+        &html,
+        r#"class="response-line short-responsory-opening"><span class="sr-only">Responsory. </span><span class="sigil-text">The Lord"#,
+    );
     assert_eq!(html.matches("<span aria-hidden=\"true\">℟.</span>").count(), 1, "{html}");
     // Compline's slot holds a versicle and its response, not a responsory.
     let html = short_responsory("V. Keep us, O Lord, as the apple of an eye.\nR. Hide us under the shadow of thy wings.");
@@ -520,7 +523,7 @@ fn an_invitatory_sets_its_antiphon_lines_as_antiphons() {
     assert_eq!(got.matches("<p class=\"antiphon\">").count(), 1, "{got}");
     assert_eq!(got.matches("<span aria-hidden=\"true\">Ant.</span>").count(), 1, "{got}");
     has(&got, "data-gloss-title=\"Invitatory\"");
-    has(&got, "<p class=\"antiphon antiphon-repeat\">O come, let us worship.</p>");
+    has(&got, "<p class=\"antiphon antiphon-repeat\"><span class=\"sr-only\">Antiphon. </span>O come, let us worship.</p>");
     // The psalm's strophes are set as a psalm's unnumbered verses, the first on the initial.
     assert_eq!(got.matches("<div class=\"psalm-verses\"><p class=\"verse\">").count(), 1, "{got}");
     lacks(&got, "plain-line");

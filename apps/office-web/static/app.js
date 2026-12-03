@@ -1273,6 +1273,7 @@ function plainClickOpensHere(e, link) {
       });
     } else {
       var anchor =
+        document.querySelector(".preview-notice") ||
         document.querySelector(".hour-meta") ||
         document.querySelector(".home-day-head .commemorations") ||
         document.querySelector(".home-day-head .home-versicle") ||
@@ -6101,7 +6102,7 @@ function plainClickOpensHere(e, link) {
   var PRAYED_LONGEST_STEP = 5;
   var PRAYED_KEY = "office-prayed";
   var KEEP_DAYS = 7;
-  var hours = ["lauds", "prime", "terce", "sext", "none", "vespers", "compline"];
+  var hours = ["matins", "lauds", "prime", "terce", "sext", "none", "vespers", "compline"];
   var day = document.body.getAttribute("data-usage-when") || "";
   if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return;
 
