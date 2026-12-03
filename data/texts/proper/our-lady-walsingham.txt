@@ -2,95 +2,59 @@
 # SOURCE: draft archdiocesan Vespers book (Common of Feasts of the B.V.M.; Sancta Maria, I Vespers)
 O holy Mary, * help thou the suffering, strengthen the faint-hearted, comfort the sorrowful; pray for the people, entreat for the clergy, intercede for all womankind vowed unto God: may all acknowledge the help of thy prayer, who celebrate thy holy festival.
 
-# [collect]
-# Collect of the feast (all hours when celebrated). Use N. for the proper name if needed.
-#
-# [benedictus-antiphon]
-# Antiphon on the Benedictus at Lauds.
-#
-# [magnificat-antiphon]
-# Antiphon on the Magnificat at II Vespers.
-#
-# [psalm-antiphon]
-# Single antiphon for all five psalms (fallback when psalm-antiphon-N is absent).
-#
-# [psalm-antiphon-1]
-# First psalm antiphon at Lauds (and Vespers unless a *-vespers override exists).
-#
-# [psalm-antiphon-2]
-# Second psalm antiphon at Lauds.
-#
-# [psalm-antiphon-3]
-# Third psalm antiphon at Lauds.
-#
-# [psalm-antiphon-4]
-# Fourth psalm antiphon at Lauds (often the canticle antiphon).
-#
-# [psalm-antiphon-5]
-# Fifth psalm antiphon at Lauds (Laudate psalms).
-#
-# [commemoration-antiphon]
-# Antiphon when this feast is only commemorated (not the day's celebration).
-#
-# [commemoration-versicle]
-# Versicle pair (V. … / R. …) for the commemoration of this feast.
-#
-# [commemoration-collect]
-# Collect for the commemoration (defaults to [collect] when omitted).
-#
-# [chapter-lauds]
-# Chapter (capitulum) at Lauds. Bare [chapter] also works for all hours.
-#
-# [chapter-vespers]
-# Chapter at Vespers (often @use of chapter-lauds).
-#
-# [hymn-lauds]
-# Hymn at Lauds. First line may be a Latin incipit title.
-#
-# [hymn-vespers]
-# Hymn at Vespers.
-#
-# [versicle-lauds]
-# Versicle after the hymn at Lauds (V. … / R. …).
-#
-# [versicle-vespers]
-# Versicle after the hymn at Vespers.
-#
-# [versicle-first-vespers]
-# Versicle at I Vespers when it differs from II Vespers.
-#
-# [short-responsory-lauds]
-# Short responsory at Lauds.
-#
-# [short-responsory-vespers]
-# Short responsory at Vespers.
-#
-# [vespers-psalmody]
-# Festal Vespers psalmody table (@use ordinary/vespers/festal-psalmody or a common).
-#
-# [vespers-psalmody-first]
-# I Vespers psalmody table when it differs from II Vespers.
-#
-# [psalm-antiphon-1-vespers]
-# Vespers-only override for psalm antiphon 1.
-#
-# [psalm-antiphon-2-vespers]
-# Vespers-only override for psalm antiphon 2.
-#
-# [psalm-antiphon-3-vespers]
-# Vespers-only override for psalm antiphon 3.
-#
-# [psalm-antiphon-4-vespers]
-# Vespers-only override for psalm antiphon 4; without one, Vespers takes Lauds antiphon 5, omitting the fourth.
-#
-# [psalm-antiphon-1-first-vespers]
-# I Vespers override for psalm antiphon 1.
-#
-# [psalm-antiphon-2-first-vespers]
-# I Vespers override for psalm antiphon 2.
-#
-# [psalm-antiphon-3-first-vespers]
-# I Vespers override for psalm antiphon 3.
-#
-# [psalm-antiphon-4-first-vespers]
-# I Vespers override for psalm antiphon 4.
+[lesson-i]
+@use proper/motherhood-bvm/lesson-i
+
+[responsory-i]
+@use proper/motherhood-bvm/responsory-i
+
+[lesson-ii]
+@use proper/motherhood-bvm/lesson-ii
+
+[responsory-ii]
+@use proper/motherhood-bvm/responsory-ii
+
+[lesson-iii]
+@use proper/motherhood-bvm/lesson-iii
+
+[responsory-iii]
+@use proper/motherhood-bvm/responsory-iii
+
+[lesson-iv]
+@use proper/motherhood-bvm/lesson-iv
+
+[responsory-iv]
+@use proper/motherhood-bvm/responsory-iv
+
+[lesson-v]
+# SOURCE: Supplement 1.pdf, p. 195 (Our Lady of Walsingham, Lesson v)
+The Shrine of Our Lady of Walsingham was the most renowned sanctuary of Mary in the whole England. It sprang into fame, in the year of Our Lord 1061, upon the report that the Mother of God had appeared to the Lady Richeldis, an inhabitant of the Manor of Walsingham, belonging at that time to Saint Edward the Confessor. Richeldis, Lady of the Manor, received a vision in the fields near her home. The Blessed Virgin Mary appeared to her and carried her in spirit to Nazareth. There, Our Lady showed her the little house where the Annunciation took place, and directed her to construct an exact copy. In confir-mation of this vision, a spring of water suddenly ap-peared at Richeldis’ feet.
+
+[responsory-v]
+@use commons/blessed-virgin/responsory-v
+
+[lesson-vi]
+# SOURCE: Supplement 1.pdf, p. 195-196 (Our Lady of Walsingham, Lesson vi)
+The Lady Richeldis obeyed, and so a cha-pel, after the model of the Holy House at Nazareth, was built beside the spring in honor of the mystery of the In-carnation. Here was enshrined the venerable image of Our Lady of Walsingham. By God’s blessing Walsing-ham grew into a great center of prayer. Pilgrims came not only from distant parts of England or Scotland but from all over Europe, to pray before the venerable im-age of God’s Mother in the Holy House, and to drink from the waters of the spring. England’s Nazareth, as it was called, became famous for miracles of healing.
+
+[responsory-vi]
+@use commons/blessed-virgin/responsory-vi
+
+[lesson-vii]
+# SOURCE: Supplement 1.pdf, p. 196 (Our Lady of Walsingham, Lesson vii)
+In 1538, at the beginning of the English Reformation under King Henry VIII, the Shrine was closed by force and destroyed. The image of Our Lady was publicly burnt and the Holy Well blocked up with rubbish. The Shrine Church disappeared so com-pletely that its exact site was forgotten. But although the miraculous Image of Our Lady was burnt, and the buildings all razed to the ground, the devotion could not be wholly stamped out. The faithful continued to visit Walsingham, even in the darkest days. Then, after four centuries of neglect, the Shrine at Wals-ingham was restored once more, largely through the dedicated eﬀorts of the Anglican Vicar of Walsingham, Father Alfred Hope Patten.
+
+[responsory-vii]
+@use commons/blessed-virgin/responsory-vii
+
+[lesson-viii]
+# SOURCE: Supplement 1.pdf, p. 196 (Our Lady of Walsingham, Lesson viii)
+In 1922 a reproduction of the ancient Image from the medieval seal of the Priory was made and set up in the Parish Church, and the first public pilgrimage since the sixteenth century came to the Shrine and the Holy Places. Ten years later a piece of land was acquired in the village, and the Holy House was rebuilt. When the workmen were clearing the ground for the foundations, they unearthed an ancient well, together with some medieval foundations, corresponding closely to the measurements of the Holy House built by Richeldis. Thus, it seems that Fa-ther Hope Patten and his helpers were guided by God to rebuild the Holy House on exactly the same spot as that on which it once stood. On October 15, 1931 the image of the Mother of God was transferred from the parish church to the restored Holy House, and there it has since remained. In 1938, the Shrine Church was greatly enlarged. Since then an ever-increasing num-ber of pilgrims – Anglican, Roman Catholic, and Or-thodox – seek this “Holy Land of Walsingham.”
+
+[responsory-viii]
+@use commons/blessed-virgin/responsory-viii
+
+[lesson-ix]
+# SOURCE: Supplement 1.pdf, p. 196 (Our Lady of Walsingham, Introduction to Lesson ix)
+!Luke 2:25
+The Lesson from the Holy Gospel according to Luke: Behold, there was a man in Jerusalem, whose name was Simeon; and the same man was just and devout, waiting for the consolation of Israel: and the Holy Ghost was upon him.

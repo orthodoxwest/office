@@ -2,95 +2,79 @@
 # SOURCE: 00. The Sanctoral Cycle - Lauds 2025 Jacob edit 03-31 v.10.pdf, p. 231
 O God, who through thy blessed Apostles Simon and Jude hast been pleased to bring us to the knowledge of thy Name: grant that by advancing in virtue we may set forth their everlasting glory, and by setting forth their glory we may advance in virtue.
 
-# [benedictus-antiphon]
-# Antiphon on the Benedictus at Lauds.
-#
-# [magnificat-antiphon]
-# Antiphon on the Magnificat at II Vespers.
-#
-# [magnificat-antiphon-first]
-# Antiphon on the Magnificat at I Vespers (omit if the same as II Vespers).
-#
-# [psalm-antiphon]
-# Single antiphon for all five psalms (fallback when psalm-antiphon-N is absent).
-#
-# [psalm-antiphon-1]
-# First psalm antiphon at Lauds (and Vespers unless a *-vespers override exists).
-#
-# [psalm-antiphon-2]
-# Second psalm antiphon at Lauds.
-#
-# [psalm-antiphon-3]
-# Third psalm antiphon at Lauds.
-#
-# [psalm-antiphon-4]
-# Fourth psalm antiphon at Lauds (often the canticle antiphon).
-#
-# [psalm-antiphon-5]
-# Fifth psalm antiphon at Lauds (Laudate psalms).
-#
-# [commemoration-antiphon]
-# Antiphon when this feast is only commemorated (not the day's celebration).
-#
-# [commemoration-versicle]
-# Versicle pair (V. … / R. …) for the commemoration of this feast.
-#
-# [commemoration-collect]
-# Collect for the commemoration (defaults to [collect] when omitted).
-#
-# [chapter-lauds]
-# Chapter (capitulum) at Lauds. Bare [chapter] also works for all hours.
-#
-# [chapter-vespers]
-# Chapter at Vespers (often @use of chapter-lauds).
-#
-# [hymn-lauds]
-# Hymn at Lauds. First line may be a Latin incipit title.
-#
-# [hymn-vespers]
-# Hymn at Vespers.
-#
-# [versicle-lauds]
-# Versicle after the hymn at Lauds (V. … / R. …).
-#
-# [versicle-vespers]
-# Versicle after the hymn at Vespers.
-#
-# [versicle-first-vespers]
-# Versicle at I Vespers when it differs from II Vespers.
-#
-# [short-responsory-lauds]
-# Short responsory at Lauds.
-#
-# [short-responsory-vespers]
-# Short responsory at Vespers.
-#
-# [vespers-psalmody]
-# Festal Vespers psalmody table (@use ordinary/vespers/festal-psalmody or a common).
-#
-# [vespers-psalmody-first]
-# I Vespers psalmody table when it differs from II Vespers.
-#
-# [psalm-antiphon-1-vespers]
-# Vespers-only override for psalm antiphon 1.
-#
-# [psalm-antiphon-2-vespers]
-# Vespers-only override for psalm antiphon 2.
-#
-# [psalm-antiphon-3-vespers]
-# Vespers-only override for psalm antiphon 3.
-#
-# [psalm-antiphon-4-vespers]
-# Vespers-only override for psalm antiphon 4; without one, Vespers takes Lauds antiphon 5, omitting the fourth.
-#
-# [psalm-antiphon-1-first-vespers]
-# I Vespers override for psalm antiphon 1.
-#
-# [psalm-antiphon-2-first-vespers]
-# I Vespers override for psalm antiphon 2.
-#
-# [psalm-antiphon-3-first-vespers]
-# I Vespers override for psalm antiphon 3.
-#
-# [psalm-antiphon-4-first-vespers]
-# I Vespers override for psalm antiphon 4.
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 1036 (SS. Simon and Jude, Lesson i)
+!Jude 1:1-4
+UDE, the servant of Jesus
+
+Christ, and brother of
+
+James, to them that are sanctified by God the Father, and preserved in Jesus Christ, and called: Mercy unto you, and peace, and love, be multiplied. Beloved, when I gave all diligence to write unto you of the common salvation, it was needful for me to write unto you, and exhort you that ye should earnestly contend for the faith which was once delivered unto the saints. For there are certain men crept in unawares, who were before of old ordained to this condemnation, ungodly men, turning the grace of our God into lasciviousness, and denying the only Lord God, and our Lord Jesus Christ.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1036 (SS. Simon and Jude, Lesson ii)
+!Jude 1:5-8
+Iwill therefore put you in
+
+remembrance, though ye once knew this, how that the Lord, having saved the people out of the land of Egypt, afterward destroyed them that believed not. And the angels which kept not their first estate, but left their own habitation, he hath reserved in everlasting chains under darkness unto
+
+the judgment of the great day. Even as Sodom and Gomorrha, and the cities about them in like manner, giving themselves over to fornication, and going after strange flesh, are set forth for an example, suffering the vengeance of eternal fire. Likewise also these filthy dreamers defile the flesh, despise dominion, and speak evil of dignities.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1036 (SS. Simon and Jude, Lesson iii)
+!Jude 1:9, 10
+YyéT Michael the archangel, when contending with the devil he disputed about the body of Moses, durst not bring against him a railing accusation, but said. The Lord rebuke thee. But these speak evil of those things which they know not: but what they know naturally, as brute beasts, in those things they corrupt themselves.
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 1036 (SS. Simon and Jude, Lesson iv)
+!Jude 1:11-13
+WOE unto them! For they
+
+have gone in the way of Cain, and ran greedily after the error of Balaam for reward, and perished in the gainsaying of Core. These are spots in your feasts of charity, when they east with you, feeding themselves without fear: clouds they are without water, carried about of winds; trees whose fruit withereth, without fruit, twice dead, plucked up by the roots; raging waves of the sea, foaming out their own shame; wandering stars, to whom is reserved the blackness of darkness for ever.
+
+[lesson-v]
+@use commons/apostle/lesson-v
+
+[lesson-vi]
+@use commons/apostle/lesson-vi
+
+[lesson-vii]
+@use commons/apostle/lesson-vii
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1037 (SS. Simon and Jude, Lesson viii)
+IMON the Canaanite was
+
+also called Zelotes. Thad-
+
+deus, who is also called Jude the brother of James in the Gospels, was the author of one of the General Epistles. Simon travelled through Mesopotamia, and Jude through Egypt, preaching the Gospel. terwards they met in Persia, where they begat innumerable children in Christ Jesus, and spread the faith through these wide regions, instructing the barbarians both by teaching and by miracles. Finally together they magnified the most holy Name of Jesus Christ by glorious martyrdom.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 1037 (SS. Simon and Jude, Lesson ix)
+!John 15:17, 18
+ESUS said unto his disciples: These things I command you, that ye love one
+
+another. If the world hate you, e know that it hated me ore it hated you.
+
+~Homily by S. Augustine, Bishop (Hom. 87 on John)
+N the Gospel lesson which comes before this, the Lord had said, Ye have not
+
+chosen me, but I have chosen you, and set you, that ye should & and bring forth fruit, and that your fruit should
+
+remain: that whatsoever ye shall ask of the Father in my name, he may give it you. Of which words ye remember we have already discoursed what the Lord gave. But here he saith, namely in the followin lesson which ye have just h read: These things I command you, That ye love one another. And by this we are to understand that this is our fruit, of which he saith: I have chosen you, that ye should go and
+
+ring forth fruit, and that your fruit should remain.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 1037 (SS. Simon and Jude, Lesson x)
+WHEREAS he also further
+
+said: That whatsoever ye shall ask the Father in my name, he may give it you; it means, he will give it us, if we love one another, albeit this very thing is his giving to us, who chose us not having fruit, for we had not chosen him, and set us that we should bring forth fruit, that is, love one another: which fruit without him we cannot have, even as the branches without the Vine can do nothing. Our fruit, therefore, is charity, which the Apostle defineth: Of a pure heart and a food conscience, and love unfeigned, By this we love one another, by this we love God. For we could not with a true love love one another, except we loved God. For one loves his neighbour as himself, if he love God: since if he love not God, he loves not himself. For: On these two commandments (of charity) hang all the law and the prophets: this is our fruit,
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 1038 (SS. Simon and Jude, Lesson xi)
+GIVING, therefore, a commandment concerning fruit, he saith, These things I command you, That ye love one another. Whence also the Apostle Paul, when with the works of the flesh he would contrast the works of the Spirit, put this as the head of all: The fruit, saith he, of the Spirit is love: and then strings all the rest together in their connection, as all rising out of that their head: namely: Joy, peace, longsuffering, kindness, goodness, faith, meekness, temperance.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1038 (SS. Simon and Jude, Lesson xii)
+In fact, who rejoices aright, that loves not the good whereof he rejoices? Who can have true peace but with him whom he truly loveth? Who is longsuffering by perseveringly continuing in that which is good, except he be fervent in love? Who is good, except he be made so by loving? Who savingly faithful, except by the faith which worketh by love? Who serviceably gentle, that is not tamed to the discipline of love? Who continent from that which debaseth, except he love that which ennobleth? With good reason, therefore, doth our good Master so often insist upon love, as if it alone needed to be enjoined, as that without which other good things cannot profit, and which one cannot have without having the other things by which a man is made good.:
