@@ -5,6 +5,10 @@
 [magnificat-antiphon-first]
 @use proper/st-stephen/benedictus-antiphon
 
+[invitatory]
+# SOURCE: St. Benedict Breviary.pdf, p. 210 (Octave of S. Stephen, Invitatory as on the Feast)
+@use proper/st-stephen/invitatory
+
 [magnificat-antiphon]
 # SOURCE: monastic diurnal, p. 220 (Octave of St Stephen: rest as on the Feast, p. 194)
 @use proper/st-stephen/magnificat-antiphon

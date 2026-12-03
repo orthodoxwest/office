@@ -2504,6 +2504,8 @@ proper/conception-bvm/chapter-lauds,fce311c38da4,Monastic Diurnal.pdf,"Conceptio
 proper/conception-bvm/chapter-none,1a78aeff5aec,Monastic Diurnal.pdf,"December 8, At None, Chapter Rev. 12:1; PDF pages 496",450,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the claude attestation of 2026-09-29: Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 450.
 proper/conception-bvm/chapter-sext,1a1b01d02911,Monastic Diurnal.pdf,"December 8, At Sext, Chapter Ezek. 44:2, 3; PDF pages 495, 496","449, 450",verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the claude attestation of 2026-09-29: Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 449-450.
 proper/conception-bvm/collect,f7a2c46ee089,Monastic Diurnal.pdf,"December 8, Collect; PDF pages 495",449,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 449.
+proper/conception-bvm/hymn-matins,763b2ee5c012,St. Benedict Breviary.pdf,,684,verified,claude,2026-12-03,Read from the page image (PDF p. 703)
+proper/conception-bvm/invitatory,bbf615fca57c,St. Benedict Breviary.pdf,,684,verified,claude,2026-12-03,Read from the page image (PDF p. 703)
 proper/conception-bvm/lesson-i,d73b83ff1e86,St. Benedict Breviary.pdf,,684-685,verified,gemini,2026-12-03,
 proper/conception-bvm/lesson-ii,2c1bcb4ab8c2,St. Benedict Breviary.pdf,,685,verified,gemini,2026-12-03,
 proper/conception-bvm/lesson-iii,faa770193cd8,St. Benedict Breviary.pdf,,685,verified,gemini,2026-12-03,
@@ -2518,6 +2520,22 @@ proper/conception-bvm/lesson-xi,ff5d273e7afd,St. Benedict Breviary.pdf,,689,veri
 proper/conception-bvm/lesson-xii,a5d695896ee6,St. Benedict Breviary.pdf,,689-690,verified,gemini,2026-12-03,
 proper/conception-bvm/magnificat-antiphon,19994517629e,diurnal,,450,verified,codex,2026-09-18,Word-for-word after normalization
 proper/conception-bvm/magnificat-antiphon-first,8fb92b015221,diurnal,,448,verified,codex,2026-09-18,Word-for-word after normalization
+proper/conception-bvm/matins-antiphon-1,35da2c5bbb42,St. Benedict Breviary.pdf,,684,verified,claude,2026-12-03,Read from the page image (PDF p. 703)
+proper/conception-bvm/matins-antiphon-10,fb08f144b55f,St. Benedict Breviary.pdf,,686,verified,claude,2026-12-03,Read from the page image (PDF p. 705)
+proper/conception-bvm/matins-antiphon-11,e52eaa4de00b,St. Benedict Breviary.pdf,,686,verified,claude,2026-12-03,Read from the page image (PDF p. 705)
+proper/conception-bvm/matins-antiphon-12,eb4fc84ff365,St. Benedict Breviary.pdf,,686,verified,claude,2026-12-03,Read from the page image (PDF p. 705)
+proper/conception-bvm/matins-antiphon-2,bc7eba545e3c,St. Benedict Breviary.pdf,,684,verified,claude,2026-12-03,Read from the page image (PDF p. 703)
+proper/conception-bvm/matins-antiphon-3,2e5fb9ade285,St. Benedict Breviary.pdf,,684,verified,claude,2026-12-03,Read from the page image (PDF p. 703)
+proper/conception-bvm/matins-antiphon-4,de86272e7fdd,St. Benedict Breviary.pdf,,684,verified,claude,2026-12-03,Read from the page image (PDF p. 703)
+proper/conception-bvm/matins-antiphon-5,0b6a651bb5bd,St. Benedict Breviary.pdf,,684,verified,claude,2026-12-03,Read from the page image (PDF p. 703)
+proper/conception-bvm/matins-antiphon-6,573f6bbab263,St. Benedict Breviary.pdf,,684,verified,claude,2026-12-03,Read from the page image (PDF p. 703)
+proper/conception-bvm/matins-antiphon-7,021fc108ff73,St. Benedict Breviary.pdf,,686,verified,claude,2026-12-03,Read from the page image (PDF p. 705)
+proper/conception-bvm/matins-antiphon-8,3162a09096f6,St. Benedict Breviary.pdf,,686,verified,claude,2026-12-03,Read from the page image (PDF p. 705)
+proper/conception-bvm/matins-antiphon-9,37b0be697abe,St. Benedict Breviary.pdf,,686,verified,claude,2026-12-03,Read from the page image (PDF p. 705)
+proper/conception-bvm/nocturn-1-versicle,c267e12a33dc,St. Benedict Breviary.pdf,,684,verified,claude,2026-12-03,Read from the page image (PDF p. 703)
+proper/conception-bvm/nocturn-2-versicle,c8807d449b74,St. Benedict Breviary.pdf,,686,verified,claude,2026-12-03,Read from the page image (PDF p. 705)
+proper/conception-bvm/nocturn-3-antiphon,89fdbf1d7652,St. Benedict Breviary.pdf,,688,verified,claude,2026-12-03,Read from the page image (PDF p. 707)
+proper/conception-bvm/nocturn-3-versicle,e179e9256f5f,St. Benedict Breviary.pdf,,688,verified,claude,2026-12-03,Read from the page image (PDF p. 707)
 proper/conception-bvm/psalm-antiphon-1,485b67b9622f,Monastic Diurnal.pdf,"Conception of the BVM, Lauds, Ant. 1; PDF pages 494",448,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes codex attestation citing draft archdiocesan Vespers book p. 243.
 proper/conception-bvm/psalm-antiphon-2,b9342ed4fea3,diurnal,,448,verified,codex,2026-09-18,Word-for-word after normalization
 proper/conception-bvm/psalm-antiphon-3,186b8def1aca,Monastic Diurnal.pdf,"Conception of the BVM, Lauds, Ant. 3; PDF pages 494",448,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes codex attestation citing draft archdiocesan Vespers book p. 245.
@@ -3520,6 +3538,7 @@ proper/holy-innocents/chapter-none,b3c4804c38cf,Monastic Diurnal.pdf,"December 2
 proper/holy-innocents/chapter-sext,e34690146892,Monastic Diurnal.pdf,"December 28, Holy Innocents, At Sext, Chapter Rev. 14:4; PDF pages 249",203,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the claude attestation of 2026-09-29: Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 203.
 proper/holy-innocents/collect,01c1374d1fc1,Monastic Diurnal.pdf,"December 28, Holy Innocents, At Lauds, Collect; PDF pages 248",202,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 202.
 proper/holy-innocents/hymn-lauds,5c9c3fc4b63c,Monastic Diurnal.pdf,proper/holy-innocents/hymn-lauds,202,verified,codex,2026-09-26,Direct page-image reading; normalized wording also agrees with independent Sonnet reading.
+proper/holy-innocents/hymn-matins,ee8e11e550e6,St. Benedict Breviary.pdf,,177,verified,claude,2026-12-03,Read from the page image (PDF p. 196)
 proper/holy-innocents/lesson-i,9a130da285b3,St. Benedict Breviary.pdf,,177,verified,gemini,2026-12-02,
 proper/holy-innocents/lesson-ii,08dd9c0cd20c,St. Benedict Breviary.pdf,,177–178,verified,gemini,2026-12-02,
 proper/holy-innocents/lesson-iii,a94e8a8c3e8e,St. Benedict Breviary.pdf,,178,verified,gemini,2026-12-02,
@@ -3534,6 +3553,9 @@ proper/holy-innocents/lesson-xi,353013c3ae00,St. Benedict Breviary.pdf,,180–18
 proper/holy-innocents/lesson-xii,e8da1eaff044,St. Benedict Breviary.pdf,,181,verified,gemini,2026-12-02,
 proper/holy-innocents/magnificat-antiphon,964cf7d1099d,Monastic Diurnal.pdf,"December 28, Holy Innocents, At Vespers, Ant. on Magnificat; PDF pages 250",204,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 204.
 proper/holy-innocents/magnificat-antiphon-first,d0fecbb41021,Monastic Diurnal.pdf,"December 27 (St. John) II Vespers, 'For Commemoration of the Holy Innocents: Ant.'; PDF pages 247",201,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 201.
+proper/holy-innocents/matins-antiphon-10,5a5b911707f9,St. Benedict Breviary.pdf,,178,verified,claude,2026-12-03,Read from the page image (PDF p. 197)
+proper/holy-innocents/matins-antiphon-8,a5244afc99a8,St. Benedict Breviary.pdf,,178,verified,claude,2026-12-03,Read from the page image (PDF p. 197)
+proper/holy-innocents/nocturn-3-antiphon,a321a15f27f9,St. Benedict Breviary.pdf,,180,verified,claude,2026-12-03,Read from the page image (PDF p. 199)
 proper/holy-innocents/psalm-antiphon-1,5177c92f4bf6,Monastic Diurnal.pdf,proper/holy-innocents/psalm-antiphon-1,201,verified,codex,2026-09-26,Direct page-image reading; normalized wording also agrees with independent Sonnet reading.
 proper/holy-innocents/psalm-antiphon-1-vespers,8043562bf186,Monastic Diurnal.pdf,"Holy Innocents, At Vespers: 'Ants. and Psalms of the Nativity, p. 188' -> Nativity II Vespers, Ant. 1; PDF pages 249, 234","203, 188",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 188.
 proper/holy-innocents/psalm-antiphon-2,c0d5205144a9,Monastic Diurnal.pdf,proper/holy-innocents/psalm-antiphon-2,201,verified,codex,2026-09-26,Direct page-image reading; normalized wording also agrees with independent Sonnet reading.
@@ -6020,6 +6042,7 @@ proper/st-stephen/commemoration-collect,6a08a8493887,Monastic Diurnal.pdf,proper
 proper/st-stephen/commemoration-versicle,151889c05cfb,Monastic Diurnal.pdf,proper/st-stephen/commemoration-versicle,193,verified,codex,2026-09-26,Direct page-image reading; normalized wording matches the existing corpus.
 proper/st-stephen/hymn-lauds,849076fd2810,Monastic Diurnal.pdf,proper/st-stephen/hymn-lauds,194,verified,codex,2026-09-26,Direct page-image reading; normalized wording matches the existing corpus.
 proper/st-stephen/hymn-vespers,c30f91ef45ee,Monastic Diurnal.pdf,proper/st-stephen/hymn-vespers,196–197,verified,codex,2026-09-26,Direct page-image reading; normalized wording also agrees with independent Sonnet reading.
+proper/st-stephen/invitatory,8237d31b131c,St. Benedict Breviary.pdf,,166,verified,claude,2026-12-03,Read from the page image (PDF p. 185)
 proper/st-stephen/lesson-i,62b9f8db0615,St. Benedict Breviary.pdf,,166,verified,gemini,2026-12-02,
 proper/st-stephen/lesson-ii,12ada0c07fec,St. Benedict Breviary.pdf,,166,verified,gemini,2026-12-02,
 proper/st-stephen/lesson-iii,15e59ecab474,St. Benedict Breviary.pdf,,166–167,verified,gemini,2026-12-02,

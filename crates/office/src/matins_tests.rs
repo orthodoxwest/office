@@ -765,7 +765,8 @@ fn common_of_saints_invitatories_hymns_and_epiphany_octave_gospel() {
 
     let innocents = compose(Date::new(2026, 12, 28), PrayerForm::Private).unwrap();
     assert_eq!(n3_canticles(&innocents), vec!["canticles/wisdom-3a", "canticles/wisdom-3", "canticles/wisdom-10"]);
-    assert_eq!(n3_ant(&innocents), "ordinary/matins/common-martyrs-ant-13");
+    // Its own antiphon over the Common's (St. Benedict Breviary p. 180).
+    assert_eq!(n3_ant(&innocents), "proper/holy-innocents/nocturn-3-antiphon");
     assert_eq!(n3_vers(&innocents), "ordinary/matins/common-martyrs-versicle-3");
 
     let martin = compose(Date::new(2026, 11, 11), PrayerForm::Private).unwrap();
@@ -1633,5 +1634,53 @@ fn benedict_blessing_11_vigil_commemoration_blessings_and_habakkuk_canticles() {
             .map(|e| e.source_ref.as_str())
             .collect();
         assert_eq!(cants, ["canticles/habakkuk-3a", "canticles/habakkuk-3b", "canticles/habakkuk-3c"], "date {d}");
+    }
+}
+
+/// A feast's own Matins antiphons and versicles replace the Common's slot by slot, its psalms
+/// kept (Conception of S. Mary the Virgin, St. Benedict Breviary pp. 684–688); the octave day
+/// takes them too, the three-lesson days within the octave only the invitatory and hymn, and the
+/// Sunday within the octave keeps its own office (2026 ordo, 9 and 13 December).
+#[test]
+fn conception_takes_its_own_invitatory_hymn_antiphons_and_versicles() {
+    let refs = |d: Date, kind| -> Vec<String> {
+        kinds(&compose(d, PrayerForm::Private).unwrap(), kind).iter().map(|e| e.source_ref.clone()).collect()
+    };
+    let own = |k: &str| format!("proper/conception-bvm/{k}");
+    for d in [Date::new(2026, 12, 8), Date::new(2026, 12, 15)] {
+        assert_eq!(refs(d, ElementType::Invitatory)[0], own("invitatory"), "{d}");
+        assert_eq!(refs(d, ElementType::Hymn), [own("hymn-matins")], "{d}");
+        let ants = refs(d, ElementType::Antiphon);
+        for n in 1..=12 {
+            assert_eq!(ants.iter().filter(|a| **a == own(&format!("matins-antiphon-{n}"))).count(), 2, "{d}: antiphon {n}");
+        }
+        assert_eq!(ants.iter().filter(|a| **a == own("nocturn-3-antiphon")).count(), 2, "{d}");
+        let versicles = refs(d, ElementType::Versicle);
+        for v in ["nocturn-1-versicle", "nocturn-2-versicle", "nocturn-3-versicle"] {
+            assert!(versicles.contains(&own(v)), "{d}: {v}");
+        }
+        let psalms = refs(d, ElementType::Psalm);
+        assert!(psalms.contains(&"psalms/008".to_string()) && psalms.contains(&"psalms/087".to_string()), "{d}: {psalms:?}");
+    }
+    let dec9 = Date::new(2026, 12, 9);
+    assert_eq!(refs(dec9, ElementType::Invitatory)[0], own("invitatory"));
+    assert_eq!(refs(dec9, ElementType::Hymn), [own("hymn-matins")]);
+    assert!(!refs(dec9, ElementType::Antiphon).iter().any(|a| a.contains("matins-antiphon")));
+    let dec13 = Date::new(2026, 12, 13);
+    assert_eq!(refs(dec13, ElementType::Invitatory)[0], "ordinary/matins/invitatory-advent-3");
+    assert_eq!(refs(dec13, ElementType::Hymn), ["ordinary/matins/hymn-advent"]);
+    assert!(!refs(dec13, ElementType::Antiphon).iter().any(|a| a.starts_with("proper/conception-bvm/")));
+}
+
+/// A generated final day of an octave says all as on the Feast (St. Benedict Breviary p. 238), not
+/// the weekday's invitatory and hymn.
+#[test]
+fn octave_days_take_the_feasts_invitatory_and_hymn() {
+    let first = |d: Date, kind| kinds(&compose(d, PrayerForm::Private).unwrap(), kind)[0].source_ref.clone();
+    for (d, feast) in
+        [(Date::new(2027, 1, 13), "epiphany"), (Date::new(2027, 6, 17), "ascension"), (Date::new(2027, 7, 8), "corpus-christi")]
+    {
+        assert_eq!(first(d, ElementType::Invitatory), format!("ordinary/matins/invitatory-{feast}"), "{d}");
+        assert_eq!(first(d, ElementType::Hymn), format!("ordinary/matins/hymn-{feast}"), "{d}");
     }
 }

@@ -139,6 +139,108 @@ R. And not made my foes to triumph over me.
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
 
+[invitatory]
+# SOURCE: St. Benedict Breviary.pdf, p. 684 (Conception of S. Mary the Virgin, Invitatory)
+Let us honour the Conception of the spotless Virgin Mary: * Let us worship Christ the Lord her Son.
+
+[hymn-matins]
+# SOURCE: St. Benedict Breviary.pdf, p. 684 (Conception of S. Mary the Virgin, Hymn)
+Praeclara custos virginum
+
+Fair Guardian of the Virgin choirs,
+Chaste Mother of the Deity,
+Thou gateway to the courts of heaven,
+Our hope of heaven's felicity,
+
+A lily grown among the thorns,
+Of all pure doves the comeliest,
+Branch from life-giving root, the health
+Of man by wounds of sin distrest,
+
+From serpent's sting the impervious tower,
+For shipwrecked souls the friendly star,
+Defending us from treachery,
+Our light to guide us from afar.
+
+Avert from us grim error's shades,
+Deceptive quicksands of dismay,
+Among so many boisterous waves
+In heavenly progress guide our way.
+
+All honour, laud, and glory be,
+O Jesu, Virgin-born, to thee,
+All glory, as is ever meet,
+To Father and to Paraclete.
+
+Amen.
+
+[matins-antiphon-1]
+# SOURCE: St. Benedict Breviary.pdf, p. 684 (Conception of S. Mary the Virgin, Nocturn I, Ant. 1)
+O Lord, how excellent * is thy Name in all the world: thou that hast prepared thy tabernacle in the Virgin Mary.
+
+[matins-antiphon-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 684 (Conception of S. Mary the Virgin, Nocturn I, Ant. 2)
+In her * hath the Lord set a tabernacle for the sun.
+
+[matins-antiphon-3]
+# SOURCE: St. Benedict Breviary.pdf, p. 684 (Conception of S. Mary the Virgin, Nocturn I, Ant. 3)
+In her Conception * Mary received a blessing from the Lord, and mercy from the God of her salvation.
+
+[matins-antiphon-4]
+# SOURCE: St. Benedict Breviary.pdf, p. 684 (Conception of S. Mary the Virgin, Nocturn I, Ant. 4)
+Full of grace * is her Conception, and she is fairer than the children of men.
+
+[matins-antiphon-5]
+# SOURCE: St. Benedict Breviary.pdf, p. 684 (Conception of S. Mary the Virgin, Nocturn I, Ant. 5)
+God shall help her, * and that right early: the holy place of the tabernacle of the Most High.
+
+[matins-antiphon-6]
+# SOURCE: St. Benedict Breviary.pdf, p. 684 (Conception of S. Mary the Virgin, Nocturn I, Ant. 6)
+The hill of Sion * is a fair place and the joy of the whole earth, the city of the great King.
+
+[nocturn-1-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 684 (Conception of S. Mary the Virgin, Nocturn I)
+V. It is Almighty God that girdeth me with strength.
+R. And maketh my way perfect.
+
+[matins-antiphon-7]
+# SOURCE: St. Benedict Breviary.pdf, p. 686 (Conception of S. Mary the Virgin, Nocturn II, Ant. 7)
+Mercy and truth * are met together in the Conception of Mary; righteousness and peace have kissed each other.
+
+[matins-antiphon-8]
+# SOURCE: St. Benedict Breviary.pdf, p. 686 (Conception of S. Mary the Virgin, Nocturn II, Ant. 8)
+Very excellent * things are spoken of thee, thou city of God; the Lord hath founded thee upon the holy hills.
+
+[matins-antiphon-9]
+# SOURCE: St. Benedict Breviary.pdf, p. 686 (Conception of S. Mary the Virgin, Nocturn II, Ant. 9)
+Power and honour * are in her Conception; declare her honour unto all people.
+
+[matins-antiphon-10]
+# SOURCE: St. Benedict Breviary.pdf, p. 686 (Conception of S. Mary the Virgin, Nocturn II, Ant. 10)
+Rejoice * ye all in the Lord, and give thanks for a remembrance of his holiness.
+
+[matins-antiphon-11]
+# SOURCE: St. Benedict Breviary.pdf, p. 686 (Conception of S. Mary the Virgin, Nocturn II, Ant. 11)
+The Lord declared * his salvation: the glory of his Mother hath he openly shewed in the sight of the heathen.
+
+[matins-antiphon-12]
+# SOURCE: St. Benedict Breviary.pdf, p. 686 (Conception of S. Mary the Virgin, Nocturn II, Ant. 12)
+O magnify * the Lord our God, and worship before his tabernacle, for he is holy.
+
+[nocturn-2-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 686 (Conception of S. Mary the Virgin, Nocturn II)
+V. By this I know thou favourest me.
+R. That mine enemy doth not triumph against me.
+
+[nocturn-3-antiphon]
+# SOURCE: St. Benedict Breviary.pdf, p. 688 (Conception of S. Mary the Virgin, Nocturn III)
+O bless the Lord * in all his works, for he hath clothed Mary with the garments of salvation, and hath covered her with a robe of righteousness.
+
+[nocturn-3-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 688 (Conception of S. Mary the Virgin, Nocturn III)
+V. I will magnify thee, O Lord, for thou hast set me up.
+R. And not made my foes to triumph over me.
+
 [lesson-i]
 # SOURCE: St. Benedict Breviary.pdf, p. 684-685 (Conception B.V.M., Lesson i)
 !Gen. 3:1-15

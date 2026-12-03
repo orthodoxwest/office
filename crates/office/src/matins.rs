@@ -251,13 +251,23 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
         let hymn_proper = lookup_matins_proper_key(day, "hymn-matins", t);
         let hymn_ref = hymn_proper.as_deref().unwrap_or_else(|| matins_hymn_ref(day, wd, moveable));
         // Headed by its Latin first line, as Lauds' and Vespers' hymns are.
-        let text = text_of(t, hymn_ref);
+        let mut text = text_of(t, hymn_ref);
+        let mut hymn_refs = vec![hymn_ref.to_string()];
+        // A Common's hymn takes the day's ending; Paschaltide's Commons print their own.
+        if hymn_proper.is_none()
+            && !paschal
+            && common_matins_hymn(day).is_some()
+            && let Some((with_ending, dox_ref)) = crate::engine::common_hymn_with_days_ending(day, &text, t)
+        {
+            text = with_ending;
+            hymn_refs.push(dox_ref);
+        }
         let (title, body) = corpus::lines::split_hymn_title(&text);
         let mut hymn = OfficeElement::new(ElementType::Hymn, body.to_string());
         hymn.label = title.to_string();
         hymn.slot_ref = "hymn".to_string();
         hymn.source_ref = hymn_ref.to_string();
-        hymn.source_refs = vec![hymn_ref.to_string()];
+        hymn.source_refs = hymn_refs;
         let hymn_elems = vec![hymn];
         // Unlabelled, as Lauds' is: the hymn block carries its own heading.
         hour.sections.push(OfficeSection { label: String::new(), collapsible: false, bare: false, elements: hymn_elems });
@@ -268,10 +278,15 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
     let mut n1 = Vec::new();
     let n1_psalms = common_psalmody.as_ref().map_or_else(|| nocturn_1_psalms(day, wd, t), |c| c.n1_psalms);
     let n1_ants: &[(&'static str, usize)] = common_psalmody.as_ref().map_or_else(|| nocturn_1_antiphons(day, wd, paschal), |c| c.n1_ants);
+    let n1_ants = own_nocturn_antiphons(day, common_psalmody.is_some(), 1, n1_ants, t);
+    let n1_ants: Vec<(&str, usize)> = n1_ants.iter().map(|(r, n)| (r.as_str(), *n)).collect();
     let n1_single_alleluia =
         if let Some(c) = common_psalmody.as_ref() { paschal && !c.keep_paschal_ants } else { paschal && wd != Weekday::Sunday };
-    append_nocturn_psalmody(&mut n1, &n1_psalms, n1_ants, n1_single_alleluia, t);
-    let n1_versicle = if let Some(c) = common_psalmody.as_ref() {
+    append_nocturn_psalmody(&mut n1, &n1_psalms, &n1_ants, n1_single_alleluia, t);
+    let own_n1_versicle = own_nocturn_versicle(day, common_psalmody.is_some(), 1, t);
+    let n1_versicle = if let Some(own) = own_n1_versicle.as_deref() {
+        own
+    } else if let Some(c) = common_psalmody.as_ref() {
         c.n1_versicle
     } else if form == MatinsForm::TwelveLesson {
         nocturn_versicle_ref(day, 1, wd, paschal)
@@ -337,10 +352,15 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
     };
     let n2_ants: Vec<(&'static str, usize)> =
         if let Some(c) = common_psalmody.as_ref() { c.n2_ants.to_vec() } else { nocturn_2_antiphons(day, wd, paschal, t) };
+    let n2_ants = own_nocturn_antiphons(day, common_psalmody.is_some(), 7, &n2_ants, t);
+    let n2_ants: Vec<(&str, usize)> = n2_ants.iter().map(|(r, n)| (r.as_str(), *n)).collect();
     append_nocturn_psalmody(&mut n2, &n2_psalms, &n2_ants, n2_single_alleluia, t);
 
     if form == MatinsForm::TwelveLesson {
-        let n2_versicle = common_psalmody.as_ref().map_or_else(|| nocturn_versicle_ref(day, 2, wd, paschal), |c| c.n2_versicle);
+        let own_n2_versicle = own_nocturn_versicle(day, common_psalmody.is_some(), 2, t);
+        let n2_versicle = own_n2_versicle
+            .as_deref()
+            .unwrap_or_else(|| common_psalmody.as_ref().map_or_else(|| nocturn_versicle_ref(day, 2, wd, paschal), |c| c.n2_versicle));
         n2.push(plain_element(ElementType::Versicle, n2_versicle, t));
         append_partly_secret_pater(&mut n2, day, t);
         n2.push(plain_element(ElementType::Prayer, "ordinary/matins/absolution-2", t));
@@ -368,11 +388,12 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
     if form == MatinsForm::TwelveLesson {
         let mut n3 = Vec::new();
         let canticles = common_psalmody.as_ref().map_or_else(|| nocturn_3_canticles(day, paschal), |c| c.n3_canticles);
-        let proper_n3_ant = if common_psalmody.is_none() { lookup_matins_proper_key(day, "nocturn-3-antiphon", t) } else { None };
-        let n3_ant: &str = if let Some(c) = common_psalmody.as_ref() {
-            c.n3_ant
-        } else if let Some(ref key) = proper_n3_ant {
+        // The feast's own antiphon before the Common's (Conception, St. Benedict Breviary p. 688).
+        let proper_n3_ant = lookup_matins_proper_key(day, "nocturn-3-antiphon", t);
+        let n3_ant: &str = if let Some(ref key) = proper_n3_ant {
             key.as_str()
+        } else if let Some(c) = common_psalmody.as_ref() {
+            c.n3_ant
         } else if wd == Weekday::Sunday && day.season == Season::Advent {
             "ordinary/matins/nocturn-3-antiphon-advent"
         } else if matches!(day.season, Season::Septuagesima | Season::Lent | Season::Passiontide) {
@@ -392,7 +413,10 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
         }
         n3.push(n3_ant_elem);
 
-        let n3_versicle = common_psalmody.as_ref().map_or_else(|| nocturn_versicle_ref(day, 3, wd, paschal), |c| c.n3_versicle);
+        let own_n3_versicle = own_nocturn_versicle(day, common_psalmody.is_some(), 3, t);
+        let n3_versicle = own_n3_versicle
+            .as_deref()
+            .unwrap_or_else(|| common_psalmody.as_ref().map_or_else(|| nocturn_versicle_ref(day, 3, wd, paschal), |c| c.n3_versicle));
         n3.push(plain_element(ElementType::Versicle, n3_versicle, t));
         append_partly_secret_pater(&mut n3, day, t);
         n3.push(plain_element(ElementType::Prayer, "ordinary/matins/absolution-3", t));
@@ -678,7 +702,7 @@ fn compose_tenebrae(hour: &mut OfficeHour, day: &Day, t: &OfficeTexts) {
 fn append_nocturn_psalmody(
     elems: &mut Vec<OfficeElement>,
     psalms: &[&'static str; 6],
-    antiphons: &[(&'static str, usize)],
+    antiphons: &[(&str, usize)],
     single_alleluia: bool,
     t: &OfficeTexts,
 ) {
@@ -1459,7 +1483,9 @@ fn is_temporal_or_octave_day(day: &Day) -> bool {
 }
 
 fn is_feast_or_its_octave_office(day: &Day, id: &str) -> bool {
-    day.celebration.as_deref().is_some_and(|c| c.id == id || c.octave_of.as_deref() == Some(id))
+    // `traits::octave_parent_id` names the feast of a generated octave day too
+    // (`epiphany-octave-day`): "All is said as on the Feast" (St. Benedict Breviary p. 238).
+    day.celebration.as_deref().is_some_and(|c| c.id == id || traits::octave_parent_id(c) == Some(id))
         || (is_temporal_or_octave_day(day) && day.within_octave_of.as_deref() == Some(id))
 }
 
@@ -1535,21 +1561,37 @@ fn common_matins_hymn(day: &Day) -> Option<&'static str> {
     }
 }
 
+/// A feast's own Matins antiphons, `matins-antiphon-1` to `-12` numbered by psalm as the Breviary
+/// numbers them, replace the Common's slot by slot; the psalms stay the Common's (Conception of
+/// S. Mary the Virgin, St. Benedict Breviary pp. 684–686). Only a feast's office of its own
+/// psalmody takes them, not a three-lesson day said with the psalter's.
+fn own_nocturn_antiphons(day: &Day, festal: bool, first_psalm: usize, ants: &[(&str, usize)], t: &OfficeTexts) -> Vec<(String, usize)> {
+    let mut psalm = first_psalm;
+    ants.iter()
+        .map(|&(common, count)| {
+            let own = if festal { lookup_matins_proper_key(day, &format!("matins-antiphon-{psalm}"), t) } else { None };
+            psalm += count;
+            (own.unwrap_or_else(|| common.to_string()), count)
+        })
+        .collect()
+}
+
+/// A feast's own versicle closing a Nocturn's psalmody (`nocturn-1-versicle` …), over the
+/// Common's (Conception, St. Benedict Breviary pp. 684, 686, 688).
+fn own_nocturn_versicle(day: &Day, festal: bool, nocturn: usize, t: &OfficeTexts) -> Option<String> {
+    if !festal {
+        return None;
+    }
+    lookup_matins_proper_key(day, &format!("nocturn-{nocturn}-versicle"), t)
+}
+
+/// The celebration's own text for a Matins slot. A day within an octave reaches the feast's texts
+/// through its own proper ids; a Sunday or feria that only commemorates the octave keeps its own
+/// office (2026 ordo, 8 November and 13 December: "Sun. Off."; Ember Wednesday in Advent on the
+/// Conception's octave day).
 fn lookup_matins_proper_key(day: &Day, slot: &str, t: &OfficeTexts) -> Option<String> {
     let found = crate::proper::lookup_feast_proper_text(day, "matins", slot, t);
-    if !found.0.is_empty() && !corpus::is_omitted(&found.0) {
-        return Some(found.1);
-    }
-    if let Some(octave_id) = day.within_octave_of.as_deref()
-        && is_temporal_or_octave_day(day)
-    {
-        let key = format!("proper/{octave_id}/{slot}");
-        let text = t.get(&key);
-        if !text.is_empty() && !corpus::is_omitted(text) {
-            return Some(key);
-        }
-    }
-    None
+    (!found.0.is_empty() && !corpus::is_omitted(&found.0)).then_some(found.1)
 }
 
 /// Resolves the Matins Invitatory antiphon (Common of Saints and seasonal/festal propers matching

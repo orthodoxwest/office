@@ -199,6 +199,10 @@ R. Glory and great worship shalt thou lay upon him.
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
 
+[invitatory]
+# SOURCE: St. Benedict Breviary.pdf, p. 166 (S. Stephen, Protomartyr, Invitatory)
+The new-born Christ who to-day crowned blessed Stephen, * O come, let us worship.
+
 [responsory-i]
 # SOURCE: St. Benedict Breviary.pdf, p. 166 (S. Stephen, Protomartyr, Responsory i)
 R. And Stephen, full of faith and power, * Did great wonders and miracles among the people.

@@ -147,6 +147,44 @@ R. Let them also be merry and joyful.
 V. The righteous live for evermore.
 R. Their reward also is with the Lord.
 
+[hymn-matins]
+# SOURCE: St. Benedict Breviary.pdf, p. 177 (The Holy Innocents, Hymn)
+Audit tyrannus anxius
+
+The moody tyrant hears aghast
+News that the King of kings at last
+Hath come to rule o'er Israel's name,
+And David's royal throne to claim.
+
+The rumour wakes his frantic cry;
+A king who drives me forth is nigh—
+Depart, my guard, snatch up the sword:
+Let cradles flow with blood outpoured.
+
+What is the gain of such a sin?
+What doth his crime for Herod win?
+One from so many slain that day,
+The Christ is borne unharmed away.
+
+All honour, laud, and glory be,
+O Jesu, Virgin-born, to thee;
+All glory, as is ever meet,
+To Father and to Paraclete.
+
+Amen.
+
+[matins-antiphon-8]
+# SOURCE: St. Benedict Breviary.pdf, p. 178 (The Holy Innocents, Nocturn II, Ant. 8)
+These are they * which came out of great tribulation, and have washed their robes, and made them white in the Blood of the Lamb.
+
+[matins-antiphon-10]
+# SOURCE: St. Benedict Breviary.pdf, p. 178 (The Holy Innocents, Nocturn II, Ant. 10)
+For though they be punished * in the sight of men, yet the righteous live for evermore.
+
+[nocturn-3-antiphon]
+# SOURCE: St. Benedict Breviary.pdf, p. 180 (The Holy Innocents, Nocturn III)
+The passion of the Innocents * is for the glory of Christ: Herod who persecuted them is put to confusion.
+
 [responsory-i]
 # SOURCE: St. Benedict Breviary.pdf, p. 177 (The Holy Innocents, Martyrs, Responsory i)
 R. An hundred forty and four thousand which were redeemed from the earth, these are they which are not defiled with women. * For they are virgins; therefore are they reigning with God, and the Lamb of God is with them.
