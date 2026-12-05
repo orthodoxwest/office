@@ -985,8 +985,8 @@ fn paschal_and_pentecost_hymn_doxologies_at_the_hours() {
     };
     check(2027, 5, 27, "lauds", "To thee who, dead, again dost live", "Glory to thee, O Father, Lord");
     check(2026, 5, 16, "lauds", "To thee who, dead, again dost live", "Virgin-born");
-    check(2026, 5, 26, "vespers", "Only and Trinal", "Ascending o'er");
-    check(2026, 1, 16, "vespers", "Only and Trinal", "For thine Epiphany");
+    check(2026, 5, 26, "vespers", "Onely and Trinal", "Ascending o'er");
+    check(2026, 1, 16, "vespers", "Onely and Trinal", "For thine Epiphany");
     check(2026, 1, 14, "vespers", "The prize of Maurus to attain", "For thine Epiphany");
 }
 
