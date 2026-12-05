@@ -184,3 +184,147 @@ R. Wherein the King of kings sitteth upon a starry throne.
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[invitatory]
+# SOURCE: St. Benedict Breviary.pdf, p. 943 (Assumption of S. Mary the Virgin, Invitatory)
+O come, let us worship the King of kings, * To-day hath he taken to himself in heaven his Virgin Mother.
+
+[hymn-matins]
+# SOURCE: St. Benedict Breviary.pdf, p. 943 ("All is said from the Common of S. Mary the Virgin, p. 114* except for the following:")
+@use ordinary/matins/hymn-common-bvm
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. (29) (Western Rite Supplement, Assumption of S. Mary the Virgin, Lesson i)
+!Gen. 3:9-12
+And the Lord God called unto Adam, and said unto him, Where art thou? And he said, I heard thy voice in the garden, and I was afraid, because I was naked; and I hid myself. And he said, Who told thee that thou wast naked? Hast thou eaten of the tree, whereof I commanded thee that thou shouldest not eat? And the man said, The woman whom thou gavest to be with me, she gave me of the tree, and I did eat.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. (29) (Western Rite Supplement, Assumption of S. Mary the Virgin, Lesson ii)
+!Gen. 3:13-15
+And the Lord God said unto the woman, What is this that thou hast done? And the woman said, The serpent beguiled me, and I did eat. And the Lord God said unto the serpent, Because thou hast done this, thou art cursed above all cattle, and above every beast of the field; upon thy belly shalt thou go, and dust shalt thou eat all the days of thy life: and I will put enmity between thee and the woman, and between thy seed and her seed; it shall bruise thy head, and thou shalt bruise his heel.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. (29)-(30) (Western Rite Supplement, Assumption of S. Mary the Virgin, Lesson iii)
+!1 Cor. 15:20-26
+Now is Christ risen from the dead, and become the firstfruits of them that slept. For since by man came death, by man came also the resurrection of the dead. For as in Adam all die, even so in Christ shall all be made alive. But every man in his own order: Christ the firstfruits; afterward they that are Christ's at his coming. Then cometh the end, when he shall have delivered up the kingdom to God, even the Father; when he shall have put down all rule and all authority and power. For he must reign, till he hath put all enemies under his feet. The last enemy that shall be destroyed is death.
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. (30) (Western Rite Supplement, Assumption of S. Mary the Virgin, Lesson iv)
+!1 Cor. 15:53-57
+For this corruptible must put on incorruption, and this mortal must put on immortality. So when this corruptible shall have put on incorruption, and this mortal shall have put on immortality, then shall be brought to pass the saying that is written, Death is swallowed up in victory. O death, where is thy sting? O grave, where is thy victory? The sting of death is sin; and the strength of sin is the law. But thanks be to God, which giveth us the victory through Our Lord Jesus Christ.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. (30) (Western Rite Supplement, Assumption of S. Mary the Virgin, Lesson v)
+~Sermon by S. John Damascene, On the Falling Asleep of the Holy Mother of God
+To-day the holy and life-containing ark of the living God, who conceived the Creator in her womb, comes to rest in the temple of God that is not made with hands. David, her ancestor, dances with all his might, while Angel choirs make melody, Archangels honour her, Virtues glorify her, Principalities rejoice, powers are in gladness, Dominations are joyful, Thrones keep feast-day, Cherubim praise her, and Seraphim shew forth her glory. To-day the Eden of the second Adam became a living paradise, wherein our condemnation is annulled, wherein the Tree of Life is planted, wherein our nakedness has been truly hidden.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. (30) (Western Rite Supplement, Assumption of S. Mary the Virgin, Lesson vi)
+To-day the spotless Virgin, who was never stained by any earthly sin, but was nourished on thoughts of heaven, returns not to the earth; but, since her soul was heaven-filled, in heaven is she brought to rest. For how can she, in whom was the true Life of all things, ever taste of death? Yet she obeyed the law ordained by him whom she bore, and as a daughter of the first Adam, submitted to the ancient sentence (for even her Son, who is Life Itself, did not refuse it); but as Mother of the living God she merited to be brought unto him.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. (30)-(31) (Western Rite Supplement, Assumption of S. Mary the Virgin, Lesson vii)
+~From S. Philaret of Moscow
+The mystery of the high dignity of the Virgin Mother of God, was more or less revealed by the angels, by the star, by the wise men of the East, by the shepherds, by Simeon; but the angels returned into heaven, the wise men into the East, the star disappeared, Simeon departed in peace from this world, the light of the glory of Bethlehem was obscured by the wrathful breathings of Herod, and by the blood of the innocents, Mary hid herself at one time in Egypt, at another in Nazareth, and concealed her dignity and glory in her own heart. “But Mary kept all these things and pondered them in her heart.”
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. (31) (Western Rite Supplement, Assumption of S. Mary the Virgin, Lesson viii)
+At the grave-side of the holy Virgin the Church places us to-day in pious meditation. For what is a feast of the Church, if not a pious meditation in which the spirit rests from the labour of the flesh, and gathers strength for the work-days of life? What do we see as we stand by the grave of the holy Virgin? An unusual sight! Commonly, there is light and brightness as far as the grave, beyond it—obscurity and uncertainty; but here we see quite the contrary, on this side of the grave, what high excellence and virtue in what deep mystery and obscurity! Beyond the grave, what light and glory, what triumphant requital of excellence and virtue! No great effort is needed to explain that the moral worth of the most blessed Virgin Mary ought to be recognised as matchlessly high. This is evident in itself from the dignity of the mission to which she was chosen and raised. If there could have been found a virtue higher than her own, then it would have been unfitting that she should be selected above all to become the tabernacle, the throne, the Mother of God the Word.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. (31) (Western Rite Supplement, Assumption of S. Mary the Virgin, Lesson ix)
+!Luke 1:41, 42
+Elisabeth was filled with the Holy Ghost: and she spake out with a loud voice, and said, Blessed art thou among women.
+
+~From S. Philaret of Moscow
+“For, behold, from henceforth all generations shall call me blessed.” Her voice is heard by all nations in all generations and at all the ends of the earth; and nations, generations, and the ends of the earth answer her: Behold, we fulfil thy word; “we bless thee throughout all generations, Virgin-Mother of God!” The present feast, and holy assembly, form also part of the fulfilment of the prophecy of the holy Virgin that from henceforth all generations should call her blessed. In her person is blessed even that, which before her time had always been an object of lamentation,—the end of earthly life.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. (31)-(32) (Western Rite Supplement, Assumption of S. Mary the Virgin, Lesson x)
+Let us therefore learn, my brethren, the high import of this saying of the holy Virgin: “Behold, from henceforth all generations shall call me blessed.” It is a prophecy, in the strictest meaning of the word, the word of the Holy Ghost in the mouth of Mary; a manifestation of the ordination by divine decree, of her destiny and of our duty towards her. Let us understand the high importance of the tradition, according to which the Universal Church in every divine service, constantly and fervently glorifies the holy Mother of our Lord.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. (32) (Western Rite Supplement, Assumption of S. Mary the Virgin, Lesson xi)
+When the crucified Lord was glorified by his Resurrection and Ascension into heaven, then does the glory of his Divine Mother appear, flashing no longer like lightning, transiently, but in the words of Solomon, “looking forth as the morning.”... And the grace of “the choice one, as the sun,” did at length solemnly and wonderfully manifest itself, as the central power of the Church at the time, when she, according to the law of the earthly-born, having reached the sunset of her life upon earth entered upon the eternal, heavenly day; for, the light of the Spirit revealed to the Apostles, scattered throughout the universe for the preaching of the Gospel, the time, the last, when they should see her upon earth, and the impulse of the Spirit assembled them around her death-bed and her life-receiving grave. Since then in the words of the Church, “her divinely majestic glory shineth forth in godlike miracles.”
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. (32) (Western Rite Supplement, Assumption of S. Mary the Virgin, Lesson xii)
+Christians! the more perfectly we convince ourselves, that the honour yielded to the holy Virgin by the Church is the work of God; that our duty to call her blessed is a decree of God; the more fervently, the more faithfully ought we to acquit ourselves in this observance.... We are here honouring Mary, exalted in humility, and profound in silence: but have we not brought hither along with us our pride, our vanity, our frivolity, our distraction and our inclination to idle talk? And does the tumult of our passions not stifle in our hearts the words of glorification on our lips?... “Praise is not seemly in the mouth of a sinner.” If we desire to bless worthily the holy Mother of God, then let us learn to love with our whole heart her excellences and virtues; and loving them, let us strive with our whole might to follow as far as possible in our own life that which we bless in thought and word.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 943 (Assumption B.V.M., Responsory i)
+R. I saw her, when fair as a dove, she winged her flight above the rivers of waters. The priceless odours of her perfumes hung heavy in her garments. * She was as the flower of roses in the spring of the year, as lilies by the rivers of waters.
+V. Who is this that cometh up out of the wilderness like pillars of smoke, perfumed with myrrh and frankincense?
+R. She was as the flower of roses in the spring of the year, as lilies by the rivers of waters.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 944 (Assumption B.V.M., Responsory ii)
+R. I was exalted like a cedar in Lebanon, and as a cyprus tree upon the mountains of Hermon: like the best myrrh, * I yielded a pleasant odour.
+V. Like cinnamon and sweet balsam.
+R. I yielded a pleasant odour.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 944 (Assumption B.V.M., Responsory iii)
+R. Who is she that goeth forth as the sun? comely as Jerusalem? * The daughters of Sion saw her and called her blessed, the queens also, and they praised her.
+V. She was as the flower of roses in the spring of the year, and lilies by the rivers of waters.
+R. The daughters of Sion saw her and called her blessed, the queens also, and they praised her.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 944 (Assumption B.V.M., Responsory iv)
+R. Thou art beloved of the Lord above all health and beauty, and art worthy to be called the Queen of Heaven: * The choirs of Angels, our companions and fellow-citizens, rejoice.
+V. For without compare, thou alone among women wast pleasing unto Christ.
+R. The choirs of Angels, our companions and fellow-citizens, rejoice.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. The choirs of Angels, our companions and fellow-citizens, rejoice.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 945 (Assumption B.V.M., Responsory v)
+R. When he beheld the daughter of Jerusalem adorned with her jewels, the King had pleasure in her beauty: * The daughters of Sion saw her, and praised her, and called her blessed, saying, Thy Name is as ointment poured forth.
+V. Upon thy right hand did stand the queen in a vesture of gold, wrought about with divers colours.
+R. The daughters of Sion saw her, and praised her, and called her blessed, saying, Thy Name is as ointment poured forth.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 945 (Assumption B.V.M., Responsory vi)
+R. All generations shall call me blessed, * For he that is mighty hath done to me great things; and holy is his Name.
+V. And his mercy is on them that fear him, from generation to generation.
+R. For he that is mighty hath done to me great things; and holy is his Name.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 945 (Assumption B.V.M., Responsory vii)
+R. Blessed art thou, O Virgin Mary, who hast borne the Lord, the Creator of the world. * Thou hast borne him who made thee, and thou remainest a virgin for ever.
+V. Hail Mary, full of grace, the Lord is with thee.
+R. Thou hast borne him who made thee, and thou remainest a virgin for ever.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 945-946 (Assumption B.V.M., Responsory viii)
+R. She is beautiful among the daughters of Jerusalem, even as thou hast seen her full of love and joy, * In her chambers and in the gardens of spices.
+V. This is she who cometh up from the wilderness, flowing with delights.
+R. In her chambers and in the gardens of spices.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. In her chambers and in the gardens of spices.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 946 (Assumption B.V.M., Responsory ix)
+R. Full of grace are thy lips: * Because God hath blessed thee for ever.
+V. All thy garments smell of myrrh, aloes, and cassia, out of the ivory palaces, whereby they have made thee glad. King’s daughters were among thy honourable women.
+R. Because God hath blessed thee for ever.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 946 (Assumption B.V.M., Responsory x)
+R. Blessed art thou, O Virgin Mary, Mother of God, for thou hast believed the Lord: there hath been a performance in thee of those things which were told thee: behold, thou art exalted above choirs of Angels. * Intercede for us to the Lord.
+V. Hail, Mary, full of grace, the Lord is with thee.
+R. Intercede for us to the Lord.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 947 (Assumption B.V.M., Responsory xi)
+R. On this day the Virgin Mary went up into heaven: rejoice, * Because she reigneth with Christ for ever and ever.
+V. Mary is taken up into heaven: the Angels triumph, exalting and blessing the Lord.
+R. Because she reigneth with Christ for ever and ever.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 947 (Assumption B.V.M., Responsory xii)
+R. Happy indeed art thou, O holy Virgin Mary, and worthy of all praise: * For from thee hath arisen the Sun of Righteousness, Christ our God.
+V. Pray for the people, entreat for the clergy; intercede for all womankind vowed unto God. May all acknowledge the help of thy prayer, who celebrate thy holy Assumption.
+R. For from thee hath arisen the Sun of Righteousness, Christ our God.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Christ our God.

@@ -1,19 +1,23 @@
 //! Congregational posture cues in the psalmody, as the parish booklets print
-//! them for Lauds and Vespers: all sit after the mediant of a unit's first
-//! verse, stand at the mediant of the verse before its doxology, bow at
-//! "Glory be" and stand upright at "As it was". A unit is the run of psalms
-//! said under one doxology, so a psalm said on without Glory be is cued only
-//! where the unit opens or closes. The Gospel canticles are sung standing and
-//! take only the bow. The Benedicite closes with its own doxology verse ("Let
-//! us bless the Father"), which takes the bow in place of the Gloria.
+//! them for Lauds and Vespers and as the Breviary rubrics govern Matins: all sit
+//! after the mediant of a unit's first verse, stand at the mediant of the verse
+//! before its doxology, bow at "Glory be" and stand upright at "As it was". A
+//! unit is the run of psalms said under one doxology, so a psalm said on without
+//! Glory be is cued only where the unit opens or closes. The Gospel canticles
+//! are sung standing and take only the bow; at Matins the *Te Deum* is sung
+//! standing with kneeling at verse 20 ("We therefore pray thee, help thy
+//! servants", St. Benedict Breviary p. 23), and the Invitatory directs a
+//! genuflection at "O come, let us worship and fall down". The Benedicite closes
+//! with its own doxology verse ("Let us bless the Father"), which takes the bow
+//! in place of the Gloria.
 //!
 //! The Office of the Dead ("Rest eternal") and the Triduum (no doxology) are
 //! not cued: the booklets give no pattern for them.
 //!
-//! Lauds and Vespers are always cued. The Little Hours (Prime, Terce, Sext and
-//! None) take the same pattern only when a priest or deacon leads, the prayer
-//! form standing in for an office said in choir; said privately, they stay
-//! uncued. Compline is never cued.
+//! Matins, Lauds and Vespers are always cued. The Little Hours (Prime, Terce,
+//! Sext and None) take the same pattern only when a priest or deacon leads, the
+//! prayer form standing in for an office said in choir; said privately, they
+//! stay uncued. Compline is never cued.
 
 use corpus::lines::{PsalmItem, parse_psalm};
 use liturgy::{ElementType, OfficeElement, OfficeHour, Posture, PostureAnchor, PostureCue, PrayerForm};

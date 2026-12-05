@@ -9,3 +9,33 @@ They have taken * away my Lord, and I know not where they have laid him. If thou
 [collect]
 # SOURCE: monastic diurnal, p. 369 (Thursday in Easter Week); 2026 ordo, 16 Apr: "Col. (368)"
 O God, who hast knit together divers nations in the one confession of thy Name: grant that they who have been born again in the font of Baptism, may likewise be one in inward faith and holiness of conversation.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 420 (Thursday within the Octave of Easter, Lesson i; Homily by S. Gregory the Great, Hom. 25 on the Gospels)
+!John 20:11-18
+Mary stood without at the sepulchre weeping: and as she wept, she stooped down, and looked into the sepulchre, and seeth two angels in white, sitting.
+
+~Homily by S. Gregory the Great, Hom. 25 on the Gospels
+Mary Magdalene, a woman of the city, which was a sinner, washed out the stains of her sins with her tears, by her love of the Truth; and the Word of Truth is fulfilled which says, Her sins are forgiven, for she loved much. She who had previously been cold through sin was afterwards aflame with love. For when she came to the sepulchre and found that the Lord's body was not there, she believed that it had been taken away, and told the disciples so: they came to the sepulchre, and saw, and believed that it was as the woman had said. It is written, Then the disciples went away again unto their own home; and then it is added, But Mary stood without at the sepulchre, weeping.
+
+[responsory-i]
+@use proper/easter-sunday/responsory-ix
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 420 (Thursday within the Octave of Easter, Lesson ii)
+There is something that we should ponder here, how great a flame of love was burning the mind of the woman for she would not leave the Lord's sepulchre even when the disciples had left. She was seeking him and could not find him. As she sought, she wept, and enkindled with the fire of his love, she was aflame with longing for him whom she believed had been taken away. Whence it happened that she alone saw him, as she alone had stayed behind to seek him: for the power of good works lies in perseverance, as the voice of the Truth declares, He that perseveres to the end shall be saved.
+
+[responsory-ii]
+@use proper/easter-sunday/responsory-x
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 420–421 (Thursday within the Octave of Easter, Lesson iii)
+As Mary wept, she stooped down, and looked into the sepulchre. Surely she had already seen that the sepulchre was empty, had already declared that the Lord had been taken away: what is the reason, then, for stooping down again, for trying to see again? But for those that love, it is not enough to look once: the power of love increases the vehemence of the search. The first time that she sought him she could in no wise find him: she persevered in seeking, and so it came about that she found him. And this happened, because longing increases when unsatisfied, and thus increased, can retain what it finds.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 421 (Thursday within the Octave of Easter, Responsory iii)
+R. These are the new-born lambs who have proclaimed, alleluia. They came but just now to the well. * They are all filled with light, alleluia.
+V. They stand before the Lamb, clothed in white robes, with palms in their hands.
+R. They are all filled with light, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. They are all filled with light, alleluia.

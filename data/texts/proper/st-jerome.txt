@@ -185,3 +185,39 @@ O God, who in blessed Jerome, thy Confessor, didst vouchsafe to provide for thy 
 #
 # [psalm-antiphon-5-first-vespers]
 # I Vespers override for psalm antiphon 5.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 993 (S. Jerome, Lesson v)
+Jerome, son of Eusebius, was born at Stridonium in Dalmatia during the reign of the Emperor Constantius. He was baptized while still young at Rome, and was educated in the liberal arts by Donatus and other learned men. Drawn by religious motives, he visited the crib of Christ the Lord, and the whole of Palestine.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 993 (S. Jerome, Lesson vi)
+He then retired into the vast desert of Syria, where he spent four years in reading the divine books, and in heavenly contemplation. He was ordained priest by Paulinus, Bishop of Antioch; he later returned to Palestine and settled at Bethlehem, near the crib of Christ the Lord, where he formed a certain heavenly rule of life; there, though much afflicted with various diseases and sufferings, he devoted himself to works of piety, and to ceaseless study and writing.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 993-994 (S. Jerome, Lesson vii)
+From all parts of the world he was referred to as an oracle for decisions and questions concerning the sacred Scriptures. Pope Damasus and Saint Augustine often consulted him on most difficult passages of Scripture, on account of his remarkable learning, and of his knowledge, not only of Latin and Greek, but also of Hebrew and Chaldaic. He translated the Old Testament from the Hebrew, and at the command of Damasus, faithfully translated the New Testament from the Greek, and also wrote commentaries on a large part of Scripture.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 994 (S. Jerome, Lesson viii)
+At length, having reached extreme old age, and being renowned for learning and holiness, he passed to heaven. His body was buried at Bethlehem, but was afterwards translated to the Basilica of S. Mary at the Crib, in Rome.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 994 (S. Jerome, Lesson ix)
+!Matt. 5:13
+Jesus said unto his disciples: Ye are the salt of the earth: but if the salt have lost his savour, wherewith shall it be salted?
+
+~Homily by S. Jerome, Priest, Bk. 1 Comm. on Matt. Ch. 5
+Salt is what the Apostles and Doctors are called; for with them is the whole human race seasoned. But if the salt have lost his savour, wherewith shall it be seasoned? If a doctor shall err, by what other doctor shall he be corrected? He is thenceforth good for nothing, but to be cast out, and to be trodden under foot of men. The example is taken from farm work. For although salt is necessary for seasoning food and preserving meat, it yet is of no use for anything else.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 994 (S. Jerome, Lesson x)
+We read in Scripture that certain cities were sown with salt, by avenging conquerors, so that nothing would grow in them. Then let doctors and bishops beware, and let them see that the powerful are powerfully tormented; and that there is no remedy, but that the ruin of the great leads to hell. Ye are the light of the world. A city that is set on an hill cannot be hid; neither do men light a candle, and put it under a bushel, but on a candlestick, and it giveth light unto all that are in the house.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 994 (S. Jerome, Lesson xi)
+He teaches boldness in preaching, lest the Apostles should shrink back through timidity, and be like candles under a bushel: but let them come forth freely, and let them proclaim upon the housetops what they have heard in closets. Think not that I am come to destroy the law, or the prophets: I am not come to destroy, but to fulfil. Either that he would fulfil what had been prophesied of him by others; or else that he would fulfil by his preaching those things that had been incomplete and imperfect on account of the weakness of the hearers, taking away wrath, forbidding the tooth for a tooth, and condemning the hidden lust of the heart.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 995 (S. Jerome, Lesson xii)
+Till heaven and earth pass. A new heaven and a new earth are promised unto us, which the Lord God will make. Then if the new ones are to be created, then it follows that the old ones will pass away. But from what follows: One jot or one tittle shall in no wise pass from the law, till all be fulfilled; it is shown from the example of a letter, that even that which seems least in the law is full of spiritual mysteries, and that all is gathered up in the Gospels.

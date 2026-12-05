@@ -13,3 +13,40 @@ A good tree * cannot bring forth evil fruit, neither can a corrupt tree bring fo
 [magnificat-antiphon-first]
 # SOURCE: Antiphons on the Magnificat for Saturday Vespers Throughout the Year.docx, p. 3 (Unxerunt Salomonem)
 Zadok the priest * and Nathan the prophet anointed Solomon king in Gihon: and the people came up rejoicing and said, Let the king live for ever.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, pp. 565-566 (VI Sunday after Trinity / VII after Pentecost, Lesson v)
+~From the Letter by S. Jerome, Priest to Nepotian, Letter 52
+David was seventy years old, and he who had once been a warrior was now frozen with age, and could get no heat. So they sought for a fair damsel throughout all the coasts of Israel who might sleep in the king's bosom and warm his aged body. Who is this Shunammite, both wife and virgin, so hot that she could heat the frozen, so holy that she did not rouse to lust him whom she had warmed?
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 565-566 (VI Sunday after Trinity / VII after Pentecost, Lesson vi)
+Let Solomon the wise explain his father's pleasure, and let the man of peace tell of the warrior's embraces: Get wisdom, get understanding: forget it not; neither decline from the words of my mouth. Forsake her not, and she shall preserve thee: love her, and she shall keep thee. Wisdom is the principal thing; therefore get wisdom: and with all thy getting get understanding. Exalt her, and she shall promote thee: she shall bring thee to honour, when thou dost embrace her. She shall give to thine head an ornament of grace: a crown of glory she shall deliver to thee.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 565-566 (VI Sunday after Trinity / VII after Pentecost, Lesson vii)
+In the aged, nearly all the bodily powers wear out, and wisdom alone increases; all the others decrease: such as fasting, watching, sleeping on the floor, travelling from place to place, entertaining travellers, defending the poor, being instant and persevering in prayer, visiting the sick, manual labour for the providing of alms. And without prolonging my discourse, all those things that are done through the body diminish as the body breaks down.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 565-566 (VI Sunday after Trinity / VII after Pentecost, Lesson viii)
+I do not mean to say that wisdom, which in many of the aged declines into senility, is lacking in the young or in those of maturer age; that is, in those who by toil and earnest zeal, by holiness of life, and by frequent prayer to the Lord Jesus, do seek after knowledge: but I mean that many who are young in body have a battle to fight, and amidst the incentives to sin and the temptations of the flesh, wisdom is smothered as fire is in green wood, so that its flame cannot leap forth. But when old age comes upon those who have spent their youth in acquiring knowledge and have exercised themselves in the law of the Lord day and night, then they become more learned with age, more skilled through experience, wiser as time goes by, and they reap the most sweet fruit from their former diligence.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, pp. 645-646 (VIII Sunday after Trinity / VII after Pentecost, Lesson ix)
+!Matt. 7:15
+Jesus said unto his disciples: Beware of false prophets, which come to you in sheep's clothing, but inwardly they are ravening wolves.
+
+~Homily by S. Hilary, Bishop, Comm. on Matt. 7
+The Lord warns us that soft words and apparent meekness should be estimated by the fruit of the accompanying works: so we should have regard rather for the nature of man's deeds than for the way he speaks; for in many a man a ravening wolf hides under sheep's clothing. Therefore, as thorns do not bear grapes, nor thistles figs, and as a corrupt tree does not bring forth good fruit; even so, as the Lord teaches, evil men do not bring forth good works.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, pp. 645-646 (VIII Sunday after Trinity / VII after Pentecost, Lesson x)
+For the mere speaking of words does not gain us the kingdom of heaven, nor shall he inherit it who says, Lord, Lord. For what is the use of saying, Lord, to our Lord? Would he not still be the Lord, even if we did not call him so? What has the declaiming of a name to do with holiness, when the way to the kingdom of heaven is to be found in obedience to the will of God rather than merely calling on his name?
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 645-646 (VIII Sunday after Trinity / VII after Pentecost, Lesson xi)
+Many shall say to me in that day, Lord, Lord, have we not prophesied in thy name? He here condemns both the deceit of the false prophets and the guile of the hypocrites, who presume to take to themselves that glory which lies in the power of the Word, in their teaching of doctrine, in putting demons to flight, and in other mighty deeds of this kind. Thus they promise themselves the kingdom of heaven, as though there were something of their own in what they say or do, as though all were not done by invocation of God; since reading brings knowledge of doctrine and the name of Christ puts demons to flight.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 645-646 (VIII Sunday after Trinity / VII after Pentecost, Lesson xii)
+Therefore, if we would gain that blessed eternity, it is for us to do our part in willing what is good and in shunning all evil; we must obey the heavenly commands with our whole heart, and by such work will God know us. We must do his will, instead of glorying in power. And we must put away and cast off from us those who through their evil works are estranged from him.

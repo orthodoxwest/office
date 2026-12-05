@@ -9,3 +9,23 @@ There was a certain nobleman, * whose son was sick at Capernaum: when he heard t
 [magnificat-antiphon]
 # SOURCE: monastic diurnal, p. 439 (XX Sunday after Pentecost)
 So the father knew * that it was at the same hour in the which Jesus said, Thy son liveth: and himself believed, and his whole house.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 664–665 (XXI Sunday after Trinity / XX after Pentecost, Lesson ix)
+!John 4:46, 47
+There was a certain nobleman, whose son was sick at Capernaum. When he heard that Jesus was come out of Judaea into Galilee, he went unto him, and besought him that he would come down, and heal his son: for he was at the point of death.
+
+~Homily by S. Gregory the Great, Hom. 28 on the Gospels
+The Lesson from the holy Gospel, brethren, that you have just heard, needs no explanation: but lest by no mention being made of it, it should seem to be passed by, we shall say a few words by way of exhortation rather than of exposition. This point alone seems to require explanation: why did the man who came to seek health for his son hear the words: Except ye see signs and wonders, ye will not believe? For without a doubt he who was seeking health for his son did believe; for anyone who did not believe the Saviour would not have sought healing from him.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 665 (XXI Sunday after Trinity / XX after Pentecost, Lesson x)
+Why, then, was it said: Except ye see signs and wonders, ye will not believe: when he believed before seeing the signs? But call to mind what he asked; and you will see clearly that his faith was unsound. For he requested him to come down and heal his son. He besought the Lord's bodily presence, and the Lord is never absent in spirit.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 665 (XXI Sunday after Trinity / XX after Pentecost, Lesson xi)
+Therefore his faith in the Lord was inadequate, because he thought he could not bestow health unless he were present in body. For if his faith had been whole and perfect he would doubtless have known that there is no place where God is not present. Therefore his faith was bereft of the greater part, for he attributed the Lord's power to his bodily presence, and not to his divine majesty.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 665 (XXI Sunday after Trinity / XX after Pentecost, Lesson xii)
+He sought health for his son, then, and yet his faith was unsound; for although he believed that he to whom he had come was able to heal, yet he thought that he was absent from his dying son. But the Lord, who is asked to go, shows that he is not absent from the place whither he is called: he who created all things restored health by a single command.

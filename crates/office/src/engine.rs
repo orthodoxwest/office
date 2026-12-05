@@ -676,6 +676,16 @@ fn hymn_doxology(day: &Day, hour_name: &str, t: &OfficeTexts) -> (String, String
     resolve_proper_text(day, hour_name, reference, t)
 }
 
+/// A Common's hymn at Matins with the ending its day's hymns take (XXIII.4–5): the Christmas
+/// ending on St Stephen's day ("Hymn as in the Common, but with Christmas Doxology", St. Benedict
+/// Breviary p. 166), the Epiphany's through its Octave, Our Lady's on her feasts. `None` when the
+/// hymn keeps its own.
+pub(crate) fn common_hymn_with_days_ending(day: &Day, hymn: &str, t: &OfficeTexts) -> Option<(String, String)> {
+    let (dox, dox_ref) = hymn_doxology(day, "matins", t);
+    let found = dox_ref.starts_with("seasonal/") || dox_ref.starts_with("proper/");
+    (found && !corpus::is_omitted(&dox) && has_common_metre_ending(hymn)).then(|| (substitute_hymn_doxology(hymn, &dox), dox_ref))
+}
+
 /// General Rubrics XXIII.10: "if the Office of the day lacks a proper Hymn
 /// ending, the ending is taken from the first commemorated Office from among
 /// the others which has a proper ending. This is observed at I and II Vespers
@@ -877,7 +887,7 @@ pub(crate) fn extract_chapter_ref(text: &str) -> (String, String) {
 
 /// Replaces a hymn's final verse stanza and closing Amen with the complete
 /// seasonal doxology. Amen may stand alone after a blank line.
-fn substitute_hymn_doxology(hymn: &str, doxology: &str) -> String {
+pub(crate) fn substitute_hymn_doxology(hymn: &str, doxology: &str) -> String {
     let Some(without_amen) = hymn.trim().strip_suffix("Amen.") else {
         return hymn.to_string();
     };

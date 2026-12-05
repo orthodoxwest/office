@@ -1,0 +1,28 @@
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 538 (Monday within the Octave of Corpus Christi, Lesson i)
+!John 6:55
+Jesus said unto the multitudes of the Jews: My flesh is meat indeed, and my blood is drink indeed.
+
+
+~Homily by S. Augustine, Bishop (Hom. 26 on John)
+This is the bread which cometh down from heaven. This bread the manna signified; this bread the Altar of God doth signify. Those were sacraments: in signs they are diverse, in the thing signified they are alike. Hear the Apostle. For I would not have you ignorant, brethren, that our fathers were all under the cloud, and all passed through the sea, and were all baptized into Moses in the cloud and in the sea, and did all eat the same spiritual meat. Meaning, of course, that as spiritual it was the same; for as corporal it was another, because they ate manna, we something else; the spiritual meat, however, that which we eat. But it is, Our fathers, not their fathers; they to whom we are like, not to whom they were like. And he adds, And did all drink the same spiritual drink. They, one thing; we, another; but, other, only in the visible object, which however should signify this same thing in its spiritual virtue. For how was it the same drink? They drank, saith he, of the spiritual Rock that followed them, and that Rock was Christ. Thence the bread, thence the drink. The Rock, Christ in a sign: the true Christ, in the Word and in the flesh. And how drank they? The rock was smitten with a rod, twice: the double smiting signifies the two beams of the cross. This, then, is the bread that cometh down from heaven, that whoso eateth thereof may not die. But this in regard of the virtue of the Sacrament, not in regard of the visible Sacrament: he that eateth inwardly, not outwardly: he that eateth in the heart, not he that presseth with his teeth.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 539 (Monday within the Octave of Corpus Christi, Lesson ii)
+The faithful know the body of Christ, if they neglect not to be the body of Christ. Let them become the body of Christ, if they wish to live by the spirit of Christ. By the spirit of Christ liveth not any but the body of Christ. Understand, my brethren, what I would say. Thou art man: both spirit thou hast, and body thou hast. By spirit I mean what is called the soul, in which it consisteth that thou art man: for thou consistest of soul and body. Thou hast, then, a spirit invisible, a body visible. Tell me, whether liveth by other? Dost thy soul live of thy body, or thy body live of thy spirit? Every man that liveth maketh answer; and he that cannot make this answer, I know not whether he liveth: and what answereth every man that liveth? My body, of course, liveth by my spirit. Then wouldest thou also live by the spirit of Christ? Be thou in the body of Christ.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 539 (Monday within the Octave of Corpus Christi, Lesson iii)
+For, doth my body live by thy spirit? Mine liveth by my spirit, and thine by thine. The body of Christ cannot live but by the Spirit of Christ. Thence it is, that the Apostle Paul, expounding to us this bread, saith, One bread, one body are we, being many. O sacrament of piety! O sign of unity! O bond of charity! Whoso would live, hath where to live, hath whereof to live. Let him come, let him believe: let him be incorporated, that he may be quickened. Let him not shrink from the whole into which the members are compacted together, let him not be a rotten member to deserve to be cut off, not be a distorted member to be ashamed of: let him be a beautiful, let him be a well-fitting, let him be a sound member; let him cleave to the body, let him live to God by God; let him labour now on earth, that thereafter he may reign in heaven.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 538 (Monday within the Octave of Corpus Christi, R.R. i, ii, iii of the Feast, p. 522)
+@use proper/corpus-christi/responsory-i
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 538 (Monday within the Octave of Corpus Christi, R.R. i, ii, iii of the Feast, p. 522)
+@use proper/corpus-christi/responsory-ii
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 538 (Monday within the Octave of Corpus Christi, R.R. i, ii, iii of the Feast, p. 522)
+@use proper/corpus-christi/responsory-iii

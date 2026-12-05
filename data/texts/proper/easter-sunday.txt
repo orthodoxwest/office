@@ -288,3 +288,120 @@ R. We will rejoice and be glad in it, alleluia.
 #
 # [psalm-antiphon-5-first-vespers]
 # I Vespers override for psalm antiphon 5.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 402 (Sunday of the Resurrection, Responsory i)
+R. The Angel of the Lord descended from heaven, and came and rolled back the stone from the door, and sat upon it, and said unto the women: * Fear not ye: for I know that ye seek him that was crucified: he is risen: come, see the place where the Lord lay, alleluia.
+V. And entering into the sepulchre, they saw a young man sitting on the right side, clothed in a long white garment; and they were affrighted, and he saith unto them.
+R. Fear not ye: for I know that ye seek him that was crucified: he is risen: come, see the place where the Lord lay, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. The Angel of the Lord descended from heaven, and came and rolled back the stone from the door, and sat upon it, and said unto the women: Fear not ye: for I know that ye seek him that was crucified: he is risen: come, see the place where the Lord lay, alleluia.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 402 (Sunday of the Resurrection, Responsory ii)
+R. When the sabbath was passed, Mary Magdalene and Mary the mother of James, and Salome, had brought sweet spices, * That they might come and anoint Jesus, alleluia, alleluia.
+V. And very early in the morning, the first day of the week, they came unto the sepulchre at the rising of the sun.
+R. That they might come and anoint Jesus, alleluia, alleluia.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 403 (Sunday of the Resurrection, Responsory iii)
+R. As it began to dawn, came Mary Magdalene and the other Mary to the sepulchre. * Ye seek Jesus; he is not here; for he is risen, as he said, he goeth before you into Galilee; there shall ye see him, alleluia, alleluia.
+V. And very early in the morning, the first day of the week, they came unto the sepulchre at the rising of the sun: and entering into the sepulchre they saw a young man sitting on the right side: and he saith unto them.
+R. Ye seek Jesus; he is not here; for he is risen, as he said, he goeth before you into Galilee; there shall ye see him, alleluia, alleluia.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 403 (Sunday of the Resurrection, Responsory iv)
+R. The good Shepherd is risen, who hath laid down his life for the sheep, and hath vouchsafed to die for his flock, * Alleluia, alleluia, alleluia.
+V. For Christ our Passover is sacrificed for us.
+R. Alleluia, alleluia, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Alleluia, alleluia, alleluia.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 407 (Sunday of the Resurrection, Lesson v; Sermon by S. Gregory Nazianzen, Bishop, Sermon on Easter)
+~Sermon by S. Gregory Nazianzen, Bishop, Sermon on Easter
+The Passover of the Lord, the Passover, and again, in honour of the Holy Trinity, I say, the Passover. This is to us the festival of all festivals and the celebration of all celebrations, not only among the feasts that pertain unto men and are established upon earth, but even among those that belong to Christ himself, and are celebrated to his glory, for this feast outshines all others, even as the sun outshines the stars. Yesterday the Lamb was slain and the doorposts anointed, while Egypt bewailed her first-born, but the Angel of death has passed us by, (for the sign was even to him a thing of terror and awe,) for we were protected by the Precious Blood.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 407 (Sunday of the Resurrection, Responsory v)
+R. With great power gave the Apostles * Witness of the resurrection of our Lord Jesus Christ, alleluia, alleluia.
+V. They were all filled with the Holy Ghost, and they spake the word of God with boldness.
+R. Witness of the resurrection of our Lord Jesus Christ, alleluia, alleluia.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 407 (Sunday of the Resurrection, Lesson vi)
+To-day we leave Egypt utterly behind us, and Pharaoh our cruel master, and his harsh officers; for we are delivered from the clay and the making of bricks. Nor is there any to forbid us to celebrate the feast of our exodus in the Lord our God; for indeed we celebrate it not with the leaven of our former malice and wickedness, but with the unleavened bread of sincerity and truth, bringing with us nothing of the unholy leaven of Egypt. Yesterday I suffered with Christ upon the cross, to-day I am glorified with him. Yesterday I shared his death, to-day I am made alive again with him. Yesterday I was buried with him, to-day with him I arise.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 407 (Sunday of the Resurrection, Responsory vi)
+R. From the mouth of the wise proceedeth honey, alleluia, the sweetness of honey is under his tongue, alleluia. * His lips drop as the honey-comb, alleluia, alleluia.
+V. Wisdom doth abide in his heart, and out of his mouth cometh understanding.
+R. His lips drop as the honey-comb, alleluia, alleluia.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 407–408 (Sunday of the Resurrection, Lesson vii)
+But, indeed, let us bring gifts to him who for our sakes suffered and rose again. Perchance ye think that I speak of gold or silver or embroideries or shining jewels of great price, which are but the weak and fragile substance of the earth, that remaineth in the ground, and which are for the most part in the hands of unregenerate men, servants of things terrestrial, princes of this present world? Nay, rather, let us bring ourselves, as the riches most dear to God and most worthy of his acceptance. Let us give back the copy to him, whose image we are, let us recognize our dignity, let us render honour to our pattern, let us understand the power of this mystery, and the end for which Christ's death was consummated. Let us be like Christ, even as Christ is become like us. Let us be made as gods through him, inasmuch as he, for our sakes, was made Man.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 408 (Sunday of the Resurrection, Responsory vii)
+R. Behold, the lion of the tribe of Judah, the root of David, hath prevailed to open the book and to loose the seven seals thereof. * Alleluia, alleluia, alleluia.
+V. Worthy is the Lamb that was slain to receive power, and riches, and wisdom, and strength, and honour, and glory, and blessing.
+R. Alleluia, alleluia, alleluia.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 408 (Sunday of the Resurrection, Lesson viii)
+Christ took what was lower, in order that he might give us the higher. He became poor that by his poverty we might be made rich. He took upon him the form of a servant, to set us at liberty. He stooped, that we might be exalted. He was tempted, that we might overcome. He was despised, that he might bring us to glory. He died, to bring us salvation. He ascended on high, to draw unto himself those who were sunk in sin. Let a man give all things to him who gave himself for us as the price of redemption and as the substitute for our guilt. Nothing so great, however, can be given in return, as the offering of ourselves, if we rightly understand this mystery, and if we, for his sake, become all things, whatsoever he for our sakes became.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 408 (Sunday of the Resurrection, Responsory viii)
+R. I am the true vine, ye are the branches: * He that abideth in me and I in him, the same bringeth forth much fruit, alleluia, alleluia.
+V. As the Father hath loved me, so have I loved you.
+R. He that abideth in me and I in him, the same bringeth forth much fruit, alleluia, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. He that abideth in me and I in him, the same bringeth forth much fruit, alleluia, alleluia.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. (9) (Western Rite Supplement, Sunday of the Resurrection, Lesson ix: the Gospel of S. Mark, "Homily by S. Gregory the Great, as on p. 408"); pp. 408–409 (Homily by S. Gregory the Great, Hom. 21 on the Gospels)
+!Mark 16:1
+Mary Magdalene, and Mary the mother of James, and Salome, had bought sweet spices, that they might come and anoint Jesus.
+
+~Homily by S. Gregory the Great, Hom. 21 on the Gospels
+You have heard, beloved brethren, how the holy women who had followed the Lord, came to the sepulchre with sweet spices, that they might zealously care for him, even in death, whom they had loved when he was living. But these things signify something in holy Church which we must do. And so it is necessary for us to hear what was done then, so that as we ponder over it we see what we have to do by way of imitation. Therefore if we, who believe in him who died, seek the Lord, bearing the good odour of virtues together with the repute of good works, then do we come to his sepulchre bringing sweet spices.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 409 (Sunday of the Resurrection, Responsory ix)
+R. They have taken away my Lord, and I know not where they have laid him. The Angels said unto her, Woman, why weepest thou? He is risen as he said: * He goeth before you into Galilee: there shall ye see him, alleluia, alleluia.
+V. As she wept, she stooped down, and looked into the sepulchre: and seeth two Angels in white sitting, and they say unto her:
+R. He goeth before you into Galilee: there shall ye see him, alleluia, alleluia.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 409 (Sunday of the Resurrection, Lesson x)
+Those women saw the Angels, when they came with sweet spices: for truly they who go forth to seek the Lord with holy desire in the odour of virtue do mentally behold the heavenly citizens. We must consider why it was that the Angel was seen sitting on the right side. For what is meant by the left, but this present life: what by the right, but life eternal? Whence it is written in the Song of Songs: His left hand is under my head, and his right hand doth embrace me.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 409 (Sunday of the Resurrection, Responsory x)
+R. Rejoice with me, all ye that love the Lord, for I sought him and he hath appeared unto me: * And while I was weeping at the sepulchre, I saw the Lord, alleluia, alleluia.
+V. I would not leave, even when the disciples had left; enkindled with the fire of his love, I was aflame with longing.
+R. And while I was weeping at the sepulchre, I saw the Lord, alleluia, alleluia.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 409 (Sunday of the Resurrection, Lesson xi)
+Therefore since our Redeemer had gone forth from the corruption of this present life, rightly was the Angel, who had come to announce his eternal life, sitting on the right side. He appeared clothed in a white garment, because he announced the joys of our festival. For white garments declare the splendour of our solemnity. Shall we say ours, or his? To speak more accurately, we should say, both his and ours. For the Resurrection of our Redeemer was both our festival, because it brought us back to immortality, and yet it was even more the Angels' festival, because our being brought back to heaven filled up their number.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 409 (Sunday of the Resurrection, Responsory xi)
+R. After that our Lord Jesus was risen, he came and stood in the midst of his disciples, and said: * Peace be unto you, alleluia: then were the disciples glad, when they saw the Lord, alleluia.
+V. The first day of the week, when the doors were shut where the disciples were assembled, came Jesus, and stood in the midst of them, and saith unto them.
+R. Peace be unto you, alleluia: then were the disciples glad, when they saw the Lord, alleluia.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 409–410 (Sunday of the Resurrection, Lesson xii)
+Therefore at this, both his festival and ours, the Angel appeared in white garments: for while we are led back to the supernal kingdom by the Lord's Resurrection, the losses in the heavenly country are repaired. But let us hear what the Angel said to the women as they arrived. Be not affrighted. As though he were to say openly, Let those fear, who do not love the approach of heavenly citizens; let them be greatly afraid, who, oppressed by carnal desires, despair of attaining to the company of Angels. But you, what need have you to fear when you behold your fellow-citizens? Whence also Matthew, describing the appearance of the Angel, says: His countenance was like lightning, and his raiment white as snow. For in lightning there is the terror of fear, while in snow there is the pleasure of whiteness.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 410 (Sunday of the Resurrection, Responsory xii)
+R. Purge out therefore the old leaven, that ye may be a new lump: for even Christ our Passover is sacrificed for us: * Therefore let us keep the Feast in the Lord, alleluia.
+V. He died for our sins, and rose again for our justification.
+R. Therefore let us keep the Feast in the Lord, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Therefore let us keep the Feast in the Lord, alleluia.

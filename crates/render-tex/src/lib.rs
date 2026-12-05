@@ -528,6 +528,10 @@ fn format_short_responsory(text: &str) -> String {
                 flush(&mut b, &mut prose);
                 b.push_str(&format!("{{\\centering\\scriptureref{{{}}}\\par}}\n", tex_line(&line.text)));
             }
+            BlockKind::LessonAttribution => {
+                flush(&mut b, &mut prose);
+                b.push_str(&format!("{{\\centering\\scriptureref{{{}}}\\par}}\\nopagebreak\n", tex_line(&line.text)));
+            }
             BlockKind::Prose => prose.push(mediant_line(&line.text)),
         }
     }
@@ -750,6 +754,11 @@ fn format_block_as(text: &str, mode: Prose) -> String {
             BlockKind::ScriptureRef => {
                 flush(&mut b, &mut prose, &mut dropped);
                 b.push_str(&format!("{{\\centering\\scriptureref{{{}}}\\par}}\n", tex_line(&line.text)));
+                continue;
+            }
+            BlockKind::LessonAttribution => {
+                flush(&mut b, &mut prose, &mut dropped);
+                b.push_str(&format!("{{\\centering\\scriptureref{{{}}}\\par}}\\nopagebreak\n", tex_line(&line.text)));
                 continue;
             }
             BlockKind::Versicle => {

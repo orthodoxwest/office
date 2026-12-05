@@ -96,3 +96,118 @@ Herod sent * an executioner, and commanded him to behead John in the prison: and
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 966 (Beheading of S. John Baptist, Lesson v)
+~From the Book by S. Ambrose, Bishop, On Virgins, Bk. III. Ch. 6
+Because the story of blessed John Baptist is not to be passed over in haste, we must needs observe who he was, and by whom and for what reason, in what way and at what time, he was slain. The righteous was slain by adulterers, and the death sentence is passed by the guilty. Moreover, the death of the Prophet is a dancing girl’s reward. Finally (a thing which would even horrify all the barbarians) the order to put the atrocity into effect goes forth during feasting and merrymaking. Moreover, the servants of this shameful deed went to and fro from the banquet to the prison. What a load of wickedness does this single crime carry!
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 966 (Beheading of S. John Baptist, Lesson vi)
+As the messenger is seen hurrying from the banquet to the prison, who would not think that he had been ordered to release the prisoner? Who, I say, on hearing that it was Herod’s birthday, that it was a great feast, that he had let the dancing girl choose whatever she wanted, would not conclude that the messenger was sent to set John free? What has cruelty to do with feasting? What has death to do with pleasure?
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 966 (Beheading of S. John Baptist, Lesson vii)
+The prophet is hurried to his doom while the feast is in progress, by order of the reveller from whom he has not sought release: he is slain by the sword, his head is brought in on a dish. Cruelty needs this portion to feed the ferocity that is not satisfied by the banquet. Behold, O cruel king, a spectacle worthy of thy banquet. Stretch forth thy hand, lest any savagery be wanting; that streams of holy blood may flow between thy fingers.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 967 (Beheading of S. John Baptist, Lesson viii)
+Since thy hunger could not be satisfied by feasting, since the flagons could not quench the thirst of thy monstrous cruelty, drink the blood still flowing from the gushing veins of the severed head. Look at the eyes, the witnesses, even in death, of thy crime. Those eyes are closed, not so much by reason of death, as in horror of thine indulgence. That bloodless, golden mouth, whose judgments thou couldest not bear, has ceased to speak, yet still it makes thee fear.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 967 (Beheading of S. John Baptist, Lesson ix)
+!Mark 6:17
+Herod sent forth and laid hold upon John, and bound him in prison for Herodias’ sake, his brother Philip’s wife.
+
+~Homily by S. Augustine, Bishop, On the Beheading of S. John Baptist
+When the Gospel was read a cruel spectacle was set before our eyes: the head of holy John on a charger, a cruel dispatch, like that of a beast, through hatred of the truth. A maiden dances, the mother rages, and amid the licence and luxury of the banqueters a rash oath is sworn, and impiously the oath is fulfilled.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 967 (Beheading of S. John Baptist, Lesson x)
+That befell John which he himself had foretold. For he had said concerning the Lord Jesus Christ, He must increase, but I must decrease. John decreased by his head: Jesus increased on the cross. The truth produced hatred. The warning given by the Saint of God could not be borne with calm. Yet he was seeking the salvation of those whom he warned. They answered him evil for good.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 967-968 (Beheading of S. John Baptist, Lesson xi)
+What would he say, save that with which he was filled? And what would they say, save that with which they were filled? He sowed wheat, but he found thorns. He said to the king, It is not lawful for thee to have thy brother’s wife.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 968 (Beheading of S. John Baptist, Lesson xii)
+But desire overcame the king. He kept with him his brother’s wife, albeit forbidden: yet it pleased him only on condition that she raged not. He honoured the man from whom he heard the truth. But the foul woman conceived the hatred which in due time she brought forth. Now when she gave birth she produced a daughter, a dancing daughter.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 965 (Beheading of S. John Baptist, Responsory i)
+R. Herod had sent forth, and laid hold upon John, and bound him in prison for Herodias’ sake, * His brother Philip’s wife, for he had married her.
+V. John rebuked Herod because of Herodias.
+R. His brother Philip’s wife, for he had married her.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 965 (Beheading of S. John Baptist, Responsory ii)
+R. John the Baptist rebuked Herod * Because of Herodias, his brother’s wife, for he had married her while his brother lived.
+V. Herod sent an executioner, and commanded him to behead John in prison.
+R. Because of Herodias, his brother’s wife, for he had married her while his brother lived.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 965 (Beheading of S. John Baptist, Responsory iii)
+R. The mother charged the dancing girl: * Ask for nothing but the head of John. And the king was sorry because of his oath, and for the sake of those who sat with him.
+V. The damsel said unto her mother: What shall I ask? And she said.
+R. Ask for nothing but the head of John. And the king was sorry because of his oath, and for the sake of those who sat with him.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 965-966 (Beheading of S. John Baptist, Responsory iv)
+R. Herod feared John, * Knowing that he was a just man, and an holy, and he kept him.
+V. And when he heard him, he did many things, and heard him gladly.
+R. Knowing that he was a just man, and an holy, and he kept him.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Knowing that he was a just man, and an holy, and he kept him.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 966 (Beheading of S. John Baptist, Responsory v)
+R. The righteous shall grow as the lily, * And he shall flourish in the presence of the Lord for ever.
+V. Such as are planted in the house of the Lord shall flourish in the courts of the house of our God.
+R. And he shall flourish in the presence of the Lord for ever.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 966 (Beheading of S. John Baptist, Responsory vi)
+R. This is he which knew righteousness and saw great wonders, and made his prayer unto the Most High: * And he is numbered among the Saints.
+V. This is he which hated his life in this world, and is come unto life eternal.
+R. And he is numbered among the Saints.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 966 (Beheading of S. John Baptist, Responsory vii)
+R. He hath set a crown upon my head, and hath clothed me with a garment of salvation. * That I might vanquish the heathen and all enemies.
+V. Plead thou my cause, O Lord, with them that strive with me, and fight thou against them that fight against me. Lay hand upon the shield and buckler, and stand up to help me.
+R. That I might vanquish the heathen and all enemies.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 967 (Beheading of S. John Baptist, Responsory viii)
+R. The Lord made him honourable, defended him from his enemies, and kept him safe from those that lay in wait. * And gave him perpetual glory.
+V. He went down with him into the pit, and left him not in bonds.
+R. And gave him perpetual glory.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And gave him perpetual glory.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 967 (Beheading of S. John Baptist, Responsory ix)
+R. O Lord, thou hast given him his heart’s desire. * And hast not denied him the request of his lips.
+V. For thou hast prevented him with the blessings of goodness, thou hast set upon his head a crown of pure gold.
+R. And hast not denied him the request of his lips.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 967 (Beheading of S. John Baptist, Responsory x)
+R. The Lord clothed him with a robe of glory: * And set upon his head a crown of pure gold.
+V. With the bread of life and understanding shall the Lord feed him, and give him the water of wisdom to drink.
+R. And set upon his head a crown of pure gold.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 968 (Beheading of S. John Baptist, Responsory xi)
+R. Thou hast set upon his head, O Lord, a crown of pure gold. * He asked life of thee, and thou gavest him a long life, even for ever and ever.
+V. Thou hast given him his heart’s desire, and hast not denied him the request of his lips.
+R. He asked life of thee, and thou gavest him a long life, even for ever and ever.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 968 (Beheading of S. John Baptist, Responsory xii)
+R. A crown of gold upon his head, * Wherein is engraved holiness, an ornament of honour, a costly work.
+V. For thou hast prevented him with the blessings of goodness, thou hast set upon his head a crown of pure gold.
+R. Wherein is engraved holiness, an ornament of honour, a costly work.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Wherein is engraved holiness, an ornament of honour, a costly work.

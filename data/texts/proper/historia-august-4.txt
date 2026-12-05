@@ -1,3 +1,57 @@
 [magnificat-antiphon-first]
 # SOURCE: Antiphons on the Magnificat for Saturday Vespers Throughout the Year.docx, p. 5 (Sapientia clamitat)
 Wisdom crieth * aloud in the broad places: Whosoever loveth wisdom, let him turn in hither, and he shall find her; and when he hath found her, happy is he if he hold her fast.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, pp. 545-546 (Sundays in August, Responsory i)
+@use proper/historia-august-1/responsory-i
+
+[responsory-ii]
+@use proper/historia-august-1/responsory-ii
+
+[responsory-iii]
+@use proper/historia-august-1/responsory-iii
+
+[responsory-iv]
+@use proper/historia-august-1/responsory-iv
+
+[responsory-v]
+@use proper/historia-august-1/responsory-v
+
+[responsory-vi]
+@use proper/historia-august-1/responsory-vi
+
+[responsory-vii]
+@use proper/historia-august-1/responsory-vii
+
+[responsory-viii]
+@use proper/historia-august-1/responsory-viii
+
+[responsory-ix]
+@use proper/historia-august-1/responsory-ix
+
+[responsory-x]
+@use proper/historia-august-1/responsory-x
+
+[responsory-xi]
+@use proper/historia-august-1/responsory-xi
+
+[responsory-xii]
+@use proper/historia-august-1/responsory-xii
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 579 (IV Sunday in August, Lesson v)
+~From the book of morals by S. Gregory the Great, Bk. 1, Ch. 25 on Job 1
+There are some that take no heed to their life, and whilst they are seeking transitory objects, and either do not understand those that are eternal, or understanding, despise them, they neither feel grief nor know how to take counsel, and when they are taking no account of the things above which they have lost, they think, unhappy wretches, that they are in the midst of good things. For these never raise the eyes of their mind to the light of truth which they were created for, they never bend the keenness of desire to the contemplation of their eternal country, but, forsaking themselves amidst those things in which they are cast away, instead of their country they love the exile which is their lot, and rejoice in the darkness which they undergo as though in the brightness of the light.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 579-580 (IV Sunday in August, Lesson vi)
+But, on the contrary, when the minds of the elect perceive that all things transitory are nought, they seek out which be the things for which they were created; and whereas nothing suffices to the satisfying them out of God, thought itself, being wearied in them by the efforts of the search, finds rest in the hope and contemplation of its Creator, longs to have a place among the citizens above; and each one of them, while yet in the body an inhabitant of the world, in mind already soars beyond the world, bewails the weariness of exile which he endures, and with the ceaseless incitements of love urges himself on to the country on high.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 580 (IV Sunday in August, Lesson vii)
+When then he sees grieving how that that which is lost is eternal, he finds the salutary counsel, to look down upon this temporary scene which he is passing through, and the more the knowledge of that counsel increases, which bids him forsake perishing things, the more is grief augmented that he cannot yet attain unto lasting objects. We must also observe what absence of grief of mind there is in precipitancy of action. For they that live without counsel, who give themselves over precipitately to the issue of events, are meanwhile harassed by no grief of reflection.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 580 (IV Sunday in August, Lesson viii)
+For he that discreetly settles his mind in the counsels of life, heedfully takes account of himself, exercising circumspection in his every doing, and lest from that which he is doing a sudden and adverse issue should seize him, he first feels at it, gently applying to it the foot of reflection; he takes thought that fear may not withhold him from those things which ought to be done, nor precipitance hurry him into those which ought to be deferred; that evil things may not get the better of him through his desires by an open assault, nor good things work his downfall insidiously by vain glory.

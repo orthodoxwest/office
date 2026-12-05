@@ -290,6 +290,44 @@ fn matins_of_the_dead_carries_the_same_text_as_the_web() {
     }
 }
 
+#[test]
+fn ordinary_matins_forms_carry_the_same_text_as_the_web() {
+    let src = FsData::new(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data"));
+    let engine = Engine::load(&src).expect("engine");
+    let data = CalendarData::load(&src).expect("calendar data");
+    let days = tools::year::office_days(&data, 2026).expect("office days");
+    let moveable = MoveableDates::compute(2026);
+    // Twelve-lesson Sunday (Jul 5), three-lesson winter feria (Nov 10), and one-lesson summer feria (Jul 13).
+    for (month, day_num) in [(7, 5), (11, 10), (7, 13)] {
+        let day = &days[calendar::Date::new(2026, month, day_num).ordinal() as usize - 1];
+        for form in PrayerForm::ALL {
+            let hour = engine.compose_hour("matins", day, &moveable, form).expect("compose");
+            for section in &hour.sections {
+                let html = render_html::html::render_section_elements(&section.elements);
+                let section_blocks = element_blocks(&section.elements);
+                assert_eq!(
+                    shown(&section_blocks, false),
+                    web_words(&html, false),
+                    "{} {} section {:?}",
+                    day.date,
+                    form.as_str(),
+                    section.label
+                );
+                let quiet = section_blocks.iter().filter(|b| b.marker_gloss.is_some()).count()
+                    + section_blocks.iter().flat_map(|b| &b.runs).filter(|r| r.gloss.is_some() && r.quiet_gloss).count();
+                assert_eq!(
+                    quiet,
+                    html.matches("gloss-quiet").count(),
+                    "{} {} section {:?} quiet glosses",
+                    day.date,
+                    form.as_str(),
+                    section.label
+                );
+            }
+        }
+    }
+}
+
 const HYMN: &str = "To thee before the close of day,\nCreator of the world, we pray\n\nFrom all ill dreams defend our eyes,\nFrom nightly fears and fantasies;\n\nAmen.";
 /// A hymn with a rubric before a stanza, which the stanza's score does not carry.
 const HYMN_KNEELING: &str = "To thee before the close of day,\nCreator of the world, we pray\n\n/:The following stanza is said kneeling.:/\n\nFrom all ill dreams defend our eyes,\nFrom nightly fears and fantasies;\n\nAmen.";
@@ -798,4 +836,16 @@ fn an_invitatory_marks_its_first_saying_and_sets_its_strophes_as_verses() {
     // The † is its own quiet run, as the web's `.flex`.
     assert_eq!(styles(&out[1]), [RunStyle::Plain, RunStyle::Flex, RunStyle::Plain]);
     assert_eq!(out[1].runs[1].text, "†");
+}
+
+#[test]
+fn lesson_attribution_emits_chapter_ref_block() {
+    let mut lesson = OfficeElement::new(ElementType::Lesson, "~Homily by S. Bede\nLet us consider.");
+    lesson.label = "Lesson IX".into();
+    lesson.incipit = "Luke 11:27, 28".into();
+    let out = blocks(&lesson);
+    assert_eq!(out[1].kind, BlockKind::ChapterRef);
+    assert_eq!(out[1].runs[0].text, "Luke 11:27, 28");
+    assert_eq!(out[2].kind, BlockKind::ChapterRef);
+    assert_eq!(out[2].runs[0].text, "Homily by S. Bede");
 }

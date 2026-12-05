@@ -1,0 +1,28 @@
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 471 (Tuesday within the Octave of the Ascension, Lesson i)
+!Mark 16:14-20
+Jesus appeared unto the eleven as they sat at meat, and upbraided them with their unbelief and hardness of heart, because they believed not them which had seen him after he was risen.
+
+~Homily by S. Gregory the Great (Hom. 29 on the Gospels)
+
+Let us consider these words of Mark: He sat on the right hand of God. Stephen said, I see the heavens opened, and the Son of Man standing on the right hand of God. How is it that according to Mark, he was sitting, and yet Stephen declared that he saw him standing? We must realize, my brethren, that one sits for judgment, and stands to fight or to give help.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 471-472 (Tuesday within the Octave of the Ascension, Lesson ii)
+Our Redeemer was received up into heaven, judges all things now, and will come again as Judge at the end of the world. Therefore Mark says that after he was received up, he sat, because after his glorious Ascension he will be seen as Judge in the last days. Stephen, on the other hand, in the throes of his conflict, saw Jesus, whom he knew was his helper, standing: because, so that Stephen might overcome the unbelief of his persecutors, the Lord fought for him from heaven by giving him his grace.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 472 (Tuesday within the Octave of the Ascension, Lesson iii)
+It follows: And they went forth and preached everywhere, the Lord working with them, and confirming the word with signs following. What are we to learn from this, what does it teach us? Surely that when obedience follows commandments, signs follow obedience. And now, by the grace of God, we have run through the exposition of the Gospel Lesson, so let us pause awhile, and think about this solemn festival.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 471 (Tuesday within the Octave of the Ascension, Responsory i: R. v of the Feast)
+@use proper/ascension/responsory-v
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 471 (Tuesday within the Octave of the Ascension, Responsory ii: R. vi of the Feast)
+@use proper/ascension/responsory-vi
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 471 (Tuesday within the Octave of the Ascension, Responsory iii: R. vii of the Feast)
+@use proper/ascension/responsory-vii

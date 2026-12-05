@@ -128,3 +128,135 @@ Grant us, we beseech thee, O Lord, so to imitate what we honour: that we may lea
 [versicle-vespers]
 # SOURCE: ordo 2023, 2024, 2026 (August 3, Vespers "Short ℟ &c. (196f)")
 @use proper/st-stephen/versicle-vespers
+
+[lesson-i]
+# SOURCE: Supplement 1.pdf, p. 127-132 (Finding of St. Stephen, Lesson i)
+!Acts 7:55
+Ye stiff-necked and uncircumcised in heart and ears, ye do always resist the Holy Ghost: as your fathers did, so do ye. Which of the prophets have not your fathers persecuted? and they have slain them which shewed before of the coming of the Just One; of whom ye have been now the betrayers and murderers: who have received the law by the disposition of angels, and have not kept it. When they heard these things, they were cut to the heart, and gnashed on him with their teeth.
+
+[responsory-i]
+# SOURCE: Supplement 1.pdf, p. 127-132 (Finding of St. Stephen, Responsory i)
+R. And Stephen, full of faith and power, * Did great wonders and miracles among the people.
+V. There arose certain of the synagogue, disputing with Stephen; and they were not able to resist the wisdom and the spirit by which he spake.
+R. Did great wonders and miracles among the people.
+
+[lesson-ii]
+# SOURCE: Supplement 1.pdf, p. 127-132 (Finding of St. Stephen, Lesson ii)
+But he, being full of the Holy Ghost, looked up steadfastly into heaven, and saw the glory of God, and Jesus standing on the right hand of God, and said, Behold, I see the heavens opened, and the Son of man standing on the right hand of God. Then they cried out with a loud voice, and stopped their ears, and ran upon him with one accord.
+
+[responsory-ii]
+# SOURCE: Supplement 1.pdf, p. 127-132 (Finding of St. Stephen, Responsory ii)
+R. All that sat in the council, looking steadfastly on Stephen, saw: * His face as it had been the face of an Angel standing among them.
+V. Full of grace and power, he did great wonders and miracles among the people.
+R. His face as it had been the face of an Angel standing among them.
+
+[lesson-iii]
+# SOURCE: Supplement 1.pdf, p. 127-132 (Finding of St. Stephen, Lesson iii)
+And they cast him out of the city and stoned him: and the witnesses laid down their clothes at a young man's feet, whose name was Saul. And they stoned Stephen, calling upon God, and saying, Lord Jesus, receive my spirit! And he kneeled down, and cried with a loud voice, Lord, lay not this sin to their charge. And when he had said this, he fell asleep. And Saul was consenting to his death.
+
+[responsory-iii]
+# SOURCE: Supplement 1.pdf, p. 127-132 (Finding of St. Stephen, Responsory iii)
+R. Blessed Stephen looked up steadfastly into heaven, and saw the glory of God, and said: * Behold, I see the heavens opened, and the Son of man standing at the right hand of the power of God.
+V. But Stephen, being full of the Holy Ghost, looked up steadfastly into heaven, and said:
+R. Behold, I see the heavens opened, and the Son of man standing at the right hand of the power of God.
+
+[lesson-iv]
+# SOURCE: Supplement 1.pdf, p. 127-132 (Finding of St. Stephen, Lesson iv)
+And at that time there was a great persecution against the church which was at Jerusalem; and they were all scattered abroad throughout the regions of Judaea and Samaria, except the Apostles. And devout men carried Stephen to his burial and made great lamentation over him.
+
+[responsory-iv]
+# SOURCE: Supplement 1.pdf, p. 127-132 (Finding of St. Stephen, Responsory iv)
+R. Blessed Stephen, being full of the Holy Ghost, looked up steadfastly into heaven, and saw the glory of God, * And Jesus standing at the right hand of God.
+V. And crying out with a loud voice he said, Behold, I see the heavens opened.
+R. And Jesus standing at the right hand of God.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And Jesus standing at the right hand of God.
+
+[lesson-v]
+# SOURCE: Supplement 1.pdf, p. 127-132 (Finding of St. Stephen, Lesson v)
+The bodies of Saint Stephen the First Martyr, of Gamaliel, Nicodemus, and Abibo, which had long lain in a dark and dirty place, were found near Jerusalem, in the reign of the Emperor Honorius, through divine guidance given to the presbyter Lucianus. To him Gamaliel appeared in the form of a grave and distinguished old man, and shewed him the place where the bodies lay, commanding him to go to John, Bishop of Jerusalem, and urge him to have those bodies buried more decently.
+
+[responsory-v]
+# SOURCE: Supplement 1.pdf, p. 127-132 (Finding of St. Stephen, Responsory v)
+R. They stoned Stephen, calling upon God, and saying: * Lord Jesus, receive my spirit, and lay not this sin to their charge.
+V. And he kneeled down, and cried with a loud voice, saying:
+R. Lord Jesus, receive my spirit, and lay not this sin to their charge.
+
+[lesson-vi]
+# SOURCE: Supplement 1.pdf, p. 127-132 (Finding of St. Stephen, Lesson vi)
+When he heard this, the Bishop of Jerusalem, calling together the Bishops and Presbyters of the neighboring cities, went to the place: he dug and found the coffins, from which the sweetest fragrance issued. As the news spread a great crowd of people collected there, and many who were sick and feeble from various diseases returned home sound and healthy. But the holy body of Saint Stephen, which was at that time carried with great rejoicing into the holy Church of Sion, was translated under Theodosius the Younger to Constantinople, and from there under Pope Pelagius I to Rome, and was placed in the Veran field in the tomb of Saint Lawrence the Martyr.
+
+[responsory-vi]
+# SOURCE: Supplement 1.pdf, p. 127-132 (Finding of St. Stephen, Responsory vi)
+R. They ran upon him with one accord, and cast him out of the city, calling upon God, and saying: * Lord Jesus, receive my spirit.
+V. And the witnesses laid down their clothes at a young man's feet, whose name was Saul; and they stoned Stephen, calling upon God and saying:
+R. Lord Jesus, receive my spirit.
+
+[lesson-vii]
+# SOURCE: Supplement 1.pdf, p. 127-132 (Finding of St. Stephen, Lesson vii)
+~From the Book of Saint Augustine, Bishop, on the City of God, Bk. 22, Ch. 8
+When Bishop Projectus brought the relics of the most glorious Stephen to Aquae Tibilitanae, a great multitude came together to meet and honor them. There a blind woman prayed to be led to the Bishop as he carried the sacred pledges: he gave her some flowers that he was carrying; she received them, put them to her eyes, and henceforth she saw. Those who were there were astonished; she went before them exulting; going her way, and no longer needing a guide.
+
+[responsory-vii]
+# SOURCE: Supplement 1.pdf, p. 127-132 (Finding of St. Stephen, Responsory vii)
+R. The ungodly fell upon the righteous to put him to death. * But he received the stones with joy, that he might earn a crown of glory.
+V. They stopped their ears, and ran upon him with one accord.
+R. But he received the stones with joy, that he might earn a crown of glory.
+
+[lesson-viii]
+# SOURCE: Supplement 1.pdf, p. 127-132 (Finding of St. Stephen, Lesson viii)
+The above-mentioned Martyr's remains, placed in the castle of Synice, near the colony of Hippo, were being carried by Lucillus, the Bishop of that place, with the people going before and after: and he, who had long suffered with a fistula, and daily expected that his own surgeon should lance it, by the carrying of that holy burden was instantly healed.
+
+[responsory-viii]
+# SOURCE: Supplement 1.pdf, p. 127-132 (Finding of St. Stephen, Responsory viii)
+R. There arose certain of the synagogue disputing with Stephen: * And they were not able to resist the wisdom and the spirit by which he spake.
+V. And they stirred up the people, and came upon him, and took him, and brought him to the council.
+R. And they were not able to resist the wisdom and the spirit by which he spake.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And they were not able to resist the wisdom and the spirit by which he spake.
+
+[lesson-ix]
+# SOURCE: Supplement 1.pdf, p. 127-132 (Finding of St. Stephen, Lesson ix)
+!Matt. 23:34
+At that time: Jesus said unto the scribes and Pharisees: Behold, I send unto you prophets, and wise men, and scribes: and some of them ye shall kill and crucify.
+
+~Homily by S. Jerome, Priest, Comm. on Matt. Ch. 23
+As we have said before, the words, Fill ye up then the measure of your fathers, may be applied to the Person of the Lord, he who was to be slain by them; they may also apply to his disciples, as he was now referring to them in saying, Behold, I send unto you prophets, and wise men, and scribes. In connection with this, note that, according to the Apostle's letter to the Corinthians, the gifts given to the disciples were manifold: some were made prophets, to foretell his advent; others were gifted with wisdom, to know when was the acceptable time to preach the word; others became most learned scribes, versed in the law: and among all these, Stephen was stoned, Paul was slain, Peter was crucified, and the disciples mentioned in the Acts of the Apostles were scourged.
+
+[responsory-ix]
+# SOURCE: Supplement 1.pdf, p. 127-132 (Finding of St. Stephen, Responsory ix)
+R. Stephen the servant of God, who was stoned by the Jews, saw the heavens opened: he saw, and entered in. * Blessed is the man, unto whom heaven lay open.
+V. While he was crushed by the hurtling shower of stones, God's brightness broke upon him out of heavenly places.
+R. Blessed is the man, unto whom heaven lay open.
+
+[lesson-x]
+# SOURCE: Supplement 1.pdf, p. 127-132 (Finding of St. Stephen, Lesson x)
+Who was this Zacharias, son of Barachias, for we read of more than one Zacharias? To prevent a mistake, whom ye slew between the temple and the altar, is added. I have read different opinions about this in different places, and so I must give you each of them. Some say that this Zacharias is the eleventh of the twelve prophets, and the giving of the father's name agrees with this: but there is no mention in the Bible of his being slain between the temple and the altar, and this is not to be wondered at, for in his time scarcely the ruins of the temple were left standing.
+
+[responsory-x]
+# SOURCE: Supplement 1.pdf, p. 127-132 (Finding of St. Stephen, Responsory x)
+R. The gates of heaven were opened to Christ's blessed Martyr Stephen, and he is found the first among all the Martyrs. * Wherefore he reigneth crowned in heaven.
+V. For he was the first to make an offering of his death to that Saviour who vouchsafed to suffer death for us.
+R. Wherefore he reigneth crowned in heaven.
+
+[lesson-xi]
+# SOURCE: Supplement 1.pdf, p. 127-132 (Finding of St. Stephen, Lesson xi)
+Others would understand by Zacharias the father of John, relying on the evidence of certain phantasies of apocryphal writers which make out that he was slain for preaching the advent of the Saviour. Others again would say that this is the Zacharias who was slain by Joash king of the Jews, between the temple and the altar, as it is written in the Books of the Kings. But notice here that this Zacharias was the son, not of Barachias, but of Jehoiada the priest, whence the Bible says that Joash remembered not the kindness which Jehoiada his father had done to him.
+
+[responsory-xi]
+# SOURCE: Supplement 1.pdf, p. 127-132 (Finding of St. Stephen, Responsory xi)
+R. Thou hast crowned him with glory and honor, O Lord, and madest him to have dominion of the works of thy hands. * Thou hast put all things in subjection under his feet.
+V. For thou hast prevented him with the blessing as of goodness, thou hast set upon his head a crown of pure gold.
+R. Thou hast put all things in subjection under his feet.
+
+[lesson-xii]
+# SOURCE: Supplement 1.pdf, p. 127-132 (Finding of St. Stephen, Lesson xii)
+The evidence here agrees, both in the man named Zacharias, and in the place where he was slain. But why is he called the son of Barachias, and not of Jehoiada? Barachias means in our language, Blessed of the Lord, and in Hebrew the name of the priest Jehoiada is, Righteousness. In the Gospel used by the Nazarenes we find, Son of Jehoiada, in place of, Son of Barachias.
+
+[responsory-xii]
+# SOURCE: Supplement 1.pdf, p. 127-132 (Finding of St. Stephen, Responsory xii)
+R. Devout men carried Stephen to his burial, and made great lamentation over him, and made great lamentation over him. * And there was a great persecution against the church which was at Jerusalem.
+V. For Saul was consenting unto his death, and he made havoc of the church.
+R. And there was a great persecution against the church which was at Jerusalem.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And there was a great persecution against the church which was at Jerusalem.

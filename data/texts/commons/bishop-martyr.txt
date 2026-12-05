@@ -127,3 +127,64 @@ R. A crown of pure gold.
 # SOURCE: diurnal p. 23*
 V. His honour is great in thy salvation.
 R. Glory and great worship shalt thou lay upon him.
+
+
+[responsory-i]
+@use commons/martyr/responsory-i
+
+[responsory-ii]
+@use commons/martyr/responsory-ii
+
+[responsory-iii]
+@use commons/martyr/responsory-iii
+
+[responsory-iv]
+@use commons/martyr/responsory-iv
+
+[responsory-v]
+@use commons/martyr/responsory-v
+
+[responsory-vi]
+@use commons/martyr/responsory-vi
+
+[responsory-vii]
+@use commons/martyr/responsory-vii
+
+[responsory-viii]
+@use commons/martyr/responsory-viii
+
+[responsory-ix]
+@use commons/martyr/responsory-ix
+
+[responsory-x]
+@use commons/martyr/responsory-x
+
+[responsory-xi]
+@use commons/martyr/responsory-xi
+
+[responsory-xii]
+@use commons/martyr/responsory-xii
+
+[lesson-v]
+@use commons/martyr/lesson-v
+
+[lesson-vi]
+@use commons/martyr/lesson-vi
+
+[lesson-vii]
+@use commons/martyr/lesson-vii
+
+[lesson-viii]
+@use commons/martyr/lesson-viii
+
+[lesson-ix]
+@use commons/martyr/lesson-ix
+
+[lesson-x]
+@use commons/martyr/lesson-x
+
+[lesson-xi]
+@use commons/martyr/lesson-xi
+
+[lesson-xii]
+@use commons/martyr/lesson-xii

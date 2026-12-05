@@ -141,3 +141,45 @@
 [versicle-vespers]
 # SOURCE: Monastic Diurnal p. 220 (January 3, At I Vespers: "Chapter, Short R., Hymn and V. as at Vespers of the Feast, p. 200")
 @use proper/st-john-evangelist/versicle-vespers
+
+[responsory-i]
+@use proper/circumcision/responsory-v
+
+[responsory-ii]
+@use proper/circumcision/responsory-vi
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 213 (Octave of S. John, Responsory iii)
+R. Right worthy of honour is blessed John, who leaned on the Lord's breast at the last supper. * To him did Christ upon the cross commit his Mother, as virgin to virgin.
+V. As a virgin he was chosen by the Lord, who loved him more than all the rest.
+R. To him did Christ upon the cross commit his Mother, as virgin to virgin.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. To him did Christ upon the cross commit his Mother, as virgin to virgin.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 212 (Octave of S. John, Lesson i)
+!Rom. 6:1-11
+What shall we say then? Shall we continue in sin, that grace may abound? God forbid. How shall we, that are dead to sin, live any longer therein? Know ye not, that so many of us as were baptized into Jesus Christ were baptized into his death? Therefore we are buried with him by baptism into death: that like as Christ was raised up from the dead by the glory of the Father, even so we also should walk in newness of life. For if we have been planted together in the likeness of his death, we shall be also in the likeness of his resurrection.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 212 (Octave of S. John, Lesson ii)
+Knowing this, that our old man is crucified with him, that the body of sin might be destroyed, that henceforth we should not serve sin. For he that is dead is freed from sin. Now if we be dead with Christ, we believe that we shall also live with him: knowing that Christ being raised from the dead dieth no more; death hath no more dominion over him. For in that he died, he died unto sin once: but in that he liveth, he liveth unto God. Likewise reckon ye also yourselves to be dead indeed unto sin, but alive unto God through Jesus Christ our Lord.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 212–213 (Octave of S. John, Lesson iii; Sermon by S. Augustine, Bishop, Hom. 36 on John)
+~Sermon by S. Augustine, Bishop, Hom. 36 on John
+In the four Gospels, or rather the four books of the one Gospel, Saint John the Apostle, not unworthily in respect of spiritual intelligence compared to the eagle, hath taken a higher flight, and soared in his preaching far more sublimely than the other three, and in the lifting up thereof would have our hearts lifted up likewise. For the other three Evangelists did as man walk with the Lord on earth: of his Godhead they told but little: but this Evangelist, as if he thought scorn to walk on earth, even as in the very opening of his discourse he thundered upon us, hath taken flight, not only above the earth and above the whole compass of air and sky, but above the whole army of Angels, and the whole array of invisible Powers, and passed through to him by whom all things were made, saying, In the beginning was the Word, and the Word was with God, and the Word was God. The same was in the beginning with God. All things were made by him; and without him was nothing made.
+
+# Diurnal p. 220: Lauds has the occurrent Feria's antiphons and psalms, but "At the Little
+# Hours all as on the Feast": the Feast's Lauds antiphons, omitting the fourth.
+[psalm-antiphon-1-prime]
+@use proper/st-john-evangelist/psalm-antiphon-1
+
+[psalm-antiphon-2-terce]
+@use proper/st-john-evangelist/psalm-antiphon-2
+
+[psalm-antiphon-3-sext]
+@use proper/st-john-evangelist/psalm-antiphon-3
+
+[psalm-antiphon-5-none]
+@use proper/st-john-evangelist/psalm-antiphon-5

@@ -136,3 +136,104 @@ R. God shall help her * with his countenance.
 
 [chapter-terce]
 @use commons/holy-woman/chapter-lauds
+
+[responsory-i]
+@use commons/virgin/responsory-i
+
+[responsory-ii]
+@use commons/virgin-martyr/responsory-ii
+
+[responsory-iii]
+@use commons/virgin-martyr/responsory-iii
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 89* (Common of Holy Women not Virgins, Responsory iv)
+R. Fair is thy countenance, but yet more fair thy faith, blessed art thou, O N., despising the world, rejoicing with Angels: * Intercede for us all.
+V. In thy grace and in thy beauty, go forth, ride prosperously, and reign.
+R. Intercede for us all.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Intercede for us all.
+
+[responsory-v]
+@use commons/virgin-martyr/responsory-v
+
+[responsory-vi]
+@use commons/virgin-martyr/responsory-vi
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 90* (Common of Holy Women not Virgins, Responsory vii)
+R. Favour is deceitful and beauty is vain: * But a woman that feareth the Lord, she shall be praised.
+V. Give her of the fruit of her hands, and let her own works praise her in the gates.
+R. But a woman that feareth the Lord, she shall be praised.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 90* (Common of Holy Women not Virgins, Responsory viii)
+R. Behold, thou art fair, my beloved, behold, thou art fair, yea, pleasant; thou hast doves' eyes. * The King's daughter is all glorious within.
+V. Upon thy right hand did stand the queen in a vesture of gold wrought about with divers colours.
+R. The King's daughter is all glorious within.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. The King's daughter is all glorious within.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 91* (Common of Holy Women not Virgins, Responsory ix)
+R. She openeth her mouth with wisdom, and in her tongue is the law of kindness: she looketh well to the ways of her household: * And eateth not the bread of idleness.
+V. She tastes and sees, that her merchandise is good: her candle goeth not out by night.
+R. And eateth not the bread of idleness.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 91* (Common of Holy Women not Virgins, Responsory x)
+R. The kingdom of this world and all the beauty of life I have esteemed as nothing, for the excellency of the love of Jesus Christ my Lord, * Whom, having seen, I loved, whom having believed, I longed for.
+V. My heart is inditing of a good matter; I speak of the things which I have made unto the King.
+R. Whom, having seen, I loved, whom having believed, I longed for.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 91* (Common of Holy Women not Virgins, Responsory xi)
+R. She girdeth her loins with strength, and strengtheneth her arms. * And therefore her candle shall never go out.
+V. God shall help her with his countenance. God is in the midst of her, therefore shall she not be removed.
+R. And therefore her candle shall never go out.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 92* (Common of Holy Women not Virgins, Responsory xii)
+R. Blessed art thou, O N. because thou hast hated the world for the sake of thy God. * For thine is the kingdom of heaven.
+V. Thou hast loved righteousness, and hated iniquity.
+R. For thine is the kingdom of heaven.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. For thine is the kingdom of heaven.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 89* (Common of Holy Women not Virgins, Lesson v)
+~From the Book by S. Ambrose, Bishop, On Widows
+I look upon this fertile soil of the Church, now bright with the fresh young flowers of virginity, now yielding harvest of ripe and stately widowhood, and again abounding in fruit from the married state. Though diverse in kind, the fruits of the soil are but one, nor are there more garden lilies than there are stalks laden with ears of corn, and harvests of grain; and there are more plots of ground ready to receive seed than there are spaces lying fallow after bearing fruit. So widowhood, so often commended in the thoughts of the Apostle, is to be recognized as good.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 89*-90* (Common of Holy Women not Virgins, Lesson vi)
+Those who worship adultery and unchastity in their gods decree that celibacy and chastity are punishable offences: in their zeal for evil deeds they order a fine to be paid for the pursuit of virtue, under the pretence of a desire for fruitfulness, but their real intention is to abolish the state of chastity. When a soldier has completed his term of service, he lays down his arms and leaves the profession he has followed; he becomes a veteran, retired on his own farm. Then it is for him to enjoy a period of tranquillity after the toils of military life, and this at the same time encourages others to undergo their term of service more readily, in the hope of rest to come.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 90* (Common of Holy Women not Virgins, Lesson vii)
+An aged husbandman leaves the guiding of the plough to others, and, worn out by the labours of his youth, now undertakes the more mature task of supervision: it is easier to prune the vine than to train back its growth, so its young luxuriance should be repressed and its wanton young shoots cut back with a pruning hook. A kind of chastity is desirable even in the vine, in the limiting of the amount of fruit it bears.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 90* (Common of Holy Women not Virgins, Lesson viii)
+Similarly this widow—a veteran who has fulfilled her term of service in the ranks of chastity—lays aside her arms of married life, yet still holds peaceable rule over all her household; though she is free from the burden of childbearing, she supervises the giving in marriage of the younger generation, and decides with the sureness of maturity which branch of education will be more useful, which fruit will be more abundant, which marriage bond will be more advantageous. If then, the field is committed to the care of an old and mature man rather than to a youngster, why do you think that a wife is to be esteemed above a widow? Since the persecutors of the faithful even persecuted widows, the faithful should not shrink from widowhood as from a punishment, but should regard it as a reward.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, pp. 90*-91* (Common of Holy Women not Virgins, Lesson ix)
+!Matt. 13:44-52
+Jesus spake this parable unto his disciples: The kingdom of heaven is like unto treasure hid in a field;
+
+~Homily by S. Gregory the Great (Hom. 11 on the Gospels)
+
+The kingdom of heaven is here likened unto earthly things, beloved brethren, so that, from those things that it has recognized, the mind might rise to things unknown, which it did not recognize. Moreover, from visible things it can take flight to invisible ones, and can be kindled by contact with the things of every-day life; and from those things which are notably estimable, it may love things which are unfamiliar. Behold then, the kingdom of heaven is like unto treasure hid in a field; the which, when a man hath found, he hideth, and for joy thereof, goeth and selleth all that he hath, and buyeth that field.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 91* (Common of Holy Women not Virgins, Lesson x)
+Now it must be observed that when he had found the treasure, he hid it, for the sake of keeping it: he who has an eager longing for the kingdom of heaven will not be able to guard it against evil spirits, unless he hides it from the praises of men. In this present life we are, as it were, wayfarers as we journey towards our fatherland. And these evil spirits are, figuratively speaking, brigands who lie in ambush by the roadside. He who vaunts his treasure as he goes along is asking for robbery.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 91* (Common of Holy Women not Virgins, Lesson xi)
+This I say then, not that our neighbours should not see our good works, since it is written, Let your light so shine before men, that they may see your good works, and glorify your Father which is in heaven; but that we should not seek applause for the things that we do. Let the work, then, be manifest, but let the intention remain hidden; thus we may set an example to our neighbours by our good deed, and yet always cherish in secret our desire and intention of pleasing God alone.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 92* (Common of Holy Women not Virgins, Lesson xii)
+The treasure is the desire for heaven; the field in which this treasure is hidden is the training in this heavenly zeal. The man who selleth all that he hath, and buyeth that field, is he who renounces fleshly desires, and keeps guard over all his earthly affections, bringing them into subjection and training himself in the ways of the spiritual life; so that nothing that the flesh delights in pleases him; nothing that destroys the life of the body affrights his spirit.

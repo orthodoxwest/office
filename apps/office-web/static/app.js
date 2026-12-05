@@ -271,6 +271,7 @@ document.documentElement.classList.add("js");
     ".chapter .liturgical-block .plain-line:first-child",
     ".chapter .liturgical-block .versicle-line:first-child .sigil-text",
     ".collect .liturgical-block .plain-line:first-child",
+    ".lesson-gospel .liturgical-block .plain-line:first-child",
     ".corporate-lord-prayer-officiant",
     ".short-responsory-opening .sigil-text",
     ".hymn-stanza-opening .hymn-line:first-child",
@@ -1273,6 +1274,7 @@ function plainClickOpensHere(e, link) {
       });
     } else {
       var anchor =
+        document.querySelector(".preview-notice") ||
         document.querySelector(".hour-meta") ||
         document.querySelector(".home-day-head .commemorations") ||
         document.querySelector(".home-day-head .home-versicle") ||
@@ -4193,6 +4195,31 @@ function plainClickOpensHere(e, link) {
     var prayerContent = officeHour.querySelector(".elements");
     if (progress && progressBar && prayerContent) {
       var progressTicking = false;
+      // On Matins, mark each major section from the jump bar as a quiet notch on the hairline.
+      var progressTicks = [];
+      document.querySelectorAll(".matins-jump-nav a[href^='#']").forEach(function (link) {
+        var target = document.getElementById(link.getAttribute("href").slice(1));
+        if (!target) return;
+        var tick = document.createElement("span");
+        tick.className = "hour-scroll-tick";
+        tick.setAttribute("aria-hidden", "true");
+        progress.appendChild(tick);
+        progressTicks.push({ target: target, el: tick, ratio: 0 });
+      });
+      var layoutTicks = function () {
+        if (!progressTicks.length) return;
+        var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        var prayerRect = prayerContent.getBoundingClientRect();
+        var startScroll = Math.max(0, scrollTop + prayerRect.top);
+        var completionScroll = Math.max(startScroll, scrollTop + prayerRect.bottom - window.innerHeight);
+        var progressRange = completionScroll - startScroll;
+        progressTicks.forEach(function (item) {
+          var targetTop = scrollTop + item.target.getBoundingClientRect().top;
+          var r = progressRange <= 0 ? 0 : Math.min(1, Math.max(0, (targetTop - startScroll) / progressRange));
+          item.ratio = r;
+          item.el.style.left = (r * 100).toFixed(2) + "%";
+        });
+      };
       var updateHourScrollProgress = function () {
         var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
         var prayerRect = prayerContent.getBoundingClientRect();
@@ -4209,6 +4236,9 @@ function plainClickOpensHere(e, link) {
             : Math.min(1, Math.max(0, (scrollTop - startScroll) / progressRange));
         progressBar.style.transform = "scaleX(" + ratio + ")";
         progress.setAttribute("aria-valuenow", String(Math.round(ratio * 100)));
+        for (var i = 0; i < progressTicks.length; i++) {
+          progressTicks[i].el.classList.toggle("is-passed", ratio >= progressTicks[i].ratio);
+        }
         progressTicking = false;
       };
       var onHourScroll = function () {
@@ -4217,17 +4247,42 @@ function plainClickOpensHere(e, link) {
           window.requestAnimationFrame(updateHourScrollProgress);
         }
       };
+      var onHourLayout = function () {
+        layoutTicks();
+        onHourScroll();
+      };
       window.addEventListener("scroll", onHourScroll, { passive: true });
-      window.addEventListener("resize", onHourScroll);
+      window.addEventListener("resize", onHourLayout);
       // Opening session prayers changes the prayer boundary without necessarily
       // producing a window resize or scroll event. ResizeObserver keeps the
       // semantic endpoint honest; older browsers still update on the next
       // scroll, and the native disclosure remains fully usable.
       if ("ResizeObserver" in window) {
-        var prayerResizeObserver = new ResizeObserver(onHourScroll);
+        var prayerResizeObserver = new ResizeObserver(onHourLayout);
         prayerResizeObserver.observe(prayerContent);
       }
+      layoutTicks();
       updateHourScrollProgress();
+    }
+
+    // Inline shortcut to Lauds at Matins's "If Matins is separated from Lauds" rubric,
+    // so readers praying Matins and Lauds together need not scroll past the dismissal.
+    var sepRubric = officeHour.querySelector(".matins-separated-rubric");
+    var nextHourLink = officeHour.querySelector(".hour-continuation .next-hour");
+    if (sepRubric && nextHourLink) {
+      var shortcut = document.createElement("p");
+      shortcut.className = "matins-lauds-shortcut";
+      var shortcutLink = document.createElement("a");
+      shortcutLink.href = nextHourLink.getAttribute("href") || "/lauds";
+      shortcutLink.innerHTML = 'Or go straight to Lauds <span aria-hidden="true">&rarr;</span>';
+      shortcut.appendChild(shortcutLink);
+      sepRubric.insertAdjacentElement("afterend", shortcut);
+      var syncShortcutHref = function () {
+        var href = nextHourLink.getAttribute("href");
+        if (href) shortcutLink.setAttribute("href", href);
+      };
+      window.addEventListener("officeleaderchange", syncShortcutHref);
+      window.addEventListener("officenavigation", syncShortcutHref);
     }
   }
 
@@ -6101,7 +6156,7 @@ function plainClickOpensHere(e, link) {
   var PRAYED_LONGEST_STEP = 5;
   var PRAYED_KEY = "office-prayed";
   var KEEP_DAYS = 7;
-  var hours = ["lauds", "prime", "terce", "sext", "none", "vespers", "compline"];
+  var hours = ["matins", "lauds", "prime", "terce", "sext", "none", "vespers", "compline"];
   var day = document.body.getAttribute("data-usage-when") || "";
   if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return;
 

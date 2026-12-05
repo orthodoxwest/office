@@ -200,3 +200,126 @@ R. Let them also be merry and joyful.
 # SOURCE: diurnal p. 641
 V. The righteous live for evermore.
 R. Their reward also is with the Lord.
+
+[invitatory]
+# SOURCE: St. Benedict Breviary.pdf, p. 1040 (All Saints, Invitatory)
+The Lord, the King of kings, * O come, let us worship: for the Lord himself is the crown of all the Saints.
+
+[hymn-matins]
+# SOURCE: St. Benedict Breviary.pdf, p. 1040 (All Saints, Hymn at Matins: Christe, Redemptor omnium)
+@use proper/all-saints/hymn-vespers
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 1041 (All Saints, Responsory i)
+R. I saw the Lord sitting upon a throne, high and lifted up, and the whole earth was full of his glory: * And his train filled the temple.
+V. Above it stood the Seraphim: each one had six wings.
+R. And his train filled the temple.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 1041–1042 (All Saints, Responsory ii)
+R. Blessed art thou, O Virgin Mary, Mother of God, for thou hast believed the Lord: there has been a performance in thee of those things which were told thee: behold, thou art exalted above choirs of Angels. * Intercede for us to the Lord.
+V. Hail, Mary, full of grace, the Lord is with thee.
+R. Intercede for us to the Lord.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1042 (All Saints, Responsory iii)
+R. In the presence of the Angels will I sing praise unto thee. I will worship toward thy holy temple. * And praise thy Name, O my God.
+V. Because of thy loving-kindness and truth; for thou hast magnified thy Name and thy Word above all things.
+R. And praise thy Name, O my God.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 1042 (All Saints, Responsory iv)
+R. The Lord’s forerunner cometh, of whom the Lord himself bore witness, saying: * Among them that are born of women there hath not risen a greater than John the Baptist.
+V. This is that prophet, and more than a prophet, of whom the Lord said.
+R. Among them that are born of women there hath not risen a greater than John the Baptist.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Among them that are born of women there hath not risen a greater than John the Baptist.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 1043 (All Saints, Lesson v; Sermon by S. Bede the Venerable, Priest)
+~Sermon by S. Bede the Venerable, Priest, Hom. 70 On All Saints
+On this day, dearly beloved, we keep the festival of All Saints under one joyful celebration; in whose society heaven rejoices, under whose patronage earth is glad, by whose triumph holy Church is crowned. In their confession, the more grievous was their suffering, so much the brighter now shines their glory; for while the conflict increased, so also did the glory of the contest increase, and the triumph of martyrdom was derived from multiplicity of suffering; and, moreover, the weightier the torments, the weightier were the future rewards.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 1043 (All Saints, Responsory v)
+R. These are they who, while yet they lived in the flesh, planted the Church in their own blood. * They drank of the Lord’s cup, and became the friends of God.
+V. Their sound is gone out into all lands, and their words into the ends of the world.
+R. They drank of the Lord’s cup, and became the friends of God.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 1043 (All Saints, Lesson vi)
+And now our Mother the Catholic Church, spread far and wide throughout the world, has been taught, in her head, Christ Jesus, to fear neither shame, nor cross, nor death; she had flourished more and more, not by resisting but by enduring: and into all those who have been gloriously united in the bonds of suffering she has breathed a like and equal ardour of courage, inspiring them to enter into battle and to triumph gloriously.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 1044 (All Saints, Responsory vi)
+R. O come, my Saints, who in the flesh did have sore conflict. * And I will render unto you a reward of your labours.
+V. Come, ye blessed of my Father, inherit the kingdom.
+R. And I will render unto you a reward of your labours.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1044 (All Saints, Lesson vii)
+O truly blessed Mother Church, glorified by such grace of divine honour, and adorned with the blood of victorious Martyrs, thou art decked in the spotless purity of unbroken faith. Thou lackest neither roses nor lilies in thy garland. And now, dearly beloved, let each one strive to receive the highest honour of these two awards: either the white crown of virginity, or the red crown of martyrdom. In the heavenly armies, peace and war have each their own garlands, with which the soldiers of Christ are crowned.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1044 (All Saints, Responsory vii)
+R. Let your loins be girded about, and your lights burning in your hands. * And ye yourselves like unto men that wait for their lord, when he will return from the wedding.
+V. Watch, therefore, for ye know not what hour your Lord doth come.
+R. And ye yourselves like unto men that wait for their lord, when he will return from the wedding.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1044 (All Saints, Lesson viii)
+For the ineffable great goodness of God provides this, that the time of toilings and sufferings should not be prolonged, should not be drawn out or endless, but short and, in a manner of speaking, momentary; that in this brief and short life there should be sufferings, but in that which is eternal, crowns and rewards for merits; that toils should be quickly ended, but rewards for merits last for ever; that after the darkness of this world the Saints should see the light of shining brightness and receive blessedness greater than all their bitter sufferings, the Apostle bearing witness to this in the place where he says: The sufferings of this present time are not worthy to be compared with the glory which shall be revealed in us.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1044 (All Saints, Responsory viii)
+R. Benedict, thou most holy Confessor of Christ, thou Father and Guide of monks: * Intercede for us and for the salvation of all men.
+V. Assist thy devout people with thy holy intercession, that, aided by thy prayers, they may attain to the heavenly kingdom.
+R. Intercede for us and for the salvation of all men.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Intercede for us and for the salvation of all men.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, pp. 1044–1045 (All Saints, Lesson ix; Homily by S. Augustine, Bishop, On the Sermon on the Mount)
+!Matt. 5:1, 2
+Jesus seeing the multitudes, went up into a mountain: and when he was set, his disciples came unto him.
+
+~Homily by S. Augustine, Bishop, On the Sermon on the Mount, Bk. 1, Ch. 1
+If the question is asked, what the mountain means, it may well be understood as meaning the greater precepts of righteousness; for there were lesser ones which were given to the Jews. Yet it is one God who, by means of his holy prophets and servants, according to a thoroughly arranged distribution of times, gave the lesser precepts to a people who as yet required to be bound by fear: and who, by means of his Son, gave the greater ones to a people whom it had now become suitable to set free by love. Moreover, when the lesser are given to the lesser, and the greater to the greater, they are given by him who alone knows how to present to the human race the medicine suited to the occasion.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 1045 (All Saints, Responsory ix)
+R. At midnight there was a cry made; * Behold, the Bridegroom cometh; go ye out to meet him.
+V. Trim your lamps, ye wise Virgins.
+R. Behold, the Bridegroom cometh; go ye out to meet him.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 1045 (All Saints, Lesson x)
+Nor is it surprising that the greater precepts are given for the kingdom of heaven, and the lesser for an earthly kingdom, by that one and the same God who made heaven and earth. With respect, then, to the righteousness which is greater, it is said by the prophet: Thy righteousness standeth like the strong mountains. And this may well mean that the One Master alone fit to teach matters of so great importance teaches on a mountain.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 1045 (All Saints, Responsory x)
+R. O truly blessed Mother Church, glorified by such grace of divine honour, and adorned with the blood of victorious Martyrs: * Thou art decked in the spotless purity of unbroken faith.
+V. Thou lackest neither roses nor lilies.
+R. Thou art decked in the spotless purity of unbroken faith.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 1045 (All Saints, Lesson xi)
+Then he teaches sitting, as pertains to the dignity of the instructor’s office; and his disciples come to him, in order that they might be nearer in body for hearing his words, as they also approached in spirit to carry out his precepts. And he opened his mouth, and taught them, saying. The circumlocution before us, which runs: And he opened his mouth, perhaps gracefully intimates by the mere pause that the sermon will be somewhat longer than usual, unless, perchance, it should not be without meaning, that now he is said to have opened his own mouth, whereas under the old law he was accustomed to open the mouths of the prophets.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 1045 (All Saints, Responsory xi)
+R. Blessed are ye, all ye Saints of God, who have been counted worthy to become partakers with the heavenly host, and to enjoy the splendour of eternal light. * We therefore pray, be mindful of us, and vouchsafe to intercede for us to the Lord our God.
+V. Rejoice, and be exceeding glad: for great is your reward in heaven.
+R. We therefore pray, be mindful of us, and vouchsafe to intercede for us to the Lord our God.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1046 (All Saints, Lesson xii)
+What, then, does he say? Blessed are the poor in spirit: for their’s is the kingdom of heaven. We read in Scripture concerning temporal things: All is vanity and presumption of spirit; but presumption of spirit means audacity and pride: usually also the proud are said to have great spirits; and rightly, since the wind also is called spirit. And hence it is written: Fire, hail, snow, ice, spirit of tempest. But who does not know that the proud are spoken of as puffed up, as though swelled out with wind? And hence that expression of the Apostle: Knowledge puffeth up, but charity edifieth. And the poor in spirit are rightly understood here as meaning the humble and Godfearing, that is, those who have not a spirit which puffeth up.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1046 (All Saints, Responsory xii)
+R. I saw an Angel ascending from the east, having the seal of the living God: and he cried with a loud voice to the four Angels to whom it was given to hurt the earth and the sea, saying: Hurt not the earth, neither the sea, nor the trees, till we have sealed the servants of our God in their foreheads. * And I heard the number of them which were sealed, and there were an hundred and forty and four thousand of all the tribes of the children of Israel.
+V. And they shall see his face, and the name of his Father shall be written on their foreheads.
+R. And I heard the number of them which were sealed, and there were an hundred and forty and four thousand of all the tribes of the children of Israel.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And I heard the number of them which were sealed, and there were an hundred and forty and four thousand of all the tribes of the children of Israel.

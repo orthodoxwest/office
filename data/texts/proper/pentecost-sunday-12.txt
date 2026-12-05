@@ -9,3 +9,25 @@ Master, * what shall I do to inherit eternal life? He said unto him, What is wri
 [magnificat-antiphon]
 # SOURCE: monastic diurnal, p. 436 (XII Sunday after Pentecost)
 A certain man * went down from Jerusalem to Jericho, and fell among thieves, which stripped him of his raiment, and wounded him, and departed, leaving him half dead.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 652 (XIII Sunday after Trinity / XII after Pentecost, Lesson ix)
+!Luke 10:23, 24
+Jesus said unto his disciples, Blessed are the eyes which see the things that ye see: for I tell you, that many prophets and kings have desired to see those things which ye see, and have not seen them.
+
+~Homily by S. Bede the Venerable, Bk. 3 on Luke Ch. 10
+Blessed are the eyes, not of the scribes and pharisees, which can see only the bodily presence of the Lord, but those eyes which can recognize his mysteries, of whom it is said: And hast revealed them unto babes. Blessed are the eyes of the little ones, to whom the Son has vouchsafed to reveal both himself and his Father. Abraham rejoiced to see Christ's day. He saw it, and was glad.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 652 (XIII Sunday after Trinity / XII after Pentecost, Lesson x)
+Isaiah too, and Micah, and many other prophets, saw the glory of the Lord, and for that reason they were called seers. But all these, looking from afar, and hailing from a distance, saw through a glass darkly. The Apostles, however, who had the Lord present with them, and ate and drank with him, and learned from him by asking him whatever they wished, had no need to be taught by means of Angels or different kinds of visions.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 652–653 (XIII Sunday after Trinity / XII after Pentecost, Lesson xi)
+Those whom Luke terms, Many prophets and kings, Matthew openly calls, Prophets and righteous men. For these are great kings, since they do not succumb by consenting to the stirrings of their temptations, but know how to subdue them by over-ruling them.
+
+And, behold, a certain lawyer stood up, and tempted him, saying, Master, what shall I do to inherit eternal life?
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 653 (XIII Sunday after Trinity / XII after Pentecost, Lesson xii)
+The lawyer who tempted the Lord, asking about eternal life, took his occasion of tempting, it seems to me, from those words of the Lord, where he said: Rejoice, because your names are written in heaven. But by his very tempting he declared how true was that confession which the Lord had just made to the Father: Thou hast hid these things from the wise and prudent, and hast revealed them unto babes.

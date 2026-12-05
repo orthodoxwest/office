@@ -1,0 +1,21 @@
+[lesson-i]
+# SOURCE: Supplement 1.pdf, p. 168-169 (Day 7 in the Octave of the Assumption, Lesson i)
+~Homily by S. John Damascene, Discourse 3 on the Dormition of the Theotokos
+Is her tomb indeed a resting-place? Yea, more illustrious than any other, not shining with gold, or silver, or precious stones, nor covered with silken, golden, or purple adornments, but with the divine radiance of the Holy Spirit. The angelic state is not for lovers of this world, but the wondrous life of the blessed is for the servants of the Spirit, and passing to God is better and sweeter than any other life. This tomb is fairer than Eden. And that I may not speak of the enemy's deceit, in the one; of his, so to say, clever counsel, his envy and covetousness, of Eve's weakness and pliability, the bait, sure and tempting, which cheated her and her husband, their disobedience, exile, and death, not to speak of these things so as not to turn our feast into sorrow, this grave gave up the mortal body it contained to the heavenly country. Eve became the mother of the human family, and is not man made after the divine image, convicted by her condemnation: Dust thou art, and unto dust thou shalt return? This tomb is more precious than the tabernacle of old, receiving the real and life-giving receptacle of the Lord, the heavenly table, not the loaves of proposition, but of heaven, not material fire, but her who contained the pure fire of the Godhead.
+
+[lesson-ii]
+# SOURCE: Supplement 1.pdf, p. 168-169 (Day 7 in the Octave of the Assumption, Lesson ii)
+This tomb is holier than the ark of Moses, blessed not with types and shadows, but the truth itself. It shewed forth the pure and golden urn, containing the heavenly manna, the living tablet, receiving the incarnate Word of God from the impress of the Holy Spirit, the golden censer of the supersubstantial word. It shewed forth her who conceived the divine fire embalming all creation. Let demons take to flight, and the thrice miserable Nestorius perish as the Egyptians of old, and their ruler Pharaoh, the younger, a cruel devastator. They were swallowed up in the abyss of blasphemy. Let us who are saved with dry feet, crossing the bitter waters of impiety, raise our voices to the Mother of God at her departure. Let Mary, personifying the Church, lead the joyful strain. Let the maidens of the spiritual Jerusalem go out in singing choirs. Let kings and judges, with rulers, youths, and maidens, young and old, proclaim the Mother of God, and all peoples and nations in their different ways and tongues sing a new song.
+
+[lesson-iii]
+# SOURCE: Supplement 1.pdf, p. 168-169 (Day 7 in the Octave of the Assumption, Lesson iii)
+Let the air resound with praise and instrument, and the sun gladden this day of salvation. Rejoice, O heavens, and may the clouds rain righteousness. Be glad, O divine Apostles, the chosen ones of God's flock, who seem to reach the highest visions, as lofty mountain tops. And you God's sheep, and his holy people, the flock of the Church, who look to the high mountains of perfection, be sad, for the Fountain of life, God's Mother, is dead. It was necessary that what was made of earth should return to earth, and thus be assumed to heaven. It was fitting that the earthly tenement should be cast off, as gold is purified, so that the flesh in death might become pure and immortal, and rise in shining immortality from the tomb.
+
+[responsory-i]
+@use proper/assumption-bvm/responsory-i
+
+[responsory-ii]
+@use proper/assumption-bvm/responsory-ii
+
+[responsory-iii]
+@use proper/assumption-bvm/responsory-iii

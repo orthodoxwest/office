@@ -9,3 +9,23 @@ As Jesus went * into the house of one of the chief Pharisees to eat bread on the
 [magnificat-antiphon]
 # SOURCE: monastic diurnal, pp. 437–438 (XVI Sunday after Pentecost)
 When thou art bidden to * a wedding, sit down in the lowest place; that he that bade thee may say unto thee, Friend, go up higher; then shalt thou have worship in the presence of them that sit at meat with thee, alleluia.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 658 (XVII Sunday after Trinity / XVI after Pentecost, Lesson ix)
+!Luke 14:1, 2
+As Jesus went into the house of one of the chief Pharisees to eat bread on the sabbath day, they watched him. And, behold there was a certain man before him which had the dropsy.
+
+~Homily by S. Ambrose, Bishop, Bk. 7 on Luke Ch. 14
+The man with the dropsy is cured, in whom an excessive bodily fluid was hampering the work of the soul and extinguishing the flame of the spirit. Then, while it is forbidden to take the highest places at a wedding feast, humility is taught, but it is taught gently, so that persuasion may take the place of harsh compulsion, reason may follow up the effects of persuasion, and correction emend the disposition.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 658–659 (XVII Sunday after Trinity / XVI after Pentecost, Lesson x)
+Kindliness is joined to humility as its neighbour, as it were. In the Lord's words, it is that which is to be given to the poor and infirm: for it is a form of avarice to show hospitality to those who are going to reward it. Finally, as a soldier who has served his time is given a reward as compensation for the good things that he has forgone: so he alone can attain unto the kingdom of heaven who has not been consumed with zeal for lower things and purchased for himself earthly possessions, since the Lord says: Sell that thou hast, and come and follow me.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 659 (XVII Sunday after Trinity / XVI after Pentecost, Lesson xi)
+Neither can he attain unto it who buys oxen, since Elijah slew those he had and gave them to the people: neither can he who marries a wife, for he is mindful of the things that are of the world, and not of those of God. Not that we disapprove of marriage, but virginity is a more honourable state; since the unmarried woman and the widow careth for the things of the Lord, that she may be holy both in body and in spirit.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 659–660 (XVII Sunday after Trinity / XVI after Pentecost, Lesson xii)
+But now that we are once more in agreement with the married, as we have already agreed with the widows, we are not afraid to hold that opinion, prevalent among many: we believe that there are three kinds of men shut out from partaking of that great supper: Gentiles, Jews and heretics. And therefore doth the Apostle tell us to flee from avarice, lest hindered after the manner of the Gentiles by wickedness, malice, and all uncleanness, we should be unable to attain unto the kingdom of heaven.

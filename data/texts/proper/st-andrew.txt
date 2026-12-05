@@ -110,3 +110,134 @@ One of the two * which followed the Lord was Andrew, Simon Peter's brother, alle
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 674 (S. Andrew, Lesson i)
+!Rom. 10:4-21
+For Christ is the end of the law for righteousness to every one that believeth. For Moses describeth the righteousness which is of the law, That the man which doeth those things shall live by them. But the righteousness which is of faith speaketh on this wise, Say not in thine heart, Who shall ascend into heaven? (that is, to bring Christ down from above:) or, Who shall descend into the deep? (that is, to bring up Christ again from the dead.) But what saith it? The word is nigh thee, even in thy mouth, and in thy heart: that is, the word of faith, which we preach; that if thou shalt confess with thy mouth the Lord Jesus, and shalt believe in thine heart that God hath raised him from the dead, thou shalt be saved.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 674 (S. Andrew, Responsory i)
+R. The Lord, walking by the sea of Galilee, saw Peter and Andrew casting a net into the sea, and he called them, saying: * Follow me, and I will make you fishers of men.
+V. For they were fishers, and he saith unto them.
+R. Follow me, and I will make you fishers of men.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 674-675 (S. Andrew, Lesson ii)
+For with the heart man believeth unto righteousness; and with the mouth confession is made unto salvation. For the scripture saith, Whosoever believeth on him shall not be ashamed. For there is no difference between the Jew and the Greek: for the same Lord over all is rich unto all that call upon him. For whosoever shall call upon the name of the Lord shall be saved.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 675 (S. Andrew, Responsory ii)
+R. As soon as blessed Andrew heard the voice of the Lord calling him, he left his nets, by which he was earning his living, * And followed him who gives the reward of eternal life.
+V. This is he who hung upon the cross for the love of Christ, and suffered for his law.
+R. And followed him who gives the reward of eternal life.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 675 (S. Andrew, Lesson iii)
+How then shall they call on him in whom they have not believed? and how shall they believe in him of whom they have not heard? and how shall they hear without a preacher? and how shall they preach, except they be sent? as it is written, How beautiful are the feet of them that preach the gospel of peace, and bring glad tidings of good things! But they have not all obeyed the gospel. For Esaias saith, Lord, who hath believed our report? So then faith cometh by hearing, and hearing, by the word of God.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 675 (S. Andrew, Responsory iii)
+R. Andrew the good teacher and friend of God was led to the cross, and when he beheld it afar off he cried: Hail, O Cross: * Receive the disciple of him who hung on thee, my master Christ.
+V. Hail, O Cross, hallowed by the body of Christ, and adorned by his members as though with pearls.
+R. Receive the disciple of him who hung on thee, my master Christ.
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 675 (S. Andrew, Lesson iv)
+But I say, Have they not heard? Yes verily, their sound went into all the earth, and their words unto the ends of the world. But I say, Did not Israel know? First Moses saith, I will provoke you to jealousy by them that are no people, and by a foolish nation I will anger you. But Esaias is very bold, and saith, I was found of them that sought me not; I was made manifest unto them that asked not after me. But to Israel he saith, All day long I have stretched forth my hands unto a disobedient and gainsaying people.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 675 (S. Andrew, Responsory iv)
+R. When blessed Andrew beheld the cross, he cried out and said: Hail, O Cross, how long hast thou looked for me? * Await me, as thou didst my Lord and Master.
+V. O goodly Cross, so long desired, and now made ready for my eager spirit.
+R. Await me, as thou didst my Lord and Master.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Await me, as thou didst my Lord and Master.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 676 (S. Andrew, Lesson v)
+Andrew the Apostle was born in Bethsaida, a town in Galilee. He was the brother of Peter and a disciple of John the Baptist. When he heard John’s words concerning Christ, Behold the Lamb of God, he followed Jesus, bringing his brother along with him. Later on, when Andrew and his brother were fishing in the sea of Galilee, Christ called both of them to be his first followers, before he chose the other disciples, with these words, Follow me, and I will make you fishers of men. And they straightway left their nets, and followed him. After the Lord’s Passion and Resurrection, Andrew went to Scythia the province assigned to him, to propagate the Christian faith; then he spread it through Epirus and Thrace. By his teaching and miracles he converted countless souls to God.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 676 (S. Andrew, Responsory v)
+R. The man of God was led away to be crucified, but the people cried with a loud voice, saying: * The innocent blood of this just person is condemned without a cause.
+V. And when they led him out to crucify him, all the people ran together, and cried, saying.
+R. The innocent blood of this just person is condemned without a cause.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 676-677 (S. Andrew, Lesson vi)
+Andrew then went to Patras in Achaia, and led many in that city to believe the Gospel truth. The pro-consul Ægeas opposed the preaching of the Gospel, and Andrew rebuked him boldly, for wishing to be acknowledged as a judge of men, while he was hindered by devils from recognizing Christ as the God and Judge of all men. Then Ægeas was enraged. Cease this talk of Christ, he said, for words such as these availed him nothing, since he was crucified by the Jews. Notwithstanding, Andrew continued to preach Christ fearlessly, that he gave himself up to be crucified for the salvation of mankind: Ægeas interrupted him with blasphemous words, and finally ordered him to look to himself and sacrifice to the gods. Andrew answered, I do offer sacrifice every day to Almighty God, who is the One true God; I offer on the altar, not the flesh of bulls, nor the blood of goats, but the spotless Lamb; and when all the faithful have partaken of his flesh, the Lamb that was sacrificed remains whole and living.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 677 (S. Andrew, Responsory vi)
+R. O goodly Cross, who hast received beauty and honour from the members of the Lord; take me from among men, and give me to my Master: * That through thee he may receive me, who through thee hath redeemed me.
+V. Blessed Andrew stretched forth his hands to heaven and prayed, saying:
+R. That through thee he may receive me, who through thee hath redeemed me.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 677 (S. Andrew, Lesson vii)
+Ægeas was inflamed with wrath at these words, and ordered Andrew to be cast into prison: the people would have speedily delivered him, had not he himself quietened the multitude, earnestly beseeching them not to hinder his approaching crown of martyrdom for which he so greatly longed. Therefore, after a short time had passed, he was brought before the tribunal. Ægeas could no longer bear Andrew’s extolling of the mysteries of the cross and his rebuking of his own wickedness, and gave orders that he was to be crucified, and to follow the death of Christ.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 677 (S. Andrew, Responsory vii)
+R. All day long I have stretched forth my hands upon the cross unto a disobedient and gainsaying people, * Which walketh in a way that is not good, but after their own sins.
+V. O Lord God, to whom vengeance belongeth, thou Lord God to whom vengeance belongeth, shew thyself: arise, thou Judge of the world, and reward the proud after their deserving.
+R. Which walketh in a way that is not good, but after their own sins.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 677 (S. Andrew, Lesson viii)
+Andrew was led to the place of martyrdom, and when from afar he saw the cross, he began to cry, O goodly Cross, that hast been honoured by the members of the Lord, so longed for and so dearly loved, ceaselessly sought after, and now made ready for my eager spirit: take me from among men, and give me to my Master; that through thee he may receive me, who through thee hath redeemed me. Thereupon he was fastened to the cross, on which he hung alive for two days, during which time he never ceased to preach the faith of Christ; whose death he had so ardently desired to imitate. All the priests and deacons of Achaia who wrote of Andrew’s passion testify that they had seen and heard those things that they recorded. His relics were first brought to Constantinople, during the reign of Constantine, and later transferred to Amalfi.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 677 (S. Andrew, Responsory viii)
+R. Blessed Andrew cried from the cross, saying: Lord Jesus Christ, good Master, * Suffer me not to be taken down from the cross, unless thou first receive my spirit.
+V. For thou art my defender, O Christ, into thy hands I commend my spirit.
+R. Suffer me not to be taken down from the cross, unless thou first receive my spirit.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Suffer me not to be taken down from the cross, unless thou first receive my spirit.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 678 (S. Andrew, Lesson ix)
+!Matt. 4:18
+Jesus, walking by the sea of Galilee, saw two brethren, Simon called Peter, and Andrew his brother, casting a net into the sea: for they were fishers.
+
+~Homily by S. Gregory the Great, Hom. 5 on the Gospels
+Ye have heard, beloved brethren, how at the sound of a single commandment Andrew and Peter left their nets and followed the Redeemer. Up to that time they had seen him work no miracles, had heard nothing from him concerning their future rewards: and yet at one word from the Lord they forgot all that they seemed to possess. How many of his miracles have we seen, with how many of his scourges have we been chastened, how many dire warnings have we been given, and yet we scorn to follow his call.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 678 (S. Andrew, Responsory ix)
+R. Holy Andrew prayed, looking up to heaven, and cried with a loud voice, saying: Thou art my God whom I have seen: suffer me not to be taken down by the unjust judge: * For now I know the virtue of thy sacred cross.
+V. Thou art Christ my Master, whom I have known, whom I have confessed; in this thing hear me.
+R. For now I know the virtue of thy sacred cross.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 678 (S. Andrew, Lesson x)
+He is now enthroned in heaven, he who now urges us to turn and follow him; he has now brought the necks of the Gentiles under the yoke of faith, he has now rased to the ground the glory of the world, which, by its crumbling ruins, proclaims the approach of the day of his dread judgment: and yet even now our proud minds will not freely give up the things that we lose daily despite ourselves.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 678 (S. Andrew, Responsory x)
+R. When Andrew saw the cross, he cried out, saying: O wondrous Cross, O beloved Cross, O Cross enlightening the world: * Receive a disciple of Christ, that through thee he may receive me, who through thee by death redeemed me.
+V. O goodly Cross, that hast been honoured by the members of the Lord.
+R. Receive a disciple of Christ, that through thee he may receive me, who through thee by death redeemed me.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 678-679 (S. Andrew, Lesson xi)
+Then what shall we have to say for ourselves, beloved brethren, on the day of judgment, we who are neither moved by commandments nor emended by stripes, from our love of worldly things? But perhaps one of you may say in his heart, What had either of these fishermen to lose by obeying the Lord’s voice, when they possessed practically nothing?
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 679 (S. Andrew, Responsory xi)
+R. This man shewed himself most gentle among his people, and full of holiness and grace. * This is he who prayeth most zealously for the people, and for this land.
+V. For the love that I had unto them, lo, they take now my contrary part, but I give myself unto prayer.
+R. This is he who prayeth most zealously for the people, and for this land.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 679 (S. Andrew, Lesson xii)
+But in this case, beloved brethren, we should consider their intention rather than their property. He leaves much who keeps nothing for himself: he leaves much, who, however little he may possess, abandons the whole of it. We both cling to the things that we have, and desire the things which we have not. Therefore Andrew and Peter forsook a great deal, when they both abandoned even the desire to possess.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 679 (S. Andrew, Responsory xii)
+R. The Lord loved Andrew who was as a sweet-smelling savour while he hung upon the cross; he found him worthy to be his Martyr, he whom he called to be his Apostle, while he was by the sea. * And therefore is he called the friend of God.
+V. Andrew, the servant of Christ, a worthy Apostle of God, was Peter’s brother and partaker in his passion.
+R. And therefore is he called the friend of God.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And therefore is he called the friend of God.

@@ -3,7 +3,9 @@
  * Served at /sw.js by the server, which stamps the version placeholder
  * below with a hash of the binary + data directory. A deploy that changes anything affecting
  * rendered pages therefore changes this file, reinstalls the worker, and
- * starts a fresh cache.
+ * starts a fresh cache. The pages the previous cache held are carried into it
+ * when the server says they are unchanged (fetchPage), so a deploy downloads
+ * only the pages it changed.
  *
  * Static assets are referenced with ?v=STAMP, a hash of each file's content
  * (the same URLs pages and style.css use; the server fills ASSET_STAMPS
@@ -144,11 +146,74 @@ function putIfOk(cache, req, resp) {
   return Promise.resolve(resp);
 }
 
+// fetchPage stores a page in this version's bucket. A copy that an earlier
+// version's bucket still holds (they are dropped only once the fortnight is
+// filled) is asked after by its ETag, whose second half names the page's
+// bytes: the server answers 304 Not Modified when a deploy left the page as it
+// was (etag.rs), and the copy is carried over rather than downloaded again.
+function fetchPage(cache, u) {
+  return caches.match(u).then(function (held) {
+    if (!held) {
+      return networkFetch(u).then(function (resp) {
+        return putIfOk(cache, u, resp);
+      });
+    }
+    return revalidate(new Request(u), held).then(function (resp) {
+      return resp.status === 304 ? cache.put(u, retagged(held, resp)) : putIfOk(cache, u, resp);
+    });
+  });
+}
+
+// retagged is a held copy under the tag a 304 gave it, as a 304 updates a
+// stored response's headers: a copy carried from an earlier build then names
+// this build's context, which the server answers before composing the page.
+function retagged(held, notModified) {
+  var tag = notModified.headers.get("ETag");
+  if (!tag) {
+    return held;
+  }
+  var headers = new Headers(held.headers);
+  headers.set("ETag", tag);
+  return new Response(held.body, { status: held.status, statusText: held.statusText, headers: headers });
+}
+
+// The buckets older than this version, which activate lists and the top-up
+// drops once their pages are carried over or fetched. Only buckets listed at
+// activation are dropped: an older worker still finishing a run must never
+// drop the bucket a newer one is installing.
+var OLD_BUCKETS_KEY = "/__old-buckets";
+
+function listOldBuckets() {
+  return caches.keys().then(function (names) {
+    var old = names.filter(function (name) {
+      return name !== CACHE && name !== META_CACHE;
+    });
+    return caches.open(META_CACHE).then(function (meta) {
+      return meta.put(OLD_BUCKETS_KEY, new Response(JSON.stringify({ version: VERSION, buckets: old })));
+    });
+  });
+}
+
+function dropOldBuckets() {
+  return caches.open(META_CACHE).then(function (meta) {
+    return meta.match(OLD_BUCKETS_KEY).then(function (resp) {
+      return resp ? resp.json() : null;
+    }).then(function (list) {
+      if (!list || list.version !== VERSION) {
+        return;
+      }
+      return Promise.all(list.buckets.map(function (name) {
+        return name !== CACHE ? caches.delete(name) : false;
+      })).then(function () {
+        return meta.delete(OLD_BUCKETS_KEY);
+      });
+    });
+  });
+}
+
 function precacheURLs(cache, urls) {
   return Promise.all(urls.map(function (u) {
-    return networkFetch(u).then(function (resp) {
-      return putIfOk(cache, u, resp);
-    }).catch(function () {
+    return fetchPage(cache, u).catch(function () {
       // Offline or transient failure during install: runtime path / next sync fills in.
     });
   }));
@@ -225,15 +290,10 @@ self.addEventListener("activate", function (event) {
   // Claim quickly; do not extend activate with the full 14-day precache (browsers
   // may kill long activate). precacheUpcoming is kicked fire-and-forget; the
   // page also posts {type:"precache"} after registration.
+  // The previous version's bucket stays until precacheUpcoming has carried
+  // its unchanged pages over (fetchPage), and is dropped when that run ends.
   event.waitUntil(
-    caches.keys().then(function (names) {
-      return Promise.all(names.map(function (name) {
-        if (name !== CACHE && name !== META_CACHE) {
-          return caches.delete(name);
-        }
-        return Promise.resolve(false);
-      }));
-    }).then(function () {
+    listOldBuckets().then(function () {
       return self.clients.claim();
     }).then(function () {
       precacheUpcoming();
@@ -457,8 +517,9 @@ function cacheFirst(req) {
 
 // staleWhileRevalidate serves a cached page immediately and refreshes it from
 // the network in the background. Safe for dated liturgical pages within a
-// versioned Cache bucket: activate deletes office-OLD on deploy, so HTML never
-// pairs with the previous deploy's CSS. Revalidation always uses cache:"reload"
+// versioned Cache bucket: only this version's bucket is read, and a page is
+// carried into it from an earlier one only when the server says its bytes are
+// unchanged, so HTML never pairs with the previous deploy's CSS. Revalidation always uses cache:"reload"
 // so a post-deploy HTML body is not re-poisoned from the browser HTTP cache.
 function staleWhileRevalidate(req, url) {
   return caches.open(CACHE).then(function (cache) {
@@ -470,8 +531,9 @@ function staleWhileRevalidate(req, url) {
 
     return cacheMatchFirst(cache, candidates).then(function (cached) {
       if (cached) {
+        var copy = cached.clone();
         revalidate(req, cached).then(function (resp) {
-          return putIfOk(cache, storeKey, resp);
+          return resp.status === 304 ? cache.put(storeKey, retagged(copy, resp)) : putIfOk(cache, storeKey, resp);
         }).catch(function () {});
         return cached;
       }
@@ -615,11 +677,7 @@ function fetchInBatches(cache, urls, batchSize) {
   var batch = urls.slice(0, batchSize);
   var rest = urls.slice(batchSize);
   return Promise.all(batch.map(function (u) {
-    return networkFetch(u).then(function (resp) {
-      if (resp.ok) {
-        return cache.put(u, resp);
-      }
-    }).catch(function () {
+    return fetchPage(cache, u).catch(function () {
       // Offline or transient failure: skip; next sync will retry.
     });
   })).then(function () {
@@ -669,7 +727,7 @@ function runPrecache() {
       return resp ? resp.text() : "";
     }).then(function (existing) {
       if (existing === stampValue) {
-        return;
+        return dropOldBuckets();
       }
       return caches.open(CACHE).then(function (cache) {
         var urls = [];
@@ -696,7 +754,7 @@ function runPrecache() {
         });
       }).then(function () {
         return meta.put(stampKey, new Response(stampValue));
-      });
+      }).then(dropOldBuckets);
     });
   });
 }

@@ -108,3 +108,7 @@
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 700-701 (S. Antony, Lesson iii)
+Antony was an Egyptian. One day he entered a church and heard the words of the Gospel, If thou wilt be perfect, go and sell that thou hast, and give to the poor; and these words seemed to be addressed so directly to himself that he felt compelled to obey, as though to Christ himself. He therefore sold his family possessions, gave the money to the poor, and retired to the vast Egyptian desert. He was inflamed with such zeal for the cultivation of the virtues that, whenever he saw anyone performing a praiseworthy action, he immediately strove to imitate him. There was no one more continent than he, no one more instant in prayer. Many people throughout the land of Egypt were possessed by devils, and they were restored by the mere invoking of Antony's name, so greatly did demons fear him. He won innumerable disciples who followed the Rule that he instituted, and at last, illustrious with sanctity and the glory of miracles, he ended his life at the age of one hundred and five, on the seventeenth of January.

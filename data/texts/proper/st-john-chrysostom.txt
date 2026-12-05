@@ -186,3 +186,7 @@ We beseech thee, O Lord, let thy heavenly grace continually increase thy Church:
 #
 # [psalm-antiphon-5-first-vespers]
 # I Vespers override for psalm antiphon 5.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 714 (S. John Chrysostom, Lesson iii)
+John of Antioch was known as Chrysostom, or Golden-mouthed, because of his flowing eloquence. He became a priest of the Church at Antioch, and later, on the death of Nectarius, the emperor Arcadius entrusted him with the care of the Church at Constantinople, against his will. On taking up his duties he attacked the immoral behaviour and licentious customs of the nobility with great vehemence, and consequently drew upon himself the ill-will and malignity of many of them. He incurred the particular hatred of the empress Eudoxia, because he reproved her for exacting money from one widow, Callitropa, and lands from another. So John was driven into exile, and as he went, all the poor and needy and widows in the land mourned his banishment as though they had lost their own father. The degree of his sufferings is hard to believe, and so is the great number of souls that he converted to belief in Jesus Christ. He is famous for the number, spirituality, and grandeur of his homilies and other writings. He surrendered his soul to God on the fourteenth of September, and his body was later transferred to the Vatican Basilica.

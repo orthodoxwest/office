@@ -13,3 +13,40 @@ If thou bring * thy gift to the altar, and there rememberest that thy brother ha
 [magnificat-antiphon-first]
 # SOURCE: Antiphons on the Magnificat for Saturday Vespers Throughout the Year.docx, p. 2 (Montest Gelboe)
 Ye mountains * of Gilboa, let there be neither dew nor rain upon you; for there the shield of the mighty is vilely cast away, the shield of Saul, as though he had not been anointed with oil. How are the mighty fallen in the midst of the battle! Jonathan was slain upon thy high places! Saul and Jonathan were lovely and exceeding pleasant in their lives, and in their death they were not divided.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, pp. 561-562 (IV Sunday after Trinity / V after Pentecost, Lesson v)
+~From the Book of Morals by S. Gregory the Great, Bk. 4, Preface
+How is it that David, who to those that rewarded him evil, returned it not again, upon Saul and Jonathan falling in battle, curses the mountains of Gilboa in the following words, Ye mountains of Gilboa, let there be no dew, neither let there be rain upon you, nor fields of offerings; for there the shield of Saul is vilely cast away, as though he had not been anointed with oil?
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 561-562 (IV Sunday after Trinity / V after Pentecost, Lesson vi)
+How is it that Jeremiah, seeing that his preaching was hindered by the hardness of his hearers, utters a curse, saying, Cursed be the man who brought tidings to my father, saying, A man child is born unto thee: what then did the mountains of Gilboa offend when Saul died, that neither dew nor rain should fall on them, and that the words of his sentence against them should make them barren of all produce of verdure?
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 561-562 (IV Sunday after Trinity / V after Pentecost, Lesson vii)
+Why, forasmuch as Gilboa is by interpretation, Running down, while by Saul's anointing and dying the death of our Mediator is set forth, by the mountains of Gilboa we have no unfit representation of the uplifted hearts of the Jews, who, while they let themselves run down in the pursuit of the desires of this world, were involved in the death of Christ, that is, of the Anointed. And because among them the anointed King dies the death of the body, they too are left dry of all the dew of grace.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 561-562 (IV Sunday after Trinity / V after Pentecost, Lesson viii)
+It is well said of the Jews that they cannot be fields of first-fruits. For the high minds of the Hebrews bear no first-fruits: in that at the coming of our Redeemer, persisting for the most part in unfaithfulness, they would not follow the first beginnings of the faith; for Holy Church, which for her first-fruits was enriched with the multitude of the Gentiles, scarcely at the end of the world will receive into her bosom the Jews whom she may find, and gathering none but the last, will put them as the remnant of her fruits.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, pp. 642-643 (VI Sunday after Trinity / V after Pentecost, Lesson ix)
+!Matt. 5:20
+Jesus said unto his disciples: Except your righteousness shall exceed the righteousness of the scribes
+
+~Homily by S. Augustine, Bishop, On the Sermon on the Mount, Bk. 1 Ch. 9
+The righteousness of the Pharisees is, that they shall not kill; the righteousness of those who are destined to enter into the kingdom of God, that they shall not be angry without a cause. The least commandment, therefore, is not to kill; and whosoever shall break that, shall be called least in the kingdom of heaven; but whosoever shall fulfil that commandment not to kill, will not, as a necessary consequence, be great and meet for the kingdom of heaven, but yet he ascends a certain step. He will be perfected, however, if he be not angry without a cause; and if he shall do this he will be much further removed from murder.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, pp. 642-643 (VI Sunday after Trinity / V after Pentecost, Lesson x)
+Therefore he who teaches that we should not be angry does not break the law that we should not kill, but fulfils it; so that we preserve our innocence both outwardly while we do not kill, and in our heart when we are not angry. There is therefore a gradation in the sins referred to, so that first one is angry, and keeps that feeling unexpressed in his heart; but if now that emotion shall draw forth an exclamation of anger not having any definite meaning, but giving evidence of that feeling of the mind by the very fact of the outbreak wherewith he is assailed with whom one is angry, this is certainly more than if the rising anger were restrained by silence.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 642-643 (VI Sunday after Trinity / V after Pentecost, Lesson xi)
+But if there is heard not merely an exclamation of anger, but also a word by which the party using it now indicates and signifies a distinct censure of him against whom it is directed, who doubts but that it is something more than if merely an exclamation were uttered?
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 642-643 (VI Sunday after Trinity / V after Pentecost, Lesson xii)
+Look now also at the three degrees of liability: to the judgment, to the council, to the gehenna of fire. For in the judgment an opportunity is still given for defence. In the council, however, although there is wont to be a judgment, yet because the very fact of a distinction being made compels us to acknowledge that there is a certain difference in this passage: the pronouncing of the sentence seems to belong to the council, inasmuch as it is not now the case of the accused himself that is in question, whether he is to be condemned or not, but a conferring with one another on the part of those who judge to what punishment they ought to condemn him, who, it is clear, is to be condemned. The gehenna of fire, though, does not treat as a doubtful matter either the condemnation, like the judgment, or the punishment of him who is condemned, like the council; for in the gehenna of fire both the condemnation and the punishment of him who is condemned are certain.

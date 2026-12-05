@@ -115,3 +115,66 @@ R. Because God hath blessed thee for ever.
 
 [hymn-vespers]
 @use commons/virgin/hymn-lauds
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 84* (Common of Virgins, For a Virgin not a Martyr, Responsory i)
+R. Come, O thou my chosen one, and I will set my throne within thee: * For the King hath had pleasure in thy beauty.
+V. In thy grace and in thy beauty, go forth, ride prosperously, and reign.
+R. For the King hath had pleasure in thy beauty.
+
+[responsory-ii]
+@use commons/virgin-martyr/responsory-ii
+
+[responsory-iii]
+@use commons/virgin-martyr/responsory-iii
+
+[responsory-iv]
+@use commons/virgin-martyr/responsory-iv
+
+[responsory-v]
+@use commons/virgin-martyr/responsory-v
+
+[responsory-vi]
+@use commons/virgin-martyr/responsory-vi
+
+[responsory-vii]
+@use commons/virgin-martyr/responsory-vii
+
+[responsory-viii]
+@use commons/virgin-martyr/responsory-viii
+
+[responsory-ix]
+@use commons/virgin-martyr/responsory-ix
+
+[responsory-x]
+@use commons/virgin-martyr/responsory-x
+
+[responsory-xi]
+@use commons/virgin-martyr/responsory-xi
+
+[responsory-xii]
+@use commons/virgin-martyr/responsory-xii
+
+[lesson-v]
+@use commons/virgin-martyr/lesson-v
+
+[lesson-vi]
+@use commons/virgin-martyr/lesson-vi
+
+[lesson-vii]
+@use commons/virgin-martyr/lesson-vii
+
+[lesson-viii]
+@use commons/virgin-martyr/lesson-viii
+
+[lesson-ix]
+@use commons/virgin-martyr/lesson-ix
+
+[lesson-x]
+@use commons/virgin-martyr/lesson-x
+
+[lesson-xi]
+@use commons/virgin-martyr/lesson-xi
+
+[lesson-xii]
+@use commons/virgin-martyr/lesson-xii

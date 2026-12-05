@@ -200,3 +200,110 @@ Thou art Peter, * and upon this rock I will build my Church.
 #
 # [psalm-antiphon-5-first-vespers]
 # I Vespers override for psalm antiphon 5.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 923 (S. Peter's Chains, Lesson i)
+!Acts 12:1-11
+Herod the king stretched forth his hands to vex certain of the church. And he killed James the brother of John with the sword. And because he saw it pleased the Jews, he proceeded further to take Peter also. (Then were the days of unleavened bread.) And when he had apprehended him, he put him in prison, and delivered him to four quaternions of soldiers to keep him; intending after Easter to bring him forth to the people.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 923-924 (S. Peter's Chains, Lesson ii)
+Peter therefore was kept in prison: but prayer was made without ceasing of the church unto God for him. And when Herod would have brought him forth, the same night Peter was sleeping between two soldiers, bound with two chains: and the keepers before the door kept the prison. And, behold, the angel of the Lord came upon him, and a light shined in the prison: and he smote Peter on the side, and raised him up, saying, Arise up quickly. And his chains fell off from his hands.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 924 (S. Peter's Chains, Lesson iii)
+And the angel said unto him, Gird thyself, and bind on thy sandals. And so he did. And he saith unto him, Cast thy garment about thee, and follow me. And he went out, and followed him; and wist not that it was true which was done by the angel; but thought he saw a vision.
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 924 (S. Peter's Chains, Lesson iv)
+When they were past the first and the second ward, they came unto the iron gate that leadeth unto the city; which opened to them of his own accord: and they went out, and passed on through one street; and forthwith the angel departed from him. And when Peter was come to himself, he said, Now I know of a surety, that the Lord hath sent his angel, and hath delivered me out of the hand of Herod, and from all the expectation of the people of the Jews.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 924 (S. Peter's Chains, Lesson v)
+During the reign of Theodosius the Younger, his wife came to Jerusalem to fulfil a vow, and was there presented with many gifts. Foremost among these was an iron chain adorned with gold and precious stones, which was declared to be the very one with which Peter the Apostle had been bound by Herod.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 924 (S. Peter's Chains, Lesson vi)
+Eudocia piously venerated this chain, and sent it to Rome to her daughter Eudoxia, who brought it to the Pope. He in turn showed her another chain by which the Apostle had been bound at the time of Nero. When the Pope placed the Roman chain together with the one that had been brought from Jerusalem, it came about that the two twined together in such a way that they seemed to be no longer two chains, but a single one made by the same workman.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 924 (S. Peter's Chains, Lesson vii)
+Because of this miracle the chains began to be held in such honour that a church was dedicated on the Esquiline under the name of S. Peter in Chains and with the title of Eudoxia, and the dedication was celebrated on the first of August. From thenceforth the honours that had previously been given to the celebration of a heathen festival began to be given to Peter’s chains, at the touch of which diseases were healed and demons put to flight.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 924-925 (S. Peter's Chains, Lesson viii)
+Thus it came about, that in the year of man’s salvation 969 there was a certain attendant in the household of the emperor Otto who was possessed by an unclean spirit so that he tore himself with his teeth. But at the emperor’s command he was taken to Pope John who touched his neck with the holy chains, and the unclean spirit broke forth and left the man free; and from thenceforth devotion to the holy chains was spread through the City.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 925 (S. Peter's Chains, Lesson ix)
+!Matt. 16:13
+When Jesus came into the coasts of Cæsarea Philippi, he asked his disciples, saying, Whom do men say that I the Son of man am?
+
+~Homily by S. Augustine, Bishop, Sermon 103: On the Birthday of the Apostles Peter & Paul
+Peter alone among the Apostles was found worthy to hear: And I say unto thee, That thou art Peter, and upon this rock I will build my church. Truly, he was worthy, when the people were to be built up into the household of God, to be the foundation stone, the sustaining pillar, the key to the kingdom.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 925 (S. Peter's Chains, Lesson x)
+Concerning this, the divine Word says, And they brought forth their sick, that at least the shadow of Peter passing by might overshadow them. If the shadow of his body could give aid then, how much more shall his fulness of power now bestow? If the breath of air as he passed by was profitable to suppliants then, how much greater shall be the grace now that he abides?
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 925 (S. Peter's Chains, Lesson xi)
+Deservedly is the iron of those penal chains esteemed more precious than gold throughout Christ’s Church. If his passing shadow was health-giving, how much greater will be his binding chains? If the vain appearance of an empty shadow was able to possess such saving power, how much more must the chains with which he suffered, as their iron sunk into his holy limbs, have availed to draw healthgiving power from his body?
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 925 (S. Peter's Chains, Lesson xii)
+If he was so mighty to aid those who called upon him before his martyrdom, how much more powerful is he after his triumph? Happy were those chains, which were to be changed from bonds and fetters into a crown, which, as they touched the Apostle, made him a martyr! Happy chains, which sent their prisoner even unto the cross of Christ, which were chains, not of condemnation, but of consecration!
+
+[responsory-i]
+@use proper/ss-peter-paul/responsory-i
+
+[responsory-ii]
+@use proper/ss-peter-paul/responsory-ii
+
+[responsory-iii]
+@use proper/ss-peter-paul/responsory-iii
+
+[responsory-iv]
+@use proper/ss-peter-paul/responsory-iv
+
+[responsory-v]
+@use proper/ss-peter-paul/responsory-v
+
+[responsory-vi]
+@use proper/ss-peter-paul/responsory-vi
+
+[responsory-vii]
+@use proper/ss-peter-paul/responsory-vii
+
+[responsory-viii]
+@use proper/ss-peter-paul/responsory-viii
+
+[responsory-ix]
+@use proper/ss-peter-paul/responsory-ix
+
+[responsory-x]
+@use proper/ss-peter-paul/responsory-x
+
+[responsory-xi]
+@use proper/ss-peter-paul/responsory-xi
+
+[responsory-xii]
+@use proper/ss-peter-paul/responsory-xii
+
+[hymn-matins]
+# SOURCE: St. Benedict Breviary.pdf, p. 923 (S. Peter's Chains, Hymn)
+Quodcumque vinclis
+
+Whate'er thou bindest here on earth in punishment
+Likewise remaineth firmly bound in paradise;
+What thou dost loosen here by thine authority
+Over the heavens ever hath its liberty:
+When this world endeth, thou shalt judge eternally.
+
+Glory, O Father, be to thee eternally;
+Grace and dominion to the Son adorable;
+Unto the Spirit, honour and authority;
+Praise to the holy undivided Trinity,
+Praise everlasting through the ages infinite.
+
+Amen.

@@ -9,3 +9,23 @@ For she said within herself, * If I may but touch the hem of his garment, I shal
 [magnificat-antiphon]
 # SOURCE: monastic diurnal, p. 441 (XXIII Sunday after Pentecost)
 But Jesus turned him about, * and when he saw her, he said, Daughter, be of good comfort; thy faith hath made thee whole, alleluia.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 669 (XXIV Sunday after Trinity / XXIII after Pentecost, Lesson ix)
+!Matt. 9:18
+While Jesus spake these things unto John's disciples, behold, there came a certain ruler, and worshipped him, saying, My daughter is even now dead.
+
+~Homily by S. Jerome, Priest, Bk. 1, Comm. on Matt. 9
+The eighth miracle took place when the ruler, who did not wish to be excluded from the mystery of the true circumcision, asked that his daughter might be raised to life. But the woman with an issue of blood made her way in, and her cure takes the eighth place. Thus, the ruler's daughter, prevented from being the eighth, becomes the ninth, in accordance with the words of the psalm: Ethiopia shall soon stretch out her hands unto God. And again, When the fulness of the Gentiles be come in, then shall all Israel be saved.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 669–670 (XXIV Sunday after Trinity / XXIII after Pentecost, Lesson x)
+And, behold, a woman which was diseased with an issue of blood twelve years, came behind him, and touched the hem of his garment. In the Gospel according to Luke it is written that the ruler's daughter was twelve years old. Observe, therefore, that the time since the disease first came upon this woman, that is, the Gentile people, corresponds with the time that the Jewish nation had been living in faith. For sin is not apparent unless it is compared with virtue.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 670 (XXIV Sunday after Trinity / XXIII after Pentecost, Lesson xi)
+Now this woman with the issue of blood did not come to the Lord when he was in a house or in a city, because according to the law she was not allowed in the cities; but she came up to him in the road, when he was walking along; thus one was healed while he was on his way to another.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 670 (XXIV Sunday after Trinity / XXIII after Pentecost, Lesson xii)
+Whence the Apostles also say: It was necessary that the word of God should have been spoken to you: but seeing ye judge yourselves unworthy of everlasting life, lo, we turn to the Gentiles.

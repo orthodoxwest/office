@@ -6,3 +6,127 @@ Let the example of thine household, * O Lord, give light to the dark ways of thi
 [magnificat-antiphon]
 # SOURCE: monastic diurnal Holy Family supplement, at II Vespers (Ant. on Mag.)
 But Mary * kept all these things in her heart, and did ponder them.
+
+[responsory-i]
+# SOURCE: Supplement 1.pdf, p. 12 (The Holy Family, Responsory i)
+R. Our God did shew himself upon earth, * And held converse with men.
+V. He hath found out all the way of knowledge, and hath given it unto Jacob his servant.
+R. And held converse with men.
+
+[responsory-ii]
+# SOURCE: Supplement 1.pdf, p. 13 (The Holy Family, Responsory ii)
+R. Blessed are they that live * In thy House, O Lord.
+V. They shall praise thee for ever and ever.
+R. In thy House, O Lord.
+
+[responsory-iii]
+# SOURCE: Supplement 1.pdf, p. 13 (The Holy Family, Responsory iii)
+R. Jesus went down with them and came to Nazareth: * And was subject unto them.
+V. He increased in wisdom and stature, and in favor with God and man.
+R. And was subject unto them.
+
+[responsory-iv]
+# SOURCE: Supplement 1.pdf, p. 13 (The Holy Family, Responsory iv)
+R. In all things it behoved him to be made like unto his brethren. * That he might be merciful.
+V. Though he was the Son of God yet learned he obedience by the things which he suffered.
+R. That he might be merciful.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. That he might be merciful.
+
+[responsory-v]
+# SOURCE: Supplement 1.pdf, p. 14 (The Holy Family, Responsory v)
+R. As for me, I am poor and needy: * But the Lord careth for me.
+V. Thou shalt eat the labors of thine hands; blessed art thou, and happy shalt thou be.
+R. But the Lord careth for me.
+
+[responsory-vi]
+# SOURCE: Supplement 1.pdf, pp. 14-15 (The Holy Family, Responsory vi)
+R. And the Mother of Jesus said unto him: Son, why hast thou thus dealt with us? * Behold, thy father and I have sought thee sorrowing.
+V. And he said unto them: How is it that ye sought me? Wist ye not that I must be about my Father's business?
+R. Behold, thy father and I have sought thee sorrowing.
+
+[responsory-vii]
+# SOURCE: Supplement 1.pdf, p. 15 (The Holy Family, Responsory vii)
+R. The foxes have holes, and the birds of the air have nests: * But the Son of Man hath not where to lay his head.
+V. I am poor and needy, and in agony from my youth up.
+R. But the Son of Man hath not where to lay his head.
+
+[responsory-viii]
+# SOURCE: Supplement 1.pdf, pp. 15-16 (The Holy Family, Responsory viii)
+R. Being in the form of God, he made himself of no reputation: * And he took upon him the form of a servant.
+V. He humbled himself, and became obedient, even unto death.
+R. And he took upon him the form of a servant.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And he took upon him the form of a servant.
+
+[responsory-ix]
+# SOURCE: Supplement 1.pdf, p. 16 (The Holy Family, Responsory ix)
+R. Verily, thou art a King that hidest thyself, * O God of Israel, the Saviour.
+V. Thou teachest man knowledge.
+R. O God of Israel, the Saviour.
+
+[responsory-x]
+# SOURCE: Supplement 1.pdf, p. 16 (The Holy Family, Responsory x)
+R. The Virgin Mother knew not a man, and brought forth without travailing. * The Saviour of the world and very King of Angels was suckled at her heaven-filled breast.
+V. The humble home of the lowly heart becomes the temple of God; she in her womb conceived the Son.
+R. The Saviour of the world and very King of Angels was suckled at her heaven-filled breast.
+
+[responsory-xi]
+# SOURCE: Supplement 1.pdf, p. 16 (The Holy Family, Responsory xi)
+R. Rejoice with me, all ye that love the Lord, for although I was lowly I pleased the Most High. * And from my womb I have brought forth God and man.
+V. All generations shall call me blessed, for the Lord hath regarded the lowliness of his handmaiden.
+R. And from my womb I have brought forth God and man.
+
+[responsory-xii]
+# SOURCE: Supplement 1.pdf, p. 16 (The Holy Family, Responsory xii)
+R. As by one man's disobedience many were made sinners, * So by the obedience of one Man shall many be made righteous.
+V. He came to Nazareth and was subject unto them.
+R. So by the obedience of one Man shall many be made righteous.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. So by the obedience of one Man shall many be made righteous.
+
+[lesson-i]
+# SOURCE: Supplement 1.pdf, p. 12 (The Holy Family, Lesson I)
+!Col. 3:12-16
+Brethren: Put on therefore, as the elect of God, holy and beloved, bowels of mercies, kindness, humbleness of mind, meekness, longsuffering; forbearing one another, and forgiving one another, if any man have a quarrel against any: even as Christ forgave you, so also do ye. And above all these things put on charity, which is the bond of perfectness. And let the peace of God rule in your hearts, to the which also ye are called in one body; and be ye thankful.
+
+[lesson-ii]
+# SOURCE: Supplement 1.pdf, p. 12 (The Holy Family, Lesson II)
+Let the word of Christ dwell in you richly in all wisdom; teaching and admonishing one another in psalms and hymns and spiritual songs, singing with grace in your hearts to the Lord. And whatsoever ye do in word or deed, do all in the Name of the Lord Jesus, giving thanks to God and the Father by him.
+
+[lesson-iii]
+# SOURCE: Supplement 1.pdf, p. 13 (The Holy Family, Lesson III)
+Wives, submit yourselves unto your own husbands, as it is fit in the Lord. Husbands, love your wives, and be not bitter against them. Children, obey your parents in all things: for this is well pleasing unto the Lord. Fathers, provoke not your children to anger, lest they be discouraged. Servants, obey in all things your masters according to the flesh; not with eyeservice, as men pleasers; but in singleness of heart, fearing God.
+
+[lesson-iv]
+# SOURCE: Supplement 1.pdf, p. 13 (The Holy Family, Lesson IV)
+And whatsoever ye do, do it heartily, as to the Lord, and not unto men; knowing that of the Lord ye shall receive the reward of the inheritance: for ye serve the Lord Christ. But he that doeth wrong shall receive for the wrong which he hath done: and there is no respect of persons. Masters, give unto your servants that which is just and equal; knowing that ye also have a Master in heaven. Continue in prayer and watch in the same with thanksgiving.
+
+[lesson-v]
+# SOURCE: Supplement 1.pdf, p. 14 (The Holy Family, Lesson V)
+~From a Sermon by Saint Augustine the Bishop
+The Angel did not speak falsely when he said to Joseph: Fear not to take unto thee Mary thy wife. She is called wife because of the mutual confidence established between them at the time of her espousal, although he had not known her carnally, nor was he ever so to do. And the name of wife was not lost or rendered untrue because there had not been any carnal intercourse and would not be in the future. She was, in fact, The Virgin; and therefore she was holier and a more wonderful source of joy to her husband just because she became a mother without a man's intervention. Thus he knew her to be like unto himself in faithfulness, unlike him as regards her offspring. On account of his faithful union, both of them merited the name of Christ's parents.
+
+[lesson-vi]
+# SOURCE: Supplement 1.pdf, p. 14 (The Holy Family, Lesson VI)
+And not only is Mary called his Mother, but Joseph also is called his father, as being the husband of his Mother, not according to the flesh, but according to the spirit. But even though he was a father only in spirit, whilst she was Mother according to the flesh, yet they both were the parents of his humility, not of his glory; of his infirmity, not of his divinity. For the Gospel doth not lie, when it saith: And Joseph and his Mother marveled at those things which were spoken of him. And in another place: His parents went to Jerusalem every year. And a little further on: And his Mother said unto him; Son, why hast thou thus dealt with us? behold thy father and I have sought thee sorrowing. But, to shew that, apart from them, he had a Father who begat him without a mother, he answered them: How is it that ye sought me? Wist ye not that I must be about my Father's business?
+
+[lesson-vii]
+# SOURCE: Supplement 1.pdf, p. 15 (The Holy Family, Lesson VII)
+And lest anyone might think that by these words he denied his parents, the Evangelist immediately addeth: And they understood the saying which he spake unto them; and he went down with them, and came to Nazareth, and was subject unto them. To whom was he subject but to his parents? And who was thus subject but Jesus Christ, who, being in the form of God, thought it not robbery to be equal to God? Why therefore was he subject to them who were so far below the form of God, except that he humbled himself, taking upon himself the form of a servant, of which form they were the parents? But truly, neither of them would have attained unto the parenthood of this form of a servant, except they had become respectively husband and wife, albeit without any carnal intercourse.
+
+[lesson-viii]
+# SOURCE: Supplement 1.pdf, p. 15 (The Holy Family, Lesson VIII)
+And hence, when the ancestors of Christ are recounted in direct line of succession, the genealogy was fittingly traced down to Joseph. Otherwise, it would have been a slur upon the male sex, which is wont to be accorded the greater dignity. At the same time the truth did not suffer, for both Joseph and Mary were of the seed of David, from which it was prophesied that Christ should come. Note how thus all the good things of marriage are found in these parents of Christ: offspring, fidelity, the marriage bond. The offspring we know, was the Lord Jesus himself; their fidelity is proved because there was no adultery; the marriage bond, because there was no divorce.
+
+[lesson-ix]
+@use proper/epiphany-sunday-within-octave/lesson-ix
+
+[lesson-x]
+@use proper/epiphany-sunday-within-octave/lesson-x
+
+[lesson-xi]
+@use proper/epiphany-sunday-within-octave/lesson-xi
+
+[lesson-xii]
+@use proper/epiphany-sunday-within-octave/lesson-xii

@@ -1,0 +1,28 @@
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 466 (Saturday within the Octave of the Ascension, Lesson i)
+!Mark 16:14-20
+Jesus appeared unto the eleven as they sat at meat, and upbraided them with their unbelief and hardness of heart, because they believed not them which had seen him after he was risen.
+
+~Homily by S. Gregory the Great (Hom. 29 on the Gospels)
+
+And these signs shall follow them that believe; in my name shall they cast out devils; they shall speak with new tongues; they shall take up serpents; and if they drink any deadly thing, it shall not hurt them; they shall lay hands on the sick, and they shall recover. These signs do not follow us now, but should that make us any less believing? They were necessary at the time of the dawn of the Church, for it was necessary then for great numbers to be brought to believe, so that the Faith might grow, and so they were nourished by miracles. It is like planting trees: at first we continuously water them, until we find that they have taken root, and then, when the roots are firm, we cease watering; or, as Paul says, Wherefore tongues are for a sign, not to them that believe, but to them that believe not.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 466 (Saturday within the Octave of the Ascension, Lesson ii)
+There is yet greater depth to be plumbed in these signs and wonders. In our own times Holy Church works spiritually each day that which in apostolic times was done bodily. For when her priests are endowed with the grace of exorcism and lay hands upon believers whose souls are vexed by evil spirits, what else are they doing but casting out devils? And when the faithful forsake their worldly conversation and sing of Divine Mysteries, and show forth the praise and power of their Maker, what else are they doing but speaking with new tongues? Others, when they bear away the malice from the hearts of their fellows, with entreaties supplemented by their own good example, do indeed take up serpents.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 466-467 (Saturday within the Octave of the Ascension, Lesson iii)
+Others, when they hear poisonous suggestions and are in no wise tempted to follow after evil works, are then drinking a deadly thing, but it does not hurt them. Those who run to assist their neighbour whenever they see his piety weaken, and strengthen him by the example of their own good deeds: what else are they doing but laying their hands on the sick so that they recover? Undoubtedly these are the greater miracles, since they are spiritual ones, and they are so much the greater, in that they raise up not merely the body, but the very soul.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 466 (Saturday within the Octave of the Ascension, Responsory i: R. ix of the Feast)
+@use proper/ascension/responsory-ix
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 466 (Saturday within the Octave of the Ascension, Responsory ii: R. x of the Feast)
+@use proper/ascension/responsory-x
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 466 (Saturday within the Octave of the Ascension, Responsory iii: R. xi of the Feast)
+@use proper/ascension/responsory-xi

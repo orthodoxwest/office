@@ -273,6 +273,9 @@ final class SnapshotTests: XCTestCase {
         let format = UIGraphicsImageRendererFormat()
         format.scale = screenScale
         format.opaque = true
+        // Pin 8-bit sRGB instead of .automatic so wide-gamut simulators (iPad Pro Display P3)
+        // never switch backing color space between runs (#1052).
+        format.preferredRange = .standard
         let renderer = UIGraphicsImageRenderer(size: screenSize, format: format)
         var drawn = false
         let image = renderer.image { _ in

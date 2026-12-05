@@ -98,3 +98,118 @@ R. Thanks be to God.
 [lauds-psalmody]
 # SOURCE: Monastic Diurnal p. 382 (Lauds psalmody)
 @use psalmody/lauds/festal
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 440 (IV Sunday after Easter, Responsory i)
+R. If I forget thee, alleluia, let my right hand forget her cunning: * If I do not remember thee, let my tongue cleave to the roof of my mouth, alleluia, alleluia.
+V. By the waters of Babylon we sat down and wept, when we remembered thee, O Sion.
+R. If I do not remember thee, let my tongue cleave to the roof of my mouth, alleluia, alleluia.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 440 (IV Sunday after Easter, Responsory ii)
+R. The waters saw thee, O God, the waters saw thee, and were afraid: * The clouds poured out water, the air thundered, alleluia, alleluia, alleluia.
+V. The lightnings shone upon the ground, the earth was moved, and shook withal.
+R. The clouds poured out water, the air thundered, alleluia, alleluia, alleluia.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 440 (IV Sunday after Easter, Responsory iii)
+R. And I will declare thy name unto my brethren, alleluia: * In the midst of the congregation will I praise thee, alleluia, alleluia.
+V. I will give thanks unto thee, O Lord, among the people: and I will sing unto thee among the nations.
+R. In the midst of the congregation will I praise thee, alleluia, alleluia.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 440 (IV Sunday after Easter, Responsory iv)
+R. Let them give thanks, alleluia, * To the Lord, alleluia, alleluia.
+V. Who hath redeemed them, and delivered them from the hand of the enemy.
+R. To the Lord, alleluia, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. To the Lord, alleluia, alleluia.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 441 (IV Sunday after Easter, Lesson v; From the Treatise by S. Cyprian, Bishop and Martyr, On the Benefit of Patience)
+~From the Treatise by S. Cyprian, Bishop and Martyr, On the Benefit of Patience
+Having to speak of patience, dearest brethren, and to set forth its fruits and blessings, how can I better begin, than by saying that I feel your patience to be necessary, even for this present hearing of me? Since now to hear me and learn of me cannot be done without patience. For it is then that wholesome words and reasoning are received with true profit, when the things spoken are listened to with patience. Nor do I find, dearest brethren, among the other paths of heavenly discipline, in which the school of our hope and faith is guided to the attainment of divine rewards, anything more excellent either for the aid of good living, or for the increase of glory, than that we who have attached ourselves to the precepts of the Lord, in the obedience of fear and devotion, should specially, in all carefulness, watch unto patience.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 441 (IV Sunday after Easter, Responsory v)
+R. Give thanks, O Israel, unto God the Lord in the congregations, alleluia: * From the ground of the heart, alleluia, alleluia.
+V. Sing praises unto the honour of his Name, make his praise to be glorious.
+R. From the ground of the heart, alleluia, alleluia.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 441 (IV Sunday after Easter, Lesson vi)
+Of this indeed philosophers profess a pursuit, but in them patience is as false, as their wisdom is false. For how can he be either wise or patient, who knows not that wisdom and patience which is of God? But for us, dearest brethren, who are philosophers not in words but in deeds; who profess wisdom not in garb but in truth, who are acquainted rather with the experience of virtues than with their boast, and who do not speak great things, but who live them; let us, as servants and worshippers of God, shew that patience in spiritual submission which we learn by heavenly instructions.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 441 (IV Sunday after Easter, Responsory vi)
+R. With my whole heart, alleluia, have I sought thee, alleluia: * O let me not go wrong out of thy commandments, alleluia, alleluia.
+V. Blessed art thou, O Lord, O teach me thy statutes.
+R. O let me not go wrong out of thy commandments, alleluia, alleluia.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 441 (IV Sunday after Easter, Lesson vii)
+For this virtue is common to us with God. Patience begins from him, from him its brightness and dignity take their source. The origin and greatness of patience proceeds from God its Author. Man ought to love that thing which is dear to God. The divine Majesty in loving that which is good, commends it. If God is our Lord and Father, let us follow after the patience of him who is both Lord to us and Father, for it belongs to servants to be obedient, and it becomes not children to be degenerate.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 441 (IV Sunday after Easter, Responsory vii)
+R. Sing us one of the songs, alleluia: * How shall we sing the Lord's song in a strange land, alleluia, alleluia.
+V. They that led us away captive required of us then a song.
+R. How shall we sing the Lord's song in a strange land, alleluia, alleluia.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 442 (IV Sunday after Easter, Lesson viii)
+It is patience which both commends and preserves us to God. It is this, that restrains anger, bridles the tongue, governs the mind, guards peace, regulates discipline, breaks the impulse of lust, binds down the violence of pride, quenches the flame of hatred, controls the power of the rich, comforts the want of the poor, maintains a blessed integrity in virgins, in widows a studious chastity, in the wedded and married a singleness of love, makes men humble in prosperity, brave in adversity, mild toward injuries and contempts; teaches quickly to pardon them that offend: teaches the offender to make entreaty long time and often; conquers temptations, bears persecutions, leads passions and martyrdoms to their consummation. It is this that firmly fortifies the foundations of our faith.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 442 (IV Sunday after Easter, Responsory viii)
+R. Let your songs be of the Lord, alleluia, * And praise him, alleluia.
+V. Ascribe unto the Lord worship and strength, give the Lord the honour due unto his Name.
+R. And praise him, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And praise him, alleluia.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 442 (IV Sunday after Easter, Lesson ix; Homily by S. Augustine, Bishop, Hom. 94 on John)
+!John 16:5
+Jesus said unto his disciples: Now I go my way to him that sent me; and none of you asketh me, Whither goest thou?
+
+~Homily by S. Augustine, Bishop, Hom. 94 on John
+When the Lord Jesus had foretold his disciples the persecutions they would suffer after his departure, he went on to say, But these things I said not unto you from the beginning, because I was with you: but now I go my way unto him that sent me. Where first we are to see whether he had foretold his future sufferings to them before this. But the other three Evangelists do sufficiently prove that he had foretold these things, before we come to the mention of the supper: and it was when this was over, that, according to John, he spake these words where he saith, But these things I said not unto you from the beginning, because I was with you.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 442 (IV Sunday after Easter, Responsory ix)
+R. I will sing a new song unto thee, O God, alleluia: * And sing praises unto thee upon a ten-stringed lute, alleluia, alleluia.
+V. Thou art my God, and I will thank thee, thou art my God and I will praise thee.
+R. And sing praises unto thee upon a ten-stringed lute, alleluia, alleluia.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 442–443 (IV Sunday after Easter, Lesson x)
+Or perhaps this is the solution of the question, namely, that those also relate him to have been very near to his Passion, when he spake these words? Therefore, not from the beginning of his being with them: seeing he was about to depart, even now to go his way to the Father, when he said these things: and so according to those Evangelists also this is true that is here said, But these things I said not unto you from the beginning.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 443 (IV Sunday after Easter, Responsory x)
+R. It is a good thing to give thanks unto the Lord, alleluia: * And to sing praises, alleluia, alleluia.
+V. Upon an instrument of ten strings and upon the lute, upon a loud instrument and upon the harp.
+R. And to sing praises, alleluia, alleluia.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 443 (IV Sunday after Easter, Lesson xi)
+But then what make we of the credit of the Gospel according to Matthew, who relates that these things were made known to them not only when he was at the point to hold the Paschal Supper with his disciples, immediately before his Passion, but also from the beginning, where the twelve Apostles are for the first time expressed name by name, and sent to Divine works? Then what means it that he here saith, But these things I said not unto you from the beginning, because I was with you: what, but that, the things which he here saith of the Holy Spirit, how he shall come unto them and bear witness, when they shall suffer these evils, these are the things he said not unto them from the beginning, because he was with them?
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 443 (IV Sunday after Easter, Responsory xi)
+R. Alleluia, we heard of him at Ephrata, and found him in the wood; * We will go into his tabernacle, and fall low on our knees before his footstool, alleluia, alleluia.
+V. Arise, O Lord, into thy resting-place, thou and the ark of thy strength.
+R. We will go into his tabernacle, and fall low on our knees before his footstool, alleluia, alleluia.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 443 (IV Sunday after Easter, Lesson xii)
+That Comforter, then, or Advocate, (for both terms render that which in the Greek is Paraclete,) was necessary when Christ departed; and the reason why he had not told them of him from the beginning of his being with them was because they were comforted by his own bodily presence: but now that he was about to depart, it behoved him to tell them of that Spirit's coming, through whom it should come to pass, that, by love shed abroad in their hearts, they should preach the Word of God with boldness; and while he inwardly within them bore witness of Christ, they also should bear witness; and not be offended when their enemies the Jews should put them out of the synagogues, and kill them, thinking to do God service: since Charity endureth all things, which charity was to be spread abroad in their hearts by the gift of the Holy Spirit. This, then, is the whole issue of the discourse; that he would make them his Martyrs, that is, witnesses, by the Holy Spirit: so that by his working in them they should endure no matter what severities of persecutions, and not wax cold from charity in preaching, being kindled by that Divine fire.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 443–444 (IV Sunday after Easter, Responsory xii)
+R. Make me to go in the path of thy commandments, alleluia, for therein is my desire, alleluia. * Incline my heart unto thy testimonies, alleluia, alleluia, alleluia.
+V. O turn away mine eyes lest they behold vanity, and quicken thou me in thy way.
+R. Incline my heart unto thy testimonies, alleluia, alleluia, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Incline my heart unto thy testimonies, alleluia, alleluia, alleluia.

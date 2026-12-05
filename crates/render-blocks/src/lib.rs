@@ -580,6 +580,13 @@ fn push_element(out: &mut Vec<Block>, elem: &OfficeElement, doxology: Option<&Of
                 }
             } else if !elem.voice.is_empty() && elem.voice.iter().all(|s| s.role.is_none()) {
                 voice_block(out, &elem.voice, Mode::Flow);
+            } else if elem.source_ref.starts_with("ordinary/matins/absolution-") {
+                let start = out.len();
+                liturgical_block(out, &elem.text, Mode::Flow, false);
+                if let Some(first) = out[start..].iter_mut().find(|b| b.kind == BlockKind::Paragraph) {
+                    first.kind = BlockKind::Blessing;
+                    first.marker = "Absolution.".into();
+                }
             } else {
                 liturgical_block(out, &elem.text, Mode::Flow, false);
             }
@@ -829,7 +836,7 @@ fn sigil_line(kind: LineKind) -> Option<(BlockKind, &'static str)> {
         LineKind::Response => Some((BlockKind::Response, "℟.")),
         LineKind::Blessing => Some((BlockKind::Blessing, "Blessing.")),
         LineKind::All => Some((BlockKind::All, "All:")),
-        LineKind::Prose | LineKind::Gap | LineKind::ScriptureRef => None,
+        LineKind::Prose | LineKind::Gap | LineKind::ScriptureRef | LineKind::LessonAttribution => None,
     }
 }
 
@@ -863,7 +870,7 @@ fn liturgical_block(out: &mut Vec<Block>, text: &str, mode: Mode, short_responso
     // versicle, such as Compline's Keep us / Hide us, is an ordinary pair.
     let mut opening = short_responsory;
     for line in parse_block(text) {
-        let at_opening = opening && !matches!(line.kind, LineKind::Gap | LineKind::ScriptureRef);
+        let at_opening = opening && !matches!(line.kind, LineKind::Gap | LineKind::ScriptureRef | LineKind::LessonAttribution);
         if at_opening {
             opening = false;
         }
@@ -876,6 +883,11 @@ fn liturgical_block(out: &mut Vec<Block>, text: &str, mode: Mode, short_responso
                 flush_prose(out, &mut prose, mode);
                 prose.emit_gap(out);
                 out.push(Block::new(BlockKind::ScriptureRef, text_runs(&line.text)));
+            }
+            LineKind::LessonAttribution => {
+                flush_prose(out, &mut prose, mode);
+                prose.emit_gap(out);
+                out.push(Block::new(BlockKind::ChapterRef, text_runs(&line.text)));
             }
             LineKind::Prose => prose.lines.push(line.text),
             LineKind::Response if at_opening => {
@@ -940,6 +952,11 @@ fn voice_block(out: &mut Vec<Block>, spans: &[VoiceSpan], mode: Mode) {
                 flush(out, &mut prose);
                 prose.emit_gap(out);
                 out.push(Block::new(BlockKind::ScriptureRef, text_runs(&line.text)));
+            }
+            LineKind::LessonAttribution => {
+                flush(out, &mut prose);
+                prose.emit_gap(out);
+                out.push(Block::new(BlockKind::ChapterRef, text_runs(&line.text)));
             }
             // An `All:` line is prose in a voiced prayer.
             LineKind::All | LineKind::Prose => prose.lines.push(line),

@@ -258,3 +258,122 @@ R. And wine that maketh glad the heart of man, alleluia.
 [commemoration-versicle-sunday-second-vespers-before-other-office]
 # SOURCE: Monastic Diurnal p. 421 footnote (Sunday II Vespers when tomorrow is not the octave office)
 @use proper/corpus-christi/versicle-vespers
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, pp. 522-523 (Corpus Christi, Responsory i)
+R. The whole assembly of the children of Israel shall kill the lamb towards the evening of the Passover, * And they shall eat the flesh and unleavened bread.
+V. Christ our Passover is sacrificed for us, therefore let us keep the feast with the unleavened bread of sincerity and truth.
+R. And they shall eat the flesh and unleavened bread.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 523 (Corpus Christi, Responsory ii)
+R. Ye shall eat flesh, and be filled with bread: * This is the bread which the Lord hath given you to eat.
+V. Moses gave you not that bread from heaven, but my Father giveth you the true bread from heaven.
+R. This is the bread which the Lord hath given you to eat.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 523 (Corpus Christi, Responsory iii)
+R. Elijah looked, and there was a cake baken on the coals at his head. * And he arose and did eat and drink, and went in the strength of that meat unto the mount of God.
+V. If any man eat of this bread, he shall live for ever.
+R. And he arose and did eat and drink, and went in the strength of that meat unto the mount of God.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 523 (Corpus Christi, Responsory iv)
+R. The bread which I will give is my flesh, which I will give for the life of the world; the Jews therefore strove among themselves, saying: * How can this man give us his flesh to eat?
+V. The people spake against the Lord: Our soul loatheth this light bread.
+R. How can this man give us his flesh to eat?
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. How can this man give us his flesh to eat?
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 527 (Corpus Christi, Lesson v)
+~Sermon by S. Nicholas Cabasilas
+O how great are the Mysteries! What a thing it is for Christ's mind to be mingled with ours, our will to be blended with His, our body with His Body and our blood with His Blood! What is our mind when the divine mind obtains control? What is our will when that blessed will has overcome it? What is our dust when it has been overpowered by His fire? That these things are so Paul shows when he claims that he has neither his own mind nor will nor life, but that all these have become Christ's for him. He states, “we have the mind of Christ” (1 Cor. 2:16), and “you desire proof that Christ is speaking in me” (2 Cor. 13:3), and “I yearn for you all with the affection of Christ Jesus” (Phil. 1:8). From this it is clear that he has the same will as Christ. To sum it all up, “it is no longer I who live, but Christ lives in me” (Gal. 2:20).
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 527 (Corpus Christi, Responsory v)
+R. As they were eating, Jesus took bread, and blessed it, and break it, and gave it to his disciples, and said: * Take, eat, this is my body.
+V. The men of my tabernacle said, Who can give us of his flesh, that we may be satisfied?
+R. Take, eat, this is my body.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 527 (Corpus Christi, Lesson vi)
+~Sermon by S. Nikodemus & S. Damascene
+So that which was missing, behold, He grants and grants continuously by means of the Holy Communion of the Mysteries: all the riches and blessings of His all-holy body and precious blood, all the worth and virtues of His deified soul, and all the natural perfections of His Divinity. For this reason the divine Damascene said: “This Mystery is called a ‘receiving’ (metalipsis) because through it we receive the Divinity of Jesus. And it is called ‘Communion’ because through it we enter into communion with Christ and are made partakers both of His flesh and of His Divinity.”
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 527 (Corpus Christi, Responsory vi)
+R. Jesus took the cup after he had supped, saying, This cup is the new testament in my blood. * Do this in remembrance of me.
+V. My soul hath them still in remembrance, and is humbled within me.
+R. Do this in remembrance of me.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 527 (Corpus Christi, Lesson vii)
+~Sermon by S. Nicholas Cabasilas
+That of which we partake is not something of His, but Himself. It is not some ray and light which we receive in our souls, but the very orb of the sun. So we dwell in Him and become indwelt and become one spirit with Him. The soul and the body and all their faculties forthwith become spiritual, for our souls, our bodies and blood, are united with His.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 527-528 (Corpus Christi, Responsory vii)
+R. I am the bread of life: your fathers did eat manna in the wilderness, and are dead. * This is the bread which cometh down from heaven, that a man may eat thereof and not die.
+V. I am the living bread which came down from heaven; if any man eat of this bread, he shall live for ever.
+R. This is the bread which cometh down from heaven, that a man may eat thereof and not die.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 528 (Corpus Christi, Lesson viii)
+~Sermon by S. Sebastian of California
+The teaching in the Gospels and in the Epistles concerning the Mystic Supper is clear and simple. Nothing may be added to or taken away from the explicit words of our Lord Jesus Christ. Since in the Eucharist this is the Body which for us is broken, and this is the Blood, which for us is poured out, it follows that we have a perpetual and visible sacrifice, as well as a communion. The Eucharist from the beginning in all ages was held to be something more than a mere service of praise or thanks. It was always recognized as a mystery, hence the later emphatic confirmation of this doctrine in the Orthodox East, which found its expression in the word Transubstantiation. This word does not define the manner (or mode of operation) in which the bread and wine are changed into the Body and Blood of the Lord; for this none can understand but God, but this much is signified by the word, that the bread truly, really, and substantially becomes the very true Body of the Lord, and the wine the very Blood of the Lord.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 528 (Corpus Christi, Responsory viii)
+R. We being many are one bread and one body: * For we are all partakers of one bread and of one cup.
+V. For thou, O God, who makest men to be of one mind in an house, hast of thy goodness prepared for the poor.
+R. For we are all partakers of one bread and of one cup.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. For we are all partakers of one bread and of one cup.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, pp. 529-530 (Corpus Christi, Lesson ix)
+!John 6:56
+Jesus said unto the multitudes of the Jews: My flesh is meat indeed, and my blood is drink indeed.
+
+~Homily by S. Augustine, Bishop, Hom. 26 on John
+
+Seeing that in meat and drink men aim at this, that they hunger not nor thirst, this thing verily and indeed doth nought afford, save only this meat and drink which maketh them by whom it is taken to be immortal and incorruptible: to wit, the very fellowship of saints, where shall be peace and unity, full and perfect. For to this end (as also men of God who were before us have understood this matter) did our Lord Jesus Christ betoken unto us his body and blood in things which are out of many units reduced to some one whole. For out of many grains is several made into one, and several doth out of many berries flow into one.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 530 (Corpus Christi, Responsory ix)
+R. He that eateth my flesh and drinketh my blood * Dwelleth in me, and I in him.
+V. What nation is there so great, who hath God so nigh unto them, as the Lord our God is unto us.
+R. Dwelleth in me, and I in him.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 530 (Corpus Christi, Lesson x)
+In fine, he now explaineth how that is effected which he saith, and what it is to eat his body and drink his blood. He that eateth my flesh, and drinketh my blood, dwelleth in me and I in him. This, then, it is, to eat that meat and drink that drink: to dwell in Christ and to have Christ dwelling in him.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 530 (Corpus Christi, Responsory x)
+R. As the living Father hath sent me, and I live by the Father; * So he that eateth me, even he shall live by me.
+V. With the bread of life and understanding shall the Lord feed him.
+R. So he that eateth me, even he shall live by me.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 530 (Corpus Christi, Lesson xi)
+And therefore, who dwelleth not in Christ and in whom Christ dwelleth not, without doubt doth neither spiritually eat his flesh nor drink his blood, albeit carnally and visibly he press with his teeth the Sacrament of the body and blood of Christ: but rather doth unto judgment to himself eat and drink the Sacrament of so great a thing, because being unclean he hath presumed to come unto Christ's Sacraments, which no man taketh worthily, save he that is clean; of whom it is said, Blessed are the pure in heart, for they shall see God.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 530 (Corpus Christi, Responsory xi)
+R. The cup of blessing which we bless, is it not the communion of the blood of Christ? * The bread which we break, is it not the communion of the body of Christ?
+V. How excellent, O Lord, is thy cup which doth inebriate us.
+R. The bread which we break, is it not the communion of the body of Christ?
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 530-531 (Corpus Christi, Lesson xii)
+When he said, As the living Father hath sent me and I live by the Father, so he that eateth me, even he shall live by me, it was as if he should say, That I should live by the Father, that is, should refer my life to him as greater, this was brought about by my emptying of myself wherein he sent me; but that any should live by me is effected by this participation whereby he eateth me. So then, I being brought low live by the Father; man being lifted high liveth by me. If, however, I live by the Father, was said in this sense, that he is of the Father, not the Father of him, it is spoken without disparagement to his equality: yet at the same time in saying, He that eateth me, even he shall live by me, he did not signify our equality and his to be the same, but herein intimated the grace of the Mediator.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 531 (Corpus Christi, Responsory xii)
+R. Jesus being about to depart out of this world to the Father, in remembrance of his death * He did institute the Sacrament of his body and blood.
+V. He gave his body in the bread, his blood in the wine, saying, This do in remembrance of me.
+R. He did institute the Sacrament of his body and blood.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. He did institute the Sacrament of his body and blood.

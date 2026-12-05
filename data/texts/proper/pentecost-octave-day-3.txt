@@ -9,3 +9,57 @@ I am the door, * saith the Lord: by me if any man enter in, he shall be saved, a
 [magnificat-antiphon]
 # SOURCE: monastic diurnal, p. 400 (Tuesday within the Octave of Pentecost)
 Peace * I leave with you, my peace I give unto you: not as the world giveth, give I unto you, alleluia.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 495 (Tuesday within the Octave of Pentecost, Lesson i)
+Be glad then, ye children of Zion, and rejoice in the Lord your God: for he hath given you the former rain moderately, and he will cause to come down for you the rain, the former rain, and the latter rain in the first month. And the floors shall be full of wheat, and the fats shall overflow with wine and oil.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 495 (Tuesday within the Octave of Pentecost, Lesson ii)
+And I will restore to you the years that the locust hath eaten, the cankerworm, and the caterpiller, and the palmerworm, my great army which I sent among you. And ye shall eat in plenty, and be satisfied, and praise the name of the Lord your God, that hath dealt wondrously with you: and my people shall never be ashamed.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 495-496 (Tuesday within the Octave of Pentecost, Lesson iii)
+And ye shall know that I am in the midst of Israel, and that I am the Lord your God, and none else: and my people shall never be ashamed. And it shall come to pass afterward, that I will pour out my spirit upon all flesh; and your sons and your daughters shall prophesy, your old men shall dream dreams, your young men shall see visions.
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 496 (Tuesday within the Octave of Pentecost, Lesson iv)
+And also upon the servants and upon the handmaids in those days will I pour out my spirit. And I will shew wonders in the heavens and in the earth, blood, and fire, and pillars of smoke. The sun shall be turned into darkness, and the moon into blood, before the great and the terrible day of the Lord come. And it shall come to pass, that whosoever shall call on the name of the Lord shall be delivered: for in mount Zion and in Jerusalem shall be deliverance, as the Lord hath said, and in the remnant whom the Lord shall call.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 496 (Tuesday within the Octave of Pentecost, Lesson v)
+~Sermon by S. John Chrysostom, Sermon on Pentecost
+On this day earth became heaven for us, not by the coming down of the stars from the sky to the earth, but by the raising up of the Apostles to heaven; for the grace of the Holy Spirit was plenteously poured forth, and changed the whole world into heaven, not by altering its essential nature, but by directing its will aright.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 496 (Tuesday within the Octave of Pentecost, Lesson vi)
+The Spirit found a publican, and made him an Evangelist: he found a persecutor, and changed him into an Apostle: he found a thief, and brought him into paradise: he found a harlot, and made her one with the Virgins: he found wise men, and made them into Evangelists: he put wickedness to flight, and replaced it with kindness: he destroyed slavery, and introduced freedom: he forgave the debt, and brought instead the grace of God. Thus earth became heaven, and this I cannot repeat too often.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 496 (Tuesday within the Octave of Pentecost, Lesson vii)
+And suddenly there came a sound from heaven as of a rushing mighty wind, and it filled all the house where they were sitting. And there appeared unto them cloven tongues like as of fire, not of fire, but like as of fire. If it were fire, how are they not burnt? asketh the Jew: and I too will ask the Jew, If it were fire, how was it that the bush, which was brittle wood, was not consumed? What is stronger than fire? What is poorer than a bush? And yet the wood was not burnt, nor did the fire go out.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 496-497 (Tuesday within the Octave of Pentecost, Lesson viii)
+And how was it that the bodies of the Three Children were not devoured by the flame, but that the fiery furnace became like the dew of heaven, and the glowing coals like roses? In the conflict between fire and the body, the body gained the victory: and that which of its nature was softer than wax became harder than iron. It behoveth me thus to interpret old events, namely, those which went before, that ye may receive the truth. For the Holy Spirit appeared in the likeness of fire, because of the swiftness of the mind's movement: yet not for that cause alone, but because as fire burneth up the thorns, so doth the Spirit also destroy sins. Daniel was put in the lions' den, and the power of God stopped their fierce raging.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 497 (Tuesday within the Octave of Pentecost, Lesson ix)
+!John 10:1, 2
+Jesus said unto the Pharisees: Verily, verily, I say unto you, He that entereth not by the door into the sheepfold, but climbeth up some other way, the same is a thief and a robber. But he that entereth in by the door is the shepherd of the sheep.
+
+~Homily by S. Augustine, Bishop, Hom. 45 on John
+
+The Lord hath propounded in the lesson of to-day a similitude concerning his flock and the door by which is the entering into the sheepfold. Then let the pagans say: We lead good lives. If they enter not by the door, what profiteth them that whereof they glory? To each individual who leads a good life, the profit of it ought to be this, that it should be given him to live for ever: if it be not given a man to live for ever what doth his good life profit him?
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 497 (Tuesday within the Octave of Pentecost, Lesson x)
+Because they cannot be said even to live well, who either through blindness know not, or through inflation of mind despise that which is the end of good living. Now no man has a true and sure hope of living for ever, unless he acknowledge the Life, which is Christ; and enter by the door into the sheepfold.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 497 (Tuesday within the Octave of Pentecost, Lesson xi)
+Now it is the aim, generally, of such persons, to persuade other men to lead good lives, and yet not to be Christians. They wish to climb over by another side, to plunder and to kill; not, as the Shepherd, to preserve and to save. So there have been certain philosophers holding much finespun discourse of virtues and vices, dividing, defining, reasoning out most acute conclusions, filling whole books, loudmouthed in the parade of their own wisdom; who even dared to say to men, Follow us; hold our sect, if ye would live happily. But they entered not the door: what they wished was to undo men, to slaughter and to kill.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 497-498 (Tuesday within the Octave of Pentecost, Lesson xii)
+What should I say of them? Lo, the Pharisees themselves read, and in that which they read sounded the name of Christ, hoped for Christ to come, and, when he was come, acknowledged him not: they too boasted that they were among the seeing, that is the wise, and denied Christ, and entered not the door. Therefore they too, if haply they did draw any after them, it was to slaughter and kill, not to deliver, that they would draw them. Let us leave these also: let us look to those, whether haply they enter in by the door, who glory in the name of Christ himself.

@@ -277,3 +277,283 @@ R. Thou shalt not be afraid for any terror by night.
 #
 # [psalm-antiphon-5-first-vespers]
 # I Vespers override for psalm antiphon 5.
+
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 349 (III Sunday in Lent, Responsory i)
+R. And when his brethren saw Joseph afar off, they said one to another: Behold, this dreamer cometh: * Come, let us slay him, and we shall see what will become of his dreams.
+V. And when his brethren saw that their father loved Joseph more than all his brethren, they hated him, and could not speak peaceably unto him, therefore they said.
+R. Come, let us slay him, and we shall see what will become of his dreams.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 349 (III Sunday in Lent, Responsory ii)
+R. Judah said unto his brethren: Behold, the Ishmeelites pass by: come, let us sell him, let not our hands be upon him: * For he is our brother and our flesh.
+V. What profit is it if we slay our brother and conceal his blood? It is better to sell him.
+R. For he is our brother and our flesh.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 350 (III Sunday in Lent, Responsory iii)
+R. They drew and lifted up Joseph out of the pit, and sold Joseph to the Ishmeelites for twenty pieces of silver. * And Reuben returned unto the pit, and when he found him not, he rent his clothes and wept, and said: The child is not, and I, whither shall I go?
+V. And they took Joseph's coat, and dipped it into the blood of a kid of the goats: and they sent the coat of many colours, and they brought it to their father, and said: Know now whether it be thy son's coat or no.
+R. And Reuben returned unto the pit, and when he found him not, he rent his clothes and wept, and said: The child is not, and I, whither shall I go?
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 350 (III Sunday in Lent, Responsory iv)
+R. Take hence presents with you, and go unto the lord of the land, and when ye be come into his presence, bow yourselves to him to the earth: * And may God Almighty give you mercy before the man, that he may send away again this your brother, and him which he keepeth in ward.
+V. Take of the best fruits of the land in your vessels and carry down the man a present.
+R. And may God Almighty give you mercy before the man, that he may send away again this your brother, and him which he keepeth in ward.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And may God Almighty give you mercy before the man, that he may send away again this your brother, and him which he keepeth in ward.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 351 (III Sunday in Lent, Responsory v)
+R. When Jacob saw Joseph's coat, he rent his clothes, and mourned, and said: * An evil beast hath devoured my son Joseph.
+V. And his brethren took his coat, and sent it to his father: and he knew it, and said.
+R. An evil beast hath devoured my son Joseph.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 351 (III Sunday in Lent, Responsory vi)
+R. When Joseph came into the land of Egypt, he heard a strange language; his hands were delivered from making the pots: * That he might teach his princes wisdom.
+V. Whose feet they hurt in the stocks; the iron entered into his soul, until the time came that his cause was known.
+R. That he might teach his princes wisdom.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 351 (III Sunday in Lent, Responsory vii)
+R. Think on me when it shall be well with thee: * And make mention of me unto Pharaoh and bring me out of this house. For indeed I was stolen away: and here also have I done nothing that they should put me into the dungeon.
+V. Yet within three days shall Pharaoh remember thy service and restore thee unto thy place: then think on me.
+R. And make mention of me unto Pharaoh and bring me out of this house. For indeed I was stolen away: and here also have I done nothing that they should put me into the dungeon.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 352 (III Sunday in Lent, Responsory viii)
+R. Is this your younger brother of whom you spake unto me? God be gracious unto thee, my son. * And Joseph made haste, and he entered into his chamber and wept there: for his tears brake forth and he might not refrain himself.
+V. He lifted up his eyes and saw his brother Benjamin, and his bowels did yearn upon his brother.
+R. And Joseph made haste, and he entered into his chamber and wept there: for his tears brake forth and he might not refrain himself.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And Joseph made haste, and he entered into his chamber and wept there: for his tears brake forth and he might not refrain himself.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 352 (III Sunday in Lent, Responsory ix)
+R. We are verily guilty concerning our brother, in that we saw the anguish of his soul, when he besought us, and we would not hear: * Therefore is this distress come upon us.
+V. And Reuben answered his brethren, saying: Spake I not unto you, saying: Do not sin against the child; and ye would not hear?
+R. Therefore is this distress come upon us.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 353 (III Sunday in Lent, Responsory x)
+R. And Reuben answered his brethren, saying: Spake I not unto you, saying: Do not sin against the child; and ye would not hear? * Therefore, behold also his blood is required.
+V. We are verily guilty concerning our brother, in that we saw the anguish of his soul, when he besought us, and we would not hear.
+R. Therefore, behold also his blood is required.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 353 (III Sunday in Lent, Responsory xi)
+R. Jacob mourned for his two sons, saying: Woe is me, I am bereaved of Joseph, for he is not; and Benjamin is taken away for bread. * I pray the King of heaven in my distress that he may make me to see him yet again.
+V. And Jacob cast him down upon his face upon the ground and wept sore, and he prayed, saying.
+R. I pray the King of heaven in my distress that he may make me to see him yet again.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 354 (III Sunday in Lent, Responsory xii)
+R. Joseph said unto his eleven brethren: I am Joseph whom ye sold into Egypt; is our father yet alive, the old man of whom ye spake? * Haste ye, and bring him hither, that he may live.
+V. For these two years hath the famine been in the land; and yet there are five years in which there shall be neither earing nor harvest.
+R. Haste ye, and bring him hither, that he may live.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Haste ye, and bring him hither, that he may live.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, pp. 350-351 (III Sunday in Lent, Lesson v)
+~Sermon by S. Ambrose, Bishop, On Joseph the Patriarch, Ch. 1
+The way that the Saints lived provides a pattern to be copied in the lives of other men. And therefore have we received a full and ordered series in the Scriptures: as in our reading we make the acquaintance of Abraham, Isaac and Jacob, and of other righteous men, it is as though a certain path of innocence were revealed to us by their virtues, which we may follow by treading in their footsteps. As these have often been my subjects, we come to-day to the story of holy Joseph: very many were the virtues he possessed, yet above all did he wondrously excel in chastity.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 351 (III Sunday in Lent, Lesson vi)
+As you have discovered in Abraham the unflagging constancy of faith, in Isaac the purity of an upright mind, in Jacob singleheartedness and patience in toil; it is right that you should bend your minds to the particular kinds of discipline that their virtues reveal. Let us, then, make a study of holy Joseph, as a mirror of chastity. For modesty shines forth in all his deeds and behaviour, and attendant on his chastity is a splendid graciousness. And indeed on this account he was loved by his parents more dearly than his other brethren.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 351 (III Sunday in Lent, Lesson vii)
+But this gave rise to envy: which matter was not to be passed over in silence; for the whole story hangs upon it. And from this we may learn that the perfect man is not moved by the wicked desire of avenging wrongs, nor does he repay evil with evil. Whence David also said, If I have rewarded evil unto him that dealt me evil. For how should Joseph deserve to be preferred to the others, had he injured those which injured him, and loved those that loved him? For most men do this. But the admirable thing is to love your enemy: as the Saviour teaches.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 351-352 (III Sunday in Lent, Lesson viii)
+Rightly is he to be admired, who so acted before the Gospel came, that when injured he was merciful, when seized upon he forgave, when sold he rendered no evil in return, but paid off the wrong with favour: which things we have all learned from the Gospel, and are yet unable to carry them out. Let us take note, then, that the Saints were hated, that we may imitate their patience; let us recognize that they were not naturally better than other men, but that they were more vigilant: it was not that they had never known sin, but that they amended themselves. Moreover, if envy has scorched even the Saints, how much more careful must sinners be, lest it set them alight?
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 352 (III Sunday in Lent, Lesson ix)
+!Luke 11:14
+Jesus was casting out a devil, and it was dumb. And it came to pass, when the devil was gone out, the dumb spake; and the people wondered.
+
+~Homily by S. Bede the Venerable, Priest, Bk. 4. Ch. 48 on Luke Ch. 11
+
+This demoniac, according to Matthew, was not only dumb, but it was also blind; and so it is said, He healed him, insomuch that the blind and dumb both spake and saw. Therefore three miracles were worked on the one man: blind, he saw: dumb, he spoke: possessed with a devil, he was freed. Now what was then done in the flesh is also fulfilled every day in the conversion of believers: for first, when the devil has been cast out, they see the light of faith, and then the mouths that were hitherto silent are loosed for the praise of God.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 353 (III Sunday in Lent, Lesson x)
+But some of them said, He casteth out devils through Beelzebub the chief of devils. It was not any of the people, but the scribes and Pharisees who were thus maligning him, as the other Evangelists testify. Indeed the people, who were presumably less learned, always marvelled at the Lord's doings: but the others either denied them, or, if they could not deny them, did their best to put an evil interpretation on them; as though they had been done, not through his Divinity, but by an unclean spirit.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 353 (III Sunday in Lent, Lesson xi)
+And others, tempting him, sought of him a sign from heaven. Either they wanted fire, like that of Elijah, to come down from on high; or else, as with Samuel, peals of thunder in summer time with flashing lightning and torrential rain: as though they would not have interpreted this despitefully also, saying that it had happened by reason of various disturbances of the sky. And you, who would explain away those things that you see with your eyes, hold in your hands, experience with your senses: what would you do if those things should come from heaven? Doubtless you will answer that the magicians in Egypt worked many signs from heaven. But he, knowing their thoughts, said unto them, Every kingdom divided against itself is brought to desolation; and a house divided against a house falleth. He answered, not their sayings, but their thoughts: that thus they might be compelled to believe in his power, since he saw the hidden things of the heart.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 353-354 (III Sunday in Lent, Lesson xii)
+But if every kingdom divided against itself is brought to desolation, then is the kingdom of the Father and of the Son and of the Holy Ghost not divided; for without any contradiction, it cannot be brought to desolation by any attack, but remains for ever in eternal stability. If Satan also be divided against himself, how shall his kingdom stand? because ye say that I cast out devils through Beelzebub. In saying this, he wished it to be understood by their own confession, that by not believing in him they had chosen for themselves the kingdom of the devil, which indeed, if it be divided against itself, cannot stand.
+
+[lesson-i-monday]
+# SOURCE: St. Benedict Breviary.pdf, pp. 354-355 (Monday after III Sunday in Lent, Lesson i)
+!Luke 4:23
+Jesus said unto the Pharisees: Ye will surely say unto me this proverb, Physician, heal thyself: whatsoever we have heard done in Capernaum, do also here in thy country.
+
+~Homily by S. Ambrose, Bishop, Bk. 4 on Luke Ch. 4
+
+No little envy was shown, when, heedless of the charity due to a fellowcitizen, they turned what should have been an opportunity for grateful love into bitter hatred. Likewise it is here made plain, both by word and example, that it is in vain to hope for mercy from heaven if you are envious of the fruits of virtue in other men. For the Lord despises the envious, and will not show the miracles of his power to those who persecute others for their heavenly blessings. For indeed, the Lord's deeds in the flesh are examples of his Divinity. And his hidden works are revealed to us by means of those which are seen.
+
+[responsory-i-monday]
+@use proper/lent-sunday-3/responsory-iv
+
+[lesson-ii-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 355 (Monday after III Sunday in Lent, Lesson ii)
+It was not without a purpose that the Lord explained that he could do no miracle in his own country, for some may think that we should have a mean opinion of our own country. Nor was it possible for him not to love his fellowcountrymen, he who loved all men: but they deprived themselves of this love, by their envying. But I tell you of a truth, many widows were in Israel in the days of Elias. Not that those days belonged to Elijah, but they were the days in which Elijah worked; or else, Elijah brought daylight to those who saw the light of spiritual grace in his works and were converted to the Lord. And therefore heaven lay open to those who saw eternal and divine mysteries, and it was shut, and there was a famine, when there was no fruit of divine knowledge. But we have spoken of this at greater length in our book on widows.
+
+[responsory-ii-monday]
+@use proper/lent-sunday-3/responsory-viii
+
+[lesson-iii-monday]
+# SOURCE: St. Benedict Breviary.pdf, pp. 355-356 (Monday after III Sunday in Lent, Lesson iii)
+And many lepers were in Israel in the time of Eliseus the prophet; and none of them was cleansed, saving Naaman the Syrian. Clearly these words of the Lord and Saviour urge us to zeal in holy worship: for we are shown that none is healed or cleansed from contaminating bodily disease who has not sought the healing remedy of religious observance. The Divine remedies are given, not to the sleeping, but to the watchful. We have read in another book, in that on widows, that she to whom Elijah was sent was a type of the Church. First came the people of the Church, so that the people of other nations might follow them later. That people had previously been leprous, that people had previously been covered with contaminating disease, before it was baptized in the mystic stream: that same people, after the sacrament of baptism, is cleansed from contamination both of mind and body; now, leprous no longer, it begins to be a glorious virgin Church without wrinkle or blemish.
+
+[responsory-iii-monday]
+@use proper/lent-sunday-3/responsory-xii
+
+[lesson-i-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 356 (Tuesday after III Sunday in Lent, Lesson i)
+!Matt. 18:15
+Jesus said unto his disciples: If thy brother shall trespass against thee, go and tell him his fault between thee and him alone.
+
+~Homily by S. Augustine, Bishop, Sermon 82 on the Words of the Gospel
+
+Why tell him his fault? Because he has hurt you by sinning against you? Far from it. If you do so for motives of self-love, your action is worthless: if you do so for his sake, then you do great good. In short, learn from these very words, for love of whom you should act: for yourself or for him. If he shall hear thee, says the Lord, Thou hast gained thy brother. Act, therefore, for his sake, that you may gain him. If you do so, you will gain him; should you not do so, he would be lost. How is it, then, that so many men make light of their trespasses, and say, I have done nothing very wrong: I have sinned only against my fellow man. Do not make light of it. You have sinned against man.
+
+[responsory-i-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 356 (Tuesday after III Sunday in Lent, Responsory i)
+R. They told Jacob, saying: Joseph is yet alive, and he is governour over all the land of Egypt. And when he heard it his spirit revived, and he said: * It is enough, I will go and see him before I die.
+V. And when Jacob heard that Joseph, his son, was yet alive, his heart fainted, and he said.
+R. It is enough, I will go and see him before I die.
+
+[lesson-ii-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 356 (Tuesday after III Sunday in Lent, Lesson ii)
+Would you know, how by sinning against man, you will be lost? If he, against whom you have sinned, tells you of your fault between you and him alone, he has gained you. Now what does, He has gained you, mean, except that you would be lost, had he not gained you? Therefore let no man think lightly of trespassing against his brother. For the Apostle says in another place. But when ye so sin against the brethren, and wound their weak conscience, ye sin against Christ. This is because we have all been made members of Christ. How can you not sin against Christ, when you sin against a member of Christ?
+
+[responsory-ii-tuesday]
+@use proper/lent-sunday-3/responsory-vi
+
+[lesson-iii-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, pp. 356-357 (Tuesday after III Sunday in Lent, Lesson iii)
+Then let no-one say, I have not sinned against God, but I have sinned against my brother: I have sinned against man, but that is a slight thing, it is nothing. Perhaps you may then say, It is slight because it is soon mended. You have sinned against your brother: make satisfaction and you will be healed. You did this deadly thing hastily, but hastily have you found the remedy. Which of us, my brethren, can hope for the kingdom of heaven, when the Gospel says, Whosoever shall say to his brother, Thou fool, shall be in danger of hell fire? A terrible thing indeed: but lo, there is a remedy. If thou bring thy gift to the altar, and there remember that thy brother hath ought against thee: leave there thy gift before the altar. God will not be angry, because you delay in bringing your gift, God seeks you more than your gift.
+
+[responsory-iii-tuesday]
+@use proper/lent-sunday-3/responsory-vii
+
+[lesson-i-wednesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 357 (Wednesday after III Sunday in Lent, Lesson i)
+!Matt. 15:1, 2
+There came to Jesus scribes and Pharisees which were of Jerusalem, saying, Why do thy disciples transgress the tradition of the elders?
+
+~Homily by S. Jerome, Priest, Bk. 2 Comm. on Matt. Ch. 15
+
+The stupidity of the scribes and Pharisees is amazing. They rebuke the Son of God for not observing the laws and traditions of men: For they wash not their hands when they eat bread. The hands, that is the works, not indeed of the body but of the soul, must be washed before the Word of God becomes effective in them. But he answered and said unto them, Why do ye also transgress the commandment of God by your tradition? He refuted their false accusation by a true answer. Since, he says, You neglect the laws of God for the sake of the traditions of men, why do you think my disciples should be rebuked for considering the laws of the elders to be of little weight in comparison with keeping close to the ordinances of God?
+
+[responsory-i-wednesday]
+@use proper/lent-sunday-3/responsory-ix
+
+[lesson-ii-wednesday]
+# SOURCE: St. Benedict Breviary.pdf, pp. 357-358 (Wednesday after III Sunday in Lent, Lesson ii)
+For God commanded, saying, Honour thy father and mother: and, He that curseth father or mother, let him die the death. But ye say, Whosoever shall say to his father or mother, It is a gift, by whatsoever thou mightest be profited by me; and honour not his father or his mother, he shall be free. Honour in the Scriptures means not so much giving greetings and paying respect, as almsgiving and offering gifts. Honour widows, says the Apostle, that are widows indeed. Honour is here to be understood as a gift. And in another place, Let the elders that rule well be counted worthy of double honour, especially they who labour in the word and doctrine. For the Scripture saith, Thou shalt not muzzle the ox that treadeth out the corn. And, The labourer is worthy of his reward.
+
+[responsory-ii-wednesday]
+@use proper/lent-sunday-3/responsory-x
+
+[lesson-iii-wednesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 358 (Wednesday after III Sunday in Lent, Lesson iii)
+The Lord, remembering the weakness, age and penury of parents, commanded sons to honour their parents even in the providing of the necessities of life for them. But the scribes and Pharisees chose to over-rule this most provident law of God, and introduced wickedness under the name of goodness: for they taught undutiful sons that if anyone wished to make an offering to God who is the true Father, and yet owed anything to his parents, then that man could give preference to his offering to God instead of giving it to his parents. So those parents, refusing to accept gifts intended for God, for fear of committing sacrilege, are brought to suffer want. So it came to pass that offerings brought by the children for the temple and for God went to the gain of the priests.
+
+[responsory-iii-wednesday]
+@use proper/lent-sunday-3/responsory-xi
+
+[lesson-i-thursday]
+# SOURCE: St. Benedict Breviary.pdf, p. 358 (Thursday after III Sunday in Lent, Lesson i)
+!Luke 4:38
+Jesus arose out of the synagogue, and entered into Simon's house. And Simon's wife's mother was taken with a great fever.
+
+~Homily by S. Ambrose, Bishop, Bk. 4 on Luke Ch. 4
+
+Behold the compassion of our Lord and Saviour: he is not angry with the Jews, nor offended with their evil doings, nor even when they are violently malicious does he leave them; on the contrary, heedless of the wrongs they do him, and regarding only his compassion towards them, by teaching one, freeing another, healing a third, he softens the heart of this unbelieving people. And rightly has Luke recounted the freeing of the man from an unclean spirit, and then gone on to speak of the healing of this woman. The Lord came to work his cure on both sexes, yet it was but fitting that he should heal first the one who was created first; afterwards he was not to overlook the one who had sinned more through levity of mind than through actual malice.
+
+[responsory-i-thursday]
+@use proper/lent-sunday-3/responsory-i
+
+[lesson-ii-thursday]
+# SOURCE: St. Benedict Breviary.pdf, pp. 358-359 (Thursday after III Sunday in Lent, Lesson ii)
+The Lord began his healing on the Sabbath, and this reveals to us that the New Creation begins there, where the old creation left off. It also makes plain that the Son of God was not under the law, but above the law, not come to destroy the law, but to fulfil it. Nor was it through the law that the world was made, but it was made by the Word: as we read, By the Word of the Lord were the heavens made. Therefore the law was not destroyed but fulfilled in the restoration of fallen man. As the Apostle says, Put off the old man, and put on the new man, which after God is created.
+
+[responsory-ii-thursday]
+@use proper/lent-sunday-3/responsory-ii
+
+[lesson-iii-thursday]
+# SOURCE: St. Benedict Breviary.pdf, p. 359 (Thursday after III Sunday in Lent, Lesson iii)
+And rightly did the Lord begin on the Sabbath, that he might show himself to be the very Creator, interweaving all his works together, and that he might continue the work that he had already begun; just as a builder, when he knocks down a house in order to rebuild it, begins not with the foundations, but with the roof. So in this case God begins again where he had left off, on the Sabbath: and he begins again with lesser works, that he may go on to greater ones. Even men are able to deliver others from demons, as agents themselves of the Word of God, but by the power of the Divine Majesty alone can the raising of the dead be commanded. Perhaps in this woman, the mother-inlaw of Simon and Andrew, we are to see a figure of our fleshly nature, languishing under the numerous fevers of sin, and burning with uncontrolled enticements of unlawful desires. Indeed, I would not call the fever of desire a lesser malady than a physical fever: one rages in the soul, the other in the body. Avarice is our fever, lust is our fever; luxury is our fever; ambition is our fever; wrath is our fever.
+
+[responsory-iii-thursday]
+@use proper/lent-sunday-3/responsory-iii
+
+[lesson-i-friday]
+# SOURCE: St. Benedict Breviary.pdf, pp. 359-360 (Friday after III Sunday in Lent, Lesson i)
+!John 4:5
+Jesus cometh to a city of Samaria, which is called Sychar, near to the parcel of ground that Jacob gave to his son Joseph.
+
+~Homily by S. Augustine, Bishop, Hom. 15 on John
+
+Jesus therefore, being wearied with his journey, sat thus on the well: and it was about the sixth hour. Already the mysteries begin. For it is not without a meaning that Jesus is weary: not surely without a meaning that he is weary, who is the power of God: not surely without a meaning that he is weary, by whom the wearied are refreshed: not surely without a meaning that he is weary, by whose absence from us we are made weary, by whose presence we are made strong. Yet Jesus is weary; and weary from his journey; and sitteth; and it is beside a well that he sitteth; and it is at the sixth hour, that, wearied, he sitteth. All these things hint something, they would point to something, they put us upon the stretch of expectation, they bid us to knock. May he then open to us and you, who deigned so to exhort that he said, Knock, and it shall be opened unto you.
+
+[responsory-i-friday]
+@use proper/lent-sunday-3/responsory-v
+
+[lesson-ii-friday]
+# SOURCE: St. Benedict Breviary.pdf, p. 360 (Friday after III Sunday in Lent, Lesson ii)
+For thee is Jesus wearied from his journey. We find a Jesus who is a Power, we find also a Jesus who is weak: a strong and a weak Jesus: strong, because, In the beginning was the Word, and the Word was with God, and the Word was God: the Same was in the beginning with God. Wouldest thou see how this Son of God is strong? All things were made by him, and without him was nothing made: and made too without labour. Then what stronger than he, by whom without labour were all things made? Wouldest thou know him weak? The Word was made flesh, and dwelt in us. The strength of Christ created thee: the weakness of Christ created thee anew. The strength of Christ wrought that what was not, should be: the weakness of Christ wrought that what was, should not perish. He made us by his strength, he sought us by his weakness.
+
+[responsory-ii-friday]
+@use proper/lent-sunday-3/responsory-vi
+
+[lesson-iii-friday]
+# SOURCE: St. Benedict Breviary.pdf, p. 360 (Friday after III Sunday in Lent, Lesson iii)
+He then, as weak, nourisheth the weak as a hen her chickens; for to this hath he likened himself. How often, saith he to Jerusalem, would I have gathered thy children under my wings, even as a hen gathereth her chickens together, and ye would not! Now ye see, brethren, how a hen becometh weak with her young ones. No other bird, being a mother, is known to be such at sight. We see sparrows of every sort building their nests before our eyes; swallows, storks, doves, every day we see them building their nests; yet unless we see them in their nests, we do not know them at sight to be parent-birds. But the hen doth in such wise become enfeebled over her brood, that even if the chickens be not following her, though thou see not the young ones, yet thou knowest her at once to be a mother.
+
+[responsory-iii-friday]
+@use proper/lent-sunday-3/responsory-vii
+
+[lesson-i-saturday]
+# SOURCE: St. Benedict Breviary.pdf, pp. 360-361 (Saturday after III Sunday in Lent, Lesson i)
+!John 8:1, 2
+Jesus went unto the mount of Olives. And early in the morning he came again into the temple.
+
+~Homily by S. Augustine, Bishop, Hom. 33 on John
+
+Jesus went unto the mount of Olives, the mount, to wit, of Olivet, to the mount which was full of fruits, to the mount of unguent, to the mount of chrism. And indeed where did it become Christ to teach, if not in the mount of Olivet? Christ hath his name from Chrism, in Greek meaning what we call unction, anointing; and the reason why he hath anointed us, is, because he hath made us wrestlers against the devil. And at daybreak he came again into the temple, and all the people came to him, and he sat and taught them. And he was not laid hold upon, because he did not yet deign to suffer. Now then mark, where the Lord's enemies tempted his gentleness.
+
+[responsory-i-saturday]
+@use proper/lent-sunday-3/responsory-ix
+
+[lesson-ii-saturday]
+# SOURCE: St. Benedict Breviary.pdf, p. 361 (Saturday after III Sunday in Lent, Lesson ii)
+And the scribes and Pharisees bring unto him a woman taken in adultery; and they set her in the midst, and said unto him, Master, this woman has been even now taken in adultery. Now Moses in the Law commanded us to stone such: but what sayest thou? This they said, tempting him, that they might have to accuse him. To accuse him of what? Had they caught him in the commission of any crime, or was that woman alleged to have been in some way concerned with him?
+
+[responsory-ii-saturday]
+@use proper/lent-sunday-3/responsory-x
+
+[lesson-iii-saturday]
+# SOURCE: St. Benedict Breviary.pdf, p. 361 (Saturday after III Sunday in Lent, Lesson iii)
+We understand, my brethren, the marvellous gentleness that was pre-eminently conspicuous in the Lord. They perceived him to be exceeding meek, exceeding gentle. For of him it had been foretold of old, Gird thee with thy sword upon thy thigh, O thou most mighty; with thy comeliness and thy beauty, go thy way, march prosperously on, and reign, because of truth, and gentleness, and righteousness. So he brought with him truth as Teacher, gentleness as Deliverer, righteousness as Judge. That for these things sake he should reign, this the Prophet had in the Holy Ghost foretold. When he spake, men felt his truth: when he stirred not against his enemies, men praised his gentleness. Since therefore by reason of these two, that is, his truth and gentleness, his enemies were tormented with rankling malice and envy, they must needs make of the third, that is, righteousness, a means of his falling.
+
+[responsory-iii-saturday]
+@use proper/lent-sunday-3/responsory-xi
+
+[nocturn-3-antiphon]
+# SOURCE: St. Benedict Breviary p. 352 (III Sunday in Lent, Nocturn III Antiphon)
+If I, with the finger of God * cast out devils, no doubt the kingdom of God is come upon you.

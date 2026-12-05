@@ -98,3 +98,122 @@ O blessed Martin, * whose righteous soul possesseth Paradise; whereat the Angels
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[invitatory]
+# SOURCE: St. Benedict Breviary.pdf, p. 1055 (S. Martin, Invitatory)
+For the witness of blessed Martin, * Let us praise our God.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 1055 (S. Martin, Responsory i)
+R. This is that Martin whom the Lord chose to be an High Priest unto himself, he upon whom the Lord vouchsafed to bestow favour like as upon the Apostles: * So that in the power of the Divine Trinity he prevailed gloriously three times to raise the dead to life.
+V. Martin confessed the faith of the Holy Trinity.
+R. So that in the power of the Divine Trinity he prevailed gloriously three times to raise the dead to life.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 1055–1056 (S. Martin, Responsory ii)
+R. Lord, if I am still needed by thy people, I do not refuse to toil on. * Thy will be done.
+V. With eyes and hands ever lifted towards heaven, he never let his mighty spirit slacken in prayer.
+R. Thy will be done.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1056 (S. Martin, Responsory iii)
+R. O how blessed a man was Bishop Martin: * He neither feared to die, nor refused to live.
+V. Lord, if I am still needed by thy people, I do not refuse to toil on.
+R. He neither feared to die, nor refused to live.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 1056 (S. Martin, Responsory iv)
+R. While blessed Martin was offering up the Mysteries, * A ball of fire appeared over his head.
+V. While he made supplications to God, and prayed earnestly for the whole flock committed to his care.
+R. A ball of fire appeared over his head.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. A ball of fire appeared over his head.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, pp. 1056–1057 (S. Martin, Lesson v)
+~From the Life of S. Martin by Sulpicius Severus
+Martin was born at Sabaria in Pannonia (the modern Hungary). When he was ten years old he fled to a church, against his parents’ wishes, and had himself enrolled as a catechumen. When he was fifteen years old he became a soldier, and served first in the army of Constantius, and then of Julian. At one time, at Amiens, a poor, illclad beggar asked an alms in the name of Christ, and since Martin had nothing at hand to give him save his weapons and clothing, he divided his military cloak, and gave the poor man half. The following night Christ appeared to him clad in that half cloak, saying these words: Martin, still a catechumen, has clothed me in this garment.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 1056 (S. Martin, Responsory v)
+R. With eyes and hands ever lifted towards heaven, * He never let his mighty spirit slacken in prayer.
+V. While blessed Martin was offering up the Mysteries, a ball of fire appeared over his head.
+R. He never let his mighty spirit slacken in prayer.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 1056–1057 (S. Martin, Lesson vi)
+At the age of eighteen Martin was baptized, whereupon he gave up his military career, and betook himself to Hilary, Bishop of Poitiers, who made him an acolyte. He was later made Bishop of Tours, and built a monastery, where, in great sanctity, he lived for some time together with eighty monks.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 1057 (S. Martin, Responsory vi)
+R. Blessed Martin knew of his death long before it came to pass, and he told the brethren: * That the dissolution of his body was approaching, for he knew himself to be already breaking up.
+V. His bodily strength suddenly began to give way, and he called his disciples together, and told them.
+R. That the dissolution of his body was approaching, for he knew himself to be already breaking up.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1057 (S. Martin, Lesson vii)
+Some years later, Martin fell sick of a grievous fever, at the town of Cande, in his diocese, and he fervently prayed God that he would set him free from the prison house of the flesh. When his disciples heard this, they asked: Why would you forsake us. Father? Under whose care would you leave us in our misery? Martin, moved by their plea, prayed thus to God: O Lord, if I am still needed by thy people, I do not refuse to toil on.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1057 (S. Martin, Responsory vii)
+R. His disciples said unto blessed Martin: Why would you forsake us Father? Under whose care would you leave us in our misery? * For ravening wolves will break in upon your flock.
+V. We know that you desire to be with Christ, but your reward is certain. Rather have pity on us whom you are leaving behind.
+R. For ravening wolves will break in upon your flock.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1057 (S. Martin, Lesson viii)
+When Martin’s disciples saw him, in the height of his fever, lying on his back and praying, they entreated him to turn over and rest for a while, until the violence of the fever should abate. Martin replied: Let me look towards heaven rather than earth, that my spirit may be directed on the path that it is shortly to follow to God. At the moment of death he saw the enemy of mankind, and asked him: What have you come for, you bloodthirsty beast? You will find no evil in me. With these words, at the age of eighty-one, he gave back his soul to God. A choir of Angels received him; many people, and foremost among them, holy Severinus, Bishop of Cologne, heard them singing and praising God.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1057 (S. Martin, Responsory viii)
+R. O man of worth past telling, whom toil could not conquer, nor death discomfit: * Who neither feared to die, nor refused to live.
+V. O truly blessed, in whose mouth was no guile, and on his tongue nought save Christ and peace and mercy.
+R. Who neither feared to die, nor refused to live.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Who neither feared to die, nor refused to live.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 1058 (S. Martin, Lesson ix; Homily by S. Ambrose, Bishop)
+!Luke 11:33-36
+Jesus said unto his disciples: No man, when he hath lighted a candle, putteth it in a secret place, neither under a bushel, but on a candlestick, that they which come in may see the light.
+
+~Homily by S. Ambrose, Bishop, Bk. 7 on Luke Ch. 11
+Because in the former sayings he put the Church before the Synagogue, he urges us rather to transfer our faith to the Church. For faith is a light, as it is written, Thy Word is a candle unto my feet, O Lord. For the Word of God is our faith; the Word of God is light; the candle is faith; That was the true Light, which lighteth every man that cometh into the world. But a candle cannot give light unless it has received light from some other fire.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 1058 (S. Martin, Responsory ix)
+R. O blessed Martin, at whose passing the company of Saints sing, the choirs of Angels rejoice: * And the host of all the heavenly Powers comes out to meet him, singing praises.
+V. His strength is a stay to the Church, his manifestation a glory to the priests of God: Michael and his Angels took him away.
+R. And the host of all the heavenly Powers comes out to meet him, singing praises.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 1058 (S. Martin, Lesson x)
+This is that candle which is lit, namely, the strength of our mind and affections, so that the piece which was lost may be found. Then let no-one place faith under the law: for the law can be measured, but faith is boundless. The law overshadows, but faith enlightens. Therefore let no-one confine his faith within the bounds of the law, but let him bring it to the Church, where the sevenfold grace of the Spirit shines forth; to the Church, whom the great High Priest enlightens with the brightness of his heavenly Divinity, lest the shadow of the law should darken it.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 1058 (S. Martin, Responsory x)
+R. Martin was carried joyfully into Abraham’s bosom. Martin, who was poor and lowly here, * Enters rich into heaven, and songs of heaven are raised in his honour.
+V. Bishop Martin departs from time, and lives in Christ as a jewel among priests.
+R. Enters rich into heaven, and songs of heaven are raised in his honour.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 1058 (S. Martin, Lesson xi)
+Finally, that light which, under the old Jewish rite, the high priest used to kindle every morning and evening, disappeared as though placed under a bushel; and that city of Jerusalem which is on earth, which killed the prophets, lies hidden as though set in the valley of weeping.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 1058 (S. Martin, Responsory xi)
+R. Martin, the priest of God, upon whom, like as upon the Apostles, the Lord conferred such grace that he raised three men from the dead, and showed other wonderful powers, among the other Confessors and Martyrs, * Like a rose he shone in Gaul.
+V. For sweet eloquence was in his chaste body; he was gracious in his ways, and with expectant soul he was exalted to heaven.
+R. Like a rose he shone in Gaul.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1059 (S. Martin, Lesson xii)
+But that Jerusalem which is in heaven, in which we fight by faith, which is set on that highest of all mountains, that is, on Christ, cannot be hidden by the darkness and calamities of this world; but shining with the brightness of the eternal Sun, it enlightens us with the light of spiritual grace.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1059 (S. Martin, Responsory xii)
+R. The Lord chose thee for a priest unto himself. * To offer unto him the sacrifice of praise.
+V. Offer unto God thanksgiving, and pay thy vows unto the Most High.
+R. To offer unto him the sacrifice of praise.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. To offer unto him the sacrifice of praise.

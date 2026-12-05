@@ -91,11 +91,13 @@ first-day visit under `new-client:<client>`, so new readers split by client; no 
 **App builds.** Each native app's beacon carries its build number on an `X-Office-Build` header
 (`presentation::usage::BUILD_HEADER`): Android's version code and iOS's `CFBundleVersion`, which are
 both master's commit count when the build was made. The server counts a reader once a day under
-`build:android:<n>` or `build:ios:<n>` beside the beacon's words, which stay a closed vocabulary; a
+`build:android:<n>` or `build:ios:<n>` beside the beacon's words, which stay a closed vocabulary,
+and under one build only, the newest it reported that day (an update moves the reader up); a
 browser's header, or one that is not a plain number, is ignored. Every copy of a build sends the
 same number, so it says nothing of the reader. The report's "App builds" gives, for each app's
-newest builds, the share of its readers in the last seven days on that build or a newer one, and
-how many days after a build's first day half and nine in ten of the app's readers were. A
+newest builds, the share of its readers on the last completed day on that build or a newer one,
+and beneath them, from the same day, the share on older numbered builds and on builds too old
+to say their number, so the figures make one whole; and how many days after a build's first day half and nine in ten of the app's readers were. A
 correction merged at master's Nth commit is in build N and every later one, so "how long until a
 correction reaches most readers" is that table read at the first build at or past N. Readers of
 builds from before the header was sent count below every build. For a quick look at the store

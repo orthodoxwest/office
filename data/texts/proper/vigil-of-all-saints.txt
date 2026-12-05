@@ -1,3 +1,15 @@
 [collect]
 # SOURCE: Monastic Diurnal.pdf, p. 636 (October 31, Vigil of All Saints)
 Multiply upon us thy heavenly grace, O Lord our God: and grant that by a holy profession we may follow after the joy of thy Saints, to whose glorious festival we now look forward.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 1039 (Vigil of All Saints, Lessons i–iii: Common of Many Martyrs)
+@use commons/martyrs/lesson-ix
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1039 (Vigil of All Saints, Lessons i–iii: Common of Many Martyrs)
+@use commons/martyrs/lesson-x
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1039 (Vigil of All Saints, Lessons i–iii: Common of Many Martyrs)
+@use commons/martyrs/lesson-xi

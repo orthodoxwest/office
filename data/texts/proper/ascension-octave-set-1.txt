@@ -1,0 +1,28 @@
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 465 (Friday within the Octave of the Ascension, Lesson i)
+!Mark 16:14-20
+Jesus appeared unto the eleven as they sat at meat, and upbraided them with their unbelief and hardness of heart, because they believed not them which had seen him after he was risen.
+
+~Homily by S. Gregory the Great (Hom. 29 on the Gospels)
+
+He that believeth and is baptized shall be saved; but he that believeth not shall be damned. Someone may say to himself: I do believe, so I shall be saved. And he speaks truly, if he lives his faith in his works. For this is true faith: when that which we confess with our lips we do not belie by our deeds. This is what Paul had in mind when he spoke of hypocritical believers: They profess that they know God, but in their works they deny him; and John says the same: He that saith, I know him, and keepeth not his commandments, is a liar.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 465 (Friday within the Octave of the Ascension, Lesson ii)
+Therefore we should be able to recognize the truth of our faith by the examination of our lives. Thence it follows that we are truly faithful if we fulfil with our works what we promise with our words. On the day of our baptism we promised to renounce the devil and all his works, and the vain pomps of the world. Therefore let each one of you turn your eyes inward, and examine yourself; if you have kept after baptism the promise that you made beforehand, then rejoice, for you are found faithful.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 465-466 (Friday within the Octave of the Ascension, Lesson iii)
+But now, if any one has utterly forsaken his former promise, if he has drifted into the exercise of evil works and the desire for the pomps of the world, then let him soberly repent of his error. For the merciful Judge does not hold him to be a traitor, in spite of his former treachery, if only he will return to the truth. For Almighty God, while freely receiving our contrition, hides from his judgment the errors of our ways.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 465 (Friday within the Octave of the Ascension, Responsory i: R. v of the Feast)
+@use proper/ascension/responsory-v
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 465 (Friday within the Octave of the Ascension, Responsory ii: R. vi of the Feast)
+@use proper/ascension/responsory-vi
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 465 (Friday within the Octave of the Ascension, Responsory iii: R. vii of the Feast)
+@use proper/ascension/responsory-vii

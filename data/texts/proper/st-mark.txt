@@ -94,3 +94,33 @@ O God, who didst exalt blessed Mark thy Evangelist through the grace of preachin
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 797 (S. Mark, Lesson v)
+~From the Book by S. Jerome, Priest, Lives of Illustrious Men, Ch. 8
+Mark, the disciple and interpreter of Peter, wrote a short Gospel at the request of the brethren at Rome embodying what he had heard Peter tell. When Peter had heard this he approved it and published it to be read to the Churches by his authority. So, taking the Gospel which he himself composed, Mark went to Egypt and first preaching Christ at Alexandria he formed a Church so admirable in doctrine and continence of living that he constrained all followers of Christ to his example.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 797 (S. Mark, Lesson vi)
+Philo, most learned of the Jews, seeing the first Church at Alexandria still predominantly Jewish, wrote a book on their manner of life as something creditable to his nation, telling how, as Luke says, the believers had all things in common at Jerusalem; so he saw and recorded what was done at Alexandria, under the learned Mark. He died in the eighth year of Nero, and was buried at Alexandria, Anianus succeeding him.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 984 (S. Matthew Lesson v / S. Mark Lesson vii)
+~From the Exposition by S. Gregory the Great on the Prophet Ezekiel, Hom. III, Bk. 1
+The four holy creatures foreseen by the spirit of prophecy are described most subtly when it is said: Every one had four faces and every one had four wings. Is not recognition expressed by the faces, and flight by the wings? By his face is a man recognized, and by his wings the body of a bird is lifted up on high. Therefore the faces denote faith, and the wings, contemplation. By faith we are known by Almighty God, for thus he speaks of his flock: I am the good Shepherd, and know my sheep, and am known of mine; and again he says: I know whom I have chosen.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 984 (S. Matthew Lesson vi / S. Mark Lesson viii)
+Through contemplation, which makes us rise up out of ourselves, we are, as it were, lifted up into the air. The four faces are but one: for if you ask what Matthew perceived concerning the Incarnation, it was indeed the same as was revealed to Mark, Luke and John. If you ask what John perceived, it was undoubtedly the same as Luke, Matthew and Mark. If you ask about Mark, that was the same as Matthew, John and Luke. If you then say: What of Luke? He perceived the same as John, Matthew and Mark.
+
+[lesson-ix]
+@use proper/st-luke/lesson-ix
+
+[lesson-x]
+@use proper/st-luke/lesson-x
+
+[lesson-xi]
+@use proper/st-luke/lesson-xi
+
+[lesson-xii]
+@use proper/st-luke/lesson-xii

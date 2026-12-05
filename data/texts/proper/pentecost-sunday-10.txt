@@ -13,3 +13,40 @@ This man went down * to his house justified rather than the other: for every one
 [magnificat-antiphon-first]
 # SOURCE: Antiphons on the Magnificat for Saturday Vespers Throughout the Year.docx, p. 4 (Fecit Joas)
 Jehoash * did that which was right in the sight of the Lord all his days, wherein Jehoiada the priest instructed him.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, pp. 571-572 (IX Sunday after Trinity / X after Pentecost, Lesson v)
+~Sermon by S. John Chrysostom, Hom. 25 on Epist. to Romans
+Let us not suppose, that if we can find accomplices in our sins, that will be an excuse; as this will prove an addition to our punishment. Since the serpent too was punished more than the woman, as was the woman more than the man; and Jezebel also was punished more severely than Ahab, who had seized the vineyard; for it was she that devised the whole matter, and caused the king to offend. And therefore thou, when thou art the author of destruction to others, wilt suffer more severely than those who have been subverted by thee.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 571-572 (IX Sunday after Trinity / X after Pentecost, Lesson vi)
+For sinning is not so ruinous as leading others into the same. Wherefore he speaks of those who not only do the same, but have pleasure in them that do them. And so when we see any sinning, let us, so far from thrusting them on, even pull them back from the pit of iniquity, that we may not have to be punished for the ruin of others besides ourselves. And let us be continually in mind of the aweful judgment-seat, of the stream of fire, of the chains never to be loosed, of the darkness with no light, the gnashing of teeth, and the venomous worm. Ah, but God is merciful! Are these then mere words? and was not that rich man punished for despising Lazarus? Are not the foolish virgins cast out of the Bridechamber? Do not they who did not feed him go away into the fire prepared for the devil? Will not he that hath soiled garments be bound hand and foot and go to ruin? Will not he that demanded the hundred pence to be paid be given over to the tormentors? Is not that said of the adulterers true, that their worm shall not die, nor their fire be quenched?
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 571-572 (IX Sunday after Trinity / X after Pentecost, Lesson vii)
+Are these but mere threats then? Yea, it is answered. And from what source, pray, dost thou venture to make such an assertion, and that too when thou passest judgment of thine own opinion? Why, I shall be able to prove the contrary, both from what he said, and from what he did. For if you will not believe by the punishments which are to come, at least believe by those that have already happened. For what have happened, and have come forth into reality are surely not threats and words.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 571-572 (IX Sunday after Trinity / X after Pentecost, Lesson viii)
+Who then was it that flooded the whole world, and effected that baleful wreck, and the utter destruction of our whole race? Who was it that after this hurled those thunders and lightnings upon the land of Sodom? Who that drowned all Egypt in the sea? Who that consumed the six hundred thousand men in the wilderness? Who that burnt up the synagogue of Abiram? Who that bade the earth open her mouth for the company of Core and Dathan, and swallow them up? Who that carried off the threescore and ten thousand at one sweep in David's time?
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, pp. 649-650 (XI Sunday after Trinity / X after Pentecost, Lesson ix)
+!Luke 18:9, 10
+Jesus spake this parable unto certain which trusted in themselves that they were righteous, and despised others: Two men went up into the temple to pray; the one a Pharisee, and the other a publican.
+
+~Homily by S. Augustine, Bishop, Sermon 115 on the Words of the Lord, Ch. 11
+The Pharisee might at least have said, I am not as many men are. What does he mean by other men, except everyone save himself? I, says he, am righteous, the others are sinners. I am not as other men are, extortioners, unjust, adulterers. And lo, he makes the occasion of the publican standing there into a subject for even greater pride, adding, Or even this publican, I, says he, am singular. He is like the rest. I am not, says he, such a man as he is, by reason of my righteous deeds, by means of which I am not unrighteous.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, pp. 649-650 (XI Sunday after Trinity / X after Pentecost, Lesson x)
+I fast twice in the week, I give tithes of all that I possess. If you look into his words to find what he is asking of God, you will find nothing. He went up to pray, but instead he praised himself; moreover, he was scornful of the one who was praying.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 649-650 (XI Sunday after Trinity / X after Pentecost, Lesson xi)
+Now the publican stood afar off, and yet he was near to God. His conscience kept him away, but his piety brought him near. Now the publican stood afar off, and yet the Lord was nigh at hand. For though the Lord be high, yet hath he respect unto the lowly: as for the proud, (for such men as the Pharisee,) he beholdeth them afar off. Though God beholds them, he does not pardon them.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 649-650 (XI Sunday after Trinity / X after Pentecost, Lesson xii)
+Hear yet more of the publican's lowliness. It was a comparatively small thing that he stood afar off, and would not lift up his eyes to heaven: that he might be seen, not that he might see; he did not dare to look up: his conscience weighed him down, hope lifted him up. But hear this further thing. He smote upon his breast. He punished himself. Therefore the Lord forgave him as he confessed. He smote upon his breast, saying, God, be merciful to me a sinner. Lo, he is the one who prays. Is it surprising that the Lord pardons him, when he acknowledges his fault?

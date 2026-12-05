@@ -343,7 +343,8 @@ make android               # → apps/android/app/build/outputs/apk/preview/app-
 make android-screenshots   # → apps/android/app/build/screenshots/*.png
 ```
 
-Gradle drives Cargo: `preBuild` runs `cargo ndk` for arm64-v8a, armeabi-v7a, and x86_64,
+Gradle drives Cargo: `preBuild` runs `cargo ndk` for arm64-v8a, armeabi-v7a, and x86_64
+(in the `mobile` profile, release with whole-program LTO, which keeps the engine about a tenth smaller),
 builds the host library, and generates the Kotlin bindings into `app/build/generated/uniffi`.
 Nothing generated is checked in. The APK carries those three ABIs and no others (`abiFilters`),
 though JNA ships its own native library for more. The corpus goes into the library compressed

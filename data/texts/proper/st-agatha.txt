@@ -113,3 +113,117 @@ R. Thanks be to God.
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 722 (St. Agatha, V.M., Responsory i)
+R. While blessed Agatha was being grievously tormented in the breasts, she said to the judge: * Wicked, cruel and horrible tyrant, art thou not ashamed to cut off from a woman the part that thou myself hast sucked on thy mother?
+V. I have chaste breasts within my soul which I have consecrated to the Lord from childhood.
+R. Wicked, cruel and horrible tyrant, art thou not ashamed to cut off from a woman the part that thou myself hast sucked on thy mother?
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 722–723 (St. Agatha, V.M., Responsory ii)
+R. Agatha went to prison with great joy and exultation, * As though invited to a banquet, and she commended her contest to the Lord in prayer.
+V. She, nobly born, rejoiced when a vile person dragged her to prison.
+R. As though invited to a banquet, and she commended her contest to the Lord in prayer.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 723 (St. Agatha, V.M., Responsory iii)
+R. Who art thou that comest unto me to heal my wounds? I am the Apostle of Christ. Be not doubtful of me, my daughter, for he has sent me to thee. * Whom thou hast loved in purity of mind and heart.
+V. I am his Apostle; know thyself to be healed in his Name.
+R. Whom thou hast loved in purity of mind and heart.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 723 (St. Agatha, V.M., Responsory iv)
+R. Rejoice we all in the Lord, keeping feast day in honour of blessed Agatha, * On account of whose passion the Angels rejoice and glorify the Son of God.
+V. In his loving-kindness the spotless Lord hath consecrated to himself his spotless handmaiden.
+R. On account of whose passion the Angels rejoice and glorify the Son of God.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. On account of whose passion the Angels rejoice and glorify the Son of God.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 724 (St. Agatha, V.M., Lesson v)
+The Virgin Agatha was born of noble parents in Sicily, and both Palermo and Catania claim to be her birth place. She gained the crown of martyrdom at Catania during the persecution of the emperor Decius. She was famed equally for her beauty and her chastity, and Quintianus, Praetor of Sicily, fell in love with her. He tried every imaginable way to dissuade her from her way of purity, but when he could not move her from it, he had her arrested on the charge of Christian superstition, and handed her over to a woman called Aphrodisia to be corrupted.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 724 (St. Agatha, V.M., Responsory v)
+R. But I am helped by the Lord, and will remain constant in the confession of the Name of him who hath saved * And strengthened me.
+V. I thank thee, O Lord Jesus Christ, who hath sent thine Apostle to heal my wounds.
+R. And strengthened me.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 724–725 (St. Agatha, V.M., Lesson vi)
+When the woman Aphrodisia found that she could neither shake her from her constancy to the Christian faith, nor move her from her determination to preserve her virginity, she told Quintianus that she was wasting her time on Agatha. Quintianus ordered the virgin to be brought to him, and said, Art thou not ashamed, with thy noble birth, to be living the mean and slavish life of the Christians? Agatha answered him, The lowliness and slavery of the Christians is far more glorious than the pride and opulence of kings.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 725 (St. Agatha, V.M., Responsory vi)
+R. He hath healed me, who through his Apostle Peter hath strengthened me in prison, because for his sake I was ordered to be stretched on the rack, * Help me, O Lord, in the torture of my breasts, because I was faithful to chastity.
+V. He who vouchsafed to heal all my wounds and to restore my breasts to my bosom.
+R. Help me, O Lord, in the torture of my breasts, because I was faithful to chastity.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 725 (St. Agatha, V.M., Lesson vii)
+This answer so enraged the praetor that he told her to choose between sacrificing to the gods and being put to the torture. She remained constant in the faith, and was first beaten with rods and sent back to prison; then on the following day she was led forth, and as she remained steadfast, she was stretched on the rack and tortured with hot metal. Then her breasts were cut off. As she received the wounds, the virgin cried out to Quintianus, Thou cruel tyrant, art thou not ashamed to cut off from a woman the part that thou thyself hast sucked on thy mother? Then she was chained and cast into prison, and during the following night she was healed by an aged man who said that he was an Apostle of Christ. Again she was summoned to appear before the praetor, and still constant in her confession of Christ, she was rolled on sharp potsherds and burning coals.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 725 (St. Agatha, V.M., Responsory vii)
+R. Thou hast seen, O Lord, my contest, how I fought in the arena, but because I would not obey the judge's commands * He ordered me to be tortured in the breasts.
+V. Because of the word of truth, of meekness, and righteousness.
+R. He ordered me to be tortured in the breasts.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 725 (St. Agatha, V.M., Lesson viii)
+At that time the whole city was shaken by a great earthquake, and two friends of the praetor, Silvinus and Falconius, were crushed by falling walls. The citizens were in such a frenzy that Quintianus was afraid of a riot, and ordered Agatha to be brought back to prison secretly. She was almost dead, but made this prayer to God: Lord who hast watched over me from mine infancy, who hast taken from me all earthly desire, who hast enabled me to overcome the tortures of the executioner, receive my spirit. With this prayer on her lips she passed to heaven on the fifth day of February. Her body was buried by the Christians.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 725–726 (St. Agatha, V.M., Responsory viii)
+R. He who vouchsafed to heal all my wounds and to restore my breasts to my bosom, * I will call upon him, the living God.
+V. Never have I procured for my body an earthly remedy: but I have the Lord Jesus Christ, who by his word alone restoreth all things.
+R. I will call upon him, the living God.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. I will call upon him, the living God.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 726 (St. Agatha, V.M., Lesson ix)
+!Matt. 19:3
+The Pharisees came to Jesus, tempting him, and saying unto him, Is it lawful for a man to put away his wife for every cause?
+
+~Homily by S. John Chrysostom, Hom. 62 on Matt.
+Our Lord realized that he was asking a very hard thing of his disciples in urging them to accept the state of virginity, and so he sought to draw them towards the desire of it by first showing them the binding nature of the marriage law. From there, he led them on to see that however hard it might be, yet it was possible to achieve, saying: For there are some eunuchs, which were so born from their mother's womb: and there are some eunuchs, which were made eunuchs of men: and there be eunuchs, which have made themselves eunuchs for the kingdom of heaven's sake.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 726 (St. Agatha, V.M., Responsory ix)
+R. Blessed Agatha, entering into the prison, stretched out her hands to God, and said: O Lord, who hast enabled me to overcome the tortures of the executioner; * Mercifully call me now to come to thee.
+V. O Lord, who hast created me, and taken from me all earthly desire, and hast kept my body from pollution,
+R. Mercifully call me now to come to thee.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 726 (St. Agatha, V.M., Lesson x)
+These words are an open inducement to them to choose virginity, while at the same time they make it clear that the state is indeed attainable. He puts it to them like this: Supposing, through some disablement from birth or through some injury from the hands of men, you were deprived of sexual enjoyment and had nothing to atone for the lack of it, what would you do?
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 726 (St. Agatha, V.M., Responsory x)
+R. Never have I procured for my body an earthly remedy: but I have the Lord Jesus Christ, * Who by his word alone restoreth all things.
+V. He who vouchsafed to heal all my wounds and to restore my breasts to my bosom, I will call upon him, the living God.
+R. Who by his word alone restoreth all things.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 727 (St. Agatha, V.M., Lesson xi)
+So now give thanks to God because he helps you on with the promise of a reward and a crown, for accepting the same state that others have to endure with neither reward nor crown. Yet yours is not really the same state, but a far happier one, because it is accompanied by an holy hope and an upright conscience, and is at the same time free from the pounding waves of carnal desire.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 727 (St. Agatha, V.M., Responsory xi)
+R. Blessed art thou, O Lord, who hast kept my body from pollution, and enabled me to overcome wounds, sword, and fire: * Receive me, O Lord, with the number of thine handmaidens.
+V. I thank thee, and praise thee, who hast delivered my body from corruption.
+R. Receive me, O Lord, with the number of thine handmaidens.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 727 (St. Agatha, V.M., Lesson xii)
+He spoke of two kinds of eunuchs. The first were the vain, useless sort, whose minds were by no means continent. The second were those who were chaste for the kingdom of heaven's sake. Then he added, He that is able to receive it, let him receive it; to help them to receive it more readily. In his infinite loving-kindness he did not wish to make virginity a precept under obligation of law. By putting it to them in this way, he shows that attainment is the more possible in proportion to the strengthening of will.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 727 (St. Agatha, V.M., Responsory xii)
+R. Come, thou Bride of Christ, receive the crown which the Lord hath prepared for thee for ever; for love of whom thou didst pour forth thy blood, * And enter into paradise with the Angels.
+V. Come, O thou my chosen one, and I will set my throne within thee, for the King hath had pleasure in thy beauty.
+R. And enter into paradise with the Angels.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And enter into paradise with the Angels.

@@ -94,3 +94,39 @@ Be thou, O Lord, the Sanctifier and Guardian of thy people: that being strengthe
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 914 (S. James, Apostle, Lesson v)
+James the son of Zebedee, brother of John the Apostle, a Galilean, was one of the first Apostles to be called, and together with his brother he left his father and his nets, and followed the Lord; the two brothers were called Boanerges, that is, Sons of Thunder, by Jesus himself. He was one of the three Apostles whom the Saviour loved most, whom he wished to be witnesses of his Transfiguration, to be present at the raising to life of the daughter of the ruler of the synagogue, and to be there when he withdrew to the mount of Olives to pray to the Father before he was taken by the Jews.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 914 (S. James, Apostle, Lesson vi)
+After the ascension of Jesus Christ into heaven, James preached his Divinity in Judaea and Samaria, and led many to the Christian faith. Soon after that he set out for Spain, where he converted many to Christ; among these were the seven who were later made bishops by blessed Peter and were the first to be sent into Spain.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 914 (S. James, Apostle, Lesson vii)
+Then James returned to Jerusalem, and imbued Hermogenes the Magician, among others, with the true faith. Herod Agrippa, who had been raised to the kingship by the emperor Claudius, wishing to ingratiate himself with the Jews, condemned James to death for boldly confessing Jesus Christ to be God. When the man who had brought him to the tribunal saw the courage with which he faced martyrdom, he immediately declared that he also was a Christian.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 914 (S. James, Apostle, Lesson viii)
+As they were being hurried to the place of execution this man begged James to pardon him. James kissed him, and said: Peace be unto thee. They were both beheaded, James having healed a paralytic a little while beforehand. His body was later brought to Compostella, where it is honoured with great veneration, pilgrims flocking to it from all the corners of the earth to pay their devotion. The memorial of his birthday is celebrated to-day, which is the day of his translation, since it was at Easter time that he was the first of the Apostles to shed his blood at Jerusalem as a witness of Jesus Christ.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 915 (S. James, Apostle, Lesson ix; Homily by S. John Chrysostom, Hom. 65 on Matt.)
+!Matt. 20:20
+Then came to Jesus the mother of Zebedee's children with her sons, worshipping him, and desiring a certain thing of him.
+
+~Homily by S. John Chrysostom, Hom. 65 on Matt.
+Let no-one be disturbed when we say that the Apostles were still so imperfect. The mystery of the cross was not yet accomplished, the grace of the Spirit was not yet poured into their hearts. If you would discover their virtue, consider what they were like after the grace of the Spirit had been given them, and then you will see that they had conquered all perverse affections. For this is the only reason for revealing their imperfection: that you may clearly see how different they suddenly became through grace.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 915 (S. James, Apostle, Lesson x)
+Therefore it is seen that they asked for nothing spiritual, nor were they thinking about the kingdom of heaven at all. Let us see, nevertheless, how they came and what they asked. We would that thou shouldest do for us whatsoever we shall desire. Christ answered them: What would ye? by no means in ignorance, but in order to make them answer, remove their sore, and thus apply the remedy.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 915 (S. James, Apostle, Lesson xi)
+And he added: Are ye able to drink of the cup that I shall drink of, and to be baptized with the baptism that I am baptized with? Ponder well how he immediately turns them away from this idea and suggests another one to them. For you, he says, are concerned about sharing honours and crowns with me, but I am speaking of struggle and sweat. This is not the time for rewards, nor is my glory soon to appear; for now is the time of terror and slaughter.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 915 (S. James, Apostle, Lesson xii)
+Now observe how, by this kind of questioning, he both exhorts and draws them on. For he did not say: Are ye able to be put to death; are ye able to shed your blood? But, Are ye able to drink of the cup? And then, drawing them on, he says: That I shall drink of; so that by communion with him they may be the readier for the toils.

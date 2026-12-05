@@ -108,3 +108,7 @@ O God, who gavest grace to blessed Irenaeus thy Martyr and Bishop to overcome fa
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 888 (S. Irenaeus, Lesson iii)
+Irenaeus was a Greek of Ionia, where he was instructed in Christianity by Polycarp, the disciple of blessed John the Evangelist. He was well known for his learning, his eloquence, and his writings, and he was commended by such scholars as Tertullian, Eusebius and Jerome. He was sent to Lyons by Polycarp, where he was ordained priest by Bishop Pothinus; soon afterwards the severe persecution of Christians began in Gaul, and Pothinus was martyred with many others. Whilst the persecution of Christians was still raging, Irenaeus was called to fill this position of great danger, and was consecrated in the year 178. He escaped martyrdom for a time, though as Bishop he laboured so zealously for the conversion of the heathen that he won over nearly the entire city of Lyons to the Faith. He did much to restore unity and peace in the Church by refuting the widespread teaching of the Gnostics, and by reconciling all parties in a heated controversy over the celebration of Easter. He also wrote some learned treatises of great value as being some of the earliest statements of Catholic doctrine. Irenaeus was martyred at Lyons in the persecution of Septimus Severus in the year 202, with thousands of others whom he converted to Christianity.

@@ -261,3 +261,132 @@ R. Ye shall know this day * that the Lord will come.
 
 # [commemoration-collect]
 # Collect for the commemoration (defaults to [collect] when omitted).
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 155 (The Nativity of Our Lord, Responsory i)
+R. To-day the King of heaven was pleased to be born of a Virgin for our sakes, that he might restore lost man to the heavenly kingdom. * There is joy among the host of Angels, because eternal salvation hath appeared unto men.
+V. Glory to God in the highest, and on earth peace to men of good will.
+R. There is joy among the host of Angels, because eternal salvation hath appeared unto men.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. To-day the King of heaven was pleased to be born of a Virgin for our sakes, that he might restore lost man to the heavenly kingdom: there is joy among the host of Angels, because eternal salvation hath appeared unto men.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 155 (The Nativity of Our Lord, Responsory ii)
+R. To-day the true peace cometh down from heaven unto us. * To-day throughout the whole world the heavens drop down sweetness.
+V. To-day hath risen upon us the daystar of our new redemption, of the restoration of the old, of eternal redemption.
+R. To-day throughout the whole world the heavens drop down sweetness.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 156 (The Nativity of Our Lord, Responsory iii)
+R. O ye shepherds, speak, tell us what ye have seen: who hath appeared on the earth? * We saw the newborn Child, and a multitude of the heavenly host praising the Lord.
+V. Tell us what ye have seen, and bring us tidings of the birth of Christ.
+R. We saw the newborn Child, and a multitude of the heavenly host praising the Lord.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 156 (The Nativity of Our Lord, Responsory iv)
+R. Very God is come down from heaven, begotten of the Father, and hath entered into the Virgin's womb, and hath appeared visibly unto us clothed in human flesh received from our first parent: * And he who is both God and man, Light and Life, the Creator of the world, hath passed through the closed portal.
+V. The Lord cometh forth as a bridegroom out of his chamber.
+R. And he who is both God and man, Light and Life, the Creator of the world, hath passed through the closed portal.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And he who is both God and man, Light and Life, the Creator of the world, hath passed through the closed portal.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 159 (The Nativity of Our Lord, Responsory v)
+R. O great mystery and wondrous sacrament, that beasts may see the new-born Lord lying in a manger. * O blessed Virgin, whose womb was worthy to bear the Lord Christ.
+V. Hail, Mary, full of grace, the Lord is with thee.
+R. O blessed Virgin, whose womb was worthy to bear the Lord Christ.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 159 (The Nativity of Our Lord, Responsory vi)
+R. Blessed is God's holy Mother, Mary, maiden undefiled. * This day hath she brought forth the Saviour of the world.
+V. Blessed is she that believed, for there hath been a performance of those things which were told her of the Lord.
+R. This day hath she brought forth the Saviour of the world.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 160 (The Nativity of Our Lord, Responsory vii)
+R. O holy and spotless virginity! I know not how to praise thee, * For thou hast borne in thy breast him whom the heavens cannot contain.
+V. Blessed art thou among women, and blessed is the fruit of thy womb.
+R. For thou hast borne in thy breast him whom the heavens cannot contain.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 160 (The Nativity of Our Lord, Responsory viii)
+R. The Angel said unto the shepherds: I bring you tidings of great joy, which shall be to all people: for unto you is born in the city of David a Saviour, * Which is Christ the Lord.
+V. Ye shall find the Babe wrapped in swaddling clothes, lying in a manger.
+R. Which is Christ the Lord.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Which is Christ the Lord.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 162 (The Nativity of Our Lord, Responsory ix)
+R. Behold the Lamb of God, behold him that taketh away the sin of the world, behold him of whom I said unto you: There cometh one after me which is preferred before me: * The latchet of whose shoes I am not worthy to unloose.
+V. He that is of the earth speaketh of the things of the earth, but he that cometh from heaven is above all things.
+R. The latchet of whose shoes I am not worthy to unloose.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 163 (The Nativity of Our Lord, Responsory x)
+R. Blessed is the womb of the Virgin Mary, which bore the Son of the Eternal Father, and blessed are the paps which gave suck to Christ the Lord. * Who on this day hath been pleased to be born of a Virgin.
+V. This day which is breaking is holy: come, ye nations, and worship the Lord.
+R. Who on this day hath been pleased to be born of a Virgin.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 164 (The Nativity of Our Lord, Responsory xi)
+R. In the beginning was the Word, and the Word was with God, and the Word was God. * The same was in the beginning with God.
+V. All things were made by him; and without him was not any thing made that was made.
+R. The same was in the beginning with God.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 164 (The Nativity of Our Lord, Responsory xii)
+R. And the Word was made flesh, and dwelt among us: * And we beheld his glory, the glory as of the Only-begotten of the Father, full of grace and truth.
+V. In the beginning was the Word, and the Word was with God, and the Word was God.
+R. And we beheld his glory, the glory as of the Only-begotten of the Father, full of grace and truth.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And we beheld his glory, the glory as of the Only-begotten of the Father, full of grace and truth.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 159 (The Nativity of Our Lord, Lesson v; Sermon by S. Leo the Great, Sermon 21; On the Lord's Nativity)
+~Sermon by S. Leo the Great, Sermon 21; On the Lord's Nativity
+Our Saviour, dearly beloved, is born today: let us rejoice. No trace of sadness may be permitted on this birthday of Life. This day abolishes the fear of death and fills us with joy by reason of the promise of eternal life. No-one is excluded from a share in this eagerness. The joy is for one and all: our Lord is the Destroyer of sin and death; he finds no-one free from guilt, so he comes to set every-one free.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 159 (The Nativity of Our Lord, Lesson vi)
+Let the Saint rejoice, for he shall soon receive his palm; let the sinner be glad, for he is offered his pardon; let the Gentile awake, for he is summoned to life. When the fulness of time was come, that time ordained by the high and inscrutable counsel of God, the Son of God took flesh from our human nature, that he might reconcile that nature to its Creator, and that the devil, the inventor of death, might be overcome by that same flesh which had been the means of his victory.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 159–160 (The Nativity of Our Lord, Lesson vii)
+God joins battle on our behalf, and there is a great and wonderful equity in the battle-array; for Almighty God comes forth to meet our raging foe, armed, not in his majesty, but in our weakness. He meets him with the same body, the same nature, even with a share of our mortality, yet with no spot of sin. How different is this Child's birth from all others; it is written: No-one is free from tainting sin, not even an infant that has lived but one day on the earth. Now no spot of the concupiscence of the flesh had penetrated into this unique Birth, no trace of the law of sin remained. A royal virgin of the stem of David was chosen; she who was to be pregnant with holy Fruit, conceived mentally before bodily that Offspring of hers who was both human and divine. While the counsels of heaven were yet unknown to her she was troubled at the strange annunciation, and so she learned from her conversation with the Angel that it was by the co-operation of the Holy Ghost that this thing was to happen to her: so she believed that without loss of her virginity she was soon to be the Mother of God.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 160 (The Nativity of Our Lord, Lesson viii)
+Let us give thanks, dearly beloved, to God the Father, through his Son, in the unity of the Holy Spirit; for God who is rich in mercy towards us, even when we were dead in our sins hath quickened us together with Christ, and made us to be a new creature in him, and a new workmanship. Let us put off the old man with his deeds: and let us obtain a share in Christ's sonship, laying aside the works of the flesh. O Christian, learn how great you have become, you who have been made a partaker of the divine nature. Do not return to the former vileness of your old and corrupt conversation. Remember the Head and Body of which you are a member. Never forget that you have been delivered out of the power of darkness and translated into the light and kingdom of God.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 162 (The Nativity of Our Lord, Lesson ix; Homily by S. Jerome, Priest, Comm. on Matt. Bk. 1, v. 1)
+!Matt. 1:1-16
+The book of the generation of Jesus Christ, the son of David, the son of Abraham. Abraham begat Isaac; and Isaac begat Jacob.
+
+~Homily by S. Jerome, Priest, Comm. on Matt. Bk. 1, v. 1
+We read in Isaiah, Who shall declare his generation? We must not therefore think that the Evangelist is contrary to the Prophet, because that which the one said was impossible of statement, the other begins to relate. One is speaking of the generation of the Godhead, the other of the Incarnation. But he begins from mortal persons, that we may learn to know God through man. Son of David, son of Abraham. The order is inverted, but changed of necessity, for if he had placed Abraham first and afterwards David, it would have been necessary to trace back to Abraham again in order that the line of descent might be constructed.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 163 (The Nativity of Our Lord, Lesson x; Homily by S. Gregory the Great, Hom. 8 on the Gospels)
+!Luke 2:1-4
+There went out a decree from Caesar Augustus, that all the world should be enrolled.
+
+~Homily by S. Gregory the Great, Hom. 8 on the Gospels
+By the bounty of the Lord, we celebrate three solemn Masses to-day, so that we cannot spend long on the Gospel lesson; yet because it is the Lord's Birthday we must say a few words. Why was it that all the world was enrolled when the Lord was born? It was to show plainly that he who was going to enter up his chosen ones in the book of eternal life was now appearing in flesh. Concerning the reprobate, it is said in the words of the Psalmist, Let them be wiped out of the book of the living, and not be written among the righteous. It is fitting that he was born in Bethlehem, for Bethlehem means, House of Bread, and he it was who said, I am the living bread which came down from heaven. Therefore his birth-place was called in former times, The House of Bread, as a prophecy that he who would be born there was going to replenish the souls of his chosen ones with spiritual refreshment. There was also a reason for his being born while on a journey, instead of at his parents' home: he was born in the human flesh which he assumed, as in a strange land.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 163 (The Nativity of Our Lord, Lesson xi; Homily by S. Ambrose, Bishop, Bk. 2 on Luke Ch. 2)
+!Luke 2:15-20
+The shepherds said one to another, Let us now go even unto Bethlehem, and see this thing which is come to pass, which the Lord hath made known unto us.
+
+~Homily by S. Ambrose, Bishop, Bk. 2 on Luke Ch. 2
+Behold the beginning of the rising Church: Christ is born and the Shepherds begin their watch; they gather the flocks of the Gentiles, like new-born lambs, into the sheepfold of the Lord, protecting them from the incursion of spiritual wild beasts that prowl in the dark night. And rightly do the shepherds watch, as instructed by the Good Shepherd. The flock is the congregation, the night is the world, and the shepherds are the priests. Or perhaps he to whom it was said, Be watchful and strengthen, might be the shepherd. For the Lord has not only appointed bishops to watch over his flock; he has stationed the Angels as well.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 164 (The Nativity of Our Lord, Lesson xii; Homily by S. Augustine, Bishop, Hom. 1 on John)
+!John 1:1-14
+In the beginning was the Word, and the Word was with God, and the Word was God.
+
+~Homily by S. Augustine, Bishop, Hom. 1 on John
+Lest thou shouldest suppose it to mean ought so valueless as thou hast used thyself to associate with the customary mention of man's words, hear what meaning thou must associate with this Word: The Word was God. Now let some unbelieving Arian stand forth, and say, The Word of God was made. How could the Word of God be made, when, by the Word, God made all things? If the Word of God was Itself also made, by what other Word was It made? If thou meanest this; that there is the Word of the Word; then this Word by which that was made, the same I call the only-begotten Son of God. But if thou dost not mean the Word of the Word, then, acknowledge that the Word by which all things were made was not Itself made. For that, by which all things were made, could not be made by Itself. Believe then the Evangelist.

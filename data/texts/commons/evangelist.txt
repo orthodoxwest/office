@@ -124,3 +124,40 @@ They will deliver you up * to the councils, and they will scourge you in their s
 [versicle-none]
 # SOURCE: diurnal pp. 626, 12* (St Luke cross-reference)
 @use commons/apostle/versicle-none
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 40* (Common of Evangelists, "All as in the Common of Apostles")
+@use commons/apostle/responsory-i
+
+[responsory-ii]
+@use commons/apostle/responsory-ii
+
+[responsory-iii]
+@use commons/apostle/responsory-iii
+
+[responsory-iv]
+@use commons/apostle/responsory-iv
+
+[responsory-v]
+@use commons/apostle/responsory-v
+
+[responsory-vi]
+@use commons/apostle/responsory-vi
+
+[responsory-vii]
+@use commons/apostle/responsory-vii
+
+[responsory-viii]
+@use commons/apostle/responsory-viii
+
+[responsory-ix]
+@use commons/apostle/responsory-ix
+
+[responsory-x]
+@use commons/apostle/responsory-x
+
+[responsory-xi]
+@use commons/apostle/responsory-xi
+
+[responsory-xii]
+@use commons/apostle/responsory-xii

@@ -94,3 +94,40 @@ O God, who didst join blessed Matthias to the company of thine Apostles: grant, 
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 738 (St. Matthias, Apostle, Lesson i)
+!Acts 1:15-26
+In those days Peter stood up in the midst of the disciples, and said, (the number of names together were about an hundred and twenty,) Men and brethren, this scripture must needs have been fulfilled, which the Holy Ghost by the mouth of David spake before concerning Judas, which was guide to them that took Jesus. For he was numbered with us, and had obtained part of this ministry.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 738 (St. Matthias, Apostle, Lesson ii)
+Now this man purchased a field with the reward of iniquity; and falling headlong, he burst asunder in the midst, and all his bowels gushed out. And it was known unto all the dwellers at Jerusalem; insomuch as the field is called in their proper tongue, Aceldama, that is to say, The field of blood. For it is written in the book of Psalms, Let his habitation be desolate, and let no man dwell therein: and his bishopric let another take.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 738 (St. Matthias, Apostle, Lesson iii)
+Wherefore of these men which have companied with us all the time that the Lord Jesus went in and out among us, beginning from the baptism of John, unto that same day that he was taken up from us, must one be ordained to be a witness with us of his resurrection. And they appointed two, Joseph called Barsabas, who was surnamed Justus, and Matthias.
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 738 (St. Matthias, Apostle, Lesson iv)
+And they prayed, and said, Thou, Lord, which knowest the hearts of all men, shew whether of these two thou hast chosen, that he may take part of this ministry and apostleship, from which Judas by transgression fell, that he might go to his own place. And they gave forth their lots; and the lot fell upon Matthias; and he was numbered with the eleven apostles.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 738–739 (St. Matthias, Apostle, Lesson ix)
+!Matt. 11:25
+Jesus answered and said: I thank thee, O Father, Lord of heaven and earth, because thou hast hid these things from the wise and prudent, and hast revealed them unto babes.
+
+~Homily by S. Augustine, Bishop, Sermon 69
+Come unto me, all ye that labour. Now, why do we all labour, except that we are weak, frail, mortal men, bearing earthen vessels that oppress one another? But if these vessels of the flesh be oppressive, yet may the expanse of love lie wide open. Why does he say, Come unto me, all ye that labour, except to give us rest from labour? His promise is clear; for since he called those who were labouring, they might have asked him to what reward they were being summoned. He says, And I will give you rest.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 739 (St. Matthias, Apostle, Lesson x)
+Take my yoke upon you, and learn of me, not to build the world, not to create all things visible and invisible, not to work miracles in this world, and to raise the dead; but, For I am meek and lowly in heart. Do you want to be great? Then begin by being least. Are you planning to raise a great building to the heavens? Then first plan the foundations in humility.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 739 (St. Matthias, Apostle, Lesson xi)
+He who would lay out and construct a massive building, the greater the edifice is to be, the deeper does he sink the foundations. And when the structure is built, it rises heavenwards; but he who sinks the foundations digs deep into the earth. The building, therefore, is lowered before it is built up, and after this low beginning, its pinnacle arises.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 739 (St. Matthias, Apostle, Lesson xii)
+What is this pinnacle that we raise on the building that is being constructed? Where is its summit to reach? I hasten to answer, Even unto the vision of God. Behold, how high and great a thing it is to see God! He who desires this will understand both what I say, and what he hears. We have been promised the vision of God, the true God, the great God. This indeed is good: to see the All-seeing. Now they who worship false gods can see them easily, but they see those gods that have eyes and see not. But unto us is promised the sight of the Ever-living and All-seeing God.

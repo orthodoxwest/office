@@ -204,3 +204,112 @@ R. The Word was made flesh, * alleluia, alleluia.
 [chapter-none]
 # SOURCE: Monastic Diurnal p. 213; reuses the existing chapter wording
 @use proper/christmas/chapter-none
+
+[responsory-i]
+@use proper/christmas/responsory-ix
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 195 (Circumcision of Our Lord, Responsory ii)
+R. This day which is breaking is holy: come, ye nations, and worship the Lord. * To-day a great light is come down upon earth.
+V. This is the day which the Lord hath made: we will rejoice and be glad in it.
+R. To-day a great light is come down upon earth.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 196 (Circumcision of Our Lord, Responsory iii)
+R. Blessed is he that cometh in the Name of the Lord. God is the Lord who hath shewed us light. * Alleluia, alleluia.
+V. This is the day which the Lord hath made: we will rejoice and be glad in it.
+R. Alleluia, alleluia.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 196 (Circumcision of Our Lord, Responsory iv)
+R. This is he that cometh, and he hath a Name that no man knoweth but he himself. And his Name is called the Word of God, and he is clothed in shining raiment. * And all the choirs of Angels follow him, clothed in white.
+V. His eyes are like flames of fire, and on his head are many crowns.
+R. And all the choirs of Angels follow him, clothed in white.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And all the choirs of Angels follow him, clothed in white.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 197 (Circumcision of Our Lord, Responsory v)
+R. Rejoice with me, all ye that love the Lord, for although I was lowly I pleased the Most High. * And from my womb I have brought forth God and man.
+V. All generations shall call me blessed, for the Lord hath regarded the lowliness of his handmaiden.
+R. And from my womb I have brought forth God and man.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 197 (Circumcision of Our Lord, Responsory vi)
+R. The Virgin's heart was strengthened, and in it, at the message of an Angel, she conceived divine mysteries: then did she receive in her pure womb him that is fairer than the children of men. * And she that is blessed for ever brought forth for us God and man.
+V. The humble home of the lowly heart becomes the temple of God; inviolate, by man unknown, she in her womb conceived the Son.
+R. And she that is blessed for ever brought forth for us God and man.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 197–198 (Circumcision of Our Lord, Responsory vii)
+R. Blessed and holy art thou, O Virgin Mary; who, without spot of sin, became the Mother of the Saviour. * He lies in a manger, and his glory fills the heavens.
+V. O Lord, I have heard thy speech, and was afraid: I beheld thy works and trembled: O thou that dwellest between the Cherubim.
+R. He lies in a manger, and his glory fills the heavens.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 198 (Circumcision of Our Lord, Responsory viii)
+R. He came unto his own, and his own received him not, but as many as received him, to them gave he power to become the sons of God; * Which were born, not of blood, nor of the will of the flesh, nor of the will of man, but of God.
+V. And if sons of God, then heirs, heirs of God, and joint heirs with Christ.
+R. Which were born, not of blood, nor of the will of the flesh, nor of the will of man, but of God.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Which were born, not of blood, nor of the will of the flesh, nor of the will of man, but of God.
+
+[responsory-ix]
+@use proper/christmas/responsory-vii
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 199 (Circumcision of Our Lord, Responsory x)
+R. The Virgin Mother knew not a man, and brought forth without travailing. * The Saviour of the world and very King of Angels was suckled at her heaven-filled breast.
+V. The humble home of the lowly heart becomes the temple of God; inviolate, by man unknown, she in her womb conceived the Son.
+R. The Saviour of the world and very King of Angels was suckled at her heaven-filled breast.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 199 (Circumcision of Our Lord, Responsory xi)
+R. Unto us a Child is born, and his name shall be called the mighty God. He shall sit upon the throne of his father David, and reign, * And the government shall be upon his shoulder.
+V. Of the increase of his government and peace there shall be no end.
+R. And the government shall be upon his shoulder.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 199 (Circumcision of Our Lord, Responsory xii)
+R. O King of heaven, followed by such strange retinue: thou art lodged in a stable, who upholdest the world. * He lies in a manger, and reigns in heaven.
+V. Unto us is born this day in the city of David a Saviour which is Christ the Lord.
+R. He lies in a manger, and reigns in heaven.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. He lies in a manger, and reigns in heaven.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 197 (Circumcision of Our Lord, Lesson v; Sermon by S. Leo the Great, Sermon 27; 7 on the Lord's Nativity)
+~Sermon by S. Leo the Great, Sermon 27; 7 on the Lord's Nativity
+For the keeping of today's festival with true reverence and devotion, dearly beloved, it is necessary to have no erroneous ideas about the Lord's Incarnation, nor limited ideas concerning the Godhead. For there is equal danger in both these errors: in denying both that he truly took our nature, and that his glory is equal with the Father's. Therefore when we attempt to understand the sacred mystery of the Nativity of Christ, who was born of the Virgin Mother, we must come out of the fog of earthly reasonings, leave it utterly behind us, and the mist of worldly wisdom must give place to the shining eye of enlightened faith.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 197 (Circumcision of Our Lord, Lesson vi)
+The authority which we own and believe is of God: so is the doctrine which we hold and follow. Whether it is the testimony of the law, or the declaration of the prophets, or the proclamation of the Evangelist, that rouses our inward hearing; it was the Truth that John, full of the Holy Spirit, thundered forth, In the beginning was the Word, and the Word was with God, and the Word was God. The same was in the beginning with God. All things were made by him; and without him was not any thing made that was made.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 197 (Circumcision of Our Lord, Lesson vii)
+The peal that followed from the same preacher was also the Truth: And the Word was made flesh, and dwelt among us, (and we beheld his glory, the glory as of the only-begotten of the Father). The Person of the Son of God, then, is in both Natures, and he takes ours without losing his own: as Man he restores man; in himself he remains immutable.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 198 (Circumcision of Our Lord, Lesson viii)
+The Deity with which he co-exists with the Father suffers no loss of its omnipotence, nor does the form of a servant dishonour the form of God. For the almighty and eternal Essence stooped down for the sake of mankind, and translated us into his glory, yet he by no means ceased to be what he already was. Whence it is that the Only-begotten Son of God declares himself to be less than the Father, to whom he also says that he is equal; thus he shows that both natures are truly in him; he proves himself to be inferior as touching his Manhood, and declares himself equal as touching his Divinity.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 198 (Circumcision of Our Lord, Lesson ix; Homily by S. Ambrose, Bishop, Bk. 2 on Luke Ch. 2)
+!Luke 2:15
+As the Angels were gone away from them into heaven, the shepherds said one to another, Let us now go even unto Bethlehem, and see this thing which is come to pass, which the Lord hath made known unto us.
+
+~Homily by S. Ambrose, Bishop, Bk. 2 on Luke Ch. 2
+So the Child was circumcised. Who is this Child? Who but he of whom it was said, Unto us a Son is given. Made under the law to redeem them that were under the law. To present him to the Lord. I would discuss the meaning of this presenting him to the Lord in Jerusalem, had I not already done so in my commentary on Isaiah. He that is circumcised from his sins is, in the Lord's eyes, deemed honourable, for the eyes of the Lord are over the righteous.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 199 (Circumcision of Our Lord, Lesson x)
+You may observe that every rite under the old law is a type to be fulfilled in the new; thus circumcision signifies the cleansing of sins. By reason of a certain proneness and tendency to sin, our frail human minds and bodies are enmeshed in wrongdoing, and so by the eighth day of circumcision, the future cleansing of all our sins at the time of the Resurrection is prefigured. Here is the meaning of, Every male that openeth the womb shall be called holy to the Lord: by these words from the law, the Child-bearing of the Virgin was promised. And truly he who opened her womb was holy, for he was spotless.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 199 (Circumcision of Our Lord, Lesson xi)
+Finally, the Angel repeats these same words that declare that this is the Child designated by the law: That holy thing which shall be born of thee shall be called the Son of God. Of all that were born of women, the Lord Jesus alone was holy. His unique stainless birth could not have known the contagion of earthly corruption, and in his divine Majesty he would have expelled it.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 199 (Circumcision of Our Lord, Lesson xii)
+Now if we take this saying literally, how can every male be said to be holy, when clearly some have been very wicked? Surely Ahab was not holy, nor the false prophets who were consumed by avenging fire from heaven at Elijah's prayer? But these devout precepts of the divine law figuratively denote the mystery that is to be: that HE is the Holy One who alone may open the closed womb of stainless fecundity of the holy virgin the Church, so that she may give birth to God's people.

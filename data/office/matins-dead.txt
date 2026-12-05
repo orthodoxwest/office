@@ -8,6 +8,9 @@
 # believe are said secretly: otherwise the Office begins at once with the
 # Invitatory". Kept in the main prayer flow, as at Lauds of the Dead.
 
+Type = rubric
+Ref = ordinary/matins/before-matins-rubric
+
 Type = secret-prayer
 Ref = ordinary/shared/our-father
 
@@ -33,7 +36,7 @@ Ref = proper/all-souls/invitatory
 # antiphons are doubled, as at Lauds and Vespers of the Dead. The lessons are
 # read without Absolution, Blessing or Title, and end without But thou
 # (pp. 86*-87*).
-Label = Nocturn I
+Label = First Nocturn
 
 Type = antiphon
 Ref = proper/all-souls/matins-antiphon-1
@@ -100,7 +103,7 @@ Ref = proper/all-souls/responsory-iii
 
 [Nocturn-2]
 # Diurnal pp. 88*-93*.
-Label = Nocturn II
+Label = Second Nocturn
 
 Type = antiphon
 Ref = proper/all-souls/matins-antiphon-4
@@ -169,7 +172,7 @@ Ref = proper/all-souls/responsory-vi
 # Diurnal pp. 93*-99*. The ninth responsory is "Deliver me, O Lord, from
 # death eternal", said "in place of the preceding whenever three Nocturns are
 # said for the Departed" (p. 99*).
-Label = Nocturn III
+Label = Third Nocturn
 
 Type = antiphon
 Ref = proper/all-souls/matins-antiphon-7
@@ -239,6 +242,7 @@ Ref = proper/all-souls/responsory-ix
 # Lauds, after the last R. is added" The Lord be with you, "Then the Collect
 # (or Collects) as above at Vespers, p. 77*", with Rest eternal and May they
 # rest in peace. The app sets Matins apart as its own hour.
+Label = Collect
 
 Type = officiant-greeting
 Ref = shared/leader/greeting-clergy

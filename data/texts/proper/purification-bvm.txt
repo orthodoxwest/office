@@ -136,3 +136,140 @@ R. That he should not see death before he had seen the Lord's Christ.
 #
 # [psalm-antiphon-3-vespers]
 # Vespers-only override for psalm antiphon 3.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 717 (Purification of S. Mary the Virgin, Lesson i)
+!Exod. 13:1-3, 11-13
+And the Lord spake unto Moses, saying, Sanctify unto me all the firstborn, whatsoever openeth the womb among the children of Israel, both of man and of beast: it is mine. And Moses said unto the people, When the Lord shall bring thee into the land of the Canaanites, as he sware unto thee and to thy fathers, and shall give it thee, that thou shalt set apart unto the Lord all that openeth the matrix, and every firstling that cometh of a beast which thou hast; the males shall be the Lord's. And every firstling of an ass thou shalt redeem with a lamb; and if thou wilt not redeem it, then thou shalt break his neck: and all the firstborn of man among thy children shalt thou redeem.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 717 (Purification of S. Mary the Virgin, Responsory i)
+R. Prepare thy house, O Sion, to receive Christ the King. * He whom a Virgin bare, and after baring remained virgin, the same was worshipped by her who bare him.
+V. Simeon, taking the child up in his arms, gave thanks, and blessed God.
+R. He whom a Virgin bare, and after baring remained virgin, the same was worshipped by her who bare him.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 717 (Purification of S. Mary the Virgin, Lesson ii)
+!Lev. 12:1-8
+And the Lord spake unto Moses, saying, Speak unto the children of Israel, saying, If a woman hath conceived seed, and born a man child; then she shall be unclean seven days; according to the days of the separation for her infirmity shall she be unclean. And in the eighth day the flesh of his foreskin shall be circumcised. And she shall then continue in the blood of her purifying three and thirty days: she shall touch no hallowed thing, nor come into the sanctuary, until the days of her purifying be fulfilled. But if she bear a maid child, then she shall be unclean two weeks, as in her separation: and she shall continue in the blood of her purifying threescore and six days.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 717 (Purification of S. Mary the Virgin, Responsory ii)
+R. And when the days of the purification of Mary according to the law of Moses were accomplished, they brought Jesus to Jerusalem to present him to the Lord; * As it is written in the law of the Lord, Every male that openeth the womb shall be called holy to the Lord.
+V. They offered unto the Lord for him a pair of turtledoves, or two young pigeons.
+R. As it is written in the law of the Lord, Every male that openeth the womb shall be called holy to the Lord.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 718 (Purification of S. Mary the Virgin, Lesson iii)
+And when the days of her purifying are fulfilled, for a son, or for a daughter, she shall bring a lamb of the first year for a burnt offering, and a young pigeon, or a turtledove, for a sin offering, unto the door or the tabernacle of the congregation, unto the priest; who shall offer it before the Lord, and make an atonement for her; and she shall be cleansed from the issue of her blood.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 718 (Purification of S. Mary the Virgin, Responsory iii)
+R. They offered unto the Lord for him a pair of turtledoves or two young pigeons, * As it is written in the law of the Lord.
+V. And when the days of the purification of Mary according to the law of Moses were accomplished, they brought Jesus to Jerusalem to present him to the Lord.
+R. As it is written in the law of the Lord.
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 718 (Purification of S. Mary the Virgin, Lesson iv)
+This is the law for her that hath born a male or a female. And if she be not able to bring a lamb, then she shall bring two turtles, or two young pigeons; the one for the burnt offering, and the other for a sin offering; and the priest shall make an atonement for her, and she shall be clean.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 718 (Purification of S. Mary the Virgin, Responsory iv)
+R. We have waited, O God, for thy loving kindness in the midst of thy temple: according to thy Name, O God, so is thy praise also unto the world's end; * Thy right hand is full of righteousness.
+V. Let the mount Sion rejoice, and the daughter of Judah be glad, because of thy judgments, O Lord.
+R. Thy right hand is full of righteousness.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Thy right hand is full of righteousness.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 718 (Purification of S. Mary the Virgin, Lesson v)
+~Sermon by S. Augustine, Bishop, Sermon 128 on the Birth of Our Lord
+As it was foretold in former times, Sion our Mother saith: He was born in her, the Most High shall stablish her. O omnipotence of him that was born, O magnificence of him that descended from heaven to earth! While he was yet hidden in the womb, he was saluted by John Baptist from his mother's womb. He was presented in the temple, and was recognized by Simeon, that old man honoured, hoary, esteemed and crowned.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 718 (Purification of S. Mary the Virgin, Responsory v)
+R. Simeon, a just and devout man, awaited the consolation of Israel: * And the Holy Ghost was upon him.
+V. It was revealed unto Simeon by the Holy Ghost that he should not see death before he had seen the Lord's Christ.
+R. And the Holy Ghost was upon him.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 718–719 (Purification of S. Mary the Virgin, Lesson vi)
+Then he knew, then he adored, then he said: Lord, now lettest thou thy servant depart in peace, for mine eyes have seen thy salvation. His departure from this world was put off until he had seen the birth of him who made the world. The old man recognized the infant, he was made a child in that Child: he became young in his old age, yet ripe in devotion. The aged Simeon carried the Infant Christ; yet Christ ruled the aged Simeon.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 719 (Purification of S. Mary the Virgin, Responsory vi)
+R. It was revealed unto Simeon by the Holy Ghost that he should not see death before he had seen the Lord's Christ: * And he blessed God, and said: Now lettest thou thy servant depart in peace, for mine eyes have seen thy salvation, O Lord.
+V. When the parents brought in the child Jesus, to do for him after the custom of the law, then took he him up in his arms.
+R. And he blessed God, and said: Now lettest thou thy servant depart in peace, for mine eyes have seen thy salvation, O Lord.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 719 (Purification of S. Mary the Virgin, Lesson vii)
+It was told him by the Lord, that he should not taste of death before he had seen the Lord's Christ. Christ was born, and the desire of the old man was accomplished in the old age of the world. He himself came to an old man, and found an aged world. The old man desired not to be long in this world, and yet he desired to see Christ in this world, saying with the prophet: O Lord, shew thy mercy upon us, and grant us thy salvation.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 719 (Purification of S. Mary the Virgin, Responsory vii)
+R. When his parents brought the child Jesus into the temple to do for him after the custom of the law, Simeon took him up in his arms and blessed God, and said: * Lord, now lettest thou thy servant depart in peace.
+V. Simeon took the child up in his arms and cried out, saying:
+R. Lord, now lettest thou thy servant depart in peace.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 719 (Purification of S. Mary the Virgin, Lesson viii)
+And lastly, that ye may know how great this joy was, he finally said: Now lettest thou thy servant depart in peace, for mine eyes have seen thy salvation. The prophets foretold that the Maker of heaven and earth should be with men upon earth; the Angel announced that the Creator of flesh and spirit should come in the flesh; John, from the womb, saluted the Saviour in the womb; the old man Simeon knew the Infant God.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 719 (Purification of S. Mary the Virgin, Responsory viii)
+R. Lord, now lettest thou thy servant depart in peace, according to thy word; * For mine eyes have seen thy salvation.
+V. A light to lighten the Gentiles, and to be the glory of thy people Israel.
+R. For mine eyes have seen thy salvation.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. For mine eyes have seen thy salvation.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 720 (Purification of S. Mary the Virgin, Lesson ix)
+!Luke 2:22
+When the days of Mary's purification according to the law of Moses were accomplished, they brought Jesus to Jerusalem, to present him to the Lord; (as it is written in the law of the Lord.)
+
+~Homily by S. Ambrose, Bishop, Bk. 2 on Luke Ch. 2, v. 22
+And, behold, there was a man in Jerusalem, whose name was Simeon; and the same man was just and devout, waiting for the consolation of Israel. The Angels and the prophets and the shepherds were not the only ones to bear witness of the Birth of the Lord. Witnesses of all ages and of both sexes, not to mention the succession of wondrous happenings, all unite to build up our faith.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 720 (Purification of S. Mary the Virgin, Responsory ix)
+R. Simeon took Jesus up in his arms and cried out, and said: * Verily thou art a light to lighten the Gentiles, and the glory of thy people Israel.
+V. When his parents brought in the child Jesus, then took he him up in his arms, and blessed God, and said:
+R. Verily thou art a light to lighten the Gentiles, and the glory of thy people Israel.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 720 (Purification of S. Mary the Virgin, Lesson x)
+The virgin conceived, the barren gave birth, the dumb man spoke, Elisabeth prophesied, the wise men worshipped, and the babe leaped in the womb for joy; the widow gave thanks, and the just man waited. Indeed he was just: he was waiting for the consolation of his people, for their sakes, not for his own. For himself, he longed to be set free from the chains that bound his frail body to the earth; yet he remained and waited to see the promise fulfilled; he knew that blessed would be the eyes that would see the Saviour.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 720 (Purification of S. Mary the Virgin, Responsory x)
+R. The ancient carried the Infant, but the Infant governed the ancient: * He whom a Virgin bare, and after baring remained a virgin, the same was worshipped by her who bare him.
+V. Simeon took the child up in his arms, and gave thanks, and blessed the Lord.
+R. He whom a Virgin bare, and after baring remained a virgin, the same was worshipped by her who bare him.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 720 (Purification of S. Mary the Virgin, Lesson xi)
+And he took him up in his arms, and blessed God, and said, Lord, now lettest thou thy servant depart in peace, according to thy word. See how just a man he was. Shackled by the chains of his heavy, worn-out body, he longed to depart, to be with Christ. To depart, to be with Christ would be so much better. But if any man would depart, let him come to the temple, come up to Jerusalem, wait for the Lord's Christ, take up in his hands the Word of God, embrace good works with the arms of faith. Then let him depart, for he shall not see death: he has seen life itself.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 720–721 (Purification of S. Mary the Virgin, Responsory xi)
+R. To-day the Virgin Mary presented the child Jesus in the temple, and the righteous Simeon received him in his arms; * And Anna the widow announced that the Messiah had come upon earth.
+V. When his parents brought in the child Jesus into the temple, Simeon took him up in his arms.
+R. And Anna the widow announced that the Messiah had come upon earth.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 721 (Purification of S. Mary the Virgin, Lesson xii)
+The Lord's Birth bestows an abundance of grace on all mankind, and prophecy is withheld only from the unbelieving, not from the just. Simeon foretold the rise and fall of many in Israel, and saw that many would come to our Lord Jesus Christ, that the thoughts of the righteous and the wicked should be revealed. He saw that by the nature of our actions the true and righteous Judge would reveal either our punishment of our reward.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 721 (Purification of S. Mary the Virgin, Responsory xii)
+R. Rejoice, O Virgin Mary, thou hast mightily destroyed all heresies, because thou didst believe the words of the Archangel Gabriel. * When thou, a Virgin, didst give birth to God and Man, thou remainest a Virgin for ever.
+V. Blessed art thou, who didst believe; for there shall be a performance of those things which were told thee from the Lord.
+R. When thou, a Virgin, didst give birth to God and Man, thou remainest a Virgin for ever.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. When thou, a Virgin, didst give birth to God and Man, thou remainest a Virgin for ever.
+
+[invitatory]
+# SOURCE: St. Benedict Breviary.pdf, p. 717 (Purification of S. Mary the Virgin, Invitatory)
+Behold the Lord the Ruler cometh into his holy temple. * Be glad and rejoice, O Sion, go forth to meet thy God.

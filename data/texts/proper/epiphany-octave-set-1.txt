@@ -5,3 +5,20 @@ From the east * there came wise men to Bethlehem, to worship the Lord: and when 
 [magnificat-antiphon]
 # SOURCE: monastic diurnal, pp. 227–228 (Within the Octave of the Epiphany, II Day)
 When the wise men saw the star * they rejoiced with exceeding great joy: and when they were come into the house, they presented unto the Lord gold, frankincense, and myrrh, alleluia.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 230 (II Day within the Octave of the Epiphany, Lesson i)
+!Matt. 2:1-12
+Now when Jesus was born in Bethlehem of Judæa in the days of Herod the king, behold, there came wise men from the east to Jerusalem, saying, Where is he that is born King of the Jews?
+
+~Homily by S. Gregory the Great (Hom. 10 on the Gospels)
+
+When Herod heard of the birth of our King, he resorted to craftiness; he was afraid of losing his earthly kingdom and so he commanded word to be brought him as to where the child was to be found. He pretended that he wished to worship him, so that, if he were able to find him, he could destroy him. But what avail is the wiliness of man against the counsels of God? For it is written, There is no wisdom, nor understanding, nor counsel against the Lord. The star that appeared led the wise men: and they found the child that was born, and presented unto him gifts: they were warned in a dream that they should not return to Herod. Thus it came about that Herod searched for Jesus and could not find him. Is he not typical of all those whom we term hypocrites, those who, since they make only a show of searching, never deserve to find the Lord?
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 230 (II Day within the Octave of the Epiphany, Lesson ii)
+Here we must note that the Priscillianist heretics hold that every man is born under the influence of the stars: and they take as confirmation of this error of theirs the fact that a new star issued forth when the Lord appeared clothed in flesh; they think that the star that appeared ruled his destiny. But if we examine the words of the Gospel where it is said of this star that it went before them till it came and stood over where the young child was, we find that it was the star that hastened to the child, not the child to the star. The star was not the child's destiny, but the child who appeared was the destiny of the star.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 230 (II Day within the Octave of the Epiphany, Lesson iii)
+But be it far from the hearts of the faithful to say that anything rules their destiny. For that one Author of Life, who created it, administrates it. Nor was man made for the sake of the stars, but the stars for man: and if a star is said to rule man's destiny, then this would mean that man is subservient to that which is assigned to his service. For when Jacob was coming out of his mother's womb, his hand took hold of the heel of his brother who was before him, and so the first child could not have emerged entirely before the second one had already begun to come: yet although their mother brought them both forth at the same moment, their future destinies were not identical.

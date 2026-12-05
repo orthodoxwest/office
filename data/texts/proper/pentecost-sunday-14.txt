@@ -9,3 +9,23 @@ Be not therefore anxious, * saying, What shall we eat? or What shall we drink? f
 [magnificat-antiphon]
 # SOURCE: monastic diurnal, p. 437 (XIV Sunday after Pentecost)
 Seek ye first * the kingdom of God, and his righteousness; and all these things shall be added unto you, alleluia.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 655 (XV Sunday after Trinity / XIV after Pentecost, Lesson ix)
+!Matt. 6:24
+Jesus said unto his disciples: No man can serve two masters.
+
+~Homily by S. Augustine, Bishop, On the Sermon on the Mount, Chapter 14
+No man can serve two masters; is to be referred to this very intention, as he goes on to explain, saying: For either he will hate the one, and love the other; or else he will submit to the one, and despise the other. And these words are to be carefully considered; for who the two masters are he forthwith shows, when he says: Ye cannot serve God and mammon.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 655 (XV Sunday after Trinity / XIV after Pentecost, Lesson x)
+Riches are said to be called mammon among the Hebrews. The Punic name also corresponds; for gain is called mammon in Punic. But he who serves mammon certainly serves him who, as being set over those earthly things in virtue of his perversity, is called by the Lord the prince of this world.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 655–656 (XV Sunday after Trinity / XIV after Pentecost, Lesson xi)
+A man will therefore either hate this one, and love the other, that is, God; or he will submit to the one, and despise the other. For whoever serves mammon submits to a hard and ruinous master: for, being entangled by his own lust, he becomes a subject of the devil, and he does not love him; for who is there that loves the devil?
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 656 (XV Sunday after Trinity / XIV after Pentecost, Lesson xii)
+Therefore, says he, I say unto you, be not anxious for your life, what ye shall eat; nor yet for your body, what ye shall put on. Lest perchance, although it is not now superfluities that are sought after, the heart should be made double by reason of necessities themselves, and the aim should be wrenched aside to seek after those things of our own, when we are doing something as it were from compassion; that is, so that when we wish to appear to be consulting for someone's good, we are in that matter looking after our own profit rather than his advantage: and we do not seem to be sinning, for this reason, that it is not superfluities, but necessities, which we wish to obtain.

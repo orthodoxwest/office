@@ -13,3 +13,40 @@ I have compassion * on the multitude, because they have now been with me three d
 [magnificat-antiphon-first]
 # SOURCE: Antiphons on the Magnificat for Saturday Vespers Throughout the Year.docx, p. 2 (Obsecro, Domine, aufer)
 O Lord, I beseech thee, * do away the iniquity of thy servant, for I have done very foolishly.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, pp. 563-564 (V Sunday after Trinity / VI after Pentecost, Lesson v)
+~From the Book by S. Ambrose, Bishop, On the Defence of David
+How many times every hour of the day do we each offend! nor do we of the people think it necessary to confess our sin. That king, though so great and so powerful, could not bear a sin to remain on his conscience even for a moment; but with instant confession and great grief, he declared his sin to the Lord.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 563-564 (V Sunday after Trinity / VI after Pentecost, Lesson vi)
+And now could you easily show me a noble and wealthy man, who, if accused of any wrong-doing, would not take it ill? But that man, resplendent in royal power, who had received so many divine revelations, was not roused to indignation when rebuked for his grievous sin by a man of lower estate; but he confessed his sin, grieving and lamenting at his crime. Moreover, this grieving from his inmost heart so moved the Lord that Nathan could say, Because thou hast repented, the Lord also hath put away thy sin. Therefore the promptness of the pardon declares that the king's repentance was heartfelt, in that it took away so great a misdeed.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 563-564 (V Sunday after Trinity / VI after Pentecost, Lesson vii)
+Other men, when rebuked by priests, increase their sin by striving to deny it, or to excuse themselves; and their fall is all the greater because of the correction that should have helped them up. But the Lord's Saints, who fight a good fight unto the end and run their course of salvation, if by chance they fall, being but men, more through weakness of nature than through wilful sin; then they pick themselves up again and run on more eagerly than before, their shame urging them to return to battle with even more power; thus it is reckoned, not merely that their fall was no hindrance, but even that it increased their incentive to speed on.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 563-564 (V Sunday after Trinity / VI after Pentecost, Lesson viii)
+David sinned, as kings are wont to do; but he did penance, he wept, he groaned, as they are not wont to do. He confessed his fault, he sought pardon, prostrate on the ground he fasted, he prayed. He has left an everlasting testimony of his confession in the psalm that expresses his grief. While common men blush to do so, the king is not ashamed to confess his fault. Those who are bound by laws dare to deny their sin, and will not deign to ask pardon; while the king, who was not bound by any man-made laws, did ask it. That he sinned was due to human weakness: that he sought forgiveness was by virtue of his desire to amend. His fall was not uncommon, but his confession was singular. Therefore through his nature he fell into sin: through his virtue he obtained pardon.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, pp. 643-644 (VII Sunday after Trinity / VI after Pentecost, Lesson ix)
+!Mark 8:1, 2
+The multitude being very great, and having nothing to eat, Jesus called his disciples unto him, and saith unto them, I have compassion on the multitude, because they have now been with me three days, and have nothing to eat.
+
+~Homily by S. Ambrose, Bishop, Bk. 6 on Luke Ch. 9
+After that woman, who may be taken as a type of the Church, has been cured of an issue of blood, after the Apostles have been sent out to preach the Gospel of the kingdom of God, the food of divine grace is bestowed. But note on whom it is bestowed. Not on the leisured, not on those in cities, such as those who occupy high places in the synagogues or in the state: but on those who are seeking Christ in desert places.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, pp. 643-644 (VII Sunday after Trinity / VI after Pentecost, Lesson x)
+Men who are not haughty, it is they who are received by Christ; and the Word of God converses with them, not of worldly matters, but of the kingdom of God. And if any of them are suffering from the sores of fleshly passions, then he gladly grants them his healing. Consequently, those whom he healed from the pain of their wounds, those he also freed from fasting by giving them spiritual food.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 643-644 (VII Sunday after Trinity / VI after Pentecost, Lesson xi)
+Therefore no-one receives the bread of Christ who has not first been healed; and those who have been called to his feast are first healed through his call. If there were a lame man, he would receive the power to walk, so that he could come; if one were deprived of his eyesight, he could not enter the house of the Lord, unless his sight were restored.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 643-644 (VII Sunday after Trinity / VI after Pentecost, Lesson xii)
+In all cases the order of the mystery is retained, so that first the wounds are healed through remission of sins, and afterwards the food of the heavenly table abounds: however, this multitude is not yet refreshed with stronger meat, nor is it fed with the body and blood of Christ, as are the fasting hearts of those of stronger faith. I have fed you, says the Apostle, with milk, and not with meat: for hitherto you were not able to bear it, neither yet now are ye able. The five loaves are, as it were, milk; but the stronger meat is the Body of Christ; the stronger drink is the Blood of the Lord.
