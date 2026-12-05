@@ -24,7 +24,9 @@ These are holy men, * who became friends of God, glorious in the proclamation of
 Almighty everlasting God, who by thy blessed Bishops and Confessors Cyril and Methodius didst vouchsafe to call the Slavic peoples to the knowledge of thy Name: grant that we who glory in their festival may be joined unto their fellowship.
 
 [hymn-lauds]
-# SOURCE: Propers of Ss. Cyril and Methodius July 7.pdf, pp. 1-2 (At Lauds, Hymn)
+# SOURCE: Propers of Ss. Cyril and Methodius July 7.pdf, pp. 1-2 (At Lauds, Hymn); standard Breviary Latin incipit supplied (#914)
+Lux o decora patriae
+
 O lovely light of fatherland!
 Kind beacon to Slavonic race,
 Brothers, all hail! Your festival
@@ -63,7 +65,9 @@ The noble footsteps of their sires.
 Amen.
 
 [hymn-vespers]
-# SOURCE: Propers of Ss. Cyril and Methodius July 7.pdf, p. 2 (At II Vespers, Hymn)
+# SOURCE: Propers of Ss. Cyril and Methodius July 7.pdf, p. 2 (At II Vespers, Hymn); standard Breviary Latin incipit supplied (#914)
+Sedibus caeli nitidis receptos
+
 Faithful of Christ, acclaim these two great champions
 Duly received on glowing thrones in heaven;
 Twin shafts of strength, full ornament and glory
