@@ -397,6 +397,9 @@ final class ProseView: UIView, UIGestureRecognizerDelegate {
         isOpaque = false
         backgroundColor = .clear
         contentMode = .redraw
+        // All Palette inks are 8-bit sRGB; pin the layer backing store so CoreAnimation never
+        // switches between RGBA8Uint and wide-gamut RGBA16Float on Display P3 screens (#1052).
+        layer.contentsFormat = .RGBA8Uint
         isAccessibilityElement = true
         glossTap = UITapGestureRecognizer(target: self, action: #selector(tapped(_:)))
         glossTap.delegate = self
