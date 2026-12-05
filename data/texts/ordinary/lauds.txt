@@ -499,11 +499,11 @@ Extol * the everlasting King in all your doings, alleluia.
 
 [festal-canticle-antiphon-wednesday]
 # SOURCE: Monastic Diurnal pp. 58–59
-O Lord, thou art great and glorious, wonderful in strength and invincible.
+O Lord, thou art great * and glorious, wonderful in strength and invincible.
 
 [festal-canticle-antiphon-wednesday-easter]
 # SOURCE: Monastic Diurnal pp. 58–59 (P.T. addition)
-O Lord, thou art great and glorious, wonderful in strength and invincible, alleluia.
+O Lord, thou art great * and glorious, wonderful in strength and invincible, alleluia.
 
 [festal-canticle-antiphon-thursday]
 # SOURCE: Monastic Diurnal pp. 65
