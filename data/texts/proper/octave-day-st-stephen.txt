@@ -171,3 +171,17 @@ For when we were yet without strength, in due time Christ died for the ungodly. 
 # SOURCE: St. Benedict Breviary.pdf, p. 211 (Octave of S. Stephen, Lesson iii; Sermon by S. Augustine, Bishop, Sermon 211, on S. Stephen)
 ~Sermon by S. Augustine, Bishop, Sermon 211, on S. Stephen
 Christ the Head of the Martyrs also suffered for us, leaving us an example, that ye should follow his steps. Blessed Stephen followed the steps of his suffering, when he was stoned by the Jews for confessing Christ, and he earned his crown, as the name given him signifies. For the Greek word, Stephen, means crown. He already had his name, Crown, and this foreshadowed the Martyr’s palm that he would gain. When he was stoned, not only did he wish for no revenge on his enemies; he even besought God to pardon them.
+
+# Diurnal p. 220: Lauds has the occurrent Feria's antiphons and psalms, but "At the Little
+# Hours all as on the Feast": the Feast's Lauds antiphons, omitting the fourth.
+[psalm-antiphon-1-prime]
+@use proper/st-stephen/psalm-antiphon-1
+
+[psalm-antiphon-2-terce]
+@use proper/st-stephen/psalm-antiphon-2
+
+[psalm-antiphon-3-sext]
+@use proper/st-stephen/psalm-antiphon-3
+
+[psalm-antiphon-5-none]
+@use proper/st-stephen/psalm-antiphon-5

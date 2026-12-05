@@ -169,3 +169,17 @@ Knowing this, that our old man is crucified with him, that the body of sin might
 # SOURCE: St. Benedict Breviary.pdf, p. 212–213 (Octave of S. John, Lesson iii; Sermon by S. Augustine, Bishop, Hom. 36 on John)
 ~Sermon by S. Augustine, Bishop, Hom. 36 on John
 In the four Gospels, or rather the four books of the one Gospel, Saint John the Apostle, not unworthily in respect of spiritual intelligence compared to the eagle, hath taken a higher flight, and soared in his preaching far more sublimely than the other three, and in the lifting up thereof would have our hearts lifted up likewise. For the other three Evangelists did as man walk with the Lord on earth: of his Godhead they told but little: but this Evangelist, as if he thought scorn to walk on earth, even as in the very opening of his discourse he thundered upon us, hath taken flight, not only above the earth and above the whole compass of air and sky, but above the whole army of Angels, and the whole array of invisible Powers, and passed through to him by whom all things were made, saying, In the beginning was the Word, and the Word was with God, and the Word was God. The same was in the beginning with God. All things were made by him; and without him was nothing made.
+
+# Diurnal p. 220: Lauds has the occurrent Feria's antiphons and psalms, but "At the Little
+# Hours all as on the Feast": the Feast's Lauds antiphons, omitting the fourth.
+[psalm-antiphon-1-prime]
+@use proper/st-john-evangelist/psalm-antiphon-1
+
+[psalm-antiphon-2-terce]
+@use proper/st-john-evangelist/psalm-antiphon-2
+
+[psalm-antiphon-3-sext]
+@use proper/st-john-evangelist/psalm-antiphon-3
+
+[psalm-antiphon-5-none]
+@use proper/st-john-evangelist/psalm-antiphon-5

@@ -262,3 +262,17 @@ Wherefore, my brethren, ye also are become dead to the law by the body of Christ
 # SOURCE: St. Benedict Breviary.pdf, p. 214 (Octave of the Holy Innocents, Lesson iii; Sermon by S. Augustine, Bishop, Serm. 218, On the Innocents)
 ~Sermon by S. Augustine, Bishop, Serm. 218, On the Innocents
 At the Lord's birth mourning begins, not in heaven but on earth. The lamentation of mothers is shown, the joy of Angels, the translation of babes. It is God who is born: the Innocents must be offered to him who comes to condemn the wickedness of the world. Little lambs must be sacrificed, for the Lamb is going to be crucified, who taketh away the sin of the world. But the mother sheep lament because their lambs bleat no more. O what a martyrdom, what a piteous sight! The sword is drawn, though there is no provocation: jealousy alone is shrieking, since he who is born has done no wrong. Behold the mother sheep mourning their lambs: In Ramah was there a voice heard, lamentation, and weeping, and great mourning. The lambs are pledges: not credits but creatures, not deposits but offerings.
+
+# Diurnal p. 221: Lauds has the occurrent Feria's antiphons and psalms, but "At the Little
+# Hours all as on the Feast": the Feast's Lauds antiphons, omitting the fourth.
+[psalm-antiphon-1-prime]
+@use proper/holy-innocents/psalm-antiphon-1
+
+[psalm-antiphon-2-terce]
+@use proper/holy-innocents/psalm-antiphon-2
+
+[psalm-antiphon-3-sext]
+@use proper/holy-innocents/psalm-antiphon-3
+
+[psalm-antiphon-5-none]
+@use proper/holy-innocents/psalm-antiphon-5
