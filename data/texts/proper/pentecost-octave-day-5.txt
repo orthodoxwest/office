@@ -5,3 +5,34 @@ Jesus called unto him * his twelve disciples, and gave them power and authority 
 [magnificat-antiphon]
 # SOURCE: monastic diurnal, p. 401 (Thursday within the Octave of Pentecost)
 The Spirit * which proceedeth from the Father, alleluia: he shall glorify me, alleluia, alleluia.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 501 (Thursday within the Octave of Pentecost, Lesson i)
+!Luke 9:1
+Jesus called his twelve disciples together, and gave them power and authority over all devils, and to cure diseases.
+
+~Homily by S. Ambrose, Bishop, Bk. 6 on Luke 9
+
+He Gospel teaches us what sort of a man he should be who preaches the Gospel of the kingdom of God.d: he is to go forth without staff, scrip, shoes, bread or money, that is, not requiring any material support, but relying on faith, so that the less he needs for himself, the more can he give himself. It is also allowable to put a purely spiritual interpretation on these words, for a man would seem, as it were, to have deprived himself of clothes for his body, when he has not only rejected power and despised riches, but has rejected the pleasures of the flesh itself. First, a general commandment of peace and stability was given; that they should bring peace, stay in one place, and observe the customs pertaining to guests. To go from house to house and to abuse the customs of hospitality is ill-becoming to a Preacher of the kingdom of God.
+
+[responsory-i]
+@use proper/pentecost/responsory-ix
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 502 (Thursday within the Octave of Pentecost, Lesson ii)
+But while appreciation of hospitality is recommended, at the same time it is ordained that if they are not received, they are to shake off the very dust from their feet when they go out of that city. We are taught that hospitality meets with no small reward: not only do we bring peace to those who receive us, but also, if they are overcast by the clouds of earthly desires, then their chains are loosed as they receive the Apostolic preaching. It is not without reason that, according to Matthew, the Apostles are to enquire who is worthy in the houses that they enter, as they are thus freed from the necessity of going from house to house, and abusing the customs of hospitality. Now this warning is not given to those who receive guests, lest by the act of choosing their guests they should lessen their hospitality.
+
+[responsory-ii]
+@use proper/pentecost/responsory-x
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 502 (Thursday within the Octave of Pentecost, Lesson iii)
+This passage, taken literally, is an admirable precept concerning the sacred duty of hospitality, but its words also offer us a heavenly mystery: he who chooses a house is to enquire as to the worth of his host. Does not this suggest that the house to be chosen is the Church, and the host, Christ? For what house is more worthy of the entrance of the Apostolic preaching than Holy Church, or who is to be preferred before all others but Christ? He who is accustomed to wash the feet of his guests, and who suffers no stain of sin to remain on the soles of the feet of those who enter his house, who, no matter how travel-stained they are by their former life, vouchsafes to send them forth clean into the future. Here alone is the abode never to be left, never to be changed. It is well said of it, Lord, to whom shall we go? Thou hast the words of eternal life.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 502-503 (Thursday within the Octave of Pentecost, Responsory iii)
+R. There appeared unto the Apostles cloven tongues like as of fire, alleluia: * And the Holy Ghost rested upon each of them, alleluia, alleluia.
+V. And they began to speak with other tongues, as the Spirit gave them utterance.
+R. And the Holy Ghost rested upon each of them, alleluia, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And the Holy Ghost rested upon each of them, alleluia, alleluia.

@@ -156,3 +156,74 @@ Keep me * from the snare that they have laid for me, and from the traps of the w
 [psalm-antiphon-5-vespers]
 # SOURCE: diurnal p. 315
 I looked also * upon my right hand, and saw there was no man that would know me.
+
+[responsory-i]
+# SOURCE: Monastic Diurnal.pdf, p. 291 (Maundy Thursday at Matins, responsory-i)
+R. Upon the mount of Olives he prayed to the Father: Father, if it be possible, let this cup pass from me: * The spirit indeed is willing, but the flesh is weak.
+V. Watch and pray, that ye enter not into temptation.
+R. The spirit indeed is willing, but the flesh is weak.
+
+[responsory-ii]
+# SOURCE: Monastic Diurnal.pdf, p. 292 (Maundy Thursday at Matins, responsory-ii)
+R. My soul is exceeding sorrowful, even unto death; tarry ye here, and watch with me: now shall ye behold a multitude which will come about me: * Ye will flee and forsake me, and I shall go hence to be offered for you.
+V. Behold, the hour is at hand, and the Son of man is betrayed into the hands of sinners.
+R. Ye will flee and forsake me, and I shall go hence to be offered for you.
+
+[responsory-iii]
+# SOURCE: Monastic Diurnal.pdf, pp. 292-293 (Maundy Thursday at Matins, responsory-iii)
+R. Behold, we have seen him, and lo, he hath no form nor comeliness; there is no beauty in him, that we should desire him: he hath borne our sins and offences, and for us he grieveth: but he was wounded for our transgressions, * And with his stripes we are healed.
+V. Surely he hath borne our griefs, and carried our sorrows.
+R. And with his stripes we are healed.
+
+[lesson-iv]
+# SOURCE: Monastic Diurnal.pdf, p. 298 (Maundy Thursday at Matins, lesson-iv)
+~From the Treatise of Saint Augustine the Bishop, on the Psalms (On Ps. 55:1)
+'Hear my prayer, O God: and hide not thyself from my petition. Take heed unto me, and hear me.'
+
+These are the words of an earnest and anxious man, beset by great trouble. He prayeth as one suffering much, and longing to be delivered from evil. It remaineth for us to see in what evil he is: and when he beginneth to tell us, to acknowledge that we also suffer therefrom: that sharing his trouble, we may join in his prayer. 'I mourn,' saith he, 'in my trial, and am vexed.' Wherein mourneth he? Wherein is he vexed? He saith, 'In my trial.' He remembereth the wicked men whom he suffereth, and that sufferance of evil men he calleth his trial. Think ye not that the wicked are in this world for naught, and that God nowise doeth good through them. Every wicked man either liveth that he may be made righteous; or else he liveth that the righteous may be tried by him.
+
+[responsory-iv]
+# SOURCE: Monastic Diurnal.pdf, p. 298 (Maundy Thursday at Matins, responsory-iv)
+R. Mine own familiar friend hath betrayed me by the sign of a kiss: Whomsoever I shall kiss, that same is he; hold him fast: he gave this wicked signal, and so by a kiss accomplished murder. * Unhappy, he cast down the price of blood in the temple, and departed, and went and hanged himself.
+V. It had been good for that man if he had not been born.
+R. Unhappy, he cast down the price of blood in the temple, and departed, and went and hanged himself.
+
+[lesson-v]
+# SOURCE: Monastic Diurnal.pdf, p. 299 (Maundy Thursday at Matins, lesson-v)
+O would to God, therefore, that they who now try us might be converted, and tried together with us! Nevertheless, as long as they continue to try us, let us not hate them: for we know not whether any one of them will endure to the end in his wickedness. And for the most part, when thou deemest thyself to be hating thine enemy, thou hatest thy brother, and knowest it not. The devil and his angels are pointed out to us in the holy Scriptures as doomed unto fire everlasting. Of their amendment alone need we despair, against whom we wage a hidden strife; to which strife the Apostle armeth us, saying, 'We wrestle not against flesh and blood' (that is, not against men whom ye may see,) 'but against principalities, against powers, against the rulers of the darkness of this world.' He said not, 'the rulers of this world,' lest perchance thou shouldest deem that devils are the lords of heaven and earth: but he said, 'the rulers of the darkness of this world'; when he spake of the world, he meant the lovers of the world: ungodly and unrighteous men, he called the world: of that world he spake, whereof the Gospel saith, 'and the world knew him not'.
+
+[responsory-v]
+# SOURCE: Monastic Diurnal.pdf, p. 299 (Maundy Thursday at Matins, responsory-v)
+R. Judas, most evil trafficker, sought to betray the Lord with a kiss: he, as an innocent lamb, refused not the kiss of Judas: * For thirty pieces of silver, he betrayed Christ to the Jews.
+V. Better were it for that man if he had not been born.
+R. For thirty pieces of silver, he betrayed Christ to the Jews.
+
+[lesson-vi]
+# SOURCE: Monastic Diurnal.pdf, pp. 299-300 (Maundy Thursday at Matins, lesson-vi)
+'For I have spied unrighteousness and strife in the city.'
+
+Give heed unto the glory of the Cross itself. Now upon the brow of kings that Cross firmly resteth, which foes did once revile. Effect hath proven strength: it hath conquered the world not with the sword, but with wood. The wood of the Cross seemed worthy of scorn to his enemies, as they stood before that very wood, wagging their heads, and saying, 'If he be the Son of God, let him come down from the Cross!' He stretched forth his hands unto a disobedient and gainsaying people. If he is just which liveth by faith, he that hath not faith is unrighteous. What then he calleth unrighteousness, know thou to be unbelief. Therefore the Lord 'spied unrighteousness and strife in the city', and 'stretched forth his hands unto a disobedient and gainsaying people': and yet, looking forth upon these very same, he said, 'Father, forgive them, for they know not what they do.'
+
+[responsory-vi]
+# SOURCE: Monastic Diurnal.pdf, p. 300 (Maundy Thursday at Matins, responsory-vi)
+R. One of my disciples shall this day betray me: Woe unto that man by whom I am betrayed: * Better were it for that man if he had not been born.
+V. He that dippeth his hand with me in the dish, the same shall betray me into the hands of sinners.
+R. Better were it for that man if he had not been born.
+
+[responsory-vii]
+# SOURCE: Monastic Diurnal.pdf, p. 304 (Maundy Thursday at Matins, responsory-vii)
+R. Behold, I was like an innocent lamb; I was led to the sacrifice, and I knew it not, that mine enemies took counsel together against me, saying: * Come, let us destroy the tree with the fruit thereof, and let us cut him off from the land of the living.
+V. All mine enemies imagined this evil against me; an unjust sentence they delivered against me, saying.
+R. Come, let us destroy the tree with the fruit thereof, and let us cut him off from the land of the living.
+
+[responsory-viii]
+# SOURCE: Monastic Diurnal.pdf, p. 304 (Maundy Thursday at Matins, responsory-viii)
+R. Wherefore sleep ye? What, could ye not watch with me one hour, ye that exhorted each other to die for me? * Or see ye not Judas, how he sleepeth not, but hasteneth to betray me to the Jews?
+V. Why sleep ye? Rise and pray, lest ye enter into temptation.
+R. Or see ye not Judas, how he sleepeth not, but hasteneth to betray me to the Jews?
+
+[responsory-ix]
+# SOURCE: Monastic Diurnal.pdf, p. 305 (Maundy Thursday at Matins, responsory-ix)
+R. The elders of the people consulted together * That they might take Jesus by subtilty and kill him: they came out as against a thief with swords and staves for to take him.
+V. The chief priests and the Pharisees gathered a council.
+R. That they might take Jesus by subtilty and kill him: they came out as against a thief with swords and staves for to take him.

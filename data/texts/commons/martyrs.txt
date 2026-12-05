@@ -245,3 +245,120 @@ R. Their reward also is with the Lord.
 [collect-alternate]
 # SOURCE: Monastic Diurnal p. 27* (Common of Many Martyrs out of Paschaltide, Another Collect; the book's "N. and N." written "N." as in [collect])
 O God, who makest us glad by the yearly solemnity of thy holy Martyrs N.: mercifully grant that we who rejoice in their merits may be enkindled by their examples.
+
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 54* (Common of Many Martyrs out of Paschaltide, Responsory i)
+R. God shall wipe away all tears from the eyes of his Saints, and there shall be no more sorrow, nor crying, neither shall there be any more pain: * For the former things are passed away.
+V. They shall hunger no more, neither thirst any more, neither shall the sun light on them, nor any heat.
+R. For the former things are passed away.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 54* (Common of Many Martyrs out of Paschaltide, Responsory ii)
+R. These men are holy who have shed their glorious blood for the Lord's sake, who loved Christ in their lives, and were made like unto him in their death. * And therefore they have earned crowns of victory.
+V. One spirit and one faith was in them.
+R. And therefore they have earned crowns of victory.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 54*-55* (Common of Many Martyrs out of Paschaltide, Responsory iii)
+R. They gave up their bodies to be punished for God's sake, * And gained everlasting crowns.
+V. These are they which came out of great tribulation, and have washed their robes in the blood of the Lamb.
+R. And gained everlasting crowns.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 55* (Common of Many Martyrs out of Paschaltide, Responsory iv)
+R. These are Saints who through faith subdued kingdoms, wrought righteousness, obtained promises, waxed valiant in fight: * They all obtained a good report through faith.
+V. They turned to flight the armies of the aliens, and escaped the edge of the sword.
+R. They all obtained a good report through faith.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. They all obtained a good report through faith.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 56* (Common of Many Martyrs out of Paschaltide, Responsory v)
+R. Thy Saints, O Lord, have passed a wonderful way, serving thy peculiar commandments that were given unto them, that thy children might be found without hurt. * Dry land appeared, and out of the Red Sea a way without impediment.
+V. For he smote the stony rock indeed, that the waters gushed out and the streams flowed withal.
+R. Dry land appeared, and out of the Red Sea a way without impediment.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 56* (Common of Many Martyrs out of Paschaltide, Responsory vi)
+R. The Saints of God feared not the blows of the executioners, but died for the name of Christ. * That they might dwell in the house of the Lord for ever.
+V. They delivered up their bodies to be punished for God's sake.
+R. That they might dwell in the house of the Lord for ever.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 56* (Common of Many Martyrs out of Paschaltide, Responsory vii)
+R. As gold in the furnace hath the Lord tried them, and received them as a burnt offering; and he hath care for his elect. * For grace and mercy is to his Saints.
+V. They that put their trust in him shall understand the truth, and such as be faithful in love shall abide with him.
+R. For grace and mercy is to his Saints.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 56*-57* (Common of Many Martyrs out of Paschaltide, Responsory viii)
+R. The Saints of God have fought a good fight: they went through fire and water and have been made whole, * And they have received crowns from the Lord their God.
+V. They endured sore trial in their bodies for Christ's sake.
+R. And they have received crowns from the Lord their God.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And they have received crowns from the Lord their God.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 58* (Common of Many Martyrs out of Paschaltide, Responsory ix)
+R. Because of the covenant of the Lord, and the laws of their fathers, the Saints of God abode in brotherly love: * For one spirit and one faith was ever in them.
+V. Behold how good and joyful a thing it is for brethren to dwell together in unity.
+R. For one spirit and one faith was ever in them.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 58* (Common of Many Martyrs out of Paschaltide, Responsory x)
+R. O come, my Saints, who in the flesh did have sore conflict, * And I will render unto you a reward of your labours.
+V. Come, ye blessed of my Father, inherit the kingdom.
+R. And I will render unto you a reward of your labours.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 59* (Common of Many Martyrs out of Paschaltide, Responsory xi)
+R. The bodies of the Saints are buried in peace, * And their names live for evermore.
+V. The people will tell of the wisdom of the Saints, and the congregation will shew forth their praise.
+R. And their names live for evermore.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 59* (Common of Many Martyrs out of Paschaltide, Responsory xii)
+R. The souls of the righteous are in the hand of God, and there shall no torment touch them: in the sight of the unwise they seem to die, * But they are in peace.
+V. God proved them, and found them worthy for himself.
+R. But they are in peace.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. But they are in peace.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, pp. 55*-56* (Common of Many Martyrs out of Paschaltide, Lesson v)
+~Sermon by S. Augustine, Bishop, Sermon 2 on the Martyrs
+Whenever we celebrate a festival of the holy Martyrs, beloved brethren, we hope by their intercession to obtain the benefits in this life that will enable us, as we imitate those Martyrs, to attain unto life everlasting. The festivals of the Martyrs are celebrated with true rejoicing by those who follow the Martyrs' examples.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 56* (Common of Many Martyrs out of Paschaltide, Lesson vi)
+The festivals of the Martyrs are exhortations to martyrdom: that we be not loth to follow the example of those whose feast we celebrate with joy. Yet while we rejoice to celebrate with the Saints, we are all too unwilling to undergo their earthly sufferings with them. For whosoever is unwilling to follow their example to the best of his ability will not attain unto their blessedness.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 56* (Common of Many Martyrs out of Paschaltide, Lesson vii)
+This doctrine Paul also preached, saying: As ye are partakers of the sufferings, so shall ye be also of the consolation. And so did the Lord in the Gospels, If the world hate you, know that it hated me before it hated you. He who will not undergo hatred in company with the Head refuses to be a member of the body.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 56* (Common of Many Martyrs out of Paschaltide, Lesson viii)
+Someone may say, Who is able to follow the footsteps of the blessed Martyrs? To this I answer, that we can, if we so wish, follow not only the Martyrs, but our blessed Lord himself, he being our helper. Hearken not unto me, but unto the Lord himself, in his Humanity, crying unto us Learn of me, for I am meek and lowly in heart. Hear Peter the Apostle, too, exhorting us, Christ also suffered for us, leaving us an example, that ye should follow his steps.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, pp. 57*-58* (Common of Many Martyrs out of Paschaltide, Lesson ix)
+!Luke 21:9
+Jesus said unto his disciples: When ye shall hear of wars and commotions, be not terrified: for these things must first come to pass; but the end is not by and by.
+
+~Homily by S. Gregory the Great, Hom. 35 on the Gospels
+
+Our Lord and Redeemer informs us of the evil events that will take place before the end of the world, so that, through being forewarned, we may be less terrified when they come. Arrows are less deadly when we see them coming, and we shall be better able to bear the coming evil of the world if we are armed with the shield of foreknowledge. He tells us, When ye shall hear of wars and commotions, be not terrified: for these things must first come to pass; but the end is not by and by.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 58* (Common of Many Martyrs out of Paschaltide, Lesson x)
+We must ponder these words of our Redeemer in which he informs us of sufferings to come, both from within and from without; for wars come from enemies, commotions from citizens. To shew us that these disturbances will be both inward and outward, he warns us of wars that we shall suffer from our enemies, and of commotions to be endured from our brethren. Yet he tells us that the end will not immediately follow these coming evils, adding, Nation shall rise against nation, and kingdom against kingdom: and great earthquakes shall be in divers places, and famines, and pestilences; and fearful sights and great signs shall there be from heaven.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 58*-59* (Common of Many Martyrs out of Paschaltide, Lesson xi)
+The last tribulation will be preceded by many other tribulations; and these preceding evils will be a foreshadowing of the everlasting evils that will follow. Therefore the end will not be immediately after the wars and commotions; many evils will come first, and these will avail to proclaim the evil that has no end. As so many signs of trouble are spoken of, we must consider each of them briefly; for it must needs be that some of our sufferings will come from heaven, some from earth, some from the elements, and some from men.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 59* (Common of Many Martyrs out of Paschaltide, Lesson xii)
+He said, Nation shall rise against nation; behold the commotions of men: Great earthquakes shall be in divers places; behold the wrathful glance from on high: There will be famines; behold the barren earth: Fearful sights and great signs shall there be from heaven; behold the vicissitudes of the weather. Since all things must come to an end, before this end all things must be troubled; and we who have sinned in all things must in all things bear our punishment, as it is written, The world shall fight with him against the unwise.

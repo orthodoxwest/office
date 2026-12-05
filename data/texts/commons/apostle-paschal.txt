@@ -190,3 +190,81 @@ O ye holy and righteous, * rejoice in the Lord, alleluia: God hath chosen you to
 [commemoration-versicle-vespers]
 # SOURCE: monastic diurnal, pp. 17*-19* (Apostles and Evangelists in Paschaltide)
 @use commons/apostle-paschal/versicle-vespers
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 41* (Common of Apostles and Evangelists in Paschaltide, Responsory i)
+R. Blessed is the man that feareth the Lord, alleluia: * He hath great delight in his commandments, alleluia, alleluia, alleluia.
+V. Riches and plenteousness shall be in his house, and his righteousness endureth for ever.
+R. He hath great delight in his commandments, alleluia, alleluia, alleluia.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 41* (Common of Apostles and Evangelists in Paschaltide, Responsory ii)
+R. Your sorrow, alleluia, * Shall be turned into joy, alleluia, alleluia.
+V. The world shall rejoice but ye shall be sorrowful, but your sorrow.
+R. Shall be turned into joy, alleluia, alleluia.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 41*-42* (Common of Apostles and Evangelists in Paschaltide, Responsory iii)
+R. Right dear in the sight of the Lord, alleluia, * Is the death of his Saints, alleluia.
+V. The Lord keepeth all their bones, so that not one of them is broken.
+R. Is the death of his Saints, alleluia.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 42* (Common of Apostles and Evangelists in Paschaltide, Responsory iv)
+R. The Apostles departed from the presence of the council, rejoicing * That they were counted worthy to suffer shame for the name of Jesus, alleluia, alleluia, alleluia.
+V. There is neither speech, nor language, but their voices are heard among them.
+R. That they were counted worthy to suffer shame for the name of Jesus, alleluia, alleluia, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. That they were counted worthy to suffer shame for the name of Jesus, alleluia, alleluia, alleluia.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 42* (Common of Apostles and Evangelists in Paschaltide, Responsory v)
+R. Light perpetual shall shine upon thy Saints, O Lord, * And an ageless eternity, alleluia, alleluia.
+V. Everlasting joy shall be upon their heads, they shall obtain joy and gladness.
+R. And an ageless eternity, alleluia, alleluia.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 42* (Common of Apostles and Evangelists in Paschaltide, Responsory vi)
+R. With great power gave the Apostles * Witness of the Resurrection of the Lord Jesus, alleluia, alleluia.
+V. They were all filled with the Holy Ghost, and they spake the Word of God with boldness.
+R. Witness of the Resurrection of the Lord Jesus, alleluia, alleluia.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 42* (Common of Apostles and Evangelists in Paschaltide, Responsory vii)
+R. These are the new born lambs who have proclaimed, alleluia: they came but just now to the well; * They are all filled with light, alleluia, alleluia.
+V. They stand before the Lamb, clothed in white robes, with palms in their hands.
+R. They are all filled with light, alleluia, alleluia.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 42* (Common of Apostles and Evangelists in Paschaltide, Responsory viii)
+R. I beheld the gate of the city which was toward the east, and the names of the Apostles and of the Lamb were written over it. * And above the walls a band of Angels kept watch, alleluia, alleluia.
+V. I saw the Holy City, New Jerusalem, coming down from heaven, prepared as a bride adorned for her husband.
+R. And above the walls a band of Angels kept watch, alleluia, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And above the walls a band of Angels kept watch, alleluia, alleluia.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, pp. 42*-43* (Common of Apostles and Evangelists in Paschaltide, Responsory ix)
+R. I am the true vine, ye are the branches, * He that abideth in me, the same bringeth forth much fruit, alleluia, alleluia.
+V. As the Father hath loved me, so have I loved you.
+R. He that abideth in me, the same bringeth forth much fruit, alleluia, alleluia.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 43* (Common of Apostles and Evangelists in Paschaltide, Responsory x)
+R. Her Nazarites are purer than snow, alleluia, they shine with the glory of God, alleluia. * They are whiter than milk, alleluia, alleluia.
+V. Purer than snow, whiter than milk, they are more ruddy in body than rubies, their polishing is of sapphire.
+R. They are whiter than milk, alleluia, alleluia.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 43* (Common of Apostles and Evangelists in Paschaltide, Responsory xi)
+R. From the mouth of the wise proceedeth honey, alleluia, the sweetness of honey is under his tongue, alleluia. * His lips drop as the honey-comb, alleluia, alleluia.
+V. Wisdom doth abide in his heart, and out of his mouth cometh understanding.
+R. His lips drop as the honey-comb, alleluia, alleluia.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 43* (Common of Apostles and Evangelists in Paschaltide, Responsory xii)
+R. Ye have not chosen me, but I have chosen you, and ordained you, * That ye should go and bring forth fruit, and that your fruit should remain, alleluia, alleluia.
+V. As the Father hath sent me, even so send I you.
+R. That ye should go and bring forth fruit, and that your fruit should remain, alleluia, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. That ye should go and bring forth fruit, and that your fruit should remain, alleluia, alleluia.

@@ -1,3 +1,95 @@
 [magnificat-antiphon-first]
 # SOURCE: Antiphons on the Magnificat for Saturday Vespers Throughout the Year.docx, p. 4 (Sapientia ædificavit)
 Wisdom hath builded her house, * she hath hewn out her seven pillars: she hath subdued the nations, and in her own might hath she trodden under the necks of the proud and lofty.
+
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 545 (Sundays in August, Responsory i)
+R. The Lord possessed me in the beginning of his way, before his works of old. When there were no depths I was brought forth; when there were no fountains abounding with water. * Before the mountains were settled, before the hills was I brought forth.
+V. When he prepared the heavens, I was there, then was I by him, as one brought up with him.
+R. Before the mountains were settled, before the hills was I brought forth.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 545 (Sundays in August, Responsory ii)
+R. I alone compassed the circuit of heaven, and walked in the waves of the sea, and in every people and nation I got a possession. * In the greatness of my strength I have trodden on the necks of the haughty and proud.
+V. I dwelt in high places, and my throne is in a cloudy pillar.
+R. In the greatness of my strength I have trodden on the necks of the haughty and proud.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 545 (Sundays in August, Responsory iii)
+R. Send out wisdom from the throne of thy glory, O Lord, that being present she may labour with me: * That I may know at all times what is pleasing to thee.
+V. Give me wisdom, O Lord, that sitteth by thy throne.
+R. That I may know at all times what is pleasing to thee.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 545 (Sundays in August, Responsory iv)
+R. O Lord, Father and God of my life, leave me not, lest I fall before mine adversaries: * Lest mine enemy rejoice over me.
+V. Lay hand upon the shield and buckler: and stand up to help me.
+R. Lest mine enemy rejoice over me.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Lest mine enemy rejoice over me.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 545 (Sundays in August, Responsory v)
+R. Give me wisdom, O Lord, that sitteth by thy throne, and reject me not from among thy children: * For I am thy servant, and the son of thine handmaid.
+V. O send her out from the throne of thy glory, that, being present, she may labour with me.
+R. For I am thy servant, and the son of thine handmaid.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 545 (Sundays in August, Responsory vi)
+R. The fear of the Lord is the beginning of wisdom: * A good understanding have all they that do thereafter; the praise of it endureth for ever.
+V. Love is the keeping of her laws, for all wisdom is the fear of the Lord.
+R. A good understanding have all they that do thereafter; the praise of it endureth for ever.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 545 (Sundays in August, Responsory vii)
+R. Remove far from me vanity and lies, O Lord: * Give me neither poverty nor riches. Feed me with food convenient for me.
+V. Two things have I required of thee: deny me them not before I die.
+R. Give me neither poverty nor riches. Feed me with food convenient for me.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 545 (Sundays in August, Responsory viii)
+R. Great are thy judgments, O Lord, and cannot be expressed. * Thou hast made thy people mighty and honourable.
+V. Thou hast brought them through the Red Sea and led them through much water.
+R. Thou hast made thy people mighty and honourable.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Thou hast made thy people mighty and honourable.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 546 (Sundays in August, Responsory ix)
+R. O Lord, Father and Governor of all my whole life, leave me not to their counsels: give me not a proud look, but turn away from thy servants always a haughty mind: turn away from me concupiscence, * And turn away from me vain hopes, O Lord.
+V. Leave me not, O Lord, lest mine ignorances increase and my sins abound.
+R. And turn away from me vain hopes, O Lord.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 546 (Sundays in August, Responsory x)
+R. Thine eyes did see all that is in the heart of man, O Lord, and in thy book were all my members written. * Man looketh on the outward appearance, but the Lord looketh on the heart.
+V. For the Lord searcheth all hearts, and understandeth all the imaginations of the thoughts.
+R. Man looketh on the outward appearance, but the Lord looketh on the heart.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 546 (Sundays in August, Responsory xi)
+R. My son, give me thine heart, and let thine eyes observe my ways: * For they shall be an ornament of grace unto thy head.
+V. My son, attend to my words; incline thine ear unto my sayings.
+R. For they shall be an ornament of grace unto thy head.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 546 (Sundays in August, Responsory xii)
+@use seasonal/pentecost/responsory-xii
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, pp. 574-575 (I Sunday in August, Lesson v)
+~From the Treatise by S. Ambrose, Bishop, On Psalm 119, Sermon v
+The fear of the Lord is the beginning of wisdom, says the Prophet. What else is the beginning of wisdom but renouncing the world? For it is foolish to savour of worldly things. In short, as the Apostle says, The wisdom of this world is foolishness with God. But that very fear of the Lord, unless it be according to knowledge, is worth nothing, in fact it is greatly lacking.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 575 (I Sunday in August, Lesson vi)
+For even the Jews have the zeal of God, but, because it is not according to knowledge, they draw down upon themselves the divine displeasure through that very zeal and fear. They manifest the fear of God in circumcising their children and in keeping the sabbath, but because they are unaware that the law is spiritual they do but circumcise the body and not the heart.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 575 (I Sunday in August, Lesson vii)
+And why do I speak of the Jews? For there are some even among ourselves who are in fear of the Lord, but not according unto knowledge, and they make rules that are too hard for human nature to bear. They possess fear, in that it seems to them that by enforcing good works they are acting in the interests of discipline; but they are unwise in this, that they are inconsiderate concerning the limitations of human nature, and do not take into account how much it is able to bear. Let not fear be thus unreasonable. For indeed true wisdom begins with the fear of God, nor is wisdom spiritual at all without this fear of God; neither should fear be without wisdom.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 575 (I Sunday in August, Lesson viii)
+Holy fear is indeed a good base for the Word. For as some statue may be set on a base, and then, when it has been so placed, its beauty is enhanced and it stands more firmly; so is the Word of God better placed on holy fear, and it takes firmer root in the breast of a God-fearing man; thus the Word will not fall away from that man's heart, nor the birds come and carry it off, as would happen to a careless and negligent man.

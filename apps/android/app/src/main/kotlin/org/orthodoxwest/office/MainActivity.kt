@@ -35,15 +35,10 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
-import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.systemBars
-import androidx.compose.foundation.layout.union
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -152,8 +147,8 @@ class MainActivity : ComponentActivity() {
                             form = vm.form,
                             theme = vm.theme,
                             textSize = vm.textSize,
-                            // The bars and any camera cutout: above and below on a phone upright, at the sides on its side.
-                            insets = WindowInsets.systemBars.union(WindowInsets.displayCutout).asPaddingValues(),
+                            // The bars and any camera cutout, the header rising beside a centred hole (Cutout.kt).
+                            insets = pageInsets(),
                             onOpen = vm::open,
                             onHome = vm::goHome,
                             onForm = vm::chooseForm,

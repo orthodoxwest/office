@@ -1,3 +1,93 @@
 [magnificat-antiphon-first]
 # SOURCE: Antiphons on the Magnificat for Saturday Vespers Throughout the Year.docx, p. 6 (Cum audisset Job)
 Now when Job had heard * the words of the messengers, he endured with patience, saying, Shall we receive good at the Lord’s hand, and shall we not receive evil also? In all this Job sinned not with his lips, neither charged God foolishly.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 546 (I Sunday in September, Responsory i)
+R. Shall we receive good at the hand of God, and shall we not receive evil? * The Lord gave, and the Lord hath taken away. As the Lord pleased, so hath it befallen. Blessed be the Name of the Lord.
+V. Naked came I out of my mother’s womb, and naked shall I return thither.
+R. The Lord gave, and the Lord hath taken away. As the Lord pleased, so hath it befallen. Blessed be the Name of the Lord.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 546 (I Sunday in September, Responsory ii)
+R. My sighing cometh before I eat, and my roarings are poured out like the waters. For the thing which I greatly feared is come upon me, and that which I was afraid of is come unto me. I was not in safety, neither had I rest, neither was I quiet: * Yet trouble came.
+V. Behold I cannot help myself, and they that were needful unto me have forsaken me.
+R. Yet trouble came.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 546 (I Sunday in September, Responsory iii)
+R. How forcible are right words! Do ye imagine to reprove words and dig a pit for your friend? * Now therefore be content. Look upon me.
+V. Yea, return again, my cause is righteous. Is there injustice on my tongue?
+R. Now therefore be content. Look upon me.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 546 (I Sunday in September, Responsory iv)
+R. My harp is turned to mourning, and my organ into the voice of them that weep. * Let me alone, O Lord, for my days are vanity.
+V. My skin is black upon me, and my bones are burnt up with the heat.
+R. Let me alone, O Lord, for my days are vanity.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Let me alone, O Lord, for my days are vanity.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 547 (I Sunday in September, Responsory v)
+R. My flesh is clothed with worms and clods of dust; my skin is broken and become loathsome. * O remember, Lord, that my life is wind.
+V. My days are swifter than a weaver’s shuttle, and are spent without hope.
+R. O remember, Lord, that my life is wind.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 547 (I Sunday in September, Responsory vi)
+R. Are not my days few? Cease then, and let me alone, that I may take comfort a little, * Before I go whence I shall not return, even to the land of darkness and the shadow of death.
+V. Thine hands have made me, O Lord, and fashioned me together round about, yet thou dost destroy me.
+R. Before I go whence I shall not return, even to the land of darkness and the shadow of death.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 547 (I Sunday in September, Responsory vii)
+R. Hide not thy face from me, O Lord, withdraw thine hand far from me: * And let not thy dread make me afraid.
+V. O Lord, correct me, but with judgment, not in thine anger, lest thou bring me to nothing.
+R. And let not thy dread make me afraid.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 547 (I Sunday in September, Responsory viii)
+R. O that my grief were throughly weighed, * And my calamity laid in the balances together.
+V. For now it would be heavier than the sand of the sea: therefore my words are swallowed up.
+R. And my calamity laid in the balances together.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And my calamity laid in the balances together.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 547 (I Sunday in September, Responsory ix)
+R. O that thou wouldest hide me in the grave, that thou wouldest keep me secret, until thy wrath be past, O Lord. * That thou wouldest appoint me a set time, and remember me.
+V. Are thy days as the days of man, that thou enquirest after mine iniquity? And there is none that can deliver out of thine hand.
+R. That thou wouldest appoint me a set time, and remember me.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 547 (I Sunday in September, Responsory x)
+R. Doth God pervert judgment, or doth the Almighty prevent justice? Deliver me, O Lord, and set me beside thee, * And fight thou against them that fight against me.
+V. Lay hold upon the shield and buckler, and stand up to help me.
+R. And fight thou against them that fight against me.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 547 (I Sunday in September, Responsory xi)
+R. My bones are pierced in me in the night season, my sinews take no rest: by the great force of them is my garment changed. * He hath cast me into the mire, and I am become like dust and ashes.
+V. Preserver of men, why hast thou set me over against thee, so that I am become a burden unto myself? Spare me, O Lord, for my days are nothing.
+R. He hath cast me into the mire, and I am become like dust and ashes.
+
+[responsory-xii]
+@use seasonal/pentecost/responsory-xii
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 583 (I Sunday in September, Lesson v)
+~From the Book of Morals by S. Gregory the Great, Bk. 2, Ch. 1
+Holy writ is set before the eyes of the mind like a kind of mirror, that we may see our inward face in it; for therein we learn the deformities, therein we learn the beauties that we possess; there we are made aware what progress we are making, there too how far we are from proficiency. It relates the deeds of the Saints, and stirs the hearts of the weak to follow their example, and while it commemorates their victorious deeds, it strengthens our feebleness against the assaults of our vices; and its words have this effect, that the mind is so much the less dismayed amidst conflicts as it sees the triumphs of so many brave men set before it.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 583 (I Sunday in September, Lesson vi)
+Sometimes, however, it not only informs us of their excellencies, but also makes known their mischances, that both in the victory of brave men we may see what we ought to seize on by imitation, and again in their falls what we ought to stand in fear of. For observe how Job is described as rendered greater by temptation, but David by temptation brought to the ground, that both the virtue of our predecessors may cherish our hopes, and the downfall of our predecessors may brace us to the cautiousness of humility, so that whilst we are uplifted by the former to joy, by the latter we may be kept down through fears, and that the hearer’s mind, being from the one source imbued with the confidence of hope, and from the other with the humility arising from fear, may neither swell with rash pride, in that it is kept down by alarm, nor be so kept down by fear as to despair, in that it finds support for confident hope in a precedent of virtue.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 583 (I Sunday in September, Lesson vii)
+There was a man in the land of Uz, whose name was Job. It is for this reason that we are told where the holy man dwelt, that the meritoriousness of his virtue might be expressed; for who knows not that Uz is a land of the Gentiles? And the Gentile world came under the dominion of wickedness in the same proportion that its eyes were shut to the knowledge of its Creator.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 583-584 (I Sunday in September, Lesson viii)
+Let us be told, then, where he dwelt, that this circumstance may be reckoned to his praise, that he was good among bad men; for it is no very great praise to be good in company with the good, but to be good with the bad; for as it is a greater offence not to be good among good men, so it is immeasurably high testimony for anyone to have shown himself good even among the wicked.

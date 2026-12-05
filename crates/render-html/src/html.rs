@@ -114,21 +114,30 @@ pub fn render_section_heading(label: &str) -> String {
 /// A section heading; a bare section's (`OfficeSection::bare`) carries `section-bare`, from which
 /// the rest of the hour sets its initials in the muted ink (the bare sections close the hour).
 pub fn render_section_heading_in(label: &str, bare: bool) -> String {
+    render_section_heading_with_id(label, bare, None)
+}
+
+/// A section heading with an optional anchor `id` (for jump navigation).
+pub fn render_section_heading_with_id(label: &str, bare: bool, id: Option<&str>) -> String {
     let bare = if bare { " section-bare" } else { "" };
+    let id_attr = match id.filter(|s| !s.is_empty()) {
+        Some(id) => format!(" id=\"{}\" tabindex=\"-1\"", esc_text(id)),
+        None => String::new(),
+    };
     if let Some(name) = label.strip_prefix("Commemoration of ").filter(|n| !n.is_empty()) {
         // The Cross keeps its own note; any other is a commemorated feast or season.
         let kicker = heading_gloss(label).unwrap_or(&ORDO_COMMEMORATION_GLOSS);
         return format!(
-            "<h2 class=\"section-heading commemoration-heading{bare}\"><span class=\"commemoration-kicker gloss-quiet\" data-gloss-title=\"{}\" data-gloss=\"{}\">Commemoration of</span> <span class=\"commemoration-name\">{}</span></h2>",
+            "<h2 class=\"section-heading commemoration-heading{bare}\"{id_attr}><span class=\"commemoration-kicker gloss-quiet\" data-gloss-title=\"{}\" data-gloss=\"{}\">Commemoration of</span> <span class=\"commemoration-name\">{}</span></h2>",
             esc_text(kicker.title),
             esc_text(kicker.note),
             esc_text(name)
         );
     }
     if let Some(gloss) = heading_gloss(label) {
-        return format!("<h2 class=\"section-heading{bare}\"><span{}>{}</span></h2>", quiet_gloss_attrs(gloss), esc_text(label));
+        return format!("<h2 class=\"section-heading{bare}\"{id_attr}><span{}>{}</span></h2>", quiet_gloss_attrs(gloss), esc_text(label));
     }
-    format!("<h2 class=\"section-heading{bare}\">{}</h2>", esc_text(label))
+    format!("<h2 class=\"section-heading{bare}\"{id_attr}>{}</h2>", esc_text(label))
 }
 
 fn render_office_element(elem: &OfficeElement, doxology: Option<&OfficeElement>) -> String {
@@ -217,7 +226,10 @@ fn render_office_element(elem: &OfficeElement, doxology: Option<&OfficeElement>)
                             chant_line_html(antiphon)
                         ))
                     }
-                    Some(antiphon) => sb.push_str(&format!("<p class=\"antiphon antiphon-repeat\">{}</p>", chant_line_html(antiphon))),
+                    Some(antiphon) => sb.push_str(&format!(
+                        "<p class=\"antiphon antiphon-repeat\"><span class=\"sr-only\">Antiphon. </span>{}</p>",
+                        chant_line_html(antiphon)
+                    )),
                     None if !verses_open => {
                         verses_open = true;
                         sb.push_str(&format!(
@@ -234,9 +246,21 @@ fn render_office_element(elem: &OfficeElement, doxology: Option<&OfficeElement>)
             sb.push_str("</div>");
         }
         ElementType::Lesson => {
-            sb.push_str("<div class=\"lesson\">");
+            if elem.slot_ref == "matins-gospel" {
+                sb.push_str("<div class=\"lesson lesson-gospel\">");
+            } else {
+                sb.push_str("<div class=\"lesson\">");
+            }
             if !elem.label.is_empty() {
-                sb.push_str(&format!("<h2 class=\"section-heading\">{}</h2>", esc_text(&elem.label)));
+                if let Some(gloss) = heading_gloss(&elem.label) {
+                    sb.push_str(&format!(
+                        "<h3 class=\"lesson-heading\"><span{}>{}</span></h3>",
+                        quiet_gloss_attrs(gloss),
+                        esc_text(&elem.label)
+                    ));
+                } else {
+                    sb.push_str(&format!("<h3 class=\"lesson-heading\">{}</h3>", esc_text(&elem.label)));
+                }
             }
             if !elem.incipit.is_empty() {
                 sb.push_str(&format!("<p class=\"chapter-ref\">{}</p>", esc_text(&elem.incipit)));
@@ -266,6 +290,13 @@ fn render_office_element(elem: &OfficeElement, doxology: Option<&OfficeElement>)
                 }
             } else if !elem.voice.is_empty() && elem.voice.iter().all(|s| s.role.is_none()) {
                 sb.push_str(&render_voice_block(&elem.voice, Mode::Flow));
+            } else if elem.source_ref.starts_with("ordinary/matins/absolution-") {
+                let rendered = render_flowing_block(&elem.text);
+                sb.push_str(&rendered.replacen(
+                    "<p class=\"plain-line\">",
+                    "<p class=\"blessing-line\"><span class=\"blessing-label\">Absolution.</span> ",
+                    1,
+                ));
             } else {
                 sb.push_str(&render_flowing_block(&elem.text));
             }
@@ -451,10 +482,11 @@ pub fn render_flowing_block(text: &str) -> String {
 }
 
 fn render_rubric(elem: &OfficeElement) -> String {
+    let class = if elem.source_ref == "ordinary/matins/separated-from-lauds" { "rubric matins-separated-rubric" } else { "rubric" };
     if elem.rubric_spans.is_empty() {
-        return format!("<p class=\"rubric\">{}</p>", rubric_text(&elem.text));
+        return format!("<p class=\"{class}\">{}</p>", rubric_text(&elem.text));
     }
-    render_rubric_spans(&elem.rubric_spans, "rubric")
+    render_rubric_spans(&elem.rubric_spans, class)
 }
 
 fn render_rubric_spans(spans: &[RubricSpan], class: &str) -> String {
@@ -580,6 +612,12 @@ fn render_voiced_block(text: &str, spoken_at: &[bool], mode: Mode) -> String {
                 flush(&mut sb, &mut prose, &mut prose_blocks, &mut pending_gap);
                 emit_gap(&mut sb, &mut pending_gap);
                 sb.push_str(&format!("<p class=\"scripture-ref\">{}</p>", esc_text(&line.text)));
+                continue;
+            }
+            BlockKind::LessonAttribution => {
+                flush(&mut sb, &mut prose, &mut prose_blocks, &mut pending_gap);
+                emit_gap(&mut sb, &mut pending_gap);
+                sb.push_str(&format!("<p class=\"chapter-ref lesson-attribution\">{}</p>", esc_text(&line.text)));
                 continue;
             }
             BlockKind::Versicle => ("versicle-line", SIGIL_CLASS, "℣."),
@@ -717,7 +755,7 @@ fn render_block(text: &str, mode: Mode, short_responsory: bool) -> String {
     // versicle, such as Compline's Keep us / Hide us, is an ordinary pair.
     let mut opening = short_responsory;
     for line in parse_block(text) {
-        let at_opening = opening && !matches!(line.kind, BlockKind::Gap | BlockKind::ScriptureRef);
+        let at_opening = opening && !matches!(line.kind, BlockKind::Gap | BlockKind::ScriptureRef | BlockKind::LessonAttribution);
         if at_opening {
             opening = false;
         }
@@ -731,6 +769,12 @@ fn render_block(text: &str, mode: Mode, short_responsory: bool) -> String {
                 flush(&mut sb, &mut prose, &mut prose_blocks, &mut pending_gap);
                 emit_gap(&mut sb, &mut pending_gap);
                 sb.push_str(&format!("<p class=\"scripture-ref\">{}</p>", esc_text(&line.text)));
+                continue;
+            }
+            BlockKind::LessonAttribution => {
+                flush(&mut sb, &mut prose, &mut prose_blocks, &mut pending_gap);
+                emit_gap(&mut sb, &mut pending_gap);
+                sb.push_str(&format!("<p class=\"chapter-ref lesson-attribution\">{}</p>", esc_text(&line.text)));
                 continue;
             }
             BlockKind::Versicle => ("versicle-line", SIGIL_CLASS, "℣."),

@@ -222,3 +222,195 @@ R. Thanks be to God.
 [chapter-terce]
 # SOURCE: Monastic Diurnal p. 239 (At Terce: "Chapter as above at Lauds")
 @use proper/sexagesima/chapter-lauds
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 298 (Sexagesima Sunday, Responsory i)
+R. The Lord said unto Noah, The end of all flesh is come before me; for the earth is filled with violence through them; * And behold, I will destroy them with the earth.
+V. Make thee an ark of gopher wood; rooms shalt thou make in it.
+R. And behold, I will destroy them with the earth.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 298 (Sexagesima Sunday, Responsory ii)
+R. Noah was a just man and perfect, and Noah walked with God; * According to all that God commanded him, so did he.
+V. He made him an ark to keep seed alive upon the face of all the earth.
+R. According to all that God commanded him, so did he.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 298 (Sexagesima Sunday, Responsory iii)
+R. Forty days and forty nights were the heavens opened, and they went into the ark, two and two of all flesh wherein is the breath of life. * And the Lord shut them in.
+V. In the selfsame day entered Noah into the ark, and his sons, and his wife, and his sons' wives with him.
+R. And the Lord shut them in.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 299 (Sexagesima Sunday, Responsory iv)
+R. In the selfsame day Noah went in, and his sons, into the ark, * And his wife and his sons' wives with him.
+V. And every living substance was destroyed which was upon the face of the ground, and only Noah remained alive, and they that were with him in the ark.
+R. And his wife and his sons' wives with him.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And his wife and his sons' wives with him.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 299 (Sexagesima Sunday, Responsory v)
+R. Noah builded an altar unto the Lord, and offered burnt offerings thereon; and the Lord smelled a sweet savour, and blessed him, saying: * Be fruitful, and multiply, and replenish the earth.
+V. Behold, I establish my covenant with you, and with your seed after you.
+R. Be fruitful, and multiply, and replenish the earth.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 299 (Sexagesima Sunday, Responsory vi)
+R. I do set my bow in the clouds, said the Lord unto Noah: * And I will remember my covenant which is between me and you.
+V. And it shall come to pass, when I bring a cloud over the heaven, that my bow shall be seen in the cloud.
+R. And I will remember my covenant which is between me and you.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 300 (Sexagesima Sunday, Responsory vii)
+R. By myself have I sworn, saith the Lord, that I will not bring the waters of the flood again upon the earth; I will remember my covenant. * And the waters shall no more become a flood to destroy all flesh.
+V. I do set my bow in the cloud, and it shall be for a token of a covenant between me and the earth.
+R. And the waters shall no more become a flood to destroy all flesh.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 300 (Sexagesima Sunday, Responsory viii)
+R. And God remembered Noah, and made a wind to pass over the earth, and the waters assuaged; * And the rain from heaven was restrained.
+V. And the waters returned from off the earth continually, and after the end of the hundred and fifty days the waters were abated.
+R. And the rain from heaven was restrained.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And the rain from heaven was restrained.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 301 (Sexagesima Sunday, Responsory ix)
+R. God blessed Noah and his sons, and said unto them: * Be fruitful, and multiply, and replenish the earth.
+V. Behold, I establish my covenant with you, and with your seed after you.
+R. Be fruitful, and multiply, and replenish the earth.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 301 (Sexagesima Sunday, Responsory x)
+R. Behold, I establish my covenant with you, and with your seed after you. * Neither shall there any more be a flood to destroy the earth.
+V. I do set my bow in the cloud, and it shall be for a token of a covenant between me and the earth.
+R. Neither shall there any more be a flood to destroy the earth.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 301 (Sexagesima Sunday, Responsory xi)
+R. And the ark rested in the seventh month upon the mountain of Ararat. * And the waters decreased continually until the tenth month.
+V. In the tenth month, on the first day of the month, were the tops of the mountains seen.
+R. And the waters decreased continually until the tenth month.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 301-302 (Sexagesima Sunday, Responsory xii)
+R. When much people were gathered together to Jesus, and were come to him out of every city, he spake by a parable: * A sower went out to sow his seed.
+V. And as he sowed, some fell on good ground, and sprang up, and bare fruit an hundredfold.
+R. A sower went out to sow his seed.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. A sower went out to sow his seed.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 299 (Sexagesima Sunday, Lesson v)
+~From the Book by S. Ambrose, Bishop; On Noah and the Ark, Ch. 4
+We read that God was angry. Although he was well aware, that is, he knew, that man, placed in this worldly domain, bearing flesh, could not be without sin, (the world is, as it were, a ground for sin, and the flesh is a decoy for seduction), yet men were rushing heedlessly into moral error from which they had no desire to recall themselves, although they had minds capable of reasoning, and their bodies were infused with power of soul.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 299 (Sexagesima Sunday, Lesson vi)
+Neither are God's thoughts as men's, with one idea ever giving place to another, nor is his anger inconsistent; but what we read here is so written to express to us the bitterness of our sins, and how greatly they called down the divine displeasure: such was the growth of our guilt, that it even seemed to make God angry, he who is not naturally moved either to wrath, or to hatred, or to any other passion.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 299-300 (Sexagesima Sunday, Lesson vii)
+Therefore he threatened to destroy man. I will destroy both man, and beast, and the creeping thing, and the fowls of the air. What had the irrational creatures done? They had been made for man, and now that he, for whom they had been made, was going to be destroyed, it followed that they too should be destroyed, because he who was to use them would no longer exist. Yet there is a higher reason: Man has a mind that is capable of reason. Man may be described as a living, mortal, rational animal. When the principal living creature is annihilated, all other living creatures go with it: for nothing remains to be saved when virility, or virtue, the basis of salvation, is no more.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 300 (Sexagesima Sunday, Lesson viii)
+In condemnation of the rest of mankind, and as an expression of the divine mercy, Noah is said to have found grace with God. At the same time it is revealed that the sin of other men can cast no shadow over the righteous, as he is preserved for the begetting of all his race. He is praised, not for his noble birth, but because he was a just man, and perfect. The stock of a just man yields men of upright character; even as the stock of men begets men, so the stock of just souls begets virtues. Just as some families of men become noble by the splendour of their lineage, so is the grace of souls made glorious by the splendour of their virtues.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, pp. 300-301 (Sexagesima Sunday, Lesson ix)
+!Luke 8:4
+When much people were gathered together, and were come to Jesus out of every city, he spake by a parable: A sower went out to sow his seed.
+
+~Homily by S. Gregory the Great, Hom. 15 on the Gospels
+
+This lesson that you have heard, beloved brethren, needs no explanation; but take heed of its warning. What Truth himself has expounded, human frailty does not presume to discuss. Yet there is matter for careful consideration in this explanation given by the Lord: if we ourselves were to tell you that the seed is the word; the field, the world; the birds, the devil; the thorns, riches; you might perhaps entertain doubts as to whether you should believe us.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 301 (Sexagesima Sunday, Lesson x)
+The Lord himself has vouchsafed to expound what he was saying, that you might learn to discover the meaning of those other things that he did not choose to explain personally. In expounding his words, he states that he speaks in parables. Thus he hands on to us his authority, when we, in our frailty, reveal the meaning of his parables to you.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 301 (Sexagesima Sunday, Lesson xi)
+Who would ever believe me if I had chosen to say that thorns mean riches? As extreme as is the prick of thorns, so is the delight of riches. Yet riches are thorns: they pierce the mind with the stabs of all the anxiety they bring; and when they drag men into sin, then they wound, as though they were drawing blood. According to another Evangelist, in this passage the Lord most aptly called the thorns, not riches, but the deceitfulness of riches.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 301 (Sexagesima Sunday, Lesson xii)
+Those riches are deceitful that cannot last for ever: those riches are deceitful that do not dispel our poverty of mind. Those alone are the true riches that make us rich in virtues. Therefore, beloved brethren, if you would be rich, love the true riches. If you seek the highest honour, strive for the kingdom of heaven. If you love glorious rank, make haste to be numbered among the legions of angels. When the word of God sounds in your ear, retain it in your mind. God's word is food for the mind: if you do not retain the word you hear in the stomach of your memory, it is as though a weak stomach were rejecting food. When any one cannot retain his nourishment, his life is in danger.
+
+[responsory-i-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 303 (Monday after Sexagesima: RR. i, ii, iii of Sunday)
+@use proper/sexagesima/responsory-i
+
+[responsory-ii-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 303 (Monday after Sexagesima: RR. i, ii, iii of Sunday)
+@use proper/sexagesima/responsory-ii
+
+[responsory-iii-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 303 (Monday after Sexagesima: RR. i, ii, iii of Sunday)
+@use proper/sexagesima/responsory-iii
+
+[responsory-i-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 303 (Tuesday after Sexagesima: RR. v, vi, vii of Sunday)
+@use proper/sexagesima/responsory-v
+
+[responsory-ii-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 303 (Tuesday after Sexagesima: RR. v, vi, vii of Sunday)
+@use proper/sexagesima/responsory-vi
+
+[responsory-iii-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 303 (Tuesday after Sexagesima: RR. v, vi, vii of Sunday)
+@use proper/sexagesima/responsory-vii
+
+[responsory-i-wednesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 304 (Wednesday after Sexagesima: RR. ix, x, xi of Sunday)
+@use proper/sexagesima/responsory-ix
+
+[responsory-ii-wednesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 304 (Wednesday after Sexagesima: RR. ix, x, xi of Sunday)
+@use proper/sexagesima/responsory-x
+
+[responsory-iii-wednesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 304 (Wednesday after Sexagesima: RR. ix, x, xi of Sunday)
+@use proper/sexagesima/responsory-xi
+
+[responsory-i-thursday]
+# SOURCE: St. Benedict Breviary.pdf, p. 305 (Thursday after Sexagesima: RR. i, ii, iii of Sunday)
+@use proper/sexagesima/responsory-i
+
+[responsory-ii-thursday]
+# SOURCE: St. Benedict Breviary.pdf, p. 305 (Thursday after Sexagesima: RR. i, ii, iii of Sunday)
+@use proper/sexagesima/responsory-ii
+
+[responsory-iii-thursday]
+# SOURCE: St. Benedict Breviary.pdf, p. 305 (Thursday after Sexagesima: RR. i, ii, iii of Sunday)
+@use proper/sexagesima/responsory-iii
+
+[responsory-i-friday]
+# SOURCE: St. Benedict Breviary.pdf, p. 305 (Friday after Sexagesima: RR. v, vi, vii of Sunday)
+@use proper/sexagesima/responsory-v
+
+[responsory-ii-friday]
+# SOURCE: St. Benedict Breviary.pdf, p. 305 (Friday after Sexagesima: RR. v, vi, vii of Sunday)
+@use proper/sexagesima/responsory-vi
+
+[responsory-iii-friday]
+# SOURCE: St. Benedict Breviary.pdf, p. 305 (Friday after Sexagesima: RR. v, vi, vii of Sunday)
+@use proper/sexagesima/responsory-vii
+
+[responsory-i-saturday]
+# SOURCE: St. Benedict Breviary.pdf, p. 306 (Saturday after Sexagesima: RR. ix, x, xi of Sunday)
+@use proper/sexagesima/responsory-ix
+
+[responsory-ii-saturday]
+# SOURCE: St. Benedict Breviary.pdf, p. 306 (Saturday after Sexagesima: RR. ix, x, xi of Sunday)
+@use proper/sexagesima/responsory-x
+
+[responsory-iii-saturday]
+# SOURCE: St. Benedict Breviary.pdf, p. 306 (Saturday after Sexagesima: RR. ix, x, xi of Sunday)
+@use proper/sexagesima/responsory-xi
+
+[nocturn-3-antiphon]
+# SOURCE: St. Benedict Breviary p. 300 (Sexagesima Sunday, Nocturn III Antiphon)
+The seed fell * on good ground, and sprang up, and bare fruit an hundredfold.

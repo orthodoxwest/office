@@ -113,3 +113,41 @@ R. In thy sight as the incense.
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, pp. 314-315 (Ash Wednesday, Lesson i)
+!Matt. 6:16
+Jesus said unto his disciples: When ye fast, be not as the hypocrites, of a sad countenance.
+
+~Homily by S. Augustine, Bishop, On the Sermon on the Mount, Bk. 2, Ch. 12
+
+It is manifest from these precepts that all our effort is to be directed towards inward joys, lest, seeking a reward from without, we should be conformed to this world, and should lose the promise of a blessedness so much the more solid and firm, as it is inward, in which God has chosen that we should become conformed to the image of his Son. But in this section it is chiefly to be noticed that there may be ostentatious display not merely in the splendour and pomp of things pertaining to the body, but also in doleful filth itself; and the more dangerous on this account, that it deceives under the name of serving God.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 315 (Ash Wednesday, Responsory i)
+R. I came this day unto the well, and I besought the Lord, and said: * O Lord God of Abraham, thou hast prospered my way.
+V. Therefore the virgin to whom I shall say: Give me water of thy pitcher to drink: and she shall say, Drink, my lord, and I will give thy camels to drink also: let the same be she that thou hast appointed for thy servant Isaac.
+R. O Lord God of Abraham, thou hast prospered my way.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 315 (Ash Wednesday, Lesson ii)
+And therefore he who is very conspicuous by immoderate attention to the body, and by the splendour of his clothing or other things, is easily convicted by the things themselves of being a follower of the pomps of the world, and misleads no one by a cunning semblance of sanctity; but in regard to him who, under a profession of Christianity, fixes the eyes of men upon himself by unusual squalor and filth, when he does it voluntarily, and not under the pressure of necessity, it may be conjectured from the rest of his actings whether he does this from contempt of superfluous attention to the body, or from a certain ambition: for the Lord has enjoined us to beware of wolves under a sheep's skin; but, By their fruits, says he, shall ye know them.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 315 (Ash Wednesday, Responsory ii)
+R. The word of the Lord came unto Abram, saying: * Fear not, Abram, I am thy shield, and thy exceeding great reward.
+V. For I am the Lord thy God that brought thee out of Ur of the Chaldees.
+R. Fear not, Abram, I am thy shield, and thy exceeding great reward.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 315-316 (Ash Wednesday, Lesson iii)
+For when by temptations of any kind those very things begin to be withdrawn from them or refused to them, which under that veil they either have obtained or desire to obtain, then of necessity it appears whether it is a wolf in a sheep's skin or a sheep in its own. For a Christian ought not to delight the eyes of men by superfluous ornament on this account, because pretenders also too often assume that frugal and merely necessary dress, that they may deceive those who are not on their guard: for those sheep also ought not to lay aside their own skins, if at any time wolves cover themselves therewith.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 316 (Ash Wednesday, Responsory iii)
+R. Abram believed God, and it was imputed unto him for righteousness: * And therefore he became the friend of God.
+V. He was also righteous in the sight of the Lord, and walked in his ways.
+R. And therefore he became the friend of God.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And therefore he became the friend of God.

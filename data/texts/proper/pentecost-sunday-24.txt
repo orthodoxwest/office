@@ -9,3 +9,23 @@ When ye, therefore, shall see * the abomination of desolation, spoken of by Dani
 [magnificat-antiphon]
 # SOURCE: monastic diurnal, p. 442 (XXIV Sunday after Pentecost)
 Verily I say unto you, * This generation shall not pass, till all these things be fulfilled. Heaven and earth shall pass away, but my words shall not pass away, saith the Lord.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. (11)–(12) (Western Rite Supplement, XXIV and Last Sunday after Pentecost, Lesson ix)
+!Matt. 24:15
+Jesus said unto his disciples: When ye shall see the abomination of desolation, spoken of by Daniel the prophet, stand in the holy place, (whoso readeth, let him understand).
+
+~Homily by S. Jerome, Priest, Bk. 4, Comm. on Matt. Ch. 24
+When we are called upon to understand what we read, it is shown that there is a mystery in these words. Now we read in Daniel as follows: In the midst of the week he shall cause the sacrifice and the oblation to cease, and for the overspreading of abominations he shall make it desolate, even until the consummation, and that determined shall be poured upon the desolate.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. (12) (Western Rite Supplement, XXIV and Last Sunday after Pentecost, Lesson x)
+The Apostle is also speaking of this when he says: There shall come that man of sin, who opposeth and exalteth himself above all that is called God, or that is worshipped; so that he as God sitteth in the temple of God, shewing himself that he is God: even he whose coming is after the working of Satan, and he shall destroy them, and banish from God all who shall receive him.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. (12) (Western Rite Supplement, XXIV and Last Sunday after Pentecost, Lesson xi)
+But this prophecy may also be understood to mean simply Antichrist, or else the statue of Caesar which Pilate erected in the temple, or the equestrian statue of Hadrian which stands even to this present day on the site of the Holy of holies. The word, Abomination, in the Old Testament also means, Idol; and, Desolation, is added because the idol was placed in the temple that was desolated and destroyed.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. (12) (Western Rite Supplement, XXIV and Last Sunday after Pentecost, Lesson xii)
+Abomination of desolation may also be understood as all perverse dogma: and when we see it stand in the holy place, that is, in the Church, we must flee from Judaea to the mountains, that is, we must leave the letter that killeth and Jewish perversity, and make our way to the everlasting hills, from which God sheds his light ineffably: we must be on the housetop where the fiery darts of the devil cannot reach us, nor must we come down to take anything out of the house of our former conversation, nor seek the things that we left behind; but instead we must labour in the spiritual field of the Scriptures, so that we may reap fruit from it; nor must we have two coats, for that was forbidden to the Apostles.

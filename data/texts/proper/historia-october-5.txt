@@ -1,3 +1,74 @@
 [magnificat-antiphon-first]
 # SOURCE: Antiphons on the Magnificat for Saturday Vespers Throughout the Year.docx, p. 9 (Tua est potentia)
 Thine is the power, O Lord, * and thine is the kingdom: thou art high above all nations: give peace in our time, O Lord our God.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 602 (V Sunday in October, Lesson i)
+!2 Macc. 6:18-26
+Eleazar, one of the principal scribes, an aged man, and of a well favoured countenance, was constrained to open his mouth, and to eat swine's flesh. But he, choosing rather to die gloriously, than to live stained with such an abomination, spit it forth, and came of his own accord to the torment. As it behoved them to come, that are resolute to stand out against such things, as are not lawful for love of life to be tasted. But they that had the charge of that wicked feast, for the old acquaintance they had with the man, taking him aside, besought him to bring flesh of his own provision, such as was lawful for him to use, and make as if he did eat of the flesh taken from the sacrifice commanded by the king; that in so doing he might be delivered from death, and for the old friendship with them find favour.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 602–603 (V Sunday in October, Lesson ii)
+But he began to consider discreetly, and as became his age, and the excellency of his ancient years, and the honour of his gray head, whereunto he was come, and his most honest education from a child, or rather the holy law made and given by God: therefore he answered accordingly, and willed them straightways to send him to the grave. For it becometh not our age, said he, in any wise to dissemble, whereby many young persons might think that Eleazar, being fourscore years old and ten, were now gone to a strange religion; and so they through mine hypocrisy, and desire to live a little time and a moment longer, should be deceived by me, and I get a stain to mine old age, and make it abominable.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 603 (V Sunday in October, Lesson iii)
+For though for the present time I should be delivered from the punishment of men: yet should I not escape the Almighty, neither alive, nor dead. Wherefore now, manfully changing this life, I will shew myself such an one as mine age requireth, and leave a notable example to such as be young to die willingly and courageously for the honourable and holy laws. And when he had said these words, immediately he went to the torment.
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 603 (V Sunday in October, Lesson iv)
+!2 Macc. 7:1-5
+It came to pass, also, that seven brethren with their mother were taken, and compelled by the king against the law to taste swine's flesh, and were tormented with scourges and whips. But one of them that spake first said thus, What wouldest thou ask or learn of us? we are ready to die, rather than to transgress the law of our fathers. Then the king, being in a rage, commanded pans and caldrons to be made hot: which forthwith being heated, he commanded to cut out the tongue of him that spake first, and to cut off the utmost parts of his body, the rest of his brethren and his mother looking on. Now when he was thus maimed in all his members, he commanded him being yet alive to be brought to the fire, and to be fried in the pan: and as the vapour of the pan was for a good space dispersed, they exhorted one another with the mother to die manfully.
+
+[responsory-i]
+@use proper/historia-october-1/responsory-i
+
+[responsory-ii]
+@use proper/historia-october-1/responsory-ii
+
+[responsory-iii]
+@use proper/historia-october-1/responsory-iii
+
+[responsory-iv]
+@use proper/historia-october-1/responsory-iv
+
+[responsory-v]
+@use proper/historia-october-1/responsory-v
+
+[responsory-vi]
+@use proper/historia-october-1/responsory-vi
+
+[responsory-vii]
+@use proper/historia-october-1/responsory-vii
+
+[responsory-viii]
+@use proper/historia-october-1/responsory-viii
+
+[responsory-ix]
+@use proper/historia-october-1/responsory-ix
+
+[responsory-x]
+@use proper/historia-october-1/responsory-x
+
+[responsory-xi]
+@use proper/historia-october-1/responsory-xi
+
+[responsory-xii]
+@use proper/historia-october-1/responsory-xii
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 603 (V Sunday in October, Lesson v)
+~Sermon by S. Gregory Nazianzen, Bishop, Oration 15 on the Maccabees
+Eleazar was the first-fruits of those who suffered Martyrdom before Christ, just as Stephen was the first-fruits of those martyrs who came after Christ. He was both a priest and an elder, hoary-headed and hoary in wisdom. Previously he had sacrificed and prayed for the people, but now he was to offer himself to God in total sacrifice and expiation for the whole nation—an auspicious beginning of that contest to which, both by his speech and his silent example, he was exhorting them.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 603 (V Sunday in October, Lesson vi)
+He also presented seven sons, the fruit of his training: As a living sacrifice, holy, acceptable unto God, more pure and spotless than any legal sacrifice: for it is most meet and right to attribute to the father the merits of the sons.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 604 (V Sunday in October, Lesson vii)
+There stood the valiant, noble-minded youths, honourable offspring of a noble mother, glorious warriors for the cause of Truth, towering above the epoch of Antiochus, true disciples of the law of Moses and zealously observant of the rites of their fathers, their number (seven) honoured in Hebrew rite, the mystic number venerated because of the seventh day of rest. There they stood, all acknowledging one hope, one goal, one destiny; to suffer death for God's sake.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 604 (V Sunday in October, Lesson viii)
+There stood the brave and noble mother, a lover of God and of her children, with her heart most grievously torn asunder. She did not bewail her sons as they suffered torture, but she was in anguish of dread lest they should fail to undergo it; nor was her yearning for those who had already passed from this life any more ardent than was her prayer that those who remained might follow the same course: her anxiety was for these rather than for the dead.

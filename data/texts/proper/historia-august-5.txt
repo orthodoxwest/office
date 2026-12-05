@@ -1,3 +1,57 @@
 [magnificat-antiphon-first]
 # SOURCE: Antiphons on the Magnificat for Saturday Vespers Throughout the Year.docx, p. 5 (Observa, fili)
 My son, * keep thy father’s commandment, and forsake not the law of thy mother: bind them continually upon thine heart.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, pp. 545-546 (Sundays in August, Responsory i)
+@use proper/historia-august-1/responsory-i
+
+[responsory-ii]
+@use proper/historia-august-1/responsory-ii
+
+[responsory-iii]
+@use proper/historia-august-1/responsory-iii
+
+[responsory-iv]
+@use proper/historia-august-1/responsory-iv
+
+[responsory-v]
+@use proper/historia-august-1/responsory-v
+
+[responsory-vi]
+@use proper/historia-august-1/responsory-vi
+
+[responsory-vii]
+@use proper/historia-august-1/responsory-vii
+
+[responsory-viii]
+@use proper/historia-august-1/responsory-viii
+
+[responsory-ix]
+@use proper/historia-august-1/responsory-ix
+
+[responsory-x]
+@use proper/historia-august-1/responsory-x
+
+[responsory-xi]
+@use proper/historia-august-1/responsory-xi
+
+[responsory-xii]
+@use proper/historia-august-1/responsory-xii
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 581 (V Sunday in August, Lesson v)
+~Sermon by S. John Chrysostom, Hom. 22 on 2 Cor. Ch. 10 v. 18
+Make no tarrying to turn unto the Lord, and put not off from day to day: for thou knowest not what to-morrow shall bring forth. For by putting off, there is danger and fear; but by not putting off, manifest and secure salvation. Hold fast then by virtue. For so, even if thou have departed young, thou hast departed in safety; and if thou have come to old age, thou shalt arrive at death with great provision made, and thou shalt have a double feast all thy life long; both in that thou abstainest from vice, and layest hold on virtue. Say not, There will come a time when it may be well to turn, for this language provokes God exceedingly.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 581 (V Sunday in August, Lesson vi)
+And why so? Because he hath promised thee countless ages, but thou art not even willing to labour during this present life, this short life that dureth but a season; but art so indolent and unmanly as to seek a shorter even than this. Are there not the same revellings daily? Are there not the same tables, the same harlots, the same theatres, the same wealth? How long wilt thou love those things as though they were aught? How long will thy appetite for evil remain insatiate? Consider that as often as thou hast fornicated, so often hast thou condemned thyself. For such is the nature of sin: once committed, the Judge hath also passed his sentence.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 581-582 (V Sunday in August, Lesson vii)
+Hast thou been drunken, been gluttonous, or robbed? Hold now, turn right back, acknowledge it to God as a mercy, that he snatched thee not away in the midst of thy sins; seek not yet another set time wherein to work evil. Many have been snatched away in the midst of their covetousness, and have departed to manifest punishment. Fear lest thou shouldest also suffer this, and without excuse.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 582 (V Sunday in August, Lesson viii)
+But God hath given to many a set time for confession in extreme old age. What then? Will he give it to thee also? Perhaps he will, says one. Why sayest thou, Perhaps, and Sometimes, and Often? Consider that thou art deliberating about thy soul, and put also the contrary case, and calculate, and say, But what if he should not give it? But what if he should give it? saith he. God hath indeed given it; but still this supposition is safer and more profitable than that.

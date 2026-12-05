@@ -94,3 +94,40 @@ Enlighten our minds, we beseech thee, O Lord, with the brightness of thy glory: 
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 330 (Ember Wednesday in Lent, Lesson i)
+!Matt. 12:38
+Certain of the scribes and Pharisees answered Jesus, saying, Master, we would see a sign from thee.
+
+~Homily by S. Ambrose, Bishop, Bk. 7 on Luke Ch. 11
+
+Following after the condemnation of the Jews, a mystery of the Church is clearly revealed, in the men of Nineveh with their repentance, and in the queen of the south with her zeal for wisdom. For she comes from the uttermost parts of the earth to hear the words of Solomon the Prince of Peace. Clearly, the Church is a queen, and her realm is undivided, as she rises up and gathers the people from every kindred and nation into one body.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 330 (Ember Wednesday in Lent, Lesson ii)
+That is a great mystery of Christ and his Church. But how much greater is this mystery than the figure which preceded it, now that it is truly fulfilled. Formerly, Solomon was the type, but here is Christ in his Body. The Church is built up of two sorts of people: there are those who know not sin, and those who have ceased to sin. Penitence does away with sin, wisdom debars it.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 331 (Ember Wednesday in Lent, Lesson iii)
+Moreover, the sign of Jonah is a type of the Lord's Passion, and it is also a testimony of the gravity of the sins that the Jews committed. It is also to be taken as a proclamation both of majesty and of mercy. By the example of the men of Nineveh both the judgment is declared and the way of escape is revealed. Even the Jews need not give way to despair, if only they will do penance.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 330 (Ember Wednesday in Lent, Responsory i)
+R. Rend your heart and not your garments, and turn unto the Lord your God: * For he is gracious and merciful.
+V. Let the wicked forsake his way, and the unrighteous man his thoughts, and let him return unto the Lord, and he will have mercy upon him.
+R. For he is gracious and merciful.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 330-331 (Ember Wednesday in Lent, Responsory ii)
+R. Deal thy bread to the hungry, and bring the poor that are cast out to thy house. * Then shall thy light break forth as the morning, and thy righteousness shall go before thee.
+V. When thou seest the naked, cover thou him, and hide not thyself from thine own flesh.
+R. Then shall thy light break forth as the morning, and thy righteousness shall go before thee.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 331 (Ember Wednesday in Lent, Responsory iii)
+R. Shut up alms in the breast of the poor, and it shall pray for you to the Lord. * Water will quench a flaming fire, and alms maketh an atonement for sin.
+V. Give alms, and behold, all things are clean unto you.
+R. Water will quench a flaming fire, and alms maketh an atonement for sin.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Water will quench a flaming fire, and alms maketh an atonement for sin.

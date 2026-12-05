@@ -94,3 +94,97 @@ O holy Mary, * help thou the suffering, strengthen the faint-hearted, comfort th
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-i]
+# SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Lesson i)
+!Ecclus. 24:5-17
+I alone compassed the circuit of heaven and walked in the bottom of the deep. In the waves of the sea, and in all the earth, and in every people and nation, I got a possession. With all these I sought rest: and in whose inheritance shall I abide?
+
+[responsory-i]
+# SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Responsory i)
+R. Happy art thou, O holy Virgin Mary, and worthy of all praise: * For from thee hath arisen the Sun of Righteousness, Christ our God, by whom we are saved and set free.
+V. Let us joyfully celebrate the Maternity of the blessed Virgin Mary.
+R. For from thee hath arisen the Sun of Righteousness, Christ our God, by whom we are saved and set free.
+
+[lesson-ii]
+# SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Lesson ii)
+So the Creator of all things gave me a commandment, and he that made me caused my tabernacle to rest, and said, let thy dwelling be in Jacob, and thine inheritance in Israel. He created me from the beginning before the world, and I shall never fail. In the holy tabernacle I served before him.
+
+[responsory-ii]
+# SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Responsory ii)
+R. Thou art found without spot of sin, O Mother of the Savior: * He who reigneth over heaven and earth, being made man, lay hid in thy womb.
+V. Blessed art thou among women, and blessed is the fruit of thy womb.
+R. He who reigneth over heaven and earth, being made man, lay hid in thy womb.
+
+[lesson-iii]
+# SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Lesson iii)
+So was I established in Sion. Likewise in the beloved city he gave me rest, and in Jerusalem was my power. And I took root in an honorable people, even in the portion of the Lord’s inheritance. And I was exalted like a cedar in Libanus, and as a cyprus tree upon the mountains of Hermon. I was exalted like a palm tree in En-gaddi, and as a rose plant in Jericho, as a fair olive tree in a pleasant field, and grew up as a plain tree by the water.
+
+[responsory-iii]
+# SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Responsory iii)
+R. Many daughters have done virtuously, but thou excellest them all: * Thou art beautiful and pleasant, O holy Mother of God, in thy felicity.
+V. May all acknowledge thy help, who celebrate thy holy Maternity.
+R. Thou art beautiful and pleasant, O holy Mother of God, in thy felicity.
+
+[lesson-iv]
+# SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Lesson iv)
+I gave a sweet smell like cinnamon and aspalathus, and I yielded a pleasant odor like the best myrrh, as galbanum, and onyx, and sweet storax, and as the fume of frankincense in the tabernacle. As the turpentine tree I stretched out my branches, and my branches are the branches of honor and grace. As the vine brought I forth a pleasant savor.
+
+[responsory-iv]
+# SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Responsory iv)
+R. Blessed art thou, O Virgin Mary, who hast born the Lord, the Creator of the world: * Thou hast born him who made thee, and thou remainest a Virgin for ever.
+V. Hail Mary, full of grace, the Lord is with thee.
+R. Thou hast born him who made thee, and thou remainest a Virgin for ever.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Thou hast born him who made thee, and thou remainest a Virgin for ever.
+
+[lesson-v]
+# SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Lesson v)
+When Liberius was supreme Pontiff, John, a Roman Patrician, and his wife of equal nobility, since they had not received any children whom they might have as heirs of their goods, vowed their inheritance to the most holy Virgin Mother of God, asking her earnestly in most fervent prayers to show them in some way, in what good work she preferred that money to be spent. The blessed Virgin Mary graciously heard their sincere prayers and vows and showed this by a miracle.
+
+[responsory-v]
+# SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Responsory v)
+R. I was exalted like a cedar in Lebanon, and as a cypress tree upon the mountains of Hermon, like the best myrrh, * I yielded a pleasant odor.
+V. Like cinnamon and sweet balsam.
+R. I yielded a pleasant odor.
+
+[lesson-vi]
+# SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Lesson vi)
+Therefore on the fifth of August, at which time the most intense heat usually occurs in the city, a part of the Esquiline hill was covered with snow by night. And in that night the Mother of God admonished John and his wife separately in dreams, that in the place that they should see covered in snow, there they should build a Church, to be dedicated in the name of the Virgin Mary: for so she wished to be made their heir. John reported this to Pope Liberius: who said that the same had happened to him in a dream.
+
+[responsory-vi]
+# SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Responsory vi)
+R. Who is she that goeth forth as the sun? comely as Jerusalem? * The daughters of Jerusalem saw her, and called her blessed; yea, and the queens praised her.
+V. She is as the flower of roses in the spring of the year, and lilies by the rivers of waters.
+R. The daughters of Jerusalem saw her, and called her blessed; yea, and the queens praised her.
+
+[lesson-vii]
+# SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Lesson vii)
+And so with solemn prayer of priests and people he sent to the hill covered in snow, and in that place marked out a Church, which was built with John's and his wife's money, and later restored by Sixtus III. At first it was called by various names, the Basilica of Liberius, S. Mary of the Crib.
+
+[responsory-vii]
+# SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Responsory vii)
+R. When he beheld the daughter of Jerusalem adorned with her jewels, the King had pleasure in her beauty: * The daughters of Sion saw her, and praised her, and called her blessed, saying, Thy name is as ointment poured forth.
+V. Upon thy right hand did stand the queen in a vesture of gold, wrought about with divers colors.
+R. The daughters of Sion saw her, and praised her, and called her blessed, saying, Thy name is as ointment poured forth.
+
+[lesson-viii]
+# SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Lesson viii)
+But since now there were many Churches in the city under the name of Saint Mary the Virgin: to distinguish this Church from others of the same name for its dignity and its strange miracle, its excellence was shown in its title by calling it the Church of Saint Mary Major. And its dedication by the snow that fell miraculously on this day is remembered by the observance of the anniversary celebration.
+
+[responsory-viii]
+# SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Responsory viii)
+R. Full of grace are thy lips: * Because God hath blessed thee forever.
+V. All thy garments smell of myrrh, aloes, and cassia, out of the ivory palaces, whereby they have made thee glad. Kings’ daughters were among thy honorable women.
+R. Because God hath blessed thee forever.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Because God hath blessed thee forever.
+
+[responsory-ix]
+# SOURCE: Supplement 1.pdf, p. 137-143 (Our Lady of the Snows, Responsory ix)
+R. O Holy and spotless virginity! I know not how to praise thee, * For thou hast born in thy breast him whom the heavens cannot contain.
+V. Blessed art thou among women, and blessed is the fruit of thy womb.
+R. For thou hast born in thy breast him whom the heavens cannot contain.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. For thou hast born in thy breast him whom the heavens cannot contain.
+

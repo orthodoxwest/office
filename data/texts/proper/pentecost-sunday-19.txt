@@ -9,3 +9,23 @@ Tell them which are bidden, * Behold, I have prepared my dinner; come unto the m
 [magnificat-antiphon]
 # SOURCE: monastic diurnal, p. 439 (XIX Sunday after Pentecost)
 And when the king came in * to see the guests, he saw there a man which had not on a wedding garment: and he said unto him, Friend, how camest thou in hither not having a wedding garment?
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 663 (XX Sunday after Trinity / XIX after Pentecost, Lesson ix)
+!Matt. 22:1, 2
+Jesus spake unto the chief priests and Pharisees in parables, saying: The kingdom of heaven is like unto a certain king which made a marriage for his son.
+
+~Homily by S. Gregory the Great, Hom. 38 on the Gospels
+I remember having often said that the Church is frequently mentioned in the Gospels as the kingdom of heaven. The Lord says through his prophet: The heaven is my throne; and Solomon says: The soul of the righteous is the throne of wisdom; Paul also says: Christ the power of God and the wisdom of God. We may clearly gather that if God is wisdom, and the soul of the righteous is the throne of wisdom, while heaven is the throne of God, then heaven is the soul of the righteous. For the Lord says through the Psalmist concerning his holy preachers: The heavens declare the glory of God.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 663 (XX Sunday after Trinity / XIX after Pentecost, Lesson x)
+Therefore the kingdom of heaven is the throne of the righteous: for their heart's desire is by no means set upon earth, but yearns for the heavenly country, and through this very fact the Lord is already reigning in them as though in heaven. Therefore is it said: The kingdom of heaven is like unto a certain king which made a marriage for his son. Now of your charity learn who is this King, the father of the King's son. Indeed it is he to whom the Psalmist says: Give the King thy judgments, O God: and thy righteousness unto the King's son.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 663 (XX Sunday after Trinity / XIX after Pentecost, Lesson xi)
+Which made a marriage for his son. For God the Father made a marriage for his son, when he united him to human nature in the Virgin's womb, when he willed that he who was God before time was should become man in the latter days. But since the marriage union is wont to be made from two persons, be it far from us that we should believe the one Person of God and of the man Christ Jesus to be of two persons.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 663–664 (XX Sunday after Trinity / XIX after Pentecost, Lesson xii)
+We do indeed say that he is of two and in two natures; but we abhor as wicked the belief that he is made up of two separate persons. Therefore all the more openly and safely may it be said that the Father made a marriage for the King his Son; in that by the mystery of the Incarnation he united holy Church to him. Now the womb of the Virgin was the marriage chamber of this espousal. Whence also the Psalmist says: In the sun hath he set his tabernacle, and he cometh forth as a bridegroom out of his chamber.

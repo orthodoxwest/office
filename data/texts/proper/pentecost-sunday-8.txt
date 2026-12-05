@@ -13,3 +13,40 @@ What shall I do? * for my lord taketh away from me the stewardship: I cannot dig
 [magnificat-antiphon-first]
 # SOURCE: Antiphons on the Magnificat for Saturday Vespers Throughout the Year.docx, p. 3 (Exaudisti Domine)
 Thou hast heard, O Lord, * the supplication of thy servant, that I might build a temple to thy Name.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, pp. 567-568 (VII Sunday after Trinity / VIII after Pentecost, Lesson v)
+~From the Book by S. Augustine, Bishop, on the City of God, Bk. 17 Ch. 8
+Even in Solomon there appeared some image of the future event, in that he built the temple, and had peace according to his name, (for Solomon means peaceful) and in the beginning of his reign he was wonderfully praiseworthy; but, while, as a shadow of him that should come, he foreshadowed Christ our Lord, he did not also in his own person resemble him.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 567-568 (VII Sunday after Trinity / VIII after Pentecost, Lesson vi)
+Whence some things concerning him are so written as if they were prophesied of himself, while the Holy Scripture, prophesying even by events somehow delineates in him the figure of things to come.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 567-568 (VII Sunday after Trinity / VIII after Pentecost, Lesson vii)
+For besides the book of divine history, in which his reign is narrated, the seventy-second Psalm is inscribed in the title with his name, in which so many things are said which cannot at all apply to him, but which apply to the Lord Christ with such evident fitness as makes it quite apparent that in the one the figure is in some way shadowed forth, but in the other the truth itself is presented.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 567-568 (VII Sunday after Trinity / VIII after Pentecost, Lesson viii)
+For it is known within what bounds the kingdom of Solomon was enclosed; and yet in that psalm, not to speak of other things, we read, He shall have dominion from sea even to sea, and from the river to the ends of the earth; which we see fulfilled in Christ. Truly he took the beginning of his reigning from the river where John baptized; for, when pointed out by him, he began to be acknowledged by the disciples, who called him not only Master, but also Lord.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, pp. 646-647 (IX Sunday after Trinity / VIII after Pentecost, Lesson ix)
+!Luke 16:1
+Jesus spake this parable unto his disciples: There was a certain rich man, which had a steward; and the same was accused unto him that he had wasted his goods.
+
+~Homily by S. Jerome, Priest, Ep. 121 to Algasia Ch. 6
+If the steward of the mammon of unrighteousness is commended by his lord for preparing his judgment by an unrighteous deed; and if his lord, in spite of suffering loss, commends his steward for his prudence, because though he does deal fraudulently against his lord, yet he acts prudently in his own interests: how much more shall Christ, who can suffer no loss from our hands and is always ready to shew mercy, commend his disciples if they are merciful to those who believe in him?
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, pp. 646-647 (IX Sunday after Trinity / VIII after Pentecost, Lesson x)
+At the end of the parable he says, And I say unto you, Make to yourselves friends of the mammon of unrighteousness. Now Mammon is not a Hebrew but a Syriac word, meaning ill-gotten gains. Therefore if unrighteousness is changed into righteousness when these gains are put to a good use, how much more will the divine word, in which there is no unrighteousness, and which is entrusted to the Apostles, raise its stewards to heaven, if it has been well stewarded?
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 646-647 (IX Sunday after Trinity / VIII after Pentecost, Lesson xi)
+For this reason it is added, that is faithful in that which is least, (that is, in material things,) is faithful also in much, (that is, in spiritual things.) He that is unjust in the least, in that he will not allow his brother to use that which has been created by God for every man's use; that man will be unrighteous in dealing out spiritual riches, in that he will bestow the Lord's teaching without regard to where it is most needed, but with respect of persons.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 646-647 (IX Sunday after Trinity / VIII after Pentecost, Lesson xii)
+If, therefore, you have not done wisely concerning material riches that pass away, who will commit to your trust the true and eternal riches of God's teaching? And if you have not been faithful in those riches which belong to others, (for nothing in this world is truly our own) who will be able to commit to your trust those riches which are especially destined for men?

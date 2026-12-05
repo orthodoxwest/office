@@ -425,11 +425,13 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
         Season::Epiphany => {
             // Covers both Sunday and Saturday Jan 12 anticipation when Jan 13 falls on Sunday,
             // plus Mon–Sat of Epiphany I week (`temporal_week_id = "epiphany-sunday-within-octave"`).
+            // Anticipated Sundays and borrowed Epiphany VII–VIII (`pentecost-sunday-22`/`23`)
+            // resolve through `proper_id`, with VII–VIII taking Epiphany VI's Scripture cycle.
             let epiph_id = day
                 .celebration
                 .as_deref()
-                .map(|c| c.id.as_str())
-                .filter(|id| id.starts_with("epiphany-sunday-"))
+                .map(|c| c.proper_id.as_deref().unwrap_or(c.id.as_str()))
+                .filter(|id| id.starts_with("epiphany-sunday-") || matches!(*id, "pentecost-sunday-22" | "pentecost-sunday-23"))
                 .or(day.temporal_week_id.as_deref());
             let (book, sunday_prefix) = match epiph_id {
                 Some("epiphany-sunday-1" | "epiphany-sunday-within-octave") => {
@@ -439,10 +441,13 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
                 Some("epiphany-sunday-3") => ("The Epistle of St. Paul to the Galatians", Some("scripture/initia/epiphany-3")),
                 Some("epiphany-sunday-4") => ("The Epistle of St. Paul to the Ephesians", Some("scripture/initia/epiphany-4")),
                 Some("epiphany-sunday-5") => ("The Epistle of St. Paul to the Philippians", Some("scripture/initia/epiphany-5")),
-                Some("epiphany-sunday-6") => ("The Epistle of St. Paul to the Hebrews", Some("scripture/initia/epiphany-6")),
+                Some("epiphany-sunday-6" | "pentecost-sunday-22" | "pentecost-sunday-23") => {
+                    ("The Epistle of St. Paul to the Hebrews", Some("scripture/initia/epiphany-6"))
+                }
                 _ => ("The Epistle of St. Paul to the Romans", None),
             };
-            let is_epiph_sunday = is_sunday_office || day.celebration.as_deref().is_some_and(|c| c.id == "epiphany-sunday-1");
+            let is_epiph_sunday = is_sunday_office
+                || day.celebration.as_deref().is_some_and(|c| c.id == "epiphany-sunday-1" || c.id.ends_with("-anticipated"));
             let resumed = !is_epiph_sunday && sunday_prefix.is_some() && weekday_resumes_impeded_sunday_initium(day);
             let is_vigil_or_octave = day.celebration.as_deref().is_some_and(|c| {
                 calendar::traits::is_vigil(c) || c.id == "epiphany-octave-day" || c.octave_of.as_deref() == Some("epiphany")
@@ -491,12 +496,24 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
                     (Some("epiphany-sunday-5"), Weekday::Thursday) => Some("scripture/ferias/epiphany-5-thu"),
                     (Some("epiphany-sunday-5"), Weekday::Friday) => Some("scripture/ferias/epiphany-5-fri"),
                     (Some("epiphany-sunday-5"), Weekday::Saturday) => Some("scripture/ferias/epiphany-5-sat"),
-                    (Some("epiphany-sunday-6"), Weekday::Monday) => Some("scripture/ferias/epiphany-6-mon"),
-                    (Some("epiphany-sunday-6"), Weekday::Tuesday) => Some("scripture/ferias/epiphany-6-tue"),
-                    (Some("epiphany-sunday-6"), Weekday::Wednesday) => Some("scripture/ferias/epiphany-6-wed"),
-                    (Some("epiphany-sunday-6"), Weekday::Thursday) => Some("scripture/ferias/epiphany-6-thu"),
-                    (Some("epiphany-sunday-6"), Weekday::Friday) => Some("scripture/ferias/epiphany-6-fri"),
-                    (Some("epiphany-sunday-6"), Weekday::Saturday) => Some("scripture/ferias/epiphany-6-sat"),
+                    (Some("epiphany-sunday-6" | "pentecost-sunday-22" | "pentecost-sunday-23"), Weekday::Monday) => {
+                        Some("scripture/ferias/epiphany-6-mon")
+                    }
+                    (Some("epiphany-sunday-6" | "pentecost-sunday-22" | "pentecost-sunday-23"), Weekday::Tuesday) => {
+                        Some("scripture/ferias/epiphany-6-tue")
+                    }
+                    (Some("epiphany-sunday-6" | "pentecost-sunday-22" | "pentecost-sunday-23"), Weekday::Wednesday) => {
+                        Some("scripture/ferias/epiphany-6-wed")
+                    }
+                    (Some("epiphany-sunday-6" | "pentecost-sunday-22" | "pentecost-sunday-23"), Weekday::Thursday) => {
+                        Some("scripture/ferias/epiphany-6-thu")
+                    }
+                    (Some("epiphany-sunday-6" | "pentecost-sunday-22" | "pentecost-sunday-23"), Weekday::Friday) => {
+                        Some("scripture/ferias/epiphany-6-fri")
+                    }
+                    (Some("epiphany-sunday-6" | "pentecost-sunday-22" | "pentecost-sunday-23"), Weekday::Saturday) => {
+                        Some("scripture/ferias/epiphany-6-sat")
+                    }
                     _ => None,
                 }
             } else {
@@ -734,6 +751,16 @@ pub fn resolve_gospel(day: &Day, moveable: Option<&MoveableDates>) -> Option<Gos
             "advent-sunday-4" => {
                 return Some(GospelAppointment { key: "scripture/gospels/advent-4", evangelist: "St. Luke", is_beginning: false });
             }
+            "vigil-nativity" => {
+                return Some(GospelAppointment { key: "scripture/gospels/vigil-nativity", evangelist: "St. Matthew", is_beginning: false });
+            }
+            "nativity-sunday-within-octave" => {
+                return Some(GospelAppointment {
+                    key: "scripture/gospels/nativity-sunday-within-octave",
+                    evangelist: "St. Luke",
+                    is_beginning: false,
+                });
+            }
             "christmas" => {
                 return Some(GospelAppointment { key: "scripture/gospels/nativity", evangelist: "St. Luke", is_beginning: false });
             }
@@ -844,7 +871,7 @@ pub fn resolve_gospel(day: &Day, moveable: Option<&MoveableDates>) -> Option<Gos
                 return Some(GospelAppointment { key: "scripture/gospels/pentecost-tuesday", evangelist: "St. John", is_beginning: false });
             }
             "trinity-sunday" => {
-                return Some(GospelAppointment { key: "scripture/gospels/trinity-sunday", evangelist: "St. Matthew", is_beginning: false });
+                return Some(GospelAppointment { key: "scripture/gospels/trinity-sunday", evangelist: "St. John", is_beginning: false });
             }
             "corpus-christi" | "corpus-christi-octave-day" => {
                 return Some(GospelAppointment { key: "scripture/gospels/corpus-christi", evangelist: "St. John", is_beginning: false });
@@ -1019,6 +1046,119 @@ fn common_gospel(category: Category) -> Option<GospelAppointment> {
     Some(GospelAppointment { key, evangelist, is_beginning: false })
 }
 
+/// The Gospel read after the *Te Deum* of a twelve-lesson Matins, with its corpus key.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct MatinsGospel {
+    /// Corpus key under `data/texts/scripture/gospels.txt`.
+    pub key: String,
+    /// Evangelist name for the announcement ("St. Matthew", "St. Mark", "St. Luke", "St. John").
+    pub evangelist: &'static str,
+    /// "The Beginning" (the pericope opens the Gospel at 1:1) rather than "The Continuation".
+    pub is_beginning: bool,
+}
+
+impl From<GospelAppointment> for MatinsGospel {
+    fn from(g: GospelAppointment) -> Self {
+        MatinsGospel { key: g.key.to_string(), evangelist: g.evangelist, is_beginning: g.is_beginning }
+    }
+}
+
+/// A Gospel citation (`Matt. 23:34`, `Luke 1:26, 27`, `John 15:26, 27; 16:1-4`): its
+/// evangelist and the verse spans it reads, each `((chapter, verse), (chapter, verse))`.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct GospelCitation {
+    pub evangelist: &'static str,
+    pub spans: Vec<((u32, u32), (u32, u32))>,
+}
+
+impl GospelCitation {
+    /// Parses a citation, with or without its leading `!`. `None` outside the four Gospels.
+    pub fn parse(citation: &str) -> Option<GospelCitation> {
+        let c = citation.trim().trim_start_matches('!').trim_start();
+        let (evangelist, rest) = [("Matt.", "St. Matthew"), ("Mark", "St. Mark"), ("Luke", "St. Luke"), ("John", "St. John")]
+            .into_iter()
+            .find_map(|(book, evangelist)| c.strip_prefix(book).map(|rest| (evangelist, rest)))?;
+        let number = |s: &str| s.trim().trim_end_matches(['.', ',']).parse::<u32>().ok();
+        let mut spans = Vec::new();
+        for group in rest.split(';') {
+            let (chapter, verses) = group.split_once(':')?;
+            let chapter = number(chapter)?;
+            for item in verses.split(',') {
+                let (from, to) = item.split_once(['-', '–']).unwrap_or((item, item));
+                let to = match to.split_once(':') {
+                    Some((ch, v)) => (number(ch)?, number(v)?),
+                    None => (chapter, number(to)?),
+                };
+                spans.push(((chapter, number(from)?), to));
+            }
+        }
+        (!spans.is_empty()).then_some(GospelCitation { evangelist, spans })
+    }
+
+    /// The text's citation: its first line, when that is a `!` citation line.
+    pub fn of_text(text: &str) -> Option<GospelCitation> {
+        text.lines().map(str::trim).find(|l| !l.is_empty()).and_then(|l| l.strip_prefix('!')).and_then(GospelCitation::parse)
+    }
+
+    /// The first verse read, as `(chapter, verse)`.
+    pub fn start(&self) -> (u32, u32) {
+        self.spans[0].0
+    }
+
+    /// Whether this citation begins where `other` begins.
+    pub fn begins_with(&self, other: &GospelCitation) -> bool {
+        self.evangelist == other.evangelist && self.start() == other.start()
+    }
+
+    /// Whether this citation reads the verse where `other` begins.
+    pub fn covers_start_of(&self, other: &GospelCitation) -> bool {
+        let v = other.start();
+        self.evangelist == other.evangelist && self.spans.iter().any(|&(from, to)| from <= v && v <= to)
+    }
+}
+
+/// The Gospel read after the *Te Deum*: "the occurrent Gospel" (St. Benedict Breviary p. 23),
+/// the one whose homily Nocturn III has just read, so it reads the verse where `homily` (Lesson
+/// ix, whose `!` line cites its pericope) begins. The Breviary prints it with each office: the
+/// Conception's Luke 1:26-28 (p. 690), St. Stephen's Matt. 23:34-39 (p. 170), Christmas's Matt.
+/// 1:1-16, "The Beginning of the holy Gospel" (p. 164). The day's own entry
+/// (`scripture/gospels/<feast id>`) comes first, then [`resolve_gospel`]'s Sunday, feast and
+/// Common appointment, when either reads the homily's first verse; then any Gospel in the corpus
+/// that begins at that verse (the Common of Martyrs in Paschaltide takes S. Mark's, p. 65*).
+/// Where Lesson ix cites no Gospel, or none of these reads its verse, [`resolve_gospel`]'s
+/// appointment stands.
+pub fn matins_gospel(day: &Day, moveable: Option<&MoveableDates>, corpus: &corpus::Corpus, homily: &str) -> Option<MatinsGospel> {
+    let appointed = resolve_gospel(day, moveable).map(MatinsGospel::from);
+    let Some(homily) = GospelCitation::of_text(homily) else {
+        return appointed;
+    };
+    let reads_homily = |key: &str| GospelCitation::of_text(corpus.get(key)).is_some_and(|g| g.covers_start_of(&homily));
+    let found = |key: String| {
+        let start = GospelCitation::of_text(corpus.get(&key)).map_or(homily.start(), |g| g.start());
+        MatinsGospel { key, evangelist: homily.evangelist, is_beginning: start == (1, 1) }
+    };
+    if let Some(c) = day.celebration.as_deref() {
+        for id in [Some(c.id.as_str()), c.proper_id.as_deref()].into_iter().flatten() {
+            let key = format!("scripture/gospels/{id}");
+            if reads_homily(&key) {
+                return Some(found(key));
+            }
+        }
+    }
+    if let Some(g) = appointed.as_ref().filter(|g| reads_homily(&g.key)) {
+        return Some(found(g.key.clone()));
+    }
+    corpus
+        .concrete()
+        .filter(|(key, text)| {
+            key.starts_with("scripture/gospels/") && GospelCitation::of_text(text).is_some_and(|g| g.begins_with(&homily))
+        })
+        .map(|(key, _)| key)
+        .min()
+        .map(|key| found(key.to_string()))
+        .or(appointed)
+}
+
 /// Every corpus key named by the lectionary engine, checked by `office validate`.
 pub const REQUIRED_LECTIONARY_KEYS: &[&str] = &[
     "scripture/initia/advent-1-i",
@@ -1177,7 +1317,9 @@ pub const REQUIRED_LECTIONARY_KEYS: &[&str] = &[
     "scripture/gospels/advent-2",
     "scripture/gospels/advent-3",
     "scripture/gospels/advent-4",
+    "scripture/gospels/vigil-nativity",
     "scripture/gospels/nativity",
+    "scripture/gospels/nativity-sunday-within-octave",
     "scripture/gospels/epiphany",
     "scripture/gospels/epiphany-octave-day",
     "scripture/gospels/epiphany-1",
@@ -1709,13 +1851,13 @@ pub const REQUIRED_LECTIONARY_KEYS: &[&str] = &[
 ];
 
 /// Records machine-readable lectionary decisions for `office review explain`.
-pub fn record_lectionary_decisions(decisions: &mut Vec<Decision>, scripture: &ScriptureAppointment, gospel: Option<&GospelAppointment>) {
+pub fn record_lectionary_decisions(decisions: &mut Vec<Decision>, scripture: &ScriptureAppointment, gospel: Option<&MatinsGospel>) {
     decisions.push(Decision::new("matins:scripture-cycle", scripture.cycle.as_str(), scripture.book));
     if scripture.resumed_initium {
         decisions.push(Decision::new("matins:initium-transfer", "resumed-on-weekday", scripture.book));
     }
     if let Some(g) = gospel {
-        decisions.push(Decision::new("matins:gospel", g.key, g.evangelist));
+        decisions.push(Decision::new("matins:gospel", &g.key, g.evangelist));
     }
 }
 

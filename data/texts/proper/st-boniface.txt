@@ -111,3 +111,7 @@ O God, who by the zeal of blessed Boniface, thy Martyr and Bishop, didst vouchsa
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 834-835 (S. Boniface, Lesson iii)
+Boniface, previously called Winfrid, was born in Devon towards the end of the seventh century. Entering a monastery and raised to the priesthood, he received the treasure of many souls as a reward of his teaching. On fire with zeal to spread the faith, he preached the Gospel among the Frisians. On returning to England, when he had ruled the monastery for two years in saintly fashion, he renounced the honour of being Superior, and betook himself to Rome, where he received the name of Boniface from Gregory II. He was then sent to Germany to preach Christ to the peoples of Thuringia and Saxony. Returning once more to the Frisians, with S. Willibrord he preached the Gospel with much fruit. He was presently recalled to Rome and given episcopal dignity: setting out afresh for Germany, he freed Hesse and Thuringia from the traces of idolatry. He was made Legate of the Apostolic See and Archbishop of Mainz. He built many churches which either he or his disciples served. When the Frisians again lapsed into idolatry he arose and preached to them once more, and with Eubano his fellow bishop, and many others, was condemned to a cruel death near the river Barna, receiving the palm of martyrdom. His body is buried at the monastery of Fulda.

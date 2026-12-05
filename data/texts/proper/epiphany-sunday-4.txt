@@ -9,3 +9,40 @@ And when Jesus * was entered into a ship, behold, there arose a great tempest in
 [magnificat-antiphon]
 # SOURCE: monastic diurnal, p. 233 (IV Sunday after the Epiphany)
 Save us, Lord, * we perish: rebuke the winds and the sea, O God, and make a great calm.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, pp. 265-266 (IV Sunday after the Epiphany, Lesson v)
+~From the Book of Morals by S. Gregory the Great, Bk. 4 Ch. 68
+We fill our body with food to sustain it, lest it fail from extenuation; and we thin it down by abstinence, lest it oppress by repletion. We quicken it by motion, lest it be killed by lying motionless, but by setting it down we soon stop its motions, that by that very activity it may not give under. We clothe it with garments as a succour to it, lest the cold destroy it, and cast off those succours so sought after, lest the heat should parch it.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 265-266 (IV Sunday after the Epiphany, Lesson vi)
+Exposed then to so many vicissitudes and chances, what else do we, but drudge to the corruptibility of our state of being, howsoever the multiplicity of the services rendered to it may sustain that body, which the fretting care of a frail nature subject to change weighs to the ground. Hence Paul says well, For the creature was made subject to vanity, not willingly, but by reason of him who hath subjected the same in hope. Because the creature itself also shall be delivered from the bondage of corruption into the glorious liberty of the sons of God.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 265-266 (IV Sunday after the Epiphany, Lesson vii)
+For, The creature is made subject to vanity, not willingly, in that man, who willingly left the footing of inborn firmness, being pressed down by the weight of a deserved mortality, is the unwilling slave of the corruption of his changeful condition. But this creature is then rescued from the slavery of corruption, when in rising again it is lifted uncorrupt to the glory of the sons of God.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 265-266 (IV Sunday after the Epiphany, Lesson viii)
+Here then the elect are bound with vexation, in that they are still pressed down by the curse of their corrupt condition. But when we are stripped of our corruptible flesh, we are as it were loosened from those chains of vexation, whereby we are now held bound. For we already long to come into the presence of God, but we are still hindered by the clog of a mortal body. So that we are justly called prisoners, in that we have not yet the freedom of our desire to enter into God. Hence Paul, whose heart was set upon the things of eternity, yet who still carried about him the load of his corruption, being in bonds exclaims, Having a desire to be unloosed and to be with Christ. For he would not desire to be unloosed, unless, assuredly, he saw himself to be in bonds.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 266 (IV Sunday after the Epiphany, Lesson ix)
+!Matt. 8:23, 24
+Jesus entered into a ship, and his disciples followed him. And, behold, there arose a great tempest in the sea, insomuch that the ship was covered with the waves: but he was asleep.
+
+~Homily by S. Jerome, Priest, Bk. 1 Ch. 8 on Matt.
+He wrought the fifth sign when, taking ship from Capernaum, he commanded the winds and the sea. The sixth, when, in the country of the Gergesenes, he allowed demons to enter the swine. The seventh, when entering his own city, he healed a second paralytic lying on a bed. For the first paralytic was the Centurion's servant.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 266 (IV Sunday after the Epiphany, Lesson x)
+But he himself was asleep: and they came to him and awoke him, saying, Lord save us. We read in Jonah a type of this sign, when, while the rest were in danger, he himself was carefree and slept, and was awakened. And by his command and by the sacrament of his passion, he sets free those who awake him.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 266 (IV Sunday after the Epiphany, Lesson xi)
+Then he arose and rebuked the winds and the sea. From this we understand that all creatures perceive their Creator. For those whom he chided and commanded perceive him who so commanded: not according to the false belief of heretics who think all things endued with life: but through the majesty of the Author of their being, things that we cannot perceive by the senses are to him objects of knowledge.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 266 (IV Sunday after the Epiphany, Lesson xii)
+But the men marvelled, saying, What manner of man is this that even the winds and the sea obey him? It was not the disciples, but sailors and others who were in the ship who marvelled. But if anyone wishes to argue that those who marvelled were the disciples, we shall answer that rightly were they called men, inasmuch as not yet did they know the Saviour's power.

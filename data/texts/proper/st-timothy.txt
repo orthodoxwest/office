@@ -107,3 +107,8 @@
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 707 (S. Timothy, Lesson iii)
+Timothy was born in Lystra of Lycaonia, of a Gentile father and a Jewish mother, and embraced the Christian faith when the Apostle Paul came to that place. Paul was stirred by the widespread fame of Timothy's holiness, and took him to be his companion on his journeys: he circumcised him, because the Jews who were coming over to the Christian faith knew that Timothy's father was a Gentile. When they both came to Ephesus, he was consecrated bishop by the Apostle, and governed the Church there. The Apostle wrote two epistles to him: these so strengthened him in the charge of his pastoral duty that he would not suffer sacrifice, due to the One True God alone, to be offered to idols; he attempted to turn the people of Ephesus from this impiety, when they were sacrificing to Diana on her feast day. He was stoned by them, and when nearly dead he was rescued by the Christians, and carried away to a neighbouring mountain, where he fell asleep in the Lord on the 24th day of January.

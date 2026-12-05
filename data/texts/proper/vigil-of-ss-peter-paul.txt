@@ -1,3 +1,11 @@
 [collect]
 # SOURCE: Monastic Diurnal.pdf, p. 543 (June 28, Vigil of Sts Peter and Paul)
 Grant, we beseech thee, Almighty God: that thou suffer us not to be shaken by any disturbance, whom thou hast firmly established on the rock of the Apostolic confession.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 859 (Vigil of SS. Peter & Paul, App., Lesson iii)
+!John 21:15-19
+Jesus saith to Simon Peter: Simon, son of Jonas, lovest thou me more than these?
+
+~Homily by S. Augustine, Bishop, Hom. 123 on John
+For the thrice denying there is rendered a thrice confessing, that the tongue be not less servant unto love than it hath been servant unto fear, nor death imminent seem to have elicited more of speech than life present shall elicit now. Be it the office of love to feed the Lord's flock, if it was the token of fear to deny the Shepherd. They who with this mind feed the sheep of Christ, that they will needs have them to be theirs, not Christ's, are convicted of loving themselves, not Christ: through lust getting either glory, or dominion, or gain; not through charity, of obeying, and succouring, and pleasing God.

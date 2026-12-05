@@ -1,3 +1,15 @@
 [collect]
 # SOURCE: Monastic Diurnal.pdf, p. 585 (August 9, Vigil of St Laurence)
 Be favourable, O Lord, to our supplications: and by the intercession of blessed Laurence thy Martyr, to whose feast we are drawing nigh, graciously bestow upon us thy mercy for evermore.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 935 (Vigil of S. Lawrence, Lessons i–iii: Common of One Martyr)
+@use commons/martyr/lesson-ix
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 935 (Vigil of S. Lawrence, Lessons i–iii: Common of One Martyr)
+@use commons/martyr/lesson-x
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 935 (Vigil of S. Lawrence, Lessons i–iii: Common of One Martyr)
+@use commons/martyr/lesson-xi

@@ -9,3 +9,34 @@ I am the living bread, * saith the Lord, which came down from heaven, alleluia, 
 [magnificat-antiphon]
 # SOURCE: monastic diurnal, pp. 400–401 (Ember Wednesday within the Octave of Pentecost)
 I am the living bread * which came down from heaven: if any man eat of this bread, he shall live for ever: and the bread that I will give is my flesh, which I will give for the life of the world, alleluia.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, pp. 498-499 (Ember Wednesday within the Octave of Pentecost, Lesson i)
+!John 6:44
+Jesus said to the multitudes of the Jews: No man can come to me, except the Father which hath sent me draw him.
+
+~Homily by S. Augustine, Bishop, Hom. 26 on John
+
+Do not imagine that thou art drawn against thy will: the mind is drawn also by love. Nor ought we to fear, lest by men who weigh words nicely while they are far removed from the understanding of divine things, we should, belike, be taken to task in respect of this evangelic word of Holy Writ, and it be said to us, How can I be said to believe with my good will, if I am drawn? I say, Thou art drawn, not merely by the will, but what is more, by very pleasure. What is it to be drawn by pleasure? Delight thou in the Lord, and he shall give thee thy heart's desire. There is a pleasure of the heart, to which sweet is that Bread of heaven. Moreover, if the poet had leave to say, Each has his dear delight which draws him on, not necessity but pleasure; not obligation but delight; how much more strongly ought we to say that a man is drawn to Christ, when he delights in truth, delights in blessedness, delights in righteousness, delights in everlasting life, all which Christ is? Or, while the senses of the body have their pleasures, is the mind left with no pleasure of its own? If the mind hath not its pleasures, how is it said, The children of men shall put their trust under the shadow of thy wings. They shall be satisfied with the plenteousness of thy house: and thou shalt give them drink of thy pleasures, as out of the river. For with thee is the well of life: and in thy light shall we see light.
+
+[responsory-i]
+@use proper/pentecost/responsory-vii
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 499-500 (Ember Wednesday within the Octave of Pentecost, Lesson ii)
+Give me one that loves, and he feels what I say. Give me one that longs, one that hungers, give me one that is on pilgrimage in this wilderness, and doth thirst and pant after the fountain of his eternal home; give me such an one, and he knows what I would say. But if I speak to one who is cold, he knows not what I speak. Such were they who murmured among themselves. Whom, saith he, the Father shall draw, the same cometh unto me. But what means, Whom the Father shall draw? If we must needs be drawn, let us be drawn by him to whom saith one that loveth: We will run after the odour of thine ointments. Yea, but what he would have to be understood, let us mark, my brethren, and apprehend what we can. The Father draweth to the Son them who believe in the Son, upon the ground that they conceive God to be his Father: for God begat the Son equal to himself: and whoso conceives, and in his faith doth feel and ruminate, how that he on whom he hath believed is equal to the Father, him the Father draweth to the Son.
+
+[responsory-ii]
+@use proper/pentecost/responsory-viii
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 500 (Ember Wednesday within the Octave of Pentecost, Lesson iii)
+Arius believed him a creature: not him did the Father draw: for he considereth not the Father, who believeth not the Son to be equal. What sayest thou, O Arius? What, O heretic, speakest thou? What is Christ? Not, says he, Very God, but one whom Very God made. Not thee hath the Father drawn, for thou hast not understood the Father, whose Son thou deniest: what thou conceivest is quite another thing, not the Son himself; neither by the Father art thou drawn, nor to the Son art thou drawn: for the Son, and what thou sayest, are quite different things. Photinus said: Christ is man only, he is not God. Whoso believeth so, not the Father hath drawn him. He whom the Father hath drawn saith, Thou art Christ, Son of the living God. Not as a prophet, not as John, not as some great righteous man; but, as Only, as Equal, Thou art Christ, Son of the Living God. See that he hath been drawn, and drawn by the Father. Blessed art thou, Simon Barjona; for not flesh and blood hath revealed it to thee, but my Father which is in heaven. This revealing is none other than the attraction, the drawing. Thou holdest out a green bough to a sheep, and drawest the sheep to thee. Nuts are shewn to a child, and he is drawn: even what the child runs to, he is drawn to: drawn by love of the object, drawn without hurt to the body, drawn by the bond of the heart. If then these things, which among the delights and pleasures of earth are revealed to those that love them, do draw them; since it is true, Each has his dear delight, which draws him on, doth not Christ revealed by the Father draw? What doth the soul more strongly desire than truth? For what ought it to have an eager appetite, wherefore wish that there may be a healthy palate within to judge what is true, but that it may eat and drink wisdom, righteousness, truth, eternity?
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 500 (Ember Wednesday within the Octave of Pentecost, Responsory iii)
+R. On the last day of the feast, Jesus cried, saying, He that believeth on me, out of his belly shall flow rivers of living water: * This spake he of the Spirit, which they that believe on him should receive, alleluia, alleluia.
+V. If any man thirst, let him come to me, and drink, and out of his belly shall flow rivers of living water.
+R. This spake he of the Spirit, which they that believe on him should receive, alleluia, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. This spake he of the Spirit, which they that believe on him should receive, alleluia, alleluia.

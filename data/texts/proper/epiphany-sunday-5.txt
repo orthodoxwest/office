@@ -9,3 +9,40 @@ Sir, * didst not thou sow good seed in thy field? from whence then hath it tares
 [magnificat-antiphon]
 # SOURCE: monastic diurnal, p. 234 (V Sunday after the Epiphany)
 Gather ye together * first the tares, and bind them in bundles to burn them: but gather the wheat into my barn, saith the Lord.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 273 (V Sunday after the Epiphany, Lesson v)
+~Sermon by S. Augustine, Bishop, Sermon 174
+This is a faithful saying, and worthy of all acceptation, that Christ Jesus came into the world to save sinners. Mark the Gospel, For the Son of Man hath come to seek and save that which was lost. If man had not been lost, the Son of Man had not come. Therefore man was lost by freewill; the Man-God came by liberating Grace.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 273 (V Sunday after the Epiphany, Lesson vi)
+Dost thou ask what power for ill free-will hath? Call to mind man sinning. Dost thou ask what power to aid God and Man hath? Mark in him liberating Grace. It could never be more clearly shown than in the first man, what the will of man can do when under the sway of pride it tries to avoid evil without God's help. It could not be more clearly manifested than in the case of the first man.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 273 (V Sunday after the Epiphany, Lesson vii)
+Behold then the first man was lost, and where should he have been, had not the Second Man come? Because the first was man, therefore the Second also Man, and therefore the word, Human. Yes verily, in no way doth the kindness of grace, and the bounty of God's omnipotence so appear, as in the Man, the Mediator between God and men, the Man Christ Jesus.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 273 (V Sunday after the Epiphany, Lesson viii)
+For what are we saying, my brethren? I am speaking to those who have been nurtured in the Catholic Faith, or gained over into Catholic Peace. We know and maintain that the Mediator between God and men, the Man Christ Jesus, in so far as he was Man, is of the same nature as we ourselves are. For our flesh and his Flesh are not of a different nature, nor our soul and his Soul of a different nature.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, pp. 273-274 (V Sunday after the Epiphany, Lesson ix)
+!Matt. 13:24
+Jesus spake this parable unto the multitudes: The kingdom of heaven is likened unto a man which sowed good seed in his field.
+
+~Homily by S. Augustine, Bishop, 17 on S. Matthew
+When those who had been set over the Church behaved in careless fashion or when the Apostles received the sleep of death, the devil came and sowed his seed upon those whom the Lord called the evil sons. But the question is asked, Were they heretics, or Catholics living evil lives? For even heretics can be called evil sons, because they have been begotten from the same seed of the Gospel and in the Name of Christ, though they are turned by their crooked beliefs to false doctrines.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, pp. 273-274 (V Sunday after the Epiphany, Lesson x)
+But this he says, that they were sown in the midst of the wheat as though those men seem to be meant who are of the one communion. Yet since the Lord interpreted the field itself not as the Church, but as this world, they are rightly understood as the heretics, because not in the fellowship of the one Church, or of the one faith, but in the fellowship of the name Christian only are they mingled in this world with the good.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 273-274 (V Sunday after the Epiphany, Lesson xi)
+But they who, holding the same faith are yet evil, are considered straw rather than tares: because straw has the very same foundation as the wheat and a common root. Clearly, not without reason are bad Catholics understood to be in that net in which are enclosed fish both bad and good.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 273-274 (V Sunday after the Epiphany, Lesson xii)
+For the sea which betokens that world is one thing; quite another is the straw, which seems to point to the communion of the one faith or the one Church. Between heretics and bad Catholics there is this difference, that heretics believe what is false, but bad Catholics, while believing what is true, do not live in accordance with their belief.

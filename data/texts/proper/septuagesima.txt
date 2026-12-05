@@ -150,3 +150,204 @@ The Lord said * unto Adam, Of the tree which is in the midst of the garden thou 
 [chapter-terce]
 # SOURCE: Monastic Diurnal p. 236 (At Terce: "Chapter as above at Lauds")
 @use proper/septuagesima/chapter-lauds
+
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 287 (Septuagesima Sunday, Responsory i)
+R. In the beginning God created the heaven and the earth, and therein formed he man. * After his own image and likeness.
+V. And the Lord formed man of the dust of the ground, and breathed into his nostrils the breath of life.
+R. After his own image and likeness.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 287 (Septuagesima Sunday, Responsory ii)
+R. In the beginning God created the heaven and the earth, and the Spirit of God moved upon the face of the waters. * And God saw every thing that he had made, and behold, it was very good.
+V. Thus the heavens and the earth were finished, and all the host of them.
+R. And God saw every thing that he had made, and behold, it was very good.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 288 (Septuagesima Sunday, Responsory iii)
+R. The Lord formed man of the dust of the ground. * And breathed into his nostrils the breath of life, and man became a living soul.
+V. In the beginning God created the heaven and the earth, and therein formed he man.
+R. And breathed into his nostrils the breath of life, and man became a living soul.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 288 (Septuagesima Sunday, Responsory iv)
+R. Thus the heavens and the earth were finished, and all the host of them. * And on the seventh day God ended his work which he had made; and he rested from all his work which he had made.
+V. And God blessed the seventh day and sanctified it; because that in it he had rested from all his work.
+R. And on the seventh day God ended his work which he had made; and he rested from all his work which he had made.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And on the seventh day God ended his work which he had made; and he rested from all his work which he had made.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 288 (Septuagesima Sunday, Responsory v)
+R. The Lord took the man and put him into the garden of Eden, * To dress it and to keep it.
+V. And the Lord planted a garden eastward in Eden, and there he put the man whom he had formed.
+R. To dress it and to keep it.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 289 (Septuagesima Sunday, Responsory vi)
+R. The Lord God said: It is not good that man should be alone; * I will make him an help meet for him.
+V. But for Adam there was not found an help meet for him, and God said,
+R. I will make him an help meet for him.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 289 (Septuagesima Sunday, Responsory vii)
+R. The Lord caused a deep sleep to fall upon Adam, and he took one of his ribs. * And the rib which the Lord had taken from the man made he a woman, and brought her to Adam to see what he would call her. And he called her name woman because she was taken out of man.
+V. And when Adam slept, God took one of his ribs and closed up the flesh instead thereof.
+R. And the rib which the Lord had taken from the man made he a woman, and brought her to Adam to see what he would call her. And he called her name woman because she was taken out of man.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 289-290 (Septuagesima Sunday, Responsory viii)
+R. The Lord said unto Adam: Of the tree which is in the midst of the garden, thou shalt not eat of it: * For in the day that thou eatest thereof thou shalt surely die.
+V. The Lord commanded the man, saying: Of every tree in the garden thou mayest freely eat, but of the tree of the knowledge of good and evil, thou shalt not eat of it.
+R. For in the day that thou eatest thereof thou shalt surely die.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. For in the day that thou eatest thereof thou shalt surely die.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 290 (Septuagesima Sunday, Responsory ix)
+R. The Lord God planted a garden eastward in Eden, * And there he put the man whom he had formed.
+V. And out of the ground made the Lord God to grow every tree that is pleasant to the sight and good for food; the tree of life also in the midst of the garden.
+R. And there he put the man whom he had formed.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 290 (Septuagesima Sunday, Responsory x)
+R. Behold, the man is become as one of us to know good and evil. * See lest he take of the tree of life and live for ever.
+V. Unto Adam also did the Lord God make a coat of skins and clothed him and said:
+R. See lest he take of the tree of life and live for ever.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 291 (Septuagesima Sunday, Responsory xi)
+R. Where is Abel thy brother? said the Lord unto Cain. Lord, I know not; am I my brother's keeper? And he said unto him: What hast thou done? * Behold the voice of thy brother Abel's blood crieth unto me from the ground.
+V. And now thou art cursed from the earth, which hath opened her mouth to receive thy brother's blood from thy hand.
+R. Behold the voice of thy brother Abel's blood crieth unto me from the ground.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 291 (Septuagesima Sunday, Responsory xii)
+R. In the sweat of thy face shalt thou eat bread, saith the Lord unto Adam; when thou tillest the ground it shall not yield its fruit: * Thorns also and thistles shall it bring forth to thee.
+V. Because thou hast hearkened unto the voice of thy wife, and hast eaten of the tree of which I commanded thee, saying, Thou shalt not eat of it: cursed is the ground for thy sake.
+R. Thorns also and thistles shall it bring forth to thee.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Thorns also and thistles shall it bring forth to thee.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 288 (Septuagesima Sunday, Lesson v)
+~From the Book on Faith, Hope, and Charity, by S. Augustine, Bishop
+God had threatened man with the punishment of death if he sinned; thus gifting him with free will, as yet to rule him by his control, and affright him with destruction; and placed him in the happiness of paradise as in the shadow of a life, from whence by observing righteousness he might ascend to better things.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 289 (Septuagesima Sunday, Lesson vi)
+After his sin he was made an exile, and he bound by the punishment of death and condemnation his own race also, which by sinning he had corrupted in himself as in its root. Therefore whatever offspring would be born of him and his wife, through whom he had sinned and who was condemned together with him through carnal lust, wherein was repaid a punishment fitting the disobedience; this offspring would draw along with it original sin. By original sin it would be drawn through various errors and pains, to that last never-ending punishment, with the apostate angels, its corrupters, masters, and partners.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 289 (Septuagesima Sunday, Lesson vii)
+Thus, By one man sin entered into the world, and by sin death: and so death passed upon all men, in that all sinned. By the world in that place the Apostle means the whole human race. This therefore was the case; the mass of the whole human race under condemnation was lying in evils, or even was rolling on and going headlong from evils into evils; and joined to the side of those angels who had sinned, was paying the deserved penalty of impious apostasy.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 289 (Septuagesima Sunday, Lesson viii)
+Even as it pertaineth to the just anger of God, whatsoever the wicked willingly commit through blind and unsubdued lust, and whatsoever they unwillingly suffer by manifest and secret punishments: even so the goodness of the Creator ceaseth not to minister even to evil angels life and vital power, which ministration being withdrawn, they would straightway perish; and as for men, although they be born from a corrupted and condemned stock, the Creator ceaseth not to give form and life to their seeds, to dispose their members, through periods of time and distances of place to quicken their senses, to bestow on them nutriment. For he judged it better to work good out of evil things, than to allow no evil things to exist.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 290 (Septuagesima Sunday, Lesson ix)
+!Matt. 20:1
+Jesus spake this parable unto his disciples: The kingdom of heaven is like unto a man that is an householder, which went out early in the morning to hire labourers into his vineyard.
+
+~Homily by S. Gregory the Great, Hom. 19 on the Gospels
+
+The kingdom of heaven is said to be like unto a man that is an householder which went out to hire labourers into his vineyard. Who has more right to the title of householder than our Maker, who rules those whom he has made, and is Master of his elect in this world as though they were his household servants? He has his vineyard too, the Catholic Church, from righteous Abel unto the last of the elect to be born into the world, is ever bringing forth her holy ones, as so many new shoots.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 290 (Septuagesima Sunday, Lesson x)
+This householder, then, went out early, and at the third, sixth, ninth, and eleventh hours, to hire labourers into his vineyard. For from the beginning of this world even unto its end he unceasingly gathers preachers to teach his faithful people. The early morning of the world was from Adam until Noah: the third hour was from Noah until Abraham: the sixth, from Abraham until Moses: the ninth, from Moses until the coming of the Lord; while the eleventh is from the coming of the Lord until the end of the world. In this eleventh hour, the holy Apostles were sent as preachers, and they received full hire, although they came at a late hour.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 290-291 (Septuagesima Sunday, Lesson xi)
+For the teaching of his people, the cultivating of his vineyard, the Lord never ceases to send labourers: first by the patriarchs, and soon after by the teachers of the law and the prophets, and lastly by the Apostles, he formed his peoples' way of life, just as he cultivated his vineyard by the hands of his labourers. Whoever, in whatsoever degree or measure, stood forth as a preacher, combining good works with true faith, that man was a preacher in the Lord's vineyard.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 291 (Septuagesima Sunday, Lesson xii)
+The ancient people of the Hebrews is signified by the labourer of the early morning, and of the third, sixth, and ninth hours. These men, from the very beginning of the world, worked zealously to inculcate the true faith into God's chosen people, as though unceasingly working on the cultivation of the vineyard. Then at the eleventh hour the Gentiles were called, and to them it was said, Why stand ye here all the day idle?
+
+[responsory-i-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 292 (Monday after Septuagesima, Responsory i)
+R. When the Lord God walked in the garden in the cool of the day, he called and said: Adam, where art thou? Lord, I heard thy voice, * And I hid myself.
+V. I heard thy voice in the garden, and I was afraid because I was naked.
+R. And I hid myself.
+
+[responsory-ii-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 293 (Monday after Septuagesima, Responsory ii)
+R. In the sweat of thy face shalt thou eat bread, said the Lord unto Adam; when thou tillest the ground it shall not yield its fruit. * Thorns also and thistles shall it bring forth to thee.
+V. Because thou hast hearkened unto the voice of thy wife, and hast eaten of the tree of which I commanded thee, saying, Thou shalt not eat of it: cursed is the ground for thy sake.
+R. Thorns also and thistles shall it bring forth to thee.
+
+[responsory-iii-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 293 (Monday after Septuagesima, Responsory iii)
+R. The Lord formed man of the dust of the ground, * And breathed into his nostrils the breath of life, and man became a living soul.
+V. In the beginning God created the heaven and the earth, and therein formed he man.
+R. And breathed into his nostrils the breath of life, and man became a living soul.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And breathed into his nostrils the breath of life, and man became a living soul.
+
+[responsory-i-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 293 (Tuesday after Septuagesima: RR. v, vi, vii of Sunday)
+@use proper/septuagesima/responsory-v
+
+[responsory-ii-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 293 (Tuesday after Septuagesima: RR. v, vi, vii of Sunday)
+@use proper/septuagesima/responsory-vi
+
+[responsory-iii-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 293 (Tuesday after Septuagesima: RR. v, vi, vii of Sunday)
+@use proper/septuagesima/responsory-vii
+
+[responsory-i-wednesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 294 (Wednesday after Septuagesima: RR. ix, x, xi of Sunday)
+@use proper/septuagesima/responsory-ix
+
+[responsory-ii-wednesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 294 (Wednesday after Septuagesima: RR. ix, x, xi of Sunday)
+@use proper/septuagesima/responsory-x
+
+[responsory-iii-wednesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 294 (Wednesday after Septuagesima: RR. ix, x, xi of Sunday)
+@use proper/septuagesima/responsory-xi
+
+[responsory-i-thursday]
+# SOURCE: St. Benedict Breviary.pdf, p. 295 (Thursday after Septuagesima: RR. i, ii, iii of Sunday)
+@use proper/septuagesima/responsory-i
+
+[responsory-ii-thursday]
+# SOURCE: St. Benedict Breviary.pdf, p. 295 (Thursday after Septuagesima: RR. i, ii, iii of Sunday)
+@use proper/septuagesima/responsory-ii
+
+[responsory-iii-thursday]
+# SOURCE: St. Benedict Breviary.pdf, p. 295 (Thursday after Septuagesima: RR. i, ii, iii of Sunday)
+@use proper/septuagesima/responsory-iii
+
+[responsory-i-friday]
+# SOURCE: St. Benedict Breviary.pdf, p. 296 (Friday after Septuagesima: RR. v, vi, vii of Sunday)
+@use proper/septuagesima/responsory-v
+
+[responsory-ii-friday]
+# SOURCE: St. Benedict Breviary.pdf, p. 296 (Friday after Septuagesima: RR. v, vi, vii of Sunday)
+@use proper/septuagesima/responsory-vi
+
+[responsory-iii-friday]
+# SOURCE: St. Benedict Breviary.pdf, p. 296 (Friday after Septuagesima: RR. v, vi, vii of Sunday)
+@use proper/septuagesima/responsory-vii
+
+[responsory-i-saturday]
+# SOURCE: St. Benedict Breviary.pdf, p. 297 (Saturday after Septuagesima: RR. ix, x, xi of Sunday)
+@use proper/septuagesima/responsory-ix
+
+[responsory-ii-saturday]
+# SOURCE: St. Benedict Breviary.pdf, p. 297 (Saturday after Septuagesima: RR. ix, x, xi of Sunday)
+@use proper/septuagesima/responsory-x
+
+[responsory-iii-saturday]
+# SOURCE: St. Benedict Breviary.pdf, p. 297 (Saturday after Septuagesima: RR. ix, x, xi of Sunday)
+@use proper/septuagesima/responsory-xi
+
+[nocturn-3-antiphon]
+# SOURCE: St. Benedict Breviary p. 290 (Septuagesima Sunday, Nocturn III Antiphon)
+Go ye also * into the vineyard, and whatsoever is right I will give you.

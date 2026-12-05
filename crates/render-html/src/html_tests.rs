@@ -501,7 +501,7 @@ fn a_lesson_sets_its_heading_and_reference_over_flowing_text() {
     lesson.label = "Lesson I".into();
     lesson.incipit = "Job 7:16-21".into();
     let got = render(&lesson);
-    has(&got, "<h2 class=\"section-heading\">Lesson I</h2>");
+    has(&got, "<h3 class=\"lesson-heading\">Lesson I</h3>");
     has(&got, "<p class=\"chapter-ref\">Job 7:16–21</p>");
     has(&got, "Let me alone");
     lacks(&got, "psalm-incipit");
@@ -520,7 +520,7 @@ fn an_invitatory_sets_its_antiphon_lines_as_antiphons() {
     assert_eq!(got.matches("<p class=\"antiphon\">").count(), 1, "{got}");
     assert_eq!(got.matches("<span aria-hidden=\"true\">Ant.</span>").count(), 1, "{got}");
     has(&got, "data-gloss-title=\"Invitatory\"");
-    has(&got, "<p class=\"antiphon antiphon-repeat\">O come, let us worship.</p>");
+    has(&got, "<p class=\"antiphon antiphon-repeat\"><span class=\"sr-only\">Antiphon. </span>O come, let us worship.</p>");
     // The psalm's strophes are set as a psalm's unnumbered verses, the first on the initial.
     assert_eq!(got.matches("<div class=\"psalm-verses\"><p class=\"verse\">").count(), 1, "{got}");
     lacks(&got, "plain-line");
@@ -684,4 +684,12 @@ fn a_blessing_runs_its_label_in() {
         &matins,
         "<div class=\"liturgical-block\"><p class=\"blessing-line\"><span class=\"blessing-label\">Blessing.</span> May the grace",
     );
+}
+
+#[test]
+fn lesson_attribution_renders_as_chapter_ref_subhead() {
+    let mut lesson = elem(ElementType::Lesson, "~Sermon by S. Leo the Great\nDearly beloved.");
+    lesson.label = "Lesson V".into();
+    let html = render(&lesson);
+    has(&html, "<p class=\"chapter-ref lesson-attribution\">Sermon by S. Leo the Great</p>");
 }

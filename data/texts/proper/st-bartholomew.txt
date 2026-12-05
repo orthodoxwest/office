@@ -94,3 +94,39 @@ Almighty everlasting God, who hast given unto us the holy and reverend joy of th
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 962 (S. Bartholomew, Lesson v)
+Bartholomew the Apostle was a Galilean. He came to India, the land appointed to him for preaching the Gospel of Jesus Christ, and he preached to the peoples there concerning the coming of the Lord Jesus Christ, according to the Gospel of S. Matthew.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 962 (S. Bartholomew, Lesson vi)
+When he had converted many to Jesus Christ in that region, and had endured many sufferings and hardships, he came into Greater Armenia. There he converted to the Christian Faith King Polymias with his wife and the inhabitants of twelve cities.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 962 (S. Bartholomew, Lesson vii)
+On this account he incurred such great ill-will of the priests of that nation, that they stirred up Astyages, brother of the king, against the Apostle; he ordered him to be flayed alive and then beheaded; by which martyrdom the Apostle gave back his soul to God.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 962 (S. Bartholomew, Lesson viii)
+His body was buried at Albanopolis, a city in Greater Armenia, where he met his passion. It was later translated to the island of Lipari, and from thence to Benevento. It was finally brought to Rome by the emperor Otto III, and placed in the Church dedicated to God in Bartholomew’s name on the island on the Tiber.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. (14)-(15) (Western Rite Supplement, S. Bartholomew, Lesson ix)
+!Luke 6:12, 13
+Jesus went out into a mountain to pray, and continued all night in prayer to God. And when it was day, he called unto him his disciples.
+
+~Homily by S. Ambrose, Bishop, Bk. 5 on Luke 6. 12
+All the great, all the excellent, go up high mountains. For it is not to everyone that the prophet says: O Zion, that bringest good tidings, get thee up into the high mountain; O Jerusalem, that bringest good tidings, lift up thy voice with strength. Not with bodily footsteps, but with more excellent deeds get thee up into this mountain, and follow Christ, that thou mayest thyself be a mountain. For his mountains are round about him. Wherefore you will find in the Gospels that only the disciples went up into the mountain with the Lord.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. (15) (Western Rite Supplement, S. Bartholomew, Lesson x)
+Therefore the Lord prays, not that he would obtain something for himself, but that he might entreat for me. For although the Father has given all things into the Son’s power, yet the Son, in order to fulfil his Manhood, thinks it right to entreat the Father on our behalf, because he is our advocate. And he continued all night in prayer to God. An example is given you, O Christian, a pattern is drawn out, which you should imitate.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. (15) (Western Rite Supplement, S. Bartholomew, Lesson xi)
+For what ought you to do for your salvation, when Christ continues all night in prayer for you? What does it behove you to do when you wish to undertake some work of piety, when Christ, before sending out the Apostles, first prayed, and prayed alone? Neither in any other place, unless I am mistaken, was he found praying with his disciples; he always prayed alone. For human aspirations cannot fathom the counsel of God, nor can anyone share in the more inward thoughts of Christ.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. (15) (Western Rite Supplement, S. Bartholomew, Lesson xii)
+He called unto him, his disciples, it says, and of them he chose twelve. He destined them to be sowers of the faith, to help in the propagation of human salvation throughout the world. At the same time, notice the heavenly counsel: he did not choose wise men, nor wealthy ones, nor aristocratic ones, but fishermen and publicans, whom he would guide; lest it should appear that he had drawn anyone by worldly prudence, or redeemed wealth, or led to his grace by powerful influence and authority. He acted thus in order that grace should prevail in its own truth, and not by human argument.

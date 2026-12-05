@@ -47,7 +47,13 @@ pub fn format_office_hour(hour: &OfficeHour) -> String {
             } else {
                 elem.display_text()
             };
-            let text = if elem.kind.is_psalmody() { section_headings(&text) } else { text };
+            let text = if elem.kind.is_psalmody() {
+                section_headings(&text)
+            } else if elem.kind == ElementType::Lesson {
+                lesson_attributions(&text)
+            } else {
+                text
+            };
             if !text.is_empty() {
                 b.push_str(&text);
                 b.push_str("\n\n");
@@ -55,6 +61,18 @@ pub fn format_office_hour(hour: &OfficeHour) -> String {
         }
     }
     b
+}
+
+/// Strips the leading `~` sigil from patristic attribution lines so plain text
+/// prints them cleanly on their own line.
+fn lesson_attributions(text: &str) -> String {
+    if !text.contains('~') {
+        return text.to_string();
+    }
+    text.split('\n')
+        .map(|line| line.trim_start().strip_prefix('~').map_or_else(|| line.to_string(), |rest| rest.trim_start().to_string()))
+        .collect::<Vec<_>>()
+        .join("\n")
 }
 
 /// A canticle's section breaks ("[section: Heading]") as their headings, as
@@ -125,6 +143,11 @@ mod tests {
     #[test]
     fn canticle_section_breaks_print_as_headings() {
         assert_eq!(section_headings("1. A * b.\n[section: Ignis succensus est]\n2. C * d."), "1. A * b.\nIgnis succensus est\n2. C * d.");
+    }
+
+    #[test]
+    fn lesson_attribution_sigil_is_stripped_in_plain_text() {
+        assert_eq!(lesson_attributions("~Sermon by S. Leo\nDearly beloved."), "Sermon by S. Leo\nDearly beloved.");
     }
 
     #[test]

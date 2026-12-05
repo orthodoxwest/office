@@ -491,7 +491,9 @@ body {
   color: var(--text);
   background: var(--bg);
   margin: 0;
-  padding: 0 0 calc(1.5rem + env(safe-area-inset-bottom));
+  /* Below a display cutout, when the installed app runs fullscreen over one
+     (the color band, below, covers the cutout's strip). */
+  padding: env(safe-area-inset-top, 0px) 0 calc(1.5rem + env(safe-area-inset-bottom));
 }
 
 /* The reading measure sits on the page copy, not on <body>. The header keeps
@@ -1424,9 +1426,13 @@ tr.day-color-rose > td:first-child::before { --day-color: #c4607a; }
 :root[data-theme="dark"] .color-band-black  { background: #8a94a0; }
 
 /* Thin vestment-trim band across the top of home and hour pages in the day's
-   color. Where the page is drawn under a display cutout (viewport-fit=cover:
-   the installed app in fullscreen on an Android phone with a notch) the band
-   grows by the top inset, so its 3px still show below the cutout. An
+   color, a hairline along the screen's top edge. Where the page is drawn
+   under a display cutout (viewport-fit=cover: the installed app in
+   fullscreen on an Android phone with a camera hole) the band stays at the
+   edge, past the camera, and the rest of the cutout's strip below it is the
+   page's own ground, which the page scrolls under; the body begins below the
+   strip (above). Painting the whole strip in the day's color put a cream
+   block a status bar tall over a dark page, and hid the header under it. An
    installed iPhone app starts below the status bar, since the layout sets no
    translucent apple-mobile-web-app-status-bar-style: there the inset is 0
    and the band is 3px. */
@@ -1435,16 +1441,18 @@ tr.day-color-rose > td:first-child::before { --day-color: #c4607a; }
   top: 0;
   left: 0;
   right: 0;
+  box-sizing: content-box;
   height: 3px;
-  height: calc(3px + env(safe-area-inset-top, 0px));
+  border-bottom: env(safe-area-inset-top, 0px) solid var(--bg);
+  background-clip: padding-box;
   z-index: 120;
 }
 
-/* Gold hairline under the color band: how far through the hour page. */
+/* Gold hairline under the color band, along the screen's top as the band is:
+   how far through the hour page. */
 .hour-scroll-progress {
   position: fixed;
   top: 3px;
-  top: calc(3px + env(safe-area-inset-top, 0px));
   left: 0;
   right: 0;
   height: 2px;
@@ -1468,6 +1476,35 @@ tr.day-color-rose > td:first-child::before { --day-color: #c4607a; }
   .hour-scroll-progress-bar {
     transition: transform 0.08s linear;
   }
+}
+
+.hour-scroll-tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  transform: translateX(-50%);
+  background: color-mix(in srgb, var(--muted) 42%, transparent);
+}
+
+.hour-scroll-tick.is-passed {
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
+}
+
+.matins-lauds-shortcut {
+  margin-top: var(--space-line);
+  font-size: 0.9rem;
+}
+
+.matins-lauds-shortcut a {
+  color: var(--accent);
+  text-decoration: underline 1px var(--gold-line);
+  text-underline-offset: 0.25em;
+}
+
+.matins-lauds-shortcut a:hover,
+.matins-lauds-shortcut a:focus-visible {
+  color: var(--text);
 }
 
 .home .octave-note {
@@ -1787,9 +1824,72 @@ button.hour-meta-date[aria-expanded="true"] {
   margin: 0.35rem auto 0.5rem;
   max-width: 34rem;
   text-align: center;
+  text-wrap: balance;
   color: var(--muted);
   font-size: 0.88rem;
   font-style: italic;
+}
+
+.preview-report-link {
+  color: var(--accent);
+  font-style: normal;
+  white-space: nowrap;
+  text-decoration: underline 1px var(--gold-line);
+  text-underline-offset: 0.25em;
+}
+
+.preview-report-link:hover,
+.preview-report-link:focus-visible {
+  color: var(--text);
+}
+
+.matins-jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem 0.9rem;
+  margin: 0.65rem auto 0.25rem;
+  max-width: 38rem;
+  font-size: 0.88rem;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+}
+
+.matins-jump-nav a {
+  position: relative;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.2rem 0.1rem;
+  border-bottom: 1px solid transparent;
+}
+
+@media (pointer: coarse) {
+  .matins-jump-nav {
+    gap: 0.5rem 1.05rem;
+  }
+
+  .matins-jump-nav a::before {
+    content: "";
+    position: absolute;
+    left: -0.35rem;
+    right: -0.35rem;
+    top: calc((var(--touch-target) - 1.4em) / -2);
+    bottom: calc((var(--touch-target) - 1.4em) / -2);
+  }
+}
+
+.matins-jump-nav a:hover,
+.matins-jump-nav a:focus-visible {
+  color: var(--accent);
+  border-bottom-color: var(--gold-line);
+}
+
+.elements > .section-heading[id] {
+  scroll-margin-top: calc(1.5rem + env(safe-area-inset-top, 0px));
+}
+
+.elements > .section-heading[id]:focus:not(:focus-visible) {
+  outline: none;
 }
 
 .not-today-notice .not-today-link {
@@ -2685,12 +2785,18 @@ body.season-passiontide .hour-end-mark::after {
 
 /* Within an element, a head binds to what it introduces: a heading to its
    title, closer still, then the title or label to the text. */
-:is(.hymn, .chapter, .psalm, .canticle, .marian-antiphon) > * + * {
+:is(.hymn, .chapter, .lesson, .psalm, .canticle, .marian-antiphon) > * + * {
   margin-top: var(--space-bind);
 }
 
-:is(.hymn, .chapter) > .section-heading + :is(.hymn-latin, .hymn-title, .chapter-ref) {
+:is(.hymn, .chapter, .lesson) > :is(.section-heading, .lesson-heading) + :is(.hymn-latin, .hymn-title, .chapter-ref) {
   margin-top: var(--space-line);
+}
+
+/* Bind Tu autem ("But thou, O Lord...") closely to the lesson it closes,
+   while keeping full stanza breathing room before the responsory below. */
+.lesson:not(.lesson-gospel) + .liturgical-block {
+  margin-top: var(--space-bind);
 }
 
 .psalm-verses > * + *,
@@ -2714,6 +2820,20 @@ body.season-passiontide .hour-end-mark::after {
 
 :is(.liturgical-block, .marian-antiphon) > .liturgical-gap + * {
   margin-top: 0;
+}
+
+/* Lesson attributions carry their own normalized rhythm regardless of source blank lines. */
+.liturgical-block > .liturgical-gap:has(+ .lesson-attribution),
+.liturgical-block > .lesson-attribution + .liturgical-gap {
+  display: none;
+}
+
+.liturgical-block > * + .lesson-attribution {
+  margin-top: var(--space-stanza);
+}
+
+.liturgical-block > .lesson-attribution + * {
+  margin-top: var(--space-bind);
 }
 
 /* A Marian antiphon's sung lines are one piece. */
@@ -2771,6 +2891,19 @@ body.season-passiontide .hour-end-mark::after {
   margin-inline: auto;
   padding-top: 0;
   border-top: none;
+}
+
+.lesson-heading {
+  font-size: 0.9em;
+  font-weight: normal;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.1em;
+  color: var(--titulus);
+  text-align: center;
+  text-wrap: balance;
+  line-height: 1.3;
+  max-width: 32rem;
+  margin-inline: auto;
 }
 
 /* Between the office's parts, one small painted cross as well as air. The
@@ -3303,6 +3436,11 @@ body.season-passiontide .hour-end-mark::after {
    the Breviary print them, so each keeps the opening's edge past the number
    gutter (the apps' unnumbered verse), and the antiphon said between them
    hangs its "Ant." to the left of it. */
+.invitatory .antiphon {
+  width: 100%;
+  max-width: none;
+}
+
 .invitatory .psalm-verses .verse {
   padding-left: var(--verse-gutter);
 }
@@ -3312,6 +3450,15 @@ body.season-passiontide .hour-end-mark::after {
    out of the psalm between its verses; a wrap hangs as the antiphon's does. */
 .antiphon.antiphon-repeat {
   color: var(--text);
+  font-style: italic;
+}
+
+.invitatory .psalm-verses .antiphon-repeat {
+  margin-top: var(--space-bind);
+}
+
+.invitatory .psalm-verses .antiphon-repeat + .verse {
+  margin-top: var(--space-stanza);
 }
 
 /* Numbered verses — flex so the number sits in a fixed-width gutter. The
@@ -3411,6 +3558,7 @@ body.season-passiontide .hour-end-mark::after {
 .chapter .liturgical-block .plain-line:first-child::first-letter,
 .chapter .liturgical-block .versicle-line:first-child .sigil-text::first-letter,
 .collect .liturgical-block .plain-line:first-child::first-letter,
+.lesson-gospel .liturgical-block .plain-line:first-child::first-letter,
 .hymn-stanza-opening .hymn-line:first-child::first-letter,
 .marian-antiphon .chant-line-opening::first-letter,
 .corporate-lord-prayer-officiant::first-letter,
@@ -3430,12 +3578,14 @@ body.season-passiontide .hour-end-mark::after {
    letter of its line and stays at the margin. */
 .chapter .liturgical-block .plain-line:first-child:not(.initial-raised),
 .collect .liturgical-block .plain-line:first-child:not(.initial-raised),
+.lesson-gospel .liturgical-block .plain-line:first-child:not(.initial-raised),
 .corporate-lord-prayer-officiant:not(.initial-raised) {
   padding-left: var(--verse-gutter);
 }
 
 .chapter .liturgical-block .plain-line:first-child:not(.initial-raised)::first-letter,
 .collect .liturgical-block .plain-line:first-child:not(.initial-raised)::first-letter,
+.lesson-gospel .liturgical-block .plain-line:first-child:not(.initial-raised)::first-letter,
 .corporate-lord-prayer-officiant:not(.initial-raised)::first-letter {
   margin-left: calc(-1 * var(--verse-gutter) + var(--initial-hang, 0) * 1em);
 }
@@ -3456,6 +3606,13 @@ body.season-passiontide .hour-end-mark::after {
   line-height: 1.4;
   color: var(--rubric);
   text-align: center;
+}
+
+.lesson-attribution {
+  font-style: italic;
+  text-wrap: balance;
+  max-width: 32rem;
+  margin-inline: auto;
 }
 
 /* ── Liturgical-block (versicles, responses, prayers, chapters, Marian antiphons) ── */
@@ -10659,6 +10816,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 .chapter .liturgical-block .plain-line:first-child::first-letter,
 .chapter .liturgical-block .versicle-line:first-child .sigil-text::first-letter,
 .collect .liturgical-block .plain-line:first-child::first-letter,
+.lesson-gospel .liturgical-block .plain-line:first-child::first-letter,
 .hymn-stanza-opening .hymn-line:first-child::first-letter,
 .marian-antiphon .chant-line-opening::first-letter,
 .corporate-lord-prayer-officiant::first-letter,
@@ -10677,6 +10835,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   .chapter .liturgical-block .plain-line:first-child::first-letter,
   .chapter .liturgical-block .versicle-line:first-child .sigil-text::first-letter,
   .collect .liturgical-block .plain-line:first-child::first-letter,
+  .lesson-gospel .liturgical-block .plain-line:first-child::first-letter,
   .hymn-stanza-opening .hymn-line:first-child::first-letter,
   .marian-antiphon .chant-line-opening::first-letter,
   .corporate-lord-prayer-officiant::first-letter,
@@ -10720,6 +10879,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   .chapter .liturgical-block .plain-line:first-child,
   .chapter .liturgical-block .versicle-line:first-child .sigil-text,
   .collect .liturgical-block .plain-line:first-child,
+  .lesson-gospel .liturgical-block .plain-line:first-child,
   .hymn-stanza-opening .hymn-line:first-child,
   .marian-antiphon .chant-line-opening,
   .corporate-lord-prayer-officiant,
@@ -10732,6 +10892,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   .chapter .liturgical-block .plain-line:first-child::first-letter,
   .chapter .liturgical-block .versicle-line:first-child .sigil-text::first-letter,
   .collect .liturgical-block .plain-line:first-child::first-letter,
+  .lesson-gospel .liturgical-block .plain-line:first-child::first-letter,
   .hymn-stanza-opening .hymn-line:first-child::first-letter,
   .marian-antiphon .chant-line-opening::first-letter,
   .corporate-lord-prayer-officiant::first-letter,
@@ -10748,6 +10909,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   .psalm-verses .verse:first-child::first-letter,
   .chapter .liturgical-block .plain-line:first-child:not(.initial-raised)::first-letter,
   .collect .liturgical-block .plain-line:first-child:not(.initial-raised)::first-letter,
+  .lesson-gospel .liturgical-block .plain-line:first-child:not(.initial-raised)::first-letter,
   .corporate-lord-prayer-officiant:not(.initial-raised)::first-letter {
     margin-left: calc(-1 * var(--verse-gutter) + var(--initial-hang, 0) * var(--opening-em));
   }
@@ -10828,6 +10990,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 .chapter .liturgical-block .plain-line.initial-raised:first-child::first-letter,
 .chapter .liturgical-block .versicle-line:first-child .sigil-text.initial-raised::first-letter,
 .collect .liturgical-block .plain-line.initial-raised:first-child::first-letter,
+.lesson-gospel .liturgical-block .plain-line.initial-raised:first-child::first-letter,
 .corporate-lord-prayer-officiant.initial-raised::first-letter,
 .short-responsory-opening .sigil-text::first-letter {
   initial-letter: normal;
@@ -11837,6 +12000,9 @@ html {
   .home-date-nav > summary,
   .home-introduction,
   .not-today-link,
+  .preview-report-link,
+  .matins-jump-nav a,
+  .matins-lauds-shortcut a,
   .feast-link,
   .hour-continuation a,
   .month-jump a,
@@ -11887,6 +12053,9 @@ html {
   .home-date-nav > summary,
   .home-introduction,
   .not-today-link,
+  .preview-report-link,
+  .matins-jump-nav a,
+  .matins-lauds-shortcut a,
   .feast-link,
   .hour-continuation a,
   .month-jump a,
@@ -13642,6 +13811,8 @@ body.page-home::before {
   .report-issue,
   .not-today-notice,
   .preview-notice,
+  .matins-jump-nav,
+  .matins-lauds-shortcut,
   .color-band,
   .hour-scroll-progress,
   .offline-indicator {
@@ -13683,7 +13854,8 @@ body.page-home::before {
     background: #fff;
   }
 
-  /* The prose pages print in the Nave's inks whatever the screen's theme. */
+  /* Every page prints in the Nave's inks whatever the screen's theme. */
+  :root,
   .about,
   .privacy {
     --text: #241c17;
@@ -13724,6 +13896,7 @@ body.page-home::before {
   .elements > .antiphon:has(+ .unrepeated-note),
   .unrepeated-note,
   .section-heading,
+  .lesson-heading,
   .item-label,
   .hymn-title,
   .scripture-ref,
@@ -13775,11 +13948,26 @@ body.page-home::before {
     color: #600;
   }
 
-  /* Keep short sung units together on paper. */
+  /* Keep short sung units together on paper; Matins's long psalms, invitatory,
+     and Te Deum break cleanly across pages instead of leaving blank voids. */
   .psalm,
   .canticle,
-  .hymn {
+  .hymn,
+  .short-responsory {
     page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .invitatory,
+  .page-matins :is(.psalm, .canticle) {
+    page-break-inside: auto;
+    break-inside: auto;
+  }
+
+  .lesson .plain-line,
+  .psalm-verses {
+    orphans: 3;
+    widows: 3;
   }
 
   .mediant,
@@ -13854,6 +14042,7 @@ body.page-home::before {
   .chapter .liturgical-block .plain-line:first-child::first-letter,
   .chapter .liturgical-block .versicle-line:first-child .sigil-text::first-letter,
   .collect .liturgical-block .plain-line:first-child::first-letter,
+  .lesson-gospel .liturgical-block .plain-line:first-child::first-letter,
   .hymn-stanza-opening .hymn-line:first-child::first-letter,
   .marian-antiphon .chant-line-opening::first-letter,
   .corporate-lord-prayer-officiant::first-letter,

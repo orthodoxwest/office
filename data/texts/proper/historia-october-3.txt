@@ -1,3 +1,56 @@
 [magnificat-antiphon-first]
 # SOURCE: Antiphons on the Magnificat for Saturday Vespers Throughout the Year.docx, p. 8 (Lugebat autem)
 But Israel mourned Judas, * and made great lamentation for him, saying: How art thou fallen, valiant in battle, that didst deliver the people of the Lord.
+
+[responsory-i]
+@use proper/historia-october-1/responsory-i
+
+[responsory-ii]
+@use proper/historia-october-1/responsory-ii
+
+[responsory-iii]
+@use proper/historia-october-1/responsory-iii
+
+[responsory-iv]
+@use proper/historia-october-1/responsory-iv
+
+[responsory-v]
+@use proper/historia-october-1/responsory-v
+
+[responsory-vi]
+@use proper/historia-october-1/responsory-vi
+
+[responsory-vii]
+@use proper/historia-october-1/responsory-vii
+
+[responsory-viii]
+@use proper/historia-october-1/responsory-viii
+
+[responsory-ix]
+@use proper/historia-october-1/responsory-ix
+
+[responsory-x]
+@use proper/historia-october-1/responsory-x
+
+[responsory-xi]
+@use proper/historia-october-1/responsory-xi
+
+[responsory-xii]
+@use proper/historia-october-1/responsory-xii
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 600 (III Sunday in October, Lesson v)
+~From the Book of Offices by S. Ambrose, Bishop, Bk. 1, Ch. 41
+Since valour is proved in adversity as well as in prosperity, let us consider the death of Judas Maccabeus. After he had conquered Nicanor, the general of king Demetrius, Judas fearlessly engaged an army of twenty thousand men with his eight hundred men, and when these latter wished to retreat, for fear of being overcome by the superior numbers, he persuaded them that glorious death was better than ignoble flight. Let us not stain our honour, he said.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 600 (III Sunday in October, Lesson vi)
+Therefore the battle was joined, and continued from morning till night. Judas easily discomfited the right wing, which, as he perceived, consisted of the strongest enemy forces. But while he was pursuing the fleeing enemy, he laid himself open to attack from the rear: therefore he met a death that was more glorious than victory. What can I say further concerning Jonathan his brother, who attacked the king's army with only a small force, and when deserted by all but two of them, yet turned again to battle, put the enemy to flight, and gathered his own men together again to share his triumph?
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 600 (III Sunday in October, Lesson vii)
+Here is war-like valour, wherein is no slight nobility and honour, since it prefers death to slavery and shame. What shall I say of the sufferings of the martyrs? To look no further afield, the Maccabean youths triumphed no less gloriously over the proud king Antiochus than did their fathers.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 600 (III Sunday in October, Lesson viii)
+The band of seven brothers stood unconquered surrounded by the royal legions. Tortures failed, torturers gave up, but the Martyrs did not give in. One, when the skin of his head was pulled off, though mutilated in appearance, waxed stronger in valour. Another, when ordered to put out his tongue to have it cut off, answered, The Lord does not only hear those who speak, for he heard Moses when he was silent; he heareth the silent thoughts of his own people more than the voices of all the rest. Thou fearest the scourge of the tongue: dost thou not fear the scourge of blood? For blood has a voice of its own which cries to God as did Abel's.

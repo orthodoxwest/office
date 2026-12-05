@@ -195,10 +195,10 @@ pub fn hour_versicle(hour: &OfficeHour) -> Option<Versicle> {
     Some(Versicle { versicle: line("V.")?, response: line("R.")? })
 }
 
-/// Whether an hour's prayers before and after the Office open until the reader chooses: Lauds,
-/// Prime and Vespers open theirs, the other hours keep them closed. Every front starts from this.
+/// Whether an hour's prayers before and after the Office open until the reader chooses: Matins,
+/// Lauds, Prime and Vespers open theirs, the other hours keep them closed. Every front starts from this.
 pub fn prayers_open_by_default(hour: &str) -> bool {
-    matches!(hour, "lauds" | "prime" | "vespers")
+    matches!(hour, "matins" | "lauds" | "prime" | "vespers")
 }
 
 /// The line under the menu's Martyrology setting, on every front.
@@ -683,6 +683,7 @@ mod tests {
     fn lauds_prime_and_vespers_open_their_prayers() {
         let open: Vec<_> = liturgy::HOUR_NAMES.into_iter().filter(|h| prayers_open_by_default(h)).collect();
         assert_eq!(open, ["lauds", "prime", "vespers"]);
+        assert!(prayers_open_by_default("matins"));
     }
 
     #[test]

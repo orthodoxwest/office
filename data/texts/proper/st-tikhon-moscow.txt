@@ -108,3 +108,35 @@ O Lord God of the nations, who for the defence of the Orthodox Faith didst raise
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-v]
+# SOURCE: Supplement 1.pdf, p. 85 (S. Tikhon of Moscow, Lesson v)
+Saint Tikhon Bellavin was the great and holy Patriarch of the Russian Church during the terrible and fateful days of the Revolution. He was born in 1865 to a rural priest, and he spent his early years close to peasants and their labor. His father had a vision of his deceased mother, who prophesied that one of his sons would die young, another would be unfortunate throughout his life, and another would be a great man; all proved to be true.
+
+[lesson-vi]
+# SOURCE: Supplement 1.pdf, p. 85 (S. Tikhon of Moscow, Lesson vi)
+He graduated from the St. Petersburg Theological Academy, and later took monastic vows, taking the name of Saint Tikhon of Zadonsk. He was consecrated to the episcopate in 1897 for the Kholm Diocese, and a year later, he was appointed Bishop of the Aleutian Islands and Alaska in 1898. While his cathedral was in San Francisco, Tikhon travelled all around North America, establishing parishes, schools, orphanages and seminaries, ordaining priests, and encouraging evangelistic work.
+
+[lesson-vii]
+# SOURCE: Supplement 1.pdf, p. 85-86 (S. Tikhon of Moscow, Lesson vii)
+Throughout his ministry, he remained the same simple, kind, gentle, open man he always had been, and was loved by people everywhere he went, and mourned when he left. In February of 1907, he was called back to Russia, where, his own personal Golgotha and his glory awaited him. In accepting the will of the Church when elected Patriarch in 1917, he referred to the scroll that Ezekiel had to eat, on which was written: Lamentations, mourning, and woe.
+
+[lesson-viii]
+# SOURCE: Supplement 1.pdf, p. 86 (S. Tikhon of Moscow, Lesson viii)
+After the Revolution of 1917, the persecution of the Russian Church by the atheist government grew more bold and more fierce with every year. By nature a meek and peace-loving man, Tikhon sought to determine, while giving only to God that which is God’s, what could be given to Caesar to preserve peace and avoid the shedding of blood. Although the exact circumstances of his death are not clear, but some believe he was poisoned. Because of the many unspeakable sufferings he endured as Patriarch, he is honored as a Confessor of the Faith.
+
+[lesson-ix]
+# SOURCE: Supplement 1.pdf, p. 86 (S. Tikhon of Moscow, Lesson ix)
+!Luke 12:32-37
+At that time, Jesus said unto his disciples: Fear not, little flock; for it is your Father’s good pleasure to give you the kingdom.
+
+~Homily by S. Bede the Venerable, Priest
+The elect are called a little flock. Perchance this is because the reprobate are the big flock. But more probably it is because the elect seek to be lowly. Certain it is that God would have his Church, howsoever it may grow in numbers, always to grow in lowliness even unto the end of the world. For only by humility can the Church attain that kingdom which is by promise. Hence to give comfort in time of travail, for which reason he hath commanded us to seek only the kingdom of God, he sweetly and graciously saith that the Father will give the kingdom to his little flock.
+
+[lesson-x]
+# SOURCE: Supplement 1.pdf, p. 86-87 (S. Tikhon of Moscow, Lesson x)
+Sell that ye have and give alms. That is to say: Have no fear that such things as are needful for this life be lacking to you whilst ye fight for the kingdom of God. Nay rather, sell even that which ye have, and give alms. For a man doeth well when for the Lord’s sake he leaveth all that he hath, and then giveth himself to a life of work with his own hands, that so he may gain a livelihood, and have something more to give away as alms. In this doth the Apostle boast himself, saying: I have coveted no man’s silver, or gold, or apparel: yea, ye yourselves know that these hands have ministered unto my necessities, and to them that were with me: in all things I gave you an example, how that so labouring ye ought to support the weak.
+
+[lesson-xi]
+# SOURCE: Supplement 1.pdf, p. 87 (S. Tikhon of Moscow, Lesson xi)
+Provide yourselves bags which wax not old, saith he. That is, almsgiving is a bag that waxeth not old, and anything put in this bag is preserved for ever in the reward which is stored up in eternity. Nevertheless, we must not think that this saying forbiddeth the Saints to keep money for their own use, and for helping the poor. For the Lord himself, to whom Angels ministered, had a bag, and kept therein that which the faithful people gave unto him, that he might relieve the need of his disciples, and other poor folk. But our Lord here commandeth us not to serve God for gain, nor to work righteousness for fear of poverty.

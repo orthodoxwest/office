@@ -13,6 +13,10 @@ These are they * which were not defiled with women; for they are virgins: and th
 [collect]
 @use proper/holy-innocents/collect
 
+[hymn-matins]
+# SOURCE: St. Benedict Breviary.pdf, p. 213 (Octave of the Holy Innocents: "Invitatory & Hymn of Feast, p. 177")
+@use proper/holy-innocents/hymn-matins
+
 # [psalm-antiphon]
 # Single antiphon for all five psalms (fallback when psalm-antiphon-N is absent).
 #
@@ -230,6 +234,34 @@ These are they * which were not defiled with women; for they are virgins: and th
 [versicle-vespers]
 # SOURCE: Monastic Diurnal p. 221 (January 4, At I Vespers: "V. Herod was exceeding wroth"), the Feast's Lauds versicle
 @use proper/holy-innocents/versicle-lauds
+
+[responsory-i]
+@use proper/christmas/responsory-vii
+
+[responsory-ii]
+@use proper/circumcision/responsory-x
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 214 (Octave of the Holy Innocents, Responsory iii)
+R. An hundred forty and four thousand which were redeemed from the earth, these are they which are not defiled with women. * For they are virgins; therefore are they reigning with God, and the Lamb of God is with them.
+V. These are they which came out of great tribulation, and have washed their robes, and made them white in the Blood of the Lamb.
+R. For they are virgins; therefore are they reigning with God, and the Lamb of God is with them.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. For they are virgins; therefore are they reigning with God, and the Lamb of God is with them.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 213 (Octave of the Holy Innocents, Lesson i)
+!Rom. 7:1-6
+Know ye not, brethren, (for I speak to them that know the law,) how that the law hath dominion over a man as long as he liveth. For the woman which hath an husband is bound by the law to her husband so long as he liveth; but if the husband be dead, she is loosed from the law of her husband. So then if, while her husband liveth, she be married to another man, she shall be called an adulteress: but if her husband be dead, she is free from that law; so that she is no adulteress, though she be married to another man.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 214 (Octave of the Holy Innocents, Lesson ii)
+Wherefore, my brethren, ye also are become dead to the law by the body of Christ; that ye should be married to another, even to him who is raised from the dead, that we should bring forth fruit unto God. For when we were in the flesh, the motions of sins, which were by the law, did work in our members to bring forth fruit unto death. But now we are delivered from the law, that being dead wherein we were held; that we should serve in newness of spirit, and not in the oldness of the letter.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 214 (Octave of the Holy Innocents, Lesson iii; Sermon by S. Augustine, Bishop, Serm. 218, On the Innocents)
+~Sermon by S. Augustine, Bishop, Serm. 218, On the Innocents
+At the Lord's birth mourning begins, not in heaven but on earth. The lamentation of mothers is shown, the joy of Angels, the translation of babes. It is God who is born: the Innocents must be offered to him who comes to condemn the wickedness of the world. Little lambs must be sacrificed, for the Lamb is going to be crucified, who taketh away the sin of the world. But the mother sheep lament because their lambs bleat no more. O what a martyrdom, what a piteous sight! The sword is drawn, though there is no provocation: jealousy alone is shrieking, since he who is born has done no wrong. Behold the mother sheep mourning their lambs: In Ramah was there a voice heard, lamentation, and weeping, and great mourning. The lambs are pledges: not credits but creatures, not deposits but offerings.
 
 # Diurnal p. 221: Lauds has the occurrent Feria's antiphons and psalms, but "At the Little
 # Hours all as on the Feast": the Feast's Lauds antiphons, omitting the fourth.

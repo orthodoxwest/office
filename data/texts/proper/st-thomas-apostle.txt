@@ -94,3 +94,39 @@ Because thou hast seen me, * Thomas, thou hast believed: blessed are they that h
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 693 (S. Thomas, Lesson v)
+The Gospel of S. John is the chief source of information concerning Thomas. When the Lord spoke to his disciples of the danger and death that awaited him in Judæa, Thomas said to his fellow disciples, Let us also go, that we may die with him. During the Last Supper, we learn that Thomas said unto him, Lord, we know not whither thou goest, and how can we know the way? He was absent when Christ appeared after his resurrection to his Apostles, and the others told him, saying, We have seen the Lord. He broke forth into expressions of scepticism, and the words he used show what a strong impression had been made on his mind by the sight of the wounded body of Christ as he had seen it prepared for the tomb.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 693 (S. Thomas, Lesson vi)
+On the evening of Low Sunday he was with the rest of the disciples, when Jesus stood in the midst, and bade him reach forth his hand and thrust it into his side and put his fingers into the print of the nails, showing his knowledge of Thomas’ doubts and words. The effect was immediate. The conviction produced by the removal of his doubts became stronger than that of the other Apostles. The words in which he expressed this belief contain a higher assertion of his Master’s Divine nature than is given in any other expression used by Apostolic lips before Pentecost, My Lord and my God.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 693 (S. Thomas, Lesson vii)
+Thomas is mentioned only twice more in the New Testament: once, when on the sea of Galilee fishing with the disciples, where he is numbered next after Peter; and again in the assemblage of the Apostles after the Ascension when God the Holy Ghost descended and filled them with his Power.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 693 (S. Thomas, Lesson viii)
+Eusebius says that Thomas sent Thaddeus to Edessa, and went himself to Parthia. Sophronius, quoted by S. Jerome, says that he planted the standard of the cross among the Medes, Persians, Hyrcanians, Bactrians and the neighbouring nations; and then suffered martyrdom. He is the Patron Saint of Portugal and of Parma.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 694 (S. Thomas, Lesson ix)
+!John 20:24
+Thomas, one of the twelve, called Didymus, was not with them when Jesus came.
+
+~Homily by S. Gregory the Great, Hom. 26 on the Gospels
+What comes to your minds, beloved brethren, as you hear of these things? Do you think it was merely by chance that the chosen disciple was first absent, and then on entering heard, and on hearing doubted, and on doubting touched, and on touching believed? This happened, not by chance, but by divine providence. For in a wondrous manner God in his clemency so wrought that the doubting disciple touched the wounds of the flesh in his Master, and so healed the wounds of unbelief in us.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 694 (S. Thomas, Lesson x)
+For the lack of faith of Thomas benefits us more than does the faith of the other disciples; for, while his faith is restored by touching, so our minds are set free from doubt and confirmed in faith. Thus did the Lord, after his resurrection, allow his disciple to doubt, yet did he not leave him to that doubt; just as, before his Birth he wished Mary to have a husband, yet did she not come to the marriage bed. For it so happened that the disciple, by his doubting and touching, was a witness of the truth of the resurrection, just as the husband of the Virgin Mother was the guardian of her most spotless virginity.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 694 (S. Thomas, Lesson xi)
+He touched and exclaimed, My Lord and my God. Jesus saith unto him, Thomas, because thou hast seen me, thou hast believed. Since Paul the Apostle says, Now faith is the substance of things hoped for, the evidence of things not seen; it is obvious that faith is the evidence of those things that cannot be seen; for when they are seen, then they pertain, not to faith, but to recognition.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 694 (S. Thomas, Lesson xii)
+For by looking at very man before him, he proclaimed him to be God, whom he could not see. What follows is joyful news for us: Blessed are they that have not seen, and yet have believed. Truly, that sentence is meant for us; for though we do not see him in the flesh, yet we hold him in our minds. They are meant for us; but only if we confirm our faith by our works. For he truly believes, who puts his faith into practice.

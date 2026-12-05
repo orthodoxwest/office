@@ -141,3 +141,118 @@ Almighty and everlasting God, who dost choose the weak things of the world to co
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 702 (S. Agnes, Responsory i)
+R. Let us celebrate the festival of this most saintly maiden, let us call to mind the passion of blessed Agnes: in her thirteenth year she conquered, losing death and finding life, * Because she loved the Author of life, and him alone.
+V. Reckoned but a child in this world, she was wiser than the aged.
+R. Because she loved the Author of life, and him alone.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 702 (S. Agnes, Responsory ii)
+R. My right hand and my neck hath he clasped with precious stones, and put priceless pearls in my ears, * And hath crowned me with flowers and with sparkling jewels.
+V. He hath sealed me on my forehead, that I may let in no other lover but him.
+R. And hath crowned me with flowers and with sparkling jewels.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 702 (S. Agnes, Responsory iii)
+R. I love Christ, to him alone do I commit myself, whose Mother is a Virgin and whose Father knoweth not a woman. The instruments of his music sound sweetly in mine ears. * When I love him I am chaste; when I touch him I am pure; when I possess him I am a virgin.
+V. He hath betrothed me with his ring of faith, and adorned me with precious jewels.
+R. When I love him I am chaste; when I touch him I am pure; when I possess him I am a virgin.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 702 (S. Agnes, Responsory iv)
+R. Come, thou Bride of Christ, receive the crown which the Lord hath prepared for thee for ever; for love of whom thou didst pour forth thy blood, * And enter into paradise with the Angels.
+V. Come, O thou my chosen one, and I will set my throne within thee, for the King hath had pleasure in thy beauty.
+R. And enter into paradise with the Angels.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And enter into paradise with the Angels.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, pp. 703-704 (S. Agnes, Lesson v)
+~From the Book by S. Ambrose, Bishop, on Virgins, Bk. 1
+This day is a Virgin's birthday. Let us too seek purity. It is a Martyr's birthday. Let us offer sacrifice. It is S. Agnes' birthday. Let men admire, let children not lose heart, let the married wonder, let the unmarried imitate. But how can I speak worthily of her whose very name is not without praise? Her devotion was beyond her years, her strength was beyond nature: and it seems to me that she received not her name from men, but that it was a prophecy of her martyrdom, and showed what was to be. The name of this Virgin means Purity. I will add the title, Martyr. I have praised her enough. Praise that is tendered without being sought is noble praise. There is none more worthy of praise than one who can be praised by all. All who speak of her acclaim her, and as they speak of her, they proclaim her a Martyr.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 704 (S. Agnes, Responsory v)
+R. The Lord hath clothed me with the garments of salvation, and hath covered me with a robe of joyfulness: * And as a bride he hath decked me with a crown.
+V. He hath put priceless pearls in my ears, and hath crowned me with flowers and with sparkling jewels.
+R. And as a bride he hath decked me with a crown.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 704 (S. Agnes, Lesson vi)
+It is said that she was martyred in her thirteenth year. What detestable cruelty, that spared not her tender years; and yet what great power of faith, that has even childhood as its witness. Was there room for a wound in that tiny body? That which was too small for the sword to find entrance had yet the means of defeating the sword. She stands fearless in the cruel hands of her torturers, erect under the heavy weight of clanking chains, and now she readily offers her body to the sword of the fierce soldier; as yet she knows nothing of death, but she is ready for it, or if she is carried to the altar against her will, she is ready to stretch out her hands to Christ in the midst of the fire and make the sign of the Lord's victory on that sacrilegious altar: now they would fasten her neck and hands in iron fetters, but no fetter can clamp such tiny members.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 704 (S. Agnes, Responsory vi)
+R. Milk and honey have I received from his mouth, * And his blood is red on my cheeks.
+V. He hath shown me wondrous treasures, which he hath promised to give me.
+R. And his blood is red on my cheeks.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 704 (S. Agnes, Lesson vii)
+Here is a strange martyrdom! She is not yet capable of offending, and yet she is mature in victory; it is hard for her to fight, but she easily gains the crown; she achieves the mastery of strength while she bears the limitation of age. Never did bride hasten as eagerly to her wedding as this virgin with quick and eager step, went forth to the place of torture. Everyone was weeping; she alone wept not. Many marvelled that she so readily gave the fulness of her life, which she had not yet used, as though it were already spent. All were amazed that she now bore witness for God, while for her own rights she was not yet of age.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 704 (S. Agnes, Responsory vii)
+R. His body and mine are already joined together, and his blood is red on my cheeks. * His Mother is a Virgin, and his Father knoweth not a woman.
+V. I am betrothed to him whom the Angels serve, at whose beauty the sun and the moon do wonder.
+R. His Mother is a Virgin, and his Father knoweth not a woman.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 704-705 (S. Agnes, Lesson viii)
+What threats did the murderer use to frighten her, what inducements to persuade her, what protestations in the hope of effecting her marriage with him! But she said, It is an insult to my Bridegroom to expect me to consent. He who chose me first shall receive me. What are you waiting for, executioner? Let my body die, which can be loved by eyes which I do not want. She stood there, and prayed, and bowed her neck. You could see the murderer tremble as though he were the one condemned, you could see the executioner's hand quivering, you could see the faces of the onlookers turn pale in fear of her peril, while she herself was fearless. You have therefore a double martyrdom in one victim, that of purity and that of faith. She both remained a virgin and achieved martyrdom.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 705 (S. Agnes, Responsory viii)
+R. Full of grace are thy lips, * Because God hath blessed thee for ever.
+V. In thy grace and in thy beauty, go forth, ride prosperously, and reign.
+R. Because God hath blessed thee for ever.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Because God hath blessed thee for ever.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 705 (S. Agnes, Lesson ix)
+!Matt. 25:1
+Jesus spake this parable unto his disciples: The kingdom of heaven shall be likened unto ten virgins, which took their lamps, and went forth to meet the bridegroom.
+
+~Homily by S. Gregory the Great, Hom. 12 on the Gospels
+Often I exhort you, beloved brethren, to flee from evil doings, and to avoid the wickedness of this world, but to-day's lesson from the Holy Gospel forces me to tell you that even in the good things that you do, you should keep close guard over yourselves, lest applause or human reward should be sought in your righteous works; lest the desire for praise creep in, and what looks well outwardly be inwardly void of reward.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 705 (S. Agnes, Responsory ix)
+R. I am betrothed to him whom the Angels serve, at whose beauty the sun and the moon do wonder. * I keep my troth to him alone, and commit myself to him with all devotion.
+V. My right hand and my neck hath he clasped with precious stones, and put priceless pearls in mine ears.
+R. I keep my troth to him alone, and commit myself to him with all devotion.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, pp. 705-706 (S. Agnes, Lesson x)
+Behold, in the words of our Redeemer, ten virgins, and although all of them are said to be virgins, yet are they not all admitted through the door of the blessed; for some of them while they seek the outward glory of their virginity, do not will to have oil in their vessels. The first question we must ask is, what is the kingdom, and why is it likened unto ten virgins, who are also said to be both wise and foolish? If the kingdom of heaven is such that none of the reprobate enter therein, why is it stated to be like unto foolish virgins?
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 706 (S. Agnes, Responsory x)
+R. O Father Almighty, who alone art to be worshipped, feared, and adored, I bless thee, * Because through thine Only-begotten Son I have escaped the threats of wicked men, and with unstained foot have passed over the mire of the devil.
+V. I confess thee with my lips, with my heart, and I altogether desire thee.
+R. Because through thine Only-begotten Son I have escaped the threats of wicked men, and with unstained foot have passed over the mire of the devil.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 706 (S. Agnes, Lesson xi)
+WE must realize that often in holy Scripture by the kingdom of heaven is meant the Church of the present day, and the Lord says of it in another place, The Son of man shall send forth his Angels, and they shall gather out of his kingdom all things that offend. For it cannot be, that in that kingdom of the blessed, wherein is perfect peace, there should be found any offence for the Angels to gather out.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 706 (S. Agnes, Responsory xi)
+R. In thy grace and in thy beauty: * Go forth, ride prosperously, and reign.
+V. Full of grace are thy lips, because God hath blessed thee for ever.
+R. Go forth, ride prosperously, and reign.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 706 (S. Agnes, Lesson xii)
+Now every one has five bodily senses; and twice five makes ten. And since the congregation of the faithful is drawn from both sexes, holy Church is said to be like unto ten virgins. Moreover, since the bad are mingled with the good, and the reprobate with the elect, she is rightly stated to be like unto wise and foolish virgins. Many there are, who live in continency, who guard themselves from outward desires and exercise themselves in inward hope, who chasten the flesh and long for their heavenly fatherland with all their heart, who seek everlasting rewards and have no wish to receive human applause for their labours. Truly, these place not their glory in the words of men, but hide it in their inner conscience. And many there are who afflict the body with abstinence, and yet through this very abstinence they seek applause from men.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 706 (S. Agnes, Responsory xii)
+R. This is a wise virgin, * Who, when the Bridegroom came, took oil in her vessel, and with lighted lamp went in with him to the marriage.
+V. This is a wise virgin, and one of the number of the prudent.
+R. Who, when the Bridegroom came, took oil in her vessel, and with lighted lamp went in with him to the marriage.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Who, when the Bridegroom came, took oil in her vessel, and with lighted lamp went in with him to the marriage.

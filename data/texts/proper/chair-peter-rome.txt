@@ -1,0 +1,219 @@
+[invitatory]
+# SOURCE: Supplement 1.pdf, p. 65 (Chair of St. Peter at Rome, Invitatory)
+Thou art the shepherd of the sheep, O chief of the Apostles: * Unto thee the Lord gave the keys of the kingdom of heaven.
+
+[hymn-first-vespers]
+# SOURCE: Supplement 1.pdf, p. 64 (Chair of St. Peter at Rome, Hymn)
+O Peter, whatsoever thou shalt bind on earth,
+It also shall be bound above the starry sky;
+And here what'er the entrusted power doth loose,
+It shall be loosed in heaven's supremest court on high:
+To judgment shalt thou come, when the world's end is nigh.
+
+Praise to the Father be through all eternity;
+And equal praise to thee, O co-eternal Son,
+And Holy Ghost, One glorious Trinity;
+To whom all majesty, and power, and might belong;
+So sing we now, and such be our eternal song.
+
+[hymn-matins]
+# SOURCE: Supplement 1.pdf, p. 66 (Chair of St. Peter at Rome, Hymn)
+Quodcumque in orbe
+
+O Peter, whatsoever thou shalt bind on earth,
+It also shall be bound above the starry sky;
+And here what'er the entrusted power doth loose,
+It shall be loosed in heaven's supremest court on high:
+To judgment shalt thou come, when the world's end is nigh.
+
+Praise to the Father be through all eternity;
+And equal praise to thee, O co-eternal Son,
+And Holy Ghost, One glorious Trinity;
+To whom all majesty, and power, and might belong;
+So sing we now, and such be our eternal song.
+
+[hymn-lauds]
+# SOURCE: Supplement 1.pdf, p. 73 (Chair of St. Peter at Rome, Hymn)
+Good Shepherd, Peter, unto whom the charge was given
+To close or open ways of pilgrimage to heaven
+In sin's hard bondage held may we have grace to know
+The full remission thou wast granted to bestow.
+
+Now to the glorious Trinity be duly paid
+Worship and honour, praise and service unafraid,
+Who in unchanging Unity, one Lord sublime,
+Hath ever lived as now and to unending time. Amen.
+
+[hymn-vespers]
+# SOURCE: Supplement 1.pdf, pp. 74-75 (Chair of St. Peter at Rome, Hymn)
+O Peter, whatsoever thou shalt bind on earth,
+It also shall be bound above the starry sky;
+And here what'er the entrusted power doth loose,
+It shall be loosed in heaven's supremest court on high:
+To judgment shalt thou come, when the world's end is nigh.
+
+Praise to the Father be through all eternity;
+And equal praise to thee, O co-eternal Son,
+And Holy Ghost, One glorious Trinity;
+To whom all majesty, and power, and might belong;
+So sing we now, and such be our eternal song.
+
+[versicle-first-vespers]
+# SOURCE: Supplement 1.pdf, p. 64 (Chair of St. Peter at Rome, I Vespers)
+V. Thou art Peter.
+R. And upon this rock I will build my Church.
+
+[versicle-lauds]
+# SOURCE: Supplement 1.pdf, p. 73 (Chair of St. Peter at Rome, Lauds)
+V. Let them exalt him in the congregation of the people.
+R. And praise him in the seat of the elders.
+
+[versicle-vespers]
+# SOURCE: Supplement 1.pdf, p. 75 (Chair of St. Peter at Rome, II Vespers)
+V. The Lord chose thee for a priest unto himself.
+R. To offer unto him the sacrifice of praise.
+
+[magnificat-antiphon-first]
+# SOURCE: Supplement 1.pdf, p. 64 (Chair of St. Peter at Rome, I Vespers)
+Thou art the shepherd of the sheep * O chief of the Apostles: unto thee were given the keys of the kingdom of heaven.
+
+[benedictus-antiphon]
+# SOURCE: Supplement 1.pdf, p. 73 (Chair of St. Peter at Rome, Lauds)
+Whatsoever * thou shalt bind on earth shall be bound in heaven: and whatsoever thou shalt loose on earth shall be loosed in heaven: saith the Lord unto Simon Peter.
+
+[magnificat-antiphon]
+# SOURCE: Supplement 1.pdf, p. 75 (Chair of St. Peter at Rome, II Vespers)
+While he was High Priest, * he feared not earthly things, but went gloriously into the heavenly kingdom.
+
+[collect]
+# SOURCE: Supplement 1.pdf, p. 64 (Chair of St. Peter at Rome, Collect)
+O God, who didst bestow upon thy blessed Apostle Peter the keys of the kingdom of heaven, and didst appoint unto him the high priesthood of the binding and loosing: vouchsafe; that by the help of his intercession we may be delivered from the bonds of all our iniquities.
+
+[lesson-i]
+# SOURCE: Supplement 1.pdf, p. 66 (Chair of St. Peter at Rome, Lesson i)
+!1 Pet. 1:1-5
+PETER, an apostle of Jesus Christ, to the strangers scattered throughout Pontus, Galatia, Cappadocia, Asia, and Bithynia, elect according to the foreknowledge of God the Father, through sanctification of the Spirit, unto obedience and sprinkling of the blood of Jesus Christ; Grace unto you, and peace, be multiplied. Blessed be the God and Father of our Lord Jesus Christ, which according to his abundant mercy hath begotten us again unto a lively hope by the resurrection of Jesus Christ from the dead, to an inheritance incorruptible, and undefiled, and that fadeth not away, reserved in heaven for you, who are kept by the power of God through faith unto salvation, ready to be revealed in the last time.
+
+[responsory-i]
+# SOURCE: Supplement 1.pdf, pp. 66-67 (Chair of St. Peter at Rome, Responsory i)
+R. Simon Peter, before I called thee out of the ship I knew thee and made thee a captain over my people: * And I have given unto thee the keys of the kingdom of heaven.
+V. Whatsoever thou shalt bind on earth shall be bound in heaven: and whatsoever thou shalt loose on earth shall be loosed in heaven.
+R. And I have given unto thee the keys of the kingdom of heaven.
+
+[lesson-ii]
+# SOURCE: Supplement 1.pdf, p. 67 (Chair of St. Peter at Rome, Lesson ii)
+!1 Pet. 1:6-9
+WHEREIN ye greatly rejoice, though now for a season, if need be, ye are in heaviness through manifold temptations: that the trial of your faith, being much more precious than of gold that perisheth, though it be tried with fire, might be found unto praise and honour and glory at the appearing of Jesus Christ: whom having not seen, ye love; in whom, though now ye see him not, yet believing, ye rejoice with joy unspeakable and full of glory: receiving the end of your faith, even the salvation of your souls.
+
+[responsory-ii]
+# SOURCE: Supplement 1.pdf, p. 67 (Chair of St. Peter at Rome, Responsory ii)
+R. If thou lovest me, Simon Peter, feed my sheep. Lord, thou knowest that I love thee, * I will lay down my life for thy sake.
+V. If I should die with thee, I will not deny thee.
+R. I will lay down my life for thy sake.
+
+[lesson-iii]
+# SOURCE: Supplement 1.pdf, p. 67 (Chair of St. Peter at Rome, Lesson iii)
+!1 Pet. 1:10-12
+OF which salvation the prophets have inquired and searched diligently, who prophesied of the grace that should come unto you: searching what, or what manner of time the Spirit of Christ which was in them did signify, when it testified beforehand the sufferings of Christ, and the glory that should follow: unto whom it was revealed, that not unto themselves, but unto us they did minister the things, which are now reported unto you by them that have preached the Gospel unto you with the Holy Ghost sent down from heaven; which things the angels desire to look into.
+
+[responsory-iii]
+# SOURCE: Supplement 1.pdf, p. 67 (Chair of St. Peter at Rome, Responsory iii)
+R. Thou art Peter, and on this rock I will build my Church, and the gates of hell shall not prevail against it: * And I will give thee the keys of the kingdom of heaven.
+V. Whatsoever thou shalt bind on earth shall be bound in heaven, and whatsoever thou shalt loose on earth shall be loosed in heaven.
+R. And I will give thee the keys of the kingdom of heaven.
+
+[lesson-iv]
+# SOURCE: Supplement 1.pdf, pp. 67-68 (Chair of St. Peter at Rome, Lesson iv)
+!1 Pet. 1:13-21
+WHEREFORE gird up the loins of your mind, be sober, and hope to the end for the grace that is to be brought unto you at the revelation of Jesus Christ: as obedient children, not fashioning yourselves according to the former lusts in your ignorance: but as he which hath called you is holy, so be ye holy in all manner of conversation: because it is written, Be ye all holy; for I am holy. And if ye call on the Father, who without respect of persons judgeth according to every man's work, pass the time of your sojourning here in fear: forasmuch as ye know that ye were not redeemed with corruptible things, as silver and gold, from your vain conversation received by tradition from your fathers: but with the precious blood of Christ, as of a lamb without a blemish and without spot: who verily was foreordained before the foundation of the world, but was manifest in these last times for you, who by him do believe in God, that raised him up from the dead, and gave him glory: that your faith and hope might be in God.
+
+[responsory-iv]
+# SOURCE: Supplement 1.pdf, p. 68 (Chair of St. Peter at Rome, Responsory iv)
+R. Lord, if it be thou, bid me come unto thee on the water. * And Jesus stretched forth his hand, and caught him, and said unto him: O thou of little faith, wherefore didst thou doubt?
+V. But when he saw the wind boisterous, he was afraid, and beginning to sink, he cried, saying, Lord, save me.
+R. And Jesus stretched forth his hand, and caught him, and said unto him: O thou of little faith, wherefore didst thou doubt?
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And Jesus stretched forth his hand, and caught him, and said unto him: O thou of little faith, wherefore didst thou doubt?
+
+[lesson-v]
+# SOURCE: Supplement 1.pdf, p. 68 (Chair of St. Peter at Rome, Lesson v)
+~Homily of Pope S. Leo
+WHEN the twelve Apostles, having received from the holy Spirit the power to speak all languages, undertook to fill the world with the Gospel, dividing the parts of the earth amongst them, the most blessed Peter, chief of the Apostolic order, was destined for the citadel of the Roman empire; that the light of truth, which was revealed for the salvation of all nations, might pour forth more effectively from the capital itself into all the world.
+
+[responsory-v]
+# SOURCE: Supplement 1.pdf, pp. 68-69 (Chair of St. Peter at Rome, Responsory v)
+R. Thou art the shepherd of the sheep, the Prince of the Apostles, and unto thee hath God given all the kingdoms of the world: * And therefore unto thee were given the keys of the kingdom of heaven.
+V. Whatsoever thou shalt bind on earth shall be bound in heaven: and whatsoever thou shalt loose on earth shall be loosed in heaven.
+R. And therefore unto thee were given the keys of the kingdom of heaven.
+
+[lesson-vi]
+# SOURCE: Supplement 1.pdf, p. 69 (Chair of St. Peter at Rome, Lesson vi)
+OF what nation were not men in that City then? Or what nations anywhere were unaware of what Rome had learnt? Here the opinions of philosophy were to be despised, here the vanities of earthly wisdom were to be dissolved, here the cults of demons to be overthrown, here the impiety of all sacrileges to be destroyed, where with the most fervent superstition was held collected whatever of vain errors had been invented anywhere.
+
+[responsory-vi]
+# SOURCE: Supplement 1.pdf, p. 69 (Chair of St. Peter at Rome, Responsory vi)
+R. Peter, I have prayed for thee, that thy faith fail not; * And when thou art converted, strengthen thy brethren.
+V. Flesh and blood hath not revealed it unto thee, but my Father which is in heaven.
+R. And when thou art converted, strengthen thy brethren.
+
+[lesson-vii]
+# SOURCE: Supplement 1.pdf, p. 69 (Chair of St. Peter at Rome, Lesson vii)
+TO this city therefore, O most blessed Apostle Peter, thou dost not fear to come, and with the Apostle Paul as companion of thy glory, until now occupied in ordering other Churches, thou enterest upon that forest of raging beasts and ocean of most turbulent depths with more constancy than when thou didst walk upon the sea.
+
+[responsory-vii]
+# SOURCE: Supplement 1.pdf, p. 69 (Chair of St. Peter at Rome, Responsory vii)
+R. Peter, lovest thou me? Lord, thou knowest that I love thee. * Feed my sheep.
+V. Simon, son of Jonas, lovest thou me more than these? Lord, thou knowest that I love thee.
+R. Feed my sheep.
+
+[lesson-viii]
+# SOURCE: Supplement 1.pdf, pp. 69-70 (Chair of St. Peter at Rome, Lesson viii)
+ALREADY thou hadst instructed the peoples who had believed out of the circumcision: already thou hadst founded the Church of Antioch, where first the dignity of the Christian name arose: already thou hadst filled Pontus, Galatia, Cappadocia, Asia and Bithynia with the laws of the Gospel preaching: and not doubtful of the advance of thy work, nor unaware of the span of thy life, thou didst carry the trophy of the Cross of Christ into the Roman citadel; to which thy divinely preordained honor of power and glory of passion preceded thee.
+
+[responsory-viii]
+# SOURCE: Supplement 1.pdf, p. 70 (Chair of St. Peter at Rome, Responsory viii)
+R. Loose the fetters of earth, O Peter, at the command of God. * Thou who dost open the kingdom of heaven to the blessed.
+V. Whatsoever thou shalt bind on earth shall be bound in heaven: and whatsoever thou shalt loose on earth shall be loosed in heaven.
+R. Thou who dost open the kingdom of heaven to the blessed.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Thou who dost open the kingdom of heaven to the blessed.
+
+[lesson-ix]
+# SOURCE: Supplement 1.pdf, p. 70 (Chair of St. Peter at Rome, Lesson ix)
+!Matt. 16:13
+When Jesus came into the coasts of Caesarea Philippi, he asked his disciples, saying, Whom do men say that I the Son of man am?
+
+~Homily by S. Hilary, Bishop
+THE Lord asks his disciples, who men say that he is, and adds, the son of man. For the reason of this confession must be held to be, so that we should remember that as he is Son of God, so also he is son of man; for being one without the other would give no hope of salvation. And so when various differing opinions of men had appeared concerning him, he asked what they themselves thought of him. Peter answered, thou art the Christ, the Son of the living God.
+
+[responsory-ix]
+# SOURCE: Supplement 1.pdf, p. 70 (Chair of St. Peter at Rome, Responsory ix)
+R. Jesus asked his disciples, saying: Whom do men say that I the son of man am? Peter answered and said, Thou art the Christ, the son of the living God. * And I say also unto thee, That thou art Peter, and upon this rock I will build my Church.
+V. Blessed art thou, Simon Bar-Jona: for flesh and blood hath not revealed it unto thee, but my Father which is in heaven.
+R. And I say also unto thee, That thou art Peter, and upon this rock I will build my Church.
+
+[lesson-x]
+# SOURCE: Supplement 1.pdf, pp. 70-71 (Chair of St. Peter at Rome, Lesson x)
+BUT perhaps Peter was pondering the terms of the proposition. For the Lord had said: Whom do men say that I, the son of man, am? And certainly he put son of man, the contemplation of the body, first. But by adding, whom do they say that I am, he signified besides what was seen in him, something else to be sensed: for he was the son of man. What judgment of opinion about him did he desire then? Let us not think it was that which he confessed of himself: but what he was asking about was hidden, and the faith of those who believed in him had to reach out for it.
+
+[responsory-x]
+# SOURCE: Supplement 1.pdf, p. 71 (Chair of St. Peter at Rome, Responsory x)
+R. The Lord chose thee for a priest unto himself, * To offer unto him the sacrifice of praise.
+V. Offer unto God thanksgiving and pay thy vows unto the Most High.
+R. To offer unto him the sacrifice of praise.
+
+[lesson-xi]
+# SOURCE: Supplement 1.pdf, p. 71 (Chair of St. Peter at Rome, Lesson xi)
+AND clearly Peter's confession obtained a worthy reward; for he had seen the Son of God in man. Blessed is he, who was praised for having gazed and seen beyond the human, not what he beheld of flesh and blood, but by revelation of the Father in heaven contemplating the Son of God, he was judged worthy, who was the first to acknowledge what was in Christ of God. O blessed foundation of the Church in naming of a new name, and Rock worthy of its building, which was to dissolve the laws below, and the gates of hell, and all the bonds of death. O blessed doorkeeper of heaven, to whose will are handed the keys of eternal entry, whose earthly judgment shall prove to have been judged by authority in heaven! So that whatever on earth is bound or loosed, receives the same decision also in heaven.
+
+[responsory-xi]
+# SOURCE: Supplement 1.pdf, p. 71 (Chair of St. Peter at Rome, Responsory xi)
+R. He who did deliver the keys and the care of the flock, * He who did commit the government of heaven and earth unto Peter, to open that which was shut, and to loose that which was bound.
+V. May he be pleased to loose our fetters through his servant.
+R. He who did commit the government of heaven and earth unto Peter, to open that which was shut, and to loose that which was bound.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. He who did commit the government of heaven and earth unto Peter, to open that which was shut, and to loose that which was bound.
+
+[lesson-xii]
+# SOURCE: Supplement 1.pdf, p. 72 (Chair of St. Peter at Rome, Lesson xii - St. Prisca)
+PRISCA, a noble Roman virgin, being thirteen years old, was accused to the Emperor Claudius of Christian faith, and by his command taken to the temple of Apollo to sacrifice to the idols. When she refused, she was beaten and put in prison: and since she persevered in the constancy of her faith, she was taken from there, beaten, covered in boiling oil, and again shut in prison. After three days she was brought out into the amphitheater and thrown to a lion, which, forgetting its wildness, lay down meekly at her feet. Then she was kept in a cell for three days without food, and hung on a rack, torn with iron claws, and thrown on a funeral pyre, from which also she miraculously escaped safe. Finally, she added the crown of martyrdom to the palm of virginity, being beheaded outside the city. Her body was buried by Christians on the road to Ostia, ten miles from the city, on the 18th of January.

@@ -163,3 +163,141 @@ R. God is in the midst of her, therefore shall she not be removed.
 # SOURCE: Monastic Diurnal.pdf, p. 504 (Little Hours versicle; replaces a derived short responsory)
 V. God hath chosen her and preferred her.
 R. He hath made her to dwell in his tabernacle.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 769 (Annunciation, Nocturn I, Responsory i)
+R. The Angel Gabriel was sent to Mary, a virgin espoused to Joseph, to bring unto her the Word; and when the virgin saw the light she was afraid: Fear not, Mary, for thou hast found favour with the Lord: * Behold, thou shalt conceive and bring forth a Son, and he shall be called the Son of the Highest.
+V. The Lord God shall give unto him the throne of his father David, and he shall reign over the house of Jacob for ever.
+R. Behold, thou shalt conceive and bring forth a Son, and he shall be called the Son of the Highest.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 769 (Annunciation, Nocturn I, Responsory ii)
+R. Hail, Mary, full of grace, the Lord is with thee: * The Holy Ghost shall come upon thee, and the power of the Highest shall overshadow thee: therefore also that holy thing which shall be born of thee shall be called the Son of God.
+V. How shall this be, seeing I know not a man? And the Angel answered, and said unto her.
+R. The Holy Ghost shall come upon thee, and the power of the Highest shall overshadow thee: therefore also that holy thing which shall be born of thee shall be called the Son of God.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 770 (Annunciation, Nocturn I, Responsory iii)
+R. Receive the Word, O Virgin Mary, which is brought thee from the Lord by the Angel: conceive and bear him who is both God and man: * That thou mayest be called blessed among all women.
+V. For thou shalt bear a Son, yet shalt thou remain unspotted in thy virginity: thou shalt bring to pass great things, and shalt be a Mother ever Virgin.
+R. That thou mayest be called blessed among all women.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 770 (Annunciation, Nocturn I, Responsory iv)
+R. When she saw him, she was troubled at his saying, and cast in her mind what manner of salutation this should be. * And the Angel said unto her.
+V. Fear not, Mary, for thou hast found favour with God.
+R. And the Angel said unto her.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And the Angel said unto her.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 770 (Annunciation, Nocturn II, Responsory v)
+R. Behold a virgin shall conceive and bear a son, saith the Lord: * And his Name shall be called Wonderful, Counsellor, the Mighty God.
+V. He shall sit upon the throne of David, and of his kingdom there shall be no end.
+R. And his Name shall be called Wonderful, Counsellor, the Mighty God.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 771 (Annunciation, Nocturn II, Responsory vi)
+R. There shall come forth a rod out of the stem of Jesse, and a branch shall grow out of his roots: * And righteousness shall be the girdle of his loins, and faithfulness the girdle of his reins.
+V. And the spirit of the Lord shall rest upon him, the spirit of wisdom and understanding.
+R. And righteousness shall be the girdle of his loins, and faithfulness the girdle of his reins.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 771 (Annunciation, Nocturn II, Responsory vii)
+R. Then said Mary unto the Angel: How shall this be, seeing I know not a man? * And the Angel answered and said unto her.
+V. The Holy Ghost shall come upon thee, and the power of the Highest shall overshadow thee.
+R. And the Angel answered and said unto her.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 772 (Annunciation, Nocturn II, Responsory viii)
+R. And Mary said: Behold the handmaid of the Lord; * Be it unto me according to thy word.
+V. Blessed art thou among women, and blessed is the fruit of thy womb.
+R. Be it unto me according to thy word.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Be it unto me according to thy word.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 772 (Annunciation, Nocturn III, Responsory ix)
+R. All generations shall call me blessed, * For he that is mighty hath done to me great things; and holy is his Name.
+V. My soul doth magnify the Lord, and my spirit hath rejoiced in God my Saviour.
+R. For he that is mighty hath done to me great things; and holy is his Name.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 772 (Annunciation, Nocturn III, Responsory x)
+R. O holy and spotless virginity! I know not how to praise thee; * For thou hast borne in thy breast him whom the heavens cannot contain.
+V. Blessed art thou among women, and blessed is the fruit of thy womb.
+R. For thou hast borne in thy breast him whom the heavens cannot contain.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 773 (Annunciation, Nocturn III, Responsory xi)
+R. Rejoice with me, all ye that love the Lord, for although I was lowly I pleased the Most High. * And from my womb I have brought forth God and man.
+V. All generations shall call me blessed, for the Lord hath regarded the lowliness of his handmaiden.
+R. And from my womb I have brought forth God and man.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 773 (Annunciation, Nocturn III, Responsory xii)
+R. Rejoice, O Virgin Mary, thou hast mightily destroyed all heresies, because thou didst believe the words of the Archangel Gabriel. * When thou, a Virgin, didst give birth to God and Man, thou remainest a Virgin for ever, alleluia.
+V. Blessed art thou, who didst believe; for there shall be a performance of those things which were told thee from the Lord.
+R. When thou, a Virgin, didst give birth to God and Man, thou remainest a Virgin for ever, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. When thou, a Virgin, didst give birth to God and Man, thou remainest a Virgin for ever, alleluia.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 769 (Annunciation, Lesson i)
+!Isa. 7:10-16
+The Lord spake again unto Ahaz, saying, Ask thee a sign of the Lord thy God; ask it either in the depth, or in the height above. But Ahaz said, I will not ask, neither will I tempt the Lord. And he said, Hear ye now, O house of David; Is it a small thing for you to weary men, but will ye weary my God also? Therefore the Lord himself shall give you a sign; Behold, a virgin shall conceive, and bear a son, and shall call his name Emmanuel. Butter and honey shall he eat, that he may know to refuse the evil, and choose the good.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 769 (Annunciation, Lesson ii)
+!Isa. 11:1-5
+And there shall come forth a rod out of the stem of Jesse, and a Branch shall grow out of his roots: and the spirit of the Lord shall rest upon him, the spirit of wisdom and understanding, the spirit of counsel and might, the spirit of knowledge and of the fear of the Lord; and shall make him of quick understanding in the fear of the Lord: and he shall not judge after the sight of his eyes, neither reprove after the hearing of his ears: but with righteousness shall he judge the poor, and reprove with equity for the meek of the earth: and he shall smite the earth with the rod of his mouth, and with the breath of his lips shall he slay the wicked. And righteousness shall be the girdle of his loins, and faithfulness the girdle of his reins.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 770 (Annunciation, Lesson iii)
+!Isa. 35:1-7
+The wilderness and the solitary place shall be glad for them; and the desert shall rejoice, and blossom as the rose. It shall blossom abundantly, and rejoice even with joy and singing: the glory of Lebanon shall be given unto it, the excellency of Carmel and Sharon, they shall see the glory of the Lord, and the excellency of our God. Strengthen ye the weak hands, and confirm the feeble knees.
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 770 (Annunciation, Lesson iv)
+Say to them that are of a fearful heart, Be strong, fear not: behold, your God will come with vengeance, even God with a recompence; he will come and save you. Then the eyes of the blind shall be opened, and the ears of the deaf shall be unstopped. Then shall the lame man leap as an hart, and the tongue of the dumb sing: for in the wilderness shall waters break out, and streams in the desert. And the parched ground shall become a pool, and the thirsty land springs of water.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 770 (Annunciation, Lesson v)
+~Sermon by S. Leo the Great, Sermon 22, 2 On the Birth of Our Lord
+The Almighty and most merciful God, whose nature is goodness, whose will is power, whose work is mercy, as soon as the devil in his malice had done us to death with the poison of his envy, at the very beginning of the world foretold those remedies which in his loving-kindness he had predestined for our salvation; he proclaimed to the serpent that the seed of the woman would prevail to bruise his proud and evil head, that is, Christ who was to come in the flesh; signifying that he who was born of a Virgin would, by his undefiled birth, condemn the seducer of the human race.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 770-771 (Annunciation, Lesson vi)
+Now the devil was rejoicing because by his guile he had so deceived man as to deprive him of his divine gifts and to rob him of his dowry of immortality, thus making him suffer the hard sentence of death; and because in his misery he had found a certain consolation in having a comrade in his guilt; he also thought that God, by reason of righteous severity, would now change his former attitude towards man whom he had created in such high dignity: there was need, dearly beloved, that the unchangeable God, whose will cannot be separated from his loving-kindness, should fulfil his original purpose of goodness by the dispensation of his secret counsel, by the hidden mystery of his plan; and that man, led into sin by the cunning craft of the devil’s wickedness, should not perish in opposition to God’s idea.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 771 (Annunciation, Lesson vii)
+Therefore, dearly beloved, when the time appointed for the redemption of mankind had come, our Lord Jesus Christ entered this lower world, descended from his heavenly throne, and, without receding from the glory that he had with the Father, took flesh by a new means, by a new birth: invisible in his own nature, he became visible in ours; being incomprehensible, he willed to be comprehended; remaining before time, he began to exist in time; the Lord of the universe veiled the glory of his majesty and took the form of a servant; impassible God did not disdain to become a suffering man, and immortal God subjected himself to the laws of death.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 771 (Annunciation, Lesson viii)
+For although many things might ineffably have sufficed to restore the human race, the loving-kindness of God chose this most powerful way in which he made use of the faculty of righteousness for destroying the work of the devil, and not the sway of his might. For the ancient enemy in his pride not undeservedly claimed for himself tyrannical power over all men; nor with undue domination was he oppressing those whom he had bound into the servitude of his own will through their spontaneous forsaking of God’s commandments. And therefore he could not rightly loose the original bondage of the subject race unless he were conquered by the very race that he had driven into subjection.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 772 (Annunciation, Lesson ix)
+!Luke 1:26, 27
+The angel Gabriel was sent from God unto a city of Galilee, named Nazareth, to a virgin espoused to a man whose name was Joseph, of the house of David; and the virgin’s name was Mary.
+
+~Homily by S. Ambrose, Bishop, Bk. 2 on Luke Ch. 1, v. 26
+The divine mysteries are well hidden, and their meanings are not easy to grasp. For, as the prophet says: What man is he that can know the counsel of God? And yet we can gather from other sayings of our Lord and Saviour, that there was some prevalent reason for singling out for the Childbearing of our Lord one who was espoused to a man. Why was her time not fulfilled before her espousal? To give the devil no chance of saying that she had conceived in adultery.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 772 (Annunciation, Lesson x)
+And well did Scripture declare that she would be both espoused and virgin: virgin, that it might be clear that she had no intercourse with man: espoused, lest she be branded with the infamy of defiled virginity, for the pregnant womb would seem to point to this desecration. The Lord preferred rather that men should doubt the origin of his birth than the purity of his mother. For he recognized a virgin’s delicate reserve, and the retiring nature of modesty; nor did he think fit that faith in his birth should be built upon injury to his mother.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 773 (Annunciation, Lesson xi)
+And the Angel came in unto her. Mark the virtue of a virgin in her behaviour, mark it in her hesitancy, mark it in her words, in the mystery itself. It is natural for a virgin to be timid, perturbed at the approach of men, and troubled at their salutation. Here is an example of modesty for women to study. She was alone in her chamber, she who would not be seen by men, and an Angel alone discovers her there. She was alone with neither companion nor witness, when the Angel saluted her, so that their converse could not be basely interpreted.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 773 (Annunciation, Lesson xii)
+Now this mystery was not to be entrusted to men, but was to issue from the mouth of an Angel. To-day is heard for the first time: The Holy Ghost shall come upon thee. It is both heard and believed. Then she says: Behold the handmaid of the Lord: let it happen to me according to thy word. How humble she is! How she consecrates herself! She who is chosen to be the Mother of the Lord calls herself his handmaid, instead of exalting herself at the unexpected promise.
+
+[invitatory]
+# SOURCE: St. Benedict Breviary.pdf, p. 769 (Annunciation of S. Mary the Virgin, Invitatory)
+Hail, Mary, full of grace: * The Lord is with thee.

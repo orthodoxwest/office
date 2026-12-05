@@ -9,3 +9,23 @@ Jesus went into a city * called Nain; and behold, there was a dead man carried o
 [magnificat-antiphon]
 # SOURCE: monastic diurnal, p. 437 (XV Sunday after Pentecost)
 A great prophet * is risen up among us: and God hath visited his people.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 657 (XVI Sunday after Trinity / XV after Pentecost, Lesson ix)
+!Luke 7:11
+Jesus went into a city called Nain; and many of his disciples went with him, and much people.
+
+~Homily by S. Augustine, Bishop, Sermon on the Words of the Lord, Ch. 2
+The widowed mother rejoiced when her young son was raised to life: Mother Church rejoices daily when men are raised to life in the spirit. He indeed was dead in body, but they in mind. His visible death was visibly mourned; their invisible death is neither seen nor searched into. He sought for them whom he knew to be dead, he who was able to make them live. For had he not come to raise men from the dead, the Apostle would not have said: Awake, thou that sleepest, and arise from the dead, and Christ shall give thee light.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 657 (XVI Sunday after Trinity / XV after Pentecost, Lesson x)
+We are told of three dead persons who were visibly raised from the dead by the Lord, and thousands invisibly. But who knows how many he visibly raised from the dead? For not all the things that he did are recorded. John says on this subject: And there are also many other things which Jesus did, the which, if they should be written every one, I suppose that even the world itself could not contain the books that should be written. Therefore without a doubt many others were raised, but it is not without reason that these three are mentioned.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 657 (XVI Sunday after Trinity / XV after Pentecost, Lesson xi)
+For our Lord Jesus Christ wished the things that he did to be understood according to their spiritual as well as their material meaning. Neither did he work such a miracle merely for the miracle's sake; but so that his wondrous acts should be marvelled at by those who saw them, and truly understood by those who comprehended them. It is as though a man who could not read were to see a beautifully written manuscript. He would praise the ancient scribe, admiring the beauty of the characters; yet, not knowing what those characters represented nor what meaning lay hid in them, he would praise them with his eye, but not comprehend with his mind.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 657–658 (XVI Sunday after Trinity / XV after Pentecost, Lesson xii)
+But another man would both praise the craftsmanship and grasp the meaning: he indeed who could not only see what was manifest to all, but could also read the words; which a man who had not learned would not be able to do. So, likewise those who saw Christ's miracles and did not understand what meaning lay hid in them, nor what they revealed to those who, to a certain measure, did understand them, only marvelled at what was done, while others both marvelled at what was done and grasped the meaning. And we also should be like these last in the school of Christ.

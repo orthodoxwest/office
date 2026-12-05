@@ -230,3 +230,118 @@ R. After the order of Melchisedech.
 [collect-alternate]
 # SOURCE: Monastic Diurnal pp. 36*–37* (Common of a Confessor and Bishop, Another Collect)
 O Lord, we beseech thee, hear the prayers which we offer thee on the solemnity of blessed N., thy Bishop and Confessor: and by the interceding merits of him who worthily attained to serve thee, absolve us from all our sins.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 67* (Common of a Confessor and Bishop, Responsory i)
+R. Well done, good and faithful servant; thou hast been faithful over a few things, I will make thee ruler over many things: * Enter thou into the joy of thy Lord.
+V. Lord, thou deliveredst unto me five talents; behold, I have gained beside them five talents more.
+R. Enter thou into the joy of thy Lord.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 67* (Common of a Confessor and Bishop, Responsory ii)
+R. Behold a great priest, who in his days pleased God: * Therefore the Lord assured him by an oath that he would bless the nations in his seed.
+V. With him did he establish the blessing of all men, and the covenant, and made it rest upon his head.
+R. Therefore the Lord assured him by an oath that he would bless the nations in his seed.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 68* (Common of a Confessor and Bishop, Responsory iii)
+R. The Lord sware, and will not repent, * Thou art a priest for ever after the order of Melchisedech.
+V. The Lord said unto my Lord: Sit thou on my right hand.
+R. Thou art a priest for ever after the order of Melchisedech.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 68* (Common of a Confessor and Bishop, Responsory iv)
+R. Behold, an Israelite indeed, in whom is no guile: who, when he is tried, is found a great priest, * After the order of Melchisedech.
+V. An everlasting covenant made the Lord with him, and gave him a great priesthood.
+R. After the order of Melchisedech.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. After the order of Melchisedech.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 69* (Common of a Confessor and Bishop, Responsory v)
+R. I have found David my servant, with my holy oil have I anointed him: * My hand shall hold him fast.
+V. The enemy shall not be able to do him violence, the son of wickedness shall not hurt him.
+R. My hand shall hold him fast.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 69* (Common of a Confessor and Bishop, Responsory vi)
+R. I have laid help upon one that is mighty: I have exalted one chosen out of the people: * My hand shall hold him fast.
+V. I have found David my servant, with my holy oil have I anointed him.
+R. My hand shall hold him fast.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 69* (Common of a Confessor and Bishop, Responsory vii)
+R. This is he which wrought great wonders before God, and the whole earth is full of his teaching: * May he pray for all people, that their sins may be forgiven unto them.
+V. This is he which hated his life in this world, and is come unto life eternal.
+R. May he pray for all people, that their sins may be forgiven unto them.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 70* (Common of a Confessor and Bishop, Responsory viii)
+R. The Lord guided the righteous in right paths, and shewed him the kingdom of God, gave him knowledge of holy things, * Made him rich in his travels.
+V. Defended him from his enemies, and kept him safe from those that lay in wait.
+R. Made him rich in his travels.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Made him rich in his travels.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 71* (Common of a Confessor and Bishop, Responsory ix)
+R. The Lord loved him and adorned him: he clothed him with a robe of glory. * And at the gates of paradise he crowned him.
+V. The Lord put on him the breastplate of faith, and adorned him.
+R. And at the gates of paradise he crowned him.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 71* (Common of a Confessor and Bishop, Responsory x)
+R. Let your loins be girded about, and your lights burning in your hands: * And ye yourselves like unto men that wait for their lord, when he will return from the wedding.
+V. Watch, therefore, for ye know not what hour your Lord doth come.
+R. And ye yourselves like unto men that wait for their lord, when he will return from the wedding.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 72* (Common of a Confessor and Bishop, Responsory xi)
+R. Right meetly held in memory among men is this Saint, who hath passed into the joy of the angels, for in this pilgrimage his body only was on earth. * His thoughts and desires were turned towards that heavenly country.
+V. Being set free from the chains of the flesh, he rendered unto his Lord the talent that had been given to him with usury.
+R. His thoughts and desires were turned towards that heavenly country.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 72* (Common of a Confessor and Bishop, Responsory xii)
+R. The Lord chose thee for a priest unto himself, * To offer unto him the sacrifice of praise.
+V. Offer unto God thanksgiving, and pay thy vows unto the Most High.
+R. To offer unto him the sacrifice of praise.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. To offer unto him the sacrifice of praise.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 69* (Common of a Confessor and Bishop, Lesson v; Sermon by S. Maximus, Bishop, Hom. 59, 2 on S. Eusebius Vercelli)
+~Sermon by S. Maximus, Bishop, Hom. 59, 2 on S. Eusebius Vercelli
+It is vain to try to add to the praises of our blessed Father N., whose festival we are celebrating to-day; indeed the grace of his virtue should be declared in deeds rather than expounded in words. Scripture says, A wise son maketh a glad father; and how glorious a father will he be, who rejoices in the wisdom and devotion of so many sons. For in Christ Jesus he hath begotten us through the Gospel.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 69* (Common of a Confessor and Bishop, Lesson vi)
+Whatsoever may be found in this holy people of virtue and of grace, all these pure rivulets flow from him, as from a clear fountain. He was strong in the power of his chastity, he gloried in the hardships of abstinence, and he possessed a rare gentleness of manner, and so drew all men to love God; he excelled in the administration of his pontificate, and so he left many of his disciples as his successors in the priesthood.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 69* (Common of a Confessor and Bishop, Lesson vii)
+It is meet and fitting that on this day, which is made so joyful for us through our blessed Father N.'s entrance into Paradise, we should sing the verse of the proper Psalm, The righteous shall be had in everlasting remembrance. He is worthy to be held in the remembrance of men, who has attained unto the joy of Angels. The Word of God says, Judge none blessed before his death; which is as though to say, Praise him when life is ended, magnify him when he has finished his course.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 69*–70* (Common of a Confessor and Bishop, Lesson viii)
+There are two reasons why it is better to praise a man after his departure rather than while he is still living. As you praise the merits of his excellence and sanctity after his death, you will neither be influenced by flattery in praising him, nor will he who is praised be tempted to pride. Then praise him when the danger is over, and his praise is safe. Praise the skill of the sailors when the ship has reached harbour; praise the courage of the general when he is brought home in triumph.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 71* (Common of a Confessor and Bishop, Lesson ix; Homily by S. Gregory the Great, Hom. 9 on the Gospels)
+!Matt. 25:14
+Jesus spake this parable unto his disciples: The kingdom of heaven is as a man travelling into a far country, who called his own servants, and delivered unto them his goods.
+
+~Homily by S. Gregory the Great, Hom. 9 on the Gospels
+The Gospel Lesson urges us, beloved brethren, to examine ourselves carefully, in case we, who know ourselves to have received more than others in this world, should therefore receive a heavier sentence from the Maker of the world. For when the gifts are increased, the account of the gifts mounts up too. Therefore in proportion to the gift he has received, a man should be all the more prompt in serving God, and all the more humble, recognizing that he will be obliged to render an account of it.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 71* (Common of a Confessor and Bishop, Lesson x)
+Behold a man, travelling into a far country, who called his own servants, and gave talents to each of them to trade with. After a long time he cometh, and reckoneth with them. He rewarded the good workers well, for the profits they brought, but he condemned the servant who was too lazy to do good. Who is this man travelling into a far country? Is it not our Lord, who went away into heaven in that flesh which he had taken? For the earth is the natural place for the flesh, but it is, one might say, taken on a journey when it is brought into heaven by our Lord.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 71*–72* (Common of a Confessor and Bishop, Lesson xi)
+But this man travelling into a far country delivered unto his servants his goods; for he gave spiritual gifts to his faithful followers. And unto one he gave five talents, to another two, and to another one. Now there are five bodily senses: sight, hearing, taste, smell and touch. By the five talents, then, is expressed the gift of the five senses, that is, the knowledge of outward things. But work and understanding are designated by the two. Interior knowledge alone is to be understood by the one talent.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 72* (Common of a Confessor and Bishop, Lesson xii)
+Then he that had received the five talents went and gained other five talents; there are some men who, although they are unable to penetrate into interior and mystical things, have such great longing for the heavenly fatherland that they teach the truth wherever they can; from these exterior goods that they have received, they carry off a double number of talents; for while they keep themselves from the wantonness of the flesh, from earthly ambition, and from the concupiscence of the eyes, they also restrain other men from these things by their preaching. And there are some who, as though presented with two talents, lay hold on work and understanding; they understand the hidden meaning of inward things, and outwardly work miracles; since they preach to others both by their understanding and by their works, they carry off a double reward for their trading.

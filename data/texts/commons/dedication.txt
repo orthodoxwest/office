@@ -194,3 +194,119 @@ R. It is well founded on the solid rock.
 
 [chapter-terce]
 @use commons/dedication/chapter-lauds
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 97* (Common of the Dedication of a Church, Responsory i)
+R. When the temple was dedicated the people sang praises, * And sweet in their mouths was the sound.
+V. The Lord's house is established in the top of the mountains, and all nations shall flow unto it.
+R. And sweet in their mouths was the sound.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 97* (Common of the Dedication of a Church, Responsory ii)
+R. The Lord's house is established in the top of the mountains, and exalted above the hills: * And all nations shall flow unto it and say: Glory be to thee, O Lord.
+V. They shall doubtless come again with joy, and bring their sheaves with them.
+R. And all nations shall flow unto it and say: Glory be to thee, O Lord.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 97* (Common of the Dedication of a Church, Responsory iii)
+R. Bless, O Lord, this house which thou hast built for thy name: whosoever shall come into his house and pray, * Then hear thou from heaven thy dwelling place.
+V. O Lord, if thy people turn and pray before thee in this house.
+R. Then hear thou from heaven thy dwelling place.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 98* (Common of the Dedication of a Church, Responsory iv)
+R. How dreadful is this place: this is none other than the house of God, and this is the gate of heaven. * Surely the Lord is in this place, and I knew it not.
+V. Jacob dreamed, and behold a ladder set up on the earth, and the top of it reached to heaven: and behold the angels of God ascending and descending on it, and he said.
+R. Surely the Lord is in this place, and I knew it not.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Surely the Lord is in this place, and I knew it not.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 102* (Common of the Dedication of a Church, Lesson v)
+~Sermon by S. Augustine, Bishop, Sermon 229
+Beloved brethren, if, as we celebrate our Dedication Festival, we are ever striving in zeal and faithfulness, and are living in holiness and righteousness, then that which has gone into the building of this church is wholly fulfilled in our own spiritual temple. For he lied not who said, The temple of God is holy, which temple ye are; and again, Know ye not that your body is the temple of the Holy Ghost, which is in you?
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 102* (Common of the Dedication of a Church, Responsory v)
+R. If they pray towards this house, * Forgive the sin of thy people, O God, and teach them the good way wherein they should walk, and glorify thy Name in this place.
+V. Hear, O thou Shepherd of Israel, thou that leadest Joseph like a sheep, thou that sittest upon the Cherubyn.
+R. Forgive the sin of thy people, O God, and teach them the good way wherein they should walk, and glorify thy Name in this place.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 102* (Common of the Dedication of a Church, Lesson vi)
+We must recognize, beloved brethren, that it is by no merit of our own, but by the grace of God, that we have been found worthy to be made the temples of God. Therefore let us strive with all our might lest the Lord should find in his temple, that is, in ourselves, any thing that might offend the eyes of his Majesty. Let the tabernacle of our hearts be void of sin and full of virtues; shut to the devil and open unto Christ. So let us strive in such a manner that we may be able to open the gate of the kingdom of heaven with the keys of good works.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 102* (Common of the Dedication of a Church, Responsory vi)
+R. How dreadful is this place. * This is none other than the house of God, and this is the gate of heaven.
+V. This is the house of God, strongly builded, founded upon a sure rock.
+R. This is none other than the house of God, and this is the gate of heaven.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 102* (Common of the Dedication of a Church, Lesson vii)
+For as the gate of life is barred against us by evil works, as though with bolts and locks, so, without a doubt, is it opened unto us by means of good works. Therefore, beloved brethren, let each of you examine himself, and if he discover in himself any wound of sin, let him first purge his conscience with prayer, fasting and almsgiving; then let him draw near and receive the Holy Eucharist.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 102*-103* (Common of the Dedication of a Church, Responsory vii)
+R. And Jacob rose up early in the morning, and set up the stone for a pillar, and poured oil upon the top of it; and vowed a vow unto the Lord: * Surely this place is holy, and I knew it not.
+V. And Jacob awaked out of his sleep, and he said, Surely.
+R. Surely this place is holy, and I knew it not.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 103* (Common of the Dedication of a Church, Lesson viii)
+If, acknowledging his wickedness, he withdraw himself from the holy Altar, then will he obtain pardon through the loving-kindness of God. For whosoever exalteth himself shall be abased; and he that humbleth himself shall be exalted. As I said, then, he who, acknowledging his wickedness, voluntarily and humbly removes himself from the Church's Altar until he amend his life, need not have the least fear of being excommunicated from the heavenly and eternal Banquet.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 103* (Common of the Dedication of a Church, Responsory viii)
+R. How amiable are thy dwellings, thou Lord of hosts. My soul hath a desire and longing * To enter into thy courts, O Lord.
+V. They that dwell in thy house, O Lord, will be alway praising thee.
+R. To enter into thy courts, O Lord.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. To enter into thy courts, O Lord.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 104* (Common of the Dedication of a Church, Lesson ix)
+!Luke 19:1, 2
+Jesus entered and passed through Jericho. And behold, there was a man named Zacchæus, which was the chief among the publicans, and he was rich.
+
+~Homily by S. Ambrose, Bishop, Bk. 8 on Luke
+
+Zacchæus was small of stature, that is, exalted by no dignity of noble birth and poor in merit, like a nation of the Gentiles. When he heard of the coming of the Lord the Saviour, he was eager to behold him whom his own had not received. But no man sees Jesus without effort. No one can see Jesus while he stands firm upon the earth. And because he possessed not the prophets nor the law, but only the grace of nature, he climbed into a sycamore tree, doubtless erasing with his own footprints the vanity of the Jews, correcting also the errors of his past life: and therefore he received Jesus as his guest into the heart of his home.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 104* (Common of the Dedication of a Church, Responsory ix)
+R. My house shall be called the house of prayer, saith the Lord: in it every one that asketh receiveth; and he that seeketh, findeth. * And to him that knocketh, it shall be opened.
+V. Ask, and ye shall receive, seek, and ye shall find.
+R. And to him that knocketh, it shall be opened.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 105* (Common of the Dedication of a Church, Lesson x)
+And he did well to climb into the tree, that the good tree might produce good fruits, and that being cut off from the wild olive and grafted against nature into the good olive, he might be able to bring forth the fruit of the law. For the root was holy though the branches were useless, and the people of the gentiles passed beyond their unfruitful glory through faith in the resurrection as if by a kind of lifting up of the body.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 105* (Common of the Dedication of a Church, Responsory x)
+R. All thy walls shall be of stones most precious, * And the towers of Jerusalem shall be built up with jewels.
+V. The gates of Jerusalem shall be built of sapphire and emerald, and all her walls round about with stones most precious.
+R. And the towers of Jerusalem shall be built up with jewels.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 105* (Common of the Dedication of a Church, Lesson xi)
+Zacchæus therefore was in the sycamore tree; there was on the road a blind man. The one the Lord in his pity awaits, the other he ennobles with the honour of his abiding with him. The one he questions, intending to heal him. He invites himself, uninvited, to the other's house. For he knew his host's possessions to be rich, yet, although he had not yet heard the words of invitation, he had already seen his affection.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 105* (Common of the Dedication of a Church, Responsory xi)
+R. Blessed art thou, in the holy temple of thy glory, which hath been built * To the praise and glory of thy Name, O Lord.
+V. Blessed is that house which I have built.
+R. To the praise and glory of thy Name, O Lord.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 105* (Common of the Dedication of a Church, Lesson xii)
+Lest we should seem, being scornful of the poor, to have quickly abandoned the blind man and passed on to the rich, let us await him, for the Lord also waited for him. Let us question him for Christ also questioned him. As for us, let us ask because we do not know; but he, because he knows. Let us question him, that we may know whence he was cured: he questioned him, that in the one we, the many, might learn whence we deserve to see God. For he questioned him that we might believe that no one can be saved except him who makes confession.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 105* (Common of the Dedication of a Church, Responsory xii)
+R. I saw the Holy City, New Jerusalem, coming down from heaven, prepared as a bride adorned for her husband. * And I heard a great voice out of heaven, saying, Behold the tabernacle of God is with men, and he will dwell with them.
+V. And they shall be his people, and God himself shall be with them, and be their God.
+R. And I heard a great voice out of heaven, saying, Behold the tabernacle of God is with men, and he will dwell with them.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Behold the tabernacle of God is with men, and he will dwell with them.

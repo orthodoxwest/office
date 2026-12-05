@@ -208,6 +208,33 @@ CREATE TABLE IF NOT EXISTS seen (
             if n == 0 {
                 continue;
             }
+            // A reader counts under one build a day, the newest they reported: an app updated
+            // during the day moves its reader up from the build it opened on, as `offices` does,
+            // and a beacon from an older build after that counts under none.
+            if let Some((client, build)) = build_of(v) {
+                let prefix = format!("build:{client}:");
+                let others: Vec<String> = {
+                    let mut stmt = tx
+                        .prepare("SELECT scope FROM seen WHERE day = ? AND browser = ? AND scope LIKE ? AND scope != ?")
+                        .map_err(|e| e.to_string())?;
+                    let rows = stmt
+                        .query_map(params![day, hash.as_slice(), format!("{prefix}%"), v], |r| r.get::<_, String>(0))
+                        .map_err(|e| e.to_string())?;
+                    rows.collect::<Result<_, _>>().map_err(|e| e.to_string())?
+                };
+                let held = others.iter().filter_map(|s| build_of(s)).map(|(_, b)| b).max();
+                match held {
+                    Some(newer) if newer > build => continue,
+                    Some(older) => {
+                        tx.execute(
+                            "UPDATE totals SET users = users - 1 WHERE day = ? AND scope = ? AND users > 0",
+                            params![day, format!("{prefix}{older}")],
+                        )
+                        .map_err(|e| e.to_string())?;
+                    }
+                    None => {}
+                }
+            }
             add(v, 1)?;
             opened |= HOURS.contains(&v);
         }
@@ -1013,6 +1040,14 @@ mod tests {
         let rows = store.daily(jiff::Timestamp::now(), 1).unwrap();
         assert_eq!(rows[0].dimensions.get("build:android:2009"), Some(&1));
         assert_eq!(rows[0].dimensions.get("build:ios:2010"), Some(&1));
+        // An update during the day moves its reader up to the new build; a late beacon from the
+        // build it left (a process still running it) counts under none.
+        assert_eq!(post(a, "prime client:android", "2015"), StatusCode::NO_CONTENT);
+        assert_eq!(post(a, "sext client:android", "2009"), StatusCode::NO_CONTENT);
+        assert_eq!((sum("build:android:2009"), sum("build:android:2015")), (0, 1));
+        // A reader's builds on one app never touch another's, nor another reader's.
+        assert_eq!(post(c, "lauds client:android", "2012"), StatusCode::NO_CONTENT);
+        assert_eq!((sum("build:android:2012"), sum("build:android:2015"), sum("build:ios:2010")), (1, 1, 1));
     }
 
     // Safari erases a page's storage after seven days without a visit, so a weekly reader's page

@@ -13,3 +13,40 @@ Master, * we have toiled all the night, and have taken nothing: nevertheless, at
 [magnificat-antiphon-first]
 # SOURCE: Antiphons on the Magnificat for Saturday Vespers Throughout the Year.docx, p. 1 (Prævaluit David)
 So David prevailed * over the Philistine with a sling and a stone, in the Name of the Lord.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, pp. 559-560 (III Sunday after Trinity / IV after Pentecost, Lesson v)
+~Sermon by S. Augustine, Bishop, Appendix, Sermon 37 on the Old Testament
+The children of Israel faced their enemies for forty days. These forty days, by reason of the four seasons, and the four quarters of the earth, signify this present life, in which the Christian people do not cease to fight against Goliath or his army, that is, against the devil and his angels. Nor would they have been able to gain the victory, had not Christ, the true David, come down with his staff, that is, the mystery of the cross.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 559-560 (III Sunday after Trinity / IV after Pentecost, Lesson vi)
+For before the coming of Christ, beloved brethren, the devil was at large. When Christ came, he did to him what is described in the Gospel: No-one can enter into a strong man's house, and spoil his goods, except he first bind the strong man. Therefore Christ came and bound the devil. Someone may say, If he has been bound, why is he still so powerful? It is true, beloved brethren, that he has great power, but it is only exercised over the luke-warm and careless and those who do not fear God in truth.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 559-560 (III Sunday after Trinity / IV after Pentecost, Lesson vii)
+For he is bound like a chained-up dog, and cannot bite anyone, except him who goes up to him with a fatal recklessness. Now consider, brethren, how foolish that man is who is bitten by a chained-up dog. Do not wish to go over to him through your worldly lusts and desires, and then he will not dare to come near you. He may bark, he may strain at the leash; but he can in no wise bite, unless you permit it. It is by persuasion, not compulsion, that he does harm; he seeks, but he does not force, our consent.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 559-560 (III Sunday after Trinity / IV after Pentecost, Lesson viii)
+Therefore David came, and he found the Jewish people battling against the devil; and since there was no man who would dare to engage him in single combat, David, as a figure of Christ, went forth to battle, took his staff in his hand, and drew near to Goliath. Then was truly enacted under a figure what was fulfilled in our Lord Jesus Christ. For Christ, the true David, when about to join battle with the spiritual Goliath, that is, with the devil, carried his cross. Behold, brethren, where David smote Goliath: it was in his forehead, where the sign of the cross was lacking. Just as the staff was a type of the cross, so also was that stone by which Goliath was smitten a type of Christ the Lord.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, pp. 640-641 (V Sunday after Trinity / IV after Pentecost, Lesson ix)
+!Luke 5:1
+As the people pressed upon Jesus to hear the word of God, he stood by the lake of Gennesaret.
+
+~Homily by S. Ambrose, Bishop, Bk. 4 on Luke Ch. 5
+When the Lord bestowed his manifold healing on so many people, neither time nor place could keep back the crowds that pressed upon him, seeking to be healed. Evening fell; they still followed him: he came to the shore of the lake; they still surged on: and therefore he entered into Peter's ship. This is that ship, which, according to Matthew, was yet tossed about, but according to Luke, it was full of fishes: thus we may learn that at first the Church suffered storms, but was afterwards filled with souls.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, pp. 640-641 (V Sunday after Trinity / IV after Pentecost, Lesson x)
+For the fishes are the men who swim through this life. In Matthew's account Christ sleeps in the midst of his disciples: in Luke's he gives commands. For in the hearts of the lukewarm he sleeps: in the perfect he watches. That ship is not tossed which is steered by wisdom; unfaithfulness is not on board, the wind of faith fills its sails. How could it be tossed, when he on whom the Church is founded is in command? A storm arises where there is littleness of faith: here there is safety, where there is perfect love.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 640-641 (V Sunday after Trinity / IV after Pentecost, Lesson xi)
+And if others are told to let down their nets, yet to Peter alone is it said, Launch out into the deep; that is, into the depths of doctrine. For what is more profound than to discern the depths of the riches of God, to know the Son of God, and to make profession of the Divine generation? Although the human mind cannot comprehend this by reasoning, yet it can be grasped by profound faith.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 640-641 (V Sunday after Trinity / IV after Pentecost, Lesson xii)
+For although I am not to know how he was born, yet am I not to be in ignorance of the fact that he was born. I know not the manner of his generation, but I acknowledge the Author of that generation. We were not present when he was born Son of God the Father, but we were present when he was declared Son of God the Father. If we believe not God, whom shall we believe? For all that we believe, we believe either through sight or through hearing: sight often fails, but faith cometh by hearing.

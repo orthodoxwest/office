@@ -187,3 +187,120 @@ Amen.
 [collect-alternate]
 # SOURCE: Monastic Diurnal p. 23* (Common of One Martyr out of Paschaltide, For a Martyr not a Bishop, Another Collect)
 Grant, we beseech thee, Almighty God: that by the intercession of blessed N., thy Martyr, our bodies may be delivered from all adversities, and our minds be cleansed from every evil thought.
+
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 44* (Common of One Martyr out of Paschaltide, Responsory i)
+R. This is a Martyr who strove for his Master's precepts, even unto death, and feared not the words of evil men: * Forasmuch as he was stablished on a sure foundation.
+V. This is he which hated his life in this world, and is come unto life eternal.
+R. Forasmuch as he was stablished on a sure foundation.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 45* (Common of One Martyr out of Paschaltide, Responsory ii)
+R. The righteous shall grow as the lily, * And he shall flourish in the presence of the Lord for ever.
+V. Such as are planted in the house of the Lord shall flourish in the courts of the house of our God.
+R. And he shall flourish in the presence of the Lord for ever.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 45* (Common of One Martyr out of Paschaltide, Responsory iii)
+R. This is he which knew righteousness and saw great wonders, and made his prayer unto the Most High: * And he is numbered among the Saints.
+V. This is he which hated his life in this world, and is come unto life eternal.
+R. And he is numbered among the Saints.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 45* (Common of One Martyr out of Paschaltide, Responsory iv)
+R. He hath set a crown upon my head, and hath clothed me with a garment of salvation. * That I might vanquish the heathen and all enemies.
+V. Plead thou my cause, O Lord, with them that strive with me, and fight thou against them that fight against me. Lay hand upon the shield and buckler, and stand up to help me.
+R. That I might vanquish the heathen and all enemies.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. That I might vanquish the heathen and all enemies.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 46* (Common of One Martyr out of Paschaltide, Responsory v)
+R. The Lord made him honourable, defended him from his enemies, and kept him safe from those that lay in wait. * And gave him perpetual glory.
+V. He went down with him into the pit, and left him not in bonds.
+R. And gave him perpetual glory.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 47* (Common of One Martyr out of Paschaltide, Responsory vi)
+R. O Lord, thou hast given him his heart's desire. * And hast not denied him the request of his lips.
+V. For thou hast prevented him with the blessings of goodness, thou hast set upon his head a crown of pure gold.
+R. And hast not denied him the request of his lips.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 47* (Common of One Martyr out of Paschaltide, Responsory vii)
+R. The Lord clothed him with a robe of glory: * And set upon his head a crown of pure gold.
+V. With the bread of life and understanding shall the Lord feed him, and give him the water of wisdom to drink.
+R. And set upon his head a crown of pure gold.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 47* (Common of One Martyr out of Paschaltide, Responsory viii)
+R. Thou hast set upon his head, O Lord, a crown of pure gold. * He asked life of thee, and thou gavest him a long life, even for ever and ever.
+V. Thou hast given him his heart's desire, and hast not denied the request of his lips.
+R. He asked life of thee, and thou gavest him a long life, even for ever and ever.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. He asked life of thee, and thou gavest him a long life, even for ever and ever.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 49* (Common of One Martyr out of Paschaltide, Responsory ix)
+R. A crown of gold upon his head, * Wherein is engraved holiness, an ornament of honour, a costly work.
+V. For thou hast prevented him with the blessings of goodness, thou hast set upon his head a crown of pure gold.
+R. Wherein is engraved holiness, an ornament of honour, a costly work.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 49* (Common of One Martyr out of Paschaltide, Responsory x)
+R. This is a true Martyr, who shed his blood for Christ's name: * Who feared not the threats of the judges, nor sought to be great with worldly glory, but pressed on into the kingdom of heaven.
+V. The Lord guided the righteous in right paths, and shewed him the kingdom of God.
+R. Who feared not the threats of the judges, nor sought to be great with worldly glory, but pressed on into the kingdom of heaven.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 49* (Common of One Martyr out of Paschaltide, Responsory xi)
+R. Thou hast crowned him with glory and honour, O Lord, and madest him to have dominion of the works of thy hands. * Thou hast put all things in subjection under his feet.
+V. For thou hast prevented him with the blessings of goodness, thou hast set upon his head a crown of pure gold.
+R. Thou hast put all things in subjection under his feet.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 50* (Common of One Martyr out of Paschaltide, Responsory xii)
+R. Blessed is the man that endureth temptation, for when he is tried he shall receive the crown of life, * Which the Lord hath promised to them that love him.
+V. He shall receive the blessing from the Lord, and righteousness from the God of his salvation.
+R. Which the Lord hath promised to them that love him.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Which the Lord hath promised to them that love him.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 46* (Common of One Martyr out of Paschaltide, Lesson v)
+~Sermon by S. Augustine, Bishop, Serm. on One Martyr.
+The day comes round again for our celebration of the triumph of the blessed Martyr N.; and the Church, while rejoicing in his glory, urges us to follow in his footsteps: if we share in his sufferings, we shall also share in his glory. In his glorious contest there are two points that are especially worthy of note: namely, the callous brutality of his tormentors, and the unconquerable patience of the Martyr. The brutality of his tormentors, that we may abhor it; the patience of the Martyr, that we may imitate it. Hear the Psalmist crying out against his persecutors: Fret not thyself because of the ungodly, for they shall soon be cut down like the grass.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 46*-47* (Common of One Martyr out of Paschaltide, Lesson vi)
+Hear the Apostle urging the shield of patience against adversaries: Ye have need of patience, that ye might receive the promise. So the patience of the blessed Martyr has been crowned: the tormentor with his illicit malice has been delivered unto everlasting torture. Mindful of this during his contest, the glorious athlete of Christ had no dread of bonds, endured the shame, underwent derision, feared not the scourges, and each affliction that he underwent for Christ before he died was an offering of himself to Christ in sacrifice.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 47* (Common of One Martyr out of Paschaltide, Lesson vii)
+He received the Apostle's cup of doctrine, drank deep, and absorbed: For I reckon that the sufferings of this present time are not worthy to be compared with the glory that shall be revealed in us; and, For our light affliction, which is but for a moment, worketh for us a far more exceeding and eternal weight of glory. In love with this promise, he rose above earthly things, and was moved beyond words by the sweet foretaste of heavenly bliss, crying out with the Psalmist: Whom have I in heaven but thee: and there is none upon earth that I desire in comparison of thee. My flesh and my heart faileth, but God is the strength of my heart, and my portion for ever.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 47* (Common of One Martyr out of Paschaltide, Lesson viii)
+He contemplated—that is, in so far as human weakness can contemplate the mysteries of eternity with the mind's eye—the great joy of the celestial city; and finding no words to express it, he cried in wonder: What have I in heaven? As much as to say: It is beyond my power, beyond my means of expression, it transcends my understanding—the grace, the glory, the heavenly beauty, hidden far from the provoking of men, in the face of Jesus Christ our Lord, who shall change our vile body, that it may be fashioned like unto his glorious body. While contemplating this perfect freedom he shrank from no danger, he dreaded no torment; and if he could have died a thousand deaths he would still have counted them as nothing in proportion to his reward.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, pp. 48*-49* (Common of One Martyr out of Paschaltide, Lesson ix)
+!Luke 14:26
+Jesus said unto the multitudes: If any man come to me, and hate not his father, and mother, and wife, and children, and brethren, and sisters, yea, and his own life also, he cannot be my disciple.
+
+~Homily by S. Gregory the Great, Hom. 37 on the Gospels
+
+When we consider the magnitude, beloved brethren, of the things that are promised us in heaven, all things on earth seem worthless in our sight. Worldly wealth, compared with heavenly joy, is not a help but a burden. Our life in time, compared with life everlasting, should be called death rather than life. Is not its daily failing, tending to final corruption, nothing but a lingering death?
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 49* (Common of One Martyr out of Paschaltide, Lesson x)
+What tongue can tell, or who has sufficient understanding to comprehend, the fulness of joy in the heavenly city, the joys of mingling with the choirs of Angels, of standing with the blessed spirits before the glory of the Creator, beholding God face to face, seeing light inexhaustible, having no fear of death, rejoicing in the reward of eternal incorruption?
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 49* (Common of One Martyr out of Paschaltide, Lesson xi)
+Our souls are aflame as we hear of these things, and even here and now we long to stand there, where we hope to rejoice for ever. But it is only by great effort that we can attain unto such great reward. Whence Paul, that illustrious preacher, said: He is not crowned unless he strive lawfully. The greatness of the reward delights our mind, but let not the strife of battle discourage us. Truth himself says to those who come to him: If any man come to me, and hate not his father, and mother, and wife, and children, and brethren, and sisters, yea, and his own life also, he cannot be my disciple.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 50* (Common of One Martyr out of Paschaltide, Lesson xii)
+But it may be asked, How is it that we are told to hate our parents and blood relations, and yet we are ordered to love our enemies? And indeed, Truth, in referring to a wife, says. What God hath joined together, let no man put asunder. And Paul says, Husbands, love your wives, even as Christ also loved the Church. Behold, the disciple exhorts love of a wife, while the Master says, If any man hate not his wife, he cannot be my disciple. Surely the Judge shall not say one thing and his crier another? Is it possible to love and hate at one and the same time? If we weigh carefully the meaning of the commandment, by discretion we shall be able to do both. Let us love wife and kindred in so far as they are in sympathy with our way of life: let us shun them with hatred and avoid them, if we find them to be in opposition to the way of God.

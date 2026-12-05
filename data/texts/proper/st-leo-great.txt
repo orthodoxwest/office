@@ -111,3 +111,7 @@
 [collect]
 # SOURCE: Monastic Diurnal p. 510 (April 11, St Leo the Great, Collect)
 O Lord, we beseech thee, hear the prayers which we offer thee on the solemnity of blessed Leo, thy Bishop and Confessor: and by the interceding merits of him who worthily attained to serve thee, absolve us from all our sins.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 788-789 (S. Leo the Great, Lesson iii)
+Leo was an Etruscan, and governed the Church at the time that Attila, king of the Huns, surnamed the Scourge of God, invaded Italy, captured and burned Aquileia, and made preparations for attacking Rome. Leo went to meet him; and with divinely inspired words persuaded him to withdraw. On returning to Rome Leo was received amidst universal rejoicings. A short while later, when Genseric invaded Rome he refrained from fire, shame and slaughter by reason of the same power of eloquence. When Leo perceived that the Church was attacked by numerous heresies, and in particular by the Nestorian and Eutychian heresies, he summoned the Council of Chalcedon; it was attended by six hundred and thirty bishops, and Eutyches, Dioscorus and Nestorius were condemned, the latter for the second time; Leo confirmed the decrees of the Council by his authority. He restored many holy temples, and built a monastery near the Basilica of S. Peter. After these and many other illustrious works, and after producing many holy and lucid writings, he fell asleep in the Lord on November 10, in the twenty-first year of his pontificate.

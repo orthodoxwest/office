@@ -107,3 +107,10 @@
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[collect]
+@use commons/confessor-doctor/collect
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 816-817 (S. Gregory Nazianzen, Lesson iii)
+Gregory Nazianzen, a Cappadocian nobleman, received the name, Theologian, on account of his unique knowledge of the sacred writings. Brought up with S. Basil and versed in every branch of learning, he devoted himself to the study of Holy Scripture. He was first made Bishop of Sasima, and next governed the Church in Nazianzen. He was then summoned to Constantinople to rule the Church there. He purged the state from its heresies and brought it back to the Catholic Faith. But because it was his duty to win all to the love of it, he incurred the hatred of many. Whereupon, since this led to a quarrel among the bishops, of his own free will he resigned his bishopric, taking upon himself the words of the prophet: If such a storm has been raised on my account, cast me into the sea, that you may cease to be so tossed about. He returned to Nazianzen, and since he had placed Eulalius over that Church, he betook himself wholly to prayer and the study of sacred subjects. He wrote many noble books steeped in prayer and hymns, and he was an eager champion of the consubstantiality of the Son. In the reign of Theodosius, worn out by old age, his soul took its flight to the life celestial.

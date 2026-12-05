@@ -1,3 +1,98 @@
 [magnificat-antiphon-first]
 # SOURCE: Antiphons on the Magnificat for Saturday Vespers Throughout the Year.docx, p. 7 (Adaperiat Dominus)
 The Lord open your hearts * in his law and commandments; and may the Lord our God send you peace.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 551 (Sundays in October, Responsory i)
+R. The Lord open your hearts in his law and commandments, and send you peace: * May he grant you salvation, and redeem you out of all evil.
+V. The Lord hear your prayers, and be at one with you, and never forsake you in time of trouble.
+R. May he grant you salvation, and redeem you out of all evil.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 551–552 (Sundays in October, Responsory ii)
+R. The Lord hear your prayers, and be at one with you, and never forsake you in time of trouble, * Even he the Lord our God.
+V. Give you all an heart to serve him and to do his will.
+R. Even he the Lord our God.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 552 (Sundays in October, Responsory iii)
+R. Our enemies are gathered together, and make their boast of their own strength: destroy their might, O Lord, and scatter them: * Let them know that there is none other that fighteth for us, but only thou, O God.
+V. Scatter them abroad among the people, and put them down, O Lord our defence.
+R. Let them know that there is none other that fighteth for us, but only thou, O God.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 552 (Sundays in October, Responsory iv)
+R. Judas said unto Simon his brother: Choose thee out men, and go and deliver thy brethren that are in Galilee, for I and Jonathan my brother will go into the country of Gilead: * As the will of God is in heaven, so let him do.
+V. Arm yourselves, and be valiant men, and see that ye be in readiness: for it is better for us to die in battle, than to behold the calamities of our people and our sanctuary.
+R. As the will of God is in heaven, so let him do.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. As the will of God is in heaven, so let him do.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 552 (Sundays in October, Responsory v)
+R. Fear ye not their multitude, neither be ye afraid of their assault. * Now therefore let us cry unto heaven, if peradventure the Lord will have mercy upon us.
+V. Remember how our fathers were delivered in the Red Sea, when Pharaoh pursued them with an army.
+R. Now therefore let us cry unto heaven, if peradventure the Lord will have mercy upon us.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 552 (Sundays in October, Responsory vi)
+R. The heathen are assembled together against us to destroy us, neither know we what we should do: * Our eyes wait upon thee, O Lord God, lest we perish from the right way.
+V. What things they imagine against us, thou knowest. How shall we be able to stand against them, except thou, O God, be our Help?
+R. Our eyes wait upon thee, O Lord God, lest we perish from the right way.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 552 (Sundays in October, Responsory vii)
+R. Thine, O Lord, is the greatness, and the power. Thine is the kingdom, O Lord, and thou art exalted as head above all. * Give peace in our time, O Lord.
+V. O Lord, Lord God, Creator of all things, who art fearful and strong, and righteous and merciful.
+R. Give peace in our time, O Lord.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 552 (Sundays in October, Responsory viii)
+R. They decked the forefront of the temple with crowns of gold, and dedicated the altar unto the Lord: * And there was very great gladness among the people.
+V. They praised the Lord with psalms and thanksgivings.
+R. And there was very great gladness among the people.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And there was very great gladness among the people.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 552 (Sundays in October, Responsory ix)
+R. The sun shone upon the shields of gold, the mountains glistered therewith, * The king's army being spread upon the high mountains.
+V. For the army was very great and mighty. Then Judas and his host drew near, and entered into battle.
+R. The king's army being spread upon the high mountains.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 552–553 (Sundays in October, Responsory x)
+R. They praised the Lord with psalms and thanksgivings, * Who had done so great things for Israel, and given them the victory, the Lord Almighty.
+V. They decked the forefront of the temple with crowns of gold, and dedicated the altar unto the Lord.
+R. Who had done so great things for Israel, and given them the victory, the Lord Almighty.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 553 (Sundays in October, Responsory xi)
+R. This is a lover of the brethren, and of the people of Israel: * Who prayeth much for the people and for the holy city, Jerusalem.
+V. There appeared a man most kind to all his people.
+R. Who prayeth much for the people and for the holy city, Jerusalem.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 553 (Sundays in October, Responsory xii)
+R. One Seraph cried unto another, and said, * Holy, holy, holy, is the Lord of hosts: the whole earth is full of his glory.
+V. There are Three that bear record in heaven, the Father, the Word, and the Holy Ghost, and these Three are One.
+R. Holy, holy, holy, is the Lord of hosts: the whole earth is full of his glory.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. The whole earth is full of his glory.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 595–596 (I Sunday in October, Lesson v)
+~From the Book of Offices by S. Ambrose, Bishop, Bk. 1, Ch. 40
+Perchance military glory may have such a hold over some people that they consider that there is no strength to be compared with that of the warrior; and that I have therefore digressed to other topics, since this strength is lacking in our case. How valiant was Joshua the son of Nun, who in one battle overthrew five kings together with their people. Then, when he made war at Gibeon and feared that the oncoming night might hinder the victory, he cried out, mighty in faith and strength of mind, Sun, stand thou still. And the sun stood still until the victory was gained. Gideon with three hundred men triumphed over a great army and a mighty host. The youthful Jonathan showed great valour in battle.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 596 (I Sunday in October, Lesson vi)
+What shall I say of the Maccabees? But let me first tell you of their fathers. When they were prepared to fight for the temple of God and for their rights, by a wicked trick of the enemy they were attacked on the sabbath, and they chose rather to offer their unarmed bodies to be slain, than to fight back and thus violate the sabbath; therefore they all went gladly to their death. But the Maccabees thought over these things and realized that the whole nation might perish by following this example: therefore they decided that if the enemy should attack them, even though it were the sabbath, then they would avenge the murder of their innocent brethren. Whence afterwards, when Antiochus was enraged and made war through his generals, Lysias, Nicanor and Gorgias, he was utterly defeated with all his power, together with his eastern and Assyrian forces, so that forty eight thousand men were overthrown by three thousand.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 596 (I Sunday in October, Lesson vii)
+Think of the valour of one soldier of Judas Maccabeus. For Eleazar, perceiving that one of the elephants, armed with the royal harness, was higher than all the rest, and supposing that the king was upon him, rushed into the midst of the legion. Throwing away his shield, he slew the enemy with both hands, until he reached the beast, and creeping under it, thrust his sword in from underneath, and slew it: whereupon the elephant fell down upon him, and there he died.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 596 (I Sunday in October, Lesson viii)
+How great was the valour of such a soul! First, that he feared not death; secondly, that, encompassed by enemy legions on all sides, he let himself be carried away into their surging ranks so that he could penetrate to their midst, and, all the fiercer in that he despised death, flinging away his shield, he fought with both hands until he reached and pushed his way under the great bulk of the wounded beast: that there beneath it he might strike a more deadly blow; falling with it rather than crushed by it, he was buried in his triumph.

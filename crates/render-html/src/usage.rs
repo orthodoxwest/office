@@ -84,8 +84,8 @@ pub struct UsageBuild {
     /// The day it was first counted ("Nov 23"), or "by Nov 1" when it was already counted on the
     /// first day the report reads.
     pub first: String,
-    /// The share of the client's readers over the last seven completed days on it or a newer
-    /// build ("64%"), and its bar, 0–100.
+    /// The share of the client's readers on the report's builds day (`UsageData::builds_day`) on
+    /// it or a newer build ("64%", or "5 of 12" at a few readers), and its bar, 0–100.
     pub now: String,
     pub width: String,
     /// Days from its first day to the first completed day half, and nine in ten, of the client's
@@ -100,7 +100,9 @@ pub struct UsageBuild {
 pub struct UsageBuilds {
     pub name: String,
     pub builds: Vec<UsageBuild>,
-    /// Builds older than any that reports, as the share of the last seven days' readers.
+    /// On the same day, readers on numbered builds older than every row ("12%"), and on builds
+    /// too old to say their number; each empty when none.
+    pub earlier: String,
     pub older: String,
 }
 
@@ -228,6 +230,8 @@ pub struct UsageData {
     pub hours: Vec<String>,
     /// Each native app's builds, newest first; empty until a build reports.
     pub builds: Vec<UsageBuilds>,
+    /// The completed day the builds' shares are read from ("Dec 2"); empty when none had a reader.
+    pub builds_day: String,
     /// The newest days, then the rest of the window.
     pub rows: Vec<UsageDay>,
     pub more_rows: Vec<UsageDay>,
@@ -392,7 +396,7 @@ pub fn usage_data(
     d.clients = clients(&all, corrections.released, &year);
     breakdowns(&mut d, &all, window, &year);
     habits(&mut d, &all, window);
-    d.builds = builds(&all, window, &year);
+    (d.builds_day, d.builds) = builds(&all, window, &year);
     for (day, why) in corrections.test_days {
         if window.iter().any(|r| r.day == *day) {
             d.corrections.push(format!("{}: {why}. The day is shown, but left out of every average, share and scale.", label(day)));
@@ -758,20 +762,25 @@ const BUILD_ROWS: usize = 6;
 /// a correction merged at master's Nth commit is in every build numbered N or more (see
 /// `presentation::usage::BUILD_HEADER`). A day's share of a build is the app's readers that day
 /// on it or a newer one, against all the app's readers, so builds too old to say their number
-/// count below every build.
-fn builds(all: &[UsageDay], window: &[UsageDay], year: &str) -> Vec<UsageBuilds> {
+/// count below every build. Every share in the table, and the readers on earlier or unnumbered
+/// builds beneath it, is read from the same day: the last completed one the report counts. So the
+/// rows only fall going down, and the oldest row's share, the earlier builds' and the unnumbered
+/// ones' make the whole.
+fn builds(all: &[UsageDay], window: &[UsageDay], year: &str) -> (String, Vec<UsageBuilds>) {
     let counts = |row: &UsageDay, client: &str| -> Vec<(u32, i64)> {
         row.dimensions
             .iter()
             .filter_map(|(k, &n)| presentation::usage::build_of(k).filter(|(c, _)| *c == client).map(|(_, b)| (b, n)))
             .collect()
     };
-    let completed = all.get(1..).unwrap_or_default();
-    let week: Vec<&UsageDay> = completed.iter().take(7).filter(|r| !r.excluded).collect();
-    CLIENT_NAMES
+    let readers = |row: &UsageDay, client: &str| dim(row, &format!("client:{client}")).max(counts(row, client).iter().map(|c| c.1).sum());
+    // The day the shares are read from: the newest completed day in the last week that counts
+    // and had an app's reader.
+    let day = all.iter().skip(1).take(7).find(|r| !r.excluded && CLIENT_NAMES.iter().any(|(c, _)| readers(r, c) > 0));
+    let apps = CLIENT_NAMES
         .iter()
         .filter_map(|(client, name)| {
-            let readers = |row: &UsageDay| dim(row, &format!("client:{client}")).max(counts(row, client).iter().map(|c| c.1).sum());
+            let readers = |row: &UsageDay| readers(row, client);
             let on_or_after = |row: &UsageDay, build: u32| counts(row, client).iter().filter(|c| c.0 >= build).map(|c| c.1).sum::<i64>();
             let mut shown: Vec<u32> = window.iter().flat_map(|r| counts(r, client)).filter(|c| c.1 > 0).map(|c| c.0).collect();
             shown.sort_unstable_by(|a, b| b.cmp(a));
@@ -780,10 +789,11 @@ fn builds(all: &[UsageDay], window: &[UsageDay], year: &str) -> Vec<UsageBuilds>
             if shown.is_empty() {
                 return None;
             }
-            let week_readers: i64 = week.iter().map(|r| readers(r)).sum();
-            let builds = shown
-                .into_iter()
-                .map(|build| {
+            let of = day.map_or(0, readers);
+            let share = |part: i64| if of > 0 { small_share(part, of) } else { String::new() };
+            let builds: Vec<UsageBuild> = shown
+                .iter()
+                .map(|&build| {
                     // Oldest first, from the day it was first counted.
                     let first = all.iter().rposition(|r| counts(r, client).iter().any(|c| c.0 == build && c.1 > 0)).unwrap_or(0);
                     let edge = first + 1 == all.len();
@@ -803,25 +813,28 @@ fn builds(all: &[UsageDay], window: &[UsageDay], year: &str) -> Vec<UsageBuilds>
                                 n => format!("{n} days"),
                             })
                     };
-                    let on: i64 = week.iter().map(|r| on_or_after(r, build)).sum();
+                    let on = day.map_or(0, |r| on_or_after(r, build));
                     UsageBuild {
                         build,
                         first: if edge { format!("by {}", date_label(&all[first].day, year)) } else { date_label(&all[first].day, year) },
-                        now: if week_readers > 0 { percent(on, week_readers) } else { String::new() },
-                        width: format_float((100.0 * on as f64 / week_readers.max(1) as f64).round()),
+                        now: share(on),
+                        width: format_float((100.0 * on as f64 / of.max(1) as f64).round()),
                         half: reached(5),
                         most: reached(9),
                     }
                 })
                 .collect();
-            let reporting: i64 = week.iter().map(|r| counts(r, client).iter().map(|c| c.1).sum::<i64>()).sum();
+            let reporting = day.map_or(0, |r| counts(r, client).iter().map(|c| c.1).sum::<i64>());
+            let oldest = shown.last().map_or(0, |&b| day.map_or(0, |r| on_or_after(r, b)));
             Some(UsageBuilds {
                 name: name.to_string(),
                 builds,
-                older: if week_readers > 0 { percent(week_readers - reporting, week_readers) } else { String::new() },
+                earlier: if reporting > oldest { share(reporting - oldest) } else { String::new() },
+                older: if of > reporting { share(of - reporting) } else { String::new() },
             })
         })
-        .collect()
+        .collect();
+    (day.map_or(String::new(), |r| date_label(&r.day, year)), apps)
 }
 
 /// What the window's readers opened, and the settings they read with.
@@ -1098,27 +1111,69 @@ mod tests {
     // the record begins; a few readers keep a build too old to say its number.
     #[test]
     fn app_builds_say_how_soon_readers_had_them() {
-        let builds: [(i64, i64); 10] = [(9, 0), (9, 0), (8, 0), (6, 2), (4, 4), (2, 6), (0, 8), (0, 8), (0, 8), (0, 8)];
-        let rows = days(10, &[10; 9])
+        let builds: [(i64, i64); 10] = [(19, 0), (18, 0), (16, 0), (12, 4), (8, 8), (4, 12), (0, 16), (0, 16), (0, 16), (0, 16)];
+        let rows = days(20, &[20; 9])
             .into_iter()
             .zip(builds)
             .map(|(r, (new, old))| {
-                let mut dims = vec![("client:android", 10)];
+                let mut dims = vec![("client:android", 20)];
                 dims.extend([("build:android:105", new), ("build:android:100", old)].into_iter().filter(|d| d.1 > 0));
                 with(r, &dims)
             })
             .collect();
         let d = data(rows, 30, "2026-09-01");
         assert_eq!(d.builds.len(), 1, "iOS reported no build");
+        assert_eq!(d.builds_day, "Oct 5");
         let app = &d.builds[0];
         assert_eq!(app.name, "Android app");
         let shown: Vec<_> =
             app.builds.iter().map(|b| (b.build, b.first.as_str(), b.now.as_str(), b.half.as_str(), b.most.as_str())).collect();
-        assert_eq!(shown, [(105, "Oct 1", "41%", "2 days", "4 days"), (100, "by Sep 27", "81%", "", "")]);
-        // 13 of the week's 70 readers said no build.
-        assert_eq!(app.older, "19%");
+        // Every share is yesterday's: 18 of its 20 readers were on 105, and on 100 or newer.
+        assert_eq!(shown, [(105, "Oct 1", "90%", "2 days", "4 days"), (100, "by Sep 27", "90%", "", "")]);
+        // The other 2 said no build; none had a numbered build older than 100.
+        assert_eq!((app.earlier.as_str(), app.older.as_str()), ("", "10%"));
         let html = crate::Pages::new(|name| crate::links::static_url(name, "test")).unwrap().usage(&d).unwrap();
         assert!(html.contains("App builds") && html.contains("<caption>Android app</caption>"), "{html}");
+        assert!(html.contains("readers on Oct 5 on it or a newer one"), "{html}");
+    }
+
+    // A build first counted in the middle of the week is read on the same day as the readers who
+    // cannot say their build, so the two never add to more than every reader; and a newer row's
+    // share is never above an older one's.
+    #[test]
+    fn app_build_shares_are_read_from_one_day() {
+        // iOS readers: 30 a day. Builds began reporting two days ago; yesterday 9 had 207 and one
+        // each 201 to 206, today 5 more have 208.
+        let rows: Vec<UsageDay> = days(30, &[30; 9])
+            .into_iter()
+            .enumerate()
+            .map(|(i, r)| {
+                let mut dims = vec![("client:ios", 30)];
+                match i {
+                    0 => dims.extend([("build:ios:208", 5), ("build:ios:207", 9)]),
+                    1 => dims.extend([
+                        ("build:ios:207", 9),
+                        ("build:ios:206", 1),
+                        ("build:ios:205", 1),
+                        ("build:ios:204", 1),
+                        ("build:ios:203", 1),
+                        ("build:ios:202", 1),
+                        ("build:ios:201", 1),
+                    ]),
+                    2 => dims.extend([("build:ios:207", 3)]),
+                    _ => {}
+                }
+                with(r, &dims)
+            })
+            .collect();
+        let d = data(rows, 30, "2026-09-01");
+        let app = &d.builds[0];
+        assert_eq!(app.name, "iOS app");
+        let shown: Vec<_> = app.builds.iter().map(|b| (b.build, b.now.as_str())).collect();
+        // 208 came today: nobody had it, or anything newer, yesterday.
+        assert_eq!(shown, [(208, "0%"), (207, "30%"), (206, "33%"), (205, "37%"), (204, "40%"), (203, "43%")]);
+        // 202 and 201 fall below the rows; 15 of 30 could not say.
+        assert_eq!((app.earlier.as_str(), app.older.as_str()), ("7%", "50%"));
     }
 
     #[test]

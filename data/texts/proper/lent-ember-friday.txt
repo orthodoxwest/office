@@ -94,3 +94,40 @@ Graciously hear us, O merciful God: and shed forth upon our minds the light of t
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, pp. 332-333 (Ember Friday in Lent, Lesson i)
+!John 5:1
+There was a feast of the Jews; and Jesus went up to Jerusalem.
+
+~Homily by S. Augustine, Bishop, Hom. 17 on John
+
+Let us see then what he willed to signify in the person of that one individual whom he, himself also preserving the mystery of unity, as I said before, vouchsafed to heal, the only one of so many impotent folk. He found in the years of this man the number, as one may say, of impotence: he had thirty-eight years in his infirmity. How this number pertains more to impotence than to wholeness must be somewhat more diligently expounded. I wish you to be very attentive; the Lord will be with us to aid, that I may meetly speak and ye sufficiently hear. The number forty is commended to our notice as having a sacred reference to a kind of perfection. I suppose this is well known to you, my beloved; the holy Scriptures do very often bear witness to the fact. Fasting hath its sacred designation in this number: thus Moses fasted forty days, and Elias as many: and our Lord and Saviour Jesus Christ himself fulfilled this number of fasting. By Moses is signified the Law, by Elias are signified the Prophets, by the Lord is signified the Gospel. For this reason it was, that on the mountain these three appeared, where he showed himself to his disciples in the brightness of his countenance and raiment. For he appeared in the midst between Moses and Elias, so that the Gospel should have testimony from the Law and the Prophets.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 333-334 (Ember Friday in Lent, Lesson ii)
+Whether in the Law, whether in the Prophets, whether in the Gospel, still the number forty is put to our notice in the matter of fasting. Now fasting, in its large and general import, is, to abstain from the iniquities and unlawful pleasures of the world; this is perfect fasting, That denying ungodliness and worldly lusts, we live temperately, and righteously, and godly in this present world. To this fast, what reward doth the Apostle annex? He goes on and says, Looking for that blessed hope, and the manifestation of the glory of the blessed God and our Saviour Jesus Christ. In this present world, therefore, we are keeping as it were a lenten forty days of abstinence, while we live good lives, while we abstain from iniquities and from unlawful pleasures. But to shew that this abstinence will not be without its reward, we look for that blessed hope, and the revelation of the glory of the great God, and our Saviour Jesus Christ. In that hope, when of the hope shall have come the reality, we are to receive our wages, the denarius (the penny). For that is the wages paid to the labourers working in the vineyard, according to the Gospel, which I suppose you remember: for one must not rehearse everything as if to mere beginners who have everything to learn. Well then, the denarius, which has its name from the number ten, is paid, and conjoined with forty makes fifty: whence it is that we with labour keep the lenten forty days before Easter, but with joy, as having received our wages, the pentecostal fifty days after Easter.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 334 (Ember Friday in Lent, Lesson iii)
+Remember what I propounded: the number thirty-eight, of the years of this impotent man, it is this I wish to expound, why that number thirty-eight is a number of impotence rather than of soundness. Well then, as I was saying, Love filleth up the Law. To the fulness or completing of the Law, in all works, belongeth the number forty; but in love there be two commandments set forth for special regard. Look to it, I beseech you, and fix in your memory what I am saying, be not despisers of the word, let not your soul become a wayside where the seed cast cannot sprout, and, the birds of the air, saith he, will come and pick them up. Take it in, and lay it up, in your hearts. Of love, there be two precepts specially set forth by the Lord, Thou shalt love the Lord thy God with all thy heart, and with all thy soul, and with all thy mind, and, Thou shalt love thy neighbour as thyself. On these two commandments hang all the Law and the Prophets. It is well seen, why also that widow cast into the offerings of God the two mites, even all her living: well seen, why for that poor sufferer, who was wounded by the thieves, the innkeeper received two pieces of money for his making whole; well seen, why among the Samaritans Jesus spent two days, to make them strong in charity. By this number two, then, while in general something good is signified; love especially, in its two parts, is thereby betokened. Then if the number forty hath the perfecting of the Law, and the Law is fulfilled but in the twin precepts of charity, why marvellest thou that he was weak, who, to make forty, had lack of two?
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 333 (Ember Friday in Lent, Responsory i)
+R. Let us amend ourselves in that wherein we have sinned through ignorance: lest suddenly overtaken by the day of death, we seek space for repentance, and can in no wise find it: * Give ear, O Lord, and have mercy upon us, for we have sinned against thee.
+V. Help us, O God of our salvation, for the glory of thy Name: O deliver us, and be merciful unto our sins, for thy Name's sake.
+R. Give ear, O Lord, and have mercy upon us, for we have sinned against thee.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 334 (Ember Friday in Lent, Responsory ii)
+R. Let the wicked forsake his way, and the unrighteous man his thoughts: and let him return unto the Lord, and he will have mercy upon him: * For the Lord our God is gracious and merciful, and repenteth him of the evil.
+V. The Lord hath no pleasure in the death of the wicked, but that the wicked turn from his way and live.
+R. For the Lord our God is gracious and merciful, and repenteth him of the evil.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 334 (Ember Friday in Lent, Responsory iii)
+R. The season of the fast has opened to us the gates of paradise; let us enter therein with prayer and supplication: * That we may rejoice with our Lord on the day of his Resurrection.
+V. In all things let us approve ourselves as the ministers of God in much patience.
+R. That we may rejoice with our Lord on the day of his Resurrection.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. That we may rejoice with our Lord on the day of his Resurrection.

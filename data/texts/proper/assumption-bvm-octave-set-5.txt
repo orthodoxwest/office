@@ -1,0 +1,21 @@
+[lesson-i]
+# SOURCE: Supplement 1.pdf, p. 166-167 (Day 6 of the Octave of the Assumption, Lesson i)
+~Sermon by S. John Damascene, Discourse 3 on the Dormition of the Theotokos
+Lovers are wont to speak of what they love, and to let their fancy run on it day and night. Let no one therefore blame me, if I add a third tribute to the Mother of God, on her triumphant departure. I am not profiting her, but myself and you who are here present, putting before you a spiritual seasoning and refreshment in keeping with this holy night. We are suffering, as you see, from scarcity of comestibles. Therefore I am extemporizing a repast, which, if not very costly or worthy of the occasion, will certainly be sufficient to still hunger. She does not need our praise. It is we who need her glory. How indeed can glory be glorified, or the source of light be enlightened? We are weaving a crown for ourselves in the doing. I live, says the Lord, and I will glorify those that glorify me. Wine is truly pleasant to drink, and bread to eat. The one rejoices, the other strengthens the heart of man. But what is sweeter than the Mother of my God?
+
+[lesson-ii]
+# SOURCE: Supplement 1.pdf, p. 166-167 (Day 6 of the Octave of the Assumption, Lesson ii)
+She has taken my mind captive, and held my tongue in bondage. I think of her by day and night. She, the Mother of the Word, supplies my words. The fruit of sterility makes sterile minds fruitful. We keep today the feast of her blessed and divine transit from this world. Let us then climb up the mystical mountain, where beyond the reach of worldly things, passing through the obscurity of storm, we stand in the divine light and may give praise to almighty power. How does he, who dwells in the splendour of his glory, descend into the Virgin's womb without leaving the bosom of the Father? How is he conceived in the flesh, and does he spontaneously suffer, and suffer unto death, in that material body, gaining immortality through corruptibility? And again, ascending to the Father, he drew his Mother, according to the flesh, to his own Father, assuming into the heavenly country her who was heaven on earth.
+
+[lesson-iii]
+# SOURCE: Supplement 1.pdf, p. 166-167 (Day 6 of the Octave of the Assumption, Lesson iii)
+Today the living ladder, through whom the Most High descended and was seen on earth, and conversed with men, was assumed into heaven by death. Today the heavenly table, she who contained the bread of life, the fire of the Godhead, without knowing man, was assumed from earth to heaven, and the gates of heaven opened wide to receive the gate of God from the East. Today the living city of God is transferred from the earthly to the heavenly Jerusalem, and she, who conceived her first-born and only Son, the firstborn of all creation, the only begotten of the Father, rests in the Church of the first-born: the true and living Ark of the Lord is taken to the peace of her Son. The gates of heaven are opened to receive the receptacle of God, who, bringing forth the tree of life, destroyed Eve's disobedience and Adam's penalty of death. And Christ, the cause of all life, receives the chosen mirror, the mountain from which the stone without hands filled the whole earth. She, who brought about the Word's divine incarnation, rests in her glorious tomb as in a bridal-chamber, whence she goes to the heavenly bridals, to share in the kingdom of her Son and God, leaving her tomb as a place of rest for those on earth.
+
+[responsory-i]
+@use proper/assumption-bvm/responsory-i
+
+[responsory-ii]
+@use proper/assumption-bvm/responsory-ii
+
+[responsory-iii]
+@use proper/assumption-bvm/responsory-iii

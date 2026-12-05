@@ -5,3 +5,21 @@ We beseech thee, O Lord, graciously pour forth into our hearts thy Holy Spirit: 
 [benedictus-antiphon]
 # SOURCE: monastic diurnal, p. 401 (Ember Saturday within the Octave of Pentecost)
 The love of God is shed * abroad in our hearts by his Spirit which dwelleth in us, alleluia.
+
+[lesson-i]
+@use proper/lent-sunday-3/lesson-i-thursday
+
+[responsory-i]
+@use proper/pentecost/responsory-ii
+
+[lesson-ii]
+@use proper/lent-sunday-3/lesson-ii-thursday
+
+[responsory-ii]
+@use proper/pentecost/responsory-iii
+
+[lesson-iii]
+@use proper/lent-sunday-3/lesson-iii-thursday
+
+[responsory-iii]
+@use proper/pentecost/responsory-viii

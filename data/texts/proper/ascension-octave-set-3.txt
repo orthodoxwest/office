@@ -1,0 +1,28 @@
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 470 (Monday within the Octave of the Ascension, Lesson i)
+!Mark 16:14-20
+Jesus appeared unto the eleven as they sat at meat, and upbraided them with their unbelief and hardness of heart, because they believed not them which had seen him after he was risen.
+
+~Homily by S. Gregory the Great (Hom. 29 on the Gospels)
+
+So then, after the Lord had spoken unto them he was received up into heaven, and sat at the right hand of God. We know from the Old Testament that Elijah was taken up into heaven, but in his case, heaven could mean either the heavenly regions, or else, just sky. The sky is, comparatively speaking, near the earth, and we speak of birds in the sky when we see them in flight. When therefore Elijah was taken up into heaven, it was into the sky; he was suddenly led to some secret region of the earth, there to dwell in peace of body and soul until the time comes at the end of the world when he will have to return and pay the price of mortality. For him death was postponed; he did not escape from it: but our Redeemer did not postpone death, he overcame it; by his resurrection he annulled it, and by his ascension he declared the glory of that resurrection.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 470-471 (Monday within the Octave of the Ascension, Lesson ii)
+Observe that we read of Elijah ascending in a chariot; clearly this is meant to show that man needs some external aid. In Elijah's case this aid was provided by the Angels. For man cannot ascend alone by his own efforts even into the sky, for he is weighed down by the infirmity of his nature. It is written that our Redeemer was taken up neither by chariot nor by Angels: obviously he by whom all things were made was borne upwards by his own strength. He returned to the place where he already was: and he came back to where he remained. For although it was with his Humanity that he ascended into heaven, it is through his Divinity that he dwells equally both in heaven and in earth.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 471 (Monday within the Octave of the Ascension, Lesson iii)
+Just as the selling of Joseph by his brethren is a type of the selling of our Redeemer, so the translation of Enoch and Elijah's being taken up into heaven are both types of the Ascension of the Lord. Therefore the Lord has heralds and witnesses of his Ascension, one before the law, and one under the law; waiting for the time that he should come who was in very deed able to penetrate the heavens. There is a progressive sequence to be traced in the manner in which each of these is taken up: Enoch was taken away, Elijah was caught up by a whirlwind, both preparing the way for him that should come, who was neither taken away, nor caught up by a whirlwind, but penetrated the highest heavens by his own strength.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 470 (Monday within the Octave of the Ascension, Responsory i: R. i of the Feast)
+@use proper/ascension/responsory-i
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 470 (Monday within the Octave of the Ascension, Responsory ii: R. ii of the Feast)
+@use proper/ascension/responsory-ii
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 470 (Monday within the Octave of the Ascension, Responsory iii: R. iii of the Feast)
+@use proper/ascension/responsory-iii

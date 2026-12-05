@@ -1,0 +1,28 @@
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 540 (Wednesday within the Octave of Corpus Christi, Lesson i)
+!John 6:55
+Jesus said unto the multitudes of the Jews: My flesh is meat indeed, and my blood is drink indeed.
+
+
+~Homily by S. Hilary, Bishop (Bk. 8 on the Trinity)
+The words in which we speak of the things of God must be used in no mere human and worldly sense, nor must the perverseness of an alien and impious interpretation be extorted from the soundness of heavenly words by any violent and headstrong preaching. Let us read what is written, let us understand what we read, and then fulfil the demands of a perfect faith. For as to what we say concerning the reality of Christ's nature within us, unless we have been taught by him, our words are foolish and impious. For he says himself, My flesh is meat indeed, and my blood is drink indeed. He that eateth my flesh, and drinketh my blood, dwelleth in me, and I in him. As to the verity of the flesh and blood, there is no room left for doubt.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 540-541 (Wednesday within the Octave of Corpus Christi, Lesson ii)
+For now both from the declaration of the Lord himself and our own faith, it is verily flesh and verily blood. And these when eaten and drunk, bring it to pass that both we are in Christ and Christ in us. Is not this true? Yet they who affirm that Christ Jesus is not truly God are welcome to find it false. He therefore himself is in us through the flesh, and we are in him, whilst together with him our own selves are in God. Now how it is that we are in him through the Sacrament of the flesh and blood bestowed upon us, he himself testifies, saying, And the world will no longer see me, but ye shall see me; because I live, ye shall live also: because I am in my Father, and ye in me, and I in you.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 541 (Wednesday within the Octave of Corpus Christi, Lesson iii)
+Again, how natural this unity is in us he has himself testified in this wise: He who eateth my flesh and drinketh my blood dwelleth in me, and I in him. For no man shall dwell in him, save him in whom he dwells himself, for the only flesh which he has taken to himself is the flesh of those who have taken his. Now he had already taught before the sacrament of this perfect unity, saying, As the living Father hath sent me, and I live through the Father, so he that eateth my flesh shall himself also live through me. So then he lives through the Father, and as he lives through the Father we live through his flesh.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 540 (Wednesday within the Octave of Corpus Christi, R.R. ix, x & xi of the Feast, p. 530)
+@use proper/corpus-christi/responsory-ix
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 540 (Wednesday within the Octave of Corpus Christi, R.R. ix, x & xi of the Feast, p. 530)
+@use proper/corpus-christi/responsory-x
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 540 (Wednesday within the Octave of Corpus Christi, R.R. ix, x & xi of the Feast, p. 530)
+@use proper/corpus-christi/responsory-xi

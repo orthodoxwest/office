@@ -96,3 +96,32 @@ Help us, O God of our salvation: and grant that we may come with joy to the comm
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 392 (Monday in Holy Week, Lesson i; Homily by S. Augustine, Bishop, Hom. 50 on John)
+!John 12:1-9
+Six days before the passover Jesus came to Bethany, where Lazarus was which had been dead, whom he raised from the dead.
+
+~Homily by S. Augustine, Bishop, Hom. 50 on John
+Lest men should think it was but in a phantom-show that a dead man rose to life again, he was one of them which reclined at the board: there was he living, talking, partaking of the meal: so the truth was shown, the unbelief of the Jews confounded. The Lord then sat at meat, together with Lazarus and the rest, and waiting on them was Martha, one of the sisters of Lazarus.
+
+[responsory-i]
+# RUBRIC (p. 392): RR. i & ii are iv & viii of Sunday (Palm Sunday), p. 388. R. iii as below.
+@use proper/palm-sunday/responsory-iv
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 392–393 (Monday in Holy Week, Lesson ii)
+O thou, whosoever wouldest be a faithful soul, with Mary anoint thou the Lord's feet with precious ointment! that ointment was righteousness, therefore was it a pound: moreover it was ointment of costly spikenard. That he calls it pisticum, we ought to take it to mean some place from which this costly ointment came: yet neither is this expression idle, but chimes in excellently with the inward and spiritual meaning. Pistis is Greek for Faith. Thou wast seeking to work righteousness: the righteous liveth by faith. Anoint the feet of Jesus: by good living follow the Lord's footsteps. Wipe his feet with thine hair: if thou hast superfluities, give to the poor, and thou has wiped the feet of the Lord: for the hair seems to be the superfluity of the body. Thou hast what thou mayest do with thy superfluity: to thee it is superfluous, but to the Lord's feet necessary. Perchance on earth the Lord's feet suffer need.
+
+[responsory-ii]
+@use proper/palm-sunday/responsory-viii
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 393 (Monday in Holy Week, Lesson iii)
+For of whom but his members will he say in the end of the world, While ye did it to one of the least of mine, ye did it unto me? Your superfluities ye bestowed, but it was to my feet that ye showed the kindness. But, The house was filled with the odour; the world was filled with the good fame: for good odour is good fame. They that live ill, and are called Christians, do wrong to Christ: such are they of whom it is said, that through them the name of the Lord is blasphemed. If through such the Name of God is blasphemed through the good the Name of the Lord is praised. Hear the Apostle: We are a good odour of Christ, saith he, in every place.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 393 (Monday in Holy Week, Responsory iii)
+R. False witnesses are risen up against me, and such as speak wrong. They have gone about to kill me, and spared not to spit in my face; their spears have wounded me, and all my bones are out of joint. * But as for me, I am like to one that is dead upon the earth.
+V. They poured forth their fury upon me, they gnashed upon me with their teeth.
+R. But as for me, I am like to one that is dead upon the earth.

@@ -176,3 +176,41 @@ R. The generation of the faithful shall be blessed.
 #
 # [psalm-antiphon-5-first-vespers]
 # I Vespers override for psalm antiphon 5.
+
+[lesson-v]
+# SOURCE: Supplement 1.pdf, p. 149-150 (S. Joachim, Lesson v)
+~Sermon by S. Epiphanius, Bishop, Discourse on the Praises of the Virgin
+From the root of Jesse sprang king David, and from the tribe of king David the holy Virgin: holy, I say, and the daughter of holy men, her parents being Joachim and Anne: who indeed pleased God in their lives, and in such manner likewise brought forth a child, the holy Virgin Mary, at once the Mother of God and his temple. Moreover, these three, Joachim, Anne, and Mary clearly offered to the Trinity a sacrifice of praise. For Joachim means, Preparation of the Lord, because out of him was prepared the temple of the Lord, namely the Virgin. Again, Anne means Grace, because Joachim and Anne received grace when, in answer to their prayer, they brought forth such a fruit, and obtained the holy Virgin; Joachim indeed prayed upon the mountain, and Anne in her garden.
+
+[lesson-vi]
+# SOURCE: Supplement 1.pdf, p. 150 (S. Joachim, Lesson vi)
+~Sermon by S. John of Damascus, Discourse 1 on the Nativity of the V.M.
+Since it was to be that the Virgin Mother of God should be born of Anne, nature dared not at all anticipate this child of grace; but waited for so long a time, until grace should have brought forth her fruit. It was indeed fitting that she should come into the world as a first-born, she who was to bear the First-born of all created things, even him by whom all things were put together. O blessed couple, Joachim and Anne! To you is every creature indebted. For through you, every creature has offered to the Creator this gift, the noblest of gifts, namely, that chaste mother, who alone was worthy of the Creator.
+
+[lesson-vii]
+# SOURCE: Supplement 1.pdf, p. 150 (S. Joachim, Lesson vii)
+Rejoice, Joachim, for from thy daughter a Son is born to us; and his name is called the angel of great counsel, that is, of the salvation of the whole world. Let Nestorius be clothed with shame and let him put his hand upon his mouth. This Child is God. Therefore how, I ask, can she who bore him be other than Mother of God? If anyone does not acknowledge the holy Mother of God, he is far from God. This saying is not mine, although in a sense it is mine; for I received it as a most sacred legacy from Father Gregory the Theologian.
+
+[lesson-viii]
+# SOURCE: Supplement 1.pdf, p. 150 (S. Joachim, Lesson viii)
+O Blessed pair, Joachim and Anne! And indeed ye are known to be pure by the fruit of your bodies, as Christ said in a certain place: By their fruits ye shall know them. Ye ordered your lives by rule, as was pleasing to God and worthy of her who was sprung from you. For the chaste and holy exercise of your office, ye brought forth the treasure of virginity.
+
+[lesson-ix]
+# SOURCE: Supplement 1.pdf, p. 151 (S. Joachim, Lesson ix)
+!Matt. 1:1
+The book of the generation of Jesus Christ, the son of David, the son of Abraham. Abraham begat Isaac. And Isaac begat Jacob. And the rest.
+
+~Homily by S. John of Damascus, Book 4 on the Orthodox Faith, Ch. 15
+The most holy Evangelists Matthew and Luke have clearly shown that Joseph derived his origin from the tribe of David. There is, however, this difference between them, that Matthew traces the descent of Joseph from David through Solomon; but Luke through Nathan. But, indeed, both pass over in silence the descent of the holy Virgin. On this point it is important to know that neither among the Hebrews nor in the holy Scripture was it the custom to set down the genealogy of women. But in the law there was a special warning against any tribe's taking wives from another tribe. And Joseph, therefore, who was descended from the tribe of David, and who loved righteousness (for this is the praise given him in the holy Gospel) would by no means have been espoused to the holy Virgin contrary to the provisions of the laws unless she had traced her descent from the same royal race. For this reason, the Evangelist thought it sufficient to have proved the descent of Joseph.
+
+[lesson-x]
+# SOURCE: Supplement 1.pdf, p. 151 (S. Joachim, Lesson x)
+Therefore, from the stem of Nathan, the son of David, Levi beget Melchi and Panther. And Panther begat Barpanther (for indeed he was so called). Barpanther again begat Joachim. Finally, Joachim begat the holy Mother of God. Again, from the stem of Solomon, the son of David, Matthan begat Jacob from his wife. And when Matthan was dead, Melchi, of the tribe of Nathan, the son of Levi and the brother of Panther, joined himself in marriage to the wife of that same Matthan (she being also the mother of Jacob), and of her he begat Heli. And so Jacob and Heli were half-brothers, sons of the same mother; undoubtedly Jacob sprang from the tribe of Solomon, but Heli from the tribe of Nathan.
+
+[lesson-xi]
+# SOURCE: Supplement 1.pdf, p. 151-152 (S. Joachim, Lesson xi)
+Moreover Heli, who was of the tribe of Nathan, departed this life having no children; and for this reason his brother Jacob, who was descended from the tribe of Solomon, took Heli's wife, raised up children to his brother, and begat Joseph. Therefore, Joseph was indeed by nature the son of Jacob, the descendant of Solomon; but, according to the law, his father was Heli, the descendant of Nathan. And so matters stood, when Joachim joined himself in marriage to Anne, that most excellent woman, worthy of all praise. But, even as that former Anna, when she labored under the affliction of sterility, by prayer and by promise became the mother of Samuel; in the same manner also this Anne, through prayer and promise, received from God the Mother of God, that she, also, might not give place to any of the most illustrious matrons.
+
+[lesson-xii]
+# SOURCE: Supplement 1.pdf, p. 152 (S. Joachim, Lesson xii)
+And so grace (for this is the meaning of the name Anne) brings forth the Lady (for this is the meaning of the name Mary). And truly indeed, she was made the Lady of all things created, when she became the Mother of the Creator. She saw the light in the house of the Elder Joachim, and was brought to the temple: and then, being planted in the house of the Lord, and nourished by the Spirit, like a fruitful olive tree became the dwellingplace of all virtues: so that she had manifestly turned her mind away from all desire of this life and of the flesh, and so had preserved her virginity of soul and body, as was fitting for her, who was to receive God in her womb.

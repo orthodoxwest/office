@@ -138,3 +138,240 @@ R. And not made my foes to triumph over me.
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[invitatory]
+# SOURCE: St. Benedict Breviary.pdf, p. 684 (Conception of S. Mary the Virgin, Invitatory)
+Let us honour the Conception of the spotless Virgin Mary: * Let us worship Christ the Lord her Son.
+
+[hymn-matins]
+# SOURCE: St. Benedict Breviary.pdf, p. 684 (Conception of S. Mary the Virgin, Hymn)
+Praeclara custos virginum
+
+Fair Guardian of the Virgin choirs,
+Chaste Mother of the Deity,
+Thou gateway to the courts of heaven,
+Our hope of heaven's felicity,
+
+A lily grown among the thorns,
+Of all pure doves the comeliest,
+Branch from life-giving root, the health
+Of man by wounds of sin distrest,
+
+From serpent's sting the impervious tower,
+For shipwrecked souls the friendly star,
+Defending us from treachery,
+Our light to guide us from afar.
+
+Avert from us grim error's shades,
+Deceptive quicksands of dismay,
+Among so many boisterous waves
+In heavenly progress guide our way.
+
+All honour, laud, and glory be,
+O Jesu, Virgin-born, to thee,
+All glory, as is ever meet,
+To Father and to Paraclete.
+
+Amen.
+
+[matins-antiphon-1]
+# SOURCE: St. Benedict Breviary.pdf, p. 684 (Conception of S. Mary the Virgin, Nocturn I, Ant. 1)
+O Lord, how excellent * is thy Name in all the world: thou that hast prepared thy tabernacle in the Virgin Mary.
+
+[matins-antiphon-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 684 (Conception of S. Mary the Virgin, Nocturn I, Ant. 2)
+In her * hath the Lord set a tabernacle for the sun.
+
+[matins-antiphon-3]
+# SOURCE: St. Benedict Breviary.pdf, p. 684 (Conception of S. Mary the Virgin, Nocturn I, Ant. 3)
+In her Conception * Mary received a blessing from the Lord, and mercy from the God of her salvation.
+
+[matins-antiphon-4]
+# SOURCE: St. Benedict Breviary.pdf, p. 684 (Conception of S. Mary the Virgin, Nocturn I, Ant. 4)
+Full of grace * is her Conception, and she is fairer than the children of men.
+
+[matins-antiphon-5]
+# SOURCE: St. Benedict Breviary.pdf, p. 684 (Conception of S. Mary the Virgin, Nocturn I, Ant. 5)
+God shall help her, * and that right early: the holy place of the tabernacle of the Most High.
+
+[matins-antiphon-6]
+# SOURCE: St. Benedict Breviary.pdf, p. 684 (Conception of S. Mary the Virgin, Nocturn I, Ant. 6)
+The hill of Sion * is a fair place and the joy of the whole earth, the city of the great King.
+
+[nocturn-1-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 684 (Conception of S. Mary the Virgin, Nocturn I)
+V. It is Almighty God that girdeth me with strength.
+R. And maketh my way perfect.
+
+[matins-antiphon-7]
+# SOURCE: St. Benedict Breviary.pdf, p. 686 (Conception of S. Mary the Virgin, Nocturn II, Ant. 7)
+Mercy and truth * are met together in the Conception of Mary; righteousness and peace have kissed each other.
+
+[matins-antiphon-8]
+# SOURCE: St. Benedict Breviary.pdf, p. 686 (Conception of S. Mary the Virgin, Nocturn II, Ant. 8)
+Very excellent * things are spoken of thee, thou city of God; the Lord hath founded thee upon the holy hills.
+
+[matins-antiphon-9]
+# SOURCE: St. Benedict Breviary.pdf, p. 686 (Conception of S. Mary the Virgin, Nocturn II, Ant. 9)
+Power and honour * are in her Conception; declare her honour unto all people.
+
+[matins-antiphon-10]
+# SOURCE: St. Benedict Breviary.pdf, p. 686 (Conception of S. Mary the Virgin, Nocturn II, Ant. 10)
+Rejoice * ye all in the Lord, and give thanks for a remembrance of his holiness.
+
+[matins-antiphon-11]
+# SOURCE: St. Benedict Breviary.pdf, p. 686 (Conception of S. Mary the Virgin, Nocturn II, Ant. 11)
+The Lord declared * his salvation: the glory of his Mother hath he openly shewed in the sight of the heathen.
+
+[matins-antiphon-12]
+# SOURCE: St. Benedict Breviary.pdf, p. 686 (Conception of S. Mary the Virgin, Nocturn II, Ant. 12)
+O magnify * the Lord our God, and worship before his tabernacle, for he is holy.
+
+[nocturn-2-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 686 (Conception of S. Mary the Virgin, Nocturn II)
+V. By this I know thou favourest me.
+R. That mine enemy doth not triumph against me.
+
+[nocturn-3-antiphon]
+# SOURCE: St. Benedict Breviary.pdf, p. 688 (Conception of S. Mary the Virgin, Nocturn III)
+O bless the Lord * in all his works, for he hath clothed Mary with the garments of salvation, and hath covered her with a robe of righteousness.
+
+[nocturn-3-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 688 (Conception of S. Mary the Virgin, Nocturn III)
+V. I will magnify thee, O Lord, for thou hast set me up.
+R. And not made my foes to triumph over me.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 684-685 (Conception B.V.M., Lesson i)
+!Gen. 3:1-15
+Now the serpent was more subtil than any beast of the field which the Lord God had made. And he said unto the woman, Yea, hath God said, Ye shall not eat of every tree of the garden? And the woman said unto the serpent, We may eat of the fruit of the trees of the garden: but of the fruit of the tree which is in the midst of the garden, God hath said, Ye shall not eat of it, neither shall ye touch it, lest ye die. And the serpent said unto the woman, Ye shall not surely die: for God doth know that in the day ye eat thereof, then your eyes shall be opened, and ye shall be as gods, knowing good and evil.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 685 (Conception B.V.M., Responsory i)
+R. By one man sin entered into the world, in whom all have sinned. * Fear not, Mary: for thou hast found favour with God.
+V. The Lord hath delivered thy soul from death, yea, the Lord was thine upholder against thine enemy.
+R. Fear not, Mary: for thou hast found favour with God.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 685 (Conception B.V.M., Lesson ii)
+And when the woman saw that the tree was good for food, and that it was pleasant to the eyes, and a tree to be desired to make one wise, she took of the fruit thereof, and did eat, and gave also unto her husband with her; and he did eat. And the eyes of them both were opened, and they knew that they were naked; and they sewed fig leaves together, and made themselves aprons. And they heard the voice of the Lord God walking in the garden in the cool of the day: and Adam and his wife hid themselves from the presence of the Lord God amongst the trees of the garden.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 685 (Conception B.V.M., Responsory ii)
+R. Come unto me, all ye that be desirous of me, * And I will tell you what God hath done for my soul.
+V. The Lord liveth, who hath fulfilled in me his mercy.
+R. And I will tell you what God hath done for my soul.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 685 (Conception B.V.M., Lesson iii)
+And the Lord God called unto Adam, and said unto him, Where art thou? And he said, I heard thy voice in the garden, and I was afraid, because I was naked; and I hid myself. And he said, Who told thee that thou wast naked? Hast thou eaten of the tree, whereof I commanded thee that thou shouldest not eat? And the man said, The woman whom thou gavest to be with me, she gave me of the tree, and I did eat. And the Lord God said unto the woman, What is this that thou hast done? And the woman said, The serpent beguiled me, and I did eat.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 685 (Conception B.V.M., Responsory iii)
+R. My beloved is white like snow in Lebanon, her lips drop as the honeycomb: * Honey and milk are under her tongue.
+V. Come with me from Lebanon, my spouse, come and thou shalt be crowned with a crown of grace.
+R. Honey and milk are under her tongue.
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 685-686 (Conception B.V.M., Lesson iv)
+And the Lord God said unto the serpent, Because thou hast done this, thou art cursed above all cattle, and above every beast of the field; upon thy belly shalt thou go, and dust shalt thou eat all the days of thy life: and I will put enmity between thee and the woman, and between thy seed and her seed; it shall bruise thy head, and thou shalt bruise his heel.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 686 (Conception B.V.M., Responsory iv)
+R. God chose Mary, and forechose her, and created her in the Holy Ghost. * Therefore no defilement touched her.
+V. The Lord gave Mary the defence of his salvation, and upheld her with his right hand.
+R. Therefore no defilement touched her.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Therefore no defilement touched her.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 686-687 (Conception B.V.M., Lessons v & vi)
+~Sermon by S. Jerome, Priest, On the Assumption
+The greatness of the blessed and glorious Mary ever Virgin was divinely proclaimed by the Angel, when he said, Hail, thou that art full of grace, the Lord is with thee: blessed art thou among women. Fittingly were such gifts attributed to the Virgin, that she was full of grace, she who gave glory to heaven, and the Lord to the earth, who caused peace to flow forth again, and poured out faith to the Gentiles, put an end to sins, gave order to life, and discipline to conduct.
+
+Verily she is full, because, whereas to others it is given in part, into Mary the whole fulness of grace is poured. Verily she is full, because although it is believed that grace was given also to the holy patriarchs and prophets, yet in their case it was not in the same degree; for to Mary came the whole fulness of grace that was in Christ, although not in the same way. For that reason the Angel cried, Blessed art thou among women; that is, more blessed than all other women. Thus it is that all the evil that was poured forth through Eve was utterly removed by the blessedness of Mary. As though in her praise, Solomon says in the Song of Solomon, Rise up, my love, my fair one, and come away. For lo, the winter is past, the rain is over and gone. And again, Come with me from Lebanon, my spouse, come, and thou shalt be crowned.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 686 (Conception B.V.M., Responsory v)
+R. I came out of the mouth of the Most High; he created me from the beginning before the world, and I shall never fail. I made the unfailing light to arise in the heavens. * When there were no depths I was brought forth.
+V. For the Lord created me in righteousness, and held my hand and preserved me.
+R. When there were no depths I was brought forth.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 687 (Conception B.V.M., Lesson vii)
+Not undeservedly is she called to come from Lebanon, for Lebanon means shining whiteness. She was dazzling with her many virtues and merits. Made radiant by the gifts of the Holy Spirit, she was whiter than snow, in all things resembling the simplicity of a dove: in her was purity and simplicity, in her was all grace and truth, all the mercy and righteousness that looked down from heaven: therefore was she undefiled, for there was no stain in her. She encompassed a man in her womb, as holy Jeremiah testified, and from no-one did she receive him. The Lord hath created a new thing in the earth, he said, A woman shall compass a man.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 687 (Conception B.V.M., Responsory vi)
+R. There can no defiled thing fall into her: * She is the brightness of the everlasting light, the unspotted mirror of the power of God.
+V. For she is more beautiful than the sun: being compared with the light, she is found before it.
+R. She is the brightness of the everlasting light, the unspotted mirror of the power of God.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 687-688 (Conception B.V.M., Lesson viii)
+Verily it was a new thing, and a new manifestation of power surpassing all new things, when God (whom the world cannot contain, neither can any man see him and live) entered the dwelling-place of her womb in such a way that he passed through her closed body: so did it happen, that the whole God was in her; and so did he come forth from her, that she was (as Ezekiel testified) a gate shut for ever. Likewise in the Song of Solomon we sing of her as, A garden inclosed, a spring shut up, a fountain sealed, an orchard of pomegranates with pleasant fruits. Truly she is a garden of delights in which are all kinds of flowers and the sweet savour of grace, and so is she inclosed that she knows neither violation nor corruption from any treacherous beguilement. Therefore is she a fountain sealed with the seal of the whole Trinity.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 687 (Conception B.V.M., Responsory vii)
+R. There appeared a great wonder in heaven: a woman clothed with the sun, and the moon under her feet, * And upon her head a crown of twelve stars.
+V. The Lord hath clothed her with the garments of salvation, with the robe of righteousness, and as a bride hath he adorned her with jewels.
+R. And upon her head a crown of twelve stars.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, Western Rite Supplement p. (17) (Conception B.V.M., Lesson viii)
+~From S. John Maximovitch
+The Orthodox Church, highly exalting the Mother of God in its hymns of praise, does not dare to ascribe to Her that which has not been communicated about Her by Sacred Scripture or Tradition. “Truth is foreign to all overstatements as well as to all understatements. It gives to everything a fitting measure and fitting place” (St. Ignatius Brianchaninov). Glorifying the immaculateness of the Virgin Mary and the manful bearing of sorrows in Her earthly life, the Fathers of the Church, on the other hand, reject the idea that She was an intermediary between God and men in the sense of the joint Redemption by Them of the human race. Speaking of Her preparedness to die together with Her Son and to suffer together with Him for the sake of the salvation of all, the renowned Father of the Western Church, St. Ambrose, Bishop of Milan, adds: “But the sufferings of Christ did not need any help, as the Lord Himself prophesied concerning this long before: I looked about, and there was none to help; I sought and there was none to give aid: therefore My arm delivered them (Is. 63:5)”
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 688 (Conception B.V.M., Responsory viii)
+R. O magnify the Lord with me, * For the mercy of the Lord is great upon me.
+V. The prince of this world hath nothing in me.
+R. For the mercy of the Lord is great upon me.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. For the mercy of the Lord is great upon me.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 688 (Conception B.V.M., Lesson ix)
+!Luke 1:26
+The angel Gabriel was sent from God unto a city of Galilee, named Nazareth, to a virgin espoused to a man whose name was Joseph, of the house of David; and the virgin’s name was Mary.
+
+~Homily by S. Germanus, Bishop, 1 on the Presentation
+Hail, Mary, full of grace, holier than the saints, higher than the heavens, more glorious than the Cherubim, honoured above the Seraphim, to be reverenced beyond every creature. Hail, O dove, which bringest us the fruit of the olive; our preserver from the spiritual flood, announcing to us a haven of safety, thou whose feathers are silvered over. Thy back, with the pale gleam of gold, glows with the splendour of the Holy Spirit, the Illuminator. Hail, most lovely garden of God, planted to-day eastward by his own most loving and almighty hand, breathing for him the sweet scent of the lily, putting forth the unfading rose for the healing of those in the west who had drunk the bitterness of death, deadly and fatal to the soul: garden in which flourishes the life-giving tree for those who apprehend the truth: and those who taste thereof win their immortality.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 688 (Conception B.V.M., Responsory ix)
+R. A garden inclosed is my sister, my spouse, a spring shut up, a fountain sealed. * O Mary, thy plants are an orchard of pomegranates, with pleasant fruits.
+V. Open to me, my sister, my love, my dove, my undefiled.
+R. O Mary, thy plants are an orchard of pomegranates, with pleasant fruits.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 688-689 (Conception B.V.M., Lesson x)
+Hail, holy edifice, spotless and purest palace of God the highest King, decked about with the magnificence of the same God the King, receiving all within its shelter, and refreshing them with mystic delights: in which there stands the bridal chamber of the spiritual Bridegroom, a chamber not made with hands, glowing with beauty of every kind: in which the Word, willing to recall the wandering race of man, betrothed to himself flesh that he might reconcile to the Father those who by their own will had become exiled. Hail, fertile, rich and shady mountain of God, on which the Lamb endowed with reason was nourished who carried our sins and infirmities: the mount from which that stone rolled down that no hand had quarried, the stone that rolled down and crushed the altars of idols, becoming the head of the corner, marvellous in our eyes. Hail, sacred, holy throne of God, heavenly shrine, house of glory, ornament most lovely, chosen jewel, place of atonement for the whole world, haven declaring the glory of God. Hail, vessel fashioned of pure gold, containing the most delightful sweetness of our souls, namely, Christ who is the manna.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 689 (Conception B.V.M., Responsory x)
+R. My soul doth magnify the Lord: * For he that is mighty hath done to me great things, and holy is his Name.
+V. For, behold, from henceforth all generations shall call me blessed.
+R. For he that is mighty hath done to me great things, and holy is his Name.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 689 (Conception B.V.M., Lesson xi)
+O most pure Virgin, worthy of all praise and service, gift devoted to God and surpassing every condition of created beings, a land not furrowed, a field unploughed, a vine luxuriant, a fountain pouring forth its waters, a virgin bringing to birth, a mother without knowledge of man, hidden treasure of innocence, the glory of sanctity: by thy prayers, strong with a mother’s authority, acceptable to thy Son born of thee without father, Lord and God, Creator and Author of all things, guide the helm of the Church, and bring it to a quiet haven.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 689 (Conception B.V.M., Responsory xi)
+R. Who is so great a God as our God? * God forechose me, and made my way stainless.
+V. My spirit hath rejoiced in God my Saviour.
+R. God forechose me, and made my way stainless.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 689-690 (Conception B.V.M., Lesson xii)
+Clothe priests with righteousness and the joy of a pure and true faith. For rulers who believe aright, who have gained thee as a diadem and robe and never-failing adornment of their realm, surpassing the splendour of purple and gold, do thou direct their sway in peaceful and happy estate. Cast down beneath their feet the nations that believe not in thee, blaspheming against the God that was born of thee. Strengthen the people submitted to their rule, that it may continue in the sweet docility of obedience. This city of thine, which has thee as it were as its tower and foundation, do thou crown with the triumphs of victory, and encircling it with fortitude, do thou guard it as the habitation of God, and ever preserve the beauty of its temple. Deliver those who extol thee from every danger and anguish of spirit; grant deliverance to captives. Reveal thyself as solace to pilgrims and to those without home or protection. Stretch forth thy hand to aid the whole world, that with joy and exultation we may bring thy solemnity to a glorious end, that festival which we now celebrate in Christ Jesus, King of all men and our true God, to whom together with the holy Father the source of life, and the co-eternal, co-substantial, co-reigning Spirit, be glory and power, now and for ever, world without end. Amen.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 690 (Conception B.V.M., Responsory xii)
+R. The Lord sheweth us the holy city Jerusalem, having the brightness of God: * And her light is like a stone most precious, as clear as crystal.
+V. The Lord hath desired the daughter of Jerusalem, adorned with her jewels.
+R. And her light is like a stone most precious, as clear as crystal.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And her light is like a stone most precious, as clear as crystal.

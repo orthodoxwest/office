@@ -65,12 +65,13 @@ static VERSE_RANGE_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?:^|[:, 
 /// Each book as the Monastic Diurnal names it over a chapter or canticle: a
 /// point after an abbreviation, and the short books written out. Ecclesiasticus
 /// is "Ecclus." pending the ruling asked in #694 ("Ecclus." or "Sir.").
-const SCRIPTURE_BOOKS: [&str; 59] = [
-    "Gen.", "Exod.", "Deut.", "1 Sam.", "2 Sam.", "1 Kings", "2 Kings", "1 Chron.", "Tobit", "Judith", "Esther", "Job", "Prov.", "Eccles.",
-    "Cant.", "Wisdom", "Ecclus.", "Isa.", "Jer.", "Lam.", "Ezek.", "Dan.", "Hosea", "Joel", "Amos", "Obad.", "Jonah", "Mic.", "Nah.",
-    "Hab.", "Zeph.", "Hag.", "Zech.", "Mal.", "1 Macc.", "2 Macc.", "Matt.", "Mark", "Luke", "John", "Acts", "Rom.", "1 Cor.", "2 Cor.",
-    "Gal.", "Ephes.", "Phil.", "Col.", "1 Thess.", "2 Thess.", "1 Tim.", "2 Tim.", "Titus", "Heb.", "James", "1 Pet.", "2 Pet.", "1 John",
-    "Rev.",
+const SCRIPTURE_BOOKS: [&str; 74] = [
+    "Gen.", "Exod.", "Lev.", "Num.", "Deut.", "Josh.", "Judg.", "Ruth", "1 Sam.", "2 Sam.", "1 Kings", "2 Kings", "1 Chron.", "2 Chron.",
+    "1 Chr.", "2 Chr.", "Ezra", "Neh.", "Tobit", "Judith", "Esther", "Job", "Prov.", "Eccles.", "Cant.", "Wisdom", "Ecclus.", "Isa.",
+    "Jer.", "Lam.", "Bar.", "Ezek.", "Dan.", "Hosea", "Joel", "Amos", "Obad.", "Jonah", "Mic.", "Nah.", "Hab.", "Zeph.", "Hag.", "Zech.",
+    "Mal.", "1 Macc.", "2 Macc.", "Matt.", "Mark", "Luke", "John", "Acts", "Rom.", "1 Cor.", "2 Cor.", "Gal.", "Ephes.", "Phil.", "Col.",
+    "1 Thess.", "2 Thess.", "1 Tim.", "2 Tim.", "Titus", "Philem.", "Heb.", "James", "1 Pet.", "2 Pet.", "1 John", "2 John", "3 John",
+    "Jude", "Rev.",
 ];
 static INDEXED_ANTIPHON_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"/psalm-antiphon(-[0-9]+)?$").expect("valid regex"));
 
@@ -88,6 +89,7 @@ pub fn lint(src: &dyn DataSource) -> Result<LintReport, String> {
     }
     lint_duplicate_candidates(&mut r, &entries);
     lint_near_duplicates(&mut r, &entries);
+    lint_missing_lesson_attributions(&mut r, src)?;
     // Every advisory finding, ordered totally (one key can carry several
     // findings of a class).
     r.advisory.sort_by(|a, b| a.class.cmp(b.class).then_with(|| a.key.cmp(&b.key)).then_with(|| a.detail.cmp(&b.detail)));
@@ -142,10 +144,19 @@ fn lint_mechanical(r: &mut LintReport, key: &str, text: &str) {
         add("backtick", "contains backtick (use apostrophe)".into());
     }
     for line in text.split('\n') {
-        if let Some(cite) = line.trim().strip_prefix('!')
+        let trimmed = line.trim();
+        if let Some(cite) = trimmed.strip_prefix('!')
             && let Some(problem) = scripture_ref_problem(cite)
         {
             add("scripture-ref", format!("{} {problem}", quote(cite)));
+        }
+        if let Some(attr) = trimmed.strip_prefix('~') {
+            let attr = attr.trim();
+            if attr.is_empty() {
+                add("lesson-attribution", "empty lesson attribution after ~".into());
+            } else if attr.starts_with("SOURCE:") {
+                add("lesson-attribution", "lesson attribution must not start with SOURCE:".into());
+            }
         }
     }
 }
@@ -254,6 +265,70 @@ fn lint_chant_orphans(r: &mut LintReport, src: &dyn DataSource) {
     }
 }
 
+/// Warns when an opening patristic lesson (`lesson-v`, `lesson-ix`, or
+/// `lesson-i` with a `!` Scripture pericope) appears to carry a patristic
+/// heading in a `#` comment or prose without a `~` attribution line.
+fn lint_missing_lesson_attributions(r: &mut LintReport, src: &dyn DataSource) -> Result<(), String> {
+    for (rel, bytes) in src.walk("texts")? {
+        let Some(prefix) = rel.strip_prefix("texts/").and_then(|s| s.strip_suffix(".txt")) else { continue };
+        if !prefix.starts_with("commons/") && !prefix.starts_with("proper/") {
+            continue;
+        }
+        let Ok(content) = std::str::from_utf8(&bytes) else { continue };
+        let mut current: Option<&str> = None;
+        let mut has_tilde = false;
+        let mut has_scripture = false;
+        let mut has_patristic_hint = false;
+        let flush = |r: &mut LintReport, slot: Option<&str>, has_tilde: bool, has_scripture: bool, has_patristic_hint: bool| {
+            let Some(slot) = slot else { return };
+            let opening_patristic =
+                slot == "lesson-v" || slot == "lesson-ix" || ((slot == "lesson-i" || slot.starts_with("lesson-i-")) && has_scripture);
+            if opening_patristic && !has_tilde && has_patristic_hint {
+                r.advisory.push(LintFinding {
+                    key: format!("{prefix}/{slot}"),
+                    class: "missing-lesson-attribution",
+                    detail: "opening patristic lesson lacks a ~ attribution line".into(),
+                });
+            }
+        };
+        for raw in content.lines() {
+            let line = raw.trim();
+            if let Some(sec) = line.strip_prefix('[').and_then(|s| s.strip_suffix(']')) {
+                flush(r, current, has_tilde, has_scripture, has_patristic_hint);
+                current = Some(sec);
+                has_tilde = false;
+                has_scripture = false;
+                has_patristic_hint = false;
+                continue;
+            }
+            if current.is_none() || line.is_empty() {
+                continue;
+            }
+            if line.starts_with('~') {
+                has_tilde = true;
+            } else if line.starts_with('!') {
+                has_scripture = true;
+            } else {
+                let check = line.strip_prefix('#').map_or(line, str::trim);
+                if line.starts_with('#') && check.starts_with("SOURCE:") {
+                    continue;
+                }
+                let low = check.to_ascii_lowercase();
+                if low.contains("sermon by")
+                    || low.contains("homily by")
+                    || low.contains("from a sermon")
+                    || low.contains("from the treatise")
+                    || low.contains("treatise of")
+                {
+                    has_patristic_hint = true;
+                }
+            }
+        }
+        flush(r, current, has_tilde, has_scripture, has_patristic_hint);
+    }
+    Ok(())
+}
+
 /// The report, and whether any mechanical finding was present.
 pub fn format_lint(r: &LintReport) -> (String, bool) {
     let mut w = String::new();
@@ -309,5 +384,17 @@ mod tests {
             assert!(scripture_ref_problem(bad).is_some(), "{bad}");
         }
         assert_eq!(mechanical("!Sir 24:9-10\nFrom the beginning."), ["scripture-ref"]);
+        assert!(mechanical("!2 John 1:1-5\nThe elder.").is_empty());
+        assert!(mechanical("!3 John 1:1-4\nThe elder.").is_empty());
+        assert!(mechanical("!Jude 1:1-4\nJude, the servant.").is_empty());
+        assert!(mechanical("!Lev. 12:1-8\nAnd the Lord spake.").is_empty());
+        assert!(mechanical("!Num. 6:22-27\nAnd the Lord spake.").is_empty());
+    }
+
+    #[test]
+    fn lesson_attribution_lint_checks() {
+        assert_eq!(mechanical("~\nBody."), ["lesson-attribution"]);
+        assert_eq!(mechanical("~SOURCE: St. Benedict Breviary\nBody."), ["lesson-attribution"]);
+        assert!(mechanical("~Sermon by S. Leo the Great\nBody.").is_empty());
     }
 }

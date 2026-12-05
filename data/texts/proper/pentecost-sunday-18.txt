@@ -9,3 +9,23 @@ The Lord said * unto the sick of the palsy, Son, be of good cheer, thy sins be f
 [magnificat-antiphon]
 # SOURCE: monastic diurnal, p. 438 (XVIII Sunday after Pentecost)
 The sick of the palsy * therefore took up his bed whereon he lay, glorifying God: and all the people, when they saw it, gave praise unto God.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 661–662 (XIX Sunday after Trinity / XVIII after Pentecost, Lesson ix)
+!Matt. 9:1
+Jesus entered into a ship, and passed over, and came into his own city.
+
+~Homily by S. Peter Chrysologus, Sermon 50
+To-day's lesson shows that in his actions as man Christ worked divine mysteries, and that in the things that could be seen he performed invisible deeds. He entered into a ship, says the Evangelist, and passed over, and came into his own city. Yet is not this he who put the waves to flight and laid bare the depths of the sea, so that the people of Israel passed dry-shod between the petrified waves, as though through a mountain pass?
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 662 (XIX Sunday after Trinity / XVIII after Pentecost, Lesson x)
+Is not this he who moulded the swirling waves beneath Peter's feet, so that the liquid path became firm and offered itself to human footsteps? Why, then, does he deny himself this service of the sea, and cross that narrow lake by means of a borrowed ship? He entered into a ship, says the Evangelist, and passed over.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 662 (XIX Sunday after Trinity / XVIII after Pentecost, Lesson xi)
+Why do you marvel, brethren? Christ came to take our weakness, and to give us his strength; to seek out the ways of man and to open up the ways of God; to receive injuries and to bestow honours in return; to bear weariness and to restore health, for a physician with no experience of weakness knows not how to cure it, and he who is not weak among the weak knows not how to make them strong.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 662 (XIX Sunday after Trinity / XVIII after Pentecost, Lesson xii)
+Therefore had Christ remained in his own strength, he would have had nothing in common with men; and had he not fulfilled the conditions of the flesh, there would have been no point in his taking of flesh. He ascended into a ship, says the Evangelist, and passed over, and came into his own city. The Lord and Creator of the universe, when for our sakes he confined himself within the narrow limits of our flesh, began to have an earthly fatherland, began to be a citizen of a Jewish city, and he, the parent of all parents, began to have parents; that love might invite, charity attract, affection win, and kindness persuade, those whom tyranny had dispelled, fear had scattered, and force had banished.

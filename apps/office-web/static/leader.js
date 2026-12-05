@@ -52,7 +52,7 @@ window.officeHoldPlace = function (change, blocks) {
     if (!propagate) return;
     document.querySelectorAll("a[href]").forEach(function (link) {
       var url = new URL(link.href, location.href);
-      if (url.origin !== location.origin || !/^\/(?:$|(?:lauds|prime|terce|sext|none|vespers|compline|calendar|reminders)(?:\/|$))/.test(url.pathname)) return;
+      if (url.origin !== location.origin || !/^\/(?:$|(?:preview\/matins|matins|lauds|prime|terce|sext|none|vespers|compline|calendar|reminders)(?:\/|$))/.test(url.pathname)) return;
       url.searchParams.set("form", choice);
       link.href = url.pathname + url.search + url.hash;
     });
@@ -85,7 +85,7 @@ window.officeHoldPlace = function (change, blocks) {
         syncControls();
         selector.open = false;
         selector.querySelector("summary").focus({ preventScroll: true });
-      }, ".elements .leader-slot, .elements .psalm, .elements .canticle, .elements > .section-heading");
+      }, ".elements .leader-slot, .elements .psalm, .elements .canticle, .elements .lesson, .elements > .section-heading");
       syncLinks();
       var phrase = event.target.nextElementSibling.textContent;
       var status = document.getElementById("leader-status");

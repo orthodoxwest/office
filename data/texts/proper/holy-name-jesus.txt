@@ -213,3 +213,153 @@ R. And let us magnify his Name together, alleluia.
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 202 (Holy Name of Jesus, Responsory i)
+R. Behold, thou shalt conceive and bring forth a Son, and shalt call his Name Jesus: * For he shall save his people from their sins.
+V. His Name was called Jesus, which was so named by the angel before he was conceived in the womb.
+R. For he shall save his people from their sins.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 202 (Holy Name of Jesus, Responsory ii)
+R. Blessed art thou, O Lord my God, and thine holy and glorious Name is blessed and honourable for ever, for in wrath thou wilt remember mercy. * And in the time of tribulation thou forgivest the sins of them that call upon thee.
+V. And blessed be the Name of his Majesty for ever, which only doeth wondrous things.
+R. And in the time of tribulation thou forgivest the sins of them that call upon thee.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 203 (Holy Name of Jesus, Responsory iii)
+R. I will praise thy name continually, * And will sing praise with thanksgiving.
+V. I will be glad and rejoice in thee: yea, my songs will I make of thy Name, O most Highest.
+R. And will sing praise with thanksgiving.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 203 (Holy Name of Jesus, Responsory iv)
+R. All they that love thy Name shall make their boast in thee: * For thou givest thy blessing to the righteous.
+V. O Lord, thou hast crowned us with loving-kindness as with a shield.
+R. For thou givest thy blessing to the righteous.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. For thou givest thy blessing to the righteous.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 204 (Holy Name of Jesus, Responsory v)
+R. They that know thy Name will put their trust in thee: * For thou, O Lord, hast never failed them that seek thee.
+V. O Lord, arise, help us and deliver us for thy Name's sake.
+R. For thou, O Lord, hast never failed them that seek thee.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 204 (Holy Name of Jesus, Responsory vi)
+R. They shall give thanks unto thy Name, * Which is great, wonderful, and holy.
+V. Some put their trust in chariots, and some in horses, but we will remember the Name of the Lord our God.
+R. Which is great, wonderful, and holy.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 204–205 (Holy Name of Jesus, Responsory vii)
+R. O Lord, let all them that put their trust in thee rejoice: they shall ever be giving of thanks, because thou defendest them: * They that love thy Name shall be joyful in thee.
+V. They shall walk in the light of thy countenance, O Lord, and their delight shall be daily in thy Name.
+R. They that love thy Name shall be joyful in thee.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 205 (Holy Name of Jesus, Responsory viii)
+R. Praise the Lord, O my soul: * And all that is within me, praise his holy Name.
+V. Praise the Lord, O my soul, and forget not all his benefits.
+R. And all that is within me, praise his holy Name.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And all that is within me, praise his holy Name.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 206 (Holy Name of Jesus, Responsory ix)
+R. I shall find trouble and heaviness, * And I shall call upon the Name of the Lord.
+V. The Name of the Lord is a strong tower: I trusted in him, and am helped.
+R. And I shall call upon the Name of the Lord.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 206 (Holy Name of Jesus, Responsory x)
+R. I will hope in thy Name, O Lord, * For thy Saints like it well.
+V. That we may give thanks unto thy holy Name, and make our boast of thy praise.
+R. For thy Saints like it well.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 206 (Holy Name of Jesus, Responsory xi)
+R. In the Name of Jesus Christ of Nazareth, which was crucified, whom God raised from the dead: * In his Name is the salvation of all men.
+V. Neither is there any other name under heaven given among men by whom we must be saved.
+R. In his Name is the salvation of all men.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 206–207 (Holy Name of Jesus, Responsory xii)
+R. At the Name of Jesus every knee shall bow, of things in heaven, and things on earth, and things under the earth. * And every tongue shall confess:
+V. That Jesus Christ is Lord, to the glory of God the Father.
+R. And every tongue shall confess:
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And every tongue shall confess:
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 204 (Holy Name of Jesus, Lesson v; Sermon by S. Gregory of Nyssa, Doctor, Sermon 1 on the Song of Songs)
+~Sermon by S. Gregory of Nyssa, Doctor, Sermon 1 on the Song of Songs
+The following is signified through this verse, "Your name is ointment poured forth..." the unlimited divine nature cannot be accurately contained by a name; rather, every capacity seem to contain something great and befitting God's glory, are unable to grasp his reality. But starting from certain traces and sparks, as it were, our words aim at the unknown, and from what we can grasp we make conjectures by a kind of analogy about the ungraspable. Whatever name we may adopt to signify the perfume of divinity, it is not the perfume itself which we signify by our expressions; rather, we reveal just the slightest trace of the divine odor by means of our theological terms. As in the case of jars from which perfume has been poured out, the perfume's own nature is not known. From the slight traces left from the vapors in the jar we get some idea about the perfume that has been emptied.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 204 (Holy Name of Jesus, Lesson vi)
+Hence we learn that the perfume of divinity, whatever it is in its essence, transcends every name and thought. However, the wonders visible in the universe give material for the theological terms by which we call God wise, powerful, good, holy, blessed, eternal, judge, savior and so forth. All these give some small indication of the divine perfume's quality. Creation retains the traces of this divine perfume through its visible wonders.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 204 (Holy Name of Jesus, Lesson vii)
+Passion does not touch those who are still infants, for an infant is incapable of passion; neither is it a problem for those in extreme old age. So too with regard to the lovers of divine beauty. The invisible beauty does not touch such people, but only the soul which has passed the state of infancy and has attained the flower of spiritual maturity. This soul obeys the greatest and first commandment of the Law-to love that divine beauty with all its heart and strength. The human mind is unable to find any description, example or adequate expression of that beauty.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 205 (Holy Name of Jesus, Lesson viii)
+Who can help but love such a beauty provided that he has an eye capable of reaching out to its loveliness? The beauty grasped is great; but infinitely greater is the beauty of which we get a glimpse from the appearances... Therefore, let us love the flow of your teaching, for "righteousness has loved you." This is the disciple whom Jesus loved, and Jesus is righteousness. The text applies a more beautiful and fitting name to the Lord than the prophet David did, for David says that "The Lord is righteous" (Ps 91.15). This, however, calls him righteousness. Whatever is crooked he makes straight. May all our crookedness be made straight and all our roughness, smooth (Is 40.4) by the grace of our Lord Jesus Christ, to whom be glory forever and ever. Amen.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 205–206 (Holy Name of Jesus, Lesson ix; Sermon by S. Dimitri, Doctor, Sermon on the same Lesson)
+!Luke 2:21
+When eight days were accomplished for the circumcising of the child, his name was called JESUS.
+
+~Sermon by S. Dimitri, Doctor, Sermon on the same Lesson
+To the adorable Infant was given at his circumcision the name Jesus, which had been brought from heaven by the Archangel Gabriel when he announced his conception to the most pure Virgin Mary, before he was conceived in the womb; that is, before the most holy Virgin received the words of the messenger, before she said: Behold the handmaid of the Lord; be it unto me according to thy word (Luke 1:38). For at these her words the Word of God straightway became flesh, dwelling in her most pure and most holy womb. Thus the most holy name Jesus, given by the Angel before the conception, was bestowed upon Christ the Lord at his circumcision, and served as tidings of our salvation; for the name Jesus signifieth salvation, as the same Angel declared when he appeared to Joseph in a dream, saying: Thou shalt call his name Jesus: for he shall save his people from their sins (Matt. 1:21).
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 206 (Holy Name of Jesus, Lesson x)
+This name of Jesus is a mighty weapon against our enemies, as S. John of the Ladder saith: Strike down thine adversaries with the name of Jesus, for a stronger weapon thou shalt not find in heaven or on earth. How sweet to the heart that loveth Christ Jesus is this most precious name Jesus! How pleasant is it to him that hath it! For Jesus is all love, all sweetness. How dear is this most holy name Jesus to the servant and prisoner of Jesus, taken captive by his love! Jesus in the mind, Jesus on the lips; Jesus where with the heart man believeth unto righteousness.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 206 (Holy Name of Jesus, Lesson xi)
+In this name the truth and wisdom of God are made manifest. This name, like the sun, hath enlightened the world with its brightness, according to the word of the prophet: Unto you that fear my name shall the Sun of righteousness arise.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 206 (Holy Name of Jesus, Lesson xii; Sermon on the Circumcision)
+Of old, as Jerome relateth, the ineffable name of God was graven upon a plate of gold which the high priest wore upon his forehead; but now the divine name Jesus is written in his own true blood, shed at his circumcision. Not in vain doth Jesus, receiving his name at the circumcision, shed his blood; for thereby he saith, as it were, that the vessel which is to bear his name must be stained with blood. For when the Lord took to himself a chosen vessel for the glorifying of his name, the Apostle Paul, he straightway added: I will shew him how great things he must suffer for my name's sake (Acts 9:16). Behold my vessel, bloodied and wounded: thus is the name of Jesus written, in the crimson of blood, in the pains and sufferings of those who resist unto blood, striving against sin (Heb. 12:4).
+
+[invitatory]
+# SOURCE: St. Benedict Breviary.pdf, p. 201 (Holy Name of Jesus, Invitatory)
+The wonderful name of Jesus, which is above every Name, * O come, let us worship.
+
+[hymn-matins]
+# SOURCE: St. Benedict Breviary.pdf, p. 201 (Holy Name of Jesus, Hymn at Matins: Jesu Rex admirabilis)
+Jesu Rex admirabilis
+
+O Jesu, King of wondrous might,
+O Victor, glorious from the fight,
+Sweetness that may not be expressed,
+And altogether loveliest:
+
+When once thou visitest the heart,
+Then earthly vanities depart;
+Eternal truth begins to shine,
+The spirit glows with love divine.
+
+Jesu, thou sweetness pure and blest,
+Life's Fountain, Light of souls distress'd,
+Surpassing all the heart requires,
+Exceeding all the soul desires:
+
+Jesu, let all acknowledge thee,
+Entreat thy love more ardently:
+In seeking thee with longing yearn,
+And by their search with fervour burn.
+
+Our lips, good Jesu, bless thy Name;
+O may our lives thyself proclaim:
+And may we love thee and adore
+With all our hearts for evermore.
+
+Amen.

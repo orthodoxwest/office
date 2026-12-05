@@ -98,3 +98,109 @@ R. Thanks be to God.
 [lauds-psalmody]
 # SOURCE: Monastic Diurnal p. 377 (Lauds psalmody)
 @use psalmody/lauds/festal
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 430 (II Sunday after Easter, Responsory i)
+R. With great power gave the Apostles * Witness of the resurrection of our Lord Jesus Christ, alleluia, alleluia.
+V. They were all filled with the Holy Ghost, and they spake the word of God with boldness.
+R. Witness of the resurrection of our Lord Jesus Christ, alleluia, alleluia.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 430 (II Sunday after Easter, Responsory ii)
+R. From the mouth of the wise proceedeth honey, alleluia, the sweetness of honey is under his tongue, alleluia. * His lips drop as the honeycomb, alleluia, alleluia.
+V. Wisdom doth abide in his heart, and out of his mouth cometh understanding.
+R. His lips drop as the honeycomb, alleluia, alleluia.
+
+[responsory-iii]
+@use proper/easter-sunday/responsory-vii
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 431 (II Sunday after Easter, Responsory iv)
+R. The Angel of the Lord spake unto the women, saying: Whom seek ye? Do ye seek Jesus? He is risen: * Come and see, alleluia, alleluia.
+V. Do ye seek Jesus of Nazareth which was crucified? He is risen, he is not here.
+R. Come and see, alleluia, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Come and see, alleluia, alleluia.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 431 (II Sunday after Easter, Lesson v; Sermon by S. Leo the Great, Sermon 73 On the Ascension of Our Lord)
+~Sermon by S. Leo the Great, Sermon 73 On the Ascension of Our Lord
+These days, dearly beloved, which flowed between the Lord's Resurrection and Ascension, pursued no idle course, but great mysteries were established in them, great wonders were revealed. In them the fear of dreadful death is taken away, and the immortality, not only of the soul, but of the body too, is declared. In them, through the Lord's breathing, the Holy Spirit is poured out upon the Apostles. And to the blessed Apostle Peter, above the others, is entrusted, in addition to the keys of the kingdom, the care of the Lord's flock.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 431 (II Sunday after Easter, Responsory v)
+R. I am the true vine, ye are the branches: * He that abideth in me and I in him, the same bringeth forth much fruit, alleluia, alleluia.
+V. As the Father hath loved me, so have I loved you.
+R. He that abideth in me and I in him, the same bringeth forth much fruit, alleluia, alleluia.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 431–432 (II Sunday after Easter, Lesson vi)
+In these days, the Lord joins two disciples as a third companion on the road, and in order to dispel all the darkness of our doubt, he rebukes the slowness of their timorous, wavering hearts: then their hearts are enlightened, and conceive the flame of faith: lukewarm no longer, they blaze up as the Lord expounds the scriptures.
+
+[responsory-vi]
+@use proper/easter-sunday/responsory-xi
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 432 (II Sunday after Easter, Lesson vii)
+In the breaking of bread also, the eyes of them that sat at meat are opened: far more blessed is this revelation, showing them the glory of their nature, than was the opening of the eyes of our first parents, bringing them the realization of their guilt.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 432 (II Sunday after Easter, Responsory vii)
+R. Purge out therefore the old leaven, that ye may be a new lump: for even Christ our Passover is sacrificed for us: * Therefore let us keep the Feast in the Lord, alleluia.
+V. He died for our sins, and rose again for our justification.
+R. Therefore let us keep the Feast in the Lord, alleluia.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 432 (II Sunday after Easter, Lesson viii)
+But among these and other miracles, when the disciples were harassed with timorous and troubled thoughts, the Lord appeared in their midst, and said unto them, Peace be unto you. Lest the thoughts that they were pondering in their hearts should remain (for they thought that he was a spirit, and not a real body), he rebuked these thoughts that were opposed to the truth: he presented to the eyes of these doubting men the marks of the cross that still remained in his hands and feet; and he invited them to examine them. For the prints of the nails and spear had been retained to heal the wounds of their doubting hearts: so that with no wavering faith, but with the most steadfast certainty, it should be held that the same nature which had lain in the sepulchre was to sit on the throne of God the Father.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 432 (II Sunday after Easter, Responsory viii)
+R. As it began to dawn, came Mary Magdalene and the other Mary to the sepulchre. * Ye seek Jesus; he is not here; for he is risen, as he said; he goeth before you into Galilee; there shall ye see him, alleluia, alleluia.
+V. And very early in the morning, the first day of the week, they came unto the sepulchre at the rising of the sun: and entering into the sepulchre they saw a young man sitting on the right side: and he saith unto them.
+R. Ye seek Jesus; he is not here; for he is risen, as he said; he goeth before you into Galilee; there shall ye see him, alleluia, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Ye seek Jesus; he is not here; for he is risen, as he said; he goeth before you into Galilee; there shall ye see him, alleluia, alleluia.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 433 (II Sunday after Easter, Lesson ix; Homily by S. Gregory the Great, Hom. 14 on the Gospels)
+!John 10:11
+Jesus said unto the Pharisees: I am the good shepherd: the good shepherd giveth his life for the sheep.
+
+~Homily by S. Gregory the Great, Hom. 14 on the Gospels
+From this Gospel Lesson, beloved brethren, you have heard what pertains to your instruction and to our peril. Behold, he who is good not through any chance gift but by his essential goodness, says, I am the good shepherd. And he gives us the pattern of his goodness that we are to imitate. The good shepherd giveth his life for the sheep. He did what he counselled. He enacted what he ordered.
+
+[responsory-ix]
+@use proper/easter-sunday-octave-day-7/responsory-i
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 433 (II Sunday after Easter, Lesson x)
+The good shepherd gave his life for the sheep, so that he might change his body and blood into our sacrament and satisfy the sheep he had redeemed with the food of his flesh. We have been shown the way of despising death, which we are to follow: the pattern is set out, to which we are to be shaped.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 433 (II Sunday after Easter, Responsory x)
+R. The good Shepherd is risen, who hath laid down his life for the sheep, and hath vouchsafed to die for his flock, * Alleluia, alleluia, alleluia.
+V. For Christ our Passover is sacrificed for us.
+R. Alleluia, alleluia, alleluia.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 433 (II Sunday after Easter, Lesson xi)
+The first thing we must do, is to expend our external goods in loving care for his sheep: but then afterwards, if needs be, we must tender even our mortality for these same sheep. Now, from this small beginning the subsequent great sacrifice is reached. But since our life, our very being, is an incomparably greater thing than our earthly goods which we possess in an external fashion: if a man will not give his substance for his sheep, when will he ever give his life for them?
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 433 (II Sunday after Easter, Responsory xi)
+R. They have taken away my Lord, and I know not where they have laid him. The Angels said unto her, Woman, why weepest thou? He is risen as he said: * He goeth before you into Galilee: there shall ye see him, alleluia, alleluia.
+V. As she wept, she stooped down, and looked into the sepulchre: and seeth two Angels in white sitting, and they say unto her:
+R. He goeth before you into Galilee: there shall ye see him, alleluia, alleluia.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 433–434 (II Sunday after Easter, Lesson xii)
+And there are some, who, while they love their possessions more than their sheep, deservedly lose the name of shepherd: of whom it goes on to say, But he that is an hireling and not the shepherd, whose own the sheep are not, seeth the wolf coming, and leaveth the sheep, and fleeth. The man who feeds the sheep, not because he loves them deeply, but for an earthly reward, is not called a shepherd, but an hireling. That man is truly an hireling who holds the position of shepherd, but does not seek the good of souls: he delights in episcopal honours, thrives on temporal rewards, and rejoices in the deference of men.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 434 (II Sunday after Easter, Responsory xii)
+R. When the sabbath was passed, Mary Magdalene and Mary the mother of James, and Salome, had brought sweet spices, * That they might come and anoint Jesus, alleluia, alleluia.
+V. And very early in the morning, the first day of the week, they came unto the sepulchre at the rising of the sun.
+R. That they might come and anoint Jesus, alleluia, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. That they might come and anoint Jesus, alleluia, alleluia.

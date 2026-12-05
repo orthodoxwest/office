@@ -1,3 +1,57 @@
 [magnificat-antiphon-first]
 # SOURCE: Antiphons on the Magnificat for Saturday Vespers Throughout the Year.docx, p. 5 (Ego in altissimis)
 I dwell * in high places, and my throne is in a cloudy pillar.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, pp. 545-546 (Sundays in August, Responsory i)
+@use proper/historia-august-1/responsory-i
+
+[responsory-ii]
+@use proper/historia-august-1/responsory-ii
+
+[responsory-iii]
+@use proper/historia-august-1/responsory-iii
+
+[responsory-iv]
+@use proper/historia-august-1/responsory-iv
+
+[responsory-v]
+@use proper/historia-august-1/responsory-v
+
+[responsory-vi]
+@use proper/historia-august-1/responsory-vi
+
+[responsory-vii]
+@use proper/historia-august-1/responsory-vii
+
+[responsory-viii]
+@use proper/historia-august-1/responsory-viii
+
+[responsory-ix]
+@use proper/historia-august-1/responsory-ix
+
+[responsory-x]
+@use proper/historia-august-1/responsory-x
+
+[responsory-xi]
+@use proper/historia-august-1/responsory-xi
+
+[responsory-xii]
+@use proper/historia-august-1/responsory-xii
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 576 (II Sunday in August, Lesson v)
+~Sermon by S. John Chrysostom, Against Concubines
+Solomon, as long as he was enthralled by earthly desires, considered such things great and wonderful, and expended much care and labour on them, building magnificent palaces, heaping up great riches, collecting choirs of singers and divers kinds of servants for his table and fare, seeking to delight himself with the beauty of gardens and fair bodies; in short, following all the pursuits of pleasure and refreshment.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 576 (II Sunday in August, Lesson vi)
+But when he came to himself, and, as though emerging from a dark pit, was able to gaze on the light of true wisdom, then he uttered that high and heavenly cry, Vanity of vanities, all is vanity. And you too, if you wish, will voice this sentiment, and an even higher one concerning this unseasonable pleasure, if you will turn aside for a while from your evil habits.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 576-577 (II Sunday in August, Lesson vii)
+However, in those olden times such great love of wisdom was not demanded of Solomon. For the ancient law neither forbade those pleasures, nor declared the enjoyment of other vanities to be but idle: but yet, having possessed these things, he was able to see how vain, mean, and contemptible they are.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 577 (II Sunday in August, Lesson viii)
+But we are called to a nobler life, to the highest rank, and are trained in a nobler school: and for what other reason is it, than that we are told to order our life in conformity with those celestial, intellectual and incorporeal powers?

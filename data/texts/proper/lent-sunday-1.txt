@@ -181,3 +181,236 @@ Then shalt thou call, * and the Lord shall answer: thou shalt cry, and he shall 
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 322 (I Sunday in Lent, Responsory i)
+R. In all things let us approve ourselves as the ministers of God in much patience. * That the ministry be not blamed.
+V. Behold now is the acceptable time, behold now is the day of salvation: let us approve ourselves in much patience.
+R. That the ministry be not blamed.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 322 (I Sunday in Lent, Responsory ii)
+R. Behold now is the acceptable time, behold now is the day of salvation: let us approve ourselves in much patience, in many fastings: * By the power of God, by the armour of righteousness.
+V. In all things let us approve ourselves as the ministers of God in much patience, in many fastings.
+R. By the power of God, by the armour of righteousness.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 322 (I Sunday in Lent, Responsory iii)
+R. The priests shall pray with fasting and with weeping, crying: * Spare, O Lord, spare thy people, and give not thine heritage to reproach.
+V. The priests shall weep between the porch and the altar, crying:
+R. Spare, O Lord, spare thy people, and give not thine heritage to reproach.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 323 (I Sunday in Lent, Responsory iv)
+R. I had been troubled, had I not known thy mercy, O Lord: thou hast said: I have no pleasure in the death of the wicked, but that the wicked turn from his way and live: * O thou who didst call the Canaanite woman and the publican to repentance.
+V. In the multitude of the sorrows that I had in my heart, thy comforts have refreshed my soul.
+R. O thou who didst call the Canaanite woman and the publican to repentance.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. O thou who didst call the Canaanite woman and the publican to repentance.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 323 (I Sunday in Lent, Responsory v)
+R. Let us amend ourselves in that wherein we have sinned through ignorance: lest suddenly overtaken by the day of death, we seek space for repentance, and can in no wise find it: * Give ear, O Lord, and have mercy upon us, for we have sinned against thee.
+V. Help us, O God of our salvation, for the glory of thy Name: O deliver us, and be merciful unto our sins, for thy Name's sake.
+R. Give ear, O Lord, and have mercy upon us, for we have sinned against thee.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 324 (I Sunday in Lent, Responsory vi)
+R. Let the wicked forsake his way, and the unrighteous man his thoughts: and let him return unto the Lord, and he will have mercy upon him: * For the Lord our God is gracious and merciful, and repenteth him of the evil.
+V. The Lord hath no pleasure in the death of the wicked, but that the wicked turn from his way and live.
+R. For the Lord our God is gracious and merciful, and repenteth him of the evil.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 324 (I Sunday in Lent, Responsory vii)
+R. The season of the fast has opened to us the gates of paradise; let us enter therein with prayer and supplication: * That we may rejoice with our Lord on the day of his Resurrection.
+V. In all things let us approve ourselves as the ministers of God in much patience.
+R. That we may rejoice with our Lord on the day of his Resurrection.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 324 (I Sunday in Lent, Responsory viii)
+R. O thou that knowest the secret faults of all hearts, cleanse me from mine offences: * O spare me a little, that I may repent and cry: Have mercy upon me, O God, for I have sinned.
+V. O Lord, turn thy face from my sins, and put out all my misdeeds.
+R. O spare me a little, that I may repent and cry: Have mercy upon me, O God, for I have sinned.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. O spare me a little, that I may repent and cry: Have mercy upon me, O God, for I have sinned.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 325 (I Sunday in Lent, Responsory ix)
+R. Rend your heart and not your garments, and turn unto the Lord your God: * For he is gracious and merciful.
+V. Let the wicked forsake his way, and the unrighteous man his thoughts, and let him return unto the Lord, and he will have mercy upon him.
+R. For he is gracious and merciful.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 325 (I Sunday in Lent, Responsory x)
+R. Deal thy bread to the hungry, and bring the poor that are cast out to thy house. * Then shall thy light break forth as the morning, and thy righteousness shall go before thee.
+V. When thou seest the naked, cover thou him, and hide not thyself from thine own flesh.
+R. Then shall thy light break forth as the morning, and thy righteousness shall go before thee.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 325 (I Sunday in Lent, Responsory xi)
+R. Shut up alms in the breast of the poor, and it shall pray for you to the Lord. * Water will quench a flaming fire, and alms maketh an atonement for sin.
+V. Give alms, and behold, all things are clean unto you.
+R. Water will quench a flaming fire, and alms maketh an atonement for sin.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 326 (I Sunday in Lent, Responsory xii)
+R. God shall give his angels charge over thee to keep thee in all thy ways: * They shall bear thee in their hands, that thou hurt not thy foot against a stone.
+V. Thou shalt go upon the lion and adder: the young lion and the dragon shalt thou tread under thy feet.
+R. They shall bear thee in their hands, that thou hurt not thy foot against a stone.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. They shall bear thee in their hands, that thou hurt not thy foot against a stone.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 323 (I Sunday in Lent, Lesson v)
+~Sermon by S. Leo the Great, Sermon 42
+I am going to preach on that holiest and greatest of fasts, and with what more appropriate words can I begin, than with those that have just been read from the Apostle, in whom Christ was speaking, Behold now is the acceptable time, behold now is the day of salvation. Although there is no time that is not laden with the gifts of God, and though we have free access to his mercy through his grace at all times: yet now more especially should our minds be roused in faith, and moved to greater zeal in things spiritual, as the day of our Redemption comes round again, urging us to every work of piety: thus purified in body and soul, may we celebrate that greatest of all mysteries, the Passion of the Lord.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 323 (I Sunday in Lent, Lesson vi)
+Such devotion and ceaseless reverence is due to these unfathomable mysteries, that we should ever abide in the sight of God in such a manner that he may find us worthy of the Paschal Feast. But because this strength belongs to but a few, and because this sterner observance is slackened by the weakness of the flesh, and moreover, because this earnest zeal meets with distractions through the diverse activities of this life, it is inevitable that even the hearts of the religious become soiled by the dust of the world: therefore this great boon of the holy institution provides for the restoration of our purity of heart, in giving us this healing exercise of forty days, in which holy fastings may purge, and good works redeem our faults of other seasons.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 324 (I Sunday in Lent, Lesson vii)
+As we enter upon these mystic days, beloved, these days instituted both for the purifying of our minds and the sanctifying of our bodies, let us take care to obey the apostolic commandment, and cleanse ourselves from all defilement of spirit and of flesh. Let us so put down all strife between these two substances, that the soul, ordained by God as the governor of the other, may be found worthy of its domination: giving no offence to anyone, that we be not guilty of those things that our accusers bring against us.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 324 (I Sunday in Lent, Lesson viii)
+We will indeed be worthy of the derision of the unbelievers, and the tongues of the unbelievers will be armed by our sins to the harm of the religious, if the manner of our fasting is not in accordance with the purity of perfect continence. Mere abstinence from food does not fulfil the purpose of our fast; nor is it profitable to deny food to the body, unless the mind be recalled from wrong-doing.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, pp. 324-325 (I Sunday in Lent, Lesson ix)
+!Matt. 4:1, 2
+Then was Jesus led up of the spirit into the wilderness to be tempted of the devil. And when he had fasted forty days and forty nights he was afterward an hungred.
+
+~Homily by S. Gregory the Great, Hom. 16 on the Gospels
+
+Some people are wont to ask by what spirit Jesus was led up into the wilderness, because of the following words, The devil taketh him up into the holy city, and again, The devil taketh him up into an exceeding high mountain. But truly and without a doubt, we may believe that he was led up into the wilderness by the Holy Spirit, and that his own Spirit led him there, where the evil spirit might find him and tempt him.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 325 (I Sunday in Lent, Lesson x)
+But when it is stated that God-made-Man was led up to a high mountain or into the holy city by the devil, the mind recoils from believing it, and the ears of man shrink from hearing it. But yet we are not to take this as incredible, when we consider the other facts concerning him.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 325 (I Sunday in Lent, Lesson xi)
+The devil is indeed the head of all the wicked: and all wicked men are members of this head. Was not Pilate a member of the devil? Were not the Jews who persecuted Christ, and the soldiers who crucified him, members of the devil? What wonder is it then, that he allowed himself to be led by him up into the mountain, if he also allowed himself to be crucified by the members? There is nothing unworthy in our Redeemer willing to be tempted, when he came to be slain. Indeed it is fitting that he should overcome our temptations by his own temptations, just as he came to conquer our death by his own death.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 325-326 (I Sunday in Lent, Lesson xii)
+We must recognize that there are three degrees of temptation; suggestion, delight and consent, because we are begotten of sinful flesh, and bear within ourselves that which we fight against. But God, who took flesh from the Virgin's womb, came into the world without sin, and bore within himself nothing of this inward contradiction. Therefore though he was able to be tempted by suggestion, the delight of sin could lay no hold on his mind. Therefore all that temptation from the devil was from without, and not from within.
+
+[lesson-i-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 327 (Monday after I Sunday in Lent, Lesson i)
+!Matt. 25:31, 32
+Jesus said unto his disciples: When the Son of man shall come in his glory, and all the holy Angels with him, then shall he sit upon the throne of his glory: and before him shall be gathered all nations.
+
+~Homily by S. Augustine, Bishop, On Faith and Works, Ch. 15
+
+If without keeping the commandments it is possible to come unto life by faith alone which without works is dead, how then can that be true which he shall say to those who are to be on his left hand: Depart from me into everlasting fire prepared for the devil and his angels: not chiding them for not believing in him, but for omitting to do good works? For, lest anyone should promise himself eternal life by reason of his faith, which without works is dead, for this reason he said that all nations would be separated which had hitherto been mingled together sharing the same pasture: that it might be plain that those who would say to him, Lord, when saw we thee suffering such and such a thing and did not minister unto thee; those were the ones who believed in him, but did not take pains to do good works, trusting that they could attain unto life eternal by means of that same dead faith.
+
+[lesson-ii-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 328 (Monday after I Sunday in Lent, Lesson ii)
+What? and will they haply, who have omitted to do works of mercy, go into everlasting fire, and will they not go who have taken away other men's goods, and by corrupting the temple of God within them, have been unmerciful towards themselves? As if works of mercy were of any profit without love, whereas the Apostle says, If I distribute all my goods to the poor, and have not love, it profiteth me nothing; or as if any man love his neighbour as himself, who loves not himself? For whoso loveth unrighteousness hateth his own soul.
+
+[lesson-iii-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 328 (Monday after I Sunday in Lent, Lesson iii)
+Nor will that allow of being said here, wherein some deceive themselves, saying that the fire is said to be everlasting, not the punishment itself everlasting: insomuch as they judge that through fire, which is everlasting, those will pass, who have been promised salvation through fire on account of a dead faith. evidently, that the fire itself be everlasting, but that their burning, that is, the operation of the fire upon them, be not everlasting; whereas the Lord, foreseeing this also, as the Lord, thus ended his sentence saying, Thus shall they go into everlasting burning, but the righteous into life everlasting. Therefore the burning will be everlasting, in like manner as the fire; and the Truth hath said that into it they will go, not whose faith, but whose good works, he hath declared to have been wanting.
+
+[responsory-i-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 327 (Monday after I Sunday in Lent, Responsory i)
+# NOTE: printed "(And after Lesson xii)"; the Gloria Patri in parentheses is said only after Lesson xii.
+R. Behold now is the acceptable time, behold now is the day of salvation: let us approve ourselves in much patience, in many fastings: * By the power of God, by the armour of righteousness.
+V. In all things let us approve ourselves as the ministers of God in much patience, in many fastings.
+R. By the power of God, by the armour of righteousness.
+
+[responsory-ii-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 328 (Monday after I Sunday in Lent, Responsory ii)
+R. In all things let us approve ourselves as the ministers of God in much patience. * That the ministry be not blamed.
+V. Behold now is the acceptable time, behold now is the day of salvation: let us approve ourselves in much patience.
+R. That the ministry be not blamed.
+
+[responsory-iii-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 328 (Monday after I Sunday in Lent, Responsory iii)
+R. The priests shall pray with fasting and with weeping, crying: * Spare, O Lord, spare thy people, and give not thine heritage to reproach.
+V. The priests shall weep between the porch and the altar, crying:
+R. Spare, O Lord, spare thy people, and give not thine heritage to reproach.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Spare, O Lord, spare thy people, and give not thine heritage to reproach.
+
+[lesson-i-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, pp. 328-329 (Tuesday after I Sunday in Lent, Lesson i)
+!Matt. 21:10
+When Jesus was come into Jerusalem, all the city was moved, saying, Who is this?
+
+~Homily by S. Bede the Venerable, Priest, Homily 63
+
+By cursing the barren fig tree, the Lord performed in type what he was soon after to reveal more plainly in the casting out of the wicked traders from the temple. The tree did no sin in that it bore no fruit, for the season of its harvest had not come: but the priests sinned, because they were conducting worldly trade in the house of the Lord, and they failed to yield the fruit of piety, which they owed the Lord, and for which he hungered. The Lord withered up the cursed fig tree, that men might see it, or at least hear about it, and so realize that they stand in so much the greater condemnation under the divine judgment, insomuch as they flatter themselves with high sounding declamations of their religion, without the fruit of good works, like the empty rustlings of profuse foliage.
+
+[lesson-ii-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 329 (Tuesday after I Sunday in Lent, Lesson ii)
+Now because they did not understand this, the Lord brought upon them the stroke of punishment that they deserved: and he cast out the commerce of worldly goods from that house in which it had been commanded that holy things alone be done, prayer and sacrifice be offered, the word of God read, heard, and sung. We may believe that he found only those things being bought and sold in the temple that were needful for the holy services, according to the words of another Evangelist, that he went up to Jerusalem, and found in the temple those that sold oxen and sheep and doves; and we may well believe these to have been provided by the inhabitants only to be offered in the house of the Lord by those who came from afar.
+
+[lesson-iii-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, pp. 329-330 (Tuesday after I Sunday in Lent, Lesson iii)
+If the Lord did not wish those things to be sold in the temple that he did wish to be offered there (for the reason that motives of greed and dishonesty are apt to poison such transactions), consider how much more severe would be his punishment were he to find any occupied there in idle laughter or gossip, or giving themselves up to any other wrong-doing? If the Lord would not suffer those worldly transactions which could freely be done elsewhere to take place in his house, how much more would those actions that are in no place lawful call down wrath from heaven, if they were to be done in the holy temples of God? The Holy Spirit was seen descending upon the Lord like a dove. Who are those who sell doves in the temple of God to-day? Are they not those in the Church who take money for the laying on of hands, by which the Holy Spirit is received from heaven?
+
+[responsory-i-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 329 (Tuesday after I Sunday in Lent, Responsory i)
+R. Let us amend ourselves in that wherein we have sinned through ignorance: lest suddenly overtaken by the day of death, we seek space for repentance, and can in no wise find it: * Give ear, O Lord, and have mercy upon us, for we have sinned against thee.
+V. Help us, O God of our salvation, for the glory of thy Name: O deliver us, and be merciful unto our sins, for thy Name's sake.
+R. Give ear, O Lord, and have mercy upon us, for we have sinned against thee.
+
+[responsory-ii-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 329 (Tuesday after I Sunday in Lent, Responsory ii)
+R. Let the wicked forsake his way, and the unrighteous man his thoughts: and let him return unto the Lord, and he will have mercy upon him: * For the Lord our God is gracious and merciful, and repenteth him of the evil.
+V. The Lord hath no pleasure in the death of the wicked, but that the wicked turn from his way and live.
+R. For the Lord our God is gracious and merciful, and repenteth him of the evil.
+
+[responsory-iii-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 330 (Tuesday after I Sunday in Lent, Responsory iii)
+R. The season of the fast has opened to us the gates of paradise; let us enter therein with prayer and supplication: * That we may rejoice with our Lord on the day of his Resurrection.
+V. In all things let us approve ourselves as the ministers of God in much patience.
+R. That we may rejoice with our Lord on the day of his Resurrection.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. That we may rejoice with our Lord on the day of his Resurrection.
+
+[lesson-i-thursday]
+# SOURCE: St. Benedict Breviary.pdf, p. 331 (Thursday after I Sunday in Lent, Lesson i)
+!Matt. 15:21
+Jesus went thence, and departed into the coasts of Tyre and Sidon.
+
+~Homily by S. Jerome, Priest, Bk. 2 Comm. on Matt. Ch. 15
+
+He turned away from his false accusers, the scribes and pharisees, and passed over into the coasts of Tyre and Sidon. And a woman of Canaan came out of the same coasts, to call on him and beseech him to heal her daughter. Note that the daughter of Canaan was the fifteenth person to be healed. Have mercy upon me, O Lord, thou Son of David. Hence she knew to call him Son of David, because she had already come out of those coasts; she had changed her home and her faith, and had put away the errors of Tyre and Sidon.
+
+[lesson-ii-thursday]
+# SOURCE: St. Benedict Breviary.pdf, pp. 331-332 (Thursday after I Sunday in Lent, Lesson ii)
+My daughter is grievously vexed with a devil. The daughter of Canaan, in my opinion, represented the souls of those who would believe, who were then grievously vexed with a devil, in that they were ignorant of the Creator, and worshipping stones. But he answered her not a word: not from pride like the pharisees, nor from haughtiness like the scribes; but lest he should seem to contradict his own order: Go not into the way of the Gentiles, and into any city of the Samaritans enter ye not. For he did not want to give an opportunity to his slanderers: he postponed the full salvation of the Gentiles to the time of his passion and resurrection.
+
+[lesson-iii-thursday]
+# SOURCE: St. Benedict Breviary.pdf, p. 332 (Thursday after I Sunday in Lent, Lesson iii)
+And his disciples came and besought him, saying, Send her away, for she crieth after us. The disciples, either because they were then still ignorant of the Lord's mysteries, or else because they were moved with compassion, pleaded for the Canaanite woman, whom another Evangelist calls the Syro-Phoenecian: or else they wanted to be free from her importunity, for she went on crying out, as though he were a hard physician and not a merciful one. But he answered and said: I am not sent but unto the lost sheep of the house of Israel. Not that he had not been sent to the Gentiles, but that his first mission was to Israel: so that by their not receiving the Gospel, going over to the Gentiles would be justified.
+
+[responsory-i-thursday]
+# SOURCE: St. Benedict Breviary.pdf, p. 331 (Thursday after I Sunday in Lent, Responsory i)
+# NOTE: printed "(And after Lesson xii)"; the Gloria Patri in parentheses is said only after Lesson xii.
+R. I had been troubled, had I not known thy mercy, O Lord: thou hast said: I have no pleasure in the death of the wicked, but that the wicked turn from his way and live: * O thou who didst call the Canaanite woman and the publican to repentance.
+V. In the multitude of the sorrows that I had in my heart, thy comforts have refreshed my soul.
+R. O thou who didst call the Canaanite woman and the publican to repentance.
+
+[responsory-ii-thursday]
+# SOURCE: St. Benedict Breviary.pdf, p. 332 (Thursday after I Sunday in Lent, Responsory ii)
+R. In all things let us approve ourselves as the ministers of God in much patience. * That the ministry be not blamed.
+V. Behold now is the acceptable time, behold now is the day of salvation: let us approve ourselves in much patience.
+R. That the ministry be not blamed.
+
+[responsory-iii-thursday]
+# SOURCE: St. Benedict Breviary.pdf, p. 332 (Thursday after I Sunday in Lent, Responsory iii)
+R. The priests shall pray with fasting and with weeping, crying: * Spare, O Lord, spare thy people, and give not thine heritage to reproach.
+V. The priests shall weep between the porch and the altar, crying:
+R. Spare, O Lord, spare thy people, and give not thine heritage to reproach.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Spare, O Lord, spare thy people, and give not thine heritage to reproach.
+
+[nocturn-3-antiphon]
+# SOURCE: St. Benedict Breviary p. 324 (I Sunday in Lent, Nocturn III Antiphon)
+Man shall not live * by bread alone, but by every word that proceedeth out of the mouth of God.

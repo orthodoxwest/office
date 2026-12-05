@@ -121,3 +121,101 @@ O God, who in the Paschal festival hast given unto the world thy healing remedie
 [versicle-none]
 # SOURCE: Monastic Diurnal p. 365: Easter Day little-hour chapters and versicle continue through None of Saturday before Low Sunday (page image reviewed by Codex 2026-09-13).
 @use proper/easter-sunday/versicle-none
+
+# RUBRIC (p. 411): The remaining eleven Responsories (ii–xii) are said as on Easter Day.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 411 (Monday within the Octave of Easter, Lesson i; From S. Paul's First Epistle to the Corinthians)
+!1 Cor. 15:1-5
+Brethren, I declare unto you the gospel which I preached unto you, which also ye have received, and wherein ye stand; by which also ye are saved, if ye keep in memory what I preached unto you, unless ye have believed in vain. For I delivered unto you first of all that which I also received, how that Christ died for our sins according to the scriptures; and that he was buried, and that he rose again the third day according to the scriptures: and that he was seen of Cephas, then of the twelve.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 411 (Monday within the Octave of Easter, Responsory i)
+R. The Angel of the Lord spake unto the women, saying: Whom seek ye? Do ye seek Jesus? He is risen: * Come and see, alleluia, alleluia.
+V. Do ye seek Jesus of Nazareth which was crucified? He is risen, he is not here.
+R. Come and see, alleluia, alleluia.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 411 (Monday within the Octave of Easter, Lesson ii)
+!1 Cor. 15:6-11
+After that, he was seen of above five hundred brethren at once; of whom the greater part remain unto this present, but some are fallen asleep. After that, he was seen of James; then of all the apostles, and last of all he was seen of me also, as of one born out of due time. For I am the least of the apostles, that am not meet to be called an apostle, because I persecuted the church of God. But by the grace of God I am what I am: and his grace which was bestowed upon me was not in vain; but I laboured more abundantly than they all: yet not I, but the grace of God which was with me. Therefore whether it were I or they, so we preach, and so ye believed.
+
+[responsory-ii]
+@use proper/easter-sunday/responsory-ii
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 411 (Monday within the Octave of Easter, Lesson iii)
+!1 Cor. 15:12-16
+Now if Christ be preached that he rose from the dead, how say some among you that there is no resurrection of the dead? But if there be no resurrection of the dead, then is Christ not risen: and if Christ be not risen, then is our preaching vain, and your faith is also vain. Yea, and we are found false witnesses of God; because we have testified of God that he raised up Christ: whom he raised not up, if so be that the dead rise not. For if the dead rise not, then is not Christ raised.
+
+[responsory-iii]
+@use proper/easter-sunday/responsory-iii
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 411 (Monday within the Octave of Easter, Lesson iv)
+!1 Cor. 15:17-22
+And if Christ be not raised, your faith is vain; ye are yet in your sins. Then they also which are fallen asleep in Christ are perished. If in this life only we have hope in Christ, we are of all men most miserable. But now is Christ risen from the dead, and become the firstfruits of them that slept. For since by man came death, by man came also the resurrection of the dead. For as in Adam all die, even so in Christ shall all be made alive.
+
+[responsory-iv]
+@use proper/easter-sunday/responsory-iv
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 412 (Monday within the Octave of Easter, Lesson v; Sermon by S. Maximus, Bishop, Sermon 3 on Easter)
+~Sermon by S. Maximus, Bishop, Sermon 3 on Easter
+Not without reason, my brethren, do we to-day read the Psalm in which the Prophet bids us exult and rejoice. For holy David invites all creatures to this day's festival. For to-day hell is opened through the resurrection of Christ, earth is renewed through the neophytes of the church, and heaven is revealed through the Holy Spirit.
+
+[responsory-v]
+@use proper/easter-sunday/responsory-v
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 412 (Monday within the Octave of Easter, Lesson vi)
+When hell is opened, it gives up its dead; when heaven is unclosed, it receives those who ascend on high. Then the thief mounts up to paradise, the bodies of the saints enter into the Holy City, the dead are turned back again into living men, and, by a kind of progress, all earthly creatures are lifted to greater heights in the resurrection of Christ.
+
+[responsory-vi]
+@use proper/easter-sunday/responsory-vi
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 412 (Monday within the Octave of Easter, Lesson vii)
+Hell gives up those who inhabit it to the realms above; earth sends those whom it buries to heaven; heaven offers those it receives to the Lord. And by one and the same operation, the Passion of the Saviour raises some from the depths, lifts some from earthly things, and places some in the heights above. For the resurrection of Christ is life to the dead, pardon to sinners, and glory to the saints. Therefore holy David invites all creatures to the festival of Christ's resurrection. He bids us rejoice and be glad on this the day that the Lord hath made.
+
+[responsory-vii]
+@use proper/easter-sunday/responsory-vii
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 412 (Monday within the Octave of Easter, Lesson viii)
+Therefore, brethren, we must all rejoice on this holy day. Let not the sense of his own sin cause any man to withdraw from the common gladness, nor the burden of his faults call him away from public worship. For the sinner ought not to despair of pardon on this day, for no small reward is his due. For if even the thief deserved paradise, why should not the Christian merit pardon? If the Lord, when he is crucified, takes pity on the one; much more, when he rises again, will he pardon the other. And if the humiliation of his Passion procures so much for him who trusts in it, how much more will the glory of Christ's resurrection bestow upon the man who prays earnestly? For, as you yourselves know, joyous victory is wont to procure richer gains than servile captivity.
+
+[responsory-viii]
+@use proper/easter-sunday/responsory-viii
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 412–413 (Monday within the Octave of Easter, Lesson ix; Homily by S. Gregory the Great, Hom. 23 on the Gospels)
+!Luke 24:13
+Two of Jesus' disciples went that same day to a village called Emmaus, which was from Jerusalem about threescore furlongs.
+
+~Homily by S. Gregory the Great, Hom. 23 on the Gospels
+You have heard, beloved brethren, that as two of the disciples were going along the way, not indeed believing in him, but yet talking about him, the Lord appeared: but he did not reveal himself in his familiar form which they would have recognized. Therefore the Lord was effecting outwardly to the eyes of the body the same thing that was taking place inwardly before the eyes of the heart. For in their inmost heart they both loved and doubted; while outwardly though the Lord was indeed present with them yet he did not show them who he was.
+
+[responsory-ix]
+@use proper/easter-sunday/responsory-ix
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 413 (Monday within the Octave of Easter, Lesson x)
+While they were talking about him he presented himself to them; but while they were entertaining doubts about him he hid his recognizable form. He took up the thread of their conversation, he rebuked their dulness of understanding, and revealed to them the mysteries written in holy Scripture concerning himself: nevertheless, since he was as yet a stranger to them in their hearts, as their faith held him not, he made as though he would have gone further. Now we say, He made, and this can also mean, He fashioned. Whence those who fashion things out of clay are called craftsmen. Now he who is Very Truth does nothing by guile or craft: but he revealed himself to them in bodily form in a fashion that corresponded to the idea that they had of him in their minds.
+
+[responsory-x]
+@use proper/easter-sunday/responsory-x
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 413 (Monday within the Octave of Easter, Lesson xi)
+They had to be tested, to see whether, even though they did not love him as God, they would yet care for him as a stranger. But since those who were walking with the Truth could not be without charity; they asked him to abide with them, as though he were a stranger. But why do we say, Asked, when it is written in the Gospel, They constrained him? We may gather from this example that strangers are not merely to be invited to abide with us, but are even to be pressed to do so.
+
+[responsory-xi]
+@use proper/easter-sunday/responsory-xi
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 413 (Monday within the Octave of Easter, Lesson xii)
+Therefore they set the table and brought bread and other food: and God, whom they did not know when he was expounding the holy Scriptures to them, they did know in the breaking of bread. They were not enlightened by hearing the commandments of God, but they were enlightened by carrying them out: it is written, For not the hearers of the law are just before God, but the doers of the law shall be justified. If anyone would apprehend what he has heard, let him hasten to fulfil what he has been enabled to hear. Lo, God was not known while he was speaking, and he vouchsafed to be known when food was set before him.
+
+[responsory-xii]
+@use proper/easter-sunday/responsory-xii

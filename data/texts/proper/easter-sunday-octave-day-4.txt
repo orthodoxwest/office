@@ -9,3 +9,33 @@ Jesus saith unto his disciples, * Bring of the fish which ye have now caught. Si
 [collect]
 # SOURCE: monastic diurnal, p. 368 (Wednesday in Easter Week); 2026 ordo, 15 Apr: "Col. (368)"
 O God, who makest us glad with the yearly solemnity of the Lord's Resurrection: mercifully grant that through the transient feasts which we do keep, we may become worthy to attain unto joys eternal.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 418–419 (Wednesday within the Octave of Easter, Lesson i; Homily by S. Gregory the Great, Hom. 24 on the Gospels)
+!John 21:1-14
+Jesus shewed himself again to the disciples at the sea of Tiberias; and on this wise shewed he himself. There were together Simon Peter, and Thomas called Didymus.
+
+~Homily by S. Gregory the Great, Hom. 24 on the Gospels
+The Gospel Lesson that has been sounding in your ears, my brethren, is knocking at the door of your heart with a question. But by that knocking it is indicating the power of discrimination. It is to be asked why Peter, who was a fisherman before his conversion, returned again to his fishing afterwards: and since the Truth says, No man, having put his hand to the plough, and looking back, is fit for the kingdom of God, why does he take up what he laid aside? But by virtue of discrimination it is readily seen that if the trade he followed before his conversion had no sin in it, then he could take it up again after his conversion without blame.
+
+[responsory-i]
+@use proper/easter-sunday/responsory-vii
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 419 (Wednesday within the Octave of Easter, Lesson ii)
+We know that Peter was a fisherman, while Matthew was a tax-collector; and while Peter returned to his fishing after his conversion, Matthew did not go back to his seat of custom: for it is one thing to earn a living by fishing, and quite another to lay up riches by tax-collecting. There are many trades that can scarcely or never be followed without sin. Of necessity, then, where sin is involved, a man may not return to such a trade after his conversion.
+
+[responsory-ii]
+@use proper/easter-sunday/responsory-viii
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 419 (Wednesday within the Octave of Easter, Lesson iii)
+It may also be asked, why, when the disciples were toiling in the sea, after his resurrection the Lord stood on the shore, whereas before his resurrection he walked on the waves of the sea in the sight of them all. The reason for this may soon be known if we look at the inner meaning. For what is meant by the sea, except this present fleeting world, in tumult with the surge of fortune and with the rolling waves of corruptible life? What does the safe shore denote, but the eternity of everlasting rest? Therefore, since the disciples were still tossed by the waves of this mortal life, they were toiling in the sea; but since our Redeemer had passed beyond the corruption of the flesh, after his resurrection he was standing on the shore.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 419 (Wednesday within the Octave of Easter, Responsory iii)
+R. Christ being risen from the dead dieth no more, death hath no more dominion over him: for in that he died, he died unto sin once: * But in that he liveth, he liveth unto God, alleluia, alleluia, alleluia.
+V. He died once for our sins, and was raised again for our justification.
+R. But in that he liveth, he liveth unto God, alleluia, alleluia, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. But in that he liveth, he liveth unto God, alleluia, alleluia, alleluia.

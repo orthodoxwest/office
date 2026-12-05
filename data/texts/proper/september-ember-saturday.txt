@@ -3,3 +3,28 @@
 [collect-lauds]
 # SOURCE: diurnal p. 426
 Almighty, everlasting God, who by wholesome self-restraint dost heal both mind and body: we humbly entreat thy Majesty that thou, being well-pleased by the devout prayers of thy fasting people, mayest grant us thy help both now and in the time to come.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 590 (September Ember Saturday, Lesson i)
+!Luke 13:6
+Jesus spake this parable unto the multitudes: A certain man had a fig tree planted in his vineyard; and he came and sought fruit thereon, and found none.
+
+~Homily by S. Gregory the Great, Hom. 31 on the Gospels
+Our Lord and Redeemer speaks through his Gospel sometimes by words and sometimes by actions: sometimes he says one thing in words and another in actions: and again, sometimes he says the same thing both in words and actions. You have heard of two things in the Gospel, brethren: the barren fig tree and the deformed woman, and in both there is holy significance. In the one the Lord speaks by a parable, in the other he acts by demonstration. But the barren fig tree represents the same thing as the woman who was bowed down: and the preserving of the fig tree expresses the same thing as the straightening of the woman.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 590 (September Ember Saturday, Lesson ii)
+What does the fig tree represent, but human nature? What does the deformed woman express, but a type of the same human nature? For it is planted aright, like the fig tree, and created aright like the woman; but man fell into sin by his own free will and retains neither the fruit of good works nor the state of uprightness. For by willfully falling into sin, because he did not wish to bear the fruit of obedience, he lost his state of uprightness. When man, made in the likeness of God, ceased to stand in his honourable state, he scorned to remain in the way that he had been planted or created. Three times did the Lord of the vineyard come to the tree, for he sought mankind before the law, under the law, and under grace, by waiting for it, warning it, and visiting it.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 590-591 (September Ember Saturday, Lesson iii)
+God came before the law, for by natural understanding he made known how each man ought, through knowledge of himself, to behave to his neighbour. He came under the law, for he taught by giving the commandments. He came after the law, through grace, for he showed his love by revealing his presence. However, he still complained that for three years he found no fruit: because the inspired law of nature did not correct the minds of these depraved people, nor did the commandments instruct them, nor did the wonders of his Incarnation convert them. What but the ordained ministry is signified by the dresser of the vineyard? For while they are set over the Church they do indeed undertake the care of the Lord’s vineyard.
+
+[responsory-i]
+@use proper/historia-september-3/responsory-ix
+
+[responsory-ii]
+@use proper/historia-september-3/responsory-x
+
+[responsory-iii]
+@use proper/historia-september-3/responsory-xi

@@ -1,3 +1,56 @@
 [magnificat-antiphon-first]
 # SOURCE: Antiphons on the Magnificat for Saturday Vespers Throughout the Year.docx, p. 6 (In omnibus his)
 In all this * Job sinned not with his lips, neither charged God foolishly.
+
+[responsory-i]
+@use proper/historia-september-1/responsory-i
+
+[responsory-ii]
+@use proper/historia-september-1/responsory-ii
+
+[responsory-iii]
+@use proper/historia-september-1/responsory-iii
+
+[responsory-iv]
+@use proper/historia-september-1/responsory-iv
+
+[responsory-v]
+@use proper/historia-september-1/responsory-v
+
+[responsory-vi]
+@use proper/historia-september-1/responsory-vi
+
+[responsory-vii]
+@use proper/historia-september-1/responsory-vii
+
+[responsory-viii]
+@use proper/historia-september-1/responsory-viii
+
+[responsory-ix]
+@use proper/historia-september-1/responsory-ix
+
+[responsory-x]
+@use proper/historia-september-1/responsory-x
+
+[responsory-xi]
+@use proper/historia-september-1/responsory-xi
+
+[responsory-xii]
+@use proper/historia-september-1/responsory-xii
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 584-585 (II Sunday in September, Lesson v)
+~From the Book of Morals by S. Gregory the Great, Morals Bk. 9, Ch. 2
+I know it is so of a truth, and that man put with God is not justified. For man being put under God receives righteousness; being put with God he loses it: for everyone that compares himself with the Author of all good things bereaves himself of the good which he has received. For he that ascribes to himself blessings vouchsafed to him is fighting against God with his own gifts. Therefore by whatsoever means he being in contempt is lifted up, it is meet that being so set up he be brought to the ground by the same.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 585 (II Sunday in September, Lesson vi)
+Now because he sees that all the worth of our goodness is evil if it be strictly accounted of by the Judge of the interior, the holy man rightly subjoins: If thou wilt contend with him, thou shalt not be able to answer him one of a thousand.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 585 (II Sunday in September, Lesson vii)
+In Holy Scripture, the number a thousand is wont to be taken for totality. Hence the Psalmist saith, The word which he commanded to a thousand generations; when it is sufficiently plain that from the very beginning of the world up to the coming of our Lord no more than seventy-seven generations are reckoned up by the Evangelist. What then is represented in the number a thousand, save, until the bringing forth of the new offspring, the complete whole of the race foreseen. Hence it is said by John, And shall reign with him a thousand years; for that reign of Holy Church is made complete by being perfected in entireness.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 585 (II Sunday in September, Lesson viii)
+Now forasmuch as a unit being multiplied is brought to ten, and ten being taken into itself is expanded to one hundred, which again being multiplied by ten is extended to a thousand, since we set out with one to get to one thousand; what is here denoted by the designation of one but the commencement of good living? what by the fulness of the number a thousand but the perfection of that good life? Now to contend with God is not to ascribe to him but to take to one’s self the glory of one’s goodness. But let the holy man consider that the man who has already received even the chiefest gifts, if he is lifted up for what has been vouchsafed him, parts with all that he received.

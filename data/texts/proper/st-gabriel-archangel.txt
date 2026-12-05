@@ -204,3 +204,136 @@ R. Having in his hand a golden censer.
 # SOURCE: Monastic Diurnal.pdf, p. 501 (St Gabriel, At II Vespers)
 V. In the presence of the Angels I will sing praise unto thee, O my God.
 R. I will worship toward thy holy temple, and praise thy Name.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 764 (S. Gabriel, Archangel, Responsory i)
+R. While Daniel was praying, and confessing his sin and the sin of his people, * Behold, the Archangel Gabriel, being caused to fly swiftly, touched him about the time of the evening oblation.
+V. And while he was presenting his supplication before the Lord his God.
+R. Behold, the Archangel Gabriel, being caused to fly swiftly, touched him about the time of the evening oblation.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 764 (S. Gabriel, Archangel, Responsory ii)
+R. Gabriel talked with Daniel, and said: At the beginning of thy supplications the commandment came forth: * I am come to shew thee, for thou art greatly beloved.
+V. Therefore understand the matter, and consider the vision.
+R. I am come to shew thee, for thou art greatly beloved.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 764 (S. Gabriel, Archangel, Responsory iii)
+R. Behold the man Gabriel, whom I had seen, being caused to fly swiftly, touched me about the time of the evening oblation, and he informed me, and said: * Daniel, I am come forth to give thee skill and understanding.
+V. Gabriel, make me to understand this vision: and he came and stood by me where I was standing, and he said unto me.
+R. Daniel, I am come forth to give thee skill and understanding.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 765 (S. Gabriel, Archangel, Responsory iv)
+R. An Angel stood at the altar of the temple, having a golden censer in his hand, and there was given unto him much incense: * And the smoke of the incense ascended up before the Lord out of the Angel's hand.
+V. Before the Angels will I sing praise unto thee; I will worship toward thy holy temple, and praise thy name, O Lord.
+R. And the smoke of the incense ascended up before the Lord out of the Angel's hand.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And the smoke of the incense ascended up before the Lord out of the Angel's hand.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 765 (S. Gabriel, Archangel, Responsory v)
+R. It came to pass, that while Zacharias executed the priest's office before God in the order of his course, * There appeared unto him the Angel Gabriel, standing at the right side of the altar of incense.
+V. And when he went into the temple of the Lord to burn incense according to the custom of the priest's office.
+R. There appeared unto him the Angel Gabriel, standing at the right side of the altar of incense.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 766 (S. Gabriel, Archangel, Responsory vi)
+R. The Angel Gabriel came down to Zacharias, and said unto him: * Fear not, for thy prayer is heard; and thy wife Elisabeth shall bear thee a son, and thou shalt call his name John.
+V. And when Zacharias saw him, he was troubled, and fear fell upon him: but the Angel said unto him.
+R. Fear not, for thy prayer is heard; and thy wife Elisabeth shall bear thee a son, and thou shalt call his name John.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 766 (S. Gabriel, Archangel, Responsory vii)
+R. I am Gabriel, that stand in the presence of God; and am sent to speak unto thee, and to shew thee these glad tidings. * Behold, thou shalt be dumb, and not able to speak, until the day that these things shall be performed.
+V. Because thou believest not my words, which shall be fulfilled in their season.
+R. Behold, thou shalt be dumb, and not able to speak, until the day that these things shall be performed.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 766 (S. Gabriel, Archangel, Responsory viii)
+R. In the presence of the Angels will I sing praise unto thee. I will worship toward thy holy temple, * And praise thy name, O my God.
+V. Because of thy loving-kindness and truth; for thou hast magnified thy name and thy word above all things.
+R. And praise thy name, O my God.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And praise thy name, O my God.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 767 (S. Gabriel, Archangel, Responsory ix)
+R. The Angel Gabriel was sent to Mary, a Virgin espoused to Joseph, to bring unto her the Word: and when the Virgin saw the light, she was afraid. * Fear not, Mary, for thou hast found favour with the Lord; and, behold, thou shalt conceive and bring forth a Son, and he shall be called the Son of the Highest.
+V. And when she saw him, she was troubled at his saying, and cast in her mind what manner of salutation this should be.
+R. Fear not, Mary, for thou hast found favour with the Lord; and, behold, thou shalt conceive and bring forth a Son, and he shall be called the Son of the Highest.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, pp. 767-768 (S. Gabriel, Archangel, Responsory x)
+R. Rejoice, O Virgin Mary; thou hast mightily destroyed all heresies; * Because thou didst believe the words of the Archangel Gabriel, when thou, a Virgin didst give birth to God and man, and thou remainest a Virgin for ever.
+V. Blessed art thou among women, and blessed is the fruit of thy womb.
+R. Because thou didst believe the words of the Archangel Gabriel, when thou, a Virgin didst give birth to God and man, and thou remainest a Virgin for ever.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 768 (S. Gabriel, Archangel, Responsory xi)
+R. All Angels praise thee in the highest, O holy Lord, saying: * To thee belong praise and honour, O Lord.
+V. Cherubim also, and Seraphim, cry, Holy, and all the heavenly host, saying.
+R. To thee belong praise and honour, O Lord.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 768 (S. Gabriel, Archangel, Responsory xii)
+R. Be ye not afraid of the Gentiles, but say ye in your hearts: O Lord, we must worship thee, * For mine Angel is with you.
+V. An Angel stood at the altar of the temple, having a golden censer in his hand.
+R. For mine Angel is with you.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. For mine Angel is with you.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, pp. 763-764 (S. Gabriel, Archangel, Lesson i)
+!Dan. 9:20-27
+I Daniel, whiles I was speaking, and praying, and confessing my sin and the sin of my people Israel, and presenting my supplication before the Lord my God for the holy mountain of my God; Yea, whiles I was speaking in prayer, even the man Gabriel, whom I had seen in the vision at the beginning, being caused to fly swiftly, touched me about the time of the evening oblation. And he informed me, and talked with me, and said, O Daniel, I am now come forth to give thee skill and understanding. At the beginning of thy supplications the commandment came forth, and I am come to shew thee; for thou art greatly beloved: therefore understand the matter, and consider the vision.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 764 (S. Gabriel, Archangel, Lesson ii)
+Seventy weeks are determined upon thy people and upon thy holy city, to finish the transgression, and to make an end of sins, and to make reconciliation for iniquity, and to bring in everlasting righteousness, and to seal up the vision and prophecy, and to anoint the most Holy. Know therefore and understand, that from the going forth of the commandment to restore and build Jerusalem unto the Messiah the Prince shall be seven weeks, and threescore and two weeks: the street shall be built again, and the wall, even in troublous times.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 764 (S. Gabriel, Archangel, Lesson iii)
+And after threescore and two weeks shall Messiah be cut off, but not for himself: and the people of the prince that shall come shall destroy the city and the sanctuary; and the end thereof shall be with a flood, and unto the end of the war desolations are determined.
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, pp. 764-765 (S. Gabriel, Archangel, Lesson iv)
+And he shall confirm the covenant with many for one week: and in the midst of the week he shall cause the sacrifice and the oblation to cease, and for the overspreading of abominations he shall make it desolate, even until the consummation, and that determined shall be poured upon the desolate.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 765 (S. Gabriel, Archangel, Lesson v)
+~Homily by S. Gregory Palamas
+God, who made us, looked lovingly down on us in His mercy. He bowed the heavens and came down. Having taken our nature upon Him from the Holy Virgin, He renewed and restored it. Or rather, He led it up to divine and heavenly heights. Wishing to achieve this, to bring to fulfilment on this day His pre-eternal counsel, He sent the archangel Gabriel.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 765-766 (S. Gabriel, Archangel, Lesson vi)
+God sent the archangel to a virgin and made her, who continued a virgin, His mother by means of a salutation alone. If He had been conceived from seed, He would not have been a new man, nor sinless, nor the Saviour of sinners. The flesh's impulse to reproduce is not subject to our minds, which God has appointed to govern us, and is not entirely without sin.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 766 (S. Gabriel, Archangel, Lesson vii)
+~Homily by S. Dionysius
+I see that the Angels, too, were first initiated into the divine Mystery of Jesus in His love for man, and through them the gift of that knowledge was bestowed upon us: for the divine Gabriel announced to Zachariah the high-priest that the son who should be born to him through Divine Grace, when he was bereft of hope, would be a prophet of that Jesus who would manifest the union of the human and divine natures through the ordinance of the Good Law for the salvation of the world.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 766-767 (S. Gabriel, Archangel, Lesson viii)
+I perceive that Jesus Himself who is the superessential Head of the supercelestial Beings above Nature, when taking our nature while still keeping His own immutable Divinity, did not turn away from the human order which He arranged and chose, but rather submitted Himself obediently to the commands given by God the Father through Angels, by whose ministrations the Father's decree touching the flight of His Son into Egypt and the return from Egypt into Judaea was announced to Joseph. Moreover, through Angels we see Him subjecting Himself to the Father's will; for I will not recall to one who knows our sacred tradition the Angel who fortified Jesus, or even that Jesus Himself, because He came for the good work of our salvation to fulfil the law in its spiritual application, was called Angel of Good Counsel.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 767 (S. Gabriel, Archangel, Lesson ix)
+!Luke 1:26, 27
+The Angel Gabriel was sent from God unto a city of Galilee, named Nazareth, to a Virgin espoused to a man whose name was Joseph, of the house of David; and the Virgin's name was Mary.
+
+~Homily by S. Julian, Archbishop of Toledo (Bk. 2 against the Jews)
+It was through an Angel that Daniel learned the mystery of the seventy weeks referring to the birth of Christ; and similarly Zacharias, when an Angel appeared to him, heard that his son John was to be begotten by him; and Mary, when an Angel foretold that Christ was to be born of her, both believed and consented. We see that these three things were announced and fulfilled through an Angel. We must now, therefore, carefully consider whether this Angel who appeared to Zacharias and Mary was the same one that foretold those things to Daniel.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 767 (S. Gabriel, Archangel, Lesson x)
+Daniel himself, in his prophetical book, when he learns through the Angel of that mystery of the weeks referring to the birth of Christ, clearly makes mention of that Angel's name. For he says: The man Gabriel, whom I had seen at the beginning, being caused to fly swiftly, touched me, and said: Daniel, understand the matter; and so on, as there recorded. Similarly, when those times drew near, it is found, according to the Evangelist, that the wonderful name of that Angel is uttered again. For the same Angel said to Zacharias: I am Gabriel, that stand in the presence of God; and am sent to speak unto thee, and to shew thee these glad tidings.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 768 (S. Gabriel, Archangel, Lesson xi)
+Again, in the same Gospel, where we read of the childbearing of the blessed Virgin Mary: The Angel Gabriel, says the Evangelist, was sent from God unto a city of Galilee, named Nazareth, To a Virgin espoused to a man whose name was Joseph, of the house of David; and the Virgin's name was Mary.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 768 (S. Gabriel, Archangel, Lesson xii)
+Therefore it is now clear that it was one and the same Angel who both shewed the fore-ordained time of the birth of Christ to Daniel, and revealed the childbearing of the Virgin when the time came. He comes, therefore, at the appointed time, and proves by the actual events that what he had formerly foretold has now been fulfilled, faithful in that prophecy of the weeks, and faithful in the revelation of the mystery.

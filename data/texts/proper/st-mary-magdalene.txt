@@ -183,3 +183,99 @@ A woman * in the city which was a sinner, when she knew that Jesus sat at meat i
 [hymn-doxology-lauds]
 # SOURCE: monastic diurnal, p. 569: "The following Ending is never changed."
 @omit
+
+[hymn-matins]
+# SOURCE: St. Benedict Breviary.pdf, p. 909 (S. Mary Magdalene, Hymn at Matins: Nardo Maria pistico)
+Nardo Maria pistico
+
+The Lord's dear feet did Mary lave
+With her own tears; her hair she gave
+To wipe them dry; and then she poured
+The precious ointment, and adored.
+
+To God the Father, God the Son,
+And God the Spirit, Three in One,
+Praise, honour and dominion be
+From age to age eternally.
+Amen.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 909 (S. Mary Magdalene, Lesson i)
+!Cant. 3:1-4
+By night on my bed I sought him whom my soul loveth: I sought him, but I found him not. I will rise now, and go about the city in the streets, and in the broad ways I will seek him whom my soul loveth: I sought him, but I found him not. The watchmen that go about the city found me: to whom I said, Saw ye him whom my soul loveth? It was but a little that I passed from them, but I found him whom my soul loveth: I held him, and would not let him go, until I had brought him into my mother's house, and into the chamber of her that conceived me.
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, pp. 909–910 (S. Mary Magdalene, Responsory i)
+R. As it began to dawn, came Mary Magdalene, and the other Mary to the sepulchre. * Ye seek Jesus; he is not here; for he is risen, as he said; he goeth before you into Galilee: there shall ye see him.
+V. And very early in the morning, the first day of the week, they came unto the sepulchre at the rising of the sun: and entering into the sepulchre they saw a young man sitting on the right side: and he saith unto them:
+R. Ye seek Jesus; he is not here; for he is risen, as he said; he goeth before you into Galilee: there shall ye see him.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 910 (S. Mary Magdalene, Lesson ii)
+!Cant. 8:1-7
+O that thou wert as my brother, that sucked the breasts of my mother! when I should find thee without, I would kiss thee; yea, I should not be despised. I would lead thee, and bring thee into my mother's house, who would instruct me: I would cause thee to drink of spiced wine of the juice of my pomegranate.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 910 (S. Mary Magdalene, Responsory ii)
+R. Rejoice with me, all ye that love the Lord, for I sought him and he hath appeared unto me: * And while I was weeping at the sepulchre, I saw the Lord, alleluia.
+V. I would not leave, even when the disciples had left; enkindled with the fire of his love, I was aflame with longing.
+R. And while I was weeping at the sepulchre, I saw the Lord, alleluia.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 910 (S. Mary Magdalene, Lesson iii)
+His left hand should be under my head, and his right hand should embrace me. I charge you, O daughters of Jerusalem, that ye stir not up, nor awake my love, until he please. Who is this that cometh up from the wilderness, leaning upon her beloved? I raised thee up under the apple tree: there thy mother brought thee forth: there she brought thee forth that bare thee.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 910 (S. Mary Magdalene, Responsory iii)
+R. They have taken away my Lord, and I know not where they have laid him. The Angels said unto her, Woman, why weepest thou? He is risen as he said: * He goeth before you into Galilee: there shall ye see him.
+V. As she wept, she stooped down, and looked into the sepulchre, and seeth two Angels in white sitting, and they say unto her:
+R. He goeth before you into Galilee: there shall ye see him.
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 910 (S. Mary Magdalene, Lesson iv)
+Set me as a seal upon thine heart, as a seal upon thine arm: for love is strong as death; jealousy is cruel as the grave: the coals thereof are coals of fire, which hath a most vehement flame. Many waters cannot quench love, neither can the floods drown it: if a man would give all the substance of his house for love, it would utterly be contemned.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 910 (S. Mary Magdalene, Responsory iv)
+R. When the sabbath was passed, Mary Magdalene and Mary the Mother of James, and Salome, had brought sweet spices, * That they might come and anoint Jesus.
+V. And very early in the morning, the first day of the week, they came unto the sepulchre at the rising of the sun.
+R. That they might come and anoint Jesus.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. That they might come and anoint Jesus.
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, pp. 910–911 (S. Mary Magdalene, Lesson v; Sermon by S. Gregory the Great, Hom. 25 on the Gospels)
+~Sermon by S. Gregory the Great, Hom. 25 on the Gospels
+Mary Magdalene, a woman of the city, which was a sinner, washed out the stains of her sins with her tears, by her love of the Truth; and the Word of Truth is fulfilled which says, Her sins are forgiven, for she loved much. She who had previously been cold through sin was afterwards aflame with love. She would not leave the Lord's sepulchre even when the disciples had left. She was seeking him and could not find him. As she sought, she wept, and enkindled with the fire of his love, she was aflame with longing for him whom she believed had been taken away. Whence it happened that she alone saw him, as she alone had stayed behind to seek him: for the power of good works lies in perseverance.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 911 (S. Mary Magdalene, Lesson vi)
+The first time that she sought him she could in no wise find him: she persevered in seeking, and so it came about that she found him. And this happened, because longing increases when unsatisfied, and thus increased, can retain what it finds. For it is of him that the Church, the Bride in the Song of Solomon, says: By night on my bed I sought him whom my soul loveth. We seek the Beloved on our bed, when, in the brief rest of this present life we pine with love for our Redeemer. We seek by night, because, although our mind is now watching for him, yet is our eye still in darkness.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 911 (S. Mary Magdalene, Lesson vii)
+But it remains for her who finds not her Beloved to rise and go about the city; that is, by thought and questioning to go through the Church of the elect: let her seek in the streets and in the broad ways; that is, let her look upon the passers by in the narrow and in the wide paths, to see whether there is any among them whose footprints she may follow: for there are some even in this present life whose virtuous deeds we may strive to follow.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 911 (S. Mary Magdalene, Lesson viii)
+But the watchmen that go about the city find us as we search: for the holy fathers who guard the bulwarks of the Church hasten to meet our good endeavours, that they may teach us either by word or writing. When we have passed from them but a little, we find him whom our soul loveth: for although by his humility our Redeemer became a man among men, yet by his Divinity was he above men.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, pp. 911–912 (S. Mary Magdalene, Lesson ix; Homily by S. Augustine, Bishop, On the Words of S. Luke; Ch. 1 & 2)
+!Luke 7:36
+One of the Pharisees desired Jesus that he would eat with him. And he went into the Pharisee's house, and sat down to meat.
+
+~Homily by S. Augustine, Bishop, On the Words of S. Luke; Ch. 1 & 2
+You have listened attentively while the Gospel was being read, and the events have been told and set before the eyes of your heart. For you have seen, not with the body, but with the mind, the Lord Jesus Christ dining in a Pharisee's house, and not spurning his invitation. You have seen a famous woman of the city, at least of evil fame, which was a sinner, intruding uninvited into the banquet where her Physician was reclining, and seeking health through her pious impudence; intruding, inopportunely as regards the banquet, but opportunely as regards the benefit.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 912 (S. Mary Magdalene, Lesson x)
+For she knew the gravity of her malady; and she knew that he to whom she had come was able to heal her. Therefore she came, not to the Lord's head, but to his feet. And she who had for a long time walked in evil tracks sought out righteous footprints. First she shed heartfelt tears, and washed the Lord's feet with humble confession; wiped them with her hair, kissed them, anointed them; by her silence she was speaking: she was not pronouncing words, but she was showing her devotion.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 912 (S. Mary Magdalene, Lesson xi)
+Therefore because she stood and touched the Lord by moistening, kissing, wiping, anointing his feet; the Pharisee which had bidden the Lord Jesus Christ, being one of the generation of the proud, of whom Isaiah the Prophet says: Stand by thyself, come not near to me; for I am holier than thou, thought that the Lord did not know who the woman was.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 912 (S. Mary Magdalene, Lesson xii)
+O Pharisee, inviting yet deriding the Lord: you give food to the Lord, and yet do you not understand by whom you are to be fed? Whereby do you know that the Lord knew not what woman she was, save from this, that she was permitted to approach; save from this, that he allowed her to kiss his feet; save from this, that she wiped them; save from this, that she anointed them? Ought not the impure woman to have been allowed to do this thing to the feet of the clean? If such a woman had approached the feet of that Pharisee, he would have said what Isaiah says of his kind: Stand by thyself, come not near to me; for I am holier than thou. But the impure woman came to the Lord to be made clean; the diseased came to be made whole; she came confessing, to return professing.
