@@ -5286,7 +5286,7 @@
       "winner": "st-lucy"
     }
   ],
-  "corpus": "9e7cdedd0abde5d20e9f53d40a7aa65b9c5a1e19cccad9be24173fe4e5994e70",
+  "corpus": "0a2f1071c3483ed535e10d9f92c48ad181f0d3fb9d70c4d59c19206a41be3436",
   "date_hours": 71589,
   "dump_format": "office-dump/2",
   "format": "office-parity/3",
@@ -5297,27 +5297,27 @@
       "calendar": "378b6822a2c7f4ad52ae6d9fc089b87fcaf2037f1300e9b88124da5cd0903a38",
       "hours": [
         {
-          "content": "e52a4f591473eae3bbb803e297a70dd1203221d158dabde6d3b7b01cd2e5fd27",
+          "content": "ab8142fe950ad2629ee5b3d9ae0f88dc5db303d085a97263bd4922a2c41f7b06",
           "decisions": "75d2ef0000021b643057a7444aea71a3ec164b06bd293026153be7728b8559f5",
           "form": "private",
           "hour": "lauds",
-          "presentation": "f60023eb633054288f0dc2d849ca1fea0d897b85b30959c788f9bcc2b63f4d28",
+          "presentation": "83c5b08b9864c714fe1b6f7259c8a3eab7334ffd2c6fac1f163edc160572dde2",
           "sources": "322b40e8fec7ba5a2ab26771deaa27496c6e543cd811751dd4da8503a3a89e00"
         },
         {
-          "content": "74e1b18d7ed5c3863dde160457299c0c68d83a7078c628680aeb780f159a7df3",
+          "content": "35d7ffdbd2a34c24f1bf389052188c8a33bd88c34776283e42a52ecdb823a11d",
           "decisions": "6a09c00f26402f550dc778a2b5397b7a0e2b8ce59d2bb6df40fa9de50fcadfb4",
           "form": "deacon",
           "hour": "lauds",
-          "presentation": "27f1aa111d5fa4e3dd400b264fca22c655bc17d435bc2806d2db84f4f66f0f2d",
+          "presentation": "515519c7b927689ad056705fff678d1a6c8946a69c8bfca021612ff154555b8e",
           "sources": "b169eaa0edf0bab1fb8702e6595799d722013d9463ee8bc0a522fd7c1416cde9"
         },
         {
-          "content": "74e1b18d7ed5c3863dde160457299c0c68d83a7078c628680aeb780f159a7df3",
+          "content": "35d7ffdbd2a34c24f1bf389052188c8a33bd88c34776283e42a52ecdb823a11d",
           "decisions": "c90facc99376f207163117c72175c9add40087d93c83ba048798592f129ebdf7",
           "form": "priest",
           "hour": "lauds",
-          "presentation": "27f1aa111d5fa4e3dd400b264fca22c655bc17d435bc2806d2db84f4f66f0f2d",
+          "presentation": "515519c7b927689ad056705fff678d1a6c8946a69c8bfca021612ff154555b8e",
           "sources": "b169eaa0edf0bab1fb8702e6595799d722013d9463ee8bc0a522fd7c1416cde9"
         },
         {
@@ -5417,27 +5417,27 @@
           "sources": "5e81164f9a52807fb8e0969c21c9d6f663ae6e889b27ce9149ead9d3314d8bd5"
         },
         {
-          "content": "b499455bb2c7ad4355ff3260f39cfd613a0f86ce68126d8a7335cccf1e30b5e2",
+          "content": "471c25cc7d347c69e3b2a2ebc8c63a499cde8246155da133222e3665ca0fce29",
           "decisions": "6e62f9210d99b8571cccad9b42dd9c745751f5f11b6edbd6c76bacd47e82298e",
           "form": "private",
           "hour": "vespers",
-          "presentation": "51d47eb06971450c2e350b736df887f52fe7f7617c10b12ea75f6861be187f48",
+          "presentation": "daafa5dbd6945696c5d5d0f994e91af78cc77e224f1615aaa23550a088aad9d8",
           "sources": "600029da8de6fbd4c7682536aa9972a7d6556fd568592ae773de99b241af6150"
         },
         {
-          "content": "6da31a2df6c4947feb76bcf7d04673075edf581fa2b5e656ed280aa3e36adb1c",
+          "content": "22921e612c8549e986e53e69eee2538d83666e08c4bf2580fe98a2c7f70cec0c",
           "decisions": "40307273851f817155b1d95181365cb6b8b5460304945e7b8d0de8e34ad76ebf",
           "form": "deacon",
           "hour": "vespers",
-          "presentation": "a04421557398b45b6db6a1055f24e6042d37c33b1f1f307fbc831fa280f9db1a",
+          "presentation": "b23f688de107b8556f8fa278529ce30b7413c4909023e8b545a5295b4e379dd3",
           "sources": "c81cf2bd5e1a6abbd5f7198c9d2c51ce9c9a58cd5b0a9025216ce630d44ed424"
         },
         {
-          "content": "6da31a2df6c4947feb76bcf7d04673075edf581fa2b5e656ed280aa3e36adb1c",
+          "content": "22921e612c8549e986e53e69eee2538d83666e08c4bf2580fe98a2c7f70cec0c",
           "decisions": "c2d33a432ee200dc1f7f3367503f227cb88e95002e9cea70ad7b02f41ccf34d9",
           "form": "priest",
           "hour": "vespers",
-          "presentation": "a04421557398b45b6db6a1055f24e6042d37c33b1f1f307fbc831fa280f9db1a",
+          "presentation": "b23f688de107b8556f8fa278529ce30b7413c4909023e8b545a5295b4e379dd3",
           "sources": "c81cf2bd5e1a6abbd5f7198c9d2c51ce9c9a58cd5b0a9025216ce630d44ed424"
         },
         {
@@ -5472,27 +5472,27 @@
       "calendar": "171c372adcce53983ef383a76e4fb62291480c1d621d5b8fec771457cec09a40",
       "hours": [
         {
-          "content": "1811338cbbee8718ddb3e93066482cae58bf00110dad1e85c5093aa040ac4c33",
+          "content": "dbbfaa2d889ff8001b4a6ac8f9de09d0120e63d205518518091753c288003002",
           "decisions": "2b94cabb40acf5adebd650425dd2655b5b5eb02eb575783b913b2fa6670bb349",
           "form": "private",
           "hour": "lauds",
-          "presentation": "2eb2a848c39c6d44a0a2c97444375f3f6b4354fc89b982b41545870a7274d4cb",
+          "presentation": "a8247a64728ee164caa33070b921cfcdafe827162d0938a2cea7cfec02c4850d",
           "sources": "eac23595ab800acc6b4716cc37d4779e7253c2efc1281d0e1c906ec39f5a6a36"
         },
         {
-          "content": "1c147b771b64c421736706397f001c9268260ecccf2808ba046f17b5d8ac64f9",
+          "content": "8ed28a922f486af0f7ee552e3cf2f359d58caf6b4ddeb1eb9576fc4a412d5ad6",
           "decisions": "1760054a83a6e9a0ce2458dca1b547aa62eb08a6e7f26c5e7a9f2e6f78f6aa96",
           "form": "deacon",
           "hour": "lauds",
-          "presentation": "a59a8f2d3567412d068e1642b4d8dfc05204228c55f69b23d53f1b9c24bac48e",
+          "presentation": "4d50549c51fbe19f01639f97eea93140c5e5eee72b4007be7850608cf1cbb3bb",
           "sources": "efa52b6248466f113b921813b5582d65eed9bf90503b84ecdc7ef5da8c3a3769"
         },
         {
-          "content": "1c147b771b64c421736706397f001c9268260ecccf2808ba046f17b5d8ac64f9",
+          "content": "8ed28a922f486af0f7ee552e3cf2f359d58caf6b4ddeb1eb9576fc4a412d5ad6",
           "decisions": "87872c158ca5147052c51df55cf060009ae0871bfb73de195100798c99deaac6",
           "form": "priest",
           "hour": "lauds",
-          "presentation": "a59a8f2d3567412d068e1642b4d8dfc05204228c55f69b23d53f1b9c24bac48e",
+          "presentation": "4d50549c51fbe19f01639f97eea93140c5e5eee72b4007be7850608cf1cbb3bb",
           "sources": "efa52b6248466f113b921813b5582d65eed9bf90503b84ecdc7ef5da8c3a3769"
         },
         {
@@ -5592,27 +5592,27 @@
           "sources": "d4779b00b96caa2d22a2ed19ffa1e6a8ea8ceab927df7cf07cddd194881e70c1"
         },
         {
-          "content": "4a6e6c61b307d1fa8f023166d26e7cebd3b8914a213b701f3cf65ec08027484e",
+          "content": "7671b8c98bc951a0717d60792d2c35efac157d19c5cc08cbaead670ea92e5476",
           "decisions": "9a0cd942e0fdef2598364a5897ea6364486f2390288581a677771ef50076850b",
           "form": "private",
           "hour": "vespers",
-          "presentation": "d64a4d5d5311dbb099f90f1aec3cf9f6fdadf77c77543340d9113729f2056332",
+          "presentation": "7cd3fd8298f270dff34c3efb54c5d924a624866393e3ab92f1a5fa93785f56be",
           "sources": "e64a8f4ed152c7d4a3e6295d528b2510c1a9bf5926e330c564effbb08c377f91"
         },
         {
-          "content": "8b08ea0bd356deb1f011c6bf1a8b989d565822b8634c6ac23bd6e0dd30256dd9",
+          "content": "a85da5aaa29482eb60cf71fcec13195590893415e14a48701d0d703f9356b35f",
           "decisions": "bfa49f930a6d5fe8f752bff2131331376736109ee21bee5420c923f0f04e4ddc",
           "form": "deacon",
           "hour": "vespers",
-          "presentation": "b1a80a1379d07b6162e34b922865724705c5744b2f6c73e9d8a6c2e300450f13",
+          "presentation": "43b04d2ccd17bb7debe5ac3e6dd37ee89bbb60de680a5467d7fbb224d35c0ea8",
           "sources": "e78054f196b6ae8cd00429c0f5b551cf900262ecb10728df24f74d53672653af"
         },
         {
-          "content": "8b08ea0bd356deb1f011c6bf1a8b989d565822b8634c6ac23bd6e0dd30256dd9",
+          "content": "a85da5aaa29482eb60cf71fcec13195590893415e14a48701d0d703f9356b35f",
           "decisions": "0f550178fbc98b6d920ffdc37b03de6ade4d5af594616ca5f2f664aba97e4796",
           "form": "priest",
           "hour": "vespers",
-          "presentation": "b1a80a1379d07b6162e34b922865724705c5744b2f6c73e9d8a6c2e300450f13",
+          "presentation": "43b04d2ccd17bb7debe5ac3e6dd37ee89bbb60de680a5467d7fbb224d35c0ea8",
           "sources": "e78054f196b6ae8cd00429c0f5b551cf900262ecb10728df24f74d53672653af"
         },
         {
@@ -5647,27 +5647,27 @@
       "calendar": "0f08231eb54e4f132bcd993d6a8aee29e625509c6bccd60dcb6224e5b28a9f11",
       "hours": [
         {
-          "content": "4f47d4e0c40f4f86de993d1a9b75ac33f5348ff3337d0eea0d6ec479432abba0",
+          "content": "1a5f34de917ff1754654e7deb71c97c6f4bb4c406b564bc0d809ef753e363e32",
           "decisions": "d3ae4f4dbef53e71957db521dd85ed8571ebfc3a4534e637e865bb5e6d1214ec",
           "form": "private",
           "hour": "lauds",
-          "presentation": "aa0c7ee8c017fe8e430be1d4e11461157b766d4dda6dc2dc7d5418aa6b309937",
+          "presentation": "787de8bda9ea0d7ef023f0dcbd400ead1be2869ad86969580f2bd814e41f7f58",
           "sources": "a20ee55f2c10fd8bd6b051b1ae9bdf7cb65c67cc4d348fb572b78d3e5ffae996"
         },
         {
-          "content": "fdd535571889a8a3dd56bc906634413ca355ea6612c5e2f9111ced6c8a8c8463",
+          "content": "d46d1ca4e1c469848703653c195dbcb0e1a37babe4c1be56130843d6cfb211a3",
           "decisions": "761fc0c4de24ed1f58299db8c53d165fb8215b9dce670f6005c5f103cef668f8",
           "form": "deacon",
           "hour": "lauds",
-          "presentation": "c427cfd5d7d61e6825904f710538f58db5a6edaf7ff69a9d430028076c20e92e",
+          "presentation": "7d3e192ed799a4619732484b292636b4bac52705b55253722fe8252b93a5f7bf",
           "sources": "0049d24a5a3beee4ea62fef20fbf15d116c3d36020a8a0ef6606dedd102ace64"
         },
         {
-          "content": "fdd535571889a8a3dd56bc906634413ca355ea6612c5e2f9111ced6c8a8c8463",
+          "content": "d46d1ca4e1c469848703653c195dbcb0e1a37babe4c1be56130843d6cfb211a3",
           "decisions": "1794b578d514b1dc8704012a5f1e8ada7b7fecf9afa5459c074d654ababf2ac4",
           "form": "priest",
           "hour": "lauds",
-          "presentation": "c427cfd5d7d61e6825904f710538f58db5a6edaf7ff69a9d430028076c20e92e",
+          "presentation": "7d3e192ed799a4619732484b292636b4bac52705b55253722fe8252b93a5f7bf",
           "sources": "0049d24a5a3beee4ea62fef20fbf15d116c3d36020a8a0ef6606dedd102ace64"
         },
         {
@@ -5767,27 +5767,27 @@
           "sources": "c3ae79c80fbfafeade660f166a6d0a5ffc69ae03b4f5bb7511f5cc9c5a66dcc7"
         },
         {
-          "content": "c56c2bb7f62e0f081ea51533483f0fe225ca5b53ae02d8ba13335d9ebac128bd",
+          "content": "9efddb98fd35285c6b463915fdbdd2a1e92e171b5893f03cc205c309d86c8318",
           "decisions": "e201decee847f0770b4b7f87aec1b21d61e0b3d13fa414dc2fe4589c129262cf",
           "form": "private",
           "hour": "vespers",
-          "presentation": "31588b31de1c0c5717e10751c201f9e4a8a048b4ced8042a9b0c323258e60450",
+          "presentation": "1e07f7db4eab58aabfb9a261748de0be141b81f1446765284b817b1d7fe1dac3",
           "sources": "7e7b5ea804f82172f640304e934829480258005577c42d4e750454f18c8dae66"
         },
         {
-          "content": "624982332451b6c6724dd3a6876baab046cc7d8c8b7b047572be962d08822f98",
+          "content": "139445599dab8fa1b5650c65348817c70cd2f9b8682e6dfad8c00a6e2f6b28ec",
           "decisions": "fc9ef58e4af07aca326be0ef88f1c25bb1f7e644d81f26d577b3d3560b3921b6",
           "form": "deacon",
           "hour": "vespers",
-          "presentation": "ce9644c684ba56dd9afe45e7000dab76acb8895e324cd097a6f04a1cba3992b1",
+          "presentation": "82e3e3ccde23d982b0847ae711263cb303065837128ff4f574babbdbd1c52f52",
           "sources": "cf62ff73033a85dba229b9c2793003a5c18c3feb06f33e62c41fdd154f07a157"
         },
         {
-          "content": "624982332451b6c6724dd3a6876baab046cc7d8c8b7b047572be962d08822f98",
+          "content": "139445599dab8fa1b5650c65348817c70cd2f9b8682e6dfad8c00a6e2f6b28ec",
           "decisions": "fe9e25763dacd9e755d31524e8f45bf45b886d81dbf0cfde6c273468e5867a23",
           "form": "priest",
           "hour": "vespers",
-          "presentation": "ce9644c684ba56dd9afe45e7000dab76acb8895e324cd097a6f04a1cba3992b1",
+          "presentation": "82e3e3ccde23d982b0847ae711263cb303065837128ff4f574babbdbd1c52f52",
           "sources": "cf62ff73033a85dba229b9c2793003a5c18c3feb06f33e62c41fdd154f07a157"
         },
         {
@@ -5822,27 +5822,27 @@
       "calendar": "f18231d74d5a677e8b45977f830c7eafcce5bae0ad938c08d8105181a80ece2b",
       "hours": [
         {
-          "content": "e55a1f132bcb5bfaa169440321c3415581d08174d8d43ec743003e7fe6fefd28",
+          "content": "3614c6feddf03298bba1f0384752230b6f3f77c27f598bd3a83b600d9cf38088",
           "decisions": "b8027013b7e8ebbfc6725d61366064a33ef3b324eff8b724c965824f05f25387",
           "form": "private",
           "hour": "lauds",
-          "presentation": "bb47eec894a39e957bef2fba36889ca6052ce8d34af93d6ce91b0c340b7c9c3b",
+          "presentation": "61d851241667f4700b88b949954a9e8e60023138909d7800dfa791b3a4eea87e",
           "sources": "ba3845d20502fff09014c968f4184b912abbc47bd84c7b50f230bd7e66f3a417"
         },
         {
-          "content": "2bd5b7315f3e99ee25d470f9b13611f877ce11c03c3b58cbfa46b27620979e68",
+          "content": "6ef638a63d8a0dfc3421b592b36eb1497289e75c2c07fdaa3d568beabe8e0789",
           "decisions": "25aebc5bd046e837ca178219574ac8c556a70d833402f9cf1084c6d8a2ca6cc6",
           "form": "deacon",
           "hour": "lauds",
-          "presentation": "ba61a65df203a966d83236ea9f1df44935aaf1bd932f8d9f8cc1002876299f5c",
+          "presentation": "fecd4d8ea111168127fe48034fd6210055f22046cc3b6a2dfa73874b5de0f274",
           "sources": "d7f82af293bedb3cdaf1109307e3452aa71396bd3ffd8720388898d871050bc1"
         },
         {
-          "content": "2bd5b7315f3e99ee25d470f9b13611f877ce11c03c3b58cbfa46b27620979e68",
+          "content": "6ef638a63d8a0dfc3421b592b36eb1497289e75c2c07fdaa3d568beabe8e0789",
           "decisions": "fc136f586ca532697a5924f4a004ba734415ace5fd25654c2cbee17974992eec",
           "form": "priest",
           "hour": "lauds",
-          "presentation": "ba61a65df203a966d83236ea9f1df44935aaf1bd932f8d9f8cc1002876299f5c",
+          "presentation": "fecd4d8ea111168127fe48034fd6210055f22046cc3b6a2dfa73874b5de0f274",
           "sources": "d7f82af293bedb3cdaf1109307e3452aa71396bd3ffd8720388898d871050bc1"
         },
         {
@@ -5942,27 +5942,27 @@
           "sources": "76b35afd419e365083b3da89f063affeb85547199be527abe03f9f90a806d594"
         },
         {
-          "content": "86d7e4c8ccaadedbd51d6c5bf5556151b2cc2bb7dd84ae864c45b4306d321571",
+          "content": "26daa2158d9ea60f407cd0855e73be4c2aa6818b058145282ca9019dd0ba6d59",
           "decisions": "04ab5fa2100a59851cb5b2a939de4a9bd8e8578a80c9662025980f6179608345",
           "form": "private",
           "hour": "vespers",
-          "presentation": "ccdfec7efc3265f9d09d4f0334418acc1899ba06006fe183b343adb85c97d1e4",
+          "presentation": "66122351456d8311de71bdfdf11685911420f4e26e5456356079f99486d92054",
           "sources": "2787caabcf596ca3e3255c2b27e508e80cda56d71126938801e3b20e891199da"
         },
         {
-          "content": "7048388806f62938f1e276a5ecae8fb18cc858a011451b15988f2336373cecd9",
+          "content": "fc4b9f226368be7299bd66535a5d9d6d61cdcf38a0efe2d4eac1f4d3f12dd015",
           "decisions": "4be402dcdb31f23b227ae8a7ab8811714c7e561e36cc96a37edb91e8d0d26a59",
           "form": "deacon",
           "hour": "vespers",
-          "presentation": "c369d4a73f8e15395e96f635a77329fc5a5336418beb098110f6be5a2e407ef1",
+          "presentation": "bfeeccd24dbac576ae6c2957cbc13b7f5edd4dd93af1ff0dde314a433ccb491b",
           "sources": "d086284727fd39822ba4b80edad10510b893775e2692bfc447dcec00bee9924b"
         },
         {
-          "content": "7048388806f62938f1e276a5ecae8fb18cc858a011451b15988f2336373cecd9",
+          "content": "fc4b9f226368be7299bd66535a5d9d6d61cdcf38a0efe2d4eac1f4d3f12dd015",
           "decisions": "64246cc546cd88d64972738b72528a90b402018d672f8eb4afa663ca51175a77",
           "form": "priest",
           "hour": "vespers",
-          "presentation": "c369d4a73f8e15395e96f635a77329fc5a5336418beb098110f6be5a2e407ef1",
+          "presentation": "bfeeccd24dbac576ae6c2957cbc13b7f5edd4dd93af1ff0dde314a433ccb491b",
           "sources": "d086284727fd39822ba4b80edad10510b893775e2692bfc447dcec00bee9924b"
         },
         {
@@ -5997,27 +5997,27 @@
       "calendar": "62635da2458a97696e7b87ce187f9e239997ac48ea3975e33accf4ed542e8bbc",
       "hours": [
         {
-          "content": "74a668835c175e4daf5baf624c29c7f4358577cc82acc42aa36dc962e6ca5c74",
+          "content": "1756d1115bef861d0016d0aca96c566dda7a94ddfcef67fbe4ff556d2435ca31",
           "decisions": "4c2337e8576fe1f9ea2bbf6096be5f66954e15c54d0fce7b09a9d5232c03643c",
           "form": "private",
           "hour": "lauds",
-          "presentation": "4eb2163eaec30decf312db5170a8336ebeac009d4f122d20a390a502c89ed014",
+          "presentation": "4d634b02a183d1a81a8e443c88a948c993746a4948e2100b0b667986f4e702d1",
           "sources": "5e4a6e9e37428081387291c458bbac8bb08b8a6bbed73ea9edf7394b83890cb3"
         },
         {
-          "content": "ac8a5e857f481ae822252bb0a961ab93b86609f583d470e72c54634a1dfe9c8f",
+          "content": "a53c8bc476795dfb1dbc987ae6c85a13ac9d23a55242b1cb1fb2aff9f003299d",
           "decisions": "0719c449cda459a237d720dbb30f670d79cc9e3428cf0b397ba23bb992602bc7",
           "form": "deacon",
           "hour": "lauds",
-          "presentation": "9121203820681b0f0f15c5a6c5298648090fd68417156986f39b63f5ad432c1e",
+          "presentation": "f7923aeeeeec8b5e5acf6397917e7ee59f5b8041c941c1cb3b6aed15dca6f9fa",
           "sources": "e7a25db4549788ecd1d8653cfbfe889b2a316d8c0b320be48dbecf747c14a745"
         },
         {
-          "content": "ac8a5e857f481ae822252bb0a961ab93b86609f583d470e72c54634a1dfe9c8f",
+          "content": "a53c8bc476795dfb1dbc987ae6c85a13ac9d23a55242b1cb1fb2aff9f003299d",
           "decisions": "82880509f053be744a00818e53d6a88f62eb3a3d260694da7c5b66ce339cac67",
           "form": "priest",
           "hour": "lauds",
-          "presentation": "9121203820681b0f0f15c5a6c5298648090fd68417156986f39b63f5ad432c1e",
+          "presentation": "f7923aeeeeec8b5e5acf6397917e7ee59f5b8041c941c1cb3b6aed15dca6f9fa",
           "sources": "e7a25db4549788ecd1d8653cfbfe889b2a316d8c0b320be48dbecf747c14a745"
         },
         {
@@ -6117,27 +6117,27 @@
           "sources": "1be02e85180bab9d56fe58ca2cfc3d1f42c60748f22dfeb0c7e09afb6f79b42c"
         },
         {
-          "content": "e8c096f3700811a8433072439d2fc6213aaea39b3f52fdcbe77bdab31cdeef4c",
+          "content": "bc046932a8a26bc04a8cdb85a482e81ce4900b40b078576bfc3c41aff24f4d99",
           "decisions": "07c7c49c1a1e34d69d56bfdc9a068472e7ef7bdb0aa95db62d7549d22d2afe31",
           "form": "private",
           "hour": "vespers",
-          "presentation": "38a31c4d90e627da79d8ac1235d6060255986dd727a7cb020c99b2f68d178f81",
+          "presentation": "c2220a7372fee7c1569e1b742733d9ec86ff81fa25ad946f5ef158e6515bcee5",
           "sources": "04c2c632c1a18adeae826e0ec6ca039e2842dde60b8bdd0a63dd17b21f506ab0"
         },
         {
-          "content": "7f0aec1111f793f533b0284db4230403a40e41eb8818269565bf96dbbbfe8790",
+          "content": "e6577aef16bf2fe1c5fe654dc7ec1ea8c604b9be2d9cb142a36b01e85e3b8baa",
           "decisions": "f0ccaecbb511c909456bede78277298ebad0ef663cd1bd68e4d35414d4ee5247",
           "form": "deacon",
           "hour": "vespers",
-          "presentation": "e3efd24cf63cced06a28e513f6a41302d68c04a9156e146227a35b1aa722b6e6",
+          "presentation": "0c12baeb72b1dbaa6861e6d52c124c71aaeebd122dec8bdc80a5c08841e43ad9",
           "sources": "729407c176f978b89d49dff1c476a7afbf7a13d4245b49e22b22b64d3417885d"
         },
         {
-          "content": "7f0aec1111f793f533b0284db4230403a40e41eb8818269565bf96dbbbfe8790",
+          "content": "e6577aef16bf2fe1c5fe654dc7ec1ea8c604b9be2d9cb142a36b01e85e3b8baa",
           "decisions": "f5807ce8645d535c3fe0f1af22327f7af5bd737df015e1b624f805721ac91382",
           "form": "priest",
           "hour": "vespers",
-          "presentation": "e3efd24cf63cced06a28e513f6a41302d68c04a9156e146227a35b1aa722b6e6",
+          "presentation": "0c12baeb72b1dbaa6861e6d52c124c71aaeebd122dec8bdc80a5c08841e43ad9",
           "sources": "729407c176f978b89d49dff1c476a7afbf7a13d4245b49e22b22b64d3417885d"
         },
         {
@@ -6172,27 +6172,27 @@
       "calendar": "2213cc26b93a536e869a6d7257b738eec1fb520b3fc9b3268e418a4364ded3c3",
       "hours": [
         {
-          "content": "afcd5750b112afcb63eda6fb47dcf7e1017b8ef1cd867cb1958ba16d7970fcc8",
+          "content": "1ce92e542c62751e3b43ef65a63bdcca91ae59a55cd2ea18455f74860ef6935a",
           "decisions": "a2c4a49ad5d08210a32a805ec6ae4d6be0872b8526f375be2488d7130abdb875",
           "form": "private",
           "hour": "lauds",
-          "presentation": "18cdba85791dda7e4bb19eb726e5cc520fb94ac9aea4975cfb3d512ec2caaea1",
+          "presentation": "0466e56be23f72cdb87be081f95772e0d849dd4010736d05c5536032a7a91109",
           "sources": "cc30107a7115bdf5db3501d940a82bd174d650b4bda8e87332c0431045af6821"
         },
         {
-          "content": "fe4ba759fe9928be16b425822a328d591eea01d5df7fed305733075fa912ebae",
+          "content": "1151c678b3a4bcb684e42de909e0668c6222a4d82965c8887224d409cb9bbc27",
           "decisions": "964640de6e160285b9323d33f8547e7aff552f7c4a68fe5d3d3b8909c5293080",
           "form": "deacon",
           "hour": "lauds",
-          "presentation": "4ca09994e69be65fab25b89612e2ddc08d3e08df9342df691616a319ce49cad5",
+          "presentation": "764801ff7b3d445b1f4a9b16f4793128511b4c48abe9f481c2f690d02a441f2a",
           "sources": "2437127fcac757d17abd051e4901f5c8e1bcbb6217baec1b47438315805fae34"
         },
         {
-          "content": "fe4ba759fe9928be16b425822a328d591eea01d5df7fed305733075fa912ebae",
+          "content": "1151c678b3a4bcb684e42de909e0668c6222a4d82965c8887224d409cb9bbc27",
           "decisions": "c25a85a59353a4fd722c451f94ddfabebc7d91fd634cf3db9941dcb2d616ae8e",
           "form": "priest",
           "hour": "lauds",
-          "presentation": "4ca09994e69be65fab25b89612e2ddc08d3e08df9342df691616a319ce49cad5",
+          "presentation": "764801ff7b3d445b1f4a9b16f4793128511b4c48abe9f481c2f690d02a441f2a",
           "sources": "2437127fcac757d17abd051e4901f5c8e1bcbb6217baec1b47438315805fae34"
         },
         {
@@ -6292,27 +6292,27 @@
           "sources": "8a9641c726c83548ab6c47802a981cb8801df74187642aaeb341cefebf621a02"
         },
         {
-          "content": "991a5445143c25134903d5dd3ec3d4b23a0cee57d342a57ffb0ca929ecf2d674",
+          "content": "3e7ff866305095f6d103924bb86805008147d308055e6b5febdb33291edbb55f",
           "decisions": "3a6644d95a2b2f3206681abad189b58bd67371cc00ed9d4352e1469241966806",
           "form": "private",
           "hour": "vespers",
-          "presentation": "ba074429fa465e57836e5a45d8636f909f9352f33a60cae67155985076aa2e29",
+          "presentation": "224ed89f26910bdf779971f20ec48ed120845739aa8db71dd661b7e72eaccd4f",
           "sources": "4db4d09f0a5872f5eb2bbacbb534c4fe55623becfe73ce24c867922900453366"
         },
         {
-          "content": "ecac27fc44fd814d9bdd92accfa8ad735436f59b9dbcf917a00ea4b1fd62a0bd",
+          "content": "b5cd6319dca1c05888ceeaea75f83f55cb6e852aff83b2103337d9669960c244",
           "decisions": "d84ac878afc8921fcd3cbc16cad844dd10ea64bae1bf5892fb942e3d762ca3b1",
           "form": "deacon",
           "hour": "vespers",
-          "presentation": "0610515686830138ed830221c60688c77b629ba56083ce81e426b9189a842366",
+          "presentation": "3c246e53795b8123bf8227940b07ee6a1d0fdbf5334f1a6e7abf30390fab9290",
           "sources": "dc96d8c62baa45b198cd43c60b1819b3bfaf01901ae32a38698c037eb16b13d2"
         },
         {
-          "content": "ecac27fc44fd814d9bdd92accfa8ad735436f59b9dbcf917a00ea4b1fd62a0bd",
+          "content": "b5cd6319dca1c05888ceeaea75f83f55cb6e852aff83b2103337d9669960c244",
           "decisions": "e5bed9b952bbbf568f96cf1d4db3b38f7ca1ff78bb1305dcf24014cbc4d1f06f",
           "form": "priest",
           "hour": "vespers",
-          "presentation": "0610515686830138ed830221c60688c77b629ba56083ce81e426b9189a842366",
+          "presentation": "3c246e53795b8123bf8227940b07ee6a1d0fdbf5334f1a6e7abf30390fab9290",
           "sources": "dc96d8c62baa45b198cd43c60b1819b3bfaf01901ae32a38698c037eb16b13d2"
         },
         {
@@ -6347,27 +6347,27 @@
       "calendar": "2e779c2ebb4821d1da68520164f0c12b4a2867aee314c341572cad2adb1631fb",
       "hours": [
         {
-          "content": "800f9dbf04a820b5accd6060bb8c8a0812645a0579bb14d57c0ae85f9d35cffb",
+          "content": "1a87d176a0e9a458817a6ecfa2e3dba7a85579ecb4f447c9b852d6725969076a",
           "decisions": "75fed4c5848a434e7452b68102d7f134d1f5c5794cc25966f2732b3d96b7dec7",
           "form": "private",
           "hour": "lauds",
-          "presentation": "0c9d89eee7c7f59f45ce8736ec4b6195c985316b0ee93564a043f54fdd10b369",
+          "presentation": "87eebbaa0212a15c0703ebf7c00cfd10bb9d2e7ea0f76a0f730aabfd1bc1ed8e",
           "sources": "4634602a64dd60285154ccea31bfbda1b84b779ead4c732e4f75d4d1e65dfa20"
         },
         {
-          "content": "a6ddd3b5ef6b1a2203177bce2b975bd47c6ecdeded6411125efe9c8c159d5760",
+          "content": "10f5c0d5b46702a30946ce789f5b7a4f63d8ce271acd15c3b4c66ce7c794c1b2",
           "decisions": "0c5f054c98fb8c5fa6e38691fe33ebb11311d3d4748077efef2328db0f6a07e0",
           "form": "deacon",
           "hour": "lauds",
-          "presentation": "7bdc53511e19302255cf1faab599c52f3d6be9ea9207dcf077d089466fc72bdb",
+          "presentation": "4ca2af775b627777cee22dd62eac3dd77a16e919a68020761b24032813772015",
           "sources": "38505e6d96e8437d8af7b6c8abcf17033976c88fe5f223af42f305572a9659d3"
         },
         {
-          "content": "a6ddd3b5ef6b1a2203177bce2b975bd47c6ecdeded6411125efe9c8c159d5760",
+          "content": "10f5c0d5b46702a30946ce789f5b7a4f63d8ce271acd15c3b4c66ce7c794c1b2",
           "decisions": "576b1d6eb7586a6457a958943bac5a7e02e9975e0b75cf967a049c47e7d8c0d7",
           "form": "priest",
           "hour": "lauds",
-          "presentation": "7bdc53511e19302255cf1faab599c52f3d6be9ea9207dcf077d089466fc72bdb",
+          "presentation": "4ca2af775b627777cee22dd62eac3dd77a16e919a68020761b24032813772015",
           "sources": "38505e6d96e8437d8af7b6c8abcf17033976c88fe5f223af42f305572a9659d3"
         },
         {
@@ -6467,27 +6467,27 @@
           "sources": "1269872e773ff3ffa59fe6345bc0a43884c9a3af2e96b20fd8164bc35e7bf157"
         },
         {
-          "content": "46e47f571753782ef5ebbeb2793918684db1a3c8583015f3d62d6f2528c80249",
+          "content": "795336428292d61345b2b69f7a8148e4c170033fcbd84cc14be0165750ef3fec",
           "decisions": "d37b11045dd260f7eea9496d053997ff2922d4e6e15a6c57b36a7214fac7a10a",
           "form": "private",
           "hour": "vespers",
-          "presentation": "54883671ec47d268d3e0aee62de92e7560512ae157e3d80297d88dcc23309baa",
+          "presentation": "18593a91719565ffc3081a251e9b318bbc52de69fe21bc0e6f5fc559a28180bf",
           "sources": "7d4571b95ebb5ce8ea1220aa5510ee16de99b6f8912b7e005aa0788fadf4534d"
         },
         {
-          "content": "a62bfa6c0858609195c16f1d2f9df9eb653984a4dd746715cae2493fcfa408ff",
+          "content": "cf39c700461fe32aa6db669e14aecf0fa779e27d0cd78aa0b5bd99c41ce97efb",
           "decisions": "c25c6b6147596a79ab8e716f965048e9b4f3a089d6e843a738e19e6f371ed4b9",
           "form": "deacon",
           "hour": "vespers",
-          "presentation": "5ede7a846358f93372e47c9a84cc3784c1616db39155868f22e4a3addb200a17",
+          "presentation": "5ed86c7faeb6a0d6b20dc43c876c1842754cdc889bd80d435c2dcdc5f4f30801",
           "sources": "dfa325f53e72f4e7c77c1c1561417b184ffb324f4a68deef073d5a551669534f"
         },
         {
-          "content": "a62bfa6c0858609195c16f1d2f9df9eb653984a4dd746715cae2493fcfa408ff",
+          "content": "cf39c700461fe32aa6db669e14aecf0fa779e27d0cd78aa0b5bd99c41ce97efb",
           "decisions": "946132e189f94130ba95cc3b902f55be39305ba25dfeff95f5b3c0f92d7cc8f4",
           "form": "priest",
           "hour": "vespers",
-          "presentation": "5ede7a846358f93372e47c9a84cc3784c1616db39155868f22e4a3addb200a17",
+          "presentation": "5ed86c7faeb6a0d6b20dc43c876c1842754cdc889bd80d435c2dcdc5f4f30801",
           "sources": "dfa325f53e72f4e7c77c1c1561417b184ffb324f4a68deef073d5a551669534f"
         },
         {
@@ -6522,27 +6522,27 @@
       "calendar": "b28c40eea0773095f05362960d04b77ec2fb0411b91a7c2ba15e0ac3db06ae84",
       "hours": [
         {
-          "content": "7c6f645464dd1ad548b18333b48916300c9df1a00ee4e5c89e9797a347fc9847",
+          "content": "69b8d408981d30abd80e283515a40b2109e520bd1c938b5e2e7e669182799a8b",
           "decisions": "ab2ef3f079d6f28c1bb64a60ba7318f69fe62421dbb4873a44f5493c7836b9bb",
           "form": "private",
           "hour": "lauds",
-          "presentation": "b09a54536c909f3dc08b00d8d83bfeb7ff00bf1f82005fc948a0b450387bf043",
+          "presentation": "25b9241357d18776d7d953c47eeb3f96e722af08b53e0ef330296e1b9a9b3d97",
           "sources": "49bee58b7a02f9346881c7c9d59cd0839333a1990ad6534c5d4b25a0774a0669"
         },
         {
-          "content": "12e0f1ed0b878d000df9f7dfe748f275a24134a6d302a35d88d32780437cdd99",
+          "content": "3616f4666d5dae6fb7223dab78afd97629223b3cef509210eba7b926669e7ef0",
           "decisions": "db994b5f79aea516e7ac1d7b4e1937fc60f27c3852bb76b81c61c8f4e23b92c2",
           "form": "deacon",
           "hour": "lauds",
-          "presentation": "7486d2448b7ebce8a8a29c9f52f7e54b9b3f5ebff3d839a20e8d5f9402a2ffd5",
+          "presentation": "060e9f20c8f146fb54511b055b519676ee3db2237c5fe584221bc2dbb33555b7",
           "sources": "34a99d5e4ee42ff4009b99c5412b85478d4725d6b269daf729a68d9211610c17"
         },
         {
-          "content": "12e0f1ed0b878d000df9f7dfe748f275a24134a6d302a35d88d32780437cdd99",
+          "content": "3616f4666d5dae6fb7223dab78afd97629223b3cef509210eba7b926669e7ef0",
           "decisions": "6ada9e49b6728101ea82cfd7e1312eb88ff046d73bfbae65cf5dbf76ea701489",
           "form": "priest",
           "hour": "lauds",
-          "presentation": "7486d2448b7ebce8a8a29c9f52f7e54b9b3f5ebff3d839a20e8d5f9402a2ffd5",
+          "presentation": "060e9f20c8f146fb54511b055b519676ee3db2237c5fe584221bc2dbb33555b7",
           "sources": "34a99d5e4ee42ff4009b99c5412b85478d4725d6b269daf729a68d9211610c17"
         },
         {
@@ -6642,27 +6642,27 @@
           "sources": "52d047b6937bf75fd9d5426604a6ab0740ead5550142288f1432e8b7ef25d019"
         },
         {
-          "content": "f262806aa33cd03210d9234aca9f70f9fe8838c92660e903c73a271c88fa3f65",
+          "content": "2c564302433b7e1a84d4eb541fa6302e6d997c8609831e50b1ca86b71e54781d",
           "decisions": "88c7f7f1c33b6b4aa02371ce3d0fd25ea0fc40d617e2ad6f42c18ff575e31093",
           "form": "private",
           "hour": "vespers",
-          "presentation": "c5642129fa06af5cce3e95966bcffef9f9a8bd200e2a5cafb0b5b56b0af07cbb",
+          "presentation": "ff2b5769767ffcee99615744f17002ae68977e05d6585117027cee781c337271",
           "sources": "b26ea9b1fd09fd1a75151d6e153a8c36d3101c091bebcf50ad16d8aa413b3a65"
         },
         {
-          "content": "7261af8101e41cd024a972daab25135b7afb13c26f336c6f2965643332c04541",
+          "content": "0d0bf5567213ec662bb7837a543efc5e1a26311413d7db241d630721f3df8a5a",
           "decisions": "a47908ddff0857a153f8dd46d98063a336fbc90c301a2145b5ec37ee5333ab62",
           "form": "deacon",
           "hour": "vespers",
-          "presentation": "4936e3783ece6b61a92df61f31865a89b463f2b3041eb6e1a2611751e274edf4",
+          "presentation": "b68f0ed568b0adc7b27dce3d21be5384be6de477f3a9faaa24e7134b18263b07",
           "sources": "e70f63c697fa6034cff8a980846dccb7f0525f6e9d26af45780a0637ea0de151"
         },
         {
-          "content": "7261af8101e41cd024a972daab25135b7afb13c26f336c6f2965643332c04541",
+          "content": "0d0bf5567213ec662bb7837a543efc5e1a26311413d7db241d630721f3df8a5a",
           "decisions": "008ec78cff6576d55ae4e5efddf4f52116000d157a6d2e08bb1bd05d6d3612a4",
           "form": "priest",
           "hour": "vespers",
-          "presentation": "4936e3783ece6b61a92df61f31865a89b463f2b3041eb6e1a2611751e274edf4",
+          "presentation": "b68f0ed568b0adc7b27dce3d21be5384be6de477f3a9faaa24e7134b18263b07",
           "sources": "e70f63c697fa6034cff8a980846dccb7f0525f6e9d26af45780a0637ea0de151"
         },
         {
@@ -6697,27 +6697,27 @@
       "calendar": "56f7d77a300c241fe6a8cc440beda855457853b181d6c106055a4679348c88b6",
       "hours": [
         {
-          "content": "3d64416ba79dccbd6b4eb052c23da4c8493f9de6303e5b48e1de7d79ef7a586c",
+          "content": "f222dd6eb287831de36752576c9084adb8aa188cb503c491e54f49141d1ace18",
           "decisions": "b74056c5c6369858999f2b41f7e4e8a44e517d729603722a113841b7b8e2026f",
           "form": "private",
           "hour": "lauds",
-          "presentation": "ba0989e7da6f0b15142a2581fd2411931f449c9e6ad8d197e96cd40ae97a7f6f",
+          "presentation": "26148b328957486a25997e0c551df785d08ce7ece32fd0ab3e95d5fdb0b4a1ed",
           "sources": "b0cf0511f5f3b1e8dcdc60564432f65f3b06fb072a86c5c9c173e27829239a45"
         },
         {
-          "content": "987fb5fea9ad6ad16a3c05b490055bf90c5867bb8017a57bb0a16aba2c7ce1f3",
+          "content": "cdf63aeaead42915ba126af6bb038109e6f1f5814a16fe658f39581be243d055",
           "decisions": "6c6919056cc68cbf9824e3d56f9cda105b8fa26582926f05db67c458d60831f9",
           "form": "deacon",
           "hour": "lauds",
-          "presentation": "ded5188b81204e0b00784c9adedcd842bd6f3b3caa99f9207002059f45c3db6b",
+          "presentation": "26963d9570eae8c47f699fa6461e78550144e70e3becb3369d1c5e70a408f63b",
           "sources": "a6a2d510467810128d59e6ba060e46dfc25cc7b26a7cc3108fe64f0a84d78348"
         },
         {
-          "content": "987fb5fea9ad6ad16a3c05b490055bf90c5867bb8017a57bb0a16aba2c7ce1f3",
+          "content": "cdf63aeaead42915ba126af6bb038109e6f1f5814a16fe658f39581be243d055",
           "decisions": "f020a1faa8683a5cccb20d99b9c148d76eb70fe3ac327f2594431e18b967a56c",
           "form": "priest",
           "hour": "lauds",
-          "presentation": "ded5188b81204e0b00784c9adedcd842bd6f3b3caa99f9207002059f45c3db6b",
+          "presentation": "26963d9570eae8c47f699fa6461e78550144e70e3becb3369d1c5e70a408f63b",
           "sources": "a6a2d510467810128d59e6ba060e46dfc25cc7b26a7cc3108fe64f0a84d78348"
         },
         {
@@ -6817,27 +6817,27 @@
           "sources": "3881184cc42b14f7e6d3e2a6b926ed5a7bc7b9169b3324117153eb3a4ca4b5f3"
         },
         {
-          "content": "d817d6a1197a46af24a2247671d330a2c23c7aa6d365db713f86c2f87821e5e8",
+          "content": "797c827eb3d3268831ff66cd96c912f0c4b7a14a55db899a2c88002369675961",
           "decisions": "2b9cb2b6bbc09ea40af670272ce89e81e9b47f1d0cc4bc817630f650479e1536",
           "form": "private",
           "hour": "vespers",
-          "presentation": "7e42d59f7bc2555fb7b045974d10c1ca4bc3ed842352e249b1115fb1a53fc02d",
+          "presentation": "dbcef23653367f897423ea1c045056a7c9387af5766770b72646cb43b4fe7c07",
           "sources": "3b9da4d44f549965ca7965e4b14095d6dd887d6d6b03116b1beb85e9094a6281"
         },
         {
-          "content": "dd701b38aeef49df30cc9ccee07ec3b85736d3308243cdcc8b9b2b4fdcaee611",
+          "content": "bb56dc53c9523d52711b58e164b399d7f2b075b941d7317c87661a044a347c39",
           "decisions": "ce750a8d395300b0c3b278da430b3fedeba1e019c90a9b22dc9ece2d6ac5d1b5",
           "form": "deacon",
           "hour": "vespers",
-          "presentation": "fdfb76547097baad9959525996a93e1f0ff10d2a66260e0ed44c4fc033b68d0d",
+          "presentation": "16f513aa596895554af9eb0b11dc7e73ca4f7a148df51477fdcb51b927dfd818",
           "sources": "c225741f0c6c7cb2e6e556850af7a36c3cfcbad8b839be361e7ae6c9a1ed5ff6"
         },
         {
-          "content": "dd701b38aeef49df30cc9ccee07ec3b85736d3308243cdcc8b9b2b4fdcaee611",
+          "content": "bb56dc53c9523d52711b58e164b399d7f2b075b941d7317c87661a044a347c39",
           "decisions": "4fc8eaf7f7de6b7e66f80ed2cec9ee01b96af3bf96647c0069af7c78236bcc87",
           "form": "priest",
           "hour": "vespers",
-          "presentation": "fdfb76547097baad9959525996a93e1f0ff10d2a66260e0ed44c4fc033b68d0d",
+          "presentation": "16f513aa596895554af9eb0b11dc7e73ca4f7a148df51477fdcb51b927dfd818",
           "sources": "c225741f0c6c7cb2e6e556850af7a36c3cfcbad8b839be361e7ae6c9a1ed5ff6"
         },
         {
@@ -6872,27 +6872,27 @@
       "calendar": "7fdd22c2099c0cef8b46b98aa1ccdb04a16b72844268b9116d47535931d68530",
       "hours": [
         {
-          "content": "7c0f8e9e61b3d537b2f8f2a39e7698588def39dc0fb2df60364e47892b053efa",
+          "content": "17ca3fb7b9cd3fb0aebb40efd8d1cc39c5dd924b6b4610bbaed831d438a00a4e",
           "decisions": "722d15ad35547e7b2e076c29971a3a5e54197731e10aa2794b93ed5d83fcd7cb",
           "form": "private",
           "hour": "lauds",
-          "presentation": "88c8196e120cecc4a9d6f09677f3da679c16520865c1792d71bf183988b04b37",
+          "presentation": "c9c62c5ad0c3484a3ef03cc2d7d4c70639adb3feca3e19963775884d0753f652",
           "sources": "6fc612166f0a4c047b9d8510fd37f0e2a1d358906ba2ff08eb2ef3c5a56829cf"
         },
         {
-          "content": "53e20246ad56502d9266c944192752b23be27c38e2acd5f02800d9e09497487c",
+          "content": "c3ac23b4bf80b4a4f1fee2f7d3b5735fa57121d8d62a8ba5c9edd116cf42d801",
           "decisions": "156c2259363dc7af6f161dc14e717db34a26bfef18a2de53c5eca2c53bff0860",
           "form": "deacon",
           "hour": "lauds",
-          "presentation": "77c4bd215361da1aaa725b73406c3f7e41bbab33386741fa9b592bc187b4ef4a",
+          "presentation": "35d50272e2b8a43d5ed1d1fdeacc207db8a072dc28582eeac92f95e076bbd2aa",
           "sources": "8cda2b025d2f9c6ef328def6e70a1b32b005bd437ca1682c80a148c3312a8f1b"
         },
         {
-          "content": "53e20246ad56502d9266c944192752b23be27c38e2acd5f02800d9e09497487c",
+          "content": "c3ac23b4bf80b4a4f1fee2f7d3b5735fa57121d8d62a8ba5c9edd116cf42d801",
           "decisions": "c68c25d2be3b0a887eea6533e79a5751d35140187f3df54b8db278b6415f0e9c",
           "form": "priest",
           "hour": "lauds",
-          "presentation": "77c4bd215361da1aaa725b73406c3f7e41bbab33386741fa9b592bc187b4ef4a",
+          "presentation": "35d50272e2b8a43d5ed1d1fdeacc207db8a072dc28582eeac92f95e076bbd2aa",
           "sources": "8cda2b025d2f9c6ef328def6e70a1b32b005bd437ca1682c80a148c3312a8f1b"
         },
         {
@@ -6992,27 +6992,27 @@
           "sources": "09e1d384743ea439806945bf96f19b4763b2f8ca796050d7e06d20309a9a967f"
         },
         {
-          "content": "053b74c948c2b20eab73f3221855023f90b895e2d8fe570e7d770106e34a9ec6",
+          "content": "f6d6fe00eb81f0c3ce77142b0b9dfef9ec1c476646dc7f1a9b8eb8e30fea3b37",
           "decisions": "a2c8804c485e58a01732060c5cc36c90aeab2e17b669fe5af82be96c0b01d44d",
           "form": "private",
           "hour": "vespers",
-          "presentation": "0dfb0bd44d55bb4c932442a050e7fe0ca7fe1d08e1410c432c6cf4db97ad764e",
+          "presentation": "327bb8dcc363ae837cf3a47a49b6af68b9376da734215a5e847ccf5c301f70a0",
           "sources": "9ad00b4dcdf8d0058d020ea4a8f94762563124c7bf4be06b68accce3695a28e8"
         },
         {
-          "content": "635ea472fb2c755140b8103670ba5b5ea7921c8cdb3229e19d165c9abc2a2f07",
+          "content": "e5cb371a5c50e9ef299d41e1d062895d9e127859c7b506aa1f0b0abac1304dbd",
           "decisions": "7351baee5db58e6cecf8a9b8feb0352b09bf7c9e190369ebdcccb9c053885f90",
           "form": "deacon",
           "hour": "vespers",
-          "presentation": "5c9b2026be8128356f2a6711bfbaaacd39289baeb74144f4c4fd08d3889275f9",
+          "presentation": "d8919f505e0fa76677cb1d94106330dfdd4b2ffdfa1e9fb038c73be3e2cd8622",
           "sources": "7f25a7381d7f0d01cd0e539961cf783648d51ac7a02b5d1f1631a2839528365b"
         },
         {
-          "content": "635ea472fb2c755140b8103670ba5b5ea7921c8cdb3229e19d165c9abc2a2f07",
+          "content": "e5cb371a5c50e9ef299d41e1d062895d9e127859c7b506aa1f0b0abac1304dbd",
           "decisions": "7afc46862f4cfa755f9d93f32d185a5b1eba84be6629b30764b9793fadd1db85",
           "form": "priest",
           "hour": "vespers",
-          "presentation": "5c9b2026be8128356f2a6711bfbaaacd39289baeb74144f4c4fd08d3889275f9",
+          "presentation": "d8919f505e0fa76677cb1d94106330dfdd4b2ffdfa1e9fb038c73be3e2cd8622",
           "sources": "7f25a7381d7f0d01cd0e539961cf783648d51ac7a02b5d1f1631a2839528365b"
         },
         {
@@ -7047,27 +7047,27 @@
       "calendar": "0790f43f27252df7bc0af5320f0ae6606c7fa8ec5188eec03713853a9ba73706",
       "hours": [
         {
-          "content": "5b38f48dd0720507fb8917ef50055a1a19db386e7362ef077fa0c7ab8539c277",
+          "content": "863d1a6998fa0f4ada766c0c486b187ba5bfb55a43f0757b3a5f0aefef176aa1",
           "decisions": "c76307d774c513627854e579b7852c448925d338b71a6ed01be8a60ca61dbe27",
           "form": "private",
           "hour": "lauds",
-          "presentation": "053fa1f999b8f3bc130b7b74d1b62dc0bb40e847274c43c582d6671a819269a8",
+          "presentation": "8d172358909fee4cd7ab055f75ca9b633cf40546f8b184b66a364f23a4e1830a",
           "sources": "f83cdd7a769ed7738e5d3eb667a2b66c336aa5b63790e3228720ef6b0e2fedd5"
         },
         {
-          "content": "f0f8b241cd0f80f7f42d12e03969b1ff737306fd7dc937d06ad7f0b54af3a155",
+          "content": "c015ba13eda8e4cd12859896d33b394f7cff0c0609ef8901d6b9f26009498f43",
           "decisions": "4ea5ee6aff15e6abfe2508d18369f2bd12a822b5054c10e3117b70be0af02486",
           "form": "deacon",
           "hour": "lauds",
-          "presentation": "e1ae140a2ca54b0dee4a8ba5a78550288114031b8f153b535ce059c627c42c33",
+          "presentation": "e961f510d9cc4945f4d3b6759b678f53d8b9f5eddc860b84f759582ea76d95d5",
           "sources": "eb8a9a617b15243abdec804aecc948edd722e8db05abcd9cd369c5582226bca3"
         },
         {
-          "content": "f0f8b241cd0f80f7f42d12e03969b1ff737306fd7dc937d06ad7f0b54af3a155",
+          "content": "c015ba13eda8e4cd12859896d33b394f7cff0c0609ef8901d6b9f26009498f43",
           "decisions": "f0dcaa0d44d0394b238d4250aaf8500a02040e6dfa2d2332db39364819c4c3a7",
           "form": "priest",
           "hour": "lauds",
-          "presentation": "e1ae140a2ca54b0dee4a8ba5a78550288114031b8f153b535ce059c627c42c33",
+          "presentation": "e961f510d9cc4945f4d3b6759b678f53d8b9f5eddc860b84f759582ea76d95d5",
           "sources": "eb8a9a617b15243abdec804aecc948edd722e8db05abcd9cd369c5582226bca3"
         },
         {
@@ -7167,27 +7167,27 @@
           "sources": "f6db8902ca6f4f18e1808deafad51104f4053afe8bbd9e3b3db75dda5e1722f1"
         },
         {
-          "content": "b8e7de61af747148a2484be1f300790181242df0dcbdd209a3b4ddbc4d06d88a",
+          "content": "afcf711da297c3395ec898f929e707188aeaa84169979823e77f337f696a218c",
           "decisions": "df6aa3fd5a686ea76a826342ba09ec2eda0c1297c46a3fc4ac09eae79066c77f",
           "form": "private",
           "hour": "vespers",
-          "presentation": "ee943f0ea7b20f67b319bc0290f1de6941c68933519b544b6d96e98c2ce690e2",
+          "presentation": "e3dda1ea462b6998133f558e7854e46f9987982d4276c6a6849e28c79f4e3439",
           "sources": "0427c02db55900f499d7fa44e1f2f4fd76846ff452d67b25903d794358c0a210"
         },
         {
-          "content": "1ac25ff44a31796f04ae20fdafe3f1387ebb95a964e21a056c00305e1f3c5aa1",
+          "content": "5ce4474623f11c4bc5f185e84e42b3ace430e3f931485076d5c5268ac300fac4",
           "decisions": "e1d7745404bdcc58347507fc906acd260b990ddb469328fa02019a6b6148c065",
           "form": "deacon",
           "hour": "vespers",
-          "presentation": "a61379bb62471c7092b51493fb5fefcd81cd9b9e516494fc411cd9b580bb191e",
+          "presentation": "cd03bc464622d9a485fb285da3fa1e2351554c925f58286f1081bfc1a5abfdbb",
           "sources": "e66cc23c0afe51ff8a39bf632d7290cfb483bbd104ba6c9e049724ea26872f58"
         },
         {
-          "content": "1ac25ff44a31796f04ae20fdafe3f1387ebb95a964e21a056c00305e1f3c5aa1",
+          "content": "5ce4474623f11c4bc5f185e84e42b3ace430e3f931485076d5c5268ac300fac4",
           "decisions": "9cf43b17770a6babb35459534bc5e8c0317e8e3b4ea96dd8806f2891dba7c962",
           "form": "priest",
           "hour": "vespers",
-          "presentation": "a61379bb62471c7092b51493fb5fefcd81cd9b9e516494fc411cd9b580bb191e",
+          "presentation": "cd03bc464622d9a485fb285da3fa1e2351554c925f58286f1081bfc1a5abfdbb",
           "sources": "e66cc23c0afe51ff8a39bf632d7290cfb483bbd104ba6c9e049724ea26872f58"
         },
         {
@@ -7222,27 +7222,27 @@
       "calendar": "ab5bce97b2cc1f5a3b4df1336e93d8e3fec76f366b58d06079ac168ad9a65802",
       "hours": [
         {
-          "content": "51d07e4d4220f28998ee2773d81d2c0985211d9b4d7c39d2b5602fbdfaf4c84f",
+          "content": "905cf866bebe12752ca65055c979630957eca9484b3250a45380f23e9b117003",
           "decisions": "9827c37e49614dc595bb265f63ff9d9a00e5eac7f8335d03b5e8081974fc1633",
           "form": "private",
           "hour": "lauds",
-          "presentation": "3bf97a87bc4e59e858ee950eb27de2d00a303e62b41908ba0e7132454d39d026",
+          "presentation": "1a2804291165cbf06233643db2e2eeb636f4332a99dc0aeba52c6c43fe1abe34",
           "sources": "f418c3d7c7319ddff5e9e6cee16c929e4420a2305fd9bfd4d04e012c5eb0483b"
         },
         {
-          "content": "da362627fa3ea7c143a6f1ccead75f1a35ca674445fcdb4b45316b762c0d5735",
+          "content": "bb1ed815364d3d6f4917e5a4c5659973c4e84e039f1fe3f8c1ea2c91ab141b74",
           "decisions": "76c2e721fd3daad81f9c12f9da52d276a7735b0368a5d2d4f5f4b85c34ffdd42",
           "form": "deacon",
           "hour": "lauds",
-          "presentation": "eddd3fcf9e080ee4702edf4f58206348c61c637dcc81bc3982972d29957e06bf",
+          "presentation": "115dc7a41e06a42d1fd724ac7450c68ef443cc2f7ee5432ae45129ca4cab7e97",
           "sources": "002226c0d7542cb712870e058b0082a6625223ed71c8614e8798e3bc9bfc28f2"
         },
         {
-          "content": "da362627fa3ea7c143a6f1ccead75f1a35ca674445fcdb4b45316b762c0d5735",
+          "content": "bb1ed815364d3d6f4917e5a4c5659973c4e84e039f1fe3f8c1ea2c91ab141b74",
           "decisions": "a1aee994aab4916d92a6d880b83acfa6cccd464bf1d34fc83b8ececd5f302ce3",
           "form": "priest",
           "hour": "lauds",
-          "presentation": "eddd3fcf9e080ee4702edf4f58206348c61c637dcc81bc3982972d29957e06bf",
+          "presentation": "115dc7a41e06a42d1fd724ac7450c68ef443cc2f7ee5432ae45129ca4cab7e97",
           "sources": "002226c0d7542cb712870e058b0082a6625223ed71c8614e8798e3bc9bfc28f2"
         },
         {
@@ -7342,27 +7342,27 @@
           "sources": "78c08e35fb999726b947e3a9ac9155d1631bb31ab0fea1e3339dc64624aaf7cb"
         },
         {
-          "content": "4486646ed6674bd6a0c9c31fb24f00cb19c311b0c2bb3fb676c91e23deef16e7",
+          "content": "900980391edd613a4a9b804496e08e7a9f0e29c9ee3b76ee892b55ef5c03c6be",
           "decisions": "68b7879f07b461fcb8aaf35ce8b3fe6f7a6b66ff9cf91a083c727e7d115b96df",
           "form": "private",
           "hour": "vespers",
-          "presentation": "7df68e51fc0bcbdcd089aa5ccfd1cddb867acf1e1a740d775fed63bd97c1349e",
+          "presentation": "1be5613be549af03f653f16fcee5fa81b90ee1649b0fda57335091bccef4952f",
           "sources": "48c0c714fadcc90b089fcf021695cf0dc1be6aa00436245a51f94fe8ad531a7e"
         },
         {
-          "content": "bbba2053952186d1e7c71a594cac40c6a07042c6739a5a060451bf3a27a64f67",
+          "content": "aef9e96c303f355d42e7f1d302ac43912aee5a8c3ef8fc4b149514fc1ba3d7d8",
           "decisions": "1749baf3f7a159de44e0853693da9c7bdfba44915f81151ef653b36bef7d983c",
           "form": "deacon",
           "hour": "vespers",
-          "presentation": "130785fa5846d09ad6697257faa548ccd8584ccc9283f165a909dea586580d40",
+          "presentation": "43990a8fb3682e82d5df785235dc0de126be64e22540da73f34c87cceb7e8eeb",
           "sources": "bcfd3984a7f38ca7a638d9ab79e9ac683df415d3d8cdc0e02289e0a71657bb59"
         },
         {
-          "content": "bbba2053952186d1e7c71a594cac40c6a07042c6739a5a060451bf3a27a64f67",
+          "content": "aef9e96c303f355d42e7f1d302ac43912aee5a8c3ef8fc4b149514fc1ba3d7d8",
           "decisions": "6570fb1221c62073cda77aabf41191c4cb8497546087b7489e1ec5cb78e99e4c",
           "form": "priest",
           "hour": "vespers",
-          "presentation": "130785fa5846d09ad6697257faa548ccd8584ccc9283f165a909dea586580d40",
+          "presentation": "43990a8fb3682e82d5df785235dc0de126be64e22540da73f34c87cceb7e8eeb",
           "sources": "bcfd3984a7f38ca7a638d9ab79e9ac683df415d3d8cdc0e02289e0a71657bb59"
         },
         {
@@ -7397,27 +7397,27 @@
       "calendar": "40be417e048a7c20c3b09810c70233f89663a292068ae8ed503bce091794a67a",
       "hours": [
         {
-          "content": "965c72b72ebf903f76e19d565ba657450f3a2f5ca2e2b1a59d7f5318fb161cde",
+          "content": "ab915f4f182ba3d5ff86487cd66451a8351aa6917e76441708432a5f4695aa45",
           "decisions": "924d488fc4860e961ef0fb21efe9d6106e3fec85ff1a4d5508a57855005cc4b0",
           "form": "private",
           "hour": "lauds",
-          "presentation": "a070669fadc34eeb124c5329f189ddee40af85e1842af195013c9ae01dbc1d60",
+          "presentation": "554f6b004976676b71539f271b59523d768d57fcd3e8aca8a2f68a7b6449d08e",
           "sources": "dac0b6484f58527ff5e2a0207e5f5efdbae233e7f192e24360ed6cf1f5806de7"
         },
         {
-          "content": "7c861b6b59c2bbc370fd27963908e3125d23b4791141c8bb7a0040bb77b00ada",
+          "content": "1a0e360363b8b27c2eefc5cbde4cadbe1cb2def9cc848f3ad359e0a0affb251d",
           "decisions": "2bad175a382bc024c0c55db143ba4f6232843eefa0d1a91b3a3108fd020739ec",
           "form": "deacon",
           "hour": "lauds",
-          "presentation": "27d9c08d832ea0c80ce63d8ed2aa2965951a6f29081882708554414f5e1cdcef",
+          "presentation": "e4cb20a0ae98caa4368fcaefe426ee7b0daa7651a823075954c236be8a722d2a",
           "sources": "bd0bef0fa4c1a2b8333b66b4916f33641ce23cd51554bb23064e59032badb98f"
         },
         {
-          "content": "7c861b6b59c2bbc370fd27963908e3125d23b4791141c8bb7a0040bb77b00ada",
+          "content": "1a0e360363b8b27c2eefc5cbde4cadbe1cb2def9cc848f3ad359e0a0affb251d",
           "decisions": "9c08e4512b68be235df3b074d5936809c04db3b02dbcc9909ed6b1fc95917578",
           "form": "priest",
           "hour": "lauds",
-          "presentation": "27d9c08d832ea0c80ce63d8ed2aa2965951a6f29081882708554414f5e1cdcef",
+          "presentation": "e4cb20a0ae98caa4368fcaefe426ee7b0daa7651a823075954c236be8a722d2a",
           "sources": "bd0bef0fa4c1a2b8333b66b4916f33641ce23cd51554bb23064e59032badb98f"
         },
         {
@@ -7517,27 +7517,27 @@
           "sources": "b3165e4dcce229695722e2cc72a924a4555053206ed4c4e37469994e11f630bb"
         },
         {
-          "content": "c744d513cf0c480d1dc4adbc77d19487c5cb26eddba4e01ea68ee7bb877d23bf",
+          "content": "5280c2ea6ac71e949a0934837df64198b87508be9868b9f9632b4aaef79c9202",
           "decisions": "734061ff341e94b499ed7d0d2aa28d7c395fccc11365f540d1cb0c2054b75938",
           "form": "private",
           "hour": "vespers",
-          "presentation": "7660ac533398f3a1de5516d5ce47b41092786a5c7aa95b45c08ce9e623a28cbe",
+          "presentation": "3f95495c7b2cb91b2fbdcb76365ad23de04d2c2c23fde398db722f687bc7b51d",
           "sources": "903408967444e7733024e80e91308305fc7fd6d3012945fa7724ca1fc6132abd"
         },
         {
-          "content": "cff2ab5761c55c28fbb838b6d61f599e0763968bc748a529d5f9f6467504a637",
+          "content": "330cf581612bce606819c9be0508e14383e61b8f95221dd9dbed7a1aed5ac4a3",
           "decisions": "406626d9ae57ec7f51f9c9e9e1dc44588ce4408c41e9a37c19da37bc3f0d33a7",
           "form": "deacon",
           "hour": "vespers",
-          "presentation": "96487542ff5f0a075ad02ce138f9d205d9a84014a8a697ed724516e984751c90",
+          "presentation": "3c33ddd6bc256a4270a906e606c752633f3fdd85cb19574d0f33ec5d3964b703",
           "sources": "7dc3aebef252e0036843b8a1780f5101898172e20af868a1f42faf39f33752db"
         },
         {
-          "content": "cff2ab5761c55c28fbb838b6d61f599e0763968bc748a529d5f9f6467504a637",
+          "content": "330cf581612bce606819c9be0508e14383e61b8f95221dd9dbed7a1aed5ac4a3",
           "decisions": "2e7792eb7e91fa04f9089924f8a67602eac66e398a601b63a8ed79dcb1354e5a",
           "form": "priest",
           "hour": "vespers",
-          "presentation": "96487542ff5f0a075ad02ce138f9d205d9a84014a8a697ed724516e984751c90",
+          "presentation": "3c33ddd6bc256a4270a906e606c752633f3fdd85cb19574d0f33ec5d3964b703",
           "sources": "7dc3aebef252e0036843b8a1780f5101898172e20af868a1f42faf39f33752db"
         },
         {
@@ -7572,27 +7572,27 @@
       "calendar": "82087bd4d2c2c82425d88b4a283f78ba3a6267868d1273717e3835510348a326",
       "hours": [
         {
-          "content": "a7bafb2af31825d45f6698bac6c9926a0a965dd31eb9141d85b233f5bfe27dc6",
+          "content": "f3f6177f045d3f701c51003b5748ff92e8daa7b80b976928a88805f7d78a555c",
           "decisions": "e9461ac16aef1ec8a52b4fafbd3f1b67730617301626b10066cf60c5ed710cc3",
           "form": "private",
           "hour": "lauds",
-          "presentation": "b17ae7ac8bdd34da7db6e2c78ed3ee58e5b3e1aad880efb31903f48a93a68b4a",
+          "presentation": "979ec871dcfba7b2008043dbe377c386263e028cb08e4bdeef449691733bb493",
           "sources": "6f1852c02bf88bab2e69e2e44ed63597061e8b43480d5a87ddb3cf469a719fa2"
         },
         {
-          "content": "a29feb17a698570098443b531c7beed18fc3d1d0894eded7d3635ac2cf2afc3f",
+          "content": "0df0ce385bda22e01c53df93d1f0cd344bfd70484a39172e5cecf5dc39e28847",
           "decisions": "03985d19a65319f83f9a289c77abf5960d29748af4433b4be644aad8df6dec61",
           "form": "deacon",
           "hour": "lauds",
-          "presentation": "7784b42b8e898520c7296b3d29b58a95931801a3e5b7f729847a846b49b9ac65",
+          "presentation": "29cc21de517edae48974f165fa33ad7f5ec12e73c5ef7c55864953c9e65c70be",
           "sources": "12ed88ac6f45df9e6309e6811fe79fe59721f9ac6d3d444ac37dbaf4f9386361"
         },
         {
-          "content": "a29feb17a698570098443b531c7beed18fc3d1d0894eded7d3635ac2cf2afc3f",
+          "content": "0df0ce385bda22e01c53df93d1f0cd344bfd70484a39172e5cecf5dc39e28847",
           "decisions": "0e22eb72d8368c61b2781bb9f19d3ae9b373bc6843a67165039e9d359442c3f0",
           "form": "priest",
           "hour": "lauds",
-          "presentation": "7784b42b8e898520c7296b3d29b58a95931801a3e5b7f729847a846b49b9ac65",
+          "presentation": "29cc21de517edae48974f165fa33ad7f5ec12e73c5ef7c55864953c9e65c70be",
           "sources": "12ed88ac6f45df9e6309e6811fe79fe59721f9ac6d3d444ac37dbaf4f9386361"
         },
         {
@@ -7692,27 +7692,27 @@
           "sources": "d95a40edbdfe7ddcebfd29aed2f7380958868e91068da151efae255fbc1e82cc"
         },
         {
-          "content": "db69691d844ff083b4e2838bc2d382b99aa923ea451799d5f0d585c8d0e911dc",
+          "content": "4675951e4d15e2051fb74b6f6fb67efaa6e6ba694856763850355d6a18663437",
           "decisions": "311ed7fd5dd9016263b806ccdd09704ba5309df3bc81d1bc9787f0a78cc3a83d",
           "form": "private",
           "hour": "vespers",
-          "presentation": "79260896ca73ea7cbacdd879b6c83e288bc4ea96225e151025fbcd39efe6b6ea",
+          "presentation": "34a6024793e5dbaef73a5d8a6c62b652d25b2f51598dcbcda95bd59118c1db2c",
           "sources": "a2f564481b4e2f03f404fb08f45152402826af21c924e3ddd6717725d8dfffee"
         },
         {
-          "content": "7ee165c1c664d219c233cbfbdf2545e4a855ed15ae5b002aaa56b643dc29f81b",
+          "content": "f60b04e504c2d355fd6cc82bc31410be48db374039fe93b0a76188987db177f8",
           "decisions": "8e8e39b932c02e796ad4d4907a4b0976a1e4cb6a91cb0eaa18fdbddc94c7878c",
           "form": "deacon",
           "hour": "vespers",
-          "presentation": "8a00ecef4dd45099c0c3c02bc723c2fd75ed92e808b9b6f66772a0b7f89bd6fa",
+          "presentation": "4b472eac5b69893198067b1013e308e9601307691e1ddd1cee76c07be94b6c0b",
           "sources": "7714abb8435bc741426836b8029d698954f8f97a57a0da8640ccca73ac971b84"
         },
         {
-          "content": "7ee165c1c664d219c233cbfbdf2545e4a855ed15ae5b002aaa56b643dc29f81b",
+          "content": "f60b04e504c2d355fd6cc82bc31410be48db374039fe93b0a76188987db177f8",
           "decisions": "ead74d67f1f0c00ac46e60b8c9e5e078e55b12833e73fe947c23077f50224c78",
           "form": "priest",
           "hour": "vespers",
-          "presentation": "8a00ecef4dd45099c0c3c02bc723c2fd75ed92e808b9b6f66772a0b7f89bd6fa",
+          "presentation": "4b472eac5b69893198067b1013e308e9601307691e1ddd1cee76c07be94b6c0b",
           "sources": "7714abb8435bc741426836b8029d698954f8f97a57a0da8640ccca73ac971b84"
         },
         {
@@ -7747,27 +7747,27 @@
       "calendar": "a9d7e2d53f67f960ea4f37d838bbda0647781c01a1f3b998d34af352b3f0a292",
       "hours": [
         {
-          "content": "eefa972b6b960a3265dda2da776b8d4c96e402af7c2a3f36bfdaa98f29a388fc",
+          "content": "79b2b66eec03af565679860262bec4c1df41027af8313a7d11254156b373f1be",
           "decisions": "981b36a7789d9b957553a073a773b9baacb1510d420bacc39d9d10c35ffa63e4",
           "form": "private",
           "hour": "lauds",
-          "presentation": "f88b19a96ea7b2a3187ab6075752b84f6d9e61ed20477234624894b3aecd71c1",
+          "presentation": "98b28ac8d021f026e28c5f43a258e6f11700465efa1717302f4d7a4e9d5ce9d5",
           "sources": "f6f63c5526990e36b8354e2bd0f74c8c3df31100de02ef8e0453b642c160e0c4"
         },
         {
-          "content": "615bd6d45d47daacb2bd998753e71d91f760f1ace5c0658422039f8b70832497",
+          "content": "b8f69b259a5e6252f3a7c3cfa8bf449022e45474a37f1493369e207487224cea",
           "decisions": "e869f6bef76317315c3fd16a020065e3f486dd33c9acfef64c8465db0cd02570",
           "form": "deacon",
           "hour": "lauds",
-          "presentation": "0d6f5933dc59fcb67543f3001aa810c85f61c2b71a0b07b9936cb70795a8a3d4",
+          "presentation": "1f3449b9a17f47d54fdc41ea3f687af31ce2bf90e8e6452aea3fd1122f9ed5d0",
           "sources": "e703fa5722acf5694906eaf907a31f0e346cc828341f977df5cfe0dc147cf58f"
         },
         {
-          "content": "615bd6d45d47daacb2bd998753e71d91f760f1ace5c0658422039f8b70832497",
+          "content": "b8f69b259a5e6252f3a7c3cfa8bf449022e45474a37f1493369e207487224cea",
           "decisions": "e9edccb4146af39506ab5780147f70af1893d23c7edf982ae3c9b61f8010e152",
           "form": "priest",
           "hour": "lauds",
-          "presentation": "0d6f5933dc59fcb67543f3001aa810c85f61c2b71a0b07b9936cb70795a8a3d4",
+          "presentation": "1f3449b9a17f47d54fdc41ea3f687af31ce2bf90e8e6452aea3fd1122f9ed5d0",
           "sources": "e703fa5722acf5694906eaf907a31f0e346cc828341f977df5cfe0dc147cf58f"
         },
         {
@@ -7867,27 +7867,27 @@
           "sources": "ff65441167d3abc06226c9df3ced260deb56a5860a4bb12357b33f0d29fcaeaa"
         },
         {
-          "content": "b248859d89490239cc81417e61bdb45a3b417b80d96ceb48a5d64157ae12e04c",
+          "content": "e1e4f142f6b00919ea9c1e22ea9ceced3ca3d973b15b13ce647e5674f7f7b18a",
           "decisions": "3892c9be7361b3a33c74c6bada8c7bbeeb6402cb28e676e0e602a6a85a5ed090",
           "form": "private",
           "hour": "vespers",
-          "presentation": "758554ee69088b364d850fb1c56845b12c56e251b5a8d93d7d80af7f1449c665",
+          "presentation": "a11ccce04e9bab7e156707cafe96582398dd0668911a21dc304e485015645dd7",
           "sources": "e2e186c445bf6b394448ac82d704db9534730a46b99d2c77ee7ead9097a46f8f"
         },
         {
-          "content": "36f973f7a1da9250e31dca1bf42303e16f4e39adc6697bd28cfc745690c670ff",
+          "content": "0dea35afc095515b46bde9799ef28cdd105fa1b5f08e5e1be2ae15cded2e13aa",
           "decisions": "c13acbce4d930afd12d4978e9316b76873ca7f3704206bfdbc210b91524f2a5a",
           "form": "deacon",
           "hour": "vespers",
-          "presentation": "acd2a388b422977cd5879678751ea949d97830a1aeec9eae42177d64fd5d821f",
+          "presentation": "9d8e5a12b5865bc875a60909226bbb6d234892ac1dfe662a6e0cdecfdfe3e8ab",
           "sources": "423ab88bd444b0c9469315a2f2377d4874d9cf19756c8fa9209b7f1b4ba3497e"
         },
         {
-          "content": "36f973f7a1da9250e31dca1bf42303e16f4e39adc6697bd28cfc745690c670ff",
+          "content": "0dea35afc095515b46bde9799ef28cdd105fa1b5f08e5e1be2ae15cded2e13aa",
           "decisions": "613b93cb42ac491a4defb0f6b3acb31f23617ecee3bc2a4fe4c4d316d78c8ce6",
           "form": "priest",
           "hour": "vespers",
-          "presentation": "acd2a388b422977cd5879678751ea949d97830a1aeec9eae42177d64fd5d821f",
+          "presentation": "9d8e5a12b5865bc875a60909226bbb6d234892ac1dfe662a6e0cdecfdfe3e8ab",
           "sources": "423ab88bd444b0c9469315a2f2377d4874d9cf19756c8fa9209b7f1b4ba3497e"
         },
         {
@@ -7922,27 +7922,27 @@
       "calendar": "226a810a0878bbb1c912b679cfaa53ca3ef7acd296be871d9bfad937b0b6f067",
       "hours": [
         {
-          "content": "406226f69071736fb896871dbe59ac09bc5836d7c93b17b6c4c3f8f010f3fb39",
+          "content": "11678e6f01d40df8ebd6d242e04ead39eae8720c3cbace42b9bcc9acc8c46518",
           "decisions": "89df7621f671c43719cef7af7093022ca1d334b497988ffdbf4cc240d0215562",
           "form": "private",
           "hour": "lauds",
-          "presentation": "d21134da0940979d342187c1c853015aaed69651f6e28d3854bce909865caa44",
+          "presentation": "54dfd02f9d09a48d039cb71f0c091043ff9fd1d89ff4e3aa4372f57f2de0245a",
           "sources": "38cbed430c5266c43fe3de9ebefd3aaba9957e6fa631379512a19ea8a234c554"
         },
         {
-          "content": "047504ebfa6587bd39ddcf8ee43d2769b3baa196a884888601696b6ef5e0109e",
+          "content": "51b6355fb2c0d856086ddee0d32662d3bf92007c1a8267f30a5ce4c99eabf86f",
           "decisions": "69151896a8dcb70437005cacc2fe1841959328bbfaafb0306b87aea11f270769",
           "form": "deacon",
           "hour": "lauds",
-          "presentation": "7920e5d481e23958a45d26fb8485db113e710b11f5b9caaa9fe698b0444b4251",
+          "presentation": "b014b548b39a2aa07007b9008c7b041e0d0cc23c6a2e3943f23fd9a68374b6b7",
           "sources": "cb7c5a3efbff2209a1f04c372c5f23454c216a052ba1a565232ca0a29aec02c3"
         },
         {
-          "content": "047504ebfa6587bd39ddcf8ee43d2769b3baa196a884888601696b6ef5e0109e",
+          "content": "51b6355fb2c0d856086ddee0d32662d3bf92007c1a8267f30a5ce4c99eabf86f",
           "decisions": "d820a039e050520832dda28e966c660d64e0adb04c54211cb8a049bae4aa018a",
           "form": "priest",
           "hour": "lauds",
-          "presentation": "7920e5d481e23958a45d26fb8485db113e710b11f5b9caaa9fe698b0444b4251",
+          "presentation": "b014b548b39a2aa07007b9008c7b041e0d0cc23c6a2e3943f23fd9a68374b6b7",
           "sources": "cb7c5a3efbff2209a1f04c372c5f23454c216a052ba1a565232ca0a29aec02c3"
         },
         {
@@ -8042,27 +8042,27 @@
           "sources": "9a8e3cc0c3f312e438624b875abbb71347a3f75ee68fffc6ab61950727c11249"
         },
         {
-          "content": "99cd2a57167a7474cd57c516948e7aaffbd5a8a5cab5c5dfe50eb6c8c8dab7df",
+          "content": "24585f11322107c4936d9e738557a1dfe2e823cce94ed3b89b58d2a44c4d2653",
           "decisions": "13c0634f7feba64bfa64d4bd6306577065b1b13c2e9b3446a9469d4596b4f81f",
           "form": "private",
           "hour": "vespers",
-          "presentation": "2238e1a732c233115442215ae55cf1f07e9f9114874ea8e006b0901e8da2c45a",
+          "presentation": "73f6ac01367cabc154920528613d9f395a78c60e516a1d95bca0613f02398ee9",
           "sources": "d5f9b237d6a72981bf14ec702c11f5458da4c506dd1eebb7b501b6ccf4ab85e3"
         },
         {
-          "content": "bbedc9e757b004d488b13e9587b6a4d437814e0b0af272641a56f5804a82c53e",
+          "content": "92123b96bd17aa4d760addcb7f4fda0d1e18bc738a4eb98f36f9497eb011e411",
           "decisions": "cb0842f0fa3dfa3daa5b48b86c6cb4e77abf96369eeecc1187a78601d4cb2b34",
           "form": "deacon",
           "hour": "vespers",
-          "presentation": "114083e0c0bfe34dd2c12a51fa01f578e87377cf140dc192c6428f3f03700f85",
+          "presentation": "662c6efde68332867c8dc5bed302f092dc17ea683596698ae06e2cb2767536e2",
           "sources": "8bd65358bb962c77c6d81f94e2faf9d0ecd539490985caba7899591e67757c73"
         },
         {
-          "content": "bbedc9e757b004d488b13e9587b6a4d437814e0b0af272641a56f5804a82c53e",
+          "content": "92123b96bd17aa4d760addcb7f4fda0d1e18bc738a4eb98f36f9497eb011e411",
           "decisions": "66dcc391b6999fd288e84a8d78da4311eaa914540c42fb1afb15631736067f83",
           "form": "priest",
           "hour": "vespers",
-          "presentation": "114083e0c0bfe34dd2c12a51fa01f578e87377cf140dc192c6428f3f03700f85",
+          "presentation": "662c6efde68332867c8dc5bed302f092dc17ea683596698ae06e2cb2767536e2",
           "sources": "8bd65358bb962c77c6d81f94e2faf9d0ecd539490985caba7899591e67757c73"
         },
         {
@@ -8097,27 +8097,27 @@
       "calendar": "2e56e73de6369f9510dcb8b269d93087a741065097016abf1d9db42d2abc0bec",
       "hours": [
         {
-          "content": "b84e24735ae9b09bb19fd1f17cfbe5a6f6f9dfbb3c4d7ef4fc273b171190024e",
+          "content": "a791e4427eefe4d868387554749d51d0c1f6292252a1a8fe71b9d0f5c4de861c",
           "decisions": "95605ab288bf9b7b96721d98e26aedf1a03c1eef74b24b31e8e3c9f7d19dd09b",
           "form": "private",
           "hour": "lauds",
-          "presentation": "fcc19f77ced739090c8604c0e515d04fa7d1926bafc468ad9d02f7d2cac3d0b5",
+          "presentation": "98a1c7a2907c3d00c7a04a994fb3fb5364580b1cefc5a56316d2944a57efd22b",
           "sources": "1438a959e5e7ce920bb8ee6e52882d85747baf4ce16f4d9df2af036c1a9df419"
         },
         {
-          "content": "f36359b3f3a46c0ab0e6c18477095d2784ee276f80371fa6f38d52a5e790001c",
+          "content": "6fc2d0bc02253f544967ac5218c7144ba9e0a6e262ab34a8d57a5db4ac6c3b08",
           "decisions": "b563e8fbf1c842e626f871943450f0c74b3e68b702f2bf1ef4fb3919d0e96c9b",
           "form": "deacon",
           "hour": "lauds",
-          "presentation": "d478ecbed28f899d70657eac18c22a660327c69e5c55dc6c818ef08993875d8c",
+          "presentation": "6c78547d85d18423b798aad7a13df29c2c6e99a9c34de219076e21a6e5f0adfd",
           "sources": "44959337bd493ba6fe69da828384dc83ec32cc5e69d19f61eec64082c4f00c80"
         },
         {
-          "content": "f36359b3f3a46c0ab0e6c18477095d2784ee276f80371fa6f38d52a5e790001c",
+          "content": "6fc2d0bc02253f544967ac5218c7144ba9e0a6e262ab34a8d57a5db4ac6c3b08",
           "decisions": "8d8f54e90e6a8fb3269741a699c71f39cd3fe06002a9928ee28d024479cb174c",
           "form": "priest",
           "hour": "lauds",
-          "presentation": "d478ecbed28f899d70657eac18c22a660327c69e5c55dc6c818ef08993875d8c",
+          "presentation": "6c78547d85d18423b798aad7a13df29c2c6e99a9c34de219076e21a6e5f0adfd",
           "sources": "44959337bd493ba6fe69da828384dc83ec32cc5e69d19f61eec64082c4f00c80"
         },
         {
@@ -8217,27 +8217,27 @@
           "sources": "ca5aade3b0cc580f965f7b2575045004742f51c8a0d3923112d12153a53f5bef"
         },
         {
-          "content": "189eea5b33e132c1aadadbebfdfa6ecd48646eb6908efca709e2338d10be0e86",
+          "content": "a03aec45eb19910de7cf42b9aa24883146dafa8d4ff8d7055ef6d3e5d3ab1441",
           "decisions": "97ddfbc2ba11517e7eb57f9a5b633e32949880bf07ce97154d7ed9d53f0de7cf",
           "form": "private",
           "hour": "vespers",
-          "presentation": "9930e3f7ce68b82cb7a9bdc98eba7b227c4cfb9cc2992ad614181902d6066f34",
+          "presentation": "a5b9b3085687b571051c6608134061eecdd2e94432270057fd37a4f4d73e73d1",
           "sources": "f7205d4373403177cca6d2139c742423205ca11e0abb2169989d6aca2a884514"
         },
         {
-          "content": "d8c37e64497610976836ff8346493ad96074e283da9310be4bb31da29822e39f",
+          "content": "8052d0ce81815b8d952edb8d540ae8a279ad79501446533d576e03f402d2a442",
           "decisions": "52d949371420b374b999fda085e7b5b57536bee0b48322e61d2addc25e0ea85c",
           "form": "deacon",
           "hour": "vespers",
-          "presentation": "08677b1a82126c77798f4377d1d95dbe45f95ed595e6a72edcb98d99ea59a75d",
+          "presentation": "751ea315a3def8f592e1c98d4bd66696769cf4be069a656680be30f3773ed017",
           "sources": "37fd43f206a0dc62b16cde5981df4655ddd4a71b92d104f90249acd004a70d15"
         },
         {
-          "content": "d8c37e64497610976836ff8346493ad96074e283da9310be4bb31da29822e39f",
+          "content": "8052d0ce81815b8d952edb8d540ae8a279ad79501446533d576e03f402d2a442",
           "decisions": "b108369f9734467dcb132376447e7aee452f87baee713daf4fe14259f02e3fa1",
           "form": "priest",
           "hour": "vespers",
-          "presentation": "08677b1a82126c77798f4377d1d95dbe45f95ed595e6a72edcb98d99ea59a75d",
+          "presentation": "751ea315a3def8f592e1c98d4bd66696769cf4be069a656680be30f3773ed017",
           "sources": "37fd43f206a0dc62b16cde5981df4655ddd4a71b92d104f90249acd004a70d15"
         },
         {
@@ -8272,27 +8272,27 @@
       "calendar": "48c24482dcedbebbba8cf33f5b33c45e3ee95f70f6d7c8d80c41a5b3fb53db27",
       "hours": [
         {
-          "content": "551cb431fc183ca37bf9deb5c0db37b3d3b6b49adc8e1eda7c11df4298315777",
+          "content": "738f65600c1f63e04b4606c1517c22a097b241e40880b0d4e0b264267b47915f",
           "decisions": "4727569433b626967098e4008add7a29ea135010d90b6c7de9a4f54c96b167da",
           "form": "private",
           "hour": "lauds",
-          "presentation": "f54cf4987695e0f8123b30b498480caa814271798466d2eaa56ceba2b11a6e8a",
+          "presentation": "962a4e0ab8d3ace462e1d879160ee5e254ad4fdb66bb1cf27edcdeff7cf5495b",
           "sources": "35038e05ea08a79cbb3dec4842dc5049fd9c000908242f41564670a442af4509"
         },
         {
-          "content": "32065ef96997f7d9c0c9a0d21bab8d29be48caf432eee52736496ecf63a27bab",
+          "content": "bd6cda31f795964f68a388fa7c51737fd421f32d351a5199c84997949c47b852",
           "decisions": "e484d76c52426c6a0127555cdc9c2bedf540d6c12f6e683e541b65710b54697d",
           "form": "deacon",
           "hour": "lauds",
-          "presentation": "62a8cf39b743bf5fe60fc398fc5cf055cf3da3253adcdb2651671531b1d2993a",
+          "presentation": "ddb0dcbf0578604f57fcc16a41e22459cbc90dfd0e4ea5dc72347f03626a705a",
           "sources": "9d340b25f2c7988f5b84d5baaaa547def5bd9e3ce51ebd21fca3928812cdfdec"
         },
         {
-          "content": "32065ef96997f7d9c0c9a0d21bab8d29be48caf432eee52736496ecf63a27bab",
+          "content": "bd6cda31f795964f68a388fa7c51737fd421f32d351a5199c84997949c47b852",
           "decisions": "db8748445934fd937002cac1e47a2a9f077340e50ad82a57e8aac8a8ace2e964",
           "form": "priest",
           "hour": "lauds",
-          "presentation": "62a8cf39b743bf5fe60fc398fc5cf055cf3da3253adcdb2651671531b1d2993a",
+          "presentation": "ddb0dcbf0578604f57fcc16a41e22459cbc90dfd0e4ea5dc72347f03626a705a",
           "sources": "9d340b25f2c7988f5b84d5baaaa547def5bd9e3ce51ebd21fca3928812cdfdec"
         },
         {
@@ -8392,27 +8392,27 @@
           "sources": "604dec374597619d49b8e3b76ab47535090defa0413be75778984d93dccd4f2b"
         },
         {
-          "content": "eabc7be517172f4f047a9bf8da6b900b967e4456e8081801db4ac78456217c90",
+          "content": "75cf9b21b138d246bacd3717728f509a42fe90aa073438844fa4ec1488f2a874",
           "decisions": "ae9d528e46059683f0f85294a51c497ad3ef503f345cd9f8c636a70bcedd76f2",
           "form": "private",
           "hour": "vespers",
-          "presentation": "0a66244716b4c6e1d79bea8d14968d1f0ac7e4c4fc20117ddcee0ec4851d0f5b",
+          "presentation": "2f39f54819cc75bb4db13256526683893caccf35f511cf21dc6049f737bf2bad",
           "sources": "fb6e54c6284c144cab6b19fa3c7bccfbeb0eb0ce53829d4f0dab277fb35d7507"
         },
         {
-          "content": "463107aa6a035e3296ffa83c091713f1afb1b4746c299b802a1444cbcedc2d31",
+          "content": "2d583b6f84326cc817d95fd1599b37c6b8885a6bc49eaafa726ac9865c672e67",
           "decisions": "10acf08dc1151b23ee72569a671ad8ee747ace249287bffe03f2f06ed70169b3",
           "form": "deacon",
           "hour": "vespers",
-          "presentation": "7646da9685137a95b56ad11ecba35be5013d9bbfa493f05c76f88675d0d2e58a",
+          "presentation": "fc33cdb10d400f5e0d6fc4f58f730ba4ba2f6ba1ba786cf32316e001a720f0c5",
           "sources": "07e9a968503be0a32d07c124399c8a7bf89cc71167848498f0653e323f0e04d7"
         },
         {
-          "content": "463107aa6a035e3296ffa83c091713f1afb1b4746c299b802a1444cbcedc2d31",
+          "content": "2d583b6f84326cc817d95fd1599b37c6b8885a6bc49eaafa726ac9865c672e67",
           "decisions": "91118afde39ed072e0725cf34d3edaf576400124b8e521d4410d03f4c1e1a30d",
           "form": "priest",
           "hour": "vespers",
-          "presentation": "7646da9685137a95b56ad11ecba35be5013d9bbfa493f05c76f88675d0d2e58a",
+          "presentation": "fc33cdb10d400f5e0d6fc4f58f730ba4ba2f6ba1ba786cf32316e001a720f0c5",
           "sources": "07e9a968503be0a32d07c124399c8a7bf89cc71167848498f0653e323f0e04d7"
         },
         {
@@ -8447,27 +8447,27 @@
       "calendar": "0cf2a7310266db7ba7584a7003d1d528448ec3d5dd273c495d11bd3f9869be30",
       "hours": [
         {
-          "content": "214afd4c7a734773d79f3f2fc516781b605a892e9272b098801b597fb3a8de42",
+          "content": "3c87eaec225311a52a6f5becc98a1307c9aeae9e1e006f957858999e97457745",
           "decisions": "cd4a3efacd5131246e4adeb40020991f4b2e11a69456347a52ca9dfdf8e4d992",
           "form": "private",
           "hour": "lauds",
-          "presentation": "dc8e17a3134550da85ed5304ed520f225f204caaf5009c176fb5e02e4517bb91",
+          "presentation": "318969785e12feafbae090b32a1609c187885e610c6bf41407d16ff1ac23696a",
           "sources": "1cd6ce31398a0d3a557fd9aff55138d8c34aa43187afcd59a6f1e2b8d8a7218a"
         },
         {
-          "content": "fc8061bff6e375550f5d14ef7b343b33edf7d8a767ad58d1668fd8d332c23c76",
+          "content": "e4d55421c3b8b5843c4f1425edebfb7ee92226e219a30a4970f87fe330ddffb2",
           "decisions": "b6e72125a6ae8ecfafe9b782c426568088979468ff1667a9d301df3797a01dc4",
           "form": "deacon",
           "hour": "lauds",
-          "presentation": "d3ba900fef7080731225b29331fdc229e94ee23e199893707e08ac799b5387b3",
+          "presentation": "ce01a7bbc8ad32497ef9708d337e67cf26d8c9a7385f79906108464e2ba6fcf8",
           "sources": "a880a664a3e587ffea78f9ad2626d32b73511c4be0191bcdfb06bb9bff61f1d9"
         },
         {
-          "content": "fc8061bff6e375550f5d14ef7b343b33edf7d8a767ad58d1668fd8d332c23c76",
+          "content": "e4d55421c3b8b5843c4f1425edebfb7ee92226e219a30a4970f87fe330ddffb2",
           "decisions": "9f9fbbcf027be594697ff9d7c90502ae3683fa0b5d4ea4d48cf8812dac7a0d79",
           "form": "priest",
           "hour": "lauds",
-          "presentation": "d3ba900fef7080731225b29331fdc229e94ee23e199893707e08ac799b5387b3",
+          "presentation": "ce01a7bbc8ad32497ef9708d337e67cf26d8c9a7385f79906108464e2ba6fcf8",
           "sources": "a880a664a3e587ffea78f9ad2626d32b73511c4be0191bcdfb06bb9bff61f1d9"
         },
         {
@@ -8567,27 +8567,27 @@
           "sources": "2bc3d278007bd2b273ae4335a580de8a9e431d82dac99adcc24c1069d04c2df9"
         },
         {
-          "content": "08cf9a472f95a65135944de2780bef9bb9fb2747133716798752ca5072061abd",
+          "content": "84d348350e866d4ca448433547508be0c839414017e6961f1674ecd12f31c917",
           "decisions": "e7b08e5c46e12b6b1221b351e40893f133bdb17630f85462c8b0e2740bcf5130",
           "form": "private",
           "hour": "vespers",
-          "presentation": "79805d609038dfe6ae640e790dbb2a0baf6ebd244690e9e1e8e537b7294f2898",
+          "presentation": "d215e5784904942127f78c6d1ae84df6a059a379b1f74a7bb84b07edf88e4c8e",
           "sources": "0211fa9661c43ad341257645b6b37d0acdabde516dc6ca838174501475a42c14"
         },
         {
-          "content": "becceffe2486f6a2d1b067b11d41ed0f5825614aef776a45030ac12c4d919a67",
+          "content": "032734a7d053e183ea61ad1b2c032effa0299fe0f6928ba741e4d15294881431",
           "decisions": "bfa7d51c03d9b07d14099116bcb0343d6d03fdba117b289cac2a166f53695eff",
           "form": "deacon",
           "hour": "vespers",
-          "presentation": "03443c3d7c0e8872364afc43940a291d088175d0a9e0cc6e6e1a292bcbeaf896",
+          "presentation": "413795e857dbee723654212cde156b47e2490bcdabb255f32aa16d19cd9977df",
           "sources": "1921041372da77e9ead4773b808c64d3059dac44fcad5e5864cf0542580260e3"
         },
         {
-          "content": "becceffe2486f6a2d1b067b11d41ed0f5825614aef776a45030ac12c4d919a67",
+          "content": "032734a7d053e183ea61ad1b2c032effa0299fe0f6928ba741e4d15294881431",
           "decisions": "09b3b48568afb48e56923105701028a69e2b26e59c1bcf394ba84adc566e06dc",
           "form": "priest",
           "hour": "vespers",
-          "presentation": "03443c3d7c0e8872364afc43940a291d088175d0a9e0cc6e6e1a292bcbeaf896",
+          "presentation": "413795e857dbee723654212cde156b47e2490bcdabb255f32aa16d19cd9977df",
           "sources": "1921041372da77e9ead4773b808c64d3059dac44fcad5e5864cf0542580260e3"
         },
         {
@@ -8622,27 +8622,27 @@
       "calendar": "46fcc0b2c3fa1c9096d1541e95cfbf487a3c8004508e35d1077c16b24a4ac0bb",
       "hours": [
         {
-          "content": "df3529e915e8bc742c7455bd685612bba136bed42f1a0cc6536388a39e559d4b",
+          "content": "0ebaa68aa0fe903e3a1c70e95fda7b635e2034cb22d21ff43fdfddf997832a3b",
           "decisions": "58b7c39f5b9fde188a3e3bf601a152b3883a2767242836f0696ccec655d78e21",
           "form": "private",
           "hour": "lauds",
-          "presentation": "65ad60c3bdcfa4d7b98e75c7dd52bc94ad5b638312d40d5a55f00b5c8fa2b8bf",
+          "presentation": "362d2994e51c2d8dbb0e059fd4efc30d1e5f58fcaec6eb1fa771338ac7fce09a",
           "sources": "7dcedb6dc093ea6e11842bef4a527f133dbe06f452f568c9df4d268d69aaad33"
         },
         {
-          "content": "702975464e7ee9701c8c993021aaea05df1647ec9bac438e1b734c27ef08f341",
+          "content": "99b1a64071867c151746bc48859121f02761733ffeff0ac07b142ecd8fef447f",
           "decisions": "c8cc4bd832e450595a12a583e8df968a0ce141d27b449f3bdb1378577f0c999d",
           "form": "deacon",
           "hour": "lauds",
-          "presentation": "b80eaccdb6ef4f3cb430ebdec505c7c63d156aeeb37efbd5134de31e7ad8ec52",
+          "presentation": "c002a01baa3bd08d2b7499b5909bf627c327b4a48fdd6052ea15550e36b325e9",
           "sources": "8607daf9e619c4f9d4c39401312bdcd38eb1f7c9cd51c157b6699a83be3a56ed"
         },
         {
-          "content": "702975464e7ee9701c8c993021aaea05df1647ec9bac438e1b734c27ef08f341",
+          "content": "99b1a64071867c151746bc48859121f02761733ffeff0ac07b142ecd8fef447f",
           "decisions": "4e4dc2ab99becc4c2835220fb8f5af385c3f88b87ade7e1b2f2626ac46d28c7f",
           "form": "priest",
           "hour": "lauds",
-          "presentation": "b80eaccdb6ef4f3cb430ebdec505c7c63d156aeeb37efbd5134de31e7ad8ec52",
+          "presentation": "c002a01baa3bd08d2b7499b5909bf627c327b4a48fdd6052ea15550e36b325e9",
           "sources": "8607daf9e619c4f9d4c39401312bdcd38eb1f7c9cd51c157b6699a83be3a56ed"
         },
         {
@@ -8742,27 +8742,27 @@
           "sources": "ded2b0438da0ab9c8f1f1680895a1c13a3a5a5f0d11e0d793ad13d9d4cf7265c"
         },
         {
-          "content": "3e6fcb7642bf74f05f38840a18b73127255085762ebafd5567c22b5a84bc1808",
+          "content": "58c5eae39ce4363b64651b26cf7de8fb222e57885af8420e3ddcd9a1c2e5cd5a",
           "decisions": "ccfdb8822bae26375b35a3abc4f8c38bf64154e9568034a01cfb1459f70ade1c",
           "form": "private",
           "hour": "vespers",
-          "presentation": "394a37dd22de20815d3ed5a1b87ede6e1d19c07551a2356bfbf1158cbfe8c1fb",
+          "presentation": "17910eab89e98dc96553c6ad64093968341c7f0bc1bb17b85b3d998457bac2c0",
           "sources": "435bfb1e4aa469e1533263e24556433653be811ace2d254d904801b84005c45e"
         },
         {
-          "content": "bbae227f8bda769336f135c21c8e6bce896858a648fb4ff23380c743483111b6",
+          "content": "fe9bff089d2d30358278f7616bf2ee89976e8fb3edf75f0b1030d8c76a6063a5",
           "decisions": "e2f7e2c121c8d33a7012f16b7b6b3ce7a7d1a9ae907a0d607aaead5e0aa8edf5",
           "form": "deacon",
           "hour": "vespers",
-          "presentation": "a8a668fdc01091bb04f0ab3d38393f60d901a1598894b8c7f240bc283c53e9e8",
+          "presentation": "e5b5bd714339140da9f9e60fe06823221904521daa3a1128106abbecf60cc0ee",
           "sources": "dc9dab3b1a80fabfe5493999267b2e731098c404f11e15740ddd1d1aa414376b"
         },
         {
-          "content": "bbae227f8bda769336f135c21c8e6bce896858a648fb4ff23380c743483111b6",
+          "content": "fe9bff089d2d30358278f7616bf2ee89976e8fb3edf75f0b1030d8c76a6063a5",
           "decisions": "846bf108838031c8741a6cca64b6ae275cec587c9d8a4af018723ca69bfded0d",
           "form": "priest",
           "hour": "vespers",
-          "presentation": "a8a668fdc01091bb04f0ab3d38393f60d901a1598894b8c7f240bc283c53e9e8",
+          "presentation": "e5b5bd714339140da9f9e60fe06823221904521daa3a1128106abbecf60cc0ee",
           "sources": "dc9dab3b1a80fabfe5493999267b2e731098c404f11e15740ddd1d1aa414376b"
         },
         {
@@ -8797,27 +8797,27 @@
       "calendar": "86ff4859b8745220bf0597542f4f413601f0d3068373a1f4b83977465b8f3ca8",
       "hours": [
         {
-          "content": "99a14d7f7913dd4ec92ec1dba6168787e75a0b4c21771508195a837d419f0999",
+          "content": "b74bada863718f87e9994ad704cbec48b55b4a26ba80fd7ddc142bd887f0050d",
           "decisions": "7bd7be203a28953b2868611c1972c2741333a3e0da9a2144c7949d8fba760760",
           "form": "private",
           "hour": "lauds",
-          "presentation": "9fccb51fa596580ceea9daffdd6a950cc7fe81effd24551da341561e4a89d3fa",
+          "presentation": "f20fc23fd461396268224b6acb50d096c517c7a3c814be3deaaebb1d2551c210",
           "sources": "dc346dc443cd8f11e4dbcc252150cade7eb4b90e16c29c7ea141f9b5ae348465"
         },
         {
-          "content": "34a9cfaeb8c243eb6445b59d2be045056e9a3268698749dc3d834170ebba0d6d",
+          "content": "4e29f1215b82bfabd429883d50795e447d72ef30d78ffbb003f79008188f37e5",
           "decisions": "1a947f9db2fdaa5260347230730f17777afc01fea43252d6d70f36937789e7b7",
           "form": "deacon",
           "hour": "lauds",
-          "presentation": "69cf39c4a34bc547916489870525076370ea894b377c7354c973931fca11e0af",
+          "presentation": "3ea4d0eefb2d531641d0220306ee883611330d82b8dfba5188be710af3e5a8da",
           "sources": "bedd48bf6cb18fe67ec5c16fedff70188fb4e8058efa5c1d2a663499a171632e"
         },
         {
-          "content": "34a9cfaeb8c243eb6445b59d2be045056e9a3268698749dc3d834170ebba0d6d",
+          "content": "4e29f1215b82bfabd429883d50795e447d72ef30d78ffbb003f79008188f37e5",
           "decisions": "0400774b417ecf181541b19ce65e8c067da8f82b0418745af0feceec4e592998",
           "form": "priest",
           "hour": "lauds",
-          "presentation": "69cf39c4a34bc547916489870525076370ea894b377c7354c973931fca11e0af",
+          "presentation": "3ea4d0eefb2d531641d0220306ee883611330d82b8dfba5188be710af3e5a8da",
           "sources": "bedd48bf6cb18fe67ec5c16fedff70188fb4e8058efa5c1d2a663499a171632e"
         },
         {
@@ -8917,27 +8917,27 @@
           "sources": "f7fdde8e260ca75db2ac911e62329cefcabb122dfab643e69f9587bd0d4c211b"
         },
         {
-          "content": "0ed63a4a0c4f2e2bc65b9fa8733ca620d8b39e55057f14b1fcd3668ab5f7ce63",
+          "content": "c06a118eaeec706e08335f0361ba996e53028a1a9e0dfad4b4dd0a8737ecb3a7",
           "decisions": "bb29ada691bb960a0d55656b382ee0753652c3f7e0ff7cc6c5ae02ce88724c05",
           "form": "private",
           "hour": "vespers",
-          "presentation": "bc7ea2bd108217982ff4bff152e1c74692ec7b14255a421a06e23e306ccc99d1",
+          "presentation": "f5c85038e09fae2bf480cfafbd687cac6855fd8e82aa48f42720d1c2d2cfd0b6",
           "sources": "413345cbbf158dc6180cc6347eb85a8ec9e033278b1a948630d72e8e5077dbf6"
         },
         {
-          "content": "06d891941a5e41719feffe6c9e991c5720675ea3424c36e9876df1eb25fbc95d",
+          "content": "309709231dfc55034644bceb01d418df0a96f29064490041fe552203d1790ebc",
           "decisions": "977a677b5d93ba61eb6d645f8e3a577070f4132058289ede678577b3ceefbdd9",
           "form": "deacon",
           "hour": "vespers",
-          "presentation": "03431ad0e33ab9af6475884a382ff3cfba068ebb9adb6623a8040b3864dab32c",
+          "presentation": "c65920ddc6c3b786b8ee2efe7a4cff0e5a0b4397852925df6a38e3f397b99d02",
           "sources": "940de70694ed869a9054fb8b5c91db4b84cbebec49f96b61fe49368ccd22fb58"
         },
         {
-          "content": "06d891941a5e41719feffe6c9e991c5720675ea3424c36e9876df1eb25fbc95d",
+          "content": "309709231dfc55034644bceb01d418df0a96f29064490041fe552203d1790ebc",
           "decisions": "2e73fb33c903fef9732e3bd519d4e4dd0e7f50dfc5d64faca44832f535f6c11c",
           "form": "priest",
           "hour": "vespers",
-          "presentation": "03431ad0e33ab9af6475884a382ff3cfba068ebb9adb6623a8040b3864dab32c",
+          "presentation": "c65920ddc6c3b786b8ee2efe7a4cff0e5a0b4397852925df6a38e3f397b99d02",
           "sources": "940de70694ed869a9054fb8b5c91db4b84cbebec49f96b61fe49368ccd22fb58"
         },
         {
@@ -8972,27 +8972,27 @@
       "calendar": "f3a6cb58cc22447e43d4f5ee0a28747039f4b4be2b47a5848cf4ee90d9b565b4",
       "hours": [
         {
-          "content": "b865544ffdeb06159ee8b75db195bf7dde251f5a8fb474d9bfc2ed04f1221d4e",
+          "content": "2c7b06d50355e187c403307af1d2f359a96de620479212bd7ea21c35e47d2eef",
           "decisions": "1957903e01fc41ae99c9284b7e646096fc25179bf85bf6b257aec9d500d4785b",
           "form": "private",
           "hour": "lauds",
-          "presentation": "50fb2cda4778b968d2ae0ff8e028064b0aecfb6556dcaa9e91567b2f5b6a6b93",
+          "presentation": "48567a25545f0a22252d23612a6ad76ab45c78c9bc09a0aac7d7fbeb96c45d62",
           "sources": "58f22969dc77153b6b9f0ac5c8092fe78e4e0e3415c68ec48d3e500ebabdf81a"
         },
         {
-          "content": "c77a66896d3541e50ccd54151c8688ad83c3c54dfc8b64735ba5f8d00700e068",
+          "content": "46845157c495c268f73b85be28040290876e3c347e49d3c760bc63045a3546db",
           "decisions": "ea8f2a3286da009311184a7d2fec4a85a82f98af1d62a7e58a987bde55e32218",
           "form": "deacon",
           "hour": "lauds",
-          "presentation": "fb8ede430924e4507cf11066fa44ece04b809206a80ff4aed057b9b45c283835",
+          "presentation": "e77afac7bc3a69cff2c995de6ddffbc3ad2e69b08b2ef15eaf00eb183ce9addb",
           "sources": "84900dbeb31d7455266bc08be91347e19de80bc62a66b7af78766bbf7e4f8088"
         },
         {
-          "content": "c77a66896d3541e50ccd54151c8688ad83c3c54dfc8b64735ba5f8d00700e068",
+          "content": "46845157c495c268f73b85be28040290876e3c347e49d3c760bc63045a3546db",
           "decisions": "8dc34acdae3697d99b10b0ff9f2e386b26837a6bb7e33b994f586dfdf5885ebc",
           "form": "priest",
           "hour": "lauds",
-          "presentation": "fb8ede430924e4507cf11066fa44ece04b809206a80ff4aed057b9b45c283835",
+          "presentation": "e77afac7bc3a69cff2c995de6ddffbc3ad2e69b08b2ef15eaf00eb183ce9addb",
           "sources": "84900dbeb31d7455266bc08be91347e19de80bc62a66b7af78766bbf7e4f8088"
         },
         {
@@ -9092,27 +9092,27 @@
           "sources": "be29a2fe991597861b628578818e34fd45af33f685a30c6a0fad2eface745899"
         },
         {
-          "content": "ad0e88166c3866dc165d4fe8ba309dd40a52f426edaa792c7c71fa568f400031",
+          "content": "558ec5af7e08849b80c6d9def112396750bcea7f41e84f61613d3552feb62f45",
           "decisions": "ee0c02c0a58c0dfcdecce029803090859e096e7ffc0759b1fc2413d66fc3e830",
           "form": "private",
           "hour": "vespers",
-          "presentation": "41f7451db1c0956d15c48c1ed20ba519eb05576a7fa44f54c3a89e9252920965",
+          "presentation": "e4ae0bb64342510afce5e76f565a9237b02b09deac238a99d33cbb1c8f945921",
           "sources": "057b2a99bc176e34d93f23ac2ea02c0f1608479aa28725721460259b7c3b2b6b"
         },
         {
-          "content": "29e86c5c31d595465eb03d64817bdd9fbf15eb512385b658ea3b4f32f479ee32",
+          "content": "6defcea8c00c6c1cf4fcf77e3c6be16a2beebd493300ac08c179b1ef378fb5ea",
           "decisions": "071a52385b15805576b0d1915eb867f4c6dd5064abdbd07ac26a8dff31c0ef12",
           "form": "deacon",
           "hour": "vespers",
-          "presentation": "135c1f0e3d8de2cddcd171af788b1e420324e3c299cd5110d7a973d495e98309",
+          "presentation": "eeefafe34da45c015fd2164c4abb59e1d27f626be8494d399a48e7d2ec6c5fbc",
           "sources": "851641c4b99feb375ed689341a0ab374cde070899ab7e2d5ba849ccf875fc1f8"
         },
         {
-          "content": "29e86c5c31d595465eb03d64817bdd9fbf15eb512385b658ea3b4f32f479ee32",
+          "content": "6defcea8c00c6c1cf4fcf77e3c6be16a2beebd493300ac08c179b1ef378fb5ea",
           "decisions": "1dccb009d5ad7d3cd65e8d5260efb4d242cf25702575433772146b75c3656340",
           "form": "priest",
           "hour": "vespers",
-          "presentation": "135c1f0e3d8de2cddcd171af788b1e420324e3c299cd5110d7a973d495e98309",
+          "presentation": "eeefafe34da45c015fd2164c4abb59e1d27f626be8494d399a48e7d2ec6c5fbc",
           "sources": "851641c4b99feb375ed689341a0ab374cde070899ab7e2d5ba849ccf875fc1f8"
         },
         {
@@ -9147,27 +9147,27 @@
       "calendar": "40893b8e9b1992eaa5b646b9b5de05878843e0adfdb1b09cb45fc190380b872f",
       "hours": [
         {
-          "content": "d7f55e387840b88e896a40339efb9f14c634b25917a6533f1a9e32c8e16241c9",
+          "content": "2a848025499f7957e3d062205cb800e41f5ba53c3e66e24e6fcd69067bc12a2e",
           "decisions": "af6bebe51b662f5e94327f7523143cf7e5d58c66a49befff2713c1dac9cdcf4b",
           "form": "private",
           "hour": "lauds",
-          "presentation": "341708c5de873d7bc497a953e51a92e65456b70cbff22e5deee2393dd608aa5f",
+          "presentation": "9cf831ae333b730cf300ba841da607ef4227f6e29baff79e7114687274fe8e92",
           "sources": "920421940d2536055e9a267245d81e1a3251b4e7f51d5f028eb7ad639e6338cf"
         },
         {
-          "content": "f6815aeaf441220c616be7cad9f209d24238e3e018e0086396f8818282d0e3e1",
+          "content": "9123e24d395f309d390ce71a181663a39dc226873150e248a8dbe4fbb5adb9df",
           "decisions": "94dcb2bc92c231b0e37bba585fa1885d0724b11e44eeabedda15bef733018f13",
           "form": "deacon",
           "hour": "lauds",
-          "presentation": "a7d7043888584ccad6c359191a4ae741f3b901b54798411647642e54bfb66448",
+          "presentation": "1f791b06f1aeccddd69ea49f917ee328d24d906d73ddc5a13183149799a2fe2e",
           "sources": "d956e5a516c65edd329966243dd57d56b3d482457b4707a5d022b5b8018a6f50"
         },
         {
-          "content": "f6815aeaf441220c616be7cad9f209d24238e3e018e0086396f8818282d0e3e1",
+          "content": "9123e24d395f309d390ce71a181663a39dc226873150e248a8dbe4fbb5adb9df",
           "decisions": "70b05089c71c072b3e8c36589474bb82fe40e1286a412a0f6653d2c33892c23e",
           "form": "priest",
           "hour": "lauds",
-          "presentation": "a7d7043888584ccad6c359191a4ae741f3b901b54798411647642e54bfb66448",
+          "presentation": "1f791b06f1aeccddd69ea49f917ee328d24d906d73ddc5a13183149799a2fe2e",
           "sources": "d956e5a516c65edd329966243dd57d56b3d482457b4707a5d022b5b8018a6f50"
         },
         {
@@ -9267,27 +9267,27 @@
           "sources": "73049f7b18dd58ee474f07fb61b6bbbbd8b565d6d459fb1fe6395c3548f6ad00"
         },
         {
-          "content": "fa6e70417161a507f7b7992f03c373f1143075261446d4879eeba53c5a2fe20e",
+          "content": "7830ff6b513b6f039af218d9aa7b4064b8f673127c7f13666be35a019d09f116",
           "decisions": "4a64e5ea720f6cdb9bb43ad1894b547b3c33c5de39ca83e096639594b6fdf4d8",
           "form": "private",
           "hour": "vespers",
-          "presentation": "17168a4ef01b0cdf0f9a66b3a707e4a61535ea5939cde7374dc1eb2ac9959c04",
+          "presentation": "470063aadbde479f44a5aac2a3d0bb0ceb97bd5bec88a43df3234dda9b0e52c1",
           "sources": "53f17baa404c9fdbf812077969aa5657df36c51b0e1201d797924ec8c3a18084"
         },
         {
-          "content": "95c42ab395acce3fd641973d7eef9d72e4c0b58bd964f7c7b5d01f52fa73e7da",
+          "content": "c76bced248c5d726fe6166068ad772f8e4e9b6d6736d36d116487d4c08e9bfb4",
           "decisions": "9371c2e177de8ea4500ac391df2cf2cb788bd90a6f4b7ede853a4f6997a950e9",
           "form": "deacon",
           "hour": "vespers",
-          "presentation": "582aa15f1e658706014e785a9275782a6c96397ef9b36122bb3e2b03b75e79ae",
+          "presentation": "d3951c70c5ff1d370b723aa9bcae36616aa16a049849f518492f19e8bf916ddf",
           "sources": "cd1f3c5db625dcfe0dcbc64aac5fa3c97f7a18aa8859bb645dbfbbfc5d1f8287"
         },
         {
-          "content": "95c42ab395acce3fd641973d7eef9d72e4c0b58bd964f7c7b5d01f52fa73e7da",
+          "content": "c76bced248c5d726fe6166068ad772f8e4e9b6d6736d36d116487d4c08e9bfb4",
           "decisions": "93e92ebe6299b19d4f96124e5cd21e55940d1a76be055d24b4f6bc033ab8cdff",
           "form": "priest",
           "hour": "vespers",
-          "presentation": "582aa15f1e658706014e785a9275782a6c96397ef9b36122bb3e2b03b75e79ae",
+          "presentation": "d3951c70c5ff1d370b723aa9bcae36616aa16a049849f518492f19e8bf916ddf",
           "sources": "cd1f3c5db625dcfe0dcbc64aac5fa3c97f7a18aa8859bb645dbfbbfc5d1f8287"
         },
         {
@@ -9322,27 +9322,27 @@
       "calendar": "559f47df6d172371aca9618fbd07e99a03769bc00399e99d8aa9ba759d647f35",
       "hours": [
         {
-          "content": "726d9df2634a84d236f0ac353871b3510e4eb647154cf79951e044afe9baa44d",
+          "content": "8d127fd89f86f82bfe9c6c1fcff3a773c4c4bfe52dafba3870ef93c6a7e29c04",
           "decisions": "c3ea09b390d76e2fef2524eb70c5d283da6eb4f7e3621f35aacfa860b5cb0834",
           "form": "private",
           "hour": "lauds",
-          "presentation": "ecc573b229331159ba3d8272eb39a06f98604cade8e7dd470f09e3283e2cbe1b",
+          "presentation": "fcac423463e92ed6a76020bbdcf67d6246e1e062bb0b61afbfaf00c3480588e5",
           "sources": "bc83436355f3c09433ee93cfa9d6463ebc81c33ddb33f29d44c0753bf1fa08fa"
         },
         {
-          "content": "8487ed9c93c86c31b727e1815f9e31e8a5808046b306c915a775cc68173b5ef1",
+          "content": "ebf633cad5517d500b93442b9003251f125833ec538b425d3b615870854ec64b",
           "decisions": "0f28044a17cdee95293a16aac0aa2aebda1300d47746416cb2eabbed507b2b31",
           "form": "deacon",
           "hour": "lauds",
-          "presentation": "278c61e1f164510dfc002f03d8203d708725689b18a9f81cce0a93675c828459",
+          "presentation": "be9997708d63943bbd97e39a6a9ba62716274005dad0dee6dfe082f8a65c7cd7",
           "sources": "2594240239171a06e364708e9610d3ef7290284c471774977ce4cf6e6d6031b7"
         },
         {
-          "content": "8487ed9c93c86c31b727e1815f9e31e8a5808046b306c915a775cc68173b5ef1",
+          "content": "ebf633cad5517d500b93442b9003251f125833ec538b425d3b615870854ec64b",
           "decisions": "06ddf6058a03d42e609893340589526363ead421581e182e3742655bbaa6752a",
           "form": "priest",
           "hour": "lauds",
-          "presentation": "278c61e1f164510dfc002f03d8203d708725689b18a9f81cce0a93675c828459",
+          "presentation": "be9997708d63943bbd97e39a6a9ba62716274005dad0dee6dfe082f8a65c7cd7",
           "sources": "2594240239171a06e364708e9610d3ef7290284c471774977ce4cf6e6d6031b7"
         },
         {
@@ -9442,27 +9442,27 @@
           "sources": "ca51c816e9def8cefddbbcce8f5c4a0322245b66fbba7690c99b809bca0ff1b6"
         },
         {
-          "content": "f406c289430f4cd919231ce6f4eda457531241fd3ba498fea62535e3f9c16a76",
+          "content": "a13f30df7847441fb10d474f299be6c8efe7f8bb17d518a7b86ac592366bb0d2",
           "decisions": "594393ba646f972b3fae37d128dbd0ce6939695fcbf4d88ca5729388aeb8a7ac",
           "form": "private",
           "hour": "vespers",
-          "presentation": "8f2a138a15b9948ecd7a82ab60c4ae82e362e371421166a6bb77f16bd8fa27e4",
+          "presentation": "2bd03b08cbfb1da14135344c8205a11eae1ca86ffb0867cdb7cb3c92f211e25f",
           "sources": "2c664729b43ed4818f370f68e111c94cb7e991641034d4a75449a27bdf514f2f"
         },
         {
-          "content": "f3e77f893a2185435968d4e4661c5600b0ea0865b22639db76c797b8888c7f5b",
+          "content": "e57a557fb123ce4291d1791df93cc87ef3bd0371ec27346a3021f68be0f6274f",
           "decisions": "be1da5205b7924e2ce1270ddf33d33e3236a63d6eacdf4935cb0683991be2582",
           "form": "deacon",
           "hour": "vespers",
-          "presentation": "402e7e937f91525867e76c640cb03b654ed941060f880727a39f9379ce5072f8",
+          "presentation": "3596267c6e76db35bd758c1bb38fa949ea33ad9dd476636dc39c3ec80e434d39",
           "sources": "8600d639ea601656149bac8c89a3ec5b4979e59f28cd3cfe9d41d23f12b44cf2"
         },
         {
-          "content": "f3e77f893a2185435968d4e4661c5600b0ea0865b22639db76c797b8888c7f5b",
+          "content": "e57a557fb123ce4291d1791df93cc87ef3bd0371ec27346a3021f68be0f6274f",
           "decisions": "3fe38e90687acc96d5010ff881e5d13042f4cb9de75ca297e0374e8f85869415",
           "form": "priest",
           "hour": "vespers",
-          "presentation": "402e7e937f91525867e76c640cb03b654ed941060f880727a39f9379ce5072f8",
+          "presentation": "3596267c6e76db35bd758c1bb38fa949ea33ad9dd476636dc39c3ec80e434d39",
           "sources": "8600d639ea601656149bac8c89a3ec5b4979e59f28cd3cfe9d41d23f12b44cf2"
         },
         {
@@ -9497,27 +9497,27 @@
       "calendar": "5b5028287343dfbd221fbdc5172bee52d2977465bb8382d64618f6a8a0004ff6",
       "hours": [
         {
-          "content": "93788980a6963a93604cd9e9fd8a4581421dbfea8bfbeec369acc5ecf80a3ccc",
+          "content": "8a1aa3529025dad7ce87472b5cd33bcab7df8c8c6b340b3cd3615fa66e5688c2",
           "decisions": "895cfb4dac03f60128fa49eccead2c798c9219ccf9db9fdb27ae3361aeb13ac9",
           "form": "private",
           "hour": "lauds",
-          "presentation": "9f58b5745fa00f304f9dfb7636472316ca73ba22eba87e347acda94afa7de5c2",
+          "presentation": "0bf351145b97dc0d9d33a048207d95a57853a27eb0750463fe9bec8d52ee7a28",
           "sources": "2dd25237777c95749a507c68b5cae5c9f65067e9ee1796f055f4c73bc06c7295"
         },
         {
-          "content": "1a1c90277f897fe7c5557ea7bc2e078dd01b90ba3a3ba2a98d7d5a4d9402892b",
+          "content": "b4a44db08b4d66b251df0384621a4bddd5d481d42996fc54552780aa726c61ff",
           "decisions": "a736a1440804153cd535e20cfdb668b5f0e9102dedbbbe677a410ce7380978bd",
           "form": "deacon",
           "hour": "lauds",
-          "presentation": "79985dc676f6bfb81db1c3857a29a3c0614dd9817a200a6e9368c14ae1895279",
+          "presentation": "625858ca6370ba31261a4e271347ff9d1cc93db144ad7f588f55e1276713686c",
           "sources": "86bf2a7fac791e592640c47d72bc59291f989ade3fb2426df88852f6bb235d41"
         },
         {
-          "content": "1a1c90277f897fe7c5557ea7bc2e078dd01b90ba3a3ba2a98d7d5a4d9402892b",
+          "content": "b4a44db08b4d66b251df0384621a4bddd5d481d42996fc54552780aa726c61ff",
           "decisions": "987805588b84fe03d6b0daacae1e4a13cf47975b70deb6af59810e01d3fab561",
           "form": "priest",
           "hour": "lauds",
-          "presentation": "79985dc676f6bfb81db1c3857a29a3c0614dd9817a200a6e9368c14ae1895279",
+          "presentation": "625858ca6370ba31261a4e271347ff9d1cc93db144ad7f588f55e1276713686c",
           "sources": "86bf2a7fac791e592640c47d72bc59291f989ade3fb2426df88852f6bb235d41"
         },
         {
@@ -9617,27 +9617,27 @@
           "sources": "f23791271ef5c31e00d60bf0afb5e29cb43dd4134c27af868cca097153bdb50b"
         },
         {
-          "content": "48550cb5fed1f8a600af604ce241fe7e9f0af3649aa42541343fcda2bd68e204",
+          "content": "506b882c16a110de74fb9057f989a450b5e43dff5f815d7ed8b1d84be5662460",
           "decisions": "bd225ed65dcb8b2c06a205927cb10de9612a56752350637ce01822da0d6c621f",
           "form": "private",
           "hour": "vespers",
-          "presentation": "423198e2be0d56e9031a002b26ed6849d97805e9636a537e312895fec06581ae",
+          "presentation": "b308ab2227fe1103546c458676df963ffb6ca0dae9c988bf152fa12afaf5aed5",
           "sources": "472bfea359d25f7c0f2ce072d5b5820ec32531b535f55401bee4f0c09e52a8ba"
         },
         {
-          "content": "60b90cf7fdd1d5a75dc557cdf108fb4d40cc1f83eae3c0dc903f4e79f838c7dc",
+          "content": "55d3c292599392ed8574d4a12d0a181348c2eb547e4c85c2413a48fdf274a087",
           "decisions": "87ec839210dfa1c9f04c84ff9dbd743ff33a61c27ba48b1e203819fbe4c13f74",
           "form": "deacon",
           "hour": "vespers",
-          "presentation": "322a409f4bb6f81f7cc955fb9966c3767267edf089b382b8dd64bebbeac8b326",
+          "presentation": "32706b67d3a772afdd3a7c3d8a22caf6604df2018d9908374faee538be120fc7",
           "sources": "75cab36979d6155cd9c173be85532751a3b9d9df81b7e3d18f0755a6e49ea526"
         },
         {
-          "content": "60b90cf7fdd1d5a75dc557cdf108fb4d40cc1f83eae3c0dc903f4e79f838c7dc",
+          "content": "55d3c292599392ed8574d4a12d0a181348c2eb547e4c85c2413a48fdf274a087",
           "decisions": "1a6c36a2722b7cef54ea97a1fd7823d27c4521610ef4a6ab096ddadebdecd39b",
           "form": "priest",
           "hour": "vespers",
-          "presentation": "322a409f4bb6f81f7cc955fb9966c3767267edf089b382b8dd64bebbeac8b326",
+          "presentation": "32706b67d3a772afdd3a7c3d8a22caf6604df2018d9908374faee538be120fc7",
           "sources": "75cab36979d6155cd9c173be85532751a3b9d9df81b7e3d18f0755a6e49ea526"
         },
         {
@@ -9672,27 +9672,27 @@
       "calendar": "f194f431a7f42a5b5a1eabd48bb7fdd4e9b2b85928368a77f0a4d269cdbfd874",
       "hours": [
         {
-          "content": "9dd69eaa68ed5bc9f1d41864eaab4fa37cf3569be383e095c1a7b10fe2b00908",
+          "content": "01531ecc9f0904b218f9f977977115ce87a4dc2de548aee087335eb58c6ead66",
           "decisions": "1c13a13f05a91412a8d2cdad8f397ca23ae1307af3a26c64fdb445a57f87abd4",
           "form": "private",
           "hour": "lauds",
-          "presentation": "76c1c4d053e3a6bfeb5d9a071b54525757ad84a3da15bbb64347c9ffe4251982",
+          "presentation": "8616ccbc392ea797321e26bf0c123adbb59ae88c9a72f47d38b9732e44f567c5",
           "sources": "01e16627d0b27ca630418211eb947f27bf3c2ff3ef21e41998bbb3557dade112"
         },
         {
-          "content": "b44690d7505214caef16eecc463b13ea7515749e8cee00249d22d5154294b2ae",
+          "content": "9d14eb1d0b93fb99916ca9e86e65ad9f955dc1c8ab7135cd25ef6869c2781e9c",
           "decisions": "b14c4ab3b7e27541acb2ef6a59b46afe160d091137f9db1b9702ebbee3ece2e9",
           "form": "deacon",
           "hour": "lauds",
-          "presentation": "2c9d723f1b3b04868ac7e560b9d19e6fc3b22431178ecd0aacd93a0e195ea9a6",
+          "presentation": "01c063eec74d335562d05de68e25ecc1defd8c23d7854ced399473f8421e00ed",
           "sources": "b67f5c621bf00d67d9570232253237af8cebaa9bc86b84d79a66d066ca624a7c"
         },
         {
-          "content": "b44690d7505214caef16eecc463b13ea7515749e8cee00249d22d5154294b2ae",
+          "content": "9d14eb1d0b93fb99916ca9e86e65ad9f955dc1c8ab7135cd25ef6869c2781e9c",
           "decisions": "fe0f485be0a7c9d2354e0c03bd625ceaa5bb17f861aa246de020f16ce23af9e6",
           "form": "priest",
           "hour": "lauds",
-          "presentation": "2c9d723f1b3b04868ac7e560b9d19e6fc3b22431178ecd0aacd93a0e195ea9a6",
+          "presentation": "01c063eec74d335562d05de68e25ecc1defd8c23d7854ced399473f8421e00ed",
           "sources": "b67f5c621bf00d67d9570232253237af8cebaa9bc86b84d79a66d066ca624a7c"
         },
         {
@@ -9792,27 +9792,27 @@
           "sources": "e993243218d101cd868cfc1e0601ebcd835637eb47d86a644b6df73880e6af40"
         },
         {
-          "content": "825e43c2977610d04e2de956d4f4e48c78d8195d97dabbfe3ae83c193358bc58",
+          "content": "c4b1aa1ca48a7b1e46f6ee71f38cedc17b5a941e8fd4159d3733fe9f9531cd6d",
           "decisions": "391b9159265d51f5010767bdcf6ed04cc963dbbfc84bcd4c622fdb7ba9fc8c9b",
           "form": "private",
           "hour": "vespers",
-          "presentation": "158fb61783bca6233a8abbaeb779aba4eab28f99398a1fcdda1b9db4634a43c9",
+          "presentation": "6db829048b05cfa783dc010fc67291eacd9f6311e56488ad62255f5f48d86973",
           "sources": "5f51ca09baef60449be23f0a927cbd11da61b13aca5449ec1981354c8f03ed59"
         },
         {
-          "content": "d5d8b54e4df59d67ab3ac6a5b7571240e2dd18cc6d68472eb62205ebeabe8937",
+          "content": "b73f0bb08a34346625fda21b70150cad0d59c8da82192df01a17a12990c201bf",
           "decisions": "6b0aeb97a52103afe762dc52bfd38c8f8087028270453bcde1b85802bc9f757d",
           "form": "deacon",
           "hour": "vespers",
-          "presentation": "47f30939f62aff532909badd9b7359b57a31bb4f400a44a20f0090eca1b0ed63",
+          "presentation": "b2aed8591ec4821737c42c63c9c4f229826b3de5b3a66b1f51bcf95769503891",
           "sources": "b5f0e45d0595bb3f3e8d010ec99bc0a6f5183760f440f0c2a2245a3b5defd12a"
         },
         {
-          "content": "d5d8b54e4df59d67ab3ac6a5b7571240e2dd18cc6d68472eb62205ebeabe8937",
+          "content": "b73f0bb08a34346625fda21b70150cad0d59c8da82192df01a17a12990c201bf",
           "decisions": "506094a873ebf52f65c8e05abe8b012d413bb8ea2a4fe70d0c51bd945f32e4f7",
           "form": "priest",
           "hour": "vespers",
-          "presentation": "47f30939f62aff532909badd9b7359b57a31bb4f400a44a20f0090eca1b0ed63",
+          "presentation": "b2aed8591ec4821737c42c63c9c4f229826b3de5b3a66b1f51bcf95769503891",
           "sources": "b5f0e45d0595bb3f3e8d010ec99bc0a6f5183760f440f0c2a2245a3b5defd12a"
         },
         {
@@ -9847,27 +9847,27 @@
       "calendar": "feb34aa96a61fae9e91dd90209bd08f26e5b1092cd7f067de2a0a102251571f2",
       "hours": [
         {
-          "content": "de240d95399c004d4de9b40fae371cb4d28b1ac0c4c209fc347199def22c9b44",
+          "content": "1bcc8b0b3ce1f9b509f4bcad88144f926dd796861482e2095cb64ea78e3b53d8",
           "decisions": "b45c2f7948c06db2ef1d233e65f41d9a492a43d704ccf95a8730745804e457c1",
           "form": "private",
           "hour": "lauds",
-          "presentation": "41a0b4f402d8ae69100a35e4a4b08c05204897422c6b7ea9c843548f8df0c8c7",
+          "presentation": "f3b1d98636c3b7448d3a2b9d1bef1e17a1411b7eedb51bfed73cc07aad383922",
           "sources": "74673dcad2e6fff1719eba155526892c1567c802aaa5a08642c6787cd9466116"
         },
         {
-          "content": "0a567caeb7594af9f21fb11e4a6830aaa9e53827e6c16a9fb88689127cfed8cf",
+          "content": "c281c10a51c21877cdd7d766492fa3cc11b870d2950d77560b9d51076be51c16",
           "decisions": "f1864d94e3eebdcc146aea70ce209c44181d8339c780ba71336ebc565d707ba6",
           "form": "deacon",
           "hour": "lauds",
-          "presentation": "88e7350e83ace4cb275fedc2b6dec8ebc2c74351725a0b002ce80362255a7181",
+          "presentation": "3b599bfde57d3cf091f10d2ebcd6974a6b6ded3209a355cbe67194c977ba82bc",
           "sources": "28ed720f95912e21cc0b17a2db9f7ae0c7439e2bdcb4f2ad0344315a69a0bfe9"
         },
         {
-          "content": "0a567caeb7594af9f21fb11e4a6830aaa9e53827e6c16a9fb88689127cfed8cf",
+          "content": "c281c10a51c21877cdd7d766492fa3cc11b870d2950d77560b9d51076be51c16",
           "decisions": "5ab9f25ee029a34fd9ed7fe2d70c1c2619c1e51c7cfe8c3aa291b2d56f9b43c3",
           "form": "priest",
           "hour": "lauds",
-          "presentation": "88e7350e83ace4cb275fedc2b6dec8ebc2c74351725a0b002ce80362255a7181",
+          "presentation": "3b599bfde57d3cf091f10d2ebcd6974a6b6ded3209a355cbe67194c977ba82bc",
           "sources": "28ed720f95912e21cc0b17a2db9f7ae0c7439e2bdcb4f2ad0344315a69a0bfe9"
         },
         {
@@ -9967,27 +9967,27 @@
           "sources": "35bb6086029cbfbb1f13d6b9a15589229b7bcedb80f3d840fb0a66adf1ce7d3e"
         },
         {
-          "content": "db5fce9a1676376bb0c1347a1dc701b03bffb0ab4b8b66f48c61483d04a35c78",
+          "content": "16d34b77a95370291b7c1d3ac3847c63c04cd166b7499e83260a66d7e243c620",
           "decisions": "8049d50c7238181703eb1974bc3cb426c603d5ff88fab70b32b60cb3973c67c2",
           "form": "private",
           "hour": "vespers",
-          "presentation": "bae82d5c22fd86fb8ac12db98fbd2ef16b6c27ff4f02b301a8cc2e713fea0c5d",
+          "presentation": "1467d57568fab132891a1d3174767da9bfa996994851c2ae75af7ba4855524b5",
           "sources": "8f2a18968b0fe4c80f999f40e9ef4960a5915a3e8636d115423abd83c0f44100"
         },
         {
-          "content": "21348efd5254c770fe9d7d73d7136db18623e2fbbe9a3aeee9cb933d83e36f4b",
+          "content": "23bf2a833003a9ff10ce28394a68e0c87bfa62b155e2ef6c57fa8e54fc6b8c02",
           "decisions": "bdad46208c3a5f054618a46e48fcc6f1425acf2f531b9e266edf36983bbe5498",
           "form": "deacon",
           "hour": "vespers",
-          "presentation": "afe766ebb5b8189b7750f19ae5c8b53e584663a6bcf06887af10f2cb366cb424",
+          "presentation": "6ea55fff61fd0b911ee1ceff554fa645b698e9ca7292f74c18c6d5b6a902c7ee",
           "sources": "fe99f98d7ed6a3b26f1b4688de4c91a0e35e80bc0adfab612c5422fd4be604d3"
         },
         {
-          "content": "21348efd5254c770fe9d7d73d7136db18623e2fbbe9a3aeee9cb933d83e36f4b",
+          "content": "23bf2a833003a9ff10ce28394a68e0c87bfa62b155e2ef6c57fa8e54fc6b8c02",
           "decisions": "ef9896c619f38a917fdcc02d7726d1bb932ee0f00698e3caa8db9d98ea7a4b03",
           "form": "priest",
           "hour": "vespers",
-          "presentation": "afe766ebb5b8189b7750f19ae5c8b53e584663a6bcf06887af10f2cb366cb424",
+          "presentation": "6ea55fff61fd0b911ee1ceff554fa645b698e9ca7292f74c18c6d5b6a902c7ee",
           "sources": "fe99f98d7ed6a3b26f1b4688de4c91a0e35e80bc0adfab612c5422fd4be604d3"
         },
         {
@@ -10022,27 +10022,27 @@
       "calendar": "432e6d859765a879dd05b1db475a4ac4b68dff5a2d178718510a4d88b793a1bd",
       "hours": [
         {
-          "content": "e6ef37dbf5c7523c503c0edf3337e4770cf971f56ef11df820f6ab99674b7622",
+          "content": "7a413ca72043bf693429ad836f9b211dee69dd255a477a2714311a0e5bc976cf",
           "decisions": "0194d70219fbac561e50c2de715d44fc790da529b64fda31a853c83bad426535",
           "form": "private",
           "hour": "lauds",
-          "presentation": "2aa1344c95e705e88fbd50a87dec0c901fd10080ee86680f4556e16bc19b5cb3",
+          "presentation": "4cf1dcaf4e3901cd00c917319a305e4b35a23c01f5161ede6473093d17d9323e",
           "sources": "2343ac3bff87b87a88f67b55c6fd1471fcb1c801924cb5aae10c9fcabe62a7ce"
         },
         {
-          "content": "1e25dd90a8f6ac12a355a30b16b099da7d7e2ba6ff58bff6d6fe658d31bf3bae",
+          "content": "585cf5a63ce328c28baf63d9c8300e703746166a872668945070958460797475",
           "decisions": "82f88941e0323f7f9bc06ea5f47d37fcda541f5d762095f6df3a1807e88214b9",
           "form": "deacon",
           "hour": "lauds",
-          "presentation": "acd53b19a0d7c61df73aef897bfc1c829f4eeb7c89bd04523e561d9bdbf0782b",
+          "presentation": "96d68d85365e5077ff287f207ca4aa08ecf9f00db49fcf68a8ffde7d701cdc28",
           "sources": "737aa7cc3d8dd17be36b85aa418df2059c743e88f62a17647422a21f95c80461"
         },
         {
-          "content": "1e25dd90a8f6ac12a355a30b16b099da7d7e2ba6ff58bff6d6fe658d31bf3bae",
+          "content": "585cf5a63ce328c28baf63d9c8300e703746166a872668945070958460797475",
           "decisions": "bcdb0c44b130800ae6a248d428008a87825eca3ae62bb19cf1132625c92b6116",
           "form": "priest",
           "hour": "lauds",
-          "presentation": "acd53b19a0d7c61df73aef897bfc1c829f4eeb7c89bd04523e561d9bdbf0782b",
+          "presentation": "96d68d85365e5077ff287f207ca4aa08ecf9f00db49fcf68a8ffde7d701cdc28",
           "sources": "737aa7cc3d8dd17be36b85aa418df2059c743e88f62a17647422a21f95c80461"
         },
         {
@@ -10142,27 +10142,27 @@
           "sources": "e75cbd5f12e65a2b93bddc87e9561864d5423854d597b2f6440621daadaa6b35"
         },
         {
-          "content": "0fe467356b941f27652614906de1f6e671b5e91f309081bb673e3ce027dbc5fe",
+          "content": "60a2f2e0d7ac6cbda3d1d0e322fa433f32ade9a9a51e695e281e6c81eb369234",
           "decisions": "3c09d4ecb89be81f2cd3be06a7d29f9e3d220c22ed10e3b889a9a3aca776f5c5",
           "form": "private",
           "hour": "vespers",
-          "presentation": "7477b50bdaa785ac3a82011f20e6dd8f455eec899a04e7af4c0f788e43fc2fa8",
+          "presentation": "14d00efdc98209e5c1cbc1c96f43a4bbd9ad8cea666e716766786b24e898f8c0",
           "sources": "9be7aa22a04ae2326141a2ade079452411d1ebceb7185e1fb18047ff150c6c5a"
         },
         {
-          "content": "eb36f94011e28b0ec01c955463cb2c7d5cbee30a6d54bb4c1d828b27605491bd",
+          "content": "d717e4698b207b01f8a45b7c13ab6ab939b8e82b2547ea38afa0b85208fe1139",
           "decisions": "bae110b5dcb32f52f1708b0b9444a8071fea29f53a6b120295365ea556773008",
           "form": "deacon",
           "hour": "vespers",
-          "presentation": "980e21563dcd670374f7f3a51e336276ae08bc6a6ac566f06fcfac9fb100ee91",
+          "presentation": "61bd29e6fca3c5216d2e2683cc6d92e0db7eb711caded4d2997b40a00b1872cb",
           "sources": "288364f98af158d3e59414857d6f28dc0ad9851e5817efa19416ec64ebf2c66f"
         },
         {
-          "content": "eb36f94011e28b0ec01c955463cb2c7d5cbee30a6d54bb4c1d828b27605491bd",
+          "content": "d717e4698b207b01f8a45b7c13ab6ab939b8e82b2547ea38afa0b85208fe1139",
           "decisions": "98d68db1d0eff23b08b9aff20d1ae26801967de1e31286473953d11f462389b1",
           "form": "priest",
           "hour": "vespers",
-          "presentation": "980e21563dcd670374f7f3a51e336276ae08bc6a6ac566f06fcfac9fb100ee91",
+          "presentation": "61bd29e6fca3c5216d2e2683cc6d92e0db7eb711caded4d2997b40a00b1872cb",
           "sources": "288364f98af158d3e59414857d6f28dc0ad9851e5817efa19416ec64ebf2c66f"
         },
         {
