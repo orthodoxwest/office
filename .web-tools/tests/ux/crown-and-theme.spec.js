@@ -234,9 +234,15 @@ for (const dir of ["dusk", "dawn"]) {
       const ch = new MessageChannel();
       ch.port1.onmessage = () => {
         const now = performance.now();
-        if (watching) window.__gap = Math.max(window.__gap, now - last);
-        // Asked only until the parts are up: it is costly in WebKit.
-        else if (up()) watching = window.__watched = true;
+        if (watching) {
+          window.__gap = Math.max(window.__gap, now - last);
+          // Stop once the view transition ends so post-play teardown/scheduling
+          // cannot pollute the transition gap (#964).
+          if (!document.documentElement.classList.contains("crown-vt")) return;
+        } else if (up()) {
+          // Asked only until the parts are up: it is costly in WebKit.
+          watching = window.__watched = true;
+        }
         last = now;
         setTimeout(() => ch.port2.postMessage(0), 20);
       };
@@ -482,12 +488,12 @@ test("the crown's first act is held at the turn where the glass has it", { tag: 
     };
   });
   const tap = await openCrown(page, { stored: "dark", hurry: false });
-  // Half pace keeps over a second of first-act headroom past the turn for the
-  // 125ms busy-wait while keeping the rest of the play well inside crownAtRest
-  // on a busy WebKit runner.
-  await page.addStyleTag({ content: ":root { --crown-k: 0.5; }" });
+  // Three-quarter pace gives ~2.1s of first-act headroom past the turn for the
+  // 125ms busy-wait on a loaded WebKit runner while keeping the full play (~11.5s)
+  // well inside crownAtRest (#964).
+  await page.addStyleTag({ content: ":root { --crown-k: 0.75; }" });
   await tap.click();
-  await expect.poll(() => page.evaluate(() => (window.__crownHold || []).length)).toBeGreaterThan(0);
+  await expect.poll(() => page.evaluate(() => (window.__crownHold || []).length), { timeout: 15_000 }).toBeGreaterThan(0);
   const held = await page.evaluate(() => window.__crownHold);
   for (const part of held) {
     expect(part.state, part.name).toBe("paused");

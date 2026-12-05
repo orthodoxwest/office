@@ -1583,15 +1583,33 @@ test("home's paint is laid as one coat on a fresh arrival, and never held on a p
   const washComes = new Promise((resolve) => { wash = resolve; });
   await page.route("**/static/app.js*", async (route) => { await scriptGoes; await route.continue(); });
   await page.route("**/static/tablet.png*", async (route) => { await washComes; await route.continue(); });
+  // Hold layout.html's 6s hang-failsafe while this test deliberately holds
+  // app.js (the failsafe itself is covered by the hang test below), so a slow
+  // parallel runner cannot release wall-first before the held read runs (#985).
+  await page.addInitScript(() => {
+    const realSetTimeout = window.setTimeout;
+    window.setTimeout = function (fn, delay, ...rest) {
+      if (delay === 6000 && !window.officeWallFirst) return 0;
+      return realSetTimeout.call(this, fn, delay, ...rest);
+    };
+  });
   await page.goto(`/?date=${testDate}`, { waitUntil: "commit" });
   const root = page.locator("html");
   await expect(page.locator("#home-date-heading")).toBeVisible();
   await expect(root).toHaveClass(/\bwall-first\b/);
-  const rules = () => page.evaluate(() => {
+  // Read the held rules atomically with wall-first still on <html>, polling in
+  // case .pray-now's border-color transition is still settling under load.
+  await expect.poll(() => page.evaluate(() => {
     const prayNow = document.querySelector(".pray-now");
-    return [getComputedStyle(prayNow).borderTopColor, getComputedStyle(prayNow, "::after").content, getComputedStyle(document.querySelector(".home-prayer-card h2")).boxShadow];
-  });
-  expect(await rules()).toEqual(["rgba(0, 0, 0, 0)", "none", "none"]);
+    const heading = document.querySelector(".home-prayer-card h2");
+    if (!prayNow || !heading) return null;
+    return [
+      document.documentElement.classList.contains("wall-first"),
+      getComputedStyle(prayNow).borderTopColor,
+      getComputedStyle(prayNow, "::after").content,
+      getComputedStyle(heading).boxShadow,
+    ];
+  })).toEqual([true, "rgba(0, 0, 0, 0)", "none", "none"]);
   const paint = () => heldLayers(page);
   script();
   await expect(page.locator(".home-hour-links.is-ruled")).toHaveCount(1);
