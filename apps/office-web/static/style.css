@@ -491,7 +491,9 @@ body {
   color: var(--text);
   background: var(--bg);
   margin: 0;
-  padding: 0 0 calc(1.5rem + env(safe-area-inset-bottom));
+  /* Below a display cutout, when the installed app runs fullscreen over one
+     (the color band, below, covers the cutout's strip). */
+  padding: env(safe-area-inset-top, 0px) 0 calc(1.5rem + env(safe-area-inset-bottom));
 }
 
 /* The reading measure sits on the page copy, not on <body>. The header keeps
@@ -1424,9 +1426,13 @@ tr.day-color-rose > td:first-child::before { --day-color: #c4607a; }
 :root[data-theme="dark"] .color-band-black  { background: #8a94a0; }
 
 /* Thin vestment-trim band across the top of home and hour pages in the day's
-   color. Where the page is drawn under a display cutout (viewport-fit=cover:
-   the installed app in fullscreen on an Android phone with a notch) the band
-   grows by the top inset, so its 3px still show below the cutout. An
+   color, a hairline along the screen's top edge. Where the page is drawn
+   under a display cutout (viewport-fit=cover: the installed app in
+   fullscreen on an Android phone with a camera hole) the band stays at the
+   edge, past the camera, and the rest of the cutout's strip below it is the
+   page's own ground, which the page scrolls under; the body begins below the
+   strip (above). Painting the whole strip in the day's color put a cream
+   block a status bar tall over a dark page, and hid the header under it. An
    installed iPhone app starts below the status bar, since the layout sets no
    translucent apple-mobile-web-app-status-bar-style: there the inset is 0
    and the band is 3px. */
@@ -1435,16 +1441,18 @@ tr.day-color-rose > td:first-child::before { --day-color: #c4607a; }
   top: 0;
   left: 0;
   right: 0;
+  box-sizing: content-box;
   height: 3px;
-  height: calc(3px + env(safe-area-inset-top, 0px));
+  border-bottom: env(safe-area-inset-top, 0px) solid var(--bg);
+  background-clip: padding-box;
   z-index: 120;
 }
 
-/* Gold hairline under the color band: how far through the hour page. */
+/* Gold hairline under the color band, along the screen's top as the band is:
+   how far through the hour page. */
 .hour-scroll-progress {
   position: fixed;
   top: 3px;
-  top: calc(3px + env(safe-area-inset-top, 0px));
   left: 0;
   right: 0;
   height: 2px;
