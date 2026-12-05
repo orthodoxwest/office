@@ -1449,14 +1449,15 @@ tr.day-color-rose > td:first-child::before { --day-color: #c4607a; }
 }
 
 /* Gold hairline under the color band, along the screen's top as the band is:
-   how far through the hour page. */
+   how far through the hour page. Above the band, whose ground over a display
+   cutout runs on below its 3px and would otherwise cover the line. */
 .hour-scroll-progress {
   position: fixed;
   top: 3px;
   left: 0;
   right: 0;
   height: 2px;
-  z-index: 119;
+  z-index: 121;
   pointer-events: none;
   background: transparent;
   overflow: hidden;
