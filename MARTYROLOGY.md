@@ -13,8 +13,11 @@ Prime on the preceding day; try `/prime/2026-09-07` with the setting on. Terse
 early-layer notices with no later claim are kept without an exact chronology
 (proposed answer to #476, awaiting confirmation). May 29 (Eleutherius at Arce),
 July 5 (Philomena at San Severino) and July 29 (Seraphina at Mamia) stay held:
-the place is no ancient see or cannot be identified. December 8, 15 and 25 await
-clergy review of their announcements. Held days keep the rubric.
+the place is no ancient see or cannot be identified. December 25 awaits clergy
+review of its announcement. Held days keep the rubric. December 8 and 15 announce
+the Conception and its octave as the AWRV calendar and every ordo name them,
+without the printed "Immaculate" or the sentence on Pius IX's definition
+(proposed answer to #477, awaiting confirmation).
 
 Leap years follow the source's bissextile rule (January–June, p. 15), as the
 calendar does for the feasts: February 24 reads `02-24-bissextile`, and
