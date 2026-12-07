@@ -14,7 +14,9 @@ early-layer notices with no later claim are kept without an exact chronology
 (proposed answer to #476, awaiting confirmation). May 29 (Eleutherius at Arce),
 July 5 (Philomena at San Severino) and July 29 (Seraphina at Mamia) stay held:
 the place is no ancient see or cannot be identified. December 8, 15 and 25 await
-clergy review of their announcements. Held days keep the rubric.
+clergy review of their announcements. On a held day with the setting on, Prime
+shows nothing there, since the rubric would only point to a reading that is not
+there (#1091); with it off, Prime keeps the rubric.
 
 Leap years follow the source's bissextile rule (January–June, p. 15), as the
 calendar does for the feasts: February 24 reads `02-24-bissextile`, and

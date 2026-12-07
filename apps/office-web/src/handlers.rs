@@ -533,7 +533,12 @@ impl Server {
         if hour_name == "prime" {
             for form in PrayerForm::ALL {
                 match compose(form, true) {
-                    Ok(h) if reads_martyrology(&h) => martyrology.push((form, h)),
+                    // A reading, or a held day where the setting drops the rubric: either way
+                    // the setting changes the page. Where it changes nothing (the Triduum), the
+                    // page has no choice to carry.
+                    Ok(h) if reads_martyrology(&h) || composed.iter().any(|(f, d)| *f == form && d.sections != h.sections) => {
+                        martyrology.push((form, h))
+                    }
                     Ok(_) => break,
                     Err(_) => {
                         return self.error_page(req, StatusCode::INTERNAL_SERVER_ERROR, "Unable to compose the selected office form.");
@@ -1155,6 +1160,20 @@ mod tests {
         // Other hours, and a Prime without the Martyrology (Good Friday), carry no choice.
         for path in ["/lauds/2026-09-07", "/prime/2026-04-10"] {
             assert!(!get(path).2.contains("data-martyrology-variant=\""), "{path}");
+        }
+    }
+
+    // On a day whose next-day entry is held (December 8 awaits review), the setting on drops the
+    // rubric rather than leaving one that points at a reading that is not there (#1091).
+    #[test]
+    fn prime_on_a_held_day_hides_the_rubric_when_the_martyrology_is_on() {
+        for path in ["/prime/2026-12-07", "/prime/2026-12-07?form=private"] {
+            let (status, _, body) = get(path);
+            assert_eq!(status, StatusCode::OK);
+            let off = body.find("<div data-martyrology-variant=\"off\"><p class=\"rubric\">Then the <span").expect(path);
+            assert!(body[off..off + 400].contains(">Martyrology</span> is read"), "{path}");
+            assert!(body.contains("<div data-martyrology-variant=\"on\"></div>"), "{path}");
+            assert_eq!(body.matches("data-martyrology-variant=").count(), 2, "{path}");
         }
     }
 

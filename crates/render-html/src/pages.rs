@@ -7,7 +7,7 @@ use minijinja::{AutoEscape, Environment};
 
 use crate::escape::{url_norm, url_part, url_start};
 use crate::html::{render_feast_hymn, render_flowing_block, render_liturgical_block, render_section_heading_with_id, typeset};
-use crate::leader::leader_sections;
+use crate::leader::{LeaderSection, leader_sections};
 use crate::links::{home_link, hour_link, nav_link};
 use crate::usage::UsageData;
 use crate::view::{
@@ -173,7 +173,18 @@ impl Pages {
         if !data.leader_forms.is_empty() {
             let mut sections = leader_sections(forms)?;
             if !martyrology.is_empty() {
-                let read = leader_sections(martyrology)?;
+                let mut read = leader_sections(martyrology)?;
+                // A section the setting leaves empty is dropped from the composition (a held day
+                // loses its rubric, #1091): put it back, empty, where the priest form lost it.
+                let dropped = match (forms.last(), martyrology.last()) {
+                    (Some((_, base)), Some((_, with))) => dropped_section(&base.sections, &with.sections),
+                    _ => None,
+                };
+                if let Some(at) = dropped {
+                    let LeaderSection { label, collapsible, bare, .. } = &sections[at];
+                    let (label, collapsible, bare) = (label.clone(), *collapsible, *bare);
+                    read.insert(at, LeaderSection { label, collapsible, bare, html: String::new(), martyrology_html: None });
+                }
                 if read.len() != sections.len() {
                     return Err("martyrology section mismatch".into());
                 }
@@ -182,7 +193,7 @@ impl Pages {
                         return Err("martyrology section mismatch".into());
                     }
                     if read.html != section.html {
-                        section.martyrology_html = read.html;
+                        section.martyrology_html = Some(read.html);
                     }
                 }
             }
@@ -286,6 +297,15 @@ fn script_string(s: &str) -> String {
     }
     out.push('"');
     out
+}
+
+/// The index of the one section `kept` lacks from `all`, when that is the only difference.
+fn dropped_section(all: &[liturgy::OfficeSection], kept: &[liturgy::OfficeSection]) -> Option<usize> {
+    if all.len() != kept.len() + 1 {
+        return None;
+    }
+    let at = (0..all.len()).find(|&i| i >= kept.len() || all[i] != kept[i])?;
+    (all[at + 1..] == kept[at..]).then_some(at)
 }
 
 #[cfg(test)]

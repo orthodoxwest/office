@@ -5,8 +5,8 @@ use calendar::{Category, Date, MoveableDates, Season, Weekday};
 use liturgy::{ElementType, OfficeElement, OfficeHour, OfficeSection, PrayerForm};
 
 use crate::day::Day;
-use crate::engine::{append_hour_element, compact_refs, resolve_element};
-use crate::hourdef::{HourElement, HourSection};
+use crate::engine::{append_hour_element, compact_refs};
+use crate::hourdef::HourSection;
 use crate::major::record_condition_decision;
 use crate::proper::{advent_ferial_psalm_antiphon_ref, lookup_feast_proper_text, resolve_proper_text};
 use crate::texts::OfficeTexts;
@@ -58,8 +58,10 @@ pub fn reads_martyrology(hour: &OfficeHour) -> bool {
 const MONTH_NAMES: [&str; 12] =
     ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-/// The next day's reviewed Martyrology entry. The static rubric remains the
-/// fallback while the per-date corpus is being populated.
+/// The next day's reviewed Martyrology entry. When the corpus holds none for
+/// that date (`MARTYROLOGY.md` lists the held days), nothing is added: the
+/// reader chose to hear the Martyrology, and the rubric that points to it
+/// would send them to a reading that is not there (#1091).
 fn resolve_prime_martyrology(day: &Day, t: &OfficeTexts) -> Vec<OfficeElement> {
     let next = day.date.add_days(1);
     let reference = martyrology_entry_key(next);
@@ -67,7 +69,7 @@ fn resolve_prime_martyrology(day: &Day, t: &OfficeTexts) -> Vec<OfficeElement> {
     const RESPONSE: &str = "ordinary/martyrology/response";
     let (text, conclusion, response) = (t.get(&reference), t.get(CONCLUSION), t.get(RESPONSE));
     if text.is_empty() || conclusion.is_empty() || response.is_empty() {
-        return vec![resolve_element(&HourElement::new("rubric", MARTYROLOGY_RUBRIC), t)];
+        return Vec::new();
     }
     let sourced = |kind: ElementType, text: String, key: &str| OfficeElement {
         source_ref: key.to_string(),
@@ -260,7 +262,7 @@ mod tests {
     use calendar::Rank;
 
     #[test]
-    fn martyrology_uses_next_civil_date_and_keeps_missing_day_rubric() {
+    fn martyrology_uses_next_civil_date_and_leaves_a_held_day_without_the_rubric() {
         let sections = crate::hourdef::parse_hour_definition("prime", include_str!("../../../data/office/prime.txt")).unwrap();
         for (current, key, title) in [
             (date(2026, 9, 7), "09-08", "September 8"),
@@ -303,10 +305,15 @@ mod tests {
         }
         let t = texts(&[(MARTYROLOGY_RUBRIC, "Read the Martyrology.")]);
         let d = day(date(2026, 12, 31), Season::Christmas);
-        let fallback = resolve_prime_martyrology(&d, &t);
-        assert_eq!(fallback.len(), 1);
-        assert_eq!(fallback[0].kind, ElementType::Rubric);
-        assert_eq!(fallback[0].text, "Read the Martyrology.");
+        // A held day (#1091): with the setting on there is no reading, and the rubric that points to
+        // one is dropped too; with it off the rubric stays.
+        assert!(resolve_prime_martyrology(&d, &t).is_empty());
+        let moveable = MoveableDates::compute(2026);
+        let rubric = |h: &OfficeHour| h.sections.iter().flat_map(|s| &s.elements).filter(|e| e.kind == ElementType::Rubric).count();
+        let held = compose_prime(&d, &sections, &t, Some(&moveable), true);
+        let off = compose_prime(&d, &sections, &t, Some(&moveable), false);
+        assert_eq!(rubric(&off), rubric(&held) + 1);
+        assert!(!reads_martyrology(&held));
         for id in ["holy-thursday", "good-friday", "holy-saturday"] {
             let mut f = feast(id, None);
             f.rank = Rank::Double1stClass;
