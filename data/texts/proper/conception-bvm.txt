@@ -2,7 +2,8 @@
 @use proper/conception-bvm/psalm-antiphon-1
 
 # The Breviary Supplemental (westernrite.org/supplemental, December 8) is the
-# authority for this office: its Lauds antiphons serve I and II Vespers,
+# authority for this office (#1096); Matins below still follows the St. Benedict
+# Breviary until #1094. Its Lauds antiphons serve I and II Vespers,
 # omitting the fourth (Psalms 110, 113, 122, 127 as in the Common), and the
 # Little Hours. Chapters, short responsories, hymns and the Little Hours'
 # versicles are "as in the Common".
