@@ -15,9 +15,9 @@ pub struct LeaderSection {
     pub bare: bool,
     /// Trusted markup.
     pub html: String,
-    /// The section as read with the Martyrology at Prime, when that differs; empty otherwise.
-    /// Trusted markup.
-    pub martyrology_html: String,
+    /// The section as read with the Martyrology at Prime, when that differs; `None` otherwise.
+    /// Empty where the setting leaves nothing to show (a held day). Trusted markup.
+    pub martyrology_html: Option<String>,
 }
 
 /// Aligns the private, deacon, and priest compositions of one hour. A
@@ -119,7 +119,7 @@ pub fn leader_sections(forms: &[(PrayerForm, &OfficeHour)]) -> Result<Vec<Leader
             collapsible: section.collapsible,
             bare: section.bare,
             html,
-            martyrology_html: String::new(),
+            martyrology_html: None,
         });
     }
     Ok(sections)
