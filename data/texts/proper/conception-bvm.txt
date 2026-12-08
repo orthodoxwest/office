@@ -1,110 +1,93 @@
 [psalm-antiphon]
 @use proper/conception-bvm/psalm-antiphon-1
 
+# The Breviary Supplemental (westernrite.org/supplemental, December 8) is the
+# authority for this office (#1096); Matins below still follows the St. Benedict
+# Breviary until #1094. Its Lauds antiphons serve I and II Vespers,
+# omitting the fourth (Psalms 110, 113, 122, 127 as in the Common), and the
+# Little Hours. Chapters, short responsories, hymns and the Little Hours'
+# versicles are "as in the Common".
 [psalm-antiphon-1]
-# SOURCE: draft archdiocesan Lauds/Vespers books, pp. 360, 243 (The Conception of the B.V.M.)
-Thou art all fair, O Mary; * there is no spot in thee.
+# SOURCE: Breviary Supplemental, December 8 (At Lauds and the Hours, Ant. 1)
+The Conception * of the glorious Virgin Mary, of the seed of Abraham, arising from the tribe of Judah, resplendent from the line of David.
 
 [psalm-antiphon-2]
-# SOURCE: draft archdiocesan Lauds/Vespers books, pp. 360, 244 (The Conception of the B.V.M.)
-Thy raiment * is white as snow, and thy countenance like the sun.
+# SOURCE: Breviary Supplemental, December 8 (At Lauds and the Hours, Ant. 2)
+Today is the Conception * of the holy Virgin Mary, whose glorious life illumineth all the Churches.
 
 [psalm-antiphon-3]
-# SOURCE: draft archdiocesan Lauds/Vespers books, pp. 361, 245 (The Conception of the B.V.M.)
-Thou art the exaltation of Jerusalem, * thou art the glory of Israel, thou art the great rejoicing of our nation.
+# SOURCE: Breviary Supplemental, December 8 (At Lauds and the Hours, Ant. 3)
+Mary shines forth * arising from a royal line: whom with mind and spirit devoutly we ask to aid us by her prayers.
 
 [psalm-antiphon-4]
-# SOURCE: draft archdiocesan Lauds book, p. 362 (The Conception of the B.V.M.)
-Blessed art thou, * O Virgin Mary, of the Most High God, above all the women upon the earth.
+# SOURCE: Breviary Supplemental, December 8 (At Lauds and the Hours, Ant. 4)
+With heart and mind * let us sing glory to Christ in this holy solemnity of the most exalted Mother of God, Mary.
 
 [psalm-antiphon-5]
-# SOURCE: draft archdiocesan Lauds book, p. 363 (The Conception of the B.V.M.)
-Draw us, O Maiden undefiled, * we will run after thee in the goodly fragrance of thine ointments.
+# SOURCE: Breviary Supplemental, December 8 (At Lauds and the Hours, Ant. 5)
+Let us celebrate * with joy the Conception of blessed Mary, that she may intercede for us to the Lord Jesus Christ.
 
 [benedictus-antiphon]
-# SOURCE: draft archdiocesan Lauds book, p. 367 (The Conception of the B.V.M.)
-The Lord God said * unto the serpent, I will put enmity between thee and the woman, and between thy seed and her seed; it shall bruise thy head, alleluia.
+# SOURCE: Breviary Supplemental, December 8 (At Lauds, On Benedictus)
+Let us solemnly * celebrate the Conception today of the ever-virgin Mary, Mother of God, by which was brought forth the throne of the Most High, alleluia.
 
 [magnificat-antiphon]
-# SOURCE: draft archdiocesan Vespers book, p. 249 (II Vespers of the Conception of the B.V.M.)
-Let us celebrate * the worshipful Conception of the blessed and glorious Virgin Mary, whose lowliness the Lord regarded when at the word of an Angel she conceived the world's Redeemer, alleluia.
+# SOURCE: Breviary Supplemental, December 8 (At second Vespers, On Magnificat)
+Thy Conception, * O Virgin Mother of God, hath proclaimed joy to the whole world: for from thee hath risen the Sun of righteousness, Christ our God; who, destroying the curse, gave blessing; and confounding death, hath given us life eternal.
 
 [magnificat-antiphon-first]
-# SOURCE: draft archdiocesan Vespers book, p. 249 (I Vespers of the Conception of the B.V.M.)
-All generations * shall call me blessed: for he that is mighty hath magnified me, alleluia.
+# SOURCE: Breviary Supplemental, December 8 (At Vespers, On Magnificat)
+Let us celebrate * the most worthy Conception of the glorious Virgin Mary, who both obtained the dignity of a mother, and lost not her virginal modesty.
 
 [collect]
-# SOURCE: draft archdiocesan Lauds/Vespers books, pp. 368, 250
-O merciful God, hear the supplication of thy servants: that we who are gathered together to honour the Conception of the Virgin Mother of God may through her intercession be delivered by thee from the perils which beset us.
+# SOURCE: Breviary Supplemental, December 8 (Collect)
+We beseech thee, O Lord, bestow upon us thy servants the gift of thy heavenly grace: that as the Childbearing of the blessed Virgin was to us the beginning of salvation, so this devout solemnity of her Conception may bestow an increase of peace.
 
 [chapter-lauds]
-# SOURCE: draft archdiocesan Lauds book, p. 365 (The Conception of the B.V.M.)
-!Prov. 8:22-24
-The Lord possessed me in the beginning of his way, before his works of old. I was set up from everlasting, from the beginning or ever the earth was. When there were no depths, I was brought forth.
-R. Thanks be to God.
+@use commons/blessed-virgin/chapter-lauds
+
+[chapter-terce]
+@use commons/blessed-virgin/chapter-terce
 
 [chapter-sext]
-# SOURCE: monastic diurnal, pp. 449–450 (Conception of the B.V.M., At Sext)
-!Ezek. 44:2, 3
-This gate shall be shut, it shall not be opened, and no man shall enter in by it; * because the Lord, the God of Israel, hath entered in by it, therefore it shall be shut. It is for the prince; the prince, he shall sit in it.
-R. Thanks be to God.
+@use commons/blessed-virgin/chapter-sext
 
 [chapter-none]
-# SOURCE: monastic diurnal, p. 450 (Conception of the B.V.M., At None)
-!Rev. 12:1
-There appeared a great wonder in heaven; * a woman clothed with the sun, and the moon under her feet, and upon her head a crown of twelve stars.
-R. Thanks be to God.
+@use commons/blessed-virgin/chapter-none
+
+[chapter-vespers]
+@use commons/blessed-virgin/chapter-vespers
 
 [hymn-lauds]
 @use shared/blessed-virgin/hymn-lauds
+
 [hymn-vespers]
 @use shared/blessed-virgin/hymn-vespers
-[versicle-lauds]
-# SOURCE: draft archdiocesan Lauds book, p. 367 (The Conception of the B.V.M.)
-V. To-day is the Conception of the holy Virgin Mary.
-R. Whose glorious life illumineth all the churches.
-
-[versicle-vespers]
-@use proper/conception-bvm/versicle-lauds
 
 [short-responsory-lauds]
-# SOURCE: draft archdiocesan Lauds book, p. 366 (The Conception of the B.V.M.)
-R. The Almighty God * hath girded me with strength.
-R. The Almighty God * hath girded me with strength.
-V. And made my way perfect.
-R. Hath girded me with strength.
-Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. The Almighty God * hath girded me with strength.
+@use commons/blessed-virgin/short-responsory-lauds
 
 [short-responsory-vespers]
-# SOURCE: draft archdiocesan Vespers book, p. 247 (The Conception of the B.V.M.)
-R. By this I know * thou favourest me.
-R. By this I know * thou favourest me.
-V. That mine enemy doth not triumph against me.
-R. Thou favourest me.
-Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. By this I know * thou favourest me.
+@use commons/blessed-virgin/short-responsory-vespers
+
+[versicle-lauds]
+# SOURCE: Breviary Supplemental, December 8 (At Lauds)
+V. Today is the Conception of Saint Mary the Virgin.
+R. Whose glorious life illumineth all the Churches.
+
+[versicle-vespers]
+# SOURCE: Breviary Supplemental, December 8 (At Vespers; II Vespers "all as in first Vespers")
+V. Today is the Conception of the holy Virgin Mary.
+R. Whose glorious life illumineth all the churches.
 
 [versicle-terce]
-# SOURCE: Monastic Diurnal.pdf, p. 449 (Little Hours versicle; replaces a derived short responsory)
-V. The Almighty God hath girded me with strength.
-R. And made my way perfect.
+@use commons/blessed-virgin/versicle-terce
 
 [versicle-sext]
-# SOURCE: Monastic Diurnal.pdf, p. 450 (Little Hours versicle; replaces a derived short responsory)
-V. By this I know thou favourest me.
-R. That mine enemy doth not triumph against me.
+@use commons/blessed-virgin/versicle-sext
 
 [versicle-none]
-# SOURCE: Monastic Diurnal.pdf, p. 450 (Little Hours versicle; replaces a derived short responsory)
-V. I will magnify thee, O Lord, for thou hast set me up.
-R. And not made my foes to triumph over me.
-
-[chapter-vespers]
-@use proper/conception-bvm/chapter-lauds
-
-[chapter-terce]
-@use proper/conception-bvm/chapter-lauds
+@use commons/blessed-virgin/versicle-none
 
 # [commemoration-collect]
 # Collect for the commemoration (defaults to [collect] when omitted).
