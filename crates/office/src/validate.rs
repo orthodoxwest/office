@@ -10,7 +10,7 @@ use data_format::quote;
 use crate::engine::{HOLY_SATURDAY_VESPERS_DEFINITION, HOUR_NAMES, hour_definition_names};
 use crate::hourdef::{Condition, parse_hour_definition};
 use crate::lauds_psalmody::{LAUDS_LAUDATE_PSALMODY_REF, LAUDS_PSALMODY_REF, valid_hour_psalmody_ref};
-use crate::matins::{DEAD_MATINS_DEFINITION, INVITATORY_DOXOLOGY_DEAD, INVITATORY_PSALM, MATINS_DEFINITION, REQUIRED_MATINS_KEYS};
+use crate::matins::{DEAD_MATINS_DEFINITION, INVITATORY_DOXOLOGY_DEAD, INVITATORY_PSALM, MATINS_DEFINITION};
 use crate::proper::ref_candidates;
 use crate::psalmody::{
     DEFAULT_VESPERS_PSALMODY_KEY, DOXOLOGY_GLORIA_PATRI, DOXOLOGY_REF_PER_OFFICE, DOXOLOGY_REST_ETERNAL, VESPERS_PSALMODY_REF,
@@ -206,11 +206,11 @@ pub fn validate_hour_definitions(src: &dyn DataSource) -> Vec<String> {
                         require(INVITATORY_DOXOLOGY_DEAD, &src);
                     }
                     "matins-body" => {
-                        for key in REQUIRED_MATINS_KEYS {
-                            require(key, &src);
+                        for key in crate::matins::required_keys() {
+                            require(&key, &src);
                         }
-                        for key in crate::lectionary::REQUIRED_LECTIONARY_KEYS {
-                            require(key, &src);
+                        for key in crate::lectionary::required_keys() {
+                            require(&key, &src);
                         }
                     }
                     // Resolved at runtime; nothing to validate.

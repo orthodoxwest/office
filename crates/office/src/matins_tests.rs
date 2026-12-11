@@ -494,18 +494,19 @@ fn weekday_versicles_take_the_season_in_turn() {
 
 #[test]
 fn every_key_the_composer_names_is_validated() {
-    // `office validate` checks REQUIRED_MATINS_KEYS; every key spelled in the composer belongs there.
+    // `office validate` checks `required_keys()`; every full key spelled in the composer belongs there.
     let source = include_str!("matins.rs");
-    let body = &source[..source.find("pub const REQUIRED_MATINS_KEYS").unwrap()];
+    let body = &source[..source.find("pub fn required_keys").unwrap()];
+    let required: std::collections::BTreeSet<String> = crate::matins::required_keys().into_iter().collect();
     let mut seen = 0;
     for prefix in ["\"ordinary/matins/", "\"canticles/", "\"psalms/"] {
         for (at, _) in body.match_indices(prefix) {
             let key = body[at + 1..].split('"').next().unwrap();
-            if key.contains('{') {
-                continue; // a weekday's key, spelled out in the list
+            if key.contains('{') || key.ends_with('/') || key.ends_with('-') {
+                continue; // a weekday/macro prefix, expanded in `required_keys()`
             }
             seen += 1;
-            assert!(crate::matins::REQUIRED_MATINS_KEYS.contains(&key), "{key} is not in REQUIRED_MATINS_KEYS");
+            assert!(required.contains(key), "{key} is not in matins::required_keys()");
         }
     }
     assert!(seen > 100);
@@ -1347,52 +1348,6 @@ mod milestone_4_histories {
         let sun = celebrating(date(2026, 11, 15), Season::Pentecost, f);
         assert_eq!(resolve_matins_slot(&sun, "lesson-v", &t).1, "proper/historia-november-4/lesson-v");
         assert_eq!(resolve_matins_slot(&sun, "lesson-ix", &t).1, "proper/epiphany-sunday-4/lesson-ix");
-    }
-}
-
-#[test]
-#[ignore]
-fn matins_completeness_audit_28y() {
-    use std::collections::BTreeMap;
-
-    let eng = engine();
-    let data = CalendarData::load(&TestData("../../data".into())).unwrap();
-    let mut todos: BTreeMap<String, usize> = BTreeMap::new();
-    let mut missing_days = 0usize;
-    let mut total_days = 0usize;
-    for y in 2026..=2053 {
-        let cal = build_calendar(y, &data).unwrap();
-        let offices = resolve_office_days(&cal);
-        let m = MoveableDates::compute(y);
-        for (c, o) in cal.days.into_iter().zip(offices) {
-            total_days += 1;
-            let cel_id = c
-                .celebration
-                .as_ref()
-                .map_or_else(|| format!("feria:{}", c.season), |f| f.proper_id.clone().unwrap_or_else(|| f.id.clone()));
-            let d = Day::new(c, o);
-            let hour = eng.compose_hour("matins", &d, &m, PrayerForm::Private).unwrap();
-            let mut day_has_todo = false;
-            for s in &hour.sections {
-                for e in &s.elements {
-                    if e.text.contains("[Preview TODO") || e.text.contains("[Text not found") {
-                        day_has_todo = true;
-                        let tag = e.text.split(']').next().unwrap_or(&e.text);
-                        *todos.entry(format!("{cel_id} | {tag}]")).or_default() += 1;
-                    }
-                }
-            }
-            if day_has_todo {
-                missing_days += 1;
-            }
-        }
-    }
-    println!(
-        "28-year Matins audit (2026-2053): {total_days} days, {missing_days} days with TODO/missing slots, {} unique gaps:",
-        todos.len()
-    );
-    for (k, n) in &todos {
-        println!("  {n:4}x  {k}");
     }
 }
 
