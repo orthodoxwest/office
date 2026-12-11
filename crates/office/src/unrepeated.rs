@@ -31,9 +31,9 @@ pub fn mark_unrepeated_openings(hour: &mut OfficeHour) {
 /// repeated, as the Diurnal marks it ("The words Deliver me are not repeated
 /// in the Psalm", p. 133).
 fn unrepeated(antiphon: &str, announced: bool, psalm: &str) -> Option<Unrepeated> {
-    let verse = keys(&first_verse(psalm)?);
-    let whole = keys(antiphon);
-    let begun = keys(&antiphon_announcement(antiphon));
+    let verse = crate::chant::words(&first_verse(psalm)?);
+    let whole = crate::chant::words(antiphon);
+    let begun = crate::chant::words(&antiphon_announcement(antiphon));
     let common = whole.iter().zip(&verse).take_while(|(a, b)| a == b).count();
     if common < whole.len() && common < begun.len() + 2 {
         return None;
@@ -59,15 +59,6 @@ fn first_verse(psalm: &str) -> Option<String> {
         PsalmItem::Verse { first, second, .. } => Some(format!("{first} {second}")),
         PsalmItem::Section { .. } | PsalmItem::Gloria { .. } => None,
     })
-}
-
-/// The words of `s` for comparison: letters and digits only, lowercased, so
-/// a psalm's capitals and an antiphon's punctuation do not matter.
-fn keys(s: &str) -> Vec<String> {
-    s.split_whitespace()
-        .map(|w| w.chars().filter(|c| c.is_alphanumeric()).flat_map(char::to_lowercase).collect::<String>())
-        .filter(|k| !k.is_empty())
-        .collect()
 }
 
 #[cfg(test)]

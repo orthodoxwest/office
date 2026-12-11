@@ -5,36 +5,36 @@
 //! Like the calendar crate, this crate does no file, network, or clock access.
 
 pub mod chant;
-pub mod commemoration;
-pub mod compline;
-pub mod conclusion;
+pub(crate) mod commemoration;
+pub(crate) mod compline;
+pub(crate) mod conclusion;
 pub mod concurrence;
 pub mod day;
 pub mod engine;
 pub mod feast;
-pub mod hourdef;
-pub mod hymn;
-pub mod lauds_psalmody;
-pub mod leader;
-pub mod lectionary;
-pub mod major;
+pub(crate) mod hourdef;
+pub(crate) mod hymn;
+pub(crate) mod lauds_psalmody;
+pub(crate) mod leader;
+pub(crate) mod lectionary;
+pub(crate) mod major;
 pub mod matins;
-pub mod minor;
-pub mod posture;
-pub mod preces;
+pub(crate) mod minor;
+pub(crate) mod posture;
+pub(crate) mod preces;
 pub mod prime;
 pub mod proper;
 pub mod psalmody;
-pub mod rubric;
-pub mod scopes;
+pub(crate) mod rubric;
+pub(crate) mod scopes;
 pub mod seasonal;
 pub mod summary;
 pub mod texts;
 pub mod trace;
-pub mod unrepeated;
+pub(crate) mod unrepeated;
 pub mod validate;
-pub mod vespers;
-pub mod voice;
+pub(crate) mod vespers;
+pub(crate) mod voice;
 
 #[cfg(test)]
 mod preces_tests;

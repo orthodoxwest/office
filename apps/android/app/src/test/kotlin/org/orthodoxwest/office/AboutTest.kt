@@ -63,7 +63,6 @@ class AboutTest {
         // One verse to a line, both of them under one citation.
         val verse = view.blocks.first { it.kind == "verse" }
         assertEquals(2, verse.text.lines().size)
-        assertFalse(view.blocks.any { it.kind == "note" && "Matins" in it.text })
         val home = homeNight()
         assertEquals(listOf("Night", "matins", "Matins", "The night office", "coming soon"), listOf(home.label, home.hour, home.name, home.gloss, home.comingSoon))
     }

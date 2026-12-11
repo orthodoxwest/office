@@ -544,7 +544,6 @@ fn composed_preces_creed_renders_silent_middle_and_spoken_tail() {
             celebration: None,
             commemorations: Vec::new(),
             color: calendar::Color::White,
-            notes: None,
             resolution_rule: String::new(),
             occurrence_decisions: Vec::new(),
             feria_commemoration: None,

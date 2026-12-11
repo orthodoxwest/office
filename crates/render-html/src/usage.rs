@@ -85,9 +85,8 @@ pub struct UsageBuild {
     /// first day the report reads.
     pub first: String,
     /// The share of the client's readers on the report's builds day (`UsageData::builds_day`) on
-    /// it or a newer build ("64%", or "5 of 12" at a few readers), and its bar, 0–100.
+    /// it or a newer build ("64%", or "5 of 12" at a few readers).
     pub now: String,
-    pub width: String,
     /// Days from its first day to the first completed day half, and nine in ten, of the client's
     /// readers were on it or newer ("3 days"); empty while it has not, or when its first day is
     /// out of reach.
@@ -129,7 +128,6 @@ pub struct UsageTile {
 
 #[derive(Clone, Debug, Default, Serialize)]
 pub struct UsageBar {
-    pub day: String,
     /// The bar's spoken value ("Nov 14: 76 readers, 36 new").
     pub title: String,
     pub x: String,
@@ -180,7 +178,6 @@ pub struct UsageData {
     pub trend_groups: Vec<TrendGroup>,
     /// The trend groups encoded into the page.
     pub trend_json: String,
-    pub days: i64,
     pub tabs: Vec<UsageTab>,
     /// Days in the window since records began; fewer than `days` when the
     /// window reaches back before collection.
@@ -358,7 +355,6 @@ pub fn usage_data(
     rows.truncate(recorded.max(1).min(rows.len()));
     let mut d = UsageData {
         chrome: Chrome { page: "usage".into(), ..Chrome::default() },
-        days,
         hours: HOURS.iter().map(|h| h.to_string()).collect(),
         ..UsageData::default()
     };
@@ -671,7 +667,6 @@ fn chart(d: &mut UsageData, all: &[UsageDay], window: &[UsageDay]) {
         d.chart_plain |= row.new_readers.is_none() && !row.excluded;
         d.chart_excluded |= row.excluded;
         d.chart.push(UsageBar {
-            day: row.day.clone(),
             title,
             x: format_float((n - 1 - i) as f64 * width + gap / 2.0),
             width: format_float(width - gap),
@@ -818,7 +813,6 @@ fn builds(all: &[UsageDay], window: &[UsageDay], year: &str) -> (String, Vec<Usa
                         build,
                         first: if edge { format!("by {}", date_label(&all[first].day, year)) } else { date_label(&all[first].day, year) },
                         now: share(on),
-                        width: format_float((100.0 * on as f64 / of.max(1) as f64).round()),
                         half: reached(5),
                         most: reached(9),
                     }
@@ -1180,7 +1174,7 @@ mod tests {
     fn chart_runs_oldest_first_on_a_round_scale() {
         let d = data(vec![row("2026-09-05", 3), row("2026-09-04", 12), row("2026-09-03", 0)], 7, "2026-09-01");
         assert_eq!(d.max, 12);
-        assert!(d.chart[0].day == "2026-09-03" && d.chart[2].today && d.rows[0].day == "2026-09-05", "chart and table order");
+        assert!(d.chart[0].title.starts_with("Sep 3:") && d.chart[2].today && d.rows[0].day == "2026-09-05", "chart and table order");
         assert_eq!(d.ticks.iter().map(|t| t.label.as_str()).collect::<Vec<_>>(), ["0", "5", "10", "15"]);
         assert_eq!(d.grid_path, "M0 160H720 M0 106.67H720 M0 53.33H720 M0 0H720");
         for bar in &d.chart {

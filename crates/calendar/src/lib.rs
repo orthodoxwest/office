@@ -10,7 +10,7 @@ pub mod date;
 pub mod loader;
 pub mod model;
 pub mod occurrence;
-pub mod penitential;
+pub(crate) mod penitential;
 pub mod traits;
 
 pub use builder::{YearCalendar, build_calendar};

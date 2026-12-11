@@ -56,16 +56,6 @@ pub fn url_start(s: &str) -> String {
     process_url(&url_filter(s), true)
 }
 
-/// A value inside a URL after the path has begun (`action="/{{ x|urlnorm }}"`).
-pub fn url_norm(s: &str) -> String {
-    process_url(s, true)
-}
-
-/// A value in a URL's query or fragment (`href="#{{ x|urlpart }}"`).
-pub fn url_part(s: &str) -> String {
-    process_url(s, false)
-}
-
 /// Shortest float formatting: decimal notation, or an exponent below 1e-4 and from 1e6.
 pub fn format_float(f: f64) -> String {
     if f == 0.0 || !f.is_finite() {
@@ -105,6 +95,5 @@ mod tests {
         );
         assert_eq!(url_start("javascript:alert(1)"), "#invalid-url");
         assert_eq!(url_start("/a b\"c"), "/a%20b%22c");
-        assert_eq!(url_part("a/b c"), "a%2fb%20c");
     }
 }

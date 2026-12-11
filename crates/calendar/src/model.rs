@@ -497,8 +497,6 @@ pub struct CalendarDay {
     pub celebration: Option<FeastRef>,
     pub commemorations: Vec<FeastRef>,
     pub color: Color,
-    // The calendar builder leaves notes empty.
-    pub notes: Option<String>,
     pub resolution_rule: String,
     pub occurrence_decisions: Vec<Decision>,
     /// The occurring privileged feria commemorated at Lauds (and eligible at

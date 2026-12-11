@@ -21,8 +21,6 @@ pub enum AboutBlock {
     /// The painted Horologium (solar arc) and the hours: the seven in home's three periods
     /// ([`ABOUT_HOURS`]), then Matins in the night ([`ABOUT_NIGHT`]).
     Hours,
-    /// A quiet italic note set under the block before it.
-    Note(&'static str),
     /// A live miniature slice of an office page ([`ABOUT_SPECIMEN`]) demonstrating rubrics,
     /// versicles, the sign of the cross, silent prayer, and Prayer form.
     Specimen,

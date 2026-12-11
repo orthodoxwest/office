@@ -120,9 +120,6 @@
       </section>
       {%- endfor %}
     </div>
-    {%- if hours_note %}
-    <p class="about-note">{{ hours_note }}</p>
-    {%- endif %}
   </section>
 
   <div class="about-prose">
@@ -132,8 +129,6 @@
       {%- for b in sec.blocks %}
       {%- if b.kind == "paragraph" %}
       <p>{{ b.html|safe }}</p>
-      {%- elif b.kind == "note" %}
-      <p class="about-note">{{ b.text }}</p>
       {%- elif b.kind == "specimen" %}
       <div class="about-specimen" data-form="private">
         <div class="about-specimen-bar" data-key="form">

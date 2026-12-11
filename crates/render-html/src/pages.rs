@@ -5,10 +5,10 @@ use minijinja::syntax::SyntaxConfig;
 use minijinja::value::{Serde, Value};
 use minijinja::{AutoEscape, Environment};
 
-use crate::escape::{url_norm, url_part, url_start};
+use crate::escape::url_start;
 use crate::html::{render_feast_hymn, render_flowing_block, render_liturgical_block, render_section_heading_with_id, typeset};
 use crate::leader::leader_sections;
-use crate::links::{home_link, hour_link, nav_link};
+use crate::links::{home_link, nav_link};
 use crate::usage::UsageData;
 use crate::view::{
     AboutData, CalendarData, ErrorData, FeastPageData, FindData, HomeData, HourData, NotFoundData, PrivacyData, RemindersData,
@@ -50,8 +50,6 @@ impl Pages {
             env.add_template(name, source).map_err(|e| format!("parsing {name} template: {e}"))?;
         }
         env.add_filter("url", |s: String| url_start(&s));
-        env.add_filter("urlnorm", |s: String| url_norm(&s));
-        env.add_filter("urlpart", |s: String| url_part(&s));
         env.add_filter("typeset", |s: String| typeset(&s));
         // A JSON string literal that stays inside its <script> (the home's WebSite data).
         env.add_filter("script_string", |s: String| Value::from_safe_string(script_string(&s)));
@@ -81,7 +79,6 @@ impl Pages {
         );
         env.add_function("nav_link", |base: String, date: String| nav_link(&base, &date));
         env.add_function("home_link", |date: String| home_link(&date));
-        env.add_function("hour_link", |hour: String, date: String| hour_link(&hour, &date));
         env.add_function("static", move |name: String| asset_url(&name));
         env.add_function("section_heading", |label: String, bare: Option<bool>, id: Option<String>| {
             Value::from_safe_string(render_section_heading_with_id(&label, bare.unwrap_or(false), id.as_deref()))
@@ -170,24 +167,22 @@ impl Pages {
         forms: &[(liturgy::PrayerForm, &liturgy::OfficeHour)],
         martyrology: &[(liturgy::PrayerForm, &liturgy::OfficeHour)],
     ) -> Result<String, String> {
-        if !data.leader_forms.is_empty() {
-            let mut sections = leader_sections(forms)?;
-            if !martyrology.is_empty() {
-                let read = leader_sections(martyrology)?;
-                if read.len() != sections.len() {
+        let mut sections = leader_sections(forms)?;
+        if !martyrology.is_empty() {
+            let read = leader_sections(martyrology)?;
+            if read.len() != sections.len() {
+                return Err("martyrology section mismatch".into());
+            }
+            for (section, read) in sections.iter_mut().zip(read) {
+                if read.label != section.label || read.collapsible != section.collapsible || read.bare != section.bare {
                     return Err("martyrology section mismatch".into());
                 }
-                for (section, read) in sections.iter_mut().zip(read) {
-                    if read.label != section.label || read.collapsible != section.collapsible || read.bare != section.bare {
-                        return Err("martyrology section mismatch".into());
-                    }
-                    if read.html != section.html {
-                        section.martyrology_html = read.html;
-                    }
+                if read.html != section.html {
+                    section.martyrology_html = read.html;
                 }
             }
-            data.leader_sections = sections;
         }
+        data.leader_sections = sections;
         self.render("hour.html", data)
     }
 

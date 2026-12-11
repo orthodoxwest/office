@@ -439,7 +439,7 @@ fn calendar_day_record(d: &CalendarDay) -> Value {
         "commemorations": feasts(&d.commemorations),
         "feria_commemoration": feast(d.feria_commemoration.as_deref()),
         "color": d.color.as_str(),
-        "notes": opt(&d.notes),
+        "notes": Value::Null,
         "resolution_rule": d.resolution_rule,
         "occurrence_decisions": decisions(&d.occurrence_decisions),
         "temporal_week_id": opt(&d.temporal_week_id),
