@@ -1,0 +1,2 @@
+hour.reading: ratio 0.0, rows 156, frames 0, heights 7, viewport (402.0, 778.0) (first ratio 0.0, rows 0, frames 0, heights 0, viewport (402.0, 778.0), changed 20 times)
+hour.rows: content top 0.000000;  (first content top 0.000000; , changed 19 times)

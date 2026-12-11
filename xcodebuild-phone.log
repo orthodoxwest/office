@@ -1,0 +1,607 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun build/dd/Build/Products/Office_iphonesimulator27.1-arm64.xctestrun "-skip-testing:OfficeTests/SnapshotTests/testRenderIPadSnapshots" -testLanguage en -testRegion US -destination id=DCDCF35C-0201-463A-89F5-A1BD72100DF3
+
+2026-12-11 03:42:46.613 xcodebuild[2510:12064] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-10 22:43:11.892800-0500 Office[4174:18568] [framework] CoreUI: CUIThemeStore: No theme registered with id=0
+2026-12-10 22:43:11.893184-0500 Office[4174:18568] [framework] CoreUI: CUIThemeStore: No theme registered with id=0
+2026-12-10 22:43:12.038131-0500 Office[4174:18568] [XPCErrors] non-launching port is incompatible with service identifier "com.apple.PointerUI.pointeruid.default-service"
+2026-12-10 22:43:12.342227-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+2026-12-10 22:43:12.394118-0500 Office[4174:18568] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-10 22:43:12.946283-0500 Office[4174:18568] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-10 22:43:12.982250-0500 Office[4174:18568] [error] building pipeline path_exterior-jfa10la4feba4 took 0.588988 seconds
+2026-12-10 22:43:13.271479-0500 Office[4174:18568] [] CVPixelBufferCreate returned err -6680. width 800, height 1063, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-10 22:43:13.271737-0500 Office[4174:18568] [] CVPixelBufferCreate returned err -6680. width 800, height 1063, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-10 22:43:13.993964-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+Test Suite 'Selected tests' started at 2026-12-10 22:43:15.731.
+Test Suite 'OfficeTests.xctest' started at 2026-12-10 22:43:15.732.
+Test Suite 'ChromeLayoutTests' started at 2026-12-10 22:43:15.732.
+Test Case '-[OfficeTests.ChromeLayoutTests testTheMenuKeepsItsOwnHeight]' started.
+Test Case '-[OfficeTests.ChromeLayoutTests testTheMenuKeepsItsOwnHeight]' passed (0.184 seconds).
+Test Case '-[OfficeTests.ChromeLayoutTests testThePickersWeeksKeepADaysHeightAtAnySize]' started.
+Test Case '-[OfficeTests.ChromeLayoutTests testThePickersWeeksKeepADaysHeightAtAnySize]' passed (0.330 seconds).
+Test Suite 'ChromeLayoutTests' passed at 2026-12-10 22:43:16.255.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.514 (0.523) seconds
+Test Suite 'CoreTests' started at 2026-12-10 22:43:16.256.
+Test Case '-[OfficeTests.CoreTests testAboutGivesTheSunsTimesButCompline]' started.
+Test Case '-[OfficeTests.CoreTests testAboutGivesTheSunsTimesButCompline]' passed (0.021 seconds).
+Test Case '-[OfficeTests.CoreTests testAboutLightsAndInvitesToTheHourHomeDoes]' started.
+Test Case '-[OfficeTests.CoreTests testAboutLightsAndInvitesToTheHourHomeDoes]' passed (0.001 seconds).
+Test Case '-[OfficeTests.CoreTests testAFeastIsFoundAndItsPageLeadsToItsDays]' started.
+Test Case '-[OfficeTests.CoreTests testAFeastIsFoundAndItsPageLeadsToItsDays]' passed (0.121 seconds).
+Test Case '-[OfficeTests.CoreTests testARubricsSecretlyCarriesItsNote]' started.
+Test Case '-[OfficeTests.CoreTests testARubricsSecretlyCarriesItsNote]' passed (0.019 seconds).
+Test Case '-[OfficeTests.CoreTests testComposesAnHourFromTheEmbeddedCorpus]' started.
+Test Case '-[OfficeTests.CoreTests testComposesAnHourFromTheEmbeddedCorpus]' passed (0.006 seconds).
+Test Case '-[OfficeTests.CoreTests testEachShortcutOpensTheDayItIsChosen]' started.
+Test Case '-[OfficeTests.CoreTests testEachShortcutOpensTheDayItIsChosen]' passed (0.002 seconds).
+Test Case '-[OfficeTests.CoreTests testHomeSetsMatinsUnderTheNightComingSoon]' started.
+Test Case '-[OfficeTests.CoreTests testHomeSetsMatinsUnderTheNightComingSoon]' passed (0.003 seconds).
+Test Case '-[OfficeTests.CoreTests testTheAboutPageHasTheSevenHoursAndLinksOnlyWhereTheAppCanGo]' started.
+Test Case '-[OfficeTests.CoreTests testTheAboutPageHasTheSevenHoursAndLinksOnlyWhereTheAppCanGo]' passed (0.019 seconds).
+Test Case '-[OfficeTests.CoreTests testTheGapsFollowTheSharedRhythm]' started.
+Test Case '-[OfficeTests.CoreTests testTheGapsFollowTheSharedRhythm]' passed (0.005 seconds).
+Test Case '-[OfficeTests.CoreTests testTheHorologiumGoesUnderToMatinsByTheNearerFoot]' started.
+Test Case '-[OfficeTests.CoreTests testTheHorologiumGoesUnderToMatinsByTheNearerFoot]' passed (0.001 seconds).
+Test Suite 'CoreTests' passed at 2026-12-10 22:43:16.461.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.198 (0.205) seconds
+Test Suite 'CrownTests' started at 2026-12-10 22:43:16.462.
+Test Case '-[OfficeTests.CrownTests testAPlainTapSettlesOnTheTurnedThemeAndSavesIt]' started.
+Test Case '-[OfficeTests.CrownTests testAPlainTapSettlesOnTheTurnedThemeAndSavesIt]' passed (0.008 seconds).
+Test Case '-[OfficeTests.CrownTests testThePlayKeepsItsOrder]' started.
+Test Case '-[OfficeTests.CrownTests testThePlayKeepsItsOrder]' passed (0.029 seconds).
+Test Case '-[OfficeTests.CrownTests testTheTapTurnsTheLookAndTheTapBackRestoresTheChoice]' started.
+Test Case '-[OfficeTests.CrownTests testTheTapTurnsTheLookAndTheTapBackRestoresTheChoice]' passed (0.001 seconds).
+Test Suite 'CrownTests' passed at 2026-12-10 22:43:16.503.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.039 (0.041) seconds
+Test Suite 'PlaceTests' started at 2026-12-10 22:43:16.503.
+Test Case '-[OfficeTests.PlaceTests testAFeastPageNamesItsWayBack]' started.
+Test Case '-[OfficeTests.PlaceTests testAFeastPageNamesItsWayBack]' passed (0.001 seconds).
+Test Case '-[OfficeTests.PlaceTests testAnInterruptedHourOpensAtItsPlaceOnlyWithinTheLimit]' started.
+Test Case '-[OfficeTests.PlaceTests testAnInterruptedHourOpensAtItsPlaceOnlyWithinTheLimit]' passed (0.001 seconds).
+Test Case '-[OfficeTests.PlaceTests testAPageOfTheSameKindReplacesTheOneShown]' started.
+Test Case '-[OfficeTests.PlaceTests testAPageOfTheSameKindReplacesTheOneShown]' passed (0.001 seconds).
+Test Case '-[OfficeTests.PlaceTests testCivilDatesStepAcrossMonths]' started.
+Test Case '-[OfficeTests.PlaceTests testCivilDatesStepAcrossMonths]' passed (0.001 seconds).
+Test Case '-[OfficeTests.PlaceTests testPagesRoundTripThroughSavedState]' started.
+Test Case '-[OfficeTests.PlaceTests testPagesRoundTripThroughSavedState]' passed (0.001 seconds).
+Test Case '-[OfficeTests.PlaceTests testTheEndCrossGildsOnceMarkedAndWhollyShown]' started.
+Test Case '-[OfficeTests.PlaceTests testTheEndCrossGildsOnceMarkedAndWhollyShown]' passed (0.004 seconds).
+Test Case '-[OfficeTests.PlaceTests testTheKeptPlaceCarriesTheReading]' started.
+Test Case '-[OfficeTests.PlaceTests testTheKeptPlaceCarriesTheReading]' passed (0.020 seconds).
+Test Case '-[OfficeTests.PlaceTests testTheOrdoOpensAgainAtTheDayChosen]' started.
+Test Case '-[OfficeTests.PlaceTests testTheOrdoOpensAgainAtTheDayChosen]' passed (0.002 seconds).
+Test Case '-[OfficeTests.PlaceTests testTheSearchTakesItsWordsInPlace]' started.
+Test Case '-[OfficeTests.PlaceTests testTheSearchTakesItsWordsInPlace]' passed (0.006 seconds).
+Test Suite 'PlaceTests' passed at 2026-12-10 22:43:16.565.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.038 (0.061) seconds
+Test Suite 'ProseTests' started at 2026-12-10 22:43:16.565.
+Test Case '-[OfficeTests.ProseTests testALongOpeningRunsBesideADeepInitial]' started.
+Test Case '-[OfficeTests.ProseTests testALongOpeningRunsBesideADeepInitial]' passed (0.007 seconds).
+Test Case '-[OfficeTests.ProseTests testAShortOpeningRaisesItsInitial]' started.
+Test Case '-[OfficeTests.ProseTests testAShortOpeningRaisesItsInitial]' passed (0.001 seconds).
+Test Case '-[OfficeTests.ProseTests testAShortPsalmOpeningElevatesItsInitial]' started.
+Test Case '-[OfficeTests.ProseTests testAShortPsalmOpeningElevatesItsInitial]' passed (0.001 seconds).
+Test Case '-[OfficeTests.ProseTests testEachHymnHasOneCentredColumn]' started.
+Test Case '-[OfficeTests.ProseTests testEachHymnHasOneCentredColumn]' passed (0.010 seconds).
+Test Case '-[OfficeTests.ProseTests testEveryLineBesideADeepInitialStartsAtItsEdge]' started.
+Test Case '-[OfficeTests.ProseTests testEveryLineBesideADeepInitialStartsAtItsEdge]' passed (0.003 seconds).
+Test Case '-[OfficeTests.ProseTests testEveryLineBoxIsTheStylesLineHeight]' started.
+Test Case '-[OfficeTests.ProseTests testEveryLineBoxIsTheStylesLineHeight]' passed (0.001 seconds).
+Test Case '-[OfficeTests.ProseTests testTheSmallCapsTakeTheRestOfTheFirstWord]' started.
+Test Case '-[OfficeTests.ProseTests testTheSmallCapsTakeTheRestOfTheFirstWord]' passed (0.013 seconds).
+Test Suite 'ProseTests' passed at 2026-12-10 22:43:16.603.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.036 (0.038) seconds
+Test Suite 'ReminderTests' started at 2026-12-10 22:43:16.604.
+Test Case '-[OfficeTests.ReminderTests testAboutGivesTheSunsTimesAtThePlaceKept]' started.
+Test Case '-[OfficeTests.ReminderTests testAboutGivesTheSunsTimesAtThePlaceKept]' passed (0.004 seconds).
+Test Case '-[OfficeTests.ReminderTests testEachDayTakesItsOwnOffsetAcrossAClockChange]' started.
+Test Case '-[OfficeTests.ReminderTests testEachDayTakesItsOwnOffsetAcrossAClockChange]' passed (0.001 seconds).
+Test Case '-[OfficeTests.ReminderTests testEachReminderRingsItsLeadBeforeTheOffice]' started.
+Test Case '-[OfficeTests.ReminderTests testEachReminderRingsItsLeadBeforeTheOffice]' passed (0.010 seconds).
+Test Case '-[OfficeTests.ReminderTests testOnlyTheChosenDaysAndNothingWhenOff]' started.
+Test Case '-[OfficeTests.ReminderTests testOnlyTheChosenDaysAndNothingWhenOff]' passed (0.001 seconds).
+Test Case '-[OfficeTests.ReminderTests testPastTheLimitTheChosenTimesStand]' started.
+Test Case '-[OfficeTests.ReminderTests testPastTheLimitTheChosenTimesStand]' passed (0.002 seconds).
+Test Case '-[OfficeTests.ReminderTests testTheNextLineIsReadAgainAsItsReminderComesOrTheDayTurns]' started.
+Test Case '-[OfficeTests.ReminderTests testTheNextLineIsReadAgainAsItsReminderComesOrTheDayTurns]' passed (0.003 seconds).
+Test Case '-[OfficeTests.ReminderTests testTheScheduleStopsAtIOSsLimit]' started.
+Test Case '-[OfficeTests.ReminderTests testTheScheduleStopsAtIOSsLimit]' passed (0.007 seconds).
+Test Case '-[OfficeTests.ReminderTests testTheSettingAndPlaceAreKept]' started.
+Test Case '-[OfficeTests.ReminderTests testTheSettingAndPlaceAreKept]' passed (0.013 seconds).
+Test Case '-[OfficeTests.ReminderTests testTheSunTimesTheHoursAtThePlaceKept]' started.
+Test Case '-[OfficeTests.ReminderTests testTheSunTimesTheHoursAtThePlaceKept]' passed (0.002 seconds).
+Test Case '-[OfficeTests.ReminderTests testTheTriduumsRemindersComeWithoutTheBell]' started.
+Test Case '-[OfficeTests.ReminderTests testTheTriduumsRemindersComeWithoutTheBell]' passed (0.003 seconds).
+Test Case '-[OfficeTests.ReminderTests testTodaysSunTimesForThePage]' started.
+Test Case '-[OfficeTests.ReminderTests testTodaysSunTimesForThePage]' passed (0.003 seconds).
+Test Suite 'ReminderTests' passed at 2026-12-10 22:43:16.672.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.050 (0.068) seconds
+Test Suite 'SVGTests' started at 2026-12-10 22:43:16.672.
+Test Case '-[OfficeTests.SVGTests testArcsAndRelativeCommands]' started.
+Test Case '-[OfficeTests.SVGTests testArcsAndRelativeCommands]' passed (0.001 seconds).
+Test Case '-[OfficeTests.SVGTests testThePaintedMarksStandInTheirBoxes]' started.
+Test Case '-[OfficeTests.SVGTests testThePaintedMarksStandInTheirBoxes]' passed (0.003 seconds).
+Test Suite 'SVGTests' passed at 2026-12-10 22:43:16.703.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.004 (0.031) seconds
+Test Suite 'SnapshotTests' started at 2026-12-10 22:43:16.703.
+Test Case '-[OfficeTests.SnapshotTests testRenderPhoneSnapshots]' started.
+2026-12-10 22:43:16.751566-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:16.783125-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:16.787459-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:16.827731-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:16.913792-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:17.278761-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:17.279158-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+snapshot home-nave: 1206x2622 in 1.11s
+2026-12-10 22:43:17.850103-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:17.906239-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:17.916588-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:17.918537-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:18.163223-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:18.184037-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:18.294031-0500 Office[4174:18568] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:18.296970-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:18.305973-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:18.308949-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+<unknown>:0: warning: -[OfficeTests.SnapshotTests testRenderPhoneSnapshots] : Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:18.973460-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:18.973754-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+snapshot lauds-nave: 1206x2622 in 1.45s
+2026-12-10 22:43:19.351198-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:19.366971-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:19.368800-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:19.378090-0500 Office[4174:18568] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:19.389155-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:19.420930-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:19.437810-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:19.438447-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:19.470095-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:19.475405-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:19.500940-0500 Office[4174:18568] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:19.503535-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:19.520232-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:19.522123-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:19.553967-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:19.554340-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+snapshot vespers-nave: 1206x2622 in 0.65s
+2026-12-10 22:43:20.057306-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:20.066670-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:20.068276-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:20.082133-0500 Office[4174:18568] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:20.086243-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:20.117379-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:20.125710-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:20.127403-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:20.159638-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:20.168912-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:20.230537-0500 Office[4174:18568] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:20.233849-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:20.250745-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:20.252638-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:20.300873-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:20.301171-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+snapshot compline-nave: 1206x2622 in 0.70s
+2026-12-10 22:43:20.813049-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:20.837231-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:20.847727-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:20.858698-0500 Office[4174:18568] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:20.862384-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:20.874837-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:20.882348-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:20.883223-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:20.917032-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:20.924224-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:21.177586-0500 Office[4174:18568] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:21.182493-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:21.255481-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:21.261966-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:21.649861-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:21.650251-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+snapshot psalm-nave: 1206x2622 in 1.27s
+2026-12-10 22:43:22.149905-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:22.235688-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:22.243055-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:22.334315-0500 Office[4174:18568] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:22.376578-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:22.389613-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:22.402481-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:22.403181-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:22.430166-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:22.440830-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:22.639892-0500 Office[4174:18568] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:22.647481-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:22.705961-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:22.712878-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:22.955540-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:22.955742-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+snapshot hymn-nave: 1206x2622 in 1.09s
+2026-12-10 22:43:23.476644-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:23.522104-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:23.527181-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:23.595589-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:23.610205-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:23.612158-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:23.659801-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:23.661725-0500 Office[4174:18568] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:23.702516-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:23.702775-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:23.706022-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+snapshot ordo-nave: 1206x2622 in 1.21s
+2026-12-10 22:43:24.873251-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:24.967601-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:24.974413-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:24.975090-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:25.118511-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:25.203469-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:25.203745-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+snapshot year-nave: 1206x2622 in 0.72s
+2026-12-10 22:43:25.696631-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:25.747345-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:25.758664-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:25.760866-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:26.018545-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:26.045818-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:26.045969-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+snapshot reminders-nave: 1206x2622 in 0.74s
+2026-12-10 22:43:26.493414-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:26.532648-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:26.540627-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:26.541501-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:26.903597-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:27.365992-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:27.366272-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+snapshot about-nave: 1206x2622 in 1.26s
+2026-12-10 22:43:27.802605-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:27.845213-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:27.868259-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:27.869968-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:27.892744-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:27.899328-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:27.927887-0500 Office[4174:18568] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:27.931479-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:27.948209-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:27.959021-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:27.994663-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:27.994794-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+snapshot menu-nave: 1206x2622 in 0.73s
+2026-12-10 22:43:28.575615-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:28.594134-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:28.598164-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:28.615419-0500 Office[4174:18568] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:28.618127-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:28.639514-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:28.655943-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:28.657861-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:28.716651-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:28.737161-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:28.740338-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:29.067603-0500 Office[4174:18568] [] CVPixelBufferCreate returned err -6680. width 800, height 1063, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-10 22:43:29.068072-0500 Office[4174:18568] [] CVPixelBufferCreate returned err -6680. width 800, height 1063, pixel format RGBA, options [ExtendedPixelsRight = 0, ExtendedPixelsBottom = 0, BytesPerRowAlignment = 64]
+2026-12-10 22:43:29.269401-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:29.269666-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+snapshot home-apse: 1206x2622 in 1.10s
+2026-12-10 22:43:29.732467-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:29.789067-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:29.797291-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:29.798164-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:29.826035-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:29.827190-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:29.832443-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:29.851118-0500 Office[4174:18568] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:29.852198-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:29.858938-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:29.860741-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:29.882688-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:29.882929-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+snapshot lauds-apse: 1206x2622 in 0.59s
+2026-12-10 22:43:30.380955-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:30.394749-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:30.399314-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:30.415420-0500 Office[4174:18568] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:30.424868-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:30.451085-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:30.495493-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:30.496450-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:30.530921-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:30.532423-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:30.539764-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:30.562969-0500 Office[4174:18568] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:30.719629-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:30.745616-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:30.751562-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:30.871219-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:30.871854-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+snapshot vespers-apse: 1206x2622 in 0.95s
+2026-12-10 22:43:31.392066-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:31.508227-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:31.511409-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:31.531740-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:31.541263-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:31.542376-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:32.352197-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:32.385707-0500 Office[4174:18568] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:32.387386-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:32.394767-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:32.396805-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:32.407315-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:32.410620-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:32.413506-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:32.444468-0500 Office[4174:18568] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:32.448960-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:32.449127-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:32.450286-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-11 03:43:32.899 xcodebuild[2510:12064] [MT] DVTAssertions: Warning in DVTiOSFrameworks/IDEiOSSupportCore/DVTiPhoneSimulator.m:661
+Details:  SimDevice native architecture is nil. Device: SimDevice : Apple TV 4K (3rd generation) (at 1080p) (01E8CDC5-5D5B-4877-AC03-8F3E70B51FA2) : state={ Shutdown } deviceType={ com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-1080p: SimDeviceType : Apple TV 4K (3rd generation) (at 1080p) (com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-1080p) } runtime={ com.apple.CoreSimulator.SimRuntime.tvOS-27-0: (null) }, supportedArches: (
+)
+Object:   <DVTiPhoneSimulator: 0x7cb416fc00>
+Method:   -nativeArchitecture
+Thread:   <_NSMainThread: 0x104ab0de0>{number = 1, name = main}
+Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
+2026-12-11 03:43:32.900 xcodebuild[2510:12064] [MT] DVTAssertions: Warning in DVTiOSFrameworks/IDEiOSSupportCore/DVTiPhoneSimulator.m:661
+Details:  SimDevice native architecture is nil. Device: SimDevice : Apple TV 4K (3rd generation) (3E0EB87A-738B-4E40-95F0-910D629CAC8D) : state={ Shutdown } deviceType={ com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K: SimDeviceType : Apple TV 4K (3rd generation) (com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K) } runtime={ com.apple.CoreSimulator.SimRuntime.tvOS-27-0: (null) }, supportedArches: (
+)
+Object:   <DVTiPhoneSimulator: 0x7cb416fa00>
+Method:   -nativeArchitecture
+Thread:   <_NSMainThread: 0x104ab0de0>{number = 1, name = main}
+Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
+2026-12-11 03:43:32.922 xcodebuild[2510:12064] [MT] DVTAssertions: Warning in DVTiOSFrameworks/IDEiOSSupportCore/DVTiPhoneSimulator.m:661
+Details:  SimDevice native architecture is nil. Device: SimDevice : Apple TV 4K (3rd generation) (at 1080p) (01E8CDC5-5D5B-4877-AC03-8F3E70B51FA2) : state={ Shutdown } deviceType={ com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-1080p: SimDeviceType : Apple TV 4K (3rd generation) (at 1080p) (com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-1080p) } runtime={ com.apple.CoreSimulator.SimRuntime.tvOS-27-0: (null) }, supportedArches: (
+)
+Object:   <DVTiPhoneSimulator: 0x7cb416fc00>
+Method:   -nativeArchitecture
+Thread:   <_NSMainThread: 0x104ab0de0>{number = 1, name = main}
+Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
+2026-12-11 03:43:32.922 xcodebuild[2510:12064] [MT] DVTAssertions: Warning in DVTiOSFrameworks/IDEiOSSupportCore/DVTiPhoneSimulator.m:661
+Details:  SimDevice native architecture is nil. Device: SimDevice : Apple TV 4K (3rd generation) (3E0EB87A-738B-4E40-95F0-910D629CAC8D) : state={ Shutdown } deviceType={ com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K: SimDeviceType : Apple TV 4K (3rd generation) (com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K) } runtime={ com.apple.CoreSimulator.SimRuntime.tvOS-27-0: (null) }, supportedArches: (
+)
+Object:   <DVTiPhoneSimulator: 0x7cb416fa00>
+Method:   -nativeArchitecture
+Thread:   <_NSMainThread: 0x104ab0de0>{number = 1, name = main}
+Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
+snapshot compline-apse: 1206x2622 in 1.39s
+2026-12-10 22:43:32.919248-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:32.933636-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:32.936702-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:32.952111-0500 Office[4174:18568] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:32.956163-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:32.978948-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:32.993924-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:32.995878-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:33.041726-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:33.238877-0500 Office[4174:18568] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:33.243667-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:33.294691-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:33.297790-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:33.350558-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:33.352016-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:33.354616-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:33.561822-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:33.562036-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+snapshot psalm-apse: 1206x2622 in 1.04s
+2026-12-10 22:43:34.011831-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:34.068317-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:34.074073-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:34.145706-0500 Office[4174:18568] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:34.176986-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:34.187242-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:34.202452-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:34.203078-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:34.221639-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:34.223022-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:34.231331-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:34.384461-0500 Office[4174:18568] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:34.388906-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:34.449793-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:34.452288-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:34.624518-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:34.624660-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+snapshot hymn-apse: 1206x2622 in 0.93s
+2026-12-10 22:43:35.120171-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:35.170257-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:35.177629-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:35.246640-0500 Office[4174:18568] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:35.268507-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:35.278315-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:35.290520-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:35.291767-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:35.309822-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:35.311083-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:35.326228-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:35.326421-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+snapshot ordo-apse: 1206x2622 in 0.79s
+2026-12-10 22:43:36.114913-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:36.163561-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:36.171357-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:36.172207-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:36.259688-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:36.261073-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:36.320968-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:36.321157-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+snapshot year-apse: 1206x2622 in 0.54s
+2026-12-10 22:43:36.714525-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:36.762632-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:36.770719-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:36.771752-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:36.875865-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:36.877147-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:36.896335-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:36.896456-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+snapshot reminders-apse: 1206x2622 in 0.55s
+2026-12-10 22:43:37.328625-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:37.373252-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:37.379487-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:37.380134-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:37.543589-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:37.545168-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:37.744157-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:37.744359-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+snapshot about-apse: 1206x2622 in 0.85s
+2026-12-10 22:43:38.238948-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:38.284620-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:38.337120-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:38.341297-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:38.399100-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:38.401926-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:38.428853-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:38.514759-0500 Office[4174:18568] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:38.516562-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:38.524503-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:38.529942-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:38.565023-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:38.565215-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+snapshot menu-apse: 1206x2622 in 0.87s
+2026-12-10 22:43:39.146002-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:39.154395-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:39.157899-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:39.170001-0500 Office[4174:18568] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:39.174947-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:39.209420-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:39.217304-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:39.218079-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:39.242416-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:39.244095-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:39.244318-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+snapshot ordo-day-nave: 1206x2622 in 0.98s
+2026-12-10 22:43:40.270904-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:40.340350-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:40.346032-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:40.346679-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:40.370798-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:40.527965-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:40.528088-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+snapshot feast-nave: 1206x2622 in 0.65s
+2026-12-10 22:43:41.005718-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:41.047748-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:41.055666-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:41.056609-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:41.078638-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:41.083045-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:41.228094-0500 Office[4174:18568] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:41.232402-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:41.283640-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:41.290471-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:41.667925-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:41.668062-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+snapshot chant-nave: 1206x2622 in 1.06s
+2026-12-10 22:43:42.106711-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:42.154375-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:42.160543-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:42.217034-0500 Office[4174:18568] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:42.236564-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:42.246588-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:42.252575-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:42.253282-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:42.276160-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:42.280546-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:42.300348-0500 Office[4174:18568] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:42.301747-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:42.308601-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:42.310469-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:42.349887-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:42.350042-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+snapshot easter-nave: 1206x2622 in 0.55s
+2026-12-10 22:43:42.800290-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:42.808829-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:42.811122-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:42.818974-0500 Office[4174:18568] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:42.820411-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:42.854675-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:42.861286-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:42.862102-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:42.884445-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:42.889191-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:42.916800-0500 Office[4174:18568] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:42.918047-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:42.926081-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:42.947531-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:42.947691-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+snapshot christmas-nave: 1206x2622 in 0.53s
+2026-12-10 22:43:43.380594-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:43.388652-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:43.390933-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:43.398457-0500 Office[4174:18568] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:43.399868-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:43.436011-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:43.443468-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:43.444211-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:43.465539-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:43.466995-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:43.473309-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:43.495735-0500 Office[4174:18568] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:43.497892-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:43.508216-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:43.538093-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+2026-12-10 22:43:43.538356-0500 Office[4174:18568] [API] cannot add handler to 0 from 0 - dropping
+snapshot christmas-apse: 1206x2622 in 0.55s
+2026-12-10 22:43:43.980872-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:43.989482-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:43.991631-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-10 22:43:43.999317-0500 Office[4174:18568] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-10 22:43:44.000682-0500 Office[4174:18568] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+Test Case '-[OfficeTests.SnapshotTests testRenderPhoneSnapshots]' passed (27.881 seconds).
+Test Suite 'SnapshotTests' passed at 2026-12-10 22:43:44.586.
+	 Executed 1 test, with 0 failures (0 unexpected) in 27.881 (27.883) seconds
+Test Suite 'SpokenTests' started at 2026-12-10 22:43:44.588.
+Test Case '-[OfficeTests.SpokenTests testAPostureCueIsAnAside]' started.
+Test Case '-[OfficeTests.SpokenTests testAPostureCueIsAnAside]' passed (0.055 seconds).
+Test Case '-[OfficeTests.SpokenTests testChantScoresSpeakCleanWordsAndStanzaNumbers]' started.
+Test Case '-[OfficeTests.SpokenTests testChantScoresSpeakCleanWordsAndStanzaNumbers]' passed (0.061 seconds).
+Test Case '-[OfficeTests.SpokenTests testSigilsAreNamedAndTheCrossIsSaid]' started.
+Test Case '-[OfficeTests.SpokenTests testSigilsAreNamedAndTheCrossIsSaid]' passed (0.237 seconds).
+Test Case '-[OfficeTests.SpokenTests testTheMarksForTheEyeAreSilent]' started.
+Test Case '-[OfficeTests.SpokenTests testTheMarksForTheEyeAreSilent]' passed (0.314 seconds).
+Test Suite 'SpokenTests' passed at 2026-12-10 22:43:45.257.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.667 (0.669) seconds
+Test Suite 'UsageTests' started at 2026-12-10 22:43:45.257.
+Test Case '-[OfficeTests.UsageTests testAFailedBeaconIsTriedAgainOnTheNextVisit]' started.
+Test Case '-[OfficeTests.UsageTests testAFailedBeaconIsTriedAgainOnTheNextVisit]' passed (0.013 seconds).
+Test Case '-[OfficeTests.UsageTests testAFreshInstallationWaitsBeforeReporting]' started.
+Test Case '-[OfficeTests.UsageTests testAFreshInstallationWaitsBeforeReporting]' passed (0.012 seconds).
+Test Case '-[OfficeTests.UsageTests testANewcomerIsOfferedTheIntroductionForAWeek]' started.
+Test Case '-[OfficeTests.UsageTests testANewcomerIsOfferedTheIntroductionForAWeek]' passed (0.009 seconds).
+Test Case '-[OfficeTests.UsageTests testAnHourThatCouldNotReportIsSaidNextTime]' started.
+Test Case '-[OfficeTests.UsageTests testAnHourThatCouldNotReportIsSaidNextTime]' passed (0.008 seconds).
+Test Case '-[OfficeTests.UsageTests testAnHourWithAScoreSaysWhetherItsNotationWasShown]' started.
+Test Case '-[OfficeTests.UsageTests testAnHourWithAScoreSaysWhetherItsNotationWasShown]' passed (0.006 seconds).
+Test Case '-[OfficeTests.UsageTests testAnInstallationIsNewOnItsFirstDayOnly]' started.
+Test Case '-[OfficeTests.UsageTests testAnInstallationIsNewOnItsFirstDayOnly]' passed (0.011 seconds).
+Test Case '-[OfficeTests.UsageTests testAnInstallationSaysHowItKeepsTheHours]' started.
+Test Case '-[OfficeTests.UsageTests testAnInstallationSaysHowItKeepsTheHours]' passed (0.009 seconds).
+Test Case '-[OfficeTests.UsageTests testAnInstallationThatReportedBeforeIsReturning]' started.
+Test Case '-[OfficeTests.UsageTests testAnInstallationThatReportedBeforeIsReturning]' passed (0.006 seconds).
+Test Case '-[OfficeTests.UsageTests testAWeekAndAMonthOpenOnTheirFirstCountedDay]' started.
+Test Case '-[OfficeTests.UsageTests testAWeekAndAMonthOpenOnTheirFirstCountedDay]' passed (0.018 seconds).
+Test Case '-[OfficeTests.UsageTests testAWeekOpensOnlyWhenABeaconIsCounted]' started.
+Test Case '-[OfficeTests.UsageTests testAWeekOpensOnlyWhenABeaconIsCounted]' passed (0.009 seconds).
+Test Case '-[OfficeTests.UsageTests testBeaconsFollowTheSiteToTheAddressItNames]' started.
+Test Case '-[OfficeTests.UsageTests testBeaconsFollowTheSiteToTheAddressItNames]' passed (0.006 seconds).
+Test Case '-[OfficeTests.UsageTests testDebugBuildsNeverReport]' started.
+Test Case '-[OfficeTests.UsageTests testDebugBuildsNeverReport]' passed (0.001 seconds).
+Test Case '-[OfficeTests.UsageTests testEachPageCountsOnceADay]' started.
+Test Case '-[OfficeTests.UsageTests testEachPageCountsOnceADay]' passed (0.009 seconds).
+Test Case '-[OfficeTests.UsageTests testOpeningTheAppDoesNotSpendItsFirstDay]' started.
+Test Case '-[OfficeTests.UsageTests testOpeningTheAppDoesNotSpendItsFirstDay]' passed (0.007 seconds).
+Test Case '-[OfficeTests.UsageTests testTheArchiveIsNotCounted]' started.
+Test Case '-[OfficeTests.UsageTests testTheArchiveIsNotCounted]' passed (0.005 seconds).
+Test Case '-[OfficeTests.UsageTests testTheIdentifierLastsOneReportingDay]' started.
+Test Case '-[OfficeTests.UsageTests testTheIdentifierLastsOneReportingDay]' passed (0.007 seconds).
+Test Suite 'UsageTests' passed at 2026-12-10 22:43:45.403.
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.137 (0.146) seconds
+Test Suite 'OfficeTests.xctest' passed at 2026-12-10 22:43:45.404.
+	 Executed 65 tests, with 0 failures (0 unexpected) in 29.563 (29.671) seconds
+Test Suite 'Selected tests' passed at 2026-12-10 22:43:45.404.
+	 Executed 65 tests, with 0 failures (0 unexpected) in 29.563 (29.673) seconds
+2026-12-11 03:43:45.607 xcodebuild[2510:12064] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-11 03:43:45.616 xcodebuild[2510:12064] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-11 03:43:45.648 xcodebuild[2510:12064] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-11 03:47:00.742 xcodebuild[2510:12064] [MT] IDETestOperationsObserverDebug: 256.207 elapsed -- Testing started completed.
+2026-12-11 03:47:00.743 xcodebuild[2510:12064] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-11 03:47:00.743 xcodebuild[2510:12064] [MT] IDETestOperationsObserverDebug: 256.208 sec, +256.208 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/Library/Developer/Xcode/DerivedData/Office-bithfblyjycnumfajbcvuvfpiuuy/Logs/Test/Test-Office-2026.12.11_03-42-43-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
