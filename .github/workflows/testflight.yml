@@ -27,7 +27,13 @@ on:
       - "apps/ios/**"
       - "!apps/ios/README.md"
       - "apps/mobile-ffi/**"
-      - "crates/**"
+      - "crates/calendar/**"
+      - "crates/corpus/**"
+      - "crates/data-format/**"
+      - "crates/liturgy/**"
+      - "crates/office/**"
+      - "crates/presentation/**"
+      - "crates/render-blocks/**"
       - "apps/office-web/static/fonts/eb-garamond-lyrics.nmet"
       - "apps/android/app/src/main/res/font/**"
       - "apps/android/app/src/main/res/drawable-nodpi/**"
@@ -154,7 +160,7 @@ jobs:
             apps/ios/build/OfficeCore.xcframework
             apps/ios/build/generated
             apps/ios/build/include
-          key: ios-core-device-1.100.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'crates/**', 'apps/mobile-ffi/**', 'data/**', 'apps/office-web/static/fonts/eb-garamond-lyrics.nmet', 'apps/ios/build-core.sh') }}
+          key: ios-core-device-1.100.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'crates/calendar/**', 'crates/corpus/**', 'crates/data-format/**', 'crates/liturgy/**', 'crates/office/**', 'crates/presentation/**', 'crates/render-blocks/**', 'apps/mobile-ffi/**', 'data/**', 'apps/office-web/static/fonts/eb-garamond-lyrics.nmet', 'apps/ios/build-core.sh') }}
 
       - name: Set up Rust
         if: steps.core.outputs.cache-hit != 'true'

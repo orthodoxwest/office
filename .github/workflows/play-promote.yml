@@ -65,7 +65,8 @@ jobs:
           persist-credentials: false
 
       - name: Install the Google client
-        run: python3 -m pip install --quiet --disable-pip-version-check google-auth==2.40.3 requests==2.32.4
+        run: |
+          python3 -m pip install --quiet --disable-pip-version-check --require-hashes --only-binary :all: -r scripts/play-requirements.txt
 
       - name: Promote
         id: promote

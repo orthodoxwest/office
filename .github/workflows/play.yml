@@ -25,7 +25,13 @@ on:
     paths:
       - "apps/android/**"
       - "apps/mobile-ffi/**"
-      - "crates/**"
+      - "crates/calendar/**"
+      - "crates/corpus/**"
+      - "crates/data-format/**"
+      - "crates/liturgy/**"
+      - "crates/office/**"
+      - "crates/presentation/**"
+      - "crates/render-blocks/**"
       - "apps/office-web/static/fonts/eb-garamond-lyrics.nmet"
       - "data/**"
       - "Cargo.toml"
@@ -205,7 +211,8 @@ jobs:
       # secret-free step so neither the keystore nor the Play service account meets pip install.
       - name: Install the Google client
         if: github.event_name == 'push'
-        run: python3 -m pip install --quiet --disable-pip-version-check google-auth==2.40.3 requests==2.32.4
+        run: |
+          python3 -m pip install --quiet --disable-pip-version-check --require-hashes --only-binary :all: -r scripts/play-requirements.txt
 
       - name: Choose tracks and release name
         id: push_target
