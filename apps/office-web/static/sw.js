@@ -133,12 +133,16 @@ function revalidate(req, cached) {
   return fetch(req.url, { headers: { "If-None-Match": tag }, cache: "no-store", credentials: "same-origin", redirect: "manual" });
 }
 
-function putIfOk(cache, req, resp) {
+function isCacheable(resp) {
   // An origin response may explicitly prohibit storage. Keep this guard here
   // so older callers cannot accidentally cache a newly introduced no-store
   // route.
   var cacheControl = resp && resp.headers && resp.headers.get("Cache-Control");
-  if (resp && resp.ok && !(cacheControl && /(^|,)\s*no-store(?:\s*,|$)/i.test(cacheControl))) {
+  return Boolean(resp && resp.ok && !(cacheControl && /(^|,)\s*no-store(?:\s*,|$)/i.test(cacheControl)));
+}
+
+function putIfOk(cache, req, resp) {
+  if (isCacheable(resp)) {
     return cache.put(req, resp.clone()).then(function () {
       return resp;
     });
@@ -146,20 +150,30 @@ function putIfOk(cache, req, resp) {
   return Promise.resolve(resp);
 }
 
-// fetchPage stores a page in this version's bucket. A copy that an earlier
-// version's bucket still holds (they are dropped only once the fortnight is
-// filled) is asked after by its ETag, whose second half names the page's
-// bytes: the server answers 304 Not Modified when a deploy left the page as it
-// was (etag.rs), and the copy is carried over rather than downloaded again.
+// fetchPage stores a page in this version's bucket and resolves to whether it
+// was saved. A copy that an earlier version's bucket still holds (they are
+// dropped only once the fortnight is filled) is asked after by its ETag, whose
+// second half names the page's bytes: the server answers 304 Not Modified when
+// a deploy left the page as it was (etag.rs), and the copy is carried over
+// rather than downloaded again.
 function fetchPage(cache, u) {
   return caches.match(u).then(function (held) {
     if (!held) {
       return networkFetch(u).then(function (resp) {
-        return putIfOk(cache, u, resp);
+        return putIfOk(cache, u, resp).then(function () {
+          return isCacheable(resp);
+        });
       });
     }
     return revalidate(new Request(u), held).then(function (resp) {
-      return resp.status === 304 ? cache.put(u, retagged(held, resp)) : putIfOk(cache, u, resp);
+      if (resp.status === 304) {
+        return cache.put(u, retagged(held, resp)).then(function () {
+          return true;
+        });
+      }
+      return putIfOk(cache, u, resp).then(function () {
+        return isCacheable(resp);
+      });
     });
   });
 }
@@ -669,19 +683,23 @@ function uncachedURLs(cache, urls) {
 }
 
 // fetchInBatches fetches URLs a few at a time, caching successes and
-// ignoring individual failures.
+// resolving to whether every URL was stored.
 function fetchInBatches(cache, urls, batchSize) {
   if (urls.length === 0) {
-    return Promise.resolve();
+    return Promise.resolve(true);
   }
   var batch = urls.slice(0, batchSize);
   var rest = urls.slice(batchSize);
   return Promise.all(batch.map(function (u) {
     return fetchPage(cache, u).catch(function () {
       // Offline or transient failure: skip; next sync will retry.
+      return false;
     });
-  })).then(function () {
-    return fetchInBatches(cache, rest, batchSize);
+  })).then(function (saved) {
+    var batchOk = saved.every(Boolean);
+    return fetchInBatches(cache, rest, batchSize).then(function (restOk) {
+      return batchOk && restOk;
+    });
   });
 }
 
@@ -752,9 +770,12 @@ function runPrecache() {
         }).then(function (missing) {
           return fetchInBatches(cache, missing, 6);
         });
-      }).then(function () {
-        return meta.put(stampKey, new Response(stampValue));
-      }).then(dropOldBuckets);
+      }).then(function (complete) {
+        if (!complete) {
+          return;
+        }
+        return meta.put(stampKey, new Response(stampValue)).then(dropOldBuckets);
+      });
     });
   });
 }
