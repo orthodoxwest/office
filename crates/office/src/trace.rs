@@ -3,9 +3,9 @@
 //! proper IDs.
 
 use calendar::traits::octave_parent_id;
-use calendar::{Category, Feast, Rank, Season};
+use calendar::{Category, Season};
 
-use crate::commemoration::{is_incoming_sunday_commemoration, octave_commemoration_ref};
+use crate::commemoration::{commemoration_takes_first_vespers, octave_commemoration_ref};
 use crate::day::Day;
 use crate::engine::Engine;
 use crate::prime::is_prime_antiphon_ref;
@@ -21,12 +21,9 @@ pub const UNKNOWN_COMMEMORATION_OWNER_REASON: &str = "unknown-commemoration-owne
 /// How one dynamic slot was resolved. Empty strings and vectors are absent.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct ProperResolutionTrace {
-    /// The slot the composer asked for; `slot_ref` is its compatibility alias.
     pub requested_slot: String,
-    pub slot_ref: String,
     pub resolver_hour: String,
     pub resolver_slot: String,
-    pub owner_id: String,
     pub canonical_owner: String,
     pub proper_ids: Vec<String>,
     pub direct_candidates: Vec<String>,
@@ -68,7 +65,9 @@ impl Engine {
         // The office day's first_vespers describes the incoming celebration,
         // never the commemoration, so it is re-derived for the owner.
         owner_day.set_first_vespers(
-            found && hour_name == "vespers" && commemoration_takes_first_vespers(day, owner_day.celebration.as_deref(), reference),
+            found
+                && hour_name == "vespers"
+                && owner_day.celebration.as_deref().is_some_and(|c| commemoration_takes_first_vespers(day, c, reference)),
         );
         let mut t = trace(&owner_day, hour_name, reference, selected, &self.texts);
         if found
@@ -107,30 +106,15 @@ fn commemoration_owner_day(day: &Day, owner_id: &str) -> (Day, bool) {
     (owner_day, false)
 }
 
-/// Mirrors the composer: an incoming office, Memorial, or Sunday at Saturday
-/// Vespers begins with its own I-Vespers texts.
-fn commemoration_takes_first_vespers(day: &Day, comm: Option<&Feast>, reference: &str) -> bool {
-    let Some(comm) = comm else { return false };
-    if (comm.rank == Rank::Commemoration && comm.companion_of.is_none())
-        || (!comm.id.is_empty() && comm.id == day.following_office_commemoration_id())
-        || day.vespers.incoming_commemoration_ids.contains(&comm.id)
-    {
-        return reference == "commemoration-antiphon" || reference == "commemoration-versicle";
-    }
-    is_incoming_sunday_commemoration(day, comm, "vespers", reference)
-}
-
 fn trace(day: &Day, hour_name: &str, reference: &str, selected: &str, t: &OfficeTexts) -> ProperResolutionTrace {
     let (resolver_hour, resolver_slot) = resolution_coordinates(day, hour_name, reference, selected);
     let mut tr = ProperResolutionTrace {
         requested_slot: reference.to_string(),
-        slot_ref: reference.to_string(),
         resolver_hour: resolver_hour.to_string(),
         resolver_slot: resolver_slot.to_string(),
         ..ProperResolutionTrace::default()
     };
     if let Some(c) = day.celebration.as_deref() {
-        tr.owner_id = c.id.clone();
         tr.canonical_owner = c.id.clone();
         tr.proper_ids = feast_proper_ids(c);
     }

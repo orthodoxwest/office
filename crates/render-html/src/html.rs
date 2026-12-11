@@ -108,13 +108,7 @@ pub fn render_section_elements(elems: &[OfficeElement]) -> String {
 
 /// A section heading, separating a commemoration's rubric from its feast.
 pub fn render_section_heading(label: &str) -> String {
-    render_section_heading_in(label, false)
-}
-
-/// A section heading; a bare section's (`OfficeSection::bare`) carries `section-bare`, from which
-/// the rest of the hour sets its initials in the muted ink (the bare sections close the hour).
-pub fn render_section_heading_in(label: &str, bare: bool) -> String {
-    render_section_heading_with_id(label, bare, None)
+    render_section_heading_with_id(label, false, None)
 }
 
 /// A section heading with an optional anchor `id` (for jump navigation).

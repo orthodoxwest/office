@@ -354,28 +354,11 @@
   --titulus: #93412c;
   --kalendar-blue: #34507a;
   --moon-ink: var(--gold);
-  --white: #f8f4ec;
-  --red: #fdf0f0;
-  --green: #f0f4f0;
-  --violet: #f4f0f8;
-  --black: #f0f0f0;
-  --rose: #fdf4f8;
   /* A small tonal step separates the frontispiece from the plaster. */
   --banner-bg: #f1e7da;
   --surface: #f6eddf;
   --surface-edge: rgba(107, 58, 31, 0.12);
   --pressed-wash: rgba(107, 58, 31, 0.09);
-  /* Broad tonal fields, not grain: these translate the hand-worked parish
-     plaster without putting a bitmap or a repeating noise texture behind
-     text. They are applied only to non-liturgical rooms near the foot of this
-     file; hour pages retain the still, flat --bg field. */
-  --page-material:
-    radial-gradient(ellipse at 14% 2%, rgba(139, 80, 61, 0.038), transparent 43%),
-    radial-gradient(ellipse at 88% 27%, rgba(190, 127, 104, 0.026), transparent 46%),
-    linear-gradient(103deg, transparent 0 43%, rgba(126, 74, 57, 0.012) 51%, transparent 60%);
-  --surface-material:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.23), transparent 36%),
-    radial-gradient(ellipse at 100% 100%, rgba(139, 80, 61, 0.026), transparent 58%);
   --material-highlight: rgba(255, 255, 255, 0.38);
   --inscription-wash: rgba(87, 94, 65, 0.055);
   /* Stained oak, the parish's structural line: every frame, post and panel
@@ -383,7 +366,6 @@
      carries the architecture. Pale tan hairlines mark surfaces; oak marks
      structure. Used sparingly — the header beam and the inscription band. */
   --oak: #3f372f;
-  --oak-line: rgba(63, 55, 47, 0.34);
   /* The nave's painted frieze (St Patrick's Breastplate, just under the wall
      plate): gold lettering on a green-earth course between two thin oxblood
      rules. Gold reads as gold only when lighter than its ground, so the
@@ -5687,23 +5669,10 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
     --titulus: #d8bc74;
     --kalendar-blue: #a9bedf;
     --moon-ink: #c9d0d9;
-    --white: #1a2430;
-    --red: #261e1d;
-    --green: #142028;
-    --violet: #1c2030;
-    --black: #161c24;
-    --rose: #241e28;
     --banner-bg: #182230;
     --surface: #172232;
     --surface-edge: rgba(208, 176, 106, 0.18);
     --pressed-wash: rgba(208, 176, 106, 0.12);
-    --page-material:
-      radial-gradient(ellipse at 12% 0%, rgba(104, 133, 156, 0.12), transparent 42%),
-      radial-gradient(ellipse at 86% 31%, rgba(55, 82, 106, 0.1), transparent 48%),
-      radial-gradient(ellipse at 45% 88%, rgba(5, 12, 20, 0.09), transparent 52%);
-    --surface-material:
-      radial-gradient(ellipse at 18% 0%, rgba(103, 132, 155, 0.075), transparent 48%),
-      linear-gradient(155deg, rgba(216, 188, 116, 0.018), transparent 42%);
     --material-highlight: rgba(208, 176, 106, 0.065);
     --inscription-wash: rgba(208, 176, 106, 0.04);
     /* Apse keeps the frieze's sage and oxblood, seen by night: the ground
@@ -5711,7 +5680,6 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
        the course still reads as the painted band rather than a slate bar.
        The ink is not restated here: the ground is dark in both themes, so one
        set of leaf colours serves both — see "Seasonal ornament". */
-    --oak-line: rgba(208, 176, 106, 0.16);
     --inscription-ground: #263431;
     --inscription-edge: #5c2b35;
     /* Home's furniture by night: the invitation's wash and the current
@@ -5769,29 +5737,15 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
   --titulus: #d8bc74;
   --kalendar-blue: #a9bedf;
   --moon-ink: #c9d0d9;
-  --white: #1a2430;
-  --red: #261e1d;
-  --green: #142028;
-  --violet: #1c2030;
-  --black: #161c24;
-  --rose: #241e28;
   --banner-bg: #182230;
   --surface: #172232;
   --surface-edge: rgba(208, 176, 106, 0.18);
   --pressed-wash: rgba(208, 176, 106, 0.12);
-  --page-material:
-    radial-gradient(ellipse at 12% 0%, rgba(104, 133, 156, 0.12), transparent 42%),
-    radial-gradient(ellipse at 86% 31%, rgba(55, 82, 106, 0.1), transparent 48%),
-    radial-gradient(ellipse at 45% 88%, rgba(5, 12, 20, 0.09), transparent 52%);
-  --surface-material:
-    radial-gradient(ellipse at 18% 0%, rgba(103, 132, 155, 0.075), transparent 48%),
-    linear-gradient(155deg, rgba(216, 188, 116, 0.018), transparent 42%);
   --material-highlight: rgba(208, 176, 106, 0.065);
   --inscription-wash: rgba(208, 176, 106, 0.04);
   /* See the prefers-color-scheme block above for the band by night.
      The ink is not restated: the band's ground is dark in both themes, so one
      set of leaf colours serves both — see "Seasonal ornament". */
-  --oak-line: rgba(208, 176, 106, 0.16);
   --inscription-ground: #263431;
   --inscription-edge: #5c2b35;
   /* Home's furniture by night: the invitation's wash and the current
@@ -6540,8 +6494,6 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
      niche's at every width, so the phone's table is drawn in the same ink. */
   --frontispiece-frame: rgba(87, 52, 33, 0.3);
   --frontispiece-rule: rgba(107, 58, 31, 0.22);
-  /* The period labels' cells take the frieze's green earth, thinned. */
-  --frontispiece-band: color-mix(in srgb, var(--inscription-ground) 9%, transparent);
   /* The panel's furniture (the invitation's inner line, the table's outer
      frame) is drawn in the lining, thinned. */
   --panel-rule: color-mix(in srgb, var(--lining) 45%, transparent);
@@ -8462,7 +8414,6 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   :root:not([data-theme="light"]) .page-home .home-hero {
     --frontispiece-frame: rgba(208, 176, 106, 0.34);
     --frontispiece-rule: rgba(208, 176, 106, 0.24);
-    --frontispiece-band: rgba(208, 176, 106, 0.045);
     --lining-day: var(--day-color, var(--lining));
     /* The night niche's plaster reads as cloud at full strength: veiled to
        a soft mottle. The phone panel restates its halo, shade and veil
@@ -8492,7 +8443,6 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 :root[data-theme="dark"] .page-home .home-hero {
   --frontispiece-frame: rgba(208, 176, 106, 0.34);
   --frontispiece-rule: rgba(208, 176, 106, 0.24);
-  --frontispiece-band: rgba(208, 176, 106, 0.045);
   --lining-day: var(--day-color, var(--lining));
   --panel-plaster-veil: 60%;
 }
@@ -12556,7 +12506,6 @@ html:where(:has(> body.page-hour))::before {
   /* Where the leaf of the first-class fillet catches the light most: the
      reveal's own lit plaster. */
   --gilt-glint: var(--reveal-lit);
-  --niche-wall-shade: rgba(88, 60, 38, 0.2);
   --niche-recess: rgba(70, 40, 20, 0.2);
   --niche-sheen: rgba(255, 255, 255, 0.14);
   --niche-warm: rgba(232, 176, 84, 0.2);
@@ -12570,7 +12519,6 @@ html:where(:has(> body.page-hour))::before {
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --niche-wall-shade: rgba(0, 0, 0, 0.3);
     --niche-recess: rgba(0, 0, 0, 0.42);
     --niche-sheen: transparent;
     --niche-warm: rgba(208, 176, 106, 0.09);
@@ -12582,7 +12530,6 @@ html:where(:has(> body.page-hour))::before {
 }
 
 :root[data-theme="dark"] {
-  --niche-wall-shade: rgba(0, 0, 0, 0.3);
   --niche-recess: rgba(0, 0, 0, 0.42);
   --niche-sheen: transparent;
   --niche-warm: rgba(208, 176, 106, 0.09);
@@ -14672,9 +14619,6 @@ body.page-home::before {
   --crown-teal: 72, 112, 118;
   --crown-cross-ember: 186, 118, 52;
   --crown-cross-ember-veiled: 141, 127, 156;
-  /* The edge of the page's change: blue hour, rose gold. Thin. */
-  --crown-edge-dusk: #7f86b8;
-  --crown-edge-dawn: #f6c9a4;
 }
 
 /* ---- At rest. ---- */

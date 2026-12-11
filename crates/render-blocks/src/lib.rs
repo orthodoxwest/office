@@ -282,11 +282,6 @@ impl Space {
     }
 }
 
-/// The space above `cur`, after `prev`, the block shown before it (none for the first).
-pub fn space_before(prev: Option<&Block>, cur: &Block) -> Space {
-    prev.map_or(Space::None, |p| space_between(p.kind, p.starts_element, cur))
-}
-
 fn space_between(prev: BlockKind, prev_starts: bool, cur: &Block) -> Space {
     use BlockKind as K;
     let heading = |k: BlockKind| matches!(k, K::Heading | K::CommemorationHeading);

@@ -38,7 +38,6 @@ fn day(celebration: Option<&FeastRef>, commemorations: &[&FeastRef]) -> Calendar
         celebration: celebration.cloned(),
         commemorations: commemorations.iter().map(|c| (*c).clone()).collect(),
         color: Color::White,
-        notes: None,
         resolution_rule: String::new(),
         occurrence_decisions: Vec::new(),
         feria_commemoration: None,

@@ -219,12 +219,6 @@ struct AboutScreen: View {
                 preview: pinnedHour != current ? pinnedHour : nil,
                 comingSoon: view.comingSoon
             )
-            if !parsed.hoursNote.isEmpty {
-                Text(parsed.hoursNote)
-                    .type(Scale.bodyItalic.sized(15.04, line: 23))
-                    .foregroundStyle(p.muted)
-                    .padding(.top, m.px(10.4))
-            }
         }
     }
 
@@ -254,11 +248,6 @@ struct AboutScreen: View {
                         Text(linked(runs))
                             .type(Scale.body.sized(20, line: 31))
                             .foregroundStyle(p.text)
-                            .padding(.bottom, gi + 1 < groups.count ? m.px(14.4) : 0)
-                    case let .note(text):
-                        Text(text)
-                            .type(Scale.bodyItalic.sized(15.04, line: 23))
-                            .foregroundStyle(p.muted)
                             .padding(.bottom, gi + 1 < groups.count ? m.px(14.4) : 0)
                     case .specimen:
                         AboutSpecimenLeaf(
@@ -312,13 +301,11 @@ private struct AboutSectionData {
 
 private struct AboutPartition {
     let hoursHeading: String
-    let hoursNote: String
     let sections: [AboutSectionData]
 }
 
 private enum AboutGroup {
     case paragraph([AboutRunView])
-    case note(String)
     case specimen
     case keys([AboutBlockView])
     case eras([AboutBlockView])
@@ -327,8 +314,6 @@ private enum AboutGroup {
 
 private func partitionAboutBlocks(_ blocks: [AboutBlockView]) -> AboutPartition {
     var hoursHeading = ""
-    var hoursNote = ""
-    var inHours = false
     var sections: [AboutSectionData] = []
     var curHeading: String?
     var curBlocks: [AboutBlockView] = []
@@ -339,27 +324,22 @@ private func partitionAboutBlocks(_ blocks: [AboutBlockView]) -> AboutPartition 
     }
     for (i, b) in blocks.enumerated() {
         switch b.kind {
-        case "verse", "intro", "invitation": break
+        case "verse", "intro", "invitation", "hours": break
         case "heading":
             // The heading over the hours heads their column, whatever its words.
             if i + 1 < blocks.count && blocks[i + 1].kind == "hours" {
                 flush()
                 hoursHeading = b.text
-                inHours = true
             } else {
                 flush()
-                inHours = false
                 curHeading = b.text
             }
-        case "hours": inHours = true
-        case "note":
-            if inHours { hoursNote = b.text } else { curBlocks.append(b) }
         default:
             curBlocks.append(b)
         }
     }
     flush()
-    return AboutPartition(hoursHeading: hoursHeading, hoursNote: hoursNote, sections: sections)
+    return AboutPartition(hoursHeading: hoursHeading, sections: sections)
 }
 
 private func groupSectionBlocks(_ blocks: [AboutBlockView]) -> [AboutGroup] {
@@ -370,9 +350,6 @@ private func groupSectionBlocks(_ blocks: [AboutBlockView]) -> [AboutGroup] {
         switch b.kind {
         case "paragraph":
             groups.append(.paragraph(b.runs))
-            i += 1
-        case "note":
-            groups.append(.note(b.text))
             i += 1
         case "specimen":
             groups.append(.specimen)

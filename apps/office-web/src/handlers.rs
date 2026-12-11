@@ -612,7 +612,6 @@ impl Server {
                 feast: hour.feast.clone(),
                 season: season_str(&hour).into(),
             },
-            report_url: report_url(&hour, report_path, &date_str),
             end_bare: presentation::ends_bare(hour.bare, &hour.sections),
             ..HourData::default()
         };

@@ -192,13 +192,6 @@ fun AboutScreen(
                 preview = pinnedHour?.takeIf { it != currentHour },
                 onHour = { onOpen(Page.Hour(today, it)) },
             )
-            if (parsed.hoursNote.isNotEmpty()) {
-                Text(
-                    parsed.hoursNote,
-                    Modifier.padding(top = 10.4.dp),
-                    style = body.copy(fontSize = 15.04.sp, lineHeight = 23.sp, color = p.muted, fontStyle = FontStyle.Italic),
-                )
-            }
         }
     }
 
@@ -251,11 +244,6 @@ fun AboutScreen(
                     when (b.kind) {
                         "paragraph" -> {
                             LinkedText(b.runs, body, follow)
-                            if (i + 1 < sec.blocks.size) Spacer(Modifier.height(14.4.dp))
-                            i++
-                        }
-                        "note" -> {
-                            Text(b.text, style = body.copy(fontSize = 15.04.sp, lineHeight = 23.sp, color = p.muted, fontStyle = FontStyle.Italic))
                             if (i + 1 < sec.blocks.size) Spacer(Modifier.height(14.4.dp))
                             i++
                         }
@@ -349,12 +337,10 @@ fun AboutScreen(
 }
 
 private data class AboutSectionData(val heading: String, val blocks: List<AboutBlockView>)
-private data class AboutPartition(val hoursHeading: String, val hoursNote: String, val sections: List<AboutSectionData>)
+private data class AboutPartition(val hoursHeading: String, val sections: List<AboutSectionData>)
 
 private fun partitionAboutBlocks(blocks: List<AboutBlockView>): AboutPartition {
     var hoursHeading = ""
-    var hoursNote = ""
-    var inHours = false
     val sections = mutableListOf<AboutSectionData>()
     var curHeading: String? = null
     var curBlocks = mutableListOf<AboutBlockView>()
@@ -365,26 +351,22 @@ private fun partitionAboutBlocks(blocks: List<AboutBlockView>): AboutPartition {
     }
     blocks.forEachIndexed { i, b ->
         when (b.kind) {
-            "verse", "intro", "invitation" -> Unit
+            "verse", "intro", "invitation", "hours" -> Unit
             "heading" -> {
                 // The heading over the hours heads their column, whatever its words.
                 if (blocks.getOrNull(i + 1)?.kind == "hours") {
                     flush()
                     hoursHeading = b.text
-                    inHours = true
                 } else {
                     flush()
-                    inHours = false
                     curHeading = b.text
                 }
             }
-            "hours" -> inHours = true
-            "note" -> if (inHours) hoursNote = b.text else curBlocks.add(b)
             else -> curBlocks.add(b)
         }
     }
     flush()
-    return AboutPartition(hoursHeading, hoursNote, sections)
+    return AboutPartition(hoursHeading, sections)
 }
 
 /**

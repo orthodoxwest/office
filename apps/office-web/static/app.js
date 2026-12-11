@@ -548,13 +548,8 @@ function usagePeriodTokens() {
     var day = usageReportingDay();
     var last = localStorage.getItem(USAGE_COUNTED_KEY);
     var before = last === day ? localStorage.getItem(USAGE_COUNTED_BEFORE_KEY) : last;
-    var monday = function (iso) {
-      var date = new Date(iso + "T12:00:00Z");
-      date.setUTCDate(date.getUTCDate() - (date.getUTCDay() + 6) % 7);
-      return date.toISOString().slice(0, 10);
-    };
     var dated = /^\d{4}-\d{2}-\d{2}$/.test(before || "");
-    return (dated && monday(before) === monday(day) ? " week:again" : " week:first") +
+    return (dated && usageMonday(before) === usageMonday(day) ? " week:again" : " week:first") +
       (dated && before.slice(0, 7) === day.slice(0, 7) ? " month:again" : " month:first");
   } catch {
     return "";

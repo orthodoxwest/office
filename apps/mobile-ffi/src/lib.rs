@@ -1470,7 +1470,6 @@ pub fn about() -> AboutView {
             // The apps' word on the other front is the website, set as any paragraph.
             AboutBlock::Elsewhere => paragraph(ABOUT_ON_THE_WEB),
             AboutBlock::Hours => block("hours"),
-            AboutBlock::Note(text) => AboutBlockView { text: text.into(), ..block("note") },
             AboutBlock::Specimen => block("specimen"),
             AboutBlock::Key { id, mark, tail, spoken, ink, text } => AboutBlockView {
                 id: id.into(),

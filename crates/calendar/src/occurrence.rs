@@ -152,7 +152,6 @@ fn day(date: Date, season: Season) -> CalendarDay {
         celebration: None,
         commemorations: Vec::new(),
         color: season.color(),
-        notes: None,
         resolution_rule: String::new(),
         occurrence_decisions: Vec::new(),
         feria_commemoration: None,

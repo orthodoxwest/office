@@ -136,15 +136,6 @@ pub struct HourHeader {
     pub season: String,
 }
 
-/// A section of a single-form page: trusted markup.
-#[derive(Clone, Debug, Default, Serialize)]
-pub struct SectionView {
-    pub label: String,
-    pub collapsible: bool,
-    pub bare: bool,
-    pub html: String,
-}
-
 /// A composed office hour and its chrome.
 #[derive(Clone, Debug, Default, Serialize)]
 pub struct HourData {
@@ -155,8 +146,6 @@ pub struct HourData {
     pub last_year: i32,
     pub leader_forms: Vec<LeaderForm>,
     pub leader_sections: Vec<LeaderSection>,
-    /// The single form's sections, when there are no leader forms.
-    pub sections: Vec<SectionView>,
     pub hour_name: String,
     /// Whether the prayers before and after the Office start open
     /// ([`presentation::prayers_open_by_default`]).
@@ -177,7 +166,6 @@ pub struct HourData {
     pub next_hour_name: String,
     pub next_hour_link: String,
     pub hour: HourHeader,
-    pub report_url: String,
     /// The consecration cross under the last Amen takes no leaf (`presentation::EndLeaf`): a bare
     /// hour, or one whose last section is said bare (Vespers of the Dead after the day's).
     pub end_bare: bool,
@@ -444,7 +432,6 @@ pub struct AboutData {
     pub about_hours: Vec<AboutPeriod>,
     /// Flat list of the hours with Horologium coordinates for the arc of the day and the night.
     pub horologium: AboutHorologium,
-    pub hours_note: String,
     /// What an hour not yet prayed in the app says (`presentation::COMING_SOON`).
     pub coming_soon: String,
     /// The remaining sections of the page (Where to begin, Reading the page, An ancient prayer,
@@ -521,7 +508,6 @@ pub struct AboutHorologiumStop {
     pub sign: &'static str,
     /// Shown and not yet prayed in the app (`presentation::hour_coming_soon`): its stop says so.
     pub coming_soon: bool,
-    pub is_current: bool,
     pub x: String,
     pub y: String,
     pub tick_x1: String,
@@ -556,7 +542,6 @@ pub struct AboutSpecimenView {
     pub deacon_label: String,
     pub priest_label: String,
     pub rubric: String,
-    pub opening_versicle: String,
     /// The opening versicle's words either side of its ✠, which the leaf sets in red.
     pub opening_before: String,
     pub opening_after: String,
@@ -584,7 +569,6 @@ pub struct AboutOrdoColorView {
 /// One month's slice of the full-year liturgical color ribbon shown in "The Ordo".
 #[derive(Clone, Debug, Default, Serialize)]
 pub struct AboutCourseMonth {
-    pub month: u32,
     pub name: &'static str,
     pub href: String,
     pub offset_x: u32,
@@ -673,9 +657,7 @@ impl AboutData {
         let mut verse_cite = String::new();
         let mut intro = String::new();
         let mut hours_heading = String::new();
-        let mut hours_note = String::new();
         let mut sections: Vec<AboutSection> = Vec::new();
-        let mut in_hours = false;
 
         for (i, b) in ABOUT.iter().enumerate() {
             match *b {
@@ -688,23 +670,11 @@ impl AboutData {
                     // The heading over the hours heads the rail, whatever its words.
                     if matches!(ABOUT.get(i + 1), Some(AboutBlock::Hours)) {
                         hours_heading = text.into();
-                        in_hours = true;
                     } else {
-                        in_hours = false;
                         sections.push(AboutSection { heading: text.into(), blocks: Vec::new() });
                     }
                 }
-                AboutBlock::Hours => {
-                    in_hours = true;
-                }
-                AboutBlock::Note(text) if in_hours => {
-                    hours_note = text.into();
-                }
-                AboutBlock::Note(text) => {
-                    if let Some(sec) = sections.last_mut() {
-                        sec.blocks.push(AboutBlockView { text: text.into(), ..block("note") });
-                    }
-                }
+                AboutBlock::Hours => {}
                 AboutBlock::Paragraph(text) => {
                     let html = about_runs(text)
                         .into_iter()
@@ -794,7 +764,6 @@ impl AboutData {
                     night: about_horologium_is_night(slug),
                     sign: about_horologium_sign(slug),
                     coming_soon: presentation::hour_coming_soon(slug),
-                    is_current: *slug == current,
                     x: format!("{x:.1}"),
                     y: format!("{y:.1}"),
                     tick_x1: format!("{tx:.1}"),
@@ -834,7 +803,6 @@ impl AboutData {
             deacon_label: ABOUT_SPECIMEN.deacon_label.into(),
             priest_label: ABOUT_SPECIMEN.priest_label.into(),
             rubric: ABOUT_SPECIMEN.rubric.into(),
-            opening_versicle: ABOUT_SPECIMEN.opening_versicle.into(),
             opening_before: opening_before.into(),
             opening_after: opening_after.into(),
             opening_response: ABOUT_SPECIMEN.opening_response.into(),
@@ -860,7 +828,6 @@ impl AboutData {
             hours_heading,
             about_hours,
             horologium,
-            hours_note,
             coming_soon: presentation::COMING_SOON.into(),
             sections,
             specimen,
@@ -898,7 +865,6 @@ impl AboutData {
                     }
                 }
                 AboutCourseMonth {
-                    month,
                     name: presentation::MONTHS.get(mi).copied().unwrap_or(""),
                     href: format!("/calendar/{year:04}/{month:02}"),
                     offset_x,

@@ -29,7 +29,6 @@ pub fn day(date: Date, season: Season) -> Day {
             celebration: None,
             commemorations: Vec::new(),
             color: Color::White,
-            notes: None,
             resolution_rule: String::new(),
             occurrence_decisions: Vec::new(),
             feria_commemoration: None,
