@@ -115,9 +115,9 @@ impl Server {
         }
     }
 
-    fn handle(&self, route: Route, method: &Method, uri: &Uri, headers: &HeaderMap, body: BeaconBody) -> Response<Body> {
+    fn handle(&self, route: Route, method: &Method, uri: &Uri, headers: &HeaderMap, body: BeaconBody) -> (Response<Body>, Option<String>) {
         let raw_query = uri.query().unwrap_or("");
-        let Some(path) = unescape_path(uri.path()) else { return bad_request() };
+        let Some(path) = unescape_path(uri.path()) else { return (bad_request(), None) };
         let query = Query::parse(raw_query);
         let host = headers.get(header::HOST).and_then(|h| h.to_str().ok()).or_else(|| uri.authority().map(|a| a.as_str())).unwrap_or("");
         let site = match self.canonical.as_deref() {
@@ -131,8 +131,8 @@ impl Server {
             match route {
                 // Clients that already hold these URLs keep using them where they are.
                 Route::UsageEvent | Route::Static | Route::DayMarks => {}
-                Route::Ics => return self.ics(&query, &format!("https://{canonical}")),
-                Route::ServiceWorker => return moved::farewell_worker(),
+                Route::Ics => return (self.ics(&query, &format!("https://{canonical}")), None),
+                Route::ServiceWorker => return (moved::farewell_worker(), None),
                 Route::UsageDashboard
                 | Route::Reminders
                 | Route::Privacy
@@ -145,23 +145,22 @@ impl Server {
                 | Route::Sitemap
                 | Route::Root => {
                     let target = uri.path_and_query().map(|p| p.as_str()).unwrap_or("/");
-                    return moved::forward(canonical, method, headers, target);
+                    return (moved::forward(canonical, method, headers, target), None);
                 }
             }
         }
         // The pages answer a request for the copy the reader holds with "not modified" (see etag).
-        let page = matches!(
-            route,
-            Route::Reminders | Route::Privacy | Route::About | Route::Calendar | Route::Feast | Route::MatinsPreview | Route::Root
-        ) && (method == Method::GET || method == Method::HEAD);
+        // Preview pages carry `Cache-Control: no-store` and `X-Robots-Tag`, so they stay outside ETag caching.
+        let page = matches!(route, Route::Reminders | Route::Privacy | Route::About | Route::Calendar | Route::Feast | Route::Root)
+            && (method == Method::GET || method == Method::HEAD);
         let context = page.then(|| {
             let target = uri.path_and_query().map(|p| p.as_str()).unwrap_or("/");
             etag::context(self.version(), &site, target, headers, web_time::now_in(&self.user_location(&req)), Server::local_year())
         });
         if let Some(held) = context.as_deref().and_then(|c| etag::held_in_context(headers, c)) {
-            return etag::not_modified(&held);
+            return (etag::not_modified(&held), None);
         }
-        let mut resp = match route {
+        let resp = match route {
             Route::UsageEvent => usage::handle_event(self.usage.as_ref(), method, headers, host, self.canonical.as_deref(), body),
             Route::DayMarks => self.day_marks(method, path.trim_start_matches("/api/day-marks/")),
             Route::UsageDashboard => usage::handle_dashboard(self.usage.as_ref(), &self.pages, method, &query),
@@ -180,33 +179,8 @@ impl Server {
             Route::Sitemap => crawl::sitemap(&site, Server::local_year(), self.cache.feasts()),
             Route::Root => self.root(&req),
         };
-        if let Some(context) = context
-            && resp.status() == StatusCode::OK
-        {
-            // Composed: a copy from an earlier build with these very bytes is still the page.
-            let (parts, body) = resp.into_parts();
-            let bytes = match tokio::runtime::Handle::current().block_on(axum::body::to_bytes(body, usize::MAX)) {
-                Ok(bytes) => bytes,
-                Err(e) => return http::http_error(&format!("reading page: {e}"), StatusCode::INTERNAL_SERVER_ERROR),
-            };
-            let content = etag::content(&bytes);
-            let tag = etag::tag(&context, &content);
-            if etag::holds_content(headers, &content) {
-                // As the page would have been sent: its caching and indexing rules.
-                let mut resp = etag::not_modified(&tag);
-                for name in [header::CACHE_CONTROL, header::HeaderName::from_static("x-robots-tag")] {
-                    if let Some(value) = parts.headers.get(&name) {
-                        resp.headers_mut().insert(name, value.clone());
-                    }
-                }
-                return resp;
-            }
-            resp = Response::from_parts(parts, Body::from(bytes));
-            // The tag names the reader's cookies, so the page varies with them.
-            http::set(&mut resp, header::ETAG, &tag);
-            http::set(&mut resp, header::VARY, "Cookie");
-        }
-        resp
+        let tag_context = context.filter(|_| resp.status() == StatusCode::OK);
+        (resp, tag_context)
     }
 
     /// Composes `year`'s calendar months ahead of the first request for them.
@@ -267,14 +241,43 @@ async fn entry(server: Arc<Server>, route: Route, req: Request) -> Response<Body
     } else {
         Some(Vec::new())
     };
-    let task = tokio::task::spawn_blocking(move || server.handle(route, &parts.method, &parts.uri, &parts.headers, beacon));
-    match task.await {
-        Ok(resp) => resp,
-        Err(e) => {
-            eprintln!("request failed: {e}");
-            http::http_error("Internal server error", StatusCode::INTERNAL_SERVER_ERROR)
+    let (headers, resp, tag_context) = {
+        let task = tokio::task::spawn_blocking(move || {
+            let (resp, tag_context) = server.handle(route, &parts.method, &parts.uri, &parts.headers, beacon);
+            (parts.headers, resp, tag_context)
+        });
+        match task.await {
+            Ok(out) => out,
+            Err(e) => {
+                eprintln!("request failed: {e}");
+                return http::http_error("Internal server error", StatusCode::INTERNAL_SERVER_ERROR);
+            }
         }
+    };
+    let Some(context) = tag_context else { return resp };
+    // Composed: a copy from an earlier build with these very bytes is still the page.
+    let (parts, body) = resp.into_parts();
+    let bytes = match axum::body::to_bytes(body, usize::MAX).await {
+        Ok(bytes) => bytes,
+        Err(e) => return http::http_error(&format!("reading page: {e}"), StatusCode::INTERNAL_SERVER_ERROR),
+    };
+    let content = etag::content(&bytes);
+    let tag = etag::tag(&context, &content);
+    if etag::holds_content(&headers, &content) {
+        // As the page would have been sent: its caching and indexing rules.
+        let mut resp = etag::not_modified(&tag);
+        for name in [header::CACHE_CONTROL, header::HeaderName::from_static("x-robots-tag")] {
+            if let Some(value) = parts.headers.get(&name) {
+                resp.headers_mut().insert(name, value.clone());
+            }
+        }
+        return resp;
     }
+    let mut resp = Response::from_parts(parts, Body::from(bytes));
+    // The tag names the reader's cookies, so the page varies with them.
+    http::set(&mut resp, header::ETAG, &tag);
+    http::set(&mut resp, header::VARY, "Cookie");
+    resp
 }
 
 /// Binds `addr` before the server loads, so that connections arriving while
@@ -623,6 +626,19 @@ mod routing_tests {
         let resp = request(Method::GET, "/preview/matins/2026-11-02", Body::empty()).await;
         assert_eq!(resp.status(), StatusCode::OK);
         assert_eq!(resp.headers()["x-robots-tag"], "noindex, nofollow");
+        assert_eq!(resp.headers()[header::CACHE_CONTROL], "no-store");
+        assert!(!resp.headers().contains_key(header::ETAG), "no-store preview must not carry an ETag");
+        // Conditional GETs must never answer 304 and drop X-Robots-Tag / Cache-Control: no-store.
+        let cond = Request::builder()
+            .method(Method::GET)
+            .uri("/preview/matins/2026-11-02")
+            .header(header::IF_NONE_MATCH, "W/\"0000000000000000-0000000000000000\"")
+            .body(Body::empty())
+            .unwrap();
+        let cond_resp = test_server().router().oneshot(cond).await.unwrap();
+        assert_eq!(cond_resp.status(), StatusCode::OK);
+        assert_eq!(cond_resp.headers()["x-robots-tag"], "noindex, nofollow");
+        assert_eq!(cond_resp.headers()[header::CACHE_CONTROL], "no-store");
         let body = body_text(resp).await;
         assert!(body.contains("<meta name=\"robots\" content=\"noindex\">"), "preview must carry noindex");
         assert!(body.contains("data-usage-when=\"2026-11-02\""), "preview must emit the usage beacon's day");

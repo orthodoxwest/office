@@ -277,6 +277,77 @@ test("a deploy carries the saved fortnight over, downloading only the pages it c
   } finally { await context.close(); }
 });
 
+test("a failed precache fetch keeps earlier buckets and leaves the day unstamped until it succeeds", async ({ browser, baseURL, browserName }) => {
+  test.skip(browserName !== "chromium", "Playwright intercepts a service worker's own requests only in Chromium");
+  const context = await browser.newContext({ serviceWorkers: "allow", baseURL });
+  try {
+    const page = await context.newPage();
+    const today = await serverTodaySlug(page);
+    await page.goto(`/lauds/${today}`);
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    const stamped = () => page.evaluate(async () => {
+      const meta = await caches.open("office-meta");
+      return Boolean(await meta.match("/__precache-stamp")) && !(await meta.match("/__old-buckets"));
+    });
+    await expect.poll(stamped, { timeout: 60000 }).toBe(true);
+
+    // Clear one cached page (/about) and simulate an older bucket waiting to be dropped.
+    await page.evaluate(async () => {
+      const current = (await caches.keys()).find((name) => name.startsWith("office-") && name !== "office-meta");
+      const version = current.slice("office-".length);
+      const cache = await caches.open(current);
+      await cache.delete("/about");
+      await cache.delete("/reminders");
+      const earlier = await caches.open("office-earlier");
+      await earlier.put("/about", new Response("earlier-about"));
+      const meta = await caches.open("office-meta");
+      await meta.delete("/__precache-stamp");
+      await meta.put("/__old-buckets", new Response(JSON.stringify({ version, buckets: ["office-earlier"] })));
+    });
+
+    // Fail /about with HTTP 503 while /reminders succeeds; precache must cache /reminders,
+    // leave /__precache-stamp unwritten, and keep office-earlier intact.
+    let failAbout = true;
+    let aboutHits = 0;
+    await context.route("**/about", async (route) => {
+      aboutHits += 1;
+      if (failAbout) {
+        await route.fulfill({ status: 503, contentType: "text/plain", body: "unavailable" });
+      } else {
+        await route.continue();
+      }
+    });
+    await page.evaluate(async () => (await navigator.serviceWorker.ready).active.postMessage({ type: "precache" }));
+    await expect.poll(() => page.evaluate(async () => {
+      const current = (await caches.keys()).find((name) => name.startsWith("office-") && name !== "office-meta" && name !== "office-earlier");
+      return Boolean(await (await caches.open(current)).match("/reminders"));
+    }), { timeout: 15000 }).toBe(true);
+    await expect.poll(() => aboutHits, { timeout: 15000 }).toBeGreaterThanOrEqual(1);
+    // Asking for another top-up retries /about only if the first run finished unstamped.
+    const hitsAfterFirst = aboutHits;
+    await expect.poll(async () => {
+      await page.evaluate(async () => (await navigator.serviceWorker.ready).active.postMessage({ type: "precache" }));
+      return aboutHits;
+    }, { timeout: 15000 }).toBeGreaterThan(hitsAfterFirst);
+    expect(await page.evaluate(async () => {
+      const meta = await caches.open("office-meta");
+      return {
+        stamped: Boolean(await meta.match("/__precache-stamp")),
+        oldBucketsMeta: Boolean(await meta.match("/__old-buckets")),
+        earlierKept: await caches.has("office-earlier"),
+      };
+    })).toEqual({ stamped: false, oldBucketsMeta: true, earlierKept: true });
+
+    // Once /about recovers, the next precache completes, writes the stamp, and drops office-earlier.
+    failAbout = false;
+    await expect.poll(async () => {
+      await page.evaluate(async () => (await navigator.serviceWorker.ready).active.postMessage({ type: "precache" }));
+      return stamped();
+    }, { timeout: 15000 }).toBe(true);
+    expect(await page.evaluate(() => caches.has("office-earlier"))).toBe(false);
+  } finally { await context.close(); }
+});
+
 test("a page beyond the saved fortnight waits for a slow server, and offline answers at once", async ({ browser, baseURL, browserName }) => {
   test.skip(browserName === "webkit", "Playwright routes a service worker's own fetches only in Chromium, and its WebKit fails any navigation once context.setOffline(true) is set");
   const context = await browser.newContext({ serviceWorkers: "allow", baseURL });

@@ -3,7 +3,7 @@
 
 use std::collections::BTreeMap;
 use std::io::Read as _;
-use std::sync::Mutex;
+use std::sync::{Mutex, OnceLock};
 use std::time::Duration;
 
 use axum::body::Body;
@@ -134,7 +134,8 @@ pub fn is_bot(agent: &str) -> bool {
 }
 
 fn eastern() -> jiff::tz::TimeZone {
-    crate::web_time::zone("America/New_York").unwrap_or(jiff::tz::TimeZone::UTC)
+    static TZ: OnceLock<jiff::tz::TimeZone> = OnceLock::new();
+    TZ.get_or_init(|| crate::web_time::zone("America/New_York").unwrap_or(jiff::tz::TimeZone::UTC)).clone()
 }
 
 /// The reporting day of an instant: its civil date in America/New_York.
@@ -146,6 +147,8 @@ fn eastern_day(now: jiff::Timestamp) -> Date {
 /// The SQLite store, using a single connection.
 pub struct Store {
     conn: Mutex<Connection>,
+    /// The latest Eastern reporting day for which expired `seen` rows were pruned.
+    pruned_day: Mutex<Option<Date>>,
 }
 
 /// The longest window `daily` reads: the report's longest, and the days before it that its summary reads.
@@ -168,7 +171,20 @@ CREATE TABLE IF NOT EXISTS seen (
 );",
         )
         .map_err(|e| e.to_string())?;
-        Ok(Store { conn: Mutex::new(conn) })
+        Ok(Store { conn: Mutex::new(conn), pruned_day: Mutex::new(None) })
+    }
+
+    fn needs_prune(&self, today: Date) -> Result<bool, String> {
+        let last = self.pruned_day.lock().map_err(|e| e.to_string())?;
+        Ok(last.is_none_or(|d| today > d))
+    }
+
+    fn mark_pruned(&self, today: Date) {
+        if let Ok(mut last) = self.pruned_day.lock()
+            && last.is_none_or(|d| today > d)
+        {
+            *last = Some(today);
+        }
     }
 
     /// Counts a browser once per day for the site, the page scope, and each
@@ -182,8 +198,11 @@ CREATE TABLE IF NOT EXISTS seen (
         let day = presentation::date_slug(today);
         let hash = Sha256::digest(format!("{day}\x00{browser}").as_bytes());
         let mut conn = self.conn.lock().map_err(|e| e.to_string())?;
+        let prune = self.needs_prune(today)?;
         let tx = conn.transaction().map_err(|e| e.to_string())?;
-        tx.execute("DELETE FROM seen WHERE day < ?", [presentation::date_slug(today.add_days(-2))]).map_err(|e| e.to_string())?;
+        if prune {
+            tx.execute("DELETE FROM seen WHERE day < ?", [presentation::date_slug(today.add_days(-2))]).map_err(|e| e.to_string())?;
+        }
         let mut scopes = vec!["site"];
         if scope != "site" {
             scopes.push(scope);
@@ -255,7 +274,11 @@ CREATE TABLE IF NOT EXISTS seen (
                 }
             }
         }
-        tx.commit().map_err(|e| e.to_string())
+        tx.commit().map_err(|e| e.to_string())?;
+        if prune {
+            self.mark_pruned(today);
+        }
+        Ok(())
     }
 
     /// The first reporting day with any recorded visit. Earlier days predate
@@ -272,7 +295,10 @@ CREATE TABLE IF NOT EXISTS seen (
         }
         let today = eastern_day(now);
         let conn = self.conn.lock().map_err(|e| e.to_string())?;
-        conn.execute("DELETE FROM seen WHERE day < ?", [presentation::date_slug(today.add_days(-2))]).map_err(|e| e.to_string())?;
+        if self.needs_prune(today)? {
+            conn.execute("DELETE FROM seen WHERE day < ?", [presentation::date_slug(today.add_days(-2))]).map_err(|e| e.to_string())?;
+            self.mark_pruned(today);
+        }
         let mut result: Vec<UsageDay> =
             (0..days).map(|i| UsageDay { day: presentation::date_slug(today.add_days(-(i as i32))), ..UsageDay::default() }).collect();
         let indices: BTreeMap<String, usize> = result.iter().enumerate().map(|(i, r)| (r.day.clone(), i)).collect();
@@ -500,7 +526,6 @@ fn event_at(
         return resp;
     };
     const COOKIE: &str = "office-usage";
-    let mut resp = response(StatusCode::NO_CONTENT, Body::empty());
     let secure = if header_value(headers, "x-forwarded-proto") == "https" { "; Secure" } else { "" };
     let seen = cookie(headers, SEEN_COOKIE).as_deref() == Some("1");
     let new = cookie(headers, NEW_COOKIE).as_deref() == Some("1");
@@ -509,6 +534,20 @@ fn event_at(
     let mut dimensions = settle_periods(settle_visit(event.dimensions, seen, new), periods);
     // An app's build, from its header: counted beside the beacon's words, never one of them.
     dimensions.extend(build_scope(&dimensions, header_value(headers, BUILD_HEADER)));
+    // The identifier lasts the reporting day and no longer, as the apps' does: it is set, or an
+    // older month-long one cut short, to lapse at New York's midnight, so a browser sends
+    // nothing that links one day to another.
+    let held = cookie(headers, COOKIE).filter(|id| valid_browser_id(id));
+    let id = match held.clone().or_else(random_id) {
+        Some(id) => id,
+        None => return with_usage_headers(response(StatusCode::SERVICE_UNAVAILABLE, Body::empty())),
+    };
+    // Record before emitting any cookies: if storage fails, none of the flags claiming the browser
+    // was counted (office-seen, office-new, period flags, or a new id) are sent.
+    if store.record(now, &id, &event.scope, &dimensions).is_err() {
+        return with_usage_headers(response(StatusCode::SERVICE_UNAVAILABLE, Body::empty()));
+    }
+    let mut resp = response(StatusCode::NO_CONTENT, Body::empty());
     // Only a browser sends an Origin; the apps keep their own first day and take no cookies.
     if !origin.is_empty() {
         let mut flags = vec![format!("{SEEN_COOKIE}=1; Path=/api/usage; Max-Age=34560000; HttpOnly{secure}; SameSite=Strict")];
@@ -530,28 +569,11 @@ fn event_at(
             }
         }
     }
-    // The identifier lasts the reporting day and no longer, as the apps' does: it is set, or an
-    // older month-long one cut short, to lapse at New York's midnight, so a browser sends
-    // nothing that links one day to another.
-    let held = cookie(headers, COOKIE).filter(|id| valid_browser_id(id));
-    let id = match held.clone().or_else(random_id) {
-        Some(id) => id,
-        None => return with_usage_headers(response(StatusCode::SERVICE_UNAVAILABLE, Body::empty())),
-    };
     if held.is_none() || !origin.is_empty() {
         let value = format!("{COOKIE}={id}; Path=/api/usage; Max-Age={}; HttpOnly{secure}; SameSite=Strict", until_midnight(now));
         if let Ok(v) = header::HeaderValue::from_str(&value) {
             resp.headers_mut().append(header::SET_COOKIE, v);
         }
-    }
-    if store.record(now, &id, &event.scope, &dimensions).is_err() {
-        let mut failed = response(StatusCode::SERVICE_UNAVAILABLE, Body::empty());
-        // A period's flags say the browser was counted in it, and it was not.
-        let period = |c: &header::HeaderValue| PERIOD_COOKIES.iter().any(|(_, name, _)| c.as_bytes().starts_with(name.as_bytes()));
-        for c in resp.headers().get_all(header::SET_COOKIE).iter().filter(|c| !period(c)) {
-            failed.headers_mut().append(header::SET_COOKIE, c.clone());
-        }
-        return with_usage_headers(failed);
     }
     advertise(&mut resp, canonical);
     with_usage_headers(resp)
@@ -1159,6 +1181,29 @@ mod tests {
         assert_eq!(settle_visit(first.clone(), true, false), dims(&["visit:returning", "client:browser"]));
         assert_eq!(settle_visit(first.clone(), true, true), first);
         assert_eq!(settle_visit(first.clone(), false, false), first);
+    }
+
+    #[test]
+    fn failed_storage_emits_no_counting_cookies() {
+        let db = TempDb::new("storage-failure");
+        let store = db.open();
+        store.conn.lock().unwrap().execute("DROP TABLE totals", []).unwrap();
+        let mut headers = HeaderMap::new();
+        headers.insert("x-office-usage", "1".parse().unwrap());
+        headers.insert(header::ORIGIN, "https://office.example".parse().unwrap());
+        headers.insert("x-forwarded-proto", "https".parse().unwrap());
+        headers.insert(header::USER_AGENT, "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) Safari/604.1".parse().unwrap());
+        let resp = event_at(
+            eastern_at(2026, 11, 11, 21, 0),
+            Some(&store),
+            &Method::POST,
+            &headers,
+            "office.example",
+            None,
+            Some(b"site visit:first week:first month:first client:browser".to_vec()),
+        );
+        assert_eq!(resp.status(), StatusCode::SERVICE_UNAVAILABLE);
+        assert_eq!(resp.headers().get_all(header::SET_COOKIE).iter().count(), 0, "503 must not emit Set-Cookie headers");
     }
 
     #[test]

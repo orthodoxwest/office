@@ -130,10 +130,8 @@ fn fold_line(out: &mut String, line: &str) {
 
 /// The external base URL of a request, honoring the proxy's X-Forwarded-Proto.
 pub fn base_url(headers: &HeaderMap, host: &str) -> String {
-    let scheme = match header_value(headers, "x-forwarded-proto") {
-        "" => "http",
-        s => s,
-    };
+    let first = header_value(headers, "x-forwarded-proto").split(',').next().map(str::trim).unwrap_or("");
+    let scheme = if first.eq_ignore_ascii_case("https") { "https" } else { "http" };
     format!("{scheme}://{host}")
 }
 
@@ -158,12 +156,20 @@ impl Server {
         // Civil dates, so a missing local clock time cannot move a date.
         let local = now.to_zoned_datetime(cfg.tz.clone());
         let start = calendar::Date::new(i32::from(local.year()), i32::from(local.month()), i32::from(local.day()));
+        let mut cached: Option<(i32, std::sync::Arc<crate::cache::YearEntry>)> = None;
         for i in 0..cfg.horizon {
             let date = start.add_days(i as i32);
             if !cfg.days[date.weekday().number() as usize] {
                 continue;
             }
-            let entry = self.cache.get(date.year())?;
+            let year = date.year();
+            let entry = match &cached {
+                Some((y, e)) if *y == year => e,
+                _ => {
+                    cached = Some((year, self.cache.get(year)?));
+                    &cached.as_ref().expect("just populated").1
+                }
+            };
             let Some(day) = entry.days.get(date.ordinal() as usize - 1) else { continue };
             let slug = date_slug(date);
             let desc = reminder_description(day);
@@ -293,6 +299,27 @@ mod tests {
         let body = ics("compline=21:00&horizon=10", at(&TimeZone::UTC, 2026, 12, 28, 12, 0));
         assert!(body.contains("UID:compline-2027-01-03@awrv-office"));
         assert_eq!(body.matches("BEGIN:VEVENT").count(), 10);
+    }
+
+    #[test]
+    fn base_url_accepts_only_http_or_https_from_forwarded_proto() {
+        for (proto, want) in [
+            (None, "http://office.example"),
+            (Some(""), "http://office.example"),
+            (Some("http"), "http://office.example"),
+            (Some("https"), "https://office.example"),
+            (Some("HTTPS"), "https://office.example"),
+            (Some("https, http"), "https://office.example"),
+            (Some("http, https"), "http://office.example"),
+            (Some("javascript"), "http://office.example"),
+            (Some("https://evil.example"), "http://office.example"),
+        ] {
+            let mut headers = HeaderMap::new();
+            if let Some(p) = proto {
+                headers.insert("x-forwarded-proto", p.parse().unwrap());
+            }
+            assert_eq!(base_url(&headers, "office.example"), want, "{proto:?}");
+        }
     }
 
     #[test]

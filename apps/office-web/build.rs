@@ -21,8 +21,10 @@ fn walk(dir: &Path, rel: &str, files: &mut Vec<(String, PathBuf)>) {
         let path = entry.path();
         let child = format!("{rel}/{name}");
         if path.is_dir() {
+            println!("cargo:rerun-if-changed={}", path.display());
             walk(&path, &child, files);
         } else {
+            println!("cargo:rerun-if-changed={}", path.display());
             files.push((child, path));
         }
     }
