@@ -15491,9 +15491,20 @@ body.page-home::before {
   visibility: visible;
 }
 
-.page-home .home-vault-ground,
-.page-home .home-glow {
+/* The clip extends above the point of the arch. Keep the washes in the
+   same coordinates as the star field and the native canvases beneath it. */
+.page-home .home-vault > :is(.home-vault-ground, .home-glow) {
+  top: var(--arch-lift);
+  left: -5px;
+  right: -5px;
   opacity: 0;
+}
+
+/* Keep the filtered stone and stencil layers out of the per-frame repaint. */
+:root.crown-on::before,
+:root.crown-on body.page-home::before,
+.page-home .crown-on :is(.home-arch, .home-arch-fill, .home-lining, .home-sky, .home-vault, .home-glow) {
+  will-change: opacity;
 }
 
 .page-home .crown-on .home-sky {
@@ -15509,6 +15520,9 @@ body.page-home::before {
   content: "";
   position: absolute;
   inset: 0;
+  top: calc(-1 * var(--arch-lift));
+  left: 5px;
+  right: 5px;
   background: url("sky-wash.jpg") center top / max(100%, 23rem) auto repeat-y;
   mix-blend-mode: soft-light;
   opacity: 0.46;

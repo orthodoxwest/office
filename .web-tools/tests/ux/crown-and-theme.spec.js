@@ -187,8 +187,7 @@ for (const dir of ["dusk", "dawn"]) {
       const hero = document.querySelector(".home-hero");
       const glow = hero.querySelector(".home-glow");
       const sky = hero.querySelector(".home-vault-ground");
-      const colours = new Set(), strengths = new Set();
-      let first, last, gap = 0;
+      let first, last, lastPaint, previous, gap = 0, paintGap = 0;
       button.click();
       return new Promise((resolve) => {
         const watch = (now) => {
@@ -196,11 +195,19 @@ for (const dir of ["dusk", "dawn"]) {
           gap = Math.max(gap, now - (last ?? now));
           last = now;
           if (!hero.classList.contains("crown-on")) {
-            resolve({ elapsed: now - first, gap, sky: colours.size, glow: strengths.size });
+            resolve({ elapsed: now - first, gap, paintGap });
             return;
           }
-          colours.add(sky.style.backgroundImage);
-          strengths.add(glow.style.opacity);
+          // Count time between visible changes, including the first colour.
+          // The CI browser shares its renderer with three other pages, so
+          // it may present different numbers of frames over the same interval.
+          const paint = sky.style.backgroundImage + glow.style.opacity;
+          if (previous !== paint) {
+            previous = paint;
+            lastPaint = now;
+          } else {
+            paintGap = Math.max(paintGap, now - lastPaint);
+          }
           requestAnimationFrame(watch);
         };
         requestAnimationFrame(watch);
@@ -210,8 +217,7 @@ for (const dir of ["dusk", "dawn"]) {
     expect(result.elapsed).toBeGreaterThanOrEqual(DURATION[dir] - 50);
     expect(result.elapsed).toBeLessThan(DURATION[dir] + 1000);
     expect(result.gap).toBeLessThan(2000);
-    expect(result.sky).toBeGreaterThan(30);
-    expect(result.glow).toBeGreaterThan(30);
+    expect(result.paintGap).toBeLessThan(1000);
     await crownAtRest(page);
   });
 }
@@ -230,6 +236,31 @@ test("a second tap while the crown plays is kept and plays the way back", async 
   await crownAtRest(page);
   expect(await crownState(page)).toEqual({ look: null, stored: "default", label: "Switch to Apse", pressed: "default" });
 });
+
+for (const dir of ["dawn", "dusk"]) {
+  test(`the feast return link and browser bars follow the room during ${dir}`, async ({ page }) => {
+    const link = page.locator(".from-feast");
+    const bars = () => page.locator('meta[name="theme-color"]').evaluateAll((tags) => tags.map((m) => m.content));
+    const ink = () => link.evaluate((el) => getComputedStyle(el).color);
+    let initialInk, initialBars;
+    const seek = await holdCrown(page, dir, {
+      date: "2026-02-27", from: "st-raphael-of-brooklyn",
+      beforeTap: async () => {
+        await expect(link).toBeVisible();
+        initialInk = await ink();
+        initialBars = await bars();
+      },
+    });
+    await seek(2000);
+    expect(await ink()).toBe(initialInk);
+    expect(await bars()).toEqual(initialBars);
+    await seek(9000);
+    expect(await ink()).not.toBe(initialInk);
+    expect(await bars()).not.toEqual(initialBars);
+    await link.click();
+    await expect(page).toHaveURL(/\/feast\/st-raphael-of-brooklyn$/);
+  });
+}
 
 test("Pray tapped while the crown plays opens the hour at once", async ({ page }) => {
   const tap = await openCrown(page, { hurry: false });
@@ -334,8 +365,17 @@ for (const dir of ["dusk", "dawn"]) {
       wall: { x: 0, y: H - 26, width: W, height: 22 },
     };
     const series = { arch: [], horizon: [], wall: [], card: [] }, ink = [];
+    const colours = new Set(), strengths = new Set();
     for (let at = 0; at <= DURATION[dir]; at += SAMPLE) {
       if (at) await seek(at);
+      if (at < DURATION[dir]) {
+        const [sky, glow] = await page.evaluate(() => [
+          document.querySelector(".home-vault-ground").style.backgroundImage,
+          document.querySelector(".home-glow").style.opacity,
+        ]);
+        colours.add(sky);
+        strengths.add(glow);
+      }
       const img = pixels(await page.screenshot());
       const scale = img.width / W;
       for (const [name, box] of Object.entries(boxes)) {
@@ -351,6 +391,9 @@ for (const dir of ["dusk", "dawn"]) {
     const kept = testInfo.outputPath("crown-light.json");
     fs.writeFileSync(kept, JSON.stringify({ sampleMs: SAMPLE, series, ink }));
     await testInfo.attach("crown-light.json", { path: kept, contentType: "application/json" });
+    // Compare the number of distinct colours at a fixed sampling cadence.
+    expect(colours.size).toBeGreaterThan(30);
+    expect(strengths.size).toBeGreaterThan(30);
     const sign = dir === "dusk" ? -1 : 1;
     for (const [name, values] of Object.entries(series)) {
       const f = lightTravel(values, sign);

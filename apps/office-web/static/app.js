@@ -871,14 +871,14 @@ function plainClickOpensHere(e, link) {
   };
 
   // Paint the DOM for a choice without writing localStorage.
-  var paintThemeChoice = function (choice) {
+  var paintThemeChoice = function (choice, holdBars) {
     choice = normalizeThemeChoice(choice) || "default";
     if (choice === "light" || choice === "dark") {
       document.documentElement.setAttribute("data-theme", choice);
     } else {
       document.documentElement.removeAttribute("data-theme");
     }
-    syncThemeColorMeta();
+    if (!holdBars) syncThemeColorMeta();
     document.querySelectorAll(".theme-option[data-theme-choice]").forEach(function (btn) {
       var on = btn.getAttribute("data-theme-choice") === choice;
       btn.setAttribute("aria-pressed", on ? "true" : "false");
@@ -4503,7 +4503,6 @@ function plainClickOpensHere(e, link) {
     var cross = hero.querySelector(".home-crown");
     var arch = hero.querySelector(".home-arch");
     var sky = hero.querySelector(".home-sky");
-    var vault = hero.querySelector(".home-vault");
     var ground = hero.querySelector(".home-vault-ground");
     var glow = hero.querySelector(".home-glow");
     var stars = hero.querySelector(".home-vault-stars");
@@ -4666,6 +4665,11 @@ function plainClickOpensHere(e, link) {
       var f = sample(p, ms);
       var incoming = p.dusk ? 1 - f.daylight : f.daylight;
       var ink = p.dusk ? 1 - f.ink : f.ink;
+      // Match the phones: change the browser bars as the room's ink turns.
+      if (!p.barsChanged && ink >= 0.5) {
+        syncThemeColorMeta();
+        p.barsChanged = true;
+      }
       ground.style.backgroundImage = "linear-gradient(" + f.sky.join(",") + ")";
       ground.style.opacity = f.opacity;
       glow.style.opacity = f.glow;
@@ -4712,6 +4716,7 @@ function plainClickOpensHere(e, link) {
       if (!p) return;
       playing = null;
       cancelAnimationFrame(p.frame);
+      if (!p.barsChanged) syncThemeColorMeta();
       p.observer.disconnect();
       p.layers.forEach(function (layer) { layer.node.remove(); });
       p.gold.remove();
@@ -4749,9 +4754,9 @@ function plainClickOpensHere(e, link) {
         rows: rows, index: 0, end: rows[rows.length - 1][0], layers: [], undo: [],
       };
       room(p);
-      var box = vault.getBoundingClientRect();
+      var box = ground.getBoundingClientRect();
       var head = hero.querySelector(".home-day-head");
-      var words = document.querySelectorAll(".site-header, .site-header a, .site-header summary, .home-day-head *, .home-prayer-card :is(a, h3, span), .home-date-nav summary, .home-day-meta *, footer, footer a");
+      var words = document.querySelectorAll(".site-header, .site-header a, .site-header summary, .from-feast, .home-day-head *, .home-prayer-card :is(a, h3, span), .home-date-nav summary, .home-day-meta *, footer, footer a");
       p.inks = Array.from(words).filter(function (el) {
         return el.getClientRects().length && !el.closest(".sr-only, h2, svg") &&
           Array.from(el.childNodes).some(function (n) { return n.nodeType === 3 && n.nodeValue.trim(); });
@@ -4778,7 +4783,7 @@ function plainClickOpensHere(e, link) {
       if (!p.dusk) night();
       root.classList.add("crown-on", "crown-" + dir);
       writeStoredTheme(choice);
-      paintThemeChoice(choice);
+      paintThemeChoice(choice, true);
       if (p.dusk) night();
       p.inks.forEach(function (word) { word.next = getComputedStyle(word.el).color; keep(p, word.el, "color"); });
       p.colors.forEach(function (item) {

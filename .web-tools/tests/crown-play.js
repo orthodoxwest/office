@@ -8,8 +8,10 @@ export const DURATION = { dawn: 13_000, dusk: 14_400 };
 // Drive only the crown's next frame. The browser keeps its own clock for
 // layout, painting, input and any unrelated animation. A large seek models
 // a missed frame: the entire scene must catch up on that single callback.
-export async function holdCrown(page, dir, { date = testDate, beforeTap } = {}) {
-  await openDatedPage(page, `/?date=${date}`, dir === "dusk" ? "light" : "dark");
+export async function holdCrown(page, dir, { date = testDate, from, beforeTap } = {}) {
+  const params = new URLSearchParams({ date });
+  if (from) params.set("from", from);
+  await openDatedPage(page, `/?${params}`, dir === "dusk" ? "light" : "dark");
   await page.waitForFunction(() => !document.documentElement.matches(".wall-first, .wall-coat"));
   const tap = page.locator(".home-crown-tap");
   await expect(tap).toBeVisible();
