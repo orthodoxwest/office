@@ -469,12 +469,19 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
                 elements: vec![canticle_element(TE_DEUM, t)],
             });
         }
-        let mut gospel_elems = Vec::new();
+        // Breviary p. 23 puts the clergy greeting before the Gospel, without
+        // the private substitute used for the ordinary closing greeting.
+        let mut greeting = plain_element(ElementType::Versicle, GREETING_CLERGY, t);
+        greeting.leader_slot = "matins-gospel-greeting".into();
+        let mut gospel_elems = vec![greeting];
         if let Some(g) = &gospel
             && !t.get(&g.key).is_empty()
         {
             let kind_word = if g.is_beginning { "Beginning" } else { "Continuation" };
-            let announce = format!("V. The {kind_word} of the holy Gospel according to {}.\nR. Glory be to thee, O Lord.", g.evangelist);
+            let announce = format!(
+                "V. The {kind_word} of the holy Gospel according to {}.\nR. Glory be to thee, O Lord.",
+                breviary_name(g.evangelist)
+            );
             let mut ann = OfficeElement::new(ElementType::Versicle, announce);
             ann.slot_ref = "gospel-announcement".to_string();
             gospel_elems.push(ann);
@@ -1218,6 +1225,16 @@ fn append_lessons_or_blessings(
         let numeral = roman.to_uppercase();
         if has_lesson {
             found_any = true;
+            // Breviary p. 100. A Gospel citation opens a homily, even in a
+            // three-lesson office or when Christmas has four distinct homilies.
+            if let Some(gospel) = crate::lectionary::GospelCitation::of_text(&lesson_text) {
+                let mut announcement = OfficeElement::new(
+                    ElementType::Prayer,
+                    format!("The Lesson from the Holy Gospel according to {}.", breviary_name(gospel.evangelist)),
+                );
+                announcement.slot_ref = "homily-announcement".into();
+                elems.push(announcement);
+            }
             elems.push(lesson_element_numbered(&lesson_text, &lesson_src, roman));
         } else {
             first_placeholder.get_or_insert(elems.len());
@@ -1263,6 +1280,11 @@ fn numbered_rubric(reference: &str, numeral: &str, t: &OfficeTexts) -> OfficeEle
     let mut e = plain_element(ElementType::Rubric, reference, t);
     e.text = e.text.replacen(" N", &format!(" {numeral}"), 1);
     e
+}
+
+/// Print the Breviary's "S." as in the attributions, leaving the lectionary's names intact.
+fn breviary_name(evangelist: &str) -> String {
+    evangelist.replacen("St. ", "S. ", 1)
 }
 
 fn lesson_element_numbered(text: &str, reference: &str, roman: &str) -> OfficeElement {

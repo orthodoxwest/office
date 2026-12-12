@@ -56,7 +56,7 @@ pub fn leader_sections(forms: &[(PrayerForm, &OfficeHour)]) -> Result<Vec<Leader
                 }
                 let start = positions[fi];
                 let slot_here = start < s.elements.len() && s.elements[start].leader_slot == first.leader_slot;
-                if fi == 0 && first.leader_slot == "greeting" && !slot_here {
+                if fi == 0 && matches!(first.leader_slot.as_str(), "greeting" | "matins-gospel-greeting") && !slot_here {
                     groups.push(&[]);
                     continue;
                 }
