@@ -1918,6 +1918,14 @@ fn own_nocturn_antiphons(day: &Day, festal: bool, first_psalm: usize, ants: &[(&
     ants.iter()
         .map(|&(common, count)| {
             let own = if festal { lookup_matins_proper_key(day, &format!("matins-antiphon-{psalm}"), t) } else { None };
+            // The Common of Our Lady changes Ant. 11 for Advent and
+            // the Annunciation (Breviary p. 116*). A proper still wins.
+            let common =
+                if common == "ordinary/matins/common-bvm-ant-11" && (day.season == Season::Advent || day.celebration_is("annunciation")) {
+                    "ordinary/matins/common-bvm-ant-11-advent"
+                } else {
+                    common
+                };
             psalm += count;
             (own.unwrap_or_else(|| common.to_string()), count)
         })
@@ -2572,6 +2580,7 @@ pub fn required_keys() -> Vec<String> {
         "ordinary/matins/nocturn-2-antiphon-3-friday-festal",
         "ordinary/matins/nocturn-2-versicle-sunday",
         "ordinary/matins/nocturn-3-versicle-sunday",
+        "ordinary/matins/common-bvm-ant-11-advent",
         "ordinary/matins/nocturn-3-antiphon-advent",
         "ordinary/matins/nocturn-3-antiphon-sunday-septuagesima",
         "ordinary/matins/nocturn-2-chapter",

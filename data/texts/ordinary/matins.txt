@@ -2266,6 +2266,10 @@ Vouchsafe that I may praise thee, * O holy Virgin: give me strength against thin
 # SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 116*
 After Childbearing, * O Virgin, thou didst remain inviolate; intercede for us, O Mother of God.
 
+[common-bvm-ant-11-advent]
+# SOURCE: St. Benedict Breviary.pdf, p. 116* (In Advent, & on the Feast of the Annunciation)
+The Angel of the Lord * announced unto Mary, and she conceived by the Holy Ghost.
+
 [common-bvm-ant-12]
 # SOURCE: King James Version (Song of Solomon 6:11); St. Benedict Breviary p. 116*
 I went down * into the garden of nuts to see the fruits of the valley, and whether the vine flourished and the pomegranates budded, alleluia.

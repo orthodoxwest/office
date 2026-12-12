@@ -2302,7 +2302,9 @@ fn conception_uses_the_supplemental_with_the_common_of_our_lady() {
         assert_eq!(refs(d, ElementType::Hymn), [own("hymn-matins"), "ordinary/matins/te-decet-laus".to_string()], "{d}");
         let ants = refs(d, ElementType::Antiphon);
         for n in 1..=12 {
-            assert_eq!(ants.iter().filter(|a| **a == format!("ordinary/matins/common-bvm-ant-{n}")).count(), 2, "{d}: antiphon {n}");
+            let variant = if n == 11 { "-advent" } else { "" };
+            let key = format!("ordinary/matins/common-bvm-ant-{n}{variant}");
+            assert_eq!(ants.iter().filter(|a| **a == key).count(), 2, "{d}: antiphon {n}");
         }
         assert_eq!(ants.iter().filter(|a| **a == own("nocturn-3-antiphon")).count(), 2, "{d}");
         let versicles = refs(d, ElementType::Versicle);
@@ -2312,6 +2314,8 @@ fn conception_uses_the_supplemental_with_the_common_of_our_lady() {
         let psalms = refs(d, ElementType::Psalm);
         assert!(psalms.contains(&"psalms/008".to_string()) && psalms.contains(&"psalms/087".to_string()), "{d}: {psalms:?}");
     }
+    assert!(refs(Date::new(2026, 3, 25), ElementType::Antiphon).iter().any(|a| a == "ordinary/matins/common-bvm-ant-11-advent"));
+    assert!(refs(Date::new(2026, 9, 8), ElementType::Antiphon).iter().any(|a| a == "ordinary/matins/common-bvm-ant-11"));
     for date in [Date::new(2026, 12, 8), Date::new(2030, 12, 9)] {
         let h = compose(date, PrayerForm::Private).unwrap();
         assert!(kinds(&h, ElementType::Invitatory)[0].text.contains("Let us celebrate the Conception"));
