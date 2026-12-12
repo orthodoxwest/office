@@ -1,1 +1,0 @@
-The menu marks the day and night themes with the sun and moon. The date picker now spells out the first three letters of each weekday, and feast search fits more dates on screen.
