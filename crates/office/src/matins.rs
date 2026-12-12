@@ -832,6 +832,19 @@ fn epiphany_feria(day: &Day) -> Option<EpiphanyFeria> {
     Some(EpiphanyFeria { first, second, avoid_versicle })
 }
 
+// The 2026 ordo (Dec 29) specifies the homily on pp. 186–187, with the
+// divisions and responsories of p. 182. The actual Sunday uses the Supplement.
+const NATIVITY_WEEKDAY_LESSON_II: &str = "proper/nativity-sunday-within-octave/book-lesson-x";
+const NATIVITY_WEEKDAY_CONTINUATION: &str = "proper/nativity-sunday-within-octave/book-lesson-xi";
+const NATIVITY_WEEKDAY_SLOTS: &[(&str, &str)] = &[
+    ("lesson-i", "proper/nativity-sunday-within-octave/book-lesson-ix"),
+    ("lesson-ii", NATIVITY_WEEKDAY_LESSON_II),
+    ("lesson-iii", "proper/nativity-sunday-within-octave/book-lesson-xii"),
+    ("responsory-i", "proper/nativity-sunday-within-octave/responsory-x"),
+    ("responsory-ii", "proper/nativity-sunday-within-octave/responsory-xi"),
+    ("responsory-iii", "proper/nativity-sunday-within-octave/responsory-xii"),
+];
+
 /// A Matins lesson or responsory slot (`lesson-i`..`lesson-xii`, `responsory-i`..`responsory-xii`),
 /// by tier: the feast's own Proper (its ProperID, Paschal and redirect forms), then the Common of
 /// Saints (its Paschal form in Eastertide; "N." is the saint's name), then the season's weekday
@@ -840,6 +853,29 @@ fn epiphany_feria(day: &Day) -> Option<EpiphanyFeria> {
 /// A tier holding `@omit` ends the search, so a lower tier never fills what a higher one omits.
 /// Empty when no tier has the slot.
 pub(crate) fn resolve_matins_slot(day: &Day, slot: &str, t: &OfficeTexts) -> (String, String) {
+    if crate::lectionary::is_weekday_nativity_sunday(day)
+        && let Some(&(_, key)) = NATIVITY_WEEKDAY_SLOTS.iter().find(|&&(name, _)| name == slot)
+    {
+        let mut text = t.get(key).to_string();
+        if key == NATIVITY_WEEKDAY_LESSON_II {
+            text.push_str("\n\n");
+            text.push_str(t.get(NATIVITY_WEEKDAY_CONTINUATION));
+        }
+        return (text, key.to_string());
+    }
+    if crate::lectionary::sylvester_resumes_romans(day) && matches!(slot, "lesson-i" | "lesson-ii" | "responsory-i" | "responsory-ii") {
+        let key = format!("proper/nativity-sunday-within-octave/{slot}");
+        return (t.get(&key).to_string(), key);
+    }
+    // The occurring Scripture goes with its own responsories, with the Gloria
+    // reserved for the fourth on a XII-lesson feast (Breviary pp. 104–105, 682).
+    if matches!(slot, "responsory-i" | "responsory-ii" | "responsory-iii" | "responsory-iv")
+        && let Some((week, _)) = crate::lectionary::advent_festal_feria(day)
+    {
+        let form = if matches!(slot, "responsory-iii" | "responsory-iv") { "-festal" } else { "" };
+        let key = format!("proper/{week}/{slot}{form}-{}", day.civil_weekday_name());
+        return (t.get(&key).to_string(), key);
+    }
     // The octave's three responsories run by weekday pair, ahead of the
     // parent feast's twelve (St. Benedict Breviary pp. 228–229).
     if slot.starts_with("responsory-") && epiphany_feria(day).is_some() {
@@ -1168,13 +1204,21 @@ fn numbered_rubric(reference: &str, numeral: &str, t: &OfficeTexts) -> OfficeEle
 }
 
 fn lesson_element_numbered(text: &str, reference: &str, roman: &str) -> OfficeElement {
-    let (cite, body) = extract_chapter_ref(text);
+    let (cite, mut body) = extract_chapter_ref(text);
+    // The KJV marks the divine name with capitals. Keep the KJV source intact and
+    // use the Breviary’s casing in the Scripture lessons (e.g. Advent I, pp. 97–98).
+    if reference.starts_with("scripture/") && body.contains("LORD") {
+        body = body.replace("LORD", "Lord");
+    }
     let mut e = OfficeElement::new(ElementType::Lesson, body);
     e.label = format!("Lesson {}", roman.to_uppercase());
     e.incipit = cite;
     e.slot_ref = format!("lesson-{roman}");
     e.source_ref = reference.to_string();
     e.source_refs = vec![reference.to_string()];
+    if reference == NATIVITY_WEEKDAY_LESSON_II {
+        e.source_refs.push(NATIVITY_WEEKDAY_CONTINUATION.to_string());
+    }
     e
 }
 
@@ -1939,7 +1983,8 @@ const BVM_BLESSINGS: [&str; 3] = [
 ///   xii.
 fn three_lesson_blessings(day: &Day, wd: Weekday) -> [&'static str; 3] {
     if let Some(c) = day.celebration.as_deref() {
-        let homily = (day.season == Season::Epiphany && traits::is_anticipated_sunday(c))
+        let homily = crate::lectionary::is_weekday_nativity_sunday(day)
+            || (day.season == Season::Epiphany && traits::is_anticipated_sunday(c))
             || traits::is_vigil(c)
             || traits::is_ember_day(c)
             || traits::is_rogation_day(c)
@@ -2458,6 +2503,17 @@ pub fn required_keys() -> Vec<String> {
         // The Breviary gives no March reading.
         if month != 3 {
             add(&format!("proper/saturday-office-bvm/lesson-iii-{month:02}"));
+        }
+    }
+    for &(_, key) in NATIVITY_WEEKDAY_SLOTS {
+        add(key);
+    }
+    add(NATIVITY_WEEKDAY_CONTINUATION);
+    add("proper/nativity-sunday-within-octave/responsory-i");
+    add("proper/nativity-sunday-within-octave/responsory-ii");
+    for &(week, wd, _) in crate::lectionary::ADVENT_FESTAL_FERIAS {
+        for slot in ["responsory-i", "responsory-ii", "responsory-iii-festal", "responsory-iv-festal"] {
+            add(&format!("proper/{week}/{slot}-{}", weekday_slug(wd)));
         }
     }
     for p in FESTAL_PSALMODY.iter().map(|&(_, p)| p).chain(COMMON_PSALMODY.iter().map(|&(_, p)| p)) {

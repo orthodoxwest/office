@@ -55,8 +55,8 @@ pub struct ScriptureAppointment {
     pub cycle: ScriptureCycle,
     /// Human-readable book name (e.g. "The Book of the Prophet Isaiah").
     pub book: &'static str,
-    /// Corpus prefix under `data/texts/scripture/` whose `-i`..`-iv` keys supply
-    /// the KJV lessons when present (e.g. `"scripture/initia/advent-1"`).
+    /// Corpus prefix whose `-i`..`-iv` keys supply Scripture when appointed.
+    /// Homilies in place of the occurring Scripture are resolved as proper lessons.
     pub corpus_prefix: Option<&'static str>,
     /// Whether this Sunday (or transferred weekday) opens a new book (*initium*).
     pub is_initium: bool,
@@ -124,12 +124,18 @@ const PROPER_NOCTURN_1_SCRIPTURE: &[(&[&str], Option<ScriptureCycle>, &str, &str
     (&["ascension"], Some(ScriptureCycle::Paschaltide), "The Acts of the Apostles", "scripture/initia/ascension"),
     (&["pentecost"], Some(ScriptureCycle::Paschaltide), "The Acts of the Apostles", "scripture/initia/pentecost-sunday"),
     (&["trinity-sunday"], Some(ScriptureCycle::Kings), "The Book of the Prophet Isaiah", "scripture/initia/trinity-sunday"),
+    (&["circumcision"], Some(ScriptureCycle::Christmas), "The Epistle of St. Paul to the Romans", "scripture/propers/circumcision"),
     (
-        &["circumcision", "nativity-sunday-within-octave"],
+        &["nativity-sunday-within-octave"],
         Some(ScriptureCycle::Christmas),
         "The Epistle of St. Paul to the Romans",
-        "scripture/propers/circumcision",
+        "proper/nativity-sunday-within-octave/lesson",
     ),
+    // S. Maurus borrows only S. Benedict’s Scripture. His responsories are of a Confessor (p. 696).
+    (&["st-maurus"], None, "The Book of Ecclesiasticus", "proper/st-benedict/lesson"),
+    // These propers name another Common for the lessons alone (pp. 935, 993).
+    (&["st-lawrence"], None, "The Book of Ecclesiasticus", "scripture/commons/virgin-martyr"),
+    (&["st-jerome"], None, "The Book of Ecclesiasticus", "scripture/commons/confessor-doctor"),
     (&["holy-name-jesus"], Some(ScriptureCycle::Christmas), "The Acts of the Apostles", "scripture/propers/holy-name-jesus"),
     (&["epiphany-octave-day"], Some(ScriptureCycle::Epiphany), "The Book of the Prophet Isaiah", "scripture/propers/epiphany-octave-day"),
     (
@@ -139,7 +145,8 @@ const PROPER_NOCTURN_1_SCRIPTURE: &[(&[&str], Option<ScriptureCycle>, &str, &str
         "scripture/propers/corpus-christi",
     ),
     (
-        &["nativity-john-baptist", "nativity-john-baptist-octave-day"],
+        // The Beheading repeats the June 24 lessons with its own responsories (p. 965).
+        &["nativity-john-baptist", "nativity-john-baptist-octave-day", "beheading-john-baptist"],
         None,
         "The Book of the Prophet Jeremiah",
         "scripture/propers/nativity-john-baptist",
@@ -158,15 +165,17 @@ const PROPER_NOCTURN_1_SCRIPTURE: &[(&[&str], Option<ScriptureCycle>, &str, &str
 const COMMON_NOCTURN_1_SCRIPTURE: &[(&[Category], &str, &str)] = &[
     (&[Category::Apostle], "The First Epistle of St. Paul to the Corinthians", "scripture/commons/apostle"),
     (&[Category::Evangelist], "The Book of the Prophet Ezekiel", "scripture/commons/evangelist"),
-    (&[Category::Martyr, Category::BishopMartyr], "The Book of Wisdom", "scripture/commons/martyr"),
-    (&[Category::Martyrs], "The Epistle of St. Paul to the Romans", "scripture/commons/martyrs"),
-    (&[Category::ConfessorBishop], "The First Epistle of St. Paul to Timothy", "scripture/commons/confessor-bishop"),
+    // A single martyr who was not a bishop takes the lessons of Many Martyrs (p. 44*).
+    (&[Category::BishopMartyr], "The Acts of the Apostles", "scripture/commons/martyr"),
+    (&[Category::Martyr, Category::Martyrs], "The Epistle of St. Paul to the Romans", "scripture/commons/martyrs"),
+    (&[Category::ConfessorBishop], "The Epistles of St. Paul to Timothy and Titus", "scripture/commons/confessor-bishop"),
     (&[Category::ConfessorDoctor], "The Book of Ecclesiasticus", "scripture/commons/confessor-doctor"),
-    (&[Category::Confessor], "The Book of Wisdom", "scripture/commons/confessor"),
-    (&[Category::Virgin, Category::VirginMartyr], "The First Epistle of St. Paul to the Corinthians", "scripture/commons/virgin"),
+    (&[Category::Confessor], "The Book of Ecclesiasticus", "scripture/commons/confessor"),
+    (&[Category::VirginMartyr], "The Book of Ecclesiasticus", "scripture/commons/virgin-martyr"),
+    (&[Category::Virgin], "The First Epistle of St. Paul to the Corinthians", "scripture/commons/virgin"),
     (&[Category::HolyWoman], "The Book of Proverbs", "scripture/commons/holy-woman"),
     (&[Category::BlessedVirgin], "The Book of Proverbs", "scripture/commons/bvm"),
-    (&[Category::Dedication], "The Revelation of St. John", "scripture/commons/dedication"),
+    (&[Category::Dedication], "The Second Book of Chronicles", "scripture/commons/dedication"),
     (&[Category::Angel], "The Book of Daniel", "scripture/propers/common-angel"),
 ];
 
@@ -197,6 +206,26 @@ const NOV_FERIAL_PREFIXES: [[Option<&str>; 6]; 5] = [
     ferial_week!("november-4"),
     ferial_week!("november-5"),
 ];
+
+// S. Ambrose takes the occurring Scripture in four lessons (Breviary pp. 104–105,
+// 682). December 7 can fall on the last three ferias of Advent I or the first
+// three of Advent II. On a Sunday the Advent office prevails.
+pub(crate) const ADVENT_FESTAL_FERIAS: &[(&str, Weekday, &str)] = &[
+    ("advent-sunday-1", Weekday::Thursday, "scripture/advent-festal/advent-1-thu"),
+    ("advent-sunday-1", Weekday::Friday, "scripture/advent-festal/advent-1-fri"),
+    ("advent-sunday-1", Weekday::Saturday, "scripture/advent-festal/advent-1-sat"),
+    ("advent-sunday-2", Weekday::Monday, "scripture/advent-festal/advent-2-mon"),
+    ("advent-sunday-2", Weekday::Tuesday, "scripture/advent-festal/advent-2-tue"),
+    ("advent-sunday-2", Weekday::Wednesday, "scripture/advent-festal/advent-2-wed"),
+];
+
+pub(crate) fn advent_festal_feria(day: &Day) -> Option<(&'static str, &'static str)> {
+    if day.celebration.as_deref()?.id != "st-ambrose" {
+        return None;
+    }
+    let week = day.temporal_week_id.as_deref()?;
+    ADVENT_FESTAL_FERIAS.iter().find(|&&(id, wd, _)| id == week && wd == day.date.weekday()).map(|&(id, _, prefix)| (id, prefix))
+}
 
 const ADVENT_FERIAL_PREFIXES: [[Option<&str>; 6]; 4] = [
     ferial_week!("advent-1"),
@@ -411,6 +440,20 @@ fn ferial_lookup(table: &[[Option<&'static str>; 6]], week_1_based: usize, wd: W
     table.get(week_1_based.checked_sub(1)?)?.get(day_idx).copied().flatten()
 }
 
+/// Sunday within the Nativity octave has a separate III-lesson office when
+/// kept on a weekday (St. Benedict Breviary p. 182, 2026 ordo December 29).
+pub(crate) fn is_weekday_nativity_sunday(day: &Day) -> bool {
+    day.date.weekday() != Weekday::Sunday && day.celebration.as_deref().is_some_and(|c| c.id == "nativity-sunday-within-octave")
+}
+
+/// When the Sunday office was kept on a weekday, its omitted Romans initium
+/// moves to S. Sylvester (Breviary pp. 182–183, 192–193). S. Thomas of
+/// Canterbury is not observed as a Lesser Double in this calendar.
+pub(crate) fn sylvester_resumes_romans(day: &Day) -> bool {
+    day.celebration.as_deref().is_some_and(|c| c.id == "st-sylvester")
+        && matches!(day.date.weekday(), Weekday::Wednesday | Weekday::Thursday | Weekday::Friday | Weekday::Saturday)
+}
+
 /// Resolves the occurring Scripture (*Scriptura occurrens*) for Nocturn I on `day`.
 pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> ScriptureAppointment {
     let computed;
@@ -427,6 +470,25 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
 
     // 1. Major feasts of the Lord with proper Nocturn I Scripture.
     if let Some(c) = day.celebration.as_deref() {
+        if is_weekday_nativity_sunday(day) {
+            return ScriptureAppointment {
+                cycle: ScriptureCycle::Christmas,
+                book: "The Holy Gospel according to St. Matthew",
+                corpus_prefix: None,
+                is_initium: false,
+                resumed_initium: false,
+            };
+        }
+        if sylvester_resumes_romans(day) {
+            // Only I and II move. III remains the saint's life.
+            return ScriptureAppointment {
+                cycle: ScriptureCycle::Christmas,
+                book: "The Epistle of St. Paul to the Romans",
+                corpus_prefix: None,
+                is_initium: true,
+                resumed_initium: true,
+            };
+        }
         if let Some(&(_, cycle, book, prefix)) = PROPER_NOCTURN_1_SCRIPTURE.iter().find(|&&(ids, ..)| ids.contains(&c.id.as_str())) {
             return ScriptureAppointment {
                 cycle: cycle.unwrap_or_else(|| seasonal_cycle_for(day, m)),
@@ -436,13 +498,22 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
                 resumed_initium: false,
             };
         }
+        if let Some((_, prefix)) = advent_festal_feria(day) {
+            return ScriptureAppointment {
+                cycle: ScriptureCycle::Advent,
+                book: "The Book of the Prophet Isaiah",
+                corpus_prefix: Some(prefix),
+                is_initium: false,
+                resumed_initium: false,
+            };
+        }
         // 1b. Twelve-lesson feasts of Saints and Dedication take Common Nocturn I Scripture.
         if matches!(c.rank, Rank::Double1stClass | Rank::Double2ndClass | Rank::GreaterDouble)
             && !c.is_category(Category::Feria)
             && !c.is_category(Category::Sunday)
             && !calendar::traits::is_vigil(c)
             && let Some(cat) = if c.id == "holy-innocents" { Some(Category::Martyrs) } else { c.category }
-            && let Some((book, prefix)) = common_nocturn_1_scripture(cat)
+            && let Some((book, prefix)) = common_nocturn_1_scripture(cat, day.is_paschaltide("matins"))
         {
             return ScriptureAppointment {
                 cycle: seasonal_cycle_for(day, m),
@@ -755,7 +826,13 @@ fn seasonal_cycle_for(day: &Day, moveable: &MoveableDates) -> ScriptureCycle {
     }
 }
 
-fn common_nocturn_1_scripture(category: Category) -> Option<(&'static str, &'static str)> {
+// Common of One or Many Martyrs in Paschaltide, pp. 62*–63*.
+const PASCHAL_MARTYRS: (&str, &str) = ("The Book of Wisdom", "scripture/commons/martyrs-pt");
+
+fn common_nocturn_1_scripture(category: Category, paschal: bool) -> Option<(&'static str, &'static str)> {
+    if paschal && matches!(category, Category::Martyr | Category::BishopMartyr | Category::Martyrs) {
+        return Some(PASCHAL_MARTYRS);
+    }
     COMMON_NOCTURN_1_SCRIPTURE.iter().find(|&&(cats, ..)| cats.contains(&category)).map(|&(_, book, prefix)| (book, prefix))
 }
 
@@ -894,6 +971,10 @@ pub fn required_keys() -> Vec<String> {
     for &(_, _, _, prefix) in PROPER_NOCTURN_1_SCRIPTURE {
         push_lessons(prefix, FOUR);
     }
+    for &(_, _, prefix) in ADVENT_FESTAL_FERIAS {
+        push_lessons(prefix, FOUR);
+    }
+    push_lessons(PASCHAL_MARTYRS.1, FOUR);
     for &(_, _, prefix) in COMMON_NOCTURN_1_SCRIPTURE {
         push_lessons(prefix, FOUR);
     }
@@ -1067,11 +1148,11 @@ mod tests {
         assert!(aug17.resumed_initium);
 
         // 2030-09-29 is St. Michael Sunday (Oct Week 1 = 1 Maccabees), Mon Sep 30 is St. Jerome (Greater Double),
-        // so St. Jerome must NOT get 1 Maccabees (he takes Common of Confessors); Tuesday Oct 1 resumes 1 Maccabees.
+        // so St. Jerome must NOT get 1 Maccabees (he takes Common of Doctors); Tuesday Oct 1 resumes 1 Maccabees.
         let (days30, m30) = load_year(2030);
         let sep30 = resolve_scripture(&days30[Date::new(2030, 9, 30).ordinal() as usize - 1], Some(&m30));
         assert!(!sep30.resumed_initium);
-        assert_eq!(sep30.corpus_prefix, Some("scripture/commons/confessor"));
+        assert_eq!(sep30.corpus_prefix, Some("scripture/commons/confessor-doctor"));
         let oct1 = resolve_scripture(&days30[Date::new(2030, 10, 1).ordinal() as usize - 1], Some(&m30));
         assert!(oct1.resumed_initium);
         assert_eq!(oct1.corpus_prefix, Some("scripture/initia/october-1"));
@@ -1099,7 +1180,7 @@ mod tests {
     }
 
     #[test]
-    fn twenty_eight_year_sweep_resolves_and_exercises_every_required_key() {
+    fn calendar_cycle_and_local_bishop_martyr_exercise_every_required_key() {
         use std::collections::BTreeSet;
         let engine = Engine::load(&TestData("../../data".into())).unwrap();
         let data = CalendarData::load(&TestData("../../data".into())).unwrap();
@@ -1130,8 +1211,17 @@ mod tests {
                 }
             }
         }
+        // The universal calendar has no XII-lesson Bishop Martyr. A local feast of
+        // that rank must still provide all four readings of Acts (pp. 44*–45*).
+        let (_, prefix) = common_nocturn_1_scripture(Category::BishopMartyr, false).unwrap();
+        for roman in ["i", "ii", "iii", "iv"] {
+            let key = format!("{prefix}-{roman}");
+            assert!(required.contains(&key));
+            assert!(texts.get(&key).starts_with("!Acts 20:"), "unexpected reading for {key}");
+            seen.insert(key);
+        }
         for key in &required {
-            assert!(seen.contains(key), "dead lectionary key never reached in 2026–2053: {key}");
+            assert!(seen.contains(key), "dead lectionary key never reached in 2026–2053 or local feast: {key}");
         }
     }
 }

@@ -1,5 +1,5 @@
 # Benedictine Matins Ferial Nocturn I Scripture Continuations (1611 King James Version)
-# Three-lesson weekday readings for Advent (Isaiah) and Septuagesima-Quinquagesima (Genesis).
+# Where cited, the St. Benedict Breviary supplies the wording and lesson divisions.
 
 # --- Advent Week I (Isaiah 1-7) ---
 
@@ -64,14 +64,14 @@ Now will I sing to my wellbeloved a song of my beloved touching his vineyard. My
 And now go to; I will tell you what I will do to my vineyard: I will take away the hedge thereof, and it shall be eaten up; and break down the wall thereof, and it shall be trodden down: and I will lay it waste: it shall not be pruned, nor digged; but there shall come up briers and thorns: I will also command the clouds that they rain no rain upon it. For the vineyard of the Lord of hosts is the house of Israel, and the men of Judah his pleasant plant: and he looked for judgment, but behold oppression; for righteousness, but behold a cry.
 
 [advent-1-fri-i]
-# SOURCE: King James Version (1611), Isaiah 6:1-4
-!Isa. 6:1-4
-In the year that king Uzziah died I saw also the Lord sitting upon a throne, high and lifted up, and his train filled the temple. Above it stood the seraphims: each one had six wings; with twain he covered his face, and with twain he covered his feet, and with twain he did fly. And one cried unto another, and said, Holy, holy, holy, is the Lord of hosts: the whole earth is full of his glory. And the posts of the door moved at the voice of him that cried, and the house was filled with smoke.
+# SOURCE: St. Benedict Breviary.pdf, p. 110 (Friday in I Week in Advent, Lesson i)
+!Isa. 6:1-3
+In the year that king Uzziah died I saw also the Lord sitting upon a throne, high and lifted up, and his train filled the temple. Above it stood the seraphims: each one had six wings; with twain he covered his face, and with twain he covered his feet, and with twain he did fly. And one cried unto another, and said, Holy, holy, holy, is the Lord of hosts: the whole earth is full of his glory.
 
 [advent-1-fri-ii]
-# SOURCE: King James Version (1611), Isaiah 6:5-7
-!Isa. 6:5-7
-Then said I, Woe is me! for I am undone; because I am a man of unclean lips, and I dwell in the midst of a people of unclean lips: for mine eyes have seen the King, the Lord of hosts. Then flew one of the seraphims unto me, having a live coal in his hand, which he had taken with the tongs from off the altar: and he laid it upon my mouth, and said, Lo, this hath touched thy lips; and thine iniquity is taken away, and thy sin purged.
+# SOURCE: St. Benedict Breviary.pdf, p. 110 (Friday in I Week in Advent, Lesson ii)
+!Isa. 6:4-7
+And the posts of the door moved at the voice of him that cried, and the house was filled with smoke. Then said I, Woe is me! for I am undone; because I am a man of unclean lips, and I dwell in the midst of a people of unclean lips: for mine eyes have seen the King, the Lord of hosts. Then flew one of the seraphims unto me, having a live coal in his hand, which he had taken with the tongs from off the altar: and he laid it upon my mouth, and said, Lo, this hath touched thy lips; and thine iniquity is taken away, and thy sin purged.
 
 [advent-1-fri-iii]
 # SOURCE: King James Version (1611), Isaiah 6:8-10
@@ -79,31 +79,31 @@ Then said I, Woe is me! for I am undone; because I am a man of unclean lips, and
 Also I heard the voice of the Lord, saying, Whom shall I send, and who will go for us? Then said I, Here am I; send me. And he said, Go, and tell this people, Hear ye indeed, but understand not; and see ye indeed, but perceive not. Make the heart of this people fat, and make their ears heavy, and shut their eyes; lest they see with their eyes, and hear with their ears, and understand with their heart, and convert, and be healed.
 
 [advent-1-sat-i]
-# SOURCE: King James Version (1611), Isaiah 7:1-4
-!Isa. 7:1-4
-And it came to pass in the days of Ahaz the son of Jotham, the son of Uzziah, king of Judah, that Rezin the king of Syria, and Pekah the son of Remaliah, king of Israel, went up toward Jerusalem to war against it, but could not prevail against it. And it was told the house of David, saying, Syria is confederate with Ephraim. And his heart was moved, and the heart of his people, as the trees of the wood are moved with the wind. Then said the Lord unto Isaiah, Go forth now to meet Ahaz, thou, and Shearjashub thy son, at the end of the conduit of the upper pool in the highway of the fuller's field; and say unto him, Take heed, and be quiet; fear not, neither be fainthearted for the two tails of these smoking firebrands, for the fierce anger of Rezin with Syria, and of the son of Remaliah.
+# SOURCE: St. Benedict Breviary.pdf, p. 111 (Saturday in I Week in Advent, Lesson i)
+!Isa. 7:1-3
+And it came to pass in the days of Ahaz the son of Jotham, the son of Uzziah, king of Judah, that Rezin the king of Syria, and Pekah the son of Remaliah, king of Israel, went up toward Jerusalem to war against it, but could not prevail against it. And it was told the house of David, saying, Syria is confederate with Ephraim. And his heart was moved, and the heart of his people, as the trees of the wood are moved with the wind. Then said the Lord unto Isaiah, Go forth now to meet Ahaz, thou, and Shearjashub thy son, at the end of the conduit of the upper pool in the highway of the fuller's field.
 
 [advent-1-sat-ii]
-# SOURCE: King James Version (1611), Isaiah 7:10-12
-!Isa. 7:10-12
-Moreover the Lord spake again unto Ahaz, saying, Ask thee a sign of the Lord thy God; ask it either in the depth, or in the height above. But Ahaz said, I will not ask, neither will I tempt the Lord.
+# SOURCE: St. Benedict Breviary.pdf, p. 111 (Saturday in I Week in Advent, Lesson ii)
+!Isa. 7:4-7
+And say unto him, Take heed, and be quiet; fear not, neither be fainthearted for the two tails of these smoking firebrands, for the fierce anger of Rezin with Syria, and of the son of Remaliah. Because Syria, Ephraim, and the son of Remaliah, have taken evil counsel against thee, saying, Let us go up against Judah, and vex it, and let us make a breach therein for us, and set a king in the midst of it, even the son of Tabeal: Thus saith the Lord God, It shall not stand, neither shall it come to pass.
 
 [advent-1-sat-iii]
-# SOURCE: King James Version (1611), Isaiah 7:13-15
-!Isa. 7:13-15
-And he said, Hear ye now, O house of David; Is it a small thing for you to weary men, but will ye weary my God also? Therefore the Lord himself shall give you a sign; Behold, a virgin shall conceive, and bear a son, and shall call his name Immanuel. Butter and honey shall he eat, that he may know to refuse the evil, and choose the good.
+# SOURCE: St. Benedict Breviary.pdf, p. 112 (Saturday in I Week in Advent, Lesson iii)
+!Isa. 7:10-15
+Moreover the Lord spake again unto Ahaz, saying, Ask thee a sign of the Lord thy God; ask it either in the depth, or in the height above. But Ahaz said, I will not ask, neither will I tempt the Lord. And he said, Hear ye now, O house of David; Is it a small thing for you to weary men, but will ye weary my God also? Therefore the Lord himself shall give you a sign; Behold, a virgin shall conceive, and bear a son, and shall call his name Immanuel. Butter and honey shall he eat, that he may know to refuse the evil, and choose the good.
 
 # --- Advent Week II (Isaiah 13-25) ---
 
 [advent-2-mon-i]
-# SOURCE: King James Version (1611), Isaiah 13:1-4
-!Isa. 13:1-4
-The burden of Babylon, which Isaiah the son of Amoz did see. Lift ye up a banner upon the high mountain, exalt the voice unto them, shake the hand, that they may go into the gates of the nobles. I have commanded my sanctified ones, I have also called my mighty ones for mine anger, even them that rejoice in my highness. The noise of a multitude in the mountains, like as of a great people; a tumultuous noise of the kingdoms of nations gathered together: the Lord of hosts mustereth the host of the battle.
+# SOURCE: St. Benedict Breviary.pdf, p. 117 (Monday in II Week in Advent, Lesson i)
+!Isa. 13:1-4a
+The burden of Babylon, which Isaiah the son of Amoz did see. Lift ye up a banner upon the high mountain, exalt the voice unto them, shake the hand, that they may go into the gates of the nobles. I have commanded my sanctified ones, I have also called my mighty ones for mine anger, even them that rejoice in my highness. The noise of a multitude in the mountains, like as of a great people; a tumultuous noise of the kingdoms of the nations gathered together.
 
 [advent-2-mon-ii]
-# SOURCE: King James Version (1611), Isaiah 13:5-8
-!Isa. 13:5-8
-They come from a far country, from the end of heaven, even the Lord, and the weapons of his indignation, to destroy the whole land. Howl ye; for the day of the Lord is at hand; it shall come as a destruction from the Almighty. Therefore shall all hands be faint, and every man's heart shall melt: and they shall be afraid: pangs and sorrows shall take hold of them; they shall be in pain as a woman that travaileth: they shall be amazed one at another; their faces shall be as flames.
+# SOURCE: St. Benedict Breviary.pdf, p. 118 (Monday in II Week in Advent, Lesson ii)
+!Isa. 13:4b-8
+The Lord of hosts mustereth the host of the battle. They come from a far country, from the end of heaven, even the Lord, and the weapons of his indignation, to destroy the whole land. Howl ye; for the day of the Lord is at hand; it shall come as a destruction from the Almighty. Therefore shall all hands be faint, and every man's heart shall melt: and they shall be afraid: pangs and sorrows shall take hold of them; they shall be in pain as a woman that travaileth: they shall be amazed one at another; their faces shall be as flames.
 
 [advent-2-mon-iii]
 # SOURCE: King James Version (1611), Isaiah 13:9-11
@@ -111,14 +111,14 @@ They come from a far country, from the end of heaven, even the Lord, and the wea
 Behold, the day of the Lord cometh, cruel both with wrath and fierce anger, to lay the land desolate: and he shall destroy the sinners thereof out of it. For the stars of heaven and the constellations thereof shall not give their light: the sun shall be darkened in his going forth, and the moon shall not cause her light to shine. And I will punish the world for their evil, and the wicked for their iniquity; and I will cause the arrogancy of the proud to cease, and will lay low the haughtiness of the terrible.
 
 [advent-2-tue-i]
-# SOURCE: King James Version (1611), Isaiah 14:1-4
-!Isa. 14:1-4
-For the Lord will have mercy on Jacob, and will yet choose Israel, and set them in their own land: and the strangers shall be joined with them, and they shall cleave to the house of Jacob. And the people shall take them, and bring them to their place: and the house of Israel shall possess them in the land of the Lord for servants and handmaids: and they shall take them captives, whose captives they were; and they shall rule over their oppressors. And it shall come to pass in the day that the Lord shall give thee rest from thy sorrow, and from thy fear, and from the hard bondage wherein thou wast made to serve, that thou shalt take up this proverb against the king of Babylon, and say, How hath the oppressor ceased! the golden city ceased!
+# SOURCE: St. Benedict Breviary.pdf, pp. 118-119 (Tuesday in II Week in Advent, Lesson i)
+!Isa. 13:22b-14:2
+Her time is near to come, and her days shall not be prolonged. For the Lord will have mercy on Jacob, and will yet choose Israel, and set them in their own land: and the strangers shall be joined with them, and they shall cleave to the house of Jacob. And the people shall take them, and bring them to their place: and the house of Israel shall possess them in the land of the Lord for servants and handmaids: and they shall take them captives, whose captives they were; and they shall rule over their oppressors.
 
 [advent-2-tue-ii]
-# SOURCE: King James Version (1611), Isaiah 14:5-9
-!Isa. 14:5-9
-The Lord hath broken the staff of the wicked, and the sceptre of the rulers. He who smote the people in wrath with a continual stroke, he that ruled the nations in anger, is persecuted, and none hindereth. The whole earth is at rest, and is quiet: they break forth into singing. Yea, the fir trees rejoice at thee, and the cedars of Lebanon, saying, Since thou art laid down, no feller is come up against us. Hell from beneath is moved for thee to meet thee at thy coming: it stirreth up the dead for thee, even all the chief ones of the earth; it hath raised up from their thrones all the kings of the nations.
+# SOURCE: St. Benedict Breviary.pdf, p. 119 (Tuesday in II Week in Advent, Lesson ii)
+!Isa. 14:3-6
+And it shall come to pass in the day that the Lord shall give thee rest from thy sorrow, and from thy fear, and from the hard bondage wherein thou wast made to serve, that thou shalt take up this proverb against the king of Babylon, and say, How hath the oppressor ceased! the golden city ceased! The Lord hath broken the staff of the wicked, and the sceptre of the rulers. He who smote the people in wrath with a continual stroke, he that ruled the nations in anger, is persecuted, and none hindereth.
 
 [advent-2-tue-iii]
 # SOURCE: King James Version (1611), Isaiah 14:12-15
@@ -126,19 +126,19 @@ The Lord hath broken the staff of the wicked, and the sceptre of the rulers. He 
 How art thou fallen from heaven, O Lucifer, son of the morning! how art thou cut down to the ground, which didst weaken the nations! For thou hast said in thine heart, I will ascend into heaven, I will exalt my throne above the stars of God: I will sit also upon the mount of the congregation, in the sides of the north: I will ascend above the heights of the clouds; I will be like the most High. Yet thou shalt be brought down to hell, to the sides of the pit.
 
 [advent-2-wed-i]
-# SOURCE: King James Version (1611), Isaiah 16:1-3
-!Isa. 16:1-3
-Send ye the lamb to the ruler of the land from Sela to the wilderness, unto the mount of the daughter of Zion. For it shall be, that, as a wandering bird cast out of the nest, so the daughters of Moab shall be at the fords of Arnon. Take counsel, execute judgment; make thy shadow as the night in the midst of the noonday; hide the outcasts; bewray not him that wandereth.
+# SOURCE: St. Benedict Breviary.pdf, pp. 119-120 (Wednesday in II Week in Advent, Lesson i)
+!Isa. 16:1-4a
+Send ye the lamb to the ruler of the land from Sela to the wilderness, unto the mount of the daughter of Zion. For it shall be, that, as a wandering bird cast out of the nest, so the daughters of Moab shall be at the fords of Arnon. Take counsel, execute judgment; make thy shadow as the night in the midst of the noonday; hide the outcasts; bewray not him that wandereth. Let mine outcasts dwell with thee, Moab; be thou a covert to them from the face of the spoiler.
 
 [advent-2-wed-ii]
-# SOURCE: King James Version (1611), Isaiah 16:4, 5
-!Isa. 16:4, 5
-Let mine outcasts dwell with thee, Moab; be thou a covert to them from the face of the spoiler: for the extortioner is at an end, the spoiler ceaseth, the oppressors are consumed out of the land. And in mercy shall the throne be established: and he shall sit upon it in truth in the tabernacle of David, judging, and seeking judgment, and hasting righteousness.
+# SOURCE: St. Benedict Breviary.pdf, p. 120 (Wednesday in II Week in Advent, Lesson ii)
+!Isa. 16:4b-6
+For the extortioner is at an end, the spoiler ceaseth, the oppressors are consumed out of the land. And in mercy shall the throne be established: and he shall sit upon it in truth in the tabernacle of David, judging, and seeking judgment, and hasting righteousness. We have heard of the pride of Moab; he is very proud: even of his haughtiness, and his pride, and his wrath: but his lies shall not be so.
 
 [advent-2-wed-iii]
-# SOURCE: King James Version (1611), Isaiah 16:6-8
-!Isa. 16:6-8
-We have heard of the pride of Moab; he is very proud: even of his haughtiness, and his pride, and his wrath: but his lies shall not be so. Therefore shall Moab howl for Moab, every one shall howl: for the foundations of Kirhareseth shall ye mourn; surely they are stricken. For the fields of Heshbon languish, and the vine of Sibmah: the lords of the heathen have broken down the principal plants thereof, they are come even unto Jazer, they wandered through the wilderness: her branches are stretched out, they are gone over the sea.
+# SOURCE: St. Benedict Breviary.pdf, p. 120 (Wednesday in II Week in Advent, Lesson iii)
+!Isa. 16:7, 8
+Therefore shall Moab howl for Moab, every one shall howl: for the foundations of Kir-hareseth shall ye mourn; surely they are stricken. For the fields of Heshbon languish, and the vine of Sibmah: the lords of the heathen have broken down the principal plants thereof, they are come even unto Jazer, they wandered through the wilderness: her branches are stretched out, they are gone over the sea.
 
 [advent-2-thu-i]
 # SOURCE: King James Version (1611), Isaiah 19:1-4
@@ -851,19 +851,19 @@ Who is a God like unto thee, that pardoneth iniquity, and passeth by the transgr
 # --- November Week V (Minor Prophets: Nahum, Habakkuk, Zephaniah, Haggai, Zechariah, Malachi) ---
 
 [november-5-mon-i]
-# SOURCE: King James Version (1611), Nahum 1:1-4
-!Nah. 1:1-4
-The burden of Nineveh. The book of the vision of Nahum the Elkoshite. God is jealous, and the Lord revengeth; the Lord revengeth, and is furious; the Lord will take vengeance on his adversaries, and he reserveth wrath for his enemies. The Lord is slow to anger, and great in power, and will not at all acquit the wicked: the Lord hath his way in the whirlwind and in the storm, and the clouds are the dust of his feet. He rebuketh the sea, and maketh it dry, and drieth up all the rivers: Bashan languisheth, and Carmel, and the flower of Lebanon languisheth.
+# SOURCE: St. Benedict Breviary.pdf, p. 632 (Monday after V Sunday in November, Lesson i)
+!Nah. 1:1-4a
+The burden of Nineveh. The book of the vision of Nahum the Elkoshite. God is jealous, and the Lord revengeth, and is furious; the Lord will take vengeance on his adversaries, and he reserveth wrath for his enemies. The Lord is slow to anger, and great in power, and will not at all acquit the wicked: the Lord hath his way in the whirlwind and in the storm, and the clouds are the dust of his feet. He rebuketh the sea, and maketh it dry, and drieth up all the rivers.
 
 [november-5-mon-ii]
-# SOURCE: King James Version (1611), Nahum 1:5-8
-!Nah. 1:5-8
-The mountains quake at him, and the hills melt, and the earth is burned at his presence, yea, the world, and all that dwell therein. Who can stand before his indignation? and who can abide in the fierceness of his anger? his fury is poured out like fire, and the rocks are thrown down by him. The Lord is good, a strong hold in the day of trouble; and he knoweth them that trust in him. But with an overrunning flood he will make an utter end of the place thereof, and darkness shall pursue his enemies.
+# SOURCE: St. Benedict Breviary.pdf, p. 632 (Monday after V Sunday in November, Lesson ii)
+!Nah. 1:4b-6
+Bashan languisheth, and Carmel, and the flower of Lebanon languisheth. The mountains quake at him, and the hills melt, and the earth is burned at his presence, yea, the world, and all that dwell therein. Who can stand before his indignation? and who can abide in the fierceness of his anger? his fury is poured out like fire, and the rocks are thrown down by him.
 
 [november-5-mon-iii]
-# SOURCE: King James Version (1611), Nahum 1:13-15
-!Nah. 1:13-15
-For now will I break his yoke from off thee, and will burst thy bonds in sunder. And the Lord hath given a commandment concerning thee, that no more of thy name be sown: out of the house of thy gods will I cut off the graven image and the molten image: I will make thy grave; for thou art vile. Behold upon the mountains the feet of him that bringeth good tidings, that publisheth peace! O Judah, keep thy solemn feasts, perform thy vows: for the wicked shall no more pass through thee; he is utterly cut off.
+# SOURCE: St. Benedict Breviary.pdf, p. 632 (Monday after V Sunday in November, Lesson iii)
+!Nah. 1:7-10
+The Lord is good, a strong hold in the day of trouble; and he knoweth them that trust in him. But with an overrunning flood he will make an utter end of the place thereof, and darkness shall pursue his enemies. What do ye imagine against the Lord? he will make an utter end: affliction shall not rise up the second time. For while they be folden together as thorns, and while they are drunken as drunkards, they shall be devoured as stubble fully dry.
 
 [november-5-tue-i]
 # SOURCE: King James Version (1611), Habakkuk 1:1-4

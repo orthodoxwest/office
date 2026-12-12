@@ -1,5 +1,6 @@
 # Benedictine Matins Common of Saints Nocturn I Scripture Lessons
 # (1611 King James Version / KJV Apocrypha). Public domain.
+# Where cited, the St. Benedict Breviary supplies the wording and lesson divisions.
 
 # ==============================================================================
 # COMMON OF APOSTLES — 1 Corinthians 4:1-15
@@ -46,124 +47,124 @@ Being defamed, we intreat: we are made as the filth of the world, and are the of
 @use scripture/initia/november-1-iv
 
 # ==============================================================================
-# COMMON OF ONE MARTYR — Wisdom 3:1-9; 5:1-5 (KJV Apocrypha)
+# COMMON OF ONE MARTYR, A BISHOP — Acts 20:17-38
 # ==============================================================================
 
 [martyr-i]
-# SOURCE: King James Version Apocrypha (1611), Wisdom 3:1-4
-!Wisdom 3:1-4
-But the souls of the righteous are in the hand of God, and there shall no torment touch them. In the sight of the unwise they seemed to die: and their departure is taken for misery, and their going from us to be utter destruction: but they are in peace. For though they be punished in the sight of men, yet is their hope full of immortality.
+# SOURCE: St. Benedict Breviary.pdf, p. 44* (One Martyr, a Bishop, Lesson i)
+!Acts 20:17-23
+From Miletus Paul sent to Ephesus, and called the elders of the church. And when they were come to him, he said unto them, Ye know, from the first day that I came into Asia, after what manner I have been with you at all seasons, serving the Lord with all humility of mind, and with many tears, and temptations, which befell me by the lying in wait of the Jews: and how I kept back nothing that was profitable unto you, but have shewed you, and have taught you publickly, and from house to house, testifying both to the Jews, and also to the Greeks, repentance toward God, and faith toward our Lord Jesus Christ. And now, behold, I go bound in the spirit unto Jerusalem, not knowing the things that shall befall me there: save that the Holy Ghost witnesseth in every city, saying that bonds and afflictions abide me.
 
 [martyr-ii]
-# SOURCE: King James Version Apocrypha (1611), Wisdom 3:5-7
-!Wisdom 3:5-7
-And having been a little chastised, they shall be greatly rewarded: for God proved them, and found them worthy for himself. As gold in the furnace hath he tried them, and received them as a burnt offering. And in the time of their visitation they shall shine, and run to and fro like sparks among the stubble.
+# SOURCE: St. Benedict Breviary.pdf, pp. 44*-45* (One Martyr, a Bishop, Lesson ii)
+!Acts 20:24-27
+But none of these things move me, neither count I my life dear unto myself, so that I might finish my course with joy, and the ministry, which I have received of the Lord Jesus, to testify the gospel of the grace of God. And now, behold, I know that ye all, among whom I have gone preaching the kingdom of God, shall see my face no more. Wherefore I take you to record this day, that I am pure from the blood of all men. For I have not shunned to declare unto you all the counsel of God.
 
 [martyr-iii]
-# SOURCE: King James Version Apocrypha (1611), Wisdom 3:8, 9
-!Wisdom 3:8, 9
-They shall judge the nations, and have dominion over the people, and their Lord shall reign for ever. They that put their trust in him shall understand the truth: and such as be faithful in love shall abide with him: for grace and mercy is to his saints, and he hath care for his elect.
+# SOURCE: St. Benedict Breviary.pdf, p. 45* (One Martyr, a Bishop, Lesson iii)
+!Acts 20:28-32
+Take heed therefore unto yourselves, and to all the flock, over the which the Holy Ghost hath made you overseers, to feed the church of God, which he hath purchased with his own blood. For I know this, that after my departing shall grievous wolves enter in among you, not sparing the flock. Also of your own selves shall men arise, speaking perverse things, to draw away disciples after them. Therefore watch, and remember, that by the space of three years I ceased not to warn every one night and day with tears. And now, brethren, I commend you to God, and to the word of his grace, which is able to build you up, and to give you an inheritance among all them which are sanctified.
 
 [martyr-iv]
-# SOURCE: King James Version Apocrypha (1611), Wisdom 5:1-5
-!Wisdom 5:1-5
-Then shall the righteous man stand in great boldness before the face of such as have afflicted him, and made no account of his labours. When they see it, they shall be troubled with terrible fear, and shall be amazed at the strangeness of his salvation, so far beyond all that they looked for. And they repenting and groaning for anguish of spirit shall say within themselves, This was he, whom we had sometimes in derision, and a proverb of reproach: we fools accounted his life madness, and his end to be without honour: how is he numbered among the children of God, and his lot is among the saints!
+# SOURCE: St. Benedict Breviary.pdf, p. 45* (One Martyr, a Bishop, Lesson iv)
+!Acts 20:33-38
+I have coveted no man's silver, or gold, or apparel. Yea, ye yourselves know, that these hands have ministered unto my necessities, and to them that were with me. I have shewed you all things, how that so labouring ye ought to support the weak, and to remember the words of the Lord Jesus, how he said, It is more blessed to give than to receive. And when he had thus spoken, he kneeled down, and prayed with them all. And they all wept sore, and fell on Paul's neck, and kissed him, sorrowing most of all for the words which he spake, that they should see his face no more. And they accompanied him unto the ship.
 
 # ==============================================================================
-# COMMON OF MANY MARTYRS — Romans 8:12-39
+# COMMON OF MANY MARTYRS OR ONE MARTYR NOT A BISHOP — Romans 8:12-19, 28-39
 # ==============================================================================
 
 [martyrs-i]
-# SOURCE: King James Version (1611), Romans 8:12-17
-!Rom. 8:12-17
-Therefore, brethren, we are debtors, not to the flesh, to live after the flesh. For if ye live after the flesh, ye shall die: but if ye through the Spirit do mortify the deeds of the body, ye shall live. For as many as are led by the Spirit of God, they are the sons of God. For ye have not received the spirit of bondage again to fear; but ye have received the Spirit of adoption, whereby we cry, Abba, Father. The Spirit itself beareth witness with our spirit, that we are the children of God: and if children, then heirs; heirs of God, and joint-heirs with Christ; if so be that we suffer with him, that we may be also glorified together.
+# SOURCE: St. Benedict Breviary.pdf, p. 54* (Many Martyrs or One Martyr not a Bishop, Lesson i)
+!Rom. 8:12-19
+Brethren, we are debtors, not to the flesh, to live after the flesh. For if ye live after the flesh, ye shall die: but if ye through the Spirit do mortify the deeds of the body, ye shall live. For as many as are led by the Spirit of God, they are the sons of God. For ye have not received the spirit of bondage again to fear; but ye have received the Spirit of adoption, whereby we cry, Abba, Father. The Spirit itself beareth witness with our spirit, that we are the children of God: and if children, then heirs; heirs of God, and joint-heirs with Christ; if so be that we may suffer with him, that we may be also glorified together. For I reckon that the sufferings of this present time are not worthy to be compared with the glory which shall be revealed in us. For the earnest expectation of the creature waiteth for the manifestation of the sons of God.
 
 [martyrs-ii]
-# SOURCE: King James Version (1611), Romans 8:18-23
-!Rom. 8:18-23
-For I reckon that the sufferings of this present time are not worthy to be compared with the glory which shall be revealed in us. For the earnest expectation of the creature waiteth for the manifestation of the sons of God. For the creature was made subject to vanity, not willingly, but by reason of him who hath subjected the same in hope, because the creature itself also shall be delivered from the bondage of corruption into the glorious liberty of the children of God. For we know that the whole creation groaneth and travaileth in pain together until now. And not only they, but ourselves also, which have the firstfruits of the Spirit, even we ourselves groan within ourselves, waiting for the adoption, to wit, the redemption of our body.
+# SOURCE: St. Benedict Breviary.pdf, p. 54* (Many Martyrs or One Martyr not a Bishop, Lesson ii)
+!Rom. 8:28-30
+And we know that all things work together for good to them that love God, to them that are the called according to his purpose. For whom he did foreknow, he also did predestinate to be conformed to the image of his Son, that he might be the firstborn among many brethren. Moreover whom he did predestinate, them he also called: and whom he called, them he also justified: and whom he justified, them he also glorified.
 
 [martyrs-iii]
-# SOURCE: King James Version (1611), Romans 8:28-34
-!Rom. 8:28-34
-And we know that all things work together for good to them that love God, to them who are the called according to his purpose. For whom he did foreknow, he also did predestinate to be conformed to the image of his Son, that he might be the firstborn among many brethren. Moreover whom he did predestinate, them he also called: and whom he called, them he also justified: and whom he justified, them he also glorified. What shall we then say to these things? If God be for us, who can be against us? He that spared not his own Son, but delivered him up for us all, how shall he not with him also freely give us all things? Who shall lay any thing to the charge of God's elect? It is God that justifieth. Who is he that condemneth? It is Christ that died, yea rather, that is risen again, who is even at the right hand of God, who also maketh intercession for us.
+# SOURCE: St. Benedict Breviary.pdf, p. 54* (Many Martyrs or One Martyr not a Bishop, Lesson iii)
+!Rom. 8:31-34
+What shall we then say to these things? If God be for us, who can be against us? He that spared not his own Son, but delivered him up for us all, how shall he not with him also freely give us all things? Who shall lay any thing to the charge of God's elect? It is God that justifieth. Who is he that condemneth? It is Christ that died, yea rather, that is risen again, who is even at the right hand of God, who also maketh intercession for us.
 
 [martyrs-iv]
-# SOURCE: King James Version (1611), Romans 8:35-39
+# SOURCE: St. Benedict Breviary.pdf, p. 55* (Many Martyrs or One Martyr not a Bishop, Lesson iv)
 !Rom. 8:35-39
 Who shall separate us from the love of Christ? shall tribulation, or distress, or persecution, or famine, or nakedness, or peril, or sword? As it is written, For thy sake we are killed all the day long; we are accounted as sheep for the slaughter. Nay, in all these things we are more than conquerors through him that loved us. For I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, nor height, nor depth, nor any other creature, shall be able to separate us from the love of God, which is in Christ Jesus our Lord.
 
 # ==============================================================================
-# COMMON OF A CONFESSOR BISHOP — 1 Timothy 3:1-13
+# COMMON OF A CONFESSOR BISHOP — 1 Timothy 3:1-9, Titus 1:7-11, 2:1-8
 # ==============================================================================
 
 [confessor-bishop-i]
-# SOURCE: King James Version (1611), 1 Timothy 3:1-4
+# SOURCE: St. Benedict Breviary.pdf, p. 67* (Confessor Bishop, Lesson i)
 !1 Tim. 3:1-4
 This is a true saying, If a man desire the office of a bishop, he desireth a good work. A bishop then must be blameless, the husband of one wife, vigilant, sober, of good behaviour, given to hospitality, apt to teach; not given to wine, no striker, not greedy of filthy lucre; but patient, not a brawler, not covetous; one that ruleth well his own house, having his children in subjection with all gravity.
 
 [confessor-bishop-ii]
-# SOURCE: King James Version (1611), 1 Timothy 3:5-7
-!1 Tim. 3:5-7
-(For if a man know not how to rule his own house, how shall he take care of the church of God?) Not a novice, lest being lifted up with pride he fall into the condemnation of the devil. Moreover he must have a good report of them which are without; lest he fall into reproach and the snare of the devil.
+# SOURCE: St. Benedict Breviary.pdf, p. 67* (Confessor Bishop, Lesson ii)
+!1 Tim. 3:5-9
+For if a man know not how to rule his own house, how shall he take care of the church of God? Not a novice, lest being lifted up with pride he fall into the condemnation of the devil. Moreover he must have a good report of them which are without; lest he fall into reproach and the snare of the devil. Likewise must the deacons be grave, not double-tongued, not given to much wine, not greedy of filthy lucre; holding the mystery of the faith in a pure conscience.
 
 [confessor-bishop-iii]
-# SOURCE: King James Version (1611), 1 Timothy 3:8-10
-!1 Tim. 3:8-10
-Likewise must the deacons be grave, not doubletongued, not given to much wine, not greedy of filthy lucre; holding the mystery of the faith in a pure conscience. And let these also first be proved; then let them use the office of a deacon, being found blameless.
+# SOURCE: St. Benedict Breviary.pdf, p. 67* (Confessor Bishop, Lesson iii)
+!Titus 1:7-11
+For a bishop must be blameless, as the steward of God; not selfwilled, not soon angry, not given to wine, no striker, not given to filthy lucre; but a lover of hospitality, a lover of good men, sober, just, holy, temperate; holding fast the faithful word as he hath been taught, that he may be able by sound doctrine both to exhort and to convince the gainsayers. For there are many unruly and vain talkers and deceivers, specially they of the circumcision: whose mouths must be stopped, who subvert whole houses, teaching things which they ought not, for filthy lucre's sake.
 
 [confessor-bishop-iv]
-# SOURCE: King James Version (1611), 1 Timothy 3:11-13
-!1 Tim. 3:11-13
-Even so must their wives be grave, not slanderers, sober, faithful in all things. Let the deacons be the husbands of one wife, ruling their children and their own houses well. For they that have used the office of a deacon well purchase to themselves a good degree, and great boldness in the faith which is in Christ Jesus.
+# SOURCE: St. Benedict Breviary.pdf, p. 68* (Confessor Bishop, Lesson iv)
+!Titus 2:1-8
+But speak thou the things which become sound doctrine: that the aged men be sober, grave, temperate, sound in faith, in charity, in patience. The aged women likewise, that they be in behaviour as becometh holiness, not false accusers, not given to much wine, teachers of good things; that they may teach the young women to be sober, to love their husbands, to love their children, to be discreet, chaste, keepers at home, good, obedient to their own husbands, that the word of God be not blasphemed. Young men likewise exhort to be sober minded. In all things shewing thyself a pattern of good works: in doctrine shewing uncorruptness, gravity, sincerity, sound speech, that cannot be condemned; that he that is of the contrary part may be ashamed, having no evil thing to say of you.
 
 # ==============================================================================
-# COMMON OF DOCTORS — Ecclesiasticus 39:1-11 (KJV Apocrypha)
+# COMMON OF DOCTORS — Ecclesiasticus 39:1b-10
 # ==============================================================================
 
 [confessor-doctor-i]
-# SOURCE: King James Version Apocrypha (1611), Ecclesiasticus 39:1-3
-!Ecclus. 39:1-3
-But he that giveth his mind to the law of the most High, and is occupied in the meditation thereof, will seek out the wisdom of all the ancient, and be occupied in prophecies. He will keep the sayings of the renowned men: and where subtil parables are, he will be there also. He will seek out the secrets of grave sentences, and be conversant in dark parables.
+# SOURCE: St. Benedict Breviary.pdf, p. 73* (Common of Doctors, Lesson i)
+!Ecclus. 39:1b-4a
+He will seek out the wisdom of all the ancient, and be occupied in prophecies. He will keep the sayings of the renowned men: and where subtil parables are, he will be there also. He will seek out the secrets of grave sentences, and be conversant in dark parables. He shall serve among great men, and appear before princes.
 
 [confessor-doctor-ii]
-# SOURCE: King James Version Apocrypha (1611), Ecclesiasticus 39:4-6
-!Ecclus. 39:4-6
-He shall serve among great men, and appear before princes: he will travel through strange countries; for he hath tried the good and the evil among men. He will give his heart to resort early to the Lord that made him, and will pray before the most High, and will open his mouth in prayer, and make supplication for his sins. When the great Lord will, he shall be filled with the spirit of understanding: he shall pour out wise sentences, and give thanks unto the Lord in his prayer.
+# SOURCE: St. Benedict Breviary.pdf, p. 73* (Common of Doctors, Lesson ii)
+!Ecclus. 39:4b, 5
+He will travel through strange countries; for he hath tried the good and the evil among men. He will give his heart to resort early to the Lord that made him, and will pray before the most High, and will open his mouth in prayer, and make supplication for his sins.
 
 [confessor-doctor-iii]
-# SOURCE: King James Version Apocrypha (1611), Ecclesiasticus 39:7-9
-!Ecclus. 39:7-9
-He shall direct his counsel and knowledge, and in his secrets shall he meditate. He shall shew forth that which he hath learned, and shall glory in the law of the covenant of the Lord. Many shall commend his understanding; and so long as the world endureth, it shall not be blotted out; his memorial shall not depart away, and his name shall live from generation to generation.
+# SOURCE: St. Benedict Breviary.pdf, p. 73* (Common of Doctors, Lesson iii)
+!Ecclus. 39:6, 7
+When the great Lord will, he shall be filled with the spirit of understanding: he shall pour out wise sentences, and give thanks unto the Lord in his prayer. He shall direct his counsel and knowledge, and in his secrets shall he meditate.
 
 [confessor-doctor-iv]
-# SOURCE: King James Version Apocrypha (1611), Ecclesiasticus 39:10, 11
-!Ecclus. 39:10, 11
-Nations shall shew forth his wisdom, and the congregation shall declare his praise. If he die, he shall leave a greater name than a thousand: and if he live, he shall increase it.
+# SOURCE: St. Benedict Breviary.pdf, pp. 73*-74* (Common of Doctors, Lesson iv)
+!Ecclus. 39:8-10
+He shall shew forth that which he hath learned, and shall glory in the law of the covenant of the Lord. Many shall commend his understanding; and so long as the world endureth, it shall not be blotted out; his memorial shall not depart away, and his name shall live from generation to generation. Nations shall shew forth his wisdom, and the congregation shall declare his praise.
 
 # ==============================================================================
-# COMMON OF A CONFESSOR NOT A BISHOP — Wisdom 4:7-19 (KJV Apocrypha)
+# COMMON OF A CONFESSOR NOT A BISHOP — Ecclesiasticus 31-34
 # ==============================================================================
 
 [confessor-i]
-# SOURCE: King James Version Apocrypha (1611), Wisdom 4:7-10
-!Wisdom 4:7-10
-But though the righteous be prevented with death, yet shall he be in rest. For honourable age is not that which standeth in length of time, nor that is measured by number of years. But wisdom is the gray hair unto men, and an unspotted life is old age. He pleased God, and was beloved of him: so that living among sinners he was translated.
+# SOURCE: St. Benedict Breviary.pdf, p. 78* (Confessor not a Bishop, Lesson i)
+!Ecclus. 31:8-11
+Blessed is the rich that is found without blemish, and hath not gone after gold. Who is he? and we will call him blessed: for wonderful things hath he done among his people. Who hath been tried thereby, and found perfect? then let him glory. Who might offend, and hath not offended? or done evil, and hath not done it? His goods shall be established, and the congregation shall declare his alms.
 
 [confessor-ii]
-# SOURCE: King James Version Apocrypha (1611), Wisdom 4:11-13
-!Wisdom 4:11-13
-Yea, speedily was he taken away, lest that wickedness should alter his understanding, or deceit beguile his soul. For the bewitching of naughtiness doth obscure things that are honest; and the wandering of concupiscence doth undermine the simple mind. He, being made perfect in a short time, fulfilled a long time.
+# SOURCE: St. Benedict Breviary.pdf, p. 78* (Confessor not a Bishop, Lesson ii)
+!Ecclus. 32:14-16
+Whoso feareth the Lord will receive his discipline; and they that seek him early shall find favour. He that seeketh the law shall be filled therewith: but the hypocrite will be offended thereat. They that fear the Lord shall find judgment, and shall kindle justice as a light.
 
 [confessor-iii]
-# SOURCE: King James Version Apocrypha (1611), Wisdom 4:14-16
-!Wisdom 4:14-16
-For his soul pleased the Lord: therefore hasted he to take him away from among the wicked. This the people saw, and understood it not, neither laid they up this in their minds, That his grace and mercy is with his saints, and that he hath respect unto his chosen. Thus the righteous that is dead shall condemn the ungodly which are living; and youth that is soon perfected the many years and old age of the unrighteous.
+# SOURCE: St. Benedict Breviary.pdf, p. 78* (Confessor not a Bishop, Lesson iii)
+!Ecclus. 32:24-33:3
+He that believeth in the Lord taketh heed to the commandment; and he that trusteth in him shall fare never the worse. There shall no evil happen unto him that feareth the Lord; but in temptation even again he will deliver him. A wise man hateth not the law; but he that is an hypocrite therein is as a ship in a storm. A man of understanding trusteth in the law; and the law is faithful unto him, as an oracle.
 
 [confessor-iv]
-# SOURCE: King James Version Apocrypha (1611), Wisdom 4:17-19
-!Wisdom 4:17-19
-For they shall see the end of the wise, and shall not understand what God in his counsel hath decreed of him, and to what end the Lord hath set him in safety. They shall see him, and despise him; but God shall laugh them to scorn: and they shall hereafter be a vile carcase, and a reproach among the dead for evermore. For he shall rend them, and cast them down headlong, that they shall be speechless; and he shall shake them from the foundation; and they shall be utterly laid waste, and be in sorrow; and their memorial shall perish.
+# SOURCE: St. Benedict Breviary.pdf, p. 79* (Confessor not a Bishop, Lesson iv)
+!Ecclus. 34:13-17
+The spirit of those that fear the Lord shall live; for their hope is in him that saveth them. Whoso feareth the Lord shall not fear nor be afraid; for he is his hope. Blessed is the soul of him that feareth the Lord: to whom doth he look? and who is his strength? For the eyes of the Lord are upon them that love him, he is their mighty protection and strong stay, a defence from heat, and a cover from the sun at noon, a preservation from stumbling, and an help from falling. He raiseth up the soul, and lighteneth the eyes: he giveth health, life, and blessing.
 
 # ==============================================================================
 # COMMON OF VIRGINS — 1 Corinthians 7:25-38
@@ -238,25 +239,73 @@ Before the mountains were settled, before the hills was I brought forth: while a
 Now therefore hearken unto me, O ye children: for blessed are they that keep my ways. Hear instruction, and be wise, and refuse it not. Blessed is the man that heareth me, watching daily at my gates, waiting at the posts of my doors. For whoso findeth me findeth life, and shall obtain favour of the LORD. But he that sinneth against me wrongeth his own soul: all they that hate me love death.
 
 # ==============================================================================
-# COMMON OF THE DEDICATION OF A CHURCH — Revelation 21:2-14
+# COMMON OF THE DEDICATION OF A CHURCH — 2 Chronicles 7:1-9, 11-16
 # ==============================================================================
 
 [dedication-i]
-# SOURCE: King James Version (1611), Revelation 21:2-5
-!Rev. 21:2-5
-And I John saw the holy city, new Jerusalem, coming down from God out of heaven, prepared as a bride adorned for her husband. And I heard a great voice out of heaven saying, Behold, the tabernacle of God is with men, and he will dwell with them, and they shall be his people, and God himself shall be with them, and be their God. And God shall wipe away all tears from their eyes; and there shall be no more death, neither sorrow, nor crying, neither shall there be any more pain: for the former things are passed away. And he that sat upon the throne said, Behold, I make all things new. And he said unto me, Write: for these words are true and faithful.
+# SOURCE: St. Benedict Breviary.pdf, pp. 96*-97* (Dedication of a Church, Lesson i)
+!2 Chron. 7:1-3
+Now when Solomon had made an end of praying, the fire came down from heaven, and consumed the burnt offering and the sacrifices; and the glory of the Lord filled the house. And the priests could not enter into the house of the Lord, because the glory of the Lord had filled the Lord's house. And when all the children of Israel saw how the fire came down, and the glory of the Lord upon the house, they bowed themselves with their faces to the ground upon the pavement, and worshipped, and praised the Lord, saying, For he is good, for his mercy endureth for ever.
 
 [dedication-ii]
-# SOURCE: King James Version (1611), Revelation 21:6-8
-!Rev. 21:6-8
-And he said unto me, It is done. I am Alpha and Omega, the beginning and the end. I will give unto him that is athirst of the fountain of the water of life freely. He that overcometh shall inherit all things; and I will be his God, and he shall be my son. But the fearful, and unbelieving, and the abominable, and murderers, and whoremongers, and sorcerers, and idolaters, and all liars, shall have their part in the lake which burneth with fire and brimstone: which is the second death.
+# SOURCE: St. Benedict Breviary.pdf, p. 97* (Dedication of a Church, Lesson ii)
+!2 Chron. 7:4-6
+Then the king and all the people offered sacrifices before the Lord. And king Solomon offered a sacrifice of twenty and two thousand oxen, and an hundred and twenty thousand sheep: so the king and all the people dedicated the house of God. And the priests waited on their offices: the Levites also with instruments of musick of the Lord, which David the king had made to praise the Lord, because his mercy endureth for ever, when David praised by their hand; and the priests sounded trumpets before them, and all Israel stood.
 
 [dedication-iii]
-# SOURCE: King James Version (1611), Revelation 21:9-11
-!Rev. 21:9-11
-And there came unto me one of the seven angels which had the seven vials full of the seven last plagues, and talked with me, saying, Come hither, I will shew thee the bride, the Lamb's wife. And he carried me away in the spirit to a great and high mountain, and shewed me that great city, the holy Jerusalem, descending out of heaven from God, having the glory of God: and her light was like unto a stone most precious, even like a jasper stone, clear as crystal.
+# SOURCE: St. Benedict Breviary.pdf, p. 97* (Dedication of a Church, Lesson iii)
+!2 Chron. 7:7-9
+Moreover Solomon hallowed the middle of the court that was before the house of the Lord: for there he offered burnt offerings, and the fat of the peace offerings, because the brasen altar which Solomon had made was not able to receive the burnt offerings, and the meat offerings, and the fat. Also at the same time Solomon kept the feast seven days, and all Israel with him, a very great congregation, from the entering in of Hamath unto the river of Egypt. And in the eighth day they made a solemn assembly: for they kept the dedication of the altar seven days, and the feast seven days.
 
 [dedication-iv]
-# SOURCE: King James Version (1611), Revelation 21:12-14
-!Rev. 21:12-14
-And had a wall great and high, and had twelve gates, and at the gates twelve angels, and names written thereon, which are the names of the twelve tribes of the children of Israel: on the east three gates; on the north three gates; on the south three gates; and on the west three gates. And the wall of the city had twelve foundations, and in them the names of the twelve apostles of the Lamb.
+# SOURCE: St. Benedict Breviary.pdf, pp. 97*-98* (Dedication of a Church, Lesson iv)
+!2 Chron. 7:11-16
+Thus Solomon finished the house of the Lord, and the king's house: and all that came into Solomon's heart to make in the house of the Lord, and in his own house, he prosperously effected. And the Lord appeared to Solomon by night, and said unto him, I have heard thy prayer, and have chosen this place to myself for an house of sacrifice. If I shut up heaven that there be no rain, or if I command the locusts to devour the land, or if I send pestilence among my people; if my people, which are called by my name, shall humble themselves, and pray, and seek my face, and turn from their wicked ways; then will I hear from heaven, and will forgive their sin, and will heal their land. Now mine eyes shall be open, and mine ears attent unto the prayer that is made in this place. For now have I chosen and sanctified this house, that my name may be there for ever: and mine eyes and mine heart shall be there perpetually.
+
+# ==============================================================================
+# COMMON OF A VIRGIN MARTYR — Ecclesiasticus 51:1-12
+# ==============================================================================
+
+[virgin-martyr-i]
+# SOURCE: St. Benedict Breviary.pdf, pp. 86*-87* (Virgin Martyr, Lesson i)
+!Ecclus. 51:1, 2
+I will thank thee, O Lord and King, and praise thee, O God my Saviour: I do give praise unto thy name: for thou art my defender and helper, and hast preserved my body from destruction, and from the snare of the slanderous tongue, and from the lips that forge lies, and hast been mine helper against mine adversaries.
+
+[virgin-martyr-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 87* (Virgin Martyr, Lesson ii)
+!Ecclus. 51:3-5
+And hast delivered me according to the multitude of thy mercies and greatness of thy Name, from the teeth of them that were ready to devour me, and out of the hands of such as sought after my life, and from the manifold afflictions which I had; from the choking of fire on every side, and from the midst of the fire which I kindled not; from the depth of the belly of hell, from an unclean tongue, and from lying words.
+
+[virgin-martyr-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 87* (Virgin Martyr, Lesson iii)
+!Ecclus. 51:6-8
+By an accusation to the king from an unrighteous tongue my soul drew near even unto death, my life was near to the hell beneath. They compassed me on every side, and there was no man to help me: I looked for the succour of men, but there was none. Then thought I upon thy mercy, O Lord, and upon thy acts of old, how thou deliverest such as wait for thee, and savest them out of the hands of the enemies.
+
+[virgin-martyr-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 87* (Virgin Martyr, Lesson iv)
+!Ecclus. 51:9-12
+Then lifted I up my supplication from the earth, and prayed for deliverance from death. I called upon the Lord, the Father of my Lord, that he would not leave me in the days of my trouble, and in the time of the proud, when there was no help. I will praise thy name continually, and will sing praise with thanksgiving; and so my prayer was heard: for thou savedst me from destruction, and deliveredst me from the evil time: therefore will I give thanks, and praise thee, and bless thy name, O Lord.
+
+# ==============================================================================
+# COMMON OF ONE OR MANY MARTYRS IN PASCHALTIDE — Wisdom 5:1-7, 15-20
+# ==============================================================================
+
+[martyrs-pt-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 62* (One or Many Martyrs in Paschaltide, Lesson i)
+!Wisdom 5:1-4
+Then shall the righteous man stand in great boldness before the face of such as have afflicted him, and made no account of his labours. When they see it, they shall be troubled with terrible fear, and shall be amazed at the strangeness of his salvation, so far beyond all that they looked for. And they repenting and groaning for anguish of spirit shall say within themselves, This was he, whom we had sometimes in derision, and a proverb of reproach: we fools accounted his life madness, and his end to be without honour.
+
+[martyrs-pt-ii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 62*-63* (One or Many Martyrs in Paschaltide, Lesson ii)
+!Wisdom 5:5-7
+How is he numbered among the children of God, and his lot is among the saints! Therefore have we erred from the way of truth, and the light of righteousness hath not shined unto us, and the sun of righteousness rose not upon us. We wearied ourselves in the way of wickedness and destruction: yea, we have gone through deserts, where there lay no way: but as for the way of the Lord, we have not known it.
+
+[martyrs-pt-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 63* (One or Many Martyrs in Paschaltide, Lesson iii)
+!Wisdom 5:15, 16
+But the righteous live for evermore; their reward also is with the Lord, and the care of them is with the most High. Therefore shall they receive a glorious kingdom, and a beautiful crown from the Lord's hand: for with his right hand shall he cover them, and with his arm shall he protect them.
+
+[martyrs-pt-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 63* (One or Many Martyrs in Paschaltide, Lesson iv)
+!Wisdom 5:17-20
+He shall take to him his jealousy for complete armour, and make the creature his weapon for the revenge of his enemies. He shall put on righteousness as a breastplate, and true judgment instead of an helmet. He shall take holiness for an invincible shield. His severe wrath shall he sharpen for a sword, and the world shall fight with him against the unwise.

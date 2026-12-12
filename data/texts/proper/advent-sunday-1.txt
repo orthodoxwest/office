@@ -344,3 +344,24 @@ R. And deliver us.
 
 [responsory-iii-saturday]
 @use proper/advent-sunday-1/responsory-iii-wednesday
+
+# XII-lesson feasts with the Scripture of the feria (pp. 104–105).
+# Responsories i and ii are unchanged. Only iv receives the Gloria.
+
+[responsory-iii-festal-thursday]
+@use proper/advent-sunday-1/responsory-i-monday
+
+[responsory-iv-festal-thursday]
+@use proper/advent-sunday-1/responsory-iii-friday
+
+[responsory-iii-festal-friday]
+@use proper/advent-sunday-1/responsory-vii
+
+[responsory-iv-festal-friday]
+@use proper/advent-sunday-1/responsory-viii
+
+[responsory-iii-festal-saturday]
+@use proper/advent-sunday-1/responsory-xi
+
+[responsory-iv-festal-saturday]
+@use proper/advent-sunday-1/responsory-xii
