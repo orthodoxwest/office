@@ -133,7 +133,7 @@ const PROPER_NOCTURN_1_SCRIPTURE: &[(&[&str], Option<ScriptureCycle>, &str, &str
     ),
     // S. Maurus borrows only S. Benedict’s Scripture. His responsories are of a Confessor (p. 696).
     (&["st-maurus"], None, "The Book of Ecclesiasticus", "proper/st-benedict/lesson"),
-    // These propers name another Common for the lessons alone (pp. 935, 993).
+    // The first nocturns of Lawrence and Jerome follow the Commons on pp. 935 and 993.
     (&["st-lawrence"], None, "The Book of Ecclesiasticus", "scripture/commons/virgin-martyr"),
     (&["st-jerome"], None, "The Book of Ecclesiasticus", "scripture/commons/confessor-doctor"),
     (&["holy-name-jesus"], Some(ScriptureCycle::Christmas), "The Acts of the Apostles", "scripture/propers/holy-name-jesus"),
