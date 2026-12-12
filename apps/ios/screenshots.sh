@@ -263,13 +263,11 @@ shoot_one() {
   xcrun simctl uninstall "$sim" "$id" > /dev/null 2>&1 || true
   xcrun simctl install "$sim" "$app"
   step "app installed"
-  # Extra views for newcomers, with the sun's path, the calendar brought to today and a night psalm.
+  # Two positions on the same page for the store’s iPhones.
   cloister_shots() {
-    local prefix=iphone DATE=2026-03-15
-    if [ "$role" = ipad ]; then prefix=ipad; fi
-    one "$sim" "$prefix-about" -page about -theme nave
-    one "$sim" "$prefix-march" -page ordo -day YES -theme nave
-    shot_hour=21 one "$sim" "$prefix-psalm-night" -page hour -hour compline -anchor psalm -theme apse
+    local DATE=2026-03-15
+    shot_hour=18 one "$sim" iphone-hymn -page hour -hour vespers -anchor score -chant YES -theme nave -reviewPosition "-0.080"
+    shot_hour=18 one "$sim" iphone-hymn-alt -page hour -hour vespers -anchor score -chant YES -theme nave -reviewPosition "-0.092"
   }
   phone_shots() {
     for theme in nave apse; do

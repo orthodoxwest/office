@@ -471,12 +471,19 @@ struct HourScreen: View {
                 }
                 // For review screenshots: `-anchor hymn` or `-anchor psalm` opens at the first one.
                 guard let id = anchor(rows) else { return ScreenshotReady.mark(.hour(date, view.hour), in: model) }
+                // Only the simulator review launch asks for this scroll position. Keep the
+                // hymn heading on screen while the last response scrolls past the upper edge.
+                #if targetEnvironment(simulator)
+                let reviewPoint = UnitPoint(x: 0.5, y: CGFloat(UserDefaults.standard.double(forKey: "reviewPosition")))
+                #else
+                let reviewPoint: UnitPoint = .top
+                #endif
                 // Again once the rows the first move brought in are laid out, as a kept place is:
                 // the first lands on rows taken at a guessed height, a fraction of a point off (#891).
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-                    scroll.scrollTo(id, anchor: .top)
+                    scroll.scrollTo(id, anchor: reviewPoint)
                     DispatchQueue.main.async {
-                        scroll.scrollTo(id, anchor: .top)
+                        scroll.scrollTo(id, anchor: reviewPoint)
                         // The screenshot waits for the scroll, not a guess at its time.
                         ScreenshotReady.mark(.hour(date, view.hour), in: model)
                     }

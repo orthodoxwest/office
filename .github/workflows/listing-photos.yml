@@ -9,113 +9,6 @@ permissions:
   contents: read
 
 jobs:
-  android:
-    runs-on: ubuntu-latest
-    timeout-minutes: 35
-    env:
-      NDK_VERSION: 28.2.13676358
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Set up Rust
-        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc
-        with:
-          toolchain: 1.100.0
-          targets: aarch64-linux-android, armv7-linux-androideabi, x86_64-linux-android
-
-      - name: Cache Cargo
-        uses: Swatinem/rust-cache@v2.9.3
-
-      - name: Install cargo-ndk
-        uses: taiki-e/install-action@v2.90.8
-        with:
-          tool: cargo-ndk
-
-      - name: Set up Java
-        uses: actions/setup-java@v6.3.0
-        with:
-          distribution: temurin
-          java-version: 21
-
-      - name: Install the Android NDK
-        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$NDK_VERSION" "platforms;android-36" > /dev/null
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6.4.1
-
-      # Robolectric fetches each SDK's android-all jar from Maven Central into
-      # ~/.m2 when the tests first run, outside Gradle's dependency cache, so
-      # without this every run downloads it again and a hiccup there fails
-      # every Robolectric class before a test runs. Keyed on the Robolectric
-      # version and the SDKs the tests ask for, so a bump fetches afresh.
-      - name: Read the Robolectric key
-        id: robolectric
-        run: |
-          version=$(sed -n 's/^robolectric = "\(.*\)"$/\1/p' apps/android/gradle/libs.versions.toml)
-          sdks=$(grep -rhoE '@Config\(sdk *= *\[[0-9, ]+\]' apps/android/app/src/test | grep -oE '[0-9]+' | sort -un | paste -sd- -)
-          test -n "$version" && test -n "$sdks"
-          echo "key=robolectric-$version-sdk-$sdks" >> "$GITHUB_OUTPUT"
-
-      - name: Cache Robolectric's Android jars
-        uses: actions/cache@v6.1.0
-        with:
-          path: ~/.m2/repository/org/robolectric
-          key: ${{ steps.robolectric.outputs.key }}
-
-      - name: Render the Play Store pages
-        working-directory: apps/android
-        run: ./gradlew --console=plain :app:testDebugUnitTest --tests org.orthodoxwest.office.StoreScreenshotTest
-
-      - uses: actions/upload-artifact@v7.0.2
-        if: always()
-        with:
-          name: play-phone-day
-          path: apps/android/app/build/screenshots/store/phone-[a-h]*.png
-          if-no-files-found: error
-          retention-days: 7
-
-      - uses: actions/upload-artifact@v7.0.2
-        if: always()
-        with:
-          name: play-phone-office
-          path: apps/android/app/build/screenshots/store/phone-[i-z]*.png
-          if-no-files-found: error
-          retention-days: 7
-
-      - uses: actions/upload-artifact@v7.0.2
-        if: always()
-        with:
-          name: play-tablet7-day
-          path: apps/android/app/build/screenshots/store/tablet7-[a-h]*.png
-          if-no-files-found: error
-          retention-days: 7
-
-      - uses: actions/upload-artifact@v7.0.2
-        if: always()
-        with:
-          name: play-tablet7-office
-          path: apps/android/app/build/screenshots/store/tablet7-[i-z]*.png
-          if-no-files-found: error
-          retention-days: 7
-
-      - uses: actions/upload-artifact@v7.0.2
-        if: always()
-        with:
-          name: play-tablet10-day
-          path: apps/android/app/build/screenshots/store/tablet10-[a-h]*.png
-          if-no-files-found: error
-          retention-days: 7
-
-      - uses: actions/upload-artifact@v7.0.2
-        if: always()
-        with:
-          name: play-tablet10-office
-          path: apps/android/app/build/screenshots/store/tablet10-[i-z]*.png
-          if-no-files-found: error
-          retention-days: 7
-
   apple:
     strategy:
       fail-fast: false
@@ -123,7 +16,6 @@ jobs:
       matrix:
         include:
           - {device: iphone69, role: phone, prefix: iphone, store: true}
-          - {device: ipad13, role: ipad, prefix: ipad, store: true}
           - {device: iphone63, role: phone, prefix: iphone, store: false}
     runs-on: xcode-27
     timeout-minutes: 45
@@ -210,7 +102,7 @@ jobs:
       - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
-          name: apple-${{ matrix.device }}-guide
+          name: apple-${{ matrix.device }}-hymn
           path: apps/ios/build/listing/${{ matrix.prefix }}-*.png
           if-no-files-found: error
           retention-days: 7
