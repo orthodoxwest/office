@@ -1,0 +1,21 @@
+[nocturn-1-antiphon]
+# SOURCE: Breviary Supplemental, December 10 (At Matins, Nocturn I, Antiphon)
+# Intonation from the Common and Conception Office Propers pp. 5–6.
+@use ordinary/matins/common-bvm-ant-3
+
+[nocturn-2-antiphon]
+# SOURCE: Breviary Supplemental, December 10 (At Matins, Nocturn II, Antiphon)
+In thy grace, * and in thy beauty, go forth, ride prosperously, and reign.
+
+[lesson-i]
+# SOURCE: Breviary Supplemental, December 10 (At Matins, Lesson I)
+~Sermon by S. Augustine, Bishop, On the Annunciation of Our Lady
+Beloved, this is the longed for day of the blessed and venerable ever-virgin Mary. Therefore, let earth rejoice with exceeding joy, illumined by the birthday of so great a Virgin. For she is the flower of the field; from her has sprung the precious lily of the valley, through whose birth the nature of earthly day is changed, and sin is destroyed. In her was cancelled that word concerning the woe of Eve: In sorrow shalt thou bring forth children; for in gladness, she brought forth her Lord.
+
+[lesson-ii]
+# SOURCE: Breviary Supplemental, December 10 (At Matins, Lesson II)
+Eve mourned: she exulted. Eve carried tears in her womb; Mary, joy. Eve brought forth a sinner: Mary the sinless One. The mother of our race brought punishment to the world: the Mother of our Lord brought salvation to the world. Eve was the source of sin: Mary of merit. Eve by bringing death was our undoing: Mary by bringing life was our profit. Eve wounded us: Mary healed us. Obedience is given in exchange for disobedience; faith atones for infidelity.
+
+[lesson-iii]
+# SOURCE: Breviary Supplemental, December 10 (At Matins, Lesson III)
+Now let Mary play upon instruments and let the timbrels sound between the quick fingers of the young mother. Let choirs sing with joy, and tuneful lays mingle in alternate strains. Hearken, therefore, how our musician sang: My soul doth magnify the Lord, and my spirit hath rejoiced in God my Saviour. For he hath regarded the low estate of his handmaiden: for, behold, from henceforth all generations shall call me blessed. For he that is mighty hath done to me great things: and holy is his Name. Therefore, the miraculous new birth conquered the prevailing error; and Mary's song silenced Eve's lament.
