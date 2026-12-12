@@ -931,8 +931,8 @@ MAY
            Lauds   r · Ben. Daughters of Jerusalem · No Preces · No Suff.
                Com. Ss Gordian & Epimachus, Martyrs ("Daughters of Jerusalem")
            Hours   No Preces
-           Vespers r · II prec. · Mag. O ye holy and righteous · No Suff.
-               Com. Ss Philip & James, Apostles ("Let not your heart")
+           Vespers r · I fol. (Ss Philip & James, Apostles) · Mag. Let not your heart · No Suff.
+               Com. St Mark, Evangelist ("O ye holy and righteous")
  11  Tue     Ss Philip & James, Apostles                [2cl] r
            Matins  XII Lessons · Te Deum · Invit. "The Lord, the King of the Apostles" · Hymn Tristes erant Apostoli
            Lauds   r · Ben. I am the way · No Preces · No Suff.
@@ -1024,15 +1024,15 @@ MAY
                Com. St Urban, Bishop & Martyr ("Daughters of Jerusalem")
            Hours   Preces
            Vespers w · I fol. (St Augustine of Canterbury, Bishop & Confessor) · Mag. O thou Priest and Bishop · No Suff.
-               Com. St Eleutherius, Bishop & Martyr ("Light perpetual")
                Com. Octave of the Solemnity of St Joseph ("When Mary")
+               Com. St Eleutherius, Bishop & Martyr ("Light perpetual")
  26  Wed     St Augustine of Canterbury, Bishop & Confessor [d]   w
-           St Eleutherius, Bishop & Martyr (com)
            Octave of the Solemnity of St Joseph (com)
+           St Eleutherius, Bishop & Martyr (com)
            Matins  I Lesson · Invit. "The Lord, the King of the Confessors" · Hymn Iste Confessor
            Lauds   w · Ben. Well done · No Preces · No Suff.
-               Com. St Eleutherius, Bishop & Martyr ("Daughters of Jerusalem")
                Com. Octave of the Solemnity of St Joseph ("Joseph, thou son of David")
+               Com. St Eleutherius, Bishop & Martyr ("Daughters of Jerusalem")
            Hours   No Preces
            Vespers w · I fol. (St Bede the Venerable, Confessor & Doctor) · Mag. O Teacher right excellent · No Suff.
                Com. St Augustine of Canterbury, Bishop & Confessor ("The Lord loved him")
@@ -2552,7 +2552,6 @@ DECEMBER
                Com. Tuesday after Advent III ("Thou, Bethlehem")
            Hours   No Preces
            Vespers w · II prec. · Mag. Thy Conception · No Suff.
-               Com. Octave of the Conception of the B.V.M. ("Let us celebrate")
                Com. Tuesday after Advent III ("Awake, awake")
  15  Wed  L§ Ember Wednesday in Advent                  [f2]  v
            Octave of the Conception of the B.V.M. (gd)

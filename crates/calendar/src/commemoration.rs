@@ -154,7 +154,9 @@ fn commemoration_tier(f: &Feast, season: Option<Season>, prefer_lord: bool) -> i
     if is_vigil(f) {
         return 12;
     }
-    if f.rank == Rank::Simple && (is_octave_day(f) || f.octave_class == OctaveClass::Simple) {
+    // XIV.14(l) precedes (n) even for a Simple Octave Day entered
+    // only as a commemoration, e.g. the Solemnity of St Joseph (#864).
+    if (f.rank == Rank::Simple && is_octave_day(f)) || f.octave_class == OctaveClass::Simple {
         return 13;
     }
     if f.rank != Rank::Commemoration {

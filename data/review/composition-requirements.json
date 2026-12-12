@@ -1,5 +1,63 @@
 [
   {
+    "id": "apostle-before-evangelist-at-vespers",
+    "source": "General Rubrics X.1(d) and XIII.9. Vespers in the 2019 and 2021 ordos on May 10 and the 2022 ordo on May 4 (p. 60).",
+    "cases": [
+      {
+        "date": "2021-05-10",
+        "hour": "vespers",
+        "slot": "magnificat-antiphon",
+        "contains": "Let not your heart"
+      },
+      {
+        "date": "2021-05-10",
+        "hour": "vespers",
+        "commemoration_owner": "st-mark",
+        "slot": "commemoration-antiphon",
+        "contains": "O ye holy and righteous"
+      },
+      {
+        "date": "2022-05-04",
+        "hour": "vespers",
+        "slot": "magnificat-antiphon",
+        "contains": "Let not your heart"
+      },
+      {
+        "date": "2022-05-04",
+        "hour": "vespers",
+        "commemoration_owner": "st-mark",
+        "slot": "commemoration-antiphon",
+        "contains": "O ye holy and righteous"
+      },
+      {
+        "date": "2027-05-10",
+        "hour": "vespers",
+        "slot": "magnificat-antiphon",
+        "contains": "Let not your heart"
+      },
+      {
+        "date": "2027-05-10",
+        "hour": "vespers",
+        "commemoration_owner": "st-mark",
+        "slot": "commemoration-antiphon",
+        "contains": "O ye holy and righteous"
+      },
+      {
+        "date": "2032-05-10",
+        "hour": "vespers",
+        "slot": "magnificat-antiphon",
+        "contains": "Let not your heart"
+      },
+      {
+        "date": "2032-05-10",
+        "hour": "vespers",
+        "commemoration_owner": "st-mark",
+        "slot": "commemoration-antiphon",
+        "contains": "O ye holy and righteous"
+      }
+    ]
+  },
+  {
     "id": "temporal-commemoration-versicles",
     "source": "Monastic Diurnal General Rubrics X, p. xxix; Sunday Lauds p. 41; Lenten Lauds pp. 248, 250 and Vespers pp. 246, 251. 2026 ordo pp. 44, 84, 112.",
     "cases": [

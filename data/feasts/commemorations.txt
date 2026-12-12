@@ -1643,6 +1643,9 @@ Source = awrv
 
 [comm-extra-05-06-octave-of-the-solemnity-of-st-joseph]
 Name = Octave of the Solemnity of St Joseph
+# Simple Octave Day (2021 ordo May 25–26, 2026 May 6). Keep the existing
+# commemoration-only scope pending a ruling on free ferias (#864).
+OctaveClass = simple
 ProperID = solemnity-st-joseph
 Rank = commemoration
 Color = white
