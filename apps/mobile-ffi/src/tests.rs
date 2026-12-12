@@ -1007,3 +1007,53 @@ fn day_marks_match_the_webs_year() {
     assert!(core.day_marks(2026, 13).is_err());
     assert_eq!(first_class_spoken(), "first-class feast");
 }
+
+#[test]
+fn great_o_antiphons_expose_illuminated_initial_and_ero_cras() {
+    let core = OfficeCore::new().unwrap();
+    assert_eq!(illuminated_initial_size(), render_blocks::initials::ILLUMINATED_INITIAL_SIZE);
+    let expected = [
+        (17, "O Sapientia"),
+        (18, "O Adonai"),
+        (19, "O Radix Jesse"),
+        (20, "O Clavis David"),
+        (21, "O Oriens"),
+        (22, "O Rex Gentium"),
+        (23, "O Emmanuel"),
+    ];
+    for (day, latin) in expected {
+        let hour = core.compose("vespers".into(), 2026, 12, day, "private".into(), false, false).unwrap();
+        let illuminated: Vec<&RunView> = hour
+            .sections
+            .iter()
+            .flat_map(|s| &s.blocks)
+            .flat_map(|b| &b.runs)
+            .filter(|r| r.style == RunStyle::IlluminatedInitial)
+            .collect();
+        assert!(!illuminated.is_empty(), "2026-12-{day}");
+        for r in &illuminated {
+            assert_eq!(r.text, "O");
+            let g = r.gloss.as_ref().expect("great O gloss");
+            assert!(g.quiet);
+            assert_eq!(g.title, latin);
+            if day == 23 {
+                let a = g.acrostic.as_ref().expect("O Emmanuel acrostic");
+                assert_eq!(a.titles, ["Emmanuel", "Rex Gentium", "Oriens", "Clavis David", "Radix Jesse", "Adonai", "Sapientia"]);
+                assert_eq!(a.phrase, "Ero cras");
+                assert!(a.spoken.contains("E, R, O. C, R, A, S"));
+            } else {
+                assert!(g.acrostic.is_none());
+            }
+        }
+    }
+    // 18 December 2026 commemorates Expectation of the BVM ("O Virgin of Virgins"): untouched.
+    let dec18 = core.compose("vespers".into(), 2026, 12, 18, "private".into(), false, false).unwrap();
+    let virgin = dec18
+        .sections
+        .iter()
+        .flat_map(|s| &s.blocks)
+        .find(|b| b.runs.iter().map(|r| r.text.as_str()).collect::<String>().contains("O Virgin of Virgins"))
+        .expect("O Virgin of Virgins");
+    assert_eq!(virgin.runs[0].style, RunStyle::Plain);
+    assert!(virgin.runs[0].gloss.is_none());
+}

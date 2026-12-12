@@ -14,11 +14,14 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
@@ -44,10 +47,12 @@ import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.onClick
@@ -55,8 +60,15 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.IntOffset
@@ -64,12 +76,16 @@ import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
+import org.orthodoxwest.office.core.AcrosticView
 import org.orthodoxwest.office.core.BlockView
 import org.orthodoxwest.office.core.GlossView
+import org.orthodoxwest.office.core.RunStyle
+import org.orthodoxwest.office.core.illuminatedInitialSize
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -119,6 +135,13 @@ fun GlossedText(text: AnnotatedString, block: BlockView, open: Int?, onOpen: (In
     val terms = text.getStringAnnotations(GLOSS, 0, text.length)
     // Read as a tap lands: the tap handler lives across opens and closes.
     val currentOpen by rememberUpdatedState(open)
+    // Enlarge only the ink, keeping the ordinary O's line breaks and tap box.
+    val initial = if (block.runs.firstOrNull()?.style == RunStyle.ILLUMINATED_INITIAL) {
+        rememberTextMeasurer().measure(
+            "O",
+            style.copy(fontSize = style.fontSize * illuminatedInitialSize(), textAlign = TextAlign.Start, textIndent = null),
+        )
+    } else null
     val rise = with(density) { style.fontSize.toPx() * 0.24f }
     Box(modifier) {
         Text(
@@ -131,6 +154,12 @@ fun GlossedText(text: AnnotatedString, block: BlockView, open: Int?, onOpen: (In
                     for (term in terms) {
                         val index = term.item.toInt()
                         val g = glossAt(block, index) ?: continue
+                        if (index == 0 && initial != null) {
+                            val x = l.getBoundingBox(term.start).center.x - initial.size.width / 2f
+                            val y = l.getLineBaseline(l.getLineForOffset(term.start)) - initial.firstBaseline
+                            drawText(initial, color = p.gold.copy(alpha = 0.3f), topLeft = Offset(x, y + 1.dp.toPx()))
+                            drawText(initial, color = p.gold, topLeft = Offset(x, y))
+                        }
                         if (g.quiet) continue
                         val ink = p.rubric.copy(alpha = if (index == open) 1f else 0.4f)
                         for (r in termRects(l, term.start, term.end)) {
@@ -140,11 +169,13 @@ fun GlossedText(text: AnnotatedString, block: BlockView, open: Int?, onOpen: (In
                     }
                 }
                 .pointerInput(text) {
-                    // A finger needs more than one word of rubric type.
+                    // A finger needs more than one word of rubric type. When two terms sit side
+                    // by side (e.g. `Ant.` and a Great Antiphon's illuminated `O`), pick the
+                    // term whose uninflated box is nearest the tap.
                     val slop = 10.dp.toPx()
                     detectTapGestures { at ->
                         val l = layout ?: return@detectTapGestures
-                        val hit = terms.firstOrNull { t -> termRects(l, t.start, t.end).any { it.inflate(slop).contains(at) } }
+                        val hit = nearestTerm(terms, l, at, slop)
                         if (hit != null) onOpen(hit.item.toInt().takeIf { it != currentOpen })
                     }
                 },
@@ -153,7 +184,7 @@ fun GlossedText(text: AnnotatedString, block: BlockView, open: Int?, onOpen: (In
         )
         val gloss = open?.let { glossAt(block, it) }
         val term = open?.let { i -> terms.firstOrNull { it.item.toInt() == i } }
-        val words = if (gloss != null && term != null) NoteWords(gloss.title, gloss.note) else null
+        val words = if (gloss != null && term != null) NoteWords(gloss.title, gloss.note, gloss.acrostic) else null
         val rects = term?.let {
             {
                 val l = layout
@@ -220,7 +251,7 @@ fun GlossMark(
         )
     }
     Note(
-        if (isOpen) NoteWords(gloss.title, gloss.note) else null,
+        if (isOpen) NoteWords(gloss.title, gloss.note, gloss.acrostic) else null,
         rects = { coordinates[0]?.takeIf { it.isAttached }?.let { listOf(it.boundsInWindow()) } ?: emptyList() },
         onDismiss = { isOpen = false },
     )
@@ -307,7 +338,7 @@ fun AnnotatedGlossText(
                     val slop = 8.dp.toPx()
                     detectTapGestures { at ->
                         val l = layout ?: return@detectTapGestures
-                        val hitTerm = terms.firstOrNull { t -> termRects(l, t.start, t.end).any { it.inflate(slop).contains(at) } }
+                        val hitTerm = nearestTerm(terms, l, at, slop)
                         if (hitTerm != null) {
                             openKey = hitTerm.item.takeIf { it != currentOpen }
                             return@detectTapGestures
@@ -323,7 +354,7 @@ fun AnnotatedGlossText(
         )
         val gloss = openKey?.let { glossMap[it] }
         val term = openKey?.let { k -> terms.firstOrNull { it.item == k } }
-        val words = if (gloss != null && term != null) NoteWords(gloss.title, gloss.note) else null
+        val words = if (gloss != null && term != null) NoteWords(gloss.title, gloss.note, gloss.acrostic) else null
         val rects = term?.let {
             {
                 val l = layout
@@ -366,6 +397,37 @@ fun NoteMark(name: String, label: String, modifier: Modifier = Modifier, mark: @
     )
 }
 
+/** Squared distance from `point` to the nearest edge of `rect` (0 when `point` lies inside). */
+private fun distanceSquared(rect: Rect, point: Offset): Float {
+    val dx = when {
+        point.x < rect.left -> rect.left - point.x
+        point.x > rect.right -> point.x - rect.right
+        else -> 0f
+    }
+    val dy = when {
+        point.y < rect.top -> rect.top - point.y
+        point.y > rect.bottom -> point.y - rect.bottom
+        else -> 0f
+    }
+    return dx * dx + dy * dy
+}
+
+/** The gloss term within `slop` whose uninflated box is nearest `at`. */
+internal fun nearestTerm(
+    terms: List<AnnotatedString.Range<String>>,
+    l: TextLayoutResult,
+    at: Offset,
+    slop: Float,
+): AnnotatedString.Range<String>? = terms
+    .mapNotNull { t ->
+        val dist = termRects(l, t.start, t.end)
+            .filter { it.inflate(slop).contains(at) }
+            .minOfOrNull { distanceSquared(it, at) }
+        dist?.let { t to it }
+    }
+    .minByOrNull { it.second }
+    ?.first
+
 /** A term's box on each line it runs over, in the text's coordinates. */
 private fun termRects(l: TextLayoutResult, start: Int, end: Int): List<Rect> {
     val out = mutableListOf<Rect>()
@@ -387,12 +449,14 @@ private fun termRects(l: TextLayoutResult, start: Int, end: Int): List<Rect> {
 
 /**
  * Places the note above its term's first line, or below its last where the window's top (below
- * the status bar, `top`) is too near.
+ * the status bar, `top`) is too near; when neither side fits the full card (e.g. O Emmanuel at
+ * 2× font scale), chooses the side with more room and clamps inside the safe window bounds.
  */
 private class NotePosition(
     val rects: () -> List<Rect>,
     val room: Int,
     val top: Int,
+    val bottom: Int,
     val margin: Int,
     val gap: Int,
     val arrowInset: Float,
@@ -405,19 +469,28 @@ private class NotePosition(
         if (rs.isEmpty()) return IntOffset(anchorBounds.left, anchorBounds.top)
         val w = popupContentSize.width - 2 * room
         val h = popupContentSize.height - 2 * room
-        val isBelow = rs.first().top - h - gap < top + margin
+        val minTop = (top + margin).toFloat()
+        val maxBottom = (windowSize.height - bottom - margin).toFloat()
+        val roomAbove = rs.first().top - gap - minTop
+        val roomBelow = maxBottom - (rs.last().bottom + gap)
+        val isBelow = when {
+            h <= roomAbove -> false
+            h <= roomBelow -> true
+            else -> roomBelow > roomAbove
+        }
         val r = if (isBelow) rs.last() else rs.first()
         val mid = r.center.x
         val left = (mid - w / 2f).coerceIn(margin.toFloat(), max(margin, windowSize.width - margin - w).toFloat())
-        val top = if (isBelow) r.bottom + gap else r.top - h - gap
+        val rawTop = if (isBelow) r.bottom + gap else r.top - h - gap
+        val cardTop = rawTop.coerceIn(minTop, max(minTop, maxBottom - h))
         below = isBelow
         arrow = (mid - left).coerceIn(arrowInset, w - arrowInset)
-        return IntOffset((left - room).roundToInt(), (top - room).roundToInt())
+        return IntOffset((left - room).roundToInt(), (cardTop - room).roundToInt())
     }
 }
 
-/** What a note says: a glossed term's heading and note, or a mark's name alone (no heading). */
-data class NoteWords(val title: String, val note: String)
+/** What a note says: a glossed term's heading and note, optional acrostic, or a mark's name alone (no heading). */
+data class NoteWords(val title: String, val note: String, val acrostic: AcrosticView? = null)
 
 /**
  * The app's one answer to "what does this mean?" (the web's `.gloss-note`), for a rubric's term
@@ -438,10 +511,17 @@ fun Note(words: NoteWords?, rects: () -> List<Rect>, onDismiss: () -> Unit) {
     val p = LocalPalette.current
     val density = LocalDensity.current
     val current by rememberUpdatedState(at)
-    // The page runs under the status bar; the note stays clear of it.
-    val inset = WindowInsets.safeDrawing.getTop(density)
+    // The page runs under the status and navigation bars; the note stays clear of them.
+    val topInset = WindowInsets.safeDrawing.getTop(density)
+    val bottomInset = WindowInsets.safeDrawing.getBottom(density)
+    val screenHeight = LocalConfiguration.current.screenHeightDp.dp
+    val maxCardHeight = with(density) {
+        (screenHeight - topInset.toDp() - bottomInset.toDp() - NoteMargin * 2).coerceAtLeast(160.dp)
+    }
     val position = with(density) {
-        remember(said, inset) { NotePosition({ current() }, ShadowRoom.roundToPx(), inset, NoteMargin.roundToPx(), NoteGap.roundToPx(), 14.dp.toPx()) }
+        remember(said, topInset, bottomInset) {
+            NotePosition({ current() }, ShadowRoom.roundToPx(), topInset, bottomInset, NoteMargin.roundToPx(), NoteGap.roundToPx(), 14.dp.toPx())
+        }
     }
     // The web's shadows: plaster `0 .4rem 1.1rem` at 16%; on the night sky a deeper black.
     val shadow = if (p.dark) {
@@ -466,16 +546,58 @@ fun Note(words: NoteWords?, rects: () -> List<Rect>, onDismiss: () -> Unit) {
                 Column(
                     Modifier
                         .fillMaxWidth()
+                        .heightIn(max = maxCardHeight)
                         .dropShadow(shape, shadow)
                         .background(p.surface, shape)
                         .border(1.dp, p.goldLine, shape)
                         // The surface's edge catching the light just inside the top (`inset 0 1px 0`).
                         .drawBehind { drawRect(p.surfaceEdge, Offset(1.dp.toPx(), 1.dp.toPx()), size.copy(width = size.width - 2.dp.toPx(), height = 1.dp.toPx())) }
-                        .padding(start = 14.4.dp, end = 14.4.dp, top = 11.2.dp, bottom = 12.8.dp)
-                        .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
+                        .then(
+                            if (said.acrostic == null) {
+                                Modifier
+                                    .padding(start = 14.4.dp, end = 14.4.dp, top = 11.2.dp, bottom = 12.8.dp)
+                                    .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }
+                            } else {
+                                // A merged content description can suppress the heading and body.
+                                Modifier
+                                    .verticalScroll(rememberScrollState())
+                                    .padding(start = 14.4.dp, end = 14.4.dp, top = 11.2.dp, bottom = 12.8.dp)
+                                    .clearAndSetSemantics {
+                                        liveRegion = LiveRegionMode.Polite
+                                        contentDescription = "${said.title}. ${said.note} ${said.acrostic.spoken}"
+                                    }
+                            },
+                        ),
                 ) {
                     if (said.title.isNotEmpty()) Text(said.title, style = NoteTitle.copy(color = p.rubric), modifier = Modifier.padding(bottom = 3.2.dp))
                     Text(said.note, style = NoteText.copy(color = p.text))
+                    said.acrostic?.let { acrostic ->
+                        Column(Modifier.padding(top = 9.6.dp)) {
+                            Text(
+                                buildAnnotatedString {
+                                    acrostic.titles.forEachIndexed { idx, title ->
+                                        if (idx == 3 || idx == 5) append("\n")
+                                        else if (idx > 0) withStyle(SpanStyle(color = p.muted)) { append("\u00A0· ") }
+                                        if (title.isNotEmpty()) {
+                                            withStyle(SpanStyle(color = if (p.dark) p.gold else Color(0xFF76561A), fontSize = 1.15.em)) { append(title.substring(0, 1)) }
+                                            append(title.substring(1).replace(' ', '\u00a0'))
+                                        }
+                                    }
+                                },
+                                style = NoteText.copy(color = p.text, lineHeight = 23.56.sp, textAlign = TextAlign.Center),
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                            Text(
+                                buildAnnotatedString {
+                                    withStyle(SpanStyle(fontStyle = FontStyle.Italic)) { append(acrostic.phrase) }
+                                    append(" — ")
+                                    append(acrostic.translation)
+                                },
+                                style = NoteText.copy(color = p.text, textAlign = TextAlign.Center),
+                                modifier = Modifier.fillMaxWidth().padding(top = 9.6.dp),
+                            )
+                        }
+                    }
                 }
             }
         }

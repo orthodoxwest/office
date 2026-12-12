@@ -1,5 +1,20 @@
 document.documentElement.classList.add("js");
 
+// The search's Clear, as in the apps. Keep the native affordance without
+// script. Clearing a query from the URL must not reset it to its old value.
+(function () {
+  var field = document.getElementById("find-q");
+  if (!field) return;
+  var clear = field.form.querySelector(".find-clear");
+  if (!clear) return;
+  clear.hidden = false;
+  clear.addEventListener("click", function () {
+    field.value = "";
+    field.focus();
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+})();
+
 // A feast's page leads back to the search; reached from one, back to that search,
 // with the words the reader typed, as the apps' back does.
 (function () {
@@ -89,7 +104,11 @@ document.documentElement.classList.add("js");
   var title = document.createElement("span");
   title.className = "gloss-title";
   var body = document.createElement("p");
-  note.append(title, body);
+  var extra = document.createElement("div");
+  extra.hidden = true;
+  var content = document.createElement("div");
+  content.append(title, body, extra);
+  note.append(content);
   document.body.append(note);
   var open = null;
   var openScrollY = 0;
@@ -123,6 +142,15 @@ document.documentElement.classList.add("js");
     note.style.left = left + window.scrollX + "px";
     note.style.top = (below ? r.bottom + 10 : r.top - h - 10) + window.scrollY + "px";
     note.style.setProperty("--gloss-arrow", Math.max(14, Math.min(mid - left, w - 14)) + "px");
+    // In landscape the acrostic may fit on neither side. Bring its answer
+    // into view with the O, without counting that move as reading on.
+    if (!extra.hidden && below) {
+      var overflow = Math.ceil(note.getBoundingClientRect().bottom + margin - window.innerHeight);
+      if (overflow > 0) {
+        window.scrollBy({ top: overflow, behavior: "instant" });
+        openScrollY = window.scrollY;
+      }
+    }
   }
 
   // The settle's way out, as style.css times it (nothing under reduced motion).
@@ -137,6 +165,13 @@ document.documentElement.classList.add("js");
     if (term.getAttribute("role") === "button") term.setAttribute("aria-expanded", out ? "true" : "false");
   }
 
+  function clearNote() {
+    title.textContent = "";
+    body.textContent = "";
+    extra.textContent = "";
+    extra.hidden = true;
+  }
+
   function close(refocus) {
     if (!open) return;
     var was = open;
@@ -149,8 +184,7 @@ document.documentElement.classList.add("js");
     leaving = setTimeout(function () {
       if (open) return;
       note.classList.add("closed");
-      title.textContent = "";
-      body.textContent = "";
+      clearNote();
     }, fadeMs());
     if (refocus) was.focus();
   }
@@ -161,8 +195,7 @@ document.documentElement.classList.add("js");
     open = term;
     openScrollY = window.scrollY;
     by = how;
-    title.textContent = "";
-    body.textContent = "";
+    clearNote();
     expanded(term, true);
     // Written a frame after it was emptied, so reopening the same term is
     // still a change the live region announces.
@@ -171,6 +204,43 @@ document.documentElement.classList.add("js");
       var heading = term.dataset.glossTitle || "";
       title.textContent = heading;
       body.textContent = term.dataset.gloss;
+      if (term.dataset.glossAcrostic) {
+        var acrostic = document.createElement("p");
+        acrostic.className = "gloss-acrostic";
+        acrostic.setAttribute("aria-hidden", "true");
+        acrostic.setAttribute("lang", "la");
+        term.dataset.glossAcrostic.split("|").forEach(function (word, idx) {
+          // The three initials of ERO, then CRAS in two pairs.
+          if (idx === 3 || idx === 5) {
+            acrostic.appendChild(document.createElement("br"));
+          } else if (idx > 0) {
+            var sep = document.createElement("span");
+            sep.className = "gloss-acrostic-dot";
+            sep.textContent = "\u00a0· ";
+            acrostic.appendChild(sep);
+          }
+          var initial = document.createElement("span");
+          initial.className = "gloss-acrostic-initial";
+          initial.textContent = word.slice(0, 1);
+          var invocation = document.createElement("span");
+          invocation.className = "gloss-acrostic-title";
+          invocation.append(initial, word.slice(1));
+          acrostic.appendChild(invocation);
+        });
+        var answer = document.createElement("p");
+        answer.className = "gloss-answer";
+        answer.setAttribute("aria-hidden", "true");
+        var phrase = document.createElement("em");
+        phrase.setAttribute("lang", "la");
+        phrase.textContent = term.dataset.glossPhrase || "";
+        answer.appendChild(phrase);
+        answer.appendChild(document.createTextNode(" — " + (term.dataset.glossTranslation || "")));
+        var spoken = document.createElement("p");
+        spoken.className = "sr-only";
+        spoken.textContent = term.dataset.glossSpoken || "";
+        extra.append(acrostic, answer, spoken);
+        extra.hidden = false;
+      }
       // A mark's name is a word or two: the card is as wide as its words.
       note.classList.toggle("brief", !heading);
       note.classList.remove("closed");
@@ -187,12 +257,24 @@ document.documentElement.classList.add("js");
     else show(term, "tap");
   }
 
+  var oHint = null;
+  function ensureOHint() {
+    if (oHint) return oHint;
+    oHint = document.createElement("span");
+    oHint.id = "o-initial-hint";
+    oHint.className = "sr-only";
+    oHint.textContent = "Great Antiphon note";
+    document.body.appendChild(oHint);
+    return oHint;
+  }
+
   function control(term) {
     // Repeating quiet glosses in running text (each antiphon's "Ant.", each
     // psalm's Hebrew number or Latin incipit, posture cues, and Home's ℣./℟.
     // lines) answer a tap without adding dozens of tab stops. Standalone quiet
-    // glosses on headings and page labels stay keyboard controls.
-    if (term.classList.contains("gloss-quiet") && (term.matches(".psalm-heb, .psalm-incipit, .posture, .home-versicle-line") || term.closest(".antiphon"))) {
+    // glosses on headings, page labels and Great O Antiphon initials stay
+    // keyboard controls.
+    if (term.classList.contains("gloss-quiet") && term.matches(".psalm-heb, .psalm-incipit, .posture, .home-versicle-line, .antiphon em")) {
       term.addEventListener("click", function () { toggle(term); });
       return;
     }
@@ -200,6 +282,9 @@ document.documentElement.classList.add("js");
     term.setAttribute("tabindex", "0");
     term.setAttribute("aria-expanded", "false");
     term.setAttribute("aria-controls", "gloss-note");
+    if (term.classList.contains("o-initial")) {
+      term.setAttribute("aria-describedby", ensureOHint().id);
+    }
     term.addEventListener("click", function () { toggle(term); });
     term.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") {
@@ -2374,7 +2459,7 @@ function plainClickOpensHere(e, link) {
     WEEKDAY_NAMES.forEach(function (name) {
       var th = el("th");
       th.scope = "col";
-      var vis = el("span", "", name.charAt(0));
+      var vis = el("span", "", name.slice(0, 3));
       vis.setAttribute("aria-hidden", "true");
       th.appendChild(vis);
       th.appendChild(el("span", "sr-only", name));

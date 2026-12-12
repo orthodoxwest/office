@@ -17,9 +17,9 @@ extension View {
     }
 
     /// A current control's gold underline.
-    func goldUnderline(_ on: Bool, _ color: Color, inset: CGFloat = 0) -> some View {
+    func goldUnderline(_ on: Bool, _ color: Color, inset: CGFloat = 0, width: CGFloat = 1) -> some View {
         overlay(alignment: .bottom) {
-            if on { Rectangle().fill(color).frame(height: 1).padding(.horizontal, inset) }
+            if on { Rectangle().fill(color).frame(height: width).padding(.horizontal, inset) }
         }
     }
 }
@@ -333,10 +333,10 @@ struct MenuPanel: View {
     @Environment(\.metrics) private var m
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    var body: some View {
+    private var choices: some View {
         let nav = SiteNav(model)
         let style = TextStyle.label(13.12, 0.06)
-        VStack(spacing: 0) {
+        return VStack(spacing: 0) {
             if !prefsOnly {
                 // Ordo, Reminders and About share one three-up row.
                 HStack(spacing: 0) {
@@ -347,10 +347,9 @@ struct MenuPanel: View {
                 }
                 Hairline(color: p.border).padding(.top, m.px(6.4)).padding(.bottom, m.px(6.4))
             }
-            HStack(spacing: 0) {
-                rowLabel("THEME")
+            preference("THEME") {
                 ForEach(ThemeChoice.allCases) { t in
-                    cell(t.label.uppercased(), t == model.theme, .label(12, 0.06), spoken: "\(t.label) theme") {
+                    cell(t.label.uppercased(), t == model.theme, .label(12, 0.06), spoken: "\(t.label) theme", theme: t) {
                         guard t != model.theme else { return }
                         chose()
                         withAnimation(reduceMotion ? nil : restyling) { model.chooseTheme(t) }
@@ -360,8 +359,7 @@ struct MenuPanel: View {
             // The names are the church's, so a line says what they are, as on the web.
             hint(name("Nave") + Text(" is the church by day, and ") + name("Apse") + Text(" is its vault by night. ")
                 + name("Default") + Text(" follows your device."))
-            HStack(spacing: 0) {
-                rowLabel("TEXT")
+            preference("TEXT") {
                 ForEach(TextSize.allCases) { s in
                     cell("A", s == model.textSize, .label(s == .small ? 13 : s == .standard ? 16 : 20, 0), spoken: textSizeName(s)) {
                         guard s != model.textSize else { return }
@@ -373,15 +371,7 @@ struct MenuPanel: View {
                 }
             }
             .overlay(alignment: .top) { Hairline(color: p.surfaceEdge) }
-            // The Martyrology at Prime: Off and On under the last two themes, the longer label
-            // taking the first theme's cell, as on the web.
-            HStack(spacing: 0) {
-                Text("MARTYROLOGY").type(.label(10.56, 0.08)).foregroundStyle(p.muted)
-                    .lineLimit(1).fixedSize()
-                    .padding(.leading, m.px(10.4))
-                    .frame(width: m.px(54), alignment: .leading)
-                    .accessibilityHidden(true)
-                Color.clear.frame(maxWidth: .infinity, minHeight: 44, maxHeight: 44)
+            preference("MARTYROLOGY", toggle: true) {
                 ForEach([false, true], id: \.self) { on in
                     cell(on ? "ON" : "OFF", on == model.martyrology, .label(12, 0.06), spoken: "Martyrology at Prime \(on ? "on" : "off")") {
                         guard on != model.martyrology else { return }
@@ -394,13 +384,7 @@ struct MenuPanel: View {
             hint(Text(prefHints.martyrology))
             // Chant, laid out as the Martyrology's row, once a hymn or Marian antiphon has a score.
             if model.offersChant {
-                HStack(spacing: 0) {
-                    Text("CHANT").type(.label(10.56, 0.08)).foregroundStyle(p.muted)
-                        .lineLimit(1).fixedSize()
-                        .padding(.leading, m.px(10.4))
-                        .frame(width: m.px(54), alignment: .leading)
-                        .accessibilityHidden(true)
-                    Color.clear.frame(maxWidth: .infinity, minHeight: 44, maxHeight: 44)
+                preference("CHANT", toggle: true) {
                     ForEach([false, true], id: \.self) { on in
                         cell(on ? "ON" : "OFF", on == model.chant, .label(12, 0.06), spoken: "Chant \(on ? "on" : "off")") {
                             guard on != model.chant else { return }
@@ -414,9 +398,16 @@ struct MenuPanel: View {
             }
         }
         .padding(m.px(10.4))
-        .frame(maxWidth: m.px(prefsOnly ? 288 : 336))
-        // Its own height, whatever the screen offers: a row never takes up the room below it.
         .fixedSize(horizontal: false, vertical: true)
+    }
+
+    var body: some View {
+        // Keep the header within reach even on a phone on its side or with large type.
+        ViewThatFits(in: .vertical) {
+            choices
+            ScrollView { choices }
+        }
+        .frame(maxWidth: m.px(336))
         .background {
             // By night the menu opens on home's blue plaster (the phone panel's baked Apse plaster),
             // not a flat slab of the surface: the web's `.site-menu-panel` by night.
@@ -441,29 +432,41 @@ struct MenuPanel: View {
 
     /// A quiet italic line under a row whose names need saying (the web's `.pref-hint`).
     private func hint(_ t: Text) -> some View {
-        t.type(TextStyle(size: 12.8, line: 17.3, italic: true)).foregroundStyle(p.muted)
+        t.type(TextStyle(size: 14, line: 18.9, italic: true)).foregroundStyle(p.muted)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, m.px(10.4))
+            .padding(.horizontal, m.px(5.6))
             .padding(.top, m.px(7.2))
             .padding(.bottom, m.px(9.6))
     }
 
     /// A button's name in its hint, upright in small caps as the button is in capitals (the web's `.pref-name`).
     private func name(_ s: String) -> Text {
-        Text(s).font(Font(garamond(12.8 * m.type, smallCaps: true))).tracking(0.05 * 12.8 * m.type)
+        Text(s).font(Font(garamond(14 * m.type, smallCaps: true))).tracking(0.05 * 14 * m.type)
     }
 
-    private func rowLabel(_ s: String) -> some View {
-        Text(s).type(.label(10.56, 0.08)).foregroundStyle(p.muted)
-            .frame(width: m.px(54), alignment: .leading)
-            .padding(.leading, m.px(10.4))
-            .accessibilityHidden(true)
+    /// Off and On align with the last two themes. With larger Dynamic Type
+    /// give each row's name a line of its own, as in the narrow web menu.
+    private func preference<Content: View>(_ name: String, toggle: Bool = false, @ViewBuilder content: () -> Content) -> some View {
+        let stacked = m.type > m.layout * 1.2
+        let label = Text(name).type(.label(10.56, 0.08)).foregroundStyle(p.muted)
+            .lineLimit(1).fixedSize().accessibilityHidden(true)
+        return VStack(spacing: 0) {
+            if stacked { label.padding(.top, m.px(8)) }
+            HStack(spacing: 0) {
+                if !stacked {
+                    label.padding(.leading, m.px(5.6)).frame(width: m.px(54), alignment: .leading)
+                    if toggle { Color.clear.frame(maxWidth: .infinity, minHeight: 44, maxHeight: 44) }
+                }
+                content()
+            }
+        }
     }
 
     /// A link of the site's navigation: muted, the current page in ink over the lining's terracotta.
     private func link(_ label: String, _ current: Bool, _ style: TextStyle, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(label).type(style).foregroundStyle(current ? p.text : p.muted)
+                .lineLimit(1).minimumScaleFactor(0.5)
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .overlay(alignment: .bottom) {
                     if current { Rectangle().fill(p.lining).frame(height: 1.5) }
@@ -474,13 +477,37 @@ struct MenuPanel: View {
         .accessibilityAddTraits(current ? .isSelected : [])
     }
 
-    /// A setting's choice: muted, the chosen one in the accent over the gilding's rule (the web's
-    /// `[aria-pressed="true"]`), marked as the current hour is on home.
-    private func cell(_ label: String, _ current: Bool, _ style: TextStyle, spoken: String? = nil, action: @escaping () -> Void) -> some View {
+    /// The hours' sun and moon, with a half-lit disc for the device setting.
+    @ViewBuilder private func sign(_ theme: ThemeChoice) -> some View {
+        switch theme {
+        case .system:
+            Circle().fill(p.gold)
+                .mask(alignment: .leading) { Rectangle().frame(width: m.px(7)) }
+                .overlay(Circle().strokeBorder(p.gold, lineWidth: m.px(1)))
+                .frame(width: m.px(14), height: m.px(14))
+                .padding(m.px(2))
+        case .nave: PaintedMark(.sun, size: m.px(18), color: p.gold)
+        case .apse: PaintedMark(.moon, size: m.px(18), color: p.moonInk)
+        }
+    }
+
+    /// A gilt point centres the selected rule, clear of the panel's hairlines.
+    private func cell(_ label: String, _ current: Bool, _ style: TextStyle, spoken: String? = nil, theme: ThemeChoice? = nil, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Text(label).type(style).foregroundStyle(current ? p.accent : p.muted)
-                .frame(maxWidth: .infinity, minHeight: 44)
-                .goldUnderline(current, o.flat)
+            VStack(spacing: m.px(4)) {
+                if let theme { sign(theme) }
+                Text(label).type(style).foregroundStyle(current ? p.accent : p.muted)
+                    .lineLimit(1).minimumScaleFactor(0.65)
+            }
+            .padding(.vertical, theme == nil ? 0 : m.px(7))
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .goldUnderline(current, p.gold)
+            .overlay(alignment: .bottom) {
+                if current {
+                    Rectangle().fill(p.gold).frame(width: m.px(4.8), height: m.px(4.8))
+                        .rotationEffect(.degrees(45)).offset(y: m.px(2.4) - 0.5)
+                }
+            }
         }
         .buttonStyle(Lit())
         .accessibilityLabel(spoken ?? label.capitalized)
@@ -730,10 +757,10 @@ struct DayPicker: View {
                     // A month's step in the days, a year's in the months; none past the picker's span.
                     step("‹", back, months ? "Previous year" : "Previous month", width: cell)
                     Button { withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.18)) { months.toggle() } } label: {
-                        // Set like the disclosure labels around it, with their gold caret.
                         HStack(spacing: 0) {
-                            Text(title.uppercased()).type(.label(11.52, 0.1)).foregroundStyle(p.text)
-                            Caret(open: months, color: p.goldLine, share: 1)
+                            Text(title.uppercased()).type(.label(13, 0.075)).foregroundStyle(p.titulus)
+                                .lineLimit(1).minimumScaleFactor(0.5)
+                            Caret(open: months, color: p.gold, share: 1)
                         }
                         .frame(maxWidth: .infinity, minHeight: 44)
                     }
@@ -854,8 +881,9 @@ struct DayPicker: View {
         let length = civil.range(of: .day, in: .month, for: first.date)?.count ?? 30
         return VStack(spacing: 0) {
             HStack(spacing: 0) {
-                ForEach(Array(["S", "M", "T", "W", "T", "F", "S"].enumerated()), id: \.offset) { i, d in
-                    Text(d).type(.label(10.56, 0.1)).foregroundStyle(i == 0 ? p.rubric : p.muted).frame(maxWidth: .infinity).padding(.vertical, m.px(8))
+                ForEach(Array(["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"].enumerated()), id: \.offset) { i, d in
+                    Text(d).type(.label(10.56, 0.04)).foregroundStyle(i == 0 ? p.rubric : p.muted)
+                        .lineLimit(1).minimumScaleFactor(0.5).frame(maxWidth: .infinity).padding(.vertical, m.px(8))
                 }
             }
             .accessibilityHidden(true)
@@ -873,7 +901,8 @@ struct DayPicker: View {
                                 // The chosen day in the accent over the gold rule; a Sunday stays red.
                                 Text("\(n)").type(TextStyle(size: 18, line: 30, lining: true))
                                     .foregroundStyle(i == 0 ? p.rubric : day == shown ? p.accent : p.text)
-                                    .goldUnderline(day == shown, p.goldLine)
+                                    .frame(minWidth: m.px(24))
+                                    .goldUnderline(day == shown, p.gold, width: 2)
                                     .frame(maxWidth: .infinity, minHeight: 44)
                                     .overlay(alignment: .bottom) { if let mark { dayMark(mark) } }
                                     .background { if day == today { todayPool } }
@@ -913,7 +942,7 @@ struct DayPicker: View {
                         } label: {
                             Text(monthShort(mo).uppercased()).type(.label(11.5, 0.1)).foregroundStyle(chosen ? p.accent : p.text)
                                 .padding(.horizontal, m.px(14.4)).padding(.vertical, m.px(13))
-                                .goldUnderline(chosen, p.goldLine)
+                                .goldUnderline(chosen, p.gold, width: 2)
                                 .background { if Int(today.year) == year && Int(today.month) == mo { todayPool } }
                         }
                         .buttonStyle(Lit())

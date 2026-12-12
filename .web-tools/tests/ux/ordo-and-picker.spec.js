@@ -162,6 +162,28 @@ test("the date picker is set in the room, not the platform", { tag: "@webkit" },
   await expect(page).toHaveURL(/\/lauds\/2026-03-17$/);
 });
 
+test("the picker distinguishes weekdays without wrapping on a small phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 667 });
+  await page.addInitScript(() => localStorage.setItem("office-text-size", "large"));
+  await openDatedPage(page, "/?date=2026-09-15", "dark");
+  await page.locator(".home-date-nav > summary").click();
+  const picker = page.locator(".date-picker");
+  await expect(picker.locator("th [aria-hidden]")).toHaveText(["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]);
+  await expect(picker.getByRole("columnheader", { name: "Thursday" })).toBeVisible();
+  // Also exercise Large over a 20px browser default.
+  for (const size of [17.6, 22]) {
+    await page.evaluate(px => document.documentElement.style.fontSize = px + "px", size);
+    await expect(page.locator("html")).toHaveCSS("font-size", size + "px");
+    expect(await picker.locator("th").evaluateAll(cells => cells.every(c => c.scrollWidth <= c.clientWidth))).toBe(true);
+    expect(await picker.locator(".date-picker-title").evaluate(button => {
+      const range = document.createRange();
+      range.selectNodeContents(button);
+      return range.getClientRects().length;
+    })).toBe(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  }
+});
+
 test("the date picker keeps to thirty years back and a hundred ahead", async ({ page }) => {
   const picker = page.getByRole("group", { name: "Choose a date" });
   const year = Number((await serverTodaySlug(page)).slice(0, 4));

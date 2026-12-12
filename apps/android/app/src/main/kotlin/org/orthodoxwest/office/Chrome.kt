@@ -59,6 +59,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -562,29 +564,83 @@ private fun MenuRow(content: @Composable RowScope.() -> Unit) {
     Row(Modifier.fillMaxWidth().heightIn(min = 44.dp), verticalAlignment = Alignment.CenterVertically, content = content)
 }
 
+/** Off and On align with the last two themes. Large type gets a separate line for the label. */
+@Composable
+private fun PreferenceRow(name: String, toggle: Boolean = false, spoken: String? = null, content: @Composable RowScope.() -> Unit) {
+    val stacked = LocalDensity.current.fontScale > 1.2f
+    val style = Type.label(10.56f, 0.08f).copy(color = LocalPalette.current.muted)
+    val label = if (spoken == null) Modifier else Modifier.semantics { contentDescription = spoken }
+    if (stacked) {
+        Text(name, label.fillMaxWidth().padding(top = 8.dp), style = style.copy(textAlign = TextAlign.Center))
+    }
+    MenuRow {
+        if (!stacked) {
+            Text(name, label.width(54.dp).padding(start = 5.6.dp).wrapContentWidth(Alignment.Start, unbounded = true), style = style)
+            if (toggle) Spacer(Modifier.weight(1f))
+        }
+        content()
+    }
+}
+
 /**
  * A menu cell, muted until it is the one: a `page` (an hour, the Ordo, Reminders, About) is in ink
- * over the lining's rule when current, a chosen setting in the accent over the ornament's
- * (`--ornament`). `spoken` names a cell drawn as a glyph.
+ * over the lining's rule when current, a chosen setting in the accent over a rule with a gilt
+ * point. `spoken` names a cell drawn as a glyph.
  */
 @Composable
-private fun RowScope.MenuCell(label: String, current: Boolean, style: TextStyle, page: Boolean = false, spoken: String? = null, onClick: () -> Unit) {
+private fun RowScope.MenuCell(
+    label: String, current: Boolean, style: TextStyle, page: Boolean = false,
+    spoken: String? = null, theme: ThemeChoice? = null, onClick: () -> Unit,
+) {
     val p = LocalPalette.current
-    val o = LocalOrnament.current
     val haptics = LocalHapticFeedback.current
-    Box(
+    Column(
         Modifier.weight(1f).heightIn(min = 44.dp).tap(label = spoken, selected = current, lit = Lit(homeInk(p).nowPool)) {
             if (!page && !current) haptics.chose()
             onClick()
         }
-            .then(if (page) Modifier.goldUnderline(current, p.lining, width = 1.5.dp) else Modifier.goldUnderline(current, o.flat)),
-        contentAlignment = Alignment.Center,
-    ) { Text(label, style = style.copy(color = if (!current) p.muted else if (page) p.text else p.accent, textAlign = TextAlign.Center)) }
+            .then(if (page) Modifier.goldUnderline(current, p.lining, width = 1.5.dp) else Modifier.goldUnderline(current, p.gold))
+            .drawBehind {
+                if (current && !page) {
+                    val at = Offset(center.x, size.height - 0.5.dp.toPx())
+                    val side = 4.8.dp.toPx()
+                    rotate(45f, at) { drawRect(p.gold, at - Offset(side / 2, side / 2), Size(side, side)) }
+                }
+            }
+            .padding(vertical = if (theme == null) 0.dp else 7.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+    ) {
+        if (theme != null) ThemeSign(theme)
+        BasicText(
+            label,
+            style = style.copy(color = if (!current) p.muted else if (page) p.text else p.accent, textAlign = TextAlign.Center),
+            maxLines = 1,
+            autoSize = TextAutoSize.StepBased(minFontSize = 6.sp, maxFontSize = style.fontSize),
+        )
+    }
+}
+
+/** The hours' sun and moon, with a half-lit disc for the device setting. */
+@Composable
+private fun ThemeSign(theme: ThemeChoice) {
+    val p = LocalPalette.current
+    Canvas(Modifier.size(18.dp)) {
+        if (theme == ThemeChoice.DEFAULT) {
+            clipRect(right = center.x) { drawCircle(p.gold, 7.dp.toPx()) }
+            drawCircle(p.gold, 6.5.dp.toPx(), style = Stroke(1.dp.toPx()))
+        } else {
+            val k = size.width / 24f
+            scale(k, k, pivot = Offset.Zero) {
+                if (theme == ThemeChoice.NAVE) drawPath(Sun, p.gold) else drawPath(Moon, p.moonInk)
+            }
+        }
+    }
 }
 
 /**
  * The site menu's dropdown panel: the Ordo, Reminders and About; then the Theme, Text and
- * Martyrology rows, the current choice in the accent over the ornament's rule. The pages are muted,
+ * Martyrology rows, the current choice in the accent over a gold rule. The pages are muted,
  * the current one underlined in the lining. `prefsOnly` is the wide header's Settings: the
  * preference rows alone, under the header's end at `end`.
  */
@@ -635,7 +691,7 @@ fun MenuPanel(
                     .padding(start = ShadowRoom, end = ShadowRoom, top = ShadowRise, bottom = ShadowRoom + 8.dp)
                     // The web's soft shadow under the panel: `0 .45rem 1rem rgba(36, 28, 23, .09)`.
                     .dropShadow(RectangleShape, Shadow(radius = 16.dp, color = Color(36, 28, 23).copy(alpha = 0.09f), offset = DpOffset(0.dp, 7.2.dp)))
-                    .width(if (prefsOnly) 288.dp else 336.dp)
+                    .width(336.dp)
                     .background(p.surface)
                     .then(if (p.dark) Modifier.drawBehind { nightPlaster(plaster) } else Modifier)
                     .border(1.dp, p.border)
@@ -660,9 +716,8 @@ fun MenuPanel(
                     Hairline(p.border, Modifier.padding(top = 6.4.dp))
                     Spacer(Modifier.height(6.4.dp))
                 }
-                MenuRow {
-                    Text("THEME", Modifier.width(54.dp).padding(start = 10.4.dp), style = Type.label(10.56f, 0.08f).copy(color = p.muted))
-                    ThemeChoice.entries.forEach { t -> MenuCell(t.label.uppercase(), t == theme, Type.label(12f, 0.06f), spoken = t.label) { onTheme(t) } }
+                PreferenceRow("THEME") {
+                    ThemeChoice.entries.forEach { t -> MenuCell(t.label.uppercase(), t == theme, Type.label(12f, 0.06f), spoken = t.label, theme = t) { onTheme(t) } }
                 }
                 // The names are the church's, so a line says what they are, as on the web.
                 PrefHint(
@@ -676,31 +731,16 @@ fun MenuPanel(
                     },
                 )
                 Hairline(p.surfaceEdge)
-                MenuRow {
-                    Text("TEXT", Modifier.width(54.dp).padding(start = 10.4.dp), style = Type.label(10.56f, 0.08f).copy(color = p.muted))
+                PreferenceRow("TEXT") {
                     TextSize.entries.forEach { s ->
                         val size = when (s) { TextSize.SMALL -> 13f; TextSize.DEFAULT -> 16f; TextSize.LARGE -> 20f }
                         val spoken = when (s) { TextSize.SMALL -> "Smaller text"; TextSize.DEFAULT -> "Default text size"; TextSize.LARGE -> "Larger text" }
                         MenuCell("A", s == textSize, Type.label(size, 0f), spoken = spoken) { onTextSize(s) }
                     }
                 }
-                // The Martyrology at Prime: Off and On under the last two themes, the longer label
-                // taking the first theme's cell, as on the web.
                 val martyrology = LocalMartyrology.current
                 Hairline(p.surfaceEdge)
-                MenuRow {
-                    Row(Modifier.width(54.dp)) {
-                        Text(
-                            "MARTYROLOGY",
-                            // Said as the web's group names the row.
-                            Modifier.semantics { contentDescription = "Martyrology at Prime" }
-                                .padding(start = 10.4.dp).wrapContentWidth(Alignment.Start, unbounded = true),
-                            style = Type.label(10.56f, 0.08f).copy(color = p.muted),
-                            maxLines = 1,
-                            softWrap = false,
-                        )
-                    }
-                    Spacer(Modifier.weight(1f))
+                PreferenceRow("MARTYROLOGY", toggle = true, spoken = "Martyrology at Prime") {
                     listOf("OFF" to false, "ON" to true).forEach { (label, on) ->
                         MenuCell(label, on == martyrology.on, Type.label(12f, 0.06f), spoken = "Martyrology ${label.lowercase()}") { martyrology.onChange(on) }
                     }
@@ -710,9 +750,7 @@ fun MenuPanel(
                 val chant = LocalChant.current
                 if (chant.offered) {
                     Hairline(p.surfaceEdge)
-                    MenuRow {
-                        Text("CHANT", Modifier.width(54.dp).padding(start = 10.4.dp), style = Type.label(10.56f, 0.08f).copy(color = p.muted))
-                        Spacer(Modifier.weight(1f))
+                    PreferenceRow("CHANT", toggle = true) {
                         listOf("OFF" to false, "ON" to true).forEach { (label, on) ->
                             MenuCell(label, on == chant.on, Type.label(12f, 0.06f), spoken = "Chant ${label.lowercase()}") { chant.onChange(on) }
                         }
@@ -757,8 +795,8 @@ private fun PrefHint(text: AnnotatedString) {
     val p = LocalPalette.current
     Text(
         text,
-        Modifier.fillMaxWidth().padding(start = 10.4.dp, end = 10.4.dp, top = 7.2.dp, bottom = 9.6.dp),
-        style = Type.small.copy(fontSize = 12.8.sp, lineHeight = 17.3.sp, color = p.muted, fontStyle = FontStyle.Italic),
+        Modifier.fillMaxWidth().padding(start = 5.6.dp, end = 5.6.dp, top = 7.2.dp, bottom = 9.6.dp),
+        style = Type.small.copy(fontSize = 14.sp, lineHeight = 18.9.sp, color = p.muted, fontStyle = FontStyle.Italic),
     )
 }
 
@@ -911,9 +949,14 @@ fun DatePicker(shown: LocalDate, today: LocalDate, centred: Boolean = false, onP
                     horizontalArrangement = Arrangement.Center,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(title.uppercase(), style = Type.label(11.52f, 0.1f).copy(color = p.text, textAlign = TextAlign.Center))
-                    // Set like the disclosure labels around it, with their gold caret.
-                    Caret(months, p.goldLine, lighter = false)
+                    BasicText(
+                        title.uppercase(Locale.US),
+                        Modifier.weight(1f, fill = false),
+                        style = Type.label(13f, 0.075f).copy(color = p.titulus, textAlign = TextAlign.Center),
+                        maxLines = 1,
+                        autoSize = TextAutoSize.StepBased(minFontSize = 6.5.sp, maxFontSize = 13.sp),
+                    )
+                    Caret(months, p.gold, lighter = false)
                 }
                 Box(
                     Modifier.size(44.dp).then(if (forward != null) Modifier.tap(label = if (months) "Next year" else "Next month") { month = forward } else Modifier.clearAndSetSemantics {}),
@@ -1010,10 +1053,12 @@ private fun Days(month: YearMonth, shown: LocalDate, today: LocalDate, live: Boo
     // The weekday letters are for the eye; each day below names itself in full.
     Row(Modifier.fillMaxWidth().clearAndSetSemantics {}) {
         days.forEach { d ->
-            Text(
-                d.getDisplayName(JavaTextStyle.NARROW, Locale.US),
+            BasicText(
+                d.getDisplayName(JavaTextStyle.SHORT, Locale.US).uppercase(Locale.US),
                 Modifier.weight(1f).padding(vertical = 8.dp),
-                style = Type.label(10.56f, 0.1f).copy(color = if (d == DayOfWeek.SUNDAY) p.rubric else p.muted, textAlign = TextAlign.Center),
+                style = Type.label(10.56f, 0.04f).copy(color = if (d == DayOfWeek.SUNDAY) p.rubric else p.muted, textAlign = TextAlign.Center),
+                maxLines = 1,
+                autoSize = TextAutoSize.StepBased(minFontSize = 5.25.sp, maxFontSize = 10.56.sp),
             )
         }
     }
@@ -1048,8 +1093,8 @@ private fun Days(month: YearMonth, shown: LocalDate, today: LocalDate, live: Boo
                         }
                         Text(
                             day.dayOfMonth.toString(),
-                            Modifier.goldUnderline(day == shown, p.goldLine),
-                            style = Type.body.copy(fontSize = 18.sp, lineHeight = 30.sp, color = ink, fontFeatureSettings = "lnum"),
+                            Modifier.widthIn(min = 24.dp).goldUnderline(day == shown, p.gold, width = 2.dp),
+                            style = Type.body.copy(fontSize = 18.sp, lineHeight = 30.sp, color = ink, fontFeatureSettings = "lnum", textAlign = TextAlign.Center),
                         )
                     }
                 }
@@ -1077,7 +1122,7 @@ private fun MonthGrid(year: Int, shown: LocalDate, today: LocalDate, modifier: M
                                 .then(if (isCurrentMonth) Modifier.todayPool(p) else Modifier)
                                 .then(if (live) Modifier.tap(label = spokenMonth, selected = chosen, lit = Lit(homeInk(p).nowPool)) { onMonth(m) } else Modifier.clearAndSetSemantics {})
                                 .heightIn(min = 44.dp)
-                                .goldUnderline(chosen, p.goldLine)
+                                .goldUnderline(chosen, p.gold, width = 2.dp)
                                 .padding(horizontal = 14.4.dp, vertical = 13.dp),
                             style = Type.label(11.5f, 0.1f).copy(color = if (chosen) p.accent else p.text),
                         )

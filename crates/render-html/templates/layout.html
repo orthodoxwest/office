@@ -172,7 +172,7 @@
   {# Start the text face's fetch early: it reflows the ordo's long year table, and re-sets home's
        date and day when it swaps in. #}
   {# The preload must name the stylesheet's stamped URL exactly, or the face downloads twice. #}
-  {% if page in ["calendar", "home"] %}<link rel="preload" href="{{ static("fonts/eb-garamond-regular.woff2")|url }}" as="font" type="font/woff2" crossorigin>{% endif %}
+  {% if page in ["calendar", "home", "find", "feast"] %}<link rel="preload" href="{{ static("fonts/eb-garamond-regular.woff2")|url }}" as="font" type="font/woff2" crossorigin>{% endif %}
   {# The header's ✠ is set in a face that blocks (style.css's "Office Cross"), and the brand's words
        wait with it: fetched with the stylesheet, they stand from the first frame. #}
   <link rel="preload" href="{{ static("fonts/noto-sans-symbols-cross.woff2")|url }}" as="font" type="font/woff2" crossorigin>

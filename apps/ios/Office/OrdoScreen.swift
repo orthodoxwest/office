@@ -1548,7 +1548,7 @@ struct GlossMark<Mark: View>: View {
         .accessibilityLabel(label)
         .accessibilityHint("Explains \(label)")
         .accessibilityValue(open ? "Expanded" : "Collapsed")
-        .popover(isPresented: $open, arrowEdge: .bottom) { NoteCard(title: gloss.title, note: gloss.note) }
+        .popover(isPresented: $open, arrowEdge: .bottom) { NoteCard(title: gloss.title, note: gloss.note, acrostic: gloss.acrostic) }
     }
 }
 
