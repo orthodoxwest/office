@@ -159,6 +159,41 @@ private struct Card {
         archPath(arch, width: size.width, outset: d, foot: size.height + d, at: CGPoint(x: origin.x, y: origin.y + dy))
     }
 
+    /// The outer quirk, the two faces of the roll and the hollow, down to the arris or ring.
+    func moulding(_ ctx: GraphicsContext, dark: Bool, inner: CGFloat, cut: CGFloat, lift: CGFloat) {
+        let groove = Color(hex: dark ? 0x0C131F : 0x99826E)
+        let shadow = Color(hex: dark ? 0x1F2A3A : 0xBFA990)
+        let mid = Color(hex: dark ? 0x35455A : 0xE3D5C3)
+        let lit = Color(hex: dark ? 0x54677F : 0xFFFAF0)
+
+        func course(_ units: CGFloat, _ degrees: CGFloat, _ stops: [Gradient.Stop]) {
+            let d = inner + units * cut
+            // CSS measures a gradient across the layer's box, from above the point to the sill.
+            let angle = degrees * .pi / 180
+            let dir = CGPoint(x: sin(angle), y: -cos(angle))
+            let middle = CGPoint(x: origin.x + size.width / 2, y: origin.y + (size.height + d - lift) / 2)
+            let span = abs((size.width + 2 * d) * dir.x) + abs((size.height + d + lift) * dir.y)
+            let dx = dir.x * span / 2, dy = dir.y * span / 2
+            ctx.fill(shape(d), with: .linearGradient(
+                Gradient(stops: stops),
+                startPoint: CGPoint(x: middle.x - dx, y: middle.y - dy),
+                endPoint: CGPoint(x: middle.x + dx, y: middle.y + dy)
+            ))
+        }
+        // By night the roll has a broader lit face and a deeper hollow against the slate.
+        if dark {
+            course(6, 124, [.init(color: shadow, location: 0), .init(color: groove, location: 0.79)])
+            course(5, 126, [.init(color: lit, location: 0.23), .init(color: mid, location: 0.63), .init(color: shadow, location: 0.88)])
+            course(3.1, 115, [.init(color: mid, location: 0), .init(color: shadow, location: 0.45), .init(color: groove, location: 0.75)])
+            course(2.35, 100, [.init(color: groove, location: 0.32), .init(color: shadow, location: 0.58), .init(color: mid, location: 0.83)])
+        } else {
+            course(6, 135, [.init(color: shadow, location: 0), .init(color: groove, location: 1)])
+            course(5, 128, [.init(color: lit, location: 0.2), .init(color: mid, location: 0.5), .init(color: shadow, location: 0.79)])
+            course(3.4, 115, [.init(color: mid, location: 0), .init(color: shadow, location: 0.45), .init(color: groove, location: 0.75)])
+            course(2.1, 110, [.init(color: groove, location: 0.17), .init(color: shadow, location: 0.48), .init(color: mid, location: 0.83)])
+        }
+    }
+
     /// Everything on the canvas outside the head offset by `d` and dropped `dy`: the wall, drawn
     /// only for the shade its edge casts inside the shape.
     func outside(_ d: CGFloat, dy: CGFloat) -> Path {
@@ -187,8 +222,8 @@ private func blurred(_ ctx: GraphicsContext, _ path: Path, _ color: Color, _ blu
 
 /**
  * The niche by day behind the frontispiece, under the pointed head `arch`, in the order the web's
- * courses stack, outermost first: the arris where the wall turns into the recess, catching the
- * light on the right and lost in shade on the left; the reveal (`--reveal`, 1.2rem), the left jamb
+ * courses stack, outermost first: the moulding, then the arris where the wall turns into the recess,
+ * catching light on the right and lost in shade on the left; the reveal (`--reveal`), the left jamb
  * in shade and the right lit, the soffit turning from the light toward the point, the sill between
  * the jambs mitred at its corners and facing the light; the day's colour as one fillet at the back
  * wall's edge (`fillet`); then the back wall, the phone's plaster under a warm glow and sheen, with
@@ -210,7 +245,8 @@ struct Niche: View {
             let card = Card(arch: arch, full: full)
             let o = card.origin, size = card.size
             let w = size.width, h = size.height
-            let r = 1.2 * rem
+            let r = 0.675 * rem
+            card.moulding(ctx, dark: p.dark, inner: r + m.px(1.5), cut: 0.09 * rem, lift: 3.5 * rem)
             func across(_ stops: [Gradient.Stop]) -> GraphicsContext.Shading {
                 .linearGradient(Gradient(stops: stops), startPoint: CGPoint(x: o.x - r, y: 0), endPoint: CGPoint(x: o.x + w + r, y: 0))
             }
@@ -308,8 +344,8 @@ struct GiltHead: View {
 /**
  * A phone's frontispiece: a painted panel under the pointed head `arch`, in the niche's family
  * (`.home-hero`), its courses outermost first: a soft halo of the wall's ground that keeps the
- * field off it, the day's colour as a ring at its edge (`ring`), the frame, then the panel with
- * the shade its head casts and, by day, the light caught under the head's edge. By night (the
+ * field off it, the moulding, the day's colour as a ring at its edge (`ring`), then the frame and
+ * the panel in the shade of its head. A line just under the edge catches the light by day. By night (the
  * web's Apse phone panel) the frame is a course of slate lit from above, the panel stands a step
  * above the sky with moonlight under the cross, its shade is soft and wide, and the card casts a
  * shadow on the sky instead of the halo.
@@ -321,20 +357,30 @@ struct Panel: View {
     var rose: Bool = false
     var settled: Bool = false
     @Environment(\.palette) private var p
+    @Environment(\.metrics) private var m
+    @Environment(\.wide) private var wide
 
     var body: some View {
         Canvas { ctx, full in
             let rem: CGFloat = 16
             let card = Card(arch: arch, full: full)
-            let outer = card.shape(1.5)
+            let px: CGFloat = wide ? m.px(1) : 1
+            let cut: CGFloat = p.dark ? (wide ? 2 * px : 1.68) : px
+            let rim = 1.5 * px
+            let outset = rim + 6 * cut
+            let outer = card.shape(outset)
             if p.dark {
                 // drop-shadow(0 0 0.35rem bg) drop-shadow(0 0.5rem 1rem black 70%): a clearing
                 // of the sky's own colour that keeps the stars off the card's edge, over the
                 // shadow the card casts on the sky. The second shadow is cast by the card and its
                 // clearing, so it reaches as far as the two in quadrature.
                 let spread: CGFloat = (0.35 * 0.35 + 1).squareRoot()
-                blurred(ctx, card.shape(1.5, dy: 0.5 * rem), .black.opacity(0.7), spread * rem)
+                blurred(ctx, card.shape(outset, dy: 0.5 * rem), .black.opacity(0.7), spread * rem)
                 blurred(ctx, outer, p.bg, 0.35 * rem)
+                // The deeper roll casts a close shadow within the halo, with a 3px standard deviation.
+                var near = ctx
+                near.translateBy(x: px, y: 3 * px)
+                blurred(near, outer, Color(rgb: 38, 22, 12, 0.22), 6 * px)
             } else {
                 // drop-shadow(0 0 0.5rem bg) drop-shadow(0 0.75rem bg): the second blurs the
                 // first again, so it reaches as far as the two in quadrature.
@@ -342,7 +388,8 @@ struct Panel: View {
                 blurred(ctx, outer, p.bg, spread * rem)
                 blurred(ctx, outer, p.bg, 0.5 * rem)
             }
-            ctx.fill(outer, with: .color(ring))
+            card.moulding(ctx, dark: p.dark, inner: rim, cut: cut, lift: wide ? 3.5 * m.px(16) : 2 * rem)
+            ctx.fill(card.shape(rim), with: .color(ring))
             ctx.fill(card.shape(0), with: .color(p.surface))
             if p.dark {
                 // --arch-stone: the slate course, lit from above, from the courses' top (2rem

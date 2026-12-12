@@ -18,16 +18,16 @@ struct Arch {
 
 // genarch:begin: tools/genarch.py writes this block; edit the script, not the figures.
 extension Arch {
-    /// The phone head, for a phone: a 144° point.
-    static let phone = Arch(rise: 0.44, haunch: 0.3, centre: 0.9, depth: 0.781098, radius: 1.284944)
-    /// The tall head, for a phone from 800 high: a 131° point.
-    static let tall = Arch(rise: 0.56, haunch: 0.4, centre: 1, depth: 0.535519, radius: 1.204227)
-    /// The taller head, for a phone from 880 high: a 123° point.
-    static let taller = Arch(rise: 0.64, haunch: 0.4, centre: 1.05, depth: 0.364522, radius: 1.145236)
-    /// The niche head, for a wide screen's niche on its side: a 137° point.
-    static let niche = Arch(rise: 0.5, haunch: 0.34, centre: 0.95, depth: 0.632955, radius: 1.219052)
-    /// The upright head, for a wide screen's niche held upright: a 125° point.
-    static let upright = Arch(rise: 0.62, haunch: 0.38, centre: 1.02, depth: 0.372603, radius: 1.120563)
+    /// The phone head, for a phone: a 129° point.
+    static let phone = Arch(rise: 0.51, haunch: 0.355, centre: 1.29, depth: 1.140142, radius: 1.829499)
+    /// The tall head, for a phone from 800 high: a 121° point.
+    static let tall = Arch(rise: 0.615, haunch: 0.475, centre: 1.29, depth: 0.779697, radius: 1.602898)
+    /// The taller head, for a phone from 880 high: a 120° point.
+    static let taller = Arch(rise: 0.65, haunch: 0.5, centre: 1.2, depth: 0.554002, radius: 1.392703)
+    /// The niche head, for a wide screen's niche on its side: a 131° point.
+    static let niche = Arch(rise: 0.5, haunch: 0.35, centre: 1.23, depth: 1.100179, radius: 1.758827)
+    /// The upright head, for a wide screen's niche held upright: a 121° point.
+    static let upright = Arch(rise: 0.62, haunch: 0.445, centre: 1.2, depth: 0.611634, radius: 1.416659)
 }
 // genarch:end
 

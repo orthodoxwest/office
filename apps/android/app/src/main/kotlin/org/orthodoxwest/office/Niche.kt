@@ -184,10 +184,42 @@ private fun DrawScope.outside(shape: Path): Path {
     return Path.combine(PathOperation.Difference, wall, shape)
 }
 
+/** The outer quirk, the two faces of the roll and the hollow, down to the arris or ring. */
+private fun DrawScope.moulding(a: Arch, dark: Boolean, inner: Float, cut: Float, lift: Float) {
+    val groove = if (dark) Color(0xFF0C131F) else Color(0xFF99826E)
+    val shadow = if (dark) Color(0xFF1F2A3A) else Color(0xFFBFA990)
+    val mid = if (dark) Color(0xFF35455A) else Color(0xFFE3D5C3)
+    val lit = if (dark) Color(0xFF54677F) else Color(0xFFFFFAF0)
+
+    fun course(units: Float, degrees: Double, vararg stops: Pair<Float, Color>) {
+        val d = inner + units * cut
+        // CSS measures a gradient across the layer's box, from above the point to the sill.
+        val angle = Math.toRadians(degrees)
+        val dir = Offset(sin(angle).toFloat(), -cos(angle).toFloat())
+        val middle = Offset(size.width / 2, (size.height + d - lift) / 2)
+        val span = abs((size.width + 2 * d) * dir.x) + abs((size.height + d + lift) * dir.y)
+        val run = dir * (span / 2)
+        val stone = Brush.linearGradient(*stops, start = middle - run, end = middle + run)
+        drawPath(archPath(a, size.width, d, size.height + d), stone)
+    }
+    // By night the roll has a broader lit face and a deeper hollow against the slate.
+    if (dark) {
+        course(6f, 124.0, 0f to shadow, 0.79f to groove)
+        course(5f, 126.0, 0.23f to lit, 0.63f to mid, 0.88f to shadow)
+        course(3.1f, 115.0, 0f to mid, 0.45f to shadow, 0.75f to groove)
+        course(2.35f, 100.0, 0.32f to groove, 0.58f to shadow, 0.83f to mid)
+    } else {
+        course(6f, 135.0, 0f to shadow, 1f to groove)
+        course(5f, 128.0, 0.2f to lit, 0.5f to mid, 0.79f to shadow)
+        course(3.4f, 115.0, 0f to mid, 0.45f to shadow, 0.75f to groove)
+        course(2.1f, 110.0, 0.17f to groove, 0.48f to shadow, 0.83f to mid)
+    }
+}
+
 /**
  * The niche by day behind the frontispiece, under the pointed head `a`, in the order the web's
- * courses stack, outermost first: the arris where the wall turns into the recess, catching the
- * light on the right and lost in shade on the left; the reveal (`--reveal`, 1.2rem), the left jamb
+ * courses stack, outermost first: the moulding, then the arris where the wall turns into the recess,
+ * catching light on the right and lost in shade on the left; the reveal (`--reveal`), the left jamb
  * in shade and the right lit, the soffit turning from the light toward the point, the sill between
  * the jambs mitred at its corners and facing the light; the day's colour as one fillet at the back
  * wall's edge (`fillet`); then the back wall, the phone's plaster under a warm glow and sheen, with
@@ -199,8 +231,9 @@ fun DrawScope.niche(a: Arch, t: NicheTokens, p: Palette, fillet: Color, plaster:
     val px = 1.dp.toPx()
     val w = size.width
     val h = size.height
-    val r = 1.2f * rem
+    val r = 0.675f * rem
     fun shape(d: Float) = archPath(a, w, d, h + d)
+    moulding(a, p.dark, r + 1.5f * px, 0.09f * rem, 3.5f * rem)
     // linear-gradient(100deg, ...) across the courses: near enough level, left to right.
     drawPath(shape(r + 1.5f * px), Brush.horizontalGradient(0f to t.arrisShade, 0.36f to t.arrisShade, 0.52f to t.arrisTurn, 0.7f to t.arris, startX = -r, endX = w + r))
     val reveal = shape(r)
@@ -284,8 +317,8 @@ fun DrawScope.lining(a: Arch, inset: Float, color: Color, hairline: Color, pigme
 /**
  * A phone's frontispiece: a painted panel under the pointed head `a`, in the niche's family
  * (`.home-hero`), its courses outermost first: a soft halo of the wall's ground that keeps the
- * field off it, the day's colour as a ring at its edge (`ring`), the frame, then the panel with
- * the shade its head casts and, by day, the light caught under the head's edge. By night (the
+ * field off it, the moulding, the day's colour as a ring at its edge (`ring`), then the frame and
+ * the panel in the shade of its head. A line just under the edge catches the light by day. By night (the
  * web's Apse phone panel) the frame is a course of slate lit from above, the panel stands a step
  * above the sky with moonlight under the cross, its shade is soft and wide, and the card casts a
  * shadow on the sky instead of the halo.
@@ -294,7 +327,14 @@ fun DrawScope.panel(a: Arch, p: Palette, ring: Color, frame: Color, plaster: Ima
     val rem = 16.dp.toPx()
     val px = 1.dp.toPx()
     fun shape(d: Float) = archPath(a, size.width, d, size.height + d)
-    val outer = shape(1.5.dp.toPx())
+    val wide = a == NicheArch || a == UprightArch
+    val cut = when {
+        !p.dark -> px
+        wide -> 2 * px
+        else -> 1.68f * px
+    }
+    val rim = 1.5f * px
+    val outer = shape(rim + 6 * cut)
     if (p.dark) {
         // drop-shadow(0 0 0.35rem bg) drop-shadow(0 0.5rem 1rem black 70%): a clearing of the
         // sky's own colour that keeps the stars off the card's edge, over the shadow the card
@@ -302,13 +342,16 @@ fun DrawScope.panel(a: Arch, p: Palette, ring: Color, frame: Color, plaster: Ima
         // as far as the two in quadrature.
         translate(0f, 0.5f * rem) { blurred(outer, Color.Black.copy(alpha = 0.7f), sqrt(0.35f * 0.35f + 1f) * rem) }
         blurred(outer, p.bg, 0.35f * rem)
+        // The deeper roll casts a close shadow within the halo, with a 3px standard deviation.
+        translate(px, 3 * px) { blurred(outer, Color(38, 22, 12).copy(alpha = 0.22f), 6 * px) }
     } else {
         // drop-shadow(0 0 0.5rem bg) drop-shadow(0 0.75rem bg): the second blurs the first
         // again, so it reaches as far as the two in quadrature.
         blurred(outer, p.bg, sqrt(0.5f * 0.5f + 0.75f * 0.75f) * rem)
         blurred(outer, p.bg, 0.5f * rem)
     }
-    drawPath(outer, ring)
+    moulding(a, p.dark, rim, cut, (if (wide) 3.5f else 2f) * rem)
+    drawPath(shape(rim), ring)
     val edge = shape(0f)
     drawPath(edge, p.surface)
     if (p.dark) {
@@ -384,7 +427,7 @@ const val POOL_DEPTH = 0.66f
  * shaft from a high window spending itself before the floor.
  */
 @Composable
-fun ChapelLight(t: NicheTokens, niche: Rect? = null, modifier: Modifier = Modifier) {
+fun ChapelLight(t: NicheTokens, modifier: Modifier = Modifier, niche: () -> Rect?) {
     Canvas(modifier.fillMaxSize().graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }) {
         // CSS's radial ellipse: a circle of radius rx, squeezed to ry about its centre, over the whole screen.
         fun ellipse(cx: Float, cy: Float, rx: Float, ry: Float, vararg stops: Pair<Float, Color>) {
@@ -412,7 +455,9 @@ fun ChapelLight(t: NicheTokens, niche: Rect? = null, modifier: Modifier = Modifi
             Brush.verticalGradient(0f to Color.Black, 0.38f to Color.Black.copy(alpha = 0.55f), 0.74f to Color.Transparent),
             blendMode = BlendMode.DstIn,
         )
-        val pool = niche?.let { Offset(it.center.x, it.top + it.height * POOL_DEPTH) } ?: Offset(size.width * 0.5f, size.height * 0.54f)
+        // The card is placed between composition and drawing. Read its position now, so the
+        // first frame has the same light as the next and a scroll needs only a redraw.
+        val pool = niche()?.let { Offset(it.center.x, it.top + it.height * POOL_DEPTH) } ?: Offset(size.width * 0.5f, size.height * 0.54f)
         ellipse(pool.x, pool.y, size.width * 0.4f, size.height * 0.46f, 0f to t.pool, 0.7f to Color.Transparent)
         ellipse(size.width * 0.5f, size.height * 0.52f, size.width * 0.74f, size.height * 0.8f, 0.34f to Color.Transparent, 1f to t.shade)
     }

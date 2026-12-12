@@ -19,16 +19,16 @@ import kotlin.math.sqrt
 data class Arch(val rise: Float, val haunch: Float, val centre: Float, val depth: Float, val radius: Float)
 
 // genarch:begin: tools/genarch.py writes this block; edit the script, not the figures.
-/** The phone head, for a phone: a 144° point. */
-val PhoneArch = Arch(rise = 0.44f, haunch = 0.3f, centre = 0.9f, depth = 0.781098f, radius = 1.284944f)
-/** The tall head, for a phone from 800 high: a 131° point. */
-val TallArch = Arch(rise = 0.56f, haunch = 0.4f, centre = 1f, depth = 0.535519f, radius = 1.204227f)
-/** The taller head, for a phone from 880 high: a 123° point. */
-val TallerArch = Arch(rise = 0.64f, haunch = 0.4f, centre = 1.05f, depth = 0.364522f, radius = 1.145236f)
-/** The niche head, for a wide screen's niche on its side: a 137° point. */
-val NicheArch = Arch(rise = 0.5f, haunch = 0.34f, centre = 0.95f, depth = 0.632955f, radius = 1.219052f)
-/** The upright head, for a wide screen's niche held upright: a 125° point. */
-val UprightArch = Arch(rise = 0.62f, haunch = 0.38f, centre = 1.02f, depth = 0.372603f, radius = 1.120563f)
+/** The phone head, for a phone: a 129° point. */
+val PhoneArch = Arch(rise = 0.51f, haunch = 0.355f, centre = 1.29f, depth = 1.140142f, radius = 1.829499f)
+/** The tall head, for a phone from 800 high: a 121° point. */
+val TallArch = Arch(rise = 0.615f, haunch = 0.475f, centre = 1.29f, depth = 0.779697f, radius = 1.602898f)
+/** The taller head, for a phone from 880 high: a 120° point. */
+val TallerArch = Arch(rise = 0.65f, haunch = 0.5f, centre = 1.2f, depth = 0.554002f, radius = 1.392703f)
+/** The niche head, for a wide screen's niche on its side: a 131° point. */
+val NicheArch = Arch(rise = 0.5f, haunch = 0.35f, centre = 1.23f, depth = 1.100179f, radius = 1.758827f)
+/** The upright head, for a wide screen's niche held upright: a 121° point. */
+val UprightArch = Arch(rise = 0.62f, haunch = 0.445f, centre = 1.2f, depth = 0.611634f, radius = 1.416659f)
 // genarch:end
 
 private fun degrees(radians: Float): Float = radians * 180f / PI.toFloat()

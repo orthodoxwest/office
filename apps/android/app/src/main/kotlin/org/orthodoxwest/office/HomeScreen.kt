@@ -8,11 +8,10 @@ import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -62,7 +61,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.LayoutCoordinates
@@ -77,13 +75,12 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -98,6 +95,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.time.LocalDate
+import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.drop
@@ -157,7 +155,6 @@ fun HomeScreen(
         } == true
     }
     val palette = if (settled) base.copy(bg = SettledApseBg) else base
-    CompositionLocalProvider(LocalPalette provides palette) {
     BoxWithConstraints(Modifier.fillMaxSize().onGloballyPositioned { room = it }) {
         val top = insets.calculateTopPadding()
         val bottom = insets.calculateBottomPadding()
@@ -176,20 +173,24 @@ fun HomeScreen(
         }
         // A wide screen sets the frontispiece in a niche, and lights the room toward it.
         val screen = maxWidth
+        val textScale = LocalPrefs.current?.textSize?.scale ?: 1f
         // The height home has under the bars, which sets a phone's tier as the web's viewport does.
         val tall = maxHeight - top - bottom
         val niche = if (LocalWide.current) nicheTokens(palette, rose = rose, settled = settled) else null
-        if (niche != null) ChapelLight(niche, nicheBounds)
+        if (niche != null) ChapelLight(niche) { nicheBounds }
         // "Change date"'s picker unfolds at the card's foot, under the screen's on a phone: the
         // page rises as it opens (`Unfold`), to show the card's foot and the gutter under it
         // clear of the navigation bar.
         val scroll = rememberScrollState()
         val density = LocalDensity.current
-        val follow = remember(scroll, density, bottom) { Follow(scroll, { room }, with(density) { bottom.toPx() }, with(density) { Gutter.toPx() }) }
+        val foot = if (niche == null) 20.dp else Gutter
+        val follow = remember(scroll, density, top, bottom, foot) {
+            with(density) { Follow(scroll, { room }, top.toPx(), bottom.toPx(), foot.toPx()) }
+        }
         // The crown's play is made over a still of the screen: a scroll ends it at once.
         val crown = LocalCrown.current
         if (crown != null) LaunchedEffect(scroll, crown) { snapshotFlow { scroll.value }.drop(1).collect { crown.cut() } }
-        CompositionLocalProvider(LocalFollow provides follow, LocalCrownStage provides crown) {
+        CompositionLocalProvider(LocalPalette provides palette, LocalFollow provides follow, LocalCrownStage provides crown) {
             Column(
                 Modifier.fillMaxSize().verticalScroll(scroll).padding(top = top, bottom = bottom),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -220,9 +221,10 @@ fun HomeScreen(
                             CompositionLocalProvider(LocalDensity provides Density(outer.density * layout.zoom, outer.fontScale)) {
                                 Frontispiece(
                                     view, date, today, onDate, onHour, onOrdoDay, introduction, onIntroduction,
-                                    Modifier.padding(horizontal = 24.dp).padding(top = layout.air).widthIn(max = layout.card).fillMaxWidth()
+                                    // The header's own 20dp margin stays unzoomed, clear of the moulding.
+                                    Modifier.padding(horizontal = 24.dp).padding(top = layout.air + 20.dp / layout.zoom).widthIn(max = layout.card).fillMaxWidth()
                                         .onGloballyPositioned { card -> nicheBounds = room?.takeIf { it.isAttached }?.localBoundingBoxOf(card) },
-                                    HomeTier(screen = screen, tall = tall, card = layout.card, dyn = outer.fontScale, wide = layout, heavy = heavy),
+                                    HomeTier(screen = screen, tall = tall, card = layout.card, dyn = outer.fontScale, textScale = textScale, wide = layout, heavy = heavy),
                                     niche = niche,
                                     onFeast = onFeast,
                                     lightMoves = lightMoves,
@@ -239,27 +241,28 @@ fun HomeScreen(
                     // A phone's card stands from the header to the screen's foot, short of it by the
                     // gutter: whatever height home has beyond its own goes to the panel, above the
                     // band. The phone's home has no colophon; the wide home keeps it.
-                    val card = minOf(576.dp, screen) - Gutter * 2
+                    // The two stone surrounds keep the same room. On a phone turned sideways
+                    // cap the width again to keep the invitation under the arch in view.
+                    val panel = minOf(576.dp, screen - 23.dp * 2, maxOf(344.dp, tall * 1.02f)).coerceAtLeast(0.dp)
                     PhoneHome(
                         tall,
                         header = chrome,
                         card = {
                             Frontispiece(
                                 view, date, today, onDate, onHour, onOrdoDay, introduction, onIntroduction,
-                                Modifier.widthIn(max = 576.dp).fillMaxWidth().padding(horizontal = Gutter).padding(top = 13.6.dp),
-                                HomeTier(screen = screen, tall = tall, card = card, dyn = LocalDensity.current.fontScale),
+                                Modifier.width(panel).padding(top = 22.dp),
+                                HomeTier(screen = screen, tall = tall, card = panel, dyn = LocalDensity.current.fontScale, textScale = textScale),
                                 onFeast = onFeast,
                                 lightMoves = lightMoves,
                                 rose = rose,
                                 settled = settled,
                             )
                         },
-                        foot = Gutter,
+                        foot = foot,
                     )
                 }
             }
         }
-    }
     }
 }
 
@@ -289,14 +292,22 @@ private fun PhoneHome(height: Dp, header: @Composable () -> Unit, card: @Composa
  * cross and the room above the date go by the height home has (`tall`): from 800 high the card
  * has height to spare, so the head rises further to a sharper point, the cross and the date stand
  * lower in it, and the spare height is parted two to three above and below the day rather than
- * centred about it; from 880 more so. Its larger rows and controls go by width as well, from 375
- * wide and 830 or 880 high: a narrower or shorter phone needs the height for the lines its day
- * wraps to. A wide screen's niche (`wide`) has its own, before its zoom, which the niche's density
+ * centred about it; from 880 more so. The rows and invitation grow continuously from 760 to
+ * 880 high, leaving room on narrower phones for wrapped titles. A wide screen's niche
+ * (`wide`) has its own, before its zoom, which the niche's density
  * carries ([NicheLayout]); a heavy day there (`heavy`: a fast with a commemoration, or a day opened
  * from another with a fast, a commemoration or an octave) closes up its title so the niche keeps
  * its height. `card` is the card's width; `dyn` the system's font scale, which sp carries.
  */
-private class HomeTier(screen: Dp, tall: Dp, card: Dp, private val dyn: Float, val wide: NicheLayout? = null, val heavy: Boolean = false) {
+private class HomeTier(
+    screen: Dp,
+    tall: Dp,
+    private val card: Dp,
+    private val dyn: Float,
+    textScale: Float,
+    val wide: NicheLayout? = null,
+    val heavy: Boolean = false,
+) {
     val desk = wide != null
     /**
      * A phone up to 760 high has no height for a fourth band of a thumb's height, and Matins is no
@@ -307,6 +318,7 @@ private class HomeTier(screen: Dp, tall: Dp, card: Dp, private val dyn: Float, v
     val list = wide?.list == true
     private val upright = wide?.upright == true
     private val zoom = wide?.zoom ?: 1f
+    val controlScale = minOf(1f, zoom * textScale)
     /**
      * A niche's small words never fall under 12 on the glass, however small the niche (a short
      * screen): each stands back from the zoom just enough, as the web's.
@@ -314,11 +326,17 @@ private class HomeTier(screen: Dp, tall: Dp, card: Dp, private val dyn: Float, v
     private fun legible(size: Float) = maxOf(size, 12f / zoom)
     /** The list of seven's middle column. */
     val listMiddle = wide?.listMiddle ?: 0.dp
+    /** Allow for the enlarged Compline and its prayed mark before the gloss's lozenge. */
+    val listNameWidth = maxOf(113.6f, 106f * dyn).dp
     /** A short screen's niche (a phone on its side), fitted down to the invitation. */
     val shortScreen = wide?.short == true
     private val step = if (desk) 0 else if (tall >= 880.dp) 2 else if (tall >= 800.dp) 1 else 0
-    private val type = if (desk || screen < 375.dp) 0 else if (tall >= 880.dp) 2 else if (tall >= 830.dp) 1 else 0
-    private fun <T> pick(niche: T, vararg phone: T): T = if (desk) niche else phone[minOf(type, phone.size - 1)]
+    private val narrow = screen < 375.dp
+    private val toTall = ((tall.value - 760f) / 70f).coerceIn(0f, 1f)
+    private val toTaller = ((tall.value - 830f) / 50f).coerceIn(0f, 1f)
+    private fun fit(short: Float, tall: Float, taller: Float, narrowPhone: Float): Float =
+        if (narrow) short + (narrowPhone - short) * toTall
+        else short + (tall - short) * toTall + (taller - tall) * toTaller
     private fun <T> rise(niche: T, vararg phone: T): T = if (desk) niche else phone[step]
 
     val arch = wide?.arch ?: rise(NicheArch, PhoneArch, TallArch, TallerArch)
@@ -327,7 +345,7 @@ private class HomeTier(screen: Dp, tall: Dp, card: Dp, private val dyn: Float, v
      * `--date-size`). The head is as tall as the arch's rise, a share of the card's width, plus
      * whatever height home has to spare, so type set by the font scale floats in it on a phone
      * whose text is set small and crowds it set large. The date is 7% of the card's inline size
-     * (its width inside 16dp of padding) or 2.92% of home's height, whichever is more, within
+     * (its width inside 12dp of padding) or 2.92% of home's height, whichever is more, within
      * bounds that keep the font scale; the feast and the commemorations follow in proportion.
      * The fitted size is in dp, so the font scale sp carries is divided out of it. The usual
      * scale at 375×667 gives the sizes the head had (22, 17 and 14sp), a tall phone the sizes its
@@ -335,7 +353,8 @@ private class HomeTier(screen: Dp, tall: Dp, card: Dp, private val dyn: Float, v
      * over the list of seven (2.2rem upright).
      */
     private fun fitted(inline: Float, height: Float, lo: Float, hi: Float) = (maxOf(inline, height) / dyn).coerceIn(lo, hi)
-    private val inline = (card - 32.dp).value
+    val side = if (desk) 36.dp else 12.dp
+    private val inline = (card - side * 2).value
     val date = if (desk) (if (list) (if (upright) 35.2f else 36.8f) else 33.6f) else fitted(0.07f * inline, 0.0292f * tall.value, 19.2f, 32f)
     /** The date's line, its size and a fifth, in dp. */
     private val dateLine = (date * dyn * 1.2f).dp
@@ -345,18 +364,23 @@ private class HomeTier(screen: Dp, tall: Dp, card: Dp, private val dyn: Float, v
      * above the line: the date stands where it stood centred in the box, the feast closer under it.
      * An upright niche sets its title lower in its taller head; a heavy day closes it up.
      */
-    val headPad = if (desk) (if (upright) (if (heavy) 118.4.dp else 144.dp) else if (heavy) 92.8.dp else 118.4.dp) else rise(0.dp, 86.4.dp, 105.6.dp, 118.4.dp) - (44.dp - dateLine) / 2
-    val crownTop = if (desk) (if (upright) (if (heavy) 62.4.dp else 73.6.dp) else if (heavy) 44.8.dp else 57.6.dp) else rise(0.dp, 33.6.dp, 49.6.dp, 54.4.dp)
+    val headPad = if (desk) {
+        // Let enlarged titles down into the wider part of the arch.
+        val base = if (upright) (if (heavy) 118.4.dp else 144.dp) else if (heavy) 92.8.dp else 118.4.dp
+        base + ((dyn - 1f).coerceAtLeast(0f) * date).dp
+    } else {
+        rise(0.dp, 86.4.dp, 105.6.dp, 118.4.dp) - (44.dp - dateLine) / 2
+    }
+    val crownTop = if (desk) (if (upright) (if (heavy) 62.4.dp else 73.6.dp) else if (heavy) 49.6.dp else 57.6.dp) else rise(0.dp, 33.6.dp, 49.6.dp, 54.4.dp)
     val crownSize = if (desk) (if (heavy) 32.dp else if (list) 40.dp else 36.8.dp) else rise(0.dp, 30.4.dp, 35.2.dp, 40.dp)
     /**
      * The crown's tap box: at least 44 by 44 on the glass, sized against the niche's zoom, standing
      * on the roundel's foot and growing up into the point, clear of the date's own (the web's
      * `.home-crown-tap`).
      */
-    val crownTap = maxOf(44.dp, (46f / zoom).dp)
+    val crownTap = (46f / controlScale).dp
     /** Spare height under the head is parted 2:3 above and below the day, else the day is centred in it. */
     val split = !desk && step > 0
-    val side = if (desk) 36.dp else 16.dp
     /** The lining stands this far inside the card's edge: 20dp in the niche (`--lining-inset`). */
     val lining = if (desk) 20.dp else PanelInset
     /**
@@ -371,13 +395,9 @@ private class HomeTier(screen: Dp, tall: Dp, card: Dp, private val dyn: Float, v
      * The head's width `y` below the card's top inside the lining's hairline, less the day's 12dp
      * of air each side: a line of the day set there clears the lining.
      */
-    private fun clear(card: Dp, y: Dp): Dp = (archChord(arch, card.value, -(lining + 9.dp).value, y.value) - 24f).dp
-    /**
-     * The date's measure, the head's width where its first line stands, and no wider than a short
-     * phone's: a date too long for it breaks after the weekday, its second line lower where the
-     * head is wider.
-     */
-    val dateMeasure: Dp = if (desk) Dp.Unspecified else clear(card, headPad + 44.dp - dateLine)
+    private fun clear(y: Dp): Dp = (archChord(arch, card.value, -(lining + 9.dp).value, y.value) - 24f).coerceAtLeast(0f).dp
+    val weekdayMeasure = clear(headPad)
+    fun dateMeasure(heavy: Boolean) = clear(headPad + ((weekday() + 0.15f * rest(heavy)) * dyn).dp)
     /**
      * The weekday is a titulus in spaced small caps over the rest of the date set 10% larger (6%
      * on a short phone), as the web's `.home-date-weekday` and `.home-date-rest`: the weekday's
@@ -397,55 +417,58 @@ private class HomeTier(screen: Dp, tall: Dp, card: Dp, private val dyn: Float, v
      * room: a long name breaks there rather than running over the lining further up the arch. The
      * niche's is 25rem.
      */
-    val feastMeasure: Dp = if (desk) 400.dp else clear(card, headPad + 44.dp + 2.dp)
+    fun feastMeasure(heavy: Boolean) = minOf(if (desk) 400.dp else card, clear(headPad + maxOf(tap, ((weekday() + rest(heavy)) * dyn).dp) + 2.dp))
     /** A short phone's commemorations give way, so a past date with them still fits. */
     val commemoration = if (!desk && tall <= 700.dp) 13.6f else if (desk) legible(if (list) 16.64f else 16f) else fitted(0.046f * inline, 0.0175f * tall.value, 12.8f, 17.6f)
     val commemorationLine = if (!desk && tall <= 700.dp) 1.3f else 1.4f
-    /** The fasts, as red work: a little larger in the niche. */
-    val fast = if (desk) legible(14.4f) else 0f
-    /** "coming soon" under an hour not yet prayed in the app: 0.72rem on a phone, 0.8rem wider. */
-    val soon = if (desk) legible(12.8f) else 11.52f
+    val fast = legible(if (desk) 14.4f else 14f)
+    val octave = legible(12.48f)
+    val soon = legible(12.8f)
     /**
      * The day's versicle's size, set only where a phone is over 700 high, and its measure, at most
      * 19rem wide and inside the day's clearance of the lining.
      */
-    val versicle: Float? = if (!desk && tall <= 700.dp) null else 15.36f
+    val versicle: Float? = if (!desk && tall <= 700.dp) null else legible(15.36f)
     val versicleMeasure = minOf(304.dp, card - dayClear * 2)
     /** Below the day, to the band. */
-    val dayGap = pick(17.6.dp, 5.6.dp, 12.dp)
-    val band = pick(legible(14.4f), 12.8f, 12.8f, 13.6f)
-    val bandTracking = if (desk) 0.2f else 0.15f
-    val bandPad = pick(2.56.dp, 3.2.dp, 3.2.dp, 3.84.dp)
-    /**
-     * Under the band, to the invitation: 0.75rem on a phone, 0.5rem where the phone is short
-     * ([nightInline]), whose fourth band's height comes from the joints below the frieze.
-     */
-    val bandGap = if (nightInline) 8.dp else pick(17.6.dp, 12.dp, 16.dp, 20.dp)
-    val pray = pick(25.6f, 19.2f, 22.4f, 24f)
-    /**
-     * The invitation's padding above and below its words, its 1px line included, as the web's
-     * `.pray-now` (0.68rem 0.72rem on a phone, 0.8rem from 830 high, 0.95rem from 880, 0.85rem
-     * 0.9rem in the niche): measured against the web's snapshot, Compose sets the line where the
-     * browser does, so nothing is added. A short phone ([nightInline]) closes it to 0.45rem
-     * 0.5rem and the space under it to 0.45rem (0.7rem otherwise), as the web's does on every day
-     * there: the joints below the frieze give the Night's band its height, the touch targets none.
-     */
-    val prayTop = if (nightInline) 8.2.dp else pick(14.6.dp, 11.9.dp, 13.8.dp, 16.2.dp)
-    val prayBottom = if (nightInline) 9.dp else pick(15.4.dp, 12.5.dp, 13.8.dp, 16.2.dp)
-    val prayGap = if (nightInline) 7.2.dp else pick(14.4.dp, 11.2.dp, 20.dp, 24.dp)
-    /** An hour's row: the niche's table 3.5rem, its list 3.1rem (a thumb's height at its least zoom). */
-    val row = if (desk) maxOf(if (list) 49.6.dp else 56.dp, (44f / zoom).dp) else pick(56.dp, 44.dp, 54.4.dp, 62.4.dp)
-    val hour = if (desk) legible(if (list) 19.84f else 18.56f) else 15.68f
-    /** The hour that is now is larger in the niche, as well as lit and rubricated. */
-    val hourNow = if (desk) legible(if (list) 22.72f else 21.12f) else hour
+    val dayGap = if (desk) 17.6.dp else fit(5.6f, 12f, 12f, 5.6f).dp
+    val band = legible(if (desk) 16f else 15.68f)
+    val bandGap = if (desk) 17.6.dp else fit(8f, 16f, 20f, 12f).dp
+    val pray = if (desk) maxOf(25.6f, 18f / zoom) else fit(21.12f, 24.8f, 24.8f, 21.12f)
+    val prayGloss = legible(if (desk) 13.76f else 15.04f)
+    val prayTop = if (shortScreen) 8.2.dp else if (desk) 14.6.dp else fit(8.2f, 13.5f, 15.9f, 11.9f).dp
+    val prayBottom = if (shortScreen) 8.2.dp else if (desk) 15.4.dp else fit(9f, 13.5f, 15.9f, 11.9f).dp
+    val prayGap = if (desk) 14.4.dp else fit(7.2f, 20f, 24f, 11.2f).dp
+    /** The niche can shrink to half size on a phone turned sideways. Its targets must not. */
+    val tap = (44f / controlScale).dp
+    val pickerInset = if (shortScreen) 16.dp else side
+    val row = maxOf(tap, if (desk) (if (list) 49.6.dp else 56.dp) else fit(44f, 54.4f, 62.4f, 44f).dp)
+    val hour = if (desk) legible(if (list) 19.84f else 18.56f) else 16.96f
+    val hourNow = if (desk) legible(if (list) 22.72f else 21.12f) else 18.56f
     /** Every hour's gloss in the niche; a phone's, the hour that is now's, under the invitation's words. */
     val gloss = if (desk) legible(if (list) 16f else 13.76f) else 13.76f
     /** The periods' labels: larger in the niche, where they stand beside the list. */
-    val period = if (desk) legible(if (list) 15.2f else 13.76f) else 11.52f
-    val periodTracking = if (list) 0.16f else if (desk) 0.14f else 0.12f
-    val metaGap = pick(8.8.dp, 8.8.dp, 16.dp, 19.2.dp)
+    val period = legible(if (desk) 14.4f else 13.2f)
+    val periodWidth = if (desk) maxOf(80f, 62f / zoom).dp else 83.dp
+    val periodTracking = if (desk) 0.1f else 0.08f
+    val metaGap = if (desk) 8.8.dp else fit(8.8f, 16f, 19.2f, 8.8f).dp
     /** The season and "Change date" at the foot, in small caps. */
-    val meta = if (desk) legible(15.2f) else 13.44f
+    val meta = legible(15.04f)
+
+    /** Give each hour a line before the names or their glosses start clipping at large text. */
+    fun stackHours(labelWidth: Dp): Boolean = when {
+        list -> dyn >= 1.15f
+        shortScreen -> dyn > 1f
+        desk -> dyn >= 1.3f
+        else -> {
+            val available = if (labelAbove(labelWidth)) inline else roomForHours(labelWidth)
+            inline <= 224f || (dyn > 1f && available < dyn * 2 * 4.2f * hourNow + 20f)
+        }
+    }
+    /** Narrow phones give the hours the whole band before asking the names to shrink. */
+    fun labelAbove(labelWidth: Dp) = (!desk && inline <= 296f) ||
+        (dyn > 1f && roomForHours(labelWidth) < dyn * 4.2f * hourNow + 20f)
+    private fun roomForHours(labelWidth: Dp) = (card - side * 2 - labelWidth - 1.dp).value
 }
 
 /** The date with its weekday and the rest each kept whole, so a break never parts a month from its day. */
@@ -500,13 +523,15 @@ private fun Frontispiece(
         coroutineScope {
             launch { turn.animateTo(if (picking) 1f else 0f, tween(if (picking) UNFOLD_MS else FOLD_MS, easing = FastOutSlowInEasing)) }
             if (picking && follow != null) launch {
-                // Each frame, the page rises by as much as the card's foot has passed the screen's,
-                // to the frame after the turn settles.
+                // Follow the foot while the first controls are in view. At large type the hours
+                // may already start above the screen, so ease back to their top with the turn.
+                val initial = minOf(0f, follow.shift())
                 do {
                     val atRest = !turn.isRunning && turn.value >= 1f
                     withFrameNanos {}
-                    val by = follow.overflow()
-                    if (by > 0.5f) follow.scroll.scrollBy(by)
+                    val shift = follow.shift()
+                    val by = if (shift < 0f) minOf(0f, shift - initial * (1f - turn.value)) else shift
+                    if (abs(by) > 0.5f) follow.scroll.scrollBy(by)
                 } while (!atRest)
             }
         }
@@ -583,11 +608,10 @@ private fun Frontispiece(
             // through the pigment, gilt on a first-class feast by day, leaf by night on the sky.
             {
                 // The cross stands at the foot of its tap box, which grows up into the point. With a
-                // crown it is a button: no ripple, no hint, only its name and a tick under the finger.
+                // crown it is a button with the same keyboard focus as the rest of the card.
                 val button = if (crown == null) Modifier else Modifier
                     .onGloballyPositioned { head?.tapBox = it.boundsInRoot() }
-                    .semantics { contentDescription = if (night) "Switch to Nave" else "Switch to Apse" }
-                    .clickable(interactionSource = null, indication = null, role = Role.Button) {
+                    .tap(label = if (night) "Switch to Nave" else "Switch to Apse") {
                         haptics.chose()
                         crown.tap()
                     }
@@ -625,12 +649,20 @@ private fun Frontispiece(
             // The day.
             {
                 Column(Modifier.fillMaxWidth().padding(horizontal = tier.dayClear), horizontalAlignment = Alignment.CenterHorizontally) {
-                    val dateModifier = Modifier.crownUnit("w-date").semantics(mergeDescendants = true) { heading() }.tap(label = view.dateLabel, action = "open the ordo", onClick = onOrdoDay)
+                    val dateModifier = Modifier.crownUnit("w-date")
+                        .semantics(mergeDescendants = true) {
+                            heading()
+                            stateDescription = "Liturgical color: ${view.color}"
+                        }
+                        .tap(label = view.dateLabel, action = "open the ordo", onClick = onOrdoDay)
+                        .heightIn(min = tier.tap)
+                        .wrapContentHeight(Alignment.Bottom)
                     val at = view.dateLabel.indexOf(", ")
+                    val heavy = if (desk) tier.heavy else view.commemorations.size > 1 || !view.isToday
                     if (at < 0) {
                         Text(
                             unbroken(view.dateLabel),
-                            dateModifier.widthIn(max = tier.dateMeasure),
+                            dateModifier.widthIn(max = tier.weekdayMeasure).then(reserve.at("date")),
                             style = Type.body.copy(fontSize = tier.date.sp, lineHeight = (tier.date * 1.2f).sp, letterSpacing = tier.dateTracking.sp, color = p.text, textAlign = TextAlign.Center),
                             onTextLayout = reserve.layout("date"),
                         )
@@ -638,15 +670,16 @@ private fun Frontispiece(
                         // The weekday is a titulus over the rest of the date, on a phone the two a full
                         // thumb's height at least, as the web's, the rest at the foot so the feast
                         // stands close under it. A reader hears "Tuesday, November 10, 2026".
-                        val heavy = if (desk) tier.heavy else view.commemorations.size > 1 || !view.isToday
                         Column(
-                            if (desk) dateModifier else dateModifier.heightIn(min = 44.dp).wrapContentHeight(Alignment.Bottom),
+                            dateModifier,
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
                             val weekday = tier.weekday()
-                            Text(
+                            BasicText(
                                 view.dateLabel.substring(0, at),
-                                reserve.at("weekday"),
+                                Modifier.widthIn(max = tier.weekdayMeasure).then(reserve.at("weekday")),
+                                maxLines = 1,
+                                autoSize = TextAutoSize.StepBased(minFontSize = (0.6f * weekday).sp, maxFontSize = weekday.sp),
                                 style = Type.body.copy(
                                     fontSize = weekday.sp,
                                     lineHeight = (weekday * tier.weekdayLine(heavy)).sp,
@@ -658,9 +691,14 @@ private fun Frontispiece(
                                 onTextLayout = reserve.layout("weekday"),
                             )
                             val rest = tier.rest(heavy)
-                            Text(
+                            // Keep even September together at ordinary size. With enlarged text
+                            // give the year a line of its own where the arch is too narrow.
+                            val enlarged = LocalDensity.current.fontScale > 1f
+                            BasicText(
                                 unbroken(view.dateLabel.substring(at + 2)),
-                                reserve.at("date"),
+                                Modifier.widthIn(max = tier.dateMeasure(heavy)).then(reserve.at("date")),
+                                maxLines = if (enlarged) 2 else 1,
+                                autoSize = TextAutoSize.StepBased(minFontSize = (0.75f * rest).sp, maxFontSize = rest.sp),
                                 style = Type.body.copy(
                                     fontSize = rest.sp,
                                     lineHeight = (rest * tier.restLine(heavy)).sp,
@@ -676,7 +714,7 @@ private fun Frontispiece(
                     // The day's feast leads to its page, underlined as the web's `.feast-link`, though in
                     // its own ink: a text decoration takes no colour.
                     val dayGloss = if (view.feastId.isEmpty()) dayNameGloss(view.feastName) else null
-                    val feastBoxMod = Modifier.padding(top = 2.dp).widthIn(max = tier.feastMeasure).crownUnit("w-feast")
+                    val feastBoxMod = Modifier.padding(top = 2.dp).widthIn(max = tier.feastMeasure(heavy)).crownUnit("w-feast")
                     if (dayGloss != null) {
                         GlossMark(dayGloss, view.feastName, feastBoxMod, reaches = false) {
                             FeastName(
@@ -700,27 +738,30 @@ private fun Frontispiece(
                     }
                     if (view.octaveNote.isNotEmpty()) {
                         GlossMark(HOME_GLOSSES.octave, view.octaveNote, Modifier.crownUnit("w-octave").then(reserve.at("octave")), reaches = false) {
-                            Text(view.octaveNote, style = Type.small.copy(color = muted), onTextLayout = reserve.layout("octave"))
+                            Text(view.octaveNote, style = Type.small.copy(fontSize = tier.octave.sp, lineHeight = maxOf(19.97f, 1.35f * tier.octave).sp, color = muted, textAlign = TextAlign.Center), onTextLayout = reserve.layout("octave"))
                         }
                     }
                     if (view.penitential.isNotEmpty()) {
-                        Row(Modifier.padding(top = if (desk && tier.heavy) 0.dp else 12.dp).crownUnit("w-fast").semantics(mergeDescendants = true) {}, horizontalArrangement = Arrangement.spacedBy(9.6.dp)) {
-                            val fast = if (desk) Type.small.copy(fontSize = tier.fast.sp) else Type.small
+                        FlowRow(Modifier.padding(top = if (desk && tier.heavy) 0.dp else 12.dp).crownUnit("w-fast").semantics(mergeDescendants = true) {}, horizontalArrangement = Arrangement.spacedBy(9.6.dp, Alignment.CenterHorizontally)) {
+                            val fast = Type.small.copy(
+                                fontSize = tier.fast.sp, lineHeight = (tier.fast * 1.4f).sp, textAlign = TextAlign.Center,
+                                color = rubric, fontFeatureSettings = ALL_SMALL_CAPS, letterSpacing = (tier.fast * 0.08f).sp,
+                            )
                             view.penitential.forEachIndexed { i, it ->
                                 val pg = penitentialGloss(it)
                                 if (pg != null) {
                                     GlossMark(pg, it, reserve.at("fast$i"), reaches = false) {
-                                        Text(it, style = fast.copy(color = rubric, fontFeatureSettings = ALL_SMALL_CAPS, letterSpacing = 0.75.sp), onTextLayout = reserve.layout("fast$i"))
+                                        Text(it, style = fast, onTextLayout = reserve.layout("fast$i"))
                                     }
                                 } else {
-                                    Text(it, reserve.at("fast$i"), style = fast.copy(color = rubric, fontFeatureSettings = ALL_SMALL_CAPS, letterSpacing = 0.75.sp), onTextLayout = reserve.layout("fast$i"))
+                                    Text(it, reserve.at("fast$i"), style = fast, onTextLayout = reserve.layout("fast$i"))
                                 }
                             }
                         }
                     }
                     if (view.commemorations.isNotEmpty()) {
                         Column(Modifier.padding(top = 8.dp).crownUnit("w-also"), horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text("ALSO", reserve.at("also").semantics { contentDescription = "Also" }, style = Type.label(10.56f, 0.1f).copy(color = muted), onTextLayout = reserve.layout("also"))
+                            Text("ALSO", reserve.at("also").semantics { contentDescription = "Also" }, style = Type.label(tier.soon, 0.1f).copy(color = muted), onTextLayout = reserve.layout("also"))
                             // A second commemoration is joined to the first with "and", as the web's
                             // `.commemorations li + li::before`, so the list reads as a sentence.
                             view.commemorations.forEachIndexed { i, name ->
@@ -758,8 +799,8 @@ private fun Frontispiece(
                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
                         Text(
                             "GO TO TODAY",
-                            Modifier.crownUnit("w-today").heightIn(min = 44.dp).tap(label = "Go to today") { onDate(today) }.padding(vertical = 12.dp).then(reserve.at("today")).goldUnderline(true, p.goldLine),
-                            style = Type.menu.copy(color = p.accent),
+                            Modifier.crownUnit("w-today").heightIn(min = tier.tap).tap(label = "Go to today") { onDate(today) }.wrapContentHeight().padding(vertical = 12.dp).then(reserve.at("today")).goldUnderline(true, p.goldLine),
+                            style = Type.label(tier.octave, 0.08f).copy(color = p.accent),
                             onTextLayout = reserve.layout("today"),
                         )
                     }
@@ -767,16 +808,15 @@ private fun Frontispiece(
             },
             // The inscription band, at the head of the stage.
             {
-                Column(Modifier.fillMaxWidth().padding(horizontal = side), horizontalAlignment = Alignment.CenterHorizontally) {
-                    // The inscription band: gilt letters on the frieze's green earth, between
-                    // oxblood rules each with a gilt fillet inside it, its phrase parted from the
-                    // frame by gilt lozenges 5dp square.
+                // Measure directly between the jambs. Subtracting and restoring the side
+                // padding can lose a physical pixel at fractional zoom.
+                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                     // The inscription band: flat green earth between oxblood edges and leaf
                     // fillets, ruled by hand (the web's `rule()`), its letters leaf that catches the
                     // light at their heads.
                     Row(
                         Modifier
-                            .throughPadding(side)
+                            .fillMaxWidth()
                             .crownUnit("frieze")
                             .semantics(mergeDescendants = true) { heading() }
                             .background(p.inscriptionGround)
@@ -790,12 +830,16 @@ private fun Frontispiece(
                                 drawPath(ruledLine(0f, 2.2f * u, w, 2.2f * u, 0.9f * u, 13, u), fillet)
                                 drawPath(ruledLine(0f, h - 2.2f * u, w, h - 2.2f * u, 0.9f * u, 14, u), fillet)
                             }
-                            .padding(vertical = tier.bandPad),
+                            .padding(vertical = 3.dp),
                         horizontalArrangement = Arrangement.Center,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         val letters = Brush.verticalGradient(0.2f to mix(o.ink, Color.White, 0.7f), 0.58f to o.ink)
-                        Lozenged("Pray the hours", Type.label(tier.band, tier.bandTracking).copy(brush = letters, fontFeatureSettings = ALL_SMALL_CAPS), o.ink)
+                        val inscription = Type.label(tier.band, 0.135f).copy(
+                            brush = letters, fontFeatureSettings = ALL_SMALL_CAPS,
+                            lineHeight = (tier.band * 1.3f).sp, textAlign = TextAlign.Center,
+                        )
+                        Lozenged("Pray the hours", inscription, o.ink, Modifier.offset(y = (tier.band * 0.06f).dp))
                     }
                 }
             },
@@ -813,7 +857,13 @@ private fun Frontispiece(
                     // A phone says what the hour is under the invitation's words, so the hours' table keeps
                     // one shape whichever hour is now; the niche glosses every hour in its table, and
                     // under the invitation only an eve's "First Vespers of …" (#959), at the phone's size as on the web.
-                    PrayNow(lit.label, tier.pray, tier.prayTop, tier.prayBottom, frontal, if (black) Color.Transparent else home.tabletWash, if (night) home.liningLifted else null, light?.words ?: 1f, gloss = if (desk && !lit.eve) "" else lit.note, glossSize = 13.76f, glossInk = home.nowGloss, prayed = invitePrayed && lit.label == view.prayNowLabel) { onHour(LocalDate.of(view.prayNowDate.year, view.prayNowDate.month, view.prayNowDate.day), view.prayNowHour) }
+                    PrayNow(
+                        lit.label, tier.pray, tier.prayTop, tier.prayBottom, frontal,
+                        if (black) Color.Transparent else home.tabletWash, if (night) home.liningLifted else null,
+                        light?.words ?: 1f, gloss = if (desk && !lit.eve) "" else lit.note,
+                        glossSize = tier.prayGloss, glossInk = home.nowGloss,
+                        prayed = invitePrayed && lit.label == view.prayNowLabel, minHeight = tier.tap,
+                    ) { onHour(LocalDate.of(view.prayNowDate.year, view.prayNowDate.month, view.prayNowDate.day), view.prayNowHour) }
                     Spacer(Modifier.height(tier.prayGap))
                     HourDirectory(lit.hour, light, prayed, tier, titulusNow(p, season), home) { onHour(date, it) }
                 }
@@ -823,7 +873,7 @@ private fun Frontispiece(
             // stage, clipped to it.
             {
                 Box(
-                    Modifier.fillMaxWidth().padding(horizontal = side).clipToBounds()
+                    Modifier.fillMaxWidth().padding(horizontal = tier.pickerInset).clipToBounds()
                         .then(if (picking) Modifier else Modifier.clearAndSetSemantics {})
                         .layout { measurable, constraints ->
                             val placeable = measurable.measure(constraints.copy(minHeight = 0, maxHeight = Constraints.Infinity))
@@ -831,7 +881,19 @@ private fun Frontispiece(
                             layout(placeable.width, minOf(placeable.height, constraints.maxHeight)) { placeable.place(0, 0) }
                         },
                     contentAlignment = Alignment.TopCenter,
-                ) { DatePicker(date, today, centred = true) { picking = false; onDate(it) } }
+                ) {
+                    // Use the page's own density where the niche is reduced, so its calendar
+                    // still has ordinary-sized type and a full-height target for each day.
+                    val density = LocalDensity.current
+                    val pickerDensity = if (tier.controlScale < 1f) Density(density.density / tier.controlScale, density.fontScale) else density
+                    CompositionLocalProvider(LocalDensity provides pickerDensity) {
+                        DatePicker(date, today, centred = true) {
+                            // A new day replaces this visit. Leave the old page at rest until
+                            // then, instead of collapsing its picker under the page transition.
+                            if (it == date) picking = false else onDate(it)
+                        }
+                    }
+                }
             },
             // The season and "Change date", under the stage.
             {
@@ -840,28 +902,7 @@ private fun Frontispiece(
                     // small caps, a gilt point between them, open or shut: the calendar opens in the
                     // hours' place above, not under the control.
                     Spacer(Modifier.height(tier.metaGap + 1.dp))
-                    val seasonStyle = Type.label(tier.meta, 0.09f).copy(color = p.muted, fontFeatureSettings = ALL_SMALL_CAPS)
-                    // One row throughout, so the control TalkBack just activated is the one that stays
-                    // (the web's one <summary>).
-                    FlowRow(horizontalArrangement = Arrangement.Center, verticalArrangement = Arrangement.Center) {
-                        // A reader's first week: the introduction stands in the season's place
-                        // (each hour's header still names it), in the same small capitals and with
-                        // the same gilt point after it, and opens About.
-                        val lead = introduction ?: view.season
-                        if (lead.isNotEmpty()) {
-                            val sg = if (introduction == null) seasonGloss(lead) else null
-                            val leadModifier = if (introduction == null) Modifier else Modifier.heightIn(min = 44.dp).tap(action = "open About the Office", onClick = onIntroduction)
-                            Row(Modifier.align(Alignment.CenterVertically).then(leadModifier), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-                                if (sg != null) {
-                                    GlossMark(sg, lead, reaches = false) { Text(lead, style = seasonStyle.copy(textAlign = TextAlign.Center)) }
-                                } else {
-                                    Text(lead, style = seasonStyle.copy(textAlign = TextAlign.Center))
-                                }
-                                Canvas(Modifier.padding(start = 14.4.dp, end = 8.8.dp).size(5.dp)) { lozenge(center, 2.5.dp.toPx(), o.flat.copy(alpha = 0.7f), null) }
-                            }
-                        }
-                        Disclosure("Change date", picking, { picking = !picking }, modifier = Modifier.align(Alignment.CenterVertically), style = seasonStyle, upper = false)
-                    }
+                    HomeFoot(tier, view.season, introduction, onIntroduction, picking) { picking = !picking }
                 }
             },
         ),
@@ -927,6 +968,7 @@ private fun Frontispiece(
         val chooserAlpha = ((turned - 0.23f) / 0.77f).coerceIn(0f, 1f)
         layout(width, height) {
             head?.band = summary.toFloat()
+            follow?.pickerTop = summary + band.height
             wall.place(0, 0)
             // The tap box stands on the roundel's foot, so the cross is where it always stood.
             mark.place((width - mark.width) / 2, (tier.crownTop + tier.crownSize + CrownFoot).roundToPx() - mark.height)
@@ -943,9 +985,59 @@ private fun Frontispiece(
     }
 }
 
+/** Keep the same disclosure in TalkBack focus. Place the gilt point only when both words fit beside it. */
+@Composable
+private fun HomeFoot(tier: HomeTier, season: String, introduction: String?, onIntroduction: () -> Unit, picking: Boolean, onToggle: () -> Unit) {
+    val p = LocalPalette.current
+    val point = LocalOrnament.current.flat.copy(alpha = 0.7f)
+    val action = Type.label(tier.meta, 0.075f).copy(color = p.accent, fontFeatureSettings = ALL_SMALL_CAPS, textAlign = TextAlign.Center)
+    val lead = introduction ?: season
+    Layout(
+        modifier = Modifier.fillMaxWidth(),
+        content = {
+            val intro = if (introduction == null) Modifier else Modifier.heightIn(min = tier.tap).tap(action = "open About the Office", onClick = onIntroduction)
+            Box(intro, contentAlignment = Alignment.Center) {
+                if (introduction != null) {
+                    Text(lead, style = action)
+                } else if (lead.isNotEmpty()) {
+                    val gloss = seasonGloss(lead)
+                    val label = action.copy(color = p.muted)
+                    if (gloss != null) {
+                        GlossMark(gloss, lead, reaches = false) {
+                            Text(lead, Modifier.heightIn(min = tier.tap).wrapContentHeight(), style = label)
+                        }
+                    } else {
+                        Text(lead, style = label)
+                    }
+                }
+            }
+            Canvas(Modifier.padding(start = 14.4.dp, end = 8.8.dp).size(5.dp)) { lozenge(center, 2.5.dp.toPx(), point, null) }
+            Disclosure("Change date", picking, onToggle, modifier = Modifier.heightIn(min = tier.tap), style = action, upper = false)
+        },
+    ) { items, constraints ->
+        val (first, dot, change) = items.map { it.measure(Constraints(maxWidth = constraints.maxWidth)) }
+        val width = constraints.maxWidth
+        val span = first.width + dot.width + change.width
+        val together = lead.isNotEmpty() && span <= width
+        val height = if (together) maxOf(first.height, change.height) else first.height + change.height
+        layout(width, height) {
+            if (together) {
+                val x = (width - span) / 2
+                first.place(x, (height - first.height) / 2)
+                dot.place(x + first.width, (height - dot.height) / 2)
+                change.place(x + first.width + dot.width, (height - change.height) / 2)
+            } else {
+                first.place((width - first.width) / 2, 0)
+                change.place((width - change.width) / 2, first.height)
+            }
+        }
+    }
+}
+
 /**
  * The feast's name broken into balanced lines, as the web's, and its familiar name in italic: beside
- * it where the line has room, else on a line of its own, never broken. A reader hears the two
+ * it where the line has room, else on a line of its own. At accessibility sizes even the alias
+ * may need the full measure and a break of its own. A reader hears the two
  * together.
  */
 @Composable
@@ -961,7 +1053,7 @@ private fun FeastName(name: String, alias: String, size: Float, modifier: Modifi
     )
     FlowRow(modifier.semantics(mergeDescendants = true) {}, horizontalArrangement = Arrangement.spacedBy((size * 0.25f).dp, Alignment.CenterHorizontally)) {
         Text(name, reserve?.at("feast") ?: Modifier, style = style, onTextLayout = reserve?.layout("feast") ?: {})
-        if (alias.isNotEmpty()) Text(alias, reserve?.at("alias") ?: Modifier, style = style.copy(fontStyle = FontStyle.Italic), softWrap = false, onTextLayout = reserve?.layout("alias") ?: {})
+        if (alias.isNotEmpty()) Text(alias, reserve?.at("alias") ?: Modifier, style = style.copy(fontStyle = FontStyle.Italic), onTextLayout = reserve?.layout("alias") ?: {})
     }
 }
 
@@ -1013,13 +1105,6 @@ private class Reserve {
     }
 }
 
-/** Runs through the card's side padding to the frame's inner edges, as the inscription band does. */
-private fun Modifier.throughPadding(side: Dp): Modifier = this.layout { measurable, constraints ->
-    val extra = (side * 2).roundToPx()
-    val placeable = measurable.measure(constraints.copy(minWidth = constraints.maxWidth + extra, maxWidth = constraints.maxWidth + extra))
-    layout(constraints.maxWidth, placeable.height) { placeable.place(-extra / 2, 0) }
-}
-
 /**
  * The invitation: a thin wash (`tablet.png`, feathered so no edge of it lies on a rule) in a
  * frame ruled by hand twice, the lining and inside it the day's colour (`frontal`) stopping short
@@ -1029,7 +1114,7 @@ private fun Modifier.throughPadding(side: Dp): Modifier = this.layout { measurab
  * italic line under the words says what the hour is (`gloss`, the web's `.pray-now-gloss`).
  */
 @Composable
-fun PrayNow(label: String, size: Float, top: Dp, bottom: Dp, frontal: Color, wash: Color, lifted: Color?, words: Float = 1f, gloss: String = "", glossSize: Float = 13.76f, glossInk: Color = Color.Unspecified, prayed: Boolean = false, onClick: () -> Unit) {
+fun PrayNow(label: String, size: Float, top: Dp, bottom: Dp, frontal: Color, wash: Color, lifted: Color?, words: Float = 1f, gloss: String = "", glossSize: Float = 13.76f, glossInk: Color = Color.Unspecified, prayed: Boolean = false, minHeight: Dp = 44.dp, onClick: () -> Unit) {
     val p = LocalPalette.current
     val tablet = ImageBitmap.imageResource(R.drawable.tablet)
     // The tablet answers the finger as a thing, not a dimmed word (the web's `.pray-now:active`):
@@ -1037,12 +1122,13 @@ fun PrayNow(label: String, size: Float, top: Dp, bottom: Dp, frontal: Color, was
     // over Tempo's touch; the outer lining stands, and nothing scales.
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
+    val focused by source.collectIsFocusedAsState()
     val held by animateFloatAsState(if (pressed) 1f else 0f, if (pressed) snap() else Tempo.touchOut.spec(), label = "tablet")
     val deeper = if (p.dark) Color(132, 160, 204).copy(alpha = 0.2f) else Ochre.copy(alpha = 0.29f)
     Box(
         Modifier
             .fillMaxWidth()
-            .heightIn(min = 44.dp)
+            .heightIn(min = minHeight)
             .crownUnit("r-pray")
             .tap(source = source, onClick = onClick)
             // Said after the words and the gloss, as the web's "Prayed" and iOS's value.
@@ -1051,6 +1137,7 @@ fun PrayNow(label: String, size: Float, top: Dp, bottom: Dp, frontal: Color, was
                 tabletWash(tablet, lerp(wash, deeper, held))
                 invitationRules(p.lining, frontal)
                 if (held > 0f) invitationRules(Color.Transparent, p.accent.copy(alpha = held), day = 1f)
+                if (focused) focusRing(p.gold)
             }
             .padding(top = top, bottom = bottom, start = 13.8.dp, end = 13.8.dp),
         contentAlignment = Alignment.Center,
@@ -1079,8 +1166,8 @@ fun PrayNow(label: String, size: Float, top: Dp, bottom: Dp, frontal: Color, was
  * cell of their own; gilt points part the hours in a band. The hour that is now lies under a pool
  * of light with no edge, its name rubricated (`now`). On a phone no hour carries a gloss, so the
  * table keeps one shape whichever hour is now: the invitation says what the hour is ([PrayNow]).
- * In the wide niche every hour carries its gloss and the hour that is now is set larger as well,
- * so it is not told by colour alone; from 1000 high the hours stand one to a line there ([HourList]).
+ * The current hour is larger at every width. In the wide niche every hour carries its gloss,
+ * and from 1000 high upright the hours stand one to a line there ([HourList]).
  * The Night's band follows them, Matins alone in it and no link until the app prays it ([NightBand]).
  */
 @Composable
@@ -1088,14 +1175,18 @@ private fun HourDirectory(current: String, light: HourLightNow?, prayed: Set<Str
     val p = LocalPalette.current
     val o = LocalOrnament.current
     val desk = tier.desk
-    val labelStyle = Type.label(tier.period, tier.periodTracking).copy(color = if (desk) mix(p.accent, p.muted, 0.7f) else mix(p.accent, p.muted, 0.45f), fontFeatureSettings = ALL_SMALL_CAPS)
+    val labelStyle = Type.label(tier.period, tier.periodTracking).copy(
+        color = mix(p.accent, p.muted, if (desk) 0.7f else 0.45f),
+        fontFeatureSettings = ALL_SMALL_CAPS, lineHeight = (tier.period * 1.3f).sp,
+    )
     // One width for the three period labels, widened past the web's 83dp only when the reader's
     // font size needs it, so the hours still line up in columns.
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
-    val labelWidth = remember(labelStyle, density) {
-        with(density) { (PERIODS.map { it.second } + HOME_NIGHT.label).maxOf { measurer.measure(it, labelStyle).size.width }.toDp() + 8.dp }.coerceAtLeast(if (desk) 80.dp else 83.dp)
+    val labelWidth = remember(labelStyle, density, tier.periodWidth) {
+        with(density) { (PERIODS.map { it.second } + HOME_NIGHT.label).maxOf { measurer.measure(it, labelStyle).size.width }.toDp() + 8.dp }.coerceAtLeast(tier.periodWidth)
     }
+    val stack = tier.stackHours(labelWidth)
     // Where the periods meet, for the rules between them: the day's three and the Night's band.
     val joints = remember { FloatArray(PERIODS.size) }
     Column(
@@ -1112,73 +1203,61 @@ private fun HourDirectory(current: String, light: HourLightNow?, prayed: Set<Str
         PERIODS.forEachIndexed { k, (period, label, hours) ->
             // The day's periods first; the rule above each but the first (joints[k - 1]).
             val i = k + 1
-            if (tier.list) {
+            if (tier.list && !stack) {
                 HourList(i, period, label, hours, current, light, prayed, tier, now, home, labelStyle, joints, onHour)
                 return@forEachIndexed
             }
-            Row(
-                Modifier.fillMaxWidth().height(IntrinsicSize.Min).padding(top = 1.dp)
+            PeriodBand(
+                period, label, periodSignAlpha(hours, current), tier, labelStyle, labelWidth,
+                Modifier.padding(top = 1.dp)
                     .onGloballyPositioned { if (i > 1) joints[i - 2] = it.positionInParent().y - 1f }
                     .crownUnit("r-period$i"),
-            ) {
-                Column(
-                    Modifier.width(labelWidth).fillMaxHeight().padding(vertical = 6.dp).padding(start = 1.4.dp)
-                        .semantics(mergeDescendants = true) { heading() },
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center,
-                ) {
-                    PeriodIcon(period, o.flat, modifier = if (desk) Modifier.scale(1.12f) else Modifier, alpha = periodSignAlpha(hours, current))
-                    Text(label, Modifier.padding(top = 2.dp), softWrap = false, style = labelStyle)
-                }
-                Spacer(Modifier.width(1.dp))
-                Row(Modifier.weight(1f).heightIn(min = tier.row), verticalAlignment = Alignment.CenterVertically) {
-                    hours.forEachIndexed { j, h ->
-                        val done = h in prayed
-                        val isNow = h == current
-                        // The niche glosses every hour; a phone none (its invitation says the hour that is now).
-                        val gloss = if (desk) hourNote(h) else ""
-                        val said = listOfNotNull(hourLabel(h), gloss.ifEmpty { null }, "now".takeIf { isNow }, "prayed".takeIf { done })
-                        // The light rests on the hour that is now: a pool with no edge, at most
-                        // 9.5rem across (11rem in the niche). A finger lights any hour's ([Lit]).
-                        val shape = if (desk) PoolShape(outsetX = 6.dp, outsetY = 4.dp, max = 176.dp) else PoolShape(outsetX = 4.dp, outsetY = 2.dp, max = 152.dp)
-                        val lightness = light?.pool(h) ?: if (isNow) 1f else 0f
-                        val pool = if (lightness > 0f) Modifier.drawBehind { poolOfLight(home.nowPool, shape, lightness) } else Modifier
-                        Box(
-                            Modifier.weight(1f).fillMaxHeight().then(pool).drawBehind {
-                                // A gilt point before every hour but the first of its band.
-                                if (j > 0) rotate(45f, Offset(0f, size.height / 2f)) {
-                                    val d = 3.5.dp.toPx()
-                                    drawRect(o.flat.copy(alpha = 0.7f), Offset(-d / 2f, size.height / 2f - d / 2f), Size(d, d))
-                                }
-                            }.tap(label = if (said.size > 1) said.joinToString(", ") else null, lit = Lit(home.nowPool, shape, if (p.dark) 1f else 0.7f, isNow)) { onHour(h) },
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            // An hour prayed today withdraws to the muted ink, a small gilt cross at its
-                            // shoulder, as the web's `.is-prayed`; the cross takes no width.
-                            val ink = light?.ink(h, if (done) p.muted else now, if (done) p.muted else p.text) ?: if (done) p.muted else if (isNow) now else p.text
-                            val size = if (isNow) tier.hourNow else tier.hour
-                            val name = Type.body.copy(fontSize = size.sp, lineHeight = (size * 1.2f).sp, letterSpacing = 0.31.sp, color = ink)
-                            val seat = light?.name(h) ?: 1f
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Box(if (seat < 1f) Modifier.alpha(seat) else Modifier) {
-                                    // Never broken mid-word: at the largest font sizes a name steps down to fit its cell.
-                                    BasicText(
-                                        hourLabel(h),
-                                        Modifier.padding(horizontal = 2.dp),
-                                        style = name,
-                                        maxLines = 1,
-                                        autoSize = TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = name.fontSize),
-                                    )
-                                    if (done) PaintedCross(Modifier.align(Alignment.TopEnd).offset(x = 9.dp, y = 2.dp).size(7.dp), ink = p.gold)
-                                }
-                                // What the hour is, for a newcomer, as the web's `.home-hour-link-note`.
-                                if (gloss.isNotEmpty()) {
-                                    // A short screen's gloss, held at 12 in so small a niche, takes a
-                                    // second, balanced line rather than running into its neighbour.
-                                    val wraps = tier.shortScreen
-                                    val glossStyle = Type.small.copy(fontSize = tier.gloss.sp, lineHeight = (tier.gloss * 1.15f).sp, color = light?.ink(h, home.nowGloss, p.muted) ?: if (isNow) home.nowGloss else p.muted, fontStyle = FontStyle.Italic, textAlign = TextAlign.Center, lineBreak = LineBreak.Heading)
-                                    Text(gloss, style = glossStyle, maxLines = if (wraps) 2 else 1, softWrap = wraps)
-                                }
+            ) { group ->
+                HourCells(group, hours, tier.row, stack) { cell, j, h ->
+                    val done = h in prayed
+                    val isNow = h == current
+                    // The niche glosses every hour; a phone none (its invitation says the hour that is now).
+                    val gloss = if (desk) hourNote(h) else ""
+                    val said = listOfNotNull(hourLabel(h), gloss.ifEmpty { null }, "now".takeIf { isNow }, "prayed".takeIf { done })
+                    // The light rests on the hour that is now: a pool with no edge, at most
+                    // 9.5rem across (11rem in the niche). A finger lights any hour's ([Lit]).
+                    val shape = if (desk) PoolShape(outsetX = 6.dp, outsetY = 4.dp, max = 176.dp) else PoolShape(outsetX = 4.dp, outsetY = 2.dp, max = 152.dp)
+                    val lightness = light?.pool(h) ?: if (isNow) 1f else 0f
+                    val pool = if (lightness > 0f) Modifier.drawBehind { poolOfLight(home.nowPool, shape, lightness) } else Modifier
+                    Box(
+                        cell.then(pool).drawBehind {
+                            // A gilt point before every hour but the first of its band.
+                            if (j > 0) rotate(45f, Offset(0f, size.height / 2f)) {
+                                val d = 3.5.dp.toPx()
+                                drawRect(o.flat.copy(alpha = 0.7f), Offset(-d / 2f, size.height / 2f - d / 2f), Size(d, d))
+                            }
+                        }.tap(label = if (said.size > 1) said.joinToString(", ") else null, lit = Lit(home.nowPool, shape, if (p.dark) 1f else 0.7f, isNow)) { onHour(h) },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        // An hour prayed today withdraws to the muted ink, a small gilt cross at its
+                        // shoulder, as the web's `.is-prayed`; the cross takes no width.
+                        val ink = light?.ink(h, if (done) p.muted else now, if (done) p.muted else p.text) ?: if (done) p.muted else if (isNow) now else p.text
+                        val size = if (isNow) tier.hourNow else tier.hour
+                        val name = Type.body.copy(fontSize = size.sp, lineHeight = (if (desk) size * 1.2f else 22.4f).sp, letterSpacing = if (desk) 0.31.sp else 0.15.sp, color = ink)
+                        val seat = light?.name(h) ?: 1f
+                        Column(if (desk) Modifier else Modifier.offset(y = 1.6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Box(if (seat < 1f) Modifier.alpha(seat) else Modifier) {
+                                // Never broken mid-word: at the largest font sizes a name steps down to fit its cell.
+                                BasicText(
+                                    hourLabel(h),
+                                    Modifier.padding(horizontal = 2.dp),
+                                    style = name,
+                                    maxLines = 1,
+                                    autoSize = TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = name.fontSize),
+                                )
+                                if (done) PaintedCross(Modifier.align(Alignment.TopEnd).offset(x = 9.dp, y = 2.dp).size(7.dp), ink = p.gold)
+                            }
+                            // What the hour is, for a newcomer, as the web's `.home-hour-link-note`.
+                            if (gloss.isNotEmpty()) {
+                                // A short screen's gloss, held at 12 in so small a niche, takes a
+                                // second, balanced line rather than running into its neighbour.
+                                val glossStyle = Type.small.copy(fontSize = tier.gloss.sp, lineHeight = (tier.gloss * 1.15f).sp, color = light?.ink(h, home.nowGloss, p.muted) ?: if (isNow) home.nowGloss else p.muted, fontStyle = FontStyle.Italic, textAlign = TextAlign.Center, lineBreak = LineBreak.Heading)
+                                Text(gloss, style = glossStyle)
                             }
                         }
                     }
@@ -1188,6 +1267,74 @@ private fun HourDirectory(current: String, light: HourLightNow?, prayed: Set<Str
         // The Night after the evening, its rule the last joint.
         NightBand(current, tier, labelStyle, labelWidth, Modifier.onGloballyPositioned { joints[PERIODS.size - 1] = it.positionInParent().y - 1f })
         Spacer(Modifier.height(1.dp))
+    }
+}
+
+/** Keep the period next to its hours until the longest hour would touch it. */
+@Composable
+private fun PeriodBand(
+    period: Period,
+    label: String,
+    sign: Float,
+    tier: HomeTier,
+    labelStyle: TextStyle,
+    labelWidth: Dp,
+    modifier: Modifier,
+    links: @Composable (Modifier) -> Unit,
+) {
+    val night = period == Period.NIGHT
+    val ink = LocalOrnament.current.flat
+    val icon = Modifier.scale(if (tier.desk) 1.12f else 1.1f)
+    val tag: @Composable (Modifier) -> Unit = { box ->
+        val labelBox = box.padding(start = 1.4.dp).semantics(mergeDescendants = true) { heading() }
+        if (tier.labelAbove(labelWidth) || (night && tier.nightInline && !tier.stackHours(labelWidth))) {
+            Row(
+                labelBox.padding(vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.8.dp, Alignment.CenterHorizontally),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                PeriodIcon(period, ink, icon, alpha = sign)
+                Text(label, softWrap = false, style = labelStyle)
+            }
+        } else {
+            Column(
+                labelBox.padding(vertical = if (night && tier.desk) 0.dp else 6.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+            ) {
+                PeriodIcon(period, ink, icon, alpha = sign)
+                Text(label, Modifier.padding(top = 2.dp), softWrap = false, style = labelStyle)
+            }
+        }
+    }
+    if (tier.labelAbove(labelWidth)) {
+        Column(modifier.fillMaxWidth()) {
+            tag(Modifier.fillMaxWidth())
+            links(Modifier.fillMaxWidth())
+        }
+    } else {
+        Row(modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
+            tag(Modifier.width(labelWidth).fillMaxHeight())
+            Spacer(Modifier.width(1.dp))
+            links(Modifier.weight(1f))
+        }
+    }
+}
+
+/** In a column each name starts a fresh line, with no separator beside it. */
+@Composable
+private fun HourCells(
+    modifier: Modifier, hours: List<String>, height: Dp, stack: Boolean,
+    cell: @Composable (Modifier, Int, String) -> Unit,
+) {
+    if (stack) {
+        Column(modifier) {
+            hours.forEach { cell(Modifier.fillMaxWidth().heightIn(min = height), 0, it) }
+        }
+    } else {
+        Row(modifier.heightIn(min = height), verticalAlignment = Alignment.CenterVertically) {
+            hours.forEachIndexed { j, h -> cell(Modifier.weight(1f).fillMaxHeight().heightIn(min = height), j, h) }
+        }
     }
 }
 
@@ -1209,22 +1356,22 @@ private val NightNameGap = 12.25.dp
  * now ([periodSignAlpha]).
  */
 @Composable
-private fun NightBand(current: String, tier: HomeTier, labelStyle: androidx.compose.ui.text.TextStyle, labelWidth: Dp, modifier: Modifier = Modifier) {
+private fun NightBand(current: String, tier: HomeTier, labelStyle: TextStyle, labelWidth: Dp, modifier: Modifier = Modifier) {
     val p = LocalPalette.current
     val o = LocalOrnament.current
     val night = HOME_NIGHT
     val desk = tier.desk
-    val nameInk = mix(p.text, p.muted, 0.55f)
-    val nameStyle = Type.body.copy(fontSize = tier.hour.sp, lineHeight = (tier.hour * 1.2f).sp, letterSpacing = 0.31.sp, color = nameInk)
+    val nameStyle = Type.body.copy(fontSize = tier.hour.sp, lineHeight = (tier.hour * 1.2f).sp, letterSpacing = if (desk) 0.31.sp else 0.15.sp, color = p.muted)
     val soonSize = tier.soon
-    val soonStyle = Type.label(soonSize, 0.16f).copy(lineHeight = (soonSize * 1.2f).sp, color = mix(p.accent, p.muted, 0.5f), fontFeatureSettings = ALL_SMALL_CAPS)
+    val soonStyle = Type.label(soonSize, 0.105f).copy(lineHeight = (soonSize * 1.2f).sp, color = p.muted, fontFeatureSettings = ALL_SMALL_CAPS)
     val glossStyle = Type.small.copy(fontSize = tier.gloss.sp, lineHeight = (tier.gloss * 1.15f).sp, color = p.muted, fontStyle = FontStyle.Italic)
     // A phone shows no gloss, so says none (the web's phone hides `.home-hour-link-note`).
     val said = listOfNotNull(night.name, night.gloss.ifEmpty { null }?.takeIf { desk }, night.comingSoon).joinToString(", ")
     // At a large font the one line would not hold the mark: it stands under the name instead.
-    val inline = tier.nightInline && LocalDensity.current.fontScale <= 1.3f
+    val stack = tier.shortScreen || tier.stackHours(labelWidth)
+    val inline = tier.nightInline && !stack && LocalDensity.current.fontScale <= 1.3f
     val sign = periodSignAlpha(listOf(night.hour), current)
-    if (tier.list) {
+    if (tier.list && !stack) {
         Layout(
             contents = listOf(
                 {
@@ -1235,12 +1382,12 @@ private fun NightBand(current: String, tier: HomeTier, labelStyle: androidx.comp
                 },
                 {
                     Row(
-                        Modifier.padding(vertical = 4.8.dp).heightIn(min = tier.row).clearAndSetSemantics { contentDescription = said },
+                        Modifier.padding(vertical = 4.8.dp).heightIn(min = tier.row).wrapContentHeight().clearAndSetSemantics { contentDescription = said },
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         // The gloss keeps the name's baseline; "coming soon" stands under the
                         // gloss, past the gilt point, in the glosses' column.
-                        Box(Modifier.width(100.8.dp).alignByBaseline()) {
+                        Box(Modifier.width(tier.listNameWidth).alignByBaseline()) {
                             Text(night.name, style = nameStyle, maxLines = 1, softWrap = false)
                         }
                         Column(Modifier.alignByBaseline()) {
@@ -1269,31 +1416,7 @@ private fun NightBand(current: String, tier: HomeTier, labelStyle: androidx.comp
         }
         return
     }
-    Row(modifier.fillMaxWidth().height(IntrinsicSize.Min).padding(top = 1.dp).crownUnit("r-period0")) {
-        val labelBox = Modifier.width(labelWidth).fillMaxHeight().padding(start = 1.4.dp).semantics(mergeDescendants = true) { heading() }
-        if (tier.nightInline) {
-            // A short phone: the star beside "Night", not over it, so the band is one line high.
-            Row(
-                labelBox.padding(vertical = 4.dp),
-                horizontalArrangement = Arrangement.spacedBy(4.8.dp, Alignment.CenterHorizontally),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                PeriodIcon(Period.NIGHT, o.flat, alpha = sign)
-                Text(night.label, softWrap = false, style = labelStyle)
-            }
-        } else {
-            // The niche's table sets the label with no padding of its own, so the band takes only
-            // its one line's height (the web's label there has none).
-            Column(
-                labelBox.padding(vertical = if (desk) 0.dp else 6.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
-            ) {
-                PeriodIcon(Period.NIGHT, o.flat, modifier = if (desk) Modifier.scale(1.12f) else Modifier, alpha = sign)
-                Text(night.label, Modifier.padding(top = 2.dp), softWrap = false, style = labelStyle)
-            }
-        }
-        Spacer(Modifier.width(1.dp))
+    PeriodBand(Period.NIGHT, night.label, sign, tier, labelStyle, labelWidth, modifier.padding(top = 1.dp).crownUnit("r-period0")) { group ->
         // The niche's table: no target, so no thumb's height, only 0.35rem over the line and
         // 0.3rem under it (the band 2.156rem high, as [NicheFigures]' fit counts it).
         val cell = when {
@@ -1302,7 +1425,7 @@ private fun NightBand(current: String, tier: HomeTier, labelStyle: androidx.comp
             else -> Modifier.heightIn(min = tier.row).padding(vertical = 4.dp)
         }
         Box(
-            Modifier.weight(1f).fillMaxHeight().then(cell).clearAndSetSemantics { contentDescription = said },
+            group.fillMaxHeight().then(cell).clearAndSetSemantics { contentDescription = said },
             contentAlignment = Alignment.Center,
         ) {
             val name: @Composable (Modifier) -> Unit = { mod ->
@@ -1322,7 +1445,7 @@ private fun NightBand(current: String, tier: HomeTier, labelStyle: androidx.comp
                 }
                 // The niche's table: one line, centred, on one baseline: the name, 0.75em, then
                 // the gloss and the mark parted by a point ("Matins  The night office · coming soon").
-                desk -> Row {
+                desk && !stack -> Row {
                     name(Modifier.alignByBaseline())
                     Text(night.gloss, Modifier.alignByBaseline().padding(start = NightNameGap), style = glossStyle, maxLines = 1, softWrap = false)
                     Text(
@@ -1341,6 +1464,7 @@ private fun NightBand(current: String, tier: HomeTier, labelStyle: androidx.comp
                 // needs them.
                 else -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     name(Modifier)
+                    if (desk) Text(night.gloss, style = glossStyle, textAlign = TextAlign.Center)
                     Text(night.comingSoon, style = soonStyle, textAlign = TextAlign.Center)
                 }
             }
@@ -1366,7 +1490,7 @@ private fun HourList(
     tier: HomeTier,
     now: Color,
     home: HomeInk,
-    labelStyle: androidx.compose.ui.text.TextStyle,
+    labelStyle: TextStyle,
     joints: FloatArray,
     onHour: (String) -> Unit,
 ) {
@@ -1400,12 +1524,16 @@ private fun HourList(
                             val ink = light?.ink(h, if (done) p.muted else now, if (done) p.muted else p.text) ?: if (done) p.muted else if (isNow) now else p.text
                             val size = if (isNow) tier.hourNow else tier.hour
                             val seat = light?.name(h) ?: 1f
-                            Box(Modifier.width(100.8.dp)) {
-                                Text(hourLabel(h), if (seat < 1f) Modifier.alpha(seat) else Modifier, style = Type.body.copy(fontSize = size.sp, lineHeight = (size * 1.2f).sp, letterSpacing = 0.31.sp, color = ink), maxLines = 1, softWrap = false)
-                                if (done) PaintedCross(Modifier.align(Alignment.TopEnd).offset(x = (-6).dp, y = 2.dp).size(7.dp), ink = p.gold)
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Box(Modifier.width(tier.listNameWidth).alignByBaseline()) {
+                                    Box(if (seat < 1f) Modifier.alpha(seat) else Modifier) {
+                                        Text(hourLabel(h), style = Type.body.copy(fontSize = size.sp, lineHeight = (size * 1.2f).sp, letterSpacing = 0.31.sp, color = ink), maxLines = 1, softWrap = false)
+                                        if (done) PaintedCross(Modifier.align(Alignment.TopEnd).offset(x = 9.dp, y = 2.dp).size(7.dp), ink = p.gold)
+                                    }
+                                }
+                                Canvas(Modifier.padding(end = 13.6.dp).size(5.dp)) { lozenge(center, 1.75.dp.toPx(), o.flat.copy(alpha = 0.7f), null) }
+                                Text(gloss, Modifier.alignByBaseline(), style = Type.small.copy(fontSize = tier.gloss.sp, lineHeight = (tier.gloss * 1.15f).sp, color = light?.ink(h, home.nowGloss, p.muted) ?: if (isNow) home.nowGloss else p.muted, fontStyle = FontStyle.Italic), maxLines = 1, softWrap = false)
                             }
-                            Canvas(Modifier.padding(end = 13.6.dp).size(5.dp)) { lozenge(center, 1.75.dp.toPx(), o.flat.copy(alpha = 0.7f), null) }
-                            Text(gloss, style = Type.small.copy(fontSize = tier.gloss.sp, lineHeight = (tier.gloss * 1.15f).sp, color = light?.ink(h, home.nowGloss, p.muted) ?: if (isNow) home.nowGloss else p.muted, fontStyle = FontStyle.Italic), maxLines = 1, softWrap = false)
                         }
                     }
                 }
@@ -1438,7 +1566,7 @@ private fun HourList(
 internal fun periodSignAlpha(hours: List<String>, current: String): Float = when {
     current.isEmpty() -> 0.9f
     current in hours -> 1f
-    else -> 0.52f
+    else -> 0.64f
 }
 
 /**

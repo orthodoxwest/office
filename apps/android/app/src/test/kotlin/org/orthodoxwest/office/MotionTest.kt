@@ -43,6 +43,16 @@ class MotionTest {
     }
 
     @Test
+    fun theBrandOnTodaysHomeKeepsTheSameVisit() {
+        val vm = OfficeViewModel(app, SavedStateHandle())
+        settle(vm)
+        val visit = vm.entry
+        vm.goHome()
+        assertEquals(visit, vm.entry)
+        assertEquals(visit, vm.shown!!.entry)
+    }
+
+    @Test
     fun theScreenWaitsForContentAndBackRevealsThePageBehind() {
         val vm = OfficeViewModel(app, SavedStateHandle())
         settle(vm)

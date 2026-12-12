@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { testDate, openDatedPage, choosePreference, scrollHourBy } from "../helpers.js";
+import { testDate, openDatedPage, serverTodaySlug, choosePreference, scrollHourBy } from "../helpers.js";
 
 test("mobile navigation stays quiet until opened", { tag: "@webkit" }, async ({ page }) => {
   await openDatedPage(page, `/?date=${testDate}`);
@@ -443,7 +443,7 @@ test("home lights the sign of the period whose hour is now", async ({ page }) =>
   const signs = () => page.locator(".home-period-ornament").evaluateAll((els) => els.map((el) => getComputedStyle(el).opacity));
   await page.clock.setFixedTime(new Date("2026-03-15T18:00:00-04:00"));
   await openDatedPage(page, `/?date=${testDate}`);
-  await expect.poll(signs).toEqual(["0.52", "0.52", "1", "0.52"]);
+  await expect.poll(signs).toEqual(["0.64", "0.64", "1", "0.64"]);
   await openDatedPage(page, "/?date=2026-03-16");
   await expect.poll(signs).toEqual(["0.9", "0.9", "0.9", "0.9"]);
 });
@@ -1569,6 +1569,64 @@ for (const size of ["small", "default", "large"]) {
     }
   });
 }
+
+// The room is drawn before the deferred script arrives. A long verse
+// and a recovery link that our local clock does not need used to push
+// the invitation down for that first frame.
+test("home keeps the day and the invitation still while the script loads", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const serverDay = await serverTodaySlug(page);
+  const positions = () => page.evaluate(async () => {
+    await document.fonts.ready;
+    return [".home-date-link", ".home-prayer-card h2", ".pray-now", ".home-hour-links"].map(selector => {
+      const { y, height } = document.querySelector(selector).getBoundingClientRect();
+      return [y, height];
+    });
+  });
+  // The server's own day needs the recovery link when viewed from a
+  // different local date, including when that copy came from the cache.
+  const localDay = serverDay === "2026-12-13" ? "2026-12-14" : "2026-12-13";
+  for (const [date, today] of [["2026-12-08", "2026-12-13"], ["2026-12-13", "2026-12-13"], [serverDay, localDay]]) {
+    await page.clock.setFixedTime(new Date(`${today}T10:00:00-05:00`));
+    let release;
+    const ready = new Promise(resolve => { release = resolve; });
+    await page.route("**/static/app.js*", async route => { await ready; await route.continue(); });
+    await page.goto(`/?date=${date}`, { waitUntil: "commit" });
+    await page.locator(".home-crown-tap").waitFor({ state: "attached" });
+    const before = await positions();
+    const recovery = await page.locator(".not-today-notice a").evaluateAll(links => links.map(a => a.getAttribute("href")));
+    release();
+    expect(recovery, date).toEqual(date === today ? [] : [`/?date=${today}`]);
+    await page.waitForLoadState("load");
+    await expect(page.locator(".home-hour-links.is-ruled")).toHaveCount(1);
+    expect(await positions(), date).toEqual(before);
+    await page.unroute("**/static/app.js*");
+  }
+});
+
+test("home's frieze ends inside both jambs and its controls stay thumb sized", { tag: "@webkit" }, async ({ page }) => {
+  for (const [width, height, theme] of [[320, 740, "light"], [390, 844, "dark"], [844, 390, "light"], [820, 1180, "dark"]]) {
+    await page.setViewportSize({ width, height });
+    await openDatedPage(page, `/?date=${testDate}`, theme);
+    const view = await page.evaluate(() => {
+      const box = selector => document.querySelector(selector).getBoundingClientRect();
+      const hero = box(".home-hero");
+      const band = box(".home-prayer-card > h2");
+      const lining = box(".home-lining");
+      return {
+        left: band.left - hero.left, right: hero.right - band.right,
+        joint: band.top - lining.bottom,
+        targets: [".home-date-link", ".pray-now", ".home-date-nav > summary"].map(selector => box(selector).height),
+      };
+    });
+    const at = `${width}×${height} ${theme}`;
+    expect(Math.abs(view.left - view.right), at).toBeLessThan(0.5);
+    expect(view.left, at).toBeGreaterThanOrEqual(-0.5);
+    expect(view.left, at).toBeLessThan(1.5);
+    expect(Math.abs(view.joint), at).toBeLessThan(0.5);
+    expect(Math.min(...view.targets), at).toBeGreaterThanOrEqual(43.9);
+  }
+});
 
 // Home marks the reader's own hour before its first paint, as the theme is
 // set: not the server's hour, corrected once the deferred script runs.

@@ -19,7 +19,6 @@ import androidx.activity.viewModels
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.ContentTransform
-import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.SeekableTransitionState
@@ -131,7 +130,7 @@ class MainActivity : ComponentActivity() {
             LaunchedEffect(vm.shown?.entry) { crown.cut() }
             DisposableEffect(crown) { onDispose { crown.finish() } }
             Box(Modifier.fillMaxSize().dissolving(dissolve).crowning(crown)) {
-                OfficeTheme(choice = vm.theme, textSize = vm.textSize, season = vm.season) {
+                OfficeTheme(choice = vm.theme, textSize = vm.textSize) {
                     CompositionLocalProvider(
                         LocalCrown provides crown,
                         LocalMartyrology provides MartyrologyChoice(vm.martyrology) { on -> if (on != vm.martyrology) vm.chooseMartyrology(on) },
@@ -474,7 +473,7 @@ fun OfficeApp(
                 contentKey = { it?.entry?.id },
             ) { visit ->
                 if (visit == null) {
-                    Preparing(insets)
+                    Preparing(insets, active = latest == null)
                     return@AnimatedContent
                 }
                 val page = visit.entry.page
@@ -555,8 +554,7 @@ fun OfficeApp(
                 }
                 visits.SaveableStateProvider(visit.entry.id) {
                     val content = visit.content
-                    // The page leaving is gone to a screen reader at once: it speaks the one coming in.
-                    Box(if (front) Modifier else Modifier.clearAndSetSemantics {}) {
+                    VisitSurface(content, front) {
                         when {
                             content is Content.Failed -> Message(content.message, insets)
                             page is Page.Home && content is Content.Home -> HomeScreen(
@@ -661,12 +659,27 @@ fun OfficeApp(
                                 onOpen = onOpen,
                                 course = (content as? Content.Year)?.course,
                             )
-                            else -> Preparing(insets)
+                            else -> Preparing(insets, active = front)
                         }
                     }
                 }
             }
         }
+    }
+}
+
+/** Keep each date's gilding through the whole turn, including a partly revealed Back gesture. */
+@Composable
+private fun VisitSurface(content: Content, front: Boolean, page: @Composable () -> Unit) {
+    val base = if (LocalPalette.current.dark) Apse else Nave
+    val season = when (content) {
+        is Content.Home -> content.view.ornament
+        is Content.Hour -> content.view.ornament
+        else -> ""
+    }
+    CompositionLocalProvider(LocalPalette provides seasoned(base, season), LocalOrnament provides ornament(base, season)) {
+        // The page leaving is gone to a screen reader at once: it speaks the one coming in.
+        Box(if (front) Modifier else Modifier.clearAndSetSemantics {}) { page() }
     }
 }
 
@@ -684,7 +697,7 @@ private fun AnimatedContentTransitionScope<Shown?>.moving(motion: Motion, travel
     // Tempo's dim, opacity only (iOS's `Loaded` does the same once a launch). Only from nothing
     // composed yet, so never on a return to home within the session.
     if (initialState == null && targetState?.entry?.page is Page.Home) {
-        return fadeIn(Tempo.dimIn.spec()) togetherWith ExitTransition.None using null
+        return fadeIn(Tempo.dimIn.spec()) togetherWith fadeOut(Tempo.turnOut.spec()) using null
     }
     val transform = when (motion) {
         Motion.FADE -> fadeIn(Tempo.turnIn.spec()) togetherWith fadeOut(Tempo.turnOut.spec())
@@ -702,14 +715,16 @@ private fun AnimatedContentTransitionScope<Shown?>.moving(motion: Motion, travel
  * then fades in over 200, so a quick open or cold start never flashes it (the iOS app's `Preparing`).
  */
 @Composable
-private fun Preparing(insets: PaddingValues) {
+private fun Preparing(insets: PaddingValues, active: Boolean) {
     var shown by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) {
+    // AnimatedContent may still be carrying the old page when the delay expires.
+    LaunchedEffect(active) {
+        if (!active) return@LaunchedEffect
         delay(400)
         shown = true
     }
     val fade by animateFloatAsState(if (shown) 1f else 0f, tween(200, easing = LinearOutSlowInEasing), label = "preparing")
-    Box(Modifier.fillMaxSize().alpha(fade).then(if (shown) Modifier else Modifier.clearAndSetSemantics {})) {
+    Box(Modifier.fillMaxSize().alpha(fade).then(if (shown && active) Modifier else Modifier.clearAndSetSemantics {})) {
         Message("Preparing the office…", insets)
     }
 }
