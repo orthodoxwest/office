@@ -285,6 +285,7 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
 
     // 2. First Nocturn (6 psalms, versicle, Lord's Prayer, Absolution, Lessons).
     let common_psalmody = (form == MatinsForm::TwelveLesson).then(|| festal_nocturn_psalmody(day, paschal)).flatten();
+    let conception = is_conception_weekday(day);
     let octave_feria = octave_feria_psalmody(day);
     let mut n1 = Vec::new();
     let n1_psalms = common_psalmody.as_ref().map_or_else(|| nocturn_1_psalms(day, wd, t), |c| c.n1_psalms);
@@ -293,9 +294,12 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
     let n1_ants: Vec<(&str, usize)> = n1_ants.iter().map(|(r, n)| (r.as_str(), *n)).collect();
     let n1_single_alleluia =
         if let Some(c) = common_psalmody.as_ref() { paschal && !c.keep_paschal_ants } else { paschal && wd != Weekday::Sunday };
-    let n1_single = octave_feria.map(|p| p.n1_ant).or(n1_single_alleluia.then_some(PASCHAL_ANTIPHON));
+    let own_ant = conception.then(|| lookup_matins_proper_key(day, "nocturn-1-antiphon", t)).flatten();
+    let n1_single = own_ant.as_deref().or_else(|| octave_feria.map(|p| p.n1_ant)).or(n1_single_alleluia.then_some(PASCHAL_ANTIPHON));
     append_nocturn_psalmody(&mut n1, &n1_psalms, &n1_ants, n1_single, t);
-    let own_n1_versicle = own_nocturn_versicle(day, common_psalmody.is_some(), 1, t);
+    // General Rubrics VII.4. The same weekday pair governs the versicle and the responses.
+    let turn = if conception { weekday_versicle_turn(wd) + 1 } else { 1 };
+    let own_n1_versicle = own_nocturn_versicle(day, common_psalmody.is_some() || conception, turn, t);
     let n1_versicle = if let Some(own) = own_n1_versicle.as_deref() {
         own
     } else if let Some(c) = common_psalmody.as_ref() {
@@ -374,7 +378,8 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
         if let Some(c) = common_psalmody.as_ref() { c.n2_ants.to_vec() } else { nocturn_2_antiphons(day, wd, paschal, t) };
     let n2_ants = own_nocturn_antiphons(day, common_psalmody.is_some(), 7, &n2_ants, t);
     let n2_ants: Vec<(&str, usize)> = n2_ants.iter().map(|(r, n)| (r.as_str(), *n)).collect();
-    let n2_single = octave_feria.map(|p| p.n2_ant).or(n2_single_alleluia.then_some(PASCHAL_ANTIPHON));
+    let own_ant = conception.then(|| lookup_matins_proper_key(day, "nocturn-2-antiphon", t)).flatten();
+    let n2_single = own_ant.as_deref().or_else(|| octave_feria.map(|p| p.n2_ant)).or(n2_single_alleluia.then_some(PASCHAL_ANTIPHON));
     append_nocturn_psalmody(&mut n2, &n2_psalms, &n2_ants, n2_single, t);
 
     if form == MatinsForm::TwelveLesson {
@@ -396,8 +401,17 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
         );
     } else {
         // Two-Nocturn office: Chapter, Versicle, Kyrie, partly-secret Our Father (Breviary pp. 39–40).
-        let (chap_ref, vers_ref) =
-            octave_feria.map_or_else(|| nocturn_2_chapter_and_versicle(day, paschal), |p| (p.chapter, p.chapter_versicle));
+        let (chap_ref, vers_ref) = if conception {
+            // December 12 prints a slightly different Ecclus. 24:19–20.
+            let chapter = if day.celebration_is("conception-bvm-octave-day-5") {
+                "proper/conception-bvm-octave-day-5/nocturn-2-chapter"
+            } else {
+                "ordinary/matins/nocturn-2-chapter-saturday-bvm"
+            };
+            (chapter, "commons/blessed-virgin/versicle-lauds")
+        } else {
+            octave_feria.map_or_else(|| nocturn_2_chapter_and_versicle(day, paschal), |p| (p.chapter, p.chapter_versicle))
+        };
         let chap_elem = HourElement { kind: "chapter".into(), reference: chap_ref.into() };
         append_hour_element(&mut n2, day, "matins", &chap_elem, t);
         n2.push(plain_element(ElementType::Versicle, vers_ref, t));
@@ -882,6 +896,16 @@ pub(crate) fn resolve_matins_slot(day: &Day, slot: &str, t: &OfficeTexts) -> (St
         let form = if matches!(slot, "responsory-iii" | "responsory-iv") { "-festal" } else { "" };
         let key = format!("proper/{week}/{slot}{form}-{}", day.civil_weekday_name());
         return (t.get(&key).to_string(), key);
+    }
+    // The Supplemental assigns lessons but no proper weekday responses
+    // here. Take three from the feast's corresponding nocturn (XXX.2,4).
+    if let Some(index) = ["responsory-i", "responsory-ii", "responsory-iii"].iter().position(|&s| s == slot)
+        && is_conception_weekday(day)
+    {
+        let number = 4 * weekday_versicle_turn(day.date.weekday()) + index + 1;
+        let key = format!("proper/conception-bvm/responsory-{}", roman_lesson(number));
+        let text = t.get(&key);
+        return (if index == 2 { closing_response(text, false) } else { text.to_string() }, key);
     }
     // The octave's three responsories run by weekday pair, ahead of the
     // parent feast's twelve (St. Benedict Breviary pp. 228–229).
@@ -1496,6 +1520,13 @@ const OCTAVE_FERIAS: &[(&str, OctaveFeriaPsalmody)] = &[
         },
     ),
 ];
+
+/// Only the actual three-lesson octave offices use this turn. A transferred
+/// feast, Sunday or Ember day may fall on the same date. The numbered
+/// celebration, unlike its rotating proper set, keeps the Supplemental date.
+fn is_conception_weekday(day: &Day) -> bool {
+    day.celebration.as_deref().is_some_and(|c| traits::is_day_within_octave(c) && traits::octave_parent_id(c) == Some("conception-bvm"))
+}
 
 fn octave_feria_psalmody(day: &Day) -> Option<&'static OctaveFeriaPsalmody> {
     let c = day.celebration.as_deref()?;
@@ -2593,6 +2624,13 @@ pub fn required_keys() -> Vec<String> {
         add(k);
     }
 
+    for n in [2, 3, 5, 7] {
+        for slot in ["nocturn-1-antiphon", "nocturn-2-antiphon", "lesson-i", "lesson-ii", "lesson-iii"] {
+            add(&format!("proper/conception-bvm-octave-day-{n}/{slot}"));
+        }
+    }
+    add("proper/conception-bvm-octave-day-5/nocturn-2-chapter");
+    add("commons/blessed-virgin/versicle-lauds");
     for (_, p) in OCTAVE_FERIAS {
         for key in [p.n1_ant, p.n2_ant, p.chapter, p.chapter_versicle].into_iter().chain(p.versicles) {
             add(key);

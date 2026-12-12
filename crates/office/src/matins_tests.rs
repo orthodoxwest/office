@@ -2343,6 +2343,56 @@ fn conception_uses_the_supplemental_with_the_common_of_our_lady() {
     assert!(!refs(dec13, ElementType::Antiphon).iter().any(|a| a.starts_with("proper/conception-bvm/")));
 }
 
+#[test]
+fn conception_octave_weekdays_take_dated_lessons_and_the_weekdays_turn_of_responses() {
+    // Supplemental December 9, 10, 12, 14. The ordo commemorates Damasus on
+    // the 11th, where the Supplemental has his full office. Leave those lessons open.
+    for (date, day, first, turn) in [
+        (Date::new(2026, 12, 9), 2, "Mary exults", 3),
+        (Date::new(2026, 12, 10), 3, "Beloved, this is", 1),
+        (Date::new(2026, 12, 12), 5, "The blessed Mother", 3),
+        (Date::new(2026, 12, 14), 7, "It was stated", 1),
+        // The feast transfers to Monday. Tuesday still takes December 10.
+        (Date::new(2030, 12, 10), 3, "Beloved, this is", 2),
+    ] {
+        let h = compose(date, PrayerForm::Private).unwrap();
+        let lessons = kinds(&h, ElementType::Lesson);
+        assert_eq!(lessons.len(), 3, "{date}");
+        assert!(lessons[0].text.contains(first), "{date}");
+        let prefix = format!("proper/conception-bvm-octave-day-{day}/");
+        assert!(lessons.iter().all(|e| e.source_ref.starts_with(&prefix)));
+        let ants = kinds(&h, ElementType::Antiphon);
+        for n in 1..=2 {
+            let key = format!("{prefix}nocturn-{n}-antiphon");
+            let pair: Vec<_> = ants.iter().filter(|e| e.source_ref == key).collect();
+            assert_eq!(pair.len(), 2, "{date}");
+            // XXIV.8. Announce only the opening before the psalms, then sing the whole.
+            let opening = match day {
+                2 => ["Blessed.", "O holy Mother of God."],
+                3 => ["Sing for us.", "In thy grace."],
+                5 => ["God shall help her.", "Thy lips, O my spouse."],
+                7 => ["A fountain of gardens.", "O holy Mother of God."],
+                _ => unreachable!(),
+            };
+            assert_eq!(pair[0].display_text(), opening[n - 1], "{date}");
+            assert_eq!(pair[1].display_text(), pair[0].text, "{date}");
+        }
+        let vv = kinds(&h, ElementType::Versicle);
+        assert!(vv.iter().any(|v| v.source_ref == format!("proper/conception-bvm/nocturn-{turn}-versicle")));
+        assert!(vv.iter().any(|v| v.text.contains("Full of grace are thy lips")));
+        let rr = kinds(&h, ElementType::Responsory);
+        assert_eq!(rr.len(), 3);
+        let set = [["i", "ii", "iii"], ["v", "vi", "vii"], ["ix", "x", "xi"]][turn - 1];
+        for (r, slot) in rr.iter().zip(set) {
+            assert_eq!(r.source_ref, format!("proper/conception-bvm/responsory-{slot}"));
+        }
+        assert!(rr[2].text.contains("V. Glory be"));
+        assert_eq!(rr[2].text.lines().nth(2), rr[2].text.lines().last());
+    }
+    let ember = compose(Date::new(2033, 12, 14), PrayerForm::Private).unwrap();
+    assert!(kinds(&ember, ElementType::Lesson).iter().all(|e| !e.source_ref.starts_with("proper/conception-bvm")));
+}
+
 /// A generated final day of an octave says all as on the Feast (St. Benedict Breviary p. 238), not
 /// the weekday's invitatory and hymn.
 #[test]

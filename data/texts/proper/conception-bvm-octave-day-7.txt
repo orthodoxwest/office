@@ -1,0 +1,24 @@
+[nocturn-1-antiphon]
+# SOURCE: Breviary Supplemental, December 14 (At Matins, Nocturn I, Antiphon)
+# Intonation from the Common and Conception Office Propers pp. 5–6.
+@use ordinary/matins/common-bvm-ant-7
+
+[nocturn-2-antiphon]
+# SOURCE: Breviary Supplemental, December 14 (At Matins, Nocturn II, Antiphon)
+# Intonation from the Common and Conception Office Propers pp. 5–6.
+@use ordinary/matins/common-bvm-ant-8
+
+[lesson-i]
+# SOURCE: Breviary Supplemental, December 14 (At Matins, Lesson I)
+~From the Epistle of S. Ambrose to Pope Siricius, Epistle 81
+It was stated by those who had wandered into crooked paths, A Virgin conceived, but a Virgin did not bring forth. How could a virgin conceive and not bring forth, when conception comes first, and is followed by childbirth? But if the teaching of priests is not believed, at least let credence be given to the pronouncements of Christ, to angelic predictions that say, With God nothing shall be impossible. Let credence be given to the Apostles' Creed, which the Roman Church maintains and preserves ever unchangeable. Mary listened to the Angel's words, and she who had first said, how shall this be? without, however, any lack of faith concerning this birth, afterwards answered, Behold the handmaid of the Lord; be it unto me according to thy word.
+
+[lesson-ii]
+# SOURCE: Breviary Supplemental, December 14 (At Matins, Lesson II)
+~From the Book by S. Jerome, Priest, against Jovinian, From the Apology to Pammachius
+Christ was a virgin, and the Mother of our virgin Lord was ever a virgin, both virgin and mother. For when the doors were shut Jesus came in; and no one either before or after him was laid in his sepulchre, which had been newly hewn out of hard rock. A garden enclosed, a fountain sealed; from which fountain a stream would flow, according to Joel the Prophet, which was to water the valley of thorns, or of cords; of cords, because we were bound by them before the Lord's coming; of thorns, because they choke the Sower's seed. Mary the Virgin is the gate which looketh towards the east, which, said Ezekiel, is for ever shut and shining with glory, concealing within itself and sending forth out of itself the Holy of holies; Mary is the gate through which the Sun of Righteousness, our great High Priest after the order of Melchisedech, entered and came forth.
+
+[lesson-iii]
+# SOURCE: Breviary Supplemental, December 14 (At Matins, Lesson III)
+~From the Book of S. Irenaeus, Bishop and Martyr, against heresies, Book 5, Ch. 19
+When the Lord came unto his own, and his own creation bore him by whom itself was borne, his own obedience on the Tree made reparation for that disobedience which had been by a tree. Eve, a virgin destined for a husband, was drawn by subtlety into a snare, for she hearkened to evil counsel; but now the snare is broken, for Mary, a virgin espoused to a husband, has heard the good tidings, brought unto her in truth by the message of an angel. For as the former was led by an angel's sword to flee God, having transgressed his word; so to the latter it was announced by an angel's word, that she should bear God, obeying his word. Even as the one was enticed to flee from God, so the other was drawn to obey him, that Mary the Virgin might become the advocate of Eve the virgin. And as by a virgin mankind was bound with death, so by a virgin it was loosed; for virgin obedience was weighed in the balance with virgin disobedience.
