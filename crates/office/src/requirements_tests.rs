@@ -1582,11 +1582,36 @@ fn conception_on_advent_ii_sunday_is_transferred_to_monday() {
     }
 }
 
+/// XIV.14(l), (n) and the 2021 ordo May 25–26 name Joseph before Eleutherius.
+#[test]
+fn simple_octave_day_precedes_the_memorial_when_both_are_commemorated() {
+    for y in [2021, 2027] {
+        let (days, moveable) = year(y);
+        for (day, hour) in [(25, "vespers"), (26, "lauds")] {
+            let date = Date::new(y, 5, day);
+            let office = engine().compose_hour(hour, &days[date.ordinal() as usize - 1], &moveable, PrayerForm::Private).unwrap();
+            let owners: Vec<_> = office
+                .sections
+                .iter()
+                .flat_map(|s| &s.elements)
+                .filter(|e| e.slot_ref == "commemoration-antiphon")
+                .map(|e| e.commemoration_owner_id.as_str())
+                .collect();
+            assert_eq!(
+                owners,
+                ["comm-extra-05-06-octave-of-the-solemnity-of-st-joseph", "comm-extra-05-26-st-eleutherius-pope-and-martyr"],
+                "{date} {hour}"
+            );
+        }
+    }
+}
+
 /// #638 (needs ruling): an Advent Ember Day takes the office from a Common
 /// Octave Day, which is commemorated (rubrics p. 59, "Common Octaves": the
 /// Octave Day yields to "an Ember Day", naming the Conception's octave; Table
-/// of Occurrence, p. 60, 4; XIII.16, p. 64), so on its eve Day VII keeps II Vespers and commemorates the
-/// Octave Day from I Vespers. The 2021 ordo instead keeps the Octave of the
+/// of Occurrence, p. 60, 4). On its eve Day VII keeps II Vespers, with
+/// no second commemoration of the same office (XIII.16, p. 22).
+/// The 2021 ordo instead keeps the Octave of the
 /// Conception on Ember Wednesday 15 December. Day VII on Ember Wednesday yields
 /// to the feria (2022 ordo 14 December, as the Table's "Day in Common Octave").
 #[test]
@@ -1598,7 +1623,11 @@ fn advent_ember_wednesday_takes_the_office_from_the_conception_octave() {
         assert_eq!(ember.celebration.as_deref().map(|c| c.id.as_str()), Some("advent-ember-wednesday"), "{y}");
         assert!(ember.commemorations.iter().any(|c| c.id == "conception-bvm-octave-day"), "{y}");
         assert_eq!(eve.vespers.feast().map(|f| f.id.as_str()), Some("conception-bvm-octave-day-7"), "{y}");
-        assert!(eve.vespers.commemorations.iter().any(|c| c.id == "conception-bvm-octave-day"), "{y}");
+        assert!(!eve.vespers.commemorations.iter().any(|c| c.id == "conception-bvm-octave-day"), "{y}");
+        let vespers = engine().compose_hour("vespers", eve, &MoveableDates::compute(y), PrayerForm::Private).unwrap();
+        let collects =
+            vespers.sections.iter().flat_map(|s| &s.elements).filter(|e| e.text.contains("devout solemnity of her Conception")).count();
+        assert_eq!(collects, 1, "{y}");
     }
     for y in [2022, 2033] {
         let (days, _) = year(y);

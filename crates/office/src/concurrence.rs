@@ -686,6 +686,16 @@ pub fn concurrence_winner(prec: &Feast, fol: &Feast) -> (VespersOwner, &'static 
         return (IIOfPreceding, "concurrence:general-precedence");
     }
     if !compare_feast_precedence(fol, prec) && prec.rank.weight() >= Rank::Double2ndClass.weight() {
+        // X.1(d), XIII.9: among otherwise tied II Class feasts an Apostle
+        // outranks an Evangelist (2019 and 2021 ordos May 10, 2022 May 4).
+        // This is concurrence only, not a change to transfer order (#553).
+        if prec.rank == Rank::Double2ndClass && fol.rank == Rank::Double2ndClass {
+            match (prec.category, fol.category) {
+                (Some(Category::Evangelist), Some(Category::Apostle)) => return (IOfFollowing, "concurrence:apostle-over-evangelist"),
+                (Some(Category::Apostle), Some(Category::Evangelist)) => return (IIOfPreceding, "concurrence:apostle-over-evangelist"),
+                _ => {}
+            }
+        }
         return (IIOfPreceding, "concurrence:equal-second-class");
     }
     (IOfFollowing, "concurrence:equal-following")
@@ -789,7 +799,9 @@ fn boundary_commemorations(
         }
     }
     for c in &following.commemorations {
-        if second_vespers && is_day_within_octave(c) && octave_celebration_parent(preceding) == octave_parent_id(c) {
+        // XIII.16 also covers an impeded terminal day of the octave
+        // whose office we are already saying (Conception, #638).
+        if second_vespers && (is_day_within_octave(c) || is_octave_day(c)) && octave_celebration_parent(preceding) == octave_parent_id(c) {
             decisions.push(decision("commemoration:same-octave-boundary", "suppressed", &c.id));
             continue;
         }

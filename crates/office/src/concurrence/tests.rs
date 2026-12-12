@@ -67,6 +67,19 @@ fn winner(prec: &Feast, fol: &Feast) -> VespersOwner {
 }
 
 #[test]
+fn apostle_precedes_evangelist_only_after_the_higher_tests_tie() {
+    let apostle = feast("apostle", Rank::Double2ndClass, Category::Apostle);
+    let evangelist = feast("evangelist", Rank::Double2ndClass, Category::Evangelist);
+    assert_eq!(concurrence_winner(&evangelist, &apostle), (IOfFollowing, "concurrence:apostle-over-evangelist"));
+    assert_eq!(concurrence_winner(&apostle, &evangelist), (IIOfPreceding, "concurrence:apostle-over-evangelist"));
+    let higher = feast("higher", Rank::Double1stClass, Category::Evangelist);
+    assert_eq!(winner(&higher, &apostle), IIOfPreceding);
+    assert_eq!(winner(&apostle, &higher), IOfFollowing);
+    let other = feast("other", Rank::Double2ndClass, Category::Apostle);
+    assert_eq!(concurrence_winner(&apostle, &other), (IIOfPreceding, "concurrence:equal-second-class"));
+}
+
+#[test]
 fn concurrence_winner_table() {
     let double = feast("some-double", Rank::Double, Category::Martyr);
     let lesser_sunday = feast("epiphany-sunday-2", Rank::SemiDouble, Category::Sunday);
