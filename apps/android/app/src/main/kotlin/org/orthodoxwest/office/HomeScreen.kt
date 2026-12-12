@@ -937,7 +937,7 @@ private fun Frontispiece(
                         prayed = invitePrayed && lit.label == view.prayNowLabel, minHeight = tier.tap,
                     ) { onHour(LocalDate.of(view.prayNowDate.year, view.prayNowDate.month, view.prayNowDate.day), view.prayNowHour) }
                     Spacer(Modifier.height(tier.prayGap))
-                    HourDirectory(lit.hour, light, prayed, tier, titulusNow(p, season), home) { onHour(date, it) }
+                    HourDirectory(lit.hour, light, prayed, tier, titulusNow(p, season), home, dayGold.flat, nightGold.flat) { onHour(date, it) }
                 }
             },
             // The stage's second face: the day's turn and the calendar, always laid out so its
@@ -1304,7 +1304,10 @@ fun PrayNow(label: String, size: Float, top: Dp, bottom: Dp, frontal: Color, was
  * The Night's band follows them, Matins alone in it and no link until the app prays it ([NightBand]).
  */
 @Composable
-private fun HourDirectory(current: String, light: HourLightNow?, prayed: Set<String>, tier: HomeTier, now: Color, home: HomeInk, onHour: (String) -> Unit) {
+private fun HourDirectory(
+    current: String, light: HourLightNow?, prayed: Set<String>, tier: HomeTier, now: Color, home: HomeInk,
+    dayGold: Color, nightGold: Color, onHour: (String) -> Unit,
+) {
     val p = LocalPalette.current
     val o = LocalOrnament.current
     val desk = tier.desk
@@ -1366,13 +1369,14 @@ private fun HourDirectory(current: String, light: HourLightNow?, prayed: Set<Str
                     val lightness = light?.pool(h) ?: if (isNow) 1f else 0f
                     val pool = hourPool(home.nowPool, shape, lightness)
                     Box(
-                        cell.then(pool).crownInk().drawBehind {
-                            // A gilt point before every hour but the first of its band.
+                        cell.then(pool).drawBehind {
+                            // The point straddles two cells. Keep it outside the bounded ink layer.
                             if (j > 0) rotate(45f, Offset(0f, size.height / 2f)) {
                                 val d = 3.5.dp.toPx()
-                                drawRect(o.flat.copy(alpha = 0.7f), Offset(-d / 2f, size.height / 2f - d / 2f), Size(d, d))
+                                val gold = if (play == null) o.flat else mix(dayGold, nightGold, play.frame.daylight)
+                                drawRect(gold.copy(alpha = 0.7f), Offset(-d / 2f, size.height / 2f - d / 2f), Size(d, d))
                             }
-                        }.tap(label = if (said.size > 1) said.joinToString(", ") else null, lit = Lit(home.nowPool, shape, if (p.dark) 1f else 0.7f, isNow)) { onHour(h) },
+                        }.crownInk().tap(label = if (said.size > 1) said.joinToString(", ") else null, lit = Lit(home.nowPool, shape, if (p.dark) 1f else 0.7f, isNow)) { onHour(h) },
                         contentAlignment = Alignment.Center,
                     ) {
                         // An hour prayed today withdraws to the muted ink, a small gilt cross at its

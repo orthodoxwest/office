@@ -193,6 +193,7 @@ class CrownTest {
         val end = twilightFrame(false, 1, 6, frame.duration.toFloat())
         assertEquals(0f, end.inkTint(sky = true, night = false).alpha, 0f)
         assertEquals(0f, end.inkShadow(sky = true), 0f)
+        assertEquals(0.5625f, frame.inkShadow(sky = true), 0f)
         val midway = frame.copy(archInk = 0.5f, ink = 0f)
         assertEquals(0.75f, midway.inkShadow(sky = true), 0f)
         assertEquals(0f, midway.inkShadow(sky = false), 0f)
@@ -241,11 +242,14 @@ class CrownTest {
             }
             for (dusk in listOf(false, true)) {
                 val head = CrownHead(LocalDate.of(2026, 1, day))
-                val play = Play(if (dusk) ThemeChoice.APSE else ThemeChoice.NAVE, dusk, head, 1f)
-                for (ms in listOf(5200f, 10500f, 12100f, play.duration)) {
+                val choice = if (dusk) ThemeChoice.APSE else ThemeChoice.NAVE
+                val play = Play(choice, dusk, head, 1f)
+                val vigil = Play(choice, dusk, CrownHead(LocalDate.of(2026, 1, 5)), 1f)
+                for (ms in listOf(5200f, 9000f, 10500f, 12100f, play.duration)) {
                     play.advance(ms)
+                    vigil.advance(ms)
                     for (i in field.marks.indices) {
-                        val base = ordinary.visibility(play, i)
+                        val base = ordinary.visibility(vigil, i)
                         val expected = if (!dusk && day <= 13 && i == nearest) maxOf(base, play.frame.epiphany) else base
                         assertEquals(expected, field.visibility(play, i), 0f)
                     }

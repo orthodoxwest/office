@@ -47,7 +47,7 @@ private struct CrownInk: ViewModifier {
             }
         }
         .compositingGroup()
-        .shadow(color: .black.opacity(ink?.shadow ?? 0), radius: 0.4, x: 0, y: 1)
+        .shadow(color: .black.opacity(ink?.shadow ?? 0), radius: 0.3, x: 0, y: 1)
     }
 }
 

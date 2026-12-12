@@ -4711,8 +4711,8 @@ function plainClickOpensHere(e, link) {
         }
         // Keep an impression just under the letters while their ink and
         // the plaster pass through the same mid-tone.
-        var depth = 0.75 * (1 - Math.abs(2 * at - 1));
-        if (depth > 0) word.el.style.textShadow = "0 1px 0.8px rgba(0,0,0," + depth + ")";
+        var depth = 3 * at * (1 - at);
+        if (depth > 0) word.el.style.textShadow = "0 1px 0.6px rgba(0,0,0," + depth + ")";
         else if (word.shaded) word.el.style.removeProperty("text-shadow");
         word.shaded = depth > 0;
       });
@@ -4772,8 +4772,10 @@ function plainClickOpensHere(e, link) {
       var head = hero.querySelector(".home-day-head");
       var words = document.querySelectorAll(".site-header, .site-header a, .site-header summary, .from-feast, .home-day-head *, .home-prayer-card :is(a, h3, span), .home-date-nav summary, .home-day-meta *, footer, footer a");
       p.inks = Array.from(words).filter(function (el) {
+        // A second commemoration carries its “and” in ::before, even when
+        // the only child is a link.
         return el.getClientRects().length && !el.closest(".sr-only, h2, svg") &&
-          Array.from(el.childNodes).some(function (n) { return n.nodeType === 3 && n.nodeValue.trim(); });
+          (el.matches(".commemorations li + li") || Array.from(el.childNodes).some(function (n) { return n.nodeType === 3 && n.nodeValue.trim(); }));
       }).map(function (el) {
         return { el: el, old: getComputedStyle(el).color, arch: head.contains(el) };
       });

@@ -1228,7 +1228,7 @@ final class CrownTests: XCTestCase {
                     for night in [true, false] {
                         let ink = sample.ink(inArch: inArch, night: night)
                         XCTAssertEqual(ink.color, expected)
-                        XCTAssertEqual(ink.shadow, 1.5 * min(t, 1 - t), accuracy: 0.000001)
+                        XCTAssertEqual(ink.shadow, 0.75 - 3 * (t - 0.5) * (t - 0.5), accuracy: 0.000001)
                         if t > 0 && t < 1 { XCTAssertEqual(ink.strength, 1) }
                     }
                 }

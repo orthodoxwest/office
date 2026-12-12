@@ -241,7 +241,7 @@ internal fun TwilightFrame.inkTint(sky: Boolean, night: Boolean): Color {
 
 internal fun TwilightFrame.inkShadow(sky: Boolean): Float {
     val darkInk = if (sky) archInk else ink
-    return 0.75f * (1f - abs(2f * darkInk - 1f))
+    return 3f * darkInk * (1f - darkInk)
 }
 
 @Composable

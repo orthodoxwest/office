@@ -445,6 +445,15 @@ for (const dir of ["dawn", "dusk"]) {
         expect(ink.length).toBeGreaterThanOrEqual(5);
         expect(new Set(ink).size, `ink at ${ms} ms`).toBe(1);
         colors.add(ink[0]);
+        if (Math.abs(ms - begin - 400) <= 100) {
+          const img = pixels(await page.screenshot());
+          for (const selector of [".home-date-rest", ".home-versicle-line"]) {
+            const box = await page.locator(selector).first().boundingBox();
+            const glyphs = lumas(img, box, img.width / page.viewportSize().width);
+            const bg = centile(glyphs, 0.5);
+            expect(Math.max(contrast(bg, centile(glyphs, 0.01)), contrast(bg, centile(glyphs, 0.99))), selector).toBeGreaterThan(2);
+          }
+        }
       }
     }
     expect(colors.size).toBe(moments.length);
@@ -452,6 +461,20 @@ for (const dir of ["dawn", "dusk"]) {
     await crownAtRest(page);
   });
 }
+
+test("the generated conjunction before a linked commemoration follows the arch ink", async ({ page }) => {
+  const seek = await holdCrown(page, "dawn", { date: "2026-12-13" });
+  await seek(5600);
+  const linked = page.locator(".commemorations li + li:has(> a)").first();
+  const ink = await linked.evaluate((item) => {
+    const before = getComputedStyle(item, "::before");
+    return [before.content, before.color, getComputedStyle(item.querySelector("a")).color];
+  });
+  expect(ink[0]).toContain("and");
+  expect(ink[1]).toBe(ink[2]);
+  await seek(DURATION.dawn);
+  await crownAtRest(page);
+});
 
 // Use the selected prayer day even when the device is in a different season.
 // Rank and the room needed by the day's text affect the field, so compare

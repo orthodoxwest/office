@@ -40,7 +40,7 @@ struct CrownSample {
         let strength = sameInk ? min(1, max(inArch ? Double(light.opacity) : 0, middle * 1.6)) : 1
         // From #fff9ea to #1a1120 in sRGB, without resolving dynamic colours for each line.
         let tint = Color(rgb: 255 - 229 * darkInk, 249 - 232 * darkInk, 234 - 202 * darkInk, 1)
-        return (tint, strength, 0.75 * (1 - abs(2 * darkInk - 1)))
+        return (tint, strength, 3 * darkInk * (1 - darkInk))
     }
 }
 
