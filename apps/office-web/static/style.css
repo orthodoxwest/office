@@ -6561,6 +6561,13 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   :root.theme-anim.vault-hidden body.page-hour .office-hour::after,
   :root.theme-anim.vault-hidden body.page-hour footer::after {
     opacity: 0 !important;
+    transition: var(--vault-dip, opacity 100ms ease) !important;
+  }
+
+  /* At the swap cancel any unfinished fade on these layers alone.
+     Removing vault-hidden restores the crossfade for their return. */
+  :root.vault-held {
+    --vault-dip: none;
   }
 }
 

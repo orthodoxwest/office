@@ -916,15 +916,15 @@ function plainClickOpensHere(e, link) {
   var vaultFadeTurn = 0;
 
   var vaultDipped = function (root) {
-    if (!root.getAnimations) {
+    // Some engines omit pseudo-element transitions from this list.
+    var dips = root.getAnimations ? root.getAnimations({ subtree: true }).filter(function (anim) {
+      return anim.transitionProperty === "opacity";
+    }) : [];
+    if (!dips.length) {
       return new Promise(function (resolve) {
         setTimeout(resolve, VAULT_FADE_MS);
       });
     }
-    // getAnimations flushes style, so the dip's transitions exist by now.
-    var dips = root.getAnimations({ subtree: true }).filter(function (anim) {
-      return anim.transitionProperty === "opacity";
-    });
     return Promise.race([
       Promise.all(dips.map(function (anim) {
         return anim.finished.catch(function () {});
@@ -952,7 +952,7 @@ function plainClickOpensHere(e, link) {
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       // Supersede any dip still pending from before the setting changed.
       vaultFadeTurn++;
-      root.classList.remove("vault-hidden");
+      root.classList.remove("vault-hidden", "vault-held");
       paintThemeChoice(choice);
       writeStoredTheme(choice);
       return;
@@ -970,9 +970,11 @@ function plainClickOpensHere(e, link) {
       if (turn !== vaultFadeTurn) {
         return;
       }
-      // The colours crossfade from the swap, so keep .theme-anim for the
-      // whole of it even when the dip ran long.
-      flashThemeTransition();
+      // The deadline can win before WebKit paints even the first frame.
+      // End just the wall transitions and commit the hidden state before
+      // changing the images. A later choice supersedes this whole turn.
+      root.classList.add("vault-held");
+      void getComputedStyle(root, "::before").opacity;
       paintThemeChoice(choice);
       writeStoredTheme(choice);
       // Lift the wall a frame after the swap, so the new material is in place
@@ -980,7 +982,8 @@ function plainClickOpensHere(e, link) {
       // after-change style for a transition not yet started).
       requestAnimationFrame(function () {
         if (turn === vaultFadeTurn) {
-          root.classList.remove("vault-hidden");
+          root.classList.remove("vault-hidden", "vault-held");
+          flashThemeTransition();
         }
       });
     });
@@ -5881,13 +5884,14 @@ function plainClickOpensHere(e, link) {
       // The Menu's own change, crossfade and all: for a browser without view
       // transitions, a reader who asked for stillness or contrast, a black
       // day (no sky is played over Good Friday or All Souls), and a page
-      // with a panel open over it.
+      // with a panel open over it. A tap while the menu's fade is still
+      // pending must also take this path to supersede the older choice.
       // KEEP: every one of these takes the plain path and sets no crown-
       // class at all. crown-and-theme.spec.js: "the crown plays nothing for a reader who
       // asked for stillness or contrast, on a black day, or under forced
       // colours".
       if (!document.startViewTransition || (still && still.matches) || (contrast && contrast.matches) ||
-          hero.classList.contains("day-color-black") || panelOpen() || plain) {
+          hero.classList.contains("day-color-black") || panelOpen() || plain || root.classList.contains("vault-hidden")) {
         applyOwn(choice);
         return;
       }
