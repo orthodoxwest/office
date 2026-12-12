@@ -239,7 +239,7 @@
         try {
           var prayed = JSON.parse(localStorage.getItem("office-prayed") || "{}");
           var night = slug(day);
-          var settled = ours && prayed && Array.isArray(prayed[night]) && prayed[night].indexOf("compline") >= 0;
+          var settled = hour === "compline" && prayed && Array.isArray(prayed[night]) && prayed[night].indexOf("compline") >= 0;
           document.documentElement.toggleAttribute("data-after-compline", settled);
           if (settled) {
             var forced = document.documentElement.getAttribute("data-theme");

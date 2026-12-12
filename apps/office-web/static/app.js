@@ -6285,6 +6285,15 @@ function plainClickOpensHere(e, link) {
   // Home: each hour prayed on the shown day carries a small gilt cross at its
   // name's shoulder, and says "Prayed" to a screen reader.
   if (document.body.classList.contains("page-home")) {
+    var prayNow = document.querySelector(".home-prayer-card .pray-now");
+    var label = prayNow && prayNow.querySelector(".pray-now-label");
+    // The link changes before the words during an hour transition. Keep the displayed
+    // invitation's path until officeinvitation, even if another tab writes a mark meanwhile.
+    var path;
+    var invitationChanged = function () {
+      path = prayNow && /^\/([a-z]+)\/(\d{4}-\d{2}-\d{2})$/.exec(prayNow.getAttribute("href") || "");
+      paint();
+    };
     var paint = function () {
       var all = load();
       var list = all[day];
@@ -6304,14 +6313,12 @@ function plainClickOpensHere(e, link) {
       // The invitation to the hour now, once that hour is prayed, takes the same cross at its
       // words' shoulder, as the apps' PrayNow: its link still opens the hour. Its
       // hour and day are its link's, so Compline after midnight asks yesterday's marks.
-      var prayNow = document.querySelector(".home-prayer-card .pray-now");
-      var label = prayNow && prayNow.querySelector(".pray-now-label");
+      var invitedPrayed = !!path && Array.isArray(all[path[2]]) && all[path[2]].indexOf(path[1]) >= 0;
       if (label) {
-        var path = /^\/([a-z]+)\/(\d{4}-\d{2}-\d{2})$/.exec(prayNow.getAttribute("href") || "");
         var words = Array.prototype.map.call(label.childNodes, function (n) {
           return n.nodeType === 3 || !n.classList.contains("pray-now-prayed") ? n.textContent : "";
         }).join("").trim();
-        var done = !!path && words.indexOf("Pray ") === 0 && Array.isArray(all[path[2]]) && all[path[2]].indexOf(path[1]) >= 0;
+        var done = invitedPrayed && words.indexOf("Pray ") === 0;
         var cross = label.querySelector(".pray-now-prayed");
         prayNow.classList.toggle("is-prayed", done);
         if (done && !cross) {
@@ -6323,30 +6330,16 @@ function plainClickOpensHere(e, link) {
           cross.remove();
         }
       }
-      // After Compline, Apse settles into a deeper blue for the rest of that night
-      // (presentation::compline_night_day), including the hours after midnight before Lauds.
-      var now = new Date();
-      var offset = -1;
-      for (var i = USAGE_HOUR_STARTS.length - 1; i >= 0; i -= 1) {
-        if (now.getHours() >= USAGE_HOUR_STARTS[i][0]) {
-          offset = USAGE_HOUR_STARTS[i][2];
-          break;
-        }
-      }
-      var night = new Date(now.getTime());
-      night.setDate(night.getDate() + offset);
-      var todaySlug = usageLocalDay(now);
-      var nightSlug = usageLocalDay(night);
-      var settled = (day === todaySlug || day === nightSlug) && Array.isArray(all[nightSlug]) && all[nightSlug].indexOf("compline") >= 0;
+      // The invitation already follows the Compline window and its date across midnight.
+      var settled = invitedPrayed && path[1] === "compline";
       var root = document.documentElement;
       var wasSettled = root.hasAttribute("data-after-compline");
       root.toggleAttribute("data-after-compline", settled);
       if (settled !== wasSettled) window.dispatchEvent(new Event("officecompline"));
     };
-    paint();
+    invitationChanged();
     window.addEventListener("pageshow", paint);
-    window.addEventListener("officeinvitation", paint);
-    window.addEventListener("officenavigation", paint);
+    window.addEventListener("officeinvitation", invitationChanged);
     window.addEventListener("storage", function (e) {
       if (e.key === PRAYED_KEY || e.key === null) paint();
     });

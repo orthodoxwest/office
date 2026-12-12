@@ -200,10 +200,11 @@ final class CoreTests: XCTestCase {
         let oct7 = CivilDate(year: 2026, month: 10, day: 7)
         let oct8 = CivilDate(year: 2026, month: 10, day: 8)
         let oct9 = CivilDate(year: 2026, month: 10, day: 9)
-        XCTAssertEqual(try core.home(date: oct7, today: oct7, clockHour: 21).complineNightDate, oct7)
+        XCTAssertNil(try core.home(date: oct7, today: oct7, clockHour: 19).complineNightDate)
+        XCTAssertEqual(try core.home(date: oct7, today: oct7, clockHour: 20).complineNightDate, oct7)
         XCTAssertEqual(try core.home(date: oct8, today: oct8, clockHour: 1).complineNightDate, oct7)
         XCTAssertEqual(try core.home(date: oct7, today: oct8, clockHour: 1).complineNightDate, oct7)
-        XCTAssertEqual(try core.home(date: oct8, today: oct8, clockHour: 2).complineNightDate, oct8)
+        XCTAssertNil(try core.home(date: oct8, today: oct8, clockHour: 2).complineNightDate)
         XCTAssertNil(try core.home(date: oct7, today: oct8, clockHour: 2).complineNightDate)
         XCTAssertNil(try core.home(date: oct9, today: oct8, clockHour: 1).complineNightDate)
 

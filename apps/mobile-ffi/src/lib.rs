@@ -1659,9 +1659,8 @@ pub struct HomeView {
     pub pray_now_hour: String,
     /// The day the invitation opens: yesterday for Compline after midnight.
     pub pray_now_date: CivilDate,
-    /// Which day's Compline, if already prayed, lets home's Apse settle into a deeper blue for
-    /// the rest of the night (`presentation::compline_night_day`): the current prayer day when
-    /// home shows today (or, across midnight, that night's own day), else `None`.
+    /// The date whose prayed mark can darken Apse during Compline, including after midnight.
+    /// `None` from Lauds through Vespers and on unrelated dates.
     pub compline_night_date: Option<CivilDate>,
     /// What the hour the invitation opens is, for a newcomer: "Evening prayer", which a phone
     /// sets in the invitation under its words (the wide niche glosses every hour in its table);

@@ -566,6 +566,33 @@ test("the light moves from Sext to None on an open home, and settles as a fresh 
   await expect(page.locator(".pray-now-gloss")).toHaveText("Afternoon prayer");
 });
 
+test("a Compline prayed ahead waits for the invitation to change before marking it and darkening Apse", { tag: "@webkit" }, async ({ page }) => {
+  await holdTheLight(page);
+  await page.clock.pauseAt(new Date("2026-10-07T19:59:58-04:00"));
+  await page.addInitScript(() => localStorage.setItem("office-prayed", JSON.stringify({ "2026-10-07": ["compline"] })));
+  await openDatedPage(page, "/?date=2026-10-07", "dark");
+  const invitation = page.locator(".pray-now");
+  const label = invitation.locator(".pray-now-label");
+  await expect(page.locator('.home-hour-link[data-hour="compline"]')).toHaveClass(/is-prayed/);
+  await expect(label).toHaveText("Pray Vespers");
+  await expect(page.locator("html")).not.toHaveAttribute("data-after-compline", "");
+
+  await page.clock.runFor(3000);
+  await page.clock.resume();
+  await lightAt(page, 300);
+  await expect(invitation).toHaveAttribute("href", "/compline/2026-10-07");
+  // Another tab's storage update must also respect the words still on screen.
+  await page.evaluate(() => window.dispatchEvent(new StorageEvent("storage", { key: "office-prayed" })));
+  await expect(label).toHaveText("Pray Vespers");
+  await expect(invitation).not.toHaveClass(/is-prayed/);
+  await expect(page.locator("html")).not.toHaveAttribute("data-after-compline", "");
+
+  await lightAt(page, 700);
+  await expect(label).toContainText("Pray Compline");
+  await expect(label.locator(".pray-now-prayed .sr-only")).toHaveText("Prayed");
+  await expect(page.locator("html")).toHaveAttribute("data-after-compline", "");
+});
+
 // A wide screen shows the invitation's gloss only on an eve (#959): as the
 // light brings First Vespers in, the gloss comes with the words, dipped from
 // the start of the pass, not set at full ink at the seat.
@@ -1547,6 +1574,7 @@ for (const size of ["small", "default", "large"]) {
 // set: not the server's hour, corrected once the deferred script runs.
 test("home marks the device's hour before its script runs", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-03-15T10:00:00-04:00"));
+  await page.addInitScript(() => localStorage.setItem("office-prayed", JSON.stringify({ "2026-03-15": ["compline"] })));
   let release;
   const ready = new Promise((resolve) => { release = resolve; });
   await page.route("**/static/app.js*", async (route) => { await ready; await route.continue(); });
@@ -1558,6 +1586,8 @@ test("home marks the device's hour before its script runs", async ({ page }) => 
   await expect(page.locator(".pray-now-gloss")).toBeVisible();
   await expect(page.locator('.home-hour-link[aria-current="time"]')).toHaveAttribute("data-hour", "terce");
   await expect(page.locator(".home-hour-link.is-current")).toHaveCount(1);
+  // A future Compline mark must not darken even the first paint at Terce.
+  await expect(page.locator("html")).not.toHaveAttribute("data-after-compline", "");
   release();
   await page.waitForLoadState("load");
   await expect(page.locator(".pray-now-label")).toHaveText("Pray Terce");
@@ -2093,11 +2123,16 @@ test("Apse settles into a deeper blue after Compline until Lauds and leaves Nave
   await openDatedPage(page, "/?date=2026-10-07", "dark");
   expect((await readState()).settled).toBe(true);
 
-  // At 02:00 Lauds, the new prayer day begins and restores Apse's usual light — including on a foreground tab.
+  // Lauds restores the usual light even if the reader has already prayed both days' Compline.
+  await page.evaluate(() => localStorage.setItem("office-prayed", JSON.stringify({
+    "2026-10-07": ["compline"], "2026-10-08": ["compline"],
+  })));
   await page.clock.setSystemTime(new Date("2026-10-08T01:59:00-04:00"));
   await openDatedPage(page, "/?date=2026-10-08", "dark");
   expect((await readState()).settled).toBe(true);
   await page.clock.fastForward("02:00");
+  await expect(page.locator(".pray-now-label")).toHaveText("Pray Lauds");
+  await expect(page.locator('.home-hour-link[data-hour="compline"]')).toHaveClass(/is-prayed/);
   await expect.poll(async () => (await readState()).settled).toBe(false);
   expect((await readState()).bg).toBe("#121c28");
   expect((await readState()).skyLow).toBe("#2f474d");
@@ -2122,4 +2157,3 @@ test("Apse settles into a deeper blue after Compline until Lauds and leaves Nave
   expect(roseNight.settled).toBe(true);
   expect(roseNight.skyLow).toBe("#302a3b");
 });
-
