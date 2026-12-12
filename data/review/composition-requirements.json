@@ -3279,7 +3279,7 @@
   },
   {
     "id": "matins-lesser-doubles-saturday-and-lenten-feasts",
-    "source": "St. Benedict Breviary pp. 1*, 33, 121*–125*, 129*–130*, 449–450, 680, 761, 835. 2026 ordo May 16, June 9, November 14 and December 2.",
+    "source": "St. Benedict Breviary pp. 1*, 33, 121*–125*, 129*–130*, 349, 361, 449–450, 680, 761, 835. 2026 ordo May 16, June 9, November 14 and December 2.",
     "cases": [
       {
         "date": "2026-12-02",
@@ -3321,7 +3321,7 @@
         "date": "2026-03-21",
         "hour": "matins",
         "slot": "responsory-xii",
-        "ref": "proper/lent-sunday-3/responsory-i-saturday"
+        "ref": "proper/lent-sunday-3/responsory-i"
       },
       {
         "date": "2026-05-16",
