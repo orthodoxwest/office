@@ -240,8 +240,8 @@ mod tests {
         );
         let kt = read("apps/android/app/src/main/kotlin/org/orthodoxwest/office/MainActivity.kt");
         assert!(
-            kt.contains("fadeIn(Tempo.dimIn.spec()) togetherWith ExitTransition.None"),
-            "Android home comes into the light on Tempo.dimIn"
+            kt.contains("fadeIn(Tempo.dimIn.spec()) togetherWith fadeOut(Tempo.turnOut.spec()) using null"),
+            "Android fades the preparation message out and home in without a size transition"
         );
     }
 
