@@ -25,7 +25,22 @@ async function visit(page, date, time, path = "/?date=" + date) {
   await page.evaluate(() => document.fonts.ready);
 }
 
+// Let the painter run a frame at a time while the field loads or changes.
+// A busy WebKit can otherwise spend the whole two seconds between assertions.
+async function expectStagger(page, previousKey) {
+  const field = page.locator(".home-hero.first-light .home-stars");
+  await expect.poll(async () => {
+    await page.clock.runFor(32);
+    return field.evaluateAll(([svg], old) => !!svg && svg.dataset.key !== old, previousKey);
+  }).toBe(true);
+  const delays = await field.locator("path[data-y]").evaluateAll(stars =>
+    stars.map(star => parseFloat(star.style.getPropertyValue("--light-delay"))));
+  expect(Math.min(...delays)).toBeLessThan(Math.max(...delays));
+  return field.getAttribute("data-key");
+}
+
 test("first light follows the fast, local midnight and the reader's first page", { tag: "@webkit" }, async ({ page }) => {
+  await page.clock.pauseAt(new Date(easter));
   await page.emulateMedia({ colorScheme: "dark" });
   await visit(page, day(-21), "09:00");
   expect(await marker(page)).toBe(easter);
@@ -35,11 +50,9 @@ test("first light follows the fast, local midnight and the reader's first page",
   expect(await marker(page)).toBe(easter);
   await visit(page, easter, "00:01");
   const head = page.locator(".home-hero");
-  await expect(head).toHaveClass(/first-light/);
+  await expectStagger(page);
   expect(await marker(page)).toBe("seen:" + easter);
-  const stars = await head.locator(".home-stars path[data-y]").evaluateAll(paths =>
-    paths.map(path => parseFloat(path.style.getPropertyValue("--light-delay"))));
-  expect(Math.min(...stars)).toBeLessThan(Math.max(...stars));
+  await page.clock.runFor(2000);
   await expect(head).not.toHaveClass(/first-light/);
   await expect(page.locator(".first-light-glow, .first-light-lining, .home-stars [style*='--light-delay']")).toHaveCount(0);
   await page.goto("/lauds/" + easter);
@@ -90,23 +103,16 @@ test("reduced motion opens directly on the settled page for the whole octave", a
 });
 
 test("an earlier calendar page during Lent counts, and returning via the Ordo staggers the stars", { tag: "@webkit" }, async ({ page }) => {
+  await page.clock.pauseAt(new Date(easter));
   await page.emulateMedia({ colorScheme: "dark" });
   await visit(page, day(-2), "10:00", "/?date=" + previous);
   expect(await marker(page)).toBe(easter);
   await visit(page, easter, "00:10", "/calendar/" + easter.slice(0, 7).replace("-", "/"));
   await page.locator(".site-brand").click();
-  await expect(page.locator(".home-hero")).toHaveClass(/first-light/);
-  const field = page.locator(".home-stars");
-  const before = await field.getAttribute("data-key");
-  async function expectStagger() {
-    const delays = await field.locator("path[data-y]").evaluateAll(stars =>
-      stars.map(star => parseFloat(star.style.getPropertyValue("--light-delay"))));
-    expect(Math.min(...delays)).toBeLessThan(Math.max(...delays));
-  }
-  await expectStagger();
+  const before = await expectStagger(page);
+  await page.clock.runFor(1000);
   await page.setViewportSize({ width: 360, height: 760 });
-  await expect(field).not.toHaveAttribute("data-key", before);
-  await expectStagger();
+  await expectStagger(page, before);
 
   // Move the civil clock west across midnight and return again.
   await visit(page, day(-1), "23:20");
