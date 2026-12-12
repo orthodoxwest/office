@@ -28,9 +28,10 @@ native text, screen for screen:
   the hand-set date picker.
 - **The crown** turns the look over when a reader discovers the consecration cross at the
   head of home's arch. One display link samples the core's seasonal sky for the date shown.
-  The live wall and panel take the same light, while the day's lines keep their contrast at
-  each height in the arch (`CrownPlan.swift`, `CrownPlay.swift`). From Epiphany through its
-  octave one star near the cross has a longer ray and stays a little longer at dawn.
+  The words under the arch change colour together as the sky turns. Text elsewhere follows
+  the light on the wall (`CrownPlan.swift`, `CrownPlay.swift`). From Epiphany through its
+  octave the star nearest the cross has a longer ray and lingers at dawn. The other stars
+  keep their usual timing, as does the whole sky at dusk.
 - **Motion**, as the Android app's: pushes and pops are the stack's own slide and edge swipe; a
   page of the same kind (the next hour, another day or month) changes in place, keeping the
   page shown until the next is composed and then moving along Material's shared axis.

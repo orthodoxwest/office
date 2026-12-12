@@ -82,8 +82,9 @@ native text, not a restyling of it (`.claude/skills/web-ui-design/SKILL.md`):
   (`Dissolve.kt`). A pressed control dims, as on iOS. Remove animations shows each at once.
   Home's consecration cross quietly turns the theme over. The same `presentation::crown`
   clock as web and iOS lights the live arch, stars, plaster and ink (`Crown.kt`, `CrownTest`).
-  The displayed date sets the seasonal colours. From January 6 through 13, the star nearest
-  the cross has one longer ray and lingers at dawn. A second tap queues the return journey.
+  The words inside the arch change colour together. The displayed date sets the seasonal
+  colours. From January 6 through 13, the star nearest the cross has one longer ray and
+  lingers at dawn. The other stars keep their timing. A second tap queues the return journey.
   A touch elsewhere brings the change to a close and passes through. On a black day, with
   the date picker open, or with reduced motion, TalkBack or increased contrast enabled,
   the cross uses the menu's ordinary theme change.

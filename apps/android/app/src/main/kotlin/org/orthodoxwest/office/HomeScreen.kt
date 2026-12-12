@@ -81,7 +81,6 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.positionInParent
-import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -612,7 +611,7 @@ private fun Frontispiece(
     // Only the cross's accessible name gives away its other use.
     val crown = LocalCrown.current
     val play = crown?.play
-    val head = remember(crown, date, settled) { crown?.let { CrownHead(date, settled) } }
+    val head = remember(crown, date, settled, view.color) { crown?.let { CrownHead(date, settled, view.color) } }
     head?.black = black
     head?.picking = picking
     CrownHeadEffect(crown, head)
@@ -982,7 +981,6 @@ private fun Frontispiece(
         modifier = modifier.onGloballyPositioned {
             reserve.root = it
             follow?.target = it
-            head?.origin = it.positionInRoot()
         }.crownPanel(play, night) { dark ->
             // The niche keeps the same geometry by day and by night.
             if (niche != null && !dark) {
@@ -1039,7 +1037,6 @@ private fun Frontispiece(
         val hoursAlpha = (1f - turned / 0.46f).coerceIn(0f, 1f)
         val chooserAlpha = ((turned - 0.23f) / 0.77f).coerceIn(0f, 1f)
         layout(width, height) {
-            head?.band = summary.toFloat()
             follow?.pickerTop = summary + band.height
             wall.place(0, 0)
             // The tap box stands on the roundel's foot, so the cross is where it always stood.
@@ -1238,7 +1235,8 @@ fun PrayNow(label: String, size: Float, top: Dp, bottom: Dp, frontal: Color, was
     val pressed by source.collectIsPressedAsState()
     val focused by source.collectIsFocusedAsState()
     val held by animateFloatAsState(if (pressed) 1f else 0f, if (pressed) snap() else Tempo.touchOut.spec(), label = "tablet")
-    val deeper = if (p.dark) Color(132, 160, 204).copy(alpha = 0.2f) else Ochre.copy(alpha = 0.29f)
+    val play = LocalCrownStage.current?.play
+    fun deeper(dark: Boolean) = if (dark) Color(132, 160, 204).copy(alpha = 0.2f) else Ochre.copy(alpha = 0.29f)
     Box(
         Modifier
             .fillMaxWidth()
@@ -1246,11 +1244,32 @@ fun PrayNow(label: String, size: Float, top: Dp, bottom: Dp, frontal: Color, was
             .tap(source = source, onClick = onClick)
             // Said after the words and the gloss, as the web's "Prayed" and iOS's value.
             .then(if (prayed) Modifier.semantics { stateDescription = "Prayed" } else Modifier)
-            .drawBehind {
-                tabletWash(tablet, lerp(wash, deeper, held))
-                invitationRules(p.lining, frontal)
-                if (held > 0f) invitationRules(Color.Transparent, p.accent.copy(alpha = held), day = 1f)
-                if (focused) focusRing(p.gold)
+            .drawWithCache {
+                // The rules and wash stay outside the lettering's tint. Cache both painted
+                // tablets including their hand-drawn paths, then blend in the changing light.
+                val paints = if (play == null) null else crownBlend { dark ->
+                    val palette = if (dark) Apse else Nave
+                    val home = homeInk(palette, settled = play.head.settled)
+                    val color = play.head.color
+                    val inner = if (color == "white") {
+                        if (dark) home.limeWhite else palette.goldLine
+                    } else dayColor(color, palette)
+                    tabletWash(tablet, lerp(home.tabletWash, deeper(dark), held))
+                    invitationRules(palette.lining, inner)
+                }
+                onDrawBehind {
+                    val daylight = play?.frame?.daylight
+                    if (paints != null && daylight != null) paints(daylight)
+                    else {
+                        tabletWash(tablet, lerp(wash, deeper(p.dark), held))
+                        invitationRules(p.lining, frontal)
+                    }
+                    if (held > 0f) {
+                        val accent = if (daylight == null) p.accent else mix(Nave.accent, Apse.accent, daylight)
+                        invitationRules(Color.Transparent, accent.copy(alpha = held), day = 1f)
+                    }
+                    if (focused) focusRing(if (daylight == null) p.gold else mix(Nave.gold, Apse.gold, daylight))
+                }
             }
             .crownInk()
             .padding(top = top, bottom = bottom, start = 13.8.dp, end = 13.8.dp),
@@ -1303,15 +1322,24 @@ private fun HourDirectory(current: String, light: HourLightNow?, prayed: Set<Str
     val stack = tier.stackHours(labelWidth)
     // Where the periods meet, for the rules between them: the day's three and the Night's band.
     val joints = remember { FloatArray(PERIODS.size) }
+    val play = LocalCrownStage.current?.play
     Column(
-        Modifier.fillMaxWidth().drawBehind {
+        Modifier.fillMaxWidth().drawWithCache {
             val u = 1.dp.toPx()
             val w = size.width
             val h = size.height
-            val frame = p.lining.copy(alpha = 0.78f)
-            drawPath(ruledLine(0f, 0.5f * u, w, 0.5f * u, 1.3f * u, 31, u), frame)
-            drawPath(ruledLine(0f, h - 0.5f * u, w, h - 0.5f * u, 1.3f * u, 32, u), frame)
-            joints.forEachIndexed { i, y -> if (y > 0f) drawPath(ruledLine(0f, y + 0.5f * u, w, y + 0.5f * u, 0.9f * u, 41 + i, u), p.lining.copy(alpha = 0.36f)) }
+            val upper = ruledLine(0f, 0.5f * u, w, 0.5f * u, 1.3f * u, 31, u)
+            val lower = ruledLine(0f, h - 0.5f * u, w, h - 0.5f * u, 1.3f * u, 32, u)
+            val dividers = joints.indices.mapNotNull { i ->
+                val y = joints[i] + 0.5f * u
+                if (joints[i] > 0f) ruledLine(0f, y, w, y, 0.9f * u, 41 + i, u) else null
+            }
+            onDrawBehind {
+                val lining = if (play == null) p.lining else mix(Nave.lining, Apse.lining, play.frame.daylight)
+                drawPath(upper, lining, alpha = 0.78f)
+                drawPath(lower, lining, alpha = 0.78f)
+                dividers.forEach { drawPath(it, lining, alpha = 0.36f) }
+            }
         },
     ) {
         PERIODS.forEachIndexed { k, (period, label, hours) ->
@@ -1324,8 +1352,7 @@ private fun HourDirectory(current: String, light: HourLightNow?, prayed: Set<Str
             PeriodBand(
                 period, label, periodSignAlpha(hours, current), tier, labelStyle, labelWidth,
                 Modifier.padding(top = 1.dp)
-                    .onGloballyPositioned { if (i > 1) joints[i - 2] = it.positionInParent().y - 1f }
-                    .crownInk(),
+                    .onGloballyPositioned { if (i > 1) joints[i - 2] = it.positionInParent().y - 1f },
             ) { group ->
                 HourCells(group, hours, tier.row, stack) { cell, j, h ->
                     val done = h in prayed
@@ -1337,9 +1364,9 @@ private fun HourDirectory(current: String, light: HourLightNow?, prayed: Set<Str
                     // 9.5rem across (11rem in the niche). A finger lights any hour's ([Lit]).
                     val shape = if (desk) PoolShape(outsetX = 6.dp, outsetY = 4.dp, max = 176.dp) else PoolShape(outsetX = 4.dp, outsetY = 2.dp, max = 152.dp)
                     val lightness = light?.pool(h) ?: if (isNow) 1f else 0f
-                    val pool = if (lightness > 0f) Modifier.drawBehind { poolOfLight(home.nowPool, shape, lightness) } else Modifier
+                    val pool = hourPool(home.nowPool, shape, lightness)
                     Box(
-                        cell.then(pool).drawBehind {
+                        cell.then(pool).crownInk().drawBehind {
                             // A gilt point before every hour but the first of its band.
                             if (j > 0) rotate(45f, Offset(0f, size.height / 2f)) {
                                 val d = 3.5.dp.toPx()
@@ -1384,6 +1411,20 @@ private fun HourDirectory(current: String, light: HourLightNow?, prayed: Set<Str
     }
 }
 
+/** Keep the current hour's translucent pool separate from the words above it. */
+@Composable
+private fun hourPool(color: Color, shape: PoolShape, lightness: Float): Modifier {
+    if (lightness <= 0f) return Modifier
+    val play = LocalCrownStage.current?.play
+    return Modifier.drawWithCache {
+        val day = homeInk(Nave).nowPool
+        val night = homeInk(Apse, settled = play?.head?.settled == true).nowPool
+        onDrawBehind {
+            poolOfLight(if (play == null) color else mix(day, night, play.frame.daylight), shape, lightness)
+        }
+    }
+}
+
 /** Keep the period next to its hours until the longest hour would touch it. */
 @Composable
 private fun PeriodBand(
@@ -1400,7 +1441,7 @@ private fun PeriodBand(
     val ink = LocalOrnament.current.flat
     val icon = Modifier.scale(if (tier.desk) 1.12f else 1.1f)
     val tag: @Composable (Modifier) -> Unit = { box ->
-        val labelBox = box.padding(start = 1.4.dp).semantics(mergeDescendants = true) { heading() }
+        val labelBox = (if (night) box else box.crownInk()).padding(start = 1.4.dp).semantics(mergeDescendants = true) { heading() }
         if (tier.labelAbove(labelWidth) || (night && tier.nightInline && !tier.stackHours(labelWidth))) {
             Row(
                 labelBox.padding(vertical = 4.dp),
@@ -1613,7 +1654,7 @@ private fun HourList(
     Layout(
         contents = listOf(
             {
-                Column(Modifier.padding(end = 22.4.dp).semantics(mergeDescendants = true) { heading() }, horizontalAlignment = Alignment.CenterHorizontally) {
+                Column(Modifier.padding(end = 22.4.dp).crownInk().semantics(mergeDescendants = true) { heading() }, horizontalAlignment = Alignment.CenterHorizontally) {
                     PeriodIcon(period, o.flat, modifier = Modifier.scale(1.25f), alpha = periodSignAlpha(hours, current))
                     Text(label, Modifier.padding(top = 4.dp), softWrap = false, style = labelStyle)
                 }
@@ -1629,9 +1670,9 @@ private fun HourList(
                         // name; a finger lights any hour's ([Lit]).
                         val shape = PoolShape(span = 272.dp, lead = 19.2.dp, outsetY = 3.dp)
                         val lightness = light?.pool(h) ?: if (isNow) 1f else 0f
-                        val pool = if (lightness > 0f) Modifier.drawBehind { poolOfLight(home.nowPool, shape, lightness) } else Modifier
+                        val pool = hourPool(home.nowPool, shape, lightness)
                         Row(
-                            Modifier.fillMaxWidth().heightIn(min = tier.row).then(pool)
+                            Modifier.fillMaxWidth().heightIn(min = tier.row).then(pool).crownInk()
                                 .tap(label = said.joinToString(", "), lit = Lit(home.nowPool, shape, if (p.dark) 1f else 0.7f, isNow)) { onHour(h) },
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
@@ -1654,8 +1695,7 @@ private fun HourList(
             },
         ),
         modifier = Modifier.fillMaxWidth().padding(top = 1.dp)
-            .onGloballyPositioned { if (i > 1) joints[i - 2] = it.positionInParent().y - 1f }
-            .crownInk(),
+            .onGloballyPositioned { if (i > 1) joints[i - 2] = it.positionInParent().y - 1f },
     ) { (labels, lists), constraints ->
         // grid-template-columns: 1fr middle 1fr, the label in the first column, the hours across
         // the other two.

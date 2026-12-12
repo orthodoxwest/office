@@ -10,7 +10,7 @@ final class CrownFrames {
 }
 
 /// Frames of home's parts by name, in the window's space: "card" (the frontispiece), "head" (the
-/// day's part, under the arch), "crown" and "tap", and the day's lines ("w…").
+/// day's part, under the arch), "crown" and "tap".
 struct CrownFrameKey: PreferenceKey {
     static let defaultValue: [String: CGRect] = [:]
     static func reduce(value: inout [String: CGRect], nextValue: () -> [String: CGRect]) {
@@ -26,22 +26,20 @@ extension View {
         })
     }
 
-    /// The lines of the day follow the sky at their own height. Rows follow the plaster.
-    @ViewBuilder func crownInk(_ key: String? = nil) -> some View {
-        let ink = modifier(CrownInk(key: key))
-        if let key { ink.crownFrame(key) } else { ink }
+    func crownInk(inArch: Bool = false) -> some View {
+        modifier(CrownInk(inArch: inArch))
     }
 }
 
 private struct CrownInk: ViewModifier {
-    let key: String?
+    let inArch: Bool
     @ObservedObject private var player = CrownPlayer.shared
     @Environment(\.palette) private var p
 
     func body(content: Content) -> some View {
-        content.overlay {
-            if let run = player.run {
-                let ink = run.sample.ink(at: key.flatMap { run.scene.heights[$0] }, night: p.dark)
+        let ink = player.run?.sample.ink(inArch: inArch, night: p.dark)
+        return content.overlay {
+            if let ink {
                 ink.color.opacity(ink.strength)
                     .blendMode(.sourceAtop)
                     .allowsHitTesting(false)
@@ -49,6 +47,7 @@ private struct CrownInk: ViewModifier {
             }
         }
         .compositingGroup()
+        .shadow(color: .black.opacity(ink?.shadow ?? 0), radius: 0.4, x: 0, y: 1)
     }
 }
 
@@ -272,6 +271,28 @@ struct CrownBlend<Day: View, Night: View>: View {
         .compositingGroup()
         .allowsHitTesting(false)
         .accessibilityHidden(true)
+    }
+}
+
+/// Fixed rules, washes and gilding take the same light as the wall. The two paintings
+/// stay in place while CrownBlend changes their weights independently of the lettering.
+struct CrownPaint<Paint: View>: View {
+    private let draw: (Palette, Ornament) -> Paint
+    @ObservedObject private var player = CrownPlayer.shared
+    @Environment(\.palette) private var p
+    @Environment(\.ornament) private var o
+
+    init(@ViewBuilder _ draw: @escaping (Palette, Ornament) -> Paint) {
+        self.draw = draw
+    }
+
+    var body: some View {
+        if let run = player.run {
+            CrownBlend(run: run, day: draw(.nave, .of(.nave, season: run.head.season)),
+                       night: draw(.apse, run.scene.ornament))
+        } else {
+            draw(p, o)
+        }
     }
 }
 

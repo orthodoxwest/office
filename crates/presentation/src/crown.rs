@@ -65,11 +65,15 @@ pub struct TwilightFrame {
     /// Daylight on the wall and the corresponding ink. Zero is Apse, one is Nave.
     pub daylight: f32,
     pub ink: f32,
+    /// The date, feast and prayers change as one inscription, independent of line wrapping.
+    pub arch_ink: f32,
     pub gild: f32,
     pub glint: f32,
     pub press: f32,
     /// First star of evening, last of morning, and the field by height.
     pub star: f32,
+    /// Minimum light of the star beside the cross during the Epiphany dawn only.
+    pub epiphany: f32,
     pub stars: [f32; 9],
     pub shimmer: f32,
 }
@@ -171,7 +175,7 @@ pub fn twilight_frame(to_dark: bool, month: i32, day: i32, ms: f32) -> TwilightF
             smooth(0., 3600., t) * (1. - smooth(10_400., 14_400., t)),
         )
     } else {
-        let last = if epiphany_star(month, day) { 1. - smooth(11_250., 13_000., t) } else { 1. - smooth(9300., 12_150., t) };
+        let last = 1. - smooth(9300., 12_150., t);
         (smooth(3900., 12_100., t), 0.31 * pulse(410., 4300., 9700.), last, smooth(0., 3200., t) * (1. - smooth(11_250., 13_000., t)))
     };
     let warmth = if to_dark { [249., 155., 87.] } else { [255., 192., 152.] };
@@ -183,10 +187,14 @@ pub fn twilight_frame(to_dark: bool, month: i32, day: i32, ms: f32) -> TwilightF
         glow,
         daylight,
         ink: smooth(0.423, 0.477, daylight),
+        // As the sky behind the text reaches mid-tone, turn every line together.
+        // At dawn this is well before the plaster below has caught the light.
+        arch_ink: if to_dark { 1. - smooth(7200., 8000., t) } else { smooth(5200., 6000., t) },
         gild: 0.9 * pulse(3500., peak, 10_600.),
         glint: 0.8 * pulse(0., 170., 920.) + 0.65 * pulse(4600., peak, 9200.) + 0.34 * pulse(10_250., 11_500., 12_900.),
         press: 1. - 0.08 * pulse(0., 95., 360.),
         star,
+        epiphany: if !to_dark && epiphany_star(month, day) { 1. - smooth(11_250., 13_000., t) } else { 0. },
         stars,
         shimmer: 0.055 * pulse(1500., peak, 12_800.),
     }
@@ -238,6 +246,7 @@ mod tests {
             for (frame, day) in [(&start, if to_dark { 1. } else { 0. }), (&end, if to_dark { 0. } else { 1. })] {
                 assert_eq!(frame.daylight, day);
                 assert_eq!(frame.ink, day);
+                assert_eq!(frame.arch_ink, day);
                 assert_eq!(frame.star, 1. - day);
                 assert_eq!(frame.stars, [1. - day; 9]);
                 assert_eq!(frame.opacity + frame.glow + frame.gild + frame.shimmer + frame.glint, 0.);
@@ -255,6 +264,10 @@ mod tests {
                 let sign = if to_dark { -1. } else { 1. };
                 assert!(sign * (f.daylight - prev.daylight) >= 0.);
                 assert!(sign * (f.ink - prev.ink) >= 0.);
+                assert!((0.0..0.031).contains(&(sign * (f.arch_ink - prev.arch_ink))));
+                if (0.0..1.0).contains(&f.arch_ink) && f.arch_ink > 0. {
+                    assert_eq!(f.opacity, 1.);
+                }
                 assert!(f.stars.windows(2).all(|s| s[0] >= s[1]));
                 for (i, star) in f.stars.iter().enumerate() {
                     assert!(sign * (prev.stars[i] - star) >= 0.);
@@ -288,9 +301,12 @@ mod tests {
             assert_eq!(epiphany_star(1, day), on);
             assert!(!epiphany_star(2, day));
             let dawn = twilight_frame(false, 1, day, 12_300.);
-            assert_eq!(dawn.star > 0.25, on);
+            assert_eq!(dawn.epiphany > 0.25, on);
+            assert_eq!(dawn.star, 0.);
+            assert_eq!(twilight_frame(false, 1, day, 9000.).star, 1.);
+            assert_eq!(twilight_frame(true, 1, day, 5000.).epiphany, 0.);
             assert_eq!(dawn.stars, [0.; 9]);
-            assert_eq!(twilight_frame(false, 1, day, 13_000.).star, 0.);
+            assert_eq!(twilight_frame(false, 1, day, 13_000.).epiphany, 0.);
         }
     }
 }

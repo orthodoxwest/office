@@ -869,8 +869,8 @@ fn crown_tap_turns_the_look_and_back() {
 fn crown_twilight_frames_match_the_selected_day_and_elapsed_time() {
     let rgb = |p: crate::CrownRgb| [p.r, p.g, p.b];
     for (to_dark, duration) in [(true, 14_400), (false, 13_000)] {
-        for (month, day) in [(2, 29), (6, 21), (12, 21)] {
-            for ms in [0.0, 120.0, 6750.5, 11500.0, duration as f32] {
+        for (month, day) in [(1, 6), (2, 29), (6, 21), (12, 21)] {
+            for ms in [0.0, 120.0, 5600.0, 6750.5, 7600.0, 11500.0, duration as f32] {
                 let frame = crate::twilight_frame(to_dark, month, day, ms);
                 let expected = presentation::crown::twilight_frame(to_dark, month, day, ms);
                 assert_eq!(frame.duration, duration);
@@ -880,6 +880,8 @@ fn crown_twilight_frames_match_the_selected_day_and_elapsed_time() {
                 assert_eq!(frame.glow, expected.glow);
                 assert_eq!(frame.daylight, expected.daylight);
                 assert_eq!(frame.ink, expected.ink);
+                assert_eq!(frame.arch_ink, expected.arch_ink);
+                assert_eq!(frame.epiphany, expected.epiphany);
                 assert_eq!(frame.gild, expected.gild);
                 assert_eq!(frame.glint, expected.glint);
                 assert_eq!(frame.press, expected.press);

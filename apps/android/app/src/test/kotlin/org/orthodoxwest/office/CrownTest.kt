@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asAndroidPath
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.captureToImage
@@ -142,7 +143,7 @@ class CrownTest {
         assertTrue(play.frame.press < 1f)
         assertTrue(play.frame.glint > 0f)
         var at = 160L
-        for (ms in listOf(2000L, 4500L, 6500L, 8000L, 10000L, 12000L)) {
+        for (ms in listOf(2000L, 4500L, 5600L, 6500L, 7600L, 8000L, 10000L, 12000L)) {
             advance(ms - at)
             at = ms
             assertEquals(ms.toFloat(), play.elapsed, 96f)
@@ -181,6 +182,23 @@ class CrownTest {
     }
 
     @Test
+    fun allTheArchWordsUseTheSameInkEvenWhenTheWallDiffers() {
+        val frame = twilightFrame(false, 1, 6, 6500f).copy(archInk = 0.25f, ink = 0.75f)
+        val dark = Color(0xFF1A1120)
+        val light = Color(0xFFFFF9EA)
+        for (night in listOf(false, true)) {
+            assertEquals(mix(dark, light, 0.25f), frame.inkTint(sky = true, night = night))
+            assertEquals(mix(dark, light, 0.75f), frame.inkTint(sky = false, night = night))
+        }
+        val end = twilightFrame(false, 1, 6, frame.duration.toFloat())
+        assertEquals(0f, end.inkTint(sky = true, night = false).alpha, 0f)
+        assertEquals(0f, end.inkShadow(sky = true), 0f)
+        val midway = frame.copy(archInk = 0.5f, ink = 0f)
+        assertEquals(0.75f, midway.inkShadow(sky = true), 0f)
+        assertEquals(0f, midway.inkShadow(sky = false), 0f)
+    }
+
+    @Test
     fun aSlowFrameSeeksDirectlyToTheRightSky() {
         val day = LocalDate.of(2026, 12, 21)
         val head = CrownHead(day)
@@ -197,7 +215,7 @@ class CrownTest {
     fun epiphanyAddsOneRayToTheNearestStarInTheExistingField() {
         fun field(day: Int) = SkyField(PhoneArch, 360f, 320f, 1f, Leaf(ornament(Apse, "")), 1f, false, emptyList(), 48f, epiphanyStar(1, day))
         val ordinary = field(5)
-        val bright = ordinary.single!!
+        val bright = ordinary.brightest!!
         assertEquals(ordinary.marks.maxOf { it.r }, bright.r, 0f)
         val nearest = ordinary.marks.indices.minBy { i ->
             val s = ordinary.marks[i]
@@ -206,6 +224,7 @@ class CrownTest {
         for (day in listOf(6, 10, 13, 14)) {
             val field = field(day)
             assertEquals(ordinary.marks.size, field.marks.size)
+            assertEquals(ordinary.marks.indexOf(bright), field.marks.indexOf(field.brightest!!))
             for ((i, star) in field.marks.withIndex()) {
                 val original = ordinary.marks[i]
                 assertEquals(original.x, star.x, 0f)
@@ -213,13 +232,42 @@ class CrownTest {
                 assertEquals(original.r, star.r, 0f)
                 assertEquals(original.alpha, star.alpha, 0f)
                 if (day <= 13 && i == nearest) {
-                    assertTrue(star === field.single)
+                    assertTrue(star === field.ray)
                     assertEquals(star.y * 320f + 1.65f * star.r, star.path.getBounds().bottom, 0.001f)
                 } else {
+                    assertFalse(star === field.ray)
                     assertEquals(original.path.getBounds(), star.path.getBounds())
                 }
             }
+            for (dusk in listOf(false, true)) {
+                val head = CrownHead(LocalDate.of(2026, 1, day))
+                val play = Play(if (dusk) ThemeChoice.APSE else ThemeChoice.NAVE, dusk, head, 1f)
+                for (ms in listOf(5200f, 10500f, 12100f, play.duration)) {
+                    play.advance(ms)
+                    for (i in field.marks.indices) {
+                        val base = ordinary.visibility(play, i)
+                        val expected = if (!dusk && day <= 13 && i == nearest) maxOf(base, play.frame.epiphany) else base
+                        assertEquals(expected, field.visibility(play, i), 0f)
+                    }
+                }
+            }
         }
+    }
+
+    @Test
+    fun theEpiphanyRayExtendsOnePointOfATiltedStar() {
+        val field = SkyField(TallerArch, 274f, 340f, 1f, Leaf(ornament(Apse, "")), 1f, true, emptyList(), 74.4f, true)
+        val ray = field.ray!!
+        val original = skyStars(TallerArch).first { it.x * 274f == ray.x && it.y * 274f / 340f == ray.y }
+        val outline = original.outline
+        val tip = (1 until outline.size step 2).maxBy { outline[it] }
+        val path = ray.path.asAndroidPath()
+        assertFalse(android.graphics.PathMeasure(path, true).nextContour())
+        val points = path.approximate(0.01f)
+        val bottom = (2 until points.size step 3).maxBy { points[it] }
+        val rise = 1.65f * ray.r * 1.14f
+        assertEquals(ray.y * 340f + rise, points[bottom], 0.001f)
+        assertEquals(ray.x + rise * outline[tip - 1] / outline[tip], points[bottom - 1], 0.001f)
     }
 
     @Test

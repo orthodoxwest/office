@@ -423,6 +423,36 @@ for (const dir of ["dusk", "dawn"]) {
   });
 }
 
+for (const dir of ["dawn", "dusk"]) {
+  test(`the arch text turns together and the hour keeps its outline through ${dir}`, async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2026-01-06T06:35:00-05:00"));
+    const seek = await holdCrown(page, dir, { date: "2026-01-06" });
+    const lines = page.locator(".home-date-weekday, .home-date-rest, .feast .feast-link, .octave-note span, .home-versicle-line");
+    const begin = dir === "dawn" ? 5200 : 7200;
+    const middle = dir === "dawn" ? 7735 : 7565;
+    const colors = new Set();
+    const moments = Array.from({ length: 9 }, (_, n) => begin + n * 100);
+    for (const ms of [...moments, middle].sort((a, b) => a - b)) {
+      await seek(ms);
+      if (ms === middle) {
+        // This used to pass through flat grey on grey at exactly these instants.
+        const box = await page.locator(".home-hour-link-name").first().boundingBox();
+        const img = pixels(await page.screenshot());
+        const letters = lumas(img, box, img.width / page.viewportSize().width);
+        expect(contrast(centile(letters, 0.5), centile(letters, 0.01))).toBeGreaterThan(2);
+      } else {
+        const ink = await lines.evaluateAll((els) => els.map((el) => getComputedStyle(el).color));
+        expect(ink.length).toBeGreaterThanOrEqual(5);
+        expect(new Set(ink).size, `ink at ${ms} ms`).toBe(1);
+        colors.add(ink[0]);
+      }
+    }
+    expect(colors.size).toBe(moments.length);
+    await seek(DURATION[dir]);
+    await crownAtRest(page);
+  });
+}
+
 // Use the selected prayer day even when the device is in a different season.
 // Rank and the room needed by the day's text affect the field, so compare
 // each night's stars with that same field through dawn.
@@ -445,7 +475,7 @@ for (const width of [390, 1280]) {
         field = await outlines();
         expect(field.length).toBeGreaterThan(5);
         if (!octave) return;
-        const star = await paths.evaluateAll((stars) => {
+        const star = await paths.evaluateAll(async (stars) => {
           const hero = document.querySelector(".home-hero").getBoundingClientRect();
           const band = document.querySelector(".home-prayer-card > h2").getBoundingClientRect();
           const cross = document.querySelector(".home-crown").getBoundingClientRect();
@@ -454,30 +484,42 @@ for (const width of [390, 1280]) {
             hero.top + p.dataset.y * (band.top - hero.top) - (cross.top + cross.height / 2),
           );
           const nearest = stars.sort((a, b) => distance(a) - distance(b))[0];
-          const d = nearest.getAttribute("d");
-          // Measure the extra downward reach against this star's ordinary
-          // outline, keeping the original SVG and all other stars intact.
-          const plain = nearest.cloneNode();
-          plain.setAttribute("d", d.slice(0, d.indexOf("Z") + 1));
-          nearest.after(plain);
-          const base = plain.getBBox(), lit = nearest.getBBox();
-          plain.remove();
+          // Compare the actual tip with the seed outline. A second, vertical
+          // stroke would fork a tilted star, even if its bounding box is right.
+          const style = getComputedStyle(document.querySelector(".home-hero"));
+          const fields = await (await fetch(document.querySelector(".home-sky").dataset.stars)).json();
+          const field = fields[style.getPropertyValue("--arch-name").trim() || "phone"];
+          const [, , , , outline] = field.find(([x]) => Math.abs(x - nearest.dataset.x) < 0.00001);
+          const actual = nearest.getAttribute("d").slice(1, -1).split("L").map((point) => point.split(",").map(Number));
+          const tip = actual.reduce((best, p, i) => p[1] > actual[best][1] ? i : best, 0);
+          const zoom = parseFloat(style.zoom) || 1;
+          const dx = actual[tip][0] - nearest.dataset.x * hero.width / zoom;
+          const dy = actual[tip][1] - nearest.dataset.y * (band.top - hero.top) / zoom;
           return {
             marked: nearest.hasAttribute("data-epiphany"),
-            reach: (lit.y + lit.height - base.y - base.height) / Number(nearest.dataset.r),
+            reach: dy / nearest.dataset.r,
+            sameCount: actual.length * 2 === outline.length,
+            slopeError: Math.abs(dx / dy - outline[2 * tip] / outline[2 * tip + 1]),
             visible: getComputedStyle(nearest).opacity,
             animations: nearest.getAnimations().length,
           };
         });
         expect(star.marked, date).toBe(true);
-        expect(star.reach, date).toBeGreaterThan(0.3);
-        expect(star.reach, date).toBeLessThan(1);
+        expect(star.reach, date).toBeCloseTo(1.65, 1);
+        expect(star.sameCount, date).toBe(true);
+        expect(star.slopeError, date).toBeLessThan(0.02);
         expect(Number(star.visible), date).toBeGreaterThan(0);
         expect(star.animations, date).toBe(0);
         if (day === 6) await capture("Epiphany at rest");
       } });
       await seek(7600);
       await page.locator(".home-hour-link").first().click({ trial: true });
+      await seek(9000);
+      const morningStar = await paths.evaluateAll((stars) => {
+        const usual = stars.sort((a, b) => b.dataset.r - a.dataset.r || a.dataset.y - b.dataset.y || a.dataset.x - b.dataset.x)[0];
+        return Number(getComputedStyle(usual).opacity);
+      });
+      expect(morningStar, date).toBe(1);
       await seek(12_300);
       expect(await outlines(), date).toEqual(field);
       const lit = await paths.evaluateAll((stars) => stars

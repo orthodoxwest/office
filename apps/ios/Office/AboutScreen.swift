@@ -226,7 +226,7 @@ struct AboutScreen: View {
         if let now {
             PrayNow(
                 label: now.prayNowLabel, style: Scale.body.sized(19.2, line: 24.96), pad: 11.5,
-                frontal: p.lining, wash: HomeInk.of(p).tabletWash, lifted: nil
+                lifted: nil
             ) {
                 model.open(.hour(now.prayNowDate, now.prayNowHour))
             }

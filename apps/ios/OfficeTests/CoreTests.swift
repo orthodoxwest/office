@@ -1171,7 +1171,6 @@ final class CrownTests: XCTestCase {
         frames.value = [
             "card": CGRect(x: 16, y: 60, width: 358, height: 760),
             "head": CGRect(x: 16, y: 60, width: 358, height: 330),
-            "w-date": CGRect(x: 60, y: 195, width: 270, height: 60),
         ]
         let head = CrownHead(date: CivilDate(year: 2026, month: month, day: day), arch: .phone, first: false,
                              black: false, season: "", crownSize: 40, crownTop: 20, reserve: [])
@@ -1183,10 +1182,9 @@ final class CrownTests: XCTestCase {
         for dusk in [true, false] {
             let run = try play(dusk: dusk)
             XCTAssertEqual(run.duration, dusk ? 14_400 : 13_000)
-            XCTAssertEqual(run.scene.heights["w-date"], 0.5)
             XCTAssertEqual(run.sample.light.opacity, 0)
             XCTAssertEqual(run.sample.light.daylight, dusk ? 1 : 0)
-            XCTAssertEqual(run.sample.ink(at: nil, night: !dusk).strength, 0)
+            XCTAssertEqual(run.sample.ink(inArch: false, night: !dusk).strength, 0)
             XCTAssertFalse(run.scene.stars.isEmpty)
             for star in run.scene.stars { XCTAssertEqual(run.sample.visibility(of: star), dusk ? 0 : 1) }
             run.advance(to: 195)
@@ -1198,9 +1196,10 @@ final class CrownTests: XCTestCase {
             XCTAssertEqual(sample.light.sky.map(\.r), reference.sky.map(\.r))
             XCTAssertEqual(sample.light.stars, reference.stars)
             XCTAssertEqual(sample.light.ink, reference.ink)
+            XCTAssertEqual(sample.light.archInk, reference.archInk)
             XCTAssertGreaterThan(sample.light.gild, 0)
             XCTAssertGreaterThan(sample.light.glow, 0)
-            XCTAssertEqual(sample.ink(at: 0.5, night: !dusk).strength, 1)
+            XCTAssertEqual(sample.ink(inArch: true, night: !dusk).strength, 1)
             run.advance(to: 6900)
             XCTAssertEqual(run.sample.ms, 6900)
             run.advance(to: 15_500)
@@ -1212,18 +1211,26 @@ final class CrownTests: XCTestCase {
         }
     }
 
-    func testTheInkPassesThroughIntermediateColoursOverBothPalettes() throws {
+    func testArchAndWallInkFollowTheirSharedTintsOverBothPalettes() throws {
         for dusk in [true, false] {
             let run = try play(dusk: dusk)
             var page = Set<Color>(), sky = Set<Color>()
             for ms in stride(from: 0.0, through: run.duration, by: 32) {
                 run.advance(to: 100 + ms)
                 let sample = run.sample
-                page.insert(sample.ink(at: nil, night: false).color)
-                sky.insert(sample.ink(at: 0.5, night: false).color)
-                if sample.light.ink > 0 && sample.light.ink < 1 {
-                    XCTAssertEqual(sample.ink(at: nil, night: true).strength, 1)
-                    XCTAssertEqual(sample.ink(at: nil, night: false).strength, 1)
+                let wall = sample.ink(inArch: false, night: false)
+                let arch = sample.ink(inArch: true, night: false)
+                page.insert(wall.color)
+                sky.insert(arch.color)
+                for (inArch, share) in [(false, sample.light.ink), (true, sample.light.archInk)] {
+                    let t = Double(share)
+                    let expected = Color(rgb: 255 - 229 * t, 249 - 232 * t, 234 - 202 * t, 1)
+                    for night in [true, false] {
+                        let ink = sample.ink(inArch: inArch, night: night)
+                        XCTAssertEqual(ink.color, expected)
+                        XCTAssertEqual(ink.shadow, 1.5 * min(t, 1 - t), accuracy: 0.000001)
+                        if t > 0 && t < 1 { XCTAssertEqual(ink.strength, 1) }
+                    }
                 }
             }
             XCTAssertGreaterThan(page.count, 3)
@@ -1259,21 +1266,71 @@ final class CrownTests: XCTestCase {
             let marked = dawn.scene.stars
             XCTAssertEqual(marked.map { $0.mark.center }, stars.map { $0.mark.center })
             XCTAssertEqual(marked.filter { $0.mark.epiphany }.count, 1)
-            let single = try XCTUnwrap(marked.first { $0.single })
-            XCTAssertTrue(single.mark.epiphany)
-            XCTAssertEqual(distance(single), try XCTUnwrap(marked.map(distance).min()))
-            let end = single.mark.center.y + 1.65 * single.mark.size
-            XCTAssertEqual(single.mark.path.boundingRect.maxY, end, accuracy: 0.01)
+            XCTAssertEqual(marked.map(\.single), stars.map(\.single))
+            let nearest = try XCTUnwrap(marked.first { $0.mark.epiphany })
+            XCTAssertEqual(distance(nearest), try XCTUnwrap(marked.map(distance).min()))
+            let end = nearest.mark.center.y + 1.65 * nearest.mark.size
+            XCTAssertEqual(nearest.mark.path.boundingRect.maxY, end, accuracy: 0.01)
             let reserve = Sky.starReserve([], width: 358, crown: 40, top: 20)
             let still = SkyStar.placed(.phone, width: 358, band: 330, first: false, reserve: reserve, epiphanyCentre: centre)
             XCTAssertEqual(still.map { $0.path.boundingRect }, marked.map { $0.mark.path.boundingRect })
             dawn.advance(to: 12_400)
-            XCTAssertGreaterThan(dawn.sample.visibility(of: single), 0)
-            for star in marked where !star.single { XCTAssertEqual(dawn.sample.visibility(of: star), 0) }
+            XCTAssertGreaterThan(dawn.sample.visibility(of: nearest), 0)
+            for star in marked where !star.mark.epiphany { XCTAssertEqual(dawn.sample.visibility(of: star), 0) }
+            // With no other star in view, the nearest is also the brightest.
+            let lone = try XCTUnwrap(CrownStar.field([nearest.mark], height: 330).first)
+            XCTAssertTrue(lone.single)
+            XCTAssertEqual(dawn.sample.visibility(of: lone), Double(dawn.sample.light.epiphany))
         }
         plain.advance(to: 12_400)
         XCTAssertEqual(plain.sample.visibility(of: brightest), 0)
         XCTAssertFalse(epiphanyStar(month: 1, day: 14))
+    }
+
+    func testEpiphanyExtendsTheExistingRayOfATiltedStar() throws {
+        let arch = Arch.taller
+        let width: CGFloat = 320
+        let field = SkyStar.of(arch)
+        let tilted = try XCTUnwrap(field.first { star in
+            let ys = stride(from: 1, to: star.outline.count, by: 2)
+            guard let tip = ys.max(by: { star.outline[$0] < star.outline[$1] }) else { return false }
+            return abs(star.outline[tip - 1]) > 0.01
+        })
+        let centre = CGPoint(x: tilted.x * width, y: tilted.y * width)
+        let stars = SkyStar.placed(arch, width: width, band: 900, first: true, reserve: [], epiphanyCentre: centre)
+        let marked = try XCTUnwrap(stars.first { $0.epiphany })
+        XCTAssertEqual(marked.center, centre)
+        var vertices: [CGPoint] = []
+        marked.path.forEach { element in
+            switch element {
+            case .move(to: let point), .line(to: let point): vertices.append(point)
+            default: break
+            }
+        }
+        XCTAssertEqual(vertices.count, tilted.outline.count / 2)
+        let tip = try XCTUnwrap(vertices.indices.max { vertices[$0].y < vertices[$1].y })
+        for (i, point) in vertices.enumerated() {
+            let x = tilted.outline[2 * i], y = tilted.outline[2 * i + 1]
+            let scale: CGFloat = i == tip ? 1.14 * 1.65 * tilted.r / y : 1.14
+            XCTAssertEqual(point.x, centre.x + x * scale, accuracy: 0.001)
+            XCTAssertEqual(point.y, centre.y + y * scale, accuracy: 0.001)
+        }
+    }
+
+    func testEpiphanyKeepsDuskAndEveryOtherStarsTiming() throws {
+        for dusk in [true, false] {
+            let plain = try play(dusk: dusk, month: 1, day: 5)
+            let feast = try play(dusk: dusk, month: 1, day: 6)
+            for ms in [0.0, 4600, 7900, 10_000, 11_800, 12_300, 13_000, 14_400] {
+                plain.advance(to: ms + 100)
+                feast.advance(to: ms + 100)
+                for (star, marked) in zip(plain.scene.stars, feast.scene.stars) {
+                    let normal = plain.sample.visibility(of: star)
+                    let extra = !dusk && marked.mark.epiphany ? Double(feast.sample.light.epiphany) : 0
+                    XCTAssertEqual(feast.sample.visibility(of: marked), max(normal, extra))
+                }
+            }
+        }
     }
 
     func testDisplayedSeasonTintsTheSkyWithoutChangingTheClock() throws {

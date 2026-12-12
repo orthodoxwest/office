@@ -6,6 +6,7 @@ import android.view.accessibility.AccessibilityManager
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -14,27 +15,30 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.withSaveLayer
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.IntSize
 import java.time.LocalDate
+import kotlin.math.abs
 import kotlin.math.pow
 import kotlin.math.sin
 import kotlinx.coroutines.CoroutineScope
@@ -49,9 +53,7 @@ import org.orthodoxwest.office.core.twilightFrame
 val LocalCrown = staticCompositionLocalOf<Crown?> { null }
 internal val LocalCrownStage = staticCompositionLocalOf<Crown?> { null }
 
-internal class CrownHead(val date: LocalDate, val settled: Boolean = false) {
-    var origin = Offset.Zero
-    var band = 0f
+internal class CrownHead(val date: LocalDate, val settled: Boolean = false, val color: String = "") {
     var black = false
     var picking = false
     var tapBox = Rect.Zero
@@ -130,7 +132,7 @@ class Crown internal constructor(private val scope: CoroutineScope) {
         val next = next()
         val h = head
         val scale = animationScale()
-        if (scale <= 0f || preferPlain() || h == null || h.black || h.picking || h.band <= 0f || rootSize == IntSize.Zero) {
+        if (scale <= 0f || preferPlain() || h == null || h.black || h.picking || h.tapBox.isEmpty || rootSize == IntSize.Zero) {
             plain(next)
             return
         }
@@ -225,44 +227,46 @@ internal fun CrownHeadEffect(crown: Crown?, head: CrownHead?) {
 
 private fun CrownRgb.color() = Color(r.toInt(), g.toInt(), b.toInt())
 
-private fun CrownRgb.brightness() = 0.2126f * r.toInt() + 0.7152f * g.toInt() + 0.0722f * b.toInt()
-
-private inline fun <T> List<T>.atHeight(y: Float, value: (T) -> Float): Float {
-    val f = y.coerceIn(0f, 1f) * lastIndex
-    val i = f.toInt().coerceAtMost(lastIndex - 1)
-    val a = value(this[i])
-    return a + (value(this[i + 1]) - a) * (f - i)
+/** All words inside the arch turn together. The tint covers the palette change, then
+ * recedes to reveal the original colours of the lettering. */
+internal fun TwilightFrame.inkTint(sky: Boolean, night: Boolean): Color {
+    val darkInk = if (sky) archInk else ink
+    val paletteInk = if (night) 0f else 1f
+    val strength = if (darkInk != paletteInk) 1f else {
+        val middle = 1f - abs(2f * daylight - 1f)
+        maxOf(if (sky) opacity else 0f, middle * 1.6f).coerceIn(0f, 1f)
+    }
+    return mix(Color(0xFF1A1120), Color(0xFFFFF9EA), darkInk).copy(alpha = strength)
 }
 
-/**
- * Keep the live glyphs sharp at their original size and position. Where the sky differs from
- * the rest of the room, a line follows the light behind that line. The tint covers the switch
- * of the underlying palette, then recedes to reveal each line's own pigment.
- */
+internal fun TwilightFrame.inkShadow(sky: Boolean): Float {
+    val darkInk = if (sky) archInk else ink
+    return 0.75f * (1f - abs(2f * darkInk - 1f))
+}
+
 @Composable
 internal fun Modifier.crownInk(sky: Boolean = false): Modifier {
     val p = LocalCrownStage.current?.play ?: return this
     val night = LocalPalette.current.dark
-    var y by remember(p) { mutableStateOf(0.5f) }
-    val placed = if (sky) onGloballyPositioned {
-        val h = p.head
-        if (h.band > 0f) y = (it.positionInRoot().y + it.size.height / 2f - h.origin.y) / h.band
-    } else this
-    return placed.graphicsLayer {
-        val frame = p.frame
-        val darkInk = if (sky) {
-            val base = 40f + 200f * frame.daylight
-            val local = frame.sky.atHeight(y) { it.brightness() }
-            val brightness = base + frame.opacity * (local - base)
-            ((brightness - 114f) / 12f).coerceIn(0f, 1f)
-        } else frame.ink
-        val tint = mix(Color(0xFF1A1120), Color(0xFFFFF9EA), darkInk)
-        val paletteInk = if (night) 0f else 1f
-        val blend = if (darkInk != paletteInk) 1f else {
-            val middle = 1f - kotlin.math.abs(2f * frame.daylight - 1f)
-            maxOf(if (sky) frame.opacity else 0f, middle * 1.6f).coerceIn(0f, 1f)
+    val shadow by remember(p, sky) { derivedStateOf { p.frame.inkShadow(sky) } }
+    return drawWithCache {
+        val bounds = Rect(Offset.Zero, size)
+        val impression = Paint().apply { colorFilter = ColorFilter.tint(Color.Black, BlendMode.SrcIn) }
+        onDrawWithContent {
+            // Only while the ink crosses the middle greys, draw its existing layer again
+            // one dp lower. Keep the impression outside the tint and text layout.
+            val opacity = shadow
+            if (opacity > 0f) {
+                impression.alpha = opacity
+                translate(top = density) {
+                    drawContext.canvas.withSaveLayer(bounds, impression) { this@onDrawWithContent.drawContent() }
+                }
+            }
+            drawContent()
         }
-        colorFilter = if (blend > 0f) ColorFilter.tint(tint.copy(alpha = blend), BlendMode.SrcAtop) else null
+    }.graphicsLayer {
+        val tint = p.frame.inkTint(sky, night)
+        colorFilter = if (tint.alpha > 0f) ColorFilter.tint(tint, BlendMode.SrcAtop) else null
     }
 }
 
@@ -294,6 +298,9 @@ internal fun DrawScope.gild(frame: TwilightFrame, line: Path, gold: Ornament) {
 internal fun Play.starLight(index: Int, y: Float, brightness: Float, brightest: Boolean): Float {
     val f = frame
     if (brightest) return f.star
-    val base = f.stars.atHeight(y) { it }.pow(1.35f - 0.7f * brightness)
+    val height = y.coerceIn(0f, 1f) * f.stars.lastIndex
+    val i = height.toInt().coerceAtMost(f.stars.lastIndex - 1)
+    val local = f.stars[i] + (f.stars[i + 1] - f.stars[i]) * (height - i)
+    val base = local.pow(1.35f - 0.7f * brightness)
     return if (brightness < 0.5f) base else base * (1f - f.shimmer * (0.5f + 0.5f * sin(elapsed * 0.002f + index * 2.4f)))
 }

@@ -953,9 +953,11 @@ mod tests {
                 assert!(data.contains(&format!(",[{},", frame.duration)));
                 let row = data.split_once(",[7000,").unwrap().1.split(']').next().unwrap();
                 let values: Vec<u32> = row.split(',').map(|s| s.parse().unwrap()).collect();
-                assert_eq!(values.len(), 45);
+                assert_eq!(values.len(), 47);
                 assert_eq!(values[3], (1000. * frame.ink).round() as u32);
-                assert_eq!(values[18..], frame.sky.into_iter().flatten().map(u32::from).collect::<Vec<_>>());
+                assert_eq!(values[9], (1000. * frame.arch_ink).round() as u32);
+                assert_eq!(values[10], (1000. * frame.epiphany).round() as u32);
+                assert_eq!(values[20..], frame.sky.into_iter().flatten().map(u32::from).collect::<Vec<_>>());
             }
         }
     }

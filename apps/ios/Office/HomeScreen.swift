@@ -610,16 +610,11 @@ private struct Frontispiece: View {
     private var muted: Color { night ? home.skyMuted : p.muted }
 
     var body: some View {
-        let day = dayColor(view.color, p)
         let desk = tier.desk
         let side = m.px(tier.side)
         let home = self.home
         let black = view.color == "black"
         let first = view.firstClass
-        // The frontal: the day's colour inside the invitation's frame; on a white day gold by day
-        // and lime white by night on the sky, where the fillet is the one gold line; the lining
-        // thinned on a bare black day.
-        let frontal = black ? p.lining.opacity(0.8) : view.color == "white" ? (night ? home.limeWhite : p.goldLine) : day
         let comma = view.dateLabel.range(of: ", ")
         let heavy = tier.desk ? tier.heavy : view.commemorations.count > 1 || !view.isToday
         FrontispieceLayout(tier: tier, m: m, open: picking ? 1 : 0) {
@@ -697,7 +692,6 @@ private struct Frontispiece: View {
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityValue("Liturgical color: \(view.color)")
                 .accessibilityHint("Opens the ordo")
-                .crownInk("w-date")
                 // The day's feast leads to its page, underlined as the web's `.feast-link`.
                 Group {
                     if view.feastId.isEmpty {
@@ -718,14 +712,12 @@ private struct Frontispiece: View {
                 }
                 .foregroundStyle(p.accent)
                 .reserved("feast")
-                .crownInk("w-feast")
                 .frame(maxWidth: m.px(tier.feastMeasure(heavy: heavy)))
                 .padding(.top, m.px(2))
                 if !view.octaveNote.isEmpty {
                     GlossMark(gloss: homeGlossesShared.octave, label: view.octaveNote, reaches: false) {
                         Text(view.octaveNote).type(tier.octave).foregroundStyle(muted).multilineTextAlignment(.center).reserved("octave")
                     }
-                    .crownInk("w-octave")
                 }
                 if !view.penitential.isEmpty {
                     HStack(spacing: m.px(9.6)) {
@@ -740,7 +732,6 @@ private struct Frontispiece: View {
                             }
                         }
                     }
-                    .crownInk("w-fast")
                     .padding(.top, m.px(desk && tier.heavy ? 0 : 12))
                 }
                 if !view.commemorations.isEmpty {
@@ -763,10 +754,10 @@ private struct Frontispiece: View {
                             }
                         }
                     }
-                    .crownInk("w-also")
                     .padding(.top, m.px(8))
                 }
             }
+            .crownInk(inArch: true)
             .padding(.horizontal, m.px(tier.dayClear))
             .frame(maxWidth: .infinity)
             // The day's versicle, when the head has the height to spare for it: the layout
@@ -778,7 +769,7 @@ private struct Frontispiece: View {
                         versicleLine("℟.", view.response, style).reserved("response")
                     }
                     .frame(maxWidth: m.px(tier.versicleMeasure))
-                    .crownInk("w-versicle")
+                    .crownInk(inArch: true)
                     .padding(.top, m.px(12))
                 }
                 Color.clear.frame(height: 0)
@@ -796,7 +787,7 @@ private struct Frontispiece: View {
                     }
                     .buttonStyle(Quiet())
                     .accessibilityLabel("Go to today")
-                    .crownInk("w-today")
+                    .crownInk(inArch: true)
                 }
             }
             .frame(maxWidth: .infinity)
@@ -814,16 +805,15 @@ private struct Frontispiece: View {
                     // keeps one shape whichever hour is now; the niche glosses every hour in its table,
                     // and under the invitation only an eve's "First Vespers of …" (#959).
                     PrayNow(label: lit.label, words: now?.words ?? 1, style: tier.pray, pad: tier.prayPad, padBottom: tier.prayPadBottom,
-                             compact: tier.shortScreen, frontal: frontal, wash: black ? .clear : home.tabletWash, lifted: night ? home.liningLifted : nil,
+                             compact: tier.shortScreen, color: view.color, settled: settled, lifted: night ? home.liningLifted : nil,
                              gloss: tier.desk && !lit.eve ? "" : lit.note, glossSize: tier.prayGloss, glossInk: home.nowGloss,
                              // The hour now, once prayed, on its own day (Compline after midnight is
                              // yesterday's), as the web's `.pray-now.is-prayed`.
                              prayed: view.isToday && lit.label == view.prayNowLabel && model.hoursPrayed(on: view.prayNowDate).contains(view.prayNowHour)) {
                         model.open(.hour(view.prayNowDate, view.prayNowHour))
                     }
-                    .crownInk()
                     .padding(.top, m.px(tier.bandGap))
-                    HourDirectory(current: lit.hour, light: now, prayed: model.hoursPrayed(on: date), tier: tier, now: titulusNow(p, season: view.ornament), home: home) { h in model.open(.hour(date, h)) }
+                    HourDirectory(current: lit.hour, light: now, prayed: model.hoursPrayed(on: date), tier: tier, now: titulusNow(p, season: view.ornament), home: home, settled: settled) { h in model.open(.hour(date, h)) }
                         .padding(.top, m.px(tier.prayGap))
                 }
             }
@@ -1144,8 +1134,9 @@ struct PrayNow: View {
     var padBottom: CGFloat? = nil
     /// In a phone's landscape niche, the 44pt tap height includes the padding.
     var compact = false
-    let frontal: Color
-    let wash: Color
+    /// About has the same tablet with a plain inner rule.
+    var color: String? = nil
+    var settled = false
     let lifted: Color?
     /// What the hour is ("Evening prayer"), under the words; empty for none.
     var gloss: String = ""
@@ -1162,12 +1153,15 @@ struct PrayNow: View {
             VStack(spacing: m.px(1.3)) {
                 Text(label).type(style.tracked(style.size * 0.012))
                     .foregroundStyle(lifted ?? (p.dark ? p.lining : p.titulus))
+                    .crownInk()
                     // Taking no room, so the tablet keeps its height and still opens the hour.
                     .overlay(alignment: .topTrailing) {
                         if prayed {
-                            PaintedMark(.cross, size: m.px(style.size * 0.42), color: p.gold)
-                                .offset(x: m.px(style.size * 0.6), y: m.px(style.size * 0.18))
-                                .accessibilityHidden(true)
+                            CrownPaint { palette, _ in
+                                PaintedMark(.cross, size: m.px(style.size * 0.42), color: palette.gold)
+                            }
+                            .offset(x: m.px(style.size * 0.6), y: m.px(style.size * 0.18))
+                            .accessibilityHidden(true)
                         }
                     }
                 if !gloss.isEmpty {
@@ -1177,6 +1171,7 @@ struct PrayNow: View {
                         .foregroundStyle(glossInk)
                         .lineLimit(1)
                         .truncationMode(.tail)
+                        .crownInk()
                 }
             }
             .opacity(words)
@@ -1188,11 +1183,7 @@ struct PrayNow: View {
             .frame(minHeight: 44)
         }
         .accessibilityValue(prayed ? "prayed" : "")
-        .buttonStyle(Tablet(
-            frontal: frontal, wash: wash, lining: p.lining, accent: p.accent,
-            // The wash half as deep again (`--tablet-wash-pressed`): ochre by day, moonlit blue by night.
-            deeper: p.dark ? Color(rgb: 132, 160, 204, 0.2) : ochre.opacity(0.29)
-        ))
+        .buttonStyle(Tablet(color: color, settled: settled))
     }
 }
 
@@ -1202,31 +1193,42 @@ struct PrayNow: View {
  * go back over Tempo's touch; the outer lining stands, and nothing scales.
  */
 private struct Tablet: ButtonStyle {
-    let frontal: Color
-    let wash: Color
-    let lining: Color
-    let accent: Color
-    let deeper: Color
+    let color: String?
+    let settled: Bool
+
+    private func frontal(_ p: Palette) -> Color {
+        guard let color else { return p.lining }
+        if color == "black" { return p.lining.opacity(0.8) }
+        if color == "white" { return p.dark ? HomeInk.of(p).limeWhite : p.goldLine }
+        return dayColor(color, p)
+    }
 
     func makeBody(configuration: Configuration) -> some View {
         let held = configuration.isPressed
         return configuration.label
             .background {
                 if let tablet = UIImage(named: "tablet.png") {
-                    ZStack {
-                        Image(uiImage: tablet).renderingMode(.template).resizable().foregroundStyle(wash).opacity(held ? 0 : 1)
-                        Image(uiImage: tablet).renderingMode(.template).resizable().foregroundStyle(deeper).opacity(held ? 1 : 0)
+                    CrownPaint { p, _ in
+                        let wash = color == "black" ? Color.clear : HomeInk.of(p, settled: settled).tabletWash
+                        let deeper = p.dark ? Color(rgb: 132, 160, 204, 0.2) : ochre.opacity(0.29)
+                        ZStack {
+                            Image(uiImage: tablet).renderingMode(.template).resizable().foregroundStyle(wash).opacity(held ? 0 : 1)
+                            Image(uiImage: tablet).renderingMode(.template).resizable().foregroundStyle(deeper).opacity(held ? 1 : 0)
+                        }
                     }
                     .padding(1)
                     .accessibilityHidden(true)
                 }
             }
             .overlay {
-                ZStack {
-                    Canvas { ctx, size in invitationRules(ctx, size, lining: lining, frontal: frontal) }
-                    // The inner rule in the accent, over the day's.
-                    Canvas { ctx, size in invitationRules(ctx, size, lining: .clear, frontal: accent, share: 1) }
-                        .opacity(held ? 1 : 0)
+                CrownPaint { p, _ in
+                    let inner = frontal(p)
+                    ZStack {
+                        Canvas { ctx, size in invitationRules(ctx, size, lining: p.lining, frontal: inner) }
+                        // The inner rule in the accent, over the day's.
+                        Canvas { ctx, size in invitationRules(ctx, size, lining: .clear, frontal: p.accent, share: 1) }
+                            .opacity(held ? 1 : 0)
+                    }
                 }
                 .allowsHitTesting(false)
             }
@@ -1254,9 +1256,9 @@ private struct HourDirectory: View {
     let tier: HomeTier
     let now: Color
     let home: HomeInk
+    let settled: Bool
     let open: (String) -> Void
     @Environment(\.palette) private var p
-    @Environment(\.ornament) private var o
     @Environment(\.metrics) private var m
 
     var body: some View {
@@ -1276,7 +1278,7 @@ private struct HourDirectory: View {
             ForEach(Array(periods.enumerated()), id: \.offset) { i, row in
                 Group {
                     if tier.list && !layout.single {
-                        HourList(period: row.period, label: row.label, hours: row.hours, current: current, light: light, prayed: prayed, tier: tier, now: now, home: home, labelStyle: label, labelInk: labelInk, open: open)
+                        HourList(period: row.period, label: row.label, hours: row.hours, current: current, light: light, prayed: prayed, tier: tier, now: now, home: home, settled: settled, labelStyle: label, labelInk: labelInk, open: open)
                     } else {
                         band {
                             periodHead(row.period, row.label, row.hours, label: label, labelInk: labelInk, width: labelWidth, above: layout.above)
@@ -1293,7 +1295,7 @@ private struct HourDirectory: View {
             // The Night last, after the evening: Matins alone and centred in its band, coming soon.
             Group {
                 if tier.list && !layout.single {
-                    HourList(period: .night, label: night.label, hours: [night.hour], current: current, light: light, prayed: prayed, tier: tier, now: now, home: home, labelStyle: label, labelInk: labelInk, night: night, open: open)
+                    HourList(period: .night, label: night.label, hours: [night.hour], current: current, light: light, prayed: prayed, tier: tier, now: now, home: home, settled: settled, labelStyle: label, labelInk: labelInk, night: night, open: open)
                 } else {
                     band {
                         periodHead(.night, night.label, [night.hour], label: label, labelInk: labelInk, width: labelWidth, above: layout.above, night: true)
@@ -1306,8 +1308,10 @@ private struct HourDirectory: View {
         }
         .padding(.bottom, 1)
         .overlay(alignment: .bottom) {
-            Canvas { ctx, size in
-                ctx.fill(ruledLine(0, size.height - 0.5, size.width, size.height - 0.5, 1.3, seed: 32), with: .color(p.lining.opacity(0.78)))
+            CrownPaint { palette, _ in
+                Canvas { ctx, size in
+                    ctx.fill(ruledLine(0, size.height - 0.5, size.width, size.height - 0.5, 1.3, seed: 32), with: .color(palette.lining.opacity(0.78)))
+                }
             }
             .frame(height: 2)
             .allowsHitTesting(false)
@@ -1324,9 +1328,11 @@ private struct HourDirectory: View {
         let tight = night && (tier.shortPhone || tier.desk)
         let stack = beside ? AnyLayout(HStackLayout(spacing: m.px(above ? 6.4 : 4.8))) : AnyLayout(VStackLayout(spacing: m.px(2)))
         return stack {
-            PeriodIcon(period: period, color: o.flat, alpha: periodSignAlpha(hours, current))
-                .scaleEffect(tier.desk ? 1.12 : 1.1)
-            Text(text).type(tight ? label.sized(label.size, line: label.size * 1.2) : label).foregroundStyle(labelInk).lineLimit(1).fixedSize()
+            CrownPaint { _, gold in
+                PeriodIcon(period: period, color: gold.flat, alpha: periodSignAlpha(hours, current))
+            }
+            .scaleEffect(tier.desk ? 1.12 : 1.1)
+            Text(text).type(tight ? label.sized(label.size, line: label.size * 1.2) : label).foregroundStyle(labelInk).lineLimit(1).fixedSize().crownInk()
         }
         .padding(.vertical, m.px(beside ? 4 : tight ? 0 : 6))
         .padding(.leading, m.px(1.4))
@@ -1392,6 +1398,7 @@ private struct HourDirectory: View {
                 .padding(.vertical, stacked ? m.px(5.6) : 0)
             }
         }
+        .crownInk()
         .padding(.horizontal, m.px(2))
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .accessibilityElement(children: .ignore)
@@ -1416,11 +1423,12 @@ private struct HourDirectory: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
                     .opacity(light?.name(h) ?? 1)
+                    .crownInk()
                     // An hour prayed today withdraws to the muted ink, a small gilt cross
                     // at its shoulder, as the web's `.is-prayed`; the cross takes no width.
                     .overlay(alignment: .topTrailing) {
                         if done {
-                            PaintedMark(.cross, size: m.px(7), color: p.gold)
+                            CrownPaint { palette, _ in PaintedMark(.cross, size: m.px(7), color: palette.gold) }
                                 .offset(x: m.px(9), y: m.px(2))
                         }
                     }
@@ -1431,6 +1439,7 @@ private struct HourDirectory: View {
                     Text(gloss)
                         .type(TextStyle(size: tier.gloss, line: tier.gloss * 1.15, italic: true))
                         .foregroundStyle(glossInk(h, isNow))
+                        .crownInk()
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -1440,7 +1449,8 @@ private struct HourDirectory: View {
             // A gilt point before every hour but the first of its band.
             .overlay(alignment: .leading) {
                 if separated {
-                    Rectangle().fill(o.flat.opacity(0.7)).frame(width: 3.5, height: 3.5)
+                    CrownPaint { _, gold in gold.flat.opacity(0.7) }
+                        .frame(width: 3.5, height: 3.5)
                         .rotationEffect(.degrees(45))
                         .offset(x: -1.75)
                         .accessibilityHidden(true)
@@ -1450,16 +1460,19 @@ private struct HourDirectory: View {
         // The light rests on the hour that is now: a pool with no edge, at most 9.5rem across
         // (11rem in the niche). A finger lights any hour's pool (`Lit`).
         .buttonStyle(Lit(strength: p.dark ? 1 : 0.7, current: isNow, resting: pool) {
-            Canvas { ctx, size in
-                let r = min(size.width + (desk ? 12 : 8), desk ? 176 : 152) / 2
-                let ry = (size.height + (desk ? 8 : 4)) / 2
-                var pool = ctx
-                pool.translateBy(x: size.width / 2, y: size.height / 2)
-                pool.scaleBy(x: 1, y: ry / r)
-                pool.fill(
-                    Path(ellipseIn: CGRect(x: -r, y: -r, width: 2 * r, height: 2 * r)),
-                    with: .radialGradient(poolGradient(home.nowPool), center: .zero, startRadius: 0, endRadius: r)
-                )
+            CrownPaint { palette, _ in
+                let gradient = poolGradient(HomeInk.of(palette, settled: settled).nowPool)
+                Canvas { ctx, size in
+                    let r = min(size.width + (desk ? 12 : 8), desk ? 176 : 152) / 2
+                    let ry = (size.height + (desk ? 8 : 4)) / 2
+                    var pool = ctx
+                    pool.translateBy(x: size.width / 2, y: size.height / 2)
+                    pool.scaleBy(x: 1, y: ry / r)
+                    pool.fill(
+                        Path(ellipseIn: CGRect(x: -r, y: -r, width: 2 * r, height: 2 * r)),
+                        with: .radialGradient(gradient, center: .zero, startRadius: 0, endRadius: r)
+                    )
+                }
             }
             .padding(.horizontal, desk ? -12 : -8)
             .padding(.vertical, desk ? -8 : -4)
@@ -1490,20 +1503,23 @@ private struct HourList: View {
     let tier: HomeTier
     let now: Color
     let home: HomeInk
+    let settled: Bool
     let labelStyle: TextStyle
     let labelInk: Color
     /// The Night's band: its one hour, Matins, coming soon, in place of `hours`' lines.
     var night: HomeNightView? = nil
     let open: (String) -> Void
     @Environment(\.palette) private var p
-    @Environment(\.ornament) private var o
     @Environment(\.metrics) private var m
 
     var body: some View {
         HourListLayout(middle: m.px(tier.listMiddle)) {
             VStack(spacing: m.px(4)) {
-                PeriodIcon(period: period, color: o.flat, alpha: periodSignAlpha(hours, current)).scaleEffect(1.25)
-                Text(label).type(labelStyle).foregroundStyle(labelInk).lineLimit(1).fixedSize()
+                CrownPaint { _, gold in
+                    PeriodIcon(period: period, color: gold.flat, alpha: periodSignAlpha(hours, current))
+                }
+                .scaleEffect(1.25)
+                Text(label).type(labelStyle).foregroundStyle(labelInk).lineLimit(1).fixedSize().crownInk()
             }
             .padding(.trailing, m.px(22.4))
             .accessibilityElement(children: .ignore)
@@ -1531,13 +1547,16 @@ private struct HourList: View {
                 .foregroundStyle(p.muted)
                 .lineLimit(1)
                 .fixedSize()
+                .crownInk()
                 .frame(width: m.px(tier.listNameWidth), alignment: .leading)
             // The gilt point stands at the gloss's middle, as on the hours' lines.
-            Canvas { ctx, s in ctx.fill(lozenge(CGPoint(x: s.width / 2, y: s.height / 2), 1.75), with: .color(o.flat.opacity(0.7))) }
-                .frame(width: 5, height: 5)
-                .alignmentGuide(.firstTextBaseline) { d in d[VerticalAlignment.center] + m.px(tier.gloss * 0.3) }
-                .padding(.trailing, m.px(13.6))
-                .accessibilityHidden(true)
+            CrownPaint { _, gold in
+                Canvas { ctx, s in ctx.fill(lozenge(CGPoint(x: s.width / 2, y: s.height / 2), 1.75), with: .color(gold.flat.opacity(0.7))) }
+            }
+            .frame(width: 5, height: 5)
+            .alignmentGuide(.firstTextBaseline) { d in d[VerticalAlignment.center] + m.px(tier.gloss * 0.3) }
+            .padding(.trailing, m.px(13.6))
+            .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: m.px(1.6)) {
                 Text(night.gloss)
                     .type(TextStyle(size: tier.gloss, line: tier.gloss * 1.15, italic: true))
@@ -1546,6 +1565,7 @@ private struct HourList: View {
                     .fixedSize()
                 SoonMark(text: night.comingSoon, size: tier.soon, ink: p.muted)
             }
+            .crownInk()
             Spacer(minLength: 0)
         }
         .frame(minHeight: m.px(tier.row))
@@ -1567,22 +1587,27 @@ private struct HourList: View {
                     .lineLimit(1)
                     .fixedSize()
                     .opacity(light?.name(h) ?? 1)
+                    .crownInk()
                     .overlay(alignment: .topTrailing) {
                         if done {
-                            PaintedMark(.cross, size: m.px(7), color: p.gold).offset(x: m.px(9), y: m.px(2))
+                            CrownPaint { palette, _ in PaintedMark(.cross, size: m.px(7), color: palette.gold) }
+                                .offset(x: m.px(9), y: m.px(2))
                         }
                     }
                     .frame(width: m.px(tier.listNameWidth), alignment: .leading)
-                Canvas { ctx, s in ctx.fill(lozenge(CGPoint(x: s.width / 2, y: s.height / 2), 1.75), with: .color(o.flat.opacity(0.7))) }
-                    .frame(width: 5, height: 5)
-                    .alignmentGuide(.firstTextBaseline) { d in d[VerticalAlignment.center] + m.px(tier.gloss * 0.3) }
-                    .padding(.trailing, m.px(13.6))
-                    .accessibilityHidden(true)
+                CrownPaint { _, gold in
+                    Canvas { ctx, s in ctx.fill(lozenge(CGPoint(x: s.width / 2, y: s.height / 2), 1.75), with: .color(gold.flat.opacity(0.7))) }
+                }
+                .frame(width: 5, height: 5)
+                .alignmentGuide(.firstTextBaseline) { d in d[VerticalAlignment.center] + m.px(tier.gloss * 0.3) }
+                .padding(.trailing, m.px(13.6))
+                .accessibilityHidden(true)
                 Text(gloss)
                     .type(TextStyle(size: tier.gloss, line: tier.gloss * 1.15, italic: true))
                     .foregroundStyle(light?.ink(h, now: home.nowGloss, plain: p.muted) ?? (isNow ? home.nowGloss : p.muted))
                     .lineLimit(1)
                     .fixedSize()
+                    .crownInk()
                 Spacer(minLength: 0)
             }
             .frame(minHeight: max(44, m.px(tier.row)))
@@ -1591,16 +1616,19 @@ private struct HourList: View {
         // The pool of light under the hour that is now, from a little before its name; a finger
         // lights any hour's (`Lit`).
         .buttonStyle(Lit(strength: p.dark ? 1 : 0.7, current: isNow, resting: pool) {
-            Canvas { ctx, size in
-                let r = m.px(136)
-                let ry = size.height / 2
-                var pool = ctx
-                pool.translateBy(x: r - m.px(19.2), y: size.height / 2)
-                pool.scaleBy(x: 1, y: ry / r)
-                pool.fill(
-                    Path(ellipseIn: CGRect(x: -r, y: -r, width: 2 * r, height: 2 * r)),
-                    with: .radialGradient(poolGradient(home.nowPool), center: .zero, startRadius: 0, endRadius: r)
-                )
+            CrownPaint { palette, _ in
+                let gradient = poolGradient(HomeInk.of(palette, settled: settled).nowPool)
+                Canvas { ctx, size in
+                    let r = m.px(136)
+                    let ry = size.height / 2
+                    var pool = ctx
+                    pool.translateBy(x: r - m.px(19.2), y: size.height / 2)
+                    pool.scaleBy(x: 1, y: ry / r)
+                    pool.fill(
+                        Path(ellipseIn: CGRect(x: -r, y: -r, width: 2 * r, height: 2 * r)),
+                        with: .radialGradient(gradient, center: .zero, startRadius: 0, endRadius: r)
+                    )
+                }
             }
             .frame(width: m.px(272))
             .padding(.vertical, -3)
@@ -1634,27 +1662,26 @@ private struct HourListLayout: Layout {
     }
 }
 
-/// The ruled band of one period in home's table, `i` from the top: the rule above it (the frame's
-/// above the first, finer ones between), and its ink handed over in one move under the crown's play.
+/// The frame's upper rule over the first period and finer rules between the others.
 private struct HourBand: ViewModifier {
     let i: Int
-    @Environment(\.palette) private var p
 
     func body(content: Content) -> some View {
         content
             .fixedSize(horizontal: false, vertical: true)
             .padding(.top, 1)
             .overlay(alignment: .top) {
-                Canvas { ctx, size in
-                    let rule = i == 0
-                        ? ruledLine(0, 0.5, size.width, 0.5, 1.3, seed: 31)
-                        : ruledLine(0, 0.5, size.width, 0.5, 0.9, seed: UInt32(41 + i - 1))
-                    ctx.fill(rule, with: .color(p.lining.opacity(i == 0 ? 0.78 : 0.36)))
+                CrownPaint { palette, _ in
+                    Canvas { ctx, size in
+                        let rule = i == 0
+                            ? ruledLine(0, 0.5, size.width, 0.5, 1.3, seed: 31)
+                            : ruledLine(0, 0.5, size.width, 0.5, 0.9, seed: UInt32(41 + i - 1))
+                        ctx.fill(rule, with: .color(palette.lining.opacity(i == 0 ? 0.78 : 0.36)))
+                    }
                 }
                 .frame(height: 2)
                 .allowsHitTesting(false)
             }
-            .crownInk()
     }
 }
 

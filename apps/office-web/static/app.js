@@ -3423,7 +3423,7 @@ function plainClickOpensHere(e, link) {
         path.setAttribute("data-y", (y / band).toFixed(5));
         if (epiphany && crown) {
           var distance = Math.hypot(hr.left + x - c.left - c.width / 2, hr.top + y - c.top - c.height / 2);
-          if (!ray || distance < ray.distance) ray = { path: path, x: x, y: y, r: r, distance: distance };
+          if (!ray || distance < ray.distance) ray = { path: path, points: points, outline: outline, x: x, y: y, r: r, distance: distance };
         }
         path.setAttribute("data-r", r.toFixed(2));
         path.setAttribute("fill-opacity", first ? Math.min(1, star[3] + 0.25).toFixed(2) : String(star[3]));
@@ -3431,14 +3431,16 @@ function plainClickOpensHere(e, link) {
         count += 1;
       });
       if (ray) {
-        // A still, tapered extension on the existing star. Keep its ordinary
-        // outline, field position, leaf and opacity, even during the last fade.
-        var half = Math.max(0.3, 0.075 * ray.r);
-        var from = ray.y + 0.38 * ray.r;
-        var tip = ray.y + 1.65 * ray.r;
+        // Extend the downward point along its own slope. Some of the little
+        // four-point stars are tilted, so a vertical stroke would fork the ray.
+        var tip = 1;
+        for (var j = 3; j < ray.outline.length; j += 2) {
+          if (ray.outline[j] > ray.outline[tip]) tip = j;
+        }
+        var reach = 1.65 * ray.r;
+        ray.points[(tip - 1) / 2] = (ray.x + reach * ray.outline[tip - 1] / ray.outline[tip]).toFixed(2) + "," + (ray.y + reach).toFixed(2);
         ray.path.setAttribute("data-epiphany", "");
-        ray.path.setAttribute("d", ray.path.getAttribute("d") +
-          "M" + (ray.x - half) + "," + from + "L" + (ray.x + half) + "," + from + "L" + ray.x + "," + tip + "Z");
+        ray.path.setAttribute("d", "M" + ray.points.join("L") + "Z");
       }
       svg.appendChild(cardSpace);
       starHost.appendChild(svg);
@@ -4558,12 +4560,12 @@ function plainClickOpensHere(e, link) {
         opacity: values[1] / 1000, glow: values[2] / 1000, daylight: values[3] / 1000,
         ink: values[4] / 1000, gild: values[5] / 1000, glint: values[6] / 1000,
         press: values[7] / 1000, star: values[8] / 1000, shimmer: values[9] / 1000,
-        stars: values.slice(10, 19).map(function (x) { return x / 1000; }),
-        sky: [], light: [],
+        archInk: values[10] / 1000, epiphany: values[11] / 1000,
+        stars: values.slice(12, 21).map(function (x) { return x / 1000; }),
+        sky: [],
       };
-      for (var i = 19; i < values.length; i += 3) {
+      for (var i = 21; i < values.length; i += 3) {
         f.sky.push("rgb(" + values.slice(i, i + 3).join(",") + ")");
-        f.light.push(0.2126 * values[i] + 0.7152 * values[i + 1] + 0.0722 * values[i + 2]);
       }
       return f;
     }
@@ -4654,7 +4656,8 @@ function plainClickOpensHere(e, link) {
         if (!bright || s.r > bright.r || (s.r === bright.r && (s.y < bright.y || (s.y === bright.y && s.x < bright.x)))) bright = s;
         return s;
       });
-      p.featured = p.field.find(function (s) { return s.path.hasAttribute("data-epiphany"); }) || bright;
+      p.featured = bright;
+      p.epiphany = p.field.find(function (s) { return s.path.hasAttribute("data-epiphany"); });
       p.field.forEach(function (s) { s.size = (s.r - faint) / Math.max(0.001, bright.r - faint); });
       Array.from(stars.querySelectorAll("stop")).forEach(function (stop, i) {
         if (p.leaf[i]) stop.style.stopColor = p.leaf[i];
@@ -4689,21 +4692,29 @@ function plainClickOpensHere(e, link) {
           alpha = Math.pow(local(f.stars, s.y), 1.35 - 0.7 * s.size);
           if (s.size >= 0.5) alpha *= 1 - f.shimmer * (0.5 + 0.5 * Math.sin(ms * 0.002 + i * 2.4));
         }
+        if (s === p.epiphany) alpha = Math.max(alpha, f.epiphany);
         s.path.style.opacity = alpha.toFixed(4);
       });
-      // The sky changes first, one line at a time. Deepen the ink on the
-      // half-lit wall so the prayer links remain distinct in both looks.
+      // The words in the arch turn together. The prayer links below follow
+      // the plaster, which catches the morning light a little later.
+      var archInk = p.dusk ? 1 - f.archInk : f.archInk;
+      var lift = clamp((1 - Math.abs(2 * f.daylight - 1)) * 1.6);
+      var from = p.dusk ? "#1a1120" : "#fff9ea";
+      var to = p.dusk ? "#fff9ea" : "#1a1120";
       p.inks.forEach(function (word) {
-        var at = ink, lift = clamp((1 - Math.abs(2 * f.daylight - 1)) * 1.6);
-        if (word.y !== null) {
-          var light = mix(40 + 200 * f.daylight, local(f.light, word.y), f.opacity);
-          var day = clamp((light - 114) / 12);
-          at = p.dusk ? 1 - day : day;
-          lift = Math.max(f.opacity, lift);
+        var strength = word.arch ? Math.max(f.opacity, lift) : lift;
+        var at = word.arch ? archInk : ink;
+        var color = shade(shade(word.old, from, strength), shade(word.next, to, strength), at);
+        if (word.color !== color) {
+          word.el.style.color = color;
+          word.color = color;
         }
-        var from = p.dusk ? "#1a1120" : "#fff9ea";
-        var to = p.dusk ? "#fff9ea" : "#1a1120";
-        word.el.style.color = shade(shade(word.old, from, lift), shade(word.next, to, lift), at);
+        // Keep an impression just under the letters while their ink and
+        // the plaster pass through the same mid-tone.
+        var depth = 0.75 * (1 - Math.abs(2 * at - 1));
+        if (depth > 0) word.el.style.textShadow = "0 1px 0.8px rgba(0,0,0," + depth + ")";
+        else if (word.shaded) word.el.style.removeProperty("text-shadow");
+        word.shaded = depth > 0;
       });
       if (incoming !== p.material) {
         p.colors.forEach(function (item) { item.el.style.setProperty(item.key, shade(item.old, item.next, incoming)); });
@@ -4758,15 +4769,13 @@ function plainClickOpensHere(e, link) {
         rows: rows, index: 0, end: rows[rows.length - 1][0], layers: [], undo: [],
       };
       room(p);
-      var box = ground.getBoundingClientRect();
       var head = hero.querySelector(".home-day-head");
       var words = document.querySelectorAll(".site-header, .site-header a, .site-header summary, .from-feast, .home-day-head *, .home-prayer-card :is(a, h3, span), .home-date-nav summary, .home-day-meta *, footer, footer a");
       p.inks = Array.from(words).filter(function (el) {
         return el.getClientRects().length && !el.closest(".sr-only, h2, svg") &&
           Array.from(el.childNodes).some(function (n) { return n.nodeType === 3 && n.nodeValue.trim(); });
       }).map(function (el) {
-        var rect = el.getBoundingClientRect();
-        return { el: el, old: getComputedStyle(el).color, y: head.contains(el) ? (rect.top + rect.height / 2 - box.top) / box.height : null };
+        return { el: el, old: getComputedStyle(el).color, arch: head.contains(el) };
       });
       p.colors = [];
       function colors(el, keys) {
@@ -4789,7 +4798,11 @@ function plainClickOpensHere(e, link) {
       writeStoredTheme(choice);
       paintThemeChoice(choice, true);
       if (p.dusk) night();
-      p.inks.forEach(function (word) { word.next = getComputedStyle(word.el).color; keep(p, word.el, "color"); });
+      p.inks.forEach(function (word) {
+        word.next = getComputedStyle(word.el).color;
+        keep(p, word.el, "color");
+        keep(p, word.el, "text-shadow");
+      });
       p.colors.forEach(function (item) {
         item.next = getComputedStyle(item.el).getPropertyValue(item.key);
         keep(p, item.el, item.key);
