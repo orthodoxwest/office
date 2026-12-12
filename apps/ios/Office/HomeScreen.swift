@@ -113,7 +113,6 @@ struct HomeScreen: View {
                                     // The header's last 20pt are clear wall for the top of
                                     // the reveal. They stay outside the niche's zoom.
                                     .padding(.top, m.px(20) + zoomed.px(layout.air))
-                                    .id(homeCard)
                                 Spacer(minLength: 0)
                             }
                             .frame(minHeight: layout.fits ? nil : tall)
@@ -124,15 +123,13 @@ struct HomeScreen: View {
                         // Leave clear wall beyond the moulding at both ends. Whatever height
                         // home has beyond its own goes to the panel above the band.
                         let card = HomeTier.phoneCardWidth(screen: screen / m.layout, height: tall / m.layout)
-                        PhoneHome(height: tall, foot: m.px(20)) {
+                        PhoneHome(height: tall, foot: m.px(HomeTier.phoneFoot)) {
                             SiteHeader().crownInk("r-header")
                             Frontispiece(view: view, date: date, tier: HomeTier(screen: screen / m.layout, tall: tall / m.layout, card: card, dyn: m.type / m.layout), niche: nil, frames: crownFrames, rose: rose, settled: settled)
                                 .frame(width: m.px(card))
                                 .frame(maxWidth: .infinity)
                                 .padding(.top, m.px(22))
                         }
-                        // The card and the gutter under it, which "Change date" brings into view.
-                        .id(homeCard)
                     }
                 }
                 .revealing(scroll)
@@ -158,8 +155,8 @@ struct HomeScreen: View {
     }
 }
 
-/// The scroll id of home's card, whose foot "Change date" brings into view as the picker unfolds.
-private let homeCard = "home-card"
+/// The part of the calendar and foot brought into view when "Change date" opens.
+private let homePickerTarget = "home-picker-target"
 
 /// The niche's frame on the screen.
 private struct NicheFrameKey: PreferenceKey {
@@ -432,6 +429,16 @@ struct HomeTier {
     /// Keep the calendar at the reader's size even when a landscape niche is drawn at half scale.
     var pickerScale: CGFloat { max(1, 1 / zoom) }
 
+    /// Clear wall below the phone's card, included in its scroll target.
+    static let phoneFoot: CGFloat = 20
+
+    /// The target runs from the calendar's first controls to the foot. Limit it to one
+    /// viewport so a bottom-aligned scroll always leaves those controls visible.
+    /// The card's metrics include the niche zoom, but the viewport does not.
+    func pickerTargetHeight(toCardFoot: CGFloat, metrics m: Metrics) -> CGFloat {
+        min(m.px(tall / zoom), toCardFoot + (desk ? 0 : m.px(Self.phoneFoot)))
+    }
+
     /// At large Dynamic Type let each hour have its own line. Allow for "Compline" at 4.2em
     /// and its prayed cross, moving the period above its hours only if the margin no longer fits.
     func hourLayout(labelWidth: CGFloat) -> (single: Bool, above: Bool) {
@@ -515,7 +522,7 @@ private struct FrontispieceLayout: Layout {
     }
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        let (summary, facts, versicle, back, band, stage, hours, _) = measure(bounds.width, proposal, subviews)
+        let (summary, facts, versicle, back, band, stage, hours, height) = measure(bounds.width, proposal, subviews)
         let free = ProposedViewSize(width: bounds.width, height: nil)
         let pad = m.px(tier.headPad)
         let spare = summary - pad - facts - (versicle ?? 0) - back - m.px(tier.dayGap)
@@ -536,6 +543,10 @@ private struct FrontispieceLayout: Layout {
         subviews[6].place(at: CGPoint(x: bounds.minX, y: top + band), proposal: ProposedViewSize(width: bounds.width, height: hours))
         subviews[7].place(at: CGPoint(x: bounds.minX, y: top + band), proposal: ProposedViewSize(width: bounds.width, height: stage))
         subviews[8].place(at: CGPoint(x: bounds.minX, y: top + band + stage), proposal: free)
+        // This target takes no space of its own. It follows the stage through the opening
+        // animation without a second scroll when the day's marks arrive.
+        let target = tier.pickerTargetHeight(toCardFoot: height - summary - band, metrics: m)
+        subviews[9].place(at: CGPoint(x: bounds.minX, y: top + band), proposal: ProposedViewSize(width: bounds.width, height: target))
     }
 }
 
@@ -854,6 +865,10 @@ private struct Frontispiece: View {
                 .crownInk("r-meta")
                 .padding(.horizontal, tier.desk ? side : m.px(6))
                 .frame(maxWidth: .infinity)
+            Color.clear
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+                .id(homePickerTarget)
         }
         .coordinateSpace(name: "frontispiece")
         .crownFrame("card")
@@ -941,7 +956,7 @@ private struct Frontispiece: View {
         if reduceMotion {
             unfolded = opening
             picking.toggle()
-            if picking { reveal.alongside(homeCard) }
+            if picking { reveal.alongside(homePickerTarget) }
         } else if picking {
             withAnimation(folding) { picking = false } completion: {
                 // Opened again while it folded, it stays.
@@ -949,11 +964,10 @@ private struct Frontispiece: View {
             }
         } else {
             unfolded = true
-            // The page scrolls to the card's foot in the same transaction, so the stage turning to
-            // the calendar and the page rising to show it are one motion on one curve.
+            // The page rises to show the calendar on the same curve as the stage turns.
             withAnimation(unfolding) {
                 picking = true
-                reveal.alongside(homeCard)
+                reveal.alongside(homePickerTarget)
             }
         }
         if UIAccessibility.isVoiceOverRunning {

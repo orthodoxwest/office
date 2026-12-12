@@ -73,11 +73,9 @@
         {# No role=status here: intentional archive browsing should not
              announce on every load. Client-injected notices (midnight freeze)
              use a live region because those appear without a navigation. #}
-        {% if show_today %}
-        <p class="not-today-notice">
+        <p class="not-today-notice"{% if not show_today %} hidden{% endif %}>
           <a class="today-link not-today-link" href="{{ today_link|url }}">Go to today</a>
         </p>
-        {% endif %}
       </header>
     </section>
 
@@ -196,11 +194,17 @@
         var day = new Date(now.getTime());
         day.setDate(day.getDate() + entry[3]);
         var shown = card.getAttribute("data-date-slug");
-        // A server or cached date can be today on this device. Set the
-        // notice before fitting the head, not when the deferred script runs.
+        // The server or a cached copy may be on either side of the
+        // reader's midnight. Set the notice before measuring the head.
+        // Leave app.js to announce a later rollover with a live region.
         var today = slug(now);
         var notice = document.querySelector(".home-day-head .not-today-notice");
-        if (notice) notice.hidden = shown === today;
+        if (shown === today) {
+          notice.remove();
+        } else {
+          notice.hidden = false;
+          notice.querySelector("a").setAttribute("href", "/?date=" + today);
+        }
         var ours = shown === today || shown === slug(day);
         var href = null, label = "Open Lauds", hour = null;
         card.querySelectorAll(".home-hour-link").forEach(function (link) {
@@ -266,6 +270,7 @@
         // but must never push the hours down, even while app.js is in flight.
         var hero = card.closest(".home-hero");
         var versicle = hero.querySelector(".home-versicle");
+        versicle.dataset.fitted = "";
         var frame = 0;
         // Fitted with "Change date" shut, as Android's and iOS's are: open, the
         // head is held at its folded height (below) or giving it up, and a
@@ -276,7 +281,6 @@
           frame = 0;
           if (picker && picker.open) return;
           versicle.hidden = true;
-          versicle.dataset.fitted = "";
           var without = hero.getBoundingClientRect().height;
           versicle.hidden = false;
           versicle.hidden = hero.getBoundingClientRect().height > without + 0.5;

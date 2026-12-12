@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { testDate, openDatedPage, choosePreference, scrollHourBy } from "../helpers.js";
+import { testDate, openDatedPage, serverTodaySlug, choosePreference, scrollHourBy } from "../helpers.js";
 
 test("mobile navigation stays quiet until opened", { tag: "@webkit" }, async ({ page }) => {
   await openDatedPage(page, `/?date=${testDate}`);
@@ -1575,7 +1575,7 @@ for (const size of ["small", "default", "large"]) {
 // the invitation down for that first frame.
 test("home keeps the day and the invitation still while the script loads", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.clock.setFixedTime(new Date("2026-12-13T10:00:00-05:00"));
+  const serverDay = await serverTodaySlug(page);
   const positions = () => page.evaluate(async () => {
     await document.fonts.ready;
     return [".home-date-link", ".home-prayer-card h2", ".pray-now", ".home-hour-links"].map(selector => {
@@ -1583,14 +1583,20 @@ test("home keeps the day and the invitation still while the script loads", async
       return [y, height];
     });
   });
-  for (const date of ["2026-12-08", "2026-12-13"]) {
+  // The server's own day needs the recovery link when viewed from a
+  // different local date, including when that copy came from the cache.
+  const localDay = serverDay === "2026-12-13" ? "2026-12-14" : "2026-12-13";
+  for (const [date, today] of [["2026-12-08", "2026-12-13"], ["2026-12-13", "2026-12-13"], [serverDay, localDay]]) {
+    await page.clock.setFixedTime(new Date(`${today}T10:00:00-05:00`));
     let release;
     const ready = new Promise(resolve => { release = resolve; });
     await page.route("**/static/app.js*", async route => { await ready; await route.continue(); });
     await page.goto(`/?date=${date}`, { waitUntil: "commit" });
     await page.locator(".home-crown-tap").waitFor({ state: "attached" });
     const before = await positions();
+    const recovery = await page.locator(".not-today-notice a").evaluateAll(links => links.map(a => a.getAttribute("href")));
     release();
+    expect(recovery, date).toEqual(date === today ? [] : [`/?date=${today}`]);
     await page.waitForLoadState("load");
     await expect(page.locator(".home-hour-links.is-ruled")).toHaveCount(1);
     expect(await positions(), date).toEqual(before);

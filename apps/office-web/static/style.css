@@ -13423,21 +13423,21 @@ html:where(:has(> body.page-hour))::before {
    with a fast, a commemoration or an octave) closes up its title, so the
    niche keeps its height. */
 @media (min-width: 701px) {
-  .page-home .home-hero:is(:has(.penitential):has(.commemorations), :has(.not-today-notice):has(.commemorations, .octave-note, .penitential)) {
+  .page-home .home-hero:is(:has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden])):has(.commemorations, .octave-note, .penitential)) {
     --crown-top: 3.1rem;
     --crown-size: 2rem;
     --head-pad: 5.8rem;
   }
 
-  .page-home .home-hero:is(:has(.penitential):has(.commemorations), :has(.not-today-notice):has(.commemorations, .octave-note, .penitential)) :is(.feast, .penitential, .not-today-notice) {
+  .page-home .home-hero:is(:has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden])):has(.commemorations, .octave-note, .penitential)) :is(.feast, .penitential, .not-today-notice) {
     margin-top: 0;
   }
 
-  .page-home .home-hero:is(:has(.penitential):has(.commemorations), :has(.not-today-notice):has(.commemorations, .octave-note, .penitential)) .home-date-weekday {
+  .page-home .home-hero:is(:has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden])):has(.commemorations, .octave-note, .penitential)) .home-date-weekday {
     line-height: 1.4;
   }
 
-  .page-home .home-hero:is(:has(.penitential):has(.commemorations), :has(.not-today-notice):has(.commemorations, .octave-note, .penitential)) .home-day-head {
+  .page-home .home-hero:is(:has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden])):has(.commemorations, .octave-note, .penitential)) .home-day-head {
     gap: 0;
     margin-bottom: 0.6rem;
   }
@@ -13617,7 +13617,7 @@ html:where(:has(> body.page-hour))::before {
     --head-pad: 9rem;
   }
 
-  .page-home .home-hero:not(#x):is(:has(.penitential):has(.commemorations), :has(.not-today-notice):has(.commemorations, .octave-note, .penitential)) {
+  .page-home .home-hero:not(#x):is(:has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden])):has(.commemorations, .octave-note, .penitential)) {
     --crown-top: 3.9rem;
     --head-pad: 7.4rem;
   }

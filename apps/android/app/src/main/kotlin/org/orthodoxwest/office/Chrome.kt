@@ -829,19 +829,21 @@ fun Disclosure(
 }
 
 /**
- * A page's scroll that follows what opens on it, so the page rises to show `target`'s foot and
- * `margin` under it (home's turn to the calendar): `viewport` is the scroll's own box and `foot`
- * the height at its foot the system bars cover.
+ * Home follows the opening calendar to the foot of the card, stopping at the calendar's first
+ * controls if the whole turn won't fit. All distances are in screen pixels, even in a scaled niche.
  */
-class Follow(val scroll: ScrollState, val viewport: () -> LayoutCoordinates?, val foot: Float, val margin: Float) {
-    /** What the page brings into view, set where it is placed. */
+class Follow(val scroll: ScrollState, val viewport: () -> LayoutCoordinates?, val top: Float, val foot: Float, val margin: Float) {
     var target: LayoutCoordinates? = null
+    /** From the card's top to the calendar just below the inscription, set during placement. */
+    var pickerTop: Int = 0
 
-    /** How far the target's foot, and the margin under it, stand below what the screen shows. */
-    fun overflow(): Float {
+    /** Negative only when the calendar already starts above the visible area. */
+    fun shift(): Float {
         val view = viewport()?.takeIf { it.isAttached } ?: return 0f
         val placed = target?.takeIf { it.isAttached } ?: return 0f
-        return view.localBoundingBoxOf(placed, clipBounds = false).bottom + margin - (view.size.height - foot)
+        val bounds = view.localBoundingBoxOf(placed, clipBounds = false)
+        val over = bounds.bottom + margin - (view.size.height - foot)
+        return minOf(over.coerceAtLeast(0f), bounds.top + pickerTop - top)
     }
 }
 

@@ -82,6 +82,23 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(ReserveKey.words(["head": head, "date": date]), [date])
     }
 
+    func testHomePickerFollowsTheFootOnlyWhileItsFirstControlsFit() {
+        for size in TextSize.allCases {
+            let m = Metrics(textSize: size, dynamicType: .accessibility3)
+            let width = 844 / m.layout, height = 390 / m.layout
+            let niche = NicheLayout(width: width, height: height)
+            let wide = HomeTier(screen: width, tall: height, card: niche.card, dyn: m.type / m.layout, wide: niche)
+            // A zoomed niche still has the full 390pt viewport to show the calendar.
+            for span in [CGFloat(320), 389, 390, 391, 640] {
+                let target = wide.pickerTargetHeight(toCardFoot: span, metrics: m.zoomed(niche.zoom))
+                XCTAssertEqual(target, min(span, 390), accuracy: 0.001)
+            }
+            let phone = HomeTier(screen: height, tall: width, card: HomeTier.phoneCardWidth(screen: height, height: width))
+            XCTAssertEqual(phone.pickerTargetHeight(toCardFoot: 480, metrics: m), 480 + m.px(20), accuracy: 0.001)
+            XCTAssertEqual(phone.pickerTargetHeight(toCardFoot: 840, metrics: m), 844, accuracy: 0.001)
+        }
+    }
+
     func testHomeKeepsThePickerLegibleAndTheDayInsideTheArch() {
         for (width, height) in [(844, 390), (1024, 768), (834, 1194)] {
             let screen = CGFloat(width), tall = CGFloat(height)

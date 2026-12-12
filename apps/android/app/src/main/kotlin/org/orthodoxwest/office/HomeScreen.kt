@@ -95,6 +95,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.time.LocalDate
+import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.drop
@@ -183,7 +184,9 @@ fun HomeScreen(
         val scroll = rememberScrollState()
         val density = LocalDensity.current
         val foot = if (niche == null) 20.dp else Gutter
-        val follow = remember(scroll, density, bottom, foot) { Follow(scroll, { room }, with(density) { bottom.toPx() }, with(density) { foot.toPx() }) }
+        val follow = remember(scroll, density, top, bottom, foot) {
+            with(density) { Follow(scroll, { room }, top.toPx(), bottom.toPx(), foot.toPx()) }
+        }
         // The crown's play is made over a still of the screen: a scroll ends it at once.
         val crown = LocalCrown.current
         if (crown != null) LaunchedEffect(scroll, crown) { snapshotFlow { scroll.value }.drop(1).collect { crown.cut() } }
@@ -520,13 +523,15 @@ private fun Frontispiece(
         coroutineScope {
             launch { turn.animateTo(if (picking) 1f else 0f, tween(if (picking) UNFOLD_MS else FOLD_MS, easing = FastOutSlowInEasing)) }
             if (picking && follow != null) launch {
-                // Each frame, the page rises by as much as the card's foot has passed the screen's,
-                // to the frame after the turn settles.
+                // Follow the foot while the first controls are in view. At large type the hours
+                // may already start above the screen, so ease back to their top with the turn.
+                val initial = minOf(0f, follow.shift())
                 do {
                     val atRest = !turn.isRunning && turn.value >= 1f
                     withFrameNanos {}
-                    val by = follow.overflow()
-                    if (by > 0.5f) follow.scroll.scrollBy(by)
+                    val shift = follow.shift()
+                    val by = if (shift < 0f) minOf(0f, shift - initial * (1f - turn.value)) else shift
+                    if (abs(by) > 0.5f) follow.scroll.scrollBy(by)
                 } while (!atRest)
             }
         }
@@ -963,6 +968,7 @@ private fun Frontispiece(
         val chooserAlpha = ((turned - 0.23f) / 0.77f).coerceIn(0f, 1f)
         layout(width, height) {
             head?.band = summary.toFloat()
+            follow?.pickerTop = summary + band.height
             wall.place(0, 0)
             // The tap box stands on the roundel's foot, so the cross is where it always stood.
             mark.place((width - mark.width) / 2, (tier.crownTop + tier.crownSize + CrownFoot).roundToPx() - mark.height)
