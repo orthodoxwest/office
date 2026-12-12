@@ -1,5 +1,20 @@
 document.documentElement.classList.add("js");
 
+// The search's Clear, as in the apps. Keep the native affordance without
+// script. Clearing a query from the URL must not reset it to its old value.
+(function () {
+  var field = document.getElementById("find-q");
+  if (!field) return;
+  var clear = field.form.querySelector(".find-clear");
+  if (!clear) return;
+  clear.hidden = false;
+  clear.addEventListener("click", function () {
+    field.value = "";
+    field.focus();
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+})();
+
 // A feast's page leads back to the search; reached from one, back to that search,
 // with the words the reader typed, as the apps' back does.
 (function () {
@@ -2370,7 +2385,7 @@ function plainClickOpensHere(e, link) {
     WEEKDAY_NAMES.forEach(function (name) {
       var th = el("th");
       th.scope = "col";
-      var vis = el("span", "", name.charAt(0));
+      var vis = el("span", "", name.slice(0, 3));
       vis.setAttribute("aria-hidden", "true");
       th.appendChild(vis);
       th.appendChild(el("span", "sr-only", name));

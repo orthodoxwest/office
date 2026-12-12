@@ -859,6 +859,8 @@ private struct YearRow: View {
 
     private func row(open: Bool) -> some View {
         let quiet = y.kind == "monastic" || y.kind == "not-kept"
+        // A simple keeping can share the date line. Give larger type and notes their own line.
+        let compact = y.kind == "kept" && y.note.isEmpty && m.type <= m.layout * 1.2
         return HStack(alignment: .top, spacing: 0) {
             Rectangle().fill(titleColor(y.color, p)).frame(width: 3)
             Text(String(y.year)).type(Scale.body.sized(16, line: 24)).foregroundStyle(p.muted)
@@ -866,13 +868,17 @@ private struct YearRow: View {
                 .padding(.leading, m.px(10))
             VStack(alignment: .leading, spacing: 0) {
                 Text(y.dateLabel).type(Scale.body.sized(17.6, line: 24)).foregroundStyle(p.text)
-                if !y.usual { Text(y.label).type(TextStyle(size: 15.2, line: 21, italic: quiet)).foregroundStyle(keepingInk(y.kind, p)) }
+                if !y.usual && !compact { Text(y.label).type(TextStyle(size: 15.2, line: 21, italic: quiet)).foregroundStyle(keepingInk(y.kind, p)) }
                 if !y.note.isEmpty { Text(y.note).type(Scale.small.sized(13.8, line: 18)).foregroundStyle(p.muted) }
             }
             .multilineTextAlignment(.leading)
             .frame(maxWidth: .infinity, alignment: .leading)
+            if !y.usual && compact {
+                Text(y.label).type(Scale.body.sized(15.2, line: 24)).foregroundStyle(p.muted)
+                    .padding(.leading, m.px(8))
+            }
             if open {
-                Text("›").type(Scale.body.sized(16)).foregroundStyle(p.goldLine)
+                Text("›").type(Scale.body.sized(16)).foregroundStyle(p.gold)
                     .padding(.leading, m.px(8))
                     .frame(maxHeight: .infinity)
             }
@@ -941,7 +947,7 @@ private struct SearchField: View {
 
     var body: some View {
         HStack(spacing: m.px(10)) {
-            Magnifier(ink: p.goldLine)
+            Magnifier(ink: p.gold)
             TextField("", text: $text, prompt: Text(feastWordsShared.findPrompt).italic().foregroundColor(p.muted))
                 .type(Scale.body.sized(17, line: 24))
                 .foregroundStyle(p.text)
@@ -958,10 +964,11 @@ private struct SearchField: View {
             if !text.isEmpty {
                 Button {
                     text = ""
+                    focused = true
                     onQuery("")
                 } label: {
-                    Text("Clear").type(Scale.small.sized(15.2)).foregroundStyle(p.accent)
-                        .padding(.leading, m.px(12)).frame(minHeight: 44)
+                    Text("Clear").type(Scale.small.sized(15.2)).foregroundStyle(p.muted)
+                        .frame(minWidth: 44, minHeight: 44)
                 }
                 .buttonStyle(Quiet())
                 .accessibilityLabel("Clear the search")
@@ -995,7 +1002,7 @@ struct SearchEntry: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: m.px(10)) {
-                Magnifier(ink: p.goldLine)
+                Magnifier(ink: p.gold)
                 Text(feastWordsShared.findPrompt).type(TextStyle(size: 17, line: 24, italic: true)).foregroundStyle(p.muted)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }

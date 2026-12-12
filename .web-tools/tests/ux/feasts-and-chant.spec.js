@@ -1,6 +1,37 @@
 import { expect, test } from "@playwright/test";
 import { openDatedPage, choosePreference, scrollHourBy } from "../helpers.js";
 
+test("Clear returns to an empty search field without submitting the old query", { tag: "@webkit" }, async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.addInitScript(() => localStorage.setItem("office-text-size", "large"));
+  await page.goto("/calendar/2026/03");
+  const field = page.getByRole("searchbox");
+  const clear = page.getByRole("button", { name: "Clear the search" });
+  await expect(clear).toBeHidden();
+  await field.fill("Raphael");
+  await clear.click();
+  await expect(field).toBeFocused();
+  await expect(field).toHaveValue("");
+  await field.fill("Mary");
+  await field.press("Enter");
+  await expect(page).toHaveURL(/\/calendar\/find\?q=Mary$/);
+  await expect(field).toHaveValue("Mary");
+  await page.evaluate(() => document.fonts.ready);
+  const row = page.locator(".find-year:has(.is-kept)").first();
+  await expect(row).toBeVisible();
+  const date = await row.locator(".find-year-date").boundingBox();
+  const status = await row.locator(".find-year-status").boundingBox();
+  expect(status.x).toBeGreaterThan(date.x);
+  expect(status.y).toBeLessThan(date.y + date.height);
+  expect((await row.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await clear.focus();
+  await page.keyboard.press("Enter");
+  await expect(field).toHaveValue("");
+  await expect(field).toBeFocused();
+  await expect(clear).toBeHidden();
+});
+
 // Find's rank letters name the rank in the ordo marks' note, as the ordo's do,
 // rather than leaving it to a mouse's tooltip.
 test("a found feast's rank names itself in a note when tapped", async ({ page }) => {

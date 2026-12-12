@@ -357,6 +357,11 @@
   /* A small tonal step separates the frontispiece from the plaster. */
   --banner-bg: #f1e7da;
   --surface: #f6eddf;
+  /* The menu and wide Settings share the home panel's night plaster. */
+  --menu-apse:
+    linear-gradient(rgba(25, 36, 54, 0.5), rgba(25, 36, 54, 0.5)),
+    url("plaster-panel.jpg") center top / cover no-repeat,
+    #192436;
   --surface-edge: rgba(107, 58, 31, 0.12);
   --pressed-wash: rgba(107, 58, 31, 0.09);
   --material-highlight: rgba(255, 255, 255, 0.38);
@@ -724,11 +729,12 @@ summary:focus-visible {
 .pref-hint {
   grid-column: 1 / -1;
   margin: 0;
-  padding: 0.45rem 0.65rem 0.6rem;
+  padding: 0.45rem 0.35rem 0.6rem;
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-style: italic;
   line-height: 1.35;
+  text-wrap: pretty;
 }
 
 /* A button's name in its hint, upright in small caps as the button is in capitals. */
@@ -741,7 +747,7 @@ summary:focus-visible {
 .pref-label {
   display: flex;
   align-items: center;
-  padding-left: 0.65rem;
+  padding-left: 0.35rem;
   color: var(--muted);
   font-size: 0.66rem;
   letter-spacing: 0.08em;
@@ -808,9 +814,14 @@ summary:focus-visible {
   z-index: 50;
   top: calc(100% + 0.7rem + 1px + 0.35rem);
   right: max(var(--page-gutter), env(safe-area-inset-right));
-  width: 18rem;
+  width: 21rem;
   padding: 0.65rem;
-  background: var(--surface);
+  /* Leave the disclosure within reach on short screens. */
+  max-height: calc(100dvh - 5rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--menu-ground, var(--surface));
+  background-blend-mode: normal, soft-light, normal;
   border: 1px solid var(--border);
   border-top: 2px solid var(--ornament-line);
   box-shadow:
@@ -824,18 +835,53 @@ summary:focus-visible {
 
 .theme-option,
 .text-size-option {
+  position: relative;
   appearance: none;
   border: none;
-  border-right: 1px solid var(--surface-edge);
   background-color: transparent;
   color: var(--muted);
   font: inherit;
   font-size: 0.72rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 0.4rem 0.65rem;
+  padding: 0.4rem 0.2rem;
   cursor: pointer;
   line-height: 1.2;
+}
+
+/* The hour headpieces in miniature. Half light and half shade for the
+   device setting. Keep the names as the controls' only spoken labels. */
+.theme-switch .theme-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.4rem 0 0.55rem;
+}
+
+.theme-switch .theme-option::before {
+  content: "";
+  width: 1.125rem;
+  height: 1.125rem;
+  background: var(--gold);
+  mask: url("ornaments/sun.svg") center / contain no-repeat;
+}
+
+.theme-option[data-theme-choice="dark"]::before {
+  background: var(--moon-ink);
+  mask-image: url("ornaments/moon.svg");
+}
+
+.theme-option[data-theme-choice="default"]::before {
+  box-sizing: border-box;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-block: 0.125rem;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: linear-gradient(to right, var(--gold) 50%, transparent 50%);
+  mask: none;
 }
 
 /* Glyph options, not words: no tracking, and the button centres a single A. */
@@ -863,31 +909,42 @@ summary:focus-visible {
   font-size: 1.3em;
 }
 
-.theme-option:last-child,
-.text-size-option:last-child,
-.site-prefs .theme-option,
-.site-prefs .text-size-option {
-  border-right: none;
-}
-
 /* A touch floor (~44px) wherever the preferences are, tablets included. */
 .site-prefs .theme-option,
 .site-prefs .text-size-option {
-  min-height: 2.75rem;
+  min-height: var(--touch-target);
 }
 
-.theme-option:hover,
-.text-size-option:hover {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .theme-option:hover,
+  .text-size-option:hover {
+    color: var(--accent);
+  }
 }
 
-/* Chosen is marked the way the current hour is marked on home: a gold
-   underline, not a filled cell. One vocabulary for "this is the one". */
+/* A gilt point on the selected rule distinguishes it from the panel's
+   hairlines, even where the season mutes the ornamental leaf. */
 .theme-option[aria-pressed="true"],
 .text-size-option[aria-pressed="true"] {
-  background-color: transparent;
   color: var(--accent);
-  box-shadow: inset 0 -1px 0 var(--ornament);
+  box-shadow: inset 0 -1px 0 var(--gold);
+}
+
+.site-prefs button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0.5px;
+  left: 50%;
+  width: 0.3rem;
+  height: 0.3rem;
+  transform: translate(-50%, 50%) rotate(45deg);
+  background: var(--gold);
+}
+
+@media (forced-colors: active) {
+  .theme-switch .theme-option::before,
+  .site-prefs button[aria-pressed="true"]::after { display: none; }
+  .site-prefs button[aria-pressed="true"] { text-decoration: underline; }
 }
 
 .theme-option:focus-visible,
@@ -915,10 +972,8 @@ summary:focus-visible {
     padding-bottom: calc(1rem + env(safe-area-inset-bottom));
   }
 
-  /* Match site menu / hour-chip touch floor (~44px). */
   .theme-option,
   .text-size-option {
-    min-height: 2.75rem;
     font-size: 0.75rem;
     padding: 0.5rem 0.35rem;
   }
@@ -1022,8 +1077,14 @@ summary:focus-visible {
        page copy uses. */
     right: max(var(--page-gutter), env(safe-area-inset-right));
     width: min(21rem, calc(100vw - 2rem));
+    container-type: inline-size;
     padding: 0.65rem;
-    background: var(--surface);
+    /* Leave the disclosure within reach on short screens. */
+    max-height: calc(100dvh - 4rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--menu-ground, var(--surface));
+    background-blend-mode: normal, soft-light, normal;
     border: 1px solid var(--border);
     border-top: 2px solid var(--ornament-line);
     box-shadow:
@@ -1035,31 +1096,19 @@ summary:focus-visible {
     display: none;
   }
 
-  /* Ordo, Reminders and About take thirds of one row, centred, since the
-     cells have their own edges. */
+  /* Allow Reminders to borrow a little room on narrow screens. */
   .site-menu nav {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 0.15rem 0;
+    grid-template-columns: 1fr minmax(max-content, 1fr) 1fr;
   }
 
   .site-menu nav a {
-    grid-column: span 3;
     justify-content: center;
     text-align: center;
-  }
-
-  .site-menu nav a[data-nav="calendar"],
-  .site-menu nav a[data-nav="reminders"],
-  .site-menu nav a[data-nav="about"] {
-    grid-column: span 2;
-  }
-
-  .site-menu nav a {
     display: flex;
     align-items: center;
-    min-height: 2.75rem;
-    padding: 0.55rem 0.4rem;
+    min-height: var(--touch-target);
+    padding: 0.55rem 0;
     font-size: 0.82rem;
   }
 
@@ -1077,6 +1126,19 @@ summary:focus-visible {
     margin-top: 0.4rem;
     padding-top: 0.4rem;
     border-top: 1px solid var(--border);
+  }
+
+  /* With very large type, let each row's name stand over its choices. */
+  @container (width < 14rem) {
+    .menu-prefs .theme-switch,
+    .menu-prefs .text-size-switch { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .menu-prefs .martyrology-switch,
+    .menu-prefs .chant-switch { grid-template-columns: 1fr 1fr; }
+    .menu-prefs [role="group"] .pref-label {
+      grid-column: 1 / -1;
+      justify-content: center;
+      padding: 0.5rem 0 0;
+    }
   }
 }
 
@@ -2145,8 +2207,11 @@ html[data-newcomer] .home-season {
 }
 
 .date-picker-head {
+  /* Even at large text sizes, keep a long month between the arrows. */
+  --step-width: clamp(44px, 16%, var(--date-cell));
+  container-type: inline-size;
   display: grid;
-  grid-template-columns: var(--date-cell) 1fr var(--date-cell);
+  grid-template-columns: var(--step-width) 1fr var(--step-width);
   align-items: center;
 }
 
@@ -2177,20 +2242,20 @@ html[data-newcomer] .home-season {
   cursor: default;
 }
 
-/* Set like the disclosure labels around it, with their gold caret. */
+/* The month's titulus and the same gold caret as the disclosures. */
 .date-picker-title {
   justify-self: center;
   min-height: var(--date-cell);
-  padding-inline: 0.5rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
+  color: var(--titulus);
+  font-size: min(0.8125rem, 5.2cqi);
+  letter-spacing: 0.075em;
   text-transform: uppercase;
 }
 
 .date-picker-title::after {
   content: "▾"; content: "▾" / "";
   margin-inline-start: 0.35em;
-  color: var(--gold-line);
+  color: var(--gold);
   font-size: 0.85em;
 }
 
@@ -2201,6 +2266,7 @@ html[data-newcomer] .home-season {
 /* Both views share one cell of the grid, so the months view keeps the
    days' height and turning between them moves nothing below. */
 .date-picker-body {
+  container-type: inline-size;
   display: grid;
 }
 
@@ -2222,9 +2288,9 @@ html[data-newcomer] .home-season {
 .date-picker-days th {
   padding: 0 0 0.15rem;
   color: var(--muted);
-  font-size: 0.66rem;
+  font-size: min(0.66rem, 4.6cqi);
   font-weight: normal;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.04em;
   line-height: 1.6;
   text-transform: uppercase;
 }
@@ -2300,8 +2366,8 @@ html[data-newcomer] .home-season {
   z-index: 1;
 }
 
-/* The chosen day reads as the chosen prayer form does: oak ink on a gold
-   rule. Cut to the figures, so a single digit gets a short rule. */
+/* A steady width of gold under the chosen day, clear of the shorter
+   liturgical colour mark. A chosen Sunday keeps its rubric. */
 .date-picker-days [aria-selected="true"] .date-picker-day,
 .date-picker-months [aria-selected="true"] .date-picker-month {
   color: var(--accent);
@@ -2309,11 +2375,12 @@ html[data-newcomer] .home-season {
 
 .date-picker-days [aria-selected="true"] .date-picker-day > span,
 .date-picker-months [aria-selected="true"] .date-picker-month {
-  box-shadow: inset 0 -1px var(--gold-line);
+  box-shadow: inset 0 -2px var(--gold);
 }
 
 .date-picker-days [aria-selected="true"] .date-picker-day > span {
-  padding-inline: 0.1em;
+  width: min(1.5rem, 88%);
+  text-align: center;
 }
 
 .date-picker-months {
@@ -3847,9 +3914,9 @@ body.season-passiontide .hour-end-mark::after {
 
 /* ── Calendar page ── */
 
-.page-calendar,
-.page-find,
-.page-feast {
+/* Only the long calendar must keep its first face to hold a scroll
+   position. Let the search and the feast's prayers finish in Garamond. */
+.page-calendar {
   font-family: "Ordo Garamond", Georgia, "Times New Roman", "Ordo Cross", serif;
 }
 
@@ -4650,7 +4717,7 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
   position: relative;
 }
 .month-table abbr[role="button"],
-.find-rank[role="button"] { border-radius: 2px; }
+.find-rank[role="button"] { border-radius: 2px; cursor: pointer; }
 .month-table abbr:focus-visible,
 .find-rank:focus-visible {
   outline: 2px solid var(--gold);
@@ -5079,7 +5146,7 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
 .find-field {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.35rem;
   /* Never wider than its column: the input's own width would widen a narrow header. */
   min-width: 0;
   margin: 0;
@@ -5093,7 +5160,8 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
   height: 1.05rem;
   flex: none;
   fill: none;
-  stroke: var(--gold-line);
+  margin-right: 0.25rem;
+  stroke: var(--gold);
   stroke-width: 1.6;
   stroke-linecap: round;
 }
@@ -5115,9 +5183,13 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
 .find-field:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .find-field input::placeholder { color: var(--muted); font-style: italic; opacity: 1; }
 .find-field input::-webkit-search-decoration { -webkit-appearance: none; }
+.js .find-field input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.find-field input:placeholder-shown + .find-clear { display: none; }
+.find-clear,
 .find-submit {
+  min-width: var(--touch-target);
   min-height: var(--touch-target);
-  padding: 0 0.2rem 0 0.6rem;
+  padding: 0 0.2rem;
   border: 0;
   background: none;
   color: var(--accent);
@@ -5125,7 +5197,8 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
   font-size: 0.95rem;
   cursor: pointer;
 }
-.find-submit:hover { text-decoration: underline; text-decoration-color: var(--gold-line); }
+.find-clear { color: var(--muted); }
+.find-field button:hover { text-decoration: underline; text-decoration-color: var(--gold-line); }
 
 .find-page .calendar-header { grid-template-columns: minmax(0, 1fr); }
 .find-page .calendar-title { width: auto; }
@@ -5143,6 +5216,7 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
 .find-name { color: var(--text); text-decoration: none; }
 .find-name:hover { text-decoration: underline; text-decoration-color: var(--gold-line); text-underline-offset: 0.18em; }
 .find-name.is-greater { color: var(--rubric); }
+.find-name.is-double { color: var(--kalendar-blue); }
 .find-rank { font-size: 0.95rem; color: var(--text); text-decoration: none; }
 .find-rank.is-greater { color: var(--rubric); }
 .find-rank.is-double { color: var(--kalendar-blue); }
@@ -5187,7 +5261,17 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
 .find-year-status.is-monastic b { color: var(--titulus); font-style: italic; }
 .find-year-status.is-not-kept b { color: var(--muted); font-style: italic; }
 .find-year-note { display: block; color: var(--muted); font-size: 0.86rem; line-height: 1.3; }
-.find-year-go { color: var(--gold-line); }
+.find-year-go { color: var(--gold); }
+
+/* In the search the two years belong together. Keep a simple "Kept"
+   on the date line, leaving transfers and longer notes room to wrap. */
+.find-page .find-year {
+  font-size: 1.1rem;
+  line-height: 1.35;
+  align-content: center;
+}
+.find-page .find-year-num { font-size: 1rem; }
+.find-page .find-year-status.is-kept { color: var(--muted); }
 
 .find-back,
 .from-feast {
@@ -5629,10 +5713,15 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
 .feast-link:hover { text-decoration-color: currentColor; }
 
 @media (max-width: 640px) {
-  .find-year { grid-template-columns: 2.8rem minmax(0, 1fr) auto; }
-  .find-year-status { grid-column: 2; }
-  .find-year-go { grid-column: 3; grid-row: 1 / span 2; align-self: center; }
+  .find-page .find-years { container-type: inline-size; }
+  .find-page .find-year { grid-template-columns: 2.8rem minmax(0, 1fr) auto auto; }
+  .find-page .find-year-status:not(.is-kept) { grid-column: 2 / 4; grid-row: 2; }
+  .find-page .find-year-go { grid-column: 4; grid-row: 1 / span 2; align-self: center; }
   .find-page .calendar-title { text-align: center; }
+  @container (width < 14rem) {
+    .find-page .find-year-status.is-kept { grid-column: 2 / 4; grid-row: 2; }
+    .find-page .find-year-date { white-space: normal; }
+  }
 }
 
 
@@ -5671,6 +5760,7 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
     --moon-ink: #c9d0d9;
     --banner-bg: #182230;
     --surface: #172232;
+    --menu-ground: var(--menu-apse);
     --surface-edge: rgba(208, 176, 106, 0.18);
     --pressed-wash: rgba(208, 176, 106, 0.12);
     --material-highlight: rgba(208, 176, 106, 0.065);
@@ -5739,6 +5829,7 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
   --moon-ink: #c9d0d9;
   --banner-bg: #182230;
   --surface: #172232;
+  --menu-ground: var(--menu-apse);
   --surface-edge: rgba(208, 176, 106, 0.18);
   --pressed-wash: rgba(208, 176, 106, 0.12);
   --material-highlight: rgba(208, 176, 106, 0.065);
@@ -5840,20 +5931,6 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
   background: #e0c684;
   border-color: #e0c684;
   color: #121c28;
-}
-
-/* Apse marks the chosen option the same way Nave does — gold underline, no
-   fill. Only the ink needs lifting against the night. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-option[aria-pressed="true"],
-  :root:not([data-theme="light"]) .text-size-option[aria-pressed="true"] {
-    color: var(--accent);
-  }
-}
-
-:root[data-theme="dark"] .theme-option[aria-pressed="true"],
-:root[data-theme="dark"] .text-size-option[aria-pressed="true"] {
-  color: var(--accent);
 }
 
 /* ── Seasonal ornament ──
@@ -6094,6 +6171,11 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
     flex-wrap: nowrap;
     justify-content: space-between;
     gap: 0.15rem;
+  }
+
+  .has-date-picker .day-nav a {
+    padding-inline: 0.15rem;
+    text-align: center;
   }
 
   .js .date-jump {
@@ -8479,30 +8561,6 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
    shadow on the panel, in the colour the stone's light has faded to by the
    springing. The moonlight lifts the ground under the day's red work, so
    the rubric red is lifted with it to keep its contrast. */
-/* The phone's menu by night opens on the home panel's blue plaster, not a
-   flat slab of --surface: the same ground, the same limewash in soft light
-   under the same veil. By day the surface's own material carries it. From
-   701px the panel is the header's inline row and takes no ground. */
-@media (max-width: 700px) and (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .site-menu-panel {
-    background:
-      linear-gradient(rgba(25, 36, 54, 0.5), rgba(25, 36, 54, 0.5)),
-      url("plaster-panel.jpg") center top / 100% auto repeat-y,
-      #192436;
-    background-blend-mode: normal, soft-light, normal;
-  }
-}
-
-@media (max-width: 700px) {
-  :root[data-theme="dark"] .site-menu-panel {
-    background:
-      linear-gradient(rgba(25, 36, 54, 0.5), rgba(25, 36, 54, 0.5)),
-      url("plaster-panel.jpg") center top / 100% auto repeat-y,
-      #192436;
-    background-blend-mode: normal, soft-light, normal;
-  }
-}
-
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .page-home .home-hero {
     --arch-stone: linear-gradient(180deg, #3a485e, #2a3648 calc(var(--arch-lift) + var(--arch-rise) * var(--arch-w)));
@@ -11927,13 +11985,13 @@ html {
 }
 
 /* Darkened inward: controls with a ground of their own. */
-:where(.find-submit, .date-submit, .find-year, .reminder-hour-name, .reminder-day, .reminder-subscribe, .reminder-copy) {
+:where(.find-clear, .find-submit, .date-submit, .find-year, .reminder-hour-name, .reminder-day, .reminder-subscribe, .reminder-copy) {
   transition-property: background-color, box-shadow;
   transition-duration: var(--tempo-touch-out);
   transition-timing-function: var(--tempo-touch-out-curve);
 }
 
-:is(.find-submit, .date-submit, .find-year, .reminder-hour-name, .reminder-day, .reminder-subscribe, .reminder-copy):is(:active, .is-pressed) {
+:is(.find-clear, .find-submit, .date-submit, .find-year, .reminder-hour-name, .reminder-day, .reminder-subscribe, .reminder-copy):is(:active, .is-pressed) {
   background-color: var(--pressed-wash);
   box-shadow: inset 0 1px 2px var(--surface-edge);
 }
