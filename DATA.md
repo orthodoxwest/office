@@ -180,6 +180,10 @@ some-martyr commemoration-antiphon    # suppress only this slot
 
 ## Psalms
 
+Use the 1662 Coverdale Psalter for both wording and spelling, including where
+the Diurnal or the 1928 revision differs (#1011). Retain the Diurnal’s chant
+marks. Canticles outside the Psalter follow their own cited sources.
+
 Psalm keys use **Hebrew (Coverdale) numbering**: Compline uses `psalms/004`,
 `psalms/091`, and `psalms/134`. The engine does not convert Vulgate numbers, so
 translate references from Vulgate-numbered books yourself.
