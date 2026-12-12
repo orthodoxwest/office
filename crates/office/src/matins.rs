@@ -410,7 +410,7 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
     if form == MatinsForm::TwelveLesson {
         let mut n3 = Vec::new();
         let canticles = common_psalmody.as_ref().map_or_else(|| nocturn_3_canticles(day, paschal), |c| c.n3_canticles);
-        // The feast's own antiphon before the Common's (Conception, St. Benedict Breviary p. 688).
+        // The feast's own antiphon before the Common's (Conception, Supplemental, December 8).
         let proper_n3_ant = lookup_matins_proper_key(day, "nocturn-3-antiphon", t);
         let n3_ant: &str = if let Some(ref key) = proper_n3_ant {
             key.as_str()
@@ -1918,6 +1918,14 @@ fn own_nocturn_antiphons(day: &Day, festal: bool, first_psalm: usize, ants: &[(&
     ants.iter()
         .map(|&(common, count)| {
             let own = if festal { lookup_matins_proper_key(day, &format!("matins-antiphon-{psalm}"), t) } else { None };
+            // The Common of Our Lady changes Ant. 11 for Advent and
+            // the Annunciation (Breviary p. 116*). A proper still wins.
+            let common =
+                if common == "ordinary/matins/common-bvm-ant-11" && (day.season == Season::Advent || day.celebration_is("annunciation")) {
+                    "ordinary/matins/common-bvm-ant-11-advent"
+                } else {
+                    common
+                };
             psalm += count;
             (own.unwrap_or_else(|| common.to_string()), count)
         })
@@ -1925,7 +1933,7 @@ fn own_nocturn_antiphons(day: &Day, festal: bool, first_psalm: usize, ants: &[(&
 }
 
 /// A feast's own versicle closing a Nocturn's psalmody (`nocturn-1-versicle` …), over the
-/// Common's (Conception, St. Benedict Breviary pp. 684, 686, 688).
+/// Common's (Conception, Supplemental, December 8).
 fn own_nocturn_versicle(day: &Day, festal: bool, nocturn: usize, t: &OfficeTexts) -> Option<String> {
     if !festal {
         return None;
@@ -2572,6 +2580,7 @@ pub fn required_keys() -> Vec<String> {
         "ordinary/matins/nocturn-2-antiphon-3-friday-festal",
         "ordinary/matins/nocturn-2-versicle-sunday",
         "ordinary/matins/nocturn-3-versicle-sunday",
+        "ordinary/matins/common-bvm-ant-11-advent",
         "ordinary/matins/nocturn-3-antiphon-advent",
         "ordinary/matins/nocturn-3-antiphon-sunday-septuagesima",
         "ordinary/matins/nocturn-2-chapter",

@@ -984,16 +984,17 @@ fn homily_and_gospel(hour: &OfficeHour) -> (&liturgy::OfficeElement, &liturgy::O
 
 #[test]
 fn matins_gospel_is_the_gospel_of_the_homily() {
-    // The Conception: Luke 1:26-28 after the homily on Luke 1:26 (St. Benedict Breviary p. 690),
-    // not the Common's Luke 11:27-28.
+    // Breviary Supplemental, December 8. IX opens the genealogy before
+    // Augustine's homily. The full genealogy follows the Te Deum.
     let dec8 = compose(Date::new(2026, 12, 8), PrayerForm::Private).unwrap();
     let (ix, gospel) = homily_and_gospel(&dec8);
-    assert_eq!(ix.incipit, "Luke 1:26");
-    assert_eq!(gospel.incipit, "Luke 1:26-28");
+    assert_eq!(ix.incipit, "Matt. 1:1, 2");
+    assert!(ix.text.contains("And the rest.") && ix.text.contains("Augustine"));
+    assert_eq!(gospel.incipit, "Matt. 1:1-16");
     assert_eq!(gospel.source_ref, "scripture/gospels/conception-bvm");
-    assert!(gospel.text.starts_with("And in the sixth month the angel Gabriel"));
+    assert!(gospel.text.contains("Joseph the husband of Mary"));
     let dec8_section = dec8.sections.iter().find(|s| s.label == "The Holy Gospel").unwrap();
-    assert!(dec8_section.elements[0].text.starts_with("V. The Continuation of the holy Gospel according to S. Luke."));
+    assert!(dec8_section.elements[0].text.starts_with("V. The Beginning of the holy Gospel according to S. Matthew."));
     // St. Stephen: Matt. 23:34-39 (p. 170), not the Common of a Martyr's.
     let dec26 = compose(Date::new(2026, 12, 26), PrayerForm::Private).unwrap();
     assert_eq!(homily_and_gospel(&dec26).1.incipit, "Matt. 23:34-39");
@@ -2288,22 +2289,22 @@ fn benedict_blessing_11_vigil_commemoration_blessings_and_habakkuk_canticles() {
     }
 }
 
-/// A feast's own Matins antiphons and versicles replace the Common's slot by slot, its psalms
-/// kept (Conception of S. Mary the Virgin, St. Benedict Breviary pp. 684–688); the octave day
-/// takes them too, the three-lesson days within the octave only the invitatory and hymn, and the
-/// Sunday within the octave keeps its own office (2026 ordo, 9 and 13 December).
+/// Breviary Supplemental, December 8. The feast borrows the first two
+/// nocturns' psalmody and gives its own third antiphon and all three versicles.
 #[test]
-fn conception_takes_its_own_invitatory_hymn_antiphons_and_versicles() {
+fn conception_uses_the_supplemental_with_the_common_of_our_lady() {
     let refs = |d: Date, kind| -> Vec<String> {
         kinds(&compose(d, PrayerForm::Private).unwrap(), kind).iter().map(|e| e.source_ref.clone()).collect()
     };
     let own = |k: &str| format!("proper/conception-bvm/{k}");
-    for d in [Date::new(2026, 12, 8), Date::new(2026, 12, 15)] {
+    for d in [Date::new(2026, 12, 8), Date::new(2030, 12, 9), Date::new(2026, 12, 15)] {
         assert_eq!(refs(d, ElementType::Invitatory)[0], own("invitatory"), "{d}");
         assert_eq!(refs(d, ElementType::Hymn), [own("hymn-matins"), "ordinary/matins/te-decet-laus".to_string()], "{d}");
         let ants = refs(d, ElementType::Antiphon);
         for n in 1..=12 {
-            assert_eq!(ants.iter().filter(|a| **a == own(&format!("matins-antiphon-{n}"))).count(), 2, "{d}: antiphon {n}");
+            let variant = if n == 11 { "-advent" } else { "" };
+            let key = format!("ordinary/matins/common-bvm-ant-{n}{variant}");
+            assert_eq!(ants.iter().filter(|a| **a == key).count(), 2, "{d}: antiphon {n}");
         }
         assert_eq!(ants.iter().filter(|a| **a == own("nocturn-3-antiphon")).count(), 2, "{d}");
         let versicles = refs(d, ElementType::Versicle);
@@ -2312,6 +2313,25 @@ fn conception_takes_its_own_invitatory_hymn_antiphons_and_versicles() {
         }
         let psalms = refs(d, ElementType::Psalm);
         assert!(psalms.contains(&"psalms/008".to_string()) && psalms.contains(&"psalms/087".to_string()), "{d}: {psalms:?}");
+    }
+    assert!(refs(Date::new(2026, 3, 25), ElementType::Antiphon).iter().any(|a| a == "ordinary/matins/common-bvm-ant-11-advent"));
+    assert!(refs(Date::new(2026, 9, 8), ElementType::Antiphon).iter().any(|a| a == "ordinary/matins/common-bvm-ant-11"));
+    for date in [Date::new(2026, 12, 8), Date::new(2030, 12, 9)] {
+        let h = compose(date, PrayerForm::Private).unwrap();
+        assert!(kinds(&h, ElementType::Invitatory)[0].text.contains("Let us celebrate the Conception"));
+        let hymn = kinds(&h, ElementType::Hymn)[0];
+        assert!(hymn.text.contains("Gabriel brought") && hymn.text.contains("Virgin-born"));
+        assert!(kinds(&h, ElementType::Canticle).iter().any(|e| e.source_ref == "canticles/sirach-39"));
+        let lessons = kinds(&h, ElementType::Lesson);
+        assert_eq!(lessons[0].incipit, "Ecclus. 24:3-22");
+        assert!(lessons[4].text.contains("Ambrose"));
+        assert!(lessons[8].text.contains("Augustine"));
+        for kind in [ElementType::Lesson, ElementType::Responsory] {
+            let keys = refs(date, kind);
+            let proper: Vec<_> = keys.iter().filter(|k| k.starts_with("proper/conception-bvm/")).collect();
+            assert_eq!(proper.len(), 12);
+            assert_eq!(proper.into_iter().collect::<std::collections::BTreeSet<_>>().len(), 12);
+        }
     }
     let dec9 = Date::new(2026, 12, 9);
     assert_eq!(refs(dec9, ElementType::Invitatory)[0], own("invitatory"));
