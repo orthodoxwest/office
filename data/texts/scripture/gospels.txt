@@ -608,3 +608,8 @@ For Herod himself had sent forth and laid hold upon John, and bound him in priso
 # SOURCE: King James Version (1611), John 5:1-4; St. Benedict Breviary p. 1034 (October 24, S. Raphael the Archangel, Gospel after the Te Deum)
 !John 5:1-4
 After this there was a feast of the Jews; and Jesus went up to Jerusalem. Now there is at Jerusalem by the sheep market a pool, which is called in the Hebrew tongue Bethesda, having five porches. In these lay a great multitude of impotent folk, of blind, halt, withered, waiting for the moving of the water. For an angel went down at a certain season into the pool, and troubled the water: whosoever then first after the troubling of the water stepped in was made whole of whatsoever disease he had.
+
+[st-tikhon-moscow]
+# SOURCE: Supplement 1.pdf, p. 87 (St. Tikhon of Moscow, The Holy Gospel)
+!Luke 12:32-37
+At that time: Jesus saith unto his disciples: Fear not, little flock; for it is your Father’s good pleasure to give you the kingdom. Sell that ye have and give alms; provide yourselves bags which wax not old, a treasure in the heavens that faileth not, where no thief approacheth, neither moth corrupteth. For where your treasure is, there will your heart be also. Let your loins be girded about, and your lights burning; And ye yourselves like unto men that wait for their lord, when he will return from the wedding; that when he cometh and knocketh, they may open unto him immediately. Blessed are those servants, whom the lord when he cometh shall find watching.

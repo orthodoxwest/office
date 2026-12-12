@@ -451,6 +451,182 @@ fn summer_feast_within_common_octave_uses_one_lesson() {
     assert_eq!(kinds(&irenaeus, ElementType::Lesson).len(), 1);
 }
 
+#[test]
+fn lesser_double_first_two_responsories_belong_to_the_feria_unless_proper() {
+    // SBB pp. 1*, 680, 129*; 2026 ordo pp. 120–121 (Peter Chrysologus).
+    let peter = compose(Date::new(2026, 12, 2), PrayerForm::Private).unwrap();
+    assert_eq!(
+        source_refs(&peter, ElementType::Responsory),
+        [
+            "proper/advent-sunday-1/responsory-i-wednesday",
+            "proper/advent-sunday-1/responsory-ii-wednesday",
+            "ordinary/matins/lesser-doctor",
+        ]
+    );
+    let r = kinds(&peter, ElementType::Responsory)[2];
+    assert!(r.text.starts_with("R. In the midst of the Church"));
+    assert!(r.text.contains("V. Glory be to the Father"));
+    // Preserve Clement's proper responsories (SBB pp. 1074–1075) pending a
+    // ruling on the different Matins direction in the 2026 ordo, November 23.
+    let clement = compose(Date::new(2027, 11, 23), PrayerForm::Private).unwrap();
+    assert_eq!(
+        source_refs(&clement, ElementType::Responsory),
+        ["proper/st-clement-i/responsory-i", "proper/st-clement-i/responsory-ii", "proper/st-clement-i/responsory-iii",]
+    );
+    // SBB pp. 127*–132*, 701, 742. Different kinds of saints keep distinct final responsories.
+    for (month, day, response) in [
+        (1, 14, "doctor"),
+        (1, 20, "martyrs"),
+        (1, 27, "doctor"),
+        (1, 28, "doctor"),
+        (2, 1, "martyr"),
+        (3, 6, "virgin"),
+        (11, 25, "virgin-martyr"),
+        (12, 6, "confessor"),
+    ] {
+        let date = Date::new(2027, month, day);
+        let h = compose(date, PrayerForm::Private).unwrap();
+        let rs = kinds(&h, ElementType::Responsory);
+        assert_eq!(rs.last().unwrap().source_ref, format!("ordinary/matins/lesser-{response}"), "{date}");
+        if month == 12 {
+            assert_eq!(kinds(&h, ElementType::Lesson)[2].source_ref, "proper/st-nicholas/lesson-iii");
+        }
+    }
+}
+
+#[test]
+fn summer_saints_read_the_vita_under_the_single_blessing() {
+    // SBB pp. 33, 1*, 818–819, 834–836, 135*. A day within an octave
+    // does not displace a Double's single lesson (2026 ordo, May 26–27).
+    for (date, id, blessing, response) in [
+        (Date::new(2026, 6, 9), "st-columba-iona", "8", "Well done"),
+        // The app's existing count stands pending #1016. Both supplements
+        // print a single reading (St. Elias.pdf pp. 1–2, gorazd.pdf p. 2).
+        (Date::new(2026, 7, 20), "st-elias-prophet", "4", "It came to pass"),
+        (Date::new(2026, 9, 4), "st-gorazde-prague", "8", "This is a Martyr"),
+        (Date::new(2026, 5, 26), "st-augustine-canterbury", "8", "Well done"),
+        (Date::new(2026, 5, 27), "st-bede-venerable", "12", "In the midst"),
+        (Date::new(2027, 6, 5), "st-boniface", "12", "Blessed is the man"),
+        (Date::new(2027, 10, 14), "st-callistus", "4", "This is a Martyr"),
+    ] {
+        let h = compose(date, PrayerForm::Deacon).unwrap();
+        assert_eq!(source_refs(&h, ElementType::Lesson), [format!("proper/{id}/lesson-iii")], "{date}");
+        assert_eq!(source_refs(&h, ElementType::Blessing), [format!("ordinary/matins/blessing-{blessing}")]);
+        let rs = kinds(&h, ElementType::Responsory);
+        assert_eq!(rs.len(), 1);
+        assert!(rs[0].text.starts_with(&format!("R. {response}")), "{date}");
+        assert_eq!(rs[0].text.to_lowercase().contains("alleluia"), date.month() == 5 || date.year() == 2027 && date.month() == 6);
+        assert!(kinds(&h, ElementType::ShortResponsory).is_empty());
+    }
+}
+
+#[test]
+fn no_ferial_substitution_for_a_missing_short_vita() {
+    // A four-part Vita (Supplement 1 pp. 123–124) does not settle which short
+    // extract to appoint. The 2026 ordo similarly assigns Catherine a Vita (p. 118).
+    for (date, response) in [
+        (Date::new(2027, 7, 29), "virgin"),
+        (Date::new(2026, 8, 3), "martyr"), // 2026 ordo: R. p. 127*, not the twelve-lesson proper's R. iii.
+        (Date::new(2026, 11, 25), "virgin-martyr"),
+    ] {
+        let h = compose(date, PrayerForm::Private).unwrap();
+        assert!(source_refs(&h, ElementType::Rubric).contains(&"ordinary/matins/lesson-placeholder".into()), "{date}");
+        assert!(kinds(&h, ElementType::ShortResponsory).is_empty());
+        let r = kinds(&h, ElementType::Responsory);
+        assert_eq!(r.last().unwrap().source_ref, format!("ordinary/matins/lesser-{response}"), "{date}");
+    }
+}
+
+#[test]
+fn lesser_double_with_common_vigil_or_post_ascension_friday_has_three_lessons() {
+    // SBB pp. 1*, 33, 449–450, 476–477. Test actual calendar commemorations.
+    for (date, comm, feast, blessing) in [
+        (Date::new(2027, 6, 9), "vigil-ascension", "st-columba-iona", "9"),
+        (Date::new(2027, 6, 18), "friday-after-ascension-octave", "st-ephrem-syrian", "10"),
+    ] {
+        let h = compose(date, PrayerForm::Private).unwrap();
+        assert_eq!(
+            source_refs(&h, ElementType::Lesson),
+            [format!("proper/{comm}/lesson-i"), format!("proper/{comm}/lesson-ii"), format!("proper/{feast}/lesson-iii")]
+        );
+        assert_eq!(kinds(&h, ElementType::Responsory)[1].source_ref, format!("proper/{comm}/responsory-ii"));
+        assert_eq!(kinds(&h, ElementType::Blessing)[0].source_ref, format!("ordinary/matins/blessing-{blessing}"));
+    }
+    let eustace = compose(Date::new(2027, 9, 20), PrayerForm::Private).unwrap();
+    assert_eq!(kinds(&eustace, ElementType::Lesson)[0].source_ref, "commons/vigil-apostles/lesson-i");
+    assert_eq!(kinds(&eustace, ElementType::Lesson)[1].source_ref, "commons/vigil-apostles/lesson-ii");
+    assert_eq!(kinds(&eustace, ElementType::Responsory)[2].source_ref, "ordinary/matins/lesser-martyrs");
+}
+
+#[test]
+fn lenten_feasts_take_the_ferias_first_homily_and_response_even_over_a_proper_twelfth() {
+    // SBB pp. 22, 748, 755, 761, 773; Supplement 1 p. 87 (Tikhon).
+    for (date, week, weekday) in [
+        (Date::new(2026, 3, 12), "lent-sunday-2", "thursday"),
+        (Date::new(2026, 3, 19), "lent-sunday-3", "thursday"),
+        (Date::new(2026, 3, 21), "lent-sunday-3", "saturday"),
+        (Date::new(2026, 3, 25), "laetare-sunday", "wednesday"),
+        (Date::new(2027, 4, 7), "lent-sunday-3", "wednesday"),
+    ] {
+        let h = compose(date, PrayerForm::Priest).unwrap();
+        assert_eq!(kinds(&h, ElementType::Lesson)[11].source_ref, format!("proper/{week}/lesson-i-{weekday}"), "{date}");
+        assert_eq!(kinds(&h, ElementType::Responsory)[11].source_ref, format!("proper/{week}/responsory-i-{weekday}"), "{date}");
+        assert_eq!(kinds(&h, ElementType::Blessing)[11].source_ref, "ordinary/matins/blessing-12-other-gospel");
+        if date.month() == 4 {
+            assert_eq!(homily_and_gospel(&h).1.incipit, "Luke 12:32-37");
+        }
+    }
+    // An earlier Septuagesima feria does not supply a Gospel homily.
+    let gregory = compose(Date::new(2027, 3, 12), PrayerForm::Private).unwrap();
+    assert_eq!(kinds(&gregory, ElementType::Blessing)[11].source_ref, "ordinary/matins/blessing-12");
+}
+
+#[test]
+fn saturdays_of_our_lady_use_their_absolution_blessings_and_monthly_reading() {
+    // SBB pp. 121*–125*; 2026 ordo Jan 31, May 16, July 11 and Nov 14.
+    for (date, n, author) in [
+        (Date::new(2027, 1, 16), 3, "S. Ambrose"),
+        (Date::new(2027, 2, 6), 3, "S. Jerome"),
+        (Date::new(2026, 5, 16), 1, "S. Augustine"),
+        (Date::new(2027, 7, 10), 1, "S. Ambrose"),
+        (Date::new(2027, 11, 13), 3, "S. Basil"),
+    ] {
+        let h = compose(date, PrayerForm::Private).unwrap();
+        let ls = kinds(&h, ElementType::Lesson);
+        assert_eq!(ls.len(), n, "{date}");
+        assert_eq!(ls[n - 1].source_ref, format!("proper/saturday-office-bvm/lesson-iii-{:02}", date.month()));
+        assert!(ls[n - 1].text.contains(author));
+        assert!(source_refs(&h, ElementType::Prayer).contains(&"proper/saturday-office-bvm/absolution-matins".into()));
+        let blessings = source_refs(&h, ElementType::Blessing);
+        assert_eq!(blessings, super::BVM_BLESSINGS[3 - n..]);
+        let rs = kinds(&h, ElementType::Responsory);
+        let r = rs.last().unwrap();
+        assert!(r.text.starts_with("R. Happy indeed art thou"));
+        assert_eq!(r.text.ends_with("Alleluia."), date.month() == 5);
+        if date.month() == 11 {
+            assert!(rs[0].source_ref.starts_with("proper/historia-november-"));
+            assert!(rs[1].source_ref.ends_with("responsory-ii-saturday"));
+        }
+    }
+}
+
+#[test]
+fn cecilia_reads_the_feria_and_the_appointed_excerpt_from_her_vita() {
+    // 2024 and 2025 ordos, November 22. The short reading on p. 1071
+    // joins v and vi of the twelve-lesson office.
+    let h = compose(Date::new(2027, 11, 22), PrayerForm::Private).unwrap();
+    let lessons = kinds(&h, ElementType::Lesson);
+    assert!(lessons[0].source_ref.starts_with("scripture/ferias/november-"));
+    assert!(lessons[1].source_ref.starts_with("scripture/ferias/november-"));
+    assert_eq!(lessons[2].source_ref, "proper/st-cecilia/lesson-single");
+    assert!(lessons[2].text.starts_with("The Virgin Cecilia"));
+    assert!(lessons[2].text.ends_with("radiant in heavenly splendour."));
+    let rs = kinds(&h, ElementType::Responsory);
+    assert!(rs[0].source_ref.ends_with("responsory-i-monday"));
+    assert!(rs[1].source_ref.ends_with("responsory-ii-monday"));
+    assert_eq!(rs[2].source_ref, "ordinary/matins/lesser-virgin-martyr");
+}
+
 fn source_refs(hour: &OfficeHour, kind: ElementType) -> Vec<String> {
     kinds(hour, kind).iter().map(|e| e.source_ref.clone()).collect()
 }
@@ -616,24 +792,15 @@ fn advent_sundays_read_the_western_rite_homilies() {
     }
 }
 
-/// Twelve-lesson offices whose Gospel cannot yet follow the homily, each with the reason.
-const GOSPEL_OF_ANOTHER_HOMILY: &[&str] = &[
-    // The Supplement that gives St. Tikhon's office (Lesson ix on Luke 12:32) is not at hand.
-    "st-tikhon-moscow",
-];
-
 #[test]
 fn every_twelve_lesson_gospel_reads_the_homily_verse() {
     use crate::lectionary::GospelCitation;
     let mut wrong = Vec::new();
     for year in [2026, 2027, 2030] {
+        let moveable = MoveableDates::compute(year);
         for day in year_days(year) {
             let id = day.celebration.as_deref().map_or("", |c| c.id.as_str()).to_string();
-            if GOSPEL_OF_ANOTHER_HOMILY.iter().any(|known| id.strip_prefix(known).is_some_and(|rest| rest.is_empty() || rest == "-resumed"))
-            {
-                continue;
-            }
-            let hour = compose(day.date, PrayerForm::Private).unwrap();
+            let hour = engine().compose_hour("matins", &day, &moveable, PrayerForm::Private).unwrap();
             let lessons = kinds(&hour, ElementType::Lesson);
             let (Some(ix), Some(g)) =
                 (lessons.iter().find(|e| e.slot_ref == "lesson-ix"), lessons.iter().find(|e| e.slot_ref == "matins-gospel"))

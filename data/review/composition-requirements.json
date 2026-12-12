@@ -3220,6 +3220,66 @@
     ]
   },
   {
+    "id": "matins-lesser-doubles-saturday-and-lenten-feasts",
+    "source": "St. Benedict Breviary pp. 1*, 33, 121*–125*, 129*–130*, 449–450, 680, 761, 835. 2026 ordo May 16, June 9, November 14 and December 2.",
+    "cases": [
+      {
+        "date": "2026-12-02",
+        "hour": "matins",
+        "slot": "responsory-i",
+        "ref": "proper/advent-sunday-1/responsory-i-wednesday"
+      },
+      {
+        "date": "2026-12-02",
+        "hour": "matins",
+        "slot": "responsory-iii",
+        "ref": "ordinary/matins/lesser-doctor"
+      },
+      {
+        "date": "2026-06-09",
+        "hour": "matins",
+        "slot": "short-lesson",
+        "ref": "proper/st-columba-iona/lesson-iii"
+      },
+      {
+        "date": "2027-06-09",
+        "hour": "matins",
+        "slot": "lesson-i",
+        "ref": "proper/vigil-ascension/lesson-i"
+      },
+      {
+        "date": "2027-06-09",
+        "hour": "matins",
+        "slot": "lesson-iii",
+        "ref": "proper/st-columba-iona/lesson-iii"
+      },
+      {
+        "date": "2026-03-21",
+        "hour": "matins",
+        "slot": "lesson-xii",
+        "ref": "proper/lent-sunday-3/lesson-i-saturday"
+      },
+      {
+        "date": "2026-03-21",
+        "hour": "matins",
+        "slot": "responsory-xii",
+        "ref": "proper/lent-sunday-3/responsory-i-saturday"
+      },
+      {
+        "date": "2026-05-16",
+        "hour": "matins",
+        "slot": "short-lesson",
+        "ref": "proper/saturday-office-bvm/lesson-iii-05"
+      },
+      {
+        "date": "2026-11-14",
+        "hour": "matins",
+        "slot": "lesson-iii",
+        "ref": "proper/saturday-office-bvm/lesson-iii-11"
+      }
+    ]
+  },
+  {
     "id": "doctor-magnificat-antiphon-in-paschaltide",
     "source": "Monastic Diurnal p. 528 (St Bede: 'On Magnificat, Ant. O Teacher, p. 43*'), p. 536 (St Ephrem), p. 43* (Common of a Confessor, For a Doctor, both Vespers) and p. 6* section 3 (in Paschaltide the Common of Confessors adds one Alleluia to each antiphon). 2026 ordo, 26 May: 'Mag. Ant. \"O Teacher\" (43*)'. The added Alleluia takes the Diurnal's printed form ', alleluia.' (Common of Apostles in Paschaltide, pp. 16*-17*). Issues #640, #645.",
     "cases": [

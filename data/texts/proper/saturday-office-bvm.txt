@@ -96,3 +96,98 @@ Amen.
 [saturday-psalm-antiphon-4-easter]
 # SOURCE: Monastic Diurnal pp. 68*,71*,73–79 (Paschaltide Saturday psalmody)
 @use shared/formulas/paschal-psalm-antiphon
+
+# Matins — St. Benedict Breviary, Office of S. Mary on Saturday.
+
+[absolution-matins]
+# SOURCE: St. Benedict Breviary.pdf, p. 121* (Nocturn I)
+By the prayers and merits of blessed Mary ever Virgin and of all the Saints, may the Lord bring us to the kingdom of heaven.
+R. Amen.
+
+[blessing-1-matins]
+# SOURCE: St. Benedict Breviary.pdf, p. 121* (In Winter, Blessing 1)
+Blessing. May the Virgin Mary bless us, with her Holy Child.
+R. Amen.
+
+[blessing-2-matins]
+# SOURCE: St. Benedict Breviary.pdf, p. 121* (In Winter, Blessing 2)
+Blessing. May the Virgin of virgins intercede for us to the Lord.
+R. Amen.
+
+[blessing-3-matins]
+# SOURCE: St. Benedict Breviary.pdf, p. 121* (In Winter, Blessing 3; sole blessing in Summer & in Paschaltide)
+Blessing. Through the Virgin Mother may the Lord grant us peace and salvation.
+R. Amen.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 121* (Happy indeed)
+R. Happy indeed art thou, O holy Virgin Mary, and worthy of all praise: * For from thee hath arisen the Sun of Righteousness, Christ our God.
+V. Pray for the people, entreat for the clergy, intercede for all womankind vowed unto God. May all acknowledge the help of thy prayer, who celebrate thy holy commemoration.
+R. For from thee hath arisen the Sun of Righteousness.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Christ our God.
+
+[responsory-iii-easter]
+# SOURCE: St. Benedict Breviary.pdf, p. 121* (Happy indeed, in Paschaltide)
+R. Happy indeed art thou, O holy Virgin Mary, and worthy of all praise: * For from thee hath arisen the Sun of Righteousness, Christ our God. Alleluia.
+V. Pray for the people, entreat for the clergy, intercede for all womankind vowed unto God. May all acknowledge the help of thy prayer, who celebrate thy holy commemoration.
+R. For from thee hath arisen the Sun of Righteousness.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Christ our God. Alleluia.
+
+# The book goes directly from February to April, with no March appointment.
+
+[lesson-iii-01]
+# SOURCE: St. Benedict Breviary.pdf, p. 122* (January)
+~From a Letter by S. Ambrose, Bishop, to Bishop Siricius, Ep. 42
+It was stated by those who had strayed into crooked paths, A Virgin conceived, but a Virgin did not bring forth. How could a virgin conceive and not bring forth, when conception comes first, and is followed by childbirth? But if the teaching of priests is not believed, at least let credence be given to the pronouncements of Christ, to angelic predictions that say, With God nothing shall be impossible. Let credence be given to the Apostles’ Creed which Holy Church maintains and preserves ever unchangeable. Mary listened to the Angel’s words, and she who had first said, How shall this be? without however, any lack of faith concerning this Birth, afterwards answered, Behold the handmaid of the Lord; be it unto me according to thy word.
+
+[lesson-iii-02]
+# SOURCE: St. Benedict Breviary.pdf, p. 122* (February)
+~From the Book by S. Jerome, Priest, against Jovinian
+Christ was a virgin, and the Mother of our virgin Lord was ever a virgin, both virgin and mother. For when the doors were shut Jesus came in: and no one either before or after him was laid in his sepulchre, which had been newly hewn out of hard rock. A garden enclosed, a fountain sealed: from which fountain a stream would flow, according to Joel the Prophet, which was to water the valley of thorns, or of cords; of cords, because we were bound by them before the Lord’s coming; of thorns, because they choke the sower’s seed. Mary the Virgin is the gate which looketh towards the east, which, said Ezekiel, is for ever shut and shining with glory, concealing within itself and sending forth out of itself the Holy of holies; Mary is the gate through which the Sun of Righteousness, our great High Priest after the order of Melchisedech, entered and came forth.
+
+[lesson-iii-04]
+# SOURCE: St. Benedict Breviary.pdf, p. 123* (April)
+~From the Exposition by S. Jerome, Priest, of the Prophet Ezekiel, Bk. 13 on Ch. 44. 1
+Well indeed is the shut gate—through which the Lord God of Israel, who is also the Prince, alone shall enter—understood as Mary the Virgin, who after as before her childbearing remained a virgin. For she was a virgin when the Angel said to her, The Holy Ghost shall come upon thee, and the power of the Highest shall overshadow thee: therefore also that holy thing which shall be born of thee shall be called the Son of God. And after he was born she remained a virgin for ever; this must silence those who think that she had children by Joseph after the Saviour’s birth, because of the mention of his brethren in the Gospels.
+
+[lesson-iii-05]
+# SOURCE: St. Benedict Breviary.pdf, p. 123* (May)
+~From the Treatise to Catechumens by S. Augustine, Bishop, Sermon 3. Ch. 4
+Through woman came death, through woman came life: through Eve, destruction; through Mary, salvation. The former, corrupted, followed her seducer; the latter, inviolate, gave birth to the Saviour. Eve of her own free will received the draught proffered to her by the serpent, and gave it to the man, and thus they both became deserving of death. Mary, filled with heavenly grace from on high, brought forth life, through which dead flesh could be brought back to life. He who so wrought in her was none other than the Son of the Virgin and the Spouse of virgins, who gave his Mother fruitfulness and yet took not away her virginity.
+
+[lesson-iii-06]
+# SOURCE: St. Benedict Breviary.pdf, p. 123* (June)
+~Sermon by St. John Maximovtich
+From apostolic times and to our days all who truly love Christ give veneration to Her Who gave birth to Him, raised Him and protected Him in the days of His youth. If God the Father chose Her, God the Holy Spirit descended upon Her, and God the Son dwelt in Her, submitted to Her in the days of His youth, was concerned for Her when hanging on the Cross—then should not everyone who confesses the Holy Trinity venerate Her?
+
+[lesson-iii-07]
+# SOURCE: St. Benedict Breviary.pdf, pp. 123*–124* (July)
+~From a Letter by S. Ambrose, Bishop, to Bishop Siricius
+That a man was born from a virgin is not beyond belief, since a fountain of water gushed out from a rock, and iron floated on water, and a man walked on the sea. Therefore, if the waves bore a man, cannot a virgin give birth to a man, and to that man of whom we read, The Lord shall send them a Saviour, a man, and he shall deliver them, and the Lord shall be known to Egypt? In the Old Testament, a virgin led the Hebrew hosts through the Red Sea: in the New Testament, a Virgin was chosen as the palace of the heavenly Birth, to bring us salvation.
+
+[lesson-iii-08]
+# SOURCE: St. Benedict Breviary.pdf, p. 124* (August)
+~From the Exposition by S. Gregory the Great of the Book of the Kings, On 1 Kings (1 Sam.) Ch. 1
+There was a certain man of Ramathaim-zophim, of mount Ephraim. We may say that blessed Mary the ever Virgin Mother of God is meant by the name of this mountain. Indeed she was a mountain, and by her sublime calling she transcended the high calling of all other chosen creatures. Was not Mary a lofty mountain, who, that she might attain unto the conception of the Eternal Word, reared the peak of her merits above all the choirs of Angels until she reached the shining, heavenly Sun? Isaiah, prophesying of the pre-eminent dignity of this mountain, said, And it shall come to pass in the last days that the mountain of the Lord’s house shall be established in the top of the mountains. Indeed she was a mountain in the top of the mountains, for she was exalted and shone above all other Saints.
+
+[lesson-iii-09]
+# SOURCE: St. Benedict Breviary.pdf, p. 124* (September)
+~From a Letter by S. Leo the Great to the Empress Pulcheria, Ep. 31. Ch. 2
+No figure adequately represented the mystery of our reconciliation which had been ordained from time everlasting; for the Holy Ghost had not yet come upon the Virgin, nor had the power of the Highest overshadowed her. Not yet had Wisdom builded her house within the inviolate womb, that the Word might be made flesh. Therefore, not yet had the form of God and the form of a servant been united in one person, nor the Creator of times been born in time, nor had he by whom all things were made been brought forth among his creatures. For had not a new man, made in the likeness of sinful flesh, taken our old nature upon him, and had not he who was consubstantial with the Father vouchsafed also to be consubstantial with his Mother, and had not he, who alone is free from sin, united our nature to his own: mankind would still be held captive under the yoke of the devil.
+
+[lesson-iii-10]
+# SOURCE: St. Benedict Breviary.pdf, pp. 124*–125* (October)
+~Sermon by St. John Maximovtich
+Mary received the angelic good tidings humbly and submissively. Merciful and full of love, She manifests Her love towards Her Son and God in love for the human race. She intercedes for it before the Merciful One, and going about the earth, She helps men. Having experienced all the difficulties of earthly life, the Intercessor of the Christian race sees every tear, hears every groan and entreaty directed to Her. Especially near to Her are those who labor in the battle with the passions and are zealous for a God-pleasing life. But even in worldly cares She is an irreplaceable helper. She day and night doth pray for us, and the scepters of kingdoms are confirmed by Her prayers.
+
+[lesson-iii-11]
+# SOURCE: St. Benedict Breviary.pdf, p. 125* (November)
+~From the Exposition by S. Basil the Great of the Prophet Isaiah, Ch. 8
+And I went unto the prophetess, and she conceived, and bore a son. No one will deny that Mary was the Prophetess to whom Isaiah came in the foreknowledge of the Spirit, if those words of Mary’s be remembered, the words that she spoke when filled with the spirit of prophecy. What did she say? My soul doth magnify the Lord; and my spirit hath rejoiced in God my Saviour, for he hath regarded the low estate of his handmaiden: for, behold, from henceforth all generations shall call me blessed. If you turn all these sayings over in your mind you will agree that she was a prophetess, that the Spirit of the Lord came upon her, and that the power of the Highest overshadowed her.
+
+[lesson-iii-12]
+# SOURCE: St. Benedict Breviary.pdf, p. 125* (December before Advent)
+~From the Book of Offices by S. Ambrose, Bishop, Bk. 1. Ch. 18
+Modesty is a good companion to the rule of chastity, and on our first acquaintance with Mary in the Gospels, the Mother of the Lord commends it to the readers: it was, as it were, a ready witness, affirming her worthiness for being chosen for so great an office. She was in her chamber, she was alone, she remained silent at the Angel’s greeting, she looked troubled, (for the Virgin’s countenance was troubled at the unwonted approach of one of the male sex.) Therefore, although she was lowly, she did not return the greeting on account of bashfulness, nor did she make any reply, until she realized that she was to give birth to the Lord; and then she spoke only to learn how this was to come about, and not to question the truth of his word.

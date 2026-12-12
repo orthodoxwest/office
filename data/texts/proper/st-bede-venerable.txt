@@ -161,3 +161,11 @@ O God, who by the learning of blessed Bede, thy Confessor and Doctor, hast made 
 [lesson-iii]
 # SOURCE: St. Benedict Breviary.pdf, p. 819 (S. Bede the Venerable, Lesson iii)
 Bede the Priest first saw the light at Jarrow on the borders of Britain and Scotland. Becoming a monk he so ordered his life that though he spent himself wholly in the study of the arts and learning, he never neglected any part of the monastic discipline. Every branch of learning he studied diligently, but most of all he loved to meditate on the holy Scripture: so that after he had been ordained priest he set himself to explain the sacred books. In this he so clave to the teachings of the Fathers that he put forth no opinion unless it was corroborated by their judgment, even using almost their very words. Always a hater of idleness, he would pass from reading to prayer and then back again from prayer to reading. To amend the conduct of the faithful, and to vindicate and assert the Faith, he wrote many books, which gained him such high esteem that even while he was yet living his writings were read publicly in the churches, and that was how he first came to be called, The Venerable. At last, worn out by years and hard work, he fell asleep holily in the Lord.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 819 (Single Lesson, Responsory for a Doctor, p. 129*)
+@use ordinary/matins/lesser-doctor
+
+[responsory-iii-easter]
+# SOURCE: St. Benedict Breviary.pdf, pp. 819, 1*, 129* (Single Lesson, Responsory for a Doctor in Paschaltide)
+@use ordinary/matins/lesser-doctor-paschal
