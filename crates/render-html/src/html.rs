@@ -223,7 +223,12 @@ fn render_office_element(elem: &OfficeElement, doxology: Option<&OfficeElement>)
         ElementType::Versicle | ElementType::Response | ElementType::Blessing | ElementType::Doxology | ElementType::Dialogue => {
             sb.push_str(&render_liturgical_block(&elem.text));
         }
-        ElementType::ShortResponsory | ElementType::Responsory => sb.push_str(&render_block(&elem.text, Mode::PreserveLines, true)),
+        ElementType::ShortResponsory | ElementType::Responsory => {
+            // Other hours announce their short responsory in a section heading.
+            // At Matins it follows the lesson directly, including in summer.
+            let announce = elem.kind == ElementType::Responsory || elem.source_ref.starts_with("ordinary/matins/short-responsory-");
+            sb.push_str(&render_block(&elem.text, Mode::Responsory { announce }));
+        }
         ElementType::Invitatory => {
             sb.push_str("<div class=\"psalm invitatory\">");
             sb.push_str(&psalm_label_html(elem));
@@ -488,15 +493,16 @@ enum Mode {
     PreserveLines,
     Flow,
     PreserveFirstBlock,
+    Responsory { announce: bool },
 }
 
 /// Blessings, doxologies, and preces keep their prose line breaks.
 pub fn render_liturgical_block(text: &str) -> String {
-    render_block(text, Mode::PreserveLines, false)
+    render_block(text, Mode::PreserveLines)
 }
 
 pub fn render_flowing_block(text: &str) -> String {
-    render_block(text, Mode::Flow, false)
+    render_block(text, Mode::Flow)
 }
 
 fn render_rubric(elem: &OfficeElement) -> String {
@@ -675,18 +681,18 @@ fn render_marian_antiphon(text: &str) -> String {
 fn render_marian_antiphon_scored(text: &str, score: Option<&ChantScore>) -> String {
     const INVITATION: &str = "\n\nLet us pray.\n\n";
     let sung = |chant: &str| match score {
-        None => render_block(chant, Mode::PreserveFirstBlock, false),
+        None => render_block(chant, Mode::PreserveFirstBlock),
         Some(score) => {
             let antiphon = marian_antiphon_part(chant);
             let rest = chant.trim_start()[antiphon.len()..].trim();
             let words = ChantScore::spoken(antiphon);
             let mut sb = crate::chant::score_html(score, &score.gabc, &words);
             sb.push_str("<div data-chant-variant=\"off\">");
-            sb.push_str(&render_block(antiphon, Mode::PreserveFirstBlock, false));
+            sb.push_str(&render_block(antiphon, Mode::PreserveFirstBlock));
             sb.push_str("</div>");
             if !rest.is_empty() {
                 sb.push_str("<div class=\"liturgical-gap\"></div>");
-                sb.push_str(&render_block(rest, Mode::PreserveFirstBlock, false));
+                sb.push_str(&render_block(rest, Mode::PreserveFirstBlock));
             }
             sb
         }
@@ -712,7 +718,8 @@ pub fn chant_line_html(line: &str) -> String {
     esc_cross(line)
 }
 
-fn render_block(text: &str, mode: Mode, short_responsory: bool) -> String {
+fn render_block(text: &str, mode: Mode) -> String {
+    let short_responsory = matches!(mode, Mode::Responsory { .. });
     let mut sb = String::from(if short_responsory {
         "<div class=\"liturgical-block short-responsory\">"
     } else {
@@ -757,7 +764,7 @@ fn render_block(text: &str, mode: Mode, short_responsory: bool) -> String {
             return;
         }
         sb.push_str("<p class=\"plain-line\">");
-        if mode == Mode::PreserveLines && prose.len() > 1 {
+        if (mode == Mode::PreserveLines || short_responsory) && prose.len() > 1 {
             for l in prose.iter() {
                 sb.push_str(&format!("{SOURCE_LINE_OPEN}{}</span>", chant_line_html(l)));
             }
@@ -799,10 +806,11 @@ fn render_block(text: &str, mode: Mode, short_responsory: bool) -> String {
                 flush(&mut sb, &mut prose, &mut prose_blocks, &mut pending_gap);
                 emit_gap(&mut sb, &mut pending_gap);
                 // The raised initial marks the turn from the lesson for sighted readers.
-                sb.push_str(&format!(
-                    "<p class=\"response-line short-responsory-opening\"><span class=\"sr-only\">Responsory. </span><span class=\"sigil-text\">{}</span></p>",
-                    chant_line_html(&line.text)
-                ));
+                sb.push_str("<p class=\"response-line short-responsory-opening\">");
+                if matches!(mode, Mode::Responsory { announce: true }) {
+                    sb.push_str("<span class=\"sr-only\">Responsory. </span>");
+                }
+                sb.push_str(&format!("<span class=\"sigil-text\">{}</span></p>", chant_line_html(&line.text)));
                 continue;
             }
             BlockKind::Response => ("response-line", SIGIL_CLASS, "℟."),

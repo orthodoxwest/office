@@ -14693,7 +14693,21 @@ body.page-home::before {
    other rather than overhang it. */
 .page-hour .hour-header { container: hour-header / inline-size; }
 .page-matins :is(.hour-header, .elements) { min-width: 0; overflow-wrap: anywhere; }
+/* With browser text enlargement the reading column can be narrower
+   than the brand and menu, or the links after the last prayer. */
+@media screen and (max-width: 700px) {
+  .page-hour :is(.site-header, .hour-epilogue) { container: hour-nav / inline-size; }
+}
+@container hour-nav (width < 16rem) {
+  .page-hour .site-nav-shell { flex-wrap: wrap; justify-content: center; gap: 0; }
+  .page-hour .site-brand { max-width: 100%; white-space: normal; }
+  .page-hour .hour-continuation { grid-template-columns: 1fr; }
+  .page-hour .hour-continuation-link { text-align: center; }
+  .page-hour .day-hours-link::before,
+  .page-hour .day-hours-link::after { display: none; }
+}
 @container hour-header (width < 15rem) {
+  .page-matins .hour-header h1 { padding-inline: 0; }
   .matins-jump-nav { grid-template-columns: 1fr; }
   .page-matins .reading-key-list li { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
   .page-matins .hour-context-controls :is(.leader-selector > summary, .matins-view-link) {
