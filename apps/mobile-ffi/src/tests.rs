@@ -1058,3 +1058,22 @@ fn great_o_antiphons_expose_illuminated_initial_and_ero_cras() {
     assert_eq!(virgin.runs[0].style, RunStyle::Plain);
     assert!(virgin.runs[0].gloss.is_none());
 }
+
+#[test]
+fn only_a_return_during_this_octave_receives_first_light() {
+    let lent = CivilDate { year: 2026, month: 3, day: 15 };
+    let easter = CivilDate { year: 2026, month: 4, day: 12 };
+    let fast = first_light_visit(lent, None, String::new(), 8).unwrap();
+    assert!(fast.remember && !fast.welcome);
+    let home = first_light_visit(easter, Some(easter), String::new(), 1).unwrap();
+    assert!(!home.remember && home.welcome);
+    assert_eq!(fast.easter, home.easter);
+    assert!(!first_light_visit(easter, None, String::new(), 10).unwrap().welcome);
+    assert!(!first_light_visit(easter, Some(lent), "lauds".into(), 10).unwrap().welcome);
+    let start = first_light_at(0.);
+    let middle = first_light_at(900.);
+    let end = first_light_at(2000.);
+    assert!(start.glow == 0. && start.stars < 0.);
+    assert!(middle.glow > 0. && middle.light > 0. && middle.reach > 0. && middle.reach < 1.);
+    assert!(end.light == 0. && end.glow == 0. && end.stars > 1. + 990. / 650.);
+}

@@ -168,6 +168,9 @@ struct RootView: View {
             if model.launchPage == nil && !model.openFromLaunch() && !model.openedExternally && !wayBack.isEmpty { model.restore(wayBack) }
         }
         .onChange(of: model.saved) { _, saved in wayBack = saved }
+        .onChange(of: phase, initial: true) { _, now in
+            if now == .active { EasterReturn.remember(.of(Date())) }
+        }
         // The page shown counts in the day's usage whenever it, how it is read (Prime's
         // Martyrology and an hour's chant notation included), or the day changes while the app is in front; each once a day
         // (Usage.swift).

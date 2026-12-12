@@ -607,23 +607,9 @@ private struct Frontispiece: View {
         let comma = view.dateLabel.range(of: ", ")
         let heavy = tier.desk ? tier.heavy : view.commemorations.count > 1 || !view.isToday
         FrontispieceLayout(tier: tier, m: m, open: picking ? 1 : 0) {
-            // A lining painted round the head on the back wall, down to the inscription band:
-            // on a phone 0.75rem inside the panel's edge, in a niche 26pt inside the moulding. By
-            // night on a phone, the apse's sky with its stars, ringed by a leaf fillet and the
-            // day's hairline.
-            Group {
-                if night {
-                    // The sky takes this space in the background, once it knows the words' bounds.
-                    Color.clear.reserved("head")
-                } else {
-                    ZStack {
-                        // A first-class niche by day gilds one fillet round its head, to the frieze.
-                        if desk && first { GiltHead(arch: tier.arch) }
-                        Lining(arch: tier.arch, inset: m.px(tier.lining), hairline: liningDay, pigmented: true)
-                    }
-                }
-            }
-            .crownFrame("head")
+            // Paint the head in the background once its bounds and the words' bounds are known.
+            Color.clear.reserved("head")
+                .crownFrame("head")
             // The consecration cross in the point of the head, with clear air round it: painted
             // through the pigment, gilt on a first-class feast by day, leaf by night on the sky.
             // It is also, unannounced, a button: a tap turns the look over (CrownPlay.swift).
@@ -876,11 +862,29 @@ private struct Frontispiece: View {
         // Paint the stars clear of the words from the first frame, including when turning
         // the phone or unfolding the calendar. While the crown plays, the play owns them.
         .backgroundPreferenceValue(ReserveKey.self) { reserve in
-            if night, let head = reserve["head"] {
-                let clear = Sky.starReserve(ReserveKey.words(reserve), width: head.width, crown: m.px(tier.crownSize), top: m.px(tier.crownTop))
-                Sky(arch: tier.arch, ink: home, leaf: leaf, lit: catchLight, stars: !black && crownPlayer.run == nil, first: first, hairline: black ? nil : view.color == "white" ? home.limeWhite : day, reserve: clear)
-                    .frame(width: head.width, height: head.height)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            if let head = reserve["head"] {
+                let crown = m.px(tier.crownSize)
+                let top = m.px(tier.crownTop)
+                let clear = night ? Sky.starReserve(ReserveKey.words(reserve), width: head.width, crown: crown, top: top) : []
+                FirstLight(date: date, enabled: !black && crownPlayer.run == nil, atTop: { (frames.value["crown"]?.minY ?? 0) >= 0 }) { welcome in
+                    ZStack {
+                        if night {
+                            Sky(arch: tier.arch, ink: home, leaf: leaf, lit: catchLight, stars: !black && crownPlayer.run == nil,
+                                first: first, hairline: black ? nil : view.color == "white" ? home.limeWhite : day,
+                                reserve: clear, welcome: welcome, centre: top + crown / 2)
+                        } else {
+                            // A first-class niche by day gilds one fillet round its head, to the frieze.
+                            if desk && first { GiltHead(arch: tier.arch) }
+                            Lining(arch: tier.arch, inset: m.px(tier.lining), hairline: liningDay, pigmented: true)
+                        }
+                        if let welcome {
+                            FirstLightArch(frame: welcome, arch: tier.arch, inset: m.px(tier.lining),
+                                           centre: top + crown / 2, night: night, gold: o.hi)
+                        }
+                    }
+                }
+                .frame(width: head.width, height: head.height)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             }
         }
         .background {

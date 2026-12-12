@@ -182,6 +182,7 @@ fun HomeScreen(
         // page rises as it opens (`Unfold`), to show the card's foot and the gutter under it
         // clear of the navigation bar.
         val scroll = rememberScrollState()
+        FirstLightOnOpening { scroll.value == 0 && view.color != "black" }
         val density = LocalDensity.current
         val foot = if (niche == null) 20.dp else Gutter
         val follow = remember(scroll, density, top, bottom, foot) {
@@ -601,6 +602,7 @@ private fun Frontispiece(
     }
     CrownHeadEffect(crown, head)
     val firmament = crown?.firmament
+    val welcome = LocalFirstLight.current?.frame
     val haptics = LocalHapticFeedback.current
     Layout(
         contents = listOf<@Composable () -> Unit>(
@@ -631,17 +633,23 @@ private fun Frontispiece(
             {
                 Spacer(
                     Modifier.drawBehind {
+                        val frame = welcome?.value
+                        val centre = tier.crownTop.toPx() + tier.crownSize.toPx() / 2f
                         if (night) {
                             val crown = tier.crownSize.toPx()
                             val pad = 11.dp.toPx()
                             val clear = reserve.rects.values.flatten().map { Rect(it.left - 14.dp.toPx(), it.top - 6.dp.toPx(), it.right + 14.dp.toPx(), it.bottom + 6.dp.toPx()) } +
                                 Rect((size.width - crown) / 2f - pad, tier.crownTop.toPx() - pad, (size.width + crown) / 2f + pad, tier.crownTop.toPx() + crown + pad)
-                            sky(tier.arch, size.height, wash, home, leaf, catch, stars = !black, first = first, reserve = clear, crown = firmament)
+                            sky(tier.arch, size.height, wash, home, leaf, catch, stars = !black, first = first, reserve = clear, crown = firmament, welcome = frame, centre = centre)
                             if (!black) skyLining(tier.arch, leaf, catch, if (view.color == "white") home.limeWhite else day, first)
                         } else {
                             // A first-class niche by day gilds one fillet round its head, to the frieze.
                             if (desk && first) giltHead(tier.arch, o)
                             lining(tier.arch, tier.lining.toPx(), p.lining, liningDay, pigment)
+                        }
+                        if (frame != null) {
+                            firstLightGlow(frame, o.hi, Offset(size.width / 2f, centre))
+                            firstLightArch(frame, tier.arch, tier.lining.toPx(), night, o.hi)
                         }
                     },
                 )

@@ -337,6 +337,8 @@ struct Sky: View {
     let first: Bool
     let hairline: Color?
     let reserve: [CGRect]
+    var welcome: FirstLightFrame?
+    var centre: CGFloat = 0
 
     var body: some View {
         Canvas { ctx, size in
@@ -375,6 +377,11 @@ struct Sky: View {
                 for s in SkyStar.placed(arch, width: w, band: band, first: first, reserve: reserve) {
                     var star = sky
                     star.opacity = Double(lit) * s.leaf
+                    if let welcome {
+                        let distance = min(1, hypot(s.center.x - w / 2, s.center.y - centre) / band)
+                        let t = min(1, max(0, Double(welcome.stars) - Double(distance) * (990.0 / 650.0)))
+                        star.opacity *= t * t * (3 - 2 * t)
+                    }
                     star.fill(s.path, with: light)
                 }
             }

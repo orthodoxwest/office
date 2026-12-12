@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -51,6 +52,7 @@ import androidx.compose.ui.unit.sp
 import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.roundToInt
+import org.orthodoxwest.office.core.FirstLightFrame
 
 /** An SVG path, as the web's templates and ornaments draw it. */
 private fun svg(d: String): Path = PathParser().parsePathString(d).toPath()
@@ -272,11 +274,21 @@ fun HourSign(hour: String) {
  * hour title's upper rule: 2dp over 1dp, as the home niche's lining.
  */
 @Composable
-fun DoubleRule(modifier: Modifier = Modifier, gap: Dp = 0.dp, lozenge: Color? = null, color: Color = LocalOrnament.current.line, heavy: Boolean = false) {
+fun DoubleRule(
+    modifier: Modifier = Modifier,
+    gap: Dp = 0.dp,
+    lozenge: Color? = null,
+    color: Color = LocalOrnament.current.line,
+    heavy: Boolean = false,
+    welcome: State<FirstLightFrame?>? = null,
+) {
     val p = LocalPalette.current
+    val gold = LocalOrnament.current.hi
     Canvas(modifier.fillMaxWidth().height(9.dp)) {
         val mid = size.height / 2f
         val half = gap.toPx() / 2f
+        val frame = welcome?.value
+        if (frame != null) firstLightGlow(frame, gold, center)
         // Each line's centre from the middle, and its weight.
         val lines = if (heavy) listOf(-2f to 2f, 2.5f to 1f) else listOf(-1.5f to 1f, 1.5f to 1f)
         for ((at, weight) in lines) {
@@ -285,6 +297,13 @@ fun DoubleRule(modifier: Modifier = Modifier, gap: Dp = 0.dp, lozenge: Color? = 
             if (half > 0f) {
                 drawLine(color, Offset(0f, y), Offset(size.width / 2f - half, y), line)
                 drawLine(color, Offset(size.width / 2f + half, y), Offset(size.width, y), line)
+                if (frame != null) {
+                    val reach = center.x * frame.reach
+                    if (reach > half) {
+                        drawLine(gold, Offset(center.x - reach, y), Offset(center.x - half, y), line, alpha = frame.light)
+                        drawLine(gold, Offset(center.x + half, y), Offset(center.x + reach, y), line, alpha = frame.light)
+                    }
+                }
             } else {
                 drawLine(color, Offset(0f, y), Offset(size.width, y), line)
             }

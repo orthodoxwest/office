@@ -84,6 +84,7 @@ impl Pages {
             Value::from_safe_string(render_section_heading_with_id(&label, bare.unwrap_or(false), id.as_deref()))
         });
         env.add_global("chant", false);
+        env.add_global("first_light_dates", "");
         env.add_global("martyrology_hint", presentation::MARTYROLOGY_HINT);
         env.add_global("chant_hint", presentation::CHANT_HINT);
         env.add_global("previous_day", presentation::PREVIOUS_DAY);
@@ -138,6 +139,16 @@ impl Pages {
         env.add_filter("rank_gloss", |s: String| presentation::gloss::rank_gloss(&s).map(gloss_value));
         env.add_filter("feast_text_gloss", |s: String| presentation::gloss::feast_text_gloss(&s).map(gloss_value));
         Ok(Pages { env })
+    }
+
+    /// The device clock, independent of the page being browsed. Include
+    /// neighbouring years for offline pages and a server running over New Year.
+    #[must_use]
+    pub fn with_first_light(mut self, year: i32) -> Pages {
+        let seasons =
+            (year - 1..=year + 1).map(|y| presentation::first_light::dates(y).map(presentation::date_slug).join(" ")).collect::<Vec<_>>();
+        self.env.add_global("first_light_dates", seasons.join(","));
+        self
     }
 
     /// Offers the Chant setting in the menu: the data holds a score for a hymn or Marian

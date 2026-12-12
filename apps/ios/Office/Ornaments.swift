@@ -281,6 +281,8 @@ struct DoubleRule: View {
     var gap: CGFloat = 0
     var lozengeColor: Color?
     var heavy = false
+    var welcome: FirstLightFrame?
+    @Environment(\.ornament) private var gold
     @Environment(\.palette) private var p
     @Environment(\.metrics) private var m
 
@@ -305,6 +307,12 @@ struct DoubleRule: View {
                     line.addLine(to: CGPoint(x: size.width, y: y))
                 }
                 ctx.stroke(line, with: .color(p.lining), lineWidth: weight)
+                if let welcome {
+                    let reach = size.width * CGFloat(welcome.reach)
+                    var beam = ctx
+                    beam.clip(to: Path(CGRect(x: (size.width - reach) / 2, y: 0, width: reach, height: size.height)))
+                    beam.stroke(line, with: .color(gold.hi.opacity(Double(welcome.light))), lineWidth: weight)
+                }
             }
             if let lozengeColor {
                 let centre = CGPoint(x: size.width / 2, y: mid)

@@ -3073,6 +3073,7 @@ function plainClickOpensHere(e, link) {
   // frame was shown, it is simply there; otherwise it comes in over Tempo's
   // coat (under reduced motion, at once). Whatever is late, it is laid
   // within a few seconds.
+  var lightReady, lightStars;
   var wallFirst = (function () {
     var root = document.documentElement;
     if (!root.classList.contains("wall-first")) {
@@ -3095,6 +3096,7 @@ function plainClickOpensHere(e, link) {
         return;
       }
       laid = true;
+      if (atOnce !== true && lightReady) lightReady();
       var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (atOnce === true || still || !root.hasAttribute("data-wall-seen")) {
         root.classList.remove("wall-first");
@@ -3424,6 +3426,9 @@ function plainClickOpensHere(e, link) {
       svg.appendChild(cardSpace);
       starHost.appendChild(svg);
       hero.dataset.stars = String(count);
+      // A late font or a change of width can replace the entire SVG during
+      // the welcome. Its new stars join at the same point in the two seconds.
+      if (lightStars) lightStars();
     }
 
     var frame = 0;
@@ -3454,9 +3459,11 @@ function plainClickOpensHere(e, link) {
       if (sky && head) {
         placeStars();
       }
-      if (wallFirst) {
+      if (wallFirst || lightReady) {
         var night = Boolean(sky && head && starHost) && window.getComputedStyle(starHost).visibility === "visible" && !(starHost === sky && window.getComputedStyle(sky).display === "none");
-        wallFirst.painted(night, Boolean(night && starHost.querySelector(":scope > svg.home-stars")), schedule);
+        var set = Boolean(night && starHost.querySelector(":scope > svg.home-stars"));
+        if (wallFirst) wallFirst.painted(night, set, schedule);
+        if (lightReady && !document.documentElement.classList.contains("wall-first") && (!night || set)) lightReady();
       }
     }
     function schedule() {
@@ -3533,6 +3540,130 @@ function plainClickOpensHere(e, link) {
     }
     return { slug: "compline", offset: -1 };
   }
+
+  // The first light of Easter. The Office itself changes at Saturday Vespers.
+  // Remember a visit during the fast on this device, then welcome the reader
+  // once, on returning after local midnight (presentation::first_light).
+  (function () {
+    var root = document.documentElement;
+    var dates = root.getAttribute("data-first-light");
+    if (!dates) return;
+    var seasons = dates.split(",");
+    var key = "office-first-light";
+    var still = matchMedia("(prefers-reduced-motion: reduce), (prefers-contrast: more), (forced-colors: active)");
+    var home = document.querySelector(".page-home .home-hero");
+    var head = home || document.querySelector(".page-hour:not(.hour-bare) .hour-header");
+
+    function visit() {
+      if (document.hidden) return;
+      var now = new Date();
+      var today = localDateSlug(now);
+      var season = seasons.find(function (s) { return s.slice(0, 4) === today.slice(0, 4); });
+      if (!season) return;
+      var bounds = season.split(" ");
+      var easter = bounds[1];
+      // Crossing a time zone back into Saturday must not rearm this Easter.
+      var seen = "seen:" + easter;
+      try {
+        var marker = localStorage.getItem(key);
+        if (marker === seen) return;
+        if (bounds[0] <= today && today < easter) {
+          localStorage.setItem(key, easter);
+          return;
+        }
+        if (!head || today < easter || today > bounds[2] || marker !== easter) return;
+        // Browsing the calendar cannot spend the welcome. Pray Now can still
+        // open yesterday's Compline after midnight.
+        var page = document.body.dataset.usageWhen;
+        var current = currentHourInfo(now);
+        now.setDate(now.getDate() + current.offset);
+        if (page !== today && !(document.body.classList.contains("page-" + current.slug) && page === localDateSlug(now))) return;
+        if (root.hasAttribute("data-place") || window.scrollY > 0) return;
+        localStorage.setItem(key, seen);
+      } catch {
+        return; // No storage: leave the ordinary page in place.
+      }
+      if (still.matches) return;
+      // Internal navigation skips the launch coat. In Apse we still need
+      // the painter's first complete field to measure each star's delay.
+      var sky = home && home.querySelector(".home-vault-stars");
+      var waiting = sky && getComputedStyle(sky).visibility === "visible" && !sky.querySelector(".home-stars");
+      if (!root.classList.contains("wall-first") && !waiting) {
+        illuminate();
+        return;
+      }
+      // An unavailable star field must never hold up the welcome or a tap.
+      var fallback = setTimeout(ready, 4000);
+      function cancel() {
+        lightReady = null;
+        clearTimeout(fallback);
+        document.removeEventListener("click", cancel, true);
+        document.removeEventListener("visibilitychange", cancel);
+        window.removeEventListener("pagehide", cancel);
+      }
+      function ready() {
+        cancel();
+        illuminate();
+      }
+      lightReady = ready;
+      document.addEventListener("click", cancel, true);
+      document.addEventListener("visibilitychange", cancel);
+      window.addEventListener("pagehide", cancel);
+    }
+
+    function illuminate() {
+      if (document.hidden || still.matches || window.scrollY > 0) return;
+      var lining, glow;
+      if (home) {
+        var cross = home.querySelector(".home-crown");
+        var original = home.querySelector(".home-lining");
+        lining = original.cloneNode(false);
+        lining.classList.add("first-light-lining");
+        original.after(lining);
+        glow = document.createElement("span");
+        glow.className = "first-light-glow";
+        glow.setAttribute("aria-hidden", "true");
+        cross.before(glow);
+        var start = performance.now();
+        lightStars = function () {
+          var elapsed = performance.now() - start;
+          var centre = cross.getBoundingClientRect();
+          var band = Math.max(1, original.getBoundingClientRect().height);
+          home.querySelectorAll(".home-stars path[data-y]").forEach(function (star) {
+            var box = star.getBoundingClientRect();
+            var dx = box.left + box.width / 2 - centre.left - centre.width / 2;
+            var dy = box.top + box.height / 2 - centre.top - centre.height / 2;
+            var distance = Math.min(1, Math.hypot(dx, dy) / band);
+            star.style.setProperty("--light-delay", Math.round(310 + 990 * distance - elapsed) + "ms");
+          });
+        };
+        lightStars();
+      }
+      head.classList.add("first-light");
+      var timer = setTimeout(finish, 2000);
+      function finish() {
+        clearTimeout(timer);
+        head.classList.remove("first-light");
+        if (lining) {
+          lining.remove();
+          glow.remove();
+          lightStars = null;
+          home.querySelectorAll(".home-stars path[data-y]").forEach(function (star) { star.style.removeProperty("--light-delay"); });
+        }
+        document.removeEventListener("click", finish, true);
+        document.removeEventListener("visibilitychange", finish);
+        window.removeEventListener("pagehide", finish);
+        still.removeEventListener("change", finish);
+      }
+      document.addEventListener("click", finish, true);
+      document.addEventListener("visibilitychange", finish);
+      window.addEventListener("pagehide", finish);
+      still.addEventListener("change", finish);
+    }
+
+    visit();
+    document.addEventListener("visibilitychange", visit);
+  })();
 
   function nextOfficeBoundary(d) {
     for (var i = 0; i < OFFICE_SCHEDULE.length; i += 1) {

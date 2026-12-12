@@ -342,7 +342,9 @@ struct HourScreen: View {
                     Rectangle().fill(bandColor(view.color, p)).frame(height: 3).accessibilityHidden(true)
                     SiteHeader()
                         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
-                    HourTitle(view: view, date: date, pageWidth: width)
+                    HourTitle(view: view, date: date, pageWidth: width, atTop: {
+                        !placing && keptHere == nil && reading.contentTop >= -1
+                    })
                         .padding(.horizontal, inset)
                     ForEach(Array(rows.enumerated()), id: \.element.id) { n, row in
                         Group {
@@ -921,8 +923,10 @@ private struct HourTitle: View {
     let date: CivilDate
     /// The page's width, for the web's 540px step in the date picker's navigation.
     let pageWidth: CGFloat
+    let atTop: () -> Bool
     @EnvironmentObject private var model: AppModel
     @Environment(\.palette) private var p
+    @Environment(\.ornament) private var ornament
     @Environment(\.metrics) private var m
     @Environment(\.wide) private var wide
     @State private var picking = false
@@ -950,11 +954,17 @@ private struct HourTitle: View {
                 // not an image.
                 let sign = HourSign(hour: view.hour)
                 let signless = view.bare && sign != .cross
-                ZStack {
-                    DoubleRule(gap: signless ? 0 : 40, heavy: true)
-                    if !signless { TitleSign(sign: sign) }
+                FirstLight(date: date, hour: view.hour, enabled: !view.bare, atTop: atTop) { light in
+                    ZStack {
+                        DoubleRule(gap: signless ? 0 : 40, heavy: true, welcome: light)
+                        if !signless {
+                            TitleSign(sign: sign)
+                                .brightness(0.28 * Double(light?.glow ?? 0))
+                                .shadow(color: ornament.hi.opacity(0.45 * Double(light?.glow ?? 0)), radius: 12)
+                        }
+                    }
+                    .frame(height: m.px(16.8))
                 }
-                .frame(height: m.px(16.8))
                 Text(title).type(style).foregroundStyle(p.text)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, m.px(20.8))
