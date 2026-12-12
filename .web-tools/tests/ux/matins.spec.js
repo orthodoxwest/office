@@ -97,9 +97,10 @@ test("Matins keeps sermon credits with their readings and sets a new response a 
   await expect(page.locator(".gloss-term", { hasText: "secretly throughout" }).first()).toHaveAttribute("data-gloss", /whole prayer.*silently/);
 });
 
-test("the Matins daily devotion keeps each day's lessons and responses in order", async ({ page }) => {
-  // Summer and winter ferias, Sunday, Tenebrae and the Office of the Dead.
-  for (const [day, pairs] of [["07-13", 1], ["11-19", 3], ["11-29", 12], ["04-10", 9], ["11-02", 9]]) {
+// A summer feria, a saint's single lesson, a winter feria, Sunday,
+// Tenebrae and the Office of the Dead. Each compares two complete pages.
+for (const [day, pairs] of [["07-13", 1], ["05-27", 1], ["11-19", 3], ["11-29", 12], ["04-10", 9], ["11-02", 9]]) {
+  test(`the Matins devotion keeps the lessons and responses in order on 2026-${day}`, async ({ page }) => {
     const date = "2026-" + day;
     await openDatedPage(page, "/preview/matins/" + date);
     const readings = page.locator(".elements > .lesson:not(.lesson-gospel), .elements > .short-responsory");
@@ -112,8 +113,8 @@ test("the Matins daily devotion keeps each day's lessons and responses in order"
     await expect(page.locator(".lesson-gospel, .leader-selector, .matins-lauds-shortcut")).toHaveCount(0);
     await expect(page.locator(".matins-sections")).toHaveCount(pairs > 3 ? 1 : 0);
     await expect(page.getByRole("link", { name: "Full Matins" })).toHaveAttribute("href", "/preview/matins/" + date);
-  }
-});
+  });
+}
 
 test("the Matins devotion keeps its own place and carries the date and prayer form back", { tag: "@webkit" }, async ({ page }) => {
   await openDatedPage(page, advent + "?form=priest");
@@ -149,8 +150,8 @@ test("the Matins reading guide and screen-reader cue explain the turn to the res
   expect(await key.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
   await expect(page.locator(".short-responsory-opening .sr-only")).toHaveText("Responsory.");
   await openDatedPage(page, "/preview/matins/lessons/2026-01-18");
-  await expect(page.locator(".preview-notice")).toContainText("not yet available");
-  await expect(page.locator(".elements > .rubric", { hasText: "Then Responsory" })).toHaveCount(12);
+  await expect(page.locator(".preview-notice")).not.toContainText("not yet available");
+  await expect(page.locator(".short-responsory-opening .sr-only")).toHaveCount(12);
 });
 
 test("the Matins devotion keeps an explicit form across a change of month", { tag: "@webkit" }, async ({ page }) => {

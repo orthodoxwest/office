@@ -5,7 +5,7 @@ use axum::body::Body;
 use axum::http::{HeaderMap, Method, Response, StatusCode, header};
 use calendar::{Date, MoveableDates};
 use jiff::tz::TimeZone;
-use liturgy::{ElementType, OfficeHour, PrayerForm};
+use liturgy::{ElementType, OfficeElement, OfficeHour, PrayerForm};
 use office::day::Day;
 use office::prime::reads_martyrology;
 use office::summary::{CommSummary, ordo_day};
@@ -50,22 +50,23 @@ enum HourView {
     MatinsLessons,
 }
 
-fn missing_matins_reading(element: &liturgy::OfficeElement) -> bool {
-    element.kind == ElementType::Rubric
-        && matches!(element.source_ref.as_str(), "ordinary/matins/lesson-placeholder" | "ordinary/matins/responsory-placeholder")
+fn missing_matins_reading(element: &OfficeElement) -> Option<&'static str> {
+    match element.source_ref.as_str() {
+        "ordinary/matins/lesson-placeholder" => Some("This lesson is not yet available."),
+        "ordinary/matins/responsory-placeholder" => Some("This responsory is not yet available."),
+        _ => None,
+    }
 }
 
-/// A devotional selection from the day's office. Keep missing-text notices in
-/// place. The separately proclaimed Gospel is also encoded as a Lesson.
-fn retain_matins_readings(hour: &mut OfficeHour) {
-    hour.sections.retain_mut(|section| {
-        section.elements.retain(|element| {
-            (element.kind == ElementType::Lesson && element.slot_ref != "matins-gospel")
-                || matches!(element.kind, ElementType::Responsory | ElementType::ShortResponsory)
-                || missing_matins_reading(element)
-        });
-        !section.elements.is_empty()
-    });
+/// Keep each gap in its place, without the full office's instruction to
+/// end a lesson with the closing exchange. The separate Gospel is a Lesson too.
+fn keep_matins_reading(element: &mut OfficeElement) -> bool {
+    if let Some(notice) = missing_matins_reading(element) {
+        element.text = notice.into();
+        return true;
+    }
+    (element.kind == ElementType::Lesson && element.slot_ref != "matins-gospel")
+        || matches!(element.kind, ElementType::Responsory | ElementType::ShortResponsory)
 }
 
 /// Home's hours. Vespers on an evening that already keeps the morrow carries the invitation's
@@ -544,7 +545,10 @@ impl Server {
         let compose = |form, martyrology| {
             self.engine.compose_hour_with_options(hour_name, day, &entry.moveable, &ComposeOptions { form, martyrology }).map(|mut h| {
                 if matins_lessons {
-                    retain_matins_readings(&mut h);
+                    h.sections.retain_mut(|section| {
+                        section.elements.retain_mut(keep_matins_reading);
+                        !section.elements.is_empty()
+                    });
                 }
                 h
             })
@@ -632,7 +636,7 @@ impl Server {
             },
             preview_notice: if !preview {
                 String::new()
-            } else if hour.sections.iter().flat_map(|s| &s.elements).any(missing_matins_reading) {
+            } else if hour.sections.iter().flat_map(|s| &s.elements).any(|e| missing_matins_reading(e).is_some()) {
                 "Unlisted preview — Some of today’s lessons or responsories are not yet available.".into()
             } else {
                 "Preview — Matins is under review and unlisted.".into()
@@ -900,6 +904,18 @@ fn reminder_rule_at_first() -> Vec<ReminderRulePhrase> {
 mod tests {
     use super::*;
     use presentation::CURRENT_HOUR_SCHEDULE;
+
+    #[test]
+    fn matins_devotion_marks_gaps_without_instructions_for_the_full_office() {
+        // Let a missing text be supplied without breaking this test.
+        for item in ["lesson", "responsory"] {
+            let mut gap = OfficeElement::new(ElementType::Rubric, "A rubric from the full office");
+            gap.source_ref = format!("ordinary/matins/{item}-placeholder");
+            assert!(keep_matins_reading(&mut gap));
+            assert_eq!(gap.text, format!("This {item} is not yet available."));
+        }
+        assert!(!keep_matins_reading(&mut OfficeElement::new(ElementType::Rubric, "Sit.")));
+    }
 
     // app.js mirrors the schedule so a cached home page can update itself.
     #[test]
