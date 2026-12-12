@@ -447,6 +447,86 @@ R. Amen.
 Blessing. May the King of Angels bring us to the society of the heavenly citizens.
 R. Amen.
 
+[blessing-12-other-gospel]
+# SOURCE: St. Benedict Breviary.pdf, pp. 22, 134* (Lesson xii, Homily from another Gospel)
+Blessing. By the words of the Gospel may our sins be blotted out.
+R. Amen.
+
+# On Lesser Double Feasts. The final responsory follows the proper lesson
+# both as Lesson iii in winter and as the single lesson in summer (p. 1*).
+
+[lesser-martyr]
+# SOURCE: St. Benedict Breviary.pdf, p. 127* (One Martyr)
+R. This is a Martyr who strove for his Master’s precepts, even unto death, and feared not the words of evil men: * Forasmuch as he was established on a sure foundation.
+V. This is he which hated his life in this world, and is come unto life eternal.
+R. Forasmuch as he was established on a sure foundation.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Forasmuch as he was established on a sure foundation.
+
+[lesser-martyrs]
+# SOURCE: St. Benedict Breviary.pdf, p. 128* (Many Martyrs)
+R. God shall wipe away all tears from the eyes of his Saints, and there shall be no more sorrow, nor crying, neither shall there be any more pain: * For the former things are passed away.
+V. They shall hunger no more, neither thirst any more, neither shall the sun light on them, nor any heat.
+R. For the former things are passed away.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. For the former things are passed away.
+
+[lesser-martyrs-paschal]
+# SOURCE: St. Benedict Breviary.pdf, p. 129* (One or Many Martyrs in Paschaltide)
+R. Blessed is the man that feareth the Lord, alleluia: * He hath great delight in his commandments, alleluia, alleluia, alleluia.
+V. Riches and plenteousness shall be in his house, and his righteousness endureth for ever.
+R. He hath great delight in his commandments, alleluia, alleluia, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. He hath great delight in his commandments, alleluia, alleluia, alleluia.
+
+[lesser-confessor]
+# SOURCE: St. Benedict Breviary.pdf, pp. 129*–130* (Confessors)
+R. Well done, good and faithful servant; thou hast been faithful over a few things, I will make thee ruler over many things: * Enter thou into the joy of thy Lord.
+V. Lord, thou deliveredst unto me five talents: behold, I have gained beside them five talents more.
+R. Enter thou into the joy of thy Lord.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Enter thou into the joy of thy Lord.
+
+[lesser-confessor-paschal]
+# SOURCE: St. Benedict Breviary.pdf, pp. 1*, 129*–130* (Confessors, Alleluia in Paschaltide)
+R. Well done, good and faithful servant; thou hast been faithful over a few things, I will make thee ruler over many things: * Enter thou into the joy of thy Lord. Alleluia.
+V. Lord, thou deliveredst unto me five talents: behold, I have gained beside them five talents more.
+R. Enter thou into the joy of thy Lord. Alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Enter thou into the joy of thy Lord. Alleluia.
+
+[lesser-doctor]
+# SOURCE: St. Benedict Breviary.pdf, pp. 129*–130* (Doctor)
+R. In the midst of the Church he opened his mouth. * And the Lord filled him with the spirit of wisdom and understanding.
+V. He shall find joy and a crown of gladness.
+R. And the Lord filled him with the spirit of wisdom and understanding.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And the Lord filled him with the spirit of wisdom and understanding.
+
+[lesser-doctor-paschal]
+# SOURCE: St. Benedict Breviary.pdf, pp. 1*, 129*–130* (Doctor, Alleluia in Paschaltide)
+R. In the midst of the Church he opened his mouth. * And the Lord filled him with the spirit of wisdom and understanding. Alleluia.
+V. He shall find joy and a crown of gladness.
+R. And the Lord filled him with the spirit of wisdom and understanding. Alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And the Lord filled him with the spirit of wisdom and understanding. Alleluia.
+
+[lesser-virgin-martyr]
+# SOURCE: St. Benedict Breviary.pdf, p. 131* (Virgin Martyr)
+R. Come, thou Bride of Christ, receive the crown which the Lord hath prepared for thee for ever; for love of whom thou didst pour forth thy blood, * And enter into paradise with the Angels.
+V. Come, O thou my chosen one, and I will set my throne within thee, for the King hath had pleasure in thy beauty.
+R. And enter into paradise with the Angels.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And enter into paradise with the Angels.
+
+[lesser-virgin]
+# SOURCE: St. Benedict Breviary.pdf, pp. 131*–132* (Virgin not a Martyr or Holy Woman)
+R. Come, O thou my chosen one, and I will set my throne within thee: * For the King hath had pleasure in thy beauty.
+V. In thy grace and in thy beauty, go forth, ride prosperously, and reign.
+R. For the King hath had pleasure in thy beauty.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. For the King hath had pleasure in thy beauty.
+
 [lesson-placeholder]
 # SOURCE: St. Benedict Breviary pp. 9, 14-15, 22 (each lesson after its blessing, ended with But thou, O Lord)
 Here is read Lesson N as appointed for the day, ending:

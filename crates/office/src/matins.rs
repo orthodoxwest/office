@@ -17,7 +17,7 @@
 //!
 //! The hour stays out of [`liturgy::HOUR_NAMES`] while in unlisted web preview (`/preview/matins`).
 
-use calendar::model::{CommemorationClass, OctaveClass};
+use calendar::model::{CommemorationClass, FeastRef, OctaveClass};
 use calendar::{Category, Decision, Feast, MoveableDates, Rank, Season, Weekday, traits};
 use liturgy::{ElementType, INVITATORY_ANTIPHON, OfficeElement, OfficeHour, OfficeSection};
 
@@ -130,7 +130,8 @@ fn uses_summer_sunday_hymn(day: &Day, moveable: Option<&MoveableDates>) -> bool 
 ///   which have three.
 /// - The Friday after the Octave of the Ascension has three lessons in summer (p. 31).
 /// - Lesser Doubles and the Saturday Office of Our Lady have three lessons in winter and the one
-///   short lesson in summer, even within a common octave (St. Benedict Breviary p. 1*, the Common of Saints).
+///   lesson in summer, even within a common octave. A commemorated common Vigil or the Friday
+///   after the Ascension octave gives a Lesser Double three lessons even in summer (pp. 33, 1*).
 /// - Vigils, Ember and Rogation days, and the days within octaves have three.
 /// - Other days have three in winter and one in summer.
 pub fn matins_form(day: &Day, moveable: Option<&MoveableDates>) -> MatinsForm {
@@ -155,8 +156,8 @@ pub fn matins_form(day: &Day, moveable: Option<&MoveableDates>) -> MatinsForm {
         if c.commemoration_class == CommemorationClass::PostAscensionFeria {
             return MatinsForm::ThreeLesson;
         }
-        if (c.rank == Rank::Double && !feria_or_vigil) || traits::is_saturday_bvm(c) {
-            return if summer { MatinsForm::OneLesson } else { MatinsForm::ThreeLesson };
+        if lesser_double(c) || traits::is_saturday_bvm(c) {
+            return if summer && commemorated_readings(day).is_none() { MatinsForm::OneLesson } else { MatinsForm::ThreeLesson };
         }
         if traits::is_vigil(c) || traits::is_ember_day(c) || traits::is_rogation_day(c) {
             return MatinsForm::ThreeLesson;
@@ -309,7 +310,13 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
     n1.push(plain_element(ElementType::Versicle, n1_versicle, t));
     {
         append_partly_secret_pater(&mut n1, day, t);
-        let abs_ref = if form == MatinsForm::TwelveLesson { "ordinary/matins/absolution-1" } else { weekday_absolution_ref(wd) };
+        let abs_ref = if form == MatinsForm::TwelveLesson {
+            "ordinary/matins/absolution-1"
+        } else if day.celebration.as_deref().is_some_and(traits::is_saturday_bvm) {
+            "proper/saturday-office-bvm/absolution-matins"
+        } else {
+            weekday_absolution_ref(wd)
+        };
         n1.push(plain_element(ElementType::Prayer, abs_ref, t));
         match form {
             MatinsForm::TwelveLesson => {
@@ -343,7 +350,7 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
                 );
             }
             MatinsForm::OneLesson => {
-                append_summer_short_lesson(&mut n1, wd, paschal, t);
+                append_summer_short_lesson(&mut n1, day, paschal, t);
             }
             MatinsForm::Dead | MatinsForm::Triduum => {}
         }
@@ -436,11 +443,13 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
         append_partly_secret_pater(&mut n3, day, t);
         n3.push(plain_element(ElementType::Prayer, "ordinary/matins/absolution-3", t));
         let b11 = blessing_11_ref(day);
+        // A second Gospel homily has its own blessing (Breviary pp. 22, 134*).
+        let b12 = if lenten_feria(day).is_some() { "ordinary/matins/blessing-12-other-gospel" } else { "ordinary/matins/blessing-12" };
         append_lessons_or_blessings(
             &mut n3,
             day,
             &[9, 10, 11, 12],
-            &["ordinary/matins/blessing-9", "ordinary/matins/blessing-10", b11, "ordinary/matins/blessing-12"],
+            &["ordinary/matins/blessing-9", "ordinary/matins/blessing-10", b11, b12],
             None,
             "[Preview TODO: Lessons IX–XII (Gospel homily) not yet in corpus.]",
             t,
@@ -747,8 +756,10 @@ fn append_nocturn_psalmody(
     }
 }
 
-fn append_summer_short_lesson(elems: &mut Vec<OfficeElement>, wd: Weekday, paschal: bool, t: &OfficeTexts) {
+fn append_summer_short_lesson(elems: &mut Vec<OfficeElement>, day: &Day, paschal: bool, t: &OfficeTexts) {
+    let wd = day.date.weekday();
     let blessing_ref = match wd {
+        Weekday::Saturday if day.celebration.as_deref().is_some_and(traits::is_saturday_bvm) => BVM_BLESSINGS[2],
         Weekday::Monday | Weekday::Thursday => "ordinary/matins/blessing-4",
         Weekday::Tuesday | Weekday::Friday => "ordinary/matins/blessing-8",
         Weekday::Wednesday | Weekday::Saturday | Weekday::Sunday => "ordinary/matins/blessing-12",
@@ -756,6 +767,23 @@ fn append_summer_short_lesson(elems: &mut Vec<OfficeElement>, wd: Weekday, pasch
     elems.push(ask_blessing_element(t));
     elems.push(plain_element(ElementType::Blessing, blessing_ref, t));
 
+    // A saint has the same lesson and full responsory as Lesson iii in winter, under
+    // the single blessing. A twelve-lesson proper's Lesson iii is not a Vita.
+    if short_sanctoral_office(day) {
+        let (lesson, source) = resolve_matins_slot(day, "lesson-iii", t);
+        if !lesson.is_empty() && !corpus::is_omitted(&lesson) {
+            let mut element = lesson_element_numbered(&lesson, &source, "iii");
+            element.label = "Single Lesson".into();
+            element.slot_ref = "short-lesson".into();
+            elems.push(element);
+        } else {
+            elems.push(numbered_rubric(LESSON_PLACEHOLDER, "I", t));
+        }
+        elems.push(plain_element(ElementType::Versicle, TU_AUTEM, t));
+        let (response, source) = resolve_matins_slot(day, "responsory-iii", t);
+        push_responsory_or_placeholder(elems, response, source, "responsory-i".into(), "I", t);
+        return;
+    }
     let wd_slug = weekday_slug(wd);
     let lesson_ref =
         if paschal { "ordinary/matins/short-lesson-paschal".to_string() } else { format!("ordinary/matins/short-lesson-{wd_slug}") };
@@ -863,6 +891,75 @@ pub(crate) fn resolve_matins_slot(day: &Day, slot: &str, t: &OfficeTexts) -> (St
             }
         }
     }
+    // The Lenten feria's first homily lesson and responsory displace even the
+    // feast's own xii (Breviary pp. 748, 755, 761, 773; Supplement 1 p. 87).
+    if matches!(slot, "lesson-xii" | "responsory-xii")
+        && let Some(feria) = lenten_feria(day)
+    {
+        let first = if slot == "lesson-xii" { "lesson-i" } else { "responsory-i" };
+        let key = if crate::proper::is_synthesized_feria(feria) {
+            day.temporal_week_id.as_ref().map(|week| format!("proper/{week}/{first}-{}", day.civil_weekday_name()))
+        } else {
+            Some(format!("proper/{}/{first}", feria.id))
+        };
+        if let Some(key) = key
+            && !t.get(&key).is_empty()
+        {
+            return (t.get(&key).to_string(), key);
+        }
+    }
+
+    if short_sanctoral_office(day) {
+        // The first two readings belong to the commemorated Vigil or post-Ascension
+        // Friday when present. The Friday prints its own Matins appointments even
+        // though other hours redirect to Sunday's proper (pp. 476–477).
+        if matches!(slot, "lesson-i" | "lesson-ii" | "responsory-i" | "responsory-ii")
+            && let Some(other) = commemorated_readings(day)
+        {
+            let key = format!("proper/{}/{slot}", other.id);
+            let text = t.get(&key);
+            if !text.is_empty() {
+                return (text.to_string(), key);
+            }
+            if slot.starts_with("responsory-") {
+                return resolve_feria_slot(day, slot, t);
+            }
+            let mut reading_day = day.clone();
+            reading_day.celebration = Some(other.clone());
+            return resolve_ordinary_slot(&reading_day, slot, t);
+        }
+        if slot == "lesson-iii" && day.celebration.as_deref().is_some_and(traits::is_saturday_bvm) {
+            return crate::proper::lookup_feast_proper_text(day, "matins", &format!("lesson-iii-{:02}", day.date.month()), t);
+        }
+        // Some feasts are ranked lower in the ordo than in the Breviary. Their
+        // twelve-lesson proper has Scripture in iii and a different set of RRs.
+        // For Cecilia the 2025 ordo (p. 117) appoints v–vi as the short Vita.
+        let long_proper = lookup_matins_proper_key(day, "lesson-iv", t).is_some();
+        if long_proper && matches!(slot, "lesson-i" | "lesson-ii") {
+            return resolve_feria_slot(day, slot, t);
+        }
+        if long_proper && slot == "lesson-iii" {
+            return crate::proper::lookup_feast_proper_text(day, "matins", "lesson-single", t);
+        }
+        if matches!(slot, "responsory-i" | "responsory-ii" | "responsory-iii") {
+            if !long_proper {
+                let proper = crate::proper::lookup_feast_proper_text(day, "matins", slot, t);
+                if !proper.0.is_empty() {
+                    return proper;
+                }
+            }
+            if slot != "responsory-iii" {
+                return resolve_feria_slot(day, slot, t);
+            }
+            if let Some(key) = lesser_responsory(day) {
+                return (text_of(t, key), key.into());
+            }
+        }
+    }
+    resolve_ordinary_slot(day, slot, t)
+}
+
+fn resolve_ordinary_slot(day: &Day, slot: &str, t: &OfficeTexts) -> (String, String) {
     // In August–November, per-annum Sundays and ordinary ferias take their Nocturn II
     // sermons and responsories from the governing historia week before the Sunday's
     // Nocturn III proper (or the Trinity/Kings seasonal default).
@@ -887,27 +984,6 @@ pub(crate) fn resolve_matins_slot(day: &Day, slot: &str, t: &OfficeTexts) -> (St
     let found = crate::proper::lookup_feast_proper_text(day, "matins", slot, t);
     if !found.0.is_empty() {
         return found;
-    }
-    if slot == "lesson-xii"
-        && let Some(feria) = &day.feria_commemoration
-    {
-        if crate::proper::is_synthesized_feria(feria) {
-            if let Some(week) = &day.temporal_week_id
-                && day.date.weekday() != Weekday::Sunday
-            {
-                let key = format!("proper/{week}/lesson-i-{}", day.civil_weekday_name());
-                let text = t.get(&key);
-                if !text.is_empty() {
-                    return (text.to_string(), key);
-                }
-            }
-        } else {
-            let key = format!("proper/{}/lesson-i", feria.id);
-            let text = t.get(&key);
-            if !text.is_empty() {
-                return (text.to_string(), key);
-            }
-        }
     }
     if let Some(c) = day.celebration.as_deref()
         && !crate::proper::is_synthesized_feria(c)
@@ -962,6 +1038,64 @@ pub(crate) fn resolve_matins_slot(day: &Day, slot: &str, t: &OfficeTexts) -> (St
     (String::new(), String::new())
 }
 
+fn lesser_double(c: &Feast) -> bool {
+    c.rank == Rank::Double && !c.is_category(Category::Feria) && !traits::is_vigil(c)
+}
+
+fn short_sanctoral_office(day: &Day) -> bool {
+    day.date.weekday() != Weekday::Sunday && day.celebration.as_deref().is_some_and(|c| lesser_double(c) || traits::is_saturday_bvm(c))
+}
+
+/// A commemorated common Vigil or Friday after the Ascension octave supplies Lessons
+/// i and ii even in summer. Lesson iii remains the saint's (Breviary pp. 33, 1*).
+fn commemorated_readings(day: &Day) -> Option<&FeastRef> {
+    day.commemorations.iter().find(|c| {
+        (traits::is_vigil(c) && !traits::is_privileged_vigil(c)) || c.commemoration_class == CommemorationClass::PostAscensionFeria
+    })
+}
+
+/// Privileged Lenten ferias and Ember days can be actual calendar candidates, not
+/// just the synthetic commemoration added after occurrence.
+fn lenten_feria(day: &Day) -> Option<&FeastRef> {
+    if !matches!(day.season, Season::Lent | Season::Passiontide) || day.date.weekday() == Weekday::Sunday {
+        return None;
+    }
+    day.feria_commemoration.iter().chain(&day.commemorations).find(|f| f.is_category(Category::Feria) && !traits::is_vigil(f))
+}
+
+/// The single responsories of the Lesser Doubles (Breviary pp. 127*–132*).
+/// The numbered Common responsories belong to twelve-lesson offices.
+fn lesser_responsory(day: &Day) -> Option<&'static str> {
+    match saint_common_category(day)? {
+        Category::Martyr | Category::BishopMartyr | Category::Martyrs if day.is_paschaltide("matins") => {
+            Some("ordinary/matins/lesser-martyrs-paschal")
+        }
+        Category::Martyr | Category::BishopMartyr => Some("ordinary/matins/lesser-martyr"),
+        Category::Martyrs => Some("ordinary/matins/lesser-martyrs"),
+        Category::Confessor | Category::ConfessorBishop if day.is_paschaltide("matins") => Some("ordinary/matins/lesser-confessor-paschal"),
+        Category::Confessor | Category::ConfessorBishop => Some("ordinary/matins/lesser-confessor"),
+        Category::ConfessorDoctor if day.is_paschaltide("matins") => Some("ordinary/matins/lesser-doctor-paschal"),
+        Category::ConfessorDoctor => Some("ordinary/matins/lesser-doctor"),
+        Category::VirginMartyr => Some("ordinary/matins/lesser-virgin-martyr"),
+        Category::Virgin | Category::HolyWoman => Some("ordinary/matins/lesser-virgin"),
+        Category::Lord
+        | Category::BlessedVirgin
+        | Category::Angel
+        | Category::Apostle
+        | Category::Evangelist
+        | Category::Dedication
+        | Category::Feria
+        | Category::Sunday => None,
+    }
+}
+
+fn resolve_feria_slot(day: &Day, slot: &str, t: &OfficeTexts) -> (String, String) {
+    let mut feria = day.clone();
+    feria.celebration = None;
+    feria.within_octave_of = None;
+    resolve_ordinary_slot(&feria, slot, t)
+}
+
 /// Each lesson with the blessing before it, "But thou, O Lord" after it, and its responsory
 /// (St. Benedict Breviary pp. 9, 14–15, 22). Where the day's lesson is not in the corpus, a
 /// rubric stands in its place and in its responsory's, so each blessing still sits before its own
@@ -981,7 +1115,9 @@ fn append_lessons_or_blessings(
     for (&num, &blessing_ref) in numbers.iter().zip(blessings.iter()) {
         let roman = roman_lesson(num);
         let lesson_slot = format!("lesson-{roman}");
-        let scripture_hit = scripture.and_then(|(prefix, prefer)| {
+        // A missing Vita or monthly Marian lesson cannot be filled with Scripture iii.
+        let feast_lesson = num == 3 && short_sanctoral_office(day);
+        let scripture_hit = scripture.filter(|_| !feast_lesson).and_then(|(prefix, prefer)| {
             let key = format!("{prefix}-{roman}");
             let text = t.get(&key);
             (!text.is_empty() && !corpus::is_omitted(text)).then(|| (text.to_string(), key, prefer))
@@ -1787,11 +1923,18 @@ fn weekday_absolution_ref(wd: Weekday) -> &'static str {
     }
 }
 
+const BVM_BLESSINGS: [&str; 3] = [
+    "proper/saturday-office-bvm/blessing-1-matins",
+    "proper/saturday-office-bvm/blessing-2-matins",
+    "proper/saturday-office-bvm/blessing-3-matins",
+];
+
 /// The blessings before the three lessons (St. Benedict Breviary pp. 32–33, 47, 56):
 /// - a feria reading three lessons of Scripture takes its weekday's set;
 /// - ferias in Lent and Passiontide, Ember days, Rogation Monday, Vigils, and the days within
 ///   the privileged octaves of Our Lord, whose lessons are a homily, take ix, xi and xii;
-/// - a feast, the Saturday Office of Our Lady and the days within a common octave, whose third
+/// - the Saturday Office of Our Lady has its own set (p. 121*);
+/// - a feast and the days within a common octave, whose third
 ///   lesson is the feast's, take x, the feast's xi ("May he (or she or they) whose Feast…") and
 ///   xii.
 fn three_lesson_blessings(day: &Day, wd: Weekday) -> [&'static str; 3] {
@@ -1806,6 +1949,9 @@ fn three_lesson_blessings(day: &Day, wd: Weekday) -> [&'static str; 3] {
                 && !matches!(c.octave_class, OctaveClass::Common | OctaveClass::Simple));
         if homily {
             return ["ordinary/matins/blessing-9", "ordinary/matins/blessing-11", "ordinary/matins/blessing-12"];
+        }
+        if traits::is_saturday_bvm(c) {
+            return BVM_BLESSINGS;
         }
         if !c.is_category(Category::Feria) {
             if day.commemorations.iter().any(|cm| traits::is_vigil(cm)) {
@@ -2252,6 +2398,19 @@ pub fn required_keys() -> Vec<String> {
         GREETING_CLERGY,
         ASK_BLESSING_PRIVATE,
         "ordinary/matins/ask-blessing-choir",
+        "ordinary/matins/blessing-12-other-gospel",
+        "ordinary/matins/lesser-martyrs-paschal",
+        "ordinary/matins/lesser-martyr",
+        "ordinary/matins/lesser-martyrs",
+        "ordinary/matins/lesser-confessor",
+        "ordinary/matins/lesser-doctor",
+        "ordinary/matins/lesser-confessor-paschal",
+        "ordinary/matins/lesser-doctor-paschal",
+        "ordinary/matins/lesser-virgin-martyr",
+        "ordinary/matins/lesser-virgin",
+        "proper/saturday-office-bvm/absolution-matins",
+        "proper/saturday-office-bvm/responsory-iii",
+        "proper/saturday-office-bvm/responsory-iii-easter",
         TU_AUTEM,
         TE_DEUM,
         TE_DECET_LAUS,
@@ -2290,6 +2449,15 @@ pub fn required_keys() -> Vec<String> {
     for (_, p) in OCTAVE_FERIAS {
         for key in [p.n1_ant, p.n2_ant, p.chapter, p.chapter_versicle].into_iter().chain(p.versicles) {
             add(key);
+        }
+    }
+    for k in BVM_BLESSINGS {
+        add(k);
+    }
+    for month in 1..=12 {
+        // The Breviary gives no March reading.
+        if month != 3 {
+            add(&format!("proper/saturday-office-bvm/lesson-iii-{month:02}"));
         }
     }
     for p in FESTAL_PSALMODY.iter().map(|&(_, p)| p).chain(COMMON_PSALMODY.iter().map(|&(_, p)| p)) {

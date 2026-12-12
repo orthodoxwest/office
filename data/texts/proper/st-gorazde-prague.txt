@@ -108,3 +108,7 @@
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-iii]
+# SOURCE: gorazd.pdf, p. 2 (September 4, S. Gorazd of Prague, Single Lesson)
+Our father among the Saints Bishop Gorazd Pavlik of Prague was the hierarch of the revived Orthodox Church in Moravia, the Church of Czechoslovakia, after World War I. During World War II, having provided refuge for the assassins of the Nazi leader Reinhard Heydrich, called ‘The Butcher of Prague,’ in the cathedral of Ss. Cyril and Methodius in Prague, Saint Gorazd took full responsibility for protecting the patriots after the Nazi overlords found them in the crypt of the cathedral. This act guaranteed his execution, thus his martyrdom, during the reprisals that followed. He was executed, along with other clergy and laymen, on September 4, 1942. In 1961, the Serbian Orthodox Church recognized Bishop Gorazd as a new martyr, and in 1987, he was glorified in the Cathedral of St. Gorazd in Olomouc in Moravia.
