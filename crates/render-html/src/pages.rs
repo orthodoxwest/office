@@ -115,7 +115,8 @@ impl Pages {
         // of the hour ([start, slug, name, day offset], home.html).
         env.add_global("hour_schedule", Value::from_safe_string(hour_schedule_literal()));
         // The in-hour "How to read" key and screen gloss notes (`presentation::gloss`).
-        env.add_global("reading_key", reading_key_value());
+        env.add_global("reading_key", reading_key_value(false));
+        env.add_global("matins_lessons_key", reading_key_value(true));
         env.add_global("ordo_gloss", gloss_value(&presentation::gloss::ORDO_GLOSS));
         env.add_global("tabula_temporaria_gloss", gloss_value(&presentation::gloss::TABULA_TEMPORARIA_GLOSS));
         env.add_global("ember_days_gloss", gloss_value(&presentation::gloss::EMBER_DAYS_GLOSS));
@@ -240,11 +241,17 @@ fn gloss_value(g: &presentation::gloss::Gloss) -> Value {
     }
 }
 
-fn reading_key_value() -> Value {
+fn reading_key_value(matins_lessons: bool) -> Value {
     use presentation::gloss::{
-        READING_KEY_FOOT_AFTER, READING_KEY_FOOT_BEFORE, READING_KEY_FOOT_LINK, READING_KEY_ITEMS, READING_KEY_LABEL, READING_KEY_TITLE,
+        MATINS_LESSONS_KEY, READING_KEY_FOOT_AFTER, READING_KEY_FOOT_BEFORE, READING_KEY_FOOT_LINK, READING_KEY_ITEMS, READING_KEY_LABEL,
+        READING_KEY_TITLE,
     };
-    let items: Vec<Value> = READING_KEY_ITEMS
+    let (rows, title, foot) = if matins_lessons {
+        (MATINS_LESSONS_KEY, "A daily devotion from Matins", "More in ")
+    } else {
+        (READING_KEY_ITEMS, READING_KEY_TITLE, READING_KEY_FOOT_BEFORE)
+    };
+    let items: Vec<Value> = rows
         .iter()
         .map(|item| {
             minijinja::context! {
@@ -257,9 +264,9 @@ fn reading_key_value() -> Value {
         .collect();
     minijinja::context! {
         label => READING_KEY_LABEL,
-        title => READING_KEY_TITLE,
+        title => title,
         items => items,
-        foot_before => READING_KEY_FOOT_BEFORE,
+        foot_before => foot,
         foot_link => READING_KEY_FOOT_LINK,
         foot_after => READING_KEY_FOOT_AFTER,
     }

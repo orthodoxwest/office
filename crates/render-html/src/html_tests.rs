@@ -11,7 +11,7 @@ fn render(e: &OfficeElement) -> String {
 }
 
 fn short_responsory(text: &str) -> String {
-    render_block(text, Mode::PreserveLines, true)
+    render_block(text, Mode::Responsory { announce: false })
 }
 
 #[track_caller]
@@ -302,6 +302,8 @@ fn rubric_marks_its_glossed_term_with_the_note() {
 fn short_responsory_drops_only_first_response_sigil() {
     let html = short_responsory("R. The Lord hath set his love upon me.\nV. He shall deliver me.\nR. The Lord hath set his love upon me.");
     has(&html, r#"class="response-line short-responsory-opening"><span class="sigil-text">The Lord"#);
+    let matins = render(&elem(ElementType::Responsory, "R. The Lord hath set his love upon me."));
+    has(&matins, r#"<span class="sr-only">Responsory. </span><span class="sigil-text">The Lord"#);
     assert_eq!(html.matches("<span aria-hidden=\"true\">℟.</span>").count(), 1, "{html}");
     // Compline's slot holds a versicle and its response, not a responsory.
     let html = short_responsory("V. Keep us, O Lord, as the apple of an eye.\nR. Hide us under the shadow of thy wings.");
@@ -520,6 +522,7 @@ fn an_invitatory_sets_its_antiphon_lines_as_antiphons() {
     assert_eq!(got.matches("<p class=\"antiphon\">").count(), 1, "{got}");
     assert_eq!(got.matches("<span aria-hidden=\"true\">Ant.</span>").count(), 1, "{got}");
     has(&got, "data-gloss-title=\"Invitatory\"");
+    has(&got, "Lord:\u{a0}<span class=\"flex\" aria-hidden=\"true\">†</span> let us");
     has(&got, "<p class=\"antiphon antiphon-repeat\"><span class=\"sr-only\">Antiphon. </span>O come, let us worship.</p>");
     // The psalm's strophes are set as a psalm's unnumbered verses, the first on the initial.
     assert_eq!(got.matches("<div class=\"psalm-verses\"><p class=\"verse\">").count(), 1, "{got}");

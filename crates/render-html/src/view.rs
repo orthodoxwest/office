@@ -157,6 +157,10 @@ pub struct HourData {
     pub date_jump_action: String,
     /// A quiet banner shown under the header on unlisted preview routes; empty on published hours.
     pub preview_notice: String,
+    /// The unlisted selection of lessons and responsories from Matins.
+    pub matins_lessons: bool,
+    /// The other Matins view for the same day, empty outside the preview.
+    pub matins_view_link: String,
     pub prev_link: String,
     pub next_link: String,
     pub today_link: String,
