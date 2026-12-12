@@ -424,6 +424,11 @@ struct ReserveKey: PreferenceKey {
     static func reduce(value: inout [String: CGRect], nextValue: () -> [String: CGRect]) {
         value.merge(nextValue()) { $1 }
     }
+
+    /// The sky's frame travels with the text so both can be painted in the same pass.
+    static func words(_ frames: [String: CGRect]) -> [CGRect] {
+        frames.compactMap { $0.key == "head" ? nil : $0.value }
+    }
 }
 
 extension View {

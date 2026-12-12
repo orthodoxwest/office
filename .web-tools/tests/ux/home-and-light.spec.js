@@ -443,7 +443,7 @@ test("home lights the sign of the period whose hour is now", async ({ page }) =>
   const signs = () => page.locator(".home-period-ornament").evaluateAll((els) => els.map((el) => getComputedStyle(el).opacity));
   await page.clock.setFixedTime(new Date("2026-03-15T18:00:00-04:00"));
   await openDatedPage(page, `/?date=${testDate}`);
-  await expect.poll(signs).toEqual(["0.52", "0.52", "1", "0.52"]);
+  await expect.poll(signs).toEqual(["0.64", "0.64", "1", "0.64"]);
   await openDatedPage(page, "/?date=2026-03-16");
   await expect.poll(signs).toEqual(["0.9", "0.9", "0.9", "0.9"]);
 });

@@ -19,17 +19,23 @@ struct HomePage: View {
     let date: CivilDate
     @EnvironmentObject private var model: AppModel
 
+    /// Keep the shown date with its words, marks and picker until the next day is ready.
+    private struct Day {
+        let date: CivilDate
+        let view: HomeView
+    }
+
     var body: some View {
         let today = model.today
         let clock = model.clockHour
         // A new clock hour composes home again in place, its light moving if the turn was seen
         // (`HourLightPass`), rather than replacing the page.
         Loaded(key: "\(date.iso) \(today.iso) \(clock)", place: "\(date.iso) \(today.iso)", motion: model.motion(to: .home(date)), arrival: model.homeArrival) {
-            try Office.core.get().home(date: date, today: today, clockHour: Int32(clock))
-        } content: { view in
-            HomeScreen(view: view, date: date)
-                .onChange(of: view.ornament, initial: true) { _, season in model.composed(season: season, page: .home(date)) }
-                .screenshotReady(.home(date))
+            Day(date: date, view: try Office.core.get().home(date: date, today: today, clockHour: Int32(clock)))
+        } content: { day in
+            HomeScreen(view: day.view, date: day.date)
+                .onChange(of: day.view.ornament, initial: true) { _, season in model.composed(season: season, page: .home(day.date)) }
+                .screenshotReady(.home(day.date))
         }
         .background(PlasterWall())
         .toolbar(.hidden, for: .navigationBar)
@@ -43,8 +49,6 @@ struct HomeScreen: View {
     @Environment(\.palette) private var p
     @Environment(\.metrics) private var m
     @Environment(\.wide) private var wide
-    /// Where the niche stands on the screen, which the chapel light follows.
-    @State private var nicheFrame: CGRect?
     /// Where the crown's play finds home's parts; kept apart from the view's state, so a scroll
     /// that moves them does not lay home out again.
     @State private var crownFrames = CrownFrames()
@@ -75,8 +79,6 @@ struct HomeScreen: View {
                 }
                 // After Compline, Apse's wall settles into a deeper night blue over its baked limewash.
                 if settled { settledApseWallVeil.ignoresSafeArea() }
-                // A wide screen sets the frontispiece in a niche, and lights the room toward it.
-                if let niche { ChapelLight(t: niche, niche: nicheFrame).ignoresSafeArea() }
                 ScrollViewReader { scroll in
                 ScrollView {
                     // Home is at least a screen tall, a wide home's colophon at the foot. The
@@ -108,7 +110,9 @@ struct HomeScreen: View {
                                     }
                                     .environment(\.metrics, zoomed)
                                     .padding(.horizontal, 24)
-                                    .padding(.top, zoomed.px(layout.air))
+                                    // The header's last 20pt are clear wall for the top of
+                                    // the reveal. They stay outside the niche's zoom.
+                                    .padding(.top, m.px(20) + zoomed.px(layout.air))
                                     .id(homeCard)
                                 Spacer(minLength: 0)
                             }
@@ -117,16 +121,15 @@ struct HomeScreen: View {
                         }
                         .frame(minHeight: tall)
                     } else {
-                        // A phone's card stands from the header to the screen's foot, short of it
-                        // by the gutter: whatever height home has beyond its own goes to the panel,
-                        // above the band. The phone's home has no colophon; the wide home keeps it.
-                        let card = min(m.px(576), screen - 2 * m.px(gutter))
-                        PhoneHome(height: tall, foot: m.px(gutter)) {
+                        // Leave clear wall beyond the moulding at both ends. Whatever height
+                        // home has beyond its own goes to the panel above the band.
+                        let card = HomeTier.phoneCardWidth(screen: screen / m.layout, height: tall / m.layout)
+                        PhoneHome(height: tall, foot: m.px(20)) {
                             SiteHeader().crownInk("r-header")
-                            Frontispiece(view: view, date: date, tier: HomeTier(screen: screen / m.layout, tall: tall / m.layout, card: card / m.layout, dyn: m.type / m.layout), niche: nil, frames: crownFrames, rose: rose, settled: settled)
-                                .frame(maxWidth: m.px(576))
-                                .padding(.horizontal, m.px(gutter))
-                                .padding(.top, m.px(13.6))
+                            Frontispiece(view: view, date: date, tier: HomeTier(screen: screen / m.layout, tall: tall / m.layout, card: card, dyn: m.type / m.layout), niche: nil, frames: crownFrames, rose: rose, settled: settled)
+                                .frame(width: m.px(card))
+                                .frame(maxWidth: .infinity)
+                                .padding(.top, m.px(22))
                         }
                         // The card and the gutter under it, which "Change date" brings into view.
                         .id(homeCard)
@@ -134,10 +137,14 @@ struct HomeScreen: View {
                 }
                 .revealing(scroll)
                 }
+                // Paint from the card's measured position in this layout pass. The light
+                // starts at the niche and follows it without relaying out the whole page.
+                .backgroundPreferenceValue(NicheFrameKey.self) { frame in
+                    if let niche, let frame { ChapelLight(t: niche, niche: frame).ignoresSafeArea() }
+                }
             }
         }
         .onPreferenceChange(NicheFrameKey.self) { frame in
-            nicheFrame = frame
             ScreenshotGeometry.note("home.niche", "\(frame.map { "\($0)" } ?? "none")")
         }
         .onPreferenceChange(CrownFrameKey.self) { frames in
@@ -195,9 +202,9 @@ private struct PhoneHome: Layout {
  * A phone's head, its cross and the room above the date go by the height home has (`tall`): from
  * 800 high the card has height to spare, so the head rises further to a sharper point, the cross
  * and the date stand lower in it, and the spare height is parted two to three above and below the
- * day rather than centred about it; from 880 more so. Its larger rows and controls go by width as
- * well, from 375 wide and 830 or 880 high: a narrower or shorter phone needs the height for the
- * lines its day wraps to. A wide screen's niche (`wide`) has its own, before its zoom, which the
+ * day rather than centred about it; from 880 more so. From 375 wide, spare height also goes
+ * gradually into the invitation and rows. A narrower phone keeps it for the lines its day
+ * wraps to. A wide screen's niche (`wide`) has its own, before its zoom, which the
  * niche's metrics carry (`NicheLayout`); a heavy day there (`heavy`: a fast with a commemoration,
  * or a day opened from another with a fast, a commemoration or an octave) closes up its title so
  * the niche keeps its height. `card` is the card's width; `dyn` the reader's Dynamic Type size
@@ -223,7 +230,7 @@ struct HomeTier {
     /// so its fourth band costs as little height as it can.
     let shortPhone: Bool
     private let step: Int
-    private let type: Int
+    private let roomy: Bool
     private let short: Bool
     private let card: CGFloat
     private let tall: CGFloat
@@ -242,7 +249,7 @@ struct HomeTier {
         shortPhone = !desk && tall <= 760
         self.heavy = heavy
         step = desk ? 0 : tall >= 880 ? 2 : tall >= 800 ? 1 : 0
-        type = desk || screen < 375 ? 0 : tall >= 880 ? 2 : tall >= 830 ? 1 : 0
+        roomy = screen >= 375
         short = !desk && tall <= 700
         self.card = card
         self.tall = tall
@@ -253,7 +260,7 @@ struct HomeTier {
      * The head's type is fitted to the panel, not to Dynamic Type (the web's `--date-size`). The
      * head is as tall as the arch's rise, a share of the card's width, plus whatever height home
      * has to spare, so type set by the reader's size floats in it set small and crowds it set
-     * large. The date is 7% of the card's inline size (its width inside 16pt of padding) or 2.92%
+     * large. The date is 7% of the card's inline size (its width inside 12pt of padding) or 2.92%
      * of home's height, whichever is more, within bounds that keep Dynamic Type; the feast and the
      * commemorations follow in proportion. A style's size is scaled by `Metrics.type` when set, so
      * Dynamic Type is divided out of the fitted size here. The usual size at 375×667 gives the
@@ -268,9 +275,22 @@ struct HomeTier {
     private func fitted(_ inline: CGFloat, _ height: CGFloat, _ lo: CGFloat, _ hi: CGFloat) -> CGFloat {
         min(max(max(inline, height) / dyn, lo), hi)
     }
-    private var inline: CGFloat { card - 32 }
+    private var inline: CGFloat { card - 2 * side }
 
-    private func pick<T>(_ niche: T, _ phone: T...) -> T { desk ? niche : phone[min(type, phone.count - 1)] }
+    /// On its side keep the card narrow enough for the invitation to stand above the fold.
+    static func phoneCardWidth(screen: CGFloat, height: CGFloat) -> CGFloat {
+        let cap = screen > height ? max(344, height * 1.02) : 576
+        return max(0, min(screen - 2 * 23, cap, 576))
+    }
+
+    /// Between the short, tall and tallest phone measures, avoid a jump in all four rows at once.
+    private func fit(_ short: CGFloat, _ regular: CGFloat, _ high: CGFloat, _ highest: CGFloat) -> CGFloat {
+        let end = roomy ? high : regular
+        let first = min(1, max(0, (tall - 760) / 70))
+        let second = roomy ? min(1, max(0, (tall - 830) / 50)) : 0
+        return short + (end - short) * first + (highest - end) * second
+    }
+
     private func rise<T>(_ phone: T...) -> T { phone[step] }
 
     var arch: Arch { wideArch ?? rise(Arch.phone, Arch.tall, Arch.taller) }
@@ -281,17 +301,22 @@ struct HomeTier {
      * An upright niche sets its title lower in its taller head; a heavy day closes it up.
      */
     var headPad: CGFloat {
-        if desk { return upright ? (heavy ? 118.4 : 144) : heavy ? 92.8 : 118.4 }
+        if desk {
+            // A wide head's type grows with Dynamic Type. Move it further down the curve
+            // by the date's extra height, so even Wednesday has room at the largest size.
+            let base: CGFloat = upright ? (heavy ? 118.4 : 144) : heavy ? 92.8 : 118.4
+            return base + max(0, dyn - 1) * date.size
+        }
         return rise(86.4, 105.6, 118.4) - (44 - date.line * dyn) / 2
     }
     var crownTop: CGFloat {
-        if desk { return upright ? (heavy ? 62.4 : 73.6) : heavy ? 44.8 : 57.6 }
+        if desk { return upright ? (heavy ? 62.4 : 73.6) : heavy ? 49.6 : 57.6 }
         return rise(33.6, 49.6, 54.4)
     }
     var crownSize: CGFloat { desk ? (heavy ? 32 : list ? 40 : 36.8) : rise(30.4, 35.2, 40) }
     /// Spare height under the head is parted 2:3 above and below the day, else the day is centred in it.
     var split: Bool { !desk && step > 0 }
-    var side: CGFloat { desk ? 36 : 16 }
+    var side: CGFloat { desk ? 36 : 12 }
     /// The lining stands this far inside the card's edge: 20pt in the niche (`--lining-inset`).
     var lining: CGFloat { desk ? 20 : 12 }
     /**
@@ -313,13 +338,18 @@ struct HomeTier {
      * The head's width `y` below the card's top inside the lining's hairline, less the day's 12pt
      * of air each side: a line of the day set there clears the lining.
      */
-    private func clear(_ y: CGFloat) -> CGFloat { archChord(arch, width: card, outset: -(lining + 9), at: y) - 24 }
-    /**
-     * The date's measure, the head's width where its first line stands, and no wider than a short
-     * phone's: a date too long for it breaks after the weekday, its second line lower where the
-     * head is wider.
-     */
-    var dateMeasure: CGFloat? { desk ? nil : clear(headPad + 44 - date.line * dyn) }
+    private func clear(_ y: CGFloat) -> CGFloat { max(0, archChord(arch, width: card, outset: -(lining + 9), at: y) - 24) }
+    /// Fit each line at its highest possible position. The month has the weekday's height and
+    /// its own ascender space above it. Larger type sets the feast further down the arch.
+    var weekdayMeasure: CGFloat { clear(headPad) }
+    var monthLines: Int { dyn > 1 ? 2 : 1 }
+    func monthMeasure(heavy: Bool) -> CGFloat {
+        clear(headPad + (weekday(heavy: heavy).size + 0.15 * rest(heavy: heavy).size) * dyn)
+    }
+    func feastMeasure(heavy: Bool) -> CGFloat {
+        let height = (weekday(heavy: heavy).size + rest(heavy: heavy).size) * dyn
+        return min(desk ? 400 : card, clear(headPad + max(44, height) + 2))
+    }
     /**
      * The weekday is a titulus in spaced small caps over the rest of the date set 10% larger (6%
      * on a short phone), as the web's `.home-date-weekday` and `.home-date-rest`. A day with no
@@ -348,12 +378,6 @@ struct HomeTier {
         let size = fitted(0.055 * inline, 0.0215 * tall, 15.2, 24)
         return Scale.body.sized(size, line: size * 1.25)
     }
-    /**
-     * The feast's measure, the head's width at its first line, when the day stands at the head's
-     * room: a long name breaks there rather than running over the lining further up the arch. The
-     * niche's is 25rem.
-     */
-    var feastMeasure: CGFloat? { desk ? 400 : clear(headPad + 44 + 2) }
     /// A short phone's commemorations give way, so a past date with them still fits.
     var commemoration: TextStyle {
         if short { return TextStyle(size: 13.6, line: 17.68) }
@@ -365,40 +389,61 @@ struct HomeTier {
         return TextStyle(size: size, line: size * 1.4)
     }
     /// The fasts, as red work: a little larger in the niche.
-    var fast: TextStyle { desk ? TextStyle(size: legible(14.4), line: legible(14.4) * 1.6, tracking: 0.75, smallCaps: true) : TextStyle(size: 12.48, line: 19.97, tracking: 0.75, smallCaps: true) }
+    var fast: TextStyle {
+        let size = desk ? legible(14.4) : 14
+        return TextStyle(size: size, line: size * 1.4, tracking: size * 0.08, smallCaps: true)
+    }
+    var also: TextStyle { .label(legible(12), 0.1) }
+    var octave: TextStyle { Scale.small.sized(legible(Scale.small.size)) }
+    var today: TextStyle { Scale.menu.sized(legible(Scale.menu.size)) }
     /// The day's versicle, set only where a phone is over 700 high, a measure at most 19rem wide
     /// and inside the day's clearance of the lining.
-    var versicle: TextStyle? { short ? nil : TextStyle(size: 15.36, line: 20.28, italic: true) }
+    var versicle: TextStyle? { short ? nil : TextStyle(size: legible(15.36), line: legible(15.36) * 1.32, italic: true) }
     var versicleMeasure: CGFloat { min(304, card - 2 * dayClear) }
     /// Below the day, to the band.
-    var dayGap: CGFloat { pick(17.6, 5.6, 12) }
-    var band: CGFloat { pick(legible(14.4), 12.8, 12.8, 13.6) }
-    var bandTracking: CGFloat { desk ? 0.2 : 0.15 }
-    var bandPad: CGFloat { pick(2.56, 3.2, 3.2, 3.84) }
-    /// Under the band, to the invitation: 0.75rem on a phone, 0.5rem on a short one (`shortPhone`).
-    var bandGap: CGFloat { shortPhone ? 8 : pick(17.6, 12, 16, 20) }
-    var pray: TextStyle { pick(Scale.body.sized(25.6, line: 33.28), Scale.body.sized(19.2, line: 24.96), Scale.body.sized(22.4, line: 29.12), Scale.body.sized(24, line: 31.2)).tracked(0.38) }
-    /// The invitation's padding over and under its words, its 1pt line included; a short phone
-    /// (`shortPhone`) closes it to 0.45rem 0.5rem and the space under it to 0.45rem, as the web's
-    /// does there on every day: the joints below the frieze give the Night's band its height.
-    var prayPad: CGFloat { shortPhone ? 8.2 : pick(15, 11.9, 13.5, 15.9) }
-    var prayPadBottom: CGFloat { shortPhone ? 9 : prayPad }
-    var prayGap: CGFloat { shortPhone ? 7.2 : pick(14.4, 11.2, 20, 24) }
+    var dayGap: CGFloat { desk ? 17.6 : fit(5.6, 5.6, 12, 12) }
+    var band: CGFloat { desk ? legible(16) : 15.68 }
+    var bandGap: CGFloat { desk ? 17.6 : fit(8, 12, 16, 20) }
+    var pray: TextStyle {
+        let size = desk ? max(25.6, 18 / zoom) : fit(21.12, 21.12, 24.8, 24.8)
+        return Scale.body.sized(size, line: size * 1.3)
+    }
+    var prayGloss: CGFloat { legible(desk ? 13.76 : 15.04) }
+    var prayPad: CGFloat { shortScreen ? 8.2 : desk ? 14.6 : fit(8.2, 11.9, 13.5, 15.9) }
+    var prayPadBottom: CGFloat { shortScreen ? 8.2 : desk ? 15.4 : fit(9, 11.9, 13.5, 15.9) }
+    var prayGap: CGFloat { desk ? 14.4 : fit(7.2, 11.2, 20, 24) }
     /// An hour's row: the niche's table 3.5rem, its list 3.1rem (a thumb's height at its least zoom).
-    var row: CGFloat { desk ? max(list ? 49.6 : 56, 44 / zoom) : pick(56, 44, 54.4, 62.4) }
-    var hour: CGFloat { desk ? legible(list ? 19.84 : 18.56) : 15.68 }
-    /// The hour that is now is larger in the niche, as well as lit and rubricated.
-    var hourNow: CGFloat { desk ? legible(list ? 22.72 : 21.12) : hour }
+    var row: CGFloat { desk ? max(list ? 49.6 : 56, 44 / zoom) : fit(44, 44, 54.4, 62.4) }
+    var hour: CGFloat { desk ? legible(list ? 19.84 : 18.56) : 16.96 }
+    /// Mark the present hour by size even where it has no gloss.
+    var hourNow: CGFloat { desk ? legible(list ? 22.72 : 21.12) : 18.56 }
+    /// In the list, leave space for the cross after a prayed Compline and before the point.
+    var listNameWidth: CGFloat { max(113.6, 106 * dyn) }
     /// Every hour's gloss in the niche; a phone's, the hour that is now's, under the invitation's words.
-    var gloss: CGFloat { desk ? legible(list ? 16 : 13.76) : 13.76 }
-    /// The periods' labels: larger in the niche, where they stand beside the list.
-    var period: CGFloat { desk ? legible(list ? 15.2 : 13.76) : 11.52 }
-    var periodTracking: CGFloat { list ? 0.16 : desk ? 0.14 : 0.12 }
-    /// "coming soon" under an hour not yet prayed in the app: 0.72rem on a phone, 0.8rem wider.
-    var soon: CGFloat { desk ? legible(12.8) : 11.52 }
-    var metaGap: CGFloat { pick(8.8, 8.8, 16, 19.2) }
+    var gloss: CGFloat { legible(list ? 16 : 13.76) }
+    var period: CGFloat { desk ? legible(14.4) : 13.2 }
+    var periodWidth: CGFloat { desk ? max(80, 62 / zoom) : 83 }
+    var periodTracking: CGFloat { desk ? 0.1 : 0.08 }
+    var soon: CGFloat { legible(12.8) }
+    var metaGap: CGFloat { desk ? 8.8 : fit(8.8, 8.8, 16, 19.2) }
     /// The season and "Change date" at the foot, in small caps.
-    var meta: CGFloat { desk ? legible(15.2) : 13.44 }
+    var meta: CGFloat { legible(15.04) }
+
+    /// Keep the calendar at the reader's size even when a landscape niche is drawn at half scale.
+    var pickerScale: CGFloat { max(1, 1 / zoom) }
+
+    /// At large Dynamic Type let each hour have its own line. Allow for "Compline" at 4.2em
+    /// and its prayed cross, moving the period above its hours only if the margin no longer fits.
+    func hourLayout(labelWidth: CGFloat) -> (single: Bool, above: Bool) {
+        let width = card - 2 * side
+        let beside = width - labelWidth - 1
+        let name = 4.2 * hourNow * dyn
+        let above = (!desk && width <= 296) || beside < name + 20
+        let single = desk
+            ? (list ? dyn >= 1.15 : shortScreen ? dyn > 1 : dyn >= 1.3)
+            : width <= 224 || (dyn > 1 && (above ? width : beside) < 2 * name + 20)
+        return (single, above)
+    }
 }
 
 /// The date with its weekday and the rest each kept whole, so a break never parts a month from its day.
@@ -522,8 +567,6 @@ private struct Frontispiece: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// Whether the picker is laid out: from its opening until it has folded away.
     @State private var unfolded = false
-    /// The painter's reserve round the day's words, which the sky's stars keep clear of.
-    @State private var reserve: [String: CGRect] = [:]
     @Environment(\.reveal) private var reveal
 
     /// By night the head is the apse's sky (the web's `.home-sky`), a phone's and the niche's alike.
@@ -559,13 +602,8 @@ private struct Frontispiece: View {
             // day's hairline.
             Group {
                 if night {
-                    let crown = m.px(tier.crownSize)
-                    let top = m.px(tier.crownTop)
-                    GeometryReader { g in
-                        let clear = Sky.starReserve(Array(reserve.values), width: g.size.width, crown: crown, top: top)
-                        // While the crown plays, its stars are the play's to kindle or put out.
-                        Sky(arch: tier.arch, ink: home, leaf: leaf, lit: catchLight, stars: !black && crownPlayer.run == nil, first: first, hairline: black ? nil : view.color == "white" ? home.limeWhite : day, reserve: clear)
-                    }
+                    // The sky takes this space in the background, once it knows the words' bounds.
+                    Color.clear.reserved("head")
                 } else {
                     ZStack {
                         // A first-class niche by day gilds one fillet round its head, to the frieze.
@@ -591,7 +629,7 @@ private struct Frontispiece: View {
                         // A light tick under the finger, as a choice gives (Android does the same).
                         chose()
                         let head = CrownHead(arch: tier.arch, first: first, black: black, season: view.ornament, crownSize: crownSize,
-                                             crownTop: m.px(tier.crownTop), reserve: Array(reserve.values))
+                                             crownTop: m.px(tier.crownTop), reserve: frames.words)
                         CrownPlayer.shared.tap(model: model, head: head, frames: frames)
                     } label: {
                         Color.clear.frame(width: tap, height: tap)
@@ -613,14 +651,20 @@ private struct Frontispiece: View {
                             Text(view.dateLabel[..<comma.lowerBound])
                                 .type(tier.weekday(heavy: heavy))
                                 .foregroundStyle(p.titulus)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.6)
                                 .reserved("weekday")
+                                .frame(maxWidth: m.px(tier.weekdayMeasure))
                             Text(unbroken(String(view.dateLabel[comma.upperBound...])))
                                 .type(tier.rest(heavy: heavy))
                                 .foregroundStyle(p.text)
+                                .lineLimit(tier.monthLines)
+                                .minimumScaleFactor(0.75)
                                 .multilineTextAlignment(.center)
                                 .reserved("date")
+                                .frame(maxWidth: m.px(tier.monthMeasure(heavy: heavy)))
                         }
-                        .frame(minHeight: desk ? nil : m.px(44), alignment: .bottom)
+                        .frame(minHeight: max(44, m.px(44)), alignment: .bottom)
                         .accessibilityElement(children: .ignore)
                         .accessibilityLabel(view.dateLabel)
                     } else {
@@ -629,11 +673,12 @@ private struct Frontispiece: View {
                             .foregroundStyle(p.text)
                             .multilineTextAlignment(.center)
                             .reserved("date")
-                            .frame(maxWidth: tier.dateMeasure.map { m.px($0) }, minHeight: tier.desk ? nil : m.px(44), alignment: .bottom)
+                            .frame(maxWidth: m.px(tier.weekdayMeasure), minHeight: max(44, m.px(44)), alignment: .bottom)
                     }
                 }
                 .buttonStyle(Quiet())
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityValue("Liturgical color: \(view.color)")
                 .accessibilityHint("Opens the ordo")
                 .crownInk("w-date")
                 // The day's feast leads to its page, underlined as the web's `.feast-link`.
@@ -657,11 +702,11 @@ private struct Frontispiece: View {
                 .foregroundStyle(p.accent)
                 .reserved("feast")
                 .crownInk("w-feast")
-                .frame(maxWidth: tier.feastMeasure.map { m.px($0) })
+                .frame(maxWidth: m.px(tier.feastMeasure(heavy: heavy)))
                 .padding(.top, m.px(2))
                 if !view.octaveNote.isEmpty {
                     GlossMark(gloss: homeGlossesShared.octave, label: view.octaveNote, reaches: false) {
-                        Text(view.octaveNote).type(Scale.small).foregroundStyle(muted).multilineTextAlignment(.center).reserved("octave")
+                        Text(view.octaveNote).type(tier.octave).foregroundStyle(muted).multilineTextAlignment(.center).reserved("octave")
                     }
                     .crownInk("w-octave")
                 }
@@ -683,7 +728,7 @@ private struct Frontispiece: View {
                 }
                 if !view.commemorations.isEmpty {
                     VStack(spacing: 0) {
-                        Text("ALSO").type(.label(10.56, 0.1)).foregroundStyle(muted).reserved("also")
+                        Text("ALSO").type(tier.also).foregroundStyle(muted).reserved("also")
                         // A second commemoration is joined to the first with "and", as the web's
                         // `.commemorations li + li::before`, so the list reads as a sentence.
                         // Each leads to its feast's page.
@@ -726,10 +771,11 @@ private struct Frontispiece: View {
             VStack(spacing: 0) {
                 if !view.isToday {
                     Button { model.open(.home(model.today)) } label: {
-                        Text("GO TO TODAY").type(Scale.menu).foregroundStyle(p.accent)
+                        Text("GO TO TODAY").type(tier.today).foregroundStyle(p.accent)
                             .reserved("today")
                             .goldUnderline(true, p.goldLine)
                             .padding(.vertical, m.px(12))
+                            .frame(minHeight: 44)
                     }
                     .buttonStyle(Quiet())
                     .accessibilityLabel("Go to today")
@@ -738,9 +784,7 @@ private struct Frontispiece: View {
             }
             .frame(maxWidth: .infinity)
             // The inscription band, at the head of the stage.
-            inscription(side: side)
-                .padding(.horizontal, side)
-                .frame(maxWidth: .infinity)
+            inscription
             // The stage's first face: the invitation and the hours, which "Change date" turns into
             // the calendar in their place (the web's `.home-hours-face`), fading out as it turns.
             // The light moves with the hours: drawn each frame of a pass from the shared figures
@@ -751,8 +795,10 @@ private struct Frontispiece: View {
                 VStack(spacing: 0) {
                     // A phone says what the hour is under the invitation's words, so the hours' table
                     // keeps one shape whichever hour is now; the niche glosses every hour in its table,
-                    // and under the invitation only an eve's "First Vespers of …" (#959), at the phone's size as on the web.
-                    PrayNow(label: lit.label, words: now?.words ?? 1, style: tier.pray, pad: tier.prayPad, padBottom: tier.prayPadBottom, frontal: frontal, wash: black ? .clear : home.tabletWash, lifted: night ? home.liningLifted : nil, gloss: tier.desk && !lit.eve ? "" : lit.note, glossSize: 13.76, glossInk: home.nowGloss,
+                    // and under the invitation only an eve's "First Vespers of …" (#959).
+                    PrayNow(label: lit.label, words: now?.words ?? 1, style: tier.pray, pad: tier.prayPad, padBottom: tier.prayPadBottom,
+                             compact: tier.shortScreen, frontal: frontal, wash: black ? .clear : home.tabletWash, lifted: night ? home.liningLifted : nil,
+                             gloss: tier.desk && !lit.eve ? "" : lit.note, glossSize: tier.prayGloss, glossInk: home.nowGloss,
                              // The hour now, once prayed, on its own day (Compline after midnight is
                              // yesterday's), as the web's `.pray-now.is-prayed`.
                              prayed: view.isToday && lit.label == view.prayNowLabel && model.hoursPrayed(on: view.prayNowDate).contains(view.prayNowHour)) {
@@ -786,10 +832,11 @@ private struct Frontispiece: View {
             VStack(spacing: 0) {
                 if unfolded {
                     DayPicker(shown: date, today: model.today, centred: true) { d in
-                        picking = false
-                        unfolded = false
-                        model.open(.home(d))
+                        // Let the open calendar leave with its page. Folding it first would
+                        // bring the old day's hours back for a frame as the next day loads.
+                        if d == date { togglePicker() } else { model.open(.home(d)) }
                     }
+                    .environment(\.metrics, m.zoomed(tier.pickerScale))
                     .transition(.identity)
                 }
             }
@@ -798,64 +845,29 @@ private struct Frontispiece: View {
             .clipped()
             .opacity(picking ? 1 : 0)
             .animation(reduceMotion ? nil : .easeOut(duration: 0.2).delay(0.06), value: picking)
+            .allowsHitTesting(picking)
             .accessibilityHidden(!picking)
             .accessibilityAction(.escape) { if picking { togglePicker() } }
-            .padding(.horizontal, side)
+            .padding(.horizontal, tier.shortScreen ? 0 : side)
             .frame(maxWidth: .infinity)
-            // The season and "Change date" under the stage, sharing one line, centred (the web's
-            // `.home-day-meta`), in small caps, a gilt point between them, open or shut.
-            VStack(spacing: 0) {
-                let foot = TextStyle(size: tier.meta, line: tier.meta * 1.5, tracking: tier.meta * 0.09, smallCaps: true)
-                let change = Disclosure(label: "Change date", open: picking, style: foot, upper: false) { togglePicker() }
-                // In a reader's first week the introduction to About stands in the season's place
-                // (each hour's header still names it), in the same small caps and gilt point, as
-                // on the web.
-                let newcomer = aboutNewcomer(daysSinceFirst: Usage.daysSinceFirst())
-                if view.season.isEmpty && !newcomer {
-                    change.padding(.top, m.px(tier.metaGap + 1))
-                } else {
-                    let sg = newcomer ? nil : seasonGloss(label: view.season)
-                    let lead = HStack(spacing: 0) {
-                        if let sg {
-                            GlossMark(gloss: sg, label: view.season, reaches: false) {
-                                Text(view.season).type(foot).foregroundStyle(p.muted)
-                                    .multilineTextAlignment(.center)
-                            }
-                        } else {
-                            Text(newcomer ? aboutPage.introduction : view.season).type(foot).foregroundStyle(p.muted)
-                                .multilineTextAlignment(.center)
-                        }
-                        Canvas { ctx, s in ctx.fill(lozenge(CGPoint(x: s.width / 2, y: s.height / 2), 2.5), with: .color(o.flat.opacity(0.7))) }
-                            .frame(width: 5, height: 5)
-                            .padding(.leading, m.px(14.4))
-                            .accessibilityHidden(true)
-                    }
-                    let season = Group {
-                        if newcomer {
-                            Button { model.open(.about) } label: { lead.frame(minHeight: 44).contentShape(Rectangle()) }
-                                .buttonStyle(Quiet())
-                                .accessibilityLabel(aboutPage.introduction)
-                                .accessibilityHint("Opens About the Office")
-                        } else {
-                            lead
-                        }
-                    }
-                    // One layout either way, so "Change date" stays the control VoiceOver is on
-                    // as it opens.
-                    SeasonLine(spacing: m.px(8.8), above: m.px(3.2), stacked: false) {
-                        season
-                        change
-                    }
-                    .padding(.top, m.px(tier.metaGap + 1))
-                }
-            }
-            .crownInk("r-meta")
-            .padding(.horizontal, side)
-            .frame(maxWidth: .infinity)
+            footerControls
+                .crownInk("r-meta")
+                .padding(.horizontal, tier.desk ? side : m.px(6))
+                .frame(maxWidth: .infinity)
         }
         .coordinateSpace(name: "frontispiece")
         .crownFrame("card")
-        .onPreferenceChange(ReserveKey.self) { reserve = $0 }
+        .onPreferenceChange(ReserveKey.self) { frames.words = ReserveKey.words($0) }
+        // Paint the stars clear of the words from the first frame, including when turning
+        // the phone or unfolding the calendar. While the crown plays, the play owns them.
+        .backgroundPreferenceValue(ReserveKey.self) { reserve in
+            if night, let head = reserve["head"] {
+                let clear = Sky.starReserve(ReserveKey.words(reserve), width: head.width, crown: m.px(tier.crownSize), top: m.px(tier.crownTop))
+                Sky(arch: tier.arch, ink: home, leaf: leaf, lit: catchLight, stars: !black && crownPlayer.run == nil, first: first, hairline: black ? nil : view.color == "white" ? home.limeWhite : day, reserve: clear)
+                    .frame(width: head.width, height: head.height)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            }
+        }
         .background {
             if let niche, !p.dark {
                 // The niche by day: a lancet cut into the wall, its depth told by light on the
@@ -867,6 +879,57 @@ private struct Frontispiece: View {
                 // a red or green day edges the head without outshouting the cross; by night the
                 // slate course's outer ring in shade, round the sky.
                 Panel(arch: tier.arch, ring: night ? home.skyRim : mix(day, frame, 0.7), frame: frame, rose: rose, settled: settled)
+            }
+        }
+    }
+
+    /// Season or introduction and the date disclosure, parted by a point while on one line.
+    private var footerControls: some View {
+        VStack(spacing: 0) {
+            let foot = TextStyle(size: tier.meta, line: tier.meta * 1.5, tracking: tier.meta * 0.075, smallCaps: true)
+            let change = Disclosure(label: "Change date", open: picking, style: foot, upper: false, restingInk: p.accent) { togglePicker() }
+            // In a reader's first week the introduction to About stands in the season's place
+            // (each hour's header still names it), in the same small caps and gilt point, as
+            // on the web.
+            let newcomer = aboutNewcomer(daysSinceFirst: Usage.daysSinceFirst())
+            if view.season.isEmpty && !newcomer {
+                change.padding(.top, m.px(tier.metaGap + 1))
+            } else {
+                let sg = newcomer ? nil : seasonGloss(label: view.season)
+                let season = Group {
+                    if let sg {
+                        GlossMark(gloss: sg, label: view.season) {
+                            Text(view.season).type(foot).foregroundStyle(p.muted)
+                                .multilineTextAlignment(.center)
+                        }
+                        .frame(minHeight: 44)
+                    } else if newcomer {
+                        Button { model.open(.about) } label: {
+                            Text(aboutPage.introduction).type(foot).foregroundStyle(p.accent)
+                                .multilineTextAlignment(.center)
+                                .frame(minHeight: 44)
+                        }
+                        .buttonStyle(Quiet())
+                        .accessibilityHint("Opens About the Office")
+                    } else {
+                        Text(view.season).type(foot).foregroundStyle(p.muted)
+                            .multilineTextAlignment(.center)
+                    }
+                }
+                // Keep the separator only where both phrases fit together. Opening the
+                // picker changes neither one's measure, keeping VoiceOver on the control.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 0) {
+                        season.padding(.horizontal, m.px(8))
+                        GiltPoint().padding(.horizontal, m.px(6.4))
+                        change
+                    }
+                    VStack(spacing: m.px(3.2)) {
+                        season
+                        change
+                    }
+                }
+                .padding(.top, m.px(tier.metaGap + 1))
             }
         }
     }
@@ -916,15 +979,19 @@ private struct Frontispiece: View {
     /// The inscription band: flat green earth between oxblood edges and leaf fillets, ruled by
     /// hand (the web's `rule()`), its letters leaf that catches the light at their heads, run
     /// through to the frame.
-    private func inscription(side: CGFloat) -> some View {
+    private var inscription: some View {
         // Gilt lozenges either side, 5pt squares on their points.
         Lozenged(
             text: "Pray the hours",
-            style: TextStyle(size: tier.band, line: tier.band * 1.6, tracking: tier.band * tier.bandTracking, smallCaps: true),
+            style: TextStyle(size: tier.band, line: tier.band * 1.3, tracking: tier.band * 0.135, smallCaps: true),
             ink: o.ink,
             letters: LinearGradient(stops: [.init(color: mix(o.ink, .white, 0.7), location: 0.2), .init(color: o.ink, location: 0.58)], startPoint: .top, endPoint: .bottom)
         )
-        .padding(.vertical, m.px(tier.bandPad))
+        // SwiftUI line spacing alone gives a single line no leading.
+        .frame(minHeight: tier.band * m.type * 1.3)
+        .multilineTextAlignment(.center)
+        .padding(.top, m.px(tier.band * 0.23))
+        .padding(.bottom, m.px(tier.band * 0.17))
         .frame(maxWidth: .infinity)
         .background(p.inscriptionGround)
         .overlay {
@@ -939,7 +1006,6 @@ private struct Frontispiece: View {
             }
             .allowsHitTesting(false)
         }
-        .padding(.horizontal, -side)
         // The land under the sky: the crown's play turns it on its own span.
         .crownFrame("frieze")
         .accessibilityAddTraits(.isHeader)
@@ -947,57 +1013,8 @@ private struct Frontispiece: View {
 }
 
 /**
- * The season and "Change date" (the web's `.home-day-meta`): side by side where the line has room
- * for both, else, and always while the picker is open, the control on a line of its own under the
- * season, which then stands `above` below the rule.
- */
-private struct SeasonLine: Layout {
-    let spacing: CGFloat
-    let above: CGFloat
-    let stacked: Bool
-
-    /// Whether the two stand side by side in `width`, at their ideal widths.
-    private func beside(_ width: CGFloat?, _ subviews: Subviews) -> Bool {
-        guard !stacked, subviews.count == 2 else { return false }
-        guard let width, width.isFinite else { return true }
-        let ideal = subviews.map { $0.sizeThatFits(.unspecified).width }
-        return ideal[0] + spacing + ideal[1] <= width
-    }
-
-    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        if beside(proposal.width, subviews) {
-            let sizes = subviews.map { $0.sizeThatFits(.unspecified) }
-            return CGSize(width: sizes[0].width + spacing + sizes[1].width, height: max(sizes[0].height, sizes[1].height))
-        }
-        let free = ProposedViewSize(width: proposal.width, height: nil)
-        let sizes = subviews.map { $0.sizeThatFits(free) }
-        let width = sizes.map(\.width).max() ?? 0
-        return CGSize(width: width, height: above + sizes.map(\.height).reduce(0, +))
-    }
-
-    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        if beside(bounds.width, subviews) {
-            let sizes = subviews.map { $0.sizeThatFits(.unspecified) }
-            var x = bounds.midX - (sizes[0].width + spacing + sizes[1].width) / 2
-            for (subview, size) in zip(subviews, sizes) {
-                subview.place(at: CGPoint(x: x, y: bounds.midY), anchor: .leading, proposal: ProposedViewSize(size))
-                x += size.width + spacing
-            }
-            return
-        }
-        let free = ProposedViewSize(width: bounds.width, height: nil)
-        var y = bounds.minY + above
-        for subview in subviews {
-            let size = subview.sizeThatFits(free)
-            subview.place(at: CGPoint(x: bounds.midX, y: y), anchor: .top, proposal: ProposedViewSize(width: bounds.width, height: size.height))
-            y += size.height
-        }
-    }
-}
-
-/**
  * The feast's name, and its familiar name in italic: beside it where the line has room, else on a
- * line of its own, never broken. A reader hears the two together.
+ * line of its own, wrapping only where enlarged type needs it. A reader hears the two together.
  */
 private struct FeastName: View {
     let name: String
@@ -1025,7 +1042,8 @@ private struct FeastName: View {
                 }
                 VStack(spacing: 0) {
                     Text(name).underline(linked, color: p.goldLine).type(style).multilineTextAlignment(.center)
-                    Text(alias).underline(linked, color: p.goldLine).type(italic).fixedSize()
+                    Text(alias).underline(linked, color: p.goldLine).type(italic).multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             .accessibilityElement(children: .combine)
@@ -1049,6 +1067,8 @@ struct PrayNow: View {
     let pad: CGFloat
     /// The padding under the words, where it differs from `pad` over them (a short phone's home).
     var padBottom: CGFloat? = nil
+    /// In a phone's landscape niche, the 44pt tap height includes the padding.
+    var compact = false
     let frontal: Color
     let wash: Color
     let lifted: Color?
@@ -1086,10 +1106,11 @@ struct PrayNow: View {
             }
             .opacity(words)
             .multilineTextAlignment(.center)
-            .frame(maxWidth: .infinity, minHeight: 44)
+            .frame(maxWidth: .infinity, minHeight: compact ? nil : 44)
             .padding(.top, m.px(pad))
             .padding(.bottom, m.px(padBottom ?? pad))
             .padding(.horizontal, m.px(13.8))
+            .frame(minHeight: 44)
         }
         .accessibilityValue(prayed ? "prayed" : "")
         .buttonStyle(Tablet(
@@ -1146,8 +1167,8 @@ private struct Tablet: ButtonStyle {
  * cell of their own; gilt points part the hours in a band. The hour that is now lies under a pool
  * of light with no edge, its name rubricated (`now`). On a phone no hour carries a gloss, so the
  * table keeps one shape whichever hour is now: the invitation says what the hour is (`PrayNow`).
- * In the wide niche every hour carries its gloss and the hour that is now is set larger as well,
- * so it is not told by colour alone; from 1000 high the hours stand one to a line there (`HourList`).
+ * The present hour is larger on every screen. In the wide niche every hour carries its gloss
+ * and from 1000 high the hours stand one to a line there (`HourList`).
  */
 private struct HourDirectory: View {
     let current: String
@@ -1172,22 +1193,23 @@ private struct HourDirectory: View {
         let font = label.uiFont(m)
         let night = homeNightShared
         let widest = ([night.label] + periods.map(\.label)).map { ProseLayout.advance($0, font) + label.tracking * m.type * CGFloat($0.count) }.max() ?? 0
-        let labelWidth = max(widest + m.px(8), m.px(desk ? 80 : 83))
+        let labelWidth = max(widest + m.px(8), m.px(tier.periodWidth))
+        let layout = tier.hourLayout(labelWidth: labelWidth / m.layout)
+        let band = layout.above ? AnyLayout(VStackLayout(spacing: 0)) : AnyLayout(HStackLayout(spacing: 1))
+        let cells = layout.single ? AnyLayout(VStackLayout(spacing: 0)) : AnyLayout(HStackLayout(spacing: 0))
         VStack(spacing: 0) {
             ForEach(Array(periods.enumerated()), id: \.offset) { i, row in
                 Group {
-                    if tier.list {
+                    if tier.list && !layout.single {
                         HourList(period: row.period, label: row.label, hours: row.hours, current: current, light: light, prayed: prayed, tier: tier, now: now, home: home, labelStyle: label, labelInk: labelInk, open: open)
                     } else {
-                        HStack(spacing: 0) {
-                            periodHead(row.period, row.label, row.hours, label: label, labelInk: labelInk, width: labelWidth)
-                            Color.clear.frame(width: 1)
-                            HStack(spacing: 0) {
+                        band {
+                            periodHead(row.period, row.label, row.hours, label: label, labelInk: labelInk, width: labelWidth, above: layout.above)
+                            cells {
                                 ForEach(Array(row.hours.enumerated()), id: \.offset) { j, h in
-                                    cell(h, j)
+                                    cell(h, separated: j > 0 && !layout.single)
                                 }
                             }
-                            .frame(minHeight: m.px(tier.row))
                         }
                     }
                 }
@@ -1195,13 +1217,12 @@ private struct HourDirectory: View {
             }
             // The Night last, after the evening: Matins alone and centred in its band, coming soon.
             Group {
-                if tier.list {
+                if tier.list && !layout.single {
                     HourList(period: .night, label: night.label, hours: [night.hour], current: current, light: light, prayed: prayed, tier: tier, now: now, home: home, labelStyle: label, labelInk: labelInk, night: night, open: open)
                 } else {
-                    HStack(spacing: 0) {
-                        periodHead(.night, night.label, [night.hour], label: label, labelInk: labelInk, width: labelWidth, night: true)
-                        Color.clear.frame(width: 1)
-                        soonCell(night)
+                    band {
+                        periodHead(.night, night.label, [night.hour], label: label, labelInk: labelInk, width: labelWidth, above: layout.above, night: true)
+                        soonCell(night, stacked: layout.single || tier.shortScreen)
                             .frame(minHeight: tier.soonInline || tier.desk ? 0 : m.px(tier.row))
                     }
                 }
@@ -1223,19 +1244,19 @@ private struct HourDirectory: View {
     /// one hour takes no more: on a short phone its star stands beside "Night", not over it (the
     /// web's row, 0.3rem apart, 0.25rem over and under), and in the niche's table it has no padding
     /// of its own; either way its label's line is 1.2, as the web's.
-    private func periodHead(_ period: Period, _ text: String, _ hours: [String], label: TextStyle, labelInk: Color, width: CGFloat, night: Bool = false) -> some View {
-        let beside = night && tier.shortPhone
+    private func periodHead(_ period: Period, _ text: String, _ hours: [String], label: TextStyle, labelInk: Color, width: CGFloat, above: Bool, night: Bool = false) -> some View {
+        let beside = above || (night && tier.shortPhone)
         let tight = night && (tier.shortPhone || tier.desk)
-        let stack = beside ? AnyLayout(HStackLayout(spacing: m.px(4.8))) : AnyLayout(VStackLayout(spacing: m.px(2)))
+        let stack = beside ? AnyLayout(HStackLayout(spacing: m.px(above ? 6.4 : 4.8))) : AnyLayout(VStackLayout(spacing: m.px(2)))
         return stack {
             PeriodIcon(period: period, color: o.flat, alpha: periodSignAlpha(hours, current))
-                .scaleEffect(tier.desk ? 1.12 : 1)
+                .scaleEffect(tier.desk ? 1.12 : 1.1)
             Text(text).type(tight ? label.sized(label.size, line: label.size * 1.2) : label).foregroundStyle(labelInk).lineLimit(1).fixedSize()
         }
         .padding(.vertical, m.px(beside ? 4 : tight ? 0 : 6))
         .padding(.leading, m.px(1.4))
-        .frame(width: width)
-        .frame(maxHeight: .infinity)
+        .frame(width: above ? nil : width)
+        .frame(minHeight: above ? m.px(28.8) : nil, maxHeight: above ? nil : .infinity)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(text)
         .accessibilityAddTraits(.isHeader)
@@ -1248,21 +1269,22 @@ private struct HourDirectory: View {
      * its gloss ("Matins  The night office · coming soon"), on a phone under the name, and on a
      * phone to 760 high after the name on one line, the band no taller than that line.
      */
-    private func soonCell(_ night: HomeNightView) -> some View {
+    private func soonCell(_ night: HomeNightView, stacked: Bool) -> some View {
         let gloss = tier.desk ? night.gloss : ""
         let name = Text(night.name)
-            .type(TextStyle(size: tier.hour, line: tier.hour * 1.2, tracking: 0.31))
-            .foregroundStyle(soonNameInk(p))
+            .type(TextStyle(size: tier.hour, line: tier.hour * 1.2, tracking: 0.15))
+            .foregroundStyle(p.muted)
             .lineLimit(1)
             .minimumScaleFactor(0.7)
+        let mark = SoonMark(text: night.comingSoon, size: tier.soon, ink: p.muted)
         return Group {
-            if tier.soonInline {
+            if tier.soonInline && !stacked {
                 HStack(alignment: .firstTextBaseline, spacing: m.px(9.6)) {
                     name
-                    SoonMark(text: night.comingSoon, size: tier.soon)
+                    mark
                 }
                 .padding(.vertical, m.px(1.6))
-            } else if !gloss.isEmpty {
+            } else if !gloss.isEmpty && !stacked {
                 // The niche's table: one line, centred, on one baseline, with no thumb's height,
                 // only 0.35rem over it and 0.3rem under (the band 2.156rem, as `NicheFigures`' fit
                 // counts it): the name, 0.75em (of the link's 1.1875rem), the gloss, a point, the mark.
@@ -1275,7 +1297,7 @@ private struct HourDirectory: View {
                             .lineLimit(1)
                             .fixedSize()
                         Text("·").type(TextStyle(size: tier.gloss, line: tier.gloss * 1.15)).foregroundStyle(p.muted)
-                        SoonMark(text: night.comingSoon, size: tier.soon)
+                        mark
                     }
                 }
                 .padding(.top, m.px(5.6))
@@ -1284,8 +1306,15 @@ private struct HourDirectory: View {
                 // A taller phone: "coming soon" under the name, wrapping centred at a large type size.
                 VStack(spacing: 0) {
                     name
-                    SoonMark(text: night.comingSoon, size: tier.soon, wraps: true)
+                    if !gloss.isEmpty {
+                        Text(gloss)
+                            .type(TextStyle(size: tier.gloss, line: tier.gloss * 1.15, italic: true))
+                            .foregroundStyle(p.muted)
+                            .multilineTextAlignment(.center)
+                    }
+                    SoonMark(text: night.comingSoon, size: tier.soon, wraps: true, ink: p.muted)
                 }
+                .padding(.vertical, stacked ? m.px(5.6) : 0)
             }
         }
         .padding(.horizontal, m.px(2))
@@ -1296,7 +1325,7 @@ private struct HourDirectory: View {
 
     /// One hour of a band: its name, its gloss (in the niche every hour's, on a phone none), the
     /// pool of light on the hour that is now, a gilt point before it.
-    private func cell(_ h: String, _ j: Int) -> some View {
+    private func cell(_ h: String, separated: Bool) -> some View {
         let desk = tier.desk
         let done = prayed.contains(h)
         let isNow = h == current
@@ -1307,7 +1336,7 @@ private struct HourDirectory: View {
             VStack(spacing: 0) {
                 // Never broken mid-word: at the largest sizes a name steps down to fit its cell.
                 Text(hourLabel(h))
-                    .type(TextStyle(size: size, line: size * 1.2, tracking: 0.31))
+                    .type(TextStyle(size: size, line: size * 1.2, tracking: desk ? 0.31 : 0.15))
                     .foregroundStyle(light?.ink(h, now: done ? p.muted : now, plain: done ? p.muted : p.text) ?? (done ? p.muted : isNow ? now : p.text))
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
@@ -1320,32 +1349,22 @@ private struct HourDirectory: View {
                                 .offset(x: m.px(9), y: m.px(2))
                         }
                     }
+                    .offset(y: desk ? 0 : m.px(1.6))
                 // What the hour is, for a newcomer, as the web's `.home-hour-link-note`.
                 if !gloss.isEmpty {
-                    if tier.shortScreen {
-                        // Held at 12 in so small a niche, a gloss takes a second line rather than
-                        // running into its neighbour.
-                        Text(gloss)
-                            .type(TextStyle(size: tier.gloss, line: tier.gloss * 1.15, italic: true))
-                            .foregroundStyle(glossInk(h, isNow))
-                            .multilineTextAlignment(.center)
-                            .lineLimit(2)
-                            .fixedSize(horizontal: false, vertical: true)
-                    } else {
-                        Text(gloss)
-                            .type(TextStyle(size: tier.gloss, line: tier.gloss * 1.15, italic: true))
-                            .foregroundStyle(glossInk(h, isNow))
-                            .lineLimit(1)
-                            .fixedSize()
-                            .frame(width: 0)
-                    }
+                    // A gloss can take another line at a large type size or in landscape.
+                    Text(gloss)
+                        .type(TextStyle(size: tier.gloss, line: tier.gloss * 1.15, italic: true))
+                        .foregroundStyle(glossInk(h, isNow))
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             .padding(.horizontal, m.px(2))
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .frame(minWidth: 0, maxWidth: .infinity, minHeight: max(44, m.px(tier.row)), maxHeight: .infinity)
             // A gilt point before every hour but the first of its band.
             .overlay(alignment: .leading) {
-                if j > 0 {
+                if separated {
                     Rectangle().fill(o.flat.opacity(0.7)).frame(width: 3.5, height: 3.5)
                         .rotationEffect(.degrees(45))
                         .offset(x: -1.75)
@@ -1434,10 +1453,10 @@ private struct HourList: View {
         HStack(alignment: .firstTextBaseline, spacing: 0) {
             Text(night.name)
                 .type(TextStyle(size: tier.hour, line: tier.hour * 1.2, tracking: 0.31))
-                .foregroundStyle(soonNameInk(p))
+                .foregroundStyle(p.muted)
                 .lineLimit(1)
                 .fixedSize()
-                .frame(width: m.px(100.8), alignment: .leading)
+                .frame(width: m.px(tier.listNameWidth), alignment: .leading)
             // The gilt point stands at the gloss's middle, as on the hours' lines.
             Canvas { ctx, s in ctx.fill(lozenge(CGPoint(x: s.width / 2, y: s.height / 2), 1.75), with: .color(o.flat.opacity(0.7))) }
                 .frame(width: 5, height: 5)
@@ -1450,7 +1469,7 @@ private struct HourList: View {
                     .foregroundStyle(p.muted)
                     .lineLimit(1)
                     .fixedSize()
-                SoonMark(text: night.comingSoon, size: tier.soon)
+                SoonMark(text: night.comingSoon, size: tier.soon, ink: p.muted)
             }
             Spacer(minLength: 0)
         }
@@ -1466,7 +1485,7 @@ private struct HourList: View {
         let size = isNow ? tier.hourNow : tier.hour
         let pool = light?.pool(h) ?? (isNow ? 1 : 0)
         return Button { open(h) } label: {
-            HStack(spacing: 0) {
+            HStack(alignment: .firstTextBaseline, spacing: 0) {
                 Text(hourLabel(h))
                     .type(TextStyle(size: size, line: size * 1.2, tracking: 0.31))
                     .foregroundStyle(light?.ink(h, now: done ? p.muted : now, plain: done ? p.muted : p.text) ?? (done ? p.muted : isNow ? now : p.text))
@@ -1478,9 +1497,10 @@ private struct HourList: View {
                             PaintedMark(.cross, size: m.px(7), color: p.gold).offset(x: m.px(9), y: m.px(2))
                         }
                     }
-                    .frame(width: m.px(100.8), alignment: .leading)
+                    .frame(width: m.px(tier.listNameWidth), alignment: .leading)
                 Canvas { ctx, s in ctx.fill(lozenge(CGPoint(x: s.width / 2, y: s.height / 2), 1.75), with: .color(o.flat.opacity(0.7))) }
                     .frame(width: 5, height: 5)
+                    .alignmentGuide(.firstTextBaseline) { d in d[VerticalAlignment.center] + m.px(tier.gloss * 0.3) }
                     .padding(.trailing, m.px(13.6))
                     .accessibilityHidden(true)
                 Text(gloss)
@@ -1490,7 +1510,7 @@ private struct HourList: View {
                     .fixedSize()
                 Spacer(minLength: 0)
             }
-            .frame(minHeight: m.px(tier.row))
+            .frame(minHeight: max(44, m.px(tier.row)))
             .contentShape(Rectangle())
         }
         // The pool of light under the hour that is now, from a little before its name; a finger
@@ -1563,27 +1583,23 @@ private struct HourBand: ViewModifier {
     }
 }
 
-/// An hour not yet prayed in the app (Matins): its name in the quiet ink, the text's mixed 55%
-/// with the muted (the web's `.home-hour-soon .home-hour-link-name`).
-func soonNameInk(_ p: Palette) -> Color { mix(p.text, p.muted, 0.55) }
-
-/// "coming soon" under an hour not yet prayed in the app, in letter-spaced small capitals in the
-/// accent mixed half with the muted ink (the web's `.home-hour-soon-mark` and `.about-hour-soon`).
+/// "Coming soon" in letter-spaced small capitals, in the muted ink at home.
 struct SoonMark: View {
     let text: String
     let size: CGFloat
     /// Its spacing and leading, in ems.
-    var tracking: CGFloat = 0.16
+    var tracking: CGFloat = 0.105
     var leading: CGFloat = 1.2
     /// Free to take a second line, centred, where a large type size needs it (home's taller
     /// phone, where it stands alone under the name); otherwise one line at its own width.
     var wraps = false
+    var ink: Color? = nil
     @Environment(\.palette) private var p
 
     var body: some View {
         let mark = Text(text)
             .type(TextStyle(size: size, line: size * leading, tracking: size * tracking, smallCaps: true))
-            .foregroundStyle(mix(p.accent, p.muted, 0.5))
+            .foregroundStyle(ink ?? mix(p.accent, p.muted, 0.5))
         if wraps {
             mark
                 .multilineTextAlignment(.center)
@@ -1601,7 +1617,7 @@ struct SoonMark: View {
 /// Matins is never now, so its star only ever stands back or stands with the rest.
 func periodSignAlpha(_ hours: [String], _ current: String) -> Double {
     if current.isEmpty { return 0.9 }
-    return hours.contains(current) ? 1 : 0.52
+    return hours.contains(current) ? 1 : 0.64
 }
 
 /// What home's light rests on: the hour that is now (none in the small hours, when Compline is the

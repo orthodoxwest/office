@@ -97,6 +97,7 @@ import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
 import androidx.compose.ui.node.DelegatableNode
@@ -268,7 +269,7 @@ private class DimNode(private val source: InteractionSource) : Modifier.Node(), 
  * the app's functional marks (the web's home and date link wear gold). Drawn in place, as the
  * web's appears. [Dim] and [Lit] both wear it.
  */
-private fun DrawScope.focusRing(gold: Color) {
+internal fun DrawScope.focusRing(gold: Color) {
     val width = FOCUS_RING.toPx()
     val gap = FOCUS_GAP.toPx() + width / 2f
     drawRect(
@@ -915,16 +916,35 @@ fun DatePicker(shown: LocalDate, today: LocalDate, centred: Boolean = false, onP
         Hairline(p.border, Modifier.padding(horizontal = 24.dp))
         // "Previous day" and "Next day", worded (`presentation::PREVIOUS_DAY`), so they read as the
         // day's turn and the month's arrows below as the month's; gathered, they stand at the
-        // grid's edges.
-        Row(
-            (if (centred) Modifier.align(Alignment.CenterHorizontally).widthIn(max = 44.dp * 7) else Modifier).fillMaxWidth().padding(top = 8.dp).heightIn(min = 44.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text("← ${DAY_NAV.previous}", Modifier.heightIn(min = 44.dp).tap(label = DAY_NAV.previous) { onPick(shown.minusDays(1)) }.padding(horizontal = if (centred) 4.dp else 16.dp).wrapContentHeight(Alignment.CenterVertically), style = link)
-            Spacer(Modifier.weight(1f))
-            if (shown != today) Text("TODAY", Modifier.heightIn(min = 44.dp).tap(label = "Today") { onPick(today) }.wrapContentHeight(Alignment.CenterVertically), style = Type.control.copy(color = p.muted))
-            Spacer(Modifier.weight(1f))
-            Text("${DAY_NAV.next} →", Modifier.heightIn(min = 44.dp).tap(label = DAY_NAV.next) { onPick(shown.plusDays(1)) }.padding(horizontal = if (centred) 4.dp else 16.dp).wrapContentHeight(Alignment.CenterVertically), style = link)
+        // grid's edges. At large type, stack the three intact before Today crowds out Next day.
+        Layout(
+            modifier = (if (centred) Modifier.align(Alignment.CenterHorizontally).widthIn(max = 44.dp * 7) else Modifier)
+                .fillMaxWidth().padding(top = 8.dp),
+            content = {
+                val target = Modifier.heightIn(min = 44.dp)
+                val pad = if (centred) 4.dp else 16.dp
+                Text("← ${DAY_NAV.previous}", target.tap(label = DAY_NAV.previous) { onPick(shown.minusDays(1)) }.padding(horizontal = pad).wrapContentHeight(), style = link, textAlign = TextAlign.Center)
+                if (shown != today) Text("TODAY", target.tap(label = "Today") { onPick(today) }.wrapContentHeight(), style = Type.control.copy(color = p.muted))
+                Text("${DAY_NAV.next} →", target.tap(label = DAY_NAV.next) { onPick(shown.plusDays(1)) }.padding(horizontal = pad).wrapContentHeight(), style = link, textAlign = TextAlign.Center)
+            },
+        ) { turns, constraints ->
+            val words = turns.map { it.measure(constraints.copy(minWidth = 0)) }
+            val width = constraints.maxWidth
+            val spare = width - words.sumOf { it.width }
+            val stacked = spare < 0
+            val height = if (stacked) words.sumOf { it.height } else words.maxOf { it.height }
+            layout(width, height) {
+                var offset = 0
+                words.forEachIndexed { i, word ->
+                    if (stacked) {
+                        word.place((width - word.width) / 2, offset)
+                        offset += word.height
+                    } else {
+                        word.place(offset + spare * i / words.lastIndex, (height - word.height) / 2)
+                        offset += word.width
+                    }
+                }
+            }
         }
         Column(Modifier.align(Alignment.CenterHorizontally).widthIn(max = 44.dp * 7).fillMaxWidth()) {
             // A hairline parts the day's turn above from the month's below.

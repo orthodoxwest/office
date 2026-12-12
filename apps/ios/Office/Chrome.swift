@@ -646,12 +646,14 @@ struct Disclosure: View {
     var style: TextStyle = Scale.control
     /// Set in capitals, as the controls are; home's foot sets it in small caps instead.
     var upper = true
+    /// Home distinguishes the date control from the adjacent season, even while closed.
+    var restingInk: Color? = nil
     let toggle: () -> Void
     @Environment(\.palette) private var p
     @Environment(\.metrics) private var m
 
     var body: some View {
-        let ink = open ? p.accent : p.muted
+        let ink = open ? p.accent : (restingInk ?? p.muted)
         let cased = { (s: String) in upper ? s.uppercased() : s }
         Button(action: toggle) {
             HStack(spacing: 0) {
@@ -724,8 +726,31 @@ struct DayPicker: View {
         _month = State(initialValue: y < pickerYears.lowerBound ? 1 : y > pickerYears.upperBound ? 12 : Int(shown.month))
     }
 
-    var body: some View {
+    /// Keep the same order and full labels when the day's turn needs more than one line.
+    @ViewBuilder private var dayLinks: some View {
         let link = Scale.body.sized(16, line: 24)
+        Button { pick(shown.adding(days: -1)) } label: {
+            Text("← \(dayNav.previous)").type(link).foregroundStyle(p.accent)
+                .padding(.horizontal, m.px(centred ? 4 : 16)).frame(minHeight: 44)
+        }
+        .buttonStyle(Quiet()).accessibilityLabel(dayNav.previous)
+        Spacer(minLength: 0)
+        if shown != today {
+            Button { pick(today) } label: {
+                Text("TODAY").type(Scale.control).foregroundStyle(p.muted).frame(minWidth: 44, minHeight: 44)
+            }
+            .buttonStyle(Quiet())
+            .accessibilityLabel("Today")
+        }
+        Spacer(minLength: 0)
+        Button { pick(shown.adding(days: 1)) } label: {
+            Text("\(dayNav.next) →").type(link).foregroundStyle(p.accent)
+                .padding(.horizontal, m.px(centred ? 4 : 16)).frame(minHeight: 44)
+        }
+        .buttonStyle(Quiet()).accessibilityLabel(dayNav.next)
+    }
+
+    var body: some View {
         // A day's cell, a thumb wide and high (`--date-cell`, the web's touch target).
         let cell = max(m.px(44), 44)
         VStack(spacing: 0) {
@@ -733,18 +758,9 @@ struct DayPicker: View {
             // "Previous day" and "Next day", worded (`presentation::PREVIOUS_DAY`), so they read as
             // the day's turn and the month's arrows below as the month's; gathered, they stand at
             // the grid's edges.
-            HStack(spacing: 0) {
-                Button { pick(shown.adding(days: -1)) } label: { Text("← \(dayNav.previous)").type(link).foregroundStyle(p.accent).padding(.horizontal, m.px(centred ? 4 : 16)).frame(minHeight: 44) }
-                    .buttonStyle(Quiet()).accessibilityLabel(dayNav.previous)
-                Spacer(minLength: 0)
-                if shown != today {
-                    Button { pick(today) } label: { Text("TODAY").type(Scale.control).foregroundStyle(p.muted).frame(minHeight: 44) }
-                        .buttonStyle(Quiet())
-                        .accessibilityLabel("Today")
-                }
-                Spacer(minLength: 0)
-                Button { pick(shown.adding(days: 1)) } label: { Text("\(dayNav.next) →").type(link).foregroundStyle(p.accent).padding(.horizontal, m.px(centred ? 4 : 16)).frame(minHeight: 44) }
-                    .buttonStyle(Quiet()).accessibilityLabel(dayNav.next)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 0) { dayLinks }
+                VStack(spacing: 0) { dayLinks }
             }
             .frame(maxWidth: centred ? 7 * cell : .infinity)
             .padding(.top, m.px(8))
@@ -901,6 +917,7 @@ struct DayPicker: View {
                                 // The chosen day in the accent over the gold rule; a Sunday stays red.
                                 Text("\(n)").type(TextStyle(size: 18, line: 30, lining: true))
                                     .foregroundStyle(i == 0 ? p.rubric : day == shown ? p.accent : p.text)
+                                    .lineLimit(1).minimumScaleFactor(0.75)
                                     .frame(minWidth: m.px(24))
                                     .goldUnderline(day == shown, p.gold, width: 2)
                                     .frame(maxWidth: .infinity, minHeight: 44)
@@ -941,9 +958,11 @@ struct DayPicker: View {
                             }
                         } label: {
                             Text(monthShort(mo).uppercased()).type(.label(11.5, 0.1)).foregroundStyle(chosen ? p.accent : p.text)
+                                .lineLimit(1).minimumScaleFactor(0.75)
                                 .padding(.horizontal, m.px(14.4)).padding(.vertical, m.px(13))
                                 .goldUnderline(chosen, p.gold, width: 2)
                                 .background { if Int(today.year) == year && Int(today.month) == mo { todayPool } }
+                                .frame(minWidth: 44, minHeight: 44)
                         }
                         .buttonStyle(Lit())
                         .frame(maxWidth: .infinity, maxHeight: .infinity)

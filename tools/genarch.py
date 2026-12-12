@@ -3,7 +3,7 @@
 
 The head is a steep four-centred arch: short haunch arcs centred on the
 springing line, so the head leaves the jambs without a kink, then long upper
-arcs centred below it, meeting at the point. The phone's head rises 0.44 of
+arcs centred below it, meeting at the point. The phone's head rises 0.51 of
 the card's width. From 701px the frontispiece is a lancet niche, its head
 proportioned to the screen's orientation: half its width on a landscape
 screen, 0.62 on an upright one. The date sits where the phone's head has
@@ -59,23 +59,20 @@ NATIVE_END = "// genarch:end"
 JS = Path("apps/office-web/static/app.js")
 
 # rise, haunch radius and the upper arc's centre across, all in card widths
-# from the left springing. The haunches are generous (an upper arc no more
-# than about four times their radius) and finely sampled, so the jamb eases
-# into the curve as a Gothic arch's does rather than turning on a tight,
-# faceted shoulder; the phone comes to a 144° point, the landscape niche to
-# 137° and the upright one to 125°. The niches are drawn larger, so their
-# arcs are sampled more finely.
+# from the left springing. A broad haunch carries the jamb into the head
+# gradually. The longer arc keeps the point crisp without crowding the date.
+# Sample the haunch more closely at larger sizes so it leaves the jamb smoothly.
 # Changing the phone's shape means refitting the date's max-width in
 # style.css (".page-home .home h1").
 # A taller phone has height to spare under the card, so its head rises
 # further and comes to a sharper point: "tall" from 800px high, "taller"
 # from 880px.
 SHAPES = {
-    "phone": dict(rise=0.44, haunch=0.30, centre=0.90, haunch_steps=7, upper_steps=10),
-    "tall": dict(rise=0.56, haunch=0.40, centre=1.0, haunch_steps=8, upper_steps=10),
-    "taller": dict(rise=0.64, haunch=0.40, centre=1.05, haunch_steps=8, upper_steps=11),
-    "niche": dict(rise=0.50, haunch=0.34, centre=0.95, haunch_steps=10, upper_steps=12),
-    "upright": dict(rise=0.62, haunch=0.38, centre=1.02, haunch_steps=10, upper_steps=12),
+    "phone": dict(rise=0.51, haunch=0.355, centre=1.29, haunch_steps=12, upper_steps=7),
+    "tall": dict(rise=0.615, haunch=0.475, centre=1.29, haunch_steps=14, upper_steps=7),
+    "taller": dict(rise=0.65, haunch=0.5, centre=1.2, haunch_steps=14, upper_steps=7),
+    "niche": dict(rise=0.50, haunch=0.35, centre=1.23, haunch_steps=16, upper_steps=12),
+    "upright": dict(rise=0.62, haunch=0.445, centre=1.2, haunch_steps=16, upper_steps=11),
 }
 # Where each shape applies, in order (later ones win).
 MEDIA = {
@@ -91,7 +88,7 @@ NICHES = ("niche", "upright")
 # The deepest inward layer each shape draws (the lining's hairline), in card
 # widths at the narrowest card: the samples next to the point must not cross
 # the centre line at that depth.
-DEEPEST = {"phone": 22 / 288, "tall": 22 / 288, "taller": 22 / 288, "niche": 36 / 480, "upright": 36 / 480}
+DEEPEST = {"phone": 28 / 260, "tall": 28 / 260, "taller": 28 / 260, "niche": 36 / 480, "upright": 36 / 480}
 
 
 def solve(rise, haunch, centre, **_):
@@ -198,9 +195,9 @@ def rules(name, shape):
         + head + [foot_right, foot_left]
     )
     return (
-        f".page-home .home-hero {{\n  --arch-rise: {num(shape['rise'])};\n}}\n\n"
+        f".page-home .home-hero {{\n  --arch-name: {name};\n  --arch-rise: {num(shape['rise'])};\n}}\n\n"
         ".page-home .home-arch::before,\n.page-home .home-arch::after,\n"
-        ".page-home .home-arch-edge,\n.page-home .home-hero::before,\n"
+        ".page-home .home-moulding,\n.page-home .home-arch-edge,\n.page-home .home-hero::before,\n"
         ".page-home .home-hero::after,\n.page-home .home-arch-fill,\n.page-home .home-sky,\n"
         # The crown's play: the old ground's stand-in, the vault and the
         # light on the horizon are the head inside the lining.
@@ -269,15 +266,15 @@ def swift():
 
 
 def javascript():
-    """The heads for app.js, keyed by the rise style.css sets (--arch-rise):
-    haunch radius, the upper arc's centre across, its depth below the
+    """The heads for app.js, keyed by --arch-name as the sky fields are:
+    rise, haunch radius, the upper arc's centre across, its depth below the
     springing and its radius, in card widths."""
     lines = ["    var ARCHES = {"]
     for name, shape in SHAPES.items():
         f = {k: num(v, 6) for k, v in figures(shape).items()}
         lines.append(
-            f"      \"{num(shape['rise'])}\": {{ haunch: {f['haunch']}, centre: {f['centre']}, "
-            f"depth: {f['depth']}, radius: {f['radius']} }}, // {name}"
+            f"      {name}: {{ rise: {f['rise']}, haunch: {f['haunch']}, centre: {f['centre']}, "
+            f"depth: {f['depth']}, radius: {f['radius']} }},"
         )
     lines.append("    };")
     return "\n".join(lines) + "\n"

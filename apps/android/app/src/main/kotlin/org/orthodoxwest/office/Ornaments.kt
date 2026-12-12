@@ -48,6 +48,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.roundToInt
 
@@ -423,9 +424,9 @@ private fun vaultTile(width: Dp): Dp = when {
     else -> 528.dp
 }
 
-/** Tiles `w`×`h` across this scope from its centre, and down it from `seam`. */
-private fun DrawScope.tiles(w: Float, h: Float, seam: Float, draw: DrawScope.() -> Unit) {
-    val x0 = (size.width / 2f - w / 2f).mod(w) - w
+/** Tiles `w`×`h` with `anchor` on the field's centre, and down it from `seam`. */
+private fun DrawScope.tiles(w: Float, h: Float, seam: Float, anchor: Float = w / 2f, draw: DrawScope.() -> Unit) {
+    val x0 = (size.width / 2f - anchor).mod(w) - w
     var y = seam.mod(h)
     if (y > 0f) y -= h
     while (y < size.height) {
@@ -471,9 +472,21 @@ fun WallField(modifier: Modifier, seam: Dp = 0.dp, lit: Boolean = true, sky: Boo
                 scale(k, k, pivot = Offset.Zero) { for ((alpha, s) in VaultStars) drawPath(s, star, alpha = alpha) }
             }
         } else {
-            val k = 96.dp.toPx() / 96f
-            tiles(96.dp.toPx(), 168.dp.toPx(), seam.toPx()) {
-                scale(k, k, pivot = Offset.Zero) { drawPath(Powder, rosette) }
+            val w = 96.dp.toPx()
+            val centre = size.width / 2f
+            val step = w / 2f
+            // On home the rosette at (24, 42) sits on the arch's axis. The next row straddles
+            // it by half a cell. At the hour's ending the whole tile stays centred.
+            val anchor = if (sky) w / 2f else w / 4f
+            // Keep centres 10dp from the edge. Clip between columns so a petal from just
+            // outside the screen cannot show either.
+            val margin = 10.dp.toPx()
+            if (!sky && centre < margin) return@Canvas
+            val reach = if (sky) centre else floor((centre - margin) / step) * step + step / 2f
+            clipRect(left = centre - reach, right = centre + reach) {
+                tiles(w, 168.dp.toPx(), seam.toPx(), anchor) {
+                    scale(density, density, pivot = Offset.Zero) { drawPath(Powder, rosette) }
+                }
             }
         }
         val stops = fade(p.dark)

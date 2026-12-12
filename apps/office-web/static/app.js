@@ -539,43 +539,6 @@ document.documentElement.classList.add("js");
   window.addEventListener("afterprint", refresh);
 })();
 
-// Home's versicle takes only the height the arch's head has to spare. Where
-// it would make the card taller, and so push the hours down the screen, the
-// head goes without it; measured again whenever the type, the window or the
-// head's other lines change.
-(function () {
-  var versicle = document.querySelector(".home-versicle");
-  var card = versicle && versicle.closest(".home-hero");
-  if (!card) return;
-  var frame = 0;
-  // Fitted with "Change date" shut, as Android's and iOS's are: open, the
-  // head is held at its folded height (below) or giving it up, and a
-  // measure then would show or hide the versicle by the picker's room, to
-  // jump when it folds. Measured again once it has folded and let go.
-  var picker = card.querySelector("details.home-date-nav");
-  function fit() {
-    frame = 0;
-    if (picker && picker.open) return;
-    versicle.hidden = true;
-    var without = card.getBoundingClientRect().height;
-    versicle.hidden = false;
-    versicle.hidden = card.getBoundingClientRect().height > without + 0.5;
-  }
-  function schedule() {
-    if (!frame) frame = window.requestAnimationFrame(fit);
-  }
-  fit();
-  if (document.fonts) document.fonts.ready.then(schedule);
-  window.addEventListener("resize", schedule);
-  if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(versicle.parentNode);
-  if (picker) {
-    picker.addEventListener("toggle", function () {
-      // The fold's 200ms, and the head let go after it.
-      if (!picker.open) window.setTimeout(schedule, 300);
-    });
-  }
-})();
-
 // Appearance and screen dimensions accompany every usage beacon; office pages
 // also report the selected prayer form, Prime whether its Martyrology is
 // shown, and an hour with a score whether its notation is. These describe how the page
@@ -2887,10 +2850,13 @@ function plainClickOpensHere(e, link) {
     }
 
     function sizes() {
+      // The held head and the stage's transition take CSS lengths inside
+      // the niche. Client rects have already had its zoom applied.
+      var zoom = parseFloat(getComputedStyle(hero).zoom) || 1;
       return {
-        stage: stage.getBoundingClientRect().height,
-        head: head.getBoundingClientRect().height,
-        hero: hero.getBoundingClientRect().height,
+        stage: stage.getBoundingClientRect().height / zoom,
+        head: head.getBoundingClientRect().height / zoom,
+        hero: hero.getBoundingClientRect().height / zoom,
       };
     }
 
@@ -2913,14 +2879,17 @@ function plainClickOpensHere(e, link) {
     // and the turn's end brings the foot to rest once more (see end).
     function follow(gap, animated) {
       var run = ++following;
-      function overflow() {
-        return hero.getBoundingClientRect().bottom + gap - window.innerHeight;
-      }
-      if (!animated) {
-        var by = overflow();
-        if (by > 0.5) {
+      function reveal() {
+        // Where the calendar is taller than the screen, stop at its
+        // first row so the day links and focused month stay in view.
+        var over = hero.getBoundingClientRect().bottom + gap - window.innerHeight;
+        var by = Math.min(chooser.getBoundingClientRect().top - 4, Math.max(0, over));
+        if (Math.abs(by) > 0.5) {
           window.scrollBy(0, by);
         }
+      }
+      if (!animated) {
+        reveal();
         return;
       }
       // The turn's 260ms, and a frame or two to see it settle.
@@ -2929,10 +2898,7 @@ function plainClickOpensHere(e, link) {
         if (run !== following || !details.open) {
           return;
         }
-        var over = overflow();
-        if (over > 0.5) {
-          window.scrollBy(0, over);
-        }
+        reveal();
         if (now < until || turning) {
           window.requestAnimationFrame(step);
         }
@@ -3045,7 +3011,8 @@ function plainClickOpensHere(e, link) {
       turn(!details.open, false);
     });
     chooser.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && details.open) {
+      // The picker handles Escape from the months by returning to the days.
+      if (!event.defaultPrevented && event.key === "Escape" && details.open) {
         event.preventDefault();
         turn(false, true);
       }
@@ -3357,7 +3324,7 @@ function plainClickOpensHere(e, link) {
         return;
       }
       var cs = getComputedStyle(hero);
-      var list = fields[{ "0.44": "phone", "0.56": "tall", "0.64": "taller", "0.5": "niche", "0.62": "upright" }[cs.getPropertyValue("--arch-rise").trim()] || "phone"];
+      var list = fields[cs.getPropertyValue("--arch-name").trim() || "phone"];
       if (!list || !frieze) {
         return;
       }
@@ -4465,17 +4432,17 @@ function plainClickOpensHere(e, link) {
     // head style.css clips is the head the spread opens out of. ----
     // genarch:begin: tools/genarch.py writes this block; edit the script, not the figures.
     var ARCHES = {
-      "0.44": { haunch: 0.3, centre: 0.9, depth: 0.781098, radius: 1.284944 }, // phone
-      "0.56": { haunch: 0.4, centre: 1, depth: 0.535519, radius: 1.204227 }, // tall
-      "0.64": { haunch: 0.4, centre: 1.05, depth: 0.364522, radius: 1.145236 }, // taller
-      "0.5": { haunch: 0.34, centre: 0.95, depth: 0.632955, radius: 1.219052 }, // niche
-      "0.62": { haunch: 0.38, centre: 1.02, depth: 0.372603, radius: 1.120563 }, // upright
+      phone: { rise: 0.51, haunch: 0.355, centre: 1.29, depth: 1.140142, radius: 1.829499 },
+      tall: { rise: 0.615, haunch: 0.475, centre: 1.29, depth: 0.779697, radius: 1.602898 },
+      taller: { rise: 0.65, haunch: 0.5, centre: 1.2, depth: 0.554002, radius: 1.392703 },
+      niche: { rise: 0.5, haunch: 0.35, centre: 1.23, depth: 1.100179, radius: 1.758827 },
+      upright: { rise: 0.62, haunch: 0.445, centre: 1.2, depth: 0.611634, radius: 1.416659 },
     };
     // genarch:end
     function archNow() {
-      var key = getComputedStyle(hero).getPropertyValue("--arch-rise").trim();
-      var f = ARCHES[key] || ARCHES["0.44"];
-      var rise = parseFloat(ARCHES[key] ? key : "0.44"), h = f.haunch, c = f.centre, cy = -f.depth, R = f.radius;
+      var key = getComputedStyle(hero).getPropertyValue("--arch-name").trim();
+      var f = ARCHES[key] || ARCHES.phone;
+      var rise = f.rise, h = f.haunch, c = f.centre, cy = -f.depth, R = f.radius;
       var len = Math.hypot(h - c, -cy);
       var turn = Math.atan2(cy + (-cy) * R / len, c + (h - c) * R / len - h);
       var left = function (x, y) {
