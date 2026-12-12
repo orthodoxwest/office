@@ -368,6 +368,31 @@ test("appearance and text size choices persist across prayer navigation", async 
   for (const button of await large.all()) await expect(button).toHaveAttribute("aria-pressed", "true");
 });
 
+test("the last setting stays reachable on a short screen while the header stays in view", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("office-text-size", "large"));
+  for (const width of [320, 812]) {
+    await page.setViewportSize({ width, height: 375 });
+    await openDatedPage(page, `/lauds/${testDate}`);
+    const summary = page.locator(width > 700 ? ".site-settings > summary" : ".site-menu > summary");
+    await summary.click();
+    const panel = page.locator(width > 700 ? ".settings-prefs" : ".site-menu-panel");
+    await expect(panel).toBeVisible();
+    if (width === 320) {
+      await page.evaluate(() => document.documentElement.style.fontSize = "22px");
+      await expect(page.locator("html")).toHaveCSS("font-size", "22px");
+    }
+    expect(await panel.locator(".theme-option, .pref-label").evaluateAll(cells =>
+      cells.every(c => c.scrollWidth <= c.clientWidth))).toBe(true);
+    const last = panel.locator("button").last();
+    await last.focus();
+    await expect(last).toBeInViewport({ ratio: 1 });
+    await expect(summary).toBeInViewport({ ratio: 1 });
+    expect(await panel.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+    await page.keyboard.press("Escape");
+    await expect(summary).toBeFocused();
+  }
+});
+
 test("larger text grows the prayer without breaking the phone layout", async ({ page }) => {
   await openDatedPage(page, `/lauds/${testDate}`);
 

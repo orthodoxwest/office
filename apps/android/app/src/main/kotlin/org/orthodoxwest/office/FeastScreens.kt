@@ -677,6 +677,8 @@ private fun FeastYearRow(y: FeastYearView, modifier: Modifier, onDay: (LocalDate
 private fun YearRow(y: FeastYearView, first: Boolean, onDay: (LocalDate) -> Unit) {
     val p = LocalPalette.current
     val date = y.date?.toLocalDate()
+    // As on iOS, leave larger type and notes their own line.
+    val compact = y.kind == "kept" && y.note.isEmpty() && LocalDensity.current.fontScale <= 1.2f
     val spoken = listOf("${y.year}", y.dateLabel, y.label, y.note).filter { it.isNotEmpty() }.joinToString(", ")
     Column(Modifier.fillMaxWidth()) {
         if (!first) DottedRule(p.border)
@@ -690,10 +692,11 @@ private fun YearRow(y: FeastYearView, first: Boolean, onDay: (LocalDate) -> Unit
             Text("${y.year}", Modifier.padding(start = 10.dp).width(44.dp), style = Type.body.copy(fontSize = 16.sp, lineHeight = 24.sp, color = p.muted, fontFeatureSettings = "onum"))
             Column(Modifier.weight(1f)) {
                 Text(y.dateLabel, style = Type.body.copy(fontSize = 17.6.sp, lineHeight = 24.sp, color = p.text))
-                if (!y.usual) Text(y.label, style = Type.body.copy(fontSize = 15.2.sp, lineHeight = 21.sp, color = keepingInk(y.kind, p), fontStyle = if (y.kind == "monastic" || y.kind == "not-kept") FontStyle.Italic else FontStyle.Normal))
+                if (!y.usual && !compact) Text(y.label, style = Type.body.copy(fontSize = 15.2.sp, lineHeight = 21.sp, color = keepingInk(y.kind, p), fontStyle = if (y.kind == "monastic" || y.kind == "not-kept") FontStyle.Italic else FontStyle.Normal))
                 if (y.note.isNotEmpty()) Text(y.note, style = Type.small.copy(fontSize = 13.8.sp, lineHeight = 18.sp, color = p.muted))
             }
-            if (date != null) Text("›", Modifier.align(Alignment.CenterVertically).padding(start = 8.dp), style = Type.body.copy(fontSize = 16.sp, color = p.goldLine))
+            if (!y.usual && compact) Text(y.label, Modifier.padding(start = 8.dp), style = Type.body.copy(fontSize = 15.2.sp, lineHeight = 24.sp, color = p.muted))
+            if (date != null) Text("›", Modifier.align(Alignment.CenterVertically).padding(start = 8.dp), style = Type.body.copy(fontSize = 16.sp, color = p.gold))
         }
     }
 }
@@ -750,7 +753,7 @@ fun SearchField(query: String, onQuery: (String) -> Unit, modifier: Modifier, au
         }.heightIn(min = 48.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Magnifier(p.goldLine)
+        Magnifier(p.gold)
         Spacer(Modifier.width(10.dp))
         Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
             if (text.isEmpty()) {
@@ -770,8 +773,12 @@ fun SearchField(query: String, onQuery: (String) -> Unit, modifier: Modifier, au
         if (text.isNotEmpty()) {
             Text(
                 "Clear",
-                Modifier.heightIn(min = 44.dp).tap(label = "Clear the search") { text = ""; onQuery("") }.padding(start = 12.dp, top = 12.dp, bottom = 12.dp),
-                style = Type.small.copy(fontSize = 15.2.sp, color = p.accent),
+                Modifier.widthIn(min = 44.dp).heightIn(min = 44.dp).tap(label = "Clear the search") {
+                    text = ""
+                    focus.requestFocus()
+                    onQuery("")
+                }.padding(vertical = 12.dp),
+                style = Type.small.copy(fontSize = 15.2.sp, color = p.muted, textAlign = TextAlign.Center),
             )
         }
     }
@@ -791,7 +798,7 @@ fun SearchEntry(onOpen: () -> Unit, modifier: Modifier) {
         }.heightIn(min = 48.dp).tap(label = FEAST_WORDS.findPrompt, action = "search", onClick = onOpen),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Magnifier(p.goldLine)
+        Magnifier(p.gold)
         Spacer(Modifier.width(10.dp))
         Text(FEAST_WORDS.findPrompt, Modifier.weight(1f), style = Type.body.copy(fontSize = 17.sp, lineHeight = 24.sp, color = p.muted, fontStyle = FontStyle.Italic))
     }
