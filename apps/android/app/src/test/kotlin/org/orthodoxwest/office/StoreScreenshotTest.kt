@@ -29,9 +29,10 @@ import org.robolectric.annotation.GraphicsMode
  *
  * - Phone: 1242×2208 (9:16 portrait, 414×736 dp @3x — above the 700dp short-phone tier so
  *   Home renders the full cloister arch and Easter versicle).
- * - 7-inch tablet: 2176×1224 (16:9 landscape, 1088×612 dp @2x — clears every wide breakpoint
- *   through 1000dp and stays above the 560dp short-landscape tier).
- * - 10-inch tablet: 2560×1440 (16:9 landscape, 1280×720 dp @2x — full desktop/tablet spread).
+ * - 7-inch tablet: 2208×1242 (16:9 landscape, 1472×828 dp @1.5x hdpi — clears every wide
+ *   breakpoint and fits the complete Home cloister arch from crown to sill).
+ * - 10-inch tablet: 2400×1350 (16:9 landscape, 1600×900 dp @1.5x hdpi — full desktop/tablet
+ *   spread with complete Home arch and wide two-column folios).
  *
  * Dates, seasons, clock hours, and screens stay in step with iOS's `StoreSnapshotTests.swift`.
  */
@@ -120,17 +121,17 @@ class StoreScreenshotTest {
         list.performScrollToNode(hasContentDescription("Hymn"))
         compose.waitForIdle()
         val top = compose.onNode(hasContentDescription("Hymn")).fetchSemanticsNode().boundsInRoot.top
-        val margin = compose.onRoot().fetchSemanticsNode().size.height * 0.06f
+        val margin = compose.onRoot().fetchSemanticsNode().size.height * 0.055f
         list.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, top - margin) }
         compose.waitForIdle()
     }
 
-    /** About the Office in Apse: scrolled to the painted Horologium on phones; full 2-col spread on tablets. */
+    /** About the Office in Apse: scrolled cleanly to "The hours" on phones; full 2-col spread on tablets. */
     private fun horologiumApse(scrollToHours: Boolean) {
         show(Page.About, ThemeChoice.APSE, today = ordinary, clockHour = 18)
         if (scrollToHours) {
             val top = compose.onNodeWithText("The hours").fetchSemanticsNode().boundsInRoot.top
-            val margin = compose.onRoot().fetchSemanticsNode().size.height * 0.05f
+            val margin = compose.onRoot().fetchSemanticsNode().size.height * 0.016f
             compose.onNode(hasScrollAction()).performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, top - margin) }
             compose.waitForIdle()
         }
@@ -151,7 +152,7 @@ class StoreScreenshotTest {
     @Test fun phoneRemindersNave() { remindersNave(); shoot("phone-reminders-nave") }
     @Test fun phoneHomeApse() { homeApse(); shoot("phone-home-apse") }
 
-    // 7-inch tablet (2176×1224, 16:9 landscape) — pure full-bleed wide architecture.
+    // 7-inch tablet (2208×1242, 16:9 landscape) — pure full-bleed wide architecture.
     @Test @Config(qualifiers = TABLET7) fun tablet7HomeNave() { homeNave(); shoot("tablet7-home-nave") }
     @Test @Config(qualifiers = TABLET7) fun tablet7HourNave() { hourNave(); shoot("tablet7-hour-nave") }
     @Test @Config(qualifiers = TABLET7) fun tablet7ComplineApse() { complineApse(); shoot("tablet7-compline-apse") }
@@ -162,7 +163,7 @@ class StoreScreenshotTest {
     @Test @Config(qualifiers = TABLET7) fun tablet7RemindersNave() { remindersNave(); shoot("tablet7-reminders-nave") }
     @Test @Config(qualifiers = TABLET7) fun tablet7HomeApse() { homeApse(); shoot("tablet7-home-apse") }
 
-    // 10-inch tablet (2560×1440, 16:9 landscape) — pure full-bleed desktop/tablet spread.
+    // 10-inch tablet (2400×1350, 16:9 landscape) — pure full-bleed desktop/tablet spread.
     @Test @Config(qualifiers = TABLET10) fun tablet10HomeNave() { homeNave(); shoot("tablet10-home-nave") }
     @Test @Config(qualifiers = TABLET10) fun tablet10HourNave() { hourNave(); shoot("tablet10-hour-nave") }
     @Test @Config(qualifiers = TABLET10) fun tablet10ComplineApse() { complineApse(); shoot("tablet10-compline-apse") }
@@ -175,5 +176,5 @@ class StoreScreenshotTest {
 }
 
 private const val PHONE = "w414dp-h736dp-xxhdpi"
-private const val TABLET7 = "w1088dp-h612dp-xhdpi"
-private const val TABLET10 = "w1280dp-h720dp-xhdpi"
+private const val TABLET7 = "w1472dp-h828dp-hdpi"
+private const val TABLET10 = "w1600dp-h900dp-hdpi"

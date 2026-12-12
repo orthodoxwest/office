@@ -665,7 +665,7 @@ struct HourScreen: View {
                 if case let .block(_, b, _, _, _) = rows[i] { return b.kind == .heading }
                 return false
             }
-            return (rows[heading ?? max(0, at - 1)].id, UnitPoint(x: 0.5, y: 0.08))
+            return (rows[heading ?? max(0, at - 1)].id, .top)
         }
         // Two rows before it, so its label shows below the status bar.
         return (rows[max(0, at - 2)].id, .top)

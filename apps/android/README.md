@@ -334,8 +334,8 @@ recruits testers: its old sign-up page, `/beta`, now redirects home.
 
 `StoreScreenshotTest` renders the raw Google Play captures into `app/build/screenshots/store/`
 (`make android-screenshots`; CI's `android-screenshots` artifact carries them): the phone at
-1242×2208 (9:16 portrait), the 7-inch tablet at 2176×1224 (16:9 landscape), and the 10-inch tablet
-at 2560×1440 (16:9 landscape). Run `tools/genstoremedia.py play --raw <dir> --out <out>` to
+1242×2208 (9:16 portrait), the 7-inch tablet at 2208×1242 (16:9 landscape), and the 10-inch tablet
+at 2400×1350 (16:9 landscape). Run `tools/genstoremedia.py play --raw <dir> --out <out>` to
 compose the 8-slot illuminated phone plates, flatten the 7-inch and 10-inch full-bleed tablet
 screenshots to opaque 24-bit RGB, and generate the mandatory 1024×500 Feature Graphic and 512×512
 Play Store icon. Dates, seasons, and screens stay in step with iOS's `StoreSnapshotTests.swift`.

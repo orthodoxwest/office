@@ -48,8 +48,10 @@ class PlateSpec:
     kicker: str
     headline: str
     micro: str
-    # Fraction of raw top height to trim on iOS (blank status-bar safe area above the header).
-    ios_top_trim: float = 0.048
+    # Snap bottom crop upward to a clean inter-line parchment gutter on scrollable screens.
+    trim_bottom_gutter: bool = True
+    # Extra top pixels to trim past the safe area on scrolled hours (clears the reading progress bar).
+    extra_top_trim_px: int = 0
 
 
 # Canonical 9-shot catalog, shared by iOS (all 9; App Store allows up to 10) and
@@ -61,71 +63,65 @@ PLATES: dict[str, PlateSpec] = {
         kicker="Benedictine Divine Office",
         headline="Open an hour and pray.",
         micro="Lauds through Compline, offline · No ads or accounts",
-        ios_top_trim=0.052,
+        trim_bottom_gutter=False,
     ),
     "hour-nave": PlateSpec(
         slug="hour-nave",
         dark=False,
         kicker="Assembled for the Day",
-        headline="Psalms, hymns, and rubrics on one page.",
-        micro="1662 Coverdale Psalter · Private, Deacon, and Priest forms",
-        ios_top_trim=0.048,
+        headline="Today’s whole hour, on one page.",
+        micro="No page-flipping · Private, Deacon, and Priest forms",
     ),
     "home-apse": PlateSpec(
         slug="home-apse",
         dark=True,
-        kicker="The Apse Theme",
+        kicker="Day & Night Themes",
         headline="A starry vault for evening prayer.",
-        micro="Nave limewash by day, painted apse by night",
-        ios_top_trim=0.052,
+        micro="Warm Nave light theme · Starry Apse dark theme",
+        trim_bottom_gutter=False,
     ),
     "chant-nave": PlateSpec(
         slug="chant-nave",
         dark=False,
         kicker="Optional Chant Notation",
-        headline="Sing the hymns in Gregorian chant.",
-        micro="Native square-note engraving, built in offline",
-        ios_top_trim=0.032,
+        headline="Gregorian chant, built right in.",
+        micro="Square-note hymn scores, rendered offline",
+        extra_top_trim_px=10,
     ),
     "ordo-nave": PlateSpec(
         slug="ordo-nave",
         dark=False,
         kicker="The Liturgical Year",
-        headline="Follow the archdiocesan Ordo.",
-        micro="Feasts, ranks, colours, fasts, and daily office details",
-        ios_top_trim=0.048,
+        headline="Follow the Western Rite Ordo.",
+        micro="Feasts, ranks, colors, fasts, and daily office details",
     ),
     "feast-nave": PlateSpec(
         slug="feast-nave",
         dark=False,
         kicker="Feast & Saint Lookup",
-        headline="Every feast’s prayers and coming dates.",
+        headline="Every feast’s prayers and date.",
         micro="Including Western Rite Orthodox saints",
-        ios_top_trim=0.048,
     ),
     "compline-apse": PlateSpec(
         slug="compline-apse",
         dark=True,
         kicker="Night Prayer",
-        headline="Quiet Compline, gentle on the eyes.",
-        micro="Deep night plaster · Screen stays awake while you pray",
-        ios_top_trim=0.048,
+        headline="Quiet Compline, easy on the eyes.",
+        micro="Dark Apse theme · Screen stays awake while you pray",
     ),
     "reminders-nave": PlateSpec(
         slug="reminders-nave",
         dark=False,
         kicker="Gentle Reminders",
-        headline="Timed to your clock—or to the sun.",
+        headline="Timed to your clock—or the sun.",
         micro="One soft bell, scheduled privately on your device",
-        ios_top_trim=0.048,
     ),
     "horologium-apse": PlateSpec(
         slug="horologium-apse",
         dark=True,
         kicker="New to the Hours",
-        headline="Start with one hour, learn as you go.",
-        micro="Built-in guide to the hours, rubrics, and marks",
-        ios_top_trim=0.032,
+        headline="Start with one hour, at your pace.",
+        micro="Built-in guide to every hour of the day",
     ),
 }
 
@@ -162,8 +158,8 @@ IOS_SIZES = {
 
 PLAY_SIZES = {
     "phone": (1242, 2208),
-    "tablet-7": (2176, 1224),
-    "tablet-10": (2560, 1440),
+    "tablet-7": (2208, 1242),
+    "tablet-10": (2400, 1350),
 }
 
 APPLE_CREATIVE_SPECS = {
@@ -356,8 +352,8 @@ def stamp_leaf_stars(
         if all((x - px) ** 2 + (y - py) ** 2 > gap * gap for px, py in pts):
             pts.append((x, y))
 
-    # Supersample 2x for crisp star points (cap internal memory on 5K canvases).
-    ss = 2 if w <= 3000 else 1
+    # Always supersample 2x for crisp, antialiased star points across 4K/5K Apple creative assets too.
+    ss = 2
     layer = Image.new("L", (w * ss, h * ss), 0)
     d = ImageDraw.Draw(layer)
     for x, y in pts:
@@ -370,8 +366,7 @@ def stamp_leaf_stars(
             [((x + poly[i] * scale) * ss, (y + poly[i + 1] * scale) * ss) for i in range(0, len(poly), 2)],
             fill=alpha,
         )
-    if ss > 1:
-        layer = layer.resize((w, h), Image.LANCZOS)
+    layer = layer.resize((w, h), Image.LANCZOS)
     m = np.asarray(layer, np.float32) / 255.0
     col = np.clip(hex_rgb(gi.CARD_LEAF) * leaf_texture(w, h, seed + 1, 1.4), 0, 1)
     return np.clip(base * (1 - m[..., None]) + col * m[..., None], 0, 1)
@@ -469,33 +464,33 @@ def render_play_feature_graphic() -> Image.Image:
     W, H, ss = 1024, 500, 2
     w, h = W * ss, H * ss
     sky = vaulted_sky(w, h)
-    # Frieze sits cleanly inside Play's central 80% safe box (y <= 450) with calm sky bleed below.
-    y0, y1 = 408 * ss, 448 * ss
-    # Generous painter's reserves clearing the cross, all three text lines, and the frieze.
+    # Cross (top y=63) and frieze (y=400..440) keep a >=10px cushion inside Play's 80% safe box (y in [50, 450]).
+    y0, y1 = 400 * ss, 440 * ss
     reserves = [
-        (434 * ss, 28 * ss, 590 * ss, 174 * ss),     # Consecration cross
-        (170 * ss, 168 * ss, 854 * ss, 398 * ss),    # Title + subtitle + quiet offline line
+        (434 * ss, 34 * ss, 590 * ss, 178 * ss),     # Consecration cross
+        (158 * ss, 168 * ss, 866 * ss, 390 * ss),    # Title + subtitle + quiet offline line
         (-20 * ss, y0 - 20 * ss, w + 20 * ss, h + 20 * ss),  # Frieze & bottom bleed
     ]
     a = stamp_leaf_stars(sky, seed=1117, count=42, scale=1.45 * ss, reserves=reserves, gap=58 * ss)
-    a = stamp_consecration_cross(a, 512 * ss, 102 * ss, 94 * ss, seed=3)
+    a = stamp_consecration_cross(a, 512 * ss, 108 * ss, 90 * ss, seed=3)
     a = stamp_frieze(a, y0, y1, ss=ss, seed=9)
 
     img = arr_to_img(a)
     d = ImageDraw.Draw(img)
-    d.text((512 * ss, 256 * ss), "Daily Office", font=gi.font("eb-garamond-regular", 96 * ss),
+    d.text((512 * ss, 252 * ss), "Daily Office", font=gi.font("eb-garamond-regular", 94 * ss),
            fill=(239, 233, 216), anchor="ms")
-    d.text((512 * ss, 322 * ss), "The Benedictine Divine Office of the Western Rite",
+    d.text((512 * ss, 316 * ss), "The Benedictine Divine Office of the Western Rite",
            font=gi.font("eb-garamond-italic", 32 * ss), fill=(217, 189, 132), anchor="ms")
-    d.text((512 * ss, 366 * ss), "Lauds through Compline  ·  Free & offline",
-           font=gi.font("eb-garamond-regular", 23 * ss), fill=(186, 177, 155), anchor="ms")
+    # Avoid promotional/price words ("Free") per Google Play graphic asset policy.
+    d.text((512 * ss, 360 * ss), "Lauds through Compline · Offline, no ads or accounts",
+           font=gi.font("eb-garamond-regular", 24 * ss), fill=(208, 200, 180), anchor="ms")
 
     f_fr = gi.font("eb-garamond-regular", 19 * ss)
     label = "PRAY THE HOURS"
-    tw = draw_tracked_text(d, 512 * ss, 435 * ss, label, f_fr, (236, 217, 160), anchor="ms", tracking_em=0.25)
+    tw = draw_tracked_text(d, 512 * ss, 425.5 * ss, label, f_fr, (236, 217, 160), anchor="ms", tracking_em=0.25)
     half = tw / 2.0
     for side in (-1, 1):
-        cx, cy, r = 512 * ss + side * (half + 24 * ss), 428 * ss, 4.5 * ss
+        cx, cy, r = 512 * ss + side * (half + 24 * ss), 420 * ss, 4.5 * ss
         d.polygon([(cx, cy - r), (cx + r, cy), (cx, cy + r), (cx - r, cy)], fill=(236, 217, 160))
 
     return img.resize((W, H), Image.LANCZOS).convert("RGB")
@@ -567,16 +562,57 @@ def write_banners(play_out: Path | None, apple_out: Path | None) -> None:
 
 
 # ---------------------------------------------------------------- illuminated phone plates
+def find_clean_bottom_cut(shot: Image.Image, max_trim_frac: float = 0.115, min_gutter_px: int = 12) -> int:
+    """Snap the bottom edge of a scrollable capture upward to a clean inter-line parchment gutter.
+
+    Scans upward from the bottom across the central content band (ignoring outer double margin
+    lines and narrow vertical period dividers) so no half-sliced line or chant staff touches the
+    inset plate's rounded lower border.
+    """
+    a = np.asarray(shot, np.float32)
+    h, w = a.shape[:2]
+    x0, x1 = int(w * 0.09), int(w * 0.91)
+    band = a[:, x0:x1, :]
+    luma = 0.2126 * band[..., 0] + 0.7152 * band[..., 1] + 0.0722 * band[..., 2]
+    # Sample background luminance from the quiet plaster median near the lower fifth.
+    bg_luma = float(np.median(luma[int(h * 0.80):, :]))
+    # Ignore thin vertical divider columns (<= 1.2% of band width) while catching all text/staves/rules.
+    ink_frac = (np.abs(luma - bg_luma) > 22.0).mean(axis=1)
+    is_quiet = ink_frac < 0.012
+
+    # If the very bottom already has a clean quiet margin, keep full height.
+    if h >= min_gutter_px and bool(is_quiet[h - min_gutter_px:].all()):
+        return h
+
+    min_y = max(int(h * (1.0 - max_trim_frac)), 64)
+    # Find the lowest contiguous quiet band of at least min_gutter_px rows above any bottom ink,
+    # then expand upward across the entire quiet gutter and cut strictly inside it (never into ink below).
+    run = 0
+    for y in range(h - 1, min_y - 1, -1):
+        if is_quiet[y]:
+            run += 1
+            if run >= min_gutter_px:
+                gutter_bottom = y + run - 1
+                gutter_top = y
+                while gutter_top > min_y and is_quiet[gutter_top - 1]:
+                    gutter_top -= 1
+                # Leave a calm margin below the last complete line, stopping safely above the next line.
+                return min(gutter_bottom - 2, max(gutter_top + min_gutter_px, (gutter_top + gutter_bottom) // 2))
+        else:
+            run = 0
+    return h
+
+
 def compose_phone_plate(
     raw_path: Path,
     spec: PlateSpec,
     target_size: tuple[int, int],
     platform: str,
 ) -> Image.Image:
-    """Compose a Restrained Illuminated Book-Plate (zero hardware bezels, zero bottom clipping).
+    """Compose a Restrained Illuminated Book-Plate (zero hardware bezels, zero half-sliced lines).
 
-    Fits the entire trimmed UI cleanly inside the plaster plate below a quiet EB Garamond
-    kicker, headline, italic micro-line, and parish terracotta/gilt lozenge hairline.
+    Fits the trimmed UI cleanly inside the plaster plate below a quiet EB Garamond kicker,
+    uniform-size serif headline, crisp italic micro-line, and parish terracotta/gilt lozenge rule.
     """
     W, H = target_size
     s = W / 1206.0  # reference unit: iPhone 6.3" width
@@ -587,25 +623,24 @@ def compose_phone_plate(
     canvas = arr_to_img(bg)
     d = ImageDraw.Draw(canvas)
 
-    # Typography calibrated to stay crisp at both full view and ~116px search thumbnails.
+    # Uniform typography across all plates so search thumbnails keep one steady editorial scale.
     is_short_aspect = (H / W) < 1.95  # Android 9:16 (1.778) vs iPhone 6.3"/6.9" (2.174)
-    header_scale = 0.90 if is_short_aspect else 1.0
+    max_text_w = round(W * 0.90)
 
-    f_kicker = gi.font("eb-garamond-regular", round(36 * s * header_scale))
-    max_text_w = round(W * 0.88)
-    f_head = fit_font(d, "eb-garamond-regular", spec.headline, max_text_w, round(76 * s * header_scale), round(52 * s))
-    f_micro = fit_font(d, "eb-garamond-italic", spec.micro, max_text_w, round(40 * s * header_scale), round(30 * s))
+    f_kicker = gi.font("eb-garamond-regular", round((34 if is_short_aspect else 36) * s))
+    f_head = fit_font(d, "eb-garamond-regular", spec.headline, max_text_w, round((78 if is_short_aspect else 82) * s), round(64 * s))
+    f_micro = fit_font(d, "eb-garamond-italic", spec.micro, max_text_w, round((43 if is_short_aspect else 46) * s), round(34 * s))
 
-    c_kicker = (216, 188, 116) if spec.dark else (147, 65, 44)
-    c_head = (239, 233, 216) if spec.dark else (36, 28, 23)
-    c_micro = (184, 175, 155) if spec.dark else (107, 93, 84)
+    c_kicker = (218, 190, 120) if spec.dark else (147, 65, 44)
+    c_head = (242, 236, 220) if spec.dark else (32, 24, 19)
+    c_micro = (210, 202, 184) if spec.dark else (76, 64, 56)
     c_rule = (168, 134, 82) if spec.dark else (168, 90, 72)
-    c_loz = (216, 188, 116) if spec.dark else (154, 115, 40)
+    c_loz = (218, 190, 120) if spec.dark else (154, 115, 40)
 
-    y_kicker = round((118 if is_short_aspect else 142) * s)
-    y_head = round((214 if is_short_aspect else 252) * s)
-    y_micro = round((286 if is_short_aspect else 334) * s)
-    y_rule = round((338 if is_short_aspect else 394) * s)
+    y_kicker = round((106 if is_short_aspect else 134) * s)
+    y_head = round((196 if is_short_aspect else 244) * s)
+    y_micro = round((266 if is_short_aspect else 326) * s)
+    y_rule = round((314 if is_short_aspect else 386) * s)
 
     draw_tracked_text(d, W / 2.0, y_kicker, spec.kicker.upper(), f_kicker, c_kicker, anchor="ms", tracking_em=0.18)
     d.text((W / 2.0, y_head), spec.headline, font=f_head, fill=c_head, anchor="ms")
@@ -622,25 +657,42 @@ def compose_phone_plate(
         fill=c_loz,
     )
 
-    # Load and gently trim blank top status-bar area on iOS; Android has zero top inset.
     with Image.open(raw_path) as im:
         shot = im.convert("RGB")
-    trim_top = round(shot.height * spec.ios_top_trim) if platform == "ios" else 0
-    if trim_top > 0:
-        shot = shot.crop((0, trim_top, shot.width, shot.height))
 
-    # Uniformly fit the ENTIRE trimmed UI inside the remaining box with clean margins on all 4 sides
-    # so zero lines of prayer text or arch bottom borders are ever clipped.
-    top_y = y_rule + round((40 if is_short_aspect else 48) * s)
-    bot_pad = round((36 if is_short_aspect else 44) * s)
-    min_side_pad = round(68 * s)
+    # Trim the exact 62pt @3x (186px) Dynamic Island top safe area uniformly across iOS @3x shots
+    # so seasonal bands sit flush and every plate shares one identical navbar height & card width.
+    if platform == "ios":
+        base_top_trim = 186 if shot.width >= 1100 else round(shot.height * 0.068)
+        trim_top = base_top_trim + spec.extra_top_trim_px
+    else:
+        trim_top = spec.extra_top_trim_px
+    if trim_top > 0:
+        shot = shot.crop((0, min(trim_top, shot.height - 64), shot.width, shot.height))
+
+    # On scrollable screens, snap the bottom crop upward to a clean inter-line parchment gutter
+    # so no line of text or chant staff is sliced horizontally at the lower edge.
+    if spec.trim_bottom_gutter:
+        # Chant staves have ~47px intra-staff spaces at @3x; require >=68px to snap only between systems.
+        min_gutter = max(56, round(68 * s)) if spec.slug == "chant-nave" else max(10, round(12 * s))
+        clean_h = find_clean_bottom_cut(shot, max_trim_frac=0.14 if spec.slug == "chant-nave" else 0.115, min_gutter_px=min_gutter)
+        if clean_h < shot.height:
+            shot = shot.crop((0, 0, shot.width, clean_h))
+
+    # Lock a uniform horizontal width across every plate on the platform (derived from a full
+    # un-trimmed home capture's vertical fit), so adjacent slots never shift card width.
+    top_y = y_rule + round((32 if is_short_aspect else 44) * s)
+    bot_pad = round((28 if is_short_aspect else 42) * s)
+    min_side_pad = round((82 if is_short_aspect else 78) * s)
     avail_h = H - top_y - bot_pad
     avail_w = W - 2 * min_side_pad
-    fit_scale = min(avail_w / shot.width, avail_h / shot.height)
-    dw = round(shot.width * fit_scale)
-    dh = round(shot.height * fit_scale)
+    ref_raw_h = (H - (186 if platform == "ios" and W >= 1100 else 0)) if shot.width == W else shot.height
+    uniform_scale = min(avail_w / shot.width, avail_h / max(ref_raw_h, shot.height))
+    dw = round(shot.width * uniform_scale)
+    dh = round(shot.height * uniform_scale)
     dx = (W - dw) // 2
-    dy = top_y + (avail_h - dh) // 2
+    # Anchor top-aligned inside the plate box so every plate's upper hairline aligns across the strip.
+    dy = top_y + max(0, (avail_h - dh) // 4)
     shot_rs = shot.resize((dw, dh), Image.LANCZOS)
 
     # Whisper ambient paper shadow beneath the flat inset plate.
@@ -656,14 +708,28 @@ def compose_phone_plate(
     shadow = shadow.filter(ImageFilter.GaussianBlur(round(20 * s)))
     canvas = Image.alpha_composite(canvas.convert("RGBA"), shadow).convert("RGB")
 
-    # Crisp 4-corner rounded clip + fine 1px architectural hairline edge.
-    mask = Image.new("L", (dw, dh), 0)
-    ImageDraw.Draw(mask).rounded_rectangle((0, 0, dw - 1, dh - 1), radius=r_corner, fill=255)
+    # 2x supersampled rounded clip mask + antialiased architectural hairline border (zero corner jaggies).
+    ss_mask = 2
+    mask_hi = Image.new("L", (dw * ss_mask, dh * ss_mask), 0)
+    ImageDraw.Draw(mask_hi).rounded_rectangle(
+        (0, 0, dw * ss_mask - 1, dh * ss_mask - 1),
+        radius=r_corner * ss_mask,
+        fill=255,
+    )
+    mask = mask_hi.resize((dw, dh), Image.LANCZOS)
     canvas.paste(shot_rs, (dx, dy), mask)
 
-    d2 = ImageDraw.Draw(canvas)
     edge_col = (84, 103, 127) if spec.dark else (204, 189, 170)
-    d2.rounded_rectangle((dx, dy, dx + dw - 1, dy + dh - 1), radius=r_corner, outline=edge_col, width=max(2, round(1.8 * s)))
+    bw = max(2, round(1.8 * s))
+    border_hi = Image.new("L", (dw * ss_mask, dh * ss_mask), 0)
+    ImageDraw.Draw(border_hi).rounded_rectangle(
+        (0, 0, dw * ss_mask - 1, dh * ss_mask - 1),
+        radius=r_corner * ss_mask,
+        outline=255,
+        width=bw * ss_mask,
+    )
+    border_mask = border_hi.resize((dw, dh), Image.LANCZOS)
+    canvas.paste(edge_col, (dx, dy), border_mask)
     return canvas.convert("RGB")
 
 

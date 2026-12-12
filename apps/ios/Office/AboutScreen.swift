@@ -142,8 +142,9 @@ struct AboutScreen: View {
                                     )
                                     introBlock(intro)
                                     hoursColumn(parsed: parsed, periods: periods, current: currentHour)
+                                        .padding(.top, m.px(10))
                                         .id("horologium")
-                                        .padding(.top, m.px(22))
+                                        .padding(.top, m.px(12))
                                     proseSections(parsed.sections)
                                     doorBlock(now: now, fillWidth: false)
                                 }
@@ -161,9 +162,9 @@ struct AboutScreen: View {
                         return
                     }
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
-                        scroll.scrollTo("horologium", anchor: UnitPoint(x: 0.5, y: 0.08))
+                        scroll.scrollTo("horologium", anchor: .top)
                         DispatchQueue.main.async {
-                            scroll.scrollTo("horologium", anchor: UnitPoint(x: 0.5, y: 0.08))
+                            scroll.scrollTo("horologium", anchor: .top)
                             ScreenshotReady.mark(.about, in: model)
                         }
                     }

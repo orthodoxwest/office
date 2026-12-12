@@ -134,11 +134,12 @@ fun RemindersScreen(
     ) {
         chrome()
         Column(Modifier.measure().padding(top = 24.dp)) {
+            val device = if (LocalConfiguration.current.smallestScreenWidthDp >= 600) "tablet" else "phone"
             PlainHeadpiece()
             Text("Set prayer reminders", Modifier.padding(top = 10.dp).semantics { heading() }, style = body.copy(fontSize = 26.sp, lineHeight = 32.sp))
             Text(
                 "Choose the hours you pray and their times. Each reminder names the office and the feast of the day. " +
-                    "Your schedule stays on this phone, and reminders come without a connection.",
+                    "Your schedule stays on this $device, and reminders come without a connection.",
                 Modifier.padding(top = 10.dp),
                 style = body.copy(color = p.muted),
             )
@@ -252,7 +253,7 @@ fun RemindersScreen(
             RuleLines(settings, sun, clock, status, today, Modifier.padding(top = 18.dp))
             // The web's "Your calendar link": a titulus over the tablet, no rule between.
             Text(
-                "On this phone",
+                "On this $device",
                 Modifier.fillMaxWidth().padding(top = 32.dp).semantics { heading() },
                 style = Type.label(13.12f, 0.12f).copy(color = p.titulus, fontFeatureSettings = ALL_SMALL_CAPS, textAlign = TextAlign.Center),
             )
