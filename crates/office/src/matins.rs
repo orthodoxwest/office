@@ -351,7 +351,7 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
     let n2_psalms = common_psalmody.as_ref().map_or_else(|| nocturn_2_psalms(day, wd, t), |c| c.n2_psalms);
     let n2_single_alleluia = if let Some(c) = common_psalmody.as_ref() {
         paschal && !c.keep_paschal_ants
-    } else if wd == Weekday::Sunday {
+    } else if wd == Weekday::Sunday || epiphany_feria(day).is_some() {
         false
     } else {
         // On weekdays Nocturn II is said under one "Alleluia" antiphon throughout the year
@@ -778,6 +778,28 @@ fn append_summer_short_lesson(elems: &mut Vec<OfficeElement>, wd: Weekday, pasch
     elems.push(sr);
 }
 
+/// The five offices of the Epiphany octave take the feast's antiphons in pairs,
+/// one over all six ferial psalms in each nocturn (St. Benedict Breviary pp. 227–229).
+/// The calendar numbers the sets in course, skipping the Sunday.
+struct EpiphanyFeria {
+    first: &'static [(&'static str, usize)],
+    second: &'static str,
+    // When the preceding antiphon repeats the versicle, take the next feria's versicle.
+    avoid_versicle: Option<usize>,
+}
+
+fn epiphany_feria(day: &Day) -> Option<EpiphanyFeria> {
+    let (first, second, avoid_versicle) = match day.celebration.as_deref()?.proper_id.as_deref()? {
+        "epiphany-octave-set-1" => (&[("ordinary/matins/epiphany-ant-1", 6)], "ordinary/matins/epiphany-ant-2", None),
+        "epiphany-octave-set-2" => (&[("ordinary/matins/epiphany-ant-3", 6)], "ordinary/matins/christmas-ant-5", None),
+        "epiphany-octave-set-3" => (&[("ordinary/matins/epiphany-ant-5", 6)], "ordinary/matins/epiphany-ant-6", Some(0)),
+        "epiphany-octave-set-4" => (&[("ordinary/matins/epiphany-ant-7", 6)], "ordinary/matins/epiphany-ant-8", None),
+        "epiphany-octave-set-5" => (&[("ordinary/matins/epiphany-ant-9", 6)], "ordinary/matins/epiphany-ant-10", Some(2)),
+        _ => return None,
+    };
+    Some(EpiphanyFeria { first, second, avoid_versicle })
+}
+
 /// A Matins lesson or responsory slot (`lesson-i`..`lesson-xii`, `responsory-i`..`responsory-xii`),
 /// by tier: the feast's own Proper (its ProperID, Paschal and redirect forms), then the Common of
 /// Saints (its Paschal form in Eastertide; "N." is the saint's name), then the season's weekday
@@ -786,6 +808,31 @@ fn append_summer_short_lesson(elems: &mut Vec<OfficeElement>, wd: Weekday, pasch
 /// A tier holding `@omit` ends the search, so a lower tier never fills what a higher one omits.
 /// Empty when no tier has the slot.
 pub(crate) fn resolve_matins_slot(day: &Day, slot: &str, t: &OfficeTexts) -> (String, String) {
+    // The octave's three responsories run by weekday pair, ahead of the
+    // parent feast's twelve (St. Benedict Breviary pp. 228–229).
+    if slot.starts_with("responsory-") && epiphany_feria(day).is_some() {
+        let key = format!("proper/epiphany/{slot}-{}", day.civil_weekday_name());
+        return (t.get(&key).to_string(), key);
+    }
+    // The anticipated Saturday reads the Sunday's homily and its responsories
+    // (p. 240, 2026 ordo Feb 7), not Saturday's Scripture or responsories.
+    if day.season == Season::Epiphany
+        && day.celebration.as_deref().is_some_and(traits::is_anticipated_sunday)
+        && let Some((kind, number)) = slot.split_once('-')
+        && let Some(mapped) = match number {
+            "i" => Some("ix"),
+            "ii" => Some("x"),
+            "iii" => Some("xi"),
+            _ => None,
+        }
+    {
+        let target = format!("{kind}-{mapped}");
+        if kind == "lesson" {
+            return crate::proper::lookup_feast_proper_text(day, "matins", &target, t);
+        }
+        let key = format!("seasonal/epiphany/{target}");
+        return (t.get(&key).to_string(), key);
+    }
     // Christmas Eve on Sunday (Breviary p. 148): Nocturns I–II take Advent IV's lessons and
     // responsories; Nocturn III reads the Vigil's three lessons/responsories as IX–XI.
     if day.celebration.as_deref().is_some_and(|c| c.id == "vigil-nativity") && day.date.weekday() == Weekday::Sunday {
@@ -1625,7 +1672,8 @@ fn weekday_absolution_ref(wd: Weekday) -> &'static str {
 ///   xii.
 fn three_lesson_blessings(day: &Day, wd: Weekday) -> [&'static str; 3] {
     if let Some(c) = day.celebration.as_deref() {
-        let homily = traits::is_vigil(c)
+        let homily = (day.season == Season::Epiphany && traits::is_anticipated_sunday(c))
+            || traits::is_vigil(c)
             || traits::is_ember_day(c)
             || traits::is_rogation_day(c)
             || (c.is_category(Category::Feria) && matches!(day.season, Season::Lent | Season::Passiontide))
@@ -1753,6 +1801,9 @@ macro_rules! nocturn_ants_4 {
 /// (St. Benedict Breviary pp. 26–31: Pss. 33–34, 35, 37 i–ii, 38; pp. 62–68: Pss. 74–75, 77,
 /// 78 i–ii, 79); the other days three, each over two psalms.
 fn nocturn_1_antiphons(day: &Day, wd: Weekday, paschal: bool) -> &'static [(&'static str, usize)] {
+    if let Some(feria) = epiphany_feria(day) {
+        return feria.first;
+    }
     match wd {
         Weekday::Sunday if paschal => &[("ordinary/matins/nocturn-1-antiphon-paschal", 6)],
         Weekday::Sunday if day.season == Season::Advent => nocturn_ants_3!("1", "advent"),
@@ -1767,6 +1818,9 @@ fn nocturn_1_antiphons(day: &Day, wd: Weekday, paschal: bool) -> &'static [(&'st
 }
 
 fn nocturn_2_antiphons(day: &Day, wd: Weekday, paschal: bool, t: &OfficeTexts) -> Vec<(&'static str, usize)> {
+    if let Some(feria) = epiphany_feria(day) {
+        return vec![(feria.second, 6)];
+    }
     match wd {
         Weekday::Sunday if paschal => vec![("ordinary/matins/nocturn-2-antiphon-paschal", 6)],
         Weekday::Sunday if day.season == Season::Advent => nocturn_ants_3!("2", "advent").to_vec(),
@@ -1868,6 +1922,11 @@ fn weekday_versicle_ref(day: &Day, wd: Weekday, paschal: bool) -> &'static str {
         Weekday::Tuesday | Weekday::Friday => 1,
         Weekday::Wednesday | Weekday::Saturday => 2,
     };
+    if let Some(feria) = epiphany_feria(day) {
+        let index = if feria.avoid_versicle == Some(turn) { (turn + 1) % 3 } else { turn };
+        return ["ordinary/matins/epiphany-versicle-1", "ordinary/matins/epiphany-versicle-2", "ordinary/matins/epiphany-versicle-3"]
+            [index];
+    }
     let seasonal = if day.within_octave_of.as_deref() == Some("ascension") {
         Some(VERSICLES_ASCENSION)
     } else if paschal {
@@ -1888,6 +1947,9 @@ fn weekday_versicle_ref(day: &Day, wd: Weekday, paschal: bool) -> &'static str {
 }
 
 fn nocturn_2_chapter_and_versicle(day: &Day, paschal: bool) -> (&'static str, &'static str) {
+    if epiphany_feria(day).is_some() {
+        return ("ordinary/matins/nocturn-2-chapter-epiphany", "ordinary/matins/nocturn-2-chapter-versicle-epiphany");
+    }
     if day.celebration.as_deref().is_some_and(traits::is_saturday_bvm) {
         return ("ordinary/matins/nocturn-2-chapter-saturday-bvm", "ordinary/matins/nocturn-2-chapter-versicle-saturday-bvm");
     }
@@ -2146,6 +2208,12 @@ pub fn required_keys() -> Vec<String> {
     for wd in WEEKDAYS {
         add(&format!("ordinary/matins/invitatory-{wd}"));
         if wd != "sunday" {
+            for n in 1..=3 {
+                add(&format!("proper/epiphany/responsory-{}-{wd}", roman_lesson(n)));
+            }
+            for n in 1..=4 {
+                add(&format!("seasonal/epiphany/responsory-{}-matins-{wd}", roman_lesson(n)));
+            }
             add(&format!("ordinary/matins/hymn-{wd}"));
             add(&format!("ordinary/matins/short-lesson-{wd}"));
             add(&format!("ordinary/matins/short-responsory-{wd}"));
@@ -2211,6 +2279,7 @@ pub fn required_keys() -> Vec<String> {
     }
     for n in 1..=12 {
         add(&format!("ordinary/matins/blessing-{n}"));
+        add(&format!("seasonal/epiphany/responsory-{}", roman_lesson(n)));
     }
     for suffix in ["saint", "saints", "bvm", "benedict", "saint-woman"] {
         add(&format!("ordinary/matins/blessing-11-{suffix}"));
@@ -2226,6 +2295,7 @@ pub fn required_keys() -> Vec<String> {
         "advent",
         "confessor",
         "confessor-bishop",
+        "epiphany",
         "holy-woman",
         "lent",
         "martyr",
@@ -2239,7 +2309,9 @@ pub fn required_keys() -> Vec<String> {
     ] {
         add(&format!("ordinary/matins/nocturn-2-chapter-{slug}"));
     }
-    for slug in ["advent", "confessor", "lent", "martyr", "martyr-pt", "martyrs", "paschal", "passiontide", "saturday-bvm", "virgin"] {
+    for slug in
+        ["advent", "confessor", "epiphany", "lent", "martyr", "martyr-pt", "martyrs", "paschal", "passiontide", "saturday-bvm", "virgin"]
+    {
         add(&format!("ordinary/matins/nocturn-2-chapter-versicle-{slug}"));
     }
 

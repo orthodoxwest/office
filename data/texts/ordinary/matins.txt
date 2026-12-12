@@ -2922,3 +2922,14 @@ I have been * even as a man that hath no strength, free among the dead.
 # SOURCE: 1662 Book of Common Prayer (Psalm 76:2); Monastic Diurnal p. 352
 V. At Salem is his tabernacle.
 R. And his dwelling in Sion.
+
+[nocturn-2-chapter-epiphany]
+# SOURCE: St. Benedict Breviary.pdf, p. 229 (Within the Octave of the Epiphany, Nocturn II)
+!Isa. 60:4, 5
+Thy sons shall come from far, and thy daughters shall be nursed at thy side. Then thou shalt see, and flow together, and thine heart shall fear, and be enlarged; because the abundance of the sea shall be converted unto thee, the forces of the Gentiles shall come unto thee.
+R. Thanks be to God.
+
+[nocturn-2-chapter-versicle-epiphany]
+# SOURCE: St. Benedict Breviary.pdf, p. 229 (Within the Octave of the Epiphany, Nocturn II)
+V. Three are the precious gifts which the wise men presented unto the Lord.
+R. Gold, frankincense and myrrh.
