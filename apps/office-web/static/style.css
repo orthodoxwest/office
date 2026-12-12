@@ -1140,6 +1140,12 @@ summary:focus-visible {
       padding: 0.5rem 0 0;
     }
   }
+
+  /* At 200% text on a small phone, three names no longer fit abreast. */
+  @container (width < 11rem) {
+    .site-menu nav,
+    .menu-prefs .theme-switch { grid-template-columns: minmax(0, 1fr); }
+  }
 }
 
 /* ── Footer ── */

@@ -176,6 +176,24 @@ test("the undated Matins bookmark still knows which day's readings it shows", as
   if (day !== "2026-07-01") await expect(page.locator(".not-today-link")).toHaveAttribute("href", "/preview/matins/lessons/2026-07-01");
 });
 
+test("Matins navigation fits a small phone at 200% text", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 667 });
+  await openDatedPage(page, "/preview/matins/2026-12-25");
+  await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+  await page.locator(".site-menu > summary").click();
+  await expect(page.locator(".site-menu-panel")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  const panel = page.locator(".site-menu-panel");
+  const clipped = await panel.evaluate(el => {
+    const bounds = el.getBoundingClientRect();
+    return [...el.querySelectorAll("a, button")].filter(item => {
+      const box = item.getBoundingClientRect();
+      return item.offsetWidth && (box.left < bounds.left || box.right > bounds.right || item.scrollWidth > item.clientWidth + 1);
+    }).map(item => item.textContent);
+  });
+  expect(clipped).toEqual([]);
+});
+
 test("an invalid Matins devotion date leaves the error page usable", async ({ page }) => {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
