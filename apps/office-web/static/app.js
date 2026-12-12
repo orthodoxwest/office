@@ -4519,8 +4519,8 @@ function plainClickOpensHere(e, link) {
     // begins to turn while the front is still crossing the head) and every
     // ramp ends on a long tail. Light arrives faster than it leaves.
     var CROWN_PLAY = {
-      dusk: { turn: 650, front: [800, 1900], spread: [1100, 2300], veil: [1100, 3400], frieze: [700, 1500], end: 4400, inkAt: 0.34, glowEase: [0.8, 0, 0.4, 1], linger: [800, 1500] },
-      dawn: { turn: 650, front: [800, 1700], spread: [1000, 2000], veil: [1000, 3000], frieze: [2000, 1000], end: 4000, inkAt: 0.6, glowEase: [0.5, 0, 0.15, 1], linger: [400, 1400] },
+      dusk: { turn: 650, front: [800, 1900], spread: [1100, 2300], veil: [1100, 3400], frieze: [700, 1500], end: 4150, inkAt: 0.34, glowEase: [0.8, 0, 0.4, 1], linger: [800, 1500] },
+      dawn: { turn: 300, front: [800, 1700], spread: [1000, 2000], veil: [1000, 3000], frieze: [2000, 1000], end: 3750, inkAt: 0.6, glowEase: [0.5, 0, 0.15, 1], linger: [400, 1400] },
     };
     var FRONT_EASE = [0.4, 0, 0.3, 1];
     // Near enough even: it starts from nothing under the frieze, so it must
@@ -4549,7 +4549,7 @@ function plainClickOpensHere(e, link) {
     var STARS_BRIGHT_APART = 150;
     var DAWN_FIELD_OUT = 0.62;
     var DAWN_STAR_LINGER = 250;
-    var BEAT_HOLD = 370;
+    var BEAT_HOLD = 120;
     var BEAT_LEN = 600;
     // A second tap is kept only if it comes this long after the last, and a
     // touch elsewhere runs the rest out in RUSH.
@@ -4557,9 +4557,9 @@ function plainClickOpensHere(e, link) {
     // performed this many times slower (style.css's --crown-pace). A reader's
     // own taps are counted in real time.
     var PACE = 3;
-    // Through the play's linger (the sky's coloured light) its clock runs
-    // LINGER times slower, every part together.
-    var LINGER = 1.8;
+    // Ease the whole picture into and out of the coloured light together.
+    var LINGER = 1.4;
+    var LINGER_RAMP = 200;
     var TAP_APART = 450;
     var RUSH = 300;
     // Where in a mask's radius its feather is half through (style.css's stops).
@@ -4681,27 +4681,28 @@ function plainClickOpensHere(e, link) {
     function K() {
       return (parseFloat(getComputedStyle(root).getPropertyValue("--crown-k")) || 1) * PACE;
     }
-    // presentation::crown's CrownPlay::advance and ::performed: the clock
-    // `dt` (at the play's pace) on from timetable moment `from`, and the time
-    // the timetable takes from `from` to `to`, both slowed through the linger.
-    function advance(plan, from, dt) {
-      var a = plan.linger[0], b = a + plan.linger[1];
-      dt = Math.max(0, dt);
-      if (from < a) {
-        var d = Math.min(dt, a - from);
-        from += d;
-        dt -= d;
-      }
-      if (from < b && dt > 0) {
-        var d2 = Math.min(dt, (b - from) * LINGER);
-        from += d2 / LINGER;
-        dt -= d2;
-      }
-      return from + dt;
+    // presentation::crown: the extra time spent in the coloured light.
+    // The slowdown grows linearly at either edge, so elapsed time there
+    // follows a parabola. The middle keeps a steady, slower pace.
+    function extra(plan, t) {
+      var len = plan.linger[1], ramp = LINGER_RAMP;
+      var x = Math.max(0, Math.min(len, t - plan.linger[0]));
+      var edge = Math.min(x, len - x, ramp);
+      var area = edge * edge / (2 * ramp);
+      return (LINGER - 1) * (x < ramp ? area : x > len - ramp ? len - ramp - area : x - ramp / 2);
     }
     function performed(plan, from, to) {
-      var a = plan.linger[0], b = a + plan.linger[1];
-      return (to - from) + Math.max(0, Math.min(to, b) - Math.max(from, a)) * (LINGER - 1);
+      return to - from + extra(plan, to) - extra(plan, from);
+    }
+    function advance(plan, from, dt) {
+      // Monotone inverse. Only needed on an interruption, late stars, or
+      // the hand-off to the live page, never on every frame.
+      var lo = from, hi = from + Math.max(0, dt);
+      for (var i = 0; i < 24; i++) {
+        var mid = (lo + hi) / 2;
+        if (performed(plan, from, mid) < dt) { lo = mid; } else { hi = mid; }
+      }
+      return (lo + hi) / 2;
     }
     function px(n) {
       return n.toFixed(1) + "px";
@@ -4866,29 +4867,41 @@ function plainClickOpensHere(e, link) {
       return advance(p.plan, p.plan.turn, (performance.now() - p.ready) / p.k);
     }
 
-    // The linger: every part of the play at `rate` (1 / LINGER inside it,
-    // 1 outside). Each part keeps where it stands; only its clock changes.
-    function lingerAt(p, rate) {
-      if (p.rushing) {
-        return;
-      }
-      p.rate = rate;
-      document.getAnimations().forEach(function (a) {
-        var name = a.animationName || "";
-        var pseudo = a.effect && a.effect.pseudoElement || "";
-        if (name.indexOf("crown-") === 0 || pseudo.indexOf("::view-transition") === 0) {
-          try { a.playbackRate = rate; } catch { /* already gone */ }
-        }
+    // Use the compositor's current position for a live change of speed.
+    // Rewriting playbackRate from the main thread can step a busy frame back.
+    function playParts(animations) {
+      return animations.filter(function (a) {
+        return (a.animationName || "").indexOf("crown-") === 0 ||
+          String(a.effect && a.effect.pseudoElement || "").indexOf("::view-transition") === 0;
       });
     }
-    // The linger's edges still to come after timetable moment `from`.
+    function lingerAt(p, rate) {
+      if (p.rushing) { return; }
+      p.rate = rate;
+      p.parts.forEach(function (a) {
+        try {
+          if (a.updatePlaybackRate) { a.updatePlaybackRate(rate); }
+          else { a.playbackRate = rate; }
+        } catch { /* already gone */ }
+      });
+    }
+
+    // Sample each ramp at interval midpoints. Their average slowdown is
+    // exact, without a script running on every display frame. Both ramps
+    // follow capture, so reuse its list instead of flushing styles at each step.
     function lingerFrom(p, from) {
       var a = p.plan.linger[0], b = a + p.plan.linger[1];
-      [[a, 1 / LINGER], [b, 1]].forEach(function (edge) {
-        if (edge[0] > from) {
-          later(p, edge[0] - from, function () { lingerAt(p, edge[1]); }, from);
-        }
-      });
+      var steps = 8, step = LINGER_RAMP / steps;
+      function change(at, share) {
+        later(p, at - from, function () { lingerAt(p, 1 / (1 + share * (LINGER - 1))); }, from);
+      }
+      for (var i = 0; i < steps; i++) {
+        var share = (i + 0.5) / steps;
+        change(a + i * step, share);
+        change(b - (i + 1) * step, share);
+      }
+      change(a + LINGER_RAMP, 1);
+      change(b, 0);
     }
 
     // ---- Set-up: everything that reads the page is done in
@@ -5047,36 +5060,35 @@ function plainClickOpensHere(e, link) {
       var apex = lift + 1.0523 * inset * zoom;
       var hc = v.height - apex;
       var w = v.width;
-      var a, cy, r0, ra, r;
+      var a, cy, r0, r;
       if (dir === "dusk") {
         // About a point 0.6 of the head above its own, twice as wide as tall.
         a = 2;
         cy = apex - 0.6 * hc;
         r0 = 0.6 * hc;
-        ra = (v.height - cy) / MID;
         r = Math.sqrt(w * w / (4 * a * a) + 1.6 * hc * 1.6 * hc) / CORE + 4;
       } else {
         // A low dome about a point 0.3 of the head under the horizon.
         a = 2.5;
         cy = v.height + 0.3 * hc;
         r0 = 0.3 * hc;
-        ra = (cy - apex) / MID;
         r = 1.3 * hc / CORE + 4;
       }
-      r = Math.max(r, ra + 1);
       set("--crown-a", String(a));
       set("--crown-cx", px(w / 2));
       set("--crown-cy", px(cy));
       set("--crown-r0", px(r0));
-      set("--crown-ra", px(ra));
+      // The coloured rings follow exactly the same ellipse at local scale.
+      set("--crown-br0", String(r0 / zoom / 128));
+      set("--crown-br", String(r / zoom / 128));
       set("--crown-r", px(r));
       set("--crown-front-at", String(plan.front[0] - plan.turn));
       set("--crown-front-dur", String(plan.front[1]));
       // When the front's middle is at a height y of the viewport (ms from the
-      // tap, by the plan). It reaches the far edge 0.95 of the way through.
+      // tap). Use the inverse of the one sweep all the way to the last corner.
       var frontAt = function (y) {
         var need = Math.abs(y - (v.top + cy)) / MID;
-        return plan.front[0] + 0.95 * plan.front[1] * timeAt(FRONT_EASE, (need - r0) / (ra - r0));
+        return plan.front[0] + plan.front[1] * timeAt(FRONT_EASE, (need - r0) / (r - r0));
       };
 
       // The page's glow: the arch closed with a round foot, one image, grown
@@ -5481,6 +5493,7 @@ function plainClickOpensHere(e, link) {
         timers: [], undo: [], painted: false, vt: null, ready: 0, rate: 1,
         covered: g.covered, end: g.end, geom: g.geom,
       };
+      var floor = getComputedStyle(document.body).backgroundColor;
       // Writes only from here.
       g.wash.forEach(function (kv) { glow.style.setProperty(kv[0], kv[1]); });
       g.frieze.forEach(function (kv) { if (kv[1]) { frieze.style.setProperty(kv[0], kv[1]); } });
@@ -5506,8 +5519,9 @@ function plainClickOpensHere(e, link) {
         setTurns(g.stars, g.starTurns(g.stars), clock);
         mark(g.evening, g.morningAt === undefined ? undefined : g.morningAt - clock);
         // Stars that land in the linger take its clock with the rest.
-        if (p.rate !== 1) {
-          lingerAt(p, p.rate);
+        if (p.parts) {
+          p.parts = playParts(document.getAnimations());
+          if (p.rate !== 1) { lingerAt(p, p.rate); }
         }
         if (dir === "dawn") {
           pinStars();
@@ -5516,17 +5530,12 @@ function plainClickOpensHere(e, link) {
       });
       p.watch.observe(starHost, { childList: true });
 
-      // The linger's edges before the turn are timed from the tap; the rest
-      // from the transition's first frame (the turn), below.
-      if (plan.linger[0] < plan.turn) {
-        later(p, plan.linger[0], function () { lingerAt(p, 1 / LINGER); });
-      }
       later(p, plan.turn, function () {
         g.vars.forEach(function (kv) { root.style.setProperty(kv[0], kv[1]); });
         root.style.setProperty("--crown-m-arch", maskFor(g, true));
         // Under the stills, the ground of the page that is leaving: a browser
         // that loses a still shows that, never its own white.
-        root.style.setProperty("--crown-floor", getComputedStyle(document.body).backgroundColor);
+        root.style.setProperty("--crown-floor", floor);
         root.classList.add("crown-vt", "crown-" + dir);
         // The first act holds its breath while the browser makes its stills,
         // and goes on from where it was: nothing jumps when they are up.
@@ -5629,12 +5638,12 @@ function plainClickOpensHere(e, link) {
           // crossfade, now and for the rest of the page's life.
           // (Why not, when not, is left on the root for whoever is asking:
           // data-crown-plain.)
-          var able, why = "";
+          var able, parts, why = "";
           try {
             var trial = root.animate({ opacity: [1, 1] }, { duration: 1, pseudoElement: "::view-transition-new(root)" });
             if (!(trial && trial.effect && trial.effect.pseudoElement === "::view-transition-new(root)")) {
               why = "animate() does not take the transition's parts";
-            } else if (!document.getAnimations().some(function (a) {
+            } else if (!(parts = document.getAnimations()).some(function (a) {
               return a !== trial && a.effect && String(a.effect.pseudoElement || "").indexOf("::view-transition") === 0;
             })) {
               why = "getAnimations() does not list the transition's parts";
@@ -5677,9 +5686,7 @@ function plainClickOpensHere(e, link) {
             p.timers.push(setTimeout(done, 1200));
             return;
           }
-          // The transition's own parts take the linger's clock where it stands.
-          var a = plan.linger[0], b = a + plan.linger[1];
-          lingerAt(p, plan.turn >= a && plan.turn < b ? 1 / LINGER : 1);
+          p.parts = playParts(parts).filter(function (part) { return part !== trial; });
           lingerFrom(p, plan.turn);
           resume();
           later(p, plan.spread[0] + 0.45 * plan.spread[1] - plan.turn, function () {

@@ -38,6 +38,7 @@ import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
@@ -68,6 +69,8 @@ import org.orthodoxwest.office.core.CrownEase
 import org.orthodoxwest.office.core.CrownPlan
 import org.orthodoxwest.office.core.CrownRgb
 import org.orthodoxwest.office.core.afterCrownTap
+import org.orthodoxwest.office.core.crownAdvance
+import org.orthodoxwest.office.core.crownPerformed
 import org.orthodoxwest.office.core.crownPlan
 
 /*
@@ -78,7 +81,7 @@ import org.orthodoxwest.office.core.crownPlan
  * the first act's own figures (the cross, the light on the horizon, the stars) are style.css's,
  * mirrored here as app.js mirrors the plan.
  *
- * How it is put together. The whole screen is recorded into one layer each frame ([crowning]).
+ * How it is put together. The whole screen is recorded into one layer ([crowning]).
  * At the tap the cross is lifted out of the screen and drawn by the play in its two looks. At
  * the turn (the plan's `turn`) every unit of the page that hands its ink over (the day's lines,
  * the frieze, the rows: [crownUnit]) is lifted too, its old look kept as an image, the screen as
@@ -176,6 +179,7 @@ internal class CrownUnit(val layer: GraphicsLayer) {
     var at = Offset.Zero
     var size = IntSize.Zero
     var old: ImageBitmap? = null
+    var revision = 0
     val rect get() = Rect(at, size.toSize())
 }
 
@@ -248,13 +252,13 @@ internal class Sums(val plan: CrownPlan, head: CrownHead, units: Map<String, Cro
     val origin = head.origin
     val arch = head.arch
     val vaultPath: Path = archPath(arch, W, -5f * u, head.band + 2f * u).apply { translate(origin) }
-    val vault: Rect = vaultPath.getBounds().let { Rect(it.left, it.top, it.right, origin.y + head.band) }
+    val vaultBounds = vaultPath.getBounds()
+    val vault: Rect = vaultBounds.copy(bottom = origin.y + head.band)
     val apex = vault.top
     val hc = vault.bottom - apex
     val a: Float
     val cy: Float
     val r0: Float
-    val ra: Float
     val rEnd: Float
 
     init {
@@ -264,30 +268,34 @@ internal class Sums(val plan: CrownPlan, head: CrownHead, units: Map<String, Cro
             a = 2f
             cy = apex - 0.6f * hc
             r0 = 0.6f * hc
-            ra = (vault.bottom - cy) / MID
-            rEnd = max(sqrt(w * w / (4 * a * a) + 1.6f * hc * 1.6f * hc) / CORE + 4 * u, ra + 1)
+            rEnd = sqrt(w * w / (4 * a * a) + 1.6f * hc * 1.6f * hc) / CORE + 4 * u
         } else {
             // A low dome about a point 0.3 of the head under the horizon.
             a = 2.5f
             cy = vault.bottom + 0.3f * hc
             r0 = 0.3f * hc
-            ra = (cy - apex) / MID
-            rEnd = max(1.3f * hc / CORE + 4 * u, ra + 1)
+            rEnd = 1.3f * hc / CORE + 4 * u
         }
     }
 
     /** When the front's middle is at a height y of the screen (ms from the tap). */
-    fun frontAt(y: Float): Float = frontAt0 + 0.95f * frontLen * frontEase.timeAt((abs(y - cy) / MID - r0) / (ra - r0))
+    fun frontAt(y: Float): Float = frontAt0 + frontLen * frontEase.timeAt((abs(y - cy) / MID - r0) / (rEnd - r0))
 
-    /** The front's radius at a time. */
-    fun frontRadius(t: Float): Float {
-        val p = (t - frontAt0) / frontLen
-        return when {
-            p <= 0f -> r0
-            p < 0.95f -> r0 + (ra - r0) * frontEase.at(p / 0.95f)
-            p < 1f -> ra + (rEnd - ra) * (p - 0.95f) / 0.05f
-            else -> rEnd
-        }
+    /** The front eases all the way to its final radius, without a kick in the last few frames. */
+    fun frontRadius(t: Float): Float = r0 + (rEnd - r0) * frontEase.at((t - frontAt0) / frontLen)
+
+    // Each belt is one coloured gradient of unit radius. Scaling it about the front's
+    // centre needs neither a new shader nor a separate offscreen mask for each frame.
+    val tealBelt = beltBrush(rgb(plan.skyTeal, 0.6f), 0.52f, 0.66f, 0.6f, 0.76f, 0.4f)
+    val roseBelt = beltBrush(rgb(plan.skyRoseLilac, if (dusk) 0.62f else 0.5f), 0.6f, 0.69f, 0.5f, 0.79f, 0.45f)
+
+    private fun beltBrush(ink: Color, start: Float, inner: Float, innerAlpha: Float, peak: Float, outerAlpha: Float): Brush {
+        val clear = ink.copy(alpha = 0f)
+        return Brush.radialGradient(
+            0f to clear, start to clear, inner to ink.copy(alpha = ink.alpha * innerAlpha),
+            peak to ink, 0.9f to ink.copy(alpha = ink.alpha * outerAlpha), 1f to clear,
+            center = Offset.Zero, radius = 1f,
+        )
     }
 
     // ---- The spread: the arch closed with a round foot, grown about the springing's middle. ----
@@ -649,22 +657,31 @@ class Crown internal constructor(internal val layer: GraphicsLayer, private val 
             if (play !== p) return@launch
             if (p.crossOld != null) lifted["cross"] = true
             var last = -1L
-            while (play === p) {
-                withFrameNanos { now ->
-                    if (last >= 0) {
-                        val ms = (now - last) / 1_000_000f
-                        p.wall += ms
-                        val dt = ms * p.rate / p.k
-                        // A rushed play drops the linger.
-                        t = if (p.rate > 1f) t + dt else p.plan.advance(t, dt)
-                    }
-                    last = now
+            fun frame(now: Long) {
+                if (play !== p) return
+                if (last >= 0) {
+                    val ms = (now - last) / 1_000_000f
+                    p.wall += ms
+                    val dt = ms * p.rate / p.k
+                    // A rushed play drops the linger.
+                    t = if (p.rate > 1f) t + dt else p.plan.advance(t, dt)
                 }
+                last = now
+            }
+            // Read one line per frame late in the opening, so the GPU needn't return every
+            // line and the whole wall at once. The lines stay live until the turn.
+            val pending = units.filterKeys { it != "cross" }.iterator()
+            while (play === p) {
+                withFrameNanos(::frame)
                 if (play !== p) break
                 if (!p.turned && t >= p.sums.turn) {
-                    capture(p)
-                    last = -1L
+                    capture(p, ::frame)
                     continue
+                }
+                if (!p.turned && t >= p.sums.turn / 2f && pending.hasNext()) {
+                    val (key, unit) = pending.next()
+                    if (units[key] === unit) keepLine(p, unit)
+                    if (play !== p) break
                 }
                 if (!p.ticked && t >= p.sums.beat && !p.again && p.rate == 1f) {
                     p.ticked = true
@@ -686,21 +703,30 @@ class Crown internal constructor(internal val layer: GraphicsLayer, private val 
         image
     }.getOrNull()
 
-    /**
-     * The turn: the units' old looks and the screen as it stands are kept, then the theme changes
-     * under them. The first act holds its breath for the frames this takes.
-     */
-    private suspend fun capture(p: Play) {
-        p.capturing = true
+    private suspend fun keepLine(p: Play, unit: CrownUnit) {
+        val revision = unit.revision
+        val image = runCatching { unit.layer.toImageBitmap() }.getOrNull()
+        if (play === p && unit.revision == revision) unit.old = image
+    }
+
+    /** Lift the units together, then capture the wall without them. The horizon keeps
+     * moving through the two frames needed to present the cleared wall. */
+    private suspend fun capture(p: Play, frame: (Long) -> Unit) {
         for ((key, unit) in units.entries.toList()) {
             if (key == "cross") continue
-            unit.old = runCatching { unit.layer.toImageBitmap() }.getOrNull()
+            if (unit.old == null) keepLine(p, unit)
+            if (play !== p) return
+        }
+        p.capturing = true
+        for ((key, unit) in units) {
             if (unit.old != null) lifted[key] = true
         }
-        withFrameNanos {}
-        withFrameNanos {}
+        withFrameNanos(frame)
+        withFrameNanos(frame)
         if (play !== p) return
-        p.old = runCatching { layer.toImageBitmap() }.getOrNull()
+        val old = runCatching { layer.toImageBitmap() }.getOrNull()
+        if (play !== p) return
+        p.old = old
         if (p.old == null) {
             // No still to play over: the Menu's change.
             plainBecause = "no still"
@@ -765,7 +791,9 @@ class Crown internal constructor(internal val layer: GraphicsLayer, private val 
         val s = p.sums
         val t = this@Crown.t
         val turn = s.turn
-        val old = p.old
+        // After the wall has settled, draw the live page once under the last stars and
+        // cross. The old screen and the full-size mask have nothing left to contribute.
+        val old = if (t >= max(s.settle, s.veilEnd)) null else p.old
         val full = Rect(Offset.Zero, size)
         if (old == null) drawLayer(layer) else drawImage(old)
 
@@ -780,7 +808,7 @@ class Crown internal constructor(internal val layer: GraphicsLayer, private val 
             // behind has done (the web's `.home-back`), and lets it go just before the vault's
             // stand-in leaves.
             val back = 1f - clamp01((t - (s.vaultOut - 80f)) / 80f)
-            if (back > 0f) layered(full, back) {
+            if (back > 0f) layered(s.vaultBounds, back) {
                 clipPath(s.vaultPath) {
                     drawImage(old)
                     if (p.dusk) {
@@ -797,10 +825,10 @@ class Crown internal constructor(internal val layer: GraphicsLayer, private val 
                         }
                     } else {
                         // Dawn: ahead of the rose, a wider band of the night's teal, lifted.
-                        belt(s, t, 1.5f, rgb(p.plan.skyTeal, 0.6f), arrayOf(0f to Color.Transparent, 0.52f to Color.Transparent, 0.66f to Color.Black.copy(alpha = 0.6f), 0.76f to Color.Black, 0.9f to Color.Black.copy(alpha = 0.4f), 1f to Color.Transparent))
+                        belt(s, t, 1.5f, s.tealBelt)
                     }
                     // The belt: rose-lilac riding ahead of the front on the sky it has not reached.
-                    belt(s, t, 1.22f, rgb(p.plan.skyRoseLilac, if (p.dusk) 0.62f else 0.5f), arrayOf(0f to Color.Transparent, 0.6f to Color.Transparent, 0.69f to Color.Black.copy(alpha = 0.5f), 0.79f to Color.Black, 0.9f to Color.Black.copy(alpha = 0.45f), 1f to Color.Transparent))
+                    belt(s, t, 1.22f, s.roseBelt)
                 }
             }
             veil(p, t)
@@ -813,7 +841,7 @@ class Crown internal constructor(internal val layer: GraphicsLayer, private val 
             // It leaves early and slowly, from where the page under it is nearly its new self.
             val r = s.frontRadius(t)
             val stand = 1f - Ease.warm.at((t - s.vaultOut) / (s.vaultGone - s.vaultOut))
-            if (stand > 0f) layered(full, stand) {
+            if (stand > 0f) layered(s.vaultBounds, stand) {
                 clipPath(s.vaultPath) {
                     drawLayer(layer)
                     if (!p.dusk) plasterShade(p, t)
@@ -885,7 +913,7 @@ class Crown internal constructor(internal val layer: GraphicsLayer, private val 
             } else {
                 oldAlpha = 1f - beat
                 newAlpha = beat
-                emberAlpha = 0.85f * Ease.rise.at((t - turn - 900f) / 800f) * (1f - beat)
+                emberAlpha = 0.85f * Ease.rise.at((t - turn - 1250f) / 800f) * (1f - beat)
             }
             val pressed = plan.crossPress + (1f - plan.crossPress) * Ease.press.at(real / plan.crossPressLen.toFloat())
             scale(pressed, pivot = cross.rect.center) {
@@ -930,15 +958,17 @@ class Crown internal constructor(internal val layer: GraphicsLayer, private val 
      * A belt riding ahead of the head's front on the old ground: a wash seen through a ring on the
      * front's own ellipse, `k` times its size.
      */
-    private fun DrawScope.belt(s: Sums, t: Float, k: Float, colour: Color, ring: Array<Pair<Float, Color>>) {
-        layered(Rect(Offset.Zero, size), 1f) {
-            drawRect(colour, s.vault.topLeft, s.vault.size)
-            val c = Offset(s.vault.center.x, s.cy)
-            scale(s.a, 1f, pivot = c) {
-                drawRect(
-                    Brush.radialGradient(*ring, center = c, radius = max(1f, k * s.frontRadius(t))),
-                    Offset(c.x - size.width, -size.height), Size(size.width * 2, size.height * 3), blendMode = BlendMode.DstIn,
-                )
+    private fun DrawScope.belt(s: Sums, t: Float, k: Float, brush: Brush) {
+        // Both rings extend beyond the first radius. Bring them up from clear before
+        // the front starts moving, so the change of theme doesn't flash a band of colour.
+        val alpha = smooth(s.turn, s.frontAt0, t)
+        if (alpha <= 0f) return
+        val c = Offset(s.vault.center.x, s.cy)
+        val ry = max(1f, k * s.frontRadius(t))
+        val rx = ry * s.a
+        translate(c.x, c.y) {
+            scale(rx, ry, pivot = Offset.Zero) {
+                drawRect(brush, Offset(-1f, -1f), Size(2f, 2f), alpha = alpha)
             }
         }
     }
@@ -984,7 +1014,7 @@ class Crown internal constructor(internal val layer: GraphicsLayer, private val 
         if (alpha <= 0f || rect.height <= 0f || rx <= 0f) return
         val foot = Offset(rect.center.x, rect.bottom)
         val h = rect.height
-        layered(Rect(Offset.Zero, size), alpha) {
+        layered(rect, alpha) {
             scale(1f, rise, pivot = foot) {
                 drawRect(colour, rect.topLeft, rect.size)
                 // The mound's ellipse, rx across and the wash's height up, about the middle of its
@@ -1011,6 +1041,7 @@ class Crown internal constructor(internal val layer: GraphicsLayer, private val 
     private fun DrawScope.horizon(p: Play, t: Float) {
         val s = p.sums
         val turn = s.turn
+        if (t >= turn + (if (p.dusk) 2250f else 2150f)) return
         val rect = Rect(s.vault.left, s.vault.bottom - s.room, s.vault.right, s.vault.bottom)
         val plan = p.plan
         clipPath(s.vaultPath) {
@@ -1045,9 +1076,9 @@ class Crown internal constructor(internal val layer: GraphicsLayer, private val 
                 mound(rect, red, 1.6f * rect.width, stops, 0.3f + 0.7f * x, a)
             } else {
                 val stops = arrayOf(0f to Color.Black, 0.3f to Color.Black.copy(alpha = 0.9f), 0.64f to Color.Black.copy(alpha = 0.45f), 1f to Color.Transparent)
-                val gone = clamp01((t - turn - 1100f) / 700f)
+                val gone = clamp01((t - turn - 1450f) / 700f)
                 // One wash, three pigments deep, rising: the teal leads, then rose, then peach.
-                val first = Ease.rise.at((t - 60f) / 1100f)
+                val first = Ease.rise.at((t - 260f) / 1100f)
                 val high = Rect(rect.left, rect.bottom - 1.5f * s.room, rect.right, rect.bottom)
                 mound(
                     high,
@@ -1075,7 +1106,7 @@ class Crown internal constructor(internal val layer: GraphicsLayer, private val 
         val s = p.sums
         val h = 0.22f * (s.vault.bottom - s.vault.top)
         val rect = Rect(s.vault.left, s.vault.bottom - h, s.vault.right, s.vault.bottom)
-        val x = if (p.dusk) Ease.tail.at((t - s.turn - 1900f) / 1500f) else Ease.tail.at((t - s.turn - 900f) / 1600f)
+        val x = if (p.dusk) Ease.tail.at((t - s.turn - 1900f) / 1500f) else Ease.tail.at((t - s.turn - 1250f) / 1600f)
         val colour = if (p.dusk) {
             Brush.verticalGradient(0f to rgb(p.plan.skyEmber, 0f), 0.55f to rgb(p.plan.skyEmber, 0.32f), 1f to rgb(p.plan.skyEmber, 0.64f), startY = rect.top, endY = rect.bottom)
         } else {
@@ -1116,8 +1147,9 @@ class Crown internal constructor(internal val layer: GraphicsLayer, private val 
         val drawn = firmament.drawn
         if (drawn.isEmpty()) return
         val s = p.sums
-        val key = drawn.map { it.index }
-        val turns = p.stars?.takeIf { it.key == key } ?: s.starTurns(drawn).also { p.stars = it }
+        val turns = p.stars?.takeIf { cached ->
+            cached.key.size == drawn.size && drawn.indices.all { cached.key[it] == drawn[it].index }
+        } ?: s.starTurns(drawn).also { p.stars = it }
         val since = t - s.turn
         translate(s.origin.x, s.origin.y) {
             drawn.forEachIndexed { i, star ->
@@ -1191,6 +1223,9 @@ fun Modifier.crowning(crown: Crown): Modifier = this
         val p = crown.play
         if (p == null) drawLayer(crown.layer) else crown.draw(this, p)
     }
+    // Only the outer drawing reads the clock. Keep the live page in its own display list,
+    // so a frame of the sky doesn't rebuild all the text, star paths and painted rules.
+    .graphicsLayer()
 
 /**
  * Makes this part of home a unit of the crown's play (`key`: `w-` a line of the day, `r-` a row,
@@ -1210,7 +1245,12 @@ internal fun Modifier.crownUnit(key: String): Modifier {
         .onGloballyPositioned { unit.at = it.positionInRoot(); unit.size = it.size }
         .drawWithContent {
             unit.layer.record { this@drawWithContent.drawContent() }
-            if (crown.lifted[key] != true) drawLayer(unit.layer)
+            if (crown.lifted[key] != true) {
+                // A change to a line before the turn invalidates its early copy.
+                unit.revision++
+                unit.old = null
+                drawLayer(unit.layer)
+            }
         }
 }
 
@@ -1228,31 +1268,7 @@ internal fun CrownHeadEffect(crown: Crown?, head: CrownHead?) {
     }
 }
 
-/**
- * The play's clock `dt` ms (at its pace) on from timetable moment `from`, slowed `linger` times
- * through the sky's coloured light (presentation::crown's `CrownPlay::advance`).
- */
-fun CrownPlan.advance(from: Float, dt: Float): Float {
-    val a = lingerSpan.at.toFloat()
-    val b = a + lingerSpan.len.toFloat()
-    var at = from
-    var left = max(0f, dt)
-    if (at < a) {
-        val d = min(left, a - at)
-        at += d
-        left -= d
-    }
-    if (at < b && left > 0f) {
-        val d = min(left, (b - at) * linger)
-        at += d / linger
-        left -= d
-    }
-    return at + left
-}
+/** Keep both the frame clock and its inverse on presentation::crown's eased timetable. */
+fun CrownPlan.advance(from: Float, dt: Float): Float = crownAdvance(toDark, from, dt)
 
-/** How long, at the play's pace, the timetable takes from `from` to `to` (the inverse of [advance]). */
-fun CrownPlan.performed(from: Float, to: Float): Float {
-    val a = lingerSpan.at.toFloat()
-    val b = a + lingerSpan.len.toFloat()
-    return (to - from) + max(0f, min(to, b) - max(from, a)) * (linger - 1f)
-}
+fun CrownPlan.performed(from: Float, to: Float): Float = crownPerformed(toDark, from, to)

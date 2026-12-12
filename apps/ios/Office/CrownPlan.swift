@@ -63,10 +63,8 @@ struct CrownFigures {
     let rush: Double
     /// How many times slower than its timetable the play is performed (the clock is divided by it).
     let pace: Double
-    /// The sky's coloured light: through this stretch of the timetable the clock runs `lingerBy`
-    /// times slower still, every part together (a rushed play drops it).
-    let linger: Span
-    let lingerBy: Double
+    /// Selects the shared clock for this direction of the play.
+    let toDark: Bool
     /// The frieze's own change: dark first at dusk, light last at dawn.
     let frieze: Span
     /// The veil is multiplied over the page: its strength rises to `veilPeak` by `veilTop` of its
@@ -114,18 +112,7 @@ extension CrownFigures {
     /// The clock `dt` ms (at the play's pace) on from timetable moment `from`, slowed through the
     /// linger (presentation::crown's `CrownPlay::advance`).
     func advance(_ from: Double, by dt: Double) -> Double {
-        var at = from, left = max(0, dt)
-        if at < linger.at {
-            let d = min(left, linger.at - at)
-            at += d
-            left -= d
-        }
-        if at < linger.end && left > 0 {
-            let d = min(left, (linger.end - at) * lingerBy)
-            at += d / lingerBy
-            left -= d
-        }
-        return at + left
+        Double(crownAdvance(toDark: toDark, start: Float(from), dt: Float(dt)))
     }
 
     /// The Rust core's plan (`crownPlan(toDark:)`, presentation::crown), for a dusk or a dawn.
@@ -161,8 +148,7 @@ extension CrownFigures {
             tapApart: Double(p.tapApart),
             rush: Double(p.rush),
             pace: Double(p.pace),
-            linger: Span(at: Double(p.lingerSpan.at), len: Double(p.lingerSpan.len)),
-            lingerBy: Double(p.linger),
+            toDark: p.toDark,
             frieze: Span(at: Double(p.frieze.at), len: Double(p.frieze.len)),
             veilTop: Double(p.veilTop),
             veilGone: Double(p.veilGone),
@@ -344,12 +330,11 @@ struct CrownScene {
     let screen: CGSize
 
     // The front: an ellipse `a` times as wide as tall about (cx, cy), its vertical radius
-    // growing from r0 to ra (where its middle reaches the head's far side) and on to r.
+    // growing from r0 to r in one sweep.
     let a: Double
     let cx: Double
     let cy: Double
     let r0: Double
-    let ra: Double
     let r: Double
 
     // The spread: the arch's shape, feathered, grown by ratio about the middle of the springing.
@@ -378,8 +363,7 @@ struct CrownScene {
     /// When each of the head's words and the page's rows hands its ink over, ms from the tap.
     let words: [String: Double]
     let rows: [String: Double]
-    let wordRects: [String: CGRect]
-    let rowRects: [String: CGRect]
+    let inkRects: [String: CGRect]
 
     let stars: [CrownStar]
     /// Each star's turn, ms from the tap: at dusk when it kindles, at dawn when it goes out.
@@ -422,33 +406,29 @@ struct CrownScene {
         let hc = max(1, vh - apex)
 
         // The front.
-        var a: Double, cyLocal: Double, r0: Double, ra: Double, r: Double
+        let a: Double, cyLocal: Double, r0: Double, r: Double
         if dusk {
             // About a point 0.6 of the head above its own, twice as wide as tall.
             a = 2
             cyLocal = apex - 0.6 * hc
             r0 = 0.6 * hc
-            ra = (vh - cyLocal) / CrownScene.mid
             r = (w * w / (4 * a * a) + 1.6 * hc * 1.6 * hc).squareRoot() / CrownScene.core + 4
         } else {
             // A low dome about a point 0.3 of the head under the horizon.
             a = 2.5
             cyLocal = vh + 0.3 * hc
             r0 = 0.3 * hc
-            ra = (cyLocal - apex) / CrownScene.mid
             r = 1.3 * hc / CrownScene.core + 4
         }
-        r = max(r, ra + 1)
         self.a = a
         cx = Double(v.midX)
         cy = Double(v.minY) + cyLocal
         self.r0 = r0
-        self.ra = ra
         self.r = r
         let frontCy = Double(v.minY) + cyLocal
         let frontAt = { (y: Double) -> Double in
             let need = abs(y - frontCy) / CrownScene.mid
-            return fig.front.at + 0.95 * fig.front.len * fig.frontEase.time(at: (need - r0) / (ra - r0))
+            return fig.front.at + fig.front.len * fig.frontEase.time(at: (need - r0) / (r - r0))
         }
 
         // The spread.
@@ -530,7 +510,6 @@ struct CrownScene {
 
         // The day's lines hand over as the head's front reaches them.
         let shownWords = words.filter { $0.value.height > 0 && $0.value.width > 0 }
-        wordRects = shownWords
         self.words = shownWords.mapValues { frontAt(Double($0.minY) + Double($0.height) * 0.6) }
 
         // The rows change ink one after another, each as the page under it is turned far enough
@@ -538,7 +517,7 @@ struct CrownScene {
         // 60ms from its own moment and never two within 10ms: the wall is shaded to the new
         // look's value before it is crossed, so the rows come back together, in one breath.
         let shownRows = rows.filter { $0.value.height > 0 && $0.value.width > 0 }
-        rowRects = shownRows
+        inkRects = shownWords.merging(shownRows, uniquingKeysWith: { word, _ in word })
         var order = shownRows.map { (key: $0.key, at: when(Double($0.value.midX), Double($0.value.midY), fig.inkAt), y: Double($0.value.minY)) }
         order.sort { $0.at != $1.at ? $0.at < $1.at : $0.y < $1.y }
         var dealt: [String: Double] = [:]
@@ -629,11 +608,15 @@ struct CrownScene {
 
     // MARK: The front
 
-    /// The front's vertical radius at `t`: eased to `ra` by 95% of its span, then on to `r`.
+    /// Ease through the entire sweep so the feather slows all the way to the far edge.
     func frontRadius(_ t: Double) -> Double {
         let u = crownRun(t, fig.front.at, fig.front.len)
-        if u <= 0.95 { return r0 + (ra - r0) * fig.frontEase.at(u / 0.95) }
-        return ra + (r - ra) * (u - 0.95) / 0.05
+        return r0 + (r - r0) * fig.frontEase.at(u)
+    }
+
+    /// The rings already reach into the sky at the first radius. Bring them in over the lead-in.
+    func beltOpacity(_ t: Double) -> Double {
+        crownSmooth(fig.turn, fig.front.at, t)
     }
 
     /// The front's ellipse at `t`, `scale` times its size: beyond it the front has not reached.

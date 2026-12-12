@@ -11,9 +11,10 @@ import { expect } from "@playwright/test";
 
 // presentation::crown: the play's pace and the moment the look turns.
 export const PACE = 3.0;
-export const TURN = 650;
+export const TURN = { dusk: 650, dawn: 300 };
 // presentation::crown's LINGER and each play's linger (ms of the timetable).
-export const LINGER = 1.8;
+export const LINGER = 1.4;
+export const LINGER_RAMP = 200;
 export const LINGER_SPAN = { dusk: [800, 1500], dawn: [400, 1400] };
 // The page's rest is no earlier than this (ms from the tap, by the
 // timetable); the frames a test may ask for end a little before it, where
@@ -37,8 +38,9 @@ export async function holdCrown(page, dir, { date = "2026-03-15" } = {}) {
   await expect(page.locator(".home-vault-stars path").first()).toBeAttached();
   await tap.click();
   await page.evaluate(
-    () =>
+    (turn) =>
       new Promise((resolve) => {
+        window.__crownTurn = turn;
         const ours = (a) => /^crown-/.test(a.animationName || "") || String((a.effect && a.effect.pseudoElement) || "").startsWith("::view-transition");
         const look = () => {
           const all = document.getAnimations().filter(ours);
@@ -64,6 +66,7 @@ export async function holdCrown(page, dir, { date = "2026-03-15" } = {}) {
         };
         look();
       }),
+    TURN[dir],
   );
   expect(await page.evaluate(() => [document.documentElement.getAttribute("data-crown-plain"), document.documentElement.getAttribute("data-crown-early")])).toEqual([null, null]);
 }
@@ -74,14 +77,15 @@ export async function holdCrown(page, dir, { date = "2026-03-15" } = {}) {
 // (both times the pace, which is what the page's own clock runs at).
 export async function seekCrown(page, at) {
   await page.evaluate(
-    ([tap, turn]) => {
+    ([tap, pace]) => {
+      const turn = tap - window.__crownTurn * pace;
       window.__crownHeld.forEach((p) => {
         p.a.currentTime = p.fromTap ? tap : turn;
       });
       // Two frames: the seek is drawn before anyone looks.
       return new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     },
-    [at * PACE, (at - TURN) * PACE],
+    [at * PACE, PACE],
   );
 }
 

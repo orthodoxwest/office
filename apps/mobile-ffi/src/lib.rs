@@ -506,8 +506,8 @@ pub struct CrownPlan {
     /// How many times slower than these figures the play is performed: the apps multiply their
     /// clock by it (`tap_apart` and `rush` stay real ms).
     pub pace: f32,
-    /// The coloured light: through this stretch of the timetable the play's clock runs `linger`
-    /// times slower (every part together); a rushed play drops it.
+    /// During the coloured light the clock gradually slows by a factor of `linger`, then
+    /// returns to its usual pace. A rushed play skips the slowdown.
     pub linger_span: CrownSpan,
     pub linger: f32,
     /// The frieze's own change: dark first at dusk, light last at dawn.
@@ -586,6 +586,18 @@ pub fn first_light_at(ms: f32) -> FirstLightFrame {
         light: ease(180., 520.) * (1. - ease(1270., 1880.)),
         stars: (ms - 310.) / 650.,
     }
+}
+
+/// Timetable position after `dt` milliseconds, with elapsed real time divided by the plan's pace.
+#[uniffi::export]
+pub fn crown_advance(to_dark: bool, start: f32, dt: f32) -> f32 {
+    presentation::crown::crown_play(to_dark).advance(start, dt)
+}
+
+/// Elapsed time between timetable positions. Multiply by the plan's pace for real milliseconds.
+#[uniffi::export]
+pub fn crown_performed(to_dark: bool, start: f32, end: f32) -> f32 {
+    presentation::crown::crown_play(to_dark).performed(start, end)
 }
 
 /// The play for a tap that turns the page dark (dusk) or light (dawn).

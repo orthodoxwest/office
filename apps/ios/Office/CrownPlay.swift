@@ -554,7 +554,7 @@ final class CrownRun {
             new = switched ? beat : 0
             old = switched ? 1 - beat : 1
             if switched {
-                ember = 0.85 * rise.at(crownRun(t, fig.turn + 900, 800)) * (1 - beat)
+                ember = 0.85 * rise.at(crownRun(t, fig.turn + 1250, 800)) * (1 - beat)
             }
         }
         let pressed = fig.crossPress + (1 - fig.crossPress) * CubicEase(0.2, 0.6, 0.35, 1).at(crownRun(real, 0, fig.crossPressLen))
@@ -572,6 +572,13 @@ final class CrownRun {
     // MARK: The picture
 
     func paint(_ ctx: inout GraphicsContext, size: CGSize, t: Double) {
+        // Outside the handover there is no photograph to mask. Draw just the light and stars
+        // without allocating the full-screen layer.
+        guard let oldShot else {
+            if switched { paintEmber(&ctx, t) } else { paintFirstLight(&ctx, t) }
+            paintStars(&ctx, t)
+            return
+        }
         let s = scene
         let whole = CGRect(origin: .zero, size: size)
         let topUp = s.topUp(t)
@@ -579,18 +586,27 @@ final class CrownRun {
         // The page that is leaving, with the first act's light on it, let go of through the
         // front in the head and the spread over the page.
         ctx.drawLayer { old in
-            if let oldShot {
-                old.draw(oldShot, in: whole)
-                if let groundShot {
-                    // Each line's old ink goes at its moment, leaving its ground.
-                    for (key, rect) in s.wordRects.merging(s.rowRects, uniquingKeysWith: { a, _ in a }) {
-                        let gone = s.inkOut(key, t)
-                        guard gone > 0 else { continue }
-                        var g = old
-                        g.clip(to: Path(rect))
-                        g.opacity = gone
-                        g.draw(groundShot, in: whole)
+            old.draw(oldShot, in: whole)
+            if let groundShot {
+                // Only lines still fading need separate draws. All the ones already gone
+                // share one clip and one draw of the ground photograph.
+                var cleared = Path()
+                for (key, rect) in s.inkRects {
+                    let gone = s.inkOut(key, t)
+                    guard gone > 0 else { continue }
+                    if gone >= 1 {
+                        cleared.addRect(rect)
+                        continue
                     }
+                    var g = old
+                    g.clip(to: Path(rect))
+                    g.opacity = gone
+                    g.draw(groundShot, in: whole)
+                }
+                if !cleared.isEmpty {
+                    var g = old
+                    g.clip(to: cleared)
+                    g.draw(groundShot, in: whole)
                 }
             }
             paintBelts(&old, t)
@@ -609,7 +625,7 @@ final class CrownRun {
                 page.draw(mask, in: s.maskRect(sc + (1.3 * s.s1 - sc) * topUp))
             }
             // The frieze is drawn on its own over all of it (below).
-            if switched, oldShot != nil, let frieze {
+            if switched, let frieze {
                 var band = old
                 band.blendMode = .destinationOut
                 band.fill(Path(frieze), with: .color(.black))
@@ -621,7 +637,7 @@ final class CrownRun {
 
         // The frieze is the horizon, and the one thing that holds: the old band stays whole
         // over the turning page until its own span, and gives way to the live one.
-        if switched, let oldShot, let frieze {
+        if switched, let frieze {
             let left = 1 - s.friezeTurn(t)
             if left > 0 {
                 var band = ctx
@@ -706,6 +722,7 @@ final class CrownRun {
     private func paintBelts(_ ctx: inout GraphicsContext, _ t: Double) {
         guard switched else { return }
         var c = ctx
+        c.opacity = scene.beltOpacity(t)
         c.clip(to: scene.vaultPath)
         if !dusk {
             belt(&c, t, scale: 1.5, pigment: fig.skyTeal, alpha: 0.6, ring: [(0, 0.52), (0.6, 0.66), (1, 0.76), (0.4, 0.9), (0, 1)])
@@ -775,10 +792,10 @@ final class CrownRun {
             // The night first lifts to its teal from the horizon, then a rose-lilac, then a peach
             // of red ochre and lime: one wash, three pigments deep, rising, the teal leading. The
             // lime comes last, thin and only low. Both are gone once the plaster has come.
-            let gone = 1 - crownRun(t, f.turn + 1100, 700)
+            let gone = 1 - crownRun(t, f.turn + 1450, 700)
             let rx = scene.washRadius
             let mask: [(Double, Double)] = [(0, 1), (0.3, 0.9), (0.64, 0.45), (1, 0)]
-            let first = CubicEase(0.3, 0, 0.3, 1).at(crownRun(t, 60, 1100))
+            let first = CubicEase(0.3, 0, 0.3, 1).at(crownRun(t, 260, 1100))
             if first * gone > 0 {
                 let box = washBox(1.5 * scene.washHeight, scale: 0.3 + 0.7 * first)
                 let dawn: [Gradient.Stop] = [
@@ -842,7 +859,7 @@ final class CrownRun {
     private func paintEmber(_ ctx: inout GraphicsContext, _ t: Double) {
         let f = fig
         let v = scene.vault
-        let sink = dusk ? CubicEase(0.4, 0, 0.3, 1).at(crownRun(t, f.turn + 1900, 1500)) : CubicEase(0.4, 0, 0.3, 1).at(crownRun(t, f.turn + 900, 1600))
+        let sink = dusk ? CubicEase(0.4, 0, 0.3, 1).at(crownRun(t, f.turn + 1900, 1500)) : CubicEase(0.4, 0, 0.3, 1).at(crownRun(t, f.turn + 1250, 1600))
         guard sink < 1, t > f.front.at else { return }
         let h = 0.22 * v.height * (1 - 0.6 * sink)
         let box = CGRect(x: v.minX, y: v.maxY - h, width: v.width, height: h)

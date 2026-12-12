@@ -988,6 +988,7 @@ mod tests {
         lines.push(format!("var TAP_APART = {};", crown::TAP_APART));
         lines.push(format!("var PACE = {};", crown::PACE));
         lines.push(format!("var LINGER = {};", crown::LINGER));
+        lines.push(format!("var LINGER_RAMP = {};", crown::LINGER_RAMP));
         lines.push(format!("var RUSH = {};", crown::RUSH));
         for line in &lines {
             assert!(js.contains(line), "app.js lacks {line:?}");
@@ -1034,7 +1035,7 @@ mod tests {
             ));
         }
         rules.push(format!("--crown-veil-far: {};", crown::VEIL_FAR));
-        rules.push(format!("animation-timing-function: {};\n  }}\n  95% {{", bez(crown::FRONT_EASE)));
+        rules.push(format!("animation-timing-function: {};\n  }}\n  100% {{", bez(crown::FRONT_EASE)));
         rules.push(format!("animation: crown-kindle calc({}ms * var(--crown-kp))", crown::STAR_KINDLE));
         rules.push(format!("animation: crown-snuff calc({}ms * var(--crown-kp))", crown::STAR_SNUFF));
         rules.push(format!("55% {{ opacity: 1; transform: scale({}); }}", crown::STAR_OVER));

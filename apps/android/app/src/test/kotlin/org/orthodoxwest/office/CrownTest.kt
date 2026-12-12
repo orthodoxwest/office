@@ -123,10 +123,10 @@ class CrownTest {
     fun theClockLingersAsTheSharedRuleDoes() {
         val dusk = crownPlan(true)
         val dawn = crownPlan(false)
-        assertEquals(911.111f, dusk.advance(0f, 1000f), 0.01f)
-        assertEquals(5600f, dusk.performed(0f, 4400f), 0.01f)
-        assertEquals(5120f, dawn.performed(0f, 4000f), 0.01f)
-        assertEquals(2460f, dawn.advance(500f, 3000f), 0.01f)
+        assertEquals(970.8204f, dusk.advance(0f, 1000f), 0.01f)
+        assertEquals(4670f, dusk.performed(0f, dusk.end.toFloat()), 0.01f)
+        assertEquals(4230f, dawn.performed(0f, dawn.end.toFloat()), 0.01f)
+        assertEquals(3030f, dawn.advance(500f, 3000f), 0.01f)
         assertEquals(300f, dawn.advance(300f, -5f), 0.01f)
         for (t in listOf(0f, 350f, 900f, 1700f, 2600f)) {
             assertEquals(t, dusk.advance(0f, dusk.performed(0f, t)), 0.01f)
@@ -148,14 +148,14 @@ class CrownTest {
         assertEquals("took the plain change: ${stage.crown.plainBecause}", 0, stage.plain)
         // The play's frames at the web strip's moments (ms of the timetable from the tap), the
         // last after the ending beat's last star.
+        val end = stage.crown.play!!.sums.end
         var at = 1200L
         shoot("crown-dusk-1200")
-        for (next in listOf(1700L, 2200L, 2700L, 3200L, 3700L, 4400L)) {
+        for (next in listOf(1700L, 2200L, 2700L, 3200L, 3700L, 4150L)) {
             advance(played(next - at, at))
             at = next
             shoot("crown-dusk-$next")
         }
-        val end = stage.crown.play!!.sums.end
         advance(played(end.toLong() - at, at) + 1500)
         compose.waitForIdle()
         assertFalse(stage.crown.playing)
@@ -175,14 +175,14 @@ class CrownTest {
         assertEquals("took the plain change: ${stage.crown.plainBecause}", 0, stage.plain)
         // Nave on a light phone is the device's look: shown as Default from the turn.
         assertEquals(ThemeChoice.DEFAULT, stage.theme)
+        val end = stage.crown.play!!.sums.end
         var at = 1000L
         shoot("crown-dawn-1000")
-        for (next in listOf(1500L, 2000L, 2500L, 3000L, 3500L, 4000L)) {
+        for (next in listOf(1500L, 2000L, 2500L, 3000L, 3500L, 3750L)) {
             advance(played(next - at, at, dark = false))
             at = next
             shoot("crown-dawn-$next")
         }
-        val end = stage.crown.play!!.sums.end
         advance(played(end.toLong() - at, at, dark = false) + 1500)
         compose.waitForIdle()
         assertFalse(stage.crown.playing)
@@ -203,9 +203,16 @@ class CrownTest {
         val turn = played(crownPlan(dark).turn.toLong(), dark = dark)
         advance(turn - 64)
         var at = turn - 64
+        val sums = stage.crown.play!!.sums
+        fun radius(share: Float) = sums.frontRadius(sums.frontAt0 + share * sums.frontLen)
+        // No pause at 95% followed by a quick jump to the far edge.
+        assertTrue(radius(1f) - radius(0.95f) < radius(0.95f) - radius(0.9f))
         var changing = 0
         while (at < turn + 200) {
+            val before = stage.crown.t
+            val clearing = stage.crown.play?.let { it.capturing && !it.turned } == true
             advance(16)
+            if (clearing) assertTrue("clock held at $at ms during capture", stage.crown.t > before)
             at += 16
             val crown = stage.crown
             val p = crown.play ?: break

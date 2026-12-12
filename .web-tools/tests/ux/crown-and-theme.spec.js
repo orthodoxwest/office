@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import { expect, test } from "@playwright/test";
-import { LAST as CROWN_LAST, LINGER, LINGER_SPAN, PACE as CROWN_PACE, centile, contrast, holdCrown, lumas, mean, pixels, seekCrown } from "../crown-play.js";
+import { LAST as CROWN_LAST, LINGER, LINGER_RAMP, LINGER_SPAN, PACE as CROWN_PACE, centile, contrast, holdCrown, lumas, mean, pixels, seekCrown } from "../crown-play.js";
 import { testDate, openDatedPage, choosePreference } from "../helpers.js";
 
 test("forced colours drop the wall for the system canvas", async ({ page }) => {
@@ -203,8 +203,6 @@ for (const dir of ["dusk", "dawn"]) {
     const [x, y] = await crownPoint(page);
     const [a, len] = LINGER_SPAN[dir];
     const slow = Math.round(1000 / LINGER) / 1000;
-    // Real ms from the tap to timetable moment t.
-    const real = (t) => CROWN_PACE * (t + Math.max(0, Math.min(t, a + len) - a) * (LINGER - 1));
     const state = () => page.evaluate(() => {
       const anims = document.getAnimations()
         .filter((an) => (an.animationName || "").startsWith("crown-") || String(an.effect?.pseudoElement || "").startsWith("::view-transition"))
@@ -214,30 +212,19 @@ for (const dir of ["dusk", "dawn"]) {
         rates: [...new Set(anims.map((an) => Math.round(an.playbackRate * 1000) / 1000))],
       };
     });
-    const t0 = Date.now();
     await page.mouse.click(x, y);
-    const at = async (t) => page.waitForTimeout(Math.max(0, real(t) - (Date.now() - t0)));
     await crownPlayed(page);
-    // The play's clock stands still while the browser makes its stills at the
-    // turn (650ms), longer in WebKit under load. Dawn's linger starts before
-    // the turn (400ms) and dusk's after it (800ms), so timing the rest of the
-    // linger and the play's end starts once the transition's own parts are up
-    // and every part is running at the linger's rate together.
-    await at(a);
-    const mark = Math.max(a, 650);
-    const postLinger = real(a + len) - real(mark);
-    if (a < 650) {
-      await expect.poll(() => state().then((s) => s.rates), { timeout: real(650) - real(a) + 8000, intervals: [100] }).toEqual([slow]);
-    }
+    // Both directions ease into the linger after the stills are made.
+    // Each ramp takes the mean of the ordinary and slow durations.
+    const plateau = CROWN_PACE * (len - 2 * LINGER_RAMP) * LINGER;
+    const ramp = CROWN_PACE * LINGER_RAMP * (1 + LINGER) / 2;
     await expect.poll(state, { timeout: 20_000, intervals: [100] }).toEqual({ vt: true, rates: [slow] });
     const lingering = Date.now();
-    await expect.poll(() => state().then((s) => s.rates), { timeout: postLinger + 6000, intervals: [100] }).toEqual([1]);
-    // It held for its post-turn length, not a moment.
-    expect(Date.now() - lingering).toBeGreaterThan(postLinger * 0.75);
+    await expect.poll(() => state().then((s) => s.rates), { timeout: plateau + ramp + 6000, intervals: [100] }).toEqual([1]);
+    expect(Date.now() - lingering).toBeGreaterThan((plateau + ramp) * 0.75);
     await crownAtRest(page);
-    // The page's own end kept time with its parts: from the post-turn mark, no
-    // later than the rest of the play and a margin.
-    expect(Date.now() - lingering).toBeLessThan(real(dark ? 4400 + 100 : 4000 + 100) - real(mark) + 4000);
+    const remaining = (dark ? 4150 : 3750) + 100 - (a + len);
+    expect(Date.now() - lingering).toBeLessThan(plateau + ramp + CROWN_PACE * remaining + 4000);
   });
 }
 
@@ -439,11 +426,16 @@ for (const dir of ["dusk", "dawn"]) {
       wall: { x: 0, y: H - 26, width: W, height: 22 },
       card: { x: hero.x + hero.width * 0.1, y: under, width: hero.width * 0.8, height: H - 30 - under },
     };
-    const series = { arch: [], wall: [], card: [] }, ink = [];
-    for (let at = 700; at <= CROWN_LAST[dir]; at += 50) {
+    // Dawn's first glow is concentrated just above the frieze. Averaging
+    // it into the whole arch hides a dip as the daylight overtakes it.
+    const horizon = { x: frieze.x + frieze.width / 2 - 25, y: Math.floor(frieze.y) - 5, width: 50, height: 5 };
+    const series = { arch: [], wall: [], card: [] }, ink = [], firstLight = [];
+    for (let at = dir === "dawn" ? 350 : 700; at <= CROWN_LAST[dir]; at += 50) {
       await seekCrown(page, at);
       const img = pixels(await page.screenshot());
       const scale = img.width / W;
+      if (dir === "dawn" && at <= 1250) firstLight.push(mean(lumas(img, horizon, scale)));
+      if (at < 700) continue;
       series.arch.push(mean(lumas(img, boxes.arch, scale)));
       series.wall.push(mean(lumas(img, boxes.wall, scale)));
       const card = lumas(img, boxes.card, scale), ground = centile(card, 0.5);
@@ -454,7 +446,7 @@ for (const dir of ["dusk", "dawn"]) {
     }
     // (Kept with the run: the same figures every time.)
     const kept = testInfo.outputPath("crown-light.json");
-    fs.writeFileSync(kept, JSON.stringify({ series, ink }));
+    fs.writeFileSync(kept, JSON.stringify({ series, ink, firstLight }));
     await testInfo.attach("crown-light.json", { path: kept, contentType: "application/json" });
     // Every figure is measured before any is judged, and all of them are
     // named in a failure, so one run says how far each place stands from
@@ -462,6 +454,13 @@ for (const dir of ["dusk", "dawn"]) {
     const sign = dir === "dusk" ? -1 : 1;
     const bounds = (testInfo.project.name.includes("webkit") ? CROWN_LIGHT_WEBKIT : CROWN_LIGHT)[dir];
     const figures = {}, over = [];
+    if (dir === "dawn") {
+      const back = Math.max(...firstLight.map((v, i) => Math.max(...firstLight.slice(0, i + 1)) - v));
+      const travel = firstLight.at(-1) - firstLight[0];
+      figures.firstLight = { back, travel };
+      if (back > 1.5) over.push("the first glow recedes");
+      if (!(travel > 40)) over.push("the first glow falls short");
+    }
     for (const [name, values] of Object.entries(series)) {
       let far = values[0], back = 0, step = 0, kick = 0;
       values.forEach((v, i) => {

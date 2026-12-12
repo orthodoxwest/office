@@ -15481,7 +15481,7 @@ body.page-home::before {
      beat (the page still, a held breath, then one thing: the last star,
      or the morning star going out as the cross turns red).
    - The change of theme itself is a same-document view transition, begun
-     650ms after the tap. The old page is a still. Over it lie, each in a
+     at the turn. The old page is a still. Over it lie, each in a
      group of its own: the vault (the head's new ground inside the inner
      lining, let in through a mask whose front crosses the head), the day's
      words and the page's rows (each dipped once, old ink out and then new
@@ -15617,6 +15617,8 @@ body.page-home::before {
 
 .page-home .home-hero.crown-new .home-back {
   display: block;
+  /* The rings grow beyond the window, without growing the scroll area. */
+  overflow: clip;
 }
 
 /* Dusk: the plaster still lit takes a trace of the afterglow as the night
@@ -15638,27 +15640,27 @@ body.page-home::before {
    band of rose-lilac (the Belt of Venus over the earth's shadow at dusk;
    the first rose over the night at dawn), and at dawn a wider one of the
    night's teal lifted ahead of that: the front is three pigments deep, not
-   a fog between cream and navy. Each is a wash on the old ground's
-   stand-in, shown through a ring that moves as the front does (the same
-   ellipse, 1.22 and 1.5 times its size; the figures are the glass's, so the
-   niche's zoom is taken off). */
+   a fog between cream and navy. Draw each soft ring once, then stretch it
+   about the front's centre. app.js gives the radii in units of the ring's
+   128px radius, with the niche's zoom already taken off. */
 .page-home .home-hero.crown-new .home-back::before,
 .page-home .home-hero.crown-new .home-back::after {
   content: "";
   position: absolute;
-  inset: 0;
+  left: calc(var(--crown-cx) / var(--niche-zoom, 1) - 128px);
+  top: calc(var(--crown-cy) / var(--niche-zoom, 1) - 128px);
+  width: 256px;
+  height: 256px;
   --crown-belt: 1.22;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-image: radial-gradient(closest-side, transparent 60%, rgba(0, 0, 0, 0.5) 69%, #000 79%, rgba(0, 0, 0, 0.45) 90%, transparent 100%);
-  mask-image: radial-gradient(closest-side, transparent 60%, rgba(0, 0, 0, 0.5) 69%, #000 79%, rgba(0, 0, 0, 0.45) 90%, transparent 100%);
-  -webkit-mask-size: 0 0;
-  mask-size: 0 0;
-  animation: crown-belt calc(var(--crown-front-dur) * 1ms * var(--crown-kp)) linear calc((var(--crown-front-at)) * 1ms * var(--crown-kp)) both;
+  --crown-lead: calc(var(--crown-front-at) * 1ms * var(--crown-kp));
+  animation:
+    crown-belt-in var(--crown-lead) cubic-bezier(0.333333, 0, 0.666667, 1) both,
+    crown-belt calc(var(--crown-front-dur) * 1ms * var(--crown-kp)) linear var(--crown-lead) both;
 }
 
 .page-home .home-hero.crown-new .home-back::after {
-  background: rgba(var(--crown-rose-lilac), 0.62);
+  opacity: 0.62;
+  background: radial-gradient(closest-side, transparent 60%, rgba(var(--crown-rose-lilac), 0.5) 69%, rgb(var(--crown-rose-lilac)) 79%, rgba(var(--crown-rose-lilac), 0.45) 90%, transparent 100%);
 }
 
 .page-home .home-hero.crown-dusk.crown-new .home-back::before {
@@ -15667,35 +15669,27 @@ body.page-home::before {
 
 .page-home .home-hero.crown-dawn.crown-new .home-back::before {
   --crown-belt: 1.5;
-  background: rgba(var(--crown-teal), 0.6);
-  -webkit-mask-image: radial-gradient(closest-side, transparent 52%, rgba(0, 0, 0, 0.6) 66%, #000 76%, rgba(0, 0, 0, 0.4) 90%, transparent 100%);
-  mask-image: radial-gradient(closest-side, transparent 52%, rgba(0, 0, 0, 0.6) 66%, #000 76%, rgba(0, 0, 0, 0.4) 90%, transparent 100%);
+  opacity: 0.6;
+  background: radial-gradient(closest-side, transparent 52%, rgba(var(--crown-teal), 0.6) 66%, rgb(var(--crown-teal)) 76%, rgba(var(--crown-teal), 0.4) 90%, transparent 100%);
 }
 
 .page-home .home-hero.crown-dawn.crown-new .home-back::after {
-  background: rgba(var(--crown-rose-lilac), 0.5);
+  opacity: 0.5;
+}
+
+/* The rings reach past the front even at its first size. Let them appear
+   during its lead-in so they don't flash into view at the turn. */
+@keyframes crown-belt-in {
+  from { opacity: 0; }
 }
 
 @keyframes crown-belt {
   0% {
-    -webkit-mask-size: calc(2 * var(--crown-a) * var(--crown-r0) * var(--crown-belt) / var(--niche-zoom, 1)) calc(2 * var(--crown-r0) * var(--crown-belt) / var(--niche-zoom, 1));
-    mask-size: calc(2 * var(--crown-a) * var(--crown-r0) * var(--crown-belt) / var(--niche-zoom, 1)) calc(2 * var(--crown-r0) * var(--crown-belt) / var(--niche-zoom, 1));
-    -webkit-mask-position: calc((var(--crown-cx) - var(--crown-a) * var(--crown-r0) * var(--crown-belt)) / var(--niche-zoom, 1)) calc((var(--crown-cy) - var(--crown-r0) * var(--crown-belt)) / var(--niche-zoom, 1));
-    mask-position: calc((var(--crown-cx) - var(--crown-a) * var(--crown-r0) * var(--crown-belt)) / var(--niche-zoom, 1)) calc((var(--crown-cy) - var(--crown-r0) * var(--crown-belt)) / var(--niche-zoom, 1));
+    transform: scale(calc(var(--crown-a) * var(--crown-br0) * var(--crown-belt)), calc(var(--crown-br0) * var(--crown-belt)));
     animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1);
   }
-  95% {
-    -webkit-mask-size: calc(2 * var(--crown-a) * var(--crown-ra) * var(--crown-belt) / var(--niche-zoom, 1)) calc(2 * var(--crown-ra) * var(--crown-belt) / var(--niche-zoom, 1));
-    mask-size: calc(2 * var(--crown-a) * var(--crown-ra) * var(--crown-belt) / var(--niche-zoom, 1)) calc(2 * var(--crown-ra) * var(--crown-belt) / var(--niche-zoom, 1));
-    -webkit-mask-position: calc((var(--crown-cx) - var(--crown-a) * var(--crown-ra) * var(--crown-belt)) / var(--niche-zoom, 1)) calc((var(--crown-cy) - var(--crown-ra) * var(--crown-belt)) / var(--niche-zoom, 1));
-    mask-position: calc((var(--crown-cx) - var(--crown-a) * var(--crown-ra) * var(--crown-belt)) / var(--niche-zoom, 1)) calc((var(--crown-cy) - var(--crown-ra) * var(--crown-belt)) / var(--niche-zoom, 1));
-    animation-timing-function: linear;
-  }
   100% {
-    -webkit-mask-size: calc(2 * var(--crown-a) * var(--crown-r) * var(--crown-belt) / var(--niche-zoom, 1)) calc(2 * var(--crown-r) * var(--crown-belt) / var(--niche-zoom, 1));
-    mask-size: calc(2 * var(--crown-a) * var(--crown-r) * var(--crown-belt) / var(--niche-zoom, 1)) calc(2 * var(--crown-r) * var(--crown-belt) / var(--niche-zoom, 1));
-    -webkit-mask-position: calc((var(--crown-cx) - var(--crown-a) * var(--crown-r) * var(--crown-belt)) / var(--niche-zoom, 1)) calc((var(--crown-cy) - var(--crown-r) * var(--crown-belt)) / var(--niche-zoom, 1));
-    mask-position: calc((var(--crown-cx) - var(--crown-a) * var(--crown-r) * var(--crown-belt)) / var(--niche-zoom, 1)) calc((var(--crown-cy) - var(--crown-r) * var(--crown-belt)) / var(--niche-zoom, 1));
+    transform: scale(calc(var(--crown-a) * var(--crown-br) * var(--crown-belt)), calc(var(--crown-br) * var(--crown-belt)));
   }
 }
 
@@ -15876,7 +15870,7 @@ body.season-passiontide .crown-cross-ember {
    morning star, it turns from gold to its red. */
 .page-home .home-hero.crown-dawn.crown-new .crown-cross-ember {
   animation:
-    crown-ember-in calc(800ms * var(--crown-kp)) cubic-bezier(0.3, 0, 0.3, 1) calc(900ms * var(--crown-kp)) both,
+    crown-ember-in calc(800ms * var(--crown-kp)) cubic-bezier(0.3, 0, 0.3, 1) calc(1250ms * var(--crown-kp)) both,
     crown-gone calc(600ms * var(--crown-kp)) cubic-bezier(0.4, 0, 0.4, 1) calc(var(--crown-beat, 3400) * 1ms * var(--crown-kp)) forwards;
 }
 
@@ -15980,7 +15974,9 @@ body.season-passiontide .crown-cross-ember {
    rose-lilac, then a peach of red ochre and lime (one wash, three pigments
    deep, rising: the teal leads). No white: the lime comes last, thin, and
    only low, and the plaster that follows it is itself under a warm shade
-   (below). */
+   (below). Start at the end of the cross's glint, so the browser takes
+   its stills before the glow has risen. The peach is still brightening
+   when the new plaster arrives, keeping the horizon from dimming. */
 .page-home .home-glow::before {
   z-index: 1;
 }
@@ -16007,7 +16003,7 @@ body.season-passiontide .crown-cross-ember {
     rgba(var(--crown-teal), 0) 100%);
   -webkit-mask: radial-gradient(ellipse calc(var(--crown-wash-rx, 48%) * 1.3) 100% at 50% 100%, #000 0, rgba(0, 0, 0, 0.9) 30%, rgba(0, 0, 0, 0.45) 64%, transparent 100%);
   mask: radial-gradient(ellipse calc(var(--crown-wash-rx, 48%) * 1.3) 100% at 50% 100%, #000 0, rgba(0, 0, 0, 0.9) 30%, rgba(0, 0, 0, 0.45) 64%, transparent 100%);
-  animation: crown-rise calc(1100ms * var(--crown-kp)) cubic-bezier(0.3, 0, 0.3, 1) calc(60ms * var(--crown-kp)) both;
+  animation: crown-rise calc(1100ms * var(--crown-kp)) cubic-bezier(0.3, 0, 0.3, 1) calc(260ms * var(--crown-kp)) both;
 }
 
 .page-home .home-hero.crown-dawn .home-glow::before {
@@ -16023,14 +16019,14 @@ body.season-passiontide .crown-cross-ember {
 
 .page-home .home-hero.crown-dawn.crown-new .home-glow::after {
   animation:
-    crown-rise calc(1100ms * var(--crown-kp)) cubic-bezier(0.3, 0, 0.3, 1) calc(60ms * var(--crown-kp)) both,
-    crown-gone calc(700ms * var(--crown-kp)) linear calc(1100ms * var(--crown-kp)) forwards;
+    crown-rise calc(1100ms * var(--crown-kp)) cubic-bezier(0.3, 0, 0.3, 1) calc(260ms * var(--crown-kp)) both,
+    crown-gone calc(700ms * var(--crown-kp)) linear calc(1450ms * var(--crown-kp)) forwards;
 }
 
 .page-home .home-hero.crown-dawn.crown-new .home-glow::before {
   animation:
     crown-rise calc(900ms * var(--crown-kp)) cubic-bezier(0.3, 0, 0.3, 1) calc(700ms * var(--crown-kp)) both,
-    crown-gone calc(700ms * var(--crown-kp)) linear calc(1100ms * var(--crown-kp)) forwards;
+    crown-gone calc(700ms * var(--crown-kp)) linear calc(1450ms * var(--crown-kp)) forwards;
 }
 
 @keyframes crown-rise {
@@ -16073,7 +16069,7 @@ body.season-passiontide .crown-cross-ember {
 
 .page-home .home-hero.crown-dawn.crown-new .home-vault-light {
   background: linear-gradient(0deg, rgba(var(--crown-ochre), 0.2) 0, rgba(var(--crown-ochre), 0.08) 50%, rgba(var(--crown-ochre), 0) 100%);
-  animation: crown-sink calc(1600ms * var(--crown-kp)) cubic-bezier(0.4, 0, 0.3, 1) calc(900ms * var(--crown-kp)) both;
+  animation: crown-sink calc(1600ms * var(--crown-kp)) cubic-bezier(0.4, 0, 0.3, 1) calc(1250ms * var(--crown-kp)) both;
 }
 
 /* Dawn's plaster does not arrive white. It comes up under a warm shade,
@@ -16288,13 +16284,6 @@ body.season-passiontide .crown-cross-ember {
     mask-position: calc(var(--crown-cx) - var(--crown-a) * var(--crown-r0)) calc(var(--crown-cy) - var(--crown-r0));
     animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1);
   }
-  95% {
-    -webkit-mask-size: calc(2 * var(--crown-a) * var(--crown-ra)) calc(2 * var(--crown-ra));
-    mask-size: calc(2 * var(--crown-a) * var(--crown-ra)) calc(2 * var(--crown-ra));
-    -webkit-mask-position: calc(var(--crown-cx) - var(--crown-a) * var(--crown-ra)) calc(var(--crown-cy) - var(--crown-ra));
-    mask-position: calc(var(--crown-cx) - var(--crown-a) * var(--crown-ra)) calc(var(--crown-cy) - var(--crown-ra));
-    animation-timing-function: linear;
-  }
   100% {
     -webkit-mask-size: calc(2 * var(--crown-a) * var(--crown-r)) calc(2 * var(--crown-r));
     mask-size: calc(2 * var(--crown-a) * var(--crown-r)) calc(2 * var(--crown-r));
@@ -16480,12 +16469,10 @@ body.season-passiontide .crown-cross-ember {
   /* Nothing of the new page shows before its turn. */
   -webkit-mask-size: 0 0;
   mask-size: 0 0;
-  /* The opacity is the light and runs on the compositor; the shape only
-     says where it is furthest along, and is moved six times between each
-     pair of its nine sizes (about 53 a second), so no stair is more than a
-     few levels. */
+  /* Interpolate the nine sizes as app.js does for the ink changes. Steps
+     held the edge in place for up to 61ms at the slower pace. */
   animation:
-    crown-spread calc(var(--crown-shape-dur) * 1ms * var(--crown-kp)) steps(12, end) calc(var(--crown-spread-at) * 1ms * var(--crown-kp)) forwards,
+    crown-spread calc(var(--crown-shape-dur) * 1ms * var(--crown-kp)) linear calc(var(--crown-spread-at) * 1ms * var(--crown-kp)) forwards,
     crown-glow-in calc(var(--crown-glow-dur) * 1ms * var(--crown-kp)) var(--crown-glow-ease) calc(var(--crown-spread-at) * 1ms * var(--crown-kp)) both;
 }
 
@@ -16629,11 +16616,13 @@ body.season-passiontide .crown-cross-ember {
   inset: 0;
   pointer-events: none;
   --crown-veil-c: rgb(var(--crown-veil-ink));
-  background: radial-gradient(ellipse calc(var(--crown-aw, 360px) * 1.5) calc(var(--crown-aw, 360px) * 1.9) at var(--crown-ax, 50%) var(--crown-ys, 30%),
-    var(--crown-veil-c) 0,
-    color-mix(in srgb, var(--crown-veil-c) 94%, transparent) 28%,
-    color-mix(in srgb, var(--crown-veil-c) 82%, transparent) 58%,
-    color-mix(in srgb, var(--crown-veil-c) calc(var(--crown-veil-far) * 100%), transparent) 100%);
+  /* Only the solid colour changes. Keep the falloff fixed so the browser
+     can reuse the same full-screen gradient throughout the play. */
+  background-color: var(--crown-veil-c);
+  --crown-falloff: radial-gradient(ellipse calc(var(--crown-aw, 360px) * 1.5) calc(var(--crown-aw, 360px) * 1.9) at var(--crown-ax, 50%) var(--crown-ys, 30%),
+    #000 0, rgba(0, 0, 0, 0.94) 28%, rgba(0, 0, 0, 0.82) 58%, rgba(0, 0, 0, var(--crown-veil-far)) 100%);
+  -webkit-mask-image: var(--crown-falloff);
+  mask-image: var(--crown-falloff);
 }
 
 :root { --crown-veil-far: 0.7; }
@@ -16675,7 +16664,7 @@ body.season-passiontide .crown-cross-ember {
   -webkit-mask-size: 0 0;
   mask-size: 0 0;
   animation:
-    crown-veil-spread calc(var(--crown-vshape-dur) * 1ms * var(--crown-kp)) steps(12, end) calc(var(--crown-spread-at) * 1ms * var(--crown-kp)) forwards,
+    crown-veil-spread calc(var(--crown-vshape-dur) * 1ms * var(--crown-kp)) linear calc(var(--crown-spread-at) * 1ms * var(--crown-kp)) forwards,
     crown-veil-dusk calc(var(--crown-veil-dur) * 1ms * var(--crown-kp)) linear calc(var(--crown-veil-at) * 1ms * var(--crown-kp)) both;
 }
 

@@ -1208,6 +1208,16 @@ final class CrownTests: XCTestCase {
             XCTAssertEqual(s.friezeTurn(fig.frieze.at), 0)
             XCTAssertEqual(s.friezeTurn(fig.frieze.end), 1)
             XCTAssertLessThanOrEqual(fig.frieze.end, s.settle)
+            // The rings fade up before the front moves. Its last 5% keeps slowing down.
+            XCTAssertEqual(s.beltOpacity(fig.turn), 0)
+            XCTAssertEqual(s.beltOpacity((fig.turn + fig.front.at) / 2), 0.5, accuracy: 1e-6)
+            XCTAssertEqual(s.beltOpacity(fig.front.at), 1)
+            let earlier = s.frontRadius(fig.front.at + 0.90 * fig.front.len)
+            let late = s.frontRadius(fig.front.at + 0.95 * fig.front.len)
+            XCTAssertLessThan(s.frontRadius(fig.front.end) - late, late - earlier)
+            let elapsed = crownPerformed(toDark: dusk, start: 0, end: Float(s.end))
+            XCTAssertTrue((10_000...15_000).contains(Double(elapsed) * fig.pace))
+            XCTAssertEqual(fig.advance(0, by: Double(elapsed)), s.end, accuracy: 0.01)
             // The front has turned the whole head by its end.
             XCTAssertEqual(s.frontAlpha(CGPoint(x: card.midX, y: card.minY + 40), fig.front.end), 1)
             XCTAssertEqual(s.frontAlpha(CGPoint(x: card.midX, y: card.minY + band - 4), fig.front.end), 1)

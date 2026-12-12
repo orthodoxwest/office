@@ -115,19 +115,19 @@ pub struct CrownPlay {
     pub glow_ease: Ease,
     /// The coloured light: the stretch of the timetable where the sky is between its looks
     /// (dusk's afterglow under the coming night, dawn's teal, rose and peach). The play's clock
-    /// runs [`LINGER`] times slower through it, every part of the play together, so the colours
-    /// are there to be looked at; outside it the play keeps its pace.
+    /// slows to [`LINGER`] times its usual duration and returns to its pace gradually, every
+    /// part of the play together.
     pub linger: Span,
 }
 
-/// Nave to Apse: about seventeen seconds on the glass, a sunset to be watched.
+/// Nave to Apse: about fourteen seconds on the glass, a sunset to be watched.
 pub const DUSK: CrownPlay = CrownPlay {
     turn: 650,
     front: Span { at: 800, len: 1900 },
     spread: Span { at: 1100, len: 2300 },
     veil: (1100, 3400),
     frieze: Span { at: 700, len: 1500 },
-    end: 4400,
+    end: 4150,
     veil_warm: [240, 204, 160],
     veil_ink: [92, 102, 140],
     veil_peak: 0.78,
@@ -140,14 +140,16 @@ pub const DUSK: CrownPlay = CrownPlay {
     linger: Span { at: 800, len: 1500 },
 };
 
-/// Apse to Nave: about fifteen seconds.
+/// Apse to Nave: about thirteen seconds.
 pub const DAWN: CrownPlay = CrownPlay {
-    turn: 650,
+    // Capture the page as the cross finishes its catch of light. At 650 the
+    // horizon was already climbing and stood still through the capture.
+    turn: 300,
     front: Span { at: 800, len: 1700 },
     spread: Span { at: 1000, len: 2000 },
     veil: (1000, 3000),
     frieze: Span { at: 2000, len: 1000 },
-    end: 4000,
+    end: 3750,
     veil_warm: [246, 214, 182],
     veil_ink: [214, 158, 164],
     veil_peak: 0.7,
@@ -161,35 +163,62 @@ pub const DAWN: CrownPlay = CrownPlay {
 };
 
 impl CrownPlay {
-    /// The play's clock after `dt` ms of its own pace from timetable moment `from`: slowed
-    /// [`LINGER`] times through [`CrownPlay::linger`]. (Multiply real ms by `1 / PACE` first.)
+    /// Extra time spent by this point in the timetable. The duration of each millisecond
+    /// rises linearly into the linger and falls away symmetrically, so its integral has
+    /// quadratic ends. The clock's speed is continuous at all four joins.
+    fn extra_time(&self, at: f32) -> f32 {
+        let len = self.linger.len as f32;
+        let ramp = LINGER_RAMP as f32;
+        let x = (at - self.linger.at as f32).clamp(0.0, len);
+        let area = if x < ramp {
+            x * x / (2.0 * ramp)
+        } else if x > len - ramp {
+            len - ramp - (len - x).powi(2) / (2.0 * ramp)
+        } else {
+            x - ramp / 2.0
+        };
+        area * (LINGER - 1.0)
+    }
+
+    /// The play's clock after `dt` ms of its own pace from timetable moment `from`.
+    /// Divide real ms by [`PACE`] first.
     pub fn advance(&self, from: f32, dt: f32) -> f32 {
-        let (a, b) = (self.linger.at as f32, (self.linger.at + self.linger.len) as f32);
-        let (mut at, mut dt) = (from, dt.max(0.0));
-        if at < a {
-            let d = dt.min(a - at);
-            at += d;
-            dt -= d;
+        if dt <= 0.0 {
+            return from;
         }
-        if at < b && dt > 0.0 {
-            let d = dt.min((b - at) * LINGER);
-            at += d / LINGER;
-            dt -= d;
+        let a = self.linger.at as f32;
+        let b = a + self.linger.len as f32;
+        let elapsed = from + self.extra_time(from) + dt;
+        let extra = self.extra_time(b);
+        let ramp = LINGER_RAMP as f32;
+        let edge = ramp * (1.0 + LINGER) / 2.0;
+        // Solve t = x + (LINGER - 1) x² / (2 ramp) from the nearer end.
+        // Rationalizing the root keeps the result precise even for a fraction of a frame.
+        let invert = |t: f32| 2.0 * t / (1.0 + (1.0 + 2.0 * (LINGER - 1.0) * t / ramp).sqrt());
+        if elapsed <= a {
+            elapsed
+        } else if elapsed < a + edge {
+            a + invert(elapsed - a)
+        } else if elapsed >= b + extra {
+            elapsed - extra
+        } else if elapsed > b + extra - edge {
+            b - invert(b + extra - elapsed)
+        } else {
+            a + ramp + (elapsed - a - edge) / LINGER
         }
-        at + dt
     }
 
     /// How long, at the play's own pace (times [`PACE`] for ms on the glass), the timetable takes
     /// from `from` to `to`: the inverse of [`CrownPlay::advance`].
     pub fn performed(&self, from: f32, to: f32) -> f32 {
-        let (a, b) = (self.linger.at as f32, (self.linger.at + self.linger.len) as f32);
-        let held = (to.min(b) - from.max(a)).max(0.0);
-        (to - from) + held * (LINGER - 1.0)
+        (to - from) + (self.extra_time(to) - self.extra_time(from))
     }
 }
 
-/// How many times slower the play's clock runs through its [`CrownPlay::linger`].
-pub const LINGER: f32 = 1.8;
+/// Duration multiplier at the slowest point of [`CrownPlay::linger`].
+pub const LINGER: f32 = 1.4;
+/// Timetable milliseconds spent easing in and out, inside each end of the linger.
+pub const LINGER_RAMP: u32 = 200;
 
 /// The play for a tap that turns the page dark (dusk) or light (dawn).
 pub fn crown_play(to_dark: bool) -> CrownPlay {
@@ -286,7 +315,7 @@ pub const DAWN_STAR_LINGER: u32 = 250;
 /// then one thing happens, in [`BEAT_LEN`]: at dusk the cross lets its ember gold go to the
 /// night's leaf as the last, faintest star kindles; at dawn the morning star goes out and the
 /// cross turns from gold to its red. The phones mark it with a soft tick, the tap's answer.
-pub const BEAT_HOLD: u32 = 370;
+pub const BEAT_HOLD: u32 = 120;
 pub const BEAT_LEN: u32 = 600;
 /// A second tap on the cross while the page is turning is kept, once, and plays the way back at
 /// the settle; a tap closer than this to the last (ms) is the same tap's flurry, not a change of
@@ -331,12 +360,45 @@ mod tests {
     }
 
     #[test]
+    fn the_linger_changes_speed_continuously_and_keeps_one_clock() {
+        for play in [DUSK, DAWN] {
+            let a = play.linger.at as f32;
+            let b = a + play.linger.len as f32;
+            let ramp = LINGER_RAMP as f32;
+            assert!(2.0 * ramp < b - a);
+            for (at, rate) in [
+                (a, 1.0),
+                (a + ramp / 2.0, (1.0 + LINGER) / 2.0),
+                (a + ramp, LINGER),
+                (b - ramp, LINGER),
+                (b - ramp / 2.0, (1.0 + LINGER) / 2.0),
+                (b, 1.0),
+            ] {
+                for start in [at - 1.0, at] {
+                    assert!((play.performed(start, start + 1.0) - rate).abs() < 0.002, "at {start}");
+                }
+            }
+            // Starting at the tap, the change of theme or either ramp gives the same position.
+            for start in [0.0, play.turn as f32, a + 37.5, b - 37.5] {
+                assert_eq!(play.advance(start, -1.0), start);
+                assert_eq!(play.advance(start, 0.0), start);
+                for end in start.ceil() as u32..=play.end + SPREAD_WIDE {
+                    let end = end as f32;
+                    let elapsed = play.performed(start, end);
+                    assert!((play.advance(start, elapsed) - end).abs() < 0.001, "{start} to {end}");
+                }
+            }
+        }
+    }
+
+    #[test]
     fn the_play_keeps_its_order() {
         for play in [DUSK, DAWN] {
             // The look turns before the front shows; the page begins while the front is still
             // crossing the head (the room darkens because the sky does); the veil starts with
             // the spread, never before it, and is gone by its end.
             assert!(play.turn < play.front.at);
+            assert!(play.turn <= play.linger.at);
             assert!(play.front.at < play.spread.at && play.spread.at < play.front.at + play.front.len / 2);
             assert!(play.veil.0 == play.spread.at && play.veil.1 <= play.spread.at + play.spread.len);
             assert!(play.veil_top < play.veil_gone && play.veil_gone <= 1.0);
@@ -349,10 +411,11 @@ mod tests {
             // The warm ink is the lighter: faint, it is a light on the wall, not a shade.
             let sum = |c: Rgb| c.iter().map(|&v| u32::from(v)).sum::<u32>();
             assert!(sum(play.veil_warm) > sum(play.veil_ink));
-            // The ending beat has its room after the page is still, and nothing passes seventeen
-            // and a half seconds on the glass: slow enough to watch a sunset, short of a wait.
+            // The ending beat has its room after the page is still, even on a wide screen.
             assert!(play.spread.at + play.spread.len + BEAT_HOLD + BEAT_LEN <= play.end);
-            assert!(play.performed(0.0, (play.end + SPREAD_WIDE) as f32) * PACE <= 17500.0);
+            for end in [play.end, play.end + SPREAD_WIDE] {
+                assert!((10_000.0..=15_000.0).contains(&(play.performed(0.0, end as f32) * PACE)));
+            }
             // The colours linger once the cross has answered (its real-time figures are done
             // before the clock slows) and before the page's ending beat.
             assert!(play.linger.at as f32 * PACE >= CROSS_CATCH_LEN as f32);
@@ -360,13 +423,6 @@ mod tests {
             // And it is over before the web tops the page up for its last quarter second (those
             // last animations are made at the play's own pace).
             assert!(play.linger.at + play.linger.len + 250 <= play.spread.at + play.spread.len);
-            // The slowed clock and its inverse agree.
-            for t in [0.0, 300.0, 600.0, 1000.0, 1700.0, 2500.0, 4000.0] {
-                let back = play.advance(0.0, play.performed(0.0, t));
-                assert!((back - t).abs() < 0.01, "{t} came back as {back}");
-                let mid = play.advance(t, play.performed(t, t + 900.0));
-                assert!((mid - t - 900.0).abs() < 0.01);
-            }
             // Every ramp ends on a tail: an ease's last tenth takes at least a quarter of its time.
             for ease in [play.glow_ease, FRONT_EASE] {
                 assert!(ease[2] <= 0.4 && ease[3] == 1.0, "{ease:?} stops short");

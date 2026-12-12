@@ -866,6 +866,19 @@ fn crown_tap_turns_the_look_and_back() {
 }
 
 #[test]
+fn crown_clock_matches_presentation_across_the_turn() {
+    for to_dark in [true, false] {
+        let play = presentation::crown::crown_play(to_dark);
+        let turn = play.turn as f32;
+        for (start, end) in [(0.0, turn), (turn, play.end as f32)] {
+            let elapsed = crate::crown_performed(to_dark, start, end);
+            assert_eq!(elapsed, play.performed(start, end));
+            assert!((crate::crown_advance(to_dark, start, elapsed) - end).abs() < 0.01);
+        }
+    }
+}
+
+#[test]
 fn crown_plan_carries_presentations_figures() {
     use presentation::crown as c;
     for to_dark in [true, false] {
