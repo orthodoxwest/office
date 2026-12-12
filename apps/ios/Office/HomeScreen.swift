@@ -550,7 +550,7 @@ private struct Frontispiece: View {
             // on a phone 0.75rem inside the panel's edge, in a niche 26pt inside the moulding. By
             // night on a phone, the apse's sky with its stars, ringed by a leaf fillet and the
             // day's hairline.
-            FirstLight(date: date, enabled: !black && crownPlayer.run == nil) { light in
+            FirstLight(date: date, enabled: !black && crownPlayer.run == nil, atTop: { (frames.value["crown"]?.minY ?? 0) >= 0 }) { light in
                 Group {
                     if night {
                         let crown = m.px(tier.crownSize)

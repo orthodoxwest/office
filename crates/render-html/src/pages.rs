@@ -77,11 +77,6 @@ impl Pages {
                 ("todays_hours", w.todays_hours),
             ]),
         );
-        env.add_function("first_light_dates", |day: String| {
-            calendar::Date::parse(&day)
-                .map(|date| presentation::first_light::dates(date.year()).map(presentation::date_slug).join(" "))
-                .unwrap_or_default()
-        });
         env.add_function("nav_link", |base: String, date: String| nav_link(&base, &date));
         env.add_function("home_link", |date: String| home_link(&date));
         env.add_function("static", move |name: String| asset_url(&name));
@@ -142,6 +137,16 @@ impl Pages {
         env.add_filter("rank_gloss", |s: String| presentation::gloss::rank_gloss(&s).map(gloss_value));
         env.add_filter("feast_text_gloss", |s: String| presentation::gloss::feast_text_gloss(&s).map(gloss_value));
         Ok(Pages { env })
+    }
+
+    /// The device clock, independent of the page being browsed. Include
+    /// neighbouring years for offline pages and a server running over New Year.
+    #[must_use]
+    pub fn with_first_light(mut self, year: i32) -> Pages {
+        let seasons =
+            (year - 1..=year + 1).map(|y| presentation::first_light::dates(y).map(presentation::date_slug).join(" ")).collect::<Vec<_>>();
+        self.env.add_global("first_light_dates", seasons.join(","));
+        self
     }
 
     /// Offers the Chant setting in the menu: the data holds a score for a hymn or Marian

@@ -164,6 +164,7 @@ fun HourScreen(
         )
     }
     val listState = rememberSaveable(view.hour, view.dateLabel, saver = ribbon) { LazyListState() }
+    FirstLightOnOpening { !view.bare && listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset == 0 }
     // The office below a section moves to make room only while the section opens or closes,
     // not when a new text size or prayer form sets it again.
     var unfolding by remember { mutableStateOf(false) }
@@ -464,7 +465,7 @@ private fun HourTitle(
     onAbout: () -> Unit,
 ) {
     val p = LocalPalette.current
-    val welcome = LocalFirstLight.current
+    val welcome = LocalFirstLight.current?.frame
     val key = remember { readingKey() }
     var picking by remember { mutableStateOf(false) }
     var choosing by remember { mutableStateOf(false) }

@@ -342,7 +342,9 @@ struct HourScreen: View {
                     Rectangle().fill(bandColor(view.color, p)).frame(height: 3).accessibilityHidden(true)
                     SiteHeader()
                         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
-                    HourTitle(view: view, date: date, pageWidth: width)
+                    HourTitle(view: view, date: date, pageWidth: width, atTop: {
+                        !placing && keptHere == nil && reading.contentTop >= -1
+                    })
                         .padding(.horizontal, inset)
                     ForEach(Array(rows.enumerated()), id: \.element.id) { n, row in
                         Group {
@@ -921,6 +923,7 @@ private struct HourTitle: View {
     let date: CivilDate
     /// The page's width, for the web's 540px step in the date picker's navigation.
     let pageWidth: CGFloat
+    let atTop: () -> Bool
     @EnvironmentObject private var model: AppModel
     @Environment(\.palette) private var p
     @Environment(\.ornament) private var ornament
@@ -951,7 +954,7 @@ private struct HourTitle: View {
                 // not an image.
                 let sign = HourSign(hour: view.hour)
                 let signless = view.bare && sign != .cross
-                FirstLight(date: date, hour: view.hour, enabled: !view.bare) { light in
+                FirstLight(date: date, hour: view.hour, enabled: !view.bare, atTop: atTop) { light in
                     ZStack {
                         DoubleRule(gap: signless ? 0 : 40, heavy: true, welcome: light)
                         if !signless {

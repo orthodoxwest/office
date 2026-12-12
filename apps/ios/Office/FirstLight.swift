@@ -7,13 +7,14 @@ enum EasterReturn {
 
     static func remember(_ today: CivilDate) {
         guard let visit = try? firstLightVisit(today: today, page: nil, hour: "", clock: 0), visit.remember else { return }
+        guard UserDefaults.standard.string(forKey: key) != "seen:" + visit.easter else { return }
         UserDefaults.standard.set(visit.easter, forKey: key)
     }
 
     static func take(today: CivilDate, date: CivilDate, hour: String, clock: Int) -> Bool {
         guard let visit = try? firstLightVisit(today: today, page: date, hour: hour, clock: Int32(clock)),
               visit.welcome, UserDefaults.standard.string(forKey: key) == visit.easter else { return false }
-        UserDefaults.standard.removeObject(forKey: key)
+        UserDefaults.standard.set("seen:" + visit.easter, forKey: key)
         return true
     }
 }
@@ -24,6 +25,7 @@ struct FirstLight<Content: View>: View {
     let date: CivilDate
     var hour = ""
     var enabled = true
+    var atTop: () -> Bool = { true }
     @ViewBuilder var content: (FirstLightFrame?) -> Content
     @EnvironmentObject private var model: AppModel
     @Environment(\.scenePhase) private var phase
@@ -40,7 +42,8 @@ struct FirstLight<Content: View>: View {
         .task(id: active) {
             start = nil
             let now = Date()
-            guard active, EasterReturn.take(today: .of(now), date: date, hour: hour, clock: civil.component(.hour, from: now)),
+            guard active, model.overlay == .none, atTop(),
+                  EasterReturn.take(today: .of(now), date: date, hour: hour, clock: civil.component(.hour, from: now)),
                   !reduced, contrast != .increased else { return }
             start = Date()
             try? await Task.sleep(for: .seconds(2))

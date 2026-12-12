@@ -133,7 +133,9 @@ class MainActivity : ComponentActivity() {
                 OfficeTheme(choice = vm.theme, textSize = vm.textSize, season = vm.season) {
                     CompositionLocalProvider(
                         LocalCrown provides crown,
-                        LocalFirstLight provides rememberFirstLight(vm, dark, crown.playing),
+                        LocalFirstLight provides if (vm.inFront && !crown.playing) {
+                            remember(vm.entry, dark) { FirstLight(vm.entry) }
+                        } else null,
                         LocalMartyrology provides MartyrologyChoice(vm.martyrology) { on -> if (on != vm.martyrology) vm.chooseMartyrology(on) },
                         LocalChant provides ChantChoice(vm.offersChant, vm.chant) { on -> if (on != vm.chant) vm.chooseChant(on) },
                     ) {
@@ -186,6 +188,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        rememberFast(this)
         vm.inFront = true
         vm.refreshReminderStatus()
         // Every visit keeps the alarm window running ahead, and the widget current; following the
@@ -544,41 +547,46 @@ fun OfficeApp(
                         )
                     }
                 }
+                val welcome = LocalFirstLight.current?.takeIf { front && it.entry == visit.entry && overlay == Overlay.NONE }
                 visits.SaveableStateProvider(visit.entry.id) {
                     val content = visit.content
                     // The page leaving is gone to a screen reader at once: it speaks the one coming in.
                     Box(if (front) Modifier else Modifier.clearAndSetSemantics {}) {
                         when {
                             content is Content.Failed -> Message(content.message, insets)
-                            page is Page.Home && content is Content.Home -> HomeScreen(
-                                view = content.view,
-                                lightMoves = content.seen,
-                                date = page.date,
-                                today = today,
-                                chrome = chrome,
-                                insets = insets,
-                                onDate = { onOpen(Page.Home(it)) },
-                                onHour = { d, h -> onOpen(Page.Hour(d, h)) },
-                                onOrdoDay = { onOpen(Page.Ordo(page.date.year, page.date.monthValue, page.date.dayOfMonth)) },
-                                onFeast = { onOpen(Page.Feast(it)) },
-                                introduction = aboutView.introduction.takeIf { newcomer },
-                                onIntroduction = { onOpen(Page.About) },
-                            )
-                            page is Page.Hour && content is Content.Hour -> HourScreen(
-                                view = content.view,
-                                date = page.date,
-                                today = today,
-                                hours = hours,
-                                form = form,
-                                chrome = chrome,
-                                insets = insets,
-                                onDate = { onOpen(Page.Hour(it, page.hour)) },
-                                onForm = onForm,
-                                onHour = { d, h -> onOpen(Page.Hour(d, h)) },
-                                onAllHours = { onOpen(Page.Home(page.date)) },
-                                onFeast = { onOpen(Page.Feast(it)) },
-                                onAbout = { onOpen(Page.About) },
-                            )
+                            page is Page.Home && content is Content.Home -> CompositionLocalProvider(LocalFirstLight provides welcome) {
+                                HomeScreen(
+                                    view = content.view,
+                                    lightMoves = content.seen,
+                                    date = page.date,
+                                    today = today,
+                                    chrome = chrome,
+                                    insets = insets,
+                                    onDate = { onOpen(Page.Home(it)) },
+                                    onHour = { d, h -> onOpen(Page.Hour(d, h)) },
+                                    onOrdoDay = { onOpen(Page.Ordo(page.date.year, page.date.monthValue, page.date.dayOfMonth)) },
+                                    onFeast = { onOpen(Page.Feast(it)) },
+                                    introduction = aboutView.introduction.takeIf { newcomer },
+                                    onIntroduction = { onOpen(Page.About) },
+                                )
+                            }
+                            page is Page.Hour && content is Content.Hour -> CompositionLocalProvider(LocalFirstLight provides welcome) {
+                                HourScreen(
+                                    view = content.view,
+                                    date = page.date,
+                                    today = today,
+                                    hours = hours,
+                                    form = form,
+                                    chrome = chrome,
+                                    insets = insets,
+                                    onDate = { onOpen(Page.Hour(it, page.hour)) },
+                                    onForm = onForm,
+                                    onHour = { d, h -> onOpen(Page.Hour(d, h)) },
+                                    onAllHours = { onOpen(Page.Home(page.date)) },
+                                    onFeast = { onOpen(Page.Feast(it)) },
+                                    onAbout = { onOpen(Page.About) },
+                                )
+                            }
                             page is Page.Ordo && content is Content.Ordo -> OrdoScreen(
                                 month = content.view,
                                 year = page.year,

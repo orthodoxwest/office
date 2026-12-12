@@ -3091,6 +3091,7 @@ function plainClickOpensHere(e, link) {
   // frame was shown, it is simply there; otherwise it comes in over Tempo's
   // coat (under reduced motion, at once). Whatever is late, it is laid
   // within a few seconds.
+  var lightReady, lightStars;
   var wallFirst = (function () {
     var root = document.documentElement;
     if (!root.classList.contains("wall-first")) {
@@ -3113,7 +3114,7 @@ function plainClickOpensHere(e, link) {
         return;
       }
       laid = true;
-      if (atOnce !== true) document.dispatchEvent(new Event("officepaint"));
+      if (atOnce !== true && lightReady) lightReady();
       var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (atOnce === true || still || !root.hasAttribute("data-wall-seen")) {
         root.classList.remove("wall-first");
@@ -3443,6 +3444,9 @@ function plainClickOpensHere(e, link) {
       svg.appendChild(cardSpace);
       starHost.appendChild(svg);
       hero.dataset.stars = String(count);
+      // A late font or a change of width can replace the entire SVG during
+      // the welcome. Its new stars join at the same point in the two seconds.
+      if (lightStars) lightStars();
     }
 
     var frame = 0;
@@ -3473,9 +3477,11 @@ function plainClickOpensHere(e, link) {
       if (sky && head) {
         placeStars();
       }
-      if (wallFirst) {
+      if (wallFirst || lightReady) {
         var night = Boolean(sky && head && starHost) && window.getComputedStyle(starHost).visibility === "visible" && !(starHost === sky && window.getComputedStyle(sky).display === "none");
-        wallFirst.painted(night, Boolean(night && starHost.querySelector(":scope > svg.home-stars")), schedule);
+        var set = Boolean(night && starHost.querySelector(":scope > svg.home-stars"));
+        if (wallFirst) wallFirst.painted(night, set, schedule);
+        if (lightReady && !document.documentElement.classList.contains("wall-first") && (!night || set)) lightReady();
       }
     }
     function schedule() {
@@ -3560,7 +3566,7 @@ function plainClickOpensHere(e, link) {
     var root = document.documentElement;
     var dates = root.getAttribute("data-first-light");
     if (!dates) return;
-    var bounds = dates.split(" ");
+    var seasons = dates.split(",");
     var key = "office-first-light";
     var still = matchMedia("(prefers-reduced-motion: reduce), (prefers-contrast: more), (forced-colors: active)");
     var home = document.querySelector(".page-home .home-hero");
@@ -3570,13 +3576,20 @@ function plainClickOpensHere(e, link) {
       if (document.hidden) return;
       var now = new Date();
       var today = localDateSlug(now);
+      var season = seasons.find(function (s) { return s.slice(0, 4) === today.slice(0, 4); });
+      if (!season) return;
+      var bounds = season.split(" ");
       var easter = bounds[1];
+      // Crossing a time zone back into Saturday must not rearm this Easter.
+      var seen = "seen:" + easter;
       try {
+        var marker = localStorage.getItem(key);
+        if (marker === seen) return;
         if (bounds[0] <= today && today < easter) {
           localStorage.setItem(key, easter);
           return;
         }
-        if (!head || today < easter || today > bounds[2] || localStorage.getItem(key) !== easter) return;
+        if (!head || today < easter || today > bounds[2] || marker !== easter) return;
         // Browsing the calendar cannot spend the welcome. Pray Now can still
         // open yesterday's Compline after midnight.
         var page = document.body.dataset.usageWhen;
@@ -3584,22 +3597,40 @@ function plainClickOpensHere(e, link) {
         now.setDate(now.getDate() + current.offset);
         if (page !== today && !(document.body.classList.contains("page-" + current.slug) && page === localDateSlug(now))) return;
         if (root.hasAttribute("data-place") || window.scrollY > 0) return;
-        localStorage.removeItem(key);
+        localStorage.setItem(key, seen);
       } catch {
         return; // No storage: leave the ordinary page in place.
       }
       if (still.matches) return;
-      // Let home's painter finish placing the stars clear of the words.
-      if (root.classList.contains("wall-first")) {
-        document.addEventListener("officepaint", illuminate, { once: true });
-      } else {
+      // Internal navigation skips the launch coat. In Apse we still need
+      // the painter's first complete field to measure each star's delay.
+      var sky = home && home.querySelector(".home-vault-stars");
+      var waiting = sky && getComputedStyle(sky).visibility === "visible" && !sky.querySelector(".home-stars");
+      if (!root.classList.contains("wall-first") && !waiting) {
+        illuminate();
+        return;
+      }
+      // An unavailable star field must never hold up the welcome or a tap.
+      var fallback = setTimeout(ready, 4000);
+      function cancel() {
+        lightReady = null;
+        clearTimeout(fallback);
+        document.removeEventListener("click", cancel, true);
+        document.removeEventListener("visibilitychange", cancel);
+        window.removeEventListener("pagehide", cancel);
+      }
+      function ready() {
+        cancel();
         illuminate();
       }
+      lightReady = ready;
+      document.addEventListener("click", cancel, true);
+      document.addEventListener("visibilitychange", cancel);
+      window.addEventListener("pagehide", cancel);
     }
 
     function illuminate() {
       if (document.hidden || still.matches || window.scrollY > 0) return;
-      var stars = [];
       var lining, glow;
       if (home) {
         var cross = home.querySelector(".home-crown");
@@ -3611,16 +3642,20 @@ function plainClickOpensHere(e, link) {
         glow.className = "first-light-glow";
         glow.setAttribute("aria-hidden", "true");
         cross.before(glow);
-        var centre = cross.getBoundingClientRect();
-        var band = original.getBoundingClientRect().height;
-        home.querySelectorAll(".home-stars path[data-y]").forEach(function (star) {
-          var box = star.getBoundingClientRect();
-          var dx = box.left + box.width / 2 - centre.left - centre.width / 2;
-          var dy = box.top + box.height / 2 - centre.top - centre.height / 2;
-          var distance = Math.min(1, Math.hypot(dx, dy) / band);
-          star.style.setProperty("--light-delay", Math.round(310 + 990 * distance) + "ms");
-          stars.push(star);
-        });
+        var start = performance.now();
+        lightStars = function () {
+          var elapsed = performance.now() - start;
+          var centre = cross.getBoundingClientRect();
+          var band = Math.max(1, original.getBoundingClientRect().height);
+          home.querySelectorAll(".home-stars path[data-y]").forEach(function (star) {
+            var box = star.getBoundingClientRect();
+            var dx = box.left + box.width / 2 - centre.left - centre.width / 2;
+            var dy = box.top + box.height / 2 - centre.top - centre.height / 2;
+            var distance = Math.min(1, Math.hypot(dx, dy) / band);
+            star.style.setProperty("--light-delay", Math.round(310 + 990 * distance - elapsed) + "ms");
+          });
+        };
+        lightStars();
       }
       head.classList.add("first-light");
       var timer = setTimeout(finish, 2000);
@@ -3630,7 +3665,8 @@ function plainClickOpensHere(e, link) {
         if (lining) {
           lining.remove();
           glow.remove();
-          stars.forEach(function (star) { star.style.removeProperty("--light-delay"); });
+          lightStars = null;
+          home.querySelectorAll(".home-stars path[data-y]").forEach(function (star) { star.style.removeProperty("--light-delay"); });
         }
         document.removeEventListener("click", finish, true);
         document.removeEventListener("visibilitychange", finish);

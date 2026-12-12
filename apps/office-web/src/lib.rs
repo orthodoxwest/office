@@ -78,6 +78,7 @@ impl Server {
         let calendar = CalendarData::load(&src).map_err(|e| format!("loading calendar data: {e}"))?;
         let pages = Pages::new(pwa::asset_url)
             .map_err(|e| format!("parsing templates: {e}"))?
+            .with_first_light(Self::local_year())
             .with_chant(office::chant::offers_chant(&engine.texts));
         Ok(Server {
             engine,

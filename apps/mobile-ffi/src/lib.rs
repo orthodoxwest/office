@@ -545,8 +545,8 @@ pub struct CrownPlan {
     pub beat_len: u32,
 }
 
-/// A local marker for this Pascha. Remember only its date, then remove it
-/// at the first return to today's home or an hour, even under reduced motion.
+/// Remember this Pascha locally, then mark it seen at the first return to
+/// today's home or an hour, even under reduced motion or a clock rollback.
 #[derive(uniffi::Record)]
 pub struct FirstLightVisit {
     pub easter: String,

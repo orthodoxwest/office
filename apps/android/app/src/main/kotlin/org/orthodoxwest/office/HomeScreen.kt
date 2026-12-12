@@ -174,6 +174,7 @@ fun HomeScreen(
         // page rises as it opens (`Unfold`), to show the card's foot and the gutter under it
         // clear of the navigation bar.
         val scroll = rememberScrollState()
+        FirstLightOnOpening { scroll.value == 0 && view.color != "black" }
         val density = LocalDensity.current
         val follow = remember(scroll, density, bottom) { Follow(scroll, { room }, with(density) { bottom.toPx() }, with(density) { Gutter.toPx() }) }
         // The crown's play is made over a still of the screen: a scroll ends it at once.
@@ -559,7 +560,7 @@ private fun Frontispiece(
     }
     CrownHeadEffect(crown, head)
     val firmament = crown?.firmament
-    val welcome = LocalFirstLight.current
+    val welcome = LocalFirstLight.current?.frame
     val haptics = LocalHapticFeedback.current
     Layout(
         contents = listOf<@Composable () -> Unit>(
