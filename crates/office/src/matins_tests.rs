@@ -1808,3 +1808,76 @@ fn proper_feast_invitatories_and_hymns_override_psalter_and_commons() {
     assert_eq!(first(Date::new(2026, 10, 7), ElementType::Invitatory).source_ref, "proper/holy-rosary-bvm/invitatory");
     assert_eq!(first(Date::new(2026, 10, 7), ElementType::Hymn).source_ref, "proper/holy-rosary-bvm/hymn-matins");
 }
+
+#[test]
+fn epiphany_octave_uses_the_set_for_each_nocturn_and_the_weekday_responsories() {
+    // St. Benedict Breviary pp. 227–229. The sets skip Sunday but the
+    // versicles and responsories turn with the civil weekday.
+    for (d, first, second, verse, response) in [
+        (7, "epiphany-ant-1", "epiphany-ant-2", 1, "Three are the precious gifts"),
+        (8, "epiphany-ant-3", "christmas-ant-5", 2, "Arise, shine"),
+        (9, "epiphany-ant-5", "epiphany-ant-6", 3, "The star which"),
+        (11, "epiphany-ant-7", "epiphany-ant-8", 1, "Three are the precious gifts"),
+        (12, "epiphany-ant-9", "epiphany-ant-10", 2, "Arise, shine"),
+    ] {
+        let hour = compose(Date::new(2027, 1, d), PrayerForm::Private).unwrap();
+        for (name, ant) in [("First Nocturn", first), ("Second Nocturn", second)] {
+            let section = hour.sections.iter().find(|s| s.label == name).unwrap();
+            let ants: Vec<_> = section.elements.iter().filter(|e| e.kind == ElementType::Antiphon).map(|e| e.source_ref.as_str()).collect();
+            assert_eq!(ants, vec![format!("ordinary/matins/{ant}"); 2]);
+            assert_eq!(section.elements.iter().filter(|e| e.kind == ElementType::Psalm).count(), 6);
+        }
+        let vv = kinds(&hour, ElementType::Versicle);
+        assert!(vv.iter().any(|e| e.source_ref == format!("ordinary/matins/epiphany-versicle-{verse}")));
+        assert!(vv.iter().any(|e| e.source_ref == "ordinary/matins/nocturn-2-chapter-versicle-epiphany"));
+        let rr = kinds(&hour, ElementType::Responsory);
+        assert_eq!(rr.len(), 3);
+        assert!(rr[0].text.contains(response), "{}", rr[0].text);
+        assert!(rr[2].text.contains("Glory be to the Father"));
+    }
+    // Day III falling on Thursday: avoid repeating "All the world" (p. 228).
+    let thursday = compose(Date::new(2025, 1, 9), PrayerForm::Private).unwrap();
+    assert!(kinds(&thursday, ElementType::Versicle).iter().any(|e| e.source_ref == "ordinary/matins/epiphany-versicle-2"));
+    for d in [6, 10, 13] {
+        let hour = compose(Date::new(2027, 1, d), PrayerForm::Private).unwrap();
+        let rr = kinds(&hour, ElementType::Responsory);
+        assert_eq!(rr.len(), 12);
+        assert!(rr[0].text.contains("To-day when the Lord was baptized"));
+    }
+}
+
+#[test]
+fn epiphany_sundays_and_ferias_take_the_responsories_after_the_octave() {
+    // St. Benedict Breviary pp. 240–243. The numbered Sundays, including
+    // the long season in 2027, share one sequence of twelve.
+    for date in [Date::new(2027, 1, 17), Date::new(2027, 2, 21)] {
+        let hour = compose(date, PrayerForm::Priest).unwrap();
+        let rr = kinds(&hour, ElementType::Responsory);
+        assert_eq!(rr.len(), 12);
+        assert!(rr[0].text.contains("rebuke me not"));
+        assert!(rr[11].text.contains("One Seraph"));
+        for (idx, r) in rr.iter().enumerate() {
+            assert_eq!(r.text.contains("Glory be to the Father"), (idx + 1) % 4 == 0);
+        }
+    }
+    for (date, incipit) in [
+        (Date::new(2026, 1, 16), "I will thank thee"),
+        (Date::new(2026, 1, 19), "O how plentiful"),
+        (Date::new(2026, 2, 3), "Hold not thy peace"),
+        (Date::new(2026, 2, 4), "Cut me not off"),
+        (Date::new(2026, 1, 22), "in thee have I put my trust"),
+    ] {
+        let hour = compose(date, PrayerForm::Deacon).unwrap();
+        let rr = kinds(&hour, ElementType::Responsory);
+        assert_eq!(rr.len(), 3);
+        assert!(rr[0].text.contains(incipit), "{date}: {}", rr[0].text);
+        assert!(rr[2].text.contains("Glory be to the Father"));
+    }
+    // The Saturday anticipation uses Sunday V's homily, not Saturday's
+    // scripture set (2026 ordo, 7 February).
+    let sat = compose(Date::new(2026, 2, 7), PrayerForm::Private).unwrap();
+    assert_eq!(kinds(&sat, ElementType::Lesson)[0].source_ref, "proper/epiphany-sunday-5/lesson-ix");
+    assert_eq!(kinds(&sat, ElementType::Responsory)[0].source_ref, "seasonal/epiphany/responsory-ix");
+    let septuagesima = compose(Date::new(2026, 2, 8), PrayerForm::Private).unwrap();
+    assert!(!kinds(&septuagesima, ElementType::Responsory).iter().any(|e| e.source_ref.starts_with("seasonal/epiphany/")));
+}

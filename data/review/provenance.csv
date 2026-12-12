@@ -1378,6 +1378,7 @@ ordinary/matins/nocturn-2-chapter,0d29b02f96dd,King James Version (1611),nocturn
 ordinary/matins/nocturn-2-chapter-advent,31cb2d23a02b,King James Version (1611),nocturn-2-chapter-advent,Matins,verified,reviewer,2026-12-01,"King James Version (1611), Titus 2:12-13; St. Benedict Breviary p. 39"
 ordinary/matins/nocturn-2-chapter-confessor,a5f1b7873ec9,St. Benedict Breviary.pdf,,41,verified,gemini,2026-12-03,
 ordinary/matins/nocturn-2-chapter-confessor-bishop,2d3849acef3d,St. Benedict Breviary.pdf,,40-41,verified,gemini,2026-12-03,
+ordinary/matins/nocturn-2-chapter-epiphany,bc390f9b198c,St. Benedict Breviary.pdf,"Within the Octave of the Epiphany, Nocturn II",229,verified,codex,2026-12-12,
 ordinary/matins/nocturn-2-chapter-holy-woman,0bb8e15aca10,St. Benedict Breviary.pdf,,41,verified,gemini,2026-12-03,
 ordinary/matins/nocturn-2-chapter-lent,d522002ef9b6,King James Version (1611),nocturn-2-chapter-lent,Matins,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 1:16-18; St. Benedict Breviary p. 39"
 ordinary/matins/nocturn-2-chapter-martyr,348f02a82607,St. Benedict Breviary.pdf,,40,verified,gemini,2026-12-03,
@@ -1389,6 +1390,7 @@ ordinary/matins/nocturn-2-chapter-saturday-bvm,7b2504e5ac1e,St. Benedict Breviar
 ordinary/matins/nocturn-2-chapter-versicle,a1fc76b88abb,1662 Book of Common Prayer,nocturn-2-chapter-versicle,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 84:4; St. Benedict Breviary p. 39)
 ordinary/matins/nocturn-2-chapter-versicle-advent,28d437c97883,Monastic Diurnal,nocturn-2-chapter-versicle-advent,Matins,verified,reviewer,2026-12-01,Monastic Diurnal (Advent versicle; St. Benedict Breviary p. 39)
 ordinary/matins/nocturn-2-chapter-versicle-confessor,715e6d5b7198,St. Benedict Breviary.pdf,,41,verified,gemini,2026-12-03,
+ordinary/matins/nocturn-2-chapter-versicle-epiphany,5ede81e95c4b,St. Benedict Breviary.pdf,"Within the Octave of the Epiphany, Nocturn II",229,verified,codex,2026-12-12,
 ordinary/matins/nocturn-2-chapter-versicle-lent,98d015a85ef5,1662 Book of Common Prayer,nocturn-2-chapter-versicle-lent,Matins,verified,reviewer,2026-12-01,1662 Book of Common Prayer (Psalm 91:12; St. Benedict Breviary p. 39)
 ordinary/matins/nocturn-2-chapter-versicle-martyr,f5043139e43a,St. Benedict Breviary.pdf,,40,verified,gemini,2026-12-03,
 ordinary/matins/nocturn-2-chapter-versicle-martyr-pt,bc4ea7de3148,St. Benedict Breviary.pdf,,40,verified,gemini,2026-12-03,
@@ -7337,6 +7339,35 @@ seasonal/easter/versicle-sext,294a311782b7,diurnal,,378,verified,codex,2026-09-1
 seasonal/easter/versicle-terce,646091f41f34,diurnal,,378,verified,codex,2026-09-13,Word-for-word after normalization
 seasonal/easter/versicle-vespers,c757c63437ca,Monastic Diurnal.pdf,"I Week after the Octave of Easter (Paschaltide ferial Vespers), V. after hymn: Abide with us, Lord; PDF pages 422",376,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes bwaldrep attestation citing Propers of Lauds & Vespers in Paschaltide.
 seasonal/epiphany/hymn-doxology,d5d79a4074f4,Monastic Diurnal.pdf,seasonal/epiphany/hymn-doxology; PDF pages 49,3,verified,bwaldrep,2026-09-26,Human page-image review in local review desk.
+seasonal/epiphany/responsory-i,ed987d931d86,St. Benedict Breviary.pdf,"Sunday after the Epiphany, Responsory i",242,verified,codex,2026-12-12,
+seasonal/epiphany/responsory-i-matins-friday,f1bbd187b017,St. Benedict Breviary.pdf,"Friday after the Epiphany, Responsory i",242,verified,codex,2026-12-12,
+seasonal/epiphany/responsory-i-matins-monday,29234eabf9b9,St. Benedict Breviary.pdf,"Monday after the Epiphany, Responsory i",240-241,verified,codex,2026-12-12,
+seasonal/epiphany/responsory-i-matins-saturday,d4bce9096d4e,St. Benedict Breviary.pdf,"Saturday after the Epiphany, Responsory i",242,verified,codex,2026-12-12,
+seasonal/epiphany/responsory-i-matins-thursday,b1f580566355,St. Benedict Breviary.pdf,"Thursday after the Epiphany, Responsory i",241,verified,codex,2026-12-12,
+seasonal/epiphany/responsory-i-matins-tuesday,34d0587fb6c1,St. Benedict Breviary.pdf,"Tuesday after the Epiphany, Responsory i",241,verified,codex,2026-12-12,
+seasonal/epiphany/responsory-i-matins-wednesday,c19d9f080fcc,St. Benedict Breviary.pdf,"Wednesday after the Epiphany, Responsory i",241,verified,codex,2026-12-12,
+seasonal/epiphany/responsory-ii,356f30c460d3,St. Benedict Breviary.pdf,"Sunday after the Epiphany, Responsory ii",242,verified,codex,2026-12-12,
+seasonal/epiphany/responsory-ii-matins-friday,43ea09c3d952,St. Benedict Breviary.pdf,"Friday after the Epiphany, Responsory ii",242,verified,codex,2026-12-12,
+seasonal/epiphany/responsory-ii-matins-monday,4b5e397a3bc8,St. Benedict Breviary.pdf,"Monday after the Epiphany, Responsory ii",241,verified,codex,2026-12-12,
+seasonal/epiphany/responsory-ii-matins-saturday,b54e5b5e678b,St. Benedict Breviary.pdf,"Saturday after the Epiphany, Responsory ii",242,verified,codex,2026-12-12,
+seasonal/epiphany/responsory-ii-matins-thursday,88776a7937eb,St. Benedict Breviary.pdf,"Thursday after the Epiphany, Responsory ii",241-242,verified,codex,2026-12-12,
+seasonal/epiphany/responsory-ii-matins-tuesday,ad27c421d1c0,St. Benedict Breviary.pdf,"Tuesday after the Epiphany, Responsory ii",241,verified,codex,2026-12-12,
+seasonal/epiphany/responsory-ii-matins-wednesday,4a72b6f0fe45,St. Benedict Breviary.pdf,"Wednesday after the Epiphany, Responsory ii",241,verified,codex,2026-12-12,
+seasonal/epiphany/responsory-iii,8eaba8e2ab0f,St. Benedict Breviary.pdf,"Sunday after the Epiphany, Responsory iii",243,verified,codex,2026-12-12,
+seasonal/epiphany/responsory-iii-matins-friday,25361778180f,St. Benedict Breviary.pdf,"Friday after the Epiphany, Responsory iii",242,verified,codex,2026-12-12,
+seasonal/epiphany/responsory-iii-matins-monday,b5ca4f7a0ad8,St. Benedict Breviary.pdf,"Monday after the Epiphany, Responsory iii",241,verified,codex,2026-12-12,
+seasonal/epiphany/responsory-iii-matins-saturday,f5b010b297ac,St. Benedict Breviary.pdf,"Saturday after the Epiphany, Responsory iii",242,verified,codex,2026-12-12,
+seasonal/epiphany/responsory-iii-matins-thursday,7587701af8e4,St. Benedict Breviary.pdf,"Thursday after the Epiphany, Responsory iii",242,verified,codex,2026-12-12,
+seasonal/epiphany/responsory-iii-matins-tuesday,f4bf445ec2f6,St. Benedict Breviary.pdf,"Tuesday after the Epiphany, Responsory iii",241,verified,codex,2026-12-12,
+seasonal/epiphany/responsory-iii-matins-wednesday,b673df567615,St. Benedict Breviary.pdf,"Wednesday after the Epiphany, Responsory iii",241,verified,codex,2026-12-12,
+seasonal/epiphany/responsory-iv,457ff366082f,St. Benedict Breviary.pdf,"Sunday after the Epiphany, Responsory iv",243,verified,codex,2026-12-12,
+seasonal/epiphany/responsory-ix,de30d5c6062d,St. Benedict Breviary.pdf,"Sunday after the Epiphany, Responsory ix",243,verified,codex,2026-12-12,
+seasonal/epiphany/responsory-v,b3387b6c8151,St. Benedict Breviary.pdf,"Sunday after the Epiphany, Responsory v",243,verified,codex,2026-12-12,
+seasonal/epiphany/responsory-vi,93ed7c2c01ed,St. Benedict Breviary.pdf,"Sunday after the Epiphany, Responsory vi",243,verified,codex,2026-12-12,
+seasonal/epiphany/responsory-vii,de98fb3e7f87,St. Benedict Breviary.pdf,"Sunday after the Epiphany, Responsory vii",243,verified,codex,2026-12-12,
+seasonal/epiphany/responsory-viii,9090c97da8c6,St. Benedict Breviary.pdf,"Sunday after the Epiphany, Responsory viii",243,verified,codex,2026-12-12,
+seasonal/epiphany/responsory-x,cb21e9511b1e,St. Benedict Breviary.pdf,"Sunday after the Epiphany, Responsory x",243,verified,codex,2026-12-12,
+seasonal/epiphany/responsory-xi,c3f7a44e4da7,St. Benedict Breviary.pdf,"Sunday after the Epiphany, Responsory xi",243,verified,codex,2026-12-12,
 seasonal/lent/alleluia,b98b82cd636b,Monastic Diurnal.pdf,"Monday at Prime, rubric after Alleluia: 'from Compline of Saturday before Septuagesima through Compline of Wednesday in Holy Week'; PDF pages 48",2,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes codex attestation citing 01. None Sunday Alex edit 12-07 v.01.docx p. 2.
 seasonal/lent/chapter-lauds,eebad09c016c,Monastic Diurnal.pdf,"Ordinary of the Ferial Office in Lent, At Lauds, Chapter Isa. 58:1; PDF pages 296",250,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the claude attestation of 2026-09-29: Direct page-image review; wording confirmed. Supersedes bwaldrep attestation citing Propers of Lauds & Vespers During Lent.
 seasonal/lent/chapter-none,1783977d8b9a,diurnal,,251,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the codex attestation of 2026-09-13: Word-for-word after normalization
