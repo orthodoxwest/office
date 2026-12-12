@@ -48,6 +48,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.onClick
@@ -55,8 +56,12 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.IntOffset
@@ -64,10 +69,12 @@ import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
+import org.orthodoxwest.office.core.AcrosticView
 import org.orthodoxwest.office.core.BlockView
 import org.orthodoxwest.office.core.GlossView
 import kotlin.math.max
@@ -140,11 +147,13 @@ fun GlossedText(text: AnnotatedString, block: BlockView, open: Int?, onOpen: (In
                     }
                 }
                 .pointerInput(text) {
-                    // A finger needs more than one word of rubric type.
+                    // A finger needs more than one word of rubric type. When two terms sit side
+                    // by side (e.g. `Ant.` and a Great Antiphon's illuminated `O`), pick the
+                    // term whose uninflated box is nearest the tap.
                     val slop = 10.dp.toPx()
                     detectTapGestures { at ->
                         val l = layout ?: return@detectTapGestures
-                        val hit = terms.firstOrNull { t -> termRects(l, t.start, t.end).any { it.inflate(slop).contains(at) } }
+                        val hit = nearestTerm(terms, l, at, slop)
                         if (hit != null) onOpen(hit.item.toInt().takeIf { it != currentOpen })
                     }
                 },
@@ -153,7 +162,7 @@ fun GlossedText(text: AnnotatedString, block: BlockView, open: Int?, onOpen: (In
         )
         val gloss = open?.let { glossAt(block, it) }
         val term = open?.let { i -> terms.firstOrNull { it.item.toInt() == i } }
-        val words = if (gloss != null && term != null) NoteWords(gloss.title, gloss.note) else null
+        val words = if (gloss != null && term != null) NoteWords(gloss.title, gloss.note, gloss.acrostic) else null
         val rects = term?.let {
             {
                 val l = layout
@@ -220,7 +229,7 @@ fun GlossMark(
         )
     }
     Note(
-        if (isOpen) NoteWords(gloss.title, gloss.note) else null,
+        if (isOpen) NoteWords(gloss.title, gloss.note, gloss.acrostic) else null,
         rects = { coordinates[0]?.takeIf { it.isAttached }?.let { listOf(it.boundsInWindow()) } ?: emptyList() },
         onDismiss = { isOpen = false },
     )
@@ -323,7 +332,7 @@ fun AnnotatedGlossText(
         )
         val gloss = openKey?.let { glossMap[it] }
         val term = openKey?.let { k -> terms.firstOrNull { it.item == k } }
-        val words = if (gloss != null && term != null) NoteWords(gloss.title, gloss.note) else null
+        val words = if (gloss != null && term != null) NoteWords(gloss.title, gloss.note, gloss.acrostic) else null
         val rects = term?.let {
             {
                 val l = layout
@@ -365,6 +374,37 @@ fun NoteMark(name: String, label: String, modifier: Modifier = Modifier, mark: @
         onDismiss = { open = false },
     )
 }
+
+/** Squared distance from `point` to the nearest edge of `rect` (0 when `point` lies inside). */
+private fun distanceSquared(rect: Rect, point: Offset): Float {
+    val dx = when {
+        point.x < rect.left -> rect.left - point.x
+        point.x > rect.right -> point.x - rect.right
+        else -> 0f
+    }
+    val dy = when {
+        point.y < rect.top -> rect.top - point.y
+        point.y > rect.bottom -> point.y - rect.bottom
+        else -> 0f
+    }
+    return dx * dx + dy * dy
+}
+
+/** The gloss term within `slop` whose uninflated box is nearest `at`. */
+private fun nearestTerm(
+    terms: List<AnnotatedString.Range<String>>,
+    l: TextLayoutResult,
+    at: Offset,
+    slop: Float,
+): AnnotatedString.Range<String>? = terms
+    .mapNotNull { t ->
+        val dist = termRects(l, t.start, t.end)
+            .filter { it.inflate(slop).contains(at) }
+            .minOfOrNull { distanceSquared(it, at) }
+        dist?.let { t to it }
+    }
+    .minByOrNull { it.second }
+    ?.first
 
 /** A term's box on each line it runs over, in the text's coordinates. */
 private fun termRects(l: TextLayoutResult, start: Int, end: Int): List<Rect> {
@@ -416,8 +456,8 @@ private class NotePosition(
     }
 }
 
-/** What a note says: a glossed term's heading and note, or a mark's name alone (no heading). */
-data class NoteWords(val title: String, val note: String)
+/** What a note says: a glossed term's heading and note, optional acrostic, or a mark's name alone (no heading). */
+data class NoteWords(val title: String, val note: String, val acrostic: AcrosticView? = null)
 
 /**
  * The app's one answer to "what does this mean?" (the web's `.gloss-note`), for a rubric's term
@@ -476,6 +516,35 @@ fun Note(words: NoteWords?, rects: () -> List<Rect>, onDismiss: () -> Unit) {
                 ) {
                     if (said.title.isNotEmpty()) Text(said.title, style = NoteTitle.copy(color = p.rubric), modifier = Modifier.padding(bottom = 3.2.dp))
                     Text(said.note, style = NoteText.copy(color = p.text))
+                    said.acrostic?.let { acrostic ->
+                        Column(
+                            Modifier
+                                .padding(top = 8.dp)
+                                .clearAndSetSemantics { contentDescription = acrostic.spoken },
+                        ) {
+                            Text(
+                                buildAnnotatedString {
+                                    acrostic.titles.forEachIndexed { idx, title ->
+                                        if (idx > 0) withStyle(SpanStyle(color = p.muted)) { append(" · ") }
+                                        if (title.isNotEmpty()) {
+                                            withStyle(SpanStyle(color = p.gold, fontSize = 1.15.em)) { append(title.substring(0, 1)) }
+                                            append(title.substring(1))
+                                        }
+                                    }
+                                },
+                                style = NoteText.copy(color = p.text, lineHeight = 23.56.sp),
+                            )
+                            Text(
+                                buildAnnotatedString {
+                                    withStyle(SpanStyle(fontStyle = FontStyle.Italic)) { append(acrostic.phrase) }
+                                    append(" — ")
+                                    append(acrostic.translation)
+                                },
+                                style = NoteText.copy(color = p.text),
+                                modifier = Modifier.padding(top = 6.72.dp),
+                            )
+                        }
+                    }
                 }
             }
         }

@@ -71,4 +71,45 @@ class GlossScreenshotTest {
         val quiet = all.filter { it.quiet }.map { it.title }
         assert(quiet.contains("Psalm numbering") && quiet.contains("Chapter")) { "missing quiet structural glosses: $quiet" }
     }
+
+    /** Great O Antiphons illuminate O (17–23 Dec, commemorations included) and reveal ERO CRAS at O Emmanuel. */
+    @Test
+    fun greatOAntiphonsRevealLatinAndEroCras() {
+        val dec23 = LocalDate.of(2026, 12, 23)
+        val view = Office.core.compose("vespers", 2026, 12, 23, "private")
+        val emmanuel = view.sections.flatMap { it.blocks }.flatMap { it.runs }
+            .firstOrNull { it.style == org.orthodoxwest.office.core.RunStyle.ILLUMINATED_INITIAL }
+        assert(emmanuel != null) { "missing illuminated O on 23 December" }
+        val gloss = emmanuel!!.gloss!!
+        assertEquals("O Emmanuel", gloss.title)
+        val acrostic = gloss.acrostic!!
+        assertEquals("Ero cras", acrostic.phrase)
+        assert(acrostic.spoken.contains("E, R, O, C, R, A, S")) { "missing spelled acrostic: ${acrostic.spoken}" }
+
+        // On 18 December 2026, O Virgin of Virgins is not a Great O Antiphon and stays plain.
+        val dec18 = Office.core.compose("vespers", 2026, 12, 18, "private")
+        val virgin = dec18.sections.flatMap { it.blocks }
+            .first { b -> b.runs.joinToString("") { it.text }.contains("O Virgin of Virgins") }
+        assert(virgin.runs.first().style == org.orthodoxwest.office.core.RunStyle.PLAIN)
+        assert(virgin.runs.first().gloss == null)
+
+        // Open O Emmanuel's note via TalkBack custom action and confirm spoken acrostic is exposed.
+        compose.setContent {
+            OfficeTheme(choice = ThemeChoice.APSE, season = view.ornament) {
+                OfficeApp(
+                    Page.Hour(dec23, "vespers"), dec23, hourNames(), null, view, null, null, "private", ThemeChoice.APSE, TextSize.DEFAULT, PaddingValues(),
+                    onOpen = {}, onHome = {}, onForm = {}, onTheme = {}, onTextSize = {},
+                    reminders = ReminderStore(ApplicationProvider.getApplicationContext()).load(), reminderStatus = ReminderStatus(true, true),
+                    onReminders = {}, onTurnOn = {}, onTurnOff = {}, onAllowNotifications = {}, onAllowExact = {},
+                )
+            }
+        }
+        val antiphon = hasContentDescription("O Emmanuel, our King and Lawgiver", substring = true)
+        compose.onNode(hasScrollToIndexAction()).performScrollToNode(antiphon)
+        compose.waitForIdle()
+        compose.onNode(antiphon).performCustomAccessibilityActionWithLabel("Explain “O Emmanuel”")
+        compose.waitForIdle()
+        compose.onNode(hasContentDescription("E, R, O, C, R, A, S", substring = true)).assertExists()
+        captureScreenRoboImage("build/screenshots/gloss-o-emmanuel-apse-open.png")
+    }
 }

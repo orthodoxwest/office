@@ -1675,6 +1675,104 @@ test("the note fades on Tempo's settle for a word and a mark alike, and cuts und
   expect(looks[1], "the same card for a word and a mark").toEqual(looks[0]);
 });
 
+test("Great O Antiphons illuminate O, open by touch and keyboard, reveal ERO CRAS on 23 Dec, and leave ordinary O antiphons unchanged", { tag: "@webkit" }, async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const note = page.locator("#gloss-note");
+
+  // 23 December (O Emmanuel) in both themes: touch, keyboard, gold initials, italic phrase, and screen-reader spelling.
+  for (const theme of ["light", "dark"]) {
+    await openDatedPage(page, "/vespers/2026-12-23", theme);
+    const initials = page.locator(".antiphon .o-initial");
+    await expect(initials).toHaveCount(2);
+    const fullInitial = initials.last();
+    await expect(fullInitial).toHaveText("O");
+    await expect(fullInitial).toHaveAttribute("role", "button");
+    await expect(fullInitial).toHaveAttribute("tabindex", "0");
+    await expect(fullInitial).toHaveAttribute("aria-expanded", "false");
+    await expect(fullInitial).toHaveAttribute("aria-controls", "gloss-note");
+    // English text and pointing stay intact.
+    await expect(page.locator(".antiphon").filter({ hasText: "our King and Lawgiver" })).toContainText("O Emmanuel,");
+
+    // Keyboard access: Enter opens, Escape closes and returns focus, Space opens.
+    await fullInitial.scrollIntoViewIfNeeded();
+    await fullInitial.focus();
+    await page.keyboard.press("Enter");
+    await expect(fullInitial).toHaveAttribute("aria-expanded", "true");
+    await expect(note).not.toHaveClass(/closed/);
+    await expect(note.locator(".gloss-title")).toHaveText("O Emmanuel");
+    const letters = await note.locator(".gloss-acrostic-initial").allTextContents();
+    expect(letters.join("")).toBe("EROCRAS");
+    await expect(note.locator(".gloss-answer em")).toHaveText("Ero cras");
+    await expect(note.locator(".gloss-answer")).toContainText("“Tomorrow I shall be there.”");
+    await expect(note.locator(".sr-only")).toContainText("E, R, O, C, R, A, S");
+    // The note opens clear of the O and inside the viewport.
+    const [t, n] = [await fullInitial.boundingBox(), await note.boundingBox()];
+    expect(n.y + n.height <= t.y || n.y >= t.y + t.height, `${theme}: clear of O`).toBe(true);
+    expect(n.x).toBeGreaterThanOrEqual(0);
+    expect(n.x + n.width).toBeLessThanOrEqual(390);
+    // Warm gold pigment on O and acrostic initials matches --gold.
+    const colors = await page.evaluate(() => {
+      const gold = getComputedStyle(document.documentElement).getPropertyValue("--gold").trim();
+      const probe = document.createElement("span");
+      probe.style.color = gold;
+      document.body.appendChild(probe);
+      const want = getComputedStyle(probe).color;
+      probe.remove();
+      return {
+        want,
+        oColor: getComputedStyle(document.querySelector(".o-initial")).color,
+        acrosticColor: getComputedStyle(document.querySelector(".gloss-acrostic-initial")).color,
+      };
+    });
+    expect(colors.oColor, `${theme}: O uses --gold`).toBe(colors.want);
+    expect(colors.acrosticColor, `${theme}: acrostic initials use --gold`).toBe(colors.want);
+
+    await page.keyboard.press("Escape");
+    await expect(note).toHaveClass(/closed/);
+    await expect(fullInitial).toBeFocused();
+    await page.keyboard.press("Space");
+    await expect(note).not.toHaveClass(/closed/);
+    await fullInitial.click();
+    await expect(note).toHaveClass(/closed/);
+
+    // Touch access: tapping O opens O Emmanuel and tapping the adjacent Ant. still opens Antiphon.
+    const oBox = await fullInitial.boundingBox();
+    await page.touchscreen.tap(oBox.x + oBox.width / 2, oBox.y + oBox.height / 2);
+    await expect(note).not.toHaveClass(/closed/);
+    await expect(note.locator(".gloss-title")).toHaveText("O Emmanuel");
+    const antBox = await page.locator(".antiphon", { hasText: "our King and Lawgiver" }).locator("em.gloss-quiet").boundingBox();
+    await page.touchscreen.tap(antBox.x + antBox.width / 2, antBox.y + antBox.height / 2);
+    await expect(note).not.toHaveClass(/closed/);
+    await expect(note.locator(".gloss-title")).toHaveText("Antiphon");
+    await expect(note.locator(".gloss-acrostic")).toHaveCount(0);
+    await page.keyboard.press("Escape");
+    await expect(note).toHaveClass(/closed/);
+  }
+
+  // 17 December (O Sapientia): reveals the Latin invocation without spoiling ERO CRAS.
+  await openDatedPage(page, "/vespers/2026-12-17", "light");
+  const dec17 = page.locator(".antiphon .o-initial").first();
+  await dec17.scrollIntoViewIfNeeded();
+  await dec17.click();
+  await expect(note.locator(".gloss-title")).toHaveText("O Sapientia");
+  await expect(note.locator(".gloss-acrostic")).toHaveCount(0);
+
+  // 20 December (I Vespers of St Thomas Apostle): O Clavis David in a commemoration.
+  await openDatedPage(page, "/vespers/2026-12-20", "dark");
+  const dec20 = page.locator(".antiphon .o-initial");
+  await expect(dec20).toHaveCount(1);
+  await dec20.scrollIntoViewIfNeeded();
+  await dec20.click();
+  await expect(note.locator(".gloss-title")).toHaveText("O Clavis David");
+
+  // 18 December: O Adonai is illuminated, while Expectation of the BVM's "O Virgin of Virgins" stays unchanged.
+  await openDatedPage(page, "/vespers/2026-12-18", "light");
+  const virgin = page.locator(".antiphon", { hasText: "O Virgin of Virgins" });
+  await expect(virgin).toHaveCount(1);
+  await expect(virgin.locator(".o-initial")).toHaveCount(0);
+  await expect(page.locator(".antiphon .o-initial")).toHaveCount(2);
+});
+
 test("home keeps feast and octave above the recovery link, including after midnight", async ({ page }) => {
   await openDatedPage(page, "/?date=2026-12-25");
   const order = () => page.locator(".home-day-head").evaluate(el => {

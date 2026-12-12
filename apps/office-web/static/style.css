@@ -3010,6 +3010,11 @@ body.season-passiontide .hour-end-mark::after {
     height: auto;
     transform: none;
   }
+  /* A single-letter illuminated O needs wider horizontal reach without crossing
+     Ant.'s letters to its left (Ant. has a 0.3rem right margin). */
+  .js .o-initial.gloss-quiet::before {
+    inset: 50% -0.6rem auto -0.15rem;
+  }
 }
 
 /* The note: the app's one answer to "what does this mean?", for a rubric's
@@ -3110,11 +3115,39 @@ body.season-passiontide .hour-end-mark::after {
   margin: 0;
 }
 
+.gloss-note .gloss-acrostic {
+  margin-top: 0.5rem;
+  line-height: 1.55;
+}
+
+.gloss-acrostic-initial {
+  color: var(--gold);
+  font-size: 1.15em;
+  line-height: 0;
+}
+
+.gloss-acrostic-dot {
+  color: var(--muted);
+}
+
+.gloss-note .gloss-answer {
+  margin-top: 0.42rem;
+}
+
 /* Forced colours paint every word in one ink, so the silent words keep the
-   system's grey that the note names. */
+   system's grey that the note names, and the acrostic's initials keep a
+   visible weight without relying on colour. */
 @media (forced-colors: active) {
   .secret-text {
     color: GrayText;
+  }
+
+  .gloss-acrostic-initial {
+    font-weight: 700;
+  }
+
+  .o-initial {
+    text-shadow: none;
   }
 }
 
@@ -3174,6 +3207,23 @@ body.season-passiontide .hour-end-mark::after {
   font-variant-caps: all-small-caps;
   letter-spacing: 0.07em;
   margin-right: 0.3rem;
+}
+
+/* Great “O” Antiphons of Advent (17–23 December): a small illuminated initial
+   on the opening O, seated on the baseline in warm gold (--gold) so line
+   height, pointing and wraps stay untouched and the letter catches a faint
+   glint distinct from Ant. on both Nave and Apse. Sized to match
+   render_blocks::initials::ILLUMINATED_INITIAL_SIZE. */
+.o-initial {
+  font-size: 1.48em;
+  line-height: 0;
+  color: var(--gold);
+  text-shadow: 0 1px 0 color-mix(in srgb, var(--gold) 30%, transparent);
+  margin-right: 0.03em;
+}
+
+.o-initial.gloss-out {
+  text-underline-offset: 0.18em;
 }
 
 /* The seasonal opening Alleluia (or its penitential replacement) belongs to
@@ -13994,11 +14044,13 @@ body.page-home::before {
   .hymn-stanza-opening .hymn-line:first-child::first-letter,
   .marian-antiphon .chant-line-opening::first-letter,
   .corporate-lord-prayer-officiant::first-letter,
-  .short-responsory-opening .sigil-text::first-letter {
+  .short-responsory-opening .sigil-text::first-letter,
+  .o-initial {
     background-image: none;
     -webkit-background-clip: border-box;
     background-clip: border-box;
     color: #444;
+    text-shadow: none;
   }
 }
 

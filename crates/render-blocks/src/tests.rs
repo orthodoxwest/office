@@ -372,7 +372,8 @@ fn native_spoken(out: &[Block], on: bool) -> String {
                 | RunStyle::Latin
                 | RunStyle::Kicker
                 | RunStyle::Numeral
-                | RunStyle::HebrewNumeral => words.push_str(&run.text),
+                | RunStyle::HebrewNumeral
+                | RunStyle::IlluminatedInitial => words.push_str(&run.text),
             }
         }
         let words = words
@@ -836,4 +837,47 @@ fn lesson_attribution_emits_chapter_ref_block() {
     assert_eq!(out[1].runs[0].text, "Luke 11:27, 28");
     assert_eq!(out[2].kind, BlockKind::ChapterRef);
     assert_eq!(out[2].runs[0].text, "Homily by S. Bede");
+}
+
+#[test]
+fn great_o_antiphons_illuminate_across_dec_17_to_23_and_commemorations() {
+    let src = FsData::new(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data"));
+    let engine = Engine::load(&src).expect("engine");
+    let data = CalendarData::load(&src).expect("calendar data");
+    let expected = [
+        (17, "O Sapientia"),
+        (18, "O Adonai"),
+        (19, "O Radix Jesse"),
+        (20, "O Clavis David"),
+        (21, "O Oriens"),
+        (22, "O Rex Gentium"),
+        (23, "O Emmanuel"),
+    ];
+    // 2026 covers ferias (17, 18, 22, 23), Expectation of the BVM commemoration with "O Virgin of Virgins" (18),
+    // doubled I Vespers of Advent IV (19), and St Thomas Apostle commemorations (20, 21).
+    let days = tools::year::office_days(&data, 2026).expect("office days");
+    let moveable = MoveableDates::compute(2026);
+    for (day_num, latin) in expected {
+        let day = &days[Date::new(2026, 12, day_num).ordinal() as usize - 1];
+        let hour = engine.compose_hour("vespers", day, &moveable, PrayerForm::Private).expect("compose");
+        let all: Vec<Block> = hour_sections(&hour).into_iter().flat_map(|s| s.blocks).collect();
+        let illuminated: Vec<&Block> =
+            all.iter().filter(|b| b.runs.first().is_some_and(|r| r.style == RunStyle::IlluminatedInitial)).collect();
+        assert!(!illuminated.is_empty(), "2026-12-{day_num}: expected illuminated Great O Antiphon");
+        for b in &illuminated {
+            let lead = &b.runs[0];
+            assert_eq!(lead.text, "O");
+            assert!(lead.quiet_gloss);
+            let gloss = lead.gloss.expect("great O gloss");
+            assert_eq!(gloss.title, latin, "2026-12-{day_num}");
+            assert_eq!(gloss.acrostic.is_some(), day_num == 23, "2026-12-{day_num}");
+        }
+        // On 18 December 2026, Expectation of the BVM's "O Virgin of Virgins" must stay untouched.
+        if day_num == 18 {
+            let virgin =
+                all.iter().find(|b| b.plain_text().contains("O Virgin of Virgins")).expect("Expectation BVM commemoration antiphon");
+            assert_ne!(virgin.runs[0].style, RunStyle::IlluminatedInitial);
+            assert!(virgin.runs[0].gloss.is_none());
+        }
+    }
 }

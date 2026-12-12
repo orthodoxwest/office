@@ -692,3 +692,37 @@ fn lesson_attribution_renders_as_chapter_ref_subhead() {
     let html = render(&lesson);
     has(&html, "<p class=\"chapter-ref lesson-attribution\">Sermon by S. Leo the Great</p>");
 }
+
+#[test]
+fn great_o_antiphons_illuminate_opening_o_and_reveal_acrostic() {
+    // 17 December: full antiphon and announced antiphon both illuminate O without spoiling ERO CRAS.
+    let mut sapientia = elem(ElementType::Antiphon, "O Wisdom, * which camest out of the mouth of the Most High: Come and teach us.");
+    sapientia.source_ref = "seasonal/advent/magnificat-antiphon-december-17".into();
+    let full = render(&sapientia);
+    has(&full, r#"<span class="o-initial gloss-quiet" data-gloss-title="O Sapientia" data-gloss=""#);
+    has(&full, ">O</span> Wisdom,\u{a0}<span class=\"mediant\" aria-hidden=\"true\">*</span> which camest");
+    lacks(&full, "data-gloss-acrostic");
+
+    sapientia.announce = true;
+    let announced = render(&sapientia);
+    has(&announced, r#"<p class="antiphon antiphon-announce">"#);
+    has(&announced, r#"<span class="o-initial gloss-quiet" data-gloss-title="O Sapientia""#);
+    has(&announced, ">O</span> Wisdom.</p>");
+
+    // 23 December: O Emmanuel carries the reverse-order ERO CRAS acrostic and spoken spelling.
+    let mut emmanuel = elem(ElementType::Antiphon, "O Emmanuel, * our King and Lawgiver: Come and save us, O Lord our God.");
+    emmanuel.source_ref = "seasonal/advent/magnificat-antiphon-december-23".into();
+    let dec23 = render(&emmanuel);
+    has(&dec23, r#"data-gloss-title="O Emmanuel""#);
+    has(&dec23, r#"data-gloss-acrostic="Emmanuel|Rex Gentium|Oriens|Clavis David|Radix Jesse|Adonai|Sapientia""#);
+    has(&dec23, r#"data-gloss-phrase="Ero cras""#);
+    has(&dec23, r#"data-gloss-translation="“Tomorrow I shall be there.”""#);
+    has(&dec23, "E, R, O, C, R, A, S");
+
+    // An ordinary antiphon beginning with O (e.g. Expectation of the B.V.M., 18 Dec) stays untouched.
+    let mut virgin = elem(ElementType::Antiphon, "O Virgin of Virgins, * how shall this be?");
+    virgin.source_ref = "proper/expectation-bvm/magnificat-antiphon".into();
+    let ordinary = render(&virgin);
+    lacks(&ordinary, "o-initial");
+    has(&ordinary, "</em> O Virgin of Virgins,");
+}

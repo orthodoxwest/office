@@ -406,15 +406,28 @@ final class ProseView: UIView, UIGestureRecognizerDelegate {
         addGestureRecognizer(glossTap)
     }
 
+    /// Squared distance from `point` to the nearest edge of `rect` (0 when `point` lies inside).
+    private static func distanceSquared(_ rect: CGRect, to point: CGPoint) -> CGFloat {
+        let dx = point.x < rect.minX ? rect.minX - point.x : (point.x > rect.maxX ? point.x - rect.maxX : 0)
+        let dy = point.y < rect.minY ? rect.minY - point.y : (point.y > rect.maxY ? point.y - rect.maxY : 0)
+        return dx * dx + dy * dy
+    }
+
     /// The glossed term under `point`, with a finger's slop about one word of rubric type.
+    /// When two terms sit side by side (e.g. `Ant.` and a Great Antiphon's illuminated `O`),
+    /// picks the term whose uninflated box is nearest `point`.
     private func gloss(at point: CGPoint) -> (Int, CGRect)? {
         guard let spec else { return nil }
+        var best: (index: Int, rect: CGRect, dist: CGFloat)?
         for (i, term) in layout(spec, width: bounds.width).glossTerms.enumerated() {
-            if let hit = term.rects.first(where: { $0.insetBy(dx: -6, dy: -10).contains(point) }) {
-                return (i, term.rects.first ?? hit)
+            for r in term.rects where r.insetBy(dx: -8, dy: -10).contains(point) {
+                let d = ProseView.distanceSquared(r, to: point)
+                if best == nil || d < best!.dist {
+                    best = (i, term.rects.first ?? r, d)
+                }
             }
         }
-        return nil
+        return best.map { ($0.index, $0.rect) }
     }
 
     // Only a tap on a term is this view's; any other touch goes on to the page. UIKit asks the

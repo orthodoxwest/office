@@ -89,7 +89,9 @@ document.documentElement.classList.add("js");
   var title = document.createElement("span");
   title.className = "gloss-title";
   var body = document.createElement("p");
-  note.append(title, body);
+  var extra = document.createElement("div");
+  extra.hidden = true;
+  note.append(title, body, extra);
   document.body.append(note);
   var open = null;
   var openScrollY = 0;
@@ -137,6 +139,13 @@ document.documentElement.classList.add("js");
     if (term.getAttribute("role") === "button") term.setAttribute("aria-expanded", out ? "true" : "false");
   }
 
+  function clearNote() {
+    title.textContent = "";
+    body.textContent = "";
+    extra.textContent = "";
+    extra.hidden = true;
+  }
+
   function close(refocus) {
     if (!open) return;
     var was = open;
@@ -149,8 +158,7 @@ document.documentElement.classList.add("js");
     leaving = setTimeout(function () {
       if (open) return;
       note.classList.add("closed");
-      title.textContent = "";
-      body.textContent = "";
+      clearNote();
     }, fadeMs());
     if (refocus) was.focus();
   }
@@ -161,8 +169,7 @@ document.documentElement.classList.add("js");
     open = term;
     openScrollY = window.scrollY;
     by = how;
-    title.textContent = "";
-    body.textContent = "";
+    clearNote();
     expanded(term, true);
     // Written a frame after it was emptied, so reopening the same term is
     // still a change the live region announces.
@@ -171,6 +178,38 @@ document.documentElement.classList.add("js");
       var heading = term.dataset.glossTitle || "";
       title.textContent = heading;
       body.textContent = term.dataset.gloss;
+      if (term.dataset.glossAcrostic) {
+        var acrostic = document.createElement("p");
+        acrostic.className = "gloss-acrostic";
+        acrostic.setAttribute("aria-hidden", "true");
+        acrostic.setAttribute("lang", "la");
+        term.dataset.glossAcrostic.split("|").forEach(function (word, idx) {
+          if (idx > 0) {
+            var sep = document.createElement("span");
+            sep.className = "gloss-acrostic-dot";
+            sep.textContent = " · ";
+            acrostic.appendChild(sep);
+          }
+          var initial = document.createElement("span");
+          initial.className = "gloss-acrostic-initial";
+          initial.textContent = word.slice(0, 1);
+          acrostic.appendChild(initial);
+          acrostic.appendChild(document.createTextNode(word.slice(1)));
+        });
+        var answer = document.createElement("p");
+        answer.className = "gloss-answer";
+        answer.setAttribute("aria-hidden", "true");
+        var phrase = document.createElement("em");
+        phrase.setAttribute("lang", "la");
+        phrase.textContent = term.dataset.glossPhrase || "";
+        answer.appendChild(phrase);
+        answer.appendChild(document.createTextNode(" — " + (term.dataset.glossTranslation || "")));
+        var spoken = document.createElement("p");
+        spoken.className = "sr-only";
+        spoken.textContent = term.dataset.glossSpoken || "";
+        extra.append(acrostic, answer, spoken);
+        extra.hidden = false;
+      }
       // A mark's name is a word or two: the card is as wide as its words.
       note.classList.toggle("brief", !heading);
       note.classList.remove("closed");
@@ -191,8 +230,9 @@ document.documentElement.classList.add("js");
     // Repeating quiet glosses in running text (each antiphon's "Ant.", each
     // psalm's Hebrew number or Latin incipit, posture cues, and Home's ℣./℟.
     // lines) answer a tap without adding dozens of tab stops. Standalone quiet
-    // glosses on headings and page labels stay keyboard controls.
-    if (term.classList.contains("gloss-quiet") && (term.matches(".psalm-heb, .psalm-incipit, .posture, .home-versicle-line") || term.closest(".antiphon"))) {
+    // glosses on headings, page labels and Great O Antiphon initials stay
+    // keyboard controls.
+    if (term.classList.contains("gloss-quiet") && term.matches(".psalm-heb, .psalm-incipit, .posture, .home-versicle-line, .antiphon em")) {
       term.addEventListener("click", function () { toggle(term); });
       return;
     }

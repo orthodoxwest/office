@@ -65,6 +65,7 @@ import org.orthodoxwest.office.core.SectionView
 import org.orthodoxwest.office.core.Space
 import org.orthodoxwest.office.core.spaceLines
 import org.orthodoxwest.office.core.capHeight
+import org.orthodoxwest.office.core.illuminatedInitialSize
 import org.orthodoxwest.office.core.initialFit
 import org.orthodoxwest.office.core.initialProfileEm
 import org.orthodoxwest.office.core.initialSize
@@ -688,9 +689,10 @@ private fun ItemLabel(
 @Composable
 fun runs(block: BlockView): AnnotatedString {
     val p = LocalPalette.current
+    val density = LocalDensity.current
     return buildAnnotatedString {
         for ((i, run) in block.runs.withIndex()) {
-            val style = runStyle(run.style, p)
+            val style = runStyle(run.style, p, density)
             if (run.style == RunStyle.POSTURE) pushStringAnnotation(POSTURE, run.text)
             if (run.gloss != null) pushStringAnnotation(GLOSS, i.toString())
             if (style == null) append(run.text) else withStyle(style) { append(run.text) }
@@ -700,7 +702,7 @@ fun runs(block: BlockView): AnnotatedString {
     }
 }
 
-private fun runStyle(style: RunStyle, p: Palette): SpanStyle? = when (style) {
+private fun runStyle(style: RunStyle, p: Palette, density: Density): SpanStyle? = when (style) {
     RunStyle.PLAIN, RunStyle.BREAK -> null
     // The pointing asterisk is quiet in psalms, antiphons and responsories.
     // Lowered 0.25em to the line's optical middle, as the web's `.mediant` (Garamond draws its
@@ -723,4 +725,12 @@ private fun runStyle(style: RunStyle, p: Palette): SpanStyle? = when (style) {
     // The Hebrew number beside it, "(67)", muted and a little smaller, as `.psalm-heb` (0.86 of
     // the numeral's 0.9em).
     RunStyle.HEBREW_NUMERAL -> SpanStyle(fontSize = 0.774.em, color = p.muted, fontFeatureSettings = NO_SMALL_CAPS, letterSpacing = 0.02.em)
+    // Great “O” Antiphons of Advent (17–23 December): small illuminated opening O in warm gold,
+    // seated on the baseline with the painted caps' brush-edge shadow (the web's `.o-initial`).
+    RunStyle.ILLUMINATED_INITIAL -> SpanStyle(
+        color = p.gold,
+        fontSize = illuminatedInitialSize().em,
+        letterSpacing = 0.03.em,
+        shadow = Shadow(p.gold.copy(alpha = 0.3f), Offset(0f, with(density) { 1.dp.toPx() }), 0f),
+    )
 }
