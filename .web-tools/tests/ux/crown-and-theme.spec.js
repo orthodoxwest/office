@@ -258,21 +258,23 @@ for (const dir of ["dusk", "dawn"]) {
       window.__gap = 0;
       window.__watched = false;
       const up = () => document.getAnimations().some((a) => String(a.effect?.pseudoElement || "").startsWith("::view-transition") && a.playState === "running");
-      let last = performance.now();
+      let last;
       let watching = false;
       const ch = new MessageChannel();
       ch.port1.onmessage = () => {
-        const now = performance.now();
         if (watching) {
+          const now = performance.now();
           window.__gap = Math.max(window.__gap, now - last);
           // Stop once the view transition ends so post-play teardown/scheduling
           // cannot pollute the transition gap (#964).
           if (!document.documentElement.classList.contains("crown-vt")) return;
+          last = now;
         } else if (up()) {
-          // Asked only until the parts are up: it is costly in WebKit.
+          // getAnimations() can wait on WebKit's capture of the stills.
+          // Start timing after it confirms that the parts are running.
           watching = window.__watched = true;
+          last = performance.now();
         }
-        last = now;
         setTimeout(() => ch.port2.postMessage(0), 20);
       };
       ch.port2.postMessage(0);
