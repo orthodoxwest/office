@@ -1713,7 +1713,7 @@ fn triduum_hours_keep_action_rubrics_without_omission_notes() {
                     if triduum {
                         let i = elements.iter().position(|e| e.source_ref == KNEEL).unwrap();
                         let antiphon = &elements[i + 1];
-                        assert!(antiphon.kind == ElementType::Antiphon && antiphon.text.starts_with("Christ"), "{context}");
+                        assert!(antiphon.kind == ElementType::Antiphon && antiphon.text.starts_with("Christ, * for our sake"), "{context}");
                         let refs: Vec<_> = elements[i + 2..i + 6].iter().map(|e| e.source_ref.as_str()).collect();
                         assert_eq!(refs, [SECRET, "ordinary/shared/our-father", PSALM_51, "psalms/051"], "{context}");
                         let said: Vec<_> = elements[i + 2].rubric_spans.iter().filter(|s| s.prayed).map(|s| s.text.as_str()).collect();

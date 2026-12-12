@@ -44,3 +44,7 @@ R. And blessed are the paps which gave suck to Christ the Lord.
 
 [closing-rubric]
 Then is said secretly Our Father and Hail Mary.
+
+[leaving-choir-rubric]
+# SOURCE: Monastic Diurnal.pdf, General Rubrics, p. xxxiii, top right
+Before leaving the choir, make the sign of the Cross.

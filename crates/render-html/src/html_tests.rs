@@ -574,8 +574,7 @@ fn composed_preces_creed_renders_silent_middle_and_spoken_tail() {
             for want in [
                 r#"class="spoken-text">I believe</span>"#,
                 r#"class="secret-text"> in God"#,
-                r#"class="spoken-text">The Resurrection of the body"#,
-                "And the Life everlasting. Amen.</span>",
+                r#"class="spoken-text">The Resurrection of the body: And the Life everlasting. Amen.</span>"#,
             ] {
                 has(&html, want);
             }

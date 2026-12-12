@@ -1635,6 +1635,7 @@ ordinary/prime/psalm-antiphon-1-thursday,dfed6d18e1aa,Monastic Diurnal.pdf,"Thur
 ordinary/prime/psalm-antiphon-1-tuesday,ce8e7af0fabc,Monastic Diurnal.pdf,"Tuesday at Prime, Throughout the Year in the Ferial Office, Ant. God is a righteous Judge (full form p.17); PDF pages 60, 63","14, 17",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing 02. Tuesday Prime Alex edit 10-30 v.01.docx.
 ordinary/prime/psalm-antiphon-1-wednesday,82ae73f24b17,Monastic Diurnal.pdf,"Wednesday at Prime, Throughout the Year in the Ferial Office, Ant. Up, Lord (full form p.20); PDF pages 63, 66","17, 20",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing 03. Wednesday Prime Alex edit 10-30 v.01.docx.
 ordinary/session/closing-rubric,bb4888da6f7b,diurnal,,A,verified,bwaldrep,2026-07-11,
+ordinary/session/leaving-choir-rubric,381e289d7b08,Monastic Diurnal.pdf,"General Rubrics, Sign of the Cross, top right",xxxiii,verified,codex,2026-12-12,Brief direction for those leaving choir. Follows the final silent prayers in the existing closing sections.
 ordinary/session/little-hours-opening-rubric,e5431f70ff36,01. Terce Sunday Alex edit 11-24 v.01.docx,At Terce; before the Office,2,verified,codex,2026-07-20,Word-for-word after normalizing rubric typography.
 ordinary/session/open-my-mouth,6f62e3beb617,diurnal,,A,verified,bwaldrep,2026-07-11,
 ordinary/session/opening-rubric,2c43e230f57a,diurnal,,A,verified,bwaldrep,2026-07-11,
@@ -1649,7 +1650,7 @@ ordinary/sext/psalm-antiphon-monday,b66e8794b961,Monastic Diurnal.pdf,"Monday at
 ordinary/sext/psalm-antiphon-sunday,d92894995670,Monastic Diurnal.pdf,"Sunday at Sext, Throughout the Year Ant. (Alleluia, alleluia, alleluia) after Ps. 119:73-80; PDF pages 133, 134","87, 88",verified,claude,2026-09-29,"Direct page-image review; wording confirmed. Supersedes codex attestation citing 01. Sext Sunday Alex edit 11-24 v.01.docx p. 3, 5."
 ordinary/sext/versicle,436144ea56c9,Monastic Diurnal.pdf,"Through the Week at Sext, V. after Chapter Gal. 6:2; PDF pages 152",106,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes codex attestation citing 03. Sext Throughout the Week Alex edit 09-23 v.03.docx p. 5.
 ordinary/shared/alleluia,0595c5c9f33e,diurnal,,2,verified,bwaldrep,2026-07-11,
-ordinary/shared/apostles-creed,01e8acad0703,Monastic Diurnal.pdf,"Before the Day Hours: Apostles' Creed (at beginning of Prime and end of Compline); PDF pages 47, 48","1, 2",verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes codex attestation citing 01. Monday Prime Alex edit 10-28 v.01.docx p. 2-3.
+ordinary/shared/apostles-creed,e4f1330b4150,Monastic Diurnal.pdf,"Before the Day Hours, Apostles’ Creed","1–2, xxxiii",verified,codex,2026-12-12,The closing words on p. 2 have no cross. The complete list on p. xxxiii continues at the top of the right column. The final sign is before leaving choir after the prayers.
 ordinary/shared/confiteor,e81b80291b77,st patrick prayer book,,42,verified,bwaldrep,2026-07-16,
 ordinary/shared/cross-antiphon-lauds,02c06dfc3497,diurnal,,146–147,verified,codex,2026-09-14,Word-for-word after normalization
 ordinary/shared/cross-antiphon-vespers,3201847ab8b4,diurnal,,146,verified,codex,2026-09-14,Word-for-word after normalization
@@ -3429,7 +3430,7 @@ proper/good-friday/responsory-v,866a5f981bb9,Monastic Diurnal.pdf,,328-329,verif
 proper/good-friday/responsory-vi,758f7d959240,Monastic Diurnal.pdf,,329-330,verified,gemini,2026-12-02,
 proper/good-friday/responsory-vii,eb8da0ed3ff2,Monastic Diurnal.pdf,,335,verified,gemini,2026-12-02,
 proper/good-friday/responsory-viii,c42b070ad247,Monastic Diurnal.pdf,,335,verified,gemini,2026-12-02,
-proper/good-friday/triduum-antiphon,0d63c19a3d66,diurnal,"Maundy Thursday at Lauds, addition on the second night",313,verified,claude,2026-08-30,Transcribed from the page image.
+proper/good-friday/triduum-antiphon,2a9cb0ee4873,Monastic Diurnal.pdf,"Maundy Thursday at Lauds, day 2 of the Triduum","313, xxxiii",verified,codex,2026-12-12,"The dagger after Christ marks the intonation, as in the adjacent Benedictus antiphons. The prescribed action here is to kneel. Retained the text for this day."
 proper/good-friday/versicle-lauds,c0f024283763,diurnal,Good Friday at Lauds,341,verified,claude,2026-08-20,Read from the scanned page image; OCR text is column-interleaved and unreliable.
 proper/guardian-angels/benedictus-antiphon,8b93e3d0650e,Monastic Diurnal.pdf,"October 2, Holy Guardian Angels, At Lauds, Ant. on Benedictus; PDF pages 659",615,verified,claude,2026-09-29,Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 615.
 proper/guardian-angels/chapter-lauds,67cdefe037d3,Monastic Diurnal.pdf,"October 2, Holy Guardian Angels, At Lauds, Chapter Ex. 23:20, 21; PDF pages 658",614,verified,claude,2026-10-13,Reference restyled to the Diurnal's form (#694); wording unchanged from the claude attestation of 2026-09-29: Direct page-image review; wording confirmed. Supersedes grok attestation citing diurnal p. 614.
@@ -3853,7 +3854,7 @@ proper/holy-saturday/responsory-v,8cbc2f21e971,Monastic Diurnal.pdf,,350,verifie
 proper/holy-saturday/responsory-vi,129d89a63717,Monastic Diurnal.pdf,,351,verified,gemini,2026-12-02,
 proper/holy-saturday/responsory-vii,355fb24fcaf3,Monastic Diurnal.pdf,,354-355,verified,gemini,2026-12-02,
 proper/holy-saturday/responsory-viii,b8110172a779,Monastic Diurnal.pdf,,355,verified,gemini,2026-12-02,
-proper/holy-saturday/triduum-antiphon,3498be524a99,diurnal,"Maundy Thursday at Lauds, addition on the third night",313,verified,claude,2026-08-30,Transcribed from the page image.
+proper/holy-saturday/triduum-antiphon,3212e00fb297,Monastic Diurnal.pdf,"Maundy Thursday at Lauds, day 3 of the Triduum","313, xxxiii",verified,codex,2026-12-12,"The dagger after Christ marks the intonation, as in the adjacent Benedictus antiphons. The prescribed action here is to kneel. Retained the text for this day."
 proper/holy-saturday/versicle-lauds,ed55f40e6979,diurnal,Easter Even at Lauds,359,verified,claude,2026-08-20,Read from the scanned page image; OCR text is column-interleaved and unreliable.
 proper/holy-saturday/vigil-collect,ae5554075fbf,diurnal,,360,verified,codex,2026-09-15,Word-for-word after normalization
 proper/holy-saturday/vigil-dismissal,d76079ea1ace,diurnal,,361,verified,codex,2026-09-15,Word-for-word after normalization
@@ -3883,7 +3884,7 @@ proper/holy-thursday/responsory-v,0a5edb3599ff,Monastic Diurnal.pdf,,299,verifie
 proper/holy-thursday/responsory-vi,a5b2b90a0902,Monastic Diurnal.pdf,,300,verified,gemini,2026-12-02,
 proper/holy-thursday/responsory-vii,6720371e3a12,Monastic Diurnal.pdf,,304,verified,gemini,2026-12-02,
 proper/holy-thursday/responsory-viii,ba29d11596ae,Monastic Diurnal.pdf,,304,verified,gemini,2026-12-02,
-proper/holy-thursday/triduum-antiphon,17ca8be312f7,diurnal,Maundy Thursday at Lauds,313,verified,claude,2026-08-30,First day's form; transcribed from the page image.
+proper/holy-thursday/triduum-antiphon,a258b8091da1,Monastic Diurnal.pdf,"Maundy Thursday at Lauds, day 1 of the Triduum","313, xxxiii",verified,codex,2026-12-12,"The dagger after Christ marks the intonation, as in the adjacent Benedictus antiphons. The prescribed action here is to kneel. Retained the text for this day."
 proper/holy-thursday/versicle-lauds,a410286aeab3,diurnal,Maundy Thursday at Lauds,311,verified,claude,2026-08-20,Read from the scanned page image; OCR text is column-interleaved and unreliable.
 proper/holy-thursday/vespers-psalmody,a7b95031ab71,diurnal,Maundy Thursday at Vespers (this and the following day),315,verified,claude,2026-09-28,psalms and order match the printed page image
 proper/holy-tuesday/benedictus-antiphon,0528ed8de290,diurnal,,282,verified,codex,2026-09-22,Word-for-word after normalization
