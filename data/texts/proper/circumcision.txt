@@ -313,3 +313,36 @@ Finally, the Angel repeats these same words that declare that this is the Child 
 [lesson-xii]
 # SOURCE: St. Benedict Breviary.pdf, p. 199 (Circumcision of Our Lord, Lesson xii)
 Now if we take this saying literally, how can every male be said to be holy, when clearly some have been very wicked? Surely Ahab was not holy, nor the false prophets who were consumed by avenging fire from heaven at Elijah's prayer? But these devout precepts of the divine law figuratively denote the mystery that is to be: that HE is the Holy One who alone may open the closed womb of stainless fecundity of the holy virgin the Church, so that she may give birth to God's people.
+
+[matins-antiphon-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 195 (Circumcision of Our Lord, Ant. 2)
+In them * hath he set a tabernacle for the sun, which cometh forth as a bridegroom out of his chamber.
+
+[matins-antiphon-4]
+# SOURCE: St. Benedict Breviary.pdf, p. 195 (Circumcision of Our Lord, Ant. 4)
+Thou art fairer * than the children of men; full of grace are thy lips.
+
+[matins-antiphon-8]
+# SOURCE: St. Benedict Breviary.pdf, p. 196 (Circumcision of Our Lord, Ant. 8)
+He was born * in her, and the Most High shall stablish her.
+
+[matins-antiphon-9]
+# SOURCE: St. Benedict Breviary.pdf, p. 196 (Circumcision of Our Lord, Ant. 9)
+All the trees * of the wood shall rejoice before the Lord, for he cometh.
+
+[matins-antiphon-11]
+# SOURCE: St. Benedict Breviary.pdf, p. 196 (Circumcision of Our Lord, Ant. 11)
+He who was begotten * before the daystar and before all worlds, the Lord the Redeemer, is on this day pleased to be born unto us.
+
+[matins-antiphon-12]
+# SOURCE: St. Benedict Breviary.pdf, pp. 196-197 (Circumcision of Our Lord, Ant. 12)
+When the Lord was born, * the choir of Angels sang, saying, Salvation unto our God, that sitteth upon the throne, and unto the Lamb.
+
+[nocturn-3-antiphon]
+# SOURCE: St. Benedict Breviary.pdf, p. 198 (Circumcision of Our Lord, Nocturn III, antiphon)
+Blessed is the womb * that bare thee, and the paps which gave suck to the Lord and Saviour of the world, alleluia.
+
+[nocturn-3-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 198 (Circumcision of Our Lord, Nocturn III, versicle)
+V. The Lord declared, alleluia.
+R. His salvation, alleluia.

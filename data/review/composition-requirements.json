@@ -2208,6 +2208,46 @@
     ]
   },
   {
+    "id": "matins-festal-third-nocturn-antiphons",
+    "source": "St. Benedict Breviary pp. 160, 195–198, 702–705. Circumcision and St. Agnes have proper antiphons over the canticles of the Nativity and the Common of Virgins respectively.",
+    "cases": [
+      {
+        "date": "2026-12-25",
+        "hour": "matins",
+        "slot": "nocturn-3-antiphon",
+        "ref": "ordinary/matins/christmas-ant-13",
+        "contains": "Unto us a little Child"
+      },
+      {
+        "date": "2027-01-01",
+        "hour": "matins",
+        "slot": "nocturn-3-antiphon",
+        "ref": "proper/circumcision/nocturn-3-antiphon",
+        "contains": "Blessed is the womb"
+      },
+      {
+        "date": "2027-01-21",
+        "hour": "matins",
+        "slot": "nocturn-3-antiphon",
+        "ref": "proper/st-agnes-rome/nocturn-3-antiphon",
+        "contains": "The Lord hath sent"
+      }
+    ]
+  },
+  {
+    "id": "matins-mary-magdalene-invitatory",
+    "source": "2026 ordo, July 22, and St. Benedict Breviary p. 88* (Common of Holy Women not Virgins).",
+    "cases": [
+      {
+        "date": "2027-07-22",
+        "hour": "matins",
+        "slot": "invitatory",
+        "ref": "ordinary/matins/invitatory-common-holy-women",
+        "contains": "For the witness of blessed Mary Magdalene"
+      }
+    ]
+  },
+  {
     "id": "finding-holy-cross-none-chapter",
     "source": "Monastic Diurnal p. 524 prints Philippians 2:8,9 at None, identical to the existing Exaltation chapter p. 600; 2026 ordo p. 60 appoints the feast Hours. This replaces the ordinary chapter fallback.",
     "cases": [

@@ -256,3 +256,55 @@ V. This is a wise virgin, and one of the number of the prudent.
 R. Who, when the Bridegroom came, took oil in her vessel, and with lighted lamp went in with him to the marriage.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. Who, when the Bridegroom came, took oil in her vessel, and with lighted lamp went in with him to the marriage.
+
+[matins-antiphon-1]
+# SOURCE: St. Benedict Breviary.pdf, p. 702 (S. Agnes, Ant. 1)
+I will none of thee, * prey of death, for I am prevented by another lover.
+
+[matins-antiphon-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 702 (S. Agnes, Ant. 2)
+My right hand * and my neck hath he clasped with precious stones, and put priceless pearls in my ears.
+
+[matins-antiphon-3]
+# SOURCE: St. Benedict Breviary.pdf, p. 702 (S. Agnes, Ant. 3)
+He hath sealed me * on my forehead, that I may let in no other lover but him.
+
+[matins-antiphon-4]
+# SOURCE: St. Benedict Breviary.pdf, p. 702 (S. Agnes, Ant. 4)
+The Lord hath clothed me * with a vesture of wrought gold, and adorned me with precious jewels.
+
+[matins-antiphon-5]
+# SOURCE: St. Benedict Breviary.pdf, p. 702 (S. Agnes, Ant. 5)
+Milk and honey * have I received from his mouth, and his blood is red on my cheeks.
+
+[matins-antiphon-6]
+# SOURCE: St. Benedict Breviary.pdf, p. 702 (S. Agnes, Ant. 6)
+The Virgin of Christ * is not shaken by terror, nor seduced by favours.
+
+[matins-antiphon-7]
+# SOURCE: St. Benedict Breviary.pdf, p. 703 (S. Agnes, Ant. 7)
+Christ hath crowned me * with flowers and with sparkling jewels.
+
+[matins-antiphon-8]
+# SOURCE: St. Benedict Breviary.pdf, p. 703 (S. Agnes, Ant. 8)
+I am betrothed * to him whom the Angels serve, at whose beauty the sun and the moon do wonder.
+
+[matins-antiphon-9]
+# SOURCE: St. Benedict Breviary.pdf, p. 703 (S. Agnes, Ant. 9)
+His body and mine * are already joined together, and his blood is red on my cheeks.
+
+[matins-antiphon-10]
+# SOURCE: St. Benedict Breviary.pdf, p. 703 (S. Agnes, Ant. 10)
+I am betrothed * to him alone, at whose beauty the sun and the moon do wonder.
+
+[matins-antiphon-11]
+# SOURCE: St. Benedict Breviary.pdf, p. 703 (S. Agnes, Ant. 11)
+Standing at her right hand, * a Lamb whiter than snow, Christ consecrated her his Bride and Martyr.
+
+[matins-antiphon-12]
+# SOURCE: St. Benedict Breviary.pdf, p. 703 (S. Agnes, Ant. 12)
+I am betrothed * to him alone, and commit myself to him with all devotion.
+
+[nocturn-3-antiphon]
+# SOURCE: St. Benedict Breviary.pdf, p. 705 (S. Agnes, Nocturn III, antiphon)
+The Lord hath sent * his Angel to deliver me from the midst of the fire, and I am not burned.
