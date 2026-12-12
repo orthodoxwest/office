@@ -77,6 +77,11 @@ impl Pages {
                 ("todays_hours", w.todays_hours),
             ]),
         );
+        env.add_function("first_light_dates", |day: String| {
+            calendar::Date::parse(&day)
+                .map(|date| presentation::first_light::dates(date.year()).map(presentation::date_slug).join(" "))
+                .unwrap_or_default()
+        });
         env.add_function("nav_link", |base: String, date: String| nav_link(&base, &date));
         env.add_function("home_link", |date: String| home_link(&date));
         env.add_function("static", move |name: String| asset_url(&name));

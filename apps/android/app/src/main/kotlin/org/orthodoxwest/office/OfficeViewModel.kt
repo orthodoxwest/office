@@ -218,7 +218,7 @@ class OfficeViewModel(app: Application, private val saved: SavedStateHandle) : A
     private var homeClock: Pair<LocalDate, Int>? = null
 
     /** Whether the app is in front (MainActivity's resume to its pause). */
-    var inFront = false
+    var inFront by mutableStateOf(false)
 
     /** Whether the home being composed is for a turn of the hour seen happening (`Content.Home.seen`). */
     private var hourSeenTurning = false

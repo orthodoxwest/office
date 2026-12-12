@@ -545,6 +545,48 @@ pub struct CrownPlan {
     pub beat_len: u32,
 }
 
+/// A local marker for this Pascha. Remember only its date, then remove it
+/// at the first return to today's home or an hour, even under reduced motion.
+#[derive(uniffi::Record)]
+pub struct FirstLightVisit {
+    pub easter: String,
+    pub remember: bool,
+    pub welcome: bool,
+}
+
+#[uniffi::export]
+pub fn first_light_visit(today: CivilDate, page: Option<CivilDate>, hour: String, clock: i32) -> Result<FirstLightVisit, OfficeError> {
+    let today = today.parse()?;
+    let [lent, easter, _] = presentation::first_light::dates(today.year());
+    let welcome =
+        page.map(CivilDate::parse).transpose()?.is_some_and(|date| presentation::first_light::welcomes(today, date, &hour, clock as i8));
+    Ok(FirstLightVisit { easter: date_slug(easter), remember: (lent..easter).contains(&today), welcome })
+}
+
+/// Native painters share the same two seconds as style.css's first-light
+/// keyframes. The stars are staggered by distance from the cross.
+#[derive(uniffi::Record)]
+pub struct FirstLightFrame {
+    pub glow: f32,
+    pub reach: f32,
+    pub light: f32,
+    pub stars: f32,
+}
+
+#[uniffi::export]
+pub fn first_light_at(ms: f32) -> FirstLightFrame {
+    let ease = |from: f32, to: f32| {
+        let t = ((ms - from) / (to - from)).clamp(0., 1.);
+        t * t * (3. - 2. * t)
+    };
+    FirstLightFrame {
+        glow: ease(0., 570.) * (1. - ease(680., 1900.)),
+        reach: ease(180., 1880.),
+        light: ease(180., 520.) * (1. - ease(1270., 1880.)),
+        stars: (ms - 310.) / 650.,
+    }
+}
+
 /// The play for a tap that turns the page dark (dusk) or light (dawn).
 #[uniffi::export]
 pub fn crown_plan(to_dark: bool) -> CrownPlan {

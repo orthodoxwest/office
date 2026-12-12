@@ -13801,6 +13801,98 @@ body.page-home::before {
   }
 }
 
+/* First light. The cross, sun or moon catches the light, then the gold
+   travels along the existing arch or rule. No change of theme or measure. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .first-light {
+    --light-gold: color-mix(in srgb, var(--ornament-hi) 75%, var(--ornament));
+    --light-tip: color-mix(in srgb, var(--ornament-hi) 45%, white);
+  }
+
+  .first-light .home-crown,
+  .first-light .ornament-headpiece > span {
+    animation: first-light-mark 1.8s ease-in-out;
+  }
+
+  .first-light-glow,
+  .hour-header.first-light::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    width: 100%;
+    height: 12rem;
+    left: 50%;
+    top: calc(var(--crown-top) + var(--crown-size) / 2);
+    transform: translate(-50%, -50%);
+    background:
+      radial-gradient(ellipse 18% 32%, var(--light-gold), transparent),
+      radial-gradient(ellipse 50% 50%, color-mix(in srgb, var(--light-gold) 42%, transparent), transparent);
+    animation: first-light-glow 1.9s ease-in-out both;
+  }
+
+  .first-light .home-stars path[data-y] {
+    animation: first-light-star 650ms ease-in-out var(--light-delay, 0ms) both;
+  }
+
+  /* A second pass on the exact same two clipped lines, open at the foot. */
+  .first-light .first-light-lining {
+    pointer-events: none;
+    animation: first-light-arch 1.7s ease-in-out 180ms both;
+  }
+
+  .first-light .first-light-lining::before,
+  .first-light .first-light-lining::after {
+    background: linear-gradient(transparent, var(--light-gold) 64%, var(--light-tip) 84%, transparent) 0 0 / 100% 55% no-repeat !important;
+    animation: first-light-travel 1.7s ease-in-out 180ms both;
+  }
+
+  .hour-header.first-light {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .hour-header.first-light::before {
+    z-index: -1;
+    top: 0.525rem;
+    width: min(100%, 22rem);
+    height: 8rem;
+  }
+
+  .hour-header.first-light h1::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    inset: 0 0 auto;
+    height: 6px;
+    background:
+      linear-gradient(to right, var(--light-gold), var(--light-tip) calc(50% - var(--title-rule-break)),
+        transparent calc(50% - var(--title-rule-break)) calc(50% + var(--title-rule-break)),
+        var(--light-tip) calc(50% + var(--title-rule-break)), var(--light-gold));
+    mask-image: linear-gradient(black 2px, transparent 2px 5px, black 5px);
+    animation: first-light-rule 1.68s ease-in-out 180ms both;
+  }
+}
+
+@keyframes first-light-mark {
+  0% { opacity: 0.3; }
+  26%, 39% { opacity: 1; filter: brightness(1.42); }
+}
+
+@keyframes first-light-glow {
+  0%, 100% { opacity: 0; }
+  30%, 36% { opacity: 0.44; }
+}
+
+@keyframes first-light-star { from { opacity: 0; } to { opacity: 1; } }
+@keyframes first-light-arch { 0%, 100% { opacity: 0; } 20%, 64% { opacity: 1; } }
+@keyframes first-light-travel { from { background-position-y: -122%; } to { background-position-y: 222%; } }
+@keyframes first-light-rule {
+  0% { clip-path: inset(0 50%); opacity: 0; }
+  26%, 55% { opacity: 1; }
+  84%, 100% { clip-path: inset(0); }
+  100% { opacity: 0; }
+}
+
 /* ── Print ──
    Kept last so screen material declared above cannot leak back into paper.
    Gold prints as pale grey, so gilded caps return to flat dark ink; clearing

@@ -464,6 +464,7 @@ private fun HourTitle(
     onAbout: () -> Unit,
 ) {
     val p = LocalPalette.current
+    val welcome = LocalFirstLight.current
     val key = remember { readingKey() }
     var picking by remember { mutableStateOf(false) }
     var choosing by remember { mutableStateOf(false) }
@@ -490,7 +491,7 @@ private fun HourTitle(
             // where it stood; the little hours keep their cross, the one sign that is not an image.
             val signless = view.bare && view.hour in setOf("lauds", "vespers", "compline")
             Box(Modifier.fillMaxWidth().height(16.8.dp), contentAlignment = Alignment.Center) {
-                DoubleRule(gap = if (signless) 0.dp else 40.dp, color = p.lining, heavy = true)
+                DoubleRule(gap = if (signless) 0.dp else 40.dp, color = p.lining, heavy = true, welcome = if (signless) null else welcome)
                 if (!signless) Box(Modifier.wrapContentHeight(unbounded = true)) { HourSign(view.hour) }
             }
             Text(

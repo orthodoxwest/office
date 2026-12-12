@@ -21,10 +21,12 @@ import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.abs
+import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.math.sin
+import org.orthodoxwest.office.core.FirstLightFrame
 
 /**
  * Home's painted page, the web's "Home: the painted page" (style.css): the colours the page's
@@ -271,7 +273,7 @@ fun skyStars(arch: Arch): List<SkyStar> = Fields[arch] ?: emptyList()
  * `first` sets them a size larger and fully lit. The fillet and hairline round it are the
  * lining's (`skyLining`).
  */
-fun DrawScope.sky(arch: Arch, band: Float, wash: ImageBitmap, ink: HomeInk, leaf: Leaf, catch: Float, stars: Boolean, first: Boolean, reserve: List<Rect>, crown: CrownSky? = null) {
+fun DrawScope.sky(arch: Arch, band: Float, wash: ImageBitmap, ink: HomeInk, leaf: Leaf, catch: Float, stars: Boolean, first: Boolean, reserve: List<Rect>, crown: CrownSky? = null, welcome: FirstLightFrame? = null, centre: Float = 0f) {
     val u = density
     val w = size.width
     val head = archPath(arch, w, -5f * u, band + 2f * u)
@@ -317,7 +319,11 @@ fun DrawScope.sky(arch: Arch, band: Float, wash: ImageBitmap, ink: HomeInk, leaf
             }
             val alpha = catch * if (first) min(1f, s.leaf + 0.25f) else s.leaf
             drawn?.add(SkyStarPaint(index, path, light, alpha, Offset(cx, cy), s.r))
-            val lit = if (playing) crown.lit else 1f
+            val lit = if (playing) crown.lit else if (welcome != null) {
+                val distance = (hypot(cx - w / 2f, cy - centre) / band).coerceAtMost(1f)
+                val t = (welcome.stars - distance * (990f / 650f)).coerceIn(0f, 1f)
+                t * t * (3f - 2f * t)
+            } else 1f
             if (lit > 0f) drawPath(path, light, alpha = alpha * lit)
         }
         if (drawn != null) crown!!.record(drawn)

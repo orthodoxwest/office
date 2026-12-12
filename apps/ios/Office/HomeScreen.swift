@@ -550,20 +550,28 @@ private struct Frontispiece: View {
             // on a phone 0.75rem inside the panel's edge, in a niche 26pt inside the moulding. By
             // night on a phone, the apse's sky with its stars, ringed by a leaf fillet and the
             // day's hairline.
-            Group {
-                if night {
-                    let crown = m.px(tier.crownSize)
-                    let top = m.px(tier.crownTop)
-                    GeometryReader { g in
-                        let clear = Sky.starReserve(Array(reserve.values), width: g.size.width, crown: crown, top: top)
-                        // While the crown plays, its stars are the play's to kindle or put out.
-                        Sky(arch: tier.arch, ink: home, leaf: leaf, lit: catchLight, stars: !black && crownPlayer.run == nil, first: first, hairline: black ? nil : view.color == "white" ? home.limeWhite : day, reserve: clear)
+            FirstLight(date: date, enabled: !black && crownPlayer.run == nil) { light in
+                Group {
+                    if night {
+                        let crown = m.px(tier.crownSize)
+                        let top = m.px(tier.crownTop)
+                        GeometryReader { g in
+                            let clear = Sky.starReserve(Array(reserve.values), width: g.size.width, crown: crown, top: top)
+                            // While the crown plays, its stars are the play's to kindle or put out.
+                            Sky(arch: tier.arch, ink: home, leaf: leaf, lit: catchLight, stars: !black && crownPlayer.run == nil, first: first, hairline: black ? nil : view.color == "white" ? home.limeWhite : day, reserve: clear, welcome: light, centre: top + crown / 2)
+                        }
+                    } else {
+                        ZStack {
+                            // A first-class niche by day gilds one fillet round its head, to the frieze.
+                            if desk && first { GiltHead(arch: tier.arch) }
+                            Lining(arch: tier.arch, inset: m.px(tier.lining), hairline: liningDay, pigmented: true)
+                        }
                     }
-                } else {
-                    ZStack {
-                        // A first-class niche by day gilds one fillet round its head, to the frieze.
-                        if desk && first { GiltHead(arch: tier.arch) }
-                        Lining(arch: tier.arch, inset: m.px(tier.lining), hairline: liningDay, pigmented: true)
+                }
+                .overlay {
+                    if let light {
+                        FirstLightArch(frame: light, arch: tier.arch, inset: m.px(tier.lining),
+                                       centre: m.px(tier.crownTop + tier.crownSize / 2), night: night, gold: o.hi)
                     }
                 }
             }

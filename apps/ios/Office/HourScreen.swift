@@ -923,6 +923,7 @@ private struct HourTitle: View {
     let pageWidth: CGFloat
     @EnvironmentObject private var model: AppModel
     @Environment(\.palette) private var p
+    @Environment(\.ornament) private var ornament
     @Environment(\.metrics) private var m
     @Environment(\.wide) private var wide
     @State private var picking = false
@@ -950,11 +951,17 @@ private struct HourTitle: View {
                 // not an image.
                 let sign = HourSign(hour: view.hour)
                 let signless = view.bare && sign != .cross
-                ZStack {
-                    DoubleRule(gap: signless ? 0 : 40, heavy: true)
-                    if !signless { TitleSign(sign: sign) }
+                FirstLight(date: date, hour: view.hour, enabled: !view.bare) { light in
+                    ZStack {
+                        DoubleRule(gap: signless ? 0 : 40, heavy: true, welcome: light)
+                        if !signless {
+                            TitleSign(sign: sign)
+                                .brightness(0.28 * Double(light?.glow ?? 0))
+                                .shadow(color: ornament.hi.opacity(0.45 * Double(light?.glow ?? 0)), radius: 12)
+                        }
+                    }
+                    .frame(height: m.px(16.8))
                 }
-                .frame(height: m.px(16.8))
                 Text(title).type(style).foregroundStyle(p.text)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, m.px(20.8))

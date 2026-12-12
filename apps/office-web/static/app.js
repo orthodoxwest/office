@@ -3043,6 +3043,7 @@ function plainClickOpensHere(e, link) {
         return;
       }
       laid = true;
+      if (atOnce !== true) document.dispatchEvent(new Event("officepaint"));
       var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (atOnce === true || still || !root.hasAttribute("data-wall-seen")) {
         root.classList.remove("wall-first");
@@ -3481,6 +3482,100 @@ function plainClickOpensHere(e, link) {
     }
     return { slug: "compline", offset: -1 };
   }
+
+  // The first light of Easter. The Office itself changes at Saturday Vespers.
+  // Remember a visit during the fast on this device, then welcome the reader
+  // once, on returning after local midnight (presentation::first_light).
+  (function () {
+    var root = document.documentElement;
+    var dates = root.getAttribute("data-first-light");
+    if (!dates) return;
+    var bounds = dates.split(" ");
+    var key = "office-first-light";
+    var still = matchMedia("(prefers-reduced-motion: reduce), (prefers-contrast: more), (forced-colors: active)");
+    var home = document.querySelector(".page-home .home-hero");
+    var head = home || document.querySelector(".page-hour:not(.hour-bare) .hour-header");
+
+    function visit() {
+      if (document.hidden) return;
+      var now = new Date();
+      var today = localDateSlug(now);
+      var easter = bounds[1];
+      try {
+        if (bounds[0] <= today && today < easter) {
+          localStorage.setItem(key, easter);
+          return;
+        }
+        if (!head || today < easter || today > bounds[2] || localStorage.getItem(key) !== easter) return;
+        // Browsing the calendar cannot spend the welcome. Pray Now can still
+        // open yesterday's Compline after midnight.
+        var page = document.body.dataset.usageWhen;
+        var current = currentHourInfo(now);
+        now.setDate(now.getDate() + current.offset);
+        if (page !== today && !(document.body.classList.contains("page-" + current.slug) && page === localDateSlug(now))) return;
+        if (root.hasAttribute("data-place") || window.scrollY > 0) return;
+        localStorage.removeItem(key);
+      } catch {
+        return; // No storage: leave the ordinary page in place.
+      }
+      if (still.matches) return;
+      // Let home's painter finish placing the stars clear of the words.
+      if (root.classList.contains("wall-first")) {
+        document.addEventListener("officepaint", illuminate, { once: true });
+      } else {
+        illuminate();
+      }
+    }
+
+    function illuminate() {
+      if (document.hidden || still.matches || window.scrollY > 0) return;
+      var stars = [];
+      var lining, glow;
+      if (home) {
+        var cross = home.querySelector(".home-crown");
+        var original = home.querySelector(".home-lining");
+        lining = original.cloneNode(false);
+        lining.classList.add("first-light-lining");
+        original.after(lining);
+        glow = document.createElement("span");
+        glow.className = "first-light-glow";
+        glow.setAttribute("aria-hidden", "true");
+        cross.before(glow);
+        var centre = cross.getBoundingClientRect();
+        var band = original.getBoundingClientRect().height;
+        home.querySelectorAll(".home-stars path[data-y]").forEach(function (star) {
+          var box = star.getBoundingClientRect();
+          var dx = box.left + box.width / 2 - centre.left - centre.width / 2;
+          var dy = box.top + box.height / 2 - centre.top - centre.height / 2;
+          var distance = Math.min(1, Math.hypot(dx, dy) / band);
+          star.style.setProperty("--light-delay", Math.round(310 + 990 * distance) + "ms");
+          stars.push(star);
+        });
+      }
+      head.classList.add("first-light");
+      var timer = setTimeout(finish, 2000);
+      function finish() {
+        clearTimeout(timer);
+        head.classList.remove("first-light");
+        if (lining) {
+          lining.remove();
+          glow.remove();
+          stars.forEach(function (star) { star.style.removeProperty("--light-delay"); });
+        }
+        document.removeEventListener("click", finish, true);
+        document.removeEventListener("visibilitychange", finish);
+        window.removeEventListener("pagehide", finish);
+        still.removeEventListener("change", finish);
+      }
+      document.addEventListener("click", finish, true);
+      document.addEventListener("visibilitychange", finish);
+      window.addEventListener("pagehide", finish);
+      still.addEventListener("change", finish);
+    }
+
+    visit();
+    document.addEventListener("visibilitychange", visit);
+  })();
 
   function nextOfficeBoundary(d) {
     for (var i = 0; i < OFFICE_SCHEDULE.length; i += 1) {

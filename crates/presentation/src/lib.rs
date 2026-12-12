@@ -8,6 +8,7 @@ pub mod about;
 pub mod course;
 pub mod crown;
 pub mod feast;
+pub mod first_light;
 pub mod gloss;
 pub mod rails;
 pub mod reminders;
