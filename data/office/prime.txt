@@ -473,3 +473,6 @@ Ref = ordinary/shared/our-father
 
 Type = secret-prayer
 Ref = ordinary/shared/hail-mary
+
+Type = rubric
+Ref = ordinary/session/leaving-choir-rubric

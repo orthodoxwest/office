@@ -230,3 +230,6 @@ Ref = ordinary/shared/hail-mary
 
 Type = secret-prayer
 Ref = ordinary/shared/apostles-creed
+
+Type = rubric
+Ref = ordinary/session/leaving-choir-rubric
