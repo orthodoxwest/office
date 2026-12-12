@@ -465,9 +465,9 @@ And when eight days were accomplished for the circumcising of the child, his nam
 And Jesus, walking by the sea of Galilee, saw two brethren, Simon called Peter, and Andrew his brother, casting a net into the sea: for they were fishers. And he saith unto them, Follow me, and I will make you fishers of men. And they straightway left their nets, and followed him. And going on from thence, he saw other two brethren, James the son of Zebedee, and John his brother, in a ship with Zebedee their father, mending their nets; and he called them. And they immediately left the ship and their father, and followed him.
 
 [conception-bvm]
-# SOURCE: King James Version (1611), Luke 1:26-28; St. Benedict Breviary p. 690 (December 8, Conception of the B.V.M., Gospel after the Te Deum)
-!Luke 1:26-28
-And in the sixth month the angel Gabriel was sent from God unto a city of Galilee, named Nazareth, to a virgin espoused to a man whose name was Joseph, of the house of David; and the virgin's name was Mary. And the angel came in unto her, and said, Hail, thou that art highly favoured, the Lord is with thee: blessed art thou among women.
+# SOURCE: Breviary Supplemental, December 8 (At Matins, Gospel after Lesson XII, Matthew 1:1-16)
+# Use the same KJV genealogy as the Nativity of the B.V.M.
+@use scripture/gospels/christmas
 
 [st-thomas-apostle]
 # SOURCE: King James Version (1611), John 20:24-31; St. Benedict Breviary p. 694 (December 21, S. Thomas, Gospel after the Te Deum)
