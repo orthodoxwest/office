@@ -26,6 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.translate
@@ -723,4 +724,6 @@ private fun runStyle(style: RunStyle, p: Palette): SpanStyle? = when (style) {
     // The Hebrew number beside it, "(67)", muted and a little smaller, as `.psalm-heb` (0.86 of
     // the numeral's 0.9em).
     RunStyle.HEBREW_NUMERAL -> SpanStyle(fontSize = 0.774.em, color = p.muted, fontFeatureSettings = NO_SMALL_CAPS, letterSpacing = 0.02.em)
+    // GlossedText paints the enlarged O over its ordinary advance.
+    RunStyle.ILLUMINATED_INITIAL -> SpanStyle(color = Color.Transparent)
 }

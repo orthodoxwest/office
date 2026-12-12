@@ -827,6 +827,12 @@ pub fn raised_initial_gap() -> f32 {
     render_blocks::initials::RAISED_GAP
 }
 
+/// A small inline illuminated initial's size (Great O Antiphons, `.o-initial`), in ems of the text.
+#[uniffi::export]
+pub fn illuminated_initial_size() -> f32 {
+    render_blocks::initials::ILLUMINATED_INITIAL_SIZE
+}
+
 /// A two-line initial's size, in ems of the text beside it, for that text's line height in ems.
 #[uniffi::export]
 pub fn initial_size(line_height_em: f32) -> f32 {
@@ -2032,6 +2038,30 @@ pub struct RunView {
     pub gloss: Option<GlossView>,
 }
 
+/// The reverse-order acrostic shown inside O Emmanuel’s note (23 December).
+#[derive(Clone, Debug, PartialEq, Eq, uniffi::Record)]
+pub struct AcrosticView {
+    /// The seven Latin titles in reverse order, whose opening initials spell `phrase`.
+    pub titles: Vec<String>,
+    /// The Latin answer ("Ero cras"), set in italic.
+    pub phrase: String,
+    /// The English response to the antiphons’ “Come.”
+    pub translation: String,
+    /// Spoken form for screen readers, spelling out the initials without relying on colour.
+    pub spoken: String,
+}
+
+impl From<&presentation::gloss::Acrostic> for AcrosticView {
+    fn from(a: &presentation::gloss::Acrostic) -> Self {
+        AcrosticView {
+            titles: a.titles.iter().map(|s| (*s).into()).collect(),
+            phrase: a.phrase.into(),
+            translation: a.translation.into(),
+            spoken: a.spoken.into(),
+        }
+    }
+}
+
 /// A rubric term's or structural label's note: its heading, its words, and whether it stays
 /// un-underlined at rest (`quiet`).
 #[derive(Clone, Debug, PartialEq, Eq, uniffi::Record)]
@@ -2043,11 +2073,14 @@ pub struct GlossView {
     /// The words the note explains, as the web prints them ("Ben.", "Golden Number").
     #[uniffi(default = "")]
     pub term: String,
+    /// Optional structured acrostic shown beneath `note` (O Emmanuel, 23 December).
+    #[uniffi(default = None)]
+    pub acrostic: Option<AcrosticView>,
 }
 
 impl GlossView {
     fn of(g: &presentation::gloss::Gloss, quiet: bool) -> Self {
-        GlossView { title: g.title.into(), note: g.note.into(), quiet, term: g.term.into() }
+        GlossView { title: g.title.into(), note: g.note.into(), quiet, term: g.term.into(), acrostic: g.acrostic.map(AcrosticView::from) }
     }
 }
 
@@ -2201,6 +2234,7 @@ pub enum RunStyle {
     Break,
     Numeral,
     HebrewNumeral,
+    IlluminatedInitial,
 }
 
 impl From<render_blocks::RunStyle> for RunStyle {
@@ -2219,6 +2253,7 @@ impl From<render_blocks::RunStyle> for RunStyle {
             S::Break => RunStyle::Break,
             S::Numeral => RunStyle::Numeral,
             S::HebrewNumeral => RunStyle::HebrewNumeral,
+            S::IlluminatedInitial => RunStyle::IlluminatedInitial,
         }
     }
 }

@@ -137,6 +137,9 @@ pub enum RunStyle {
     /// The Hebrew number beside it ("(67)"), muted and a little smaller, as the
     /// web's `.psalm-heb`.
     HebrewNumeral,
+    /// The small illuminated opening O of a Great Antiphon of Advent (17–23 December),
+    /// seated on the baseline in warm gold (the web's `.o-initial`).
+    IlluminatedInitial,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -471,7 +474,17 @@ fn push_element(out: &mut Vec<Block>, elem: &OfficeElement, doxology: Option<&Of
         ElementType::Antiphon => {
             if elem.label.is_empty() {
                 let kind = if elem.announce { BlockKind::AnnouncedAntiphon } else { BlockKind::Antiphon };
-                let mut block = Block::marked(kind, "Ant.", chant_runs(&elem.display_text()));
+                let text = elem.display_text();
+                let runs = if let (Some(gloss), Some(rest)) =
+                    (presentation::gloss::great_antiphon_gloss(&elem.source_ref), text.strip_prefix('O'))
+                {
+                    let mut runs = vec![Run::with_quiet_gloss("O", RunStyle::IlluminatedInitial, Some(gloss))];
+                    runs.extend(chant_runs(rest));
+                    runs
+                } else {
+                    chant_runs(&text)
+                };
+                let mut block = Block::marked(kind, "Ant.", runs);
                 block.marker_gloss = Some(&ANTIPHON_GLOSS);
                 out.push(block);
             } else {

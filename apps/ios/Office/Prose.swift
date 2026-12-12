@@ -300,6 +300,7 @@ final class ProseLayout: NSObject, NSLayoutManagerDelegate {
     struct GlossTerm {
         let note: GlossNote
         let color: UIColor
+        let illuminatedInk: UIColor?
         let rects: [CGRect]
     }
 
@@ -314,7 +315,8 @@ final class ProseLayout: NSObject, NSLayoutManagerDelegate {
             manager.enumerateEnclosingRects(forGlyphRange: glyphs, withinSelectedGlyphRange: NSRange(location: NSNotFound, length: 0), in: container) { r, _ in
                 rects.append(r.offsetBy(dx: 0, dy: self.top))
             }
-            out.append(GlossTerm(note: note, color: color, rects: rects))
+            let ink = storage.attribute(.illuminatedInk, at: range.location, effectiveRange: nil) as? UIColor
+            out.append(GlossTerm(note: note, color: color, illuminatedInk: ink, rects: rects))
         }
         return out
     }()
@@ -328,6 +330,12 @@ final class ProseLayout: NSObject, NSLayoutManagerDelegate {
         // (`Ant.`, `(63)`, `Chapter`, `Preces`, `Suffrage`) carry no underline at rest.
         let rise = spec.font.pointSize * 0.24
         for (i, term) in glossTerms.enumerated() {
+            if let ink = term.illuminatedInk, let r = term.rects.first {
+                let font = spec.font.withSize(spec.font.pointSize * CGFloat(illuminatedInitialSize()))
+                let width = ("O" as NSString).size(withAttributes: [.font: font]).width
+                let origin = CGPoint(x: r.midX - width / 2, y: r.minY + baseline)
+                ProseLayout.paint("O", font, at: origin, color: ink, in: ctx)
+            }
             if term.note.quiet { continue }
             ctx.setFillColor(term.color.withAlphaComponent(i == openGloss ? 1 : 0.4).cgColor)
             for r in term.rects {
@@ -406,15 +414,35 @@ final class ProseView: UIView, UIGestureRecognizerDelegate {
         addGestureRecognizer(glossTap)
     }
 
+    /// Squared distance from `point` to the nearest edge of `rect` (0 when `point` lies inside).
+    private static func distanceSquared(_ rect: CGRect, to point: CGPoint) -> CGFloat {
+        let dx = point.x < rect.minX ? rect.minX - point.x : (point.x > rect.maxX ? point.x - rect.maxX : 0)
+        let dy = point.y < rect.minY ? rect.minY - point.y : (point.y > rect.maxY ? point.y - rect.maxY : 0)
+        return dx * dx + dy * dy
+    }
+
     /// The glossed term under `point`, with a finger's slop about one word of rubric type.
-    private func gloss(at point: CGPoint) -> (Int, CGRect)? {
+    /// When two terms sit side by side (e.g. `Ant.` and a Great Antiphon's illuminated `O`),
+    /// picks the term whose uninflated box is nearest `point`.
+    func gloss(at point: CGPoint) -> (Int, CGRect)? {
         guard let spec else { return nil }
+        var best: (index: Int, rect: CGRect, dist: CGFloat)?
         for (i, term) in layout(spec, width: bounds.width).glossTerms.enumerated() {
-            if let hit = term.rects.first(where: { $0.insetBy(dx: -6, dy: -10).contains(point) }) {
-                return (i, term.rects.first ?? hit)
+            for r in term.rects where r.insetBy(dx: -8, dy: -10).contains(point) {
+                let d = ProseView.distanceSquared(r, to: point)
+                if best == nil || d < best!.dist {
+                    best = (i, term.rects.first ?? r, d)
+                }
             }
         }
-        return nil
+        return best.map { ($0.index, $0.rect) }
+    }
+
+    // Single-line glossed blocks (e.g. an announced Great O Antiphon) gain modest vertical touch
+    // reach without encroaching on the heading or psalm label beside them.
+    override func point(inside point: CGPoint, with event: UIEvent?) -> Bool {
+        if super.point(inside: point, with: event) { return true }
+        return onGloss != nil && bounds.insetBy(dx: 0, dy: -4).contains(point) && gloss(at: point) != nil
     }
 
     // Only a tap on a term is this view's; any other touch goes on to the page. UIKit asks the

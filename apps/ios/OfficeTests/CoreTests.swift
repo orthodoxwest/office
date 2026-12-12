@@ -191,6 +191,56 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(layout.glossTerms.count, 1)
         XCTAssertFalse(layout.glossTerms[0].rects.isEmpty)
     }
+
+    /// Great O Antiphons (17–23 Dec, commemorations included) illuminate their opening O, carry
+    /// their Latin invocation as a quiet gloss alongside Ant., and reveal ERO CRAS at O Emmanuel;
+    /// an ordinary antiphon beginning with O (O Virgin of Virgins, 18 Dec) stays unchanged.
+    @MainActor
+    func testGreatOAntiphonsIlluminateAndRevealEroCras() throws {
+        let core = try Office.core.get()
+        let dec23 = try core.compose(hour: "vespers", year: 2026, month: 12, day: 23, form: "private").sections.flatMap(\.blocks)
+        let announced = try XCTUnwrap(dec23.first { $0.kind == .announcedAntiphon && $0.runs.first?.style == .illuminatedInitial })
+        XCTAssertEqual(announced.runs.first?.text, "O")
+        XCTAssertEqual(announced.runs.first?.gloss?.title, "O Emmanuel")
+        XCTAssertNotNil(announced.runs.first?.gloss?.acrostic)
+
+        let emmanuel = try XCTUnwrap(dec23.first { $0.kind == .antiphon && $0.runs.first?.style == .illuminatedInitial })
+        let lead = try XCTUnwrap(emmanuel.runs.first)
+        XCTAssertEqual(lead.text, "O")
+        XCTAssertEqual(lead.gloss?.title, "O Emmanuel")
+        XCTAssertEqual(lead.gloss?.acrostic?.phrase, "Ero cras")
+        XCTAssertTrue(lead.gloss?.acrostic?.spoken.contains("E, R, O. C, R, A, S") == true)
+        XCTAssertTrue(spoken(emmanuel).hasPrefix("Antiphon. O Emmanuel, our King"))
+
+        let palette = Palette.apse.seasoned("quiet")
+        let layout = ProseLayout(spec: proseSpec(emmanuel, palette, .of(.apse, season: "quiet"), Metrics()), width: 358)
+        XCTAssertEqual(layout.glossTerms.count, 2)
+        XCTAssertEqual(layout.glossTerms[0].note.title, "Antiphon")
+        XCTAssertEqual(layout.glossTerms[1].note.title, "O Emmanuel")
+        XCTAssertNotNil(layout.glossTerms[1].note.acrostic)
+        XCTAssertNotNil(layout.glossTerms[1].illuminatedInk)
+        XCTAssertNotEqual(layout.glossTerms[0].color, layout.glossTerms[1].illuminatedInk)
+        let marker = try XCTUnwrap(layout.glossTerms[0].rects.first)
+        let letter = try XCTUnwrap(layout.glossTerms[1].rects.first)
+        let view = ProseView(frame: CGRect(x: 0, y: 0, width: 358, height: layout.height))
+        view.spec = layout.spec
+        view.updateGlossActions()
+        XCTAssertEqual(view.accessibilityCustomActions?.map { $0.name }, ["Explain “Antiphon”", "Explain “O Emmanuel”"])
+        XCTAssertEqual(view.gloss(at: CGPoint(x: marker.maxX - 1, y: marker.midY))?.0, 0)
+        XCTAssertEqual(view.gloss(at: CGPoint(x: letter.minX + 1, y: letter.midY))?.0, 1)
+
+        // Commemoration on 20 December 2026 (I Vespers of St Thomas Apostle): O Clavis David.
+        let dec20 = try core.compose(hour: "vespers", year: 2026, month: 12, day: 20, form: "private").sections.flatMap(\.blocks)
+        let clavis = try XCTUnwrap(dec20.first { $0.runs.first?.style == .illuminatedInitial })
+        XCTAssertEqual(clavis.runs.first?.gloss?.title, "O Clavis David")
+        XCTAssertNil(clavis.runs.first?.gloss?.acrostic)
+
+        // Ordinary O-opening antiphon on 18 December 2026 (Expectation of the BVM) stays untouched.
+        let dec18 = try core.compose(hour: "vespers", year: 2026, month: 12, day: 18, form: "private").sections.flatMap(\.blocks)
+        let virgin = try XCTUnwrap(dec18.first { $0.runs.map(\.text).joined().contains("O Virgin of Virgins") })
+        XCTAssertEqual(virgin.runs.first?.style, .plain)
+        XCTAssertNil(virgin.runs.first?.gloss)
+    }
 }
 
 /// What VoiceOver says for the office: every word, and none of the marks meant for the eye.
