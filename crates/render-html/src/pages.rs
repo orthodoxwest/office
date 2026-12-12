@@ -31,6 +31,41 @@ const TEMPLATES: [(&str, &str); 13] = [
     ("usage.html", include_str!("../templates/usage.html")),
 ];
 
+/// The web has no Rust runtime. Include both curves with the dated page for offline use.
+/// Each row is real milliseconds, nine normalized intensities as thousandths, nine local
+/// star intensities and nine sRGB stops. The sun colour is constant for the whole play.
+/// The browser interpolates at display cadence. Sample the press and the ink change more
+/// densely than the sky, where the fastest pigment moves just a few levels in 200 ms.
+fn twilight_curve(slug: &str, to_dark: bool) -> String {
+    use std::fmt::Write;
+    let Some(date) = calendar::Date::parse(slug) else { return String::new() };
+    let sample = |ms| presentation::crown::twilight_frame(to_dark, date.month() as i32, date.day() as i32, ms as f32);
+    let start = sample(0);
+    let mut curve = format!("[{:?}", start.sun);
+    let mut ms = 0;
+    loop {
+        let f = sample(ms);
+        write!(curve, ",[{ms}").expect("writing to a String cannot fail");
+        for v in [f.opacity, f.glow, f.daylight, f.ink, f.gild, f.glint, f.press, f.star, f.shimmer].into_iter().chain(f.stars) {
+            write!(curve, ",{}", (1000. * v).round() as u32).expect("writing to a String cannot fail");
+        }
+        for channel in f.sky.into_iter().flatten() {
+            write!(curve, ",{channel}").expect("writing to a String cannot fail");
+        }
+        curve.push(']');
+        if ms == f.duration {
+            break;
+        }
+        ms += match ms {
+            0..400 => 25,
+            400..1000 | 7200..8200 => 50,
+            _ => 200,
+        };
+    }
+    curve.push(']');
+    curve
+}
+
 /// The parsed page templates, shareable for the life of the process.
 pub struct Pages {
     env: Environment<'static>,
@@ -114,6 +149,10 @@ impl Pages {
         env.add_global("reminders_calendar_intro", presentation::stores::REMINDERS_CALENDAR_INTRO);
         // The office being prayed from each clock hour, as a script literal for home's pre-paint mark
         // of the hour ([start, slug, name, day offset], home.html).
+        env.add_filter("twilight", twilight_curve);
+        env.add_filter("epiphany_star", |slug: &str| {
+            calendar::Date::parse(slug).is_some_and(|d| presentation::crown::epiphany_star(d.month() as i32, d.day() as i32))
+        });
         env.add_global("hour_schedule", Value::from_safe_string(hour_schedule_literal()));
         // The in-hour "How to read" key and screen gloss notes (`presentation::gloss`).
         env.add_global("reading_key", reading_key_value(false));

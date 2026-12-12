@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import { expect, test } from "@playwright/test";
-import { LAST as CROWN_LAST, LINGER, LINGER_RAMP, LINGER_SPAN, PACE as CROWN_PACE, centile, contrast, holdCrown, lumas, mean, pixels, seekCrown } from "../crown-play.js";
+import { DURATION, centile, contrast, holdCrown, lumas, mean, pixels } from "../crown-play.js";
 import { testDate, openDatedPage, choosePreference } from "../helpers.js";
 
 test("forced colours drop the wall for the system canvas", async ({ page }) => {
@@ -87,22 +87,8 @@ async function openCrown(page, { stored, date = testDate, hurry = true } = {}) {
   // The play runs to its own clock; a test need not sit through all of it.
   if (hurry) await page.addStyleTag({ content: ":root { --crown-k: 0.25; }" });
   const tap = page.locator(".home-crown-tap");
-  // Shown once its play is set up, in idle time after load.
   await expect(tap).toBeVisible();
   return tap;
-}
-
-// The cross's middle: while the play's stills are up the browser gives every
-// pointer to the root, so a tap then is made at a point, as a finger's is.
-async function crownPoint(page) {
-  const box = await page.locator(".home-crown-tap").boundingBox();
-  return [box.x + box.width / 2, box.y + box.height / 2];
-}
-
-// The play itself, not one of its fallbacks: a browser that took the plain
-// crossfade, or dropped the stills early, says why on the root.
-async function crownPlayed(page) {
-  expect(await page.evaluate(() => [document.documentElement.getAttribute("data-crown-plain"), document.documentElement.getAttribute("data-crown-early")])).toEqual([null, null]);
 }
 
 async function crownAtRest(page) {
@@ -121,7 +107,7 @@ test("a tap on home's crown turns the look over, and the tap back restores the r
   await page.emulateMedia({ reducedMotion: "no-preference", colorScheme: "light" });
   // Default on a light device: the tap turns to Apse and saves it; the tap
   // back is Default again, not Nave.
-  let tap = await openCrown(page);
+  const tap = await openCrown(page);
   await expect(tap).toHaveAttribute("aria-label", "Switch to Apse");
   // The stars come by a fetch and are set in the vault by day too (hidden),
   // which WebKit may finish after the button shows: the page as it loaded
@@ -131,7 +117,6 @@ test("a tap on home's crown turns the look over, and the tap back restores the r
   await tap.click();
   await expect(page.locator(".home-hero")).toHaveClass(/crown-on/);
   await crownAtRest(page);
-  await crownPlayed(page);
   expect(await crownState(page)).toEqual({ look: "dark", stored: "dark", label: "Switch to Nave", pressed: "dark" });
   await tap.click();
   await crownAtRest(page);
@@ -165,6 +150,7 @@ test("a crown tap during the menu fade supersedes the pending choice", async ({ 
 });
 
 test("the crown keeps Default with the device and gives a chosen Apse back", async ({ page }) => {
+  test.setTimeout(60_000);
   // Apse chosen on a dark device: the tap turns to Nave; the tap back is the
   // reader's Apse, not Default.
   await page.emulateMedia({ reducedMotion: "no-preference", colorScheme: "dark" });
@@ -191,145 +177,97 @@ test("the crown keeps Default with the device and gives a chosen Apse back", asy
   expect(await crownState(page)).toEqual({ look: "dark", stored: "dark", label: "Switch to Nave", pressed: "dark" });
 });
 
-// The play's clock slows through its linger (the sky's coloured light), every
-// part together, and keeps its pace on either side; the page's own timers keep
-// time with it. Measured on the running play, not a held one.
+// Use the browser's real clock for duration and responsiveness. Include the
+// opening seconds, where capturing a page used to leave the horizon frozen.
 for (const dir of ["dusk", "dawn"]) {
-  test(`the crown's ${dir} lingers on the coloured light, every part together`, async ({ page }) => {
+  test(`the crown's ${dir} keeps time and the page keeps answering`, { tag: "@webkit" }, async ({ page }) => {
     test.setTimeout(60_000);
-    const dark = dir === "dusk";
-    await page.emulateMedia({ reducedMotion: "no-preference", colorScheme: "light" });
-    await openCrown(page, { stored: dark ? null : "dark", hurry: false });
-    const [x, y] = await crownPoint(page);
-    const [a, len] = LINGER_SPAN[dir];
-    const slow = Math.round(1000 / LINGER) / 1000;
-    const state = () => page.evaluate(() => {
-      const anims = document.getAnimations()
-        .filter((an) => (an.animationName || "").startsWith("crown-") || String(an.effect?.pseudoElement || "").startsWith("::view-transition"))
-        .filter((an) => an.playState !== "finished");
-      return {
-        vt: anims.some((an) => String(an.effect?.pseudoElement || "").startsWith("::view-transition")),
-        rates: [...new Set(anims.map((an) => Math.round(an.playbackRate * 1000) / 1000))],
-      };
-    });
-    await page.mouse.click(x, y);
-    await crownPlayed(page);
-    // Both directions ease into the linger after the stills are made.
-    // Each ramp takes the mean of the ordinary and slow durations.
-    const plateau = CROWN_PACE * (len - 2 * LINGER_RAMP) * LINGER;
-    const ramp = CROWN_PACE * LINGER_RAMP * (1 + LINGER) / 2;
-    await expect.poll(state, { timeout: 20_000, intervals: [100] }).toEqual({ vt: true, rates: [slow] });
-    const lingering = Date.now();
-    await expect.poll(() => state().then((s) => s.rates), { timeout: plateau + ramp + 6000, intervals: [100] }).toEqual([1]);
-    expect(Date.now() - lingering).toBeGreaterThan((plateau + ramp) * 0.75);
-    await crownAtRest(page);
-    const remaining = (dark ? 4150 : 3750) + 100 - (a + len);
-    expect(Date.now() - lingering).toBeLessThan(plateau + ramp + CROWN_PACE * remaining + 4000);
-  });
-}
-
-// The page keeps answering through the whole play. WebKit stalled for
-// seconds (no script, timer or frame) while the new page's still stood at
-// an opacity of exactly 0 waiting for its glow (#923); the glow starts from a
-// thousandth instead. The watch starts once the transition's parts are up:
-// making the stills at the turn holds the page too, for a few hundred ms
-// alone and two or three seconds on a loaded runner, and that is the
-// browser's capture, not the stall.
-for (const dir of ["dusk", "dawn"]) {
-  test(`the page keeps answering through the crown's ${dir}`, { tag: "@webkit" }, async ({ page }) => {
-    test.setTimeout(60_000);
-    await page.emulateMedia({ reducedMotion: "no-preference", colorScheme: "light" });
-    await openCrown(page, { stored: dir === "dusk" ? null : "dark", hurry: false });
-    const [x, y] = await crownPoint(page);
-    await page.evaluate(() => {
-      window.__gap = 0;
-      window.__watched = false;
-      const up = () => document.getAnimations().some((a) => String(a.effect?.pseudoElement || "").startsWith("::view-transition") && a.playState === "running");
-      let last;
-      let watching = false;
-      const ch = new MessageChannel();
-      ch.port1.onmessage = () => {
-        if (watching) {
-          const now = performance.now();
-          window.__gap = Math.max(window.__gap, now - last);
-          // Stop once the view transition ends so post-play teardown/scheduling
-          // cannot pollute the transition gap (#964).
-          if (!document.documentElement.classList.contains("crown-vt")) return;
+    const tap = await openCrown(page, { stored: dir === "dusk" ? "light" : "dark", hurry: false });
+    const result = await tap.evaluate((button) => {
+      const hero = document.querySelector(".home-hero");
+      const glow = hero.querySelector(".home-glow");
+      const sky = hero.querySelector(".home-vault-ground");
+      const colours = new Set(), strengths = new Set();
+      let first, last, gap = 0;
+      button.click();
+      return new Promise((resolve) => {
+        const watch = (now) => {
+          first ??= now;
+          gap = Math.max(gap, now - (last ?? now));
           last = now;
-        } else if (up()) {
-          // getAnimations() can wait on WebKit's capture of the stills.
-          // Start timing after it confirms that the parts are running.
-          watching = window.__watched = true;
-          last = performance.now();
-        }
-        setTimeout(() => ch.port2.postMessage(0), 20);
-      };
-      ch.port2.postMessage(0);
+          if (!hero.classList.contains("crown-on")) {
+            resolve({ elapsed: now - first, gap, sky: colours.size, glow: strengths.size });
+            return;
+          }
+          colours.add(sky.style.backgroundImage);
+          strengths.add(glow.style.opacity);
+          requestAnimationFrame(watch);
+        };
+        requestAnimationFrame(watch);
+      });
     });
-    await page.mouse.click(x, y);
-    await crownPlayed(page);
+    // Allow for the frame that presents the end on a busy CI worker.
+    expect(result.elapsed).toBeGreaterThanOrEqual(DURATION[dir] - 50);
+    expect(result.elapsed).toBeLessThan(DURATION[dir] + 1000);
+    expect(result.gap).toBeLessThan(2000);
+    expect(result.sky).toBeGreaterThan(30);
+    expect(result.glow).toBeGreaterThan(30);
     await crownAtRest(page);
-    const { gap, watched } = await page.evaluate(() => ({ gap: window.__gap, watched: window.__watched }));
-    // The watch saw the transition's parts running …
-    expect(watched).toBe(true);
-    // … and the page never stood still for seconds under them.
-    expect(gap).toBeLessThan(2000);
   });
 }
 
 test("a second tap while the crown plays is kept and plays the way back", async ({ page }) => {
-  // A whole dusk and a whole dawn, unhurried.
   test.setTimeout(60_000);
-  await page.emulateMedia({ reducedMotion: "no-preference", colorScheme: "light" });
-  await openCrown(page, { hurry: false });
-  const [x, y] = await crownPoint(page);
-  await page.mouse.click(x, y);
-  await expect(page.locator("html")).toHaveClass(/crown-new/);
-  await page.waitForTimeout(900);
-  await crownPlayed(page);
-  await page.mouse.click(x, y);
-  // The play carries on: the look has turned and is not cut short.
-  expect((await crownState(page)).stored).toBe("dark");
-  await expect(page.locator(".home-hero")).toHaveClass(/crown-dawn/, { timeout: 15_000 });
+  const tap = await openCrown(page, { date: "2026-01-06", hurry: false });
+  await tap.click();
+  await expect(page.locator(".home-hero")).toHaveClass(/crown-dusk/);
+  await page.waitForTimeout(1000);
+  await tap.click();
+  // The new choice already applies, and the second tap lets dusk finish.
+  await expect(page.locator(".home-hero")).toHaveClass(/crown-dusk/);
+  expect(await crownState(page)).toEqual({ look: "dark", stored: "dark", label: "Switch to Nave", pressed: "dark" });
+  await expect(page.locator(".home-hero")).toHaveClass(/crown-dawn/, { timeout: 16_000 });
   await crownAtRest(page);
   expect(await crownState(page)).toEqual({ look: null, stored: "default", label: "Switch to Apse", pressed: "default" });
 });
 
 test("Pray tapped while the crown plays opens the hour at once", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "no-preference", colorScheme: "light" });
-  await openCrown(page, { hurry: false });
-  const href = await page.locator(".pray-now").getAttribute("href");
-  const pray = await page.locator(".pray-now").boundingBox();
-  const [x, y] = await crownPoint(page);
-  await page.mouse.click(x, y);
-  await expect(page.locator("html")).toHaveClass(/crown-new/);
-  await page.waitForTimeout(600);
-  await page.mouse.click(pray.x + pray.width / 2, pray.y + pray.height / 2);
+  const tap = await openCrown(page, { hurry: false });
+  const pray = page.locator(".pray-now");
+  const href = await pray.getAttribute("href");
+  await tap.click();
+  await expect(page.locator(".home-hero")).toHaveClass(/crown-dusk/);
+  await pray.click({ timeout: 5000 });
   await page.waitForURL((url) => url.pathname === href);
-  // The choice was saved at the tap: the hour opens in the look it turned to.
   expect(await page.evaluate(() => [localStorage.getItem("office-theme"), document.documentElement.getAttribute("data-theme")])).toEqual(["dark", "dark"]);
 });
 
 test("the crown plays nothing for a reader who asked for stillness or contrast, on a black day, or under forced colours", async ({ page }) => {
+  test.setTimeout(60_000);
   for (const [name, media, date] of [
-    ["reduced motion", { reducedMotion: "reduce" }, testDate],
+    ["reduced motion on Epiphany", { reducedMotion: "reduce" }, "2026-01-06"],
     ["more contrast", { contrast: "more" }, testDate],
+    ["Good Friday", {}, "2026-04-10"],
     ["All Souls", {}, "2026-11-02"],
   ]) {
     await page.emulateMedia({ reducedMotion: "no-preference", contrast: "no-preference", forcedColors: "none", colorScheme: "light", ...media });
     await page.evaluate(() => { try { localStorage.clear(); sessionStorage.clear(); } catch { /* no page yet */ } });
     const tap = await openCrown(page, { date });
-    await page.evaluate(() => {
-      window.crownClasses = [];
-      const note = () => window.crownClasses.push(document.documentElement.className + " / " + document.querySelector(".home-hero").className);
-      new MutationObserver(note).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-      new MutationObserver(note).observe(document.querySelector(".home-hero"), { attributes: true, attributeFilter: ["class"] });
+    const classes = await page.evaluateHandle(() => {
+      const changes = [];
+      const observer = new MutationObserver((records) => {
+        for (const record of records) changes.push(record.oldValue, record.target.className);
+      });
+      for (const node of [document.documentElement, document.querySelector(".home-hero")]) {
+        observer.observe(node, { attributeOldValue: true, attributeFilter: ["class"] });
+      }
+      return changes;
     });
     await tap.click();
     await expect(page.locator("html"), name).toHaveAttribute("data-theme", "dark");
     await crownAtRest(page);
     // The Menu's own change, and none of the play's classes on the way.
-    expect(await page.evaluate(() => window.crownClasses.filter((c) => /crown-/.test(c))), name).toEqual([]);
+    expect(await classes.evaluate((list) => list.filter((c) => /crown-/.test(c))), name).toEqual([]);
     expect(await crownState(page), name).toEqual({ look: "dark", stored: "dark", label: "Switch to Nave", pressed: "dark" });
   }
   // The themes do nothing under forced colours, so neither does the cross:
@@ -344,192 +282,183 @@ test("the crown plays nothing for a reader who asked for stillness or contrast, 
   await expect(page.locator(".home-crown-tap")).toBeHidden();
 });
 
-test("the crown makes the Menu's change in an Android app's own browser, whose stills go missing", async ({ browser, baseURL }) => {
+test("the crown plays in an Android WebView without the View Transition API", async ({ browser, baseURL }) => {
   const context = await browser.newContext({
     baseURL,
     userAgent: "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/157.0.0.0 Mobile Safari/537.36",
   });
   try {
     const page = await context.newPage();
-    const tap = await openCrown(page);
-    await page.evaluate(() => {
-      window.crownClasses = [];
-      new MutationObserver(() => window.crownClasses.push(document.documentElement.className)).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    await page.addInitScript(() => {
+      Object.defineProperty(document, "startViewTransition", { value: undefined });
     });
+    const tap = await openCrown(page);
     await tap.click();
+    await expect(page.locator(".home-hero")).toHaveClass(/crown-dusk/);
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await crownAtRest(page);
-    expect(await page.evaluate(() => window.crownClasses.filter((c) => /crown-/.test(c)))).toEqual([]);
     expect(await crownState(page)).toEqual({ look: "dark", stored: "dark", label: "Switch to Nave", pressed: "dark" });
   } finally { await context.close(); }
 });
 
-// The play's light, sampled. The play is stopped and set to every twentieth
-// of a second of its timetable (crown-play.js), and at each the picture is
-// read in three places: the head of the arch, the foot of the wall, and the
-// card under the frieze (its ground, and the ink on it). What these hold:
-// the light travels one way (dawn's first light once stepped back at the
-// turn), no place leaps between two neighbouring moments (the arch once
-// jumped), nothing starts with a kick, and the hours' names are readable
-// but for the moment their ink changes hands. The bounds are today's
-// figures and half as much again, or more (in 0-255 levels: `back` the
-// furthest any place steps against its travel, `step` the most between two
-// moments, `kick` the most a step differs from the one before; `faint` the
-// moments, of some sixty, at which the ink stands under 2:1).
-// (The page's act is a sixth shorter since the page began to turn with the
-// front: dusk's stars kindle closer together, and their light lifts the
-// arch a little against the night (5.06); dawn's card takes larger steps
-// (14.0, and a turn of 4.7 between them). The bounds follow, half as much
-// again.)
-const CROWN_LIGHT = {
-  dusk: { arch: { back: 7.5, step: 24, kick: 8 }, wall: { back: 2, step: 12, kick: 4 }, card: { back: 2, step: 12, kick: 4 }, faint: 5, after: 3.5 },
-  dawn: { arch: { back: 5, step: 24, kick: 7 }, wall: { back: 5, step: 22, kick: 7 }, card: { back: 2, step: 21, kick: 7 }, faint: 6, after: 3.5 },
-};
-// WebKit's figures, by the same rule from its own CI crown-light.json
-// attachments (master runs 44796624197 and 44778557572, identical). Its
-// stills and its thinner text read differently: the light takes its steps
-// a little more sharply on the wall and the card, and the hand-over of the
-// ink, measured by the darkest and lightest hundredth of the card, stands
-// under 2:1 for 7 or 8 moments where Chromium's stands for 3.
-// (dusk: arch back 1.18, wall step 15.76 and kick 2.51, card step 15.49 and
-// kick 3.22, faint 7, after 3.64; dawn: arch step 16.05, wall step 24.79 and
-// kick 8.35, card step 18.28 and kick 4.06, faint 8, after 2.94.)
-// WebKit leaves the hours' rows blank from the turn on in this held play,
-// on master too (#986), so its ink is the invitation's alone; since the
-// Night band gave the rows more of the card, that reads 1.93 after dusk
-// and 1.88 after dawn, under 2:1 for 20 and 23 moments. Its ink bounds are
-// those figures with a fifth to spare until #986 is mended.
-const CROWN_LIGHT_WEBKIT = {
-  dusk: { ...CROWN_LIGHT.dusk, wall: { back: 2, step: 24, kick: 4 }, card: { back: 2, step: 23.5, kick: 5 }, faint: 24, after: 1.6 },
-  dawn: { ...CROWN_LIGHT.dawn, wall: { back: 5, step: 37, kick: 12.5 }, card: { back: 2, step: 27.5, kick: 7 }, faint: 27, after: 1.6 },
-};
+// The narrow strip over the frieze is where first light can stall or recede
+// unnoticed in a whole-arch average. Sample it separately, from the first
+// frame through the handoff to the final theme. Luminance is on a 0–255 scale.
+const SAMPLE = 200;
+function lightTravel(values, sign) {
+  let far = values[0], back = 0, step = 0, kick = 0;
+  values.forEach((v, i) => {
+    far = sign * v > sign * far ? v : far;
+    back = Math.max(back, sign * (far - v));
+    if (i) step = Math.max(step, Math.abs(v - values[i - 1]));
+    if (i > 1) kick = Math.max(kick, Math.abs(v - 2 * values[i - 1] + values[i - 2]));
+  });
+  return { travel: sign * (values.at(-1) - values[0]), back, step, kick };
+}
+
 for (const dir of ["dusk", "dawn"]) {
   test(`the crown's ${dir} moves its light one way, without a leap, and keeps the hours readable`, async ({ page }, testInfo) => {
-    test.slow();
-    await holdCrown(page, dir);
-    // Nothing of the arch's outline is a part of the transition: a still of
-    // it sits off the live one and the outline steps as the stills go.
-    expect(
-      await page.evaluate(() => [...document.querySelectorAll(".home-arch, .home-arch *, .home-arch-fill, .home-arch-fill *, .home-lining")].map((el) => getComputedStyle(el).viewTransitionName).filter((name) => name && name !== "none")),
-    ).toEqual([]);
-    const geo = await page.evaluate(() => {
-      const box = (sel) => {
-        const q = document.querySelector(sel).getBoundingClientRect();
-        return { x: q.left, y: q.top, width: q.width, height: q.height };
+    // This checks up to 73 painted frames, independently of playback speed.
+    test.setTimeout(180_000);
+    const seek = await holdCrown(page, dir);
+    const { hero, frieze, tap, hours, label, W, H } = await page.evaluate(() => {
+      const box = (sel) => document.querySelector(sel).getBoundingClientRect().toJSON();
+      return {
+        hero: box(".home-hero"), frieze: box(".home-prayer-card > h2"), tap: box(".home-crown-tap"),
+        hours: box(".home-hour-links"), label: box(".home-hour-link-name"), W: innerWidth, H: innerHeight,
       };
-      return { hero: box(".home-hero"), frieze: box(".home-prayer-card > h2"), tap: box(".home-crown-tap"), W: innerWidth, H: innerHeight };
     });
-    const { hero, frieze, tap, W, H } = geo;
-    const under = frieze.y + frieze.height + 20;
     const boxes = {
-      arch: { x: hero.x + hero.width * 0.25, y: tap.y + tap.height + 10, width: hero.width * 0.5, height: frieze.y - 40 - (tap.y + tap.height + 10) },
+      arch: { x: hero.x + hero.width / 4, y: tap.bottom + 10, width: hero.width / 2, height: frieze.y - tap.bottom - 50 },
+      horizon: { x: frieze.x + frieze.width / 2 - 25, y: Math.floor(frieze.y) - 5, width: 50, height: 5 },
       wall: { x: 0, y: H - 26, width: W, height: 22 },
-      card: { x: hero.x + hero.width * 0.1, y: under, width: hero.width * 0.8, height: H - 30 - under },
     };
-    // Dawn's first glow is concentrated just above the frieze. Averaging
-    // it into the whole arch hides a dip as the daylight overtakes it.
-    const horizon = { x: frieze.x + frieze.width / 2 - 25, y: Math.floor(frieze.y) - 5, width: 50, height: 5 };
-    const series = { arch: [], wall: [], card: [] }, ink = [], firstLight = [];
-    for (let at = dir === "dawn" ? 350 : 700; at <= CROWN_LAST[dir]; at += 50) {
-      await seekCrown(page, at);
+    const series = { arch: [], horizon: [], wall: [], card: [] }, ink = [];
+    for (let at = 0; at <= DURATION[dir]; at += SAMPLE) {
+      if (at) await seek(at);
       const img = pixels(await page.screenshot());
       const scale = img.width / W;
-      if (dir === "dawn" && at <= 1250) firstLight.push(mean(lumas(img, horizon, scale)));
-      if (at < 700) continue;
-      series.arch.push(mean(lumas(img, boxes.arch, scale)));
-      series.wall.push(mean(lumas(img, boxes.wall, scale)));
-      const card = lumas(img, boxes.card, scale), ground = centile(card, 0.5);
-      series.card.push(ground);
-      // The ink is the darkest or the lightest of the card, whichever
-      // stands further from its ground.
-      ink.push(Math.max(contrast(ground, centile(card, 0.015)), contrast(ground, centile(card, 0.985))));
+      for (const [name, box] of Object.entries(boxes)) {
+        series[name].push(mean(lumas(img, box, scale)));
+      }
+      series.card.push(centile(lumas(img, hours, scale), 0.5));
+      // Use an actual hour name. The inscription and gilding elsewhere on
+      // the card can still have strong contrast when its text is unreadable.
+      const letters = lumas(img, label, scale);
+      const ground = centile(letters, 0.5);
+      ink.push(Math.max(contrast(ground, centile(letters, 0.01)), contrast(ground, centile(letters, 0.99))));
     }
-    // (Kept with the run: the same figures every time.)
     const kept = testInfo.outputPath("crown-light.json");
-    fs.writeFileSync(kept, JSON.stringify({ series, ink, firstLight }));
+    fs.writeFileSync(kept, JSON.stringify({ sampleMs: SAMPLE, series, ink }));
     await testInfo.attach("crown-light.json", { path: kept, contentType: "application/json" });
-    // Every figure is measured before any is judged, and all of them are
-    // named in a failure, so one run says how far each place stands from
-    // its bound in this browser.
     const sign = dir === "dusk" ? -1 : 1;
-    const bounds = (testInfo.project.name.includes("webkit") ? CROWN_LIGHT_WEBKIT : CROWN_LIGHT)[dir];
-    const figures = {}, over = [];
-    if (dir === "dawn") {
-      const back = Math.max(...firstLight.map((v, i) => Math.max(...firstLight.slice(0, i + 1)) - v));
-      const travel = firstLight.at(-1) - firstLight[0];
-      figures.firstLight = { back, travel };
-      if (back > 1.5) over.push("the first glow recedes");
-      if (!(travel > 40)) over.push("the first glow falls short");
-    }
     for (const [name, values] of Object.entries(series)) {
-      let far = values[0], back = 0, step = 0, kick = 0;
-      values.forEach((v, i) => {
-        far = sign * v > sign * far ? v : far;
-        back = Math.max(back, sign * (far - v));
-        if (i) step = Math.max(step, Math.abs(v - values[i - 1]));
-        if (i > 1) kick = Math.max(kick, Math.abs(v - 2 * values[i - 1] + values[i - 2]));
-      });
-      // And it has made most of its journey by the last moment asked for.
-      const travel = sign * (values[values.length - 1] - values[0]);
-      const bound = bounds[name];
-      figures[name] = { back: +back.toFixed(2), step: +step.toFixed(2), kick: +kick.toFixed(2), travel: +travel.toFixed(1) };
-      if (back > bound.back) over.push(`${name} steps back`);
-      if (step > bound.step) over.push(`${name} leaps`);
-      if (kick > bound.kick) over.push(`${name} kicks`);
-      if (!(travel > 100)) over.push(`${name} falls short`);
+      const f = lightTravel(values, sign);
+      const detail = `${name} ${JSON.stringify(f)}`;
+      expect.soft(f.travel, detail).toBeGreaterThan(100);
+      expect.soft(f.back, detail).toBeLessThanOrEqual(name === "horizon" ? 1.5 : 4);
+      expect.soft(f.step, detail).toBeLessThan(18);
+      expect.soft(f.kick, detail).toBeLessThan(10);
     }
-    const faint = ink.filter((c) => c < 2).length;
-    figures.ink = { before: +ink[0].toFixed(2), after: +ink[ink.length - 1].toFixed(2), faint };
-    if (!(ink[0] > 3.5)) over.push("the ink before is faint");
-    if (!(ink[ink.length - 1] > bounds.after)) over.push("the ink after is faint");
-    if (faint > bounds.faint) over.push("the ink is faint too long");
-    expect(over, JSON.stringify(figures)).toEqual([]);
+    // Check every 400 ms of the rise and fall, allowing for pixel rounding
+    // between adjacent frames. A prior dusk froze here for 450 ms.
+    const light = series.horizon;
+    const [start, end] = dir === "dawn" ? [1200, 9600] : [3000, 11000];
+    for (let at = start; at <= end - 2 * SAMPLE; at += SAMPLE) {
+      const i = at / SAMPLE;
+      expect.soft(sign * (light[i + 2] - light[i]), `horizon at ${at} ms`).toBeGreaterThan(0);
+    }
+    // The hour ink changes polarity once, in a short window near the middle.
+    const faint = ink.map((ratio, i) => ratio < 2 ? i * SAMPLE : null).filter((ms) => ms !== null);
+    expect(faint.filter((at) => at < 7000 || at > 8400)).toEqual([]);
+    expect(faint.length * SAMPLE).toBeLessThanOrEqual(600);
+    expect(Math.min(ink[0], ink.at(-1))).toBeGreaterThan(3.5);
+    await crownAtRest(page);
   });
 }
 
-// The first act (the cross, the light on the horizon) is held while the
-// browser makes the transition's stills and goes on from where it was. It
-// must be held where the glass has it, not where the page's thread last saw
-// it: those animations run on the compositor, which draws on while the
-// thread is busy, and held at the thread's stale time the first light
-// stepped back at the turn. Here the thread is kept busy for an eighth of
-// a second just before the hold, and every part must be held no earlier
-// than the clock then stood.
-test("the crown's first act is held at the turn where the glass has it", { tag: "@webkit" }, async ({ page }) => {
-  test.setTimeout(60_000);
-  await page.addInitScript(() => {
-    const real = Document.prototype.getAnimations;
-    Document.prototype.getAnimations = function (...args) {
-      if (!document.documentElement.classList.contains("crown-vt")) return real.apply(this, args);
-      Document.prototype.getAnimations = real;
-      const until = performance.now() + 125;
-      while (performance.now() < until) { /* busy */ }
-      const list = real.apply(this, args);
-      const now = performance.now();
-      const seen = list
-        .filter((a) => /^crown-/.test(a.animationName || "") && a.playState === "running" && typeof a.startTime === "number")
-        .map((a) => ({ a, name: a.animationName, due: (now - a.startTime) * (a.playbackRate || 1) }));
-      window.__crownHold = [];
-      // After the hold, which is the rest of this same task.
-      queueMicrotask(() => {
-        window.__crownHold = seen.map((p) => ({ name: p.name, state: p.a.playState, short: p.due - p.a.currentTime }));
-      });
-      return list;
-    };
+// Use the selected prayer day even when the device is in a different season.
+// Rank and the room needed by the day's text affect the field, so compare
+// each night's stars with that same field through dawn.
+for (const width of [390, 1280]) {
+  test(`the Epiphany star stays beside the cross and lingers through dawn at ${width}px`, async ({ page }, testInfo) => {
+    test.setTimeout(90_000);
+    await page.setViewportSize({ width, height: 844 });
+    await page.clock.setFixedTime(new Date("2026-07-13T10:00:00-04:00"));
+    const paths = page.locator(".home-vault-stars path");
+    const outlines = () => paths.evaluateAll((stars) => stars.map((p) => p.getAttribute("d")));
+    const vault = page.locator(".home-vault-stars");
+    const capture = async (name) => testInfo.attach(name, { body: await vault.screenshot(), contentType: "image/png" });
+    for (const day of [5, 6, 13, 14]) {
+      const date = `2026-01-${String(day).padStart(2, "0")}`;
+      const octave = day === 6 || day === 13;
+      let field;
+      const seek = await holdCrown(page, "dawn", { date, beforeTap: async () => {
+        await expect(vault).toHaveCSS("visibility", "visible");
+        await expect(vault.locator("[data-epiphany]"), date).toHaveCount(octave ? 1 : 0);
+        field = await outlines();
+        expect(field.length).toBeGreaterThan(5);
+        if (!octave) return;
+        const star = await paths.evaluateAll((stars) => {
+          const hero = document.querySelector(".home-hero").getBoundingClientRect();
+          const band = document.querySelector(".home-prayer-card > h2").getBoundingClientRect();
+          const cross = document.querySelector(".home-crown").getBoundingClientRect();
+          const distance = (p) => Math.hypot(
+            hero.left + p.dataset.x * hero.width - (cross.left + cross.width / 2),
+            hero.top + p.dataset.y * (band.top - hero.top) - (cross.top + cross.height / 2),
+          );
+          const nearest = stars.sort((a, b) => distance(a) - distance(b))[0];
+          const d = nearest.getAttribute("d");
+          // Measure the extra downward reach against this star's ordinary
+          // outline, keeping the original SVG and all other stars intact.
+          const plain = nearest.cloneNode();
+          plain.setAttribute("d", d.slice(0, d.indexOf("Z") + 1));
+          nearest.after(plain);
+          const base = plain.getBBox(), lit = nearest.getBBox();
+          plain.remove();
+          return {
+            marked: nearest.hasAttribute("data-epiphany"),
+            reach: (lit.y + lit.height - base.y - base.height) / Number(nearest.dataset.r),
+            visible: getComputedStyle(nearest).opacity,
+            animations: nearest.getAnimations().length,
+          };
+        });
+        expect(star.marked, date).toBe(true);
+        expect(star.reach, date).toBeGreaterThan(0.3);
+        expect(star.reach, date).toBeLessThan(1);
+        expect(Number(star.visible), date).toBeGreaterThan(0);
+        expect(star.animations, date).toBe(0);
+        if (day === 6) await capture("Epiphany at rest");
+      } });
+      await seek(7600);
+      await page.locator(".home-hour-link").first().click({ trial: true });
+      await seek(12_300);
+      expect(await outlines(), date).toEqual(field);
+      const lit = await paths.evaluateAll((stars) => stars
+        .filter((p) => Number(getComputedStyle(p).opacity) > 0.01)
+        .map((p) => p.hasAttribute("data-epiphany")));
+      expect(lit, date).toEqual(octave ? [true] : []);
+      if (day === 6) await capture("Epiphany at 12.3 seconds");
+      await seek(DURATION.dawn - 1);
+      await expect(page.locator("html")).toHaveClass(/crown-dawn/);
+      await seek(DURATION.dawn);
+      await crownAtRest(page);
+      await expect(vault).toHaveCSS("visibility", "hidden");
+      expect(await crownState(page), date).toEqual({ look: null, stored: "default", label: "Switch to Apse", pressed: "default" });
+    }
   });
-  const tap = await openCrown(page, { stored: "dark", hurry: false });
-  // Three-quarter pace gives ~2.1s of first-act headroom past the turn for the
-  // 125ms busy-wait on a loaded WebKit runner while keeping the full play (~11.5s)
-  // well inside crownAtRest (#964).
-  await page.addStyleTag({ content: ":root { --crown-k: 0.75; }" });
-  await tap.click();
-  await expect.poll(() => page.evaluate(() => (window.__crownHold || []).length), { timeout: 15_000 }).toBeGreaterThan(0);
-  const held = await page.evaluate(() => window.__crownHold);
-  for (const part of held) {
-    expect(part.state, part.name).toBe("paused");
-    expect(part.short, `${part.name} held behind the glass`).toBeLessThanOrEqual(1);
+}
+
+test("the selected day's season changes the colour of dawn", async ({ page }) => {
+  const colours = [];
+  for (const date of ["2026-01-14", "2026-07-13"]) {
+    const seek = await holdCrown(page, "dawn", { date });
+    await seek(7000);
+    const sky = await page.locator(".home-vault-ground").evaluate((ground) => ground.style.backgroundImage);
+    expect(sky).toContain("gradient");
+    colours.push(sky);
   }
-  await crownAtRest(page);
+  expect(colours[0]).not.toEqual(colours[1]);
 });
 
 test("the crown's button is the card's last control, a 44px target clear of the date, named for what it does", async ({ page }) => {

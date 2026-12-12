@@ -55,6 +55,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -127,7 +128,7 @@ class MainActivity : ComponentActivity() {
             crown.plain = { t -> dissolve.change { vm.chooseTheme(t) } }
             val haptics = LocalHapticFeedback.current
             crown.closing = { haptics.cameToRest() }
-            LaunchedEffect(vm.shown?.entry) { crown.cut() }
+            LaunchedEffect(vm.shown?.entry, vm.inFront, crown.deviceDark) { crown.cut() }
             DisposableEffect(crown) { onDispose { crown.finish() } }
             Box(Modifier.fillMaxSize().dissolving(dissolve).crowning(crown)) {
                 OfficeTheme(choice = vm.theme, textSize = vm.textSize) {
@@ -457,16 +458,26 @@ fun OfficeApp(
         val wide = maxWidth >= WideFrom
         LaunchedEffect(wide) { overlay = Overlay.NONE }
         CompositionLocalProvider(LocalWide provides wide, LocalPrefs provides Prefs(theme, onTheme, textSize, onTextSize)) {
-            PlasterWall()
             // After Compline, Apse's wall settles into a deeper night blue full-bleed under the side bars too.
             val context = LocalContext.current
             val homeView = (screen.targetState?.content as? Content.Home)?.view
-            val settledWall = LocalPalette.current.dark && remember(homeView?.complineNightDate, Prayed.version) {
+            val settledWall = remember(homeView?.complineNightDate, Prayed.version) {
                 homeView?.complineNightDate?.let {
                     "compline" in Prayed.hours(context, LocalDate.of(it.year, it.month, it.day))
                 } == true
             }
-            if (settledWall) Box(Modifier.fillMaxSize().background(SettledApseWallVeil))
+            val play = LocalCrown.current?.play
+            if (play == null) {
+                PlasterWall()
+                if (LocalPalette.current.dark && settledWall) Box(Modifier.fillMaxSize().background(SettledApseWallVeil))
+            } else {
+                // Keep the same crop under the bars while the plaster changes in place.
+                CompositionLocalProvider(LocalPalette provides Nave) { PlasterWall() }
+                Box(Modifier.fillMaxSize().graphicsLayer { alpha = 1f - play.frame.daylight }) {
+                    CompositionLocalProvider(LocalPalette provides Apse) { PlasterWall() }
+                    if (settledWall) Box(Modifier.fillMaxSize().background(SettledApseWallVeil))
+                }
+            }
             // The wall runs under the bars; the page keeps clear of them at the sides (the screens
             // take the top and bottom themselves, so their backgrounds run under the bars).
             val direction = LocalLayoutDirection.current

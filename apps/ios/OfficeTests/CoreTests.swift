@@ -1119,7 +1119,7 @@ final class UsageTests: XCTestCase {
     }
 }
 
-/// Home's crown: the tap rule's wiring, the plain change, and the play's sums.
+/// Home's crown, the plain change, the shared sky and its local clock.
 final class CrownTests: XCTestCase {
     private var savedTheme: String?
 
@@ -1128,7 +1128,7 @@ final class CrownTests: XCTestCase {
     }
 
     override func tearDown() {
-        CrownPlayer.shared.teardown(.cut)
+        CrownPlayer.shared.cut()
         UserDefaults.standard.set(savedTheme, forKey: "theme")
     }
 
@@ -1153,7 +1153,8 @@ final class CrownTests: XCTestCase {
         let model = AppModel()
         model.turnTheme(.nave)
         let deviceDark = CrownPlayer.deviceDark(CrownPlayer.keyWindow())
-        let head = CrownHead(arch: .phone, first: false, black: true, season: "", crownSize: 40, crownTop: 20, reserve: [])
+        let head = CrownHead(date: CivilDate(year: 2026, month: 4, day: 3), arch: .phone, first: false, black: true,
+                             season: "", crownSize: 40, crownTop: 20, reserve: [])
         CrownPlayer.shared.tap(model: model, head: head, frames: CrownFrames())
         XCTAssertNil(CrownPlayer.shared.run)
         XCTAssertEqual(model.theme, deviceDark ? .system : .apse)
@@ -1165,99 +1166,122 @@ final class CrownTests: XCTestCase {
         XCTAssertEqual(model.theme, .apse)
     }
 
-    // The play's sums on a phone's home: in their order, and every line's ink handed over.
-    func testThePlayKeepsItsOrder() throws {
-        let card = CGRect(x: 16, y: 60, width: 358, height: 760)
-        let band: CGFloat = 330
-        let placed = SkyStar.placed(.phone, width: card.width, band: band, first: false, reserve: [])
-        let stars = placed.enumerated().map {
-            CrownStar(index: $0.offset, center: CGPoint(x: card.minX + $0.element.center.x, y: card.minY + $0.element.center.y), size: Double($0.element.size))
-        }
-        let words = ["w-date": CGRect(x: 60, y: 240, width: 270, height: 60), "w-feast": CGRect(x: 80, y: 300, width: 230, height: 28)]
-        let rows = [
-            "r-header": CGRect(x: 0, y: 0, width: 390, height: 48), "r-pray": CGRect(x: 30, y: 420, width: 330, height: 50),
-            "r-band0": CGRect(x: 30, y: 480, width: 330, height: 60), "r-band1": CGRect(x: 30, y: 540, width: 330, height: 60),
-            "r-band2": CGRect(x: 30, y: 600, width: 330, height: 60), "r-meta": CGRect(x: 30, y: 680, width: 330, height: 40),
+    private func play(dusk: Bool, month: Int32 = 3, day: Int32 = 15) throws -> CrownRun {
+        let frames = CrownFrames()
+        frames.value = [
+            "card": CGRect(x: 16, y: 60, width: 358, height: 760),
+            "head": CGRect(x: 16, y: 60, width: 358, height: 330),
+            "w-date": CGRect(x: 60, y: 195, width: 270, height: 60),
         ]
+        let head = CrownHead(date: CivilDate(year: 2026, month: month, day: day), arch: .phone, first: false,
+                             black: false, season: "", crownSize: 40, crownTop: 20, reserve: [])
+        return try XCTUnwrap(CrownRun(model: AppModel(), choice: dusk ? .apse : .nave, head: head, frames: frames,
+                                      screen: CGSize(width: 390, height: 844), deviceDark: false, dusk: dusk, now: 100))
+    }
+
+    func testDisplayTimeDrivesTheWholeSkyEvenAcrossALateFrame() throws {
         for dusk in [true, false] {
-            let fig = CrownFigures.of(dusk: dusk)
-            let s = CrownScene(dusk: dusk, fig: fig, arch: .phone, card: card, headHeight: band, screen: CGSize(width: 390, height: 844),
-                               words: words, rows: rows, crown: CGRect(x: 175, y: 80, width: 40, height: 40), stars: stars)
-            XCTAssertNotNil(s.maskImage())
-            XCTAssertGreaterThan(s.s1, s.s0)
-            XCTAssertLessThan(fig.turn, fig.front.at)
-            XCTAssertGreaterThan(s.covered, fig.spread.at)
-            XCTAssertGreaterThanOrEqual(s.end, fig.end)
-            XCTAssertLessThan(s.settle, s.end)
-            // The ending beat: the page still for a held breath, then one thing, then the end.
-            XCTAssertEqual(s.beat, s.settle + fig.beatHold)
-            XCTAssertEqual(s.end, max(fig.end, s.beat + fig.beatLen + 30))
-            // Light arrives faster than it leaves.
-            if !dusk { XCTAssertLessThan(fig.end, CrownFigures.of(dusk: true).end) }
-            // The page's own light rises from nothing to the whole; the veil begins with the
-            // spread from rest, is at its height at `veilTop` of its span, and is gone by its end.
-            XCTAssertEqual(s.glow(fig.spread.at), 0)
-            XCTAssertEqual(s.glow(fig.spread.at + s.dur), 1, accuracy: 1e-6)
-            XCTAssertEqual(fig.veilFrom, fig.spread.at)
-            XCTAssertEqual(s.veilOpacity(fig.veilFrom), 0, accuracy: 1e-6)
-            XCTAssertEqual(s.veilOpacity(fig.veilFrom + fig.veilTop * s.veilSpan), fig.veilPeak, accuracy: 1e-6)
-            XCTAssertEqual(s.veilOpacity(fig.veilTo), 0, accuracy: 1e-6)
-            // The veil's shape is over the page's ahead of it, done by `veilPart` of the spread.
-            XCTAssertGreaterThan(s.veilScale(fig.spread.at + s.veilDur), s.spreadScale(fig.spread.at + s.veilDur))
-            // The frieze turns on its own span: dark first at dusk, light last at dawn.
-            XCTAssertEqual(s.friezeTurn(fig.frieze.at), 0)
-            XCTAssertEqual(s.friezeTurn(fig.frieze.end), 1)
-            XCTAssertLessThanOrEqual(fig.frieze.end, s.settle)
-            // The rings fade up before the front moves. Its last 5% keeps slowing down.
-            XCTAssertEqual(s.beltOpacity(fig.turn), 0)
-            XCTAssertEqual(s.beltOpacity((fig.turn + fig.front.at) / 2), 0.5, accuracy: 1e-6)
-            XCTAssertEqual(s.beltOpacity(fig.front.at), 1)
-            let earlier = s.frontRadius(fig.front.at + 0.90 * fig.front.len)
-            let late = s.frontRadius(fig.front.at + 0.95 * fig.front.len)
-            XCTAssertLessThan(s.frontRadius(fig.front.end) - late, late - earlier)
-            let elapsed = crownPerformed(toDark: dusk, start: 0, end: Float(s.end))
-            XCTAssertTrue((10_000...15_000).contains(Double(elapsed) * fig.pace))
-            XCTAssertEqual(fig.advance(0, by: Double(elapsed)), s.end, accuracy: 0.01)
-            // The front has turned the whole head by its end.
-            XCTAssertEqual(s.frontAlpha(CGPoint(x: card.midX, y: card.minY + 40), fig.front.end), 1)
-            XCTAssertEqual(s.frontAlpha(CGPoint(x: card.midX, y: card.minY + band - 4), fig.front.end), 1)
-            // Each of the day's lines hands over while the front crosses the head, and the rows
-            // one after another, no two within 10ms; by the settle every line has its new ink.
-            XCTAssertEqual(Set(s.words.keys), Set(words.keys))
-            for t in s.words.values { XCTAssertTrue((fig.front.at...fig.front.end).contains(t)) }
-            let dealt = s.rows.values.sorted()
-            XCTAssertEqual(dealt.count, rows.count)
-            for (a, b) in zip(dealt, dealt.dropFirst()) { XCTAssertGreaterThanOrEqual(b - a, 10 - 1e-9) }
-            for key in Array(rows.keys) + Array(words.keys) {
-                XCTAssertEqual(s.inkIn(key, s.settle), 1)
-                XCTAssertEqual(s.inkOut(key, s.settle), 1)
-            }
-            // The stars come by magnitude from the change of look, and every one has its turn by
-            // the ending beat. Dusk: the evening star (the one nearest the cross) first and
-            // alone, and the faintest at the beat, kindled before the play is over. Dawn: the
-            // field and the brightest go out before the page is still, and the morning star at
-            // the beat.
-            XCTAssertEqual(s.starTurns.count, stars.count)
-            for t in s.starTurns {
-                // (Each turn is a whole ms, as the web's are.)
-                XCTAssertTrue((fig.turn...s.beat + 0.5).contains(t))
-                if dusk { XCTAssertLessThanOrEqual(t + fig.starKindle, s.end) }
-            }
-            XCTAssertGreaterThan(stars.count, fig.starsBright + 2)
-            let evening = try XCTUnwrap(s.evening)
-            let latest = try XCTUnwrap(s.starTurns.max())
-            XCTAssertEqual(latest, s.beat, accuracy: 0.5)
-            if dusk {
-                XCTAssertGreaterThanOrEqual(s.starTurns[evening], fig.turn + 150)
-                XCTAssertNil(s.morningAt)
-                for (i, t) in s.starTurns.enumerated() where i != evening {
-                    XCTAssertGreaterThanOrEqual(t, s.starTurns[evening] + fig.eveningStarAlone)
-                }
-            } else {
-                XCTAssertEqual(s.starTurns[evening], s.beat, accuracy: 0.5)
-                XCTAssertNotNil(s.morningAt)
-                for (i, t) in s.starTurns.enumerated() where i != evening { XCTAssertLessThan(t, s.settle) }
-            }
+            let run = try play(dusk: dusk)
+            XCTAssertEqual(run.duration, dusk ? 14_400 : 13_000)
+            XCTAssertEqual(run.scene.heights["w-date"], 0.5)
+            XCTAssertEqual(run.sample.light.opacity, 0)
+            XCTAssertEqual(run.sample.light.daylight, dusk ? 1 : 0)
+            XCTAssertEqual(run.sample.ink(at: nil, night: !dusk).strength, 0)
+            XCTAssertFalse(run.scene.stars.isEmpty)
+            for star in run.scene.stars { XCTAssertEqual(run.sample.visibility(of: star), dusk ? 0 : 1) }
+            run.advance(to: 195)
+            XCTAssertLessThan(run.sample.light.press, 1)
+            run.advance(to: 7000)
+            let sample = run.sample
+            XCTAssertEqual(sample.ms, 6900)
+            let reference = twilightFrame(toDark: dusk, month: 3, day: 15, ms: 6900)
+            XCTAssertEqual(sample.light.sky.map(\.r), reference.sky.map(\.r))
+            XCTAssertEqual(sample.light.stars, reference.stars)
+            XCTAssertEqual(sample.light.ink, reference.ink)
+            XCTAssertGreaterThan(sample.light.gild, 0)
+            XCTAssertGreaterThan(sample.light.glow, 0)
+            XCTAssertEqual(sample.ink(at: 0.5, night: !dusk).strength, 1)
+            run.advance(to: 6900)
+            XCTAssertEqual(run.sample.ms, 6900)
+            run.advance(to: 15_500)
+            XCTAssertEqual(run.sample.ms, run.duration)
+            XCTAssertEqual(run.sample.light.daylight, dusk ? 0 : 1)
+            XCTAssertEqual(run.sample.light.opacity, 0)
+            XCTAssertEqual(run.sample.light.shimmer, 0)
+            for star in run.scene.stars { XCTAssertEqual(run.sample.visibility(of: star), dusk ? 1 : 0) }
         }
+    }
+
+    func testTheInkPassesThroughIntermediateColoursOverBothPalettes() throws {
+        for dusk in [true, false] {
+            let run = try play(dusk: dusk)
+            var page = Set<Color>(), sky = Set<Color>()
+            for ms in stride(from: 0.0, through: run.duration, by: 32) {
+                run.advance(to: 100 + ms)
+                let sample = run.sample
+                page.insert(sample.ink(at: nil, night: false).color)
+                sky.insert(sample.ink(at: 0.5, night: false).color)
+                if sample.light.ink > 0 && sample.light.ink < 1 {
+                    XCTAssertEqual(sample.ink(at: nil, night: true).strength, 1)
+                    XCTAssertEqual(sample.ink(at: nil, night: false).strength, 1)
+                }
+            }
+            XCTAssertGreaterThan(page.count, 3)
+            XCTAssertGreaterThan(sky.count, 3)
+        }
+    }
+
+    func testAnotherTouchFinishesFromTheDisplayedLightInThreeTenths() throws {
+        let run = try play(dusk: true)
+        run.advance(to: 5000)
+        run.again = true
+        run.rush(at: 5000)
+        XCTAssertFalse(run.again)
+        run.advance(to: 5150)
+        XCTAssertEqual(run.sample.ms, (4900 + run.duration) / 2, accuracy: 0.001)
+        run.rush(at: 5200)
+        run.advance(to: 5300)
+        XCTAssertEqual(run.sample.ms, run.duration)
+    }
+
+    func testEpiphanyExtendsOneRayOnTheSameStarAtRestAndDuringDawn() throws {
+        let plain = try play(dusk: false, month: 1, day: 5)
+        let stars = plain.scene.stars
+        XCTAssertFalse(stars.contains { $0.mark.epiphany })
+        let brightest = try XCTUnwrap(stars.first { $0.single })
+        XCTAssertEqual(brightest.mark.size, try XCTUnwrap(stars.map { $0.mark.size }.max()))
+        let centre = CGPoint(x: 179, y: 40)
+        func distance(_ star: CrownStar) -> CGFloat {
+            hypot(star.mark.center.x - centre.x, star.mark.center.y - centre.y)
+        }
+        for day in [Int32(6), 13] {
+            let dawn = try play(dusk: false, month: 1, day: day)
+            let marked = dawn.scene.stars
+            XCTAssertEqual(marked.map { $0.mark.center }, stars.map { $0.mark.center })
+            XCTAssertEqual(marked.filter { $0.mark.epiphany }.count, 1)
+            let single = try XCTUnwrap(marked.first { $0.single })
+            XCTAssertTrue(single.mark.epiphany)
+            XCTAssertEqual(distance(single), try XCTUnwrap(marked.map(distance).min()))
+            let end = single.mark.center.y + 1.65 * single.mark.size
+            XCTAssertEqual(single.mark.path.boundingRect.maxY, end, accuracy: 0.01)
+            let reserve = Sky.starReserve([], width: 358, crown: 40, top: 20)
+            let still = SkyStar.placed(.phone, width: 358, band: 330, first: false, reserve: reserve, epiphanyCentre: centre)
+            XCTAssertEqual(still.map { $0.path.boundingRect }, marked.map { $0.mark.path.boundingRect })
+            dawn.advance(to: 12_400)
+            XCTAssertGreaterThan(dawn.sample.visibility(of: single), 0)
+            for star in marked where !star.single { XCTAssertEqual(dawn.sample.visibility(of: star), 0) }
+        }
+        plain.advance(to: 12_400)
+        XCTAssertEqual(plain.sample.visibility(of: brightest), 0)
+        XCTAssertFalse(epiphanyStar(month: 1, day: 14))
+    }
+
+    func testDisplayedSeasonTintsTheSkyWithoutChangingTheClock() throws {
+        let winter = try play(dusk: true, month: 1)
+        let summer = try play(dusk: true, month: 7)
+        winter.advance(to: 7000)
+        summer.advance(to: 7000)
+        XCTAssertNotEqual(winter.sample.light.sky.map(\.b), summer.sample.light.sky.map(\.b))
+        XCTAssertEqual(winter.sample.light.daylight, summer.sample.light.daylight)
     }
 }

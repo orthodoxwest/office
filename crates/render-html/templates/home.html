@@ -7,7 +7,7 @@
        prayer invitation, then the secondary date control. Keeping the visual
        and focus orders aligned makes the threshold equally clear by keyboard
        and screen reader. #}
-  <div class="home-hero day-color-{{ color }}">
+  <div class="home-hero day-color-{{ color }}"{% if date_slug|epiphany_star %} data-epiphany{% endif %}>
     {# The pointed head's courses, each clipped to the arch at its own
          offset: the moulding (with the halo), then the panel and the shade
          its head casts. Decorative. #}
@@ -27,13 +27,9 @@
            the frieze; app.js sets its gold-leaf stars in it, clear of the
            day's words. Without script the sky has no stars. #}
       <span class="home-sky" aria-hidden="true" data-stars="{{ static("ornaments/stars.json")|url }}"></span>
-      {# The crown's play (a tap on the cross turns the look over, as dusk or
-           dawn in the head: "Home: the crown's play" in style.css and app.js).
-           The vault is the head inside the lining and holds the stars in both
-           looks, hidden by day; the rest is empty and undrawn until it plays. #}
-      <span class="home-back" aria-hidden="true"><span></span></span>
-      <span class="home-vault" aria-hidden="true"><span class="home-vault-ground"></span><span class="home-vault-stars"></span><span class="home-vault-light"></span></span>
-      <span class="home-glow" aria-hidden="true"></span>
+      {# The vault always holds the same field of stars, hidden by day. The
+         washes beneath them are only painted during a turn of the crown. #}
+      <span class="home-vault" aria-hidden="true"><span class="home-vault-ground"></span><span class="home-glow"></span><span class="home-vault-stars"></span></span>
       {# A painted border on the niche's back wall, round its head. #}
       <div class="home-lining" aria-hidden="true"></div>
       <header class="home-day-head">
@@ -305,7 +301,8 @@
          (presentation::crown). Never announced; last in the card, so the
          reading and focus order above is unchanged. Script reveals it once
          its play is set up, and without script it stays hidden. #}
-    <button type="button" id="home-crown-tap" class="home-crown-tap" aria-label="Switch to Apse" hidden></button>
+    <button type="button" id="home-crown-tap" class="home-crown-tap" aria-label="Switch to Apse" hidden
+      {% if color != "black" %}data-dawn="{{ date_slug|twilight(false) }}" data-dusk="{{ date_slug|twilight(true) }}"{% endif %}></button>
   </div>
 </div>
 {% endblock %}

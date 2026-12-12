@@ -80,12 +80,13 @@ native text, not a restyling of it (`.claude/skills/web-ui-design/SKILL.md`):
   unfold from their controls and, once open, scroll into view; the menu drops in; the date
   picker's months slide, and a swipe turns them; a new theme or text size dissolves in
   (`Dissolve.kt`). A pressed control dims, as on iOS. Remove animations shows each at once.
-  Home's consecration cross, unannounced, turns the look over by `presentation::crown`'s
-  rule and plays the change as dusk or dawn to the web's timetable (`Crown.kt`, `CrownTest`):
-  the old screen is held as a still, the new theme is drawn live through a front in the head
-  of the arch and then through the arch's own shape grown over the page, and each row hands
-  its ink over at its moment. A black day, a picker open or Remove animations takes the
-  dissolve; a touch elsewhere runs the play out and goes through.
+  Home's consecration cross quietly turns the theme over. The same `presentation::crown`
+  clock as web and iOS lights the live arch, stars, plaster and ink (`Crown.kt`, `CrownTest`).
+  The displayed date sets the seasonal colours. From January 6 through 13, the star nearest
+  the cross has one longer ray and lingers at dawn. A second tap queues the return journey.
+  A touch elsewhere brings the change to a close and passes through. On a black day, with
+  the date picker open, or with reduced motion, TalkBack or increased contrast enabled,
+  the cross uses the menu's ordinary theme change.
 - **Touch.** A light tick under a choice (a setting, a prayer form, a day) and a toggle's tick
   on a checkbox; none for a page opened.
 - **Shortcuts.** Long-pressing the icon offers Lauds, Vespers, Compline and the Ordo, drawn in

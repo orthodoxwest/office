@@ -231,6 +231,7 @@ struct PlacedStar {
     let center: CGPoint
     let size: CGFloat
     let leaf: Double
+    var epiphany = false
 }
 
 /// One of the sky's gold-leaf stars: its centre in card widths, its size and outline in points.
@@ -279,7 +280,8 @@ struct SkyStar {
      * space with its leaf's strength (fully lit on a first-class feast) before the season's catch.
      * `Sky` paints them, and the crown's play (CrownPlay.swift) kindles or puts them out.
      */
-    static func placed(_ arch: Arch, width w: CGFloat, band: CGFloat, first: Bool, reserve: [CGRect]) -> [PlacedStar] {
+    static func placed(_ arch: Arch, width w: CGFloat, band: CGFloat, first: Bool, reserve: [CGRect],
+                       epiphanyCentre: CGPoint? = nil) -> [PlacedStar] {
         let scale: CGFloat = first ? 1.14 : 1
         var out: [PlacedStar] = []
         for s in of(arch) {
@@ -296,6 +298,22 @@ struct SkyStar {
             }
             path.closeSubpath()
             out.append(PlacedStar(path: path, center: CGPoint(x: cx, y: cy), size: s.r, leaf: Double(first ? min(1, s.leaf + 0.25) : s.leaf)))
+        }
+        // On Epiphany extend just the star nearest the cross, after the usual exclusions.
+        // The ray belongs to its path, so its leaf and its fade are always the star's own.
+        if let centre = epiphanyCentre {
+            func distance(_ i: Int) -> CGFloat {
+                hypot(out[i].center.x - centre.x, out[i].center.y - centre.y)
+            }
+            if let i = out.indices.min(by: { distance($0) < distance($1) }) {
+                let star = out[i], c = star.center, r = star.size * scale
+                var ray = Path()
+                ray.move(to: CGPoint(x: c.x - 0.1 * r, y: c.y + 0.15 * r))
+                ray.addLine(to: CGPoint(x: c.x + 0.1 * r, y: c.y + 0.15 * r))
+                ray.addLine(to: CGPoint(x: c.x, y: c.y + 1.65 * r))
+                ray.closeSubpath()
+                out[i] = PlacedStar(path: star.path.union(ray), center: c, size: star.size, leaf: star.leaf, epiphany: true)
+            }
         }
         return out
     }
@@ -339,8 +357,17 @@ struct Sky: View {
     let reserve: [CGRect]
     var welcome: FirstLightFrame?
     var centre: CGFloat = 0
+    var epiphany = false
 
     var body: some View {
+        ZStack {
+            backdrop
+            lining
+        }
+    }
+
+    /// At twilight the changing sky and its stars stand between these same two layers.
+    var backdrop: some View {
         Canvas { ctx, size in
             let w = size.width
             let band = size.height
@@ -374,7 +401,8 @@ struct Sky: View {
                 }
                 guard stars else { return }
                 let light = Sky.starLight(leaf, width: w, band: band)
-                for s in SkyStar.placed(arch, width: w, band: band, first: first, reserve: reserve) {
+                let cross = CGPoint(x: w / 2, y: centre)
+                for s in SkyStar.placed(arch, width: w, band: band, first: first, reserve: reserve, epiphanyCentre: epiphany ? cross : nil) {
                     var star = sky
                     star.opacity = Double(lit) * s.leaf
                     if let welcome {
@@ -385,10 +413,17 @@ struct Sky: View {
                     star.fill(s.path, with: light)
                 }
             }
-            if let hairline { skyLining(ctx, size, hairline: hairline) }
         }
         .allowsHitTesting(false)
         .accessibilityHidden(true)
+    }
+
+    @ViewBuilder var lining: some View {
+        if let hairline {
+            Canvas { ctx, size in skyLining(ctx, size, hairline: hairline) }
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+        }
     }
 
     /// The leaf's light on the stars: brightest a little above the horizon's middle.

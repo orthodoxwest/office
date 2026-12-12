@@ -213,6 +213,7 @@ struct SiteNav {
 
 /// The header beam: the brand's roundel and "Daily Office" home, and the menu, or on a wide screen the links themselves.
 struct SiteHeader: View {
+    var twilight: CrownRun? = nil
     @EnvironmentObject private var model: AppModel
     @Environment(\.palette) private var p
     @Environment(\.metrics) private var m
@@ -221,7 +222,7 @@ struct SiteHeader: View {
     var body: some View {
         let nav = SiteNav(model)
         VStack(spacing: 0) {
-            HStack(spacing: 0) {
+            let links = HStack(spacing: 0) {
                 Button(action: model.goHome) {
                     HStack(spacing: 0) {
                         // The consecration roundel that ends every hour, 18pt. Centred on the
@@ -265,12 +266,16 @@ struct SiteHeader: View {
             // The web's nav shell: held to 68rem, so the whole list fits on one line.
             .frame(maxWidth: wide ? m.px(1088) : .infinity)
             .frame(maxWidth: .infinity)
-            // The beam: a 4pt course of oak, its upper edge catching the light as a timber's arris does.
-            VStack(spacing: 0) {
-                Rectangle().fill(p.materialHighlight).frame(height: 1)
-                Rectangle().fill(p.oak.opacity(0.55)).frame(height: 4)
+            // The oak stays the same in both palettes. Only its upper edge catches the light.
+            if let twilight {
+                links.crownInk()
+                CrownBlend(run: twilight, day: Palette.nave.materialHighlight, night: Palette.apse.materialHighlight)
+                    .frame(height: 1)
+            } else {
+                links
+                Rectangle().fill(p.materialHighlight).frame(height: 1).accessibilityHidden(true)
             }
-            .accessibilityHidden(true)
+            Rectangle().fill(p.oak.opacity(0.55)).frame(height: 4).accessibilityHidden(true)
         }
     }
 }
@@ -1136,6 +1141,7 @@ struct Footer<Matter: View>: View {
     let bottom: CGFloat
     let reserve: Bool
     let matter: Matter
+    var twilight: (run: CrownRun, night: Color)?
     @Environment(\.palette) private var p
     @Environment(\.metrics) private var m
 
@@ -1148,10 +1154,22 @@ struct Footer<Matter: View>: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Tailpiece()
-            Text("Benedictine Divine Office").type(Scale.small).foregroundStyle(p.muted)
-                .background { if reserve { Color.clear.reserve(p.bg, m) } }
-                .padding(.top, m.px(8.8))
+            let caption = Text("Benedictine Divine Office").type(Scale.small).foregroundStyle(p.muted)
+            if let twilight {
+                // Keep the feathered clearing behind the words separate from their ink.
+                Tailpiece().crownInk()
+                caption.crownInk()
+                    .background {
+                        CrownBlend(run: twilight.run, day: Color.clear.reserve(Palette.nave.bg, m),
+                                   night: Color.clear.reserve(twilight.night, m))
+                    }
+                    .padding(.top, m.px(8.8))
+            } else {
+                Tailpiece()
+                caption
+                    .background { if reserve { Color.clear.reserve(p.bg, m) } }
+                    .padding(.top, m.px(8.8))
+            }
             matter
         }
         .frame(maxWidth: .infinity)
@@ -1161,8 +1179,9 @@ struct Footer<Matter: View>: View {
 }
 
 extension Footer where Matter == EmptyView {
-    init(gap: CGFloat = 53.6, bottom: CGFloat = 24, reserve: Bool = false) {
+    init(gap: CGFloat = 53.6, bottom: CGFloat = 24, reserve: Bool = false, twilight: (run: CrownRun, night: Color)? = nil) {
         self.init(gap: gap, bottom: bottom, reserve: reserve) { EmptyView() }
+        self.twilight = twilight
     }
 }
 

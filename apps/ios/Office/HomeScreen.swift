@@ -52,33 +52,25 @@ struct HomeScreen: View {
     /// Where the crown's play finds home's parts; kept apart from the view's state, so a scroll
     /// that moves them does not lay home out again.
     @State private var crownFrames = CrownFrames()
+    @ObservedObject private var crownPlayer = CrownPlayer.shared
 
     var body: some View {
         let rose = view.color == "rose"
-        let settled = self.p.dark && (view.complineNightDate.map { model.hoursPrayed(on: $0).contains("compline") } ?? false)
+        let settled = view.complineNightDate.map { model.hoursPrayed(on: $0).contains("compline") } ?? false
+        let run = crownPlayer.run
         let p = self.p.seasoned(view.ornament).settled(settled)
         let o = Ornament.of(p, season: view.ornament)
         GeometryReader { geo in
             let screen = geo.size.width
             let niche = wide ? NicheTokens.of(p, rose: rose, settled: settled) : nil
             ZStack(alignment: .top) {
-                // The wall's one field, fixed to the screen and phased from its top: by night the
-                // vault, clearing the header and thinning toward the foot; by day the powdering,
-                // cut square under the beam.
-                let top = geo.safeAreaInsets.top
-                // By night the stars are the apse's own, inside the arch (`Sky`), on a phone and
-                // in the wide niche alike: the wall outside it is plain dark plaster.
-                if !p.dark {
-                    WallField(seam: top) { h, dark in
-                        func at(_ d: CGFloat) -> CGFloat { (top + d) / h }
-                        return dark
-                            ? [(0, 0), (at(56), 0), (at(112), 1), (max(0.78, at(112)), 1), (1, 0.6)]
-                            : [(0, 0), (at(64), 0), (at(64), 1), (1, 1)]
-                    }
-                    .ignoresSafeArea()
+                if let run {
+                    CrownBlend(run: run, day: wall(.nave, top: geo.safeAreaInsets.top, settled: false),
+                               night: wall(.apse, top: geo.safeAreaInsets.top, settled: settled))
+                        .ignoresSafeArea()
+                } else {
+                    wallDecoration(p, top: geo.safeAreaInsets.top, settled: settled)
                 }
-                // After Compline, Apse's wall settles into a deeper night blue over its baked limewash.
-                if settled { settledApseWallVeil.ignoresSafeArea() }
                 ScrollViewReader { scroll in
                 ScrollView {
                     // Home is at least a screen tall, a wide home's colophon at the foot. The
@@ -98,7 +90,7 @@ struct HomeScreen: View {
                         // fold, rather than being cut through by it.
                         VStack(spacing: 0) {
                             VStack(spacing: 0) {
-                                SiteHeader().crownInk("r-header")
+                                SiteHeader(twilight: run)
                                 Spacer(minLength: 0)
                                 Frontispiece(view: view, date: date, tier: HomeTier(screen: screen / m.layout, tall: tall / m.layout, card: layout.card, dyn: m.type / m.layout, wide: layout, heavy: heavy), niche: niche, frames: crownFrames, rose: rose, settled: settled)
                                     .background(GeometryReader { card in
@@ -116,7 +108,7 @@ struct HomeScreen: View {
                                 Spacer(minLength: 0)
                             }
                             .frame(minHeight: layout.fits ? nil : tall)
-                            Footer(reserve: true)
+                            Footer(reserve: true, twilight: run.map { ($0, Palette.apse.settled(settled).bg) })
                         }
                         .frame(minHeight: tall)
                     } else {
@@ -124,7 +116,7 @@ struct HomeScreen: View {
                         // home has beyond its own goes to the panel above the band.
                         let card = HomeTier.phoneCardWidth(screen: screen / m.layout, height: tall / m.layout)
                         PhoneHome(height: tall, foot: m.px(HomeTier.phoneFoot)) {
-                            SiteHeader().crownInk("r-header")
+                            SiteHeader(twilight: run)
                             Frontispiece(view: view, date: date, tier: HomeTier(screen: screen / m.layout, tall: tall / m.layout, card: card, dyn: m.type / m.layout), niche: nil, frames: crownFrames, rose: rose, settled: settled)
                                 .frame(width: m.px(card))
                                 .frame(maxWidth: .infinity)
@@ -137,7 +129,16 @@ struct HomeScreen: View {
                 // Paint from the card's measured position in this layout pass. The light
                 // starts at the niche and follows it without relaying out the whole page.
                 .backgroundPreferenceValue(NicheFrameKey.self) { frame in
-                    if let niche, let frame { ChapelLight(t: niche, niche: frame).ignoresSafeArea() }
+                    if let niche, let frame {
+                        if let run {
+                            CrownBlend(run: run,
+                                       day: ChapelLight(t: .of(.nave, rose: rose), niche: frame),
+                                       night: ChapelLight(t: .of(.apse, rose: rose, settled: settled), niche: frame))
+                                .ignoresSafeArea()
+                        } else {
+                            ChapelLight(t: niche, niche: frame).ignoresSafeArea()
+                        }
+                    }
                 }
             }
         }
@@ -146,12 +147,33 @@ struct HomeScreen: View {
         }
         .onPreferenceChange(CrownFrameKey.self) { frames in
             crownFrames.value = frames
-            // A scroll or a new layout ends the crown's play: its photographs cannot move.
+            // A scroll or a new layout ends the play. The next tap measures the new arch.
             CrownPlayer.shared.moved(crownFrames)
         }
         .onDisappear { CrownPlayer.shared.cut(owner: crownFrames) }
         .environment(\.ornament, o)
         .environment(\.palette, p)
+    }
+
+    private func wall(_ palette: Palette, top: CGFloat, settled: Bool) -> some View {
+        ZStack {
+            PlasterWall()
+            wallDecoration(palette, top: top, settled: settled)
+        }
+        .environment(\.palette, palette)
+    }
+
+    /// Home's powdering clears the beam. By night the stars are in the arch alone.
+    @ViewBuilder private func wallDecoration(_ palette: Palette, top: CGFloat, settled: Bool) -> some View {
+        if !palette.dark {
+            WallField(seam: top) { h, _ in
+                let seam = (top + 64) / h
+                return [(0, 0), (seam, 0), (seam, 1), (1, 1)]
+            }
+            .ignoresSafeArea()
+        } else if settled {
+            settledApseWallVeil.ignoresSafeArea()
+        }
     }
 }
 
@@ -589,15 +611,9 @@ private struct Frontispiece: View {
 
     var body: some View {
         let day = dayColor(view.color, p)
-        // The lining's inner line is the day's colour, beside the cross on the plaster; a white
-        // day's would be tan there, and takes the gold line by day.
-        let liningDay = !p.dark && view.color == "white" ? p.goldLine : day
-        let frame = frontispieceFrame(p)
         let desk = tier.desk
         let side = m.px(tier.side)
         let home = self.home
-        let catchLight = leafCatch(view.ornament)
-        let leaf = Leaf(o)
         let black = view.color == "black"
         let first = view.firstClass
         // The frontal: the day's colour inside the invitation's frame; on a white day gold by day
@@ -614,9 +630,13 @@ private struct Frontispiece: View {
             // through the pigment, gilt on a first-class feast by day, leaf by night on the sky.
             // It is also, unannounced, a button: a tap turns the look over (CrownPlay.swift).
             let crownSize = m.px(tier.crownSize)
-            crownMark(dark: night, season: view.ornament, first: first, black: black, size: crownSize)
-                // While the crown plays, its looks are the play's.
-                .opacity(crownPlayer.run == nil ? 1 : 0)
+            ZStack {
+                if let run = crownPlayer.run {
+                    CrownCross(run: run)
+                } else {
+                    crownMark(dark: night, season: view.ornament, first: first, black: black, size: crownSize)
+                }
+            }
                 .crownFrame("crown")
                 .overlay(alignment: .bottom) {
                     // At least a thumb's width, standing on the roundel's foot and growing up
@@ -625,9 +645,9 @@ private struct Frontispiece: View {
                     Button {
                         // A light tick under the finger, as a choice gives (Android does the same).
                         chose()
-                        let head = CrownHead(arch: tier.arch, first: first, black: black, season: view.ornament, crownSize: crownSize,
+                        let head = CrownHead(date: date, arch: tier.arch, first: first, black: black, season: view.ornament, crownSize: crownSize,
                                              crownTop: m.px(tier.crownTop), reserve: frames.words)
-                        CrownPlayer.shared.tap(model: model, head: head, frames: frames)
+                        CrownPlayer.shared.tap(model: model, head: head, frames: frames, plain: picking)
                     } label: {
                         Color.clear.frame(width: tap, height: tap)
                     }
@@ -801,7 +821,7 @@ private struct Frontispiece: View {
                              prayed: view.isToday && lit.label == view.prayNowLabel && model.hoursPrayed(on: view.prayNowDate).contains(view.prayNowHour)) {
                         model.open(.hour(view.prayNowDate, view.prayNowHour))
                     }
-                    .crownInk("r-pray")
+                    .crownInk()
                     .padding(.top, m.px(tier.bandGap))
                     HourDirectory(current: lit.hour, light: now, prayed: model.hoursPrayed(on: date), tier: tier, now: titulusNow(p, season: view.ornament), home: home) { h in model.open(.hour(date, h)) }
                         .padding(.top, m.px(tier.prayGap))
@@ -848,7 +868,7 @@ private struct Frontispiece: View {
             .padding(.horizontal, tier.shortScreen ? 0 : side)
             .frame(maxWidth: .infinity)
             footerControls
-                .crownInk("r-meta")
+                .crownInk()
                 .padding(.horizontal, tier.desk ? side : m.px(6))
                 .frame(maxWidth: .infinity)
             Color.clear
@@ -865,17 +885,20 @@ private struct Frontispiece: View {
             if let head = reserve["head"] {
                 let crown = m.px(tier.crownSize)
                 let top = m.px(tier.crownTop)
-                let clear = night ? Sky.starReserve(ReserveKey.words(reserve), width: head.width, crown: crown, top: top) : []
-                FirstLight(date: date, enabled: !black && crownPlayer.run == nil, atTop: { (frames.value["crown"]?.minY ?? 0) >= 0 }) { welcome in
+                let centre = top + crown / 2
+                let run = crownPlayer.run
+                FirstLight(date: date, enabled: !black && run == nil, atTop: { (frames.value["crown"]?.minY ?? 0) >= 0 }) { welcome in
                     ZStack {
-                        if night {
-                            Sky(arch: tier.arch, ink: home, leaf: leaf, lit: catchLight, stars: !black && crownPlayer.run == nil,
-                                first: first, hairline: black ? nil : view.color == "white" ? home.limeWhite : day,
-                                reserve: clear, welcome: welcome, centre: top + crown / 2)
+                        if let run {
+                            let apse = nightSky(centre: centre, stars: false)
+                            CrownSky(run: run, night: apse.backdrop)
+                            CrownBlend(run: run, day: dayLining, night: apse.lining)
+                            CrownGilding(run: run)
+                        } else if night {
+                            let clear = Sky.starReserve(ReserveKey.words(reserve), width: head.width, crown: crown, top: top)
+                            nightSky(centre: centre, stars: !black, reserve: clear, welcome: welcome)
                         } else {
-                            // A first-class niche by day gilds one fillet round its head, to the frieze.
-                            if desk && first { GiltHead(arch: tier.arch) }
-                            Lining(arch: tier.arch, inset: m.px(tier.lining), hairline: liningDay, pigmented: true)
+                            dayLining
                         }
                         if let welcome {
                             FirstLightArch(frame: welcome, arch: tier.arch, inset: m.px(tier.lining),
@@ -888,17 +911,47 @@ private struct Frontispiece: View {
             }
         }
         .background {
-            if let niche, !p.dark {
-                // The niche by day: a lancet cut into the wall, its depth told by light on the
-                // reveal, the day's colour one fillet at the back wall's edge. By night it is the
-                // phone's panel, slate course and sky.
-                Niche(arch: tier.arch, t: niche, fillet: mix(day, niche.revealMid, 0.78), rose: rose)
+            if let run = crownPlayer.run {
+                CrownBlend(run: run, day: panel(.nave), night: panel(.apse))
             } else {
-                // The panel: the day's colour a little toward the frame as a ring at its edge, so
-                // a red or green day edges the head without outshouting the cross; by night the
-                // slate course's outer ring in shade, round the sky.
-                Panel(arch: tier.arch, ring: night ? home.skyRim : mix(day, frame, 0.7), frame: frame, rose: rose, settled: settled)
+                panel(p)
             }
+        }
+    }
+
+    private var dayLining: some View {
+        let hairline = view.color == "white" ? Palette.nave.goldLine : dayColor(view.color, .nave)
+        return ZStack {
+            if tier.desk && view.firstClass { GiltHead(arch: tier.arch) }
+            Lining(arch: tier.arch, inset: m.px(tier.lining), hairline: hairline, pigmented: true)
+        }
+        .environment(\.palette, .nave)
+        .environment(\.ornament, .of(.nave, season: view.ornament))
+    }
+
+    private func nightSky(centre: CGFloat, stars: Bool, reserve: [CGRect] = [], welcome: FirstLightFrame? = nil) -> Sky {
+        let ink = HomeInk.of(.apse, rose: rose, settled: settled)
+        let hairline = view.color == "white" ? ink.limeWhite : dayColor(view.color, .apse)
+        return Sky(arch: tier.arch, ink: ink, leaf: Leaf(.of(.apse, season: view.ornament)),
+                   lit: leafCatch(view.ornament), stars: stars, first: view.firstClass,
+                   hairline: view.color == "black" ? nil : hairline, reserve: reserve, welcome: welcome,
+                   centre: centre, epiphany: stars && epiphanyStar(month: date.month, day: date.day))
+    }
+
+    /// The niche's reveal by day, the phone panel and slate course by night. Their geometry
+    /// comes from the same layout slot throughout the change of light.
+    @ViewBuilder private func panel(_ palette: Palette) -> some View {
+        let p = palette.seasoned(view.ornament).settled(settled)
+        let day = dayColor(view.color, p)
+        if niche != nil && !p.dark {
+            let t = NicheTokens.of(p, rose: rose)
+            Niche(arch: tier.arch, t: t, fillet: mix(day, t.revealMid, 0.78), rose: rose)
+                .environment(\.palette, p)
+        } else {
+            let frame = frontispieceFrame(p)
+            let ring = p.dark ? HomeInk.of(p, rose: rose, settled: settled).skyRim : mix(day, frame, 0.7)
+            Panel(arch: tier.arch, ring: ring, frame: frame, rose: rose, settled: settled && p.dark)
+                .environment(\.palette, p)
         }
     }
 
@@ -1011,7 +1064,13 @@ private struct Frontispiece: View {
         .padding(.top, m.px(tier.band * 0.23))
         .padding(.bottom, m.px(tier.band * 0.17))
         .frame(maxWidth: .infinity)
-        .background(p.inscriptionGround)
+        .background {
+            if let run = crownPlayer.run {
+                CrownBlend(run: run, day: Palette.nave.inscriptionGround, night: Palette.apse.inscriptionGround)
+            } else {
+                p.inscriptionGround
+            }
+        }
         .overlay {
             Canvas { ctx, size in
                 let w = size.width
@@ -1024,8 +1083,6 @@ private struct Frontispiece: View {
             }
             .allowsHitTesting(false)
         }
-        // The land under the sky: the crown's play turns it on its own span.
-        .crownFrame("frieze")
         .accessibilityAddTraits(.isHeader)
     }
 }
@@ -1597,7 +1654,7 @@ private struct HourBand: ViewModifier {
                 .frame(height: 2)
                 .allowsHitTesting(false)
             }
-            .crownInk("r-band\(i)")
+            .crownInk()
     }
 }
 

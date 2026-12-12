@@ -490,8 +490,7 @@ fun SiteHeader(onHome: () -> Unit, menuOpen: Boolean, onMenu: () -> Unit, nav: S
                 .padding(start = Gutter, end = Gutter, top = 6.4.dp, bottom = 5.6.dp).heightIn(min = 44.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            // (On home each of the header's words is a row of the crown's play: Crown.kt.)
-            Row(Modifier.crownUnit("r-brand").tap(label = "Daily Office, home", onClick = onHome).padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.crownInk().tap(label = "Daily Office, home", onClick = onHome).padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                 // The brand's mark, 18dp: the roundel that ends every hour. Centred on the
                 // row it sits on the text box's middle, 0.21em above the baseline (0.71em
                 // ascent, 0.29em descent); the capitals' middle is 0.325em above it. Raised by
@@ -503,9 +502,9 @@ fun SiteHeader(onHome: () -> Unit, menuOpen: Boolean, onMenu: () -> Unit, nav: S
             }
             Spacer(Modifier.weight(1f))
             if (wide) {
-                InlineNav(nav, modifier = Modifier.crownUnit("r-nav"))
+                InlineNav(nav, modifier = Modifier.crownInk())
             } else {
-                Row(Modifier.crownUnit("r-menu").tap(label = "Menu", onClick = onMenu).disclosed(menuOpen).padding(start = 12.8.dp, end = 3.2.dp).heightIn(min = 44.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.crownInk().tap(label = "Menu", onClick = onMenu).disclosed(menuOpen).padding(start = 12.8.dp, end = 3.2.dp).heightIn(min = 44.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text("MENU", style = Type.menu.copy(color = p.accent))
                     Caret(menuOpen, p.accent)
                 }
@@ -1263,7 +1262,10 @@ fun Continuation(
  * over 0.6rem × 1.75rem of padding the margin takes back). It draws outside the text's box, so the
  * foot keeps its height.
  */
-fun Modifier.reserve(ground: Color): Modifier = drawBehind {
+fun Modifier.reserve(ground: Color): Modifier = reserve { ground }
+
+private fun Modifier.reserve(color: () -> Color): Modifier = drawBehind {
+    val ground = color()
     val w = size.width + 2 * 28.dp.toPx()
     val h = size.height + 2 * 9.6.dp.toPx()
     // closest-side: an ellipse touching the padded box's sides, drawn as a circle squashed to it.
@@ -1281,9 +1283,13 @@ fun Modifier.reserve(ground: Color): Modifier = drawBehind {
 @Composable
 fun Footer(modifier: Modifier = Modifier, gap: Dp = 53.6.dp, bottom: Dp = 24.dp, reserve: Boolean = false, matter: (@Composable () -> Unit)? = null) {
     val p = LocalPalette.current
+    val play = LocalCrownStage.current?.play
+    val clearing = if (!reserve) Modifier else Modifier.reserve {
+        if (play == null) p.bg else mix(Nave.bg, if (play.head.settled) SettledApseBg else Apse.bg, play.frame.daylight)
+    }
     Column(modifier.fillMaxWidth().padding(top = gap, bottom = bottom), horizontalAlignment = Alignment.CenterHorizontally) {
-        Tailpiece()
-        Text("Benedictine Divine Office", Modifier.padding(top = 8.8.dp).then(if (reserve) Modifier.reserve(p.bg) else Modifier), style = Type.small.copy(color = p.muted))
+        Tailpiece(Modifier.crownInk())
+        Text("Benedictine Divine Office", Modifier.padding(top = 8.8.dp).then(clearing).crownInk(), style = Type.small.copy(color = p.muted))
         matter?.invoke()
     }
 }
