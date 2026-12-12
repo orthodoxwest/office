@@ -278,7 +278,7 @@ R. Thou shalt not be afraid for any terror by night.
 # SOURCE: St. Benedict Breviary.pdf, p. 336 (II Sunday in Lent, Responsory i)
 R. Take thy weapons, thy quiver and thy bow, and bring me venison, that I may eat. * That my soul may bless thee.
 V. And take me some venison, and make me savoury meat, that I may eat.
-R. That my soul may bless thee before I die.
+R. That my soul may bless thee.
 
 [responsory-ii]
 # SOURCE: St. Benedict Breviary.pdf, p. 337 (II Sunday in Lent, Responsory ii)

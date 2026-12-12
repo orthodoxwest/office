@@ -899,7 +899,8 @@ pub(crate) fn resolve_matins_slot(day: &Day, slot: &str, t: &OfficeTexts) -> (St
             return crate::proper::lookup_feast_proper_text(day, "matins", &target, t);
         }
         let key = format!("seasonal/epiphany/{target}");
-        return (t.get(&key).to_string(), key);
+        let text = t.get(&key);
+        return (if slot == "responsory-iii" { closing_response(text, false) } else { text.to_string() }, key);
     }
     // Christmas Eve on Sunday (Breviary p. 148): Nocturns I–II take Advent IV's lessons and
     // responsories; Nocturn III reads the Vigil's three lessons/responsories as IX–XI.
@@ -932,16 +933,20 @@ pub(crate) fn resolve_matins_slot(day: &Day, slot: &str, t: &OfficeTexts) -> (St
     if matches!(slot, "lesson-xii" | "responsory-xii")
         && let Some(feria) = lenten_feria(day)
     {
-        let first = if slot == "lesson-xii" { "lesson-i" } else { "responsory-i" };
-        let key = if crate::proper::is_synthesized_feria(feria) {
-            day.temporal_week_id.as_ref().map(|week| format!("proper/{week}/{first}-{}", day.civil_weekday_name()))
+        let key = if slot == "responsory-xii" {
+            lenten_final_response(day)
+        } else if crate::proper::is_synthesized_feria(feria) {
+            day.temporal_week_id.as_ref().map(|week| format!("proper/{week}/lesson-i-{}", day.civil_weekday_name()))
         } else {
-            Some(format!("proper/{}/{first}", feria.id))
+            Some(format!("proper/{}/lesson-i", feria.id))
         };
-        if let Some(key) = key
-            && !t.get(&key).is_empty()
-        {
-            return (t.get(&key).to_string(), key);
+        if let Some(key) = key {
+            let text = t.get(&key);
+            if !text.is_empty() {
+                let body =
+                    if slot == "responsory-xii" { closing_response(text, day.season == Season::Passiontide) } else { text.to_string() };
+                return (body, key);
+            }
         }
     }
 
@@ -1045,7 +1050,7 @@ fn resolve_ordinary_slot(day: &Day, slot: &str, t: &OfficeTexts) -> (String, Str
                 return (text.to_string(), key);
             }
         }
-        let (text, key) = crate::proper::lookup_commons_text(c.category, day.saints_season("matins"), "matins", slot, t);
+        let (text, key) = crate::proper::lookup_commons_text(matins_category(c), day.saints_season("matins"), "matins", slot, t);
         if !text.is_empty() {
             let name = crate::proper::feast_proper_name(c);
             return (crate::proper::substitute_proper_name(&text, &name), key);
@@ -1088,6 +1093,45 @@ fn commemorated_readings(day: &Day) -> Option<&FeastRef> {
     day.commemorations.iter().find(|c| {
         (traits::is_vigil(c) && !traits::is_privileged_vigil(c)) || c.commemoration_class == CommemorationClass::PostAscensionFeria
     })
+}
+
+/// When a long responsory moves to the end of a nocturn, supply the Gloria
+/// and repeat, or in Passiontide the whole opening up to the verse (General
+/// Rubrics XXX.2, Breviary p. 375). Already complete endings stay intact.
+fn closing_response(text: &str, passiontide: bool) -> String {
+    let mut lines = text.lines();
+    let (Some(opening), Some(verse), Some(repeat), None) = (lines.next(), lines.next(), lines.next(), lines.next()) else {
+        return text.to_string();
+    };
+    if !opening.starts_with("R. ") || !verse.starts_with("V. ") || !repeat.starts_with("R. ") {
+        return text.to_string();
+    }
+    if passiontide {
+        format!("{text}\n{opening}")
+    } else {
+        format!("{text}\nV. Glory be to the Father, and to the Son, and to the Holy Ghost.\n{repeat}")
+    }
+}
+
+/// On a feast with a second homily, the weekday rubric specifies the response
+/// after XII. The default is Sunday I (XXX.7). Some days explicitly appoint
+/// the feria's I, including Monday's borrowed Sunday IV or VIII.
+fn lenten_final_response(day: &Day) -> Option<String> {
+    use Weekday::*;
+    let week = day.temporal_week_id.as_deref()?;
+    let which = match (week, day.date.weekday()) {
+        // Breviary pp. 317, 327, 331, 342, 348, 355–356, 367–369, 381–382.
+        (_, Monday)
+        | ("quinquagesima" | "lent-sunday-1", Thursday)
+        | ("lent-sunday-2", Saturday)
+        | ("lent-sunday-3" | "laetare-sunday" | "passion-sunday", Tuesday) => {
+            return Some(format!("proper/{week}/responsory-i-{}", day.civil_weekday_name()));
+        }
+        // Sunday I is expressly excluded during Passion week (pp. 374, 384–386).
+        ("passion-sunday", _) => "ii",
+        _ => "i",
+    };
+    Some(format!("proper/{week}/responsory-{which}"))
 }
 
 /// Privileged Lenten ferias and Ember days can be actual calendar candidates, not
@@ -1187,6 +1231,13 @@ fn append_lessons_or_blessings(
             (text_of(t, &key), key)
         } else {
             resolve_matins_slot(day, &resp_slot, t)
+        };
+        // Passion Sunday, p. 375. Each nocturn of a Sunday or feria ends
+        // with the opening response again. Feasts retain their own IV and VIII.
+        let resp_text = if day.season == Season::Passiontide && is_temporal_or_octave_day(day) && numbers.last() == Some(&num) {
+            closing_response(&resp_text, true)
+        } else {
+            resp_text
         };
         push_responsory_or_placeholder(elems, resp_text, resp_src, resp_slot, &numeral, t);
     }
@@ -1722,6 +1773,12 @@ fn is_feast_or_its_octave_office(day: &Day, id: &str) -> bool {
         || (is_temporal_or_octave_day(day) && day.within_octave_of.as_deref() == Some(id))
 }
 
+// Jerome takes the Common of Doctors at Matins (Breviary p. 993 and
+// September 30 in the 2026 ordo). Keep his daytime Confessor office.
+fn matins_category(c: &Feast) -> Option<Category> {
+    if c.id == "st-jerome" { Some(Category::ConfessorDoctor) } else { c.category }
+}
+
 fn saint_common_category(day: &Day) -> Option<Category> {
     let c = day.celebration.as_deref()?;
     if traits::is_vigil(c) {
@@ -1730,7 +1787,7 @@ fn saint_common_category(day: &Day) -> Option<Category> {
     if matches!(c.id.as_str(), "holy-innocents" | "octave-day-holy-innocents") {
         return Some(Category::Martyrs);
     }
-    let cat = c.category?;
+    let cat = matins_category(c)?;
     if matches!(cat, Category::Lord | Category::Angel | Category::Feria | Category::Sunday) {
         return None;
     }
