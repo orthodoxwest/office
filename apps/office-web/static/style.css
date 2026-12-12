@@ -13315,7 +13315,11 @@ html:where(:has(> body.page-hour))::before {
 
   /* ── Below the frieze ── */
   .page-home .home-prayer-card h2 {
-    margin-bottom: 1.1rem;
+    /* The dark slate has a rim where the day has only a fillet. Cut
+       back the paint at the rim without resizing the frieze or its rules
+       as the crown turns the room from day to night. */
+    margin: 0.15rem calc(-1 * var(--pad-x)) 1.1rem;
+    clip-path: inset(0 var(--arch-frame));
     padding-inline: var(--pad-x);
     font-size: 1rem;
   }
