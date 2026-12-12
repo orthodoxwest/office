@@ -15,11 +15,26 @@ pub use corpus::typography::typeset;
 use crate::escape::html_escape_string;
 use presentation::gloss::{
     ANTIPHON_GLOSS, CHAPTER_GLOSS, Gloss, GlossRun, INVITATORY_GLOSS, ORDO_COMMEMORATION_GLOSS, POSTURE_GLOSS, PSALM_NUMBER_GLOSS,
-    gloss_runs, heading_gloss,
+    gloss_runs, great_antiphon_gloss, heading_gloss,
 };
 
 fn quiet_gloss_attrs(gloss: &Gloss) -> String {
     format!(" class=\"gloss-quiet\" data-gloss-title=\"{}\" data-gloss=\"{}\"", esc_text(gloss.title), esc_text(gloss.note))
+}
+
+fn great_o_initial_attrs(gloss: &Gloss) -> String {
+    let mut s =
+        format!(" class=\"o-initial gloss-quiet\" data-gloss-title=\"{}\" data-gloss=\"{}\"", esc_text(gloss.title), esc_text(gloss.note),);
+    if let Some(acrostic) = gloss.acrostic {
+        s.push_str(&format!(
+            " data-gloss-acrostic=\"{}\" data-gloss-phrase=\"{}\" data-gloss-translation=\"{}\" data-gloss-spoken=\"{}\"",
+            esc_text(&acrostic.titles.join("|")),
+            esc_text(acrostic.phrase),
+            esc_text(acrostic.translation),
+            esc_text(acrostic.spoken),
+        ));
+    }
+    s
 }
 
 // Sigil column classes: a single mark (℣. / ℟.) takes the narrow gutter; "All:"
@@ -151,7 +166,14 @@ fn render_office_element(elem: &OfficeElement, doxology: Option<&OfficeElement>)
                     "<p class=\"{class}\"><em{}><span aria-hidden=\"true\">Ant.</span><span class=\"sr-only\">Antiphon.</span></em> ",
                     quiet_gloss_attrs(&ANTIPHON_GLOSS)
                 ));
-                sb.push_str(&chant_line_html(&elem.display_text()));
+                let text = elem.display_text();
+                if let Some(gloss) = great_antiphon_gloss(&elem.source_ref)
+                    && let Some(rest) = text.strip_prefix('O')
+                {
+                    sb.push_str(&format!("<span{}>O</span>{}", great_o_initial_attrs(gloss), chant_line_html(rest)));
+                } else {
+                    sb.push_str(&chant_line_html(&text));
+                }
                 sb.push_str("</p>");
             } else {
                 sb.push_str("<div class=\"marian-antiphon\"><h3 class=\"item-label\" lang=\"la\">");

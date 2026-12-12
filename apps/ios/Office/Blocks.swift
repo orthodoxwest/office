@@ -47,6 +47,7 @@ extension NSAttributedString.Key {
     static let posture = NSAttributedString.Key("org.orthodoxwest.office.posture")
     /// Marks a glossed rubric term's run ("secretly") with its note, as the web's `.gloss-term`.
     static let gloss = NSAttributedString.Key("org.orthodoxwest.office.gloss")
+    static let illuminatedInk = NSAttributedString.Key("org.orthodoxwest.office.illuminatedInk")
 }
 
 /// A rubric term's note (presentation::gloss), carried on its run; equal by its words, so a
@@ -55,19 +56,21 @@ final class GlossNote: NSObject {
     let title: String
     let note: String
     let quiet: Bool
+    let acrostic: AcrosticView?
 
     init(_ gloss: GlossView) {
         title = gloss.title
         note = gloss.note
         quiet = gloss.quiet
+        acrostic = gloss.acrostic
     }
 
     override func isEqual(_ object: Any?) -> Bool {
         guard let other = object as? GlossNote else { return false }
-        return title == other.title && note == other.note && quiet == other.quiet
+        return title == other.title && note == other.note && quiet == other.quiet && acrostic == other.acrostic
     }
 
-    override var hash: Int { title.hashValue ^ note.hashValue ^ quiet.hashValue }
+    override var hash: Int { title.hashValue ^ note.hashValue ^ quiet.hashValue ^ acrostic.hashValue }
 }
 
 /// A block's runs as styled text in `style`, each run in its web class's colour and face.
@@ -127,6 +130,10 @@ func runs(_ block: BlockView, _ style: TextStyle, color: Color, _ p: Palette, _ 
             a[.font] = garamond(size * 0.774, italic: style.italic, smallCaps: false, lining: true)
             a[.kern] = 0.02 * size * 0.774
             a[.foregroundColor] = UIColor(p.muted)
+        case .illuminatedInitial:
+            // Keep the ordinary advance. ProseLayout paints the larger O over it.
+            a[.foregroundColor] = UIColor.clear
+            a[.illuminatedInk] = UIColor(p.gold)
         }
         if let gloss = run.gloss { a[.gloss] = GlossNote(gloss) }
         out.append(NSAttributedString(string: run.text, attributes: a))
@@ -457,7 +464,10 @@ struct BlockRow: View {
     /// the room above is short.
     private func noted<V: View>(_ prose: V, _ glosses: [GlossView], _ isPresented: Binding<Bool>) -> some View {
         prose.popover(isPresented: isPresented, attachmentAnchor: .rect(.rect(glossRect)), arrowEdge: .bottom) {
-            if shownGloss < glosses.count { NoteCard(title: glosses[shownGloss].title, note: glosses[shownGloss].note) }
+            if shownGloss < glosses.count {
+                let g = glosses[shownGloss]
+                NoteCard(title: g.title, note: g.note, acrostic: g.acrostic)
+            }
         }
     }
 }
@@ -470,10 +480,26 @@ struct BlockRow: View {
 struct NoteCard: View {
     let title: String
     let note: String
+    var acrostic: AcrosticView? = nil
     @Environment(\.palette) private var p
     @Environment(\.metrics) private var m
 
     var body: some View {
+        Group {
+            if acrostic != nil {
+                ViewThatFits(in: .vertical) {
+                    content.fixedSize(horizontal: false, vertical: true)
+                    ScrollView { content }
+                }
+            } else {
+                content
+            }
+        }
+        .presentationCompactAdaptation(.popover)
+        .presentationBackground(p.surface)
+    }
+
+    private var content: some View {
         VStack(alignment: .leading, spacing: m.px(3.2)) {
             if !title.isEmpty {
                 Text(title)
@@ -486,14 +512,63 @@ struct NoteCard: View {
                 .lineSpacing(3 * m.type)
                 .foregroundStyle(p.text)
                 .fixedSize(horizontal: title.isEmpty, vertical: true)
+            if let acrostic {
+                VStack(spacing: m.px(9.6)) {
+                    Text(acrosticTitles(acrostic))
+                        .lineSpacing(6 * m.type)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text(acrosticAnswer(acrostic))
+                        .lineSpacing(3 * m.type)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .frame(maxWidth: .infinity)
+                .multilineTextAlignment(.center)
+                .padding(.top, m.px(6.4))
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(acrostic.spoken)
+            }
         }
         .padding(.horizontal, m.px(14.4))
         .padding(.top, m.px(11.2))
         .padding(.bottom, m.px(12.8))
         .frame(width: title.isEmpty ? nil : m.px(304), alignment: .leading)
-        .presentationCompactAdaptation(.popover)
-        .presentationBackground(p.surface)
         .accessibilityElement(children: .combine)
+    }
+
+    private func acrosticTitles(_ acrostic: AcrosticView) -> AttributedString {
+        var out = AttributedString()
+        let bodyFont = Font(garamond(15.2 * m.type))
+        let initialFont = Font(garamond(15.2 * 1.15 * m.type))
+        for (idx, word) in acrostic.titles.enumerated() {
+            if idx == 3 || idx == 5 {
+                out += AttributedString("\n")
+            } else if idx > 0 {
+                var sep = AttributedString("\u{00A0}· ")
+                sep.swiftUI.font = bodyFont
+                sep.swiftUI.foregroundColor = p.muted
+                out += sep
+            }
+            guard let first = word.first else { continue }
+            var lead = AttributedString(String(first))
+            lead.swiftUI.font = initialFont
+            lead.swiftUI.foregroundColor = p.dark ? p.gold : Color(hex: 0x76561A)
+            out += lead
+            var rest = AttributedString(String(word.dropFirst()).replacingOccurrences(of: " ", with: "\u{00A0}"))
+            rest.swiftUI.font = bodyFont
+            rest.swiftUI.foregroundColor = p.text
+            out += rest
+        }
+        return out
+    }
+
+    private func acrosticAnswer(_ acrostic: AcrosticView) -> AttributedString {
+        var phrase = AttributedString(acrostic.phrase)
+        phrase.swiftUI.font = Font(garamond(15.2 * m.type, italic: true))
+        phrase.swiftUI.foregroundColor = p.text
+        var tail = AttributedString(" — \(acrostic.translation)")
+        tail.swiftUI.font = Font(garamond(15.2 * m.type))
+        tail.swiftUI.foregroundColor = p.text
+        return phrase + tail
     }
 }
 

@@ -3077,6 +3077,13 @@ body.season-passiontide .hour-end-mark::after {
     height: auto;
     transform: none;
   }
+  /* The initial's scale also enlarges this target. Leave Ant. clear while
+     extending rightward to full --touch-target width. */
+  .js .o-initial.gloss-quiet::before {
+    inset: 50% auto auto -0.1rem;
+    min-width: calc(var(--touch-target) / var(--o-scale));
+    height: calc(var(--touch-target) / var(--o-scale));
+  }
 }
 
 /* The note: the app's one answer to "what does this mean?", for a rubric's
@@ -3177,11 +3184,54 @@ body.season-passiontide .hour-end-mark::after {
   margin: 0;
 }
 
+/* At high zoom, allow the reader to scroll the card without dismissing it. */
+.gloss-note:not(.closed) > div:has(.gloss-acrostic) {
+  max-height: calc(100dvh - 6rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.gloss-note .gloss-acrostic {
+  margin-top: 0.6rem;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.gloss-acrostic-title {
+  white-space: nowrap;
+}
+
+.gloss-acrostic-initial {
+  /* Like the ordo's Today, small letters need the darker gold on plaster. */
+  color: var(--today-ink);
+  font-size: 1.15em;
+  line-height: 0;
+}
+
+.gloss-acrostic-dot {
+  color: var(--muted);
+}
+
+.gloss-note .gloss-answer {
+  margin-top: 0.6rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
 /* Forced colours paint every word in one ink, so the silent words keep the
-   system's grey that the note names. */
+   system's grey that the note names, and the acrostic's initials keep a
+   visible weight without relying on colour. */
 @media (forced-colors: active) {
   .secret-text {
     color: GrayText;
+  }
+
+  .gloss-acrostic-initial {
+    font-weight: 700;
+  }
+
+  .o-initial {
+    text-shadow: none;
   }
 }
 
@@ -3201,7 +3251,8 @@ body.season-passiontide .hour-end-mark::after {
 }
 
 @media print {
-  .gloss-term[role="button"] {
+  .gloss-term[role="button"],
+  .gloss-quiet.gloss-out {
     text-decoration: none;
   }
 
@@ -3241,6 +3292,24 @@ body.season-passiontide .hour-end-mark::after {
   font-variant-caps: all-small-caps;
   letter-spacing: 0.07em;
   margin-right: 0.3rem;
+}
+
+/* Lay out the ordinary O, then enlarge its ink into the spaces on either
+   side. More room lies toward Ant. EB Garamond's baseline is about 80%
+   down a 1em line. Keep the scale in step with ILLUMINATED_INITIAL_SIZE. */
+.o-initial {
+  --o-scale: 1.3;
+  display: inline-block;
+  text-indent: 0;
+  line-height: 1;
+  transform-origin: 65% 80%;
+  transform: scale(var(--o-scale));
+  color: var(--gold);
+  text-shadow: 0 1px 0 color-mix(in srgb, var(--gold) 30%, transparent);
+}
+
+.o-initial.gloss-out {
+  text-underline-offset: 0.18em;
 }
 
 /* The seasonal opening Alleluia (or its penitential replacement) belongs to
@@ -14052,11 +14121,13 @@ body.page-home::before {
   .hymn-stanza-opening .hymn-line:first-child::first-letter,
   .marian-antiphon .chant-line-opening::first-letter,
   .corporate-lord-prayer-officiant::first-letter,
-  .short-responsory-opening .sigil-text::first-letter {
+  .short-responsory-opening .sigil-text::first-letter,
+  .o-initial {
     background-image: none;
     -webkit-background-clip: border-box;
     background-clip: border-box;
     color: #444;
+    text-shadow: none;
   }
 }
 

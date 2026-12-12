@@ -2,6 +2,29 @@
 //! The note describes what every front already shows: a secret prayer's voiced incipit at full
 //! contrast and its silent body in the unsaid grey.
 
+/// The reverse-order acrostic revealed in O Emmanuel’s note (23 December): the seven Latin
+/// titles whose opening initials spell *Ero cras*, its Latin phrase and English translation, and
+/// a spoken form spelling out the initials so assistive technology works without colour.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Acrostic {
+    /// The seven Latin titles in reverse order ("Emmanuel", "Rex Gentium", …). Each front picks
+    /// out the opening letter of each title in gold and parts them with " · ".
+    pub titles: &'static [&'static str],
+    /// The Latin answer ("Ero cras"), set in italic.
+    pub phrase: &'static str,
+    /// The English response to the antiphons’ “Come.”
+    pub translation: &'static str,
+    /// Spoken form for screen readers, spelling out the acrostic without relying on colour.
+    pub spoken: &'static str,
+}
+
+pub const ERO_CRAS: Acrostic = Acrostic {
+    titles: &["Emmanuel", "Rex Gentium", "Oriens", "Clavis David", "Radix Jesse", "Adonai", "Sapientia"],
+    phrase: "Ero cras",
+    translation: "“Tomorrow I shall come.”",
+    spoken: "Emmanuel, Rex Gentium, Oriens, Clavis David, Radix Jesse, Adonai, Sapientia. E, R, O. C, R, A, S. Ero cras — “Tomorrow I shall come.”",
+};
+
 /// A rubric term and the note that explains it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Gloss {
@@ -11,133 +34,132 @@ pub struct Gloss {
     pub title: &'static str,
     /// The note itself.
     pub note: &'static str,
+    /// Optional structured acrostic shown beneath `note` (O Emmanuel, 23 December).
+    pub acrostic: Option<&'static Acrostic>,
+}
+
+impl Gloss {
+    const fn plain(term: &'static str, title: &'static str, note: &'static str) -> Gloss {
+        Gloss { term, title, note, acrostic: None }
+    }
 }
 
 /// Longest first, so "entirely in secret" and "out of Choir" are never read as shorter terms inside them.
 const GLOSSES: &[Gloss] = &[
-    Gloss { term: "entirely in secret", title: "Entirely in secret", note: "The whole prayer, shown in grey, is said silently." },
-    Gloss {
-        term: "under the rite of a double",
-        title: "Rite of a Double",
-        note: "A fuller liturgical form where each antiphon is said in full before and after its psalm.",
-    },
-    Gloss { term: "out of choir", title: "Out of Choir", note: "Prayed privately or outside a church choir." },
-    Gloss {
-        term: "martyrology",
-        title: "Martyrology",
-        note: "The daily reading of the saints and martyrs commemorated on the coming day. You can turn it on in Settings.",
-    },
-    Gloss { term: "in choir", title: "In Choir", note: "Prayed together in church or community, rather than privately." },
-    Gloss {
-        term: "secretly",
-        title: "Secretly",
-        note: "Only the first words are said aloud. The rest of the prayer, shown in grey, is said silently.",
-    },
+    Gloss::plain("entirely in secret", "Entirely in secret", "The whole prayer, shown in grey, is said silently."),
+    Gloss::plain(
+        "under the rite of a double",
+        "Rite of a Double",
+        "A fuller liturgical form where each antiphon is said in full before and after its psalm.",
+    ),
+    Gloss::plain("out of choir", "Out of Choir", "Prayed privately or outside a church choir."),
+    Gloss::plain(
+        "martyrology",
+        "Martyrology",
+        "The daily reading of the saints and martyrs commemorated on the coming day. You can turn it on in Settings.",
+    ),
+    Gloss::plain("in choir", "In Choir", "Prayed together in church or community, rather than privately."),
+    Gloss::plain("secretly", "Secretly", "Only the first words are said aloud. The rest of the prayer, shown in grey, is said silently."),
 ];
 
 /// Quiet structural glosses inside an hour: tappable without an underline at rest, so repeating
 /// readers see uncluttered typography while a newcomer can tap an unfamiliar mark or heading.
-pub const ANTIPHON_GLOSS: Gloss = Gloss {
-    term: "Ant.",
-    title: "Antiphon",
-    note: "A short verse sung or read before and after a psalm, giving it the theme of the day or season. You do not read “Ant.” aloud.",
-};
+pub const ANTIPHON_GLOSS: Gloss = Gloss::plain(
+    "Ant.",
+    "Antiphon",
+    "A short verse sung or read before and after a psalm, giving it the theme of the day or season. You do not read “Ant.” aloud.",
+);
 
 /// The invitatory's antiphon, on its first saying: the repeats after it carry no "Ant.".
-pub const INVITATORY_GLOSS: Gloss = Gloss {
-    term: "Ant.",
-    title: "Invitatory",
-    note: "The antiphon of the invitatory is said twice, then again after each verse of the psalm, whole and from the * by turns. You do not read “Ant.” aloud.",
-};
+pub const INVITATORY_GLOSS: Gloss = Gloss::plain(
+    "Ant.",
+    "Invitatory",
+    "The antiphon of the invitatory is said twice, then again after each verse of the psalm, whole and from the * by turns. You do not read “Ant.” aloud.",
+);
 
-pub const PSALM_NUMBER_GLOSS: Gloss = Gloss {
-    term: "Psalm numbering",
-    title: "Psalm numbering",
-    note: "The first number follows the traditional Septuagint and Vulgate psalter; the number in parentheses follows the Hebrew and King James numbering.",
-};
+pub const PSALM_NUMBER_GLOSS: Gloss = Gloss::plain(
+    "Psalm numbering",
+    "Psalm numbering",
+    "The first number follows the traditional Septuagint and Vulgate psalter; the number in parentheses follows the Hebrew and King James numbering.",
+);
 
-pub const CHAPTER_GLOSS: Gloss = Gloss {
-    term: "Chapter",
-    title: "Chapter",
-    note: "A brief Scripture reading (capitulum) appointed for this hour, usually a single verse.",
-};
+pub const CHAPTER_GLOSS: Gloss =
+    Gloss::plain("Chapter", "Chapter", "A brief Scripture reading (capitulum) appointed for this hour, usually a single verse.");
 
 pub const PRECES_GLOSS: Gloss =
-    Gloss { term: "Preces", title: "Preces", note: "Ferial prayers: extra versicles and responses said kneeling on penitential weekdays." };
+    Gloss::plain("Preces", "Preces", "Ferial prayers: extra versicles and responses said kneeling on penitential weekdays.");
 
 pub const SUFFRAGE_GLOSS: Gloss =
-    Gloss { term: "Suffrage", title: "Suffrage", note: "A short prayer asking the intercession of the Blessed Virgin and all the Saints." };
+    Gloss::plain("Suffrage", "Suffrage", "A short prayer asking the intercession of the Blessed Virgin and all the Saints.");
 
-pub const COLLECT_GLOSS: Gloss = Gloss {
-    term: "Collect",
-    title: "Collect",
-    note: "Pronounced KAH-lekt: the brief concluding prayer appointed for the day or hour, gathering the intentions of the office into one petition.",
-};
+pub const COLLECT_GLOSS: Gloss = Gloss::plain(
+    "Collect",
+    "Collect",
+    "Pronounced KAH-lekt: the brief concluding prayer appointed for the day or hour, gathering the intentions of the office into one petition.",
+);
 
-pub const SHORT_RESPONSORY_GLOSS: Gloss = Gloss {
-    term: "The Short Responsory",
-    title: "Short Responsory",
-    note: "A brief call-and-response verse following the Chapter, repeated in parts with half of the Glory be.",
-};
+pub const SHORT_RESPONSORY_GLOSS: Gloss = Gloss::plain(
+    "The Short Responsory",
+    "Short Responsory",
+    "A brief call-and-response verse following the Chapter, repeated in parts with half of the Glory be.",
+);
 
-pub const GOSPEL_CANTICLE_GLOSS: Gloss = Gloss {
-    term: "The Gospel Canticle",
-    title: "Gospel Canticle",
-    note: "A song from the Gospel of St Luke: the Benedictus at Lauds, and the Magnificat at Vespers.",
-};
+pub const GOSPEL_CANTICLE_GLOSS: Gloss = Gloss::plain(
+    "The Gospel Canticle",
+    "Gospel Canticle",
+    "A song from the Gospel of St Luke: the Benedictus at Lauds, and the Magnificat at Vespers.",
+);
 
-pub const MARIAN_ANTIPHON_GLOSS: Gloss = Gloss {
-    term: "Final Antiphon of the Blessed Virgin Mary",
-    title: "Final Marian Antiphon",
-    note: "One of the four seasonal antiphons of the Mother of God—Alma Redemptoris Mater, Ave Regina Caelorum, Regina Caeli, or Salve Regina—closing the office.",
-};
+pub const MARIAN_ANTIPHON_GLOSS: Gloss = Gloss::plain(
+    "Final Antiphon of the Blessed Virgin Mary",
+    "Final Marian Antiphon",
+    "One of the four seasonal antiphons of the Mother of God—Alma Redemptoris Mater, Ave Regina Caelorum, Regina Caeli, or Salve Regina—closing the office.",
+);
 
-pub const CANTICLE_ANTIPHON_GLOSS: Gloss = Gloss {
-    term: "Gospel canticle antiphon",
-    title: "Gospel canticle antiphon",
-    note: "The antiphon framing the Benedictus at Lauds and the Magnificat at Vespers, said at each hour named.",
-};
+pub const CANTICLE_ANTIPHON_GLOSS: Gloss = Gloss::plain(
+    "Gospel canticle antiphon",
+    "Gospel canticle antiphon",
+    "The antiphon framing the Benedictus at Lauds and the Magnificat at Vespers, said at each hour named.",
+);
 
 pub const VERSICLE_GLOSS: Gloss =
-    Gloss {
-        term: "Versicle", title: "Versicle", note: "A short verse (℣.) paired with a response (℟.). When praying alone, say both."
-    };
+    Gloss::plain("Versicle", "Versicle", "A short verse (℣.) paired with a response (℟.). When praying alone, say both.");
 
-pub const COMMEMORATION_OF_CROSS_GLOSS: Gloss = Gloss {
-    term: "Commemoration of the Cross",
-    title: "Commemoration of the Cross",
-    note: "A short prayer honoring the Holy Cross, said from the Monday after Low Sunday to the Vigil of the Ascension, on days below a Double and outside octaves, in place of the Suffrage of All Saints.",
-};
+pub const COMMEMORATION_OF_CROSS_GLOSS: Gloss = Gloss::plain(
+    "Commemoration of the Cross",
+    "Commemoration of the Cross",
+    "A short prayer honoring the Holy Cross, said from the Monday after Low Sunday to the Vigil of the Ascension, on days below a Double and outside octaves, in place of the Suffrage of All Saints.",
+);
 
-pub const POSTURE_GLOSS: Gloss = Gloss {
-    term: "Posture cue",
-    title: "Posture cue",
-    note: "Choir directions (Sit., Stand., Bow., Kneel.) for praying in community; optional when praying alone.",
-};
+pub const POSTURE_GLOSS: Gloss = Gloss::plain(
+    "Posture cue",
+    "Posture cue",
+    "Choir directions (Sit., Stand., Bow., Kneel.) for praying in community; optional when praying alone.",
+);
 
-pub const INVITATORY_HEADING_GLOSS: Gloss = Gloss {
-    term: "Invitatory",
-    title: "Invitatory",
-    note: "Psalm 94 (95) sung with a seasonal refrain calling the faithful to worship at the opening of Matins.",
-};
+pub const INVITATORY_HEADING_GLOSS: Gloss = Gloss::plain(
+    "Invitatory",
+    "Invitatory",
+    "Psalm 94 (95) sung with a seasonal refrain calling the faithful to worship at the opening of Matins.",
+);
 
-pub const NOCTURN_GLOSS: Gloss = Gloss {
-    term: "Nocturn",
-    title: "Nocturn",
-    note: "A night watch of Matins, made up of psalms with their antiphons followed by Scripture or patristic lessons and responsories.",
-};
+pub const NOCTURN_GLOSS: Gloss = Gloss::plain(
+    "Nocturn",
+    "Nocturn",
+    "A night watch of Matins, made up of psalms with their antiphons followed by Scripture or patristic lessons and responsories.",
+);
 
-pub const TE_DEUM_GLOSS: Gloss = Gloss {
-    term: "Te Deum",
-    title: "Te Deum",
-    note: "The ancient hymn of praise (“We praise thee, O God”) sung at the close of Matins on Sundays and feasts outside penitential seasons.",
-};
+pub const TE_DEUM_GLOSS: Gloss = Gloss::plain(
+    "Te Deum",
+    "Te Deum",
+    "The ancient hymn of praise (“We praise thee, O God”) sung at the close of Matins on Sundays and feasts outside penitential seasons.",
+);
 
-pub const HOLY_GOSPEL_GLOSS: Gloss = Gloss {
-    term: "The Holy Gospel",
-    title: "The Holy Gospel",
-    note: "The Gospel appointed for the day, proclaimed at the close of festive and Sunday Matins.",
-};
+pub const HOLY_GOSPEL_GLOSS: Gloss = Gloss::plain(
+    "The Holy Gospel",
+    "The Holy Gospel",
+    "The Gospel appointed for the day, proclaimed at the close of festive and Sunday Matins.",
+);
 
 /// Returns a quiet gloss for an hour's section heading when the term is specialized liturgical vocabulary.
 pub fn heading_gloss(label: &str) -> Option<&'static Gloss> {
@@ -160,225 +182,246 @@ pub fn heading_gloss(label: &str) -> Option<&'static Gloss> {
 }
 
 /// Tabula Temporaria & Ordo detail glosses, shared across Web, Android, and iOS.
-pub const ORDO_GLOSS: Gloss = Gloss {
-    term: "Ordo",
-    title: "Ordo",
-    note: "The Church’s daily directory of feasts, ranks, liturgical colors, fasts, and office variations for the year.",
-};
+pub const ORDO_GLOSS: Gloss = Gloss::plain(
+    "Ordo",
+    "Ordo",
+    "The Church’s daily directory of feasts, ranks, liturgical colors, fasts, and office variations for the year.",
+);
 
-pub const TABULA_TEMPORARIA_GLOSS: Gloss = Gloss {
-    term: "Tabula Temporaria",
-    title: "Tabula Temporaria",
-    note: "Latin for “table of the times”: the year’s computus figures, moveable feasts, and Ember days.",
-};
+pub const TABULA_TEMPORARIA_GLOSS: Gloss = Gloss::plain(
+    "Tabula Temporaria",
+    "Tabula Temporaria",
+    "Latin for “table of the times”: the year’s computus figures, moveable feasts, and Ember days.",
+);
 
-pub const GOLDEN_NUMBER_GLOSS: Gloss = Gloss {
-    term: "Golden Number",
-    title: "Golden Number",
-    note: "The year’s place (1–19) in the lunar cycle, used to reckon the date of Pascha (Easter).",
-};
+pub const GOLDEN_NUMBER_GLOSS: Gloss = Gloss::plain(
+    "Golden Number",
+    "Golden Number",
+    "The year’s place (1–19) in the lunar cycle, used to reckon the date of Pascha (Easter).",
+);
 
-pub const DOMINICAL_LETTER_GLOSS: Gloss = Gloss {
-    term: "Dominical Letter",
-    title: "Dominical Letter",
-    note: "Marks which day of January is the first Sunday of the year (A–G; two letters in a leap year).",
-};
+pub const DOMINICAL_LETTER_GLOSS: Gloss = Gloss::plain(
+    "Dominical Letter",
+    "Dominical Letter",
+    "Marks which day of January is the first Sunday of the year (A–G; two letters in a leap year).",
+);
 
-pub const EMBER_DAYS_GLOSS: Gloss = Gloss {
-    term: "Ember days",
-    title: "Ember days",
-    note: "Four quarterly weeks of Wednesday, Friday, and Saturday fasting and prayer at the turning of the seasons.",
-};
+pub const EMBER_DAYS_GLOSS: Gloss = Gloss::plain(
+    "Ember days",
+    "Ember days",
+    "Four quarterly weeks of Wednesday, Friday, and Saturday fasting and prayer at the turning of the seasons.",
+);
 
-pub const ORDO_BENEDICTUS_GLOSS: Gloss = Gloss {
-    term: "Ben.",
-    title: "Benedictus antiphon",
-    note: "The short verse framing the Song of Zechariah (Benedictus) near the end of Lauds.",
-};
+pub const ORDO_BENEDICTUS_GLOSS: Gloss =
+    Gloss::plain("Ben.", "Benedictus antiphon", "The short verse framing the Song of Zechariah (Benedictus) near the end of Lauds.");
 
-pub const ORDO_MAGNIFICAT_GLOSS: Gloss = Gloss {
-    term: "Mag.",
-    title: "Magnificat antiphon",
-    note: "The short verse framing the Song of Mary (Magnificat) near the end of Vespers.",
-};
+pub const ORDO_MAGNIFICAT_GLOSS: Gloss =
+    Gloss::plain("Mag.", "Magnificat antiphon", "The short verse framing the Song of Mary (Magnificat) near the end of Vespers.");
 
-pub const ORDO_COMMEMORATION_GLOSS: Gloss = Gloss {
-    term: "Com.",
-    title: "Commemoration",
-    note: "An additional antiphon, versicle, and collect for a lesser feast or season kept on the same day.",
-};
+pub const ORDO_COMMEMORATION_GLOSS: Gloss = Gloss::plain(
+    "Com.",
+    "Commemoration",
+    "An additional antiphon, versicle, and collect for a lesser feast or season kept on the same day.",
+);
 
-pub const FIRST_VESPERS_GLOSS: Gloss = Gloss {
-    term: "I Vespers",
-    title: "First Vespers",
-    note: "Major feasts begin at Vespers the evening before. This evening’s Vespers already belongs to tomorrow’s feast.",
-};
+pub const FIRST_VESPERS_GLOSS: Gloss = Gloss::plain(
+    "I Vespers",
+    "First Vespers",
+    "Major feasts begin at Vespers the evening before. This evening’s Vespers already belongs to tomorrow’s feast.",
+);
 
-pub const SECOND_VESPERS_GLOSS: Gloss = Gloss {
-    term: "II Vespers",
-    title: "Second Vespers",
-    note: "Vespers of the day itself, as distinct from First Vespers said the evening before.",
-};
+pub const SECOND_VESPERS_GLOSS: Gloss =
+    Gloss::plain("II Vespers", "Second Vespers", "Vespers of the day itself, as distinct from First Vespers said the evening before.");
 
-pub const MONASTIC_OBSERVANCE_GLOSS: Gloss = Gloss {
-    term: "Monastics & Oblates",
-    title: "Monastics & Oblates only",
-    note: "An observance kept only by Benedictine monastics and oblates. The parish says the ordinary office of the day.",
-};
+pub const MONASTIC_OBSERVANCE_GLOSS: Gloss = Gloss::plain(
+    "Monastics & Oblates",
+    "Monastics & Oblates only",
+    "An observance kept only by Benedictine monastics and oblates. The parish says the ordinary office of the day.",
+);
 
 /// Feast page quiet glosses.
-pub const PROPER_GLOSS: Gloss = Gloss {
-    term: "Proper of the feast",
-    title: "Proper of the feast",
-    note: "The texts said on this feast—its collect, antiphons, versicles, and hymns. Those it borrows from the texts shared by its class of saints are marked “Common”.",
-};
+pub const PROPER_GLOSS: Gloss = Gloss::plain(
+    "Proper of the feast",
+    "Proper of the feast",
+    "The texts said on this feast—its collect, antiphons, versicles, and hymns. Those it borrows from the texts shared by its class of saints are marked “Common”.",
+);
 
-pub const COMMON_GLOSS: Gloss = Gloss {
-    term: "Common",
-    title: "From the Common",
-    note: "Texts shared across a class of saints (such as Apostles, Martyrs, or Confessors) when a feast does not have its own proper text.",
-};
+pub const COMMON_GLOSS: Gloss = Gloss::plain(
+    "Common",
+    "From the Common",
+    "Texts shared across a class of saints (such as Apostles, Martyrs, or Confessors) when a feast does not have its own proper text.",
+);
 
-pub const RANK_1CL_GLOSS: Gloss = Gloss {
-    term: "Double of the 1st Class",
-    title: "Double of the 1st Class",
-    note: "The highest rank of feast (such as Christmas, Easter, and Pentecost), giving way to almost no other observance.",
-};
+pub const RANK_1CL_GLOSS: Gloss = Gloss::plain(
+    "Double of the 1st Class",
+    "Double of the 1st Class",
+    "The highest rank of feast (such as Christmas, Easter, and Pentecost), giving way to almost no other observance.",
+);
 
-pub const RANK_2CL_GLOSS: Gloss = Gloss {
-    term: "Double of the 2nd Class",
-    title: "Double of the 2nd Class",
-    note: "A principal feast, such as those of the Apostles and the greater feasts of the Lord and the Blessed Virgin, ranking below only the 1st Class.",
-};
+pub const RANK_2CL_GLOSS: Gloss = Gloss::plain(
+    "Double of the 2nd Class",
+    "Double of the 2nd Class",
+    "A principal feast, such as those of the Apostles and the greater feasts of the Lord and the Blessed Virgin, ranking below only the 1st Class.",
+);
 
-pub const RANK_GD_GLOSS: Gloss = Gloss {
-    term: "Greater Double",
-    title: "Greater Double",
-    note: "A solemn Double, ranking above ordinary Doubles and below Doubles of the 2nd Class.",
-};
+pub const RANK_GD_GLOSS: Gloss =
+    Gloss::plain("Greater Double", "Greater Double", "A solemn Double, ranking above ordinary Doubles and below Doubles of the 2nd Class.");
 
-pub const RANK_D_GLOSS: Gloss = Gloss {
-    term: "Double",
-    title: "Double",
-    note: "A feast whose antiphons at Lauds and Vespers are said in full both before and after each psalm.",
-};
+pub const RANK_D_GLOSS: Gloss =
+    Gloss::plain("Double", "Double", "A feast whose antiphons at Lauds and Vespers are said in full both before and after each psalm.");
 
-pub const RANK_SD_GLOSS: Gloss = Gloss {
-    term: "Semi-double",
-    title: "Semi-double",
-    note: "A lesser office whose antiphons are only begun before each psalm and said in full after it.",
-};
+pub const RANK_SD_GLOSS: Gloss = Gloss::plain(
+    "Semi-double",
+    "Semi-double",
+    "A lesser office whose antiphons are only begun before each psalm and said in full after it.",
+);
 
-pub const RANK_F2_GLOSS: Gloss = Gloss {
-    term: "Privileged Feria",
-    title: "Privileged Feria",
-    note: "A weekday of the season with an office of its own, such as an Ember day or Rogation Monday, ranking with a Semi-double.",
-};
+pub const RANK_F2_GLOSS: Gloss = Gloss::plain(
+    "Privileged Feria",
+    "Privileged Feria",
+    "A weekday of the season with an office of its own, such as an Ember day or Rogation Monday, ranking with a Semi-double.",
+);
 
-pub const RANK_S_GLOSS: Gloss =
-    Gloss { term: "Simple", title: "Simple", note: "A minor feast kept with a brief office and no Second Vespers." };
+pub const RANK_S_GLOSS: Gloss = Gloss::plain("Simple", "Simple", "A minor feast kept with a brief office and no Second Vespers.");
 
 /// Home and hour-header quiet glosses.
-pub const OCTAVE_GLOSS: Gloss = Gloss {
-    term: "Octave",
-    title: "Octave",
-    note: "An eight-day celebration extending a major feast—from the feast day through the eighth day (the octave day).",
+pub const OCTAVE_GLOSS: Gloss = Gloss::plain(
+    "Octave",
+    "Octave",
+    "An eight-day celebration extending a major feast—from the feast day through the eighth day (the octave day).",
+);
+
+pub const FERIA_GLOSS: Gloss = Gloss::plain(
+    "Feria",
+    "Feria",
+    "An ordinary weekday of the liturgical season with no saint’s feast, keeping the weekday psalter and seasonal prayers.",
+);
+
+pub const VIGIL_GLOSS: Gloss = Gloss::plain("Vigil", "Vigil", "A day of watchfulness and preparation before a major feast.");
+
+pub const PSALM_INCIPIT_GLOSS: Gloss = Gloss::plain(
+    "Latin incipit",
+    "Latin incipit",
+    "The traditional Latin opening words by which this psalm or canticle is known in the Western Office.",
+);
+
+pub const HYMN_TITLE_GLOSS: Gloss =
+    Gloss::plain("Latin hymn title", "Latin hymn title", "The traditional Latin opening line (incipit) of this office hymn.");
+
+pub const MARIAN_ALMA_GLOSS: Gloss = Gloss::plain(
+    "Alma Redemptoris Mater",
+    "Alma Redemptoris Mater",
+    "“Loving Mother of the Redeemer”—the seasonal Marian antiphon sung from First Vespers of Advent Sunday through February 2.",
+);
+
+pub const MARIAN_AVE_GLOSS: Gloss = Gloss::plain(
+    "Ave Regina Caelorum",
+    "Ave Regina Caelorum",
+    "“Hail, Queen of Heaven”—the seasonal Marian antiphon sung from Compline of February 2 through Wednesday of Holy Week.",
+);
+
+pub const MARIAN_REGINA_GLOSS: Gloss = Gloss::plain(
+    "Regina Caeli",
+    "Regina Caeli",
+    "“Queen of Heaven”—the seasonal Marian antiphon sung throughout Paschaltide, from Compline of Holy Saturday through the Saturday after Pentecost.",
+);
+
+pub const MARIAN_SALVE_GLOSS: Gloss = Gloss::plain(
+    "Salve Regina",
+    "Salve Regina",
+    "“Hail, Holy Queen”—the seasonal Marian antiphon sung from First Vespers of Trinity Sunday until Advent.",
+);
+
+/// The seven Great “O” Antiphons of Advent, sung at Vespers from 17 to 23 December.
+/// Each reveals the Latin invocation behind the English opening; at O Emmanuel (23 December),
+/// the note sets the seven titles in reverse order to reveal the *Ero cras* acrostic.
+pub const GREAT_O_SAPIENTIA_GLOSS: Gloss = Gloss::plain("O", "O Sapientia", "“O Wisdom” — the first of Advent’s seven Great Antiphons.");
+
+pub const GREAT_O_ADONAI_GLOSS: Gloss = Gloss::plain("O", "O Adonai", "“O Lord” — the second of Advent’s seven Great Antiphons.");
+
+pub const GREAT_O_RADIX_GLOSS: Gloss =
+    Gloss::plain("O", "O Radix Jesse", "“O Root of Jesse” — the third of Advent’s seven Great Antiphons.");
+
+pub const GREAT_O_CLAVIS_GLOSS: Gloss =
+    Gloss::plain("O", "O Clavis David", "“O Key of David” — the fourth of Advent’s seven Great Antiphons.");
+
+pub const GREAT_O_ORIENS_GLOSS: Gloss = Gloss::plain("O", "O Oriens", "“O Day-spring” — the fifth of Advent’s seven Great Antiphons.");
+
+pub const GREAT_O_REX_GLOSS: Gloss =
+    Gloss::plain("O", "O Rex Gentium", "“O King of Nations” — the sixth of Advent’s seven Great Antiphons.");
+
+pub const GREAT_O_EMMANUEL_GLOSS: Gloss = Gloss {
+    term: "O",
+    title: "O Emmanuel",
+    note: "For seven evenings we pray, “Come.” From last to first, the initials of Christ’s Latin titles spell his answer.",
+    acrostic: Some(&ERO_CRAS),
 };
 
-pub const FERIA_GLOSS: Gloss = Gloss {
-    term: "Feria",
-    title: "Feria",
-    note: "An ordinary weekday of the liturgical season with no saint’s feast, keeping the weekday psalter and seasonal prayers.",
-};
+/// Returns the quiet gloss for a Great “O” Antiphon of Advent, keyed on its canonical corpus
+/// `source_ref` (`seasonal/advent/magnificat-antiphon-december-17..23`), so ordinary antiphons
+/// beginning with “O” (such as *O Virgin of Virgins* on 18 December) remain untouched.
+pub fn great_antiphon_gloss(source_ref: &str) -> Option<&'static Gloss> {
+    match source_ref {
+        "seasonal/advent/magnificat-antiphon-december-17" => Some(&GREAT_O_SAPIENTIA_GLOSS),
+        "seasonal/advent/magnificat-antiphon-december-18" => Some(&GREAT_O_ADONAI_GLOSS),
+        "seasonal/advent/magnificat-antiphon-december-19" => Some(&GREAT_O_RADIX_GLOSS),
+        "seasonal/advent/magnificat-antiphon-december-20" => Some(&GREAT_O_CLAVIS_GLOSS),
+        "seasonal/advent/magnificat-antiphon-december-21" => Some(&GREAT_O_ORIENS_GLOSS),
+        "seasonal/advent/magnificat-antiphon-december-22" => Some(&GREAT_O_REX_GLOSS),
+        "seasonal/advent/magnificat-antiphon-december-23" => Some(&GREAT_O_EMMANUEL_GLOSS),
+        _ => None,
+    }
+}
 
-pub const VIGIL_GLOSS: Gloss = Gloss { term: "Vigil", title: "Vigil", note: "A day of watchfulness and preparation before a major feast." };
+pub const ADVENT_GLOSS: Gloss = Gloss::plain(
+    "Advent",
+    "Advent",
+    "The season of the four Sundays before Christmas, a time of quiet preparation and expectation for the Nativity of our Lord.",
+);
 
-pub const PSALM_INCIPIT_GLOSS: Gloss = Gloss {
-    term: "Latin incipit",
-    title: "Latin incipit",
-    note: "The traditional Latin opening words by which this psalm or canticle is known in the Western Office.",
-};
+pub const CHRISTMASTIDE_GLOSS: Gloss = Gloss::plain(
+    "Christmastide",
+    "Christmastide",
+    "The joyful season celebrating the Nativity of our Lord, from Christmas Day through the Vigil of the Epiphany.",
+);
 
-pub const HYMN_TITLE_GLOSS: Gloss = Gloss {
-    term: "Latin hymn title",
-    title: "Latin hymn title",
-    note: "The traditional Latin opening line (incipit) of this office hymn.",
-};
+pub const EPIPHANYTIDE_GLOSS: Gloss = Gloss::plain(
+    "Epiphanytide",
+    "Epiphanytide",
+    "The season following the Epiphany (January 6), manifesting Christ to the nations, until Septuagesima.",
+);
 
-pub const MARIAN_ALMA_GLOSS: Gloss = Gloss {
-    term: "Alma Redemptoris Mater",
-    title: "Alma Redemptoris Mater",
-    note: "“Loving Mother of the Redeemer”—the seasonal Marian antiphon sung from First Vespers of Advent Sunday through February 2.",
-};
+pub const SEPTUAGESIMA_GLOSS: Gloss = Gloss::plain(
+    "Septuagesima",
+    "Septuagesima",
+    "The pre-Lenten season of three Sundays preparing for Lent, beginning about seventy days before Easter.",
+);
 
-pub const MARIAN_AVE_GLOSS: Gloss = Gloss {
-    term: "Ave Regina Caelorum",
-    title: "Ave Regina Caelorum",
-    note: "“Hail, Queen of Heaven”—the seasonal Marian antiphon sung from Compline of February 2 through Wednesday of Holy Week.",
-};
+pub const LENT_GLOSS: Gloss = Gloss::plain(
+    "Lent",
+    "Lent",
+    "The forty-day season of fasting, repentance, and prayer preparing for Easter, from Ash Wednesday to Easter Eve.",
+);
 
-pub const MARIAN_REGINA_GLOSS: Gloss = Gloss {
-    term: "Regina Caeli",
-    title: "Regina Caeli",
-    note: "“Queen of Heaven”—the seasonal Marian antiphon sung throughout Paschaltide, from Compline of Holy Saturday through the Saturday after Pentecost.",
-};
+pub const PASSIONTIDE_GLOSS: Gloss = Gloss::plain(
+    "Passiontide",
+    "Passiontide",
+    "The final two weeks of Lent, from Passion Sunday through Holy Week, focused on Christ’s suffering and Cross.",
+);
 
-pub const MARIAN_SALVE_GLOSS: Gloss = Gloss {
-    term: "Salve Regina",
-    title: "Salve Regina",
-    note: "“Hail, Holy Queen”—the seasonal Marian antiphon sung from First Vespers of Trinity Sunday until Advent.",
-};
+pub const EASTERTIDE_GLOSS: Gloss = Gloss::plain("Eastertide", "Eastertide", "The fifty days of Paschal joy from Easter Day to Pentecost.");
 
-pub const ADVENT_GLOSS: Gloss = Gloss {
-    term: "Advent",
-    title: "Advent",
-    note: "The season of the four Sundays before Christmas, a time of quiet preparation and expectation for the Nativity of our Lord.",
-};
+pub const FASTING_GLOSS: Gloss = Gloss::plain(
+    "Fasting",
+    "Day of Fasting",
+    "A traditional fast day of the Church. Consult your parish priest for your personal fasting rule.",
+);
 
-pub const CHRISTMASTIDE_GLOSS: Gloss = Gloss {
-    term: "Christmastide",
-    title: "Christmastide",
-    note: "The joyful season celebrating the Nativity of our Lord, from Christmas Day through the Vigil of the Epiphany.",
-};
-
-pub const EPIPHANYTIDE_GLOSS: Gloss = Gloss {
-    term: "Epiphanytide",
-    title: "Epiphanytide",
-    note: "The season following the Epiphany (January 6), manifesting Christ to the nations, until Septuagesima.",
-};
-
-pub const SEPTUAGESIMA_GLOSS: Gloss = Gloss {
-    term: "Septuagesima",
-    title: "Septuagesima",
-    note: "The pre-Lenten season of three Sundays preparing for Lent, beginning about seventy days before Easter.",
-};
-
-pub const LENT_GLOSS: Gloss = Gloss {
-    term: "Lent",
-    title: "Lent",
-    note: "The forty-day season of fasting, repentance, and prayer preparing for Easter, from Ash Wednesday to Easter Eve.",
-};
-
-pub const PASSIONTIDE_GLOSS: Gloss = Gloss {
-    term: "Passiontide",
-    title: "Passiontide",
-    note: "The final two weeks of Lent, from Passion Sunday through Holy Week, focused on Christ’s suffering and Cross.",
-};
-
-pub const EASTERTIDE_GLOSS: Gloss =
-    Gloss { term: "Eastertide", title: "Eastertide", note: "The fifty days of Paschal joy from Easter Day to Pentecost." };
-
-pub const FASTING_GLOSS: Gloss = Gloss {
-    term: "Fasting",
-    title: "Day of Fasting",
-    note: "A traditional fast day of the Church. Consult your parish priest for your personal fasting rule.",
-};
-
-pub const ABSTINENCE_GLOSS: Gloss = Gloss {
-    term: "Abstinence",
-    title: "Day of Abstinence",
-    note: "A day of abstaining from meat (and, in stricter seasons, other foods) according to the Church’s discipline.",
-};
+pub const ABSTINENCE_GLOSS: Gloss = Gloss::plain(
+    "Abstinence",
+    "Day of Abstinence",
+    "A day of abstaining from meat (and, in stricter seasons, other foods) according to the Church’s discipline.",
+);
 
 /// Returns the gloss for a Tabula Temporaria figure label, if any.
 pub fn tabula_figure_gloss(label: &str) -> Option<&'static Gloss> {
@@ -772,5 +815,51 @@ mod tests {
         assert_eq!(terms("«secretly»"), ["secretly"]);
         assert!(terms("Then the Officiant makes Confession:").is_empty());
         assert_eq!(gloss_runs(""), [GlossRun::Text("")]);
+    }
+
+    #[test]
+    fn great_o_antiphons_match_advent_corpus_and_spell_ero_cras() {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/texts/seasonal/advent.txt");
+        let advent = std::fs::read_to_string(&path).unwrap();
+        let expected = [
+            (17, "O Sapientia", "O Wisdom,"),
+            (18, "O Adonai", "O Adonai,"),
+            (19, "O Radix Jesse", "O Root of Jesse,"),
+            (20, "O Clavis David", "O Key of David,"),
+            (21, "O Oriens", "O Day-spring,"),
+            (22, "O Rex Gentium", "O King of Nations,"),
+            (23, "O Emmanuel", "O Emmanuel,"),
+        ];
+        for (day, latin, english) in expected {
+            let section = format!("[magnificat-antiphon-december-{day}]");
+            let (_, after) = advent.split_once(&section).unwrap_or_else(|| panic!("missing {section}"));
+            let section_lines: Vec<&str> = after.lines().skip(1).take_while(|l| !l.trim_start().starts_with('[')).collect();
+            let source_line = section_lines.iter().find(|l| l.trim_start().starts_with("# SOURCE:")).expect("source comment");
+            assert!(source_line.to_lowercase().contains(&latin.to_lowercase()), "{section}: {source_line}");
+            let body = section_lines.iter().find(|l| !l.trim().is_empty() && !l.trim_start().starts_with('#')).expect("antiphon body");
+            assert!(body.starts_with(english), "{section}: {body}");
+
+            let key = format!("seasonal/advent/magnificat-antiphon-december-{day}");
+            let g = great_antiphon_gloss(&key).expect("great antiphon gloss");
+            assert_eq!(g.term, "O");
+            assert_eq!(g.title, latin);
+            if day == 23 {
+                let acrostic = g.acrostic.expect("O Emmanuel reveals ERO CRAS");
+                let initials: String = acrostic.titles.iter().map(|t| t.chars().next().unwrap()).collect();
+                assert_eq!(initials, "EROCRAS");
+                assert_eq!(acrostic.phrase.replace(' ', "").to_uppercase(), initials);
+                let reverse_titles: Vec<&str> = expected.iter().rev().map(|(_, l, _)| l.strip_prefix("O ").unwrap()).collect();
+                assert_eq!(acrostic.titles, reverse_titles.as_slice());
+                assert!(acrostic.spoken.contains("E, R, O. C, R, A, S"));
+                assert!(acrostic.spoken.contains(acrostic.phrase));
+                assert!(acrostic.spoken.contains(acrostic.translation));
+            } else {
+                assert!(g.acrostic.is_none(), "only O Emmanuel carries the acrostic");
+            }
+        }
+        // Ordinary O-opening antiphons and other Advent slots are untouched.
+        assert!(great_antiphon_gloss("proper/expectation-bvm/magnificat-antiphon").is_none());
+        assert!(great_antiphon_gloss("seasonal/advent/benedictus-antiphon-december-21").is_none());
+        assert!(great_antiphon_gloss("").is_none());
     }
 }
