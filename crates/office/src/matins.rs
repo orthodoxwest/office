@@ -1148,6 +1148,11 @@ fn append_lessons_or_blessings(
 ) {
     let mut found_any = false;
     let mut first_placeholder = None;
+    // When a summer feria resumes the beginning of a book, keep the first
+    // three Sunday responsories (XXIX.2, XXX.6). The third now closes the
+    // nocturn and takes the Gloria (XXX.2). Placement itself is still #1038.
+    let resumed_easter_week =
+        day.temporal_week_id.as_deref().filter(|_| day.season == Season::Easter && scripture.is_some_and(|(_, resumed)| resumed));
     for (&num, &blessing_ref) in numbers.iter().zip(blessings.iter()) {
         let roman = roman_lesson(num);
         let lesson_slot = format!("lesson-{roman}");
@@ -1176,7 +1181,13 @@ fn append_lessons_or_blessings(
         }
         elems.push(plain_element(ElementType::Versicle, TU_AUTEM, t));
         let resp_slot = format!("responsory-{roman}");
-        let (resp_text, resp_src) = resolve_matins_slot(day, &resp_slot, t);
+        let (resp_text, resp_src) = if let Some(week) = resumed_easter_week {
+            let suffix = if num == 3 { "-resumed" } else { "" };
+            let key = format!("proper/{week}/{resp_slot}{suffix}");
+            (text_of(t, &key), key)
+        } else {
+            resolve_matins_slot(day, &resp_slot, t)
+        };
         push_responsory_or_placeholder(elems, resp_text, resp_src, resp_slot, &numeral, t);
     }
     if !found_any && let Some(i) = first_placeholder {
@@ -2503,6 +2514,11 @@ pub fn required_keys() -> Vec<String> {
         // The Breviary gives no March reading.
         if month != 3 {
             add(&format!("proper/saturday-office-bvm/lesson-iii-{month:02}"));
+        }
+    }
+    for week in ["easter-sunday-3", "easter-sunday-4", "easter-sunday-5"] {
+        for slot in ["responsory-i", "responsory-ii", "responsory-iii-resumed"] {
+            add(&format!("proper/{week}/{slot}"));
         }
     }
     for &(_, key) in NATIVITY_WEEKDAY_SLOTS {

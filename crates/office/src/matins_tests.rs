@@ -958,6 +958,31 @@ fn every_twelve_lesson_gospel_reads_the_homily_verse() {
 }
 
 #[test]
+fn resumed_paschal_readings_take_sunday_responses_and_close_with_gloria() {
+    // The transfer itself awaits #1038. Under the current choice, XXIX.2
+    // and XXX.2,6 give the Sunday responses and the Gloria after iii.
+    for (year, week, reading) in [(2026, 3, "Rev. 1:"), (2037, 4, "James 1:")] {
+        let hour = compose(Date::new(year, 5, 4), PrayerForm::Private).unwrap();
+        assert!(kinds(&hour, ElementType::Lesson)[0].incipit.starts_with(reading));
+        let responses = kinds(&hour, ElementType::Responsory);
+        assert_eq!(responses.len(), 3);
+        for (response, slot) in responses.iter().zip(["i", "ii", "iii-resumed"]) {
+            assert_eq!(response.source_ref, format!("proper/easter-sunday-{week}/responsory-{slot}"));
+            assert_eq!(response.text.contains("V. Glory be"), slot == "iii-resumed");
+        }
+        assert_eq!(responses[2].text.lines().nth(2), responses[2].text.lines().last());
+    }
+
+    let feria = compose(Date::new(2026, 5, 5), PrayerForm::Private).unwrap();
+    assert_eq!(kinds(&feria, ElementType::Lesson).len(), 1);
+    let sunday = compose(Date::new(2026, 5, 10), PrayerForm::Private).unwrap();
+    let responses = kinds(&sunday, ElementType::Responsory);
+    assert_eq!(responses[2].source_ref, "proper/easter-sunday-4/responsory-iii");
+    assert!(!responses[2].text.contains("V. Glory be"));
+    assert!(responses[3].text.contains("V. Glory be"));
+}
+
+#[test]
 fn impeded_sunday_initium_renders_three_lessons_on_resuming_weekday() {
     // 2026-11-03 (Tuesday after All Saints Sunday + All Souls Monday) resumes Ezekiel's initium.
     let nov3 = compose(Date::new(2026, 11, 3), PrayerForm::Private).unwrap();
