@@ -333,3 +333,7 @@ canticles/wisdom-16      = Angelorum esca nutrivisti populum tuum
 canticles/habakkuk-3a    = Domine, audivi auditionem tuam
 canticles/habakkuk-3b    = Pro iniquitate vidi tentoria Æthiopiæ
 canticles/habakkuk-3c    = Egressus es in salutem populi tui
+
+# Christ the King, Nocturn III (1 Sam. 2:1 and 2:6).
+canticles/hannah-a       = Exsultavit cor meum in Domino
+canticles/hannah-b       = Dominus mortificat et vivificat

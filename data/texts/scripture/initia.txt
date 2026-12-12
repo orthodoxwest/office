@@ -2,6 +2,7 @@
 # Public domain. Each Sunday or major feast opens its occurring Scripture book (Scriptura
 # occurrens) with four lessons (i-iv) in twelve-lesson offices (three lessons i-iii when
 # an impeded Sunday initium is resumed on a weekday).
+# Where cited, the St. Benedict Breviary supplies the wording and lesson divisions.
 
 # ==============================================================================
 # FIRST SUNDAY IN ADVENT — Isaiah 1:1-12
@@ -28,52 +29,52 @@ Your country is desolate, your cities are burned with fire: your land, strangers
 Hear the word of the LORD, ye rulers of Sodom; give ear unto the law of our God, ye people of Gomorrah. To what purpose is the multitude of your sacrifices unto me? saith the LORD: I am full of the burnt offerings of rams, and the fat of fed beasts; and I delight not in the blood of bullocks, or of lambs, or of he goats. When ye come to appear before me, who hath required this at your hand, to tread my courts?
 
 # ==============================================================================
-# THE NATIVITY OF OUR LORD — Isaiah 9:1-6; 40:1-8; 52:1-6; Romans 1:1-6
+# THE NATIVITY OF OUR LORD — Isaiah 9:1-6; 40:1-8; 52:1-6
 # ==============================================================================
 
 [nativity-i]
-# SOURCE: King James Version (1611), Isaiah 9:1-6
+# SOURCE: St. Benedict Breviary.pdf, pp. 154-155 (The Nativity of Our Lord, Lesson i)
 !Isa. 9:1-6
-Nevertheless the dimness shall not be such as was in her vexation, when at the first he lightly afflicted the land of Zebulun and the land of Naphtali, and afterward did more grievously afflict her by the way of the sea, beyond Jordan, in Galilee of the nations. The people that walked in darkness have seen a great light: they that dwell in the land of the shadow of death, upon them hath the light shined. Thou hast multiplied the nation, and not increased the joy: they joy before thee according to the joy in harvest, and as men rejoice when they divide the spoil. For thou hast broken the yoke of his burden, and the staff of his shoulder, the rod of his oppressor, as in the day of Midian. For every battle of the warrior is with confused noise, and garments rolled in blood; but this shall be with burning and fuel of fire. For unto us a child is born, unto us a son is given: and the government shall be upon his shoulder: and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace.
+At the first he lightly afflicted the land of Zebulun and the land of Naphtali, and afterward did more grievously afflict her by the way of the sea, beyond Jordan, in Galilee of the nations. The people that walked in darkness have seen a great light: they that dwell in the land of the shadow of death, upon them hath the light shined. Thou hast multiplied the nation, thou hast increased the joy: they joy before thee according to the joy in harvest, and as men rejoice when they divide the spoil. For thou hast broken the yoke of his burden, and the staff of his shoulder, the rod of his oppressor, as in the day of Midian. For every battle of the warrior is with confused noise, and garments rolled in blood; but this shall be with burning and fuel of fire. For unto us a child is born, unto us a son is given: and the government shall be upon his shoulder: and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace.
 
 [nativity-ii]
-# SOURCE: King James Version (1611), Isaiah 40:1-8
-!Isa. 40:1-8
-Comfort ye, comfort ye my people, saith your God. Speak ye comfortably to Jerusalem, and cry unto her, that her warfare is accomplished, that her iniquity is pardoned: for she hath received of the LORD's hand double for all her sins. The voice of him that crieth in the wilderness, Prepare ye the way of the LORD, make straight in the desert a highway for our God. Every valley shall be exalted, and every mountain and hill shall be made low: and the crooked shall be made straight, and the rough places plain: and the glory of the LORD shall be revealed, and all flesh shall see it together: for the mouth of the LORD hath spoken it. The voice said, Cry. And he said, What shall I cry? All flesh is grass, and all the goodliness thereof is as the flower of the field: the grass withereth, the flower fadeth: because the spirit of the LORD bloweth upon it: surely the people is grass. The grass withereth, the flower fadeth: but the word of our God shall stand for ever.
+# SOURCE: St. Benedict Breviary.pdf, p. 155 (The Nativity of Our Lord, Lesson ii)
+!Isa. 40:1-3
+Comfort ye, comfort ye my people, saith your God. Speak ye comfortably to Jerusalem, and cry unto her, that her warfare is accomplished, that her iniquity is pardoned: for she hath received of the Lord's hand double for all her sins. The voice of him that crieth in the wilderness, Prepare ye the way of the Lord, make straight in the desert a highway for our God.
 
 [nativity-iii]
-# SOURCE: King James Version (1611), Isaiah 52:1-6
-!Isa. 52:1-6
-Awake, awake; put on thy strength, O Zion; put on thy beautiful garments, O Jerusalem, the holy city: for henceforth there shall no more come into thee the uncircumcised and the unclean. Shake thyself from the dust; arise, and sit down, O Jerusalem: loose thyself from the bands of thy neck, O captive daughter of Zion. For thus saith the LORD, Ye have sold yourselves for nought; and ye shall be redeemed without money. For thus saith the Lord GOD, My people went down aforetime into Egypt to sojourn there; and the Assyrian oppressed them without cause. Now therefore, what have I here, saith the LORD, that my people is taken away for nought? they that rule over them make them to howl, saith the LORD; and my name continually every day is blasphemed. Therefore my people shall know my name: therefore they shall know in that day that I am he that doth speak: behold, it is I.
+# SOURCE: St. Benedict Breviary.pdf, pp. 155-156 (The Nativity of Our Lord, Lesson iii)
+!Isa. 40:4-8
+Every valley shall be exalted, and every mountain and hill shall be made low: and the crooked shall be made straight, and the rough places plain: and the glory of the Lord shall be revealed, and all flesh shall see it together: for the mouth of the Lord hath spoken it. The voice said, Cry. And he said, What shall I cry? All flesh is grass, and all the goodliness thereof is as the flower of the field: the grass withereth, the flower fadeth: because the spirit of the Lord bloweth upon it: surely the people is grass. The grass withereth, the flower fadeth: but the word of our God shall stand for ever.
 
 [nativity-iv]
-# SOURCE: King James Version (1611), Romans 1:1-6
-!Rom. 1:1-6
-Paul, a servant of Jesus Christ, called to be an apostle, separated unto the gospel of God, (which he had promised afore by his prophets in the holy scriptures,) concerning his Son Jesus Christ our Lord, which was made of the seed of David according to the flesh; and declared to be the Son of God with power, according to the spirit of holiness, by the resurrection from the dead: by whom we have received grace and apostleship, for obedience to the faith among all nations, for his name: among whom are ye also the called of Jesus Christ.
+# SOURCE: St. Benedict Breviary.pdf, p. 156 (The Nativity of Our Lord, Lesson iv)
+!Isa. 52:1-6
+Awake, awake, put on thy strength, O Zion; put on thy beautiful garments, O Jerusalem, the holy city: for henceforth there shall no more come into thee the uncircumcised and the unclean. Shake thyself from the dust; arise, and sit down, O Jerusalem: loose thyself from the bands of thy neck, O captive daughter of Zion. For thus saith the Lord, Ye have sold yourselves for nought; and ye shall be redeemed without money. For thus saith the Lord God, My people went down aforetime into Egypt to sojourn there; and the Assyrian oppressed them without cause. Now therefore, what have I here, saith the Lord, that my people is taken away for nought? they that rule over them make them to howl, saith the Lord; and my name continually every day is blasphemed. Therefore my people shall know my name: therefore they shall know in that day that I am he that doth speak: behold, it is I.
 
 # ==============================================================================
-# THE EPIPHANY — Isaiah 55:1-13; 60:1-6; 61:10-62:1
+# THE EPIPHANY — Isaiah 55:1-4; 60:1-6; 61:10-62:1
 # ==============================================================================
 
 [epiphany-i]
-# SOURCE: King James Version (1611), Isaiah 55:1-4
+# SOURCE: St. Benedict Breviary.pdf, p. 221 (The Epiphany of Our Lord, Lesson i)
 !Isa. 55:1-4
 Ho, every one that thirsteth, come ye to the waters, and he that hath no money; come ye, buy, and eat; yea, come, buy wine and milk without money and without price. Wherefore do ye spend money for that which is not bread? and your labour for that which satisfieth not? hearken diligently unto me, and eat ye that which is good, and let your soul delight itself in fatness. Incline your ear, and come unto me: hear, and your soul shall live; and I will make an everlasting covenant with you, even the sure mercies of David. Behold, I have given him for a witness to the people, a leader and commander to the people.
 
 [epiphany-ii]
-# SOURCE: King James Version (1611), Isaiah 55:5-13
-!Isa. 55:5-13
-Behold, thou shalt call a nation that thou knowest not, and nations that knew not thee shall run unto thee because of the LORD thy God, and for the Holy One of Israel; for he hath glorified thee. Seek ye the LORD while he may be found, call ye upon him while he is near: let the wicked forsake his way, and the unrighteous man his thoughts: and let him return unto the LORD, and he will have mercy upon him; and to our God, for he will abundantly pardon. For my thoughts are not your thoughts, neither are your ways my ways, saith the LORD. For as the heavens are higher than the earth, so are my ways higher than your ways, and my thoughts than your thoughts. For as the rain cometh down, and the snow from heaven, and returneth not thither, but watereth the earth, and maketh it bring forth and bud, that it may give seed to the sower, and bread to the eater: so shall my word be that goeth forth out of my mouth: it shall not return unto me void, but it shall accomplish that which I please, and it shall prosper in the thing whereto I sent it. For ye shall go out with joy, and be led forth with peace: the mountains and the hills shall break forth before you into singing, and all the trees of the field shall clap their hands. Instead of the thorn shall come up the fir tree, and instead of the brier shall come up the myrtle tree: and it shall be to the LORD for a name, for an everlasting sign that shall not be cut off.
+# SOURCE: St. Benedict Breviary.pdf, p. 221 (The Epiphany of Our Lord, Lesson ii)
+!Isa. 60:1-3
+Arise, shine; for thy light is come, and the glory of the Lord is risen upon thee. For, behold, the darkness shall cover the earth, and gross darkness the people: but the Lord shall arise upon thee, and his glory shall be seen upon thee. And the Gentiles shall come to thy light, and kings to the brightness of thy rising.
 
 [epiphany-iii]
-# SOURCE: King James Version (1611), Isaiah 60:1-6
-!Isa. 60:1-6
-Arise, shine; for thy light is come, and the glory of the LORD is risen upon thee. For, behold, the darkness shall cover the earth, and gross darkness the people: but the LORD shall arise upon thee, and his glory shall be seen upon thee. And the Gentiles shall come to thy light, and kings to the brightness of thy rising. Lift up thine eyes round about, and see: all they gather themselves together, they come to thee: thy sons shall come from far, and thy daughters shall be nursed at thy side. Then thou shalt see, and flow together, and thine heart shall fear, and be enlarged; because the abundance of the sea shall be converted unto thee, the forces of the Gentiles shall come unto thee. The multitude of camels shall cover thee, the dromedaries of Midian and Ephah; all they from Sheba shall come: they shall bring gold and incense; and they shall shew forth the praises of the LORD.
+# SOURCE: St. Benedict Breviary.pdf, p. 222 (The Epiphany of Our Lord, Lesson iii)
+!Isa. 60:4-6
+Lift up thine eyes round about, and see: all they gather themselves together, they come to thee: thy sons shall come from far, and thy daughters shall be nursed at thy side. Then thou shalt see, and flow together, and thine heart shall fear, and be enlarged; because the abundance of the sea shall be converted unto thee, the forces of the Gentiles shall come unto thee. The multitude of camels shall cover thee, the dromedaries of Midian and Ephah; all they from Sheba shall come: they shall bring gold and incense; and they shall shew forth the praises of the Lord.
 
 [epiphany-iv]
-# SOURCE: King James Version (1611), Isaiah 61:10-62:1
+# SOURCE: St. Benedict Breviary.pdf, p. 222 (The Epiphany of Our Lord, Lesson iv)
 !Isa. 61:10-62:1
-I will greatly rejoice in the LORD, my soul shall be joyful in my God; for he hath clothed me with the garments of salvation, he hath covered me with the robe of righteousness, as a bridegroom decketh himself with ornaments, and as a bride adorneth herself with her jewels. For as the earth bringeth forth her bud, and as the garden causeth the things that are sown in it to spring forth; so the Lord GOD will cause righteousness and praise to spring forth before all the nations. For Zion's sake will I not hold my peace, and for Jerusalem's sake I will not rest, until the righteousness thereof go forth as brightness, and the salvation thereof as a lamp that burneth.
+I will greatly rejoice in the Lord, my soul shall be joyful in my God; for he hath clothed me with the garments of salvation, he hath covered me with the robe of righteousness, as a bridegroom decketh himself with ornaments, and as a bride adorneth herself with her jewels. For as the earth bringeth forth her bud, and as the garden causeth the things that are sown in it to spring forth; so the Lord God will cause righteousness and praise to spring forth before all the nations. For Zion's sake will I not hold my peace, and for Jerusalem's sake I will not rest, until the righteousness thereof go forth as brightness, and the salvation thereof as a lamp that burneth.
 
 # ==============================================================================
 # FIRST SUNDAY AFTER EPIPHANY — 1 Corinthians 1:1-17

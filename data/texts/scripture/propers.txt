@@ -1,27 +1,28 @@
 # Benedictine Matins Proper Nocturn I Scripture Lessons (1611 King James Version)
 # Four-lesson sets for major feasts of Our Lord, St. John the Baptist, All Saints, and the Holy Angels.
+# Where cited, the St. Benedict Breviary supplies the wording and lesson divisions.
 
-# --- Circumcision of Our Lord & Sunday within the Octave of Christmas (Romans 1) ---
+# --- Circumcision of Our Lord (Romans 4) ---
 
 [circumcision-i]
-# SOURCE: King James Version (1611), Romans 1:1-4
-!Rom. 1:1-4
-Paul, a servant of Jesus Christ, called to be an apostle, separated unto the gospel of God, (which he had promised afore by his prophets in the holy scriptures,) concerning his Son Jesus Christ our Lord, which was made of the seed of David according to the flesh; and declared to be the Son of God with power, according to the spirit of holiness, by the resurrection from the dead:
+# SOURCE: St. Benedict Breviary.pdf, p. 195 (Circumcision of Our Lord, Lesson i)
+!Rom. 4:1-5
+What shall we say then that Abraham our father, as pertaining to the flesh, hath found? For if Abraham were justified by works, he hath whereof to glory; but not before God. For what saith the scripture? Abraham believed God, and it was counted unto him for righteousness. Now to him that worketh is the reward not reckoned of grace, but of debt. But to him that worketh not, but believeth on him that justifieth the ungodly, his faith is counted for righteousness.
 
 [circumcision-ii]
-# SOURCE: King James Version (1611), Romans 1:5-8
-!Rom. 1:5-8
-By whom we have received grace and apostleship, for obedience to the faith among all nations, for his name: among whom are ye also the called of Jesus Christ: to all that be in Rome, beloved of God, called to be saints: Grace to you and peace from God our Father, and the Lord Jesus Christ. First, I thank my God through Jesus Christ for you all, that your faith is spoken of throughout the whole world.
+# SOURCE: St. Benedict Breviary.pdf, p. 195 (Circumcision of Our Lord, Lesson ii)
+!Rom. 4:6-8
+Even as David also describeth the blessedness of the man, unto whom God imputeth righteousness without works, saying, Blessed are they whose iniquities are forgiven, and whose sins are covered. Blessed is the man to whom the Lord will not impute sin.
 
 [circumcision-iii]
-# SOURCE: King James Version (1611), Romans 1:9-12
-!Rom. 1:9-12
-For God is my witness, whom I serve with my spirit in the gospel of his Son, that without ceasing I make mention of you always in my prayers; making request, if by any means now at length I might have a prosperous journey by the will of God to come unto you. For I long to see you, that I may impart unto you some spiritual gift, to the end ye may be established; that is, that I may be comforted together with you by the mutual faith both of you and me.
+# SOURCE: St. Benedict Breviary.pdf, pp. 195-196 (Circumcision of Our Lord, Lesson iii)
+!Rom. 4:9-12
+Cometh this blessedness then upon the circumcision only, or upon the uncircumcision also? for we say that faith was reckoned to Abraham for righteousness. How was it then reckoned? when he was in circumcision, or in uncircumcision? Not in circumcision, but in uncircumcision. And he received the sign of circumcision, a seal of the righteousness of the faith which he had yet being uncircumcised: that he might be the father of all them that believe, though they be not circumcised; that righteousness might be imputed unto them also: and the father of circumcision to them who are not of the circumcision only, but who also walk in the steps of that faith of our father Abraham, which he had being yet uncircumcised.
 
 [circumcision-iv]
-# SOURCE: King James Version (1611), Romans 1:13-17
-!Rom. 1:13-17
-Now I would not have you ignorant, brethren, that oftentimes I purposed to come unto you, (but was let hitherto,) that I might have some fruit among you also, even as among other Gentiles. I am debtor both to the Greeks, and to the Barbarians; both to the wise, and to the unwise. So, as much as in me is, I am ready to preach the gospel to you that are at Rome also. For I am not ashamed of the gospel of Christ: for it is the power of God unto salvation to every one that believeth; to the Jew first, and also to the Greek. For therein is the righteousness of God revealed from faith to faith: as it is written, The just shall live by faith.
+# SOURCE: St. Benedict Breviary.pdf, p. 196 (Circumcision of Our Lord, Lesson iv)
+!Rom. 4:13-17
+For the promise, that he should be the heir of the world, was not to Abraham, or to his seed, through the law, but through the righteousness of faith. For if they which are of the law be heirs, faith is made void, and the promise made of none effect: because the law worketh wrath: for where no law is, there is no transgression. Therefore it is of faith, that it might be by grace; to the end the promise might be sure to all the seed; not to that only which is of the law, but to that also which is of the faith of Abraham; who is the father of us all, (as it is written, I have made thee a father of many nations,) before him whom he believed, even God, who quickeneth the dead, and calleth those things which be not as though they were.
 
 # --- The Most Holy Name of Jesus (Acts 3) ---
 
@@ -92,24 +93,24 @@ For this cause many are weak and sickly among you, and many sleep. For if we wou
 # --- Nativity of St. John the Baptist (Jeremiah 1) ---
 
 [nativity-john-baptist-i]
-# SOURCE: King James Version (1611), Jeremiah 1:1-5
-!Jer. 1:1-5
-The words of Jeremiah the son of Hilkiah, of the priests that were in Anathoth in the land of Benjamin: to whom the word of the Lord came in the days of Josiah the son of Amon king of Judah, in the thirteenth year of his reign. It came also in the days of Jehoiakim the son of Josiah king of Judah, unto the end of the eleventh year of Zedekiah the son of Josiah king of Judah, unto the carrying away of Jerusalem captive in the fifth month. Then the word of the Lord came unto me, saying, Before I formed thee in the belly I knew thee; and before thou camest forth out of the womb I sanctified thee, and I ordained thee a prophet unto the nations.
+# SOURCE: St. Benedict Breviary.pdf, p. 848 (Nativity of S. John Baptist, Lesson i)
+!Jer. 1:1-3
+The words of Jeremiah the son of Hilkiah, of the priests that were in Anathoth in the land of Benjamin: to whom the word of the Lord came in the days of Josiah the son of Amon king of Judah, in the thirteenth year of his reign. It came also in the days of Jehoiakim the son of Josiah king of Judah, unto the end of the eleventh year of Zedekiah the son of Josiah king of Judah, unto the carrying away of Jerusalem captive in the fifth month.
 
 [nativity-john-baptist-ii]
-# SOURCE: King James Version (1611), Jeremiah 1:6-10
-!Jer. 1:6-10
-Then said I, Ah, Lord God! behold, I cannot speak: for I am a child. But the Lord said unto me, Say not, I am a child: for thou shalt go to all that I shall send thee, and whatsoever I command thee thou shalt speak. Be not afraid of their faces: for I am with thee to deliver thee, saith the Lord. Then the Lord put forth his hand, and touched my mouth. And the Lord said unto me, Behold, I have put my words in thy mouth. See, I have this day set thee over the nations and over the kingdoms, to root out, and to pull down, and to destroy, and to throw down, to build, and to plant.
+# SOURCE: St. Benedict Breviary.pdf, p. 848 (Nativity of S. John Baptist, Lesson ii)
+!Jer. 1:4-7
+Then the word of the Lord came unto me, saying, Before I formed thee in the belly I knew thee; and before thou camest forth out of the womb I sanctified thee, and I ordained thee a prophet unto the nations. Then said I, Ah, Lord God! behold, I cannot speak: for I am a child. But the Lord said unto me, Say not, I am a child: for thou shalt go to all that I shall send thee, and whatsoever I command thee thou shalt speak.
 
 [nativity-john-baptist-iii]
-# SOURCE: King James Version (1611), Jeremiah 1:11-15
-!Jer. 1:11-15
-Moreover the word of the Lord came unto me, saying, Jeremiah, what seest thou? And I said, I see a rod of an almond tree. Then said the Lord unto me, Thou hast well seen: for I will hasten my word to perform it. And the word of the Lord came unto me the second time, saying, What seest thou? And I said, I see a seething pot; and the face thereof is toward the north. Then the Lord said unto me, Out of the north an evil shall break forth upon all the inhabitants of the land. For, lo, I will call all the families of the kingdoms of the north, saith the Lord; and they shall come, and they shall set every one his throne at the entering of the gates of Jerusalem, and against all the walls thereof round about, and against all the cities of Judah.
+# SOURCE: St. Benedict Breviary.pdf, p. 848 (Nativity of S. John Baptist, Lesson iii)
+!Jer. 1:8-10
+Be not afraid of their faces: for I am with thee to deliver thee, saith the Lord. Then the Lord put forth his hand, and touched my mouth. And the Lord said unto me, Behold, I have put my words in thy mouth. See, I have this day set thee over the nations and over the kingdoms, to root out, and to pull down, and to destroy, and to throw down, to build, and to plant.
 
 [nativity-john-baptist-iv]
-# SOURCE: King James Version (1611), Jeremiah 1:16-19
-!Jer. 1:16-19
-And I will utter my judgments against them touching all their wickedness, who have forsaken me, and have burned incense unto other gods, and worshipped the works of their own hands. Thou therefore gird up thy loins, and arise, and speak unto them all that I command thee: be not dismayed at their faces, lest I confound thee before them. For, behold, I have made thee this day a defenced city, and an iron pillar, and brasen walls against the whole land, against the kings of Judah, against the princes thereof, against the priests thereof, and against the people of the land. And they shall fight against thee; but they shall not prevail against thee; for I am with thee, saith the Lord, to deliver thee.
+# SOURCE: St. Benedict Breviary.pdf, p. 848 (Nativity of S. John Baptist, Lesson iv)
+!Jer. 1:17-19
+Thou therefore gird up thy loins, and arise, and speak unto them all that I command thee: be not dismayed at their faces, lest I confound thee before them. For, behold, I have made thee this day a defenced city, and an iron pillar, and brasen walls against the whole land, against the kings of Judah, against the princes thereof, against the priests thereof, and against the people of the land. And they shall fight against thee; but they shall not prevail against thee; for I am with thee, saith the Lord, to deliver thee.
 
 # --- Transfiguration of Our Lord (2 Peter 1) ---
 

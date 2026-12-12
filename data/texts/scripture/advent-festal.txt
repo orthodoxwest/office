@@ -1,0 +1,111 @@
+# Occurrent Scripture in the I Nocturn of a XII-lesson feast in Advent.
+# The Breviary (pp. 104–105) marks the additional division with ¶.
+# These are the six possible ferias for S. Ambrose (December 7, p. 682).
+
+# Thursday in I Week in Advent
+
+[advent-1-thu-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 109 (Thursday in I Week in Advent, XII Lessons, Lesson i)
+!Isa. 4:1
+And in that day seven women shall take hold of one man, saying, We will eat our own bread, and wear our own apparel: only let us be called by thy name, to take away our reproach.
+
+[advent-1-thu-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 109 (Thursday in I Week in Advent, XII Lessons, Lesson ii)
+!Isa. 4:2, 3
+In that day shall the branch of the Lord be beautiful and glorious, and the fruit of the earth shall be excellent and comely for them that are escaped of Israel. And it shall come to pass, that he that is left in Zion, and he that remaineth in Jerusalem, shall be called holy, even every one that is written among the living in Jerusalem.
+
+[advent-1-thu-iii]
+@use scripture/ferias/advent-1-thu-ii
+
+[advent-1-thu-iv]
+@use scripture/ferias/advent-1-thu-iii
+
+# Friday in I Week in Advent
+
+[advent-1-fri-i]
+@use scripture/ferias/advent-1-fri-i
+
+[advent-1-fri-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 110 (Friday in I Week in Advent, XII Lessons, Lesson ii)
+!Isa. 6:4, 5
+And the posts of the door moved at the voice of him that cried, and the house was filled with smoke. Then said I, Woe is me! for I am undone; because I am a man of unclean lips, and I dwell in the midst of a people of unclean lips: for mine eyes have seen the King, the Lord of hosts.
+
+[advent-1-fri-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 110 (Friday in I Week in Advent, XII Lessons, Lesson iii)
+!Isa. 6:6, 7
+Then flew one of the seraphims unto me, having a live coal in his hand, which he had taken with the tongs from off the altar: and he laid it upon my mouth, and said, Lo, this hath touched thy lips; and thine iniquity is taken away, and thy sin purged.
+
+[advent-1-fri-iv]
+@use scripture/ferias/advent-1-fri-iii
+
+# Saturday in I Week in Advent
+
+[advent-1-sat-i]
+@use scripture/ferias/advent-1-sat-i
+
+[advent-1-sat-ii]
+@use scripture/ferias/advent-1-sat-ii
+
+[advent-1-sat-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 112 (Saturday in I Week in Advent, XII Lessons, Lesson iii)
+!Isa. 7:10-12
+Moreover the Lord spake again unto Ahaz, saying, Ask thee a sign of the Lord thy God; ask it either in the depth, or in the height above. But Ahaz said, I will not ask, neither will I tempt the Lord.
+
+[advent-1-sat-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 112 (Saturday in I Week in Advent, XII Lessons, Lesson iv)
+!Isa. 7:13-15
+And he said, Hear ye now, O house of David; Is it a small thing for you to weary men, but will ye weary my God also? Therefore the Lord himself shall give you a sign; Behold, a virgin shall conceive, and bear a son, and shall call his name Immanuel. Butter and honey shall he eat, that he may know to refuse the evil, and choose the good.
+
+# Monday in II Week in Advent
+
+[advent-2-mon-i]
+@use scripture/ferias/advent-2-mon-i
+
+[advent-2-mon-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 118 (Monday in II Week in Advent, XII Lessons, Lesson ii)
+!Isa. 13:4b-6
+The Lord of hosts mustereth the host of the battle. They come from a far country, from the end of heaven, even the Lord, and the weapons of his indignation, to destroy the whole land. Howl ye; for the day of the Lord is at hand; it shall come as a destruction from the Almighty.
+
+[advent-2-mon-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 118 (Monday in II Week in Advent, XII Lessons, Lesson iii)
+!Isa. 13:7, 8
+Therefore shall all hands be faint, and every man's heart shall melt: and they shall be afraid: pangs and sorrows shall take hold of them; they shall be in pain as a woman that travaileth: they shall be amazed one at another; their faces shall be as flames.
+
+[advent-2-mon-iv]
+@use scripture/ferias/advent-2-mon-iii
+
+# Tuesday in II Week in Advent
+
+[advent-2-tue-i]
+# SOURCE: St. Benedict Breviary.pdf, pp. 118-119 (Tuesday in II Week in Advent, XII Lessons, Lesson i)
+!Isa. 13:22b-14:1
+Her time is near to come, and her days shall not be prolonged. For the Lord will have mercy on Jacob, and will yet choose Israel, and set them in their own land: and the strangers shall be joined with them, and they shall cleave to the house of Jacob.
+
+[advent-2-tue-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 119 (Tuesday in II Week in Advent, XII Lessons, Lesson ii)
+!Isa. 14:2
+And the people shall take them, and bring them to their place: and the house of Israel shall possess them in the land of the Lord for servants and handmaids: and they shall take them captives, whose captives they were; and they shall rule over their oppressors.
+
+[advent-2-tue-iii]
+@use scripture/ferias/advent-2-tue-ii
+
+[advent-2-tue-iv]
+@use scripture/ferias/advent-2-tue-iii
+
+# Wednesday in II Week in Advent
+
+[advent-2-wed-i]
+# SOURCE: St. Benedict Breviary.pdf, pp. 119-120 (Wednesday in II Week in Advent, XII Lessons, Lesson i)
+!Isa. 16:1, 2
+Send ye the lamb to the ruler of the land from Sela to the wilderness, unto the mount of the daughter of Zion. For it shall be, that, as a wandering bird cast out of the nest, so the daughters of Moab shall be at the fords of Arnon.
+
+[advent-2-wed-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 120 (Wednesday in II Week in Advent, XII Lessons, Lesson ii)
+!Isa. 16:3, 4a
+Take counsel, execute judgment; make thy shadow as the night in the midst of the noonday; hide the outcasts; bewray not him that wandereth. Let mine outcasts dwell with thee, Moab; be thou a covert to them from the face of the spoiler.
+
+[advent-2-wed-iii]
+@use scripture/ferias/advent-2-wed-ii
+
+[advent-2-wed-iv]
+@use scripture/ferias/advent-2-wed-iii

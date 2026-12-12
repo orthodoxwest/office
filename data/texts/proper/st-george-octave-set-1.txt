@@ -1,14 +1,10 @@
+# Common of One or Many Martyrs in Paschaltide, pp. 62*–63*.
+
 [lesson-i]
-# SOURCE: St. Benedict Breviary.pdf, p. 62* (Common of One or Many Martyrs in Paschaltide, Lesson i)
-!Wisdom 5:1-4
-Then shall the righteous man stand in great boldness before the face of such as have afflicted him, and made no account of his labours. When they see it, they shall be troubled with terrible fear, and shall be amazed at the strangeness of his salvation, so far beyond all that they looked for. And they repenting and groaning for anguish of spirit shall say within themselves, This was he, whom we had sometimes in derision, and a proverb of reproach: we fools accounted his life madness, and his end to be without honour.
+@use scripture/commons/martyrs-pt-i
 
 [lesson-ii]
-# SOURCE: St. Benedict Breviary.pdf, pp. 62*–63* (Common of One or Many Martyrs in Paschaltide, Lesson ii)
-!Wisdom 5:5-7
-How is he numbered among the children of God, and his lot is among the saints! Therefore have we erred from the way of truth, and the light of righteousness hath not shined unto us, and the sun of righteousness rose not upon us. We wearied ourselves in the way of wickedness and destruction: yea, we have gone through deserts, where there lay no way: but as for the way of the Lord, we have not known it.
+@use scripture/commons/martyrs-pt-ii
 
 [lesson-iii]
-# SOURCE: St. Benedict Breviary.pdf, p. 63* (Common of One or Many Martyrs in Paschaltide, Lesson iii)
-!Wisdom 5:15, 16
-But the righteous live for evermore; their reward also is with the Lord, and the care of them is with the most High. Therefore shall they receive a glorious kingdom, and a beautiful crown from the Lord's hand: for with his right hand shall he cover them, and with his arm shall he protect them.
+@use scripture/commons/martyrs-pt-iii
