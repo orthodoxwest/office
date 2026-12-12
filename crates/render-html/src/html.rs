@@ -246,14 +246,16 @@ fn render_office_element(elem: &OfficeElement, doxology: Option<&OfficeElement>)
                         "<p class=\"antiphon antiphon-repeat\"><span class=\"sr-only\">Antiphon. </span>{}</p>",
                         chant_line_html(antiphon)
                     )),
-                    None if !verses_open => {
-                        verses_open = true;
-                        sb.push_str(&format!(
-                            "<div class=\"psalm-verses\"><p class=\"verse\">{}</p>",
-                            esc_cross(&soften_drop_cap_opening(line))
-                        ));
+                    None => {
+                        // Like the mediant, a flex stays with the words it closes.
+                        let mut verse = line.replace(" †", "\u{a0}†");
+                        if !verses_open {
+                            verses_open = true;
+                            sb.push_str("<div class=\"psalm-verses\">");
+                            verse = soften_drop_cap_opening(&verse);
+                        }
+                        sb.push_str(&format!("<p class=\"verse\">{}</p>", esc_cross(&verse)));
                     }
-                    None => sb.push_str(&format!("<p class=\"verse\">{}</p>", esc_cross(line))),
                 }
             }
             if verses_open {
@@ -498,11 +500,10 @@ pub fn render_flowing_block(text: &str) -> String {
 }
 
 fn render_rubric(elem: &OfficeElement) -> String {
-    let class = if elem.source_ref == "ordinary/matins/separated-from-lauds" { "rubric matins-separated-rubric" } else { "rubric" };
     if elem.rubric_spans.is_empty() {
-        return format!("<p class=\"{class}\">{}</p>", rubric_text(&elem.text));
+        return format!("<p class=\"rubric\">{}</p>", rubric_text(&elem.text));
     }
-    render_rubric_spans(&elem.rubric_spans, class)
+    render_rubric_spans(&elem.rubric_spans, "rubric")
 }
 
 fn render_rubric_spans(spans: &[RubricSpan], class: &str) -> String {

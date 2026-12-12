@@ -520,6 +520,7 @@ fn an_invitatory_sets_its_antiphon_lines_as_antiphons() {
     assert_eq!(got.matches("<p class=\"antiphon\">").count(), 1, "{got}");
     assert_eq!(got.matches("<span aria-hidden=\"true\">Ant.</span>").count(), 1, "{got}");
     has(&got, "data-gloss-title=\"Invitatory\"");
+    has(&got, "Lord:\u{a0}<span class=\"flex\" aria-hidden=\"true\">†</span> let us");
     has(&got, "<p class=\"antiphon antiphon-repeat\"><span class=\"sr-only\">Antiphon. </span>O come, let us worship.</p>");
     // The psalm's strophes are set as a psalm's unnumbered verses, the first on the initial.
     assert_eq!(got.matches("<div class=\"psalm-verses\"><p class=\"verse\">").count(), 1, "{got}");

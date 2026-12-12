@@ -47,6 +47,7 @@ impl Gloss {
 /// Longest first, so "entirely in secret" and "out of Choir" are never read as shorter terms inside them.
 const GLOSSES: &[Gloss] = &[
     Gloss::plain("entirely in secret", "Entirely in secret", "The whole prayer, shown in grey, is said silently."),
+    Gloss::plain("secretly throughout", "Secretly throughout", "The whole prayer, shown in grey, is said silently."),
     Gloss::plain(
         "under the rite of a double",
         "Rite of a Double",
@@ -146,13 +147,13 @@ pub const INVITATORY_HEADING_GLOSS: Gloss = Gloss::plain(
 pub const NOCTURN_GLOSS: Gloss = Gloss::plain(
     "Nocturn",
     "Nocturn",
-    "A night watch of Matins, made up of psalms with their antiphons followed by Scripture or patristic lessons and responsories.",
+    "A night watch of Matins. Each watch begins with psalms or canticles and their antiphons, followed by one or more readings.",
 );
 
 pub const TE_DEUM_GLOSS: Gloss = Gloss::plain(
     "Te Deum",
     "Te Deum",
-    "The ancient hymn of praise (“We praise thee, O God”) sung at the close of Matins on Sundays and feasts outside penitential seasons.",
+    "An ancient hymn of praise sung near the end of Matins. Its opening words mean “We praise thee, O God.”",
 );
 
 pub const HOLY_GOSPEL_GLOSS: Gloss = Gloss::plain(

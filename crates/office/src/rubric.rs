@@ -5,6 +5,10 @@ use liturgy::RubricSpan;
 /// The reviewed prayer phrases quoted in each rubric, by corpus ref.
 fn phrases(reference: &str) -> &'static [&'static str] {
     match reference {
+        "ordinary/matins/before-matins-rubric" | "ordinary/matins/tenebrae-opening-rubric" => &["Our Father", "Hail Mary", "I believe"],
+        "ordinary/matins/invitatory-posture-rubric" => &["O come, let us worship and fall down, and kneel before the Lord our Maker"],
+        "ordinary/matins/tenebrae-closing-rubric" => &["Almighty God, we beseech thee"],
+        "shared/formulas/secret-our-father-throughout-rubric" => &["Our Father"],
         "ordinary/session/our-father-hail-mary-rubric" => &["Our Father", "Hail Mary"],
         "ordinary/session/prime-opening-secret-prayers-rubric" => &["Our Father", "Hail Mary", "Apostles' Creed"],
         "ordinary/session/little-hours-opening-rubric" => &["Our Father", "Hail Mary"],

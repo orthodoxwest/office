@@ -1011,6 +1011,9 @@ fn append_dialogue(elems: &mut Vec<OfficeElement>, day: &Day, reference: &str, t
 
 fn plain_element(kind: ElementType, reference: &str, t: &OfficeTexts) -> OfficeElement {
     let mut e = OfficeElement::new(kind, text_of(t, reference));
+    if kind == ElementType::Rubric {
+        e.rubric_spans = crate::rubric::build_rubric_spans(reference, &e.text);
+    }
     e.source_ref = reference.to_string();
     e.source_refs = vec![reference.to_string()];
     e

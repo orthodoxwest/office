@@ -1536,12 +1536,17 @@ tr.day-color-rose > td:first-child::before { --day-color: #c4607a; }
   background: color-mix(in srgb, var(--bg) 60%, transparent);
 }
 
+/* The way straight into Lauds stands apart from the red instruction
+   that introduces the dismissal. Keep its target out of the lines of prayer. */
 .matins-lauds-shortcut {
-  margin-top: var(--space-line);
-  font-size: 0.9rem;
+  text-align: center;
+  font-size: 0.9em;
 }
 
 .matins-lauds-shortcut a {
+  display: inline-block;
+  align-content: center;
+  min-height: var(--touch-target);
   color: var(--accent);
   text-decoration: underline 1px var(--gold-line);
   text-underline-offset: 0.25em;
@@ -1875,58 +1880,62 @@ button.hour-meta-date[aria-expanded="true"] {
   font-style: italic;
 }
 
-.preview-report-link {
+.matins-lessons-title {
+  margin: 0.45rem auto 0.15rem;
+  color: var(--titulus);
+  font-size: 1.1rem;
+  font-style: italic;
+}
+
+.matins-view-link {
+  display: inline-block;
+  align-content: center;
+  min-height: var(--touch-target);
   color: var(--accent);
-  font-style: normal;
-  white-space: nowrap;
   text-decoration: underline 1px var(--gold-line);
   text-underline-offset: 0.25em;
 }
 
-.preview-report-link:hover,
-.preview-report-link:focus-visible {
-  color: var(--text);
+.matins-view-link:hover,
+.matins-view-link:focus-visible { color: var(--text); }
+
+/* In the devotion a new reading follows a response without a blessing between them. */
+.matins-lessons .elements > .short-responsory + .lesson {
+  margin-top: var(--space-group);
 }
 
+/* The day's index opens only on request. Real rows keep the whole
+   target of a wrapped title clear of the links above and below it. */
 .matins-jump-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.3rem 0.9rem;
-  margin: 0.65rem auto 0.25rem;
-  max-width: 38rem;
-  font-size: 0.88rem;
-  font-variant-caps: all-small-caps;
-  letter-spacing: 0.08em;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0.35rem auto;
+  max-width: 26rem;
+  border-bottom: 1px solid var(--border);
 }
 
 .matins-jump-nav a {
-  position: relative;
-  color: var(--muted);
+  display: grid;
+  place-items: center;
+  min-height: var(--touch-target);
+  padding: 0.3rem;
+  border-top: 1px solid var(--border);
+  font-size: 1rem;
+  line-height: 1.3;
+  text-wrap: balance;
+  color: var(--accent);
   text-decoration: none;
-  padding: 0.2rem 0.1rem;
-  border-bottom: 1px solid transparent;
 }
 
-@media (pointer: coarse) {
-  .matins-jump-nav {
-    gap: 0.5rem 1.05rem;
-  }
-
-  .matins-jump-nav a::before {
-    content: "";
-    position: absolute;
-    left: -0.35rem;
-    right: -0.35rem;
-    top: calc((var(--touch-target) - 1.4em) / -2);
-    bottom: calc((var(--touch-target) - 1.4em) / -2);
-  }
+.matins-jump-nav a:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 
 .matins-jump-nav a:hover,
 .matins-jump-nav a:focus-visible {
-  color: var(--accent);
-  border-bottom-color: var(--gold-line);
+  color: var(--text);
+  text-decoration: underline 1px var(--gold-line);
+  text-underline-offset: 0.25em;
 }
 
 .elements > .section-heading[id] {
@@ -1935,6 +1944,11 @@ button.hour-meta-date[aria-expanded="true"] {
 
 .elements > .section-heading[id]:focus:not(:focus-visible) {
   outline: none;
+}
+
+.elements > .section-heading[id]:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 0.25rem;
 }
 
 .not-today-notice .not-today-link {
@@ -2009,7 +2023,7 @@ button.hour-meta-date[aria-expanded="true"] {
 .hour-date-nav > summary,
 .leader-selector > summary,
 .reading-key > summary,
-.session-prayers > summary {
+.matins-sections > summary {
   flex-wrap: wrap;
   align-content: center;
   align-items: baseline;
@@ -2845,7 +2859,7 @@ body.season-passiontide .hour-end-mark::after {
 
 /* Bind Tu autem ("But thou, O Lord...") closely to the lesson it closes,
    while keeping full stanza breathing room before the responsory below. */
-.lesson:not(.lesson-gospel) + .liturgical-block {
+.lesson:not(.lesson-gospel) + .liturgical-block:not(.short-responsory) {
   margin-top: var(--space-bind);
 }
 
@@ -2872,7 +2886,12 @@ body.season-passiontide .hour-end-mark::after {
   margin-top: 0;
 }
 
-/* Lesson attributions carry their own normalized rhythm regardless of source blank lines. */
+/* A sermon credit directly under a lesson heading sits like a Scripture
+   reference. Internal credits keep the same air with or without blank lines. */
+.lesson-heading + .liturgical-block:has(> .lesson-attribution:first-child) {
+  margin-top: var(--space-line);
+}
+
 .liturgical-block > .liturgical-gap:has(+ .lesson-attribution),
 .liturgical-block > .lesson-attribution + .liturgical-gap {
   display: none;
@@ -2882,7 +2901,8 @@ body.season-passiontide .hour-end-mark::after {
   margin-top: var(--space-stanza);
 }
 
-.liturgical-block > .lesson-attribution + * {
+.liturgical-block > .lesson-attribution + *,
+.liturgical-block > .lesson-attribution + .liturgical-gap + * {
   margin-top: var(--space-bind);
 }
 
@@ -2916,6 +2936,7 @@ body.season-passiontide .hour-end-mark::after {
    caps are drawn wider than synthesised ones, so the tracking comes in a
    little. */
 .section-heading,
+.lesson-heading,
 .session-prayers summary {
   /* Scale with the prayer text rather than the root. On phones the prayer
      grows from 19px toward 20px, and a fixed rem value left these real small
@@ -2936,24 +2957,18 @@ body.season-passiontide .hour-end-mark::after {
   line-height: 1.3;
 }
 
-.section-heading {
+.section-heading,
+.lesson-heading {
   max-width: 32rem;
   margin-inline: auto;
   padding-top: 0;
   border-top: none;
 }
 
-.lesson-heading {
-  font-size: 0.9em;
-  font-weight: normal;
-  font-variant-caps: all-small-caps;
-  letter-spacing: 0.1em;
-  color: var(--titulus);
-  text-align: center;
-  text-wrap: balance;
-  line-height: 1.3;
-  max-width: 32rem;
-  margin-inline: auto;
+/* In Matins a lesson and its responses can run for several screens.
+   Keep the last words together where the measure allows. */
+.page-matins :is(.lesson .plain-line, .short-responsory .sigil-text, .blessing-line, .invitatory .antiphon, .rubric) {
+  text-wrap: pretty;
 }
 
 /* Between the office's parts, one small painted cross as well as air. The
@@ -12078,7 +12093,6 @@ html {
   .home-date-nav > summary,
   .home-introduction,
   .not-today-link,
-  .preview-report-link,
   .matins-jump-nav a,
   .matins-lauds-shortcut a,
   .feast-link,
@@ -12103,6 +12117,7 @@ html {
   .reminder-help a,
   .leader-selector > summary,
   .reading-key > summary,
+  .matins-sections > summary,
   .reading-key-foot a,
   .report-issue a,
   .find-meta a,
@@ -12131,7 +12146,6 @@ html {
   .home-date-nav > summary,
   .home-introduction,
   .not-today-link,
-  .preview-report-link,
   .matins-jump-nav a,
   .matins-lauds-shortcut a,
   .feast-link,
@@ -12156,6 +12170,7 @@ html {
   .reminder-help a,
   .leader-selector > summary,
   .reading-key > summary,
+  .matins-sections > summary,
   .reading-key-foot a,
   .report-issue a,
   .find-meta a,
@@ -12378,12 +12393,11 @@ html {
     top: -0.16em;
   }
 
-  /* A session-prayer summary is a section heading that opens. Shrunk to an
-     inline box it sat at the left margin on phones, the only heading in the
-     office that was not centred; a full-width row centres it and widens the
-     target without changing its type. */
+  /* Centre the full-width target. The caret belongs to the last line of
+     the heading, even when large text takes the words onto two lines. */
   .session-prayers > summary {
-    display: flex;
+    display: block;
+    align-content: center;
     min-height: var(--touch-target);
   }
 
@@ -12392,8 +12406,7 @@ html {
     justify-content: center;
   }
 
-  .hour-date-nav > summary,
-  .session-prayers > summary {
+  .hour-date-nav > summary {
     justify-content: center;
   }
 
@@ -14017,7 +14030,7 @@ body.page-home::before {
   .report-issue,
   .not-today-notice,
   .preview-notice,
-  .matins-jump-nav,
+  .matins-view-link,
   .matins-lauds-shortcut,
   .color-band,
   .hour-scroll-progress,
@@ -14587,13 +14600,36 @@ body.page-home::before {
     justify-self: center;
     width: min(100%, 34rem);
   }
+  /* With the extra reading options, let each row centre itself. An open
+     panel still spans the measure below every control, including when the
+     day has just one nocturn of readings and no index. */
+  .hour-context-controls:has(> .matins-view-link) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .hour-context-controls:has(> .matins-view-link) > details::details-content {
+    order: 3;
+    flex: 0 0 100%;
+  }
+  /* Keep the same first row as the other hours on a phone. Below that
+     row's minimum measure the controls wrap naturally, between labels. */
+  @container hour-header (19.6rem <= width < 35rem) {
+    .js .hour-context-controls:has(> .leader-selector):has(> .matins-view-link)::after {
+      content: "";
+      flex-basis: 100%;
+      order: 1;
+    }
+    .js .hour-context-controls:has(> .leader-selector) > .matins-sections > summary,
+    .js .hour-context-controls:has(> .leader-selector) > .matins-view-link { order: 2; }
+  }
 } }
 .leader-selector,
-.reading-key { max-width: 100%; color: var(--text); font-size: .9rem; }
+.reading-key,
+.matins-sections { max-width: 100%; color: var(--text); font-size: .9rem; }
 /* Match the adjacent date disclosure. The chosen form remains legible while
    the shared heading, rather than a preference label, leads the prayer. */
-.leader-selector > summary,
-.reading-key > summary {
+:is(.leader-selector, .reading-key, .matins-sections) > summary {
   cursor: pointer;
   list-style: none;
   min-height: var(--touch-target);
@@ -14609,14 +14645,10 @@ body.page-home::before {
   text-transform: uppercase;
 }
 .leader-selector > summary [data-leaders] { color: var(--text); }
-.leader-selector[open] > summary,
-.reading-key[open] > summary { color: var(--accent); }
-.leader-selector > summary::-webkit-details-marker,
-.reading-key > summary::-webkit-details-marker { display: none; }
-.leader-selector > summary::after,
-.reading-key > summary::after { content: "▾"; content: "▾" / ""; margin-inline-start: .1em; color: color-mix(in srgb, currentColor 70%, transparent); font-size: .85em; letter-spacing: 0; }
-.leader-selector[open] > summary::after,
-.reading-key[open] > summary::after { content: "▴"; content: "▴" / ""; }
+:is(.leader-selector, .reading-key, .matins-sections)[open] > summary { color: var(--accent); }
+:is(.leader-selector, .reading-key, .matins-sections) > summary::-webkit-details-marker { display: none; }
+:is(.leader-selector, .reading-key, .matins-sections) > summary::after { content: "▾"; content: "▾" / ""; margin-inline-start: .1em; color: color-mix(in srgb, currentColor 70%, transparent); font-size: .85em; letter-spacing: 0; }
+:is(.leader-selector, .reading-key, .matins-sections)[open] > summary::after { content: "▴"; content: "▴" / ""; }
 /* On an hour the header disclosures take home's foot letter, true small
    capitals (not capitals shrunk to 0.72rem), and each keeps one line: on a
    first-class day the frame narrows the measure by 24px, and "Prayer form:
@@ -14624,7 +14656,8 @@ body.page-home::before {
    the colon (375px). The pair closes up a little so it fits a 375px phone
    on Christmas; at the reader's larger sizes it wraps between the two,
    never inside one. "Go to today" follows. */
-.page-hour :is(.hour-date-nav, .leader-selector, .reading-key) > summary {
+.page-hour :is(.hour-date-nav, .leader-selector, .reading-key, .matins-sections) > summary,
+.matins-view-link {
   font-variant-caps: all-small-caps;
   text-transform: none;
   font-size: 0.9rem;
@@ -14633,7 +14666,7 @@ body.page-home::before {
   white-space: nowrap;
   padding-inline: 0.35rem;
 }
-.page-hour :is(.leader-selector, .reading-key) > summary { gap: 0.3em; }
+.page-hour :is(.leader-selector, .reading-key, .matins-sections) > summary { gap: 0.3em; }
 .page-hour .hour-context-controls { gap: 0 0.35rem; }
 .page-hour .hour-context-controls:has(> :is(.leader-selector, .reading-key)) { column-gap: 0.35rem; }
 /* Where the measure is narrower than the pair (a 320px phone, or the
@@ -14641,16 +14674,15 @@ body.page-home::before {
    other rather than overhang it. */
 .page-hour .hour-header { container: hour-header / inline-size; }
 @container hour-header (max-width: 19.6rem) {
-  .page-hour .hour-context-controls:has(> :is(.leader-selector, .reading-key)) {
+  .page-hour .hour-context-controls:has(> :is(.leader-selector, .reading-key)):not(:has(> .matins-view-link)) {
     display: flex;
     flex-direction: column;
     align-items: center;
   }
-  .page-hour .hour-context-controls:has(> :is(.leader-selector, .reading-key)) > details { display: block; }
+  .page-hour .hour-context-controls:has(> :is(.leader-selector, .reading-key)):not(:has(> .matins-view-link)) > details { display: block; }
   .page-hour .hour-meta-line { white-space: normal; }
 }
-/* Without script Change date keeps its summary, so all three stand in the
-   row, and need more than a phone's measure: they stack sooner. */
+/* Without script Change date keeps its summary and needs a wider row. */
 @container hour-header (max-width: 28rem) {
   :root:not(.js) .page-hour .hour-context-controls:has(> .leader-selector):has(> .reading-key) {
     display: flex;
@@ -14666,7 +14698,8 @@ body.page-home::before {
   letter-spacing: 0.08em;
 }
 .leader-selector[open],
-.reading-key[open] { flex: 1 1 100%; }
+.reading-key[open],
+.matins-sections[open] { flex: 1 1 100%; }
 .leader-selector fieldset {
   text-align: left;
   border: 0;
@@ -14795,6 +14828,7 @@ body.page-home::before {
 }
 .leader-selector summary:focus-visible,
 .reading-key summary:focus-visible,
+.matins-sections summary:focus-visible,
 .reading-key-foot a:focus-visible,
 .leader-option:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: 3px; }
 .leader-option input:focus-visible { outline: none; }
@@ -14802,7 +14836,7 @@ body.page-home::before {
   .leader-option input { appearance: auto; }
 }
 .leader-print-label { display: none; }
-@media print { .leader-selector, .reading-key { display: none; } .leader-print-label { display: block; } }
+@media print { .leader-selector, .reading-key, .matins-sections { display: none; } .leader-print-label { display: block; } }
 .usage-trend-details { margin-top: 1rem; }
 .usage-trend-details summary { cursor: pointer; min-height: var(--touch-target); }
 

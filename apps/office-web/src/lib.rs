@@ -227,6 +227,9 @@ impl Server {
             .route("/preview/matins", endpoint(Route::MatinsPreview))
             .route("/preview/matins/", endpoint(Route::MatinsPreview))
             .route("/preview/matins/{date}", endpoint(Route::MatinsPreview))
+            .route("/preview/matins/lessons", endpoint(Route::MatinsPreview))
+            .route("/preview/matins/lessons/", endpoint(Route::MatinsPreview))
+            .route("/preview/matins/lessons/{date}", endpoint(Route::MatinsPreview))
             .route("/robots.txt", endpoint(Route::Robots))
             .route("/sitemap.xml", endpoint(Route::Sitemap))
             .fallback(move |req: Request| entry(Arc::clone(&self), Route::Root, req))
@@ -647,6 +650,19 @@ mod routing_tests {
         assert!(body.contains("action=\"&#x2f;preview&#x2f;matins\""), "date jump stays on preview route");
         assert!(body.contains("&#x2f;preview&#x2f;matins&#x2f;2026-11-01"), "prev day stays on preview route");
         assert!(body.contains("&#x2f;preview&#x2f;matins&#x2f;2026-11-03"), "next day stays on preview route");
+
+        // The daily devotion has the same boundary and date controls, including
+        // for a reader without script using the undated bookmark or date form.
+        for path in ["/preview/matins/lessons", "/preview/matins/lessons?date=2026-11-02", "/preview/matins/lessons/2026-07-13"] {
+            let resp = request(Method::GET, path, Body::empty()).await;
+            assert_eq!(resp.status(), StatusCode::OK, "{path}");
+            assert_eq!(resp.headers()["x-robots-tag"], "noindex, nofollow");
+            assert_eq!(resp.headers()[header::CACHE_CONTROL], "no-store");
+            let body = body_text(resp).await;
+            assert!(body.contains("action=\"&#x2f;preview&#x2f;matins&#x2f;lessons\""));
+            assert!(body.contains("class=\"lesson-heading\""));
+            assert!(!body.contains("class=\"psalm\"") && !body.contains("class=\"leader-selector\""));
+        }
 
         // Crawlers and sitemaps stay off /preview/.
         let robots = body_text(request(Method::GET, "/robots.txt", Body::empty()).await).await;

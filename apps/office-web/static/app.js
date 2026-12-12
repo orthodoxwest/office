@@ -1295,7 +1295,7 @@ function plainClickOpensHere(e, link) {
   // for chrome without treating unknown pages as "stale yesterday".
   function documentDateSlug() {
     var pathMatch = location.pathname.match(
-      /^\/(?:preview\/matins|lauds|prime|terce|sext|none|vespers|compline)\/(\d{4}-\d{2}-\d{2})\/?$/
+      /^\/(?:preview\/matins(?:\/lessons)?|lauds|prime|terce|sext|none|vespers|compline)\/(\d{4}-\d{2}-\d{2})\/?$/
     );
     if (pathMatch) {
       return pathMatch[1];
@@ -1323,7 +1323,7 @@ function plainClickOpensHere(e, link) {
   function datedHrefForPage(slug) {
     var path = location.pathname.replace(/\/$/, "");
     if (path === "/preview/matins" || path.indexOf("/preview/matins/") === 0) {
-      return "/preview/matins/" + slug;
+      return document.querySelector(".date-jump-form").getAttribute("action") + "/" + slug;
     }
     var hourMatch = path.match(/^\/(lauds|prime|terce|sext|none|vespers|compline)/);
     if (hourMatch) {
@@ -4279,10 +4279,11 @@ function plainClickOpensHere(e, link) {
     var prayerContent = officeHour.querySelector(".elements");
     if (progress && progressBar && prayerContent) {
       var progressTicking = false;
-      // On Matins, mark each major section from the jump bar as a quiet notch on the hairline.
+      // On Matins, mark each section from the index as a quiet notch on the hairline.
       var progressTicks = [];
-      document.querySelectorAll(".matins-jump-nav a[href^='#']").forEach(function (link) {
-        var target = document.getElementById(link.getAttribute("href").slice(1));
+      document.querySelectorAll(".matins-jump-nav a").forEach(function (link) {
+        // An explicit prayer form gives even a fragment link a path and query.
+        var target = document.getElementById(link.hash.slice(1));
         if (!target) return;
         var tick = document.createElement("span");
         tick.className = "hour-scroll-tick";
@@ -4349,24 +4350,19 @@ function plainClickOpensHere(e, link) {
       updateHourScrollProgress();
     }
 
-    // Inline shortcut to Lauds at Matins's "If Matins is separated from Lauds" rubric,
-    // so readers praying Matins and Lauds together need not scroll past the dismissal.
-    var sepRubric = officeHour.querySelector(".matins-separated-rubric");
-    var nextHourLink = officeHour.querySelector(".hour-continuation .next-hour");
-    if (sepRubric && nextHourLink) {
-      var shortcut = document.createElement("p");
-      shortcut.className = "matins-lauds-shortcut";
-      var shortcutLink = document.createElement("a");
-      shortcutLink.href = nextHourLink.getAttribute("href") || "/lauds";
-      shortcutLink.innerHTML = 'Or go straight to Lauds <span aria-hidden="true">&rarr;</span>';
-      shortcut.appendChild(shortcutLink);
-      sepRubric.insertAdjacentElement("afterend", shortcut);
-      var syncShortcutHref = function () {
-        var href = nextHourLink.getAttribute("href");
-        if (href) shortcutLink.setAttribute("href", href);
-      };
-      window.addEventListener("officeleaderchange", syncShortcutHref);
-      window.addEventListener("officenavigation", syncShortcutHref);
+    // Fold the index before the browser positions and focuses the heading.
+    var sections = officeHour.querySelector(".matins-sections");
+    if (sections) {
+      sections.addEventListener("click", function (event) {
+        var link = event.target.closest("a");
+        if (link && !event.defaultPrevented && plainClickOpensHere(event, link)) sections.open = false;
+      });
+      sections.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && sections.open) {
+          sections.open = false;
+          sections.querySelector("summary").focus();
+        }
+      });
     }
   }
 
@@ -6079,6 +6075,7 @@ function plainClickOpensHere(e, link) {
 // Record engaged use of a current page, never the service worker's background
 // preloads, crawlers, or a scrape of the dated archive.
 (function () {
+  if (document.querySelector(".office-hour.matins-lessons")) return;
   var scope = "site";
   // Matins (its preview included) is counted as an hour (presentation::usage::OFFICE_SCOPES).
   var hours = ["matins", "lauds", "prime", "terce", "sext", "none", "vespers", "compline"];
@@ -6349,7 +6346,7 @@ function plainClickOpensHere(e, link) {
   var hour = hours.find(function (name) { return document.body.classList.contains("page-" + name); });
   var content = document.querySelector(".office-hour .elements");
   var end = document.querySelector(".hour-end-mark");
-  if (!hour || !content || !end) return;
+  if (!hour || !content || !end || content.closest(".matins-lessons")) return;
 
   var cursor = 0;
   var read = 0;

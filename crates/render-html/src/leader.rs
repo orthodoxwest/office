@@ -13,6 +13,8 @@ pub struct LeaderSection {
     pub collapsible: bool,
     /// Vespers of the Dead after the day's Vespers (`OfficeSection::bare`).
     pub bare: bool,
+    /// The dismissal said only when Lauds does not immediately follow Matins.
+    pub matins_dismissal: bool,
     /// Trusted markup.
     pub html: String,
     /// The section as read with the Martyrology at Prime, when that differs; empty otherwise.
@@ -118,6 +120,7 @@ pub fn leader_sections(forms: &[(PrayerForm, &OfficeHour)]) -> Result<Vec<Leader
             label: section.label.clone(),
             collapsible: section.collapsible,
             bare: section.bare,
+            matins_dismissal: section.elements.first().is_some_and(|e| e.source_ref == "ordinary/matins/separated-from-lauds"),
             html,
             martyrology_html: String::new(),
         });

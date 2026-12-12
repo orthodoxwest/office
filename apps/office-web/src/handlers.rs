@@ -5,7 +5,7 @@ use axum::body::Body;
 use axum::http::{HeaderMap, Method, Response, StatusCode, header};
 use calendar::{Date, MoveableDates};
 use jiff::tz::TimeZone;
-use liturgy::{OfficeHour, PrayerForm};
+use liturgy::{ElementType, OfficeHour, PrayerForm};
 use office::day::Day;
 use office::prime::reads_martyrology;
 use office::summary::{CommSummary, ordo_day};
@@ -41,6 +41,29 @@ pub struct Req<'a> {
     pub query: &'a Query,
     /// The site's origin (`https://host`): the canonical host's when one is set.
     pub site: &'a str,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum HourView {
+    Published,
+    MatinsPreview,
+    MatinsLessons,
+}
+
+/// A devotional selection from the day's office. Keep missing-text notices in
+/// place. The separately proclaimed Gospel is also encoded as a Lesson.
+fn retain_matins_readings(hour: &mut OfficeHour) {
+    hour.sections.retain_mut(|section| {
+        section.elements.retain(|element| match element.kind {
+            ElementType::Lesson => element.slot_ref != "matins-gospel",
+            ElementType::Responsory | ElementType::ShortResponsory => true,
+            ElementType::Rubric => {
+                matches!(element.source_ref.as_str(), "ordinary/matins/lesson-placeholder" | "ordinary/matins/responsory-placeholder")
+            }
+            _ => false,
+        });
+        !section.elements.is_empty()
+    });
 }
 
 /// Home's hours. Vespers on an evening that already keeps the morrow carries the invitation's
@@ -457,18 +480,18 @@ impl Server {
         }
     }
 
-    /// Unlisted reviewer preview of Matins (`/preview/matins` and `/preview/matins/{date}`).
-    /// Kept out of `HOUR_NAMES`, navigation, sitemap, robots, service worker, and usage beacons
-    /// until review finishes.
+    /// Both full Matins and its devotional readings stay inside the unlisted preview.
     pub fn matins_preview(&self, req: &Req) -> Response<Body> {
         let path = req.path.trim_matches('/');
         let parts: Vec<&str> = path.split('/').collect();
-        let date_str = match parts.as_slice() {
-            ["preview", "matins"] => "",
-            ["preview", "matins", date] => *date,
+        let (date_str, view) = match parts.as_slice() {
+            ["preview", "matins"] => ("", HourView::MatinsPreview),
+            ["preview", "matins", "lessons"] => ("", HourView::MatinsLessons),
+            ["preview", "matins", "lessons", date] => (*date, HourView::MatinsLessons),
+            ["preview", "matins", date] => (*date, HourView::MatinsPreview),
             _ => return self.not_found_page(req),
         };
-        let mut resp = self.render_hour(req, "matins", date_str, true);
+        let mut resp = self.render_hour(req, "matins", date_str, view);
         set(&mut resp, header::HeaderName::from_static("x-robots-tag"), "noindex, nofollow");
         // Kept out of every cache, the service worker's included (sw.js skips /preview/ too).
         set(&mut resp, header::CACHE_CONTROL, "no-store");
@@ -479,10 +502,13 @@ impl Server {
         if !HOUR_NAMES.contains(&hour_name) {
             return self.not_found_page(req);
         }
-        self.render_hour(req, hour_name, date_str, false)
+        self.render_hour(req, hour_name, date_str, HourView::Published)
     }
 
-    fn render_hour(&self, req: &Req, hour_name: &str, date_str: &str, preview: bool) -> Response<Body> {
+    fn render_hour(&self, req: &Req, hour_name: &str, date_str: &str, view: HourView) -> Response<Body> {
+        let preview = view != HourView::Published;
+        let matins_lessons = view == HourView::MatinsLessons;
+        let preview_name = if matins_lessons { "matins/lessons" } else { hour_name };
         let dated = !date_str.is_empty() || !req.query.get("date").is_empty();
         let loc = self.user_location(req);
         let (date, date_str) = if date_str.is_empty() {
@@ -514,7 +540,12 @@ impl Server {
             return self.error_page(req, StatusCode::BAD_REQUEST, "That date is outside the supported range.");
         };
         let compose = |form, martyrology| {
-            self.engine.compose_hour_with_options(hour_name, day, &entry.moveable, &ComposeOptions { form, martyrology })
+            self.engine.compose_hour_with_options(hour_name, day, &entry.moveable, &ComposeOptions { form, martyrology }).map(|mut h| {
+                if matins_lessons {
+                    retain_matins_readings(&mut h);
+                }
+                h
+            })
         };
         let hour = match compose(PrayerForm::Private, false) {
             Ok(h) => h,
@@ -547,9 +578,9 @@ impl Server {
         } else {
             adjacent_hours(hour_name, &date_str, &date_slug(date.add_days(1)))
         };
-        let link_for = |d: &str| if preview { preview_hour_link(hour_name, d) } else { hour_link(hour_name, d) };
+        let link_for = |d: &str| if preview { preview_hour_link(preview_name, d) } else { hour_link(hour_name, d) };
         // A report names the page the reader is on, the unlisted preview's path included.
-        let preview_path = format!("preview/{hour_name}");
+        let preview_path = format!("preview/{preview_name}");
         let report_path = if preview { preview_path.as_str() } else { hour_name };
         let today_slug = date_slug(now_in(&loc).0);
         let offered = presentation::offered_years(Server::local_year());
@@ -590,7 +621,13 @@ impl Server {
             prayers_open: presentation::prayers_open_by_default(hour_name),
             date_str: long_date(date),
             date_slug: date_str.clone(),
-            date_jump_action: if preview { preview_hour_link(hour_name, "") } else { String::new() },
+            date_jump_action: if preview { preview_hour_link(preview_name, "") } else { String::new() },
+            matins_lessons,
+            matins_view_link: match view {
+                HourView::MatinsPreview => preview_hour_link("matins/lessons", &date_str),
+                HourView::MatinsLessons => preview_hour_link("matins", &date_str),
+                HourView::Published => String::new(),
+            },
             preview_notice: if preview { "Preview — Matins is under review and unlisted.".into() } else { String::new() },
             prev_link: link_for(&date_slug(date.add_days(-1))),
             next_link: link_for(&date_slug(date.add_days(1))),
@@ -606,7 +643,11 @@ impl Server {
                 feast_href: if hour.feast.is_empty() {
                     String::new()
                 } else {
-                    let from = if preview { format!("preview-{hour_name}-{date_str}") } else { format!("{hour_name}-{date_str}") };
+                    let from = match view {
+                        HourView::Published => format!("{hour_name}-{date_str}"),
+                        HourView::MatinsPreview => format!("preview-matins-{date_str}"),
+                        HourView::MatinsLessons => format!("preview-matins-lessons-{date_str}"),
+                    };
                     feast_href(self.cache.feasts(), "", &hour.feast, date, &from)
                 },
                 feast: hour.feast.clone(),
