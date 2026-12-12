@@ -566,6 +566,33 @@ test("the light moves from Sext to None on an open home, and settles as a fresh 
   await expect(page.locator(".pray-now-gloss")).toHaveText("Afternoon prayer");
 });
 
+test("a Compline prayed ahead waits for the invitation to change before marking it and darkening Apse", { tag: "@webkit" }, async ({ page }) => {
+  await holdTheLight(page);
+  await page.clock.pauseAt(new Date("2026-10-07T19:59:58-04:00"));
+  await page.addInitScript(() => localStorage.setItem("office-prayed", JSON.stringify({ "2026-10-07": ["compline"] })));
+  await openDatedPage(page, "/?date=2026-10-07", "dark");
+  const invitation = page.locator(".pray-now");
+  const label = invitation.locator(".pray-now-label");
+  await expect(page.locator('.home-hour-link[data-hour="compline"]')).toHaveClass(/is-prayed/);
+  await expect(label).toHaveText("Pray Vespers");
+  await expect(page.locator("html")).not.toHaveAttribute("data-after-compline", "");
+
+  await page.clock.runFor(3000);
+  await page.clock.resume();
+  await lightAt(page, 300);
+  await expect(invitation).toHaveAttribute("href", "/compline/2026-10-07");
+  // Another tab's storage update must also respect the words still on screen.
+  await page.evaluate(() => window.dispatchEvent(new StorageEvent("storage", { key: "office-prayed" })));
+  await expect(label).toHaveText("Pray Vespers");
+  await expect(invitation).not.toHaveClass(/is-prayed/);
+  await expect(page.locator("html")).not.toHaveAttribute("data-after-compline", "");
+
+  await lightAt(page, 700);
+  await expect(label).toContainText("Pray Compline");
+  await expect(label.locator(".pray-now-prayed .sr-only")).toHaveText("Prayed");
+  await expect(page.locator("html")).toHaveAttribute("data-after-compline", "");
+});
+
 // A wide screen shows the invitation's gloss only on an eve (#959): as the
 // light brings First Vespers in, the gloss comes with the words, dipped from
 // the start of the pass, not set at full ink at the seat.
@@ -1547,6 +1574,7 @@ for (const size of ["small", "default", "large"]) {
 // set: not the server's hour, corrected once the deferred script runs.
 test("home marks the device's hour before its script runs", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-03-15T10:00:00-04:00"));
+  await page.addInitScript(() => localStorage.setItem("office-prayed", JSON.stringify({ "2026-03-15": ["compline"] })));
   let release;
   const ready = new Promise((resolve) => { release = resolve; });
   await page.route("**/static/app.js*", async (route) => { await ready; await route.continue(); });
@@ -1558,6 +1586,8 @@ test("home marks the device's hour before its script runs", async ({ page }) => 
   await expect(page.locator(".pray-now-gloss")).toBeVisible();
   await expect(page.locator('.home-hour-link[aria-current="time"]')).toHaveAttribute("data-hour", "terce");
   await expect(page.locator(".home-hour-link.is-current")).toHaveCount(1);
+  // A future Compline mark must not darken even the first paint at Terce.
+  await expect(page.locator("html")).not.toHaveAttribute("data-after-compline", "");
   release();
   await page.waitForLoadState("load");
   await expect(page.locator(".pray-now-label")).toHaveText("Pray Terce");
@@ -1884,4 +1914,250 @@ test("a pressed row takes the pool of light and bare words dim", { tag: "@webkit
   expect(await row.evaluate((el) => getComputedStyle(el, "::after").opacity)).toBe("1");
   // The rail runs the row's height inside its rule (it grows there over 120ms).
   await expect.poll(() => row.evaluate((el) => Math.abs(parseFloat(getComputedStyle(el, "::before").height) - el.clientHeight))).toBeLessThan(0.5);
+});
+
+// Rose Sundays (Gaudete, Laetare, #1106): warm rose-tinted plaster beneath Nave's
+// arch and a faint rose light beneath Apse's vault, without touching neighboring
+// days or ordinary violet Sundays and keeping AA text contrast on crowded days.
+test("home tints the plaster on Gaudete and Laetare Sundays in Nave and Apse without hurting contrast", { tag: "@webkit" }, async ({ page }) => {
+  const sample = async (date, theme, width) => {
+    await page.setViewportSize({ width, height: width > 700 ? 900 : 844 });
+    const tz = date.startsWith("2026-12") ? "-05:00" : "-04:00";
+    await page.clock.setFixedTime(new Date(`${date}T10:00:00${tz}`));
+    await openDatedPage(page, `/?date=${date}`, theme);
+    return page.evaluate(() => {
+      const hero = document.querySelector(".home-hero");
+      const heroStyle = getComputedStyle(hero);
+      const bodyStyle = getComputedStyle(document.body);
+      const rgb = (color) => {
+        const ctx = document.createElement("canvas").getContext("2d");
+        ctx.fillStyle = color;
+        const m = ctx.fillStyle.match(/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
+        if (!m) throw new Error(`Expected opaque hex color from ${JSON.stringify(color)}, got ${JSON.stringify(ctx.fillStyle)}`);
+        return [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)];
+      };
+      const lum = ([r, g, b]) => {
+        const lin = (c) => {
+          const s = c / 255;
+          return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+        };
+        return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+      };
+      const ratio = (fg, bg) => {
+        const l1 = lum(fg), l2 = lum(bg);
+        return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      };
+      const colorOf = (sel) => {
+        const el = document.querySelector(sel);
+        if (!el) return null;
+        const m = getComputedStyle(el).color.match(/\d+/g);
+        return m ? m.slice(0, 3).map(Number) : null;
+      };
+      const isDark =
+        document.documentElement.getAttribute("data-theme") === "dark" ||
+        (document.documentElement.getAttribute("data-theme") !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      const bgToken = isDark
+        ? heroStyle.getPropertyValue("--sky-low").trim()
+        : heroStyle.getPropertyValue("--niche-ground").trim() || heroStyle.getPropertyValue("--surface").trim();
+      const bg = rgb(bgToken);
+      return {
+        isRose: hero.classList.contains("day-color-rose"),
+        nicheGround: heroStyle.getPropertyValue("--niche-ground").trim(),
+        nicheWarm: heroStyle.getPropertyValue("--niche-warm").trim(),
+        panelGlow: heroStyle.getPropertyValue("--panel-glow").trim(),
+        nicheNightGlow: heroStyle.getPropertyValue("--niche-night-glow").trim(),
+        sky: heroStyle.getPropertyValue("--sky").trim(),
+        skyLow: heroStyle.getPropertyValue("--sky-low").trim(),
+        chapelPool: bodyStyle.getPropertyValue("--chapel-pool").trim(),
+        contrasts: {
+          date: ratio(colorOf(".home h1"), bg),
+          weekday: ratio(colorOf(".home-date-weekday"), bg),
+          feast: ratio(colorOf(".home .feast"), bg),
+          octave: colorOf(".home .octave-note") ? ratio(colorOf(".home .octave-note"), bg) : null,
+          fast: colorOf(".home .penitential-badge") ? ratio(colorOf(".home .penitential-badge"), bg) : null,
+          also: colorOf(".home .commemorations-label") ? ratio(colorOf(".home .commemorations-label"), bg) : null,
+        },
+      };
+    });
+  };
+
+  // Nave: phone and wide desktop.
+  for (const width of [390, 1280]) {
+    const gaudete = await sample("2026-12-13", "light", width);
+    const laetare = await sample("2026-03-22", "light", width);
+    const saturday = await sample("2026-12-12", "light", width);
+    const advent2 = await sample("2026-12-06", "light", width);
+    const lent3 = await sample("2026-03-15", "light", width);
+    expect(gaudete.isRose).toBe(true);
+    expect(laetare.isRose).toBe(true);
+    expect(saturday.isRose).toBe(false);
+    expect(advent2.isRose).toBe(false);
+    expect(lent3.isRose).toBe(false);
+    expect(gaudete.nicheGround).toBe("#f7eae1");
+    expect(laetare.nicheGround).toBe("#f7eae1");
+    expect(saturday.nicheGround).toBe("");
+    expect(advent2.nicheGround).toBe("");
+    expect(gaudete.nicheWarm).not.toBe(advent2.nicheWarm);
+    expect(gaudete.chapelPool).not.toBe(advent2.chapelPool);
+    for (const [dayName, data] of [["Gaudete", gaudete], ["Laetare", laetare]]) {
+      for (const [label, c] of Object.entries(data.contrasts)) {
+        if (c !== null) expect(c, `Nave ${width}px ${dayName} ${label}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  }
+
+  // Apse: phone and wide desktop.
+  for (const width of [390, 1280]) {
+    const gaudete = await sample("2026-12-13", "dark", width);
+    const laetare = await sample("2026-03-22", "dark", width);
+    const advent2 = await sample("2026-12-06", "dark", width);
+    expect(gaudete.skyLow).toBe("#443b45");
+    expect(laetare.skyLow).toBe("#443b45");
+    expect(advent2.skyLow).toBe("#2f474d");
+    expect(gaudete.panelGlow).not.toBe(advent2.panelGlow);
+    expect(gaudete.nicheNightGlow).not.toBe("");
+    expect(gaudete.chapelPool).not.toBe(advent2.chapelPool);
+    for (const [dayName, data] of [["Gaudete", gaudete], ["Laetare", laetare]]) {
+      for (const [label, c] of Object.entries(data.contrasts)) {
+        if (c !== null) expect(c, `Apse ${width}px ${dayName} ${label}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  }
+
+  // Device dark scheme under Default theme exercises the @media (prefers-color-scheme: dark) rules.
+  await page.emulateMedia({ colorScheme: "dark" });
+  const defaultDarkGaudete = await sample("2026-12-13", "default", 390);
+  expect(defaultDarkGaudete.skyLow).toBe("#443b45");
+  await page.emulateMedia({ colorScheme: "light" });
+});
+
+// Apse after Compline (#1110): once Compline is marked prayed, Apse on Home settles
+// into a deeper blue for the rest of that night (including 00:00–01:59 across
+// midnight) and restores its usual light at 02:00 Lauds. Merely opening Compline
+// changes nothing; stars stay clear; Nave, Triduum, and unrelated dates keep their rules.
+test("Apse settles into a deeper blue after Compline until Lauds and leaves Nave and other days alone", { tag: "@webkit" }, async ({ page }) => {
+  const readState = () =>
+    page.evaluate(() => {
+      const root = getComputedStyle(document.documentElement);
+      const hero = document.querySelector(".home-hero");
+      const heroStyle = getComputedStyle(hero);
+      const stars = document.querySelector(".home-stars");
+      const darkMeta = document.querySelector('meta[name="theme-color"][media*="dark"]');
+      return {
+        settled: document.documentElement.hasAttribute("data-after-compline"),
+        bg: root.getPropertyValue("--bg").trim(),
+        sky: heroStyle.getPropertyValue("--sky").trim(),
+        skyLow: heroStyle.getPropertyValue("--sky-low").trim(),
+        archGround: heroStyle.getPropertyValue("--arch-ground").trim(),
+        tabletWash: heroStyle.getPropertyValue("--tablet-wash").trim(),
+        chapelPool: getComputedStyle(document.body).getPropertyValue("--chapel-pool").trim(),
+        themeColorDark: darkMeta ? darkMeta.getAttribute("content") : null,
+        starsDisplay: stars ? getComputedStyle(stars).display : null,
+        starsOpacity: stars ? parseFloat(getComputedStyle(stars).opacity) : null,
+        hourLinks: document.querySelectorAll(".home-hour-link[href]").length,
+      };
+    });
+
+  // Opening Compline without praying it leaves Home unchanged.
+  await page.clock.install({ time: new Date("2026-10-07T21:00:00-04:00") });
+  await openDatedPage(page, "/compline/2026-10-07", "dark");
+  await openDatedPage(page, "/?date=2026-10-07", "dark");
+  const before = await readState();
+  expect(before.settled).toBe(false);
+  expect(before.bg).toBe("#121c28");
+  expect(before.skyLow).toBe("#2f474d");
+  expect(before.archGround).toBe("#192436");
+  expect(before.themeColorDark).toBe("#121c28");
+
+  // Once Compline is marked prayed, Apse settles on phone and desktop while keeping stars clear and every hour reachable.
+  await page.evaluate(() => localStorage.setItem("office-prayed", JSON.stringify({ "2026-10-07": ["compline"] })));
+  await page.reload();
+  await expect(page.locator(".home-stars")).toHaveCount(1);
+  const after = await readState();
+  expect(after.settled).toBe(true);
+  expect(after.bg).toBe("#0d1522");
+  expect(after.sky).toBe("#172536");
+  expect(after.skyLow).toBe("#1e3142");
+  expect(after.archGround).toBe("#131d2d");
+  expect(after.themeColorDark).toBe("#0d1522");
+  expect(after.starsDisplay).not.toBe("none");
+  expect(after.starsOpacity).toBeGreaterThan(0);
+  expect(after.hourLinks).toBe(7);
+
+  // Desktop wide layout also settles its chapel pool and plaster.
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const afterDesk = await readState();
+  expect(afterDesk.settled).toBe(true);
+  expect(afterDesk.chapelPool).not.toBe(before.chapelPool);
+  await page.setViewportSize({ width: 390, height: 844 });
+
+  // Default theme with dark OS scheme also settles via @media (prefers-color-scheme: dark).
+  await page.emulateMedia({ colorScheme: "dark" });
+  await openDatedPage(page, "/?date=2026-10-07", "default");
+  const defaultDark = await readState();
+  expect(defaultDark.settled).toBe(true);
+  expect(defaultDark.bg).toBe("#0d1522");
+  expect(defaultDark.skyLow).toBe("#1e3142");
+  expect(defaultDark.themeColorDark).toBe("#0d1522");
+  await page.emulateMedia({ colorScheme: "light" });
+
+  // Unrelated calendar dates are untouched even on a settled night.
+  await openDatedPage(page, "/?date=2026-10-06", "dark");
+  expect((await readState()).settled).toBe(false);
+  await openDatedPage(page, "/?date=2026-10-09", "dark");
+  expect((await readState()).settled).toBe(false);
+
+  // Nave is untouched even when Compline has been prayed.
+  await openDatedPage(page, "/?date=2026-10-07", "dark");
+  await choosePreference(page, "Nave");
+  // The theme changes after the wall fades, which can outlast the menu closing.
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  const naveAfter = await readState();
+  expect(naveAfter.bg).toBe("#faf3e9");
+  expect(naveAfter.archGround).toBe("#f6eddf");
+  expect(naveAfter.themeColorDark).toBe("#faf3e9");
+  await choosePreference(page, "Apse");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  expect((await readState()).bg).toBe("#0d1522");
+
+  // Across midnight (00:30): both the new calendar day's home and yesterday's tab stay settled.
+  await page.clock.setSystemTime(new Date("2026-10-08T00:30:00-04:00"));
+  await openDatedPage(page, "/?date=2026-10-08", "dark");
+  expect((await readState()).settled).toBe(true);
+  await openDatedPage(page, "/?date=2026-10-07", "dark");
+  expect((await readState()).settled).toBe(true);
+
+  // Lauds restores the usual light even if the reader has already prayed both days' Compline.
+  await page.evaluate(() => localStorage.setItem("office-prayed", JSON.stringify({
+    "2026-10-07": ["compline"], "2026-10-08": ["compline"],
+  })));
+  await page.clock.setSystemTime(new Date("2026-10-08T01:59:00-04:00"));
+  await openDatedPage(page, "/?date=2026-10-08", "dark");
+  expect((await readState()).settled).toBe(true);
+  await page.clock.fastForward("02:00");
+  await expect(page.locator(".pray-now-label")).toHaveText("Pray Lauds");
+  await expect(page.locator('.home-hour-link[data-hour="compline"]')).toHaveClass(/is-prayed/);
+  await expect.poll(async () => (await readState()).settled).toBe(false);
+  expect((await readState()).bg).toBe("#121c28");
+  expect((await readState()).skyLow).toBe("#2f474d");
+  expect((await readState()).themeColorDark).toBe("#121c28");
+
+  // Triduum (Good Friday) keeps stars hidden and tablet wash transparent while settling the night.
+  await page.clock.setSystemTime(new Date("2026-04-10T21:00:00-04:00"));
+  await page.evaluate(() => localStorage.setItem("office-prayed", JSON.stringify({ "2026-04-10": ["compline"] })));
+  await openDatedPage(page, "/?date=2026-04-10", "dark");
+  await expect(page.locator(".home-stars")).toHaveCount(1);
+  const triduum = await readState();
+  expect(triduum.settled).toBe(true);
+  expect(triduum.bg).toBe("#0d1522");
+  expect(triduum.starsDisplay).toBe("none");
+  expect(triduum.tabletWash).toBe("transparent");
+
+  // Rose Sunday + after Compline combines the settled night with a softened rose horizon.
+  await page.clock.setSystemTime(new Date("2026-12-13T21:00:00-05:00"));
+  await page.evaluate(() => localStorage.setItem("office-prayed", JSON.stringify({ "2026-12-13": ["compline"] })));
+  await openDatedPage(page, "/?date=2026-12-13", "dark");
+  const roseNight = await readState();
+  expect(roseNight.settled).toBe(true);
+  expect(roseNight.skyLow).toBe("#302a3b");
 });

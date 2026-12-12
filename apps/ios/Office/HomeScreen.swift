@@ -39,6 +39,7 @@ struct HomePage: View {
 struct HomeScreen: View {
     let view: HomeView
     let date: CivilDate
+    @EnvironmentObject private var model: AppModel
     @Environment(\.palette) private var p
     @Environment(\.metrics) private var m
     @Environment(\.wide) private var wide
@@ -49,11 +50,13 @@ struct HomeScreen: View {
     @State private var crownFrames = CrownFrames()
 
     var body: some View {
-        let p = self.p.seasoned(view.ornament)
+        let rose = view.color == "rose"
+        let settled = self.p.dark && (view.complineNightDate.map { model.hoursPrayed(on: $0).contains("compline") } ?? false)
+        let p = self.p.seasoned(view.ornament).settled(settled)
         let o = Ornament.of(p, season: view.ornament)
         GeometryReader { geo in
             let screen = geo.size.width
-            let niche = wide ? NicheTokens.of(p) : nil
+            let niche = wide ? NicheTokens.of(p, rose: rose, settled: settled) : nil
             ZStack(alignment: .top) {
                 // The wall's one field, fixed to the screen and phased from its top: by night the
                 // vault, clearing the header and thinning toward the foot; by day the powdering,
@@ -70,6 +73,8 @@ struct HomeScreen: View {
                     }
                     .ignoresSafeArea()
                 }
+                // After Compline, Apse's wall settles into a deeper night blue over its baked limewash.
+                if settled { settledApseWallVeil.ignoresSafeArea() }
                 // A wide screen sets the frontispiece in a niche, and lights the room toward it.
                 if let niche { ChapelLight(t: niche, niche: nicheFrame).ignoresSafeArea() }
                 ScrollViewReader { scroll in
@@ -93,7 +98,7 @@ struct HomeScreen: View {
                             VStack(spacing: 0) {
                                 SiteHeader().crownInk("r-header")
                                 Spacer(minLength: 0)
-                                Frontispiece(view: view, date: date, tier: HomeTier(screen: screen / m.layout, tall: tall / m.layout, card: layout.card, dyn: m.type / m.layout, wide: layout, heavy: heavy), niche: niche, frames: crownFrames)
+                                Frontispiece(view: view, date: date, tier: HomeTier(screen: screen / m.layout, tall: tall / m.layout, card: layout.card, dyn: m.type / m.layout, wide: layout, heavy: heavy), niche: niche, frames: crownFrames, rose: rose, settled: settled)
                                     .background(GeometryReader { card in
                                         Color.clear.preference(key: NicheFrameKey.self, value: card.frame(in: .global))
                                     })
@@ -118,7 +123,7 @@ struct HomeScreen: View {
                         let card = min(m.px(576), screen - 2 * m.px(gutter))
                         PhoneHome(height: tall, foot: m.px(gutter)) {
                             SiteHeader().crownInk("r-header")
-                            Frontispiece(view: view, date: date, tier: HomeTier(screen: screen / m.layout, tall: tall / m.layout, card: card / m.layout, dyn: m.type / m.layout), niche: nil, frames: crownFrames)
+                            Frontispiece(view: view, date: date, tier: HomeTier(screen: screen / m.layout, tall: tall / m.layout, card: card / m.layout, dyn: m.type / m.layout), niche: nil, frames: crownFrames, rose: rose, settled: settled)
                                 .frame(maxWidth: m.px(576))
                                 .padding(.horizontal, m.px(gutter))
                                 .padding(.top, m.px(13.6))
@@ -504,6 +509,8 @@ private struct Frontispiece: View {
     let niche: NicheTokens?
     /// Where home's parts stand, for the crown's play.
     let frames: CrownFrames
+    var rose: Bool = false
+    var settled: Bool = false
     @EnvironmentObject private var model: AppModel
     @ObservedObject private var crownPlayer = CrownPlayer.shared
     @Environment(\.palette) private var p
@@ -521,7 +528,7 @@ private struct Frontispiece: View {
 
     /// By night the head is the apse's sky (the web's `.home-sky`), a phone's and the niche's alike.
     private var night: Bool { p.dark }
-    private var home: HomeInk { HomeInk.of(p) }
+    private var home: HomeInk { HomeInk.of(p, rose: rose, settled: settled) }
     /// The day's red work and muted ink, lifted on the sky to keep their contrast.
     private var rubric: Color { night ? home.skyRubric : p.rubric }
     private var muted: Color { night ? home.skyMuted : p.muted }
@@ -854,12 +861,12 @@ private struct Frontispiece: View {
                 // The niche by day: a lancet cut into the wall, its depth told by light on the
                 // reveal, the day's colour one fillet at the back wall's edge. By night it is the
                 // phone's panel, slate course and sky.
-                Niche(arch: tier.arch, t: niche, fillet: mix(day, niche.revealMid, 0.78))
+                Niche(arch: tier.arch, t: niche, fillet: mix(day, niche.revealMid, 0.78), rose: rose)
             } else {
                 // The panel: the day's colour a little toward the frame as a ring at its edge, so
                 // a red or green day edges the head without outshouting the cross; by night the
                 // slate course's outer ring in shade, round the sky.
-                Panel(arch: tier.arch, ring: night ? home.skyRim : mix(day, frame, 0.7), frame: frame)
+                Panel(arch: tier.arch, ring: night ? home.skyRim : mix(day, frame, 0.7), frame: frame, rose: rose, settled: settled)
             }
         }
     }

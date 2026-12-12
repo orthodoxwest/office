@@ -75,8 +75,40 @@ val LeafMatteLo = Color(0xFF7D6248)
 /** `--leaf-shadow`: the darker leaf a gilt edge falls to. */
 val LeafShadow = Color(0xFF8A6A22)
 
-fun homeInk(p: Palette): HomeInk = if (p.dark) {
-    HomeInk(tabletWash = Color(132, 160, 204).copy(alpha = 0.12f), nowPool = Color(140, 170, 216).copy(alpha = 0.24f), nowGloss = Color(0xFFC3CCD8), todayWash = Color(132, 160, 204).copy(alpha = 0.11f))
+/** Rose Sundays (Gaudete, Laetare): warm rose-limewash plaster ground (`--niche-ground`) and its
+ *  veil over the baked Nave panel (`panel_nave.jpg`, mean `#F6EDDF` -> `#F7EAE1`). */
+val RosePanelGround = Color(0xFFF7EAE1)
+internal val RosePanelVeil = Color(255, 192, 252).copy(alpha = 0.06f)
+val RosePanelGlow = Color(214, 128, 152).copy(alpha = 0.045f)
+/** Apse on Rose Sundays: rose light beneath the vault (`--panel-glow`, half over baked plaster). */
+val RoseApseGlow = Color(204, 144, 170).copy(alpha = 0.18f)
+
+/** Apse after Compline: deeper night blue wall (`--bg`), panel (`--arch-ground`), stone course,
+ *  and softened plaster veils over `plaster_apse.jpg` (`#121C28` -> `#0D1522`) and `panel_apse.jpg`
+ *  (`#192436` -> `#131D2D`). */
+val SettledApseBg = Color(0xFF0D1522)
+internal val SettledApseWallVeil = Color(3, 8, 22).copy(alpha = 0.34f)
+val SettledApseGround = Color(0xFF131D2D)
+internal val SettledApsePanelVeil = Color(7, 15, 28).copy(alpha = 0.34f)
+val SettledApseStoneHi = Color(0xFF2B384E)
+val SettledApseStoneLo = Color(0xFF1E2A3C)
+val SettledApseGlow = Color(116, 148, 200).copy(alpha = 0.08f)
+val SettledRoseApseGlow = Color(168, 120, 152).copy(alpha = 0.08f)
+val SettledApseEdge = Color(164, 188, 224).copy(alpha = 0.08f)
+
+fun homeInk(p: Palette, rose: Boolean = false, settled: Boolean = false): HomeInk = if (p.dark) {
+    val base = HomeInk(
+        tabletWash = if (settled) Color(112, 142, 194).copy(alpha = 0.1f) else Color(132, 160, 204).copy(alpha = 0.12f),
+        nowPool = if (settled) Color(124, 156, 208).copy(alpha = 0.22f) else Color(140, 170, 216).copy(alpha = 0.24f),
+        nowGloss = Color(0xFFC3CCD8),
+        todayWash = Color(132, 160, 204).copy(alpha = 0.11f),
+    )
+    when {
+        settled && rose -> base.copy(skyDeep = Color(0xFF0F1826), sky = Color(0xFF192536), skyLow = Color(0xFF302A3B), skyRim = Color(0xFF080D16))
+        settled -> base.copy(skyDeep = Color(0xFF0F1826), sky = Color(0xFF172536), skyLow = Color(0xFF1E3142), skyRim = Color(0xFF080D16))
+        rose -> base.copy(sky = Color(0xFF263340), skyLow = Color(0xFF443B45))
+        else -> base
+    }
 } else {
     HomeInk(tabletWash = Ochre.copy(alpha = 0.19f), nowPool = Ochre.copy(alpha = 0.34f), nowGloss = mix(p.text, p.muted, 0.55f), todayWash = Ochre.copy(alpha = 0.12f))
 }

@@ -31,6 +31,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -454,6 +455,15 @@ fun OfficeApp(
         LaunchedEffect(wide) { overlay = Overlay.NONE }
         CompositionLocalProvider(LocalWide provides wide, LocalPrefs provides Prefs(theme, onTheme, textSize, onTextSize)) {
             PlasterWall()
+            // After Compline, Apse's wall settles into a deeper night blue full-bleed under the side bars too.
+            val context = LocalContext.current
+            val homeView = (screen.targetState?.content as? Content.Home)?.view
+            val settledWall = LocalPalette.current.dark && remember(homeView?.complineNightDate, Prayed.version) {
+                homeView?.complineNightDate?.let {
+                    "compline" in Prayed.hours(context, LocalDate.of(it.year, it.month, it.day))
+                } == true
+            }
+            if (settledWall) Box(Modifier.fillMaxSize().background(SettledApseWallVeil))
             // The wall runs under the bars; the page keeps clear of them at the sides (the screens
             // take the top and bottom themselves, so their backgrounds run under the bars).
             val direction = LocalLayoutDirection.current

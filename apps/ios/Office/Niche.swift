@@ -29,26 +29,33 @@ struct NicheTokens {
     var arrisShade = Color(rgb: 96, 66, 44, 0.34)
     var cast = Color(rgb: 84, 52, 30, 0.3)
 
-    static func of(_ p: Palette) -> NicheTokens {
+    static func of(_ p: Palette, rose: Bool = false, settled: Bool = false) -> NicheTokens {
         if !p.dark {
             return NicheTokens(
                 recess: Color(rgb: 70, 40, 20, 0.2),
                 sheen: Color(rgb: 255, 255, 255, 0.14),
-                warm: Color(rgb: 232, 176, 84, 0.2),
+                warm: rose ? Color(rgb: 230, 160, 156, 0.2) : Color(rgb: 232, 176, 84, 0.2),
                 clear: nil,
-                pool: Color(rgb: 240, 188, 96, 0.2),
+                pool: rose ? Color(rgb: 234, 168, 164, 0.2) : Color(rgb: 240, 188, 96, 0.2),
                 shade: Color(rgb: 88, 60, 38, 0.36),
                 beam: Color(rgb: 255, 251, 238, 0.62)
             )
         }
+        let pool: Color = settled && rose
+            ? Color(rgb: 166, 118, 144, 0.045)
+            : settled
+            ? Color(rgb: 126, 154, 198, 0.045)
+            : rose
+            ? Color(rgb: 206, 142, 164, 0.085)
+            : Color(rgb: 214, 168, 90, 0.08)
         return NicheTokens(
             recess: Color(rgb: 0, 0, 0, 0.42),
             sheen: .clear,
             warm: Color(rgb: 208, 176, 106, 0.09),
             clear: p.bg,
-            pool: Color(rgb: 214, 168, 90, 0.08),
-            shade: Color(rgb: 3, 7, 12, 0.62),
-            beam: Color(rgb: 200, 214, 234, 0.08)
+            pool: pool,
+            shade: settled ? Color(rgb: 2, 6, 13, 0.72) : Color(rgb: 3, 7, 12, 0.62),
+            beam: settled ? Color(rgb: 156, 180, 216, 0.035) : Color(rgb: 200, 214, 234, 0.08)
         )
     }
 }
@@ -192,6 +199,7 @@ struct Niche: View {
     let arch: Arch
     let t: NicheTokens
     let fillet: Color
+    var rose: Bool = false
     @Environment(\.palette) private var p
     @Environment(\.metrics) private var m
 
@@ -227,7 +235,7 @@ struct Niche: View {
             }
             ctx.fill(card.shape(m.px(1.5)), with: .color(fillet))
             let face = card.shape(0)
-            ctx.fill(face, with: .color(p.surface))
+            ctx.fill(face, with: .color(rose ? rosePanelGround : p.surface))
             ctx.drawLayer { inside in
                 inside.clip(to: face)
                 // The plaster, cover-fitted, then the warm pool under the head and the sheen falling
@@ -238,6 +246,7 @@ struct Niche: View {
                     let fitted = CGSize(width: image.size.width * scale, height: image.size.height * scale)
                     inside.draw(image, in: CGRect(origin: CGPoint(x: o.x + (w - fitted.width) / 2, y: o.y), size: fitted))
                 }
+                if rose { inside.fill(face, with: .color(rosePanelVeil)) }
                 let top = o.y - 2 * rem
                 let height = h + 2 * rem
                 let rx = w * 0.7, ry = height * 0.5
@@ -309,6 +318,8 @@ struct Panel: View {
     let arch: Arch
     let ring: Color
     let frame: Color
+    var rose: Bool = false
+    var settled: Bool = false
     @Environment(\.palette) private var p
 
     var body: some View {
@@ -325,7 +336,7 @@ struct Panel: View {
                 blurred(ctx, card.shape(1.5, dy: 0.5 * rem), .black.opacity(0.7), spread * rem)
                 blurred(ctx, outer, p.bg, 0.35 * rem)
             } else {
-                // drop-shadow(0 0 0.5rem bg) drop-shadow(0 0 0.75rem bg): the second blurs the
+                // drop-shadow(0 0 0.5rem bg) drop-shadow(0 0.75rem bg): the second blurs the
                 // first again, so it reaches as far as the two in quadrature.
                 let spread: CGFloat = (0.5 * 0.5 + 0.75 * 0.75).squareRoot()
                 blurred(ctx, outer, p.bg, spread * rem)
@@ -337,14 +348,15 @@ struct Panel: View {
                 // --arch-stone: the slate course, lit from above, from the courses' top (2rem
                 // above the point) to the springing, and level below it.
                 let top = card.origin.y - 2 * rem
-                let stone = Gradient(colors: [Color(rgb: 58, 72, 94, 1), Color(rgb: 42, 54, 72, 1)])
+                let stone = Gradient(colors: settled ? [settledApseStoneHi, settledApseStoneLo] : [Color(rgb: 58, 72, 94, 1), Color(rgb: 42, 54, 72, 1)])
                 ctx.fill(card.shape(0), with: .linearGradient(stone, startPoint: CGPoint(x: 0, y: top), endPoint: CGPoint(x: 0, y: card.spring)))
             } else {
                 ctx.fill(card.shape(0), with: .color(frame))
             }
             let inset: CGFloat = p.dark ? -5 : -1
             let face = card.shape(inset)
-            ctx.fill(face, with: .color(p.surface))
+            let ground: Color = p.dark && settled ? settledApseGround : !p.dark && rose ? rosePanelGround : p.surface
+            ctx.fill(face, with: .color(ground))
             ctx.drawLayer { inside in
                 inside.clip(to: face)
                 // The plaster under the day's words, cover-fitted to the panel as the web's `.home-arch-fill`.
@@ -356,6 +368,7 @@ struct Panel: View {
                     inside.draw(image, in: CGRect(origin: at, size: fitted))
                 }
                 if p.dark {
+                    if settled { inside.fill(face, with: .color(settledApsePanelVeil)) }
                     // --panel-glow: moonlight under the cross, radii the panel's width and 1.06
                     // of it, centred 0.39 of it below the courses' top (2rem above the point).
                     // The web lays it under the plaster and veils both by half; laid over the
@@ -366,15 +379,34 @@ struct Panel: View {
                     var glow = inside
                     glow.translateBy(x: center.x, y: center.y)
                     glow.scaleBy(x: 1, y: 1.06)
-                    let moon = Gradient(colors: [Color(rgb: 150, 178, 220, 0.1), Color(rgb: 150, 178, 220, 0)])
+                    let glowColor: Color = settled && rose
+                        ? settledRoseApseGlow.opacity(0.5)
+                        : settled
+                        ? settledApseGlow.opacity(0.5)
+                        : rose
+                        ? roseApseGlow.opacity(0.5)
+                        : Color(rgb: 150, 178, 220, 0.1)
+                    let moon = Gradient(colors: [glowColor, glowColor.opacity(0)])
                     glow.fill(Path(ellipseIn: CGRect(x: -w, y: -w, width: 2 * w, height: 2 * w)), with: .radialGradient(moon, center: .zero, startRadius: 0, endRadius: w))
                     // drop-shadow(0 1px 0 moonlit 14%) drop-shadow(0 0.25rem 1rem black 30%):
                     // the head's shade soft and wide, and over it the light under the head's edge.
                     // The course casts them from round the head only: the web paints it down the
                     // sides and foot on the panel, under no shade.
-                    blurred(inside, card.head(inset, dy: 0.25 * rem), .black.opacity(0.3), rem)
-                    inside.fill(card.head(inset, dy: 1), with: .color(Color(rgb: 200, 214, 234, 0.14)))
+                    blurred(inside, card.head(inset, dy: 0.25 * rem), .black.opacity(settled ? 0.36 : 0.3), rem)
+                    inside.fill(card.head(inset, dy: 1), with: .color(settled ? settledApseEdge : Color(rgb: 200, 214, 234, 0.14)))
                 } else {
+                    if rose {
+                        inside.fill(face, with: .color(rosePanelVeil))
+                        let w = card.size.width
+                        let rx = 0.92 * w
+                        let ry = 0.95 * w
+                        let center = CGPoint(x: card.origin.x + w / 2, y: card.origin.y + 0.32 * w - 2 * rem)
+                        var blush = inside
+                        blush.translateBy(x: center.x, y: center.y)
+                        blush.scaleBy(x: 1, y: ry / rx)
+                        let wash = Gradient(colors: [rosePanelGlow, rosePanelGlow.opacity(0)])
+                        blush.fill(Path(ellipseIn: CGRect(x: -rx, y: -rx, width: 2 * rx, height: 2 * rx)), with: .radialGradient(wash, center: .zero, startRadius: 0, endRadius: rx))
+                    }
                     // drop-shadow(0 0.3rem 0.4rem recess): the shade the head casts on the panel.
                     blurred(inside, card.outside(-1, dy: 0.3 * rem), NicheTokens.of(p).recess, 0.4 * rem, eoFill: true)
                     // drop-shadow(0 1px 0 white 45%): the light caught under the head's edge.
