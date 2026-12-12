@@ -1735,7 +1735,7 @@ test("Great O Antiphons illuminate O, open by touch and keyboard, reveal ERO CRA
     const letters = await note.locator(".gloss-acrostic-initial").allTextContents();
     expect(letters.join("")).toBe("EROCRAS");
     await expect(note.locator(".gloss-answer em")).toHaveText("Ero cras");
-    await expect(note.locator(".gloss-answer")).toContainText("“Tomorrow I shall be there.”");
+    await expect(note.locator(".gloss-answer")).toContainText("“Tomorrow I shall come.”");
     await expect(note.locator(".sr-only")).toContainText("E, R, O. C, R, A, S");
     // The note opens clear of the O and inside the viewport.
     const [t, n] = [await fullInitial.boundingBox(), await note.boundingBox()];

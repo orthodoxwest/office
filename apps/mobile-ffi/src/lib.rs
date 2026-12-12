@@ -2003,7 +2003,7 @@ pub struct AcrosticView {
     pub titles: Vec<String>,
     /// The Latin answer ("Ero cras"), set in italic.
     pub phrase: String,
-    /// Its English translation ("“Tomorrow I shall be there.”").
+    /// The English response to the antiphons’ “Come.”
     pub translation: String,
     /// Spoken form for screen readers, spelling out the initials without relying on colour.
     pub spoken: String,

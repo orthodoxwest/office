@@ -12,7 +12,7 @@ pub struct Acrostic {
     pub titles: &'static [&'static str],
     /// The Latin answer ("Ero cras"), set in italic.
     pub phrase: &'static str,
-    /// Its English translation ("“Tomorrow I shall be there.”").
+    /// The English response to the antiphons’ “Come.”
     pub translation: &'static str,
     /// Spoken form for screen readers, spelling out the acrostic without relying on colour.
     pub spoken: &'static str,
@@ -21,8 +21,8 @@ pub struct Acrostic {
 pub const ERO_CRAS: Acrostic = Acrostic {
     titles: &["Emmanuel", "Rex Gentium", "Oriens", "Clavis David", "Radix Jesse", "Adonai", "Sapientia"],
     phrase: "Ero cras",
-    translation: "“Tomorrow I shall be there.”",
-    spoken: "Emmanuel, Rex Gentium, Oriens, Clavis David, Radix Jesse, Adonai, Sapientia. E, R, O. C, R, A, S. Ero cras — “Tomorrow I shall be there.”",
+    translation: "“Tomorrow I shall come.”",
+    spoken: "Emmanuel, Rex Gentium, Oriens, Clavis David, Radix Jesse, Adonai, Sapientia. E, R, O. C, R, A, S. Ero cras — “Tomorrow I shall come.”",
 };
 
 /// A rubric term and the note that explains it.

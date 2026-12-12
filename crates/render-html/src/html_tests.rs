@@ -716,7 +716,7 @@ fn great_o_antiphons_illuminate_opening_o_and_reveal_acrostic() {
     has(&dec23, r#"data-gloss-title="O Emmanuel""#);
     has(&dec23, r#"data-gloss-acrostic="Emmanuel|Rex Gentium|Oriens|Clavis David|Radix Jesse|Adonai|Sapientia""#);
     has(&dec23, r#"data-gloss-phrase="Ero cras""#);
-    has(&dec23, r#"data-gloss-translation="“Tomorrow I shall be there.”""#);
+    has(&dec23, r#"data-gloss-translation="“Tomorrow I shall come.”""#);
     has(&dec23, "E, R, O. C, R, A, S");
 
     // An ordinary antiphon beginning with O (e.g. Expectation of the B.V.M., 18 Dec) stays untouched.
