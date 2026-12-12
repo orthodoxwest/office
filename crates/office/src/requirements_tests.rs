@@ -1567,12 +1567,9 @@ fn eve_of_an_impeded_octave_day_commemorates_the_octave_once() {
     }
 }
 
-/// #643 (needs ruling): the Conception is ranked Double II Class, as every
-/// ordo prints it (D2), not I Class as the rubrics (p. 57) and the Diurnal
-/// (p. 448) give it. A Sunday II Class yields only to a Double I Class (rubrics
-/// p. 56), so on Advent II Sunday the feast is transferred to Monday, as the
-/// 2019 and 2024 ordos do; ranked I Class it would be kept on the Sunday.
-/// (Both are Double II Class, so the Sunday wins on the moveable tiebreak.)
+/// The final rubric for December 8 in the Breviary Supplemental transfers
+/// the feast off Advent II, gives it I Vespers with Sunday commemorated,
+/// and leaves its octave day fixed. Its formal class is still #643.
 #[test]
 fn conception_on_advent_ii_sunday_is_transferred_to_monday() {
     for y in [2019, 2024, 2030] {
@@ -1581,6 +1578,12 @@ fn conception_on_advent_ii_sunday_is_transferred_to_monday() {
         let monday = &days[Date::new(y, 12, 9).ordinal() as usize - 1];
         assert!(!sunday.celebration_is("conception-bvm"), "{y}");
         assert!(monday.celebration_is("conception-bvm"), "{y}");
+        assert_eq!(sunday.vespers.feast().map(|f| f.id.as_str()), Some("conception-bvm"), "{y}");
+        assert!(sunday.vespers.commemorations.iter().any(|c| c.id == "advent-sunday-2"), "{y}");
+        for date in [14, 15] {
+            let day = &days[Date::new(y, 12, date).ordinal() as usize - 1];
+            assert!(day.vespers.commemorations.iter().any(|c| c.id == "conception-bvm-octave-day"), "{y} Dec {date}");
+        }
     }
 }
 

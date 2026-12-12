@@ -410,7 +410,7 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
     if form == MatinsForm::TwelveLesson {
         let mut n3 = Vec::new();
         let canticles = common_psalmody.as_ref().map_or_else(|| nocturn_3_canticles(day, paschal), |c| c.n3_canticles);
-        // The feast's own antiphon before the Common's (Conception, St. Benedict Breviary p. 688).
+        // The feast's own antiphon before the Common's (Conception, Supplemental, December 8).
         let proper_n3_ant = lookup_matins_proper_key(day, "nocturn-3-antiphon", t);
         let n3_ant: &str = if let Some(ref key) = proper_n3_ant {
             key.as_str()
@@ -1925,7 +1925,7 @@ fn own_nocturn_antiphons(day: &Day, festal: bool, first_psalm: usize, ants: &[(&
 }
 
 /// A feast's own versicle closing a Nocturn's psalmody (`nocturn-1-versicle` …), over the
-/// Common's (Conception, St. Benedict Breviary pp. 684, 686, 688).
+/// Common's (Conception, Supplemental, December 8).
 fn own_nocturn_versicle(day: &Day, festal: bool, nocturn: usize, t: &OfficeTexts) -> Option<String> {
     if !festal {
         return None;

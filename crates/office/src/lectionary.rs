@@ -930,9 +930,9 @@ impl GospelCitation {
 
 /// The Gospel read after the *Te Deum*: "the occurrent Gospel" (St. Benedict Breviary p. 23),
 /// the one whose homily Nocturn III has just read, so it reads the verse where `homily` (Lesson
-/// ix, whose `!` line cites its pericope) begins. The Breviary prints it with each office: the
-/// Conception's Luke 1:26-28 (p. 690), St. Stephen's Matt. 23:34-39 (p. 170), Christmas's Matt.
-/// 1:1-16, "The Beginning of the holy Gospel" (p. 164). The day's own entry
+/// ix, whose `!` line cites its pericope) begins. The Conception (Breviary Supplemental,
+/// December 8) and Christmas (Breviary p. 164) both begin Matthew 1:1–16.
+/// St. Stephen reads Matt. 23:34-39 (p. 170). The day's own entry
 /// (`scripture/gospels/<feast id>`) comes first, then [`resolve_gospel`]'s Sunday, feast and
 /// Common appointment, when either reads the homily's first verse; then any Gospel in the corpus
 /// that begins at that verse (the Common of Martyrs in Paschaltide takes S. Mark's, p. 65*).
