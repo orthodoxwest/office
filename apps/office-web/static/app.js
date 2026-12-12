@@ -1289,13 +1289,18 @@ function plainClickOpensHere(e, link) {
     return "/calendar/" + slug.slice(0, 4) + "/" + slug.slice(5, 7) + "#d-" + slug;
   }
 
-  // documentDateSlug is the liturgical day this document is about (URL or
-  // home card only). Returns null when the page has no day identity (error,
+  // documentDateSlug is the liturgical day this document is about.
+  // Returns null when the page has no day identity (error,
   // reminders, bare calendar year) so callers can fall back to local today
   // for chrome without treating unknown pages as "stale yesterday".
   function documentDateSlug() {
+    // A bookmarked preview can be undated. Its readings still belong to
+    // the day rendered, even after midnight or a change of time zone.
+    if (document.body.classList.contains("page-matins")) {
+      return document.body.getAttribute("data-usage-when");
+    }
     var pathMatch = location.pathname.match(
-      /^\/(?:preview\/matins(?:\/lessons)?|lauds|prime|terce|sext|none|vespers|compline)\/(\d{4}-\d{2}-\d{2})\/?$/
+      /^\/(?:lauds|prime|terce|sext|none|vespers|compline)\/(\d{4}-\d{2}-\d{2})\/?$/
     );
     if (pathMatch) {
       return pathMatch[1];
@@ -1322,9 +1327,8 @@ function plainClickOpensHere(e, link) {
   // The page's own kind of page, dated: an hour stays that hour.
   function datedHrefForPage(slug) {
     var path = location.pathname.replace(/\/$/, "");
-    if (path === "/preview/matins" || path.indexOf("/preview/matins/") === 0) {
-      return document.querySelector(".date-jump-form").getAttribute("action") + "/" + slug;
-    }
+    var preview = path.match(/^\/preview\/matins(?:\/lessons)?(?=\/|$)/);
+    if (preview) return preview[0] + "/" + slug;
     var hourMatch = path.match(/^\/(lauds|prime|terce|sext|none|vespers|compline)/);
     if (hourMatch) {
       return "/" + hourMatch[1] + "/" + slug;
@@ -1491,6 +1495,7 @@ function plainClickOpensHere(e, link) {
       syncDatedNavigation();
       updatePrayNow();
       updateAboutNow();
+      window.dispatchEvent(new Event("officenavigation"));
     }
   });
 
@@ -2573,6 +2578,9 @@ function plainClickOpensHere(e, link) {
         weeks.appendChild(tr);
       }
       markDays();
+      // A new month replaces its links after leader.js first stamped the
+      // explicitly selected prayer form on the page.
+      if (weeks.isConnected) window.dispatchEvent(new Event("officenavigation"));
     }
 
     // Lays the year's marks on the days shown, in place, so marks that

@@ -112,6 +112,7 @@
     <p class="leader-print-label">Prayer form: {% for f in leader_forms %}<span data-leaders="{{ f.form }}">{{ f.label }}</span>{% endfor %}</p>
     <span class="sr-only" id="leader-status" role="status"></span>
     {% endif %}
+    {% if matins_lessons %}{% set reading_key = matins_lessons_key %}{% endif %}
     <details class="reading-key" name="hour-controls">
       <summary>{{ reading_key.label }}</summary>
       <div class="reading-key-panel">
@@ -134,7 +135,7 @@
     </details>
     {% endif %}
     {% if matins_view_link %}
-    <a class="matins-view-link" href="{{ matins_view_link|url }}">{% if matins_lessons %}Full Matins{% else %}Daily devotion<span class="sr-only">, lessons and responsories only</span>{% endif %} <span aria-hidden="true">&rarr;</span></a>
+    <a class="matins-view-link" href="{{ matins_view_link|url }}">{% if matins_lessons %}Full Matins{% else %}Lessons &amp; responsories<span class="sr-only">, a daily devotion</span>{% endif %} <span aria-hidden="true">&rarr;</span></a>
     {% endif %}
     </div>
   </div>

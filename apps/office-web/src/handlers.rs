@@ -50,17 +50,19 @@ enum HourView {
     MatinsLessons,
 }
 
+fn missing_matins_reading(element: &liturgy::OfficeElement) -> bool {
+    element.kind == ElementType::Rubric
+        && matches!(element.source_ref.as_str(), "ordinary/matins/lesson-placeholder" | "ordinary/matins/responsory-placeholder")
+}
+
 /// A devotional selection from the day's office. Keep missing-text notices in
 /// place. The separately proclaimed Gospel is also encoded as a Lesson.
 fn retain_matins_readings(hour: &mut OfficeHour) {
     hour.sections.retain_mut(|section| {
-        section.elements.retain(|element| match element.kind {
-            ElementType::Lesson => element.slot_ref != "matins-gospel",
-            ElementType::Responsory | ElementType::ShortResponsory => true,
-            ElementType::Rubric => {
-                matches!(element.source_ref.as_str(), "ordinary/matins/lesson-placeholder" | "ordinary/matins/responsory-placeholder")
-            }
-            _ => false,
+        section.elements.retain(|element| {
+            (element.kind == ElementType::Lesson && element.slot_ref != "matins-gospel")
+                || matches!(element.kind, ElementType::Responsory | ElementType::ShortResponsory)
+                || missing_matins_reading(element)
         });
         !section.elements.is_empty()
     });
@@ -628,7 +630,13 @@ impl Server {
                 HourView::MatinsLessons => preview_hour_link("matins", &date_str),
                 HourView::Published => String::new(),
             },
-            preview_notice: if preview { "Preview — Matins is under review and unlisted.".into() } else { String::new() },
+            preview_notice: if !preview {
+                String::new()
+            } else if hour.sections.iter().flat_map(|s| &s.elements).any(missing_matins_reading) {
+                "Unlisted preview — Some of today’s lessons or responsories are not yet available.".into()
+            } else {
+                "Preview — Matins is under review and unlisted.".into()
+            },
             prev_link: link_for(&date_slug(date.add_days(-1))),
             next_link: link_for(&date_slug(date.add_days(1))),
             today_link: link_for(&today_slug),

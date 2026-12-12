@@ -301,7 +301,10 @@ fn rubric_marks_its_glossed_term_with_the_note() {
 #[test]
 fn short_responsory_drops_only_first_response_sigil() {
     let html = short_responsory("R. The Lord hath set his love upon me.\nV. He shall deliver me.\nR. The Lord hath set his love upon me.");
-    has(&html, r#"class="response-line short-responsory-opening"><span class="sigil-text">The Lord"#);
+    has(
+        &html,
+        r#"class="response-line short-responsory-opening"><span class="sr-only">Responsory. </span><span class="sigil-text">The Lord"#,
+    );
     assert_eq!(html.matches("<span aria-hidden=\"true\">℟.</span>").count(), 1, "{html}");
     // Compline's slot holds a versicle and its response, not a responsory.
     let html = short_responsory("V. Keep us, O Lord, as the apple of an eye.\nR. Hide us under the shadow of thy wings.");

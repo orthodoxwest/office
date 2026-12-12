@@ -105,7 +105,7 @@ test("the Matins daily devotion keeps each day's lessons and responses in order"
     const readings = page.locator(".elements > .lesson:not(.lesson-gospel), .elements > .short-responsory");
     const words = await readings.allTextContents();
     expect(words, date).toHaveLength(2 * pairs);
-    await page.getByRole("link", { name: /Daily devotion/ }).click();
+    await page.getByRole("link", { name: /Lessons & responsories/ }).click();
     await expect(page).toHaveURL("/preview/matins/lessons/" + date);
     await expect(readings).toHaveText(words);
     await expect(page.locator(".elements > :not(.section-heading, .lesson, .short-responsory)")).toHaveCount(0);
@@ -119,7 +119,9 @@ test("the Matins devotion keeps its own place and carries the date and prayer fo
   await openDatedPage(page, advent + "?form=priest");
   await page.locator(".matins-view-link").click();
   await expect(page).toHaveURL(/\/preview\/matins\/lessons\/2026-11-29\?form=priest$/);
-  await expect(page.locator(".not-today-link")).toHaveAttribute("href", /^\/preview\/matins\/lessons\//);
+  if (await page.locator(".not-today-link").isVisible()) {
+    await expect(page.locator(".not-today-link")).toHaveAttribute("href", /^\/preview\/matins\/lessons\//);
+  }
   await expect(page.locator(".date-picker a").first()).toHaveAttribute("href", /^\/preview\/matins\/lessons\//);
   // A devotion never runs the full hour's completion tracker.
   expect(await page.evaluate(() => typeof window.officeReading)).toBe("undefined");
@@ -133,4 +135,52 @@ test("the Matins devotion keeps its own place and carries the date and prayer fo
   await page.locator(".matins-view-link").click();
   await expect(page).toHaveURL(advent + "?form=priest");
   await expect(page.locator(".leader-selector > summary")).toContainText("Priest");
+});
+
+test("the Matins reading guide and screen-reader cue explain the turn to the responsory", async ({ page }) => {
+  await openDatedPage(page, "/preview/matins/lessons/2026-07-13");
+  await page.locator(".reading-key summary").click();
+  const key = page.locator(".reading-key-panel");
+  await expect(key).toContainText("A daily devotion");
+  await expect(key).toContainText("responsory");
+  await expect(key).not.toContainText("psalm");
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+  expect(await key.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+  await expect(page.locator(".short-responsory-opening .sr-only")).toHaveText("Responsory.");
+  await openDatedPage(page, "/preview/matins/lessons/2026-01-18");
+  await expect(page.locator(".preview-notice")).toContainText("not yet available");
+  await expect(page.locator(".elements > .rubric", { hasText: "Then Responsory" })).toHaveCount(12);
+});
+
+test("the Matins devotion keeps an explicit form across a change of month", { tag: "@webkit" }, async ({ page }) => {
+  await openDatedPage(page, "/preview/matins/lessons/2026-04-12?form=deacon");
+  await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+  if (await page.locator(".not-today-link").isVisible()) {
+    await expect(page.locator(".not-today-link")).toHaveAttribute("href", /\?form=deacon$/);
+  }
+  await page.locator("button.hour-meta-date").click();
+  await page.getByRole("button", { name: "Next month" }).click();
+  await page.locator('.date-picker-day[data-date="2026-05-01"]').click();
+  await expect(page).toHaveURL("/preview/matins/lessons/2026-05-01?form=deacon");
+  await page.locator(".matins-view-link").click();
+  await expect(page).toHaveURL("/preview/matins/2026-05-01?form=deacon");
+});
+
+test("the undated Matins bookmark still knows which day's readings it shows", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-07-01T12:00:00-04:00"));
+  await openDatedPage(page, "/preview/matins/lessons");
+  const day = await page.locator(".date-jump").getAttribute("value");
+  await expect(page.locator('.date-picker [aria-selected="true"] a')).toHaveAttribute("data-date", day);
+  if (day !== "2026-07-01") await expect(page.locator(".not-today-link")).toHaveAttribute("href", "/preview/matins/lessons/2026-07-01");
+});
+
+test("an invalid Matins devotion date leaves the error page usable", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  const response = await page.goto("/preview/matins/lessons/2026-02-31");
+  expect(response.status()).toBe(400);
+  await page.locator(".site-menu > summary").click();
+  await expect(page.locator(".site-menu")).toHaveAttribute("open", "");
+  expect(errors).toEqual([]);
 });

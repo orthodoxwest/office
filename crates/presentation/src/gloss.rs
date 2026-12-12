@@ -564,6 +564,29 @@ pub const READING_KEY_FOOT_BEFORE: &str = "Posture cues (Sit., Stand., Bow.) are
 pub const READING_KEY_FOOT_LINK: &str = "About the Office";
 pub const READING_KEY_FOOT_AFTER: &str = ".";
 
+const VERSICLE_RESPONSE: ReadingKeyItem = ReadingKeyItem {
+    mark: "℣.  ℟.",
+    spoken: "Versicle and response",
+    style: ReadingKeyStyle::Rubric,
+    text: "Versicle and response. Praying alone, say both.",
+};
+
+pub const MATINS_LESSONS_KEY: &[ReadingKeyItem] = &[
+    ReadingKeyItem {
+        mark: "Lesson",
+        spoken: "Lesson",
+        style: ReadingKeyStyle::Titulus,
+        text: "Read the lesson, then pray its responsory. A raised initial marks the start of the responsory.",
+    },
+    VERSICLE_RESPONSE,
+    ReadingKeyItem {
+        mark: "*",
+        spoken: "Asterisk",
+        style: ReadingKeyStyle::Rubric,
+        text: "The asterisk marks where the response is taken up again. The repeated words are written out.",
+    },
+];
+
 pub const READING_KEY_ITEMS: &[ReadingKeyItem] = &[
     ReadingKeyItem {
         mark: "Red words",
@@ -571,12 +594,7 @@ pub const READING_KEY_ITEMS: &[ReadingKeyItem] = &[
         style: ReadingKeyStyle::Rubric,
         text: "Directions, not read aloud. Underlined words open a note when tapped.",
     },
-    ReadingKeyItem {
-        mark: "℣.  ℟.",
-        spoken: "Versicle and response",
-        style: ReadingKeyStyle::Rubric,
-        text: "Versicle and response. Praying alone, say both.",
-    },
+    VERSICLE_RESPONSE,
     ReadingKeyItem {
         mark: "*  †",
         spoken: "Asterisk and dagger",

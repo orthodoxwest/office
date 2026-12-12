@@ -2023,7 +2023,8 @@ button.hour-meta-date[aria-expanded="true"] {
 .hour-date-nav > summary,
 .leader-selector > summary,
 .reading-key > summary,
-.matins-sections > summary {
+.matins-sections > summary,
+.session-prayers > summary {
   flex-wrap: wrap;
   align-content: center;
   align-items: baseline;
@@ -2963,6 +2964,13 @@ body.season-passiontide .hour-end-mark::after {
   margin-inline: auto;
   padding-top: 0;
   border-top: none;
+}
+
+/* A lesson is a subdivision of its nocturn. In the daily devotion
+   these two headings can stand directly together. */
+.lesson-heading {
+  font-size: 0.92em;
+  letter-spacing: 0.1em;
 }
 
 /* In Matins a lesson and its responses can run for several screens.
@@ -12393,11 +12401,12 @@ html {
     top: -0.16em;
   }
 
-  /* Centre the full-width target. The caret belongs to the last line of
-     the heading, even when large text takes the words onto two lines. */
+  /* A session-prayer summary is a section heading that opens. Shrunk to an
+     inline box it sat at the left margin on phones, the only heading in the
+     office that was not centred; a full-width row centres it and widens the
+     target without changing its type. */
   .session-prayers > summary {
-    display: block;
-    align-content: center;
+    display: flex;
     min-height: var(--touch-target);
   }
 
@@ -12406,7 +12415,8 @@ html {
     justify-content: center;
   }
 
-  .hour-date-nav > summary {
+  .hour-date-nav > summary,
+  .session-prayers > summary {
     justify-content: center;
   }
 
@@ -12419,6 +12429,15 @@ html {
     margin-inline: -0.35rem;
     padding-inline: 0.35rem;
   }
+}
+
+/* Where a long heading needs two lines, keep its caret with the final
+   word instead of wrapping it onto a third line as a separate flex item. */
+@media screen and (max-width: 23.5em) {
+  .session-prayers > summary { display: block; }
+}
+@media screen and (max-width: 700px) {
+  html[data-text-size="large"] .session-prayers > summary { display: block; }
 }
 
 /* ── Parish material ──
@@ -14673,6 +14692,16 @@ body.page-home::before {
    reader's Large size inside a first-class frame), they stand one above the
    other rather than overhang it. */
 .page-hour .hour-header { container: hour-header / inline-size; }
+.page-matins :is(.hour-header, .elements) { min-width: 0; overflow-wrap: anywhere; }
+@container hour-header (width < 15rem) {
+  .matins-jump-nav { grid-template-columns: 1fr; }
+  .page-matins .reading-key-list li { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
+  .page-matins .hour-context-controls :is(.leader-selector > summary, .matins-view-link) {
+    white-space: normal;
+    flex-wrap: wrap;
+    text-wrap: balance;
+  }
+}
 @container hour-header (max-width: 19.6rem) {
   .page-hour .hour-context-controls:has(> :is(.leader-selector, .reading-key)):not(:has(> .matins-view-link)) {
     display: flex;
