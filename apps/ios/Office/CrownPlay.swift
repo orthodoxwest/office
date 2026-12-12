@@ -30,6 +30,8 @@ import UIKit.UIGestureRecognizerSubclass
 /// Where the play's parts stand on the screen, read as home lays them out.
 final class CrownFrames {
     var value: [String: CGRect] = [:]
+    /// The day's text in card coordinates, for the stars as the sky changes.
+    var words: [CGRect] = []
 }
 
 /// Frames of home's parts by name, in the window's space: "card" (the frontispiece), "head" (the

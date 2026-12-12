@@ -447,6 +447,86 @@ R. Amen.
 Blessing. May the King of Angels bring us to the society of the heavenly citizens.
 R. Amen.
 
+[blessing-12-other-gospel]
+# SOURCE: St. Benedict Breviary.pdf, pp. 22, 134* (Lesson xii, Homily from another Gospel)
+Blessing. By the words of the Gospel may our sins be blotted out.
+R. Amen.
+
+# On Lesser Double Feasts. The final responsory follows the proper lesson
+# both as Lesson iii in winter and as the single lesson in summer (p. 1*).
+
+[lesser-martyr]
+# SOURCE: St. Benedict Breviary.pdf, p. 127* (One Martyr)
+R. This is a Martyr who strove for his Master’s precepts, even unto death, and feared not the words of evil men: * Forasmuch as he was established on a sure foundation.
+V. This is he which hated his life in this world, and is come unto life eternal.
+R. Forasmuch as he was established on a sure foundation.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Forasmuch as he was established on a sure foundation.
+
+[lesser-martyrs]
+# SOURCE: St. Benedict Breviary.pdf, p. 128* (Many Martyrs)
+R. God shall wipe away all tears from the eyes of his Saints, and there shall be no more sorrow, nor crying, neither shall there be any more pain: * For the former things are passed away.
+V. They shall hunger no more, neither thirst any more, neither shall the sun light on them, nor any heat.
+R. For the former things are passed away.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. For the former things are passed away.
+
+[lesser-martyrs-paschal]
+# SOURCE: St. Benedict Breviary.pdf, p. 129* (One or Many Martyrs in Paschaltide)
+R. Blessed is the man that feareth the Lord, alleluia: * He hath great delight in his commandments, alleluia, alleluia, alleluia.
+V. Riches and plenteousness shall be in his house, and his righteousness endureth for ever.
+R. He hath great delight in his commandments, alleluia, alleluia, alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. He hath great delight in his commandments, alleluia, alleluia, alleluia.
+
+[lesser-confessor]
+# SOURCE: St. Benedict Breviary.pdf, pp. 129*–130* (Confessors)
+R. Well done, good and faithful servant; thou hast been faithful over a few things, I will make thee ruler over many things: * Enter thou into the joy of thy Lord.
+V. Lord, thou deliveredst unto me five talents: behold, I have gained beside them five talents more.
+R. Enter thou into the joy of thy Lord.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Enter thou into the joy of thy Lord.
+
+[lesser-confessor-paschal]
+# SOURCE: St. Benedict Breviary.pdf, pp. 1*, 129*–130* (Confessors, Alleluia in Paschaltide)
+R. Well done, good and faithful servant; thou hast been faithful over a few things, I will make thee ruler over many things: * Enter thou into the joy of thy Lord. Alleluia.
+V. Lord, thou deliveredst unto me five talents: behold, I have gained beside them five talents more.
+R. Enter thou into the joy of thy Lord. Alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Enter thou into the joy of thy Lord. Alleluia.
+
+[lesser-doctor]
+# SOURCE: St. Benedict Breviary.pdf, pp. 129*–130* (Doctor)
+R. In the midst of the Church he opened his mouth. * And the Lord filled him with the spirit of wisdom and understanding.
+V. He shall find joy and a crown of gladness.
+R. And the Lord filled him with the spirit of wisdom and understanding.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And the Lord filled him with the spirit of wisdom and understanding.
+
+[lesser-doctor-paschal]
+# SOURCE: St. Benedict Breviary.pdf, pp. 1*, 129*–130* (Doctor, Alleluia in Paschaltide)
+R. In the midst of the Church he opened his mouth. * And the Lord filled him with the spirit of wisdom and understanding. Alleluia.
+V. He shall find joy and a crown of gladness.
+R. And the Lord filled him with the spirit of wisdom and understanding. Alleluia.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And the Lord filled him with the spirit of wisdom and understanding. Alleluia.
+
+[lesser-virgin-martyr]
+# SOURCE: St. Benedict Breviary.pdf, p. 131* (Virgin Martyr)
+R. Come, thou Bride of Christ, receive the crown which the Lord hath prepared for thee for ever; for love of whom thou didst pour forth thy blood, * And enter into paradise with the Angels.
+V. Come, O thou my chosen one, and I will set my throne within thee, for the King hath had pleasure in thy beauty.
+R. And enter into paradise with the Angels.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And enter into paradise with the Angels.
+
+[lesser-virgin]
+# SOURCE: St. Benedict Breviary.pdf, pp. 131*–132* (Virgin not a Martyr or Holy Woman)
+R. Come, O thou my chosen one, and I will set my throne within thee: * For the King hath had pleasure in thy beauty.
+V. In thy grace and in thy beauty, go forth, ride prosperously, and reign.
+R. For the King hath had pleasure in thy beauty.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. For the King hath had pleasure in thy beauty.
+
 [lesson-placeholder]
 # SOURCE: St. Benedict Breviary pp. 9, 14-15, 22 (each lesson after its blessing, ended with But thou, O Lord)
 Here is read Lesson N as appointed for the day, ending:
@@ -2754,6 +2834,466 @@ My flesh * is meat indeed, and my blood is drink indeed. He that eateth my flesh
 V. Thou bringest bread out of the earth, alleluia.
 R. And wine that maketh glad the heart of man, alleluia.
 
+[holy-name-ant-1]
+# SOURCE: St. Benedict Breviary.pdf, p. 201 (Holy Name of Jesus, Ant. 1)
+O Lord our Governor, * how excellent is thy Name in all the world.
+
+[holy-name-ant-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 201 (Holy Name of Jesus, Ant. 2)
+At the Name of Jesus * every knee shall bow, of things in heaven, and things in earth, and things under the earth.
+
+[holy-name-ant-3]
+# SOURCE: St. Benedict Breviary.pdf, p. 201 (Holy Name of Jesus, Ant. 3)
+Praise the Lord, * call upon his Name, make mention that his Name is exalted.
+
+[holy-name-ant-4]
+# SOURCE: St. Benedict Breviary.pdf, p. 201 (Holy Name of Jesus, Ant. 4)
+I will remember * thy Name from one generation to another.
+
+[holy-name-ant-5]
+# SOURCE: St. Benedict Breviary.pdf, p. 201 (Holy Name of Jesus, Ant. 5)
+O praise * the Lord with me: let us magnify his Name together.
+
+[holy-name-ant-6]
+# SOURCE: St. Benedict Breviary.pdf, p. 201 (Holy Name of Jesus, Ant. 6)
+All nations * whom thou hast made shall come and worship thee, O Lord, and shall glorify thy Name.
+
+[holy-name-versicle-1]
+# SOURCE: St. Benedict Breviary.pdf, p. 201 (Holy Name of Jesus, Nocturn I, versicle)
+V. For thy Name's sake, O Lord, be merciful unto my sin.
+R. For it is great.
+
+[holy-name-ant-7]
+# SOURCE: St. Benedict Breviary.pdf, p. 203 (Holy Name of Jesus, Ant. 7)
+Holy and awful * is his Name; the fear of the Lord is the beginning of wisdom.
+
+[holy-name-ant-8]
+# SOURCE: St. Benedict Breviary.pdf, p. 203 (Holy Name of Jesus, Ant. 8)
+All they * that call upon the Name of the Lord shall be saved.
+
+[holy-name-ant-9]
+# SOURCE: St. Benedict Breviary.pdf, p. 203 (Holy Name of Jesus, Ant. 9)
+Sing unto the Lord, * and praise his Name, be telling of his salvation from day to day.
+
+[holy-name-ant-10]
+# SOURCE: St. Benedict Breviary.pdf, p. 203 (Holy Name of Jesus, Ant. 10)
+O God, * according to thy Name, so is thy praise unto the world's end. Thy right hand is full of righteousness.
+
+[holy-name-ant-11]
+# SOURCE: St. Benedict Breviary.pdf, p. 203 (Holy Name of Jesus, Ant. 11)
+O Sing unto God, * and sing praises unto his Name: magnify him that rideth upon the heavens, and praise him in his Name.
+
+[holy-name-ant-12]
+# SOURCE: St. Benedict Breviary.pdf, p. 203 (Holy Name of Jesus, Ant. 12)
+I will be glad * in the Lord, and rejoice in Jesus my God.
+
+[holy-name-versicle-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 203 (Holy Name of Jesus, Nocturn II, versicle)
+V. Help us, O God of our salvation, for the glory of thy Name.
+R. O deliver us, and be merciful unto our sins for thy Name's sake.
+
+[holy-name-ant-13]
+# SOURCE: St. Benedict Breviary.pdf, p. 205 (Holy Name of Jesus, Nocturn III, antiphon)
+I will offer * the sacrifice of praise, and call upon the Name of the Lord.
+
+[holy-name-versicle-3]
+# SOURCE: St. Benedict Breviary.pdf, p. 205 (Holy Name of Jesus, Nocturn III, versicle)
+V. Ascribe unto the Lord worship and strength.
+R. Give the Lord the honour due unto his Name.
+
+[finding-holy-cross-ant-1]
+# SOURCE: St. Benedict Breviary.pdf, p. 806 (Finding of the Holy Cross, Ant. 1)
+With joy we keep the Feast * of the Finding of the Cross, whose light shineth over all the world, alleluia.
+
+[finding-holy-cross-versicle-1]
+# SOURCE: St. Benedict Breviary.pdf, p. 806 (Finding of the Holy Cross, Nocturn I, versicle)
+V. This sign of the Cross shall be in heaven, alleluia.
+R. When the Lord shall come to judgment, alleluia.
+
+[finding-holy-cross-ant-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 808 (Finding of the Holy Cross, Ant. 2)
+Happy the triumph * of the Cross, bringing healing to the sick; O Tree of life, O cure of death, alleluia.
+
+[finding-holy-cross-versicle-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 811 (Finding of the Holy Cross, Nocturn II, versicle)
+V. We adore thee, O Christ, and we bless thee, alleluia.
+R. Because by thy Cross thou hast redeemed the world, alleluia.
+
+[finding-holy-cross-ant-3]
+# SOURCE: St. Benedict Breviary.pdf, p. 812 (Finding of the Holy Cross, Ant. 3)
+We adore thee, * O Christ, and we bless thee, because by thy Cross thou hast redeemed the world, alleluia.
+
+[finding-holy-cross-versicle-3]
+# SOURCE: St. Benedict Breviary.pdf, p. 812 (Finding of the Holy Cross, Nocturn III, versicle)
+V. All the world shall worship thee and sing of thee, alleluia.
+R. And praise thy Name, O Lord, alleluia.
+
+[transfiguration-ant-1]
+# SOURCE: St. Benedict Breviary.pdf, p. 928 (Transfiguration of Our Lord Jesus Christ, Ant. 1)
+He is made * a little lower than the angels and crowned with glory and honour, and is given dominion over the works of God's hands.
+
+[transfiguration-ant-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 928 (Transfiguration of Our Lord Jesus Christ, Ant. 2)
+The Lord discovereth * the thick bushes: in his temple doth every man speak of his honour.
+
+[transfiguration-ant-3]
+# SOURCE: St. Benedict Breviary.pdf, p. 928 (Transfiguration of Our Lord Jesus Christ, Ant. 3)
+Thou art fairer * than the children of men: full of grace are thy lips.
+
+[transfiguration-ant-4]
+# SOURCE: St. Benedict Breviary.pdf, p. 928 (Transfiguration of Our Lord Jesus Christ, Ant. 4)
+Behold, * a bright cloud overshadowed them, and the voice of the Father was heard, saying, This is my Son.
+
+[transfiguration-ant-5]
+# SOURCE: St. Benedict Breviary.pdf, p. 928 (Transfiguration of Our Lord Jesus Christ, Ant. 5)
+Peter, * and they that were with him, rejoicing in Christ, saw the glory of God.
+
+[transfiguration-ant-6]
+# SOURCE: St. Benedict Breviary.pdf, p. 928 (Transfiguration of Our Lord Jesus Christ, Ant. 6)
+Peter answered * and said unto Jesus, Lord, if thou wilt, let us make here three tabernacles.
+
+[transfiguration-versicle-1]
+# SOURCE: St. Benedict Breviary.pdf, p. 928 (Transfiguration of Our Lord Jesus Christ, Nocturn I, versicle)
+V. Glorious didst thou appear in the sight of the Lord.
+R. Because the Lord hath clothed thee with majesty.
+
+[transfiguration-ant-7]
+# SOURCE: St. Benedict Breviary.pdf, p. 930 (Transfiguration of Our Lord Jesus Christ, Ant. 7)
+Illumined * art thou, and glorious, coming down from the mountains of prey.
+
+[transfiguration-ant-8]
+# SOURCE: St. Benedict Breviary.pdf, p. 930 (Transfiguration of Our Lord Jesus Christ, Ant. 8)
+One day * in thy courts is better than a thousand.
+
+[transfiguration-ant-9]
+# SOURCE: St. Benedict Breviary.pdf, p. 930 (Transfiguration of Our Lord Jesus Christ, Ant. 9)
+Very excellent * things are spoken of thee, thou city of God.
+
+[transfiguration-ant-10]
+# SOURCE: St. Benedict Breviary.pdf, p. 930 (Transfiguration of Our Lord Jesus Christ, Ant. 10)
+Tabor and Hermon * shall rejoice in thy Name: thou hast a mighty arm.
+
+[transfiguration-ant-11]
+# SOURCE: St. Benedict Breviary.pdf, p. 930 (Transfiguration of Our Lord Jesus Christ, Ant. 11)
+There is sprung up a light * for the righteous, and joyful gladness for such as are true-hearted.
+
+[transfiguration-ant-12]
+# SOURCE: St. Benedict Breviary.pdf, p. 930 (Transfiguration of Our Lord Jesus Christ, Ant. 12)
+Thou art clothed * with majesty and honour: thou deckest thyself with light as it were with a garment.
+
+[transfiguration-versicle-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 930 (Transfiguration of Our Lord Jesus Christ, Nocturn II, versicle)
+V. Thou hast crowned him with glory and honour, O Lord.
+R. And madest him to have dominion of the works of thy hands.
+
+[transfiguration-ant-13]
+# SOURCE: St. Benedict Breviary.pdf, p. 932 (Transfiguration of Our Lord Jesus Christ, Nocturn III, antiphon)
+To-day * when the Lord was transfigured, at the Father's word, Moses and Elias appeared in glory, and spake of his decease which he should accomplish at Jerusalem.
+
+[transfiguration-versicle-3]
+# SOURCE: St. Benedict Breviary.pdf, p. 932 (Transfiguration of Our Lord Jesus Christ, Nocturn III, versicle)
+V. His honour is great in thy salvation.
+R. Glory and great worship shalt thou lay upon him.
+
+[exaltation-holy-cross-ant-1]
+# SOURCE: St. Benedict Breviary.pdf, p. 973 (Exaltation of the Holy Cross, Ant. 1)
+The noble Tree * is uplifted, the Gospel of Christ gloweth red, and the Cross is venerated by all men.
+
+[exaltation-holy-cross-ant-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 973 (Exaltation of the Holy Cross, Ant. 2)
+The holy Cross * is extolled by all kings, the rod of power is lifted up, whereon the Saviour of the world did triumph.
+
+[exaltation-holy-cross-ant-3]
+# SOURCE: St. Benedict Breviary.pdf, p. 973 (Exaltation of the Holy Cross, Ant. 3)
+O adorable Cross, * bringing salvation to the lost, what praises shall I bring thee, who hast given us heavenly life?
+
+[exaltation-holy-cross-ant-4]
+# SOURCE: St. Benedict Breviary.pdf, p. 973 (Exaltation of the Holy Cross, Ant. 4)
+O victorious Cross, * O wondrous sign, grant that we may share thy triumph in the courts of heaven.
+
+[exaltation-holy-cross-ant-5]
+# SOURCE: St. Benedict Breviary.pdf, p. 973 (Exaltation of the Holy Cross, Ant. 5)
+Sweet the wood, * sweet the iron, bearing so sweet a burden, thou who only wast worthy to uphold the world's ransom.
+
+[exaltation-holy-cross-ant-6]
+# SOURCE: St. Benedict Breviary.pdf, p. 973 (Exaltation of the Holy Cross, Ant. 6)
+The pain of dreadful death * was destroyed, when upon the Cross Christ loosed the chains of our sins.
+
+[exaltation-holy-cross-versicle-1]
+# SOURCE: St. Benedict Breviary.pdf, p. 973 (Exaltation of the Holy Cross, Nocturn I, versicle)
+V. This sign of the Cross shall be in heaven.
+R. When the Lord shall come to judgment.
+
+[exaltation-holy-cross-ant-7]
+# SOURCE: St. Benedict Breviary.pdf, p. 974 (Exaltation of the Holy Cross, Ant. 7)
+The King is exalted * in the heavens, while the trophy of the Cross is worshipped by all Christ's people throughout all ages.
+
+[exaltation-holy-cross-ant-8]
+# SOURCE: St. Benedict Breviary.pdf, p. 974 (Exaltation of the Holy Cross, Ant. 8)
+Thy rod * and thy staff, they comfort me, O Lord my God.
+
+[exaltation-holy-cross-ant-9]
+# SOURCE: St. Benedict Breviary.pdf, p. 974 (Exaltation of the Holy Cross, Ant. 9)
+We adore thee, * O Christ, and we bless thee, because by thy Cross thou hast redeemed the world.
+
+[exaltation-holy-cross-ant-10]
+# SOURCE: St. Benedict Breviary.pdf, p. 975 (Exaltation of the Holy Cross, Ant. 10)
+By a tree * we were enslaved, and by the holy Cross we were set free; the fruit of the tree beguiled us, the Son of God redeemed us, alleluia.
+
+[exaltation-holy-cross-ant-11]
+# SOURCE: St. Benedict Breviary.pdf, p. 975 (Exaltation of the Holy Cross, Ant. 11)
+O Saviour of the world, * who by thy Cross and precious Blood hast redeemed us, save us and help us, we humbly beseech thee.
+
+[exaltation-holy-cross-ant-12]
+# SOURCE: St. Benedict Breviary.pdf, p. 975 (Exaltation of the Holy Cross, Ant. 12)
+We adore * the sign of the Cross, whereby we have received the mystery of redemption.
+
+[exaltation-holy-cross-versicle-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 975 (Exaltation of the Holy Cross, Nocturn II, versicle)
+V. We adore thee, O Christ, and we bless thee.
+R. Because by thy Cross thou hast redeemed the world.
+
+[exaltation-holy-cross-ant-13]
+# SOURCE: St. Benedict Breviary.pdf, p. 976 (Exaltation of the Holy Cross, Nocturn III, antiphon)
+God forbid * that I should glory, save in the Cross of our Lord Jesus Christ, by whom the world is crucified unto me, and I unto the world.
+
+[exaltation-holy-cross-versicle-3]
+# SOURCE: St. Benedict Breviary.pdf, p. 976 (Exaltation of the Holy Cross, Nocturn III, versicle)
+V. All the world shall worship thee and sing of thee.
+R. And praise thy Name, O Lord.
+
+[st-michael-ant-1]
+# SOURCE: St. Benedict Breviary.pdf, p. 987 (S. Michael and All Angels, Ant. 1)
+The sea was moved, * and the earth quaked, when the Archangel Michael descended from heaven.
+
+[st-michael-ant-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 987 (S. Michael and All Angels, Ant. 2)
+Let us praise the Lord * whom Angels praise, unto whom Cherubim and Seraphim do cry: Holy, holy, holy.
+
+[st-michael-ant-3]
+# SOURCE: St. Benedict Breviary.pdf, p. 987 (S. Michael and All Angels, Ant. 3)
+The smoke of the incense * ascended up before the Lord out of the Angel's hand.
+
+[st-michael-ant-4]
+# SOURCE: St. Benedict Breviary.pdf, p. 987 (S. Michael and All Angels, Ant. 4)
+Archangel Michael, * come to the help of God's people.
+
+[st-michael-ant-5]
+# SOURCE: St. Benedict Breviary.pdf, p. 987 (S. Michael and All Angels, Ant. 5)
+Michael, * Prince of Paradise, whom hosts of Angels honour.
+
+[st-michael-ant-6]
+# SOURCE: St. Benedict Breviary.pdf, p. 987 (S. Michael and All Angels, Ant. 6)
+Glorious didst thou appear * in the sight of the Lord, because the Lord hath clothed thee with majesty.
+
+[st-michael-versicle-1]
+# SOURCE: St. Benedict Breviary.pdf, p. 987 (S. Michael and All Angels, Nocturn I, versicle)
+V. An Angel stood at the altar of the temple.
+R. Having in his hand a golden censer.
+
+[st-michael-ant-7]
+# SOURCE: St. Benedict Breviary.pdf, p. 989 (S. Michael and All Angels, Ant. 7)
+Holy Archangel * Michael, defend us in the day of battles, that we perish not in the awful day of judgment.
+
+[st-michael-ant-8]
+# SOURCE: St. Benedict Breviary.pdf, p. 989 (S. Michael and All Angels, Ant. 8)
+Angel Archangel * Michael, God's messenger for the souls of the righteous, alleluia, alleluia.
+
+[st-michael-ant-9]
+# SOURCE: St. Benedict Breviary.pdf, p. 989 (S. Michael and All Angels, Ant. 9)
+There was given unto him * much incense, that he should offer it upon the golden altar which is before the eyes of the Lord.
+
+[st-michael-ant-10]
+# SOURCE: St. Benedict Breviary.pdf, p. 989 (S. Michael and All Angels, Ant. 10)
+Many were the glorious * deeds of Michael the Archangel, who, valiant in warfare, won the victory.
+
+[st-michael-ant-11]
+# SOURCE: St. Benedict Breviary.pdf, p. 989 (S. Michael and All Angels, Ant. 11)
+An Angel stood * at the altar of the temple, having a golden censer in his hand.
+
+[st-michael-ant-12]
+# SOURCE: St. Benedict Breviary.pdf, p. 989 (S. Michael and All Angels, Ant. 12)
+O praise the Lord, * ye Angels of his, ye servants of his that do his pleasure, O speak good of the Lord.
+
+[st-michael-versicle-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 989 (S. Michael and All Angels, Nocturn II, versicle)
+V. The smoke of the incense ascended up before the Lord.
+R. out of the Angel's hand.
+
+[st-michael-ant-13]
+# SOURCE: St. Benedict Breviary.pdf, p. 991 (S. Michael and All Angels, Nocturn III, antiphon)
+Michael, Gabriel, * Cherubim and Seraphim cease not to cry aloud day by day, saying: Thou art worthy, O Lord, to receive glory, alleluia.
+
+[st-michael-versicle-3]
+# SOURCE: St. Benedict Breviary.pdf, p. 991 (S. Michael and All Angels, Nocturn III, versicle)
+V. In the presence of the Angels will I sing praise unto thee, O my God.
+R. I will worship toward thy holy temple, and praise thy Name.
+
+[guardian-angels-ant-1]
+# SOURCE: St. Benedict Breviary.pdf, p. 996 (Holy Guardian Angels, Ant. 1)
+The Lord God * of heaven and earth shall send his Angel before thee.
+
+[guardian-angels-ant-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 996 (Holy Guardian Angels, Ant. 2)
+My God * hath sent his Angel, and hath shut the lions' mouths, that they have not hurt me.
+
+[guardian-angels-ant-3]
+# SOURCE: St. Benedict Breviary.pdf, p. 996 (Holy Guardian Angels, Ant. 3)
+Go prosperously, * and the Lord be with you in your journey, and his Angel keep you company.
+
+[guardian-angels-ant-4]
+# SOURCE: St. Benedict Breviary.pdf, p. 996 (Holy Guardian Angels, Ant. 4)
+When I came * unto you, by the will of God I came; bless him, and give him thanks.
+
+[guardian-angels-ant-5]
+# SOURCE: St. Benedict Breviary.pdf, p. 996 (Holy Guardian Angels, Ant. 5)
+The Angel of the Lord, * which went before the camp of Israel, removed, and went behind them.
+
+[guardian-angels-ant-6]
+# SOURCE: St. Benedict Breviary.pdf, p. 996 (Holy Guardian Angels, Ant. 6)
+The Angel of the Lord * tarrieth round about them that fear him, and delivereth them.
+
+[guardian-angels-versicle-1]
+# SOURCE: St. Benedict Breviary.pdf, p. 996 (Holy Guardian Angels, Nocturn I, versicle)
+@use ordinary/matins/st-michael-versicle-1
+
+[guardian-angels-ant-7]
+# SOURCE: St. Benedict Breviary.pdf, p. 997 (Holy Guardian Angels, Ant. 7)
+The Lord sent * an Angel, which cut off all the mighty men of valour, and the leaders and captains in the camp of the king of Assyria.
+
+[guardian-angels-ant-8]
+# SOURCE: St. Benedict Breviary.pdf, p. 998 (Holy Guardian Angels, Ant. 8)
+An Angel stood * at the altar of the temple, having in his hand a golden censer.
+
+[guardian-angels-ant-9]
+# SOURCE: St. Benedict Breviary.pdf, p. 998 (Holy Guardian Angels, Ant. 9)
+Worship the Lord, * all ye Angels: Sion heard of it, and rejoiced.
+
+[guardian-angels-ant-10]
+# SOURCE: St. Benedict Breviary.pdf, p. 998 (Holy Guardian Angels, Ant. 10)
+Send forth * before us, O Lord, thy good Angel in the might of thine arm, that they which hear us may fear.
+
+[guardian-angels-ant-11]
+# SOURCE: St. Benedict Breviary.pdf, p. 998 (Holy Guardian Angels, Ant. 11)
+My Angel * shall be with you, saith the Lord: he also shall search out your spirits.
+
+[guardian-angels-ant-12]
+# SOURCE: St. Benedict Breviary.pdf, p. 998 (Holy Guardian Angels, Ant. 12)
+O praise the Lord, * ye Angels of his, ye that excel in strength, ye that fulfil his commandment, and hearken unto the voice of his words.
+
+[guardian-angels-versicle-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 998 (Holy Guardian Angels, Nocturn II, versicle)
+@use ordinary/matins/st-michael-versicle-2
+
+[guardian-angels-ant-13]
+# SOURCE: St. Benedict Breviary.pdf, p. 999 (Holy Guardian Angels, Nocturn III, antiphon)
+Behold, * I send my Angel, which shall prepare my way before thy face.
+
+[guardian-angels-versicle-3]
+# SOURCE: St. Benedict Breviary.pdf, p. 999 (Holy Guardian Angels, Nocturn III, versicle)
+@use ordinary/matins/st-michael-versicle-3
+
+[christ-the-king-ant-1]
+# SOURCE: St. Benedict Breviary.pdf, p. 1020 (Our Lord Jesus Christ the King, Ant. 1)
+Yet have I set * my King upon my holy hill of Sion to preach my law.
+
+[christ-the-king-ant-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 1020 (Our Lord Jesus Christ the King, Ant. 2)
+Thou hast crowned him * with glory and honour, O Lord: thou hast put all things under his feet.
+
+[christ-the-king-ant-3]
+# SOURCE: St. Benedict Breviary.pdf, p. 1020 (Our Lord Jesus Christ the King, Ant. 3)
+Lift up * your heads, O ye gates, and the King of glory shall come in.
+
+[christ-the-king-ant-4]
+# SOURCE: St. Benedict Breviary.pdf, p. 1020 (Our Lord Jesus Christ the King, Ant. 4)
+The Lord * remaineth a King for ever: the Lord shall give his people the blessing of peace.
+
+[christ-the-king-ant-5]
+# SOURCE: St. Benedict Breviary.pdf, p. 1020 (Our Lord Jesus Christ the King, Ant. 5)
+The sceptre * of thy kingdom is a right sceptre: therefore shall the people give thanks unto thee, world without end.
+
+[christ-the-king-ant-6]
+# SOURCE: St. Benedict Breviary.pdf, p. 1020 (Our Lord Jesus Christ the King, Ant. 6)
+O sing praises * unto our King: for God is the great King over all the earth.
+
+[christ-the-king-versicle-1]
+# SOURCE: St. Benedict Breviary.pdf, p. 1020 (Our Lord Jesus Christ the King, Nocturn I, versicle)
+V. All power is given unto me.
+R. In heaven and in earth.
+
+[christ-the-king-ant-7]
+# SOURCE: St. Benedict Breviary.pdf, p. 1022 (Our Lord Jesus Christ the King, Ant. 7)
+This God * is our God for ever and ever: he shall be our guide unto death.
+
+[christ-the-king-ant-8]
+# SOURCE: St. Benedict Breviary.pdf, p. 1022 (Our Lord Jesus Christ the King, Ant. 8)
+All the nations * of the earth shall be blessed through him: and all the heathen shall praise him.
+
+[christ-the-king-ant-9]
+# SOURCE: St. Benedict Breviary.pdf, p. 1022 (Our Lord Jesus Christ the King, Ant. 9)
+Tell it out * among the heathen that the Lord is King, and how that he shall judge the people righteously.
+
+[christ-the-king-ant-10]
+# SOURCE: St. Benedict Breviary.pdf, p. 1022 (Our Lord Jesus Christ the King, Ant. 10)
+The Lord is King * the earth may be glad thereof: yea, the multitude of the isles may be glad thereof.
+
+[christ-the-king-ant-11]
+# SOURCE: St. Benedict Breviary.pdf, p. 1022 (Our Lord Jesus Christ the King, Ant. 11)
+O shew yourselves * joyful before the Lord the King: for he is come to judge the earth.
+
+[christ-the-king-ant-12]
+# SOURCE: St. Benedict Breviary.pdf, p. 1022 (Our Lord Jesus Christ the King, Ant. 12)
+O magnify * the Lord our God, and worship him upon his holy hill.
+
+[christ-the-king-versicle-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 1022 (Our Lord Jesus Christ the King, Nocturn II, versicle)
+V. Ascribe unto the Lord, O ye kindreds of the people.
+R. Ascribe unto the Lord glory and dominion.
+
+[christ-the-king-ant-13]
+# SOURCE: St. Benedict Breviary.pdf, pp. 1024-1025 (Our Lord Jesus Christ the King, Nocturn III, antiphon)
+Christ * is given dominion and glory and a kingdom. All people, nations, and languages shall serve him for ever.
+
+[christ-the-king-versicle-3]
+# SOURCE: St. Benedict Breviary.pdf, p. 1025 (Our Lord Jesus Christ the King, Nocturn III, versicle)
+V. All kings shall fall down before him.
+R. All nations shall do him service.
+
+[easter-week-ant-1]
+# SOURCE: St. Benedict Breviary.pdf, p. 418 (Wednesday in Easter Week, Nocturn I)
+Ye seek Jesus * which was crucified, alleluia; he is not here; for he is risen, as he said unto you, alleluia.
+
+[easter-week-ant-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 419 (Wednesday in Easter Week, Nocturn II)
+Come, see the place * where the Lord lay, alleluia, alleluia.
+
+[nocturn-2-chapter-easter-week]
+# SOURCE: St. Benedict Breviary.pdf, p. 419 (Wednesday in Easter Week, Nocturn II)
+!2 Cor. 5:14, 15
+The love of Christ constraineth us; because we thus judge, that if one died for all, then were all dead: and that he died for all, that they which live should not henceforth live unto themselves, but unto him which died for them, and rose again.
+R. Thanks be to God.
+
+[nocturn-2-chapter-versicle-easter-week]
+# SOURCE: St. Benedict Breviary.pdf, p. 419 (Wednesday in Easter Week, Nocturn II)
+V. Abide with us, Lord, alleluia.
+R. For it is toward evening, alleluia.
+
+[pentecost-week-ant-2]
+# SOURCE: St. Benedict Breviary.pdf, pp. 500-501 (Ember Wednesday in Pentecost, Nocturn II)
+There appeared * unto the Apostles cloven tongues like as of fire, and the Holy Ghost rested upon each of them, alleluia.
+
+[nocturn-2-chapter-pentecost-week]
+# SOURCE: St. Benedict Breviary.pdf, p. 501 (Ember Wednesday in Pentecost, Nocturn II)
+!Acts 2:2
+Suddenly there came a sound from heaven as of a rushing mighty wind, and it filled all the house where they were sitting.
+R. Thanks be to God.
+
+[nocturn-2-chapter-versicle-pentecost-week]
+# SOURCE: St. Benedict Breviary.pdf, p. 501 (Ember Wednesday in Pentecost, Nocturn II)
+V. The Apostles did speak with other tongues, alleluia.
+R. The wonderful works of God, alleluia.
+
 # --- Sacred Triduum: Tenebrae (Monastic Diurnal pp. 285-355) ---
 
 [tenebrae-opening-rubric]
@@ -2922,3 +3462,14 @@ I have been * even as a man that hath no strength, free among the dead.
 # SOURCE: 1662 Book of Common Prayer (Psalm 76:2); Monastic Diurnal p. 352
 V. At Salem is his tabernacle.
 R. And his dwelling in Sion.
+
+[nocturn-2-chapter-epiphany]
+# SOURCE: St. Benedict Breviary.pdf, p. 229 (Within the Octave of the Epiphany, Nocturn II)
+!Isa. 60:4, 5
+Thy sons shall come from far, and thy daughters shall be nursed at thy side. Then thou shalt see, and flow together, and thine heart shall fear, and be enlarged; because the abundance of the sea shall be converted unto thee, the forces of the Gentiles shall come unto thee.
+R. Thanks be to God.
+
+[nocturn-2-chapter-versicle-epiphany]
+# SOURCE: St. Benedict Breviary.pdf, p. 229 (Within the Octave of the Epiphany, Nocturn II)
+V. Three are the precious gifts which the wise men presented unto the Lord.
+R. Gold, frankincense and myrrh.

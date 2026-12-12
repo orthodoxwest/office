@@ -11,7 +11,13 @@
     {# The pointed head's courses, each clipped to the arch at its own
          offset: the moulding (with the halo), then the panel and the shade
          its head casts. Decorative. #}
-    <span class="home-arch" aria-hidden="true"><span class="home-arch-edge"></span></span>
+    <span class="home-arch" aria-hidden="true">
+      <span class="home-moulding home-quirk"></span>
+      <span class="home-moulding home-roll"></span>
+      <span class="home-moulding home-turn"></span>
+      <span class="home-moulding home-hollow"></span>
+      <span class="home-arch-edge"></span>
+    </span>
     <span class="home-arch-fill" aria-hidden="true"><span class="home-arch-shade"></span></span>
     {# The consecration cross opens the card (at the niche's crown on a
          desktop): decorative, outside the reading and focus order. #}
@@ -67,11 +73,9 @@
         {# No role=status here: intentional archive browsing should not
              announce on every load. Client-injected notices (midnight freeze)
              use a live region because those appear without a navigation. #}
-        {% if show_today %}
-        <p class="not-today-notice">
+        <p class="not-today-notice"{% if not show_today %} hidden{% endif %}>
           <a class="today-link not-today-link" href="{{ today_link|url }}">Go to today</a>
         </p>
-        {% endif %}
       </header>
     </section>
 
@@ -190,7 +194,18 @@
         var day = new Date(now.getTime());
         day.setDate(day.getDate() + entry[3]);
         var shown = card.getAttribute("data-date-slug");
-        var ours = shown === slug(now) || shown === slug(day);
+        // The server or a cached copy may be on either side of the
+        // reader's midnight. Set the notice before measuring the head.
+        // Leave app.js to announce a later rollover with a live region.
+        var today = slug(now);
+        var notice = document.querySelector(".home-day-head .not-today-notice");
+        if (shown === today) {
+          notice.remove();
+        } else {
+          notice.hidden = false;
+          notice.querySelector("a").setAttribute("href", "/?date=" + today);
+        }
+        var ours = shown === today || shown === slug(day);
         var href = null, label = "Open Lauds", hour = null;
         card.querySelectorAll(".home-hour-link").forEach(function (link) {
           var each = link.getAttribute("data-hour");
@@ -234,13 +249,63 @@
           // The eve's gloss shows on wide screens too (style.css, #959).
           gloss.toggleAttribute("data-eve", !!eve);
         }
+        // After Compline, Apse settles into a deeper blue for the rest of that night
+        // (presentation::compline_night_day); app.js keeps it in step on clock turns and storage.
+        try {
+          var prayed = JSON.parse(localStorage.getItem("office-prayed") || "{}");
+          var night = slug(day);
+          var settled = hour === "compline" && prayed && Array.isArray(prayed[night]) && prayed[night].indexOf("compline") >= 0;
+          document.documentElement.toggleAttribute("data-after-compline", settled);
+          if (settled) {
+            var forced = document.documentElement.getAttribute("data-theme");
+            if (forced !== "light") {
+              document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+                if (forced === "dark" || (m.getAttribute("media") || "").indexOf("dark") !== -1) m.setAttribute("content", "#0d1522");
+              });
+            }
+          }
+        } catch (e) {}
+        {% if versicle %}
+        // Fit the versicle before paint. It can take the head's spare space
+        // but must never push the hours down, even while app.js is in flight.
+        var hero = card.closest(".home-hero");
+        var versicle = hero.querySelector(".home-versicle");
+        versicle.dataset.fitted = "";
+        var frame = 0;
+        // Fitted with "Change date" shut, as Android's and iOS's are: open, the
+        // head is held at its folded height (below) or giving it up, and a
+        // measure then would show or hide the versicle by the picker's room, to
+        // jump when it folds. Measured again once it has folded and let go.
+        var picker = hero.querySelector("details.home-date-nav");
+        function fit() {
+          frame = 0;
+          if (picker && picker.open) return;
+          versicle.hidden = true;
+          var without = hero.getBoundingClientRect().height;
+          versicle.hidden = false;
+          versicle.hidden = hero.getBoundingClientRect().height > without + 0.5;
+        }
+        function schedule() {
+          if (!frame) frame = window.requestAnimationFrame(fit);
+        }
+        fit();
+        if (document.fonts) document.fonts.ready.then(schedule);
+        window.addEventListener("resize", schedule);
+        if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(versicle.parentNode);
+        if (picker) {
+          picker.addEventListener("toggle", function () {
+            // The fold's 200ms, and the head let go after it.
+            if (!picker.open) window.setTimeout(schedule, 300);
+          });
+        }
+        {% endif %}
       })();
     </script>
     {# The cross answers a tap: it turns the look over, Nave to Apse or back
          (presentation::crown). Never announced; last in the card, so the
          reading and focus order above is unchanged. Script reveals it once
          its play is set up, and without script it stays hidden. #}
-    <button type="button" class="home-crown-tap" aria-label="Switch to Apse" hidden></button>
+    <button type="button" id="home-crown-tap" class="home-crown-tap" aria-label="Switch to Apse" hidden></button>
   </div>
 </div>
 {% endblock %}

@@ -319,9 +319,12 @@ class OfficeViewModel(app: Application, private val saved: SavedStateHandle) : A
 
     /** Home for today, clearing the way back, as the brand link does. */
     fun goHome() {
-        motion = if (stack.size > 1) Motion.BACK else stepBetween(page, Page.Home(today))
+        val home = Page.Home(today)
+        // A tap on today's brand keeps both the page and its place. A failed load can retry.
+        if (stack.size == 1 && page == home && shown?.content !is Content.Failed) return refreshClock()
+        motion = if (stack.size > 1) Motion.BACK else stepBetween(page, home)
         stack.clear()
-        stack.add(Entry(nextId++, Page.Home(today)))
+        stack.add(Entry(nextId++, home))
         moved()
     }
 
@@ -458,13 +461,6 @@ class OfficeViewModel(app: Application, private val saved: SavedStateHandle) : A
     private fun dark(): Boolean {
         val night = getApplication<Application>().resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
         return theme.dark(night == Configuration.UI_MODE_NIGHT_YES)
-    }
-
-    /** The ornament season of what is shown, which retints the gilding. */
-    val season: String get() = when (val c = shown?.content) {
-        is Content.Home -> c.view.ornament
-        is Content.Hour -> c.view.ornament
-        else -> ""
     }
 
     private fun load() {

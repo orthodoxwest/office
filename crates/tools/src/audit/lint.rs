@@ -57,11 +57,17 @@ static SPACED_PUNCTUATION_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"[\
 /// A scripture reference in the Diurnal's style: "Ecclus. 50:6, 7", "Rom. 13:12",
 /// "Gal. 4:31-5:1", "Rev. 5:11, 12; 7:10". The verses follow a chapter after a
 /// colon; a list takes a space after each comma; chapters are parted by "; ".
+/// At Matins the Breviary sometimes divides one verse between two lessons
+/// (e.g. Isa. 11:4a and 4b) or starts midway through it (Isa. 13:22b).
 static SCRIPTURE_REF_RE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^(?<book>(?:[1-4] )?[A-Z][a-z]+\.?) (?<cites>[0-9]+:[0-9]+(?:-[0-9]+(?::[0-9]+)?)?(?:, [0-9]+(?:-[0-9]+)?)*(?:; [0-9]+:[0-9]+(?:-[0-9]+)?(?:, [0-9]+(?:-[0-9]+)?)*)*)$")
-        .expect("valid regex")
+    let verse = r"[0-9]+[ab]?";
+    let range = format!(r"{verse}(?:-{verse})?");
+    let list = format!(r"(?:, {range})*");
+    let first = format!(r"[0-9]+:{verse}(?:-(?:[0-9]+:)?{verse})?{list}");
+    Regex::new(&format!(r"^(?<book>(?:[1-4] )?[A-Z][a-z]+\.?) (?<cites>{first}(?:; [0-9]+:{range}{list})*)$")).expect("valid regex")
 });
-static VERSE_RANGE_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?:^|[:, ])([0-9]+)-([0-9]+)(?:$|[,;])").expect("valid regex"));
+static VERSE_RANGE_RE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?:^|[:, ])([0-9]+)[ab]?-([0-9]+)[ab]?(?:$|[,;])").expect("valid regex"));
 /// Each book as the Monastic Diurnal names it over a chapter or canticle: a
 /// point after an abbreviation, and the short books written out. Ecclesiasticus
 /// is "Ecclus." pending the ruling asked in #694 ("Ecclus." or "Sir.").
@@ -376,11 +382,34 @@ mod tests {
 
     #[test]
     fn scripture_refs_take_the_diurnals_style() {
-        for good in ["Ecclus. 50:6, 7", "Rom. 13:12", "1 Cor. 6:20", "Gal. 4:31-5:1", "Rev. 5:11, 12; 7:10", "Wisdom 3:1-3", "Acts 5:12"] {
+        for good in [
+            "Isa. 11:1-4a",
+            "Isa. 11:4b-7",
+            "Isa. 13:22b-14:1",
+            "Isa. 16:3, 4a",
+            "Ecclus. 50:6, 7",
+            "Rom. 13:12",
+            "1 Cor. 6:20",
+            "Gal. 4:31-5:1",
+            "Rev. 5:11, 12; 7:10",
+            "Wisdom 3:1-3",
+            "Acts 5:12",
+        ] {
             assert_eq!(scripture_ref_problem(good), None, "{good}");
         }
-        for bad in ["Rev 7:12", "Sir. 24:9", "1 Peter 5:8", "Col. 3:1,2", "Rom. 6:9-10", "Isa. 13:22–14:1", "Zach. 8:19", "Joel 2:12, 13 "]
-        {
+        for bad in [
+            "Isa. 11:1-4ab",
+            "Isa. 16:3-4a",
+            "Isa. 11a:1-4",
+            "Rev 7:12",
+            "Sir. 24:9",
+            "1 Peter 5:8",
+            "Col. 3:1,2",
+            "Rom. 6:9-10",
+            "Isa. 13:22–14:1",
+            "Zach. 8:19",
+            "Joel 2:12, 13 ",
+        ] {
             assert!(scripture_ref_problem(bad).is_some(), "{bad}");
         }
         assert_eq!(mechanical("!Sir 24:9-10\nFrom the beginning."), ["scripture-ref"]);

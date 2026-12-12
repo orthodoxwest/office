@@ -268,6 +268,18 @@ pub fn current_hour_entry(hour: i8) -> (&'static str, &'static str, i32) {
     CURRENT_HOUR_SCHEDULE.iter().rev().find(|b| hour >= b.0).map(|b| (b.1, b.2, b.3)).unwrap_or(("compline", "Compline", -1))
 }
 
+/// The Compline whose prayed mark can darken Home. Only the Compline hours in
+/// [`CURRENT_HOUR_SCHEDULE`] qualify, even if the reader has prayed ahead.
+/// After midnight both today's Home and yesterday's still-open Home share that night.
+pub fn compline_night_day(shown: Date, now: Date, now_hour: i8) -> Option<Date> {
+    let (hour, _, offset) = current_hour_entry(now_hour);
+    if hour != "compline" {
+        return None;
+    }
+    let night = now.add_days(offset);
+    (shown == now || shown == night).then_some(night)
+}
+
 /// Home's invitation to pray.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Invitation {
@@ -1000,5 +1012,36 @@ mod tests {
         assert_eq!(gloss("All Saints"), "First Vespers of All Saints");
         assert_eq!(gloss("Palm Sunday"), "First Vespers of Palm Sunday");
         assert_eq!(gloss("Our Lady of Walsingham"), "First Vespers of Our Lady of Walsingham");
+    }
+
+    #[test]
+    fn compline_night_ends_at_lauds_even_when_the_next_compline_is_already_prayed() {
+        let day = Date::new(2026, 10, 7);
+        let next = Date::new(2026, 10, 8);
+        // Evening on the day itself belongs to that day's Compline; unrelated dates stay unaffected.
+        for hour in 20..24 {
+            assert_eq!(compline_night_day(day, day, hour), Some(day), "evening at {hour}");
+        }
+        assert_eq!(compline_night_day(day.add_days(-1), day, 21), None);
+        assert_eq!(compline_night_day(next, day, 21), None);
+        // After midnight until Lauds (2:00), the night still belongs to the previous evening's Compline,
+        // both on today's home and on a foreground home still showing the evening before.
+        for hour in [0, 1] {
+            assert_eq!(compline_night_day(next, next, hour), Some(day), "today at {hour}");
+            assert_eq!(compline_night_day(day, next, hour), Some(day), "evening tab at {hour}");
+            assert_eq!(compline_night_day(day.add_days(-1), next, hour), None, "unrelated at {hour}");
+            assert_eq!(compline_night_day(next.add_days(1), next, hour), None, "tomorrow at {hour}");
+        }
+        // Neither day's mark counts from Lauds through Vespers.
+        for hour in 2..20 {
+            assert_eq!(compline_night_day(next, next, hour), None, "today at {hour}");
+            assert_eq!(compline_night_day(day, next, hour), None, "evening tab at {hour}");
+        }
+        // Year boundary: after midnight on January 1 belongs to December 31 of the prior year until 2:00.
+        let dec31 = Date::new(2026, 12, 31);
+        let jan1 = Date::new(2027, 1, 1);
+        assert_eq!(compline_night_day(jan1, jan1, 0), Some(dec31));
+        assert_eq!(compline_night_day(dec31, jan1, 1), Some(dec31));
+        assert_eq!(compline_night_day(jan1, jan1, 2), None);
     }
 }

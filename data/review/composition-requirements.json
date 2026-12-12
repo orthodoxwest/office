@@ -1,5 +1,63 @@
 [
   {
+    "id": "apostle-before-evangelist-at-vespers",
+    "source": "General Rubrics X.1(d) and XIII.9. Vespers in the 2019 and 2021 ordos on May 10 and the 2022 ordo on May 4 (p. 60).",
+    "cases": [
+      {
+        "date": "2021-05-10",
+        "hour": "vespers",
+        "slot": "magnificat-antiphon",
+        "contains": "Let not your heart"
+      },
+      {
+        "date": "2021-05-10",
+        "hour": "vespers",
+        "commemoration_owner": "st-mark",
+        "slot": "commemoration-antiphon",
+        "contains": "O ye holy and righteous"
+      },
+      {
+        "date": "2022-05-04",
+        "hour": "vespers",
+        "slot": "magnificat-antiphon",
+        "contains": "Let not your heart"
+      },
+      {
+        "date": "2022-05-04",
+        "hour": "vespers",
+        "commemoration_owner": "st-mark",
+        "slot": "commemoration-antiphon",
+        "contains": "O ye holy and righteous"
+      },
+      {
+        "date": "2027-05-10",
+        "hour": "vespers",
+        "slot": "magnificat-antiphon",
+        "contains": "Let not your heart"
+      },
+      {
+        "date": "2027-05-10",
+        "hour": "vespers",
+        "commemoration_owner": "st-mark",
+        "slot": "commemoration-antiphon",
+        "contains": "O ye holy and righteous"
+      },
+      {
+        "date": "2032-05-10",
+        "hour": "vespers",
+        "slot": "magnificat-antiphon",
+        "contains": "Let not your heart"
+      },
+      {
+        "date": "2032-05-10",
+        "hour": "vespers",
+        "commemoration_owner": "st-mark",
+        "slot": "commemoration-antiphon",
+        "contains": "O ye holy and righteous"
+      }
+    ]
+  },
+  {
     "id": "temporal-commemoration-versicles",
     "source": "Monastic Diurnal General Rubrics X, p. xxix; Sunday Lauds p. 41; Lenten Lauds pp. 248, 250 and Vespers pp. 246, 251. 2026 ordo pp. 44, 84, 112.",
     "cases": [
@@ -2208,6 +2266,46 @@
     ]
   },
   {
+    "id": "matins-festal-third-nocturn-antiphons",
+    "source": "St. Benedict Breviary pp. 160, 195–198, 702–705. Circumcision and St. Agnes have proper antiphons over the canticles of the Nativity and the Common of Virgins respectively.",
+    "cases": [
+      {
+        "date": "2026-12-25",
+        "hour": "matins",
+        "slot": "nocturn-3-antiphon",
+        "ref": "ordinary/matins/christmas-ant-13",
+        "contains": "Unto us a little Child"
+      },
+      {
+        "date": "2027-01-01",
+        "hour": "matins",
+        "slot": "nocturn-3-antiphon",
+        "ref": "proper/circumcision/nocturn-3-antiphon",
+        "contains": "Blessed is the womb"
+      },
+      {
+        "date": "2027-01-21",
+        "hour": "matins",
+        "slot": "nocturn-3-antiphon",
+        "ref": "proper/st-agnes-rome/nocturn-3-antiphon",
+        "contains": "The Lord hath sent"
+      }
+    ]
+  },
+  {
+    "id": "matins-mary-magdalene-invitatory",
+    "source": "2026 ordo, July 22, and St. Benedict Breviary p. 88* (Common of Holy Women not Virgins).",
+    "cases": [
+      {
+        "date": "2027-07-22",
+        "hour": "matins",
+        "slot": "invitatory",
+        "ref": "ordinary/matins/invitatory-common-holy-women",
+        "contains": "For the witness of blessed Mary Magdalene"
+      }
+    ]
+  },
+  {
     "id": "finding-holy-cross-none-chapter",
     "source": "Monastic Diurnal p. 524 prints Philippians 2:8,9 at None, identical to the existing Exaltation chapter p. 600; 2026 ordo p. 60 appoints the feast Hours. This replaces the ordinary chapter fallback.",
     "cases": [
@@ -3176,6 +3274,66 @@
         "hour": "lauds",
         "slot": "collect",
         "ref": "proper/easter-sunday-octave-day-7/collect"
+      }
+    ]
+  },
+  {
+    "id": "matins-lesser-doubles-saturday-and-lenten-feasts",
+    "source": "St. Benedict Breviary pp. 1*, 33, 121*–125*, 129*–130*, 449–450, 680, 761, 835. 2026 ordo May 16, June 9, November 14 and December 2.",
+    "cases": [
+      {
+        "date": "2026-12-02",
+        "hour": "matins",
+        "slot": "responsory-i",
+        "ref": "proper/advent-sunday-1/responsory-i-wednesday"
+      },
+      {
+        "date": "2026-12-02",
+        "hour": "matins",
+        "slot": "responsory-iii",
+        "ref": "ordinary/matins/lesser-doctor"
+      },
+      {
+        "date": "2026-06-09",
+        "hour": "matins",
+        "slot": "short-lesson",
+        "ref": "proper/st-columba-iona/lesson-iii"
+      },
+      {
+        "date": "2027-06-09",
+        "hour": "matins",
+        "slot": "lesson-i",
+        "ref": "proper/vigil-ascension/lesson-i"
+      },
+      {
+        "date": "2027-06-09",
+        "hour": "matins",
+        "slot": "lesson-iii",
+        "ref": "proper/st-columba-iona/lesson-iii"
+      },
+      {
+        "date": "2026-03-21",
+        "hour": "matins",
+        "slot": "lesson-xii",
+        "ref": "proper/lent-sunday-3/lesson-i-saturday"
+      },
+      {
+        "date": "2026-03-21",
+        "hour": "matins",
+        "slot": "responsory-xii",
+        "ref": "proper/lent-sunday-3/responsory-i-saturday"
+      },
+      {
+        "date": "2026-05-16",
+        "hour": "matins",
+        "slot": "short-lesson",
+        "ref": "proper/saturday-office-bvm/lesson-iii-05"
+      },
+      {
+        "date": "2026-11-14",
+        "hour": "matins",
+        "slot": "lesson-iii",
+        "ref": "proper/saturday-office-bvm/lesson-iii-11"
       }
     ]
   },

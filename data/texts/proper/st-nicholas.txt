@@ -94,3 +94,7 @@ O God, who didst adorn blessed Nicholas thy Bishop with many wonderful works: gr
 #
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
+
+[lesson-iii]
+# SOURCE: Supplement.docx, December 6, St Nicholas, Matins, I Nocturn, Lesson III
+Nicholas was born in the famous city of Patara in Lycia. From his childhood he fasted every Wednesday and Friday, and maintained this custom throughout his life. Deprived of his parents in early youth, he distributed his possessions to the poor. One example of his marvellous charity was this: he came to the aid of three girls whose virtue was endangered, by providing a sum of money sufficient for their dowries. While on a pilgrimage to Palestine, he went at God’s command to Myra, the metropolitan see of Lycia, where the Bishop had died. Here, contrary to all expectation, he was elected to the see by a marvellous consensus of all the assembled Bishops of the province. In the work of his episcopate, he stood out as an example of all virtues. But when he defied the edict of Diocletian and Maximian by continuing to preach the truth of the Christian faith, he was thrown into prison, where he remained until Constantine became emperor. He took part in the Council of Nicaea, at which the Arian heresy was condemned. Returning to his own country, he died a very holy death in Myra. His body was transferred to Bari in Apulia, and is there venerated as its most famous relic.

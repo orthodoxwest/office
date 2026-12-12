@@ -10,3 +10,222 @@ To Father and to Paraclete.
 
 Amen.
 
+# Matins responsories after the Octave, until Septuagesima.
+
+[responsory-i-matins-monday]
+# SOURCE: St. Benedict Breviary.pdf, pp. 240-241 (Monday after the Epiphany, Responsory i)
+R. O how plentiful is thy goodness, O Lord. * Which thou hast laid up for them that fear thee.
+V. And that thou, O Lord, hast prepared for them that put their trust in thee, even before the sons of men.
+R. Which thou hast laid up for them that fear thee.
+
+[responsory-ii-matins-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 241 (Monday after the Epiphany, Responsory ii)
+R. O God, thou hast been my succour; * Leave me not.
+V. Neither forsake me, O God of my salvation.
+R. Leave me not.
+
+[responsory-iii-matins-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 241 (Monday after the Epiphany, Responsory iii)
+R. I will alway give thanks unto the Lord. * His praise shall ever be in my mouth.
+V. My soul shall make her boast in the Lord, the humble shall hear thereof and be glad.
+R. His praise shall ever be in my mouth.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. His praise shall ever be in my mouth.
+
+[responsory-iv-matins-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 241 (xii Lesson Feasts, Monday)
+@use seasonal/epiphany/responsory-iii-matins-tuesday
+
+[responsory-i-matins-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 241 (Tuesday after the Epiphany, Responsory i)
+R. Hold not thy peace, O God, at my tears: O spare me a little, * For I am a stranger with thee, and a sojourner.
+V. O Lord, let it be thy pleasure to deliver me: make haste, O Lord, to help me.
+R. For I am a stranger with thee, and a sojourner.
+
+[responsory-ii-matins-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 241 (Tuesday after the Epiphany, Responsory ii)
+R. The Lord hath set my feet upon a rock and ordered my goings. * And he hath put a new song in my mouth.
+V. He heard my calling: he brought me also out of an horrible pit.
+R. And he hath put a new song in my mouth.
+
+[responsory-iii-matins-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 241 (Tuesday after the Epiphany, Responsory iii)
+R. I said, Lord, be merciful unto me. * Heal my soul, for I have sinned against thee.
+V. Deliver me from all mine iniquities, O Lord.
+R. Heal my soul, for I have sinned against thee.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Heal my soul, for I have sinned against thee.
+
+[responsory-iv-matins-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 241 (xii Lesson Feasts, Tuesday)
+@use seasonal/epiphany/responsory-iii-matins-wednesday
+
+[responsory-i-matins-wednesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 241 (Wednesday after the Epiphany, Responsory i)
+R. Cut me not off in the midst of my sins, * Nor keep thy wrath against me for my latter end.
+V. Enter not into judgment with thy servant, O Lord.
+R. Nor keep thy wrath against me for my latter end.
+
+[responsory-ii-matins-wednesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 241 (Wednesday after the Epiphany, Responsory ii)
+R. My heart is fixed, O God, my heart is fixed. * I will sing and give praise to the Lord.
+V. Awake up, my glory, awake lute and harp, I myself will awake right early.
+R. I will sing and give praise to the Lord.
+
+[responsory-iii-matins-wednesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 241 (Wednesday after the Epiphany, Responsory iii)
+R. Unto thee, O my strength, will I sing, for thou, O God, art my refuge, * And my merciful God.
+V. I will be glad and rejoice in thee, yea, my songs will I make of thy Name, O thou most Highest.
+R. And my merciful God.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And my merciful God.
+
+[responsory-iv-matins-wednesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 241 (xii Lesson Feasts, Wednesday)
+@use seasonal/epiphany/responsory-iii-matins-thursday
+
+[responsory-i-matins-thursday]
+# SOURCE: St. Benedict Breviary.pdf, p. 241 (Thursday after the Epiphany, Responsory i)
+R. O God, in thee have I put my trust, let me never be put to confusion, but rid me, * And deliver me in thy righteousness.
+V. Incline thine ear unto me, and save me.
+R. And deliver me in thy righteousness.
+
+[responsory-ii-matins-thursday]
+# SOURCE: St. Benedict Breviary.pdf, pp. 241-242 (Thursday after the Epiphany, Responsory ii)
+R. O let my mouth be filled with thy praise, that I may sing of thy glory and honour all the day long. Cast me not off in the time of age, * Forsake me not when my strength faileth.
+V. My lips shall be fain when I sing unto thee.
+R. Forsake me not when my strength faileth.
+
+[responsory-iii-matins-thursday]
+# SOURCE: St. Benedict Breviary.pdf, p. 242 (Thursday after the Epiphany, Responsory iii)
+R. My lips shall be fain when I sing unto thee, * And so will my soul whom thou hast delivered.
+V. My tongue also shall talk of thy righteousness and of thy praise all the day long.
+R. And so will my soul whom thou hast delivered.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And so will my soul whom thou hast delivered.
+
+[responsory-iv-matins-thursday]
+# SOURCE: St. Benedict Breviary.pdf, p. 242 (xii Lesson Feasts, Thursday)
+@use seasonal/epiphany/responsory-iii-matins-friday
+
+[responsory-i-matins-friday]
+# SOURCE: St. Benedict Breviary.pdf, p. 242 (Friday after the Epiphany, Responsory i)
+R. I will thank thee, O Lord my God, with all my heart, and I will praise thy Name for evermore. * For great is thy mercy toward me.
+V. Thou art my God, and I will thank thee, Thou art my God, and I will praise thee.
+R. For great is thy mercy toward me.
+
+[responsory-ii-matins-friday]
+# SOURCE: St. Benedict Breviary.pdf, p. 242 (Friday after the Epiphany, Responsory ii)
+R. Great, O Lord, is thy mercy toward me. * And thou hast delivered my soul from the nethermost hell.
+V. In the time of my trouble I will call upon thee, for thou hearest me.
+R. And thou hast delivered my soul from the nethermost hell.
+
+[responsory-iii-matins-friday]
+# SOURCE: St. Benedict Breviary.pdf, p. 242 (Friday after the Epiphany, Responsory iii)
+R. The Lord is my refuge. * And my God is the strength of my confidence.
+V. He shall deliver me from my strongest enemy: the Lord is my upholder.
+R. And my God is the strength of my confidence.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. And my God is the strength of my confidence.
+
+[responsory-iv-matins-friday]
+# SOURCE: St. Benedict Breviary.pdf, p. 242 (xii Lesson Feasts, Friday)
+@use seasonal/epiphany/responsory-iii-matins-saturday
+
+[responsory-i-matins-saturday]
+# SOURCE: St. Benedict Breviary.pdf, p. 242 (Saturday after the Epiphany, Responsory i)
+R. My song shall be of mercy and judgment, unto thee, O Lord, will I sing. * O let me have understanding in the way of godliness. When wilt thou come unto me?
+V. I will walk in my house with a perfect heart.
+R. O let me have understanding in the way of godliness. When wilt thou come unto me?
+
+[responsory-ii-matins-saturday]
+# SOURCE: St. Benedict Breviary.pdf, p. 242 (Saturday after the Epiphany, Responsory ii)
+R. Hear my prayer, O Lord, and let my crying come unto thee. * For thou wilt not despise, O God, the prayer of the poor destitute.
+V. O let thine ears consider well the voice of my complaint.
+R. For thou wilt not despise, O God, the prayer of the poor destitute.
+
+[responsory-iii-matins-saturday]
+# SOURCE: St. Benedict Breviary.pdf, p. 242 (Saturday after the Epiphany, Responsory iii)
+R. Haste thee to hear me, O Lord. * For my days are consumed away like smoke. But thou art the same, and thy years shall not fail.
+V. My days are gone like a shadow, and I am withered like grass.
+R. For my days are consumed away like smoke. But thou art the same, and thy years shall not fail.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. But thou art the same, and thy years shall not fail.
+
+[responsory-iv-matins-saturday]
+# SOURCE: St. Benedict Breviary.pdf, p. 242 (xii Lesson Feasts, Saturday)
+@use seasonal/epiphany/responsory-iii-matins-friday
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 242 (Sunday after the Epiphany, Responsory i)
+R. O Lord, rebuke me not in thine indignation, neither chasten me in thy displeasure. * Have mercy upon me, O Lord, for I am weak.
+V. Fearfulness and trembling are come upon me, and an horrible dread hath overwhelmed me.
+R. Have mercy upon me, O Lord, for I am weak.
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 242 (Sunday after the Epiphany, Responsory ii)
+R. O God, thou hast sat down on the throne judging righteously, be thou a defence for the oppressed, a refuge in due time of trouble. * For thou alone beholdest ungodliness and wrong.
+V. The poor committeth himself unto thee; for thou art the helper of the friendless.
+R. For thou alone beholdest ungodliness and wrong.
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 243 (Sunday after the Epiphany, Responsory iii)
+R. The Lord is on my right hand, I shall never be moved. * Wherefore my heart is glad and my glory rejoiceth.
+V. The Lord himself is the portion of my inheritance and of my cup.
+R. Wherefore my heart is glad and my glory rejoiceth.
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 243 (Sunday after the Epiphany, Responsory iv)
+R. Keep me, O Lord, as the apple of an eye, * Hide me under the shadow of thy wings.
+V. Shew thy marvellous loving-kindness, thou that art the Saviour of them that put their trust in thee.
+R. Hide me under the shadow of thy wings.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. Hide me under the shadow of thy wings.
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 243 (Sunday after the Epiphany, Responsory v)
+R. O Lord, thou hast shewn me the path of life, * In thy presence is the fulness of joy, and at thy right hand there is pleasure for evermore.
+V. Thou shalt maintain my lot.
+R. In thy presence is the fulness of joy, and at thy right hand there is pleasure for evermore.
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, p. 243 (Sunday after the Epiphany, Responsory vi)
+R. I will love thee; O Lord my strength; the Lord is my stony rock, * And my defence.
+V. My Saviour, my God, and my Might.
+R. And my defence.
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 243 (Sunday after the Epiphany, Responsory vii)
+R. The earth is the Lord's and all that therein is: * The compass of the world and they that dwell therein.
+V. For he hath founded it upon the seas, and prepared it upon the floods.
+R. The compass of the world and they that dwell therein.
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 243 (Sunday after the Epiphany, Responsory viii)
+R. Shew me thy ways, O Lord, and teach me thy paths; lead me forth in thy truth. * For thou art the God of my salvation; in thee hath been my hope all the day long.
+V. O remember not the sins and offences of my youth, O Lord.
+R. For thou art the God of my salvation; in thee hath been my hope all the day long.
+V. Glory be to the Father, and to the Son, and to the Holy Ghost.
+R. For thou art the God of my salvation; in thee hath been my hope all the day long.
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 243 (Sunday after the Epiphany, Responsory ix)
+R. Unto thee, O Lord, will I lift up my soul. * My God, I have put my trust in thee, O let me not be confounded.
+V. O keep my soul and deliver me.
+R. My God, I have put my trust in thee, O let me not be confounded.
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 243 (Sunday after the Epiphany, Responsory x)
+R. Thou hast afflicted us for our sins, every day we look with tears for our latter end; let the sorrows of our heart come before thee, O Lord. * That thou mayest deliver us from the ills that are come upon us.
+V. O Lord God of Israel, hear our prayers, hearken unto the sorrows of our heart.
+R. That thou mayest deliver us from the ills that are come upon us.
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, p. 243 (Sunday after the Epiphany, Responsory xi)
+R. O Lord, my sins like arrows stick fast in me, but my wounds shall soon be made whole; * Heal me, O Lord, with the medicine of repentance.
+V. For I acknowledge my faults, and my sin is ever before me, for against thee only have I sinned.
+R. Heal me, O Lord, with the medicine of repentance.
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 243 (also after Trinity on Sundays, pp. 544-545)
+@use seasonal/pentecost/responsory-xii

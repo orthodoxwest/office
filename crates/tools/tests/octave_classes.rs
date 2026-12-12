@@ -37,6 +37,7 @@ fn every_octave_has_the_diurnal_class() {
         ("octave-day-st-stephen", Simple),
         ("octave-day-st-john", Simple),
         ("octave-day-holy-innocents", Simple),
+        ("comm-extra-05-06-octave-of-the-solemnity-of-st-joseph", Simple),
     ]);
     assert_eq!(classed, expected);
 }

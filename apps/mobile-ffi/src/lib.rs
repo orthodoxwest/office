@@ -18,9 +18,9 @@ use office::prime::reads_martyrology;
 use office::summary::{CommSummary, HourSummary, ordo_day};
 use office::{ComposeOptions, Day, Engine, HOUR_NAMES, resolve_office_days};
 use presentation::{
-    MONTHS, REMINDER_DEFAULTS, current_hour_entry, date_slug, day_heading, day_in_paschaltide, day_name, gilding_class, home_first_class,
-    home_shows_versicle, hour_gloss, hour_versicle, invitation, long_date, rank_class, reminder_description, reminder_summary, report_url,
-    season_label, split_alias, title_case,
+    MONTHS, REMINDER_DEFAULTS, compline_night_day, current_hour_entry, date_slug, day_heading, day_in_paschaltide, day_name, gilding_class,
+    home_first_class, home_shows_versicle, hour_gloss, hour_versicle, invitation, long_date, rank_class, reminder_description,
+    reminder_summary, report_url, season_label, split_alias, title_case,
 };
 
 pub use data::EmbeddedData;
@@ -185,6 +185,7 @@ impl OfficeCore {
             pray_now_gloss: typeset(&invite.gloss),
             pray_now_eve: invite.eve,
             pray_now_date: CivilDate::from(invite.date),
+            compline_night_date: compline_night_day(shown, now, clock_hour_i8(clock_hour)).map(CivilDate::from),
             current_hour: invite.current.to_string(),
         })
     }
@@ -1700,6 +1701,9 @@ pub struct HomeView {
     pub pray_now_hour: String,
     /// The day the invitation opens: yesterday for Compline after midnight.
     pub pray_now_date: CivilDate,
+    /// The date whose prayed mark can darken Apse during Compline, including after midnight.
+    /// `None` from Lauds through Vespers and on unrelated dates.
+    pub compline_night_date: Option<CivilDate>,
     /// What the hour the invitation opens is, for a newcomer: "Evening prayer", which a phone
     /// sets in the invitation under its words (the wide niche glosses every hour in its table);
     /// empty for "Open Lauds". On an evening whose Vespers already keeps the morrow, "First Vespers

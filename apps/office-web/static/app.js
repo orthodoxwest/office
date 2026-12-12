@@ -539,43 +539,6 @@ document.documentElement.classList.add("js");
   window.addEventListener("afterprint", refresh);
 })();
 
-// Home's versicle takes only the height the arch's head has to spare. Where
-// it would make the card taller, and so push the hours down the screen, the
-// head goes without it; measured again whenever the type, the window or the
-// head's other lines change.
-(function () {
-  var versicle = document.querySelector(".home-versicle");
-  var card = versicle && versicle.closest(".home-hero");
-  if (!card) return;
-  var frame = 0;
-  // Fitted with "Change date" shut, as Android's and iOS's are: open, the
-  // head is held at its folded height (below) or giving it up, and a
-  // measure then would show or hide the versicle by the picker's room, to
-  // jump when it folds. Measured again once it has folded and let go.
-  var picker = card.querySelector("details.home-date-nav");
-  function fit() {
-    frame = 0;
-    if (picker && picker.open) return;
-    versicle.hidden = true;
-    var without = card.getBoundingClientRect().height;
-    versicle.hidden = false;
-    versicle.hidden = card.getBoundingClientRect().height > without + 0.5;
-  }
-  function schedule() {
-    if (!frame) frame = window.requestAnimationFrame(fit);
-  }
-  fit();
-  if (document.fonts) document.fonts.ready.then(schedule);
-  window.addEventListener("resize", schedule);
-  if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(versicle.parentNode);
-  if (picker) {
-    picker.addEventListener("toggle", function () {
-      // The fold's 200ms, and the head let go after it.
-      if (!picker.open) window.setTimeout(schedule, 300);
-    });
-  }
-})();
-
 // Appearance and screen dimensions accompany every usage beacon; office pages
 // also report the selected prayer form, Prime whether its Martyrology is
 // shown, and an hour with a score whether its notation is. These describe how the page
@@ -848,6 +811,7 @@ function plainClickOpensHere(e, link) {
   var THEME_KEY = "office-theme";
   var THEME_LIGHT_COLOR = "#faf3e9";
   var THEME_DARK_COLOR = "#121c28";
+  var THEME_DARK_SETTLED_COLOR = "#0d1522";
 
   var readStoredTheme = function () {
     try {
@@ -877,7 +841,9 @@ function plainClickOpensHere(e, link) {
   };
 
   var syncThemeColorMeta = function () {
-    var forced = document.documentElement.getAttribute("data-theme");
+    var root = document.documentElement;
+    var forced = root.getAttribute("data-theme");
+    var darkColor = root.hasAttribute("data-after-compline") ? THEME_DARK_SETTLED_COLOR : THEME_DARK_COLOR;
     var metas = document.querySelectorAll('meta[name="theme-color"]');
     if (!metas.length) {
       return;
@@ -890,14 +856,14 @@ function plainClickOpensHere(e, link) {
     }
     if (forced === "dark") {
       metas.forEach(function (m) {
-        m.setAttribute("content", THEME_DARK_COLOR);
+        m.setAttribute("content", darkColor);
       });
       return;
     }
     metas.forEach(function (m) {
       var media = m.getAttribute("media") || "";
       if (media.indexOf("dark") !== -1) {
-        m.setAttribute("content", THEME_DARK_COLOR);
+        m.setAttribute("content", darkColor);
       } else {
         m.setAttribute("content", THEME_LIGHT_COLOR);
       }
@@ -950,15 +916,15 @@ function plainClickOpensHere(e, link) {
   var vaultFadeTurn = 0;
 
   var vaultDipped = function (root) {
-    if (!root.getAnimations) {
+    // Some engines omit pseudo-element transitions from this list.
+    var dips = root.getAnimations ? root.getAnimations({ subtree: true }).filter(function (anim) {
+      return anim.transitionProperty === "opacity";
+    }) : [];
+    if (!dips.length) {
       return new Promise(function (resolve) {
         setTimeout(resolve, VAULT_FADE_MS);
       });
     }
-    // getAnimations flushes style, so the dip's transitions exist by now.
-    var dips = root.getAnimations({ subtree: true }).filter(function (anim) {
-      return anim.transitionProperty === "opacity";
-    });
     return Promise.race([
       Promise.all(dips.map(function (anim) {
         return anim.finished.catch(function () {});
@@ -986,7 +952,7 @@ function plainClickOpensHere(e, link) {
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       // Supersede any dip still pending from before the setting changed.
       vaultFadeTurn++;
-      root.classList.remove("vault-hidden");
+      root.classList.remove("vault-hidden", "vault-held");
       paintThemeChoice(choice);
       writeStoredTheme(choice);
       return;
@@ -1004,9 +970,11 @@ function plainClickOpensHere(e, link) {
       if (turn !== vaultFadeTurn) {
         return;
       }
-      // The colours crossfade from the swap, so keep .theme-anim for the
-      // whole of it even when the dip ran long.
-      flashThemeTransition();
+      // The deadline can win before WebKit paints even the first frame.
+      // End just the wall transitions and commit the hidden state before
+      // changing the images. A later choice supersedes this whole turn.
+      root.classList.add("vault-held");
+      void getComputedStyle(root, "::before").opacity;
       paintThemeChoice(choice);
       writeStoredTheme(choice);
       // Lift the wall a frame after the swap, so the new material is in place
@@ -1014,13 +982,15 @@ function plainClickOpensHere(e, link) {
       // after-change style for a transition not yet started).
       requestAnimationFrame(function () {
         if (turn === vaultFadeTurn) {
-          root.classList.remove("vault-hidden");
+          root.classList.remove("vault-hidden", "vault-held");
+          flashThemeTransition();
         }
       });
     });
   };
 
   paintThemeChoice(effectiveThemeChoice());
+  window.addEventListener("officecompline", syncThemeColorMeta);
 
   document.querySelectorAll(".theme-option[data-theme-choice]").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -1285,13 +1255,18 @@ function plainClickOpensHere(e, link) {
     return "/calendar/" + slug.slice(0, 4) + "/" + slug.slice(5, 7) + "#d-" + slug;
   }
 
-  // documentDateSlug is the liturgical day this document is about (URL or
-  // home card only). Returns null when the page has no day identity (error,
+  // documentDateSlug is the liturgical day this document is about.
+  // Returns null when the page has no day identity (error,
   // reminders, bare calendar year) so callers can fall back to local today
   // for chrome without treating unknown pages as "stale yesterday".
   function documentDateSlug() {
+    // A bookmarked preview can be undated. Its readings still belong to
+    // the day rendered, even after midnight or a change of time zone.
+    if (document.body.classList.contains("page-matins")) {
+      return document.body.getAttribute("data-usage-when");
+    }
     var pathMatch = location.pathname.match(
-      /^\/(?:preview\/matins|lauds|prime|terce|sext|none|vespers|compline)\/(\d{4}-\d{2}-\d{2})\/?$/
+      /^\/(?:lauds|prime|terce|sext|none|vespers|compline)\/(\d{4}-\d{2}-\d{2})\/?$/
     );
     if (pathMatch) {
       return pathMatch[1];
@@ -1318,9 +1293,8 @@ function plainClickOpensHere(e, link) {
   // The page's own kind of page, dated: an hour stays that hour.
   function datedHrefForPage(slug) {
     var path = location.pathname.replace(/\/$/, "");
-    if (path === "/preview/matins" || path.indexOf("/preview/matins/") === 0) {
-      return "/preview/matins/" + slug;
-    }
+    var preview = path.match(/^\/preview\/matins(?:\/lessons)?(?=\/|$)/);
+    if (preview) return preview[0] + "/" + slug;
     var hourMatch = path.match(/^\/(lauds|prime|terce|sext|none|vespers|compline)/);
     if (hourMatch) {
       return "/" + hourMatch[1] + "/" + slug;
@@ -1487,6 +1461,7 @@ function plainClickOpensHere(e, link) {
       syncDatedNavigation();
       updatePrayNow();
       updateAboutNow();
+      window.dispatchEvent(new Event("officenavigation"));
     }
   });
 
@@ -2569,6 +2544,9 @@ function plainClickOpensHere(e, link) {
         weeks.appendChild(tr);
       }
       markDays();
+      // A new month replaces its links after leader.js first stamped the
+      // explicitly selected prayer form on the page.
+      if (weeks.isConnected) window.dispatchEvent(new Event("officenavigation"));
     }
 
     // Lays the year's marks on the days shown, in place, so marks that
@@ -2883,10 +2861,13 @@ function plainClickOpensHere(e, link) {
     }
 
     function sizes() {
+      // The held head and the stage's transition take CSS lengths inside
+      // the niche. Client rects have already had its zoom applied.
+      var zoom = parseFloat(getComputedStyle(hero).zoom) || 1;
       return {
-        stage: stage.getBoundingClientRect().height,
-        head: head.getBoundingClientRect().height,
-        hero: hero.getBoundingClientRect().height,
+        stage: stage.getBoundingClientRect().height / zoom,
+        head: head.getBoundingClientRect().height / zoom,
+        hero: hero.getBoundingClientRect().height / zoom,
       };
     }
 
@@ -2909,14 +2890,17 @@ function plainClickOpensHere(e, link) {
     // and the turn's end brings the foot to rest once more (see end).
     function follow(gap, animated) {
       var run = ++following;
-      function overflow() {
-        return hero.getBoundingClientRect().bottom + gap - window.innerHeight;
-      }
-      if (!animated) {
-        var by = overflow();
-        if (by > 0.5) {
+      function reveal() {
+        // Where the calendar is taller than the screen, stop at its
+        // first row so the day links and focused month stay in view.
+        var over = hero.getBoundingClientRect().bottom + gap - window.innerHeight;
+        var by = Math.min(chooser.getBoundingClientRect().top - 4, Math.max(0, over));
+        if (Math.abs(by) > 0.5) {
           window.scrollBy(0, by);
         }
+      }
+      if (!animated) {
+        reveal();
         return;
       }
       // The turn's 260ms, and a frame or two to see it settle.
@@ -2925,10 +2909,7 @@ function plainClickOpensHere(e, link) {
         if (run !== following || !details.open) {
           return;
         }
-        var over = overflow();
-        if (over > 0.5) {
-          window.scrollBy(0, over);
-        }
+        reveal();
         if (now < until || turning) {
           window.requestAnimationFrame(step);
         }
@@ -3041,7 +3022,8 @@ function plainClickOpensHere(e, link) {
       turn(!details.open, false);
     });
     chooser.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && details.open) {
+      // The picker handles Escape from the months by returning to the days.
+      if (!event.defaultPrevented && event.key === "Escape" && details.open) {
         event.preventDefault();
         turn(false, true);
       }
@@ -3355,7 +3337,7 @@ function plainClickOpensHere(e, link) {
         return;
       }
       var cs = getComputedStyle(hero);
-      var list = fields[{ "0.44": "phone", "0.56": "tall", "0.64": "taller", "0.5": "niche", "0.62": "upright" }[cs.getPropertyValue("--arch-rise").trim()] || "phone"];
+      var list = fields[cs.getPropertyValue("--arch-name").trim() || "phone"];
       if (!list || !frieze) {
         return;
       }
@@ -4406,10 +4388,11 @@ function plainClickOpensHere(e, link) {
     var prayerContent = officeHour.querySelector(".elements");
     if (progress && progressBar && prayerContent) {
       var progressTicking = false;
-      // On Matins, mark each major section from the jump bar as a quiet notch on the hairline.
+      // On Matins, mark each section from the index as a quiet notch on the hairline.
       var progressTicks = [];
-      document.querySelectorAll(".matins-jump-nav a[href^='#']").forEach(function (link) {
-        var target = document.getElementById(link.getAttribute("href").slice(1));
+      document.querySelectorAll(".matins-jump-nav a").forEach(function (link) {
+        // An explicit prayer form gives even a fragment link a path and query.
+        var target = document.getElementById(link.hash.slice(1));
         if (!target) return;
         var tick = document.createElement("span");
         tick.className = "hour-scroll-tick";
@@ -4476,24 +4459,19 @@ function plainClickOpensHere(e, link) {
       updateHourScrollProgress();
     }
 
-    // Inline shortcut to Lauds at Matins's "If Matins is separated from Lauds" rubric,
-    // so readers praying Matins and Lauds together need not scroll past the dismissal.
-    var sepRubric = officeHour.querySelector(".matins-separated-rubric");
-    var nextHourLink = officeHour.querySelector(".hour-continuation .next-hour");
-    if (sepRubric && nextHourLink) {
-      var shortcut = document.createElement("p");
-      shortcut.className = "matins-lauds-shortcut";
-      var shortcutLink = document.createElement("a");
-      shortcutLink.href = nextHourLink.getAttribute("href") || "/lauds";
-      shortcutLink.innerHTML = 'Or go straight to Lauds <span aria-hidden="true">&rarr;</span>';
-      shortcut.appendChild(shortcutLink);
-      sepRubric.insertAdjacentElement("afterend", shortcut);
-      var syncShortcutHref = function () {
-        var href = nextHourLink.getAttribute("href");
-        if (href) shortcutLink.setAttribute("href", href);
-      };
-      window.addEventListener("officeleaderchange", syncShortcutHref);
-      window.addEventListener("officenavigation", syncShortcutHref);
+    // Fold the index before the browser positions and focuses the heading.
+    var sections = officeHour.querySelector(".matins-sections");
+    if (sections) {
+      sections.addEventListener("click", function (event) {
+        var link = event.target.closest("a");
+        if (link && !event.defaultPrevented && plainClickOpensHere(event, link)) sections.open = false;
+      });
+      sections.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && sections.open) {
+          sections.open = false;
+          sections.querySelector("summary").focus();
+        }
+      });
     }
   }
 
@@ -4592,17 +4570,17 @@ function plainClickOpensHere(e, link) {
     // head style.css clips is the head the spread opens out of. ----
     // genarch:begin: tools/genarch.py writes this block; edit the script, not the figures.
     var ARCHES = {
-      "0.44": { haunch: 0.3, centre: 0.9, depth: 0.781098, radius: 1.284944 }, // phone
-      "0.56": { haunch: 0.4, centre: 1, depth: 0.535519, radius: 1.204227 }, // tall
-      "0.64": { haunch: 0.4, centre: 1.05, depth: 0.364522, radius: 1.145236 }, // taller
-      "0.5": { haunch: 0.34, centre: 0.95, depth: 0.632955, radius: 1.219052 }, // niche
-      "0.62": { haunch: 0.38, centre: 1.02, depth: 0.372603, radius: 1.120563 }, // upright
+      phone: { rise: 0.51, haunch: 0.355, centre: 1.29, depth: 1.140142, radius: 1.829499 },
+      tall: { rise: 0.615, haunch: 0.475, centre: 1.29, depth: 0.779697, radius: 1.602898 },
+      taller: { rise: 0.65, haunch: 0.5, centre: 1.2, depth: 0.554002, radius: 1.392703 },
+      niche: { rise: 0.5, haunch: 0.35, centre: 1.23, depth: 1.100179, radius: 1.758827 },
+      upright: { rise: 0.62, haunch: 0.445, centre: 1.2, depth: 0.611634, radius: 1.416659 },
     };
     // genarch:end
     function archNow() {
-      var key = getComputedStyle(hero).getPropertyValue("--arch-rise").trim();
-      var f = ARCHES[key] || ARCHES["0.44"];
-      var rise = parseFloat(ARCHES[key] ? key : "0.44"), h = f.haunch, c = f.centre, cy = -f.depth, R = f.radius;
+      var key = getComputedStyle(hero).getPropertyValue("--arch-name").trim();
+      var f = ARCHES[key] || ARCHES.phone;
+      var rise = f.rise, h = f.haunch, c = f.centre, cy = -f.depth, R = f.radius;
       var len = Math.hypot(h - c, -cy);
       var turn = Math.atan2(cy + (-cy) * R / len, c + (h - c) * R / len - h);
       var left = function (x, y) {
@@ -5808,6 +5786,10 @@ function plainClickOpensHere(e, link) {
       looks.light = looks.dark = null;
       stale();
     });
+    window.addEventListener("officecompline", function () {
+      looks.dark = null;
+      stale();
+    });
     if (window.ResizeObserver) {
       var sizes = new ResizeObserver(function () {
         measured = null;
@@ -6037,13 +6019,14 @@ function plainClickOpensHere(e, link) {
       // The Menu's own change, crossfade and all: for a browser without view
       // transitions, a reader who asked for stillness or contrast, a black
       // day (no sky is played over Good Friday or All Souls), and a page
-      // with a panel open over it.
+      // with a panel open over it. A tap while the menu's fade is still
+      // pending must also take this path to supersede the older choice.
       // KEEP: every one of these takes the plain path and sets no crown-
       // class at all. crown-and-theme.spec.js: "the crown plays nothing for a reader who
       // asked for stillness or contrast, on a black day, or under forced
       // colours".
       if (!document.startViewTransition || (still && still.matches) || (contrast && contrast.matches) ||
-          hero.classList.contains("day-color-black") || panelOpen() || plain) {
+          hero.classList.contains("day-color-black") || panelOpen() || plain || root.classList.contains("vault-hidden")) {
         applyOwn(choice);
         return;
       }
@@ -6202,6 +6185,7 @@ function plainClickOpensHere(e, link) {
 // Record engaged use of a current page, never the service worker's background
 // preloads, crawlers, or a scrape of the dated archive.
 (function () {
+  if (document.querySelector(".office-hour.matins-lessons")) return;
   var scope = "site";
   // Matins (its preview included) is counted as an hour (presentation::usage::OFFICE_SCOPES).
   var hours = ["matins", "lauds", "prime", "terce", "sext", "none", "vespers", "compline"];
@@ -6408,8 +6392,18 @@ function plainClickOpensHere(e, link) {
   // Home: each hour prayed on the shown day carries a small gilt cross at its
   // name's shoulder, and says "Prayed" to a screen reader.
   if (document.body.classList.contains("page-home")) {
+    var prayNow = document.querySelector(".home-prayer-card .pray-now");
+    var label = prayNow && prayNow.querySelector(".pray-now-label");
+    // The link changes before the words during an hour transition. Keep the displayed
+    // invitation's path until officeinvitation, even if another tab writes a mark meanwhile.
+    var path;
+    var invitationChanged = function () {
+      path = prayNow && /^\/([a-z]+)\/(\d{4}-\d{2}-\d{2})$/.exec(prayNow.getAttribute("href") || "");
+      paint();
+    };
     var paint = function () {
-      var list = load()[day];
+      var all = load();
+      var list = all[day];
       document.querySelectorAll(".home-hour-link[data-hour]").forEach(function (link) {
         var isPrayed = Array.isArray(list) && list.indexOf(link.getAttribute("data-hour")) >= 0;
         var mark = link.querySelector(".home-hour-prayed");
@@ -6426,15 +6420,12 @@ function plainClickOpensHere(e, link) {
       // The invitation to the hour now, once that hour is prayed, takes the same cross at its
       // words' shoulder, as the apps' PrayNow: its link still opens the hour. Its
       // hour and day are its link's, so Compline after midnight asks yesterday's marks.
-      var prayNow = document.querySelector(".home-prayer-card .pray-now");
-      var label = prayNow && prayNow.querySelector(".pray-now-label");
+      var invitedPrayed = !!path && Array.isArray(all[path[2]]) && all[path[2]].indexOf(path[1]) >= 0;
       if (label) {
-        var path = /^\/([a-z]+)\/(\d{4}-\d{2}-\d{2})$/.exec(prayNow.getAttribute("href") || "");
         var words = Array.prototype.map.call(label.childNodes, function (n) {
           return n.nodeType === 3 || !n.classList.contains("pray-now-prayed") ? n.textContent : "";
         }).join("").trim();
-        var all = load();
-        var done = !!path && words.indexOf("Pray ") === 0 && Array.isArray(all[path[2]]) && all[path[2]].indexOf(path[1]) >= 0;
+        var done = invitedPrayed && words.indexOf("Pray ") === 0;
         var cross = label.querySelector(".pray-now-prayed");
         prayNow.classList.toggle("is-prayed", done);
         if (done && !cross) {
@@ -6446,10 +6437,16 @@ function plainClickOpensHere(e, link) {
           cross.remove();
         }
       }
+      // The invitation already follows the Compline window and its date across midnight.
+      var settled = invitedPrayed && path[1] === "compline";
+      var root = document.documentElement;
+      var wasSettled = root.hasAttribute("data-after-compline");
+      root.toggleAttribute("data-after-compline", settled);
+      if (settled !== wasSettled) window.dispatchEvent(new Event("officecompline"));
     };
-    paint();
+    invitationChanged();
     window.addEventListener("pageshow", paint);
-    window.addEventListener("officeinvitation", paint);
+    window.addEventListener("officeinvitation", invitationChanged);
     window.addEventListener("storage", function (e) {
       if (e.key === PRAYED_KEY || e.key === null) paint();
     });
@@ -6459,7 +6456,7 @@ function plainClickOpensHere(e, link) {
   var hour = hours.find(function (name) { return document.body.classList.contains("page-" + name); });
   var content = document.querySelector(".office-hour .elements");
   var end = document.querySelector(".hour-end-mark");
-  if (!hour || !content || !end) return;
+  if (!hour || !content || !end || content.closest(".matins-lessons")) return;
 
   var cursor = 0;
   var read = 0;

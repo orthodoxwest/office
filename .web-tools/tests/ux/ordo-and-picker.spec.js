@@ -66,6 +66,44 @@ test("home's Change date turns the hours into the calendar in their place", { ta
   }
 });
 
+test("a landscape phone keeps the calendar readable and its first controls in view", { tag: "@webkit" }, async ({ page }) => {
+  for (const [width, height, reducedMotion] of [[844, 390, "no-preference"], [740, 360, "reduce"]]) {
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ reducedMotion });
+    await openDatedPage(page, "/?date=2026-08-15");
+    await page.waitForFunction(() => document.documentElement.classList.contains("motion-ready"));
+    const summary = page.locator(".home-date-nav > summary");
+    await summary.scrollIntoViewIfNeeded();
+    // Heights written back in screen pixels used to apply the niche's
+    // zoom twice, halving the stage on the very first frame of the turn.
+    const jump = await summary.evaluate(button => {
+      const stage = document.querySelector(".home-stage");
+      const before = stage.getBoundingClientRect().height;
+      button.click();
+      return Math.abs(stage.getBoundingClientRect().height - before);
+    });
+    if (reducedMotion === "no-preference") expect(jump).toBeLessThan(1);
+    const title = page.locator(".home-chooser .date-picker-title");
+    await expect(title).toBeFocused();
+    await expect(title).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole("link", { name: "Previous day" })).toBeInViewport({ ratio: 1 });
+    const day = page.locator(".home-chooser .date-picker-day").first();
+    const box = await day.boundingBox();
+    expect(box.width).toBeGreaterThanOrEqual(40);
+    expect(box.height).toBeGreaterThanOrEqual(43.9);
+    // Escape goes back one step at a time, including on the home page
+    // where the calendar lives outside its disclosure.
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("grid", { name: "Months" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("grid", { name: "August 2026" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(summary).toBeFocused();
+    await expect(page.locator(".home-stage")).not.toHaveClass(/is-turning/);
+    await expect(summary).toBeInViewport({ ratio: 1 });
+  }
+});
+
 test("home's Change date brings the card's foot to rest however late its turn ends", async ({ page }) => {
   // A loaded device can start the turn's transition late, so that it ends after the frames
   // that follow it were due to stop; a long transition stands in for that here.

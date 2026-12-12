@@ -138,7 +138,8 @@ class AccessibilityTest {
     @Test
     fun homeDateButtonSpeaksFullDateAndHeadpieceCrossIsSilent() {
         show(Page.Home(lent))
-        compose.onNodeWithContentDescription("Sunday, March 15, 2026").assert(role(Role.Button)).assert(isHeading())
+        compose.onNodeWithContentDescription("Sunday, March 15, 2026")
+            .assert(role(Role.Button)).assert(isHeading()).assert(state("Liturgical color: violet"))
         assertTrue(compose.onAllNodesWithText("✠").fetchSemanticsNodes().isEmpty())
     }
 
@@ -184,7 +185,24 @@ class AccessibilityTest {
     @Config(fontScale = 2.0f, qualifiers = "w390dp-h2400dp-xxhdpi")
     fun largestFontHome() {
         show(Page.Home(lent))
+        // These three hours would otherwise share a single row at double text size.
+        val hours = listOf("Terce", "Sext", "None").map {
+            compose.onNodeWithText(it).assert(role(Role.Button)).fetchSemanticsNode().boundsInRoot
+        }
+        hours.zipWithNext().forEach { (a, b) -> assertTrue(a.height > 0 && a.bottom <= b.top) }
         compose.onRoot().captureRoboImage("build/screenshots/font-200-home.png")
+    }
+
+    @Test
+    @Config(fontScale = 2.0f, qualifiers = "w320dp-h1600dp-xxhdpi")
+    fun homePickerRetainsAllDayControlsAtLargeText() {
+        show(Page.Home(lent.plusDays(1)))
+        compose.onNodeWithText("Change date").performClick()
+        val turns = listOf("Previous day", "Today", "Next day").map {
+            compose.onNodeWithContentDescription(it).assert(role(Role.Button)).fetchSemanticsNode().boundsInRoot
+        }
+        assertTrue(turns.all { it.width > 0 && it.height > 0 })
+        turns.zipWithNext().forEach { (a, b) -> assertTrue(a.bottom <= b.top) }
     }
 
     @Test

@@ -18,11 +18,15 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -152,6 +156,17 @@ class WideScreenshotTest {
     @Test
     @Config(qualifiers = "w844dp-h390dp-mdpi")
     fun landscapeHome() { show(Page.Home(lent), ThemeChoice.NAVE); shoot("landscape-home") }
+
+    @Test
+    @Config(qualifiers = "w844dp-h390dp-mdpi")
+    fun landscapeHomeKeepsItsCalendarAtReadingSize() {
+        show(Page.Home(lent), ThemeChoice.NAVE)
+        compose.onNodeWithText("Change date").performScrollTo().assertHeightIsAtLeast(44.dp).performClick()
+        compose.onNode(hasContentDescription("Previous day")).assertIsDisplayed().assertHeightIsAtLeast(44.dp)
+        compose.onNode(hasContentDescription("March 2026, choose another month")).assertIsDisplayed().assertHeightIsAtLeast(44.dp)
+        compose.onNode(hasContentDescription("Sunday, March 15, today", substring = true)).assertHeightIsAtLeast(44.dp)
+        shoot("landscape-calendar")
+    }
 
     /** "Blessing." runs in before its words at every width (the web's `.blessing-line`). */
     @Test

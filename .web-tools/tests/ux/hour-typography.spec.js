@@ -627,7 +627,8 @@ test("themes never change layout", async ({ browser }) => {
       await sheet.locator(".home-crown-tap").waitFor({ state: "visible" });
     }
     return sheet.evaluate(() => {
-      const round = (r) => [r.x, r.y, r.width, r.height].map((v) => Math.round(v * 10)).join(",");
+      const coords = (...values) => values.map((v) => Math.round(v * 10)).join(",");
+      const round = (r) => coords(r.x, r.y, r.width, r.height);
       const range = document.createRange();
       return {
         // Home's night sky is the Apse's material, as the vault is the
@@ -639,7 +640,16 @@ test("themes never change layout", async ({ browser }) => {
         // stars come by a fetch, and land on either side of the measure.
         boxes: [...document.querySelectorAll("body *")]
           .filter((el) => !el.closest(".home-sky, .home-lining, .home-vault") && !(innerWidth > 700 && el.closest(".home-arch-fill")))
-          .map((el) => round(el.getBoundingClientRect())),
+          .map((el) => {
+            const rect = el.getBoundingClientRect();
+            // The four cuts of the stone differ in depth. They are drawn
+            // outwards from the same opening, on the same axis, and must
+            // never move the arch, its inscription or any content.
+            if (el.matches('.home-arch[aria-hidden="true"] > .home-moulding') && getComputedStyle(el).position === "absolute") {
+              return coords(rect.x + rect.width / 2, rect.y);
+            }
+            return round(rect);
+          }),
         lines: [...document.querySelectorAll(".verse, .plain-line, .hymn-line, .antiphon")].map((el) => {
           range.selectNodeContents(el);
           return [...range.getClientRects()].map(round).join(";");

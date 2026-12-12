@@ -47,6 +47,79 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(Metrics(textSize: .large).space(.section), 32 * 1.1, accuracy: 0.001)
     }
 
+    func testHomeScalesContinuouslyAndReflowsEnlargedHours() {
+        func phone(_ height: CGFloat, dyn: CGFloat = 1) -> HomeTier {
+            HomeTier(screen: 390, tall: height, card: 344, dyn: dyn)
+        }
+        XCTAssertEqual(HomeTier.phoneCardWidth(screen: 390, height: 844), 344)
+        XCTAssertEqual(HomeTier.phoneCardWidth(screen: 667, height: 375), 382.5, accuracy: 0.001)
+        XCTAssertEqual(HomeTier.phoneCardWidth(screen: 568, height: 290), 344)
+        XCTAssertEqual(phone(667).row, 44)
+        XCTAssertEqual(phone(795).row, 49.2, accuracy: 0.001)
+        for height in 760...880 {
+            let tier = phone(CGFloat(height))
+            let difference = phone(CGFloat(height + 1)).row - tier.row
+            XCTAssertGreaterThanOrEqual(difference, 0)
+            XCTAssertLessThan(difference, 0.17)
+            XCTAssertGreaterThan(tier.hourNow, tier.hour)
+        }
+        XCTAssertFalse(phone(844).hourLayout(labelWidth: 83).single)
+        XCTAssertTrue(phone(844, dyn: 1.65).hourLayout(labelWidth: 107).single)
+        let narrow = HomeTier(screen: 320, tall: 568, card: 274).hourLayout(labelWidth: 83)
+        XCTAssertTrue(narrow.above)
+        XCTAssertFalse(narrow.single)
+        let sliver = HomeTier(screen: 294, tall: 568, card: 248).hourLayout(labelWidth: 83)
+        XCTAssertTrue(sliver.above)
+        XCTAssertTrue(sliver.single)
+        let small = HomeTier(screen: 320, tall: 568, card: 274, dyn: 2)
+        XCTAssertTrue(small.hourLayout(labelWidth: 130).above)
+    }
+
+    func testSkyUsesOnlyTheWordsAsStarExclusions() {
+        let date = CGRect(x: 44, y: 90, width: 200, height: 32)
+        let head = CGRect(x: 0, y: 0, width: 288, height: 240)
+        XCTAssertEqual(ReserveKey.words(["date": date]), [date])
+        XCTAssertEqual(ReserveKey.words(["head": head, "date": date]), [date])
+    }
+
+    func testHomePickerFollowsTheFootOnlyWhileItsFirstControlsFit() {
+        for size in TextSize.allCases {
+            let m = Metrics(textSize: size, dynamicType: .accessibility3)
+            let width = 844 / m.layout, height = 390 / m.layout
+            let niche = NicheLayout(width: width, height: height)
+            let wide = HomeTier(screen: width, tall: height, card: niche.card, dyn: m.type / m.layout, wide: niche)
+            // A zoomed niche still has the full 390pt viewport to show the calendar.
+            for span in [CGFloat(320), 389, 390, 391, 640] {
+                let target = wide.pickerTargetHeight(toCardFoot: span, metrics: m.zoomed(niche.zoom))
+                XCTAssertEqual(target, min(span, 390), accuracy: 0.001)
+            }
+            let phone = HomeTier(screen: height, tall: width, card: HomeTier.phoneCardWidth(screen: height, height: width))
+            XCTAssertEqual(phone.pickerTargetHeight(toCardFoot: 480, metrics: m), 480 + m.px(20), accuracy: 0.001)
+            XCTAssertEqual(phone.pickerTargetHeight(toCardFoot: 840, metrics: m), 844, accuracy: 0.001)
+        }
+    }
+
+    func testHomeKeepsThePickerLegibleAndTheDayInsideTheArch() {
+        for (width, height) in [(844, 390), (1024, 768), (834, 1194)] {
+            let screen = CGFloat(width), tall = CGFloat(height)
+            let niche = NicheLayout(width: screen, height: tall)
+            let tier = HomeTier(screen: screen, tall: tall, card: niche.card, wide: niche, heavy: true)
+            XCTAssertEqual(niche.zoom * tier.pickerScale, 1, accuracy: 0.001)
+            XCTAssertGreaterThanOrEqual(tier.row * niche.zoom, 44 - 0.001)
+            XCTAssertGreaterThanOrEqual(tier.meta * niche.zoom, 12 - 0.001)
+            XCTAssertGreaterThanOrEqual(tier.periodWidth * niche.zoom, 62 - 0.001)
+            XCTAssertGreaterThanOrEqual(tier.pray.size * niche.zoom, 18 - 0.001)
+            let month = tier.monthMeasure(heavy: true)
+            let feast = tier.feastMeasure(heavy: true)
+            XCTAssertLessThan(tier.weekdayMeasure, month)
+            XCTAssertLessThan(month, feast)
+            let chord = archChord(tier.arch, width: niche.card, outset: -(tier.lining + 9), at: tier.headPad + tier.weekday(heavy: true).line + tier.rest(heavy: true).line + 2)
+            XCTAssertLessThanOrEqual(feast, chord - 24)
+            let large = HomeTier(screen: screen, tall: tall, card: niche.card, dyn: 1.65, wide: niche)
+            XCTAssertTrue(large.hourLayout(labelWidth: 130).single)
+        }
+    }
+
     func testTheAboutPageHasTheSevenHoursAndLinksOnlyWhereTheAppCanGo() {
         let page = about()
         XCTAssertFalse(page.title.isEmpty)
@@ -122,7 +195,8 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(Period.named(night.label), .night)
         XCTAssertEqual(Period.named("Evening"), .evening)
         XCTAssertFalse(hourNames().contains(night.hour))
-        XCTAssertEqual(periodSignAlpha([night.hour], "terce"), 0.52)
+        XCTAssertEqual(periodSignAlpha([night.hour], "terce"), 0.64)
+        XCTAssertEqual(periodSignAlpha(["terce", "sext", "none"], "terce"), 1)
         XCTAssertEqual(periodSignAlpha([night.hour], ""), 0.9)
         let core = try Office.core.get()
         let today = CivilDate(year: 2026, month: 3, day: 15)
@@ -190,6 +264,37 @@ final class CoreTests: XCTestCase {
         let layout = ProseLayout(spec: proseSpec(rubric, .nave, .of(.nave, season: ""), Metrics()), width: 358)
         XCTAssertEqual(layout.glossTerms.count, 1)
         XCTAssertFalse(layout.glossTerms[0].rects.isEmpty)
+    }
+
+    /// Home carries the active prayer day's date for Apse's post-Compline night across midnight
+    /// until 02:00 Lauds, and leaves unrelated dates nil; Rose Sundays and settled Apse adjust
+    /// HomeInk and NicheTokens while leaving Nave unchanged by Compline.
+    func testComplineNightDateAndRoseLighting() throws {
+        let core = try Office.core.get()
+        let oct7 = CivilDate(year: 2026, month: 10, day: 7)
+        let oct8 = CivilDate(year: 2026, month: 10, day: 8)
+        let oct9 = CivilDate(year: 2026, month: 10, day: 9)
+        XCTAssertNil(try core.home(date: oct7, today: oct7, clockHour: 19).complineNightDate)
+        XCTAssertEqual(try core.home(date: oct7, today: oct7, clockHour: 20).complineNightDate, oct7)
+        XCTAssertEqual(try core.home(date: oct8, today: oct8, clockHour: 1).complineNightDate, oct7)
+        XCTAssertEqual(try core.home(date: oct7, today: oct8, clockHour: 1).complineNightDate, oct7)
+        XCTAssertNil(try core.home(date: oct8, today: oct8, clockHour: 2).complineNightDate)
+        XCTAssertNil(try core.home(date: oct7, today: oct8, clockHour: 2).complineNightDate)
+        XCTAssertNil(try core.home(date: oct9, today: oct8, clockHour: 1).complineNightDate)
+
+        // Gaudete and Laetare supply the liturgical rose color; ordinary Sundays stay violet.
+        XCTAssertEqual(try core.home(date: CivilDate(year: 2026, month: 12, day: 13), today: oct7, clockHour: 10).color, "rose")
+        XCTAssertEqual(try core.home(date: CivilDate(year: 2026, month: 3, day: 22), today: oct7, clockHour: 10).color, "rose")
+        XCTAssertEqual(try core.home(date: CivilDate(year: 2026, month: 3, day: 15), today: oct7, clockHour: 10).color, "violet")
+
+        // Rose and settled lighting tokens shift in Apse and Nave without letting Compline touch Nave.
+        XCTAssertEqual(HomeInk.of(.nave, settled: true).tabletWash, HomeInk.of(.nave).tabletWash)
+        XCTAssertNotEqual(HomeInk.of(.apse, settled: true).skyLow, HomeInk.of(.apse).skyLow)
+        XCTAssertNotEqual(HomeInk.of(.apse, rose: true).skyLow, HomeInk.of(.apse).skyLow)
+        XCTAssertNotEqual(HomeInk.of(.apse, rose: true, settled: true).skyLow, HomeInk.of(.apse, settled: true).skyLow)
+        XCTAssertNotEqual(NicheTokens.of(.nave, rose: true).warm, NicheTokens.of(.nave).warm)
+        XCTAssertEqual(NicheTokens.of(.nave, settled: true).pool, NicheTokens.of(.nave).pool)
+        XCTAssertNotEqual(NicheTokens.of(.apse, settled: true).pool, NicheTokens.of(.apse).pool)
     }
 
     /// Great O Antiphons (17–23 Dec, commemorations included) illuminate their opening O, carry

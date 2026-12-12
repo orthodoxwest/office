@@ -488,9 +488,23 @@ struct WallField: View {
                 // never reads as a wallpaper of small stars; the stars are set on a 528pt tile.
                 let tile = sky ? SkyStar.tileSize : vaultTile(size.width)
                 let (w, h): (CGFloat, CGFloat) = dark ? (tile, tile) : (96, 168)
-                // One tile centred on the field, as the web's masks are positioned; whole points
-                // keep the tiles' edges on the pixels, so shapes that cross them meet without a seam.
-                let x0 = ((size.width / 2 - w / 2).truncatingRemainder(dividingBy: w) - w).rounded()
+                let x0: CGFloat
+                if !dark && !sky {
+                    // On home the rosette at (24, 42) sits on the arch's axis. The next row
+                    // straddles it by half a cell. Keep the exact midpoint even at odd widths.
+                    let centre = size.width / 2
+                    let step = w / 2
+                    x0 = (centre - w / 4).truncatingRemainder(dividingBy: w) - w
+                    // Keep centres 10pt from the edge. Clip between columns so a petal from
+                    // just outside the screen cannot show either.
+                    guard centre >= 10 else { return }
+                    let reach = floor((centre - 10) / step) * step + step / 2
+                    layer.clip(to: Path(CGRect(x: centre - reach, y: 0, width: 2 * reach, height: size.height)))
+                } else {
+                    // Centre the whole tile at the hour's ending. Whole points keep shapes
+                    // crossing the edges of the vault tiles joined without a seam.
+                    x0 = ((size.width / 2 - w / 2).truncatingRemainder(dividingBy: w) - w).rounded()
+                }
                 var y = seam.truncatingRemainder(dividingBy: h).rounded()
                 if y > 0 { y -= h }
                 while y < size.height {

@@ -1,4 +1,4 @@
-{% extends "layout.html" %}{% block title %}{% if noindex %}{{ hour.title }} — {{ date_str }}{% else %}{{ hour.title }} — Daily Office{% endif %}{% endblock %}{% block description %}{% if noindex %}{{ hour.title }} for {{ date_str }}{% if hour.feast %}: {{ hour.feast|typeset }}{% endif %}. The Benedictine Divine Office of the Antiochian Western Rite Vicariate.{% else %}{{ hour.title }} for today in the Benedictine Divine Office of the Antiochian Western Rite Vicariate, composed for the day with its feast, psalms, hymn and propers.{% endif %}{% endblock %}
+{% extends "layout.html" %}{% block title %}{% if matins_lessons %}Matins lessons and responsories — {{ date_str }}{% elif noindex %}{{ hour.title }} — {{ date_str }}{% else %}{{ hour.title }} — Daily Office{% endif %}{% endblock %}{% block description %}{% if noindex %}{{ hour.title }} for {{ date_str }}{% if hour.feast %}: {{ hour.feast|typeset }}{% endif %}. The Benedictine Divine Office of the Antiochian Western Rite Vicariate.{% else %}{{ hour.title }} for today in the Benedictine Divine Office of the Antiochian Western Rite Vicariate, composed for the day with its feast, psalms, hymn and propers.{% endif %}{% endblock %}
 {% block head %}
 {#- The ribbon (presentation::reopens_at_place). An hour the reader was taken away from in the
      middle, and whose page was then closed by the browser or the system (a discarded tab, an
@@ -12,21 +12,22 @@
 <script>
   (function () {
     try {
-      var hour = "{{ hour_name }}", day = "{{ date_slug }}";
-      var kept = JSON.parse(localStorage.getItem("office-place") || "null");
+      var hour = "{{ 'matins-lessons' if matins_lessons else hour_name }}", day = "{{ date_slug }}";
+      var key = "{{ 'office-place-matins-lessons' if matins_lessons else 'office-place' }}";
+      var kept = JSON.parse(localStorage.getItem(key) || "null");
       if (!kept || kept.hour !== hour || kept.day !== day) return;
       var arrival = performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
       if (arrival && arrival.type === "back_forward") return;
       // A place the page kept as it was unloaded (pagehide: Back, a link, a typed address, the
       // tab closed) is the reader's leaving, unless the page has come straight back by a reload.
       if (kept.gone && !(arrival && arrival.type === "reload")) {
-        localStorage.removeItem("office-place");
+        localStorage.removeItem(key);
         return;
       }
       var prayed = JSON.parse(localStorage.getItem("office-prayed") || "{}") || {};
       var away = (Date.now() - kept.at) / 1000;
       if (!(away >= 0 && away <= {{ place_kept_minutes }} * 60) || (Array.isArray(prayed[day]) && prayed[day].indexOf(hour) >= 0)) {
-        localStorage.removeItem("office-place");
+        localStorage.removeItem(key);
         return;
       }
       var root = document.documentElement;
@@ -52,7 +53,7 @@
   })();
 </script>
 {% endblock %}{% block content %}{% from "macros.html" import headpiece %}
-<div class="office-hour">
+<div class="office-hour{% if matins_lessons %} matins-lessons{% endif %}">
   <div class="color-band color-band-{{ hour.color }}" id="hour-band"><span class="sr-only">Liturgical color: {{ hour.color }}</span></div>
   {# The day's colour reaches the title's lozenge; the headpiece is set
        into the title's upper rule, as home and the ordo open their pages. #}
@@ -61,6 +62,7 @@
          their headpieces carry the sun and the moon in place of the cross. #}
     {{ headpiece("sun" if hour_name == "lauds" else ("moon" if hour_name in ["matins", "vespers", "compline"] else "")) }}
     <h1>{{ hour.title }}</h1>
+    {% if matins_lessons %}<p class="matins-lessons-title">Lessons and responsories</p>{% endif %}
     {# The date and the season share the muted line; the day's name stands
          under them in the text's ink, as home titles the day. The no-break
          space holds the dot to the date. With script the date is the quiet
@@ -71,7 +73,7 @@
     {%- set dg = "" if hour.feast_href else (hour.feast|day_name_gloss) %}
     <p class="hour-meta"><span class="hour-meta-line"><span class="hour-meta-part hour-meta-date">{{ date_str }}</span>{% if season %}<span class="hour-meta-sep" aria-hidden="true">&nbsp;&middot; </span><span class="sr-only">, </span><span class="hour-meta-part">{% if sg %}<span class="gloss-quiet" data-gloss-title="{{ sg.title }}" data-gloss="{{ sg.note }}">{{ season }}</span>{% else %}{{ season }}{% endif %}</span>{% endif %}</span>{% if hour.feast %}<span class="sr-only">. </span><span class="hour-meta-part hour-meta-feast">{% if hour.feast_href %}<a class="feast-link hour-feast-link" href="{{ hour.feast_href|url }}" title="About this feast">{{ hour.feast|typeset }}</a>{% elif dg %}<span class="gloss-quiet" data-gloss-title="{{ dg.title }}" data-gloss="{{ dg.note }}">{{ hour.feast|typeset }}</span>{% else %}{{ hour.feast|typeset }}{% endif %}</span>{% endif %}</p>
     {% if preview_notice %}
-    <p class="preview-notice">{{ preview_notice }}{% for f in leader_forms %} <a class="preview-report-link" data-leaders="{{ f.form }}" href="{{ f.report_url|url }}">Report a problem</a>{% endfor %}</p>
+    <p class="preview-notice">{{ preview_notice }}</p>
     {% endif %}
     {# Always visible when not local today — recovery from an overnight tab
          must not require opening "Change date". Secondary Today stays in the form. #}
@@ -95,7 +97,7 @@
         <a href="{{ next_link|url }}">{{ next_day }}<span aria-hidden="true">&nbsp;&rarr;</span></a>
       </nav>
     </details>
-    {% if leader_forms %}
+    {% if leader_forms and not matins_lessons %}
     <details class="leader-selector" name="hour-controls">
       <summary>Prayer form: {% for f in leader_forms %}<span data-leaders="{{ f.form }}">{{ f.label }}</span>{% endfor %}</summary>
       <fieldset disabled aria-describedby="leader-preference-note">
@@ -110,6 +112,7 @@
     <p class="leader-print-label">Prayer form: {% for f in leader_forms %}<span data-leaders="{{ f.form }}">{{ f.label }}</span>{% endfor %}</p>
     <span class="sr-only" id="leader-status" role="status"></span>
     {% endif %}
+    {% if matins_lessons %}{% set reading_key = matins_lessons_key %}{% endif %}
     <details class="reading-key" name="hour-controls">
       <summary>{{ reading_key.label }}</summary>
       <div class="reading-key-panel">
@@ -120,14 +123,21 @@
         <p class="reading-key-foot">{{ reading_key.foot_before }}<a href="/about">{{ reading_key.foot_link }}</a>{{ reading_key.foot_after }}</p>
       </div>
     </details>
+    {% if hour_name == "matins" and (not matins_lessons or leader_sections|length > 1) %}
+    {# Only the headings present in this office, in their reading order. #}
+    <details class="matins-sections" name="hour-controls">
+      <summary>Sections</summary>
+      <nav class="matins-jump-nav" aria-label="Jump to section">
+        {% for s in leader_sections %}{% if s.label and not s.collapsible %}
+        <a href="#matins-sec-{{ loop.index0 }}">{{ s.label }}</a>
+        {% endif %}{% endfor %}
+      </nav>
+    </details>
+    {% endif %}
+    {% if matins_view_link %}
+    <a class="matins-view-link" href="{{ matins_view_link|url }}">{% if matins_lessons %}Full Matins{% else %}Lessons &amp; responsories<span class="sr-only">, a daily devotion</span>{% endif %} <span aria-hidden="true">&rarr;</span></a>
+    {% endif %}
     </div>
-    {% if hour_name == "matins" %}
-    {%- set jump_labels = ["First Nocturn", "Second Nocturn", "Third Nocturn", "Nocturn I", "Nocturn II", "Nocturn III", "Te Deum", "The Holy Gospel", "Gospel", "Collect"] %}
-    {%- set jump_links %}{% for s in leader_sections %}{% if s.label in jump_labels %}<a href="#matins-sec-{{ loop.index0 }}">{{ s.label }}</a>{% endif %}{% endfor %}{% endset %}
-    {% if jump_links %}
-    <nav class="matins-jump-nav" aria-label="Jump to section">{{ jump_links|safe }}</nav>
-    {% endif %}
-    {% endif %}
   </div>
   <div class="elements">
     {#- A section the Martyrology changes carries both readings; the reader's
@@ -140,7 +150,13 @@
         <div class="session-prayers-content">{{ leader_section_html(section) }}</div>
       </details>
       {% else %}
-      {% if section.label %}{{ section_heading(section.label, section.bare, ("matins-sec-" ~ loop.index0) if hour_name == "matins" else "") }}{% elif hour_name == "compline" and loop.index0 == 0 %}{{ section_heading("Opening") }}{% endif %}
+      {% if section.label %}
+      {%- set anchor = ("matins-sec-" ~ loop.index0) if hour_name == "matins" else ("lauds-opening" if hour_name == "lauds" and section.label == "Opening Versicles" else "") %}
+      {{ section_heading(section.label, section.bare, anchor) }}
+      {% elif hour_name == "compline" and loop.index0 == 0 %}{{ section_heading("Opening") }}{% endif %}
+      {% if section.matins_dismissal and next_hour_link %}
+      <div class="matins-lauds-shortcut"><a href="{{ next_hour_link|url }}#lauds-opening">Continue with Lauds <span aria-hidden="true">&rarr;</span></a></div>
+      {% endif %}
       {{ leader_section_html(section) }}
       {% endif %}
     {% endfor %}
@@ -168,7 +184,7 @@
          in the visit that marks it). An hour home already marks prayed (office-prayed) is gilt
          before it is painted, with nothing moving; a bare hour takes no leaf. #}
     <span class="hour-end-mark{% if end_bare %} is-bare{% endif %}" aria-hidden="true"></span>
-    {%- if not end_bare %}
+    {%- if not end_bare and not matins_lessons %}
     <script>
       (function () {
         try {
@@ -209,8 +225,8 @@
      hand moves it. #}
 <script>
   (function () {
-    var KEY = "office-place";
-    var hour = "{{ hour_name }}", day = "{{ date_slug }}";
+    var KEY = "{{ 'office-place-matins-lessons' if matins_lessons else 'office-place' }}";
+    var hour = "{{ 'matins-lessons' if matins_lessons else hour_name }}", day = "{{ date_slug }}";
     var root = document.documentElement;
     var content = document.querySelector(".office-hour .elements");
     var hairline = document.querySelector(".hour-scroll-progress");

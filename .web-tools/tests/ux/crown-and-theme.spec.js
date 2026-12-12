@@ -15,6 +15,8 @@ test("forced colours drop the wall for the system canvas", async ({ page }) => {
   expect(band, "hour band").toBe("none");
 });
 
+const wallOpacity = page => page.evaluate(() => Number(getComputedStyle(document.documentElement, "::before").opacity));
+
 test("quick theme changes settle on the last choice with the wall restored", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await openDatedPage(page, `/?date=${testDate}`);
@@ -26,14 +28,12 @@ test("quick theme changes settle on the last choice with the wall restored", asy
   });
   const html = page.locator("html");
   await expect(html).toHaveAttribute("data-theme", "dark");
-  await expect(html).not.toHaveClass(/vault-hidden|theme-anim/);
+  await expect(html).not.toHaveClass(/vault-hidden|vault-held|theme-anim/);
   expect(await page.evaluate(() => localStorage.getItem("office-theme"))).toBe("dark");
-  await expect.poll(() => page.evaluate(() => Number(getComputedStyle(document.documentElement, "::before").opacity))).toBe(1);
+  await expect.poll(() => wallOpacity(page)).toBe(1);
 });
 
-test("the wall fades out before a theme swap and respects reduced motion", { tag: "@webkit" }, async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await openDatedPage(page, `/?date=${testDate}`);
+async function wallAtSwap(page) {
   await page.evaluate(() => {
     window.wallAtThemeSwap = new Promise(resolve => {
       const observer = new MutationObserver(() => {
@@ -45,14 +45,31 @@ test("the wall fades out before a theme swap and respects reduced motion", { tag
     });
   });
   await choosePreference(page, "Apse");
-  expect(await page.evaluate(() => window.wallAtThemeSwap)).toBeLessThan(0.1);
-  const opacity = () => page.evaluate(() => Number(getComputedStyle(document.documentElement, "::before").opacity));
-  await expect.poll(opacity).toBe(1);
+  return page.evaluate(() => window.wallAtThemeSwap);
+}
+
+test("the wall fades out before a theme swap and respects reduced motion", { tag: "@webkit" }, async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await openDatedPage(page, `/?date=${testDate}`);
+  expect(await wallAtSwap(page)).toBeLessThan(0.1);
+  await expect.poll(() => wallOpacity(page)).toBe(1);
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await choosePreference(page, "Nave");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  expect(await opacity()).toBe(1);
+  expect(await wallOpacity(page)).toBe(1);
+});
+
+test("a stalled wall fade still hides the change of material", { tag: "@webkit" }, async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await openDatedPage(page, `/?date=${testDate}`);
+  // Hold the wall opaque well past the one-second limit on a busy device.
+  await page.addStyleTag({ content: ":root.theme-anim.vault-hidden::before { transition-delay: 10s !important; }" });
+  expect(await wallAtSwap(page)).toBeLessThan(0.1);
+  await expect(page.locator("html")).not.toHaveClass(/vault-hidden|vault-held|theme-anim/);
+  // The cleanup timer can run between WebKit frames. As for a normal
+  // fade, verify the wall itself returns, independently of class removal.
+  await expect.poll(() => wallOpacity(page)).toBe(1);
 });
 
 // Home's crown: a tap on the consecration cross turns the look over and plays
@@ -90,7 +107,7 @@ async function crownPlayed(page) {
 
 async function crownAtRest(page) {
   await expect(page.locator(".home-hero")).not.toHaveClass(/crown-/, { timeout: 30_000 });
-  await expect(page.locator("html")).not.toHaveClass(/crown-|theme-anim|vault-hidden/, { timeout: 30_000 });
+  await expect(page.locator("html")).not.toHaveClass(/crown-|theme-anim|vault-hidden|vault-held/, { timeout: 30_000 });
 }
 
 const crownState = (page) => page.evaluate(() => ({
@@ -133,6 +150,18 @@ test("a tap on home's crown turns the look over, and the tap back restores the r
   // The reloaded page's stars come by the same fetch, so wait for them as above.
   await expect(page.locator(".home-hero")).toHaveAttribute("data-stars", /^\d+$/);
   expect(await boxes()).toBe(settled);
+});
+
+test("a crown tap during the menu fade supersedes the pending choice", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference", colorScheme: "light" });
+  const tap = await openCrown(page, { stored: "light" });
+  await tap.evaluate(button => {
+    // Both clicks in the same task, before the menu can finish its fade.
+    document.querySelector('.theme-option[data-theme-choice="default"]').click();
+    button.click();
+  });
+  await crownAtRest(page);
+  expect(await crownState(page)).toEqual({ look: "dark", stored: "dark", label: "Switch to Nave", pressed: "dark" });
 });
 
 test("the crown keeps Default with the device and gives a chosen Apse back", async ({ page }) => {
@@ -690,6 +719,9 @@ test("the mobile home vault is one stable full-page layer without scroll", { tag
     expect(vaultPaints(nave.stars)).toBe(false);
     expect(powderPaints(nave.stars)).toBe(true);
     expect(nave.position).toBe("fixed");
+    // The first rosette is 24px left of the tile centre. Centre the
+    // rosette over the arch, leaving the second row 48px either side.
+    expect(nave.phase.split(",")[0]).toMatch(/50% \+ 24px/);
     expect(nave.footerShown).toBe(false);
     expect(nave.scrolls).toBe(false);
     expect(nave.scrollHeight).toBe(apse.scrollHeight);
