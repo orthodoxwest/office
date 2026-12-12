@@ -999,6 +999,132 @@ fn common_of_saints_invitatories_hymns_and_epiphany_octave_gospel() {
     assert_eq!(gospels[0].source_ref, "scripture/gospels/epiphany-octave-day");
 }
 
+fn nocturn_elements(hour: &OfficeHour, kind: ElementType) -> Vec<&liturgy::OfficeElement> {
+    hour.sections.iter().filter(|s| s.label.ends_with("Nocturn")).flat_map(|s| &s.elements).filter(|e| e.kind == kind).collect()
+}
+
+fn nocturn_psalms(hour: &OfficeHour) -> Vec<&str> {
+    nocturn_elements(hour, ElementType::Psalm).into_iter().map(|e| e.source_ref.as_str()).collect()
+}
+
+fn nocturn_versicles(hour: &OfficeHour) -> Vec<&str> {
+    nocturn_elements(hour, ElementType::Versicle)
+        .into_iter()
+        .filter(|e| e.source_ref.contains("versicle"))
+        .map(|e| e.source_ref.as_str())
+        .collect()
+}
+
+/// St. Benedict Breviary pp. 195–198, 702–705. Both feasts keep some parts of another office.
+#[test]
+fn circumcision_and_agnes_mix_inherited_and_proper_psalmody() {
+    let jan1 = compose(Date::new(2027, 1, 1), PrayerForm::Private).unwrap();
+    let psalms = [2, 19, 24, 45, 48, 72, 85, 87, 96, 97, 98, 99];
+    assert_eq!(nocturn_psalms(&jan1), psalms.map(|n| format!("psalms/{n:03}")));
+    let ants = nocturn_elements(&jan1, ElementType::Antiphon);
+    assert_eq!(ants.len(), 26);
+    for i in 1..=12 {
+        let expected = if matches!(i, 2 | 4 | 8 | 9 | 11 | 12) {
+            format!("proper/circumcision/matins-antiphon-{i}")
+        } else {
+            format!("ordinary/matins/christmas-ant-{i}")
+        };
+        assert_eq!(ants[2 * i - 2].source_ref, expected);
+        assert_eq!(ants[2 * i - 1].source_ref, expected);
+    }
+    assert_eq!(
+        nocturn_versicles(&jan1),
+        ["ordinary/matins/christmas-versicle-1", "ordinary/matins/christmas-versicle-2", "proper/circumcision/nocturn-3-versicle"]
+    );
+
+    let agnes = compose(Date::new(2027, 1, 21), PrayerForm::Private).unwrap();
+    let psalms = [1, 2, 4, 5, 8, 11, 15, 45, 46, 48, 85, 87];
+    assert_eq!(nocturn_psalms(&agnes), psalms.map(|n| format!("psalms/{n:03}")));
+    let ants = nocturn_elements(&agnes, ElementType::Antiphon);
+    assert_eq!(ants.len(), 26);
+    for i in 1..=12 {
+        assert_eq!(ants[2 * i - 2].source_ref, format!("proper/st-agnes-rome/matins-antiphon-{i}"));
+    }
+    assert_eq!(nocturn_versicles(&agnes), [1, 2, 3].map(|i| format!("ordinary/matins/common-bvm-versicle-{i}")));
+}
+
+/// St. Benedict Breviary pp. 201–205, 806–812, 928–932, 973–976, 987–991, 996–999, 1020–1025.
+/// The Finding takes one antiphon over each Nocturn even when transferred out of Easter week.
+#[test]
+fn lord_cross_and_angel_feasts_have_their_own_nocturns() {
+    let psalter = ["isaiah-33a", "isaiah-33b", "sirach-36b"];
+    let cross = ["habakkuk-3a", "habakkuk-3b", "habakkuk-3c"];
+    for (date, id, psalms, canticles) in [
+        (Date::new(2027, 1, 3), "holy-name", [8, 19, 24, 45, 46, 87, 85, 48, 96, 97, 98, 99], ["isaiah-9", "isaiah-26", "isaiah-66"]),
+        (Date::new(2027, 5, 12), "finding-holy-cross", [1, 2, 4, 5, 8, 15, 23, 27, 76, 96, 97, 98], cross),
+        (Date::new(2026, 8, 6), "transfiguration", [8, 29, 45, 46, 47, 48, 76, 84, 87, 89, 97, 104], psalter),
+        (Date::new(2026, 9, 14), "exaltation-holy-cross", [1, 2, 4, 5, 8, 11, 21, 23, 96, 97, 98, 99], cross),
+        (Date::new(2026, 9, 29), "st-michael", [8, 11, 15, 19, 24, 34, 90, 96, 97, 98, 99, 103], psalter),
+        (Date::new(2026, 10, 2), "guardian-angels", [8, 11, 15, 19, 24, 34, 90, 96, 97, 98, 99, 103], psalter),
+        (
+            Date::new(2026, 10, 25),
+            "christ-the-king",
+            [2, 8, 24, 29, 45, 47, 48, 72, 96, 97, 98, 99],
+            ["1-chronicles-29", "hannah-a", "hannah-b"],
+        ),
+    ] {
+        let hour = compose(date, PrayerForm::Private).unwrap();
+        assert_eq!(nocturn_psalms(&hour), psalms.map(|n| format!("psalms/{n:03}")), "{date}");
+        if id == "holy-name" {
+            // p. 201: the first antiphon supplies the opening of Psalm 8 through “all the world”.
+            let first = nocturn_elements(&hour, ElementType::Psalm)[0];
+            assert_eq!(first.unrepeated.as_ref().map(|u| u.words), Some(13));
+        }
+        let ants = nocturn_elements(&hour, ElementType::Antiphon);
+        let count = if id == "finding-holy-cross" { 3 } else { 13 };
+        assert_eq!(ants.len(), count * 2, "{date}");
+        for (i, pair) in ants.as_chunks::<2>().0.iter().enumerate() {
+            let expected = format!("ordinary/matins/{id}-ant-{}", i + 1);
+            assert!(pair.iter().all(|a| a.source_ref == expected && !a.text.is_empty()), "{date}: {expected}");
+        }
+        assert_eq!(nocturn_versicles(&hour), [1, 2, 3].map(|i| format!("ordinary/matins/{id}-versicle-{i}")), "{date}");
+        let refs: Vec<_> = nocturn_elements(&hour, ElementType::Canticle).into_iter().map(|e| e.source_ref.as_str()).collect();
+        assert_eq!(refs, canticles.map(|name| format!("canticles/{name}")), "{date}");
+    }
+}
+
+/// St. Benedict Breviary pp. 410, 415, 418–424, 492, 495, 498–505.
+#[test]
+fn easter_and_whit_weeks_switch_to_ferial_psalms_on_wednesday() {
+    let m = MoveableDates::compute(2026);
+    for (date, feast, first) in [(m.easter, "easter", "easter-week-ant-1"), (m.pentecost, "pentecost", "pentecost-ant-1")] {
+        let sunday = compose(date, PrayerForm::Private).unwrap();
+        for offset in 1..=2 {
+            let hour = compose(date.add_days(offset), PrayerForm::Private).unwrap();
+            for kind in [ElementType::Invitatory, ElementType::Hymn, ElementType::Psalm, ElementType::Antiphon, ElementType::Canticle] {
+                let refs = |h: &OfficeHour| kinds(h, kind).into_iter().map(|e| e.source_ref.clone()).collect::<Vec<_>>();
+                assert_eq!(refs(&hour), refs(&sunday), "{date}, day +{offset}");
+            }
+            assert_eq!(nocturn_versicles(&hour), nocturn_versicles(&sunday));
+        }
+        for (offset, turn, start) in [(3, 3, "060"), (4, 1, "074"), (5, 2, "086"), (6, 3, "102")] {
+            let d = date.add_days(offset);
+            let hour = compose(d, PrayerForm::Private).unwrap();
+            let ants = nocturn_elements(&hour, ElementType::Antiphon);
+            assert_eq!(ants.len(), 4, "{d}");
+            assert_eq!(nocturn_psalms(&hour)[0], format!("psalms/{start}"), "{d}");
+            assert!(ants[..2].iter().all(|a| a.source_ref == format!("ordinary/matins/{first}")), "{d}");
+            assert!(ants[2..].iter().all(|a| a.source_ref == format!("ordinary/matins/{feast}-week-ant-2")), "{d}");
+            let v = if feast == "easter" {
+                format!("ordinary/matins/nocturn-{turn}-versicle-paschal")
+            } else {
+                format!("ordinary/matins/pentecost-versicle-{turn}")
+            };
+            assert_eq!(nocturn_versicles(&hour), [v, format!("ordinary/matins/nocturn-2-chapter-versicle-{feast}-week")], "{d}");
+            assert_eq!(
+                nocturn_elements(&hour, ElementType::Chapter)[0].source_ref,
+                format!("ordinary/matins/nocturn-2-chapter-{feast}-week"),
+                "{d}"
+            );
+        }
+    }
+}
+
 #[test]
 fn advent_and_septuagesima_weekdays_render_ferial_kjv_lessons_and_advent3_invitatory() {
     let m = MoveableDates::compute(2026);
@@ -1706,7 +1832,7 @@ fn benedict_blessing_11_vigil_commemoration_blessings_and_habakkuk_canticles() {
     );
 
     // 12-lesson feasts falling outside festal/common psalmody use Habakkuk 3 canticles in Nocturn III.
-    for d in [Date::new(2026, 8, 6), Date::new(2026, 11, 1)] {
+    for d in [Date::new(2026, 11, 1), Date::new(2027, 11, 1)] {
         let hour = compose(d, PrayerForm::Private).unwrap();
         let cants: Vec<&str> = kinds(&hour, ElementType::Canticle)
             .into_iter()

@@ -284,6 +284,7 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
 
     // 2. First Nocturn (6 psalms, versicle, Lord's Prayer, Absolution, Lessons).
     let common_psalmody = (form == MatinsForm::TwelveLesson).then(|| festal_nocturn_psalmody(day, paschal)).flatten();
+    let octave_feria = octave_feria_psalmody(day);
     let mut n1 = Vec::new();
     let n1_psalms = common_psalmody.as_ref().map_or_else(|| nocturn_1_psalms(day, wd, t), |c| c.n1_psalms);
     let n1_ants: &[(&'static str, usize)] = common_psalmody.as_ref().map_or_else(|| nocturn_1_antiphons(day, wd, paschal), |c| c.n1_ants);
@@ -291,12 +292,15 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
     let n1_ants: Vec<(&str, usize)> = n1_ants.iter().map(|(r, n)| (r.as_str(), *n)).collect();
     let n1_single_alleluia =
         if let Some(c) = common_psalmody.as_ref() { paschal && !c.keep_paschal_ants } else { paschal && wd != Weekday::Sunday };
-    append_nocturn_psalmody(&mut n1, &n1_psalms, &n1_ants, n1_single_alleluia, t);
+    let n1_single = octave_feria.map(|p| p.n1_ant).or(n1_single_alleluia.then_some(PASCHAL_ANTIPHON));
+    append_nocturn_psalmody(&mut n1, &n1_psalms, &n1_ants, n1_single, t);
     let own_n1_versicle = own_nocturn_versicle(day, common_psalmody.is_some(), 1, t);
     let n1_versicle = if let Some(own) = own_n1_versicle.as_deref() {
         own
     } else if let Some(c) = common_psalmody.as_ref() {
         c.n1_versicle
+    } else if let Some(p) = octave_feria {
+        p.versicles[weekday_versicle_turn(wd)]
     } else if form == MatinsForm::TwelveLesson {
         nocturn_versicle_ref(day, 1, wd, paschal)
     } else {
@@ -363,7 +367,8 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
         if let Some(c) = common_psalmody.as_ref() { c.n2_ants.to_vec() } else { nocturn_2_antiphons(day, wd, paschal, t) };
     let n2_ants = own_nocturn_antiphons(day, common_psalmody.is_some(), 7, &n2_ants, t);
     let n2_ants: Vec<(&str, usize)> = n2_ants.iter().map(|(r, n)| (r.as_str(), *n)).collect();
-    append_nocturn_psalmody(&mut n2, &n2_psalms, &n2_ants, n2_single_alleluia, t);
+    let n2_single = octave_feria.map(|p| p.n2_ant).or(n2_single_alleluia.then_some(PASCHAL_ANTIPHON));
+    append_nocturn_psalmody(&mut n2, &n2_psalms, &n2_ants, n2_single, t);
 
     if form == MatinsForm::TwelveLesson {
         let own_n2_versicle = own_nocturn_versicle(day, common_psalmody.is_some(), 2, t);
@@ -384,7 +389,8 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
         );
     } else {
         // Two-Nocturn office: Chapter, Versicle, Kyrie, partly-secret Our Father (Breviary pp. 39–40).
-        let (chap_ref, vers_ref) = nocturn_2_chapter_and_versicle(day, paschal);
+        let (chap_ref, vers_ref) =
+            octave_feria.map_or_else(|| nocturn_2_chapter_and_versicle(day, paschal), |p| (p.chapter, p.chapter_versicle));
         let chap_elem = HourElement { kind: "chapter".into(), reference: chap_ref.into() };
         append_hour_element(&mut n2, day, "matins", &chap_elem, t);
         n2.push(plain_element(ElementType::Versicle, vers_ref, t));
@@ -716,18 +722,16 @@ fn append_nocturn_psalmody(
     elems: &mut Vec<OfficeElement>,
     psalms: &[&'static str; 6],
     antiphons: &[(&str, usize)],
-    single_alleluia: bool,
+    single_antiphon: Option<&str>,
     t: &OfficeTexts,
 ) {
-    if single_alleluia {
-        elems.push(antiphon_element(PASCHAL_ANTIPHON, "psalm-antiphon-1", t));
-        for psalm_ref in psalms {
-            elems.push(psalm_element(psalm_ref, t));
-            elems.push(plain_element(ElementType::Doxology, DOXOLOGY_GLORIA_PATRI, t));
-        }
-        elems.push(antiphon_element(PASCHAL_ANTIPHON, "psalm-antiphon-1", t));
-        return;
-    }
+    let single;
+    let antiphons = if let Some(key) = single_antiphon {
+        single = [(key, psalms.len())];
+        &single[..]
+    } else {
+        antiphons
+    };
     assert_eq!(antiphons.iter().map(|(_, n)| n).sum::<usize>(), psalms.len(), "each psalm falls under one antiphon");
     let mut next = 0;
     for (idx, (ant_ref, count)) in antiphons.iter().enumerate() {
@@ -1188,15 +1192,103 @@ const HOLY_WOMAN_N1_ANTS: &[(&str, usize)] = &[
     ("ordinary/matins/common-virgin-ant-6", 1),
 ];
 
-const FESTAL_PSALMODY: &[(&[&str], CommonNocturnPsalmody)] = &[
+// Wednesday through Saturday in the two privileged octaves retain the weekday psalms
+// under one antiphon per Nocturn. The chapter and its versicle stay Wednesday's.
+// St. Benedict Breviary pp. 418–424, 498–505.
+struct OctaveFeriaPsalmody {
+    n1_ant: &'static str,
+    n2_ant: &'static str,
+    versicles: [&'static str; 3],
+    chapter: &'static str,
+    chapter_versicle: &'static str,
+}
+
+const OCTAVE_FERIAS: &[(&str, OctaveFeriaPsalmody)] = &[
     (
-        &["christmas"],
+        "easter-sunday",
+        OctaveFeriaPsalmody {
+            n1_ant: "ordinary/matins/easter-week-ant-1",
+            n2_ant: "ordinary/matins/easter-week-ant-2",
+            versicles: VERSICLES_PASCHAL,
+            chapter: "ordinary/matins/nocturn-2-chapter-easter-week",
+            chapter_versicle: "ordinary/matins/nocturn-2-chapter-versicle-easter-week",
+        },
+    ),
+    (
+        "pentecost",
+        OctaveFeriaPsalmody {
+            n1_ant: "ordinary/matins/pentecost-ant-1",
+            n2_ant: "ordinary/matins/pentecost-week-ant-2",
+            versicles: [
+                "ordinary/matins/pentecost-versicle-1",
+                "ordinary/matins/pentecost-versicle-2",
+                "ordinary/matins/pentecost-versicle-3",
+            ],
+            chapter: "ordinary/matins/nocturn-2-chapter-pentecost-week",
+            chapter_versicle: "ordinary/matins/nocturn-2-chapter-versicle-pentecost-week",
+        },
+    ),
+];
+
+fn octave_feria_psalmody(day: &Day) -> Option<&'static OctaveFeriaPsalmody> {
+    let c = day.celebration.as_deref()?;
+    if !is_later_day_of_easter_or_pentecost_octave(day, c) {
+        return None;
+    }
+    let parent = traits::octave_parent_id(c)?;
+    OCTAVE_FERIAS.iter().find(|(id, _)| *id == parent).map(|(_, p)| p)
+}
+
+const NATIVITY_CANTICLES: [&str; 3] = ["canticles/isaiah-9", "canticles/isaiah-26", "canticles/isaiah-66"];
+const VIRGIN_N2_PSALMS: [&str; 6] = ["psalms/085", "psalms/087", "psalms/096", "psalms/097", "psalms/098", "psalms/099"];
+const ANGELS_N1_PSALMS: [&str; 6] = ["psalms/008", "psalms/011", "psalms/015", "psalms/019", "psalms/024", "psalms/034"];
+const ANGELS_N2_PSALMS: [&str; 6] = ["psalms/090", "psalms/096", "psalms/097", "psalms/098", "psalms/099", "psalms/103"];
+const PSALTER_CANTICLES: [&str; 3] = ["canticles/isaiah-33a", "canticles/isaiah-33b", "canticles/sirach-36b"];
+const HABAKKUK_CANTICLES: [&str; 3] = ["canticles/habakkuk-3a", "canticles/habakkuk-3b", "canticles/habakkuk-3c"];
+const MARTYR_N1_PSALMS: [&str; 6] = ["psalms/001", "psalms/002", "psalms/004", "psalms/005", "psalms/008", "psalms/011"];
+
+const NATIVITY_PSALMODY: CommonNocturnPsalmody = standard_psalmody!(
+    "christmas",
+    ["psalms/002", "psalms/019", "psalms/024", "psalms/045", "psalms/048", "psalms/072"],
+    ["psalms/085", "psalms/089", "psalms/096", "psalms/097", "psalms/098", "psalms/099"],
+    NATIVITY_CANTICLES
+);
+
+const VIRGIN_PSALMODY: CommonNocturnPsalmody = CommonNocturnPsalmody {
+    n1_psalms: ["psalms/008", "psalms/019", "psalms/024", "psalms/045", "psalms/046", "psalms/048"],
+    n1_ants: ants_n1!("common-virgin"),
+    n1_versicle: "ordinary/matins/common-bvm-versicle-1",
+    n2_psalms: VIRGIN_N2_PSALMS,
+    n2_ants: ants_n2!("common-virgin"),
+    n2_versicle: "ordinary/matins/common-bvm-versicle-2",
+    n3_canticles: ["canticles/sirach-39", "canticles/isaiah-61b", "canticles/isaiah-62"],
+    n3_ant: "ordinary/matins/common-virgin-ant-13",
+    n3_versicle: "ordinary/matins/common-bvm-versicle-3",
+    keep_paschal_ants: false,
+};
+
+const FESTAL_PSALMODY: &[(&[&str], CommonNocturnPsalmody)] = &[
+    (&["christmas"], NATIVITY_PSALMODY),
+    // pp. 195–198: the Nativity with proper antiphons, the Virgin's second set of psalms,
+    // and a proper third versicle. The Holy Name exchanges Psalms 48 and 87 (pp. 201, 203).
+    (&["circumcision"], CommonNocturnPsalmody { n2_psalms: VIRGIN_N2_PSALMS, ..NATIVITY_PSALMODY }),
+    (
+        &["holy-name-jesus"],
         standard_psalmody!(
-            "christmas",
-            ["psalms/002", "psalms/019", "psalms/024", "psalms/045", "psalms/048", "psalms/072"],
-            ["psalms/085", "psalms/089", "psalms/096", "psalms/097", "psalms/098", "psalms/099"],
-            ["canticles/isaiah-9", "canticles/isaiah-26", "canticles/isaiah-66"]
+            "holy-name",
+            ["psalms/008", "psalms/019", "psalms/024", "psalms/045", "psalms/046", "psalms/087"],
+            ["psalms/085", "psalms/048", "psalms/096", "psalms/097", "psalms/098", "psalms/099"],
+            NATIVITY_CANTICLES
         ),
+    ),
+    // pp. 702–705: One Martyr's first set, her own second set, the Virgin's versicles and canticles.
+    (
+        &["st-agnes-rome"],
+        CommonNocturnPsalmody {
+            n1_psalms: MARTYR_N1_PSALMS,
+            n2_psalms: ["psalms/015", "psalms/045", "psalms/046", "psalms/048", "psalms/085", "psalms/087"],
+            ..VIRGIN_PSALMODY
+        },
     ),
     (
         &["epiphany", "epiphany-octave-day"],
@@ -1221,14 +1313,14 @@ const FESTAL_PSALMODY: &[(&[&str], CommonNocturnPsalmody)] = &[
                 ("ordinary/matins/epiphany-ant-12", 1),
             ],
             n2_versicle: "ordinary/matins/epiphany-versicle-2",
-            n3_canticles: ["canticles/isaiah-9", "canticles/isaiah-26", "canticles/isaiah-66"],
+            n3_canticles: NATIVITY_CANTICLES,
             n3_ant: "ordinary/matins/epiphany-ant-13",
             n3_versicle: "ordinary/matins/epiphany-versicle-3",
             keep_paschal_ants: false,
         },
     ),
     (
-        &["easter-sunday"],
+        &["easter-sunday", "easter-monday", "easter-tuesday"], // pp. 410, 415
         CommonNocturnPsalmody {
             n1_psalms: ["psalms/001", "psalms/002", "psalms/008", "psalms/016", "psalms/024", "psalms/028"],
             n1_ants: &[("ordinary/matins/easter-ant-1", 6)],
@@ -1239,6 +1331,22 @@ const FESTAL_PSALMODY: &[(&[&str], CommonNocturnPsalmody)] = &[
             n3_canticles: ["canticles/isaiah-63", "canticles/hosea-6", "canticles/zephaniah-3"],
             n3_ant: "ordinary/matins/easter-ant-3",
             n3_versicle: "ordinary/matins/nocturn-3-versicle-paschal",
+            keep_paschal_ants: true,
+        },
+    ),
+    (
+        &["finding-holy-cross"],
+        // pp. 806–812: one proper antiphon over each Nocturn in Paschaltide.
+        CommonNocturnPsalmody {
+            n1_psalms: ["psalms/001", "psalms/002", "psalms/004", "psalms/005", "psalms/008", "psalms/015"],
+            n1_ants: &[("ordinary/matins/finding-holy-cross-ant-1", 6)],
+            n1_versicle: "ordinary/matins/finding-holy-cross-versicle-1",
+            n2_psalms: ["psalms/023", "psalms/027", "psalms/076", "psalms/096", "psalms/097", "psalms/098"],
+            n2_ants: &[("ordinary/matins/finding-holy-cross-ant-2", 6)],
+            n2_versicle: "ordinary/matins/finding-holy-cross-versicle-2",
+            n3_canticles: HABAKKUK_CANTICLES,
+            n3_ant: "ordinary/matins/finding-holy-cross-ant-3",
+            n3_versicle: "ordinary/matins/finding-holy-cross-versicle-3",
             keep_paschal_ants: true,
         },
     ),
@@ -1258,7 +1366,7 @@ const FESTAL_PSALMODY: &[(&[&str], CommonNocturnPsalmody)] = &[
         },
     ),
     (
-        &["pentecost"],
+        &["pentecost", "pentecost-octave-day-2", "pentecost-octave-day-3"], // pp. 492, 495
         CommonNocturnPsalmody {
             n1_psalms: ["psalms/001", "psalms/008", "psalms/019", "psalms/024", "psalms/027", "psalms/029"],
             n1_ants: &[("ordinary/matins/pentecost-ant-1", 6)],
@@ -1278,7 +1386,7 @@ const FESTAL_PSALMODY: &[(&[&str], CommonNocturnPsalmody)] = &[
             "trinity",
             ["psalms/008", "psalms/019", "psalms/024", "psalms/029", "psalms/033", "psalms/046"],
             ["psalms/047", "psalms/048", "psalms/072", "psalms/096", "psalms/097", "psalms/098"],
-            ["canticles/isaiah-33a", "canticles/isaiah-33b", "canticles/sirach-36b"]
+            PSALTER_CANTICLES
         ),
     ),
     (
@@ -1288,6 +1396,36 @@ const FESTAL_PSALMODY: &[(&[&str], CommonNocturnPsalmody)] = &[
             ["psalms/001", "psalms/004", "psalms/016", "psalms/020", "psalms/023", "psalms/042"],
             ["psalms/043", "psalms/081", "psalms/084", "psalms/085", "psalms/087", "psalms/099"],
             ["canticles/proverbs-9", "canticles/jeremiah-31", "canticles/wisdom-16"]
+        ),
+    ),
+    // pp. 928–932, 973–976, 987–991, 996–999, 1020–1025.
+    (
+        &["transfiguration"],
+        standard_psalmody!(
+            "transfiguration",
+            ["psalms/008", "psalms/029", "psalms/045", "psalms/046", "psalms/047", "psalms/048"],
+            ["psalms/076", "psalms/084", "psalms/087", "psalms/089", "psalms/097", "psalms/104"],
+            PSALTER_CANTICLES
+        ),
+    ),
+    (
+        &["exaltation-holy-cross"],
+        standard_psalmody!(
+            "exaltation-holy-cross",
+            MARTYR_N1_PSALMS,
+            ["psalms/021", "psalms/023", "psalms/096", "psalms/097", "psalms/098", "psalms/099"],
+            HABAKKUK_CANTICLES
+        ),
+    ),
+    (&["dedication-st-michael"], standard_psalmody!("st-michael", ANGELS_N1_PSALMS, ANGELS_N2_PSALMS, PSALTER_CANTICLES)),
+    (&["guardian-angels"], standard_psalmody!("guardian-angels", ANGELS_N1_PSALMS, ANGELS_N2_PSALMS, PSALTER_CANTICLES)),
+    (
+        &["christ-the-king"],
+        standard_psalmody!(
+            "christ-the-king",
+            ["psalms/002", "psalms/008", "psalms/024", "psalms/029", "psalms/045", "psalms/047"],
+            ["psalms/048", "psalms/072", "psalms/096", "psalms/097", "psalms/098", "psalms/099"],
+            ["canticles/1-chronicles-29", "canticles/hannah-a", "canticles/hannah-b"]
         ),
     ),
 ];
@@ -1306,7 +1444,7 @@ const COMMON_PSALMODY: &[(&[Category], CommonNocturnPsalmody)] = &[
         &[Category::Martyr, Category::BishopMartyr],
         standard_psalmody!(
             "common-martyr",
-            ["psalms/001", "psalms/002", "psalms/004", "psalms/005", "psalms/008", "psalms/011"],
+            MARTYR_N1_PSALMS,
             ["psalms/015", "psalms/021", "psalms/024", "psalms/064", "psalms/065", "psalms/092"],
             ["canticles/sirach-14", "canticles/jeremiah-17", "canticles/sirach-31"]
         ),
@@ -1324,7 +1462,7 @@ const COMMON_PSALMODY: &[(&[Category], CommonNocturnPsalmody)] = &[
         &[Category::ConfessorBishop, Category::ConfessorDoctor, Category::Confessor],
         standard_psalmody!(
             "common-confessor",
-            ["psalms/001", "psalms/002", "psalms/004", "psalms/005", "psalms/008", "psalms/011"],
+            MARTYR_N1_PSALMS,
             ["psalms/015", "psalms/021", "psalms/024", "psalms/096", "psalms/097", "psalms/098"],
             ["canticles/sirach-14", "canticles/jeremiah-17", "canticles/sirach-31"]
         ),
@@ -1334,25 +1472,11 @@ const COMMON_PSALMODY: &[(&[Category], CommonNocturnPsalmody)] = &[
         standard_psalmody!(
             "common-bvm",
             ["psalms/008", "psalms/019", "psalms/024", "psalms/045", "psalms/046", "psalms/048"],
-            ["psalms/085", "psalms/087", "psalms/096", "psalms/097", "psalms/098", "psalms/099"],
+            VIRGIN_N2_PSALMS,
             ["canticles/sirach-39", "canticles/isaiah-61b", "canticles/isaiah-62"]
         ),
     ),
-    (
-        &[Category::Virgin, Category::VirginMartyr, Category::HolyWoman],
-        CommonNocturnPsalmody {
-            n1_psalms: ["psalms/008", "psalms/019", "psalms/024", "psalms/045", "psalms/046", "psalms/048"],
-            n1_ants: ants_n1!("common-virgin"),
-            n1_versicle: "ordinary/matins/common-bvm-versicle-1",
-            n2_psalms: ["psalms/085", "psalms/087", "psalms/096", "psalms/097", "psalms/098", "psalms/099"],
-            n2_ants: ants_n2!("common-virgin"),
-            n2_versicle: "ordinary/matins/common-bvm-versicle-2",
-            n3_canticles: ["canticles/sirach-39", "canticles/isaiah-61b", "canticles/isaiah-62"],
-            n3_ant: "ordinary/matins/common-virgin-ant-13",
-            n3_versicle: "ordinary/matins/common-bvm-versicle-3",
-            keep_paschal_ants: false,
-        },
-    ),
+    (&[Category::Virgin, Category::VirginMartyr, Category::HolyWoman], VIRGIN_PSALMODY),
     (
         &[Category::Dedication],
         standard_psalmody!(
@@ -1513,8 +1637,8 @@ fn common_matins_hymn(day: &Day) -> Option<&'static str> {
 }
 
 /// A feast's own Matins antiphons, `matins-antiphon-1` to `-12` numbered by psalm as the Breviary
-/// numbers them, replace the Common's slot by slot; the psalms stay the Common's (Conception of
-/// S. Mary the Virgin, St. Benedict Breviary pp. 684–686). Only a feast's office of its own
+/// numbers them, replace its base antiphons slot by slot. The feast can also appoint psalms
+/// in FESTAL_PSALMODY (S. Agnes, pp. 702–703). Only a feast's office of its own
 /// psalmody takes them, not a three-lesson day said with the psalter's.
 fn own_nocturn_antiphons(day: &Day, festal: bool, first_psalm: usize, ants: &[(&str, usize)], t: &OfficeTexts) -> Vec<(String, usize)> {
     let mut psalm = first_psalm;
@@ -1842,11 +1966,11 @@ fn nocturn_2_antiphons(day: &Day, wd: Weekday, paschal: bool, t: &OfficeTexts) -
 }
 
 const NOCTURN_3_CANTICLE_SETS: [[&str; 3]; 5] = [
-    ["canticles/habakkuk-3a", "canticles/habakkuk-3b", "canticles/habakkuk-3c"],
+    HABAKKUK_CANTICLES,
     ["canticles/isaiah-63", "canticles/hosea-6", "canticles/zephaniah-3"],
     ["canticles/isaiah-40", "canticles/isaiah-42", "canticles/isaiah-49"],
     ["canticles/jeremiah-14", "canticles/lamentations-5", "canticles/ezekiel-36"],
-    ["canticles/isaiah-33a", "canticles/isaiah-33b", "canticles/sirach-36b"],
+    PSALTER_CANTICLES,
 ];
 
 /// Seasonal and festal Third Nocturn Old Testament canticles (St. Benedict Breviary pp. 15–21).
@@ -1909,6 +2033,14 @@ fn nocturn_versicle_ref(day: &Day, nocturn: usize, wd: Weekday, paschal: bool) -
     }
 }
 
+fn weekday_versicle_turn(wd: Weekday) -> usize {
+    match wd {
+        Weekday::Monday | Weekday::Thursday | Weekday::Sunday => 0,
+        Weekday::Tuesday | Weekday::Friday => 1,
+        Weekday::Wednesday | Weekday::Saturday => 2,
+    }
+}
+
 /// The versicle closing Nocturn I of a three- or one-lesson office (St. Benedict Breviary
 /// pp. 31–32, 46, 55, 68, 78, 88). Through the year it is the weekday's own. In Advent's ferial
 /// office, Lent, Passiontide and Paschaltide the weekdays take the season's three Nocturn
@@ -1917,11 +2049,7 @@ fn nocturn_versicle_ref(day: &Day, nocturn: usize, wd: Weekday, paschal: bool) -
 /// three or one lesson and the Saturday Office of Our Lady keep the weekday's versicle of the
 /// year in Advent (pp. 32, 46, 55).
 fn weekday_versicle_ref(day: &Day, wd: Weekday, paschal: bool) -> &'static str {
-    let turn = match wd {
-        Weekday::Monday | Weekday::Thursday | Weekday::Sunday => 0,
-        Weekday::Tuesday | Weekday::Friday => 1,
-        Weekday::Wednesday | Weekday::Saturday => 2,
-    };
+    let turn = weekday_versicle_turn(wd);
     if let Some(feria) = epiphany_feria(day) {
         let index = if feria.avoid_versicle == Some(turn) { (turn + 1) % 3 } else { turn };
         return ["ordinary/matins/epiphany-versicle-1", "ordinary/matins/epiphany-versicle-2", "ordinary/matins/epiphany-versicle-3"]
@@ -2159,6 +2287,11 @@ pub fn required_keys() -> Vec<String> {
         add(k);
     }
 
+    for (_, p) in OCTAVE_FERIAS {
+        for key in [p.n1_ant, p.n2_ant, p.chapter, p.chapter_versicle].into_iter().chain(p.versicles) {
+            add(key);
+        }
+    }
     for p in FESTAL_PSALMODY.iter().map(|&(_, p)| p).chain(COMMON_PSALMODY.iter().map(|&(_, p)| p)) {
         for k in p.n1_psalms.into_iter().chain(p.n2_psalms).chain(p.n3_canticles) {
             add(k);
