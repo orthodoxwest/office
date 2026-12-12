@@ -197,48 +197,51 @@ Now if we be dead with Christ, we believe that we shall also live with him: know
 Likewise reckon ye also yourselves to be dead indeed unto sin, but alive unto God through Jesus Christ our Lord. Let not sin therefore reign in your mortal body, that ye should obey it in the lusts thereof. Neither yield ye your members as instruments of unrighteousness unto sin: but yield yourselves unto God, as those that are alive from the dead, and your members as instruments of righteousness unto God.
 
 # ==============================================================================
-# LOW SUNDAY (FIRST SUNDAY AFTER EASTER) — Acts 1:1-14
+# LOW SUNDAY (FIRST SUNDAY AFTER EASTER) — Colossians 3:1-17
 # ==============================================================================
 
 [low-sunday-i]
-# SOURCE: King James Version (1611), Acts 1:1-3
-!Acts 1:1-3
-The former treatise have I made, O Theophilus, of all that Jesus began both to do and teach, until the day in which he was taken up, after that he through the Holy Ghost had given commandments unto the apostles whom he had chosen: to whom also he shewed himself alive after his passion by many infallible proofs, being seen of them forty days, and speaking of the things pertaining to the kingdom of God.
+# SOURCE: St. Benedict Breviary.pdf, p. 424 (Col. 3:1-4)
+@use scripture/ferias/epiphany-5-fri-iii
 
 [low-sunday-ii]
-# SOURCE: King James Version (1611), Acts 1:4-6
-!Acts 1:4-6
-And, being assembled together with them, commanded them that they should not depart from Jerusalem, but wait for the promise of the Father, which, saith he, ye have heard of me. For John truly baptized with water; but ye shall be baptized with the Holy Ghost not many days hence. When they therefore were come together, they asked of him, saying, Lord, wilt thou at this time restore again the kingdom to Israel?
+# SOURCE: St. Benedict Breviary.pdf, pp. 425 (Col. 3:5-8)
+!Col. 3:5-8
+Mortify therefore your members which are upon the earth; fornication, uncleanness, inordinate affection, evil concupiscence, and covetousness, which is idolatry: for which things' sake the wrath of God cometh on the children of disobedience: in the which ye also walked some time, when ye lived in them. But now ye also put off all these; anger, wrath, malice, blasphemy, filthy communications out of your mouth.
 
 [low-sunday-iii]
-# SOURCE: King James Version (1611), Acts 1:7-10
-!Acts 1:7-10
-And he said unto them, It is not for you to know the times or the seasons, which the Father hath put in his own power. But ye shall receive power, after that the Holy Ghost is come upon you: and ye shall be witnesses unto me both in Jerusalem, and in all Judaea, and in Samaria, and unto the uttermost part of the earth. And when he had spoken these things, while they beheld, he was taken up; and a cloud received him out of their sight. And while they looked stedfastly toward heaven as he went up, behold, two men stood by them in white apparel.
+# SOURCE: St. Benedict Breviary.pdf, pp. 425 (Col. 3:9-13)
+!Col. 3:9-13
+Lie not one to another, seeing that ye have put off the old man with his deeds, and have put on the new man, which is renewed in knowledge after the image of him that created him: where there is neither Greek nor Jew, circumcision nor uncircumcision, Barbarian, Scythian, bond nor free: but Christ is all, and in all. Put on therefore, as the elect of God, holy and beloved, bowels of mercies, kindness, humbleness of mind, meekness, longsuffering; forbearing one another, and forgiving one another, if any man have a quarrel against any: even as Christ forgave you, so also do ye.
 
 [low-sunday-iv]
-# SOURCE: King James Version (1611), Acts 1:11-14
-!Acts 1:11-14
-Which also said, Ye men of Galilee, why stand ye gazing up into heaven? this same Jesus, which is taken up from you into heaven, shall so come in like manner as ye have seen him go into heaven. Then returned they unto Jerusalem from the mount called Olivet, which is from Jerusalem a sabbath day's journey. And when they were come in, they went up into an upper room, where abode both Peter, and James, and John, and Andrew, Philip, and Thomas, Bartholomew, and Matthew, James the son of Alphaeus, and Simon Zelotes, and Judas the brother of James. These all continued with one accord in prayer and supplication, with the women, and Mary the mother of Jesus, and with his brethren.
+# SOURCE: St. Benedict Breviary.pdf, pp. 425 (Col. 3:14-17)
+!Col. 3:14-17
+And above all these things put on charity, which is the bond of perfectness. And let the peace of God rule in your hearts, to the which also ye are called in one body; and be ye thankful. Let the word of Christ dwell in you richly in all wisdom; teaching and admonishing one another in psalms and hymns and spiritual songs, singing with grace in your hearts to the Lord. And whatsoever ye do in word or deed, do all in the name of the Lord Jesus, giving thanks to God and the Father by him.
 
 # ==============================================================================
-# ASCENSION DAY — Acts 1:1-14 (shared with Low Sunday)
+# ASCENSION DAY — Acts 1:1-14
 # ==============================================================================
 
 [ascension-i]
 # SOURCE: King James Version (1611), Acts 1:1-3
-@use scripture/initia/low-sunday-i
+!Acts 1:1-3
+The former treatise have I made, O Theophilus, of all that Jesus began both to do and teach, until the day in which he was taken up, after that he through the Holy Ghost had given commandments unto the apostles whom he had chosen: to whom also he shewed himself alive after his passion by many infallible proofs, being seen of them forty days, and speaking of the things pertaining to the kingdom of God.
 
 [ascension-ii]
 # SOURCE: King James Version (1611), Acts 1:4-6
-@use scripture/initia/low-sunday-ii
+!Acts 1:4-6
+And, being assembled together with them, commanded them that they should not depart from Jerusalem, but wait for the promise of the Father, which, saith he, ye have heard of me. For John truly baptized with water; but ye shall be baptized with the Holy Ghost not many days hence. When they therefore were come together, they asked of him, saying, Lord, wilt thou at this time restore again the kingdom to Israel?
 
 [ascension-iii]
 # SOURCE: King James Version (1611), Acts 1:7-10
-@use scripture/initia/low-sunday-iii
+!Acts 1:7-10
+And he said unto them, It is not for you to know the times or the seasons, which the Father hath put in his own power. But ye shall receive power, after that the Holy Ghost is come upon you: and ye shall be witnesses unto me both in Jerusalem, and in all Judaea, and in Samaria, and unto the uttermost part of the earth. And when he had spoken these things, while they beheld, he was taken up; and a cloud received him out of their sight. And while they looked stedfastly toward heaven as he went up, behold, two men stood by them in white apparel.
 
 [ascension-iv]
 # SOURCE: King James Version (1611), Acts 1:11-14
-@use scripture/initia/low-sunday-iv
+!Acts 1:11-14
+Which also said, Ye men of Galilee, why stand ye gazing up into heaven? this same Jesus, which is taken up from you into heaven, shall so come in like manner as ye have seen him go into heaven. Then returned they unto Jerusalem from the mount called Olivet, which is from Jerusalem a sabbath day's journey. And when they were come in, they went up into an upper room, where abode both Peter, and James, and John, and Andrew, Philip, and Thomas, Bartholomew, and Matthew, James the son of Alphaeus, and Simon Zelotes, and Judas the brother of James. These all continued with one accord in prayer and supplication, with the women, and Mary the mother of Jesus, and with his brethren.
 
 # ==============================================================================
 # WHIT SUNDAY (PENTECOST) — Acts 2:1-13
@@ -557,22 +560,22 @@ And Moses said unto God, Behold, when I come unto the children of Israel, and sh
 # ==============================================================================
 
 [easter-3-i]
-# SOURCE: King James Version (1611), Revelation 1:1-5
-!Rev. 1:1-5
-The Revelation of Jesus Christ, which God gave unto him, to shew unto his servants things which must shortly come to pass; and he sent and signified it by his angel unto his servant John: who bare record of the word of God, and of the testimony of Jesus Christ, and of all things that he saw. Blessed is he that readeth, and they that hear the words of this prophecy, and keep those things which are written therein: for the time is at hand. John to the seven churches which are in Asia: Grace be unto you, and peace, from him which is, and which was, and which is to come; and from the seven Spirits which are before his throne; and from Jesus Christ, who is the faithful witness, and the first begotten of the dead, and the prince of the kings of the earth. Unto him that loved us, and washed us from our sins in his own blood.
+# SOURCE: St. Benedict Breviary.pdf, pp. 434–435 (Rev. 1:1-6)
+!Rev. 1:1-6
+The Revelation of Jesus Christ, which God gave unto him, to shew unto his servants things which must shortly come to pass; and he sent and signified it by his angel unto his servant John: who bare record of the word of God, and of the testimony of Jesus Christ, and of all things that he saw. Blessed is he that readeth, and they that hear the words of this prophecy, and keep those things which are written therein: for the time is at hand. John to the seven churches which are in Asia: Grace be unto you, and peace, from him which is, and which was, and which is to come; and from the seven Spirits which are before his throne; and from Jesus Christ, who is the faithful witness, and the first begotten of the dead, and the prince of the kings of the earth. Unto him that loved us, and washed us from our sins in his own blood, and hath made us kings and priests unto God and his Father; to him be glory and dominion for ever and ever. Amen.
 
 [easter-3-ii]
-# SOURCE: King James Version (1611), Revelation 1:6-10
-!Rev. 1:6-10
-And hath made us kings and priests unto God and his Father; to him be glory and dominion for ever and ever. Amen. Behold, he cometh with clouds; and every eye shall see him, and they also which pierced him: and all kindreds of the earth shall wail because of him. Even so, Amen. I am Alpha and Omega, the beginning and the ending, saith the Lord, which is, and which was, and which is to come, the Almighty. I John, who also am your brother, and companion in tribulation, and in the kingdom and patience of Jesus Christ, was in the isle that is called Patmos, for the word of God, and for the testimony of Jesus Christ. I was in the Spirit on the Lord's day, and heard behind me a great voice, as of a trumpet.
+# SOURCE: St. Benedict Breviary.pdf, pp. 435 (Rev. 1:7-11)
+!Rev. 1:7-11
+Behold, he cometh with clouds; and every eye shall see him, and they also which pierced him: and all kindreds of the earth shall wail because of him. Even so, Amen. I am Alpha and Omega, the beginning and the ending, saith the Lord, which is, and which was, and which is to come, the Almighty. I John, who also am your brother, and companion in tribulation, and in the kingdom and patience of Jesus Christ, was in the isle that is called Patmos, for the word of God, and for the testimony of Jesus Christ. I was in the Spirit on the Lord's day, and heard behind me a great voice, as of a trumpet, saying, I am Alpha and Omega, the first and the last: and, What thou seest, write in a book, and send it unto the seven churches which are in Asia; unto Ephesus, and unto Smyrna, and unto Pergamos, and unto Thyatira, and unto Sardis, and unto Philadelphia, and unto Laodicea.
 
 [easter-3-iii]
-# SOURCE: King James Version (1611), Revelation 1:11-15
-!Rev. 1:11-15
-Saying, I am Alpha and Omega, the first and the last: and, What thou seest, write in a book, and send it unto the seven churches which are in Asia; unto Ephesus, and unto Smyrna, and unto Pergamos, and unto Thyatira, and unto Sardis, and unto Philadelphia, and unto Laodicea. And I turned to see the voice that spake with me. And being turned, I saw seven golden candlesticks; and in the midst of the seven candlesticks one like unto the Son of man, clothed with a garment down to the foot, and girt about the paps with a golden girdle. His head and his hairs were white like wool, as white as snow; and his eyes were as a flame of fire; and his feet like unto fine brass, as if they burned in a furnace; and his voice as the sound of many waters.
+# SOURCE: St. Benedict Breviary.pdf, pp. 435 (Rev. 1:12-15)
+!Rev. 1:12-15
+And I turned to see the voice that spake with me. And being turned, I saw seven golden candlesticks; and in the midst of the seven candlesticks one like unto the Son of man, clothed with a garment down to the foot, and girt about the paps with a golden girdle. His head and his hairs were white like wool, as white as snow; and his eyes were as a flame of fire; and his feet like unto fine brass, as if they burned in a furnace; and his voice as the sound of many waters.
 
 [easter-3-iv]
-# SOURCE: King James Version (1611), Revelation 1:16-19
+# SOURCE: St. Benedict Breviary.pdf, pp. 436 (Rev. 1:16-19)
 !Rev. 1:16-19
 And he had in his right hand seven stars: and out of his mouth went a sharp twoedged sword: and his countenance was as the sun shineth in his strength. And when I saw him, I fell at his feet as dead. And he laid his right hand upon me, saying unto me, Fear not; I am the first and the last: I am he that liveth, and was dead; and, behold, I am alive for evermore, Amen; and have the keys of hell and of death. Write the things which thou hast seen, and the things which are, and the things which shall be hereafter.
 
@@ -581,48 +584,80 @@ And he had in his right hand seven stars: and out of his mouth went a sharp twoe
 # ==============================================================================
 
 [easter-4-i]
-# SOURCE: King James Version (1611), James 1:1-4
+# SOURCE: St. Benedict Breviary.pdf, pp. 439–440 (James 1:1-4)
 !James 1:1-4
 James, a servant of God and of the Lord Jesus Christ, to the twelve tribes which are scattered abroad, greeting. My brethren, count it all joy when ye fall into divers temptations; knowing this, that the trying of your faith worketh patience. But let patience have her perfect work, that ye may be perfect and entire, wanting nothing.
 
 [easter-4-ii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 440 (James 1:5-7)
+!James 1:5-7
+If any of you lack wisdom, let him ask of God, that giveth to all men liberally, and upbraideth not; and it shall be given him. But let him ask in faith, nothing wavering. For he that wavereth is like a wave of the sea driven with the wind and tossed. For let not that man think that he shall receive any thing of the Lord.
+
+[easter-4-iii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 440 (James 1:8-11)
+!James 1:8-11
+A double minded man is unstable in all his ways. Let the brother of low degree rejoice in that he is exalted: but the rich, in that he is made low: because as the flower of the grass he shall pass away. For the sun is no sooner risen with a burning heat, but it withereth the grass, and the flower thereof falleth, and the grace of the fashion of it perisheth: so also shall the rich man fade away in his ways.
+
+[easter-4-iv]
+# SOURCE: St. Benedict Breviary.pdf, pp. 440 (James 1:12-16)
+!James 1:12-16
+Blessed is the man that endureth temptation: for when he is tried, he shall receive the crown of life, which the Lord hath promised to them that love him. Let no man say when he is tempted, I am tempted of God: for God cannot be tempted with evil, neither tempteth he any man: but every man is tempted, when he is drawn away of his own lust, and enticed. Then when lust hath conceived, it bringeth forth sin: and sin, when it is finished, bringeth forth death. Do not err, my beloved brethren.
+
+# ==============================================================================
+# FIFTH SUNDAY AFTER EASTER — 1 Peter 1:1-12 and 2 Peter 1:1-9
+# ==============================================================================
+
+[easter-5-i]
+# SOURCE: St. Benedict Breviary.pdf, pp. 444 (1 Pet. 1:1-5)
+!1 Pet. 1:1-5
+Peter, an apostle of Jesus Christ, to the strangers scattered throughout Pontus, Galatia, Cappadocia, Asia, and Bithynia, elect according to the foreknowledge of God the Father, through sanctification of the Spirit unto obedience and sprinkling of the blood of Jesus Christ: Grace unto you, and peace, be multiplied. Blessed be the God and Father of our Lord Jesus Christ, which according to his abundant mercy hath begotten us again unto a lively hope by the resurrection of Jesus Christ from the dead, to an inheritance incorruptible, and undefiled, and that fadeth not away, reserved in heaven for you, who are kept by the power of God through faith unto salvation ready to be revealed in the last time.
+
+[easter-5-ii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 445 (1 Pet. 1:6-12)
+!1 Pet. 1:6-12
+Wherein ye greatly rejoice, though now for a season, if need be, ye are in heaviness through manifold temptations: that the trial of your faith, being much more precious than of gold that perisheth, though it be tried with fire, might be found unto praise and honour and glory at the appearing of Jesus Christ: whom having not seen, ye love; in whom, though now ye see him not, yet believing, ye rejoice with joy unspeakable and full of glory: receiving the end of your faith, even the salvation of your souls. Of which salvation the prophets have enquired and searched diligently, who prophesied of the grace that should come unto you: searching what, or what manner of time the Spirit of Christ which was in them did signify, when it testified beforehand the sufferings of Christ, and the glory that should follow. Unto whom it was revealed, that not unto themselves, but unto us they did minister the things, which are now reported unto you by them that have preached the gospel unto you with the Holy Ghost sent down from heaven; which things the angels desire to look into.
+
+[easter-5-iii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 445 (2 Pet. 1:1-4)
+!2 Pet. 1:1-4
+Simon Peter, a servant and an apostle of Jesus Christ, to them that have obtained like precious faith with us through the righteousness of God and our Saviour Jesus Christ: Grace and peace be multiplied unto you through the knowledge of God, and of Jesus our Lord, according as his divine power hath given unto us all things that pertain unto life and godliness, through the knowledge of him that hath called us to glory and virtue: whereby are given unto us exceeding great and precious promises: that by these ye might be partakers of the divine nature, having escaped the corruption that is in the world through lust.
+
+[easter-5-iv]
+# SOURCE: St. Benedict Breviary.pdf, pp. 445 (2 Pet. 1:5-9)
+!2 Pet. 1:5-9
+And beside this, giving all diligence, add to your faith virtue; and to virtue knowledge; and to knowledge temperance; and to temperance patience; and to patience godliness; and to godliness brotherly kindness; and to brotherly kindness charity. For if these things be in you, and abound, they make you that ye shall neither be barren nor unfruitful in the knowledge of our Lord Jesus Christ. But he that lacketh these things is blind, and cannot see afar off, and hath forgotten that he was purged from his old sins.
+
+# The existing three-lesson weekday readings are kept separate pending #1038.
+# The Breviary supplies the four Sunday divisions above. How to combine all
+# four readings into three on resumption is still an open question.
+
+[easter-3-resumed-i]
+# SOURCE: King James Version (1611), Revelation 1:1-5
+!Rev. 1:1-5
+The Revelation of Jesus Christ, which God gave unto him, to shew unto his servants things which must shortly come to pass; and he sent and signified it by his angel unto his servant John: who bare record of the word of God, and of the testimony of Jesus Christ, and of all things that he saw. Blessed is he that readeth, and they that hear the words of this prophecy, and keep those things which are written therein: for the time is at hand. John to the seven churches which are in Asia: Grace be unto you, and peace, from him which is, and which was, and which is to come; and from the seven Spirits which are before his throne; and from Jesus Christ, who is the faithful witness, and the first begotten of the dead, and the prince of the kings of the earth. Unto him that loved us, and washed us from our sins in his own blood.
+
+[easter-3-resumed-ii]
+# SOURCE: King James Version (1611), Revelation 1:6-10
+!Rev. 1:6-10
+And hath made us kings and priests unto God and his Father; to him be glory and dominion for ever and ever. Amen. Behold, he cometh with clouds; and every eye shall see him, and they also which pierced him: and all kindreds of the earth shall wail because of him. Even so, Amen. I am Alpha and Omega, the beginning and the ending, saith the Lord, which is, and which was, and which is to come, the Almighty. I John, who also am your brother, and companion in tribulation, and in the kingdom and patience of Jesus Christ, was in the isle that is called Patmos, for the word of God, and for the testimony of Jesus Christ. I was in the Spirit on the Lord's day, and heard behind me a great voice, as of a trumpet.
+
+[easter-3-resumed-iii]
+# SOURCE: King James Version (1611), Revelation 1:11-15
+!Rev. 1:11-15
+Saying, I am Alpha and Omega, the first and the last: and, What thou seest, write in a book, and send it unto the seven churches which are in Asia; unto Ephesus, and unto Smyrna, and unto Pergamos, and unto Thyatira, and unto Sardis, and unto Philadelphia, and unto Laodicea. And I turned to see the voice that spake with me. And being turned, I saw seven golden candlesticks; and in the midst of the seven candlesticks one like unto the Son of man, clothed with a garment down to the foot, and girt about the paps with a golden girdle. His head and his hairs were white like wool, as white as snow; and his eyes were as a flame of fire; and his feet like unto fine brass, as if they burned in a furnace; and his voice as the sound of many waters.
+
+[easter-4-resumed-i]
+@use scripture/initia/easter-4-i
+
+[easter-4-resumed-ii]
 # SOURCE: King James Version (1611), James 1:5-8
 !James 1:5-8
 If any of you lack wisdom, let him ask of God, that giveth to all men liberally, and upbraideth not; and it shall be given him. But let him ask in faith, nothing wavering. For he that wavereth is like a wave of the sea driven with the wind and tossed. For let not that man think that he shall receive any thing of the Lord. A double minded man is unstable in all his ways.
 
-[easter-4-iii]
+[easter-4-resumed-iii]
 # SOURCE: King James Version (1611), James 1:9-12
 !James 1:9-12
 Let the brother of low degree rejoice in that he is exalted: but the rich, in that he is made low: because as the flower of the grass he shall pass away. For the sun is no sooner risen with a burning heat, but it withereth the grass, and the flower thereof falleth, and the grace of the fashion of it perisheth: so also shall the rich man fade away in his ways. Blessed is the man that endureth temptation: for when he is tried, he shall receive the crown of life, which the Lord hath promised to them that love him.
-
-[easter-4-iv]
-# SOURCE: King James Version (1611), James 1:13-16
-!James 1:13-16
-Let no man say when he is tempted, I am tempted of God: for God cannot be tempted with evil, neither tempteth he any man: but every man is tempted, when he is drawn away of his own lust, and enticed. Then when lust hath conceived, it bringeth forth sin: and sin, when it is finished, bringeth forth death. Do not err, my beloved brethren.
-
-# ==============================================================================
-# FIFTH SUNDAY AFTER EASTER — 1 Peter 1:1-12
-# ==============================================================================
-
-[easter-5-i]
-# SOURCE: King James Version (1611), 1 Peter 1:1-3
-!1 Pet. 1:1-3
-Peter, an apostle of Jesus Christ, to the strangers scattered throughout Pontus, Galatia, Cappadocia, Asia, and Bithynia, elect according to the foreknowledge of God the Father, through sanctification of the Spirit, unto obedience and sprinkling of the blood of Jesus Christ: Grace unto you, and peace, be multiplied. Blessed be the God and Father of our Lord Jesus Christ, which according to his abundant mercy hath begotten us again unto a lively hope by the resurrection of Jesus Christ from the dead.
-
-[easter-5-ii]
-# SOURCE: King James Version (1611), 1 Peter 1:4-6
-!1 Pet. 1:4-6
-To an inheritance incorruptible, and undefiled, and that fadeth not away, reserved in heaven for you, who are kept by the power of God through faith unto salvation ready to be revealed in the last time. Wherein ye greatly rejoice, though now for a season, if need be, ye are in heaviness through manifold temptations.
-
-[easter-5-iii]
-# SOURCE: King James Version (1611), 1 Peter 1:7-9
-!1 Pet. 1:7-9
-That the trial of your faith, being much more precious than of gold that perisheth, though it be tried with fire, might be found unto praise and honour and glory at the appearing of Jesus Christ: whom having not seen, ye love; in whom, though now ye see him not, yet believing, ye rejoice with joy unspeakable and full of glory: receiving the end of your faith, even the salvation of your souls.
-
-[easter-5-iv]
-# SOURCE: King James Version (1611), 1 Peter 1:10-12
-!1 Pet. 1:10-12
-Of which salvation the prophets have enquired and searched diligently, who prophesied of the grace that should come unto you: searching what, or what manner of time the Spirit of Christ which was in them did signify, when it testified beforehand the sufferings of Christ, and the glory that should follow. Unto whom it was revealed, that not unto themselves, but unto us they did minister the things, which are now reported unto you by them that have preached the gospel unto you with the Holy Ghost sent down from heaven; which things the angels desire to look into.
 
 # ==============================================================================
 # FOURTH SUNDAY AFTER PENTECOST — 2 Samuel 1:1-16

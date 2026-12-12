@@ -332,9 +332,17 @@ const EASTER_SUNDAYS: &[(&str, &str, Option<&str>, bool)] = &[
     ("easter-sunday-2", "The Acts of the Apostles", Some("scripture/sundays/easter-2"), false),
     ("easter-sunday-3", "The Revelation of St. John", Some("scripture/initia/easter-3"), true),
     ("easter-sunday-4", "The General Epistle of St. James", Some("scripture/initia/easter-4"), true),
-    ("easter-sunday-5", "The Epistles of St. Peter and St. John", Some("scripture/initia/easter-5"), true),
+    ("easter-sunday-5", "The Epistles of St. Peter", Some("scripture/initia/easter-5"), true),
     ("ascension-sunday-within-octave", "The Epistles of St. Peter and St. John", Some("scripture/sundays/ascension-sunday"), false),
 ];
+
+fn resumed_paschal_prefix(week: &str) -> Option<&'static str> {
+    match week {
+        "easter-sunday-3" => Some("scripture/initia/easter-3-resumed"),
+        "easter-sunday-4" => Some("scripture/initia/easter-4-resumed"),
+        _ => None,
+    }
+}
 
 const PENTECOST_SUNDAYS: &[(&str, &str, &str, bool)] = &[
     ("pentecost-sunday-2", "The First Book of Samuel", "scripture/initia/pentecost-2", true),
@@ -675,24 +683,29 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
         }
         Season::Easter => {
             let is_low = day.date == m.low_sunday;
-            let (book, sunday_prefix, is_init) = day
+            let (book, sunday_prefix, may_resume) = day
                 .temporal_week_id
                 .as_deref()
                 .and_then(|id| EASTER_SUNDAYS.iter().find(|&&(k, ..)| k == id))
                 .map_or(("The Acts of the Apostles", None, false), |&(_, b, p, init)| (b, p, init));
-            let resumed = !is_sunday && is_init && weekday_resumes_impeded_sunday_initium(day);
+            let resumed = !is_sunday && may_resume && weekday_resumes_impeded_sunday_initium(day);
+            // The printed Sunday divisions are for four lessons. Keep the existing
+            // weekday set separate pending a ruling on the three-lesson form (#1038).
             let prefix = if is_low {
                 Some("scripture/initia/low-sunday")
-            } else if is_sunday_office || resumed {
+            } else if resumed {
+                day.temporal_week_id.as_deref().and_then(resumed_paschal_prefix).or(sunday_prefix)
+            } else if is_sunday_office {
                 sunday_prefix
             } else {
                 None
             };
             ScriptureAppointment {
                 cycle: ScriptureCycle::Paschaltide,
-                book,
+                book: if is_low { "The Epistle of St. Paul to the Colossians" } else { book },
                 corpus_prefix: prefix,
-                is_initium: is_low || (is_sunday_office && is_init) || resumed,
+                // Acts begins on Easter II (p. 429). Its weekday placement is unchanged.
+                is_initium: (is_sunday_office && (may_resume || day.celebration_is("easter-sunday-2"))) || resumed,
                 resumed_initium: resumed,
             }
         }
@@ -995,6 +1008,9 @@ pub fn required_keys() -> Vec<String> {
     {
         push_lessons(prefix, FOUR);
     }
+    for prefix in EASTER_SUNDAYS.iter().filter_map(|&(id, ..)| resumed_paschal_prefix(id)) {
+        push_lessons(prefix, THREE);
+    }
     for table in [
         NOV_FERIAL_PREFIXES.as_slice(),
         ADVENT_FERIAL_PREFIXES.as_slice(),
@@ -1111,9 +1127,12 @@ mod tests {
         assert_eq!(ps.corpus_prefix, Some("scripture/initia/pentecost-sunday"));
         assert_eq!(resolve_gospel(pent, Some(&m)).map(|g| g.key), Some("scripture/gospels/pentecost-sunday"));
 
-        // Low Sunday (Category::Lord): Acts + John 20:19-31.
+        // Low Sunday continues Colossians. The following Sunday opens Acts.
         let low = day(m.low_sunday);
-        assert_eq!(resolve_scripture(low, Some(&m)).corpus_prefix, Some("scripture/initia/low-sunday"));
+        let low_reading = resolve_scripture(low, Some(&m));
+        assert_eq!(low_reading.corpus_prefix, Some("scripture/initia/low-sunday"));
+        assert!(low_reading.book.contains("Colossians") && !low_reading.is_initium);
+        assert!(resolve_scripture(day(m.low_sunday.add_days(7)), Some(&m)).is_initium);
         assert_eq!(resolve_gospel(low, Some(&m)).map(|g| g.key), Some("scripture/gospels/low-sunday"));
 
         // Laetare Sunday week (id = "laetare-sunday"): Exodus.
@@ -1195,8 +1214,11 @@ mod tests {
                 let day = Day::new(c, o);
                 let s = resolve_scripture(&day, Some(&m));
                 if let Some(prefix) = s.corpus_prefix {
-                    let romans: &[&str] =
-                        if prefix.starts_with("scripture/ferias/") { &["i", "ii", "iii"] } else { &["i", "ii", "iii", "iv"] };
+                    let romans: &[&str] = if prefix.starts_with("scripture/ferias/") || prefix.ends_with("-resumed") {
+                        &["i", "ii", "iii"]
+                    } else {
+                        &["i", "ii", "iii", "iv"]
+                    };
                     for roman in romans {
                         let key = format!("{prefix}-{roman}");
                         assert!(required.contains(&key), "{key} missing from required_keys()");

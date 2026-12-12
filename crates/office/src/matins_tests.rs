@@ -958,12 +958,30 @@ fn every_twelve_lesson_gospel_reads_the_homily_verse() {
 }
 
 #[test]
+fn paschal_sundays_use_the_four_printed_first_nocturn_divisions() {
+    // Breviary pp. 424–425, 429–431, 434–436, 439–440, 444–445.
+    for (date, expected) in [
+        (Date::new(2026, 4, 19), ["Col. 3:1-4", "Col. 3:5-8", "Col. 3:9-13", "Col. 3:14-17"]),
+        (Date::new(2026, 4, 26), ["Acts 1:1-8", "Acts 1:9-14", "Acts 1:15-20", "Acts 1:21-26"]),
+        (Date::new(2027, 5, 23), ["Rev. 1:1-6", "Rev. 1:7-11", "Rev. 1:12-15", "Rev. 1:16-19"]),
+        (Date::new(2026, 5, 10), ["James 1:1-4", "James 1:5-7", "James 1:8-11", "James 1:12-16"]),
+        (Date::new(2026, 5, 17), ["1 Pet. 1:1-5", "1 Pet. 1:6-12", "2 Pet. 1:1-4", "2 Pet. 1:5-9"]),
+        // Ascension used to alias the Low Sunday text.
+        (Date::new(2026, 5, 21), ["Acts 1:1-3", "Acts 1:4-6", "Acts 1:7-10", "Acts 1:11-14"]),
+    ] {
+        let h = compose(date, PrayerForm::Private).unwrap();
+        let lessons = kinds(&h, ElementType::Lesson);
+        assert_eq!(lessons[..4].iter().map(|e| e.incipit.as_str()).collect::<Vec<_>>(), expected, "{date}");
+    }
+}
+
+#[test]
 fn resumed_paschal_readings_take_sunday_responses_and_close_with_gloria() {
     // The transfer itself awaits #1038. Under the current choice, XXIX.2
     // and XXX.2,6 give the Sunday responses and the Gloria after iii.
-    for (year, week, reading) in [(2026, 3, "Rev. 1:"), (2037, 4, "James 1:")] {
+    for (year, week, last) in [(2026, 3, "Rev. 1:11-15"), (2037, 4, "James 1:9-12")] {
         let hour = compose(Date::new(year, 5, 4), PrayerForm::Private).unwrap();
-        assert!(kinds(&hour, ElementType::Lesson)[0].incipit.starts_with(reading));
+        assert_eq!(kinds(&hour, ElementType::Lesson)[2].incipit, last);
         let responses = kinds(&hour, ElementType::Responsory);
         assert_eq!(responses.len(), 3);
         for (response, slot) in responses.iter().zip(["i", "ii", "iii-resumed"]) {
