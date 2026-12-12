@@ -1570,6 +1570,58 @@ for (const size of ["small", "default", "large"]) {
   });
 }
 
+// The room is drawn before the deferred script arrives. A long verse
+// and a recovery link that our local clock does not need used to push
+// the invitation down for that first frame.
+test("home keeps the day and the invitation still while the script loads", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.clock.setFixedTime(new Date("2026-12-13T10:00:00-05:00"));
+  const positions = () => page.evaluate(async () => {
+    await document.fonts.ready;
+    return [".home-date-link", ".home-prayer-card h2", ".pray-now", ".home-hour-links"].map(selector => {
+      const { y, height } = document.querySelector(selector).getBoundingClientRect();
+      return [y, height];
+    });
+  });
+  for (const date of ["2026-12-08", "2026-12-13"]) {
+    let release;
+    const ready = new Promise(resolve => { release = resolve; });
+    await page.route("**/static/app.js*", async route => { await ready; await route.continue(); });
+    await page.goto(`/?date=${date}`, { waitUntil: "commit" });
+    await page.locator(".home-crown-tap").waitFor({ state: "attached" });
+    const before = await positions();
+    release();
+    await page.waitForLoadState("load");
+    await expect(page.locator(".home-hour-links.is-ruled")).toHaveCount(1);
+    expect(await positions(), date).toEqual(before);
+    await page.unroute("**/static/app.js*");
+  }
+});
+
+test("home's frieze ends inside both jambs and its controls stay thumb sized", { tag: "@webkit" }, async ({ page }) => {
+  for (const [width, height, theme] of [[320, 740, "light"], [390, 844, "dark"], [844, 390, "light"], [820, 1180, "dark"]]) {
+    await page.setViewportSize({ width, height });
+    await openDatedPage(page, `/?date=${testDate}`, theme);
+    const view = await page.evaluate(() => {
+      const box = selector => document.querySelector(selector).getBoundingClientRect();
+      const hero = box(".home-hero");
+      const band = box(".home-prayer-card > h2");
+      const lining = box(".home-lining");
+      return {
+        left: band.left - hero.left, right: hero.right - band.right,
+        joint: band.top - lining.bottom,
+        targets: [".home-date-link", ".pray-now", ".home-date-nav > summary"].map(selector => box(selector).height),
+      };
+    });
+    const at = `${width}×${height} ${theme}`;
+    expect(Math.abs(view.left - view.right), at).toBeLessThan(0.5);
+    expect(view.left, at).toBeGreaterThanOrEqual(-0.5);
+    expect(view.left, at).toBeLessThan(1.5);
+    expect(Math.abs(view.joint), at).toBeLessThan(0.5);
+    expect(Math.min(...view.targets), at).toBeGreaterThanOrEqual(43.9);
+  }
+});
+
 // Home marks the reader's own hour before its first paint, as the theme is
 // set: not the server's hour, corrected once the deferred script runs.
 test("home marks the device's hour before its script runs", async ({ page }) => {

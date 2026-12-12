@@ -690,6 +690,9 @@ test("the mobile home vault is one stable full-page layer without scroll", { tag
     expect(vaultPaints(nave.stars)).toBe(false);
     expect(powderPaints(nave.stars)).toBe(true);
     expect(nave.position).toBe("fixed");
+    // The first rosette is 24px left of the tile centre. Centre the
+    // rosette over the arch, leaving the second row 48px either side.
+    expect(nave.phase.split(",")[0]).toMatch(/50% \+ 24px/);
     expect(nave.footerShown).toBe(false);
     expect(nave.scrolls).toBe(false);
     expect(nave.scrollHeight).toBe(apse.scrollHeight);

@@ -104,6 +104,57 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2070-209F, U+20AC, U+2116, U+211F, U+2122-2123, U+2190-2195, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Short display lines on home wrap differently from body copy. Match the
+   local faces to Garamond at the measure of the calendar's feast names
+   and italic verses. The ascent and descent are 71% and 29% after scaling. */
+@font-face {
+  font-family: "Home Noto";
+  font-style: normal;
+  font-weight: 400;
+  src: local("Noto Serif"), local("Noto Serif Regular"), local("NotoSerif-Regular");
+  size-adjust: 85%;
+  ascent-override: 83.53%;
+  descent-override: 34.12%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2070-209F, U+20AC, U+2116, U+211F, U+2122-2123, U+2190-2195, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Home Noto";
+  font-style: italic;
+  font-weight: 400;
+  src: local("Noto Serif Italic"), local("NotoSerif-Italic");
+  size-adjust: 83.6%;
+  ascent-override: 84.93%;
+  descent-override: 34.69%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2070-209F, U+20AC, U+2116, U+211F, U+2122-2123, U+2190-2195, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Home Times";
+  font-style: normal;
+  font-weight: 400;
+  src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif");
+  size-adjust: 97.6%;
+  ascent-override: 72.75%;
+  descent-override: 29.71%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2070-209F, U+20AC, U+2116, U+211F, U+2122-2123, U+2190-2195, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Home Times";
+  font-style: italic;
+  font-weight: 400;
+  src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"), local("Liberation Serif Italic");
+  size-adjust: 95.55%;
+  ascent-override: 74.31%;
+  descent-override: 30.35%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2070-209F, U+20AC, U+2116, U+211F, U+2122-2123, U+2190-2195, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @font-face {
   font-family: "EB Garamond Noto";
   font-style: normal;
@@ -6740,8 +6791,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   pointer-events: none;
 }
 
-/* A stopped chamfer would need a joint at each shoulder. Instead one
-   roll runs continuously round the opening. The quirk is its outer cut,
+/* The roll runs continuously round the opening. The quirk is its outer cut,
    the two faces of the roll take the light from the upper left, and the
    hollow below receives the reflected light from the right. Their offsets
    are measured from the outside of the ring (or the reveal on wide Nave).
@@ -8103,6 +8153,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 }
 
 .page-home .home-day-head {
+  font-family: "EB Garamond", "EB Garamond Georgia", "Home Noto", "Home Times", "Office Cross", Georgia, "Times New Roman", serif;
   align-items: center;
   gap: 0.12rem;
   margin: 0 0 0.7rem;
@@ -8832,7 +8883,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   }
 }
 
-@container (max-width: 12.5rem) {
+@container (max-width: 11rem) {
   .page-home .home-hour-group .home-hour-group-links {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -11778,10 +11829,6 @@ body.rank-first-class .home-crown {
     line-height: 1.08;
   }
 
-  /* The two-line link's baseline must not open the heading's line box. */
-  .page-home .home-date-link {
-    vertical-align: top;
-  }
 }
 
 /* Taller phones keep the roomier title, except on the days that have no
@@ -11799,10 +11846,6 @@ body.rank-first-class .home-crown {
 
   .page-home .home-day-head:is(:has(.commemorations li + li), :has(.not-today-notice:not([hidden]))) h1 {
     line-height: 1;
-  }
-
-  .page-home .home-day-head:is(:has(.commemorations li + li), :has(.not-today-notice:not([hidden]))) .home-date-link {
-    vertical-align: top;
   }
 }
 
@@ -11945,6 +11988,18 @@ body.rank-first-class .home-crown {
   transform: rotate(45deg);
 }
 
+/* Keep both captions and the lozenge on one line at a small measure. */
+@container (max-width: 17.5rem) {
+  .page-home :is(.home-season, .home-introduction, .home-day-meta .home-date-nav > summary) {
+    font-size: 0.875rem;
+    letter-spacing: 0.045em;
+  }
+
+  .page-home :is(.home-season, .home-introduction)::after {
+    margin-inline: 0.55rem 0.2rem;
+  }
+}
+
 /* With enlarged type, separate the actions on their own lines. */
 @container (max-width: 15.25rem) {
   .page-home .home-prayer-card h2 {
@@ -11981,7 +12036,7 @@ body.rank-first-class .home-crown {
 
   .page-home .home-hero:has(.commemorations) .home-day-head {
     gap: 0;
-    margin-bottom: 0.45rem;
+    margin-bottom: 0.2rem;
   }
 
   .page-home .home .commemorations,
@@ -12069,7 +12124,6 @@ body.rank-first-class .home-crown {
 
   :root:not([data-theme="light"]) .page-home .home-lining {
     --arch-d: -5px;
-    bottom: 0;
   }
 
   :root:not([data-theme="light"]) .page-home .home-lining::before {
@@ -12146,7 +12200,6 @@ body.rank-first-class .home-crown {
 
 :root[data-theme="dark"] .page-home .home-lining {
   --arch-d: -5px;
-  bottom: 0;
 }
 
 :root[data-theme="dark"] .page-home .home-lining::before {
@@ -13117,11 +13170,10 @@ html:where(:has(> body.page-hour))::before {
     --arch-ground: var(--niche-background);
     --arch-frame: 0px;
     --pad-x: 2.25rem;
-    /* The niche is always the card's width, so the head is drawn to it
-       rather than to 100cqi: under zoom, WebKit resolves container units
-       on the glass and then zooms them again, which narrowed the head (and
-       shortened the niche) until app.js's --arch-cqi arrived. */
-    --arch-w: var(--card-w);
+    /* Under zoom WebKit can scale container units twice. Use the card's
+       measure until the observer reports its real width, which may be
+       smaller when the reader enlarges the type on a narrow tablet. */
+    --arch-w: min(var(--card-w), calc(var(--arch-cqi, var(--card-w)) + 2 * var(--pad-x)));
     --reveal: 0.675rem;
     --moulding-base: calc(var(--reveal) + 1.5px);
     --cut: 0.09rem;
@@ -13327,8 +13379,8 @@ html:where(:has(> body.page-hour))::before {
   }
 
   .page-home .home-day-meta {
-    margin-top: 0.55rem;
-    padding-top: 0.2rem;
+    margin-top: 0.45rem;
+    padding-top: 0;
   }
 
   .page-home :is(.home-season, .home-introduction, .home-day-meta .home-date-nav > summary) {
@@ -13388,6 +13440,27 @@ html:where(:has(> body.page-hour))::before {
   .page-home .home-hero:is(:has(.penitential):has(.commemorations), :has(.not-today-notice):has(.commemorations, .octave-note, .penitential)) .home-day-head {
     gap: 0;
     margin-bottom: 0.6rem;
+  }
+}
+
+@media (min-width: 701px) and (min-height: 561px) {
+  .page-home .home-hero:has(.commemorations, .penitential, .octave-note) h1 {
+    font-size: 1.95rem;
+  }
+
+  .page-home .home .feast {
+    max-width: min(23rem, 78%);
+  }
+
+  @container (max-width: 28rem) {
+    .page-home .home .home-day-head h1 {
+      font-size: 1.75rem;
+    }
+
+    .page-home .home .feast {
+      max-width: 85%;
+      font-size: 1.18rem;
+    }
   }
 }
 
@@ -13588,6 +13661,15 @@ html:where(:has(> body.page-hour))::before {
   .page-home .home-hero :is(.home-introduction, .home-date-nav > summary) {
     zoom: 1;
     font-size: max(0.94rem, 12px / var(--niche-zoom));
+  }
+
+  .page-home .home .commemorations,
+  .page-home .home .octave-note {
+    line-height: 1.26;
+  }
+
+  .page-home .home-prayer-card h2 {
+    margin-bottom: 0.7rem;
   }
 
   /* Counter the zoom for the tablet's text as well as its tap target. */
@@ -13979,11 +14061,18 @@ body {
    Default theme on a light device must powder, and on a dark one must not. */
 :root {
   --nave-powder-tile: url("ornaments/powder.svg");
+  /* The stencil's rosettes sit at x=24 and x=72. Put the first over the
+     arch axis and the other row half a cell either side. End the field
+     between columns to keep the last complete petal on both margins. */
+  --powder-origin: calc(50% + 24px) 0;
+  --powder-inset: max(0px, mod(50% - 10px, 48px) - 14px);
 }
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) body:is(.page-home, .page-hour) {
     --wall-field: var(--nave-powder-tile);
+    --wall-origin: var(--powder-origin);
+    --wall-clip: inset(0 var(--powder-inset));
     --wall-ink: color-mix(in srgb, var(--rubric) 12%, transparent);
     --wall-tile-size: 96px 168px;
     --wall-leaf: linear-gradient(#000, #000);
@@ -14001,6 +14090,8 @@ body {
 
 :root[data-theme="light"] body:is(.page-home, .page-hour) {
   --wall-field: var(--nave-powder-tile);
+  --wall-origin: var(--powder-origin);
+  --wall-clip: inset(0 var(--powder-inset));
   --wall-ink: color-mix(in srgb, var(--rubric) 12%, transparent);
   --wall-tile-size: 96px 168px;
   --wall-leaf: linear-gradient(#000, #000);
@@ -14296,6 +14387,7 @@ body.page-home::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
+  clip-path: var(--wall-clip, none);
   background-color: var(--wall-ink);
   background-image: var(--apse-gild);
   /* Clear the header beam, carry the field behind the frontispiece, then thin
@@ -14310,8 +14402,8 @@ body.page-home::before {
   mask-repeat: repeat, no-repeat, no-repeat, repeat;
   -webkit-mask-size: var(--wall-tile-size), 100% 100%, 100% 100%, var(--apse-leaf-size);
   mask-size: var(--wall-tile-size), 100% 100%, 100% 100%, var(--apse-leaf-size);
-  -webkit-mask-position: top center;
-  mask-position: top center;
+  -webkit-mask-position: var(--wall-origin, top center), top center, top center, top center;
+  mask-position: var(--wall-origin, top center), top center, top center, top center;
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
@@ -15441,11 +15533,9 @@ body.page-home::before {
   }
 }
 
-/* 3. The cross is a button, after the day's heading in the source, and
-   looks like nothing of the kind: no cursor, no hover, no tap flash. Its
-   box is 2.75rem wide and 2.5rem high, standing on the roundel's foot and
-   growing up into the point, so it keeps clear of the date's own tap box.
-   The template ships it [hidden]; script reveals it. */
+/* 3. The cross is the last control in the card. Its target grows up
+   into the point so it stays clear of the date. A pointer or keyboard
+   focus catches the light without moving or enlarging the roundel. */
 .page-home .home-crown-tap {
   position: absolute;
   z-index: 2;
@@ -15467,7 +15557,7 @@ body.page-home::before {
   transform: translateX(-50%);
   -webkit-appearance: none;
   appearance: none;
-  cursor: inherit;
+  cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   -webkit-touch-callout: none;
   touch-action: manipulation;
@@ -15489,6 +15579,16 @@ body.page-home::before {
   outline: max(2px, calc(3px / var(--niche-zoom, 1))) solid var(--gold);
   outline-offset: -4px;
   border-radius: 6px;
+}
+
+@media (hover: hover) {
+  .page-home .home-hero:has(.home-crown-tap:hover) > .home-crown {
+    filter: brightness(1.18);
+  }
+}
+
+.page-home .home-hero:has(.home-crown-tap:focus-visible) > .home-crown {
+  filter: brightness(1.18);
 }
 
 /* ---- The play. ---- */
