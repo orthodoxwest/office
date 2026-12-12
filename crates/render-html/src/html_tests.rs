@@ -735,3 +735,10 @@ fn great_o_antiphons_illuminate_opening_o_and_reveal_acrostic() {
     lacks(&fallback, "o-initial");
     has(&fallback, "</em> Wisdom,");
 }
+
+#[test]
+fn responsory_styles_both_repeat_marks() {
+    let html = short_responsory("R. Deliver me * When heaven * When thou");
+    assert_eq!(html.matches(MEDIANT).count(), 2);
+    lacks(&html, " * ");
+}

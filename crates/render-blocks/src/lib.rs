@@ -677,19 +677,20 @@ fn push_mediant(runs: &mut Vec<Run>, trailing_space: bool) {
 }
 
 /// A line of liturgical text with its " * " mediant marked.
-fn chant_runs(line: &str) -> Vec<Run> {
-    if let Some((before, after)) = line.split_once(" * ") {
-        let mut runs = cross_runs(before, RunStyle::Plain);
+fn chant_runs(mut line: &str) -> Vec<Run> {
+    let mut runs = Vec::new();
+    while let Some((before, after)) = line.split_once(" * ") {
+        runs.extend(cross_runs(before, RunStyle::Plain));
         push_mediant(&mut runs, true);
-        runs.extend(cross_runs(after, RunStyle::Plain));
-        return runs;
+        line = after;
     }
     if let Some(before) = line.strip_suffix(" *") {
-        let mut runs = cross_runs(before, RunStyle::Plain);
+        runs.extend(cross_runs(before, RunStyle::Plain));
         push_mediant(&mut runs, false);
-        return runs;
+    } else {
+        runs.extend(cross_runs(line, RunStyle::Plain));
     }
-    cross_runs(line, RunStyle::Plain)
+    runs
 }
 
 fn rubric(elem: &OfficeElement) -> Block {

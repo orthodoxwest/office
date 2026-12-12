@@ -881,3 +881,10 @@ fn great_o_antiphons_illuminate_across_dec_17_to_23_and_commemorations() {
         }
     }
 }
+
+#[test]
+fn responsory_marks_both_repeats() {
+    let runs = chant_runs("Deliver me * When heaven * When thou");
+    assert_eq!(runs.iter().filter(|r| r.style == RunStyle::Mediant).count(), 2);
+    assert!(runs.iter().all(|r| !r.text.contains(" * ")));
+}
