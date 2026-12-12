@@ -94,6 +94,9 @@ R. Thanks be to God.
 [responsory-iii]
 @use proper/easter-sunday-4/responsory-iii
 
+[responsory-iii-resumed]
+@use proper/easter-sunday-4/responsory-iii-resumed
+
 [responsory-iv]
 @use proper/easter-sunday-4/responsory-iv
 
