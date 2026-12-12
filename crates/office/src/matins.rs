@@ -840,6 +840,15 @@ fn epiphany_feria(day: &Day) -> Option<EpiphanyFeria> {
 /// A tier holding `@omit` ends the search, so a lower tier never fills what a higher one omits.
 /// Empty when no tier has the slot.
 pub(crate) fn resolve_matins_slot(day: &Day, slot: &str, t: &OfficeTexts) -> (String, String) {
+    // The occurring Scripture goes with its own responsories, with the Gloria
+    // reserved for the fourth on a XII-lesson feast (Breviary pp. 104–105, 682).
+    if matches!(slot, "responsory-i" | "responsory-ii" | "responsory-iii" | "responsory-iv")
+        && let Some((week, _)) = crate::lectionary::advent_festal_feria(day)
+    {
+        let form = if matches!(slot, "responsory-iii" | "responsory-iv") { "-festal" } else { "" };
+        let key = format!("proper/{week}/{slot}{form}-{}", day.civil_weekday_name());
+        return (t.get(&key).to_string(), key);
+    }
     // The octave's three responsories run by weekday pair, ahead of the
     // parent feast's twelve (St. Benedict Breviary pp. 228–229).
     if slot.starts_with("responsory-") && epiphany_feria(day).is_some() {
@@ -1168,7 +1177,12 @@ fn numbered_rubric(reference: &str, numeral: &str, t: &OfficeTexts) -> OfficeEle
 }
 
 fn lesson_element_numbered(text: &str, reference: &str, roman: &str) -> OfficeElement {
-    let (cite, body) = extract_chapter_ref(text);
+    let (cite, mut body) = extract_chapter_ref(text);
+    // The KJV marks the divine name with capitals. Keep the KJV source intact and
+    // use the Breviary’s casing in the Scripture lessons (e.g. Advent I, pp. 97–98).
+    if reference.starts_with("scripture/") && body.contains("LORD") {
+        body = body.replace("LORD", "Lord");
+    }
     let mut e = OfficeElement::new(ElementType::Lesson, body);
     e.label = format!("Lesson {}", roman.to_uppercase());
     e.incipit = cite;
@@ -2458,6 +2472,11 @@ pub fn required_keys() -> Vec<String> {
         // The Breviary gives no March reading.
         if month != 3 {
             add(&format!("proper/saturday-office-bvm/lesson-iii-{month:02}"));
+        }
+    }
+    for &(week, wd, _) in crate::lectionary::ADVENT_FESTAL_FERIAS {
+        for slot in ["responsory-i", "responsory-ii", "responsory-iii-festal", "responsory-iv-festal"] {
+            add(&format!("proper/{week}/{slot}-{}", weekday_slug(wd)));
         }
     }
     for p in FESTAL_PSALMODY.iter().map(|&(_, p)| p).chain(COMMON_PSALMODY.iter().map(|&(_, p)| p)) {

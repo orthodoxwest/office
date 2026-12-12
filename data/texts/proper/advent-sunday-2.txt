@@ -320,3 +320,30 @@ V. Behold our Lord cometh with an host.
 R. To visit his people in peace, and to establish them in life everlasting.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. To visit his people in peace, and to establish them in life everlasting.
+
+# XII-lesson feasts with the Scripture of the feria (pp. 104–105).
+# Responsories i and ii are unchanged. Only iv receives the Gloria.
+
+[responsory-iii-festal-monday]
+# SOURCE: St. Benedict Breviary.pdf, p. 118 (Monday in II Week in Advent, XII Lessons, Responsory iii without Gloria)
+R. There shall no stranger pass through Jerusalem any more: * For in that day the mountains shall drop down new wine and the hills shall flow with milk and honey, saith the Lord.
+V. God shall come from Lebanon and the Holy One from the thickly wooded mountain.
+R. For in that day the mountains shall drop down new wine and the hills shall flow with milk and honey, saith the Lord.
+
+[responsory-iv-festal-monday]
+@use proper/advent-sunday-2/responsory-iii-tuesday
+
+[responsory-iii-festal-tuesday]
+# SOURCE: St. Benedict Breviary.pdf, p. 119 (Tuesday in II Week in Advent, XII Lessons, Responsory iii without Gloria)
+R. Behold I the Lord your God, come from the South * To visit you in peace.
+V. I will look again upon you, and make you to increase: ye shall be multiplied, and I will establish my covenant with you.
+R. To visit you in peace.
+
+[responsory-iv-festal-tuesday]
+@use proper/advent-sunday-2/responsory-iii-wednesday
+
+[responsory-iii-festal-wednesday]
+@use proper/advent-sunday-1/responsory-xi
+
+[responsory-iv-festal-wednesday]
+@use proper/advent-sunday-2/responsory-iii-thursday

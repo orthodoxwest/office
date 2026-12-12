@@ -1,32 +1,33 @@
 # Benedictine Matins Non-Initium Sunday Nocturn I Scripture Continuations
 # (1611 King James Version / KJV Apocrypha). Public domain.
+# Where cited, the St. Benedict Breviary supplies the wording and lesson divisions.
 
 # ==============================================================================
-# SECOND SUNDAY IN ADVENT — Isaiah 11:1-12
+# SECOND SUNDAY IN ADVENT — Isaiah 11:1-13
 # ==============================================================================
 
 [advent-2-i]
-# SOURCE: King James Version (1611), Isaiah 11:1-3
-!Isa. 11:1-3
-And there shall come forth a rod out of the stem of Jesse, and a Branch shall grow out of his roots: and the spirit of the LORD shall rest upon him, the spirit of wisdom and understanding, the spirit of counsel and might, the spirit of knowledge and of the fear of the LORD; and shall make him of quick understanding in the fear of the LORD: and he shall not judge after the sight of his eyes, neither reprove after the hearing of his ears.
+# SOURCE: St. Benedict Breviary.pdf, p. 113 (II Sunday in Advent, Lesson i)
+!Isa. 11:1-4a
+And there shall come forth a rod out of the stem of Jesse, and a Branch shall grow out of his roots: and the spirit of the Lord shall rest upon him, the spirit of wisdom and understanding, the spirit of counsel and might, the spirit of knowledge and of the fear of the Lord; and shall make him of quick understanding in the fear of the Lord: and he shall not judge after the sight of his eyes, neither reprove after the hearing of his ears; but with righteousness shall he judge the poor, and reprove with equity for the meek of the earth.
 
 [advent-2-ii]
-# SOURCE: King James Version (1611), Isaiah 11:4-6
-!Isa. 11:4-6
-But with righteousness shall he judge the poor, and reprove with equity for the meek of the earth: and he shall smite the earth with the rod of his mouth, and with the breath of his lips shall he slay the wicked. And righteousness shall be the girdle of his loins, and faithfulness the girdle of his reins. The wolf also shall dwell with the lamb, and the leopard shall lie down with the kid; and the calf and the young lion and the fatling together; and a little child shall lead them.
+# SOURCE: St. Benedict Breviary.pdf, p. 113 (II Sunday in Advent, Lesson ii)
+!Isa. 11:4b-7
+And he shall smite the earth with the rod of his mouth, and with the breath of his lips shall he slay the wicked. And righteousness shall be the girdle of his loins, and faithfulness the girdle of his reins. The wolf also shall dwell with the lamb, and the leopard shall lie down with the kid; and the calf and the young lion and the fatling together; and a little child shall lead them. And the cow and the bear shall feed; their young ones shall lie down together: and the lion shall eat straw like the ox.
 
 [advent-2-iii]
-# SOURCE: King James Version (1611), Isaiah 11:7-9
-!Isa. 11:7-9
-And the cow and the bear shall feed; their young ones shall lie down together: and the lion shall eat straw like the ox. And the sucking child shall play on the hole of the asp, and the weaned child shall put his hand on the cockatrice' den. They shall not hurt nor destroy in all my holy mountain: for the earth shall be full of the knowledge of the LORD, as the waters cover the sea.
+# SOURCE: St. Benedict Breviary.pdf, pp. 113-114 (II Sunday in Advent, Lesson iii)
+!Isa. 11:8-10
+And the sucking child shall play on the hole of the asp, and the weaned child shall put his hand on the cockatrice' den. They shall not hurt nor destroy in all my holy mountain: for the earth shall be full of the knowledge of the Lord, as the waters cover the sea. And in that day there shall be a root of Jesse, which shall stand for an ensign of the people; to it shall the Gentiles seek: and his rest shall be glorious.
 
 [advent-2-iv]
-# SOURCE: King James Version (1611), Isaiah 11:10-12
-!Isa. 11:10-12
-And in that day there shall be a root of Jesse, which shall stand for an ensign of the people; to it shall the Gentiles seek: and his rest shall be glorious. And it shall come to pass in that day, that the Lord shall set his hand again the second time to recover the remnant of his people, which shall be left, from Assyria, and from Egypt, and from Pathros, and from Cush, and from Elam, and from Shinar, and from Hamath, and from the islands of the sea. And he shall set up an ensign for the nations, and shall assemble the outcasts of Israel, and gather together the dispersed of Judah from the four corners of the earth.
+# SOURCE: St. Benedict Breviary.pdf, p. 114 (II Sunday in Advent, Lesson iv)
+!Isa. 11:11-13
+And it shall come to pass in that day, that the Lord shall set his hand again the second time to recover the remnant of his people, which shall be left, from Assyria, and from Egypt, and from Pathros, and from Cush, and from Elam, and from Shinah, and from Hamath, and from the islands of the sea. And he shall set up an ensign for the nations, and shall assemble the outcasts of Israel, and gather together the dispersed of Judah from the four corners of the earth. The envy also of Ephraim shall depart, and the adversaries of Judah shall be cut off: Ephraim shall not envy Judah, and Judah shall not vex Ephraim.
 
 # ==============================================================================
-# THIRD SUNDAY IN ADVENT — Isaiah 26:1-12
+# THIRD SUNDAY IN ADVENT — Isaiah 26:1-14
 # ==============================================================================
 
 [advent-3-i]
@@ -40,38 +41,38 @@ In that day shall this song be sung in the land of Judah; We have a strong city;
 Trust ye in the LORD for ever: for in the LORD JEHOVAH is everlasting strength: for he bringeth down them that dwell on high; the lofty city, he layeth it low; he layeth it low, even to the ground; he bringeth it even to the dust. The foot shall tread it down, even the feet of the poor, and the steps of the needy.
 
 [advent-3-iii]
-# SOURCE: King James Version (1611), Isaiah 26:7-9
-!Isa. 26:7-9
-The way of the just is uprightness: thou, most upright, dost weigh the path of the just. Yea, in the way of thy judgments, O LORD, have we waited for thee; the desire of our soul is to thy name, and to the remembrance of thee. With my soul have I desired thee in the night; yea, with my spirit within me will I seek thee early: for when thy judgments are in the earth, the inhabitants of the world will learn righteousness.
+# SOURCE: St. Benedict Breviary.pdf, p. 125 (III Sunday in Advent, Lesson iii)
+!Isa. 26:7-10
+The way of the just is uprightness: thou, most upright, dost weigh the path of the just. Yea, in the way of thy judgments, O Lord, have we waited for thee; the desire of our soul is to thy name, and to the remembrance of thee. With my soul have I desired thee in the night; yea, with my spirit within me will I seek thee early: for when thy judgments are in the earth, the inhabitants of the world will learn righteousness. Let favour be shewed to the wicked, yet will he not learn righteousness: in the land of uprightness will he deal unjustly, and will not behold the majesty of the Lord.
 
 [advent-3-iv]
-# SOURCE: King James Version (1611), Isaiah 26:10-12
-!Isa. 26:10-12
-Let favour be shewed to the wicked, yet will he not learn righteousness: in the land of uprightness will he deal unjustly, and will not behold the majesty of the LORD. LORD, when thy hand is lifted up, they will not see: but they shall see, and be ashamed for their envy at the people; yea, the fire of thine enemies shall devour them. LORD, thou wilt ordain peace for us: for thou also hast wrought all our works in us.
+# SOURCE: St. Benedict Breviary.pdf, p. 126 (III Sunday in Advent, Lesson iv)
+!Isa. 26:11-14
+Lord, when thy hand is lifted up, they will not see: but they shall see, and be ashamed for their envy at the people; yea, the fire of thine enemies shall devour them. Lord, thou wilt ordain peace for us: for thou also hast wrought all our works in us. O Lord our God, other lords beside thee have had dominion over us: but by thee only will we make mention of thy name. They are dead, they shall not live; they are deceased, they shall not rise: therefore hast thou visited and destroyed them, and made all their memory to perish.
 
 # ==============================================================================
-# FOURTH SUNDAY IN ADVENT — Isaiah 35:1-10
+# FOURTH SUNDAY IN ADVENT — Isaiah 35:1-10, 41:1-4
 # ==============================================================================
 
 [advent-4-i]
-# SOURCE: King James Version (1611), Isaiah 35:1-3
-!Isa. 35:1-3
-The wilderness and the solitary place shall be glad for them; and the desert shall rejoice, and blossom as the rose. It shall blossom abundantly, and rejoice even with joy and singing: the glory of Lebanon shall be given unto it, the excellency of Carmel and Sharon, they shall see the glory of the LORD, and the excellency of our God. Strengthen ye the weak hands, and confirm the feeble knees.
+# SOURCE: St. Benedict Breviary.pdf, p. 137 (IV Sunday in Advent, Lesson i)
+!Isa. 35:1-4
+The wilderness and the solitary place shall be glad for them; and the desert shall rejoice, and blossom as the rose. It shall blossom abundantly, and rejoice even with joy and singing: the glory of Lebanon shall be given unto it, the excellency of Carmel and Sharon, they shall see the glory of the Lord, and the excellency of our God. Strengthen ye the weak hands, and confirm the feeble knees. Say to them that are of a fearful heart, Be strong, fear not: behold, your God will come with vengeance, even God with a recompence; he will come and save you.
 
 [advent-4-ii]
-# SOURCE: King James Version (1611), Isaiah 35:4-6
-!Isa. 35:4-6
-Say to them that are of a fearful heart, Be strong, fear not: behold, your God will come with vengeance, even God with a recompence; he will come and save you. Then the eyes of the blind shall be opened, and the ears of the deaf shall be unstopped. Then shall the lame man leap as an hart, and the tongue of the dumb sing: for in the wilderness shall waters break out, and streams in the desert.
+# SOURCE: St. Benedict Breviary.pdf, p. 137 (IV Sunday in Advent, Lesson ii)
+!Isa. 35:5-7
+Then the eyes of the blind shall be opened, and the ears of the deaf shall be unstopped. Then shall the lame man leap as an hart, and the tongue of the dumb sing: for in the wilderness shall waters break out, and streams in the desert. And the parched ground shall become a pool, and the thirsty land springs of water: in the habitation of dragons, where each lay, shall be grass with reeds and rushes.
 
 [advent-4-iii]
-# SOURCE: King James Version (1611), Isaiah 35:7, 8
-!Isa. 35:7, 8
-And the parched ground shall become a pool, and the thirsty land springs of water: in the habitation of dragons, where each lay, shall be grass with reeds and rushes. And an highway shall be there, and a way, and it shall be called The way of holiness; the unclean shall not pass over it; but it shall be for those: the wayfaring men, though fools, shall not err therein.
+# SOURCE: St. Benedict Breviary.pdf, p. 137 (IV Sunday in Advent, Lesson iii)
+!Isa. 35:8-10
+And an highway shall be there, and a way, and it shall be called The way of holiness; the unclean shall not pass over it; but it shall be for those: the wayfaring men, though fools, shall not err therein. No lion shall be there, nor any ravenous beast shall go up thereon, it shall not be found there; but the redeemed shall walk there: and the ransomed of the Lord shall return, and come to Zion with songs and everlasting joy upon their heads: they shall obtain joy and gladness, and sorrow and sighing shall flee away.
 
 [advent-4-iv]
-# SOURCE: King James Version (1611), Isaiah 35:9, 10
-!Isa. 35:9, 10
-No lion shall be there, nor any ravenous beast shall go up thereon, it shall not be found there; but the redeemed shall walk there: and the ransomed of the LORD shall return, and come to Zion with songs and everlasting joy upon their heads: they shall obtain joy and gladness, and sorrow and sighing shall flee away.
+# SOURCE: St. Benedict Breviary.pdf, p. 138 (IV Sunday in Advent, Lesson iv)
+!Isa. 41:1-4
+Keep silence before me, O islands; and let the people renew their strength: let them come near; then let them speak: let us come near together to judgment. Who raised up the righteous man from the east, called him to his foot, gave the nations before him, and made him rule over kings? he gave them as the dust to his sword, and as driven stubble to his bow. He pursued them, and passed safely; even by the way that he had not gone with his feet. Who hath wrought and done it, calling the generations from the beginning? I the Lord, the first, and with the last; I am he.
 
 # ==============================================================================
 # SEXAGESIMA SUNDAY — Genesis 5:32-6:16

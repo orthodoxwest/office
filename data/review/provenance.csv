@@ -1827,6 +1827,8 @@ proper/advent-sunday-2/psalm-antiphon-5,4a187a728360,Monastic Diurnal.pdf,proper
 proper/advent-sunday-2/responsory-i,c47b71a4d3a0,St. Benedict Breviary.pdf,,113,verified,gemini,2026-12-02,
 proper/advent-sunday-2/responsory-ii,bab736bb875f,St. Benedict Breviary.pdf,,113,verified,gemini,2026-12-02,
 proper/advent-sunday-2/responsory-iii,9263de7af137,St. Benedict Breviary.pdf,,114,verified,gemini,2026-12-02,
+proper/advent-sunday-2/responsory-iii-festal-monday,e1f9379a567d,St. Benedict Breviary.pdf,"Monday in II Week in Advent, XII Lessons, Responsory iii without Gloria",118,verified,codex,2026-12-12,
+proper/advent-sunday-2/responsory-iii-festal-tuesday,7529728d43e2,St. Benedict Breviary.pdf,"Tuesday in II Week in Advent, XII Lessons, Responsory iii without Gloria",119,verified,codex,2026-12-12,
 proper/advent-sunday-2/responsory-iii-friday,c91326767ad3,St. Benedict Breviary.pdf,,122-123,verified,gemini,2026-12-02,
 proper/advent-sunday-2/responsory-iii-saturday,17975f250525,St. Benedict Breviary.pdf,,123-124,verified,gemini,2026-12-02,
 proper/advent-sunday-2/responsory-iii-thursday,3ac847e963e2,St. Benedict Breviary.pdf,,121,verified,gemini,2026-12-02,
@@ -5740,9 +5742,6 @@ proper/st-gabriel-archangel/versicle-none,9c50d614fe3b,Monastic Diurnal.pdf,"Mar
 proper/st-gabriel-archangel/versicle-sext,5798ff53811a,Monastic Diurnal.pdf,"March 24, St Gabriel Archangel, At Sext, versicle; PDF pages 547",501,verified,claude,2026-09-29,"Direct page-image review; the diurnal prints only this V./R. at the Little Hour. Replaces proper/st-gabriel-archangel/short-responsory-sext, a short responsory the app reduced to its opening pair."
 proper/st-gabriel-archangel/versicle-terce,d0fa20313df6,Monastic Diurnal.pdf,"March 24, St Gabriel Archangel, At Terce, versicle; PDF pages 546",500,verified,claude,2026-09-29,"Direct page-image review; the diurnal prints only this V./R. at the Little Hour. Replaces proper/st-gabriel-archangel/short-responsory-terce, a short responsory the app reduced to its opening pair."
 proper/st-gabriel-archangel/versicle-vespers,9c50d614fe3b,diurnal,"St Gabriel, At II Vespers",501,verified,claude,2026-09-28,word-for-word from printed page image
-proper/st-george-octave-set-1/lesson-i,491b39a6b7a9,St. Benedict Breviary.pdf,,62*,verified,gemini,2026-12-03,
-proper/st-george-octave-set-1/lesson-ii,ace5627ef428,St. Benedict Breviary.pdf,,62*-63*,verified,gemini,2026-12-03,
-proper/st-george-octave-set-1/lesson-iii,19bc71d00ba4,St. Benedict Breviary.pdf,,63*,verified,gemini,2026-12-03,
 proper/st-george/collect,60e7f9750312,diurnal,,512,verified,codex,2026-09-05,Word-for-word after normalization
 proper/st-george/lesson-ix,34ca27eac504,St. Benedict Breviary.pdf,,795,verified,gemini,2026-12-03,
 proper/st-george/lesson-x,6120cbee54a2,St. Benedict Breviary.pdf,,795,verified,gemini,2026-12-03,
@@ -6700,6 +6699,18 @@ psalms/148a,9791f6b89cee,Coverdale Psalter,Psalm 148a,,verified,codex,2026-07-10
 psalms/148b,6db49b723244,Coverdale Psalter,Psalm 148b,,verified,claude,2026-10-13,"Machine-verified against 1662 BCP. Diurnal flex marks (†) read from page images, pp. 37, 38."
 psalms/149,7c554cf0a542,Coverdale Psalter,Psalm 149,,verified,codex,2026-07-10,Machine-verified against 1662 BCP
 psalms/150,a0e11bda5eb2,Coverdale Psalter,Psalm 150,,verified,codex,2026-07-10,Machine-verified against 1662 BCP
+scripture/advent-festal/advent-1-fri-ii,c9481f2fa6e9,St. Benedict Breviary.pdf,"Friday in I Week in Advent, XII Lessons, Lesson ii",110,verified,codex,2026-12-12,
+scripture/advent-festal/advent-1-fri-iii,e3b23cae94c7,St. Benedict Breviary.pdf,"Friday in I Week in Advent, XII Lessons, Lesson iii",110,verified,codex,2026-12-12,
+scripture/advent-festal/advent-1-sat-iii,8f4ce6eab2d3,St. Benedict Breviary.pdf,"Saturday in I Week in Advent, XII Lessons, Lesson iii",112,verified,codex,2026-12-12,
+scripture/advent-festal/advent-1-sat-iv,5a17b1389fbb,St. Benedict Breviary.pdf,"Saturday in I Week in Advent, XII Lessons, Lesson iv",112,verified,codex,2026-12-12,
+scripture/advent-festal/advent-1-thu-i,a1b0d3569ac4,St. Benedict Breviary.pdf,"Thursday in I Week in Advent, XII Lessons, Lesson i",109,verified,codex,2026-12-12,
+scripture/advent-festal/advent-1-thu-ii,1a58a2a099e7,St. Benedict Breviary.pdf,"Thursday in I Week in Advent, XII Lessons, Lesson ii",109,verified,codex,2026-12-12,
+scripture/advent-festal/advent-2-mon-ii,577bc60d3f09,St. Benedict Breviary.pdf,"Monday in II Week in Advent, XII Lessons, Lesson ii",118,verified,codex,2026-12-12,
+scripture/advent-festal/advent-2-mon-iii,721185ca27ff,St. Benedict Breviary.pdf,"Monday in II Week in Advent, XII Lessons, Lesson iii",118,verified,codex,2026-12-12,
+scripture/advent-festal/advent-2-tue-i,a9790ca29fd2,St. Benedict Breviary.pdf,"Tuesday in II Week in Advent, XII Lessons, Lesson i",118-119,verified,codex,2026-12-12,
+scripture/advent-festal/advent-2-tue-ii,2a6afea49d32,St. Benedict Breviary.pdf,"Tuesday in II Week in Advent, XII Lessons, Lesson ii",119,verified,codex,2026-12-12,
+scripture/advent-festal/advent-2-wed-i,223b4670e8ad,St. Benedict Breviary.pdf,"Wednesday in II Week in Advent, XII Lessons, Lesson i",119-120,verified,codex,2026-12-12,
+scripture/advent-festal/advent-2-wed-ii,976af93ee098,St. Benedict Breviary.pdf,"Wednesday in II Week in Advent, XII Lessons, Lesson ii",120,verified,codex,2026-12-12,
 scripture/commons/apostle-i,336e895a19a4,King James Version (1611),Common Nocturn I Scripture,1 Cor. 4:1-5,verified,reviewer,2026-12-01,"King James Version (1611), 1 Corinthians 4:1-5"
 scripture/commons/apostle-ii,2c57e69fdbb7,King James Version (1611),Common Nocturn I Scripture,1 Cor. 4:6-9,verified,reviewer,2026-12-01,"King James Version (1611), 1 Corinthians 4:6-9"
 scripture/commons/apostle-iii,0a0eea019eb9,King James Version (1611),Common Nocturn I Scripture,1 Cor. 4:10-12,verified,reviewer,2026-12-01,"King James Version (1611), 1 Corinthians 4:10-12"
@@ -6708,47 +6719,55 @@ scripture/commons/bvm-i,4e728a442dcf,King James Version (1611),Common Nocturn I 
 scripture/commons/bvm-ii,6db0b4869d1d,King James Version (1611),Common Nocturn I Scripture,Prov. 8:18-24,verified,reviewer,2026-12-01,"King James Version (1611), Proverbs 8:18-24"
 scripture/commons/bvm-iii,0caac8f9aa72,King James Version (1611),Common Nocturn I Scripture,Prov. 8:25-31,verified,reviewer,2026-12-01,"King James Version (1611), Proverbs 8:25-31"
 scripture/commons/bvm-iv,7beabd288721,King James Version (1611),Common Nocturn I Scripture,Prov. 8:32-36,verified,reviewer,2026-12-01,"King James Version (1611), Proverbs 8:32-36"
-scripture/commons/confessor-bishop-i,427a878b0767,King James Version (1611),Common Nocturn I Scripture,1 Tim. 3:1-4,verified,reviewer,2026-12-01,"King James Version (1611), 1 Timothy 3:1-4"
-scripture/commons/confessor-bishop-ii,fe27539fe7f3,King James Version (1611),Common Nocturn I Scripture,1 Tim. 3:5-7,verified,reviewer,2026-12-01,"King James Version (1611), 1 Timothy 3:5-7"
-scripture/commons/confessor-bishop-iii,0aba9f196697,King James Version (1611),Common Nocturn I Scripture,1 Tim. 3:8-10,verified,reviewer,2026-12-01,"King James Version (1611), 1 Timothy 3:8-10"
-scripture/commons/confessor-bishop-iv,ab682719c4b6,King James Version (1611),Common Nocturn I Scripture,1 Tim. 3:11-13,verified,reviewer,2026-12-01,"King James Version (1611), 1 Timothy 3:11-13"
-scripture/commons/confessor-doctor-i,1c48ee5e2771,King James Version Apocrypha (1611),Common Nocturn I Scripture,Ecclus. 39:1-3,verified,reviewer,2026-12-01,"King James Version Apocrypha (1611), Ecclesiasticus 39:1-3"
-scripture/commons/confessor-doctor-ii,446a0fc12d38,King James Version Apocrypha (1611),Common Nocturn I Scripture,Ecclus. 39:4-6,verified,reviewer,2026-12-01,"King James Version Apocrypha (1611), Ecclesiasticus 39:4-6"
-scripture/commons/confessor-doctor-iii,1f8a0110f0bc,King James Version Apocrypha (1611),Common Nocturn I Scripture,Ecclus. 39:7-9,verified,reviewer,2026-12-01,"King James Version Apocrypha (1611), Ecclesiasticus 39:7-9"
-scripture/commons/confessor-doctor-iv,8de3871a9eda,King James Version Apocrypha (1611),Common Nocturn I Scripture,"Ecclus. 39:10, 11",verified,reviewer,2026-12-01,"King James Version Apocrypha (1611), Ecclesiasticus 39:10, 11"
-scripture/commons/confessor-i,072f8e576340,King James Version Apocrypha (1611),Common Nocturn I Scripture,Wisdom 4:7-10,verified,reviewer,2026-12-01,"King James Version Apocrypha (1611), Wisdom 4:7-10"
-scripture/commons/confessor-ii,9ded52f413e7,King James Version Apocrypha (1611),Common Nocturn I Scripture,Wisdom 4:11-13,verified,reviewer,2026-12-01,"King James Version Apocrypha (1611), Wisdom 4:11-13"
-scripture/commons/confessor-iii,a5f91d255d9a,King James Version Apocrypha (1611),Common Nocturn I Scripture,Wisdom 4:14-16,verified,reviewer,2026-12-01,"King James Version Apocrypha (1611), Wisdom 4:14-16"
-scripture/commons/confessor-iv,298a41365278,King James Version Apocrypha (1611),Common Nocturn I Scripture,Wisdom 4:17-19,verified,reviewer,2026-12-01,"King James Version Apocrypha (1611), Wisdom 4:17-19"
-scripture/commons/dedication-i,defb923c8bca,King James Version (1611),Common Nocturn I Scripture,Rev. 21:2-5,verified,reviewer,2026-12-01,"King James Version (1611), Revelation 21:2-5"
-scripture/commons/dedication-ii,471f591d1c31,King James Version (1611),Common Nocturn I Scripture,Rev. 21:6-8,verified,reviewer,2026-12-01,"King James Version (1611), Revelation 21:6-8"
-scripture/commons/dedication-iii,f53fd8bc1ee8,King James Version (1611),Common Nocturn I Scripture,Rev. 21:9-11,verified,reviewer,2026-12-01,"King James Version (1611), Revelation 21:9-11"
-scripture/commons/dedication-iv,91538b5a7cb1,King James Version (1611),Common Nocturn I Scripture,Rev. 21:12-14,verified,reviewer,2026-12-01,"King James Version (1611), Revelation 21:12-14"
+scripture/commons/confessor-bishop-i,427a878b0767,St. Benedict Breviary.pdf,"Confessor Bishop, Lesson i",67*,verified,codex,2026-12-12,
+scripture/commons/confessor-bishop-ii,048f97bb9860,St. Benedict Breviary.pdf,"Confessor Bishop, Lesson ii",67*,verified,codex,2026-12-12,
+scripture/commons/confessor-bishop-iii,21c188fd4e83,St. Benedict Breviary.pdf,"Confessor Bishop, Lesson iii",67*,verified,codex,2026-12-12,
+scripture/commons/confessor-bishop-iv,8d425746b391,St. Benedict Breviary.pdf,"Confessor Bishop, Lesson iv",68*,verified,codex,2026-12-12,
+scripture/commons/confessor-doctor-i,3894071530b8,St. Benedict Breviary.pdf,"Common of Doctors, Lesson i",73*,verified,codex,2026-12-12,
+scripture/commons/confessor-doctor-ii,1954dc23cecf,St. Benedict Breviary.pdf,"Common of Doctors, Lesson ii",73*,verified,codex,2026-12-12,
+scripture/commons/confessor-doctor-iii,d70d065b7577,St. Benedict Breviary.pdf,"Common of Doctors, Lesson iii",73*,verified,codex,2026-12-12,
+scripture/commons/confessor-doctor-iv,307be581a8da,St. Benedict Breviary.pdf,"Common of Doctors, Lesson iv",73*-74*,verified,codex,2026-12-12,
+scripture/commons/confessor-i,6c7384fd6da9,St. Benedict Breviary.pdf,"Confessor not a Bishop, Lesson i",78*,verified,codex,2026-12-12,
+scripture/commons/confessor-ii,dbc32dec7de0,St. Benedict Breviary.pdf,"Confessor not a Bishop, Lesson ii",78*,verified,codex,2026-12-12,
+scripture/commons/confessor-iii,dc83f36956f6,St. Benedict Breviary.pdf,"Confessor not a Bishop, Lesson iii",78*,verified,codex,2026-12-12,
+scripture/commons/confessor-iv,45040e39157d,St. Benedict Breviary.pdf,"Confessor not a Bishop, Lesson iv",79*,verified,codex,2026-12-12,
+scripture/commons/dedication-i,e9f7e96640f4,St. Benedict Breviary.pdf,"Dedication of a Church, Lesson i",96*-97*,verified,codex,2026-12-12,
+scripture/commons/dedication-ii,94c7e5d24d1d,St. Benedict Breviary.pdf,"Dedication of a Church, Lesson ii",97*,verified,codex,2026-12-12,
+scripture/commons/dedication-iii,15446d087634,St. Benedict Breviary.pdf,"Dedication of a Church, Lesson iii",97*,verified,codex,2026-12-12,
+scripture/commons/dedication-iv,198d9eee484b,St. Benedict Breviary.pdf,"Dedication of a Church, Lesson iv",97*-98*,verified,codex,2026-12-12,
 scripture/commons/holy-woman-i,09f0807e9360,King James Version (1611),Common Nocturn I Scripture,Prov. 31:10-15,verified,reviewer,2026-12-01,"King James Version (1611), Proverbs 31:10-15"
 scripture/commons/holy-woman-ii,1a0bdd6387ee,King James Version (1611),Common Nocturn I Scripture,Prov. 31:16-21,verified,reviewer,2026-12-01,"King James Version (1611), Proverbs 31:16-21"
 scripture/commons/holy-woman-iii,febda762699a,King James Version (1611),Common Nocturn I Scripture,Prov. 31:22-26,verified,reviewer,2026-12-01,"King James Version (1611), Proverbs 31:22-26"
 scripture/commons/holy-woman-iv,62a0ba8578a4,King James Version (1611),Common Nocturn I Scripture,Prov. 31:27-31,verified,reviewer,2026-12-01,"King James Version (1611), Proverbs 31:27-31"
-scripture/commons/martyr-i,f9e2364e27fa,King James Version Apocrypha (1611),Common Nocturn I Scripture,Wisdom 3:1-4,verified,reviewer,2026-12-01,"King James Version Apocrypha (1611), Wisdom 3:1-4"
-scripture/commons/martyr-ii,81d79b65ae3a,King James Version Apocrypha (1611),Common Nocturn I Scripture,Wisdom 3:5-7,verified,reviewer,2026-12-01,"King James Version Apocrypha (1611), Wisdom 3:5-7"
-scripture/commons/martyr-iii,f364aab59faa,King James Version Apocrypha (1611),Common Nocturn I Scripture,"Wisdom 3:8, 9",verified,reviewer,2026-12-01,"King James Version Apocrypha (1611), Wisdom 3:8, 9"
-scripture/commons/martyr-iv,f01a754101fa,King James Version Apocrypha (1611),Common Nocturn I Scripture,Wisdom 5:1-5,verified,reviewer,2026-12-01,"King James Version Apocrypha (1611), Wisdom 5:1-5"
-scripture/commons/martyrs-i,e60db047dee4,King James Version (1611),Common Nocturn I Scripture,Rom. 8:12-17,verified,reviewer,2026-12-01,"King James Version (1611), Romans 8:12-17"
-scripture/commons/martyrs-ii,8646d585587b,King James Version (1611),Common Nocturn I Scripture,Rom. 8:18-23,verified,reviewer,2026-12-01,"King James Version (1611), Romans 8:18-23"
-scripture/commons/martyrs-iii,108da181aae3,King James Version (1611),Common Nocturn I Scripture,Rom. 8:28-34,verified,reviewer,2026-12-01,"King James Version (1611), Romans 8:28-34"
-scripture/commons/martyrs-iv,d9c2b9960d28,King James Version (1611),Common Nocturn I Scripture,Rom. 8:35-39,verified,reviewer,2026-12-01,"King James Version (1611), Romans 8:35-39"
+scripture/commons/martyr-i,54a04748c3b9,St. Benedict Breviary.pdf,"One Martyr, a Bishop, Lesson i",44*,verified,codex,2026-12-12,
+scripture/commons/martyr-ii,f5643b1b752c,St. Benedict Breviary.pdf,"One Martyr, a Bishop, Lesson ii",44*-45*,verified,codex,2026-12-12,
+scripture/commons/martyr-iii,af4004a6cc75,St. Benedict Breviary.pdf,"One Martyr, a Bishop, Lesson iii",45*,verified,codex,2026-12-12,
+scripture/commons/martyr-iv,71a270c1b3c0,St. Benedict Breviary.pdf,"One Martyr, a Bishop, Lesson iv",45*,verified,codex,2026-12-12,
+scripture/commons/martyrs-i,113083452d9a,St. Benedict Breviary.pdf,"Many Martyrs or One Martyr not a Bishop, Lesson i",54*,verified,codex,2026-12-12,
+scripture/commons/martyrs-ii,a8bb729e2e70,St. Benedict Breviary.pdf,"Many Martyrs or One Martyr not a Bishop, Lesson ii",54*,verified,codex,2026-12-12,
+scripture/commons/martyrs-iii,2dcba6310b1a,St. Benedict Breviary.pdf,"Many Martyrs or One Martyr not a Bishop, Lesson iii",54*,verified,codex,2026-12-12,
+scripture/commons/martyrs-iv,d9c2b9960d28,St. Benedict Breviary.pdf,"Many Martyrs or One Martyr not a Bishop, Lesson iv",55*,verified,codex,2026-12-12,
+scripture/commons/martyrs-pt-i,491b39a6b7a9,St. Benedict Breviary.pdf,"One or Many Martyrs in Paschaltide, Lesson i",62*,verified,codex,2026-12-12,
+scripture/commons/martyrs-pt-ii,ace5627ef428,St. Benedict Breviary.pdf,"One or Many Martyrs in Paschaltide, Lesson ii",62*-63*,verified,codex,2026-12-12,
+scripture/commons/martyrs-pt-iii,19bc71d00ba4,St. Benedict Breviary.pdf,"One or Many Martyrs in Paschaltide, Lesson iii",63*,verified,codex,2026-12-12,
+scripture/commons/martyrs-pt-iv,2896669b95a6,St. Benedict Breviary.pdf,"One or Many Martyrs in Paschaltide, Lesson iv",63*,verified,codex,2026-12-12,
 scripture/commons/virgin-i,5cec418ee5ab,King James Version (1611),Common Nocturn I Scripture,1 Cor. 7:25-28,verified,reviewer,2026-12-01,"King James Version (1611), 1 Corinthians 7:25-28"
 scripture/commons/virgin-ii,30a002736786,King James Version (1611),Common Nocturn I Scripture,1 Cor. 7:29-31,verified,reviewer,2026-12-01,"King James Version (1611), 1 Corinthians 7:29-31"
 scripture/commons/virgin-iii,0baf76da9e84,King James Version (1611),Common Nocturn I Scripture,1 Cor. 7:32-34,verified,reviewer,2026-12-01,"King James Version (1611), 1 Corinthians 7:32-34"
 scripture/commons/virgin-iv,289e6591b735,King James Version (1611),Common Nocturn I Scripture,1 Cor. 7:35-38,verified,reviewer,2026-12-01,"King James Version (1611), 1 Corinthians 7:35-38"
-scripture/ferias/advent-1-fri-i,10f485153615,King James Version (1611),advent-1-fri-i,Isa. 6:1-4,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 6:1-4"
-scripture/ferias/advent-1-fri-ii,804343af8c5c,King James Version (1611),advent-1-fri-ii,Isa. 6:5-7,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 6:5-7"
+scripture/commons/virgin-martyr-i,4d180317a8da,St. Benedict Breviary.pdf,"Virgin Martyr, Lesson i",86*-87*,verified,codex,2026-12-12,
+scripture/commons/virgin-martyr-ii,ab8b0d08d9e6,St. Benedict Breviary.pdf,"Virgin Martyr, Lesson ii",87*,verified,codex,2026-12-12,
+scripture/commons/virgin-martyr-iii,b4043a592e18,St. Benedict Breviary.pdf,"Virgin Martyr, Lesson iii",87*,verified,codex,2026-12-12,
+scripture/commons/virgin-martyr-iv,8c1761f50070,St. Benedict Breviary.pdf,"Virgin Martyr, Lesson iv",87*,verified,codex,2026-12-12,
+scripture/ferias/advent-1-fri-i,5ce7fcc6b005,St. Benedict Breviary.pdf,"Friday in I Week in Advent, Lesson i",110,verified,codex,2026-12-12,
+scripture/ferias/advent-1-fri-ii,2244bc1e3595,St. Benedict Breviary.pdf,"Friday in I Week in Advent, Lesson ii",110,verified,codex,2026-12-12,
 scripture/ferias/advent-1-fri-iii,4c2c07292f37,King James Version (1611),advent-1-fri-iii,Isa. 6:8-10,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 6:8-10"
 scripture/ferias/advent-1-mon-i,1fc77f5a99d5,King James Version (1611),advent-1-mon-i,Isa. 1:16-18,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 1:16-18; St. Benedict Breviary pp. 105-106"
 scripture/ferias/advent-1-mon-ii,0ee86a506265,King James Version (1611),advent-1-mon-ii,Isa. 1:19-23,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 1:19-23; St. Benedict Breviary p. 106"
 scripture/ferias/advent-1-mon-iii,a2d97430cee6,King James Version (1611),advent-1-mon-iii,Isa. 1:24-28,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 1:24-28; St. Benedict Breviary p. 106"
-scripture/ferias/advent-1-sat-i,4375900ad93d,King James Version (1611),advent-1-sat-i,Isa. 7:1-4,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 7:1-4"
-scripture/ferias/advent-1-sat-ii,8f4ce6eab2d3,King James Version (1611),advent-1-sat-ii,Isa. 7:10-12,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 7:10-12"
-scripture/ferias/advent-1-sat-iii,5a17b1389fbb,King James Version (1611),advent-1-sat-iii,Isa. 7:13-15,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 7:13-15"
+scripture/ferias/advent-1-sat-i,a15090052055,St. Benedict Breviary.pdf,"Saturday in I Week in Advent, Lesson i",111,verified,codex,2026-12-12,
+scripture/ferias/advent-1-sat-ii,b3cadcd6afa3,St. Benedict Breviary.pdf,"Saturday in I Week in Advent, Lesson ii",111,verified,codex,2026-12-12,
+scripture/ferias/advent-1-sat-iii,89df7ffede8f,St. Benedict Breviary.pdf,"Saturday in I Week in Advent, Lesson iii",112,verified,codex,2026-12-12,
 scripture/ferias/advent-1-thu-i,b8b652bc6cb7,King James Version (1611),advent-1-thu-i,Isa. 4:1-3,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 4:1-3"
 scripture/ferias/advent-1-thu-ii,77140bf4862e,King James Version (1611),advent-1-thu-ii,Isa. 5:1-4,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 5:1-4"
 scripture/ferias/advent-1-thu-iii,1e624bb01a2c,King James Version (1611),advent-1-thu-iii,Isa. 5:5-7,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 5:5-7"
@@ -6761,8 +6780,8 @@ scripture/ferias/advent-1-wed-iii,985564d3eae9,King James Version (1611),advent-
 scripture/ferias/advent-2-fri-i,ca3add93e29e,King James Version (1611),advent-2-fri-i,Isa. 24:1-5,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 24:1-5"
 scripture/ferias/advent-2-fri-ii,1ed6ed5783ec,King James Version (1611),advent-2-fri-ii,Isa. 24:6-10,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 24:6-10"
 scripture/ferias/advent-2-fri-iii,66e1870df399,King James Version (1611),advent-2-fri-iii,Isa. 24:11-16,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 24:11-16"
-scripture/ferias/advent-2-mon-i,d6ee74f3f61a,King James Version (1611),advent-2-mon-i,Isa. 13:1-4,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 13:1-4"
-scripture/ferias/advent-2-mon-ii,68e77ab438a6,King James Version (1611),advent-2-mon-ii,Isa. 13:5-8,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 13:5-8"
+scripture/ferias/advent-2-mon-i,fa0df464a78d,St. Benedict Breviary.pdf,"Monday in II Week in Advent, Lesson i",117,verified,codex,2026-12-12,
+scripture/ferias/advent-2-mon-ii,e89080d97a4f,St. Benedict Breviary.pdf,"Monday in II Week in Advent, Lesson ii",118,verified,codex,2026-12-12,
 scripture/ferias/advent-2-mon-iii,ecc4332f8309,King James Version (1611),advent-2-mon-iii,Isa. 13:9-11,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 13:9-11"
 scripture/ferias/advent-2-sat-i,113358bfbb6e,King James Version (1611),advent-2-sat-i,Isa. 25:1-4,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 25:1-4"
 scripture/ferias/advent-2-sat-ii,ee4155a7a9be,King James Version (1611),advent-2-sat-ii,Isa. 25:6-8,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 25:6-8"
@@ -6770,12 +6789,12 @@ scripture/ferias/advent-2-sat-iii,9438582ed9ac,King James Version (1611),advent-
 scripture/ferias/advent-2-thu-i,4beccea473d9,King James Version (1611),advent-2-thu-i,Isa. 19:1-4,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 19:1-4"
 scripture/ferias/advent-2-thu-ii,3886efb6f65f,King James Version (1611),advent-2-thu-ii,Isa. 19:5-8,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 19:5-8"
 scripture/ferias/advent-2-thu-iii,a3dc1e794131,King James Version (1611),advent-2-thu-iii,Isa. 19:11-13,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 19:11-13"
-scripture/ferias/advent-2-tue-i,51e3c263aaae,King James Version (1611),advent-2-tue-i,Isa. 14:1-4,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 14:1-4"
-scripture/ferias/advent-2-tue-ii,0a408d9b4c57,King James Version (1611),advent-2-tue-ii,Isa. 14:5-9,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 14:5-9"
+scripture/ferias/advent-2-tue-i,f42b5321c2cc,St. Benedict Breviary.pdf,"Tuesday in II Week in Advent, Lesson i",118-119,verified,codex,2026-12-12,
+scripture/ferias/advent-2-tue-ii,833dbc6c1472,St. Benedict Breviary.pdf,"Tuesday in II Week in Advent, Lesson ii",119,verified,codex,2026-12-12,
 scripture/ferias/advent-2-tue-iii,52c094fc2e3d,King James Version (1611),advent-2-tue-iii,Isa. 14:12-15,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 14:12-15"
-scripture/ferias/advent-2-wed-i,1f23c6107244,King James Version (1611),advent-2-wed-i,Isa. 16:1-3,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 16:1-3"
-scripture/ferias/advent-2-wed-ii,14d81b154620,King James Version (1611),advent-2-wed-ii,"Isa. 16:4, 5",verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 16:4, 5"
-scripture/ferias/advent-2-wed-iii,5fb38387cae2,King James Version (1611),advent-2-wed-iii,Isa. 16:6-8,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 16:6-8"
+scripture/ferias/advent-2-wed-i,1917d9071227,St. Benedict Breviary.pdf,"Wednesday in II Week in Advent, Lesson i",119-120,verified,codex,2026-12-12,
+scripture/ferias/advent-2-wed-ii,7ad9de51d269,St. Benedict Breviary.pdf,"Wednesday in II Week in Advent, Lesson ii",120,verified,codex,2026-12-12,
+scripture/ferias/advent-2-wed-iii,5b8050b8a511,St. Benedict Breviary.pdf,"Wednesday in II Week in Advent, Lesson iii",120,verified,codex,2026-12-12,
 scripture/ferias/advent-3-mon-i,f358b0b0e3e3,King James Version (1611),advent-3-mon-i,Isa. 28:1-4,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 28:1-4"
 scripture/ferias/advent-3-mon-ii,b5566741ed3d,King James Version (1611),advent-3-mon-ii,Isa. 28:5-8,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 28:5-8"
 scripture/ferias/advent-3-mon-iii,9ade53f8957e,King James Version (1611),advent-3-mon-iii,Isa. 28:16-18,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 28:16-18"
@@ -6974,9 +6993,9 @@ scripture/ferias/november-4-wed-iii,921a2bcb21f3,King James Version (1611),novem
 scripture/ferias/november-5-fri-i,140494f69360,King James Version (1611),november-5-fri-i,Zech. 1:1-4,verified,reviewer,2026-12-01,"King James Version (1611), Zechariah 1:1-4"
 scripture/ferias/november-5-fri-ii,ac1cd12ba554,King James Version (1611),november-5-fri-ii,Zech. 2:10-13,verified,reviewer,2026-12-01,"King James Version (1611), Zechariah 2:10-13"
 scripture/ferias/november-5-fri-iii,f41dcd9a929a,King James Version (1611),november-5-fri-iii,"Zech. 9:9, 10",verified,reviewer,2026-12-01,"King James Version (1611), Zechariah 9:9, 10"
-scripture/ferias/november-5-mon-i,07214b967fe3,King James Version (1611),november-5-mon-i,Nah. 1:1-4,verified,reviewer,2026-12-01,"King James Version (1611), Nahum 1:1-4"
-scripture/ferias/november-5-mon-ii,4b31fe01070f,King James Version (1611),november-5-mon-ii,Nah. 1:5-8,verified,reviewer,2026-12-01,"King James Version (1611), Nahum 1:5-8"
-scripture/ferias/november-5-mon-iii,bce0e2954fc0,King James Version (1611),november-5-mon-iii,Nah. 1:13-15,verified,reviewer,2026-12-01,"King James Version (1611), Nahum 1:13-15"
+scripture/ferias/november-5-mon-i,988473ae0bbf,St. Benedict Breviary.pdf,"Monday after V Sunday in November, Lesson i",632,verified,codex,2026-12-12,
+scripture/ferias/november-5-mon-ii,15e787cc1b18,St. Benedict Breviary.pdf,"Monday after V Sunday in November, Lesson ii",632,verified,codex,2026-12-12,
+scripture/ferias/november-5-mon-iii,357258eac31f,St. Benedict Breviary.pdf,"Monday after V Sunday in November, Lesson iii",632,verified,codex,2026-12-12,
 scripture/ferias/november-5-sat-i,be76b3c5d3a9,King James Version (1611),november-5-sat-i,Mal. 1:1-4,verified,reviewer,2026-12-01,"King James Version (1611), Malachi 1:1-4"
 scripture/ferias/november-5-sat-ii,44177a01c94f,King James Version (1611),november-5-sat-ii,Mal. 3:1-4,verified,reviewer,2026-12-01,"King James Version (1611), Malachi 3:1-4"
 scripture/ferias/november-5-sat-iii,04d679ca4bdc,King James Version (1611),november-5-sat-iii,Mal. 4:1-3,verified,reviewer,2026-12-01,"King James Version (1611), Malachi 4:1-3"
@@ -7206,10 +7225,10 @@ scripture/initia/epiphany-6-i,ae4823305355,King James Version (1611),Nocturn I I
 scripture/initia/epiphany-6-ii,eac7ac83d0c4,King James Version (1611),Nocturn I Initium,Heb. 1:5-7,verified,reviewer,2026-12-01,"King James Version (1611), Hebrews 1:5-7"
 scripture/initia/epiphany-6-iii,ae9f1bcef4ff,King James Version (1611),Nocturn I Initium,Heb. 1:8-10,verified,reviewer,2026-12-01,"King James Version (1611), Hebrews 1:8-10"
 scripture/initia/epiphany-6-iv,7150c682516d,King James Version (1611),Nocturn I Initium,Heb. 1:11-14,verified,reviewer,2026-12-01,"King James Version (1611), Hebrews 1:11-14"
-scripture/initia/epiphany-i,f7de64bab9ed,King James Version (1611),Nocturn I Initium,Isa. 55:1-4,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 55:1-4"
-scripture/initia/epiphany-ii,ecf551e6c1ff,King James Version (1611),Nocturn I Initium,Isa. 55:5-13,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 55:5-13"
-scripture/initia/epiphany-iii,cc9e9dc440e1,King James Version (1611),Nocturn I Initium,Isa. 60:1-6,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 60:1-6"
-scripture/initia/epiphany-iv,f9ade55bda61,King James Version (1611),Nocturn I Initium,Isa. 61:10-62:1,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 61:10-62:1"
+scripture/initia/epiphany-i,f7de64bab9ed,St. Benedict Breviary.pdf,"The Epiphany of Our Lord, Lesson i",221,verified,codex,2026-12-12,
+scripture/initia/epiphany-ii,a4bb4ec7d2e2,St. Benedict Breviary.pdf,"The Epiphany of Our Lord, Lesson ii",221,verified,codex,2026-12-12,
+scripture/initia/epiphany-iii,7f2e1c159be1,St. Benedict Breviary.pdf,"The Epiphany of Our Lord, Lesson iii",222,verified,codex,2026-12-12,
+scripture/initia/epiphany-iv,a52729833549,St. Benedict Breviary.pdf,"The Epiphany of Our Lord, Lesson iv",222,verified,codex,2026-12-12,
 scripture/initia/laetare-sunday-i,ba3f6f105d5b,King James Version (1611),Nocturn I Initium,Exod. 3:1-4,verified,reviewer,2026-12-01,"King James Version (1611), Exodus 3:1-4"
 scripture/initia/laetare-sunday-ii,a795fb54d281,King James Version (1611),Nocturn I Initium,Exod. 3:5-8,verified,reviewer,2026-12-01,"King James Version (1611), Exodus 3:5-8"
 scripture/initia/laetare-sunday-iii,5c64f97eb341,King James Version (1611),Nocturn I Initium,Exod. 3:9-12,verified,reviewer,2026-12-01,"King James Version (1611), Exodus 3:9-12"
@@ -7222,10 +7241,10 @@ scripture/initia/low-sunday-i,473ad26a28b4,King James Version (1611),Nocturn I I
 scripture/initia/low-sunday-ii,c1f62cbd55d3,King James Version (1611),Nocturn I Initium,Acts 1:4-6,verified,reviewer,2026-12-01,"King James Version (1611), Acts 1:4-6"
 scripture/initia/low-sunday-iii,6ff62678d3eb,King James Version (1611),Nocturn I Initium,Acts 1:7-10,verified,reviewer,2026-12-01,"King James Version (1611), Acts 1:7-10"
 scripture/initia/low-sunday-iv,7eb4d4196ede,King James Version (1611),Nocturn I Initium,Acts 1:11-14,verified,reviewer,2026-12-01,"King James Version (1611), Acts 1:11-14"
-scripture/initia/nativity-i,e0b840d9ca41,King James Version (1611),Nocturn I Initium,Isa. 9:1-6,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 9:1-6"
-scripture/initia/nativity-ii,71126ddc0bf6,King James Version (1611),Nocturn I Initium,Isa. 40:1-8,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 40:1-8"
-scripture/initia/nativity-iii,fdefca6a0886,King James Version (1611),Nocturn I Initium,Isa. 52:1-6,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 52:1-6"
-scripture/initia/nativity-iv,1b51e22268c0,King James Version (1611),Nocturn I Initium,Rom. 1:1-6,verified,reviewer,2026-12-01,"King James Version (1611), Romans 1:1-6"
+scripture/initia/nativity-i,8db2c5feaf9d,St. Benedict Breviary.pdf,"The Nativity of Our Lord, Lesson i",154-155,verified,codex,2026-12-12,
+scripture/initia/nativity-ii,2a7ae5062e0a,St. Benedict Breviary.pdf,"The Nativity of Our Lord, Lesson ii",155,verified,codex,2026-12-12,
+scripture/initia/nativity-iii,53400fb0aa80,St. Benedict Breviary.pdf,"The Nativity of Our Lord, Lesson iii",155-156,verified,codex,2026-12-12,
+scripture/initia/nativity-iv,258a34fcbe18,St. Benedict Breviary.pdf,"The Nativity of Our Lord, Lesson iv",156,verified,codex,2026-12-12,
 scripture/initia/november-1-i,f7ad406ae520,King James Version (1611),Nocturn I Initium,Ezek. 1:1-3,verified,reviewer,2026-12-01,"King James Version (1611), Ezekiel 1:1-3"
 scripture/initia/november-1-ii,7d05305ee265,King James Version (1611),Nocturn I Initium,Ezek. 1:4-6,verified,reviewer,2026-12-01,"King James Version (1611), Ezekiel 1:4-6"
 scripture/initia/november-1-iii,288ad4659c60,King James Version (1611),Nocturn I Initium,Ezek. 1:7-9,verified,reviewer,2026-12-01,"King James Version (1611), Ezekiel 1:7-9"
@@ -7302,10 +7321,10 @@ scripture/propers/christ-the-king-i,7be5ae9d6b5c,King James Version (1611),chris
 scripture/propers/christ-the-king-ii,8d6a2dc67915,King James Version (1611),christ-the-king-ii,Col. 1:13-16,verified,reviewer,2026-12-01,"King James Version (1611), Colossians 1:13-16"
 scripture/propers/christ-the-king-iii,deef3d64bbb9,King James Version (1611),christ-the-king-iii,Col. 1:17-20,verified,reviewer,2026-12-01,"King James Version (1611), Colossians 1:17-20"
 scripture/propers/christ-the-king-iv,2c6847e46c1d,King James Version (1611),christ-the-king-iv,Col. 1:21-23,verified,reviewer,2026-12-01,"King James Version (1611), Colossians 1:21-23"
-scripture/propers/circumcision-i,4ec91f013d55,King James Version (1611),circumcision-i,Rom. 1:1-4,verified,reviewer,2026-12-01,"King James Version (1611), Romans 1:1-4"
-scripture/propers/circumcision-ii,bf40a24cc733,King James Version (1611),circumcision-ii,Rom. 1:5-8,verified,reviewer,2026-12-01,"King James Version (1611), Romans 1:5-8"
-scripture/propers/circumcision-iii,3722b1bdcc05,King James Version (1611),circumcision-iii,Rom. 1:9-12,verified,reviewer,2026-12-01,"King James Version (1611), Romans 1:9-12"
-scripture/propers/circumcision-iv,ba5f8830632e,King James Version (1611),circumcision-iv,Rom. 1:13-17,verified,reviewer,2026-12-01,"King James Version (1611), Romans 1:13-17"
+scripture/propers/circumcision-i,92aa1e49c46c,St. Benedict Breviary.pdf,"Circumcision of Our Lord, Lesson i",195,verified,codex,2026-12-12,
+scripture/propers/circumcision-ii,4cb446dcee96,St. Benedict Breviary.pdf,"Circumcision of Our Lord, Lesson ii",195,verified,codex,2026-12-12,
+scripture/propers/circumcision-iii,6f8bb445c494,St. Benedict Breviary.pdf,"Circumcision of Our Lord, Lesson iii",195-196,verified,codex,2026-12-12,
+scripture/propers/circumcision-iv,9e1abac1fdfb,St. Benedict Breviary.pdf,"Circumcision of Our Lord, Lesson iv",196,verified,codex,2026-12-12,
 scripture/propers/common-angel-i,836c063c3905,King James Version (1611),common-angel-i,Dan. 10:4-8,verified,reviewer,2026-12-01,"King James Version (1611), Daniel 10:4-8"
 scripture/propers/common-angel-ii,6e45240c2693,King James Version (1611),common-angel-ii,Dan. 10:9-12,verified,reviewer,2026-12-01,"King James Version (1611), Daniel 10:9-12"
 scripture/propers/common-angel-iii,26b604ac0580,King James Version (1611),common-angel-iii,Dan. 10:13-16,verified,reviewer,2026-12-01,"King James Version (1611), Daniel 10:13-16"
@@ -7326,10 +7345,10 @@ scripture/propers/holy-name-jesus-i,733ba86f2174,King James Version (1611),holy-
 scripture/propers/holy-name-jesus-ii,d886f05b0717,King James Version (1611),holy-name-jesus-ii,Acts 3:6-9,verified,reviewer,2026-12-01,"King James Version (1611), Acts 3:6-9"
 scripture/propers/holy-name-jesus-iii,ab4f2e8406e9,King James Version (1611),holy-name-jesus-iii,Acts 3:10-13,verified,reviewer,2026-12-01,"King James Version (1611), Acts 3:10-13"
 scripture/propers/holy-name-jesus-iv,bdcbdd1f0e69,King James Version (1611),holy-name-jesus-iv,Acts 3:14-16,verified,reviewer,2026-12-01,"King James Version (1611), Acts 3:14-16"
-scripture/propers/nativity-john-baptist-i,fe63cf255ccf,King James Version (1611),nativity-john-baptist-i,Jer. 1:1-5,verified,reviewer,2026-12-01,"King James Version (1611), Jeremiah 1:1-5"
-scripture/propers/nativity-john-baptist-ii,63c309065abd,King James Version (1611),nativity-john-baptist-ii,Jer. 1:6-10,verified,reviewer,2026-12-01,"King James Version (1611), Jeremiah 1:6-10"
-scripture/propers/nativity-john-baptist-iii,b2710a51fca8,King James Version (1611),nativity-john-baptist-iii,Jer. 1:11-15,verified,reviewer,2026-12-01,"King James Version (1611), Jeremiah 1:11-15"
-scripture/propers/nativity-john-baptist-iv,28d5b7810c8b,King James Version (1611),nativity-john-baptist-iv,Jer. 1:16-19,verified,reviewer,2026-12-01,"King James Version (1611), Jeremiah 1:16-19"
+scripture/propers/nativity-john-baptist-i,20412978e509,St. Benedict Breviary.pdf,"Nativity of S. John Baptist, Lesson i",848,verified,codex,2026-12-12,
+scripture/propers/nativity-john-baptist-ii,1eb726ac25fd,St. Benedict Breviary.pdf,"Nativity of S. John Baptist, Lesson ii",848,verified,codex,2026-12-12,
+scripture/propers/nativity-john-baptist-iii,cb3c558886d9,St. Benedict Breviary.pdf,"Nativity of S. John Baptist, Lesson iii",848,verified,codex,2026-12-12,
+scripture/propers/nativity-john-baptist-iv,ba18bd3a6ba4,St. Benedict Breviary.pdf,"Nativity of S. John Baptist, Lesson iv",848,verified,codex,2026-12-12,
 scripture/propers/tenebrae-friday-i,eb277339857d,King James Version (1611),tenebrae-friday-i,,verified,reviewer,2026-12-02,Sacred Triduum Tenebrae KJV lesson (Monastic Diurnal pp. 287-354)
 scripture/propers/tenebrae-friday-ii,c4a489106fa3,King James Version (1611),tenebrae-friday-ii,,verified,reviewer,2026-12-02,Sacred Triduum Tenebrae KJV lesson (Monastic Diurnal pp. 287-354)
 scripture/propers/tenebrae-friday-iii,80eda473e1a5,King James Version (1611),tenebrae-friday-iii,,verified,reviewer,2026-12-02,Sacred Triduum Tenebrae KJV lesson (Monastic Diurnal pp. 287-354)
@@ -7351,18 +7370,18 @@ scripture/propers/transfiguration-i,22e2772961ce,King James Version (1611),trans
 scripture/propers/transfiguration-ii,327e5855a79e,King James Version (1611),transfiguration-ii,2 Pet. 1:13-15,verified,reviewer,2026-12-01,"King James Version (1611), 2 Peter 1:13-15"
 scripture/propers/transfiguration-iii,e491218ffdf1,King James Version (1611),transfiguration-iii,"2 Pet. 1:16, 17",verified,reviewer,2026-12-01,"King James Version (1611), 2 Peter 1:16, 17"
 scripture/propers/transfiguration-iv,b4fae4c426ef,King James Version (1611),transfiguration-iv,"2 Pet. 1:18, 19",verified,reviewer,2026-12-01,"King James Version (1611), 2 Peter 1:18, 19"
-scripture/sundays/advent-2-i,0b56fb4adcdd,King James Version (1611),Nocturn I Sunday Continuation,Isa. 11:1-3,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 11:1-3"
-scripture/sundays/advent-2-ii,cc9e327a0665,King James Version (1611),Nocturn I Sunday Continuation,Isa. 11:4-6,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 11:4-6"
-scripture/sundays/advent-2-iii,48ee4bfeebc2,King James Version (1611),Nocturn I Sunday Continuation,Isa. 11:7-9,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 11:7-9"
-scripture/sundays/advent-2-iv,3b9f4fed4966,King James Version (1611),Nocturn I Sunday Continuation,Isa. 11:10-12,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 11:10-12"
+scripture/sundays/advent-2-i,1e59e41e1a79,St. Benedict Breviary.pdf,"II Sunday in Advent, Lesson i",113,verified,codex,2026-12-12,
+scripture/sundays/advent-2-ii,537e8ef883de,St. Benedict Breviary.pdf,"II Sunday in Advent, Lesson ii",113,verified,codex,2026-12-12,
+scripture/sundays/advent-2-iii,24d38154af94,St. Benedict Breviary.pdf,"II Sunday in Advent, Lesson iii",113-114,verified,codex,2026-12-12,
+scripture/sundays/advent-2-iv,12ccf4ae6710,St. Benedict Breviary.pdf,"II Sunday in Advent, Lesson iv",114,verified,codex,2026-12-12,Shinah as printed
 scripture/sundays/advent-3-i,04e58ffe4690,King James Version (1611),Nocturn I Sunday Continuation,Isa. 26:1-3,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 26:1-3"
 scripture/sundays/advent-3-ii,804fbd35e614,King James Version (1611),Nocturn I Sunday Continuation,Isa. 26:4-6,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 26:4-6"
-scripture/sundays/advent-3-iii,45be367e8a6f,King James Version (1611),Nocturn I Sunday Continuation,Isa. 26:7-9,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 26:7-9"
-scripture/sundays/advent-3-iv,0dae79d585ac,King James Version (1611),Nocturn I Sunday Continuation,Isa. 26:10-12,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 26:10-12"
-scripture/sundays/advent-4-i,8f95609325e2,King James Version (1611),Nocturn I Sunday Continuation,Isa. 35:1-3,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 35:1-3"
-scripture/sundays/advent-4-ii,6bb30ac7bc7d,King James Version (1611),Nocturn I Sunday Continuation,Isa. 35:4-6,verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 35:4-6"
-scripture/sundays/advent-4-iii,c676ba154567,King James Version (1611),Nocturn I Sunday Continuation,"Isa. 35:7, 8",verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 35:7, 8"
-scripture/sundays/advent-4-iv,2e76587620d0,King James Version (1611),Nocturn I Sunday Continuation,"Isa. 35:9, 10",verified,reviewer,2026-12-01,"King James Version (1611), Isaiah 35:9, 10"
+scripture/sundays/advent-3-iii,ad8940a98376,St. Benedict Breviary.pdf,"III Sunday in Advent, Lesson iii",125,verified,codex,2026-12-12,
+scripture/sundays/advent-3-iv,445a817f424c,St. Benedict Breviary.pdf,"III Sunday in Advent, Lesson iv",126,verified,codex,2026-12-12,
+scripture/sundays/advent-4-i,f0f9c4f834c7,St. Benedict Breviary.pdf,"IV Sunday in Advent, Lesson i",137,verified,codex,2026-12-12,
+scripture/sundays/advent-4-ii,9f9edd80480f,St. Benedict Breviary.pdf,"IV Sunday in Advent, Lesson ii",137,verified,codex,2026-12-12,
+scripture/sundays/advent-4-iii,d79d7afb4491,St. Benedict Breviary.pdf,"IV Sunday in Advent, Lesson iii",137,verified,codex,2026-12-12,
+scripture/sundays/advent-4-iv,8874ffddecfd,St. Benedict Breviary.pdf,"IV Sunday in Advent, Lesson iv",138,verified,codex,2026-12-12,
 scripture/sundays/ascension-sunday-i,0647dbcf3536,King James Version (1611),Nocturn I Sunday Continuation,1 John 1:1-3,verified,reviewer,2026-12-01,"King James Version (1611), 1 John 1:1-3"
 scripture/sundays/ascension-sunday-ii,224fa1f1e6f7,King James Version (1611),Nocturn I Sunday Continuation,1 John 1:4-6,verified,reviewer,2026-12-01,"King James Version (1611), 1 John 1:4-6"
 scripture/sundays/ascension-sunday-iii,0a55a502ebfe,King James Version (1611),Nocturn I Sunday Continuation,"1 John 1:7, 8",verified,reviewer,2026-12-01,"King James Version (1611), 1 John 1:7, 8"
