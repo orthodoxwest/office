@@ -15,6 +15,8 @@
 #
 # ios.yml shoots the phone and the iPad on runners of their own (shoot-one), each booting only
 # its own simulator; update-ios-snapshots.yml's fallback takes both on one (shoot).
+# CLOISTER_STORE=1 selects the store candidates for shoot-one or shoot. Use a separate OUT
+# for each iPhone size, since both use the same iphone- filenames.
 #
 # The checked-in baselines (apps/ios/snapshots/) record the Xcode, runtime and devices they were
 # taken with (environment.json). `devices` takes the same ones when the runner has them, and says
@@ -180,7 +182,9 @@ shoot_one() {
       *) "$SNAPSHOT_PYTHON" "$here/../../scripts/ios-snapshots.py" blank "$1" ;;
     esac
   }
-  # Each page at a fixed day (DATE, else 15 March 2026), with today pinned to it, at 9 AM.
+  # Each page at a fixed day (DATE, else 15 March 2026), with today pinned to it, at 9 AM
+  # unless the shot follows another hour of the day.
+  local shot_hour=9
   one() {
     local sim=$1 name=$2
     shift 2
@@ -188,7 +192,7 @@ shoot_one() {
     local began=$SECONDS
     fresh "$sim"
     xcrun simctl launch "$sim" "$id" \
-      -AppleLanguages '(en)' -AppleLocale en_US -today "$day" -date "$day" -clock 9 "$@" > /dev/null
+      -AppleLanguages '(en)' -AppleLocale en_US -today "$day" -date "$day" -clock "$shot_hour" "$@" > /dev/null
     local launched=$SECONDS
     # Shot once the app says the page asked for is drawn (ScreenshotReady.swift: composed, laid
     # out, scrolled to its anchor), which `fresh` emptying the temporary directory makes this
@@ -259,6 +263,25 @@ shoot_one() {
   xcrun simctl uninstall "$sim" "$id" > /dev/null 2>&1 || true
   xcrun simctl install "$sim" "$app"
   step "app installed"
+  # The same moments on each store device. The score anchor keeps the hymn's heading
+  # above its first stave. The last frame shows Christmas Lauds in its festal border.
+  cloister_shots() {
+    local prefix=iphone DATE=2026-03-15
+    if [ "$role" = ipad ]; then prefix=ipad; fi
+    DATE=2026-04-12 shot_hour=6 one "$sim" "$prefix-home-dawn" -page home -theme nave
+    shot_hour=18 one "$sim" "$prefix-home-vespers" -page home -theme nave
+    shot_hour=21 one "$sim" "$prefix-home-night" -page home -theme apse
+    DATE=2026-04-12 shot_hour=6 one "$sim" "$prefix-lauds-easter" -page hour -hour lauds -theme nave
+    shot_hour=18 one "$sim" "$prefix-vespers" -page hour -hour vespers -theme nave
+    shot_hour=18 one "$sim" "$prefix-chant" -page hour -hour vespers -anchor score -chant YES -theme nave
+    shot_hour=21 one "$sim" "$prefix-compline" -page hour -hour compline -theme apse
+    one "$sim" "$prefix-ordo" -page ordo -theme nave
+    one "$sim" "$prefix-feast" -page feast -feast st-benedict -theme nave
+    one "$sim" "$prefix-year" -page year -theme nave
+    one "$sim" "$prefix-reminders" -page reminders -reminders.on YES -theme nave
+    shot_hour=18 one "$sim" "$prefix-psalm" -page hour -hour vespers -anchor psalm -theme apse
+    DATE=2026-12-25 shot_hour=6 one "$sim" "$prefix-lauds-christmas" -page hour -hour lauds -theme apse
+  }
   phone_shots() {
     for theme in nave apse; do
       one "$phone" "home-$theme" -page home -theme "$theme"
@@ -309,7 +332,9 @@ shoot_one() {
       one "$phone" "psalm-nave-$i" -page hour -hour vespers -anchor psalm -theme nave
     done
   }
-  if [ -z "${PROBE:-}" ]; then
+  if [ "${CLOISTER_STORE:-}" = 1 ]; then
+    cloister_shots
+  elif [ -z "${PROBE:-}" ]; then
     "${role}_shots"
   elif [ "$role" = phone ]; then
     probe_shots
