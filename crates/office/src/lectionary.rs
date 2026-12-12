@@ -55,8 +55,8 @@ pub struct ScriptureAppointment {
     pub cycle: ScriptureCycle,
     /// Human-readable book name (e.g. "The Book of the Prophet Isaiah").
     pub book: &'static str,
-    /// Corpus prefix under `data/texts/scripture/` whose `-i`..`-iv` keys supply
-    /// the KJV lessons when present (e.g. `"scripture/initia/advent-1"`).
+    /// Corpus prefix whose `-i`..`-iv` keys supply Scripture when appointed.
+    /// Homilies in place of the occurring Scripture are resolved as proper lessons.
     pub corpus_prefix: Option<&'static str>,
     /// Whether this Sunday (or transferred weekday) opens a new book (*initium*).
     pub is_initium: bool,
@@ -440,6 +440,20 @@ fn ferial_lookup(table: &[[Option<&'static str>; 6]], week_1_based: usize, wd: W
     table.get(week_1_based.checked_sub(1)?)?.get(day_idx).copied().flatten()
 }
 
+/// Sunday within the Nativity octave has a separate III-lesson office when
+/// kept on a weekday (St. Benedict Breviary p. 182, 2026 ordo December 29).
+pub(crate) fn is_weekday_nativity_sunday(day: &Day) -> bool {
+    day.date.weekday() != Weekday::Sunday && day.celebration.as_deref().is_some_and(|c| c.id == "nativity-sunday-within-octave")
+}
+
+/// When the Sunday office was kept on a weekday, its omitted Romans initium
+/// moves to S. Sylvester (Breviary pp. 182–183, 192–193). S. Thomas of
+/// Canterbury is not observed as a Lesser Double in this calendar.
+pub(crate) fn sylvester_resumes_romans(day: &Day) -> bool {
+    day.celebration.as_deref().is_some_and(|c| c.id == "st-sylvester")
+        && matches!(day.date.weekday(), Weekday::Wednesday | Weekday::Thursday | Weekday::Friday | Weekday::Saturday)
+}
+
 /// Resolves the occurring Scripture (*Scriptura occurrens*) for Nocturn I on `day`.
 pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> ScriptureAppointment {
     let computed;
@@ -456,6 +470,25 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
 
     // 1. Major feasts of the Lord with proper Nocturn I Scripture.
     if let Some(c) = day.celebration.as_deref() {
+        if is_weekday_nativity_sunday(day) {
+            return ScriptureAppointment {
+                cycle: ScriptureCycle::Christmas,
+                book: "The Holy Gospel according to St. Matthew",
+                corpus_prefix: None,
+                is_initium: false,
+                resumed_initium: false,
+            };
+        }
+        if sylvester_resumes_romans(day) {
+            // Only I and II move. III remains the saint's life.
+            return ScriptureAppointment {
+                cycle: ScriptureCycle::Christmas,
+                book: "The Epistle of St. Paul to the Romans",
+                corpus_prefix: None,
+                is_initium: true,
+                resumed_initium: true,
+            };
+        }
         if let Some(&(_, cycle, book, prefix)) = PROPER_NOCTURN_1_SCRIPTURE.iter().find(|&&(ids, ..)| ids.contains(&c.id.as_str())) {
             return ScriptureAppointment {
                 cycle: cycle.unwrap_or_else(|| seasonal_cycle_for(day, m)),

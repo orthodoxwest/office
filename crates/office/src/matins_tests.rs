@@ -774,6 +774,60 @@ fn clement_reads_the_beginning_of_nahum_on_monday_of_november_v() {
 }
 
 #[test]
+fn weekday_nativity_sunday_reads_the_three_part_homily_and_its_responsories() {
+    // 2026 ordo December 29, St. Benedict Breviary pp. 182, 186–187.
+    let hour = compose(Date::new(2026, 12, 29), PrayerForm::Private).unwrap();
+    let lessons = kinds(&hour, ElementType::Lesson);
+    assert_eq!(lessons.len(), 3);
+    assert_eq!(lessons[0].incipit, "Matt. 1:18");
+    assert!(lessons[0].text.contains("Homily by S. Chrysostom"));
+    assert!(lessons[1].text.starts_with("And the Angel proceeds"));
+    assert!(lessons[1].text.ends_with("the oracle was wafted from above."));
+    assert_eq!(
+        lessons[1].source_refs,
+        ["proper/nativity-sunday-within-octave/book-lesson-x", "proper/nativity-sunday-within-octave/book-lesson-xi"]
+    );
+    assert!(lessons[2].text.starts_with("What then saith this oracle?"));
+    assert_eq!(
+        source_refs(&hour, ElementType::Blessing),
+        ["ordinary/matins/blessing-9", "ordinary/matins/blessing-11", "ordinary/matins/blessing-12"]
+    );
+    let responses = kinds(&hour, ElementType::Responsory);
+    assert_eq!(responses.len(), 3);
+    for (idx, first) in ["In the beginning was the Word", "And the Word was made flesh", "Unto us a Child is born"].iter().enumerate() {
+        assert!(responses[idx].text.contains(first));
+        assert_eq!(responses[idx].text.contains("Glory be to the Father"), idx == 2);
+    }
+
+    // The same date on an actual Sunday keeps Romans I and the full Sunday office.
+    let sunday = compose(Date::new(2030, 12, 29), PrayerForm::Private).unwrap();
+    let lessons = kinds(&sunday, ElementType::Lesson);
+    assert_eq!(lessons[0].incipit, "Rom. 1:1-19");
+    assert_eq!(lessons[8].incipit, "Luke 2:33");
+    assert_eq!(source_refs(&sunday, ElementType::Blessing).len(), 12);
+}
+
+#[test]
+fn sylvester_resumes_romans_only_after_a_weekday_nativity_sunday() {
+    // St. Benedict Breviary pp. 182–183, 192–193. December 31 is Thursday
+    // in 2026 and Tuesday in 2030, after the two offices tested above.
+    let transferred = compose(Date::new(2026, 12, 31), PrayerForm::Private).unwrap();
+    let lessons = kinds(&transferred, ElementType::Lesson);
+    let responses = kinds(&transferred, ElementType::Responsory);
+    for (idx, roman) in ["i", "ii"].iter().enumerate() {
+        assert_eq!(lessons[idx].source_ref, format!("proper/nativity-sunday-within-octave/lesson-{roman}"));
+        assert_eq!(responses[idx].source_ref, format!("proper/nativity-sunday-within-octave/responsory-{roman}"));
+    }
+    assert_eq!(lessons[0].incipit, "Rom. 1:1-19");
+    assert_eq!(lessons[2].source_ref, "proper/st-sylvester/lesson-iii");
+    assert!(transferred.decisions.iter().any(|d| d.rule == "matins:initium-transfer"));
+
+    let ordinary = compose(Date::new(2030, 12, 31), PrayerForm::Private).unwrap();
+    assert_eq!(kinds(&ordinary, ElementType::Lesson)[0].incipit, "Rom. 2:1-13");
+    assert!(!ordinary.decisions.iter().any(|d| d.rule == "matins:initium-transfer"));
+}
+
+#[test]
 fn nocturn_1_renders_kjv_initia_on_major_sundays_and_feasts() {
     let m = MoveableDates::compute(2026);
     for (date, expected_prefix, expected_book) in [
