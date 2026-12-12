@@ -15,6 +15,8 @@ test("forced colours drop the wall for the system canvas", async ({ page }) => {
   expect(band, "hour band").toBe("none");
 });
 
+const wallOpacity = page => page.evaluate(() => Number(getComputedStyle(document.documentElement, "::before").opacity));
+
 test("quick theme changes settle on the last choice with the wall restored", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await openDatedPage(page, `/?date=${testDate}`);
@@ -28,7 +30,7 @@ test("quick theme changes settle on the last choice with the wall restored", asy
   await expect(html).toHaveAttribute("data-theme", "dark");
   await expect(html).not.toHaveClass(/vault-hidden|vault-held|theme-anim/);
   expect(await page.evaluate(() => localStorage.getItem("office-theme"))).toBe("dark");
-  await expect.poll(() => page.evaluate(() => Number(getComputedStyle(document.documentElement, "::before").opacity))).toBe(1);
+  await expect.poll(() => wallOpacity(page)).toBe(1);
 });
 
 async function wallAtSwap(page) {
@@ -50,13 +52,12 @@ test("the wall fades out before a theme swap and respects reduced motion", { tag
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await openDatedPage(page, `/?date=${testDate}`);
   expect(await wallAtSwap(page)).toBeLessThan(0.1);
-  const opacity = () => page.evaluate(() => Number(getComputedStyle(document.documentElement, "::before").opacity));
-  await expect.poll(opacity).toBe(1);
+  await expect.poll(() => wallOpacity(page)).toBe(1);
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await choosePreference(page, "Nave");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  expect(await opacity()).toBe(1);
+  expect(await wallOpacity(page)).toBe(1);
 });
 
 test("a stalled wall fade still hides the change of material", { tag: "@webkit" }, async ({ page }) => {
@@ -66,7 +67,9 @@ test("a stalled wall fade still hides the change of material", { tag: "@webkit" 
   await page.addStyleTag({ content: ":root.theme-anim.vault-hidden::before { transition-delay: 10s !important; }" });
   expect(await wallAtSwap(page)).toBeLessThan(0.1);
   await expect(page.locator("html")).not.toHaveClass(/vault-hidden|vault-held|theme-anim/);
-  expect(await page.evaluate(() => Number(getComputedStyle(document.documentElement, "::before").opacity))).toBe(1);
+  // The cleanup timer can run between WebKit frames. As for a normal
+  // fade, verify the wall itself returns, independently of class removal.
+  await expect.poll(() => wallOpacity(page)).toBe(1);
 });
 
 // Home's crown: a tap on the consecration cross turns the look over and plays
