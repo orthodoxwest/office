@@ -123,7 +123,10 @@ test("a tap on home's crown turns the look over, and the tap back restores the r
   expect(await crownState(page)).toEqual({ look: null, stored: "default", label: "Switch to Apse", pressed: "default" });
   // The settled page is the page as it loaded: nothing of the play is left.
   expect(await page.evaluate(() => document.body.outerHTML)).toBe(atRest);
-  expect(await page.evaluate(() => [document.documentElement.getAttribute("style"), document.getAnimations().length])).toEqual([null, 0]);
+  expect(await page.evaluate(() => document.documentElement.getAttribute("style"))).toBeNull();
+  expect(await page.evaluate(() => document.getAnimations().map((a) => [
+    a.effect?.target?.getAttribute("class"), a.transitionProperty || a.animationName,
+  ]))).toEqual([]);
   // And it is a fresh load's page: the same words and boxes in the same look.
   const boxes = () => page.evaluate(() => Array.from(document.querySelectorAll(".home-hero *"), (el) => {
     const q = el.getBoundingClientRect();

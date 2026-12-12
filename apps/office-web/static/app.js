@@ -4727,6 +4727,10 @@ function plainClickOpensHere(e, link) {
         if (!el.getAttribute("style")) el.removeAttribute("style");
       });
       p.undo.forEach(function (restore) { restore(); });
+      // Commit the final ink and rules while their touch transitions are
+      // still disabled. Otherwise WebKit can start fresh transitions when
+      // it coalesces this cleanup after a late frame or interruption.
+      void hero.offsetWidth;
       [hero, root].forEach(function (el) { el.classList.remove("crown-on", "crown-" + p.dir); });
     }
 
