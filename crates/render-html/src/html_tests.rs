@@ -725,4 +725,11 @@ fn great_o_antiphons_illuminate_opening_o_and_reveal_acrostic() {
     let ordinary = render(&virgin);
     lacks(&ordinary, "o-initial");
     has(&ordinary, "</em> O Virgin of Virgins,");
+
+    // Defensive fallback: if a matching source_ref ever lacked a leading 'O', render plain text.
+    let mut non_o = elem(ElementType::Antiphon, "Wisdom, * which camest out of the mouth of the Most High.");
+    non_o.source_ref = "seasonal/advent/magnificat-antiphon-december-17".into();
+    let fallback = render(&non_o);
+    lacks(&fallback, "o-initial");
+    has(&fallback, "</em> Wisdom,");
 }

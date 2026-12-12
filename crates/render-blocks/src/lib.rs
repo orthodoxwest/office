@@ -475,13 +475,14 @@ fn push_element(out: &mut Vec<Block>, elem: &OfficeElement, doxology: Option<&Of
             if elem.label.is_empty() {
                 let kind = if elem.announce { BlockKind::AnnouncedAntiphon } else { BlockKind::Antiphon };
                 let text = elem.display_text();
-                let runs = match presentation::gloss::great_antiphon_gloss(&elem.source_ref) {
-                    Some(gloss) if text.starts_with('O') => {
-                        let mut runs = vec![Run::with_quiet_gloss("O", RunStyle::IlluminatedInitial, Some(gloss))];
-                        runs.extend(chant_runs(&text['O'.len_utf8()..]));
-                        runs
-                    }
-                    _ => chant_runs(&text),
+                let runs = if let (Some(gloss), Some(rest)) =
+                    (presentation::gloss::great_antiphon_gloss(&elem.source_ref), text.strip_prefix('O'))
+                {
+                    let mut runs = vec![Run::with_quiet_gloss("O", RunStyle::IlluminatedInitial, Some(gloss))];
+                    runs.extend(chant_runs(rest));
+                    runs
+                } else {
+                    chant_runs(&text)
                 };
                 let mut block = Block::marked(kind, "Ant.", runs);
                 block.marker_gloss = Some(&ANTIPHON_GLOSS);

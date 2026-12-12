@@ -3010,9 +3010,11 @@ body.season-passiontide .hour-end-mark::after {
     height: auto;
     transform: none;
   }
-  /* The initial's scale also enlarges this target. Leave Ant. clear. */
+  /* The initial's scale also enlarges this target. Leave Ant. clear while
+     extending rightward to full --touch-target width. */
   .js .o-initial.gloss-quiet::before {
-    inset: 50% -0.4rem auto -0.1rem;
+    inset: 50% auto auto -0.1rem;
+    min-width: calc(var(--touch-target) / var(--o-scale));
     height: calc(var(--touch-target) / var(--o-scale));
   }
 }
@@ -3182,7 +3184,8 @@ body.season-passiontide .hour-end-mark::after {
 }
 
 @media print {
-  .gloss-term[role="button"] {
+  .gloss-term[role="button"],
+  .gloss-quiet.gloss-out {
     text-decoration: none;
   }
 

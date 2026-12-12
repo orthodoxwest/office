@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
@@ -46,6 +47,7 @@ import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -336,7 +338,7 @@ fun AnnotatedGlossText(
                     val slop = 8.dp.toPx()
                     detectTapGestures { at ->
                         val l = layout ?: return@detectTapGestures
-                        val hitTerm = terms.firstOrNull { t -> termRects(l, t.start, t.end).any { it.inflate(slop).contains(at) } }
+                        val hitTerm = nearestTerm(terms, l, at, slop)
                         if (hitTerm != null) {
                             openKey = hitTerm.item.takeIf { it != currentOpen }
                             return@detectTapGestures
@@ -411,7 +413,7 @@ private fun distanceSquared(rect: Rect, point: Offset): Float {
 }
 
 /** The gloss term within `slop` whose uninflated box is nearest `at`. */
-private fun nearestTerm(
+internal fun nearestTerm(
     terms: List<AnnotatedString.Range<String>>,
     l: TextLayoutResult,
     at: Offset,
@@ -447,12 +449,14 @@ private fun termRects(l: TextLayoutResult, start: Int, end: Int): List<Rect> {
 
 /**
  * Places the note above its term's first line, or below its last where the window's top (below
- * the status bar, `top`) is too near.
+ * the status bar, `top`) is too near; when neither side fits the full card (e.g. O Emmanuel at
+ * 2× font scale), chooses the side with more room and clamps inside the safe window bounds.
  */
 private class NotePosition(
     val rects: () -> List<Rect>,
     val room: Int,
     val top: Int,
+    val bottom: Int,
     val margin: Int,
     val gap: Int,
     val arrowInset: Float,
@@ -465,14 +469,23 @@ private class NotePosition(
         if (rs.isEmpty()) return IntOffset(anchorBounds.left, anchorBounds.top)
         val w = popupContentSize.width - 2 * room
         val h = popupContentSize.height - 2 * room
-        val isBelow = rs.first().top - h - gap < top + margin
+        val minTop = (top + margin).toFloat()
+        val maxBottom = (windowSize.height - bottom - margin).toFloat()
+        val roomAbove = rs.first().top - gap - minTop
+        val roomBelow = maxBottom - (rs.last().bottom + gap)
+        val isBelow = when {
+            h <= roomAbove -> false
+            h <= roomBelow -> true
+            else -> roomBelow > roomAbove
+        }
         val r = if (isBelow) rs.last() else rs.first()
         val mid = r.center.x
         val left = (mid - w / 2f).coerceIn(margin.toFloat(), max(margin, windowSize.width - margin - w).toFloat())
-        val top = if (isBelow) r.bottom + gap else r.top - h - gap
+        val rawTop = if (isBelow) r.bottom + gap else r.top - h - gap
+        val cardTop = rawTop.coerceIn(minTop, max(minTop, maxBottom - h))
         below = isBelow
         arrow = (mid - left).coerceIn(arrowInset, w - arrowInset)
-        return IntOffset((left - room).roundToInt(), (top - room).roundToInt())
+        return IntOffset((left - room).roundToInt(), (cardTop - room).roundToInt())
     }
 }
 
@@ -498,10 +511,17 @@ fun Note(words: NoteWords?, rects: () -> List<Rect>, onDismiss: () -> Unit) {
     val p = LocalPalette.current
     val density = LocalDensity.current
     val current by rememberUpdatedState(at)
-    // The page runs under the status bar; the note stays clear of it.
-    val inset = WindowInsets.safeDrawing.getTop(density)
+    // The page runs under the status and navigation bars; the note stays clear of them.
+    val topInset = WindowInsets.safeDrawing.getTop(density)
+    val bottomInset = WindowInsets.safeDrawing.getBottom(density)
+    val screenHeight = LocalConfiguration.current.screenHeightDp.dp
+    val maxCardHeight = with(density) {
+        (screenHeight - topInset.toDp() - bottomInset.toDp() - NoteMargin * 2).coerceAtLeast(160.dp)
+    }
     val position = with(density) {
-        remember(said, inset) { NotePosition({ current() }, ShadowRoom.roundToPx(), inset, NoteMargin.roundToPx(), NoteGap.roundToPx(), 14.dp.toPx()) }
+        remember(said, topInset, bottomInset) {
+            NotePosition({ current() }, ShadowRoom.roundToPx(), topInset, bottomInset, NoteMargin.roundToPx(), NoteGap.roundToPx(), 14.dp.toPx())
+        }
     }
     // The web's shadows: plaster `0 .4rem 1.1rem` at 16%; on the night sky a deeper black.
     val shadow = if (p.dark) {
@@ -526,21 +546,26 @@ fun Note(words: NoteWords?, rects: () -> List<Rect>, onDismiss: () -> Unit) {
                 Column(
                     Modifier
                         .fillMaxWidth()
+                        .heightIn(max = maxCardHeight)
                         .dropShadow(shape, shadow)
                         .background(p.surface, shape)
                         .border(1.dp, p.goldLine, shape)
                         // The surface's edge catching the light just inside the top (`inset 0 1px 0`).
                         .drawBehind { drawRect(p.surfaceEdge, Offset(1.dp.toPx(), 1.dp.toPx()), size.copy(width = size.width - 2.dp.toPx(), height = 1.dp.toPx())) }
-                        .padding(start = 14.4.dp, end = 14.4.dp, top = 11.2.dp, bottom = 12.8.dp)
                         .then(
                             if (said.acrostic == null) {
-                                Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }
+                                Modifier
+                                    .padding(start = 14.4.dp, end = 14.4.dp, top = 11.2.dp, bottom = 12.8.dp)
+                                    .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }
                             } else {
                                 // A merged content description can suppress the heading and body.
-                                Modifier.verticalScroll(rememberScrollState()).clearAndSetSemantics {
-                                    liveRegion = LiveRegionMode.Polite
-                                    contentDescription = "${said.title}. ${said.note} ${said.acrostic.spoken}"
-                                }
+                                Modifier
+                                    .verticalScroll(rememberScrollState())
+                                    .padding(start = 14.4.dp, end = 14.4.dp, top = 11.2.dp, bottom = 12.8.dp)
+                                    .clearAndSetSemantics {
+                                        liveRegion = LiveRegionMode.Polite
+                                        contentDescription = "${said.title}. ${said.note} ${said.acrostic.spoken}"
+                                    }
                             },
                         ),
                 ) {
@@ -552,7 +577,7 @@ fun Note(words: NoteWords?, rects: () -> List<Rect>, onDismiss: () -> Unit) {
                                 buildAnnotatedString {
                                     acrostic.titles.forEachIndexed { idx, title ->
                                         if (idx == 3 || idx == 5) append("\n")
-                                        else if (idx > 0) withStyle(SpanStyle(color = p.muted)) { append(" · ") }
+                                        else if (idx > 0) withStyle(SpanStyle(color = p.muted)) { append("\u00A0· ") }
                                         if (title.isNotEmpty()) {
                                             withStyle(SpanStyle(color = if (p.dark) p.gold else Color(0xFF76561A), fontSize = 1.15.em)) { append(title.substring(0, 1)) }
                                             append(title.substring(1).replace(' ', '\u00a0'))

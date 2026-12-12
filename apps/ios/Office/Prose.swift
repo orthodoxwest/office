@@ -438,6 +438,13 @@ final class ProseView: UIView, UIGestureRecognizerDelegate {
         return best.map { ($0.index, $0.rect) }
     }
 
+    // Single-line glossed blocks (e.g. an announced Great O Antiphon) gain modest vertical touch
+    // reach without encroaching on the heading or psalm label beside them.
+    override func point(inside point: CGPoint, with event: UIEvent?) -> Bool {
+        if super.point(inside: point, with: event) { return true }
+        return onGloss != nil && bounds.insetBy(dx: 0, dy: -4).contains(point) && gloss(at: point) != nil
+    }
+
     // Only a tap on a term is this view's; any other touch goes on to the page. UIKit asks the
     // touched view about its ancestors' recognizers too (the page's scroll), so those keep the
     // default answer.

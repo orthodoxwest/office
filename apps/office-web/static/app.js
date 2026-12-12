@@ -201,7 +201,7 @@ document.documentElement.classList.add("js");
           } else if (idx > 0) {
             var sep = document.createElement("span");
             sep.className = "gloss-acrostic-dot";
-            sep.textContent = " · ";
+            sep.textContent = "\u00a0· ";
             acrostic.appendChild(sep);
           }
           var initial = document.createElement("span");
@@ -242,6 +242,17 @@ document.documentElement.classList.add("js");
     else show(term, "tap");
   }
 
+  var oHint = null;
+  function ensureOHint() {
+    if (oHint) return oHint;
+    oHint = document.createElement("span");
+    oHint.id = "o-initial-hint";
+    oHint.className = "sr-only";
+    oHint.textContent = "Great Antiphon note";
+    document.body.appendChild(oHint);
+    return oHint;
+  }
+
   function control(term) {
     // Repeating quiet glosses in running text (each antiphon's "Ant.", each
     // psalm's Hebrew number or Latin incipit, posture cues, and Home's ℣./℟.
@@ -256,6 +267,9 @@ document.documentElement.classList.add("js");
     term.setAttribute("tabindex", "0");
     term.setAttribute("aria-expanded", "false");
     term.setAttribute("aria-controls", "gloss-note");
+    if (term.classList.contains("o-initial")) {
+      term.setAttribute("aria-describedby", ensureOHint().id);
+    }
     term.addEventListener("click", function () { toggle(term); });
     term.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") {

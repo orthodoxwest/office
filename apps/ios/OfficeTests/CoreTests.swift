@@ -199,6 +199,11 @@ final class CoreTests: XCTestCase {
     func testGreatOAntiphonsIlluminateAndRevealEroCras() throws {
         let core = try Office.core.get()
         let dec23 = try core.compose(hour: "vespers", year: 2026, month: 12, day: 23, form: "private").sections.flatMap(\.blocks)
+        let announced = try XCTUnwrap(dec23.first { $0.kind == .announcedAntiphon && $0.runs.first?.style == .illuminatedInitial })
+        XCTAssertEqual(announced.runs.first?.text, "O")
+        XCTAssertEqual(announced.runs.first?.gloss?.title, "O Emmanuel")
+        XCTAssertNotNil(announced.runs.first?.gloss?.acrostic)
+
         let emmanuel = try XCTUnwrap(dec23.first { $0.kind == .antiphon && $0.runs.first?.style == .illuminatedInitial })
         let lead = try XCTUnwrap(emmanuel.runs.first)
         XCTAssertEqual(lead.text, "O")
@@ -207,12 +212,14 @@ final class CoreTests: XCTestCase {
         XCTAssertTrue(lead.gloss?.acrostic?.spoken.contains("E, R, O. C, R, A, S") == true)
         XCTAssertTrue(spoken(emmanuel).hasPrefix("Antiphon. O Emmanuel, our King"))
 
-        let layout = ProseLayout(spec: proseSpec(emmanuel, .apse, .of(.apse, season: "quiet"), Metrics()), width: 358)
+        let palette = Palette.apse.seasoned("quiet")
+        let layout = ProseLayout(spec: proseSpec(emmanuel, palette, .of(.apse, season: "quiet"), Metrics()), width: 358)
         XCTAssertEqual(layout.glossTerms.count, 2)
         XCTAssertEqual(layout.glossTerms[0].note.title, "Antiphon")
         XCTAssertEqual(layout.glossTerms[1].note.title, "O Emmanuel")
         XCTAssertNotNil(layout.glossTerms[1].note.acrostic)
         XCTAssertNotNil(layout.glossTerms[1].illuminatedInk)
+        XCTAssertNotEqual(layout.glossTerms[0].color, layout.glossTerms[1].illuminatedInk)
         let marker = try XCTUnwrap(layout.glossTerms[0].rects.first)
         let letter = try XCTUnwrap(layout.glossTerms[1].rects.first)
         let view = ProseView(frame: CGRect(x: 0, y: 0, width: 358, height: layout.height))

@@ -1,6 +1,8 @@
 package org.orthodoxwest.office
 
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
@@ -8,6 +10,13 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performCustomAccessibilityActionWithLabel
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.test.core.app.ApplicationProvider
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.captureScreenRoboImage
@@ -16,6 +25,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.orthodoxwest.office.core.BlockKind
+import org.orthodoxwest.office.core.RunStyle
 import org.orthodoxwest.office.core.hourNames
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -72,32 +83,17 @@ class GlossScreenshotTest {
         assert(quiet.contains("Psalm numbering") && quiet.contains("Chapter")) { "missing quiet structural glosses: $quiet" }
     }
 
-    /** Great O Antiphons illuminate O (17–23 Dec, commemorations included) and reveal ERO CRAS at O Emmanuel. */
-    @Test
-    fun greatOAntiphonsRevealLatinAndEroCras() {
+    private fun openOEmmanuel(theme: ThemeChoice, name: String) {
         val dec23 = LocalDate.of(2026, 12, 23)
         val view = Office.core.compose("vespers", 2026, 12, 23, "private")
         val emmanuel = view.sections.flatMap { it.blocks }.flatMap { it.runs }
-            .firstOrNull { it.style == org.orthodoxwest.office.core.RunStyle.ILLUMINATED_INITIAL }
-        assert(emmanuel != null) { "missing illuminated O on 23 December" }
-        val gloss = emmanuel!!.gloss!!
-        assertEquals("O Emmanuel", gloss.title)
+            .first { it.style == RunStyle.ILLUMINATED_INITIAL }
+        val gloss = emmanuel.gloss!!
         val acrostic = gloss.acrostic!!
-        assertEquals("Ero cras", acrostic.phrase)
-        assert(acrostic.spoken.contains("E, R, O. C, R, A, S")) { "missing spelled acrostic: ${acrostic.spoken}" }
-
-        // On 18 December 2026, O Virgin of Virgins is not a Great O Antiphon and stays plain.
-        val dec18 = Office.core.compose("vespers", 2026, 12, 18, "private")
-        val virgin = dec18.sections.flatMap { it.blocks }
-            .first { b -> b.runs.joinToString("") { it.text }.contains("O Virgin of Virgins") }
-        assert(virgin.runs.first().style == org.orthodoxwest.office.core.RunStyle.PLAIN)
-        assert(virgin.runs.first().gloss == null)
-
-        // Open O Emmanuel's note via TalkBack custom action and confirm spoken acrostic is exposed.
         compose.setContent {
-            OfficeTheme(choice = ThemeChoice.APSE, season = view.ornament) {
+            OfficeTheme(choice = theme, season = view.ornament) {
                 OfficeApp(
-                    Page.Hour(dec23, "vespers"), dec23, hourNames(), null, view, null, null, "private", ThemeChoice.APSE, TextSize.DEFAULT, PaddingValues(),
+                    Page.Hour(dec23, "vespers"), dec23, hourNames(), null, view, null, null, "private", theme, TextSize.DEFAULT, PaddingValues(),
                     onOpen = {}, onHome = {}, onForm = {}, onTheme = {}, onTextSize = {},
                     reminders = ReminderStore(ApplicationProvider.getApplicationContext()).load(), reminderStatus = ReminderStatus(true, true),
                     onReminders = {}, onTurnOn = {}, onTurnOff = {}, onAllowNotifications = {}, onAllowExact = {},
@@ -110,6 +106,67 @@ class GlossScreenshotTest {
         compose.onNode(antiphon).performCustomAccessibilityActionWithLabel("Explain “O Emmanuel”")
         compose.waitForIdle()
         compose.onNode(hasContentDescription("${gloss.title}. ${gloss.note} ${acrostic.spoken}")).assertExists()
-        captureScreenRoboImage("build/screenshots/gloss-o-emmanuel-apse-open.png")
+        captureScreenRoboImage("build/screenshots/gloss-o-emmanuel-$name-open.png")
     }
+
+    /** Great O Antiphons illuminate O (announced & full), leave ordinary O antiphons plain, and disambiguate Ant. vs O taps. */
+    @Test
+    fun greatOAntiphonsRevealLatinAndEroCras() {
+        val view = Office.core.compose("vespers", 2026, 12, 23, "private")
+        val blocks = view.sections.flatMap { it.blocks }
+        val announced = blocks.firstOrNull { it.kind == BlockKind.ANNOUNCED_ANTIPHON && it.runs.firstOrNull()?.style == RunStyle.ILLUMINATED_INITIAL }
+        assert(announced != null) { "missing illuminated O on announced antiphon on 23 December" }
+        assertEquals("O Emmanuel", announced!!.runs.first().gloss?.title)
+
+        val full = blocks.firstOrNull { it.kind == BlockKind.ANTIPHON && it.runs.firstOrNull()?.style == RunStyle.ILLUMINATED_INITIAL }
+        assert(full != null) { "missing illuminated O on full antiphon on 23 December" }
+        val gloss = full!!.runs.first().gloss!!
+        assertEquals("O Emmanuel", gloss.title)
+        val acrostic = gloss.acrostic!!
+        assertEquals("Ero cras", acrostic.phrase)
+        assert(acrostic.spoken.contains("E, R, O. C, R, A, S")) { "missing spelled acrostic: ${acrostic.spoken}" }
+
+        // On 18 December 2026, O Virgin of Virgins is not a Great O Antiphon and stays plain.
+        val dec18 = Office.core.compose("vespers", 2026, 12, 18, "private")
+        val virgin = dec18.sections.flatMap { it.blocks }
+            .first { b -> b.runs.joinToString("") { it.text }.contains("O Virgin of Virgins") }
+        assert(virgin.runs.first().style == RunStyle.PLAIN)
+        assert(virgin.runs.first().gloss == null)
+
+        // Adjacent Ant. and illuminated O must disambiguate taps cleanly to the nearest term.
+        var antHit: String? = null
+        var oHit: String? = null
+        var oRightHit: String? = null
+        compose.setContent {
+            OfficeTheme(choice = ThemeChoice.APSE, season = view.ornament) {
+                val p = LocalPalette.current
+                val density = LocalDensity.current
+                val measurer = rememberTextMeasurer()
+                val antText = buildAnnotatedString {
+                    pushStringAnnotation(GLOSS, "-1")
+                    withStyle(SpanStyle(color = p.titulus, fontFeatureSettings = "smcp, c2sc", letterSpacing = 1.4.sp)) { append(full.marker) }
+                    pop()
+                    append(" ")
+                    append(runs(full))
+                }
+                val terms = antText.getStringAnnotations(GLOSS, 0, antText.length)
+                val layout = measurer.measure(antText, Type.body, constraints = Constraints(maxWidth = with(density) { 358.dp.roundToPx() }))
+                val slop = with(density) { 10.dp.toPx() }
+                val antTerm = terms.first { it.item == "-1" }
+                val oTerm = terms.first { it.item == "0" }
+                val antCenter = layout.getBoundingBox(antTerm.start).center
+                val oBox = layout.getBoundingBox(oTerm.start)
+                antHit = nearestTerm(terms, layout, antCenter, slop)?.item
+                oHit = nearestTerm(terms, layout, oBox.center, slop)?.item
+                oRightHit = nearestTerm(terms, layout, Offset(oBox.right + with(density) { 4.dp.toPx() }, oBox.center.y), slop)?.item
+            }
+        }
+        compose.waitForIdle()
+        assertEquals("-1", antHit)
+        assertEquals("0", oHit)
+        assertEquals("0", oRightHit)
+    }
+
+    @Test fun oEmmanuelApse() = openOEmmanuel(ThemeChoice.APSE, "apse")
+    @Test fun oEmmanuelNave() = openOEmmanuel(ThemeChoice.NAVE, "nave")
 }

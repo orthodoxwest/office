@@ -1711,19 +1711,26 @@ test("Great O Antiphons illuminate O, open by touch and keyboard, reveal ERO CRA
   await page.setViewportSize({ width: 390, height: 844 });
   const note = page.locator("#gloss-note");
 
-  // 23 December (O Emmanuel) in both themes: touch, keyboard, gold initials, italic phrase, and screen-reader spelling.
+  // 23 December (O Emmanuel) in both themes: touch, keyboard, AA gold contrast, unbroken titles, and screen-reader spelling.
   for (const theme of ["light", "dark"]) {
     await openDatedPage(page, "/vespers/2026-12-23", theme);
     const initials = page.locator(".antiphon .o-initial");
     await expect(initials).toHaveCount(2);
+    const fullAntiphon = page.locator(".antiphon").filter({ hasText: "our King and Lawgiver" });
     const fullInitial = initials.last();
+    const antLabel = fullAntiphon.locator("em.gloss-quiet");
     await expect(fullInitial).toHaveText("O");
     await expect(fullInitial).toHaveAttribute("role", "button");
     await expect(fullInitial).toHaveAttribute("tabindex", "0");
     await expect(fullInitial).toHaveAttribute("aria-expanded", "false");
     await expect(fullInitial).toHaveAttribute("aria-controls", "gloss-note");
+    await expect(fullInitial).toHaveAttribute("aria-describedby", "o-initial-hint");
+    await expect(page.locator("#o-initial-hint")).toHaveText("Great Antiphon note");
+    // Adjacent Ant. remains non-tabbable while still tappable.
+    await expect(antLabel).not.toHaveAttribute("tabindex");
+    await expect(antLabel).not.toHaveAttribute("role");
     // English text and pointing stay intact.
-    await expect(page.locator(".antiphon").filter({ hasText: "our King and Lawgiver" })).toContainText("O Emmanuel,");
+    await expect(fullAntiphon).toContainText("O Emmanuel,");
 
     // Keyboard access: Enter opens, Escape closes and returns focus, Space opens.
     await fullInitial.scrollIntoViewIfNeeded();
@@ -1732,17 +1739,35 @@ test("Great O Antiphons illuminate O, open by touch and keyboard, reveal ERO CRA
     await expect(fullInitial).toHaveAttribute("aria-expanded", "true");
     await expect(note).not.toHaveClass(/closed/);
     await expect(note.locator(".gloss-title")).toHaveText("O Emmanuel");
+    await expect(note.locator(".gloss-acrostic")).toHaveAttribute("aria-hidden", "true");
+    await expect(note.locator(".gloss-answer")).toHaveAttribute("aria-hidden", "true");
     const letters = await note.locator(".gloss-acrostic-initial").allTextContents();
     expect(letters.join("")).toBe("EROCRAS");
     await expect(note.locator(".gloss-answer em")).toHaveText("Ero cras");
     await expect(note.locator(".gloss-answer")).toContainText("“Tomorrow I shall come.”");
     await expect(note.locator(".sr-only")).toContainText("E, R, O. C, R, A, S");
+    // Multi-word titles stay unbroken on one line and no line starts with a middot.
+    const wrapping = await note.locator(".gloss-acrostic").evaluate(el => {
+      const titles = [...el.querySelectorAll(".gloss-acrostic-title")];
+      const splitTitles = titles.filter(item => item.getClientRects().length > 1).map(item => item.textContent);
+      const dots = [...el.querySelectorAll(".gloss-acrostic-dot")];
+      const leadingDots = dots.filter(dot => {
+        const prev = dot.previousElementSibling;
+        if (!prev) return true;
+        const dr = dot.getBoundingClientRect();
+        const pr = prev.getBoundingClientRect();
+        return dr.top >= pr.bottom - 1;
+      }).length;
+      return { splitTitles, leadingDots };
+    });
+    expect(wrapping.splitTitles, `${theme}: no split Latin title`).toEqual([]);
+    expect(wrapping.leadingDots, `${theme}: no orphaned leading middot`).toBe(0);
     // The note opens clear of the O and inside the viewport.
     const [t, n] = [await fullInitial.boundingBox(), await note.boundingBox()];
     expect(n.y + n.height <= t.y || n.y >= t.y + t.height, `${theme}: clear of O`).toBe(true);
     expect(n.x).toBeGreaterThanOrEqual(0);
     expect(n.x + n.width).toBeLessThanOrEqual(390);
-    // Small lettering needs the ordo's higher-contrast gold on the light surface.
+    // Small lettering uses --today-ink and passes WCAG 2.1 AA (>= 4.5:1) on --surface.
     const colors = await page.evaluate(() => {
       const gold = getComputedStyle(document.documentElement).getPropertyValue("--gold").trim();
       const probe = document.createElement("span");
@@ -1752,14 +1777,30 @@ test("Great O Antiphons illuminate O, open by touch and keyboard, reveal ERO CRA
       probe.style.color = "var(--today-ink)";
       const small = getComputedStyle(probe).color;
       probe.remove();
+      const lum = (rgb) => {
+        const [r, g, b] = rgb.match(/\d+/g).map(v => {
+          const c = Number(v) / 255;
+          return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const o = document.querySelector(".o-initial");
+      const fg = getComputedStyle(document.querySelector(".gloss-acrostic-initial")).color;
+      const bg = getComputedStyle(document.getElementById("gloss-note")).backgroundColor;
+      const [l1, l2] = [lum(fg), lum(bg)].sort((a, b) => b - a);
+      const scale = parseFloat(getComputedStyle(o).getPropertyValue("--o-scale")) || 1;
       return {
         want, small,
-        oColor: getComputedStyle(document.querySelector(".o-initial")).color,
-        acrosticColor: getComputedStyle(document.querySelector(".gloss-acrostic-initial")).color,
+        oColor: getComputedStyle(o).color,
+        acrosticColor: fg,
+        contrast: (l1 + 0.05) / (l2 + 0.05),
+        touchWidth: parseFloat(getComputedStyle(o, "::before").width) * scale,
       };
     });
     expect(colors.oColor, `${theme}: O uses --gold`).toBe(colors.want);
     expect(colors.acrosticColor, `${theme}: small gold initials`).toBe(colors.small);
+    expect(colors.contrast, `${theme}: acrostic initials pass WCAG AA`).toBeGreaterThanOrEqual(4.5);
+    expect(colors.touchWidth, `${theme}: coarse touch target >= 44px`).toBeGreaterThanOrEqual(43.5);
 
     await page.keyboard.press("Escape");
     await expect(note).toHaveClass(/closed/);
@@ -1774,13 +1815,28 @@ test("Great O Antiphons illuminate O, open by touch and keyboard, reveal ERO CRA
     await page.touchscreen.tap(oBox.x + oBox.width / 2, oBox.y + oBox.height / 2);
     await expect(note).not.toHaveClass(/closed/);
     await expect(note.locator(".gloss-title")).toHaveText("O Emmanuel");
-    const antBox = await page.locator(".antiphon", { hasText: "our King and Lawgiver" }).locator("em.gloss-quiet").boundingBox();
+    const antBox = await antLabel.boundingBox();
     await page.touchscreen.tap(antBox.x + antBox.width / 2, antBox.y + antBox.height / 2);
     await expect(note).not.toHaveClass(/closed/);
     await expect(note.locator(".gloss-title")).toHaveText("Antiphon");
     await expect(note.locator(".gloss-acrostic")).toHaveCount(0);
     await page.keyboard.press("Escape");
     await expect(note).toHaveClass(/closed/);
+
+    // Print hides the note and clears the underline even if a quiet gloss is still marked open.
+    await page.emulateMedia({ media: "print" });
+    const printed = await fullInitial.evaluate(el => {
+      el.classList.add("gloss-out");
+      const out = {
+        decoration: getComputedStyle(el).textDecorationLine,
+        noteDisplay: getComputedStyle(document.getElementById("gloss-note")).display,
+      };
+      el.classList.remove("gloss-out");
+      return out;
+    });
+    expect(printed.decoration, `${theme}: print clears underline`).toBe("none");
+    expect(printed.noteDisplay, `${theme}: print hides note`).toBe("none");
+    await page.emulateMedia({ media: "screen" });
   }
 
   // 17 December (O Sapientia): reveals the Latin invocation without spoiling ERO CRAS.

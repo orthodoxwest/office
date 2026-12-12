@@ -515,7 +515,7 @@ struct NoteCard: View {
             if let acrostic {
                 VStack(spacing: m.px(9.6)) {
                     Text(acrosticTitles(acrostic))
-                        .lineSpacing(4 * m.type)
+                        .lineSpacing(6 * m.type)
                         .fixedSize(horizontal: false, vertical: true)
                     Text(acrosticAnswer(acrostic))
                         .lineSpacing(3 * m.type)
@@ -543,7 +543,7 @@ struct NoteCard: View {
             if idx == 3 || idx == 5 {
                 out += AttributedString("\n")
             } else if idx > 0 {
-                var sep = AttributedString(" · ")
+                var sep = AttributedString("\u{00A0}· ")
                 sep.swiftUI.font = bodyFont
                 sep.swiftUI.foregroundColor = p.muted
                 out += sep

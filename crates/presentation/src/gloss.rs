@@ -833,10 +833,10 @@ mod tests {
         for (day, latin, english) in expected {
             let section = format!("[magnificat-antiphon-december-{day}]");
             let (_, after) = advent.split_once(&section).unwrap_or_else(|| panic!("missing {section}"));
-            let mut lines = after.lines().skip(1);
-            let source_line = lines.next().expect("source comment");
+            let section_lines: Vec<&str> = after.lines().skip(1).take_while(|l| !l.trim_start().starts_with('[')).collect();
+            let source_line = section_lines.iter().find(|l| l.trim_start().starts_with("# SOURCE:")).expect("source comment");
             assert!(source_line.to_lowercase().contains(&latin.to_lowercase()), "{section}: {source_line}");
-            let body = lines.next().expect("antiphon body");
+            let body = section_lines.iter().find(|l| !l.trim().is_empty() && !l.trim_start().starts_with('#')).expect("antiphon body");
             assert!(body.starts_with(english), "{section}: {body}");
 
             let key = format!("seasonal/advent/magnificat-antiphon-december-{day}");
