@@ -84,7 +84,7 @@ class GlossScreenshotTest {
         assertEquals("O Emmanuel", gloss.title)
         val acrostic = gloss.acrostic!!
         assertEquals("Ero cras", acrostic.phrase)
-        assert(acrostic.spoken.contains("E, R, O, C, R, A, S")) { "missing spelled acrostic: ${acrostic.spoken}" }
+        assert(acrostic.spoken.contains("E, R, O. C, R, A, S")) { "missing spelled acrostic: ${acrostic.spoken}" }
 
         // On 18 December 2026, O Virgin of Virgins is not a Great O Antiphon and stays plain.
         val dec18 = Office.core.compose("vespers", 2026, 12, 18, "private")
@@ -109,7 +109,7 @@ class GlossScreenshotTest {
         compose.waitForIdle()
         compose.onNode(antiphon).performCustomAccessibilityActionWithLabel("Explain “O Emmanuel”")
         compose.waitForIdle()
-        compose.onNode(hasContentDescription("E, R, O, C, R, A, S", substring = true)).assertExists()
+        compose.onNode(hasContentDescription("${gloss.title}. ${gloss.note} ${acrostic.spoken}")).assertExists()
         captureScreenRoboImage("build/screenshots/gloss-o-emmanuel-apse-open.png")
     }
 }

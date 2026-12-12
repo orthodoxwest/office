@@ -1675,6 +1675,31 @@ test("the note fades on Tempo's settle for a word and a mark alike, and cuts und
   expect(looks[1], "the same card for a word and a mark").toEqual(looks[0]);
 });
 
+test("the Great O keeps the prayer's measure and the whole answer fits in landscape", { tag: "@webkit" }, async ({ page }) => {
+  await page.setViewportSize({ width: 568, height: 320 });
+  await openDatedPage(page, "/vespers/2026-12-23");
+  const initial = page.locator(".antiphon .o-initial").last();
+  // Measure the word after the O against the same text without illumination.
+  const shift = await initial.evaluate(o => {
+    const range = document.createRange();
+    range.setStart(o.nextSibling, 1);
+    range.setEnd(o.nextSibling, 2);
+    const lit = range.getBoundingClientRect();
+    o.classList.remove("o-initial");
+    const plain = range.getBoundingClientRect();
+    o.classList.add("o-initial");
+    return Math.hypot(lit.x - plain.x, lit.y - plain.y);
+  });
+  expect(shift).toBeLessThan(0.5);
+  await initial.evaluate(o => o.scrollIntoView({ block: "center", behavior: "instant" }));
+  await initial.tap();
+  await expect(page.locator(".gloss-answer")).toBeInViewport({ ratio: 1 });
+  await expect(initial).toBeInViewport({ ratio: 1 });
+  await expect(page.locator(".gloss-acrostic-title")).toHaveText([
+    "Emmanuel", "Rex Gentium", "Oriens", "Clavis David", "Radix Jesse", "Adonai", "Sapientia",
+  ]);
+});
+
 test("Great O Antiphons illuminate O, open by touch and keyboard, reveal ERO CRAS on 23 Dec, and leave ordinary O antiphons unchanged", { tag: "@webkit" }, async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const note = page.locator("#gloss-note");
@@ -1704,28 +1729,30 @@ test("Great O Antiphons illuminate O, open by touch and keyboard, reveal ERO CRA
     expect(letters.join("")).toBe("EROCRAS");
     await expect(note.locator(".gloss-answer em")).toHaveText("Ero cras");
     await expect(note.locator(".gloss-answer")).toContainText("“Tomorrow I shall be there.”");
-    await expect(note.locator(".sr-only")).toContainText("E, R, O, C, R, A, S");
+    await expect(note.locator(".sr-only")).toContainText("E, R, O. C, R, A, S");
     // The note opens clear of the O and inside the viewport.
     const [t, n] = [await fullInitial.boundingBox(), await note.boundingBox()];
     expect(n.y + n.height <= t.y || n.y >= t.y + t.height, `${theme}: clear of O`).toBe(true);
     expect(n.x).toBeGreaterThanOrEqual(0);
     expect(n.x + n.width).toBeLessThanOrEqual(390);
-    // Warm gold pigment on O and acrostic initials matches --gold.
+    // Small lettering needs the ordo's higher-contrast gold on the light surface.
     const colors = await page.evaluate(() => {
       const gold = getComputedStyle(document.documentElement).getPropertyValue("--gold").trim();
       const probe = document.createElement("span");
       probe.style.color = gold;
       document.body.appendChild(probe);
       const want = getComputedStyle(probe).color;
+      probe.style.color = "var(--today-ink)";
+      const small = getComputedStyle(probe).color;
       probe.remove();
       return {
-        want,
+        want, small,
         oColor: getComputedStyle(document.querySelector(".o-initial")).color,
         acrosticColor: getComputedStyle(document.querySelector(".gloss-acrostic-initial")).color,
       };
     });
     expect(colors.oColor, `${theme}: O uses --gold`).toBe(colors.want);
-    expect(colors.acrosticColor, `${theme}: acrostic initials use --gold`).toBe(colors.want);
+    expect(colors.acrosticColor, `${theme}: small gold initials`).toBe(colors.small);
 
     await page.keyboard.press("Escape");
     await expect(note).toHaveClass(/closed/);

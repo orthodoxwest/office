@@ -22,7 +22,7 @@ pub const ERO_CRAS: Acrostic = Acrostic {
     titles: &["Emmanuel", "Rex Gentium", "Oriens", "Clavis David", "Radix Jesse", "Adonai", "Sapientia"],
     phrase: "Ero cras",
     translation: "“Tomorrow I shall be there.”",
-    spoken: "Emmanuel, Rex Gentium, Oriens, Clavis David, Radix Jesse, Adonai, Sapientia. Their initials spell E, R, O, C, R, A, S: Ero cras — “Tomorrow I shall be there.”",
+    spoken: "Emmanuel, Rex Gentium, Oriens, Clavis David, Radix Jesse, Adonai, Sapientia. E, R, O. C, R, A, S. Ero cras — “Tomorrow I shall be there.”",
 };
 
 /// A rubric term and the note that explains it.
@@ -335,28 +335,25 @@ pub const MARIAN_SALVE_GLOSS: Gloss = Gloss::plain(
 /// The seven Great “O” Antiphons of Advent, sung at Vespers from 17 to 23 December.
 /// Each reveals the Latin invocation behind the English opening; at O Emmanuel (23 December),
 /// the note sets the seven titles in reverse order to reveal the *Ero cras* acrostic.
-pub const GREAT_O_SAPIENTIA_GLOSS: Gloss =
-    Gloss::plain("O", "O Sapientia", "The Latin invocation for 17 December—first of the seven Great Antiphons of Advent.");
+pub const GREAT_O_SAPIENTIA_GLOSS: Gloss = Gloss::plain("O", "O Sapientia", "“O Wisdom” — the first of Advent’s seven Great Antiphons.");
 
-pub const GREAT_O_ADONAI_GLOSS: Gloss =
-    Gloss::plain("O", "O Adonai", "The Latin invocation for 18 December—second of the seven Great Antiphons of Advent.");
+pub const GREAT_O_ADONAI_GLOSS: Gloss = Gloss::plain("O", "O Adonai", "“O Lord” — the second of Advent’s seven Great Antiphons.");
 
 pub const GREAT_O_RADIX_GLOSS: Gloss =
-    Gloss::plain("O", "O Radix Jesse", "The Latin invocation for 19 December—third of the seven Great Antiphons of Advent.");
+    Gloss::plain("O", "O Radix Jesse", "“O Root of Jesse” — the third of Advent’s seven Great Antiphons.");
 
 pub const GREAT_O_CLAVIS_GLOSS: Gloss =
-    Gloss::plain("O", "O Clavis David", "The Latin invocation for 20 December—fourth of the seven Great Antiphons of Advent.");
+    Gloss::plain("O", "O Clavis David", "“O Key of David” — the fourth of Advent’s seven Great Antiphons.");
 
-pub const GREAT_O_ORIENS_GLOSS: Gloss =
-    Gloss::plain("O", "O Oriens", "The Latin invocation for 21 December—fifth of the seven Great Antiphons of Advent.");
+pub const GREAT_O_ORIENS_GLOSS: Gloss = Gloss::plain("O", "O Oriens", "“O Day-spring” — the fifth of Advent’s seven Great Antiphons.");
 
 pub const GREAT_O_REX_GLOSS: Gloss =
-    Gloss::plain("O", "O Rex Gentium", "The Latin invocation for 22 December—sixth of the seven Great Antiphons of Advent.");
+    Gloss::plain("O", "O Rex Gentium", "“O King of Nations” — the sixth of Advent’s seven Great Antiphons.");
 
 pub const GREAT_O_EMMANUEL_GLOSS: Gloss = Gloss {
     term: "O",
     title: "O Emmanuel",
-    note: "The seventh and last Great Antiphon of Advent (23 December). Read backward, the seven Latin titles answer the week’s petitions:",
+    note: "For seven evenings we pray, “Come.” From last to first, the initials of Christ’s Latin titles spell his answer.",
     acrostic: Some(&ERO_CRAS),
 };
 
@@ -853,7 +850,7 @@ mod tests {
                 assert_eq!(acrostic.phrase.replace(' ', "").to_uppercase(), initials);
                 let reverse_titles: Vec<&str> = expected.iter().rev().map(|(_, l, _)| l.strip_prefix("O ").unwrap()).collect();
                 assert_eq!(acrostic.titles, reverse_titles.as_slice());
-                assert!(acrostic.spoken.contains("E, R, O, C, R, A, S"));
+                assert!(acrostic.spoken.contains("E, R, O. C, R, A, S"));
                 assert!(acrostic.spoken.contains(acrostic.phrase));
                 assert!(acrostic.spoken.contains(acrostic.translation));
             } else {

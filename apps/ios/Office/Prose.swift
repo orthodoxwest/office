@@ -300,6 +300,7 @@ final class ProseLayout: NSObject, NSLayoutManagerDelegate {
     struct GlossTerm {
         let note: GlossNote
         let color: UIColor
+        let illuminatedInk: UIColor?
         let rects: [CGRect]
     }
 
@@ -314,7 +315,8 @@ final class ProseLayout: NSObject, NSLayoutManagerDelegate {
             manager.enumerateEnclosingRects(forGlyphRange: glyphs, withinSelectedGlyphRange: NSRange(location: NSNotFound, length: 0), in: container) { r, _ in
                 rects.append(r.offsetBy(dx: 0, dy: self.top))
             }
-            out.append(GlossTerm(note: note, color: color, rects: rects))
+            let ink = storage.attribute(.illuminatedInk, at: range.location, effectiveRange: nil) as? UIColor
+            out.append(GlossTerm(note: note, color: color, illuminatedInk: ink, rects: rects))
         }
         return out
     }()
@@ -328,6 +330,12 @@ final class ProseLayout: NSObject, NSLayoutManagerDelegate {
         // (`Ant.`, `(63)`, `Chapter`, `Preces`, `Suffrage`) carry no underline at rest.
         let rise = spec.font.pointSize * 0.24
         for (i, term) in glossTerms.enumerated() {
+            if let ink = term.illuminatedInk, let r = term.rects.first {
+                let font = spec.font.withSize(spec.font.pointSize * CGFloat(illuminatedInitialSize()))
+                let width = ("O" as NSString).size(withAttributes: [.font: font]).width
+                let origin = CGPoint(x: r.midX - width / 2, y: r.minY + baseline)
+                ProseLayout.paint("O", font, at: origin, color: ink, in: ctx)
+            }
             if term.note.quiet { continue }
             ctx.setFillColor(term.color.withAlphaComponent(i == openGloss ? 1 : 0.4).cgColor)
             for r in term.rects {
@@ -416,7 +424,7 @@ final class ProseView: UIView, UIGestureRecognizerDelegate {
     /// The glossed term under `point`, with a finger's slop about one word of rubric type.
     /// When two terms sit side by side (e.g. `Ant.` and a Great Antiphon's illuminated `O`),
     /// picks the term whose uninflated box is nearest `point`.
-    private func gloss(at point: CGPoint) -> (Int, CGRect)? {
+    func gloss(at point: CGPoint) -> (Int, CGRect)? {
         guard let spec else { return nil }
         var best: (index: Int, rect: CGRect, dist: CGFloat)?
         for (i, term) in layout(spec, width: bounds.width).glossTerms.enumerated() {

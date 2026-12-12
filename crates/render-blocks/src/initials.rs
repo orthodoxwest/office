@@ -29,7 +29,7 @@ pub const RAISED_GAP: f32 = 0.035;
 
 /// The size of a small inline illuminated initial (Great O Antiphons, `.o-initial`), in ems of
 /// the text, seated on its line's baseline without inflating line height.
-pub const ILLUMINATED_INITIAL_SIZE: f32 = 1.48;
+pub const ILLUMINATED_INITIAL_SIZE: f32 = 1.30;
 
 /// One capital's fit. `gap`, `hang` and `depth` are in the declared initial's em ([`PROFILE_EM`]);
 /// `tuck` and `raised_tuck` in the text's.
@@ -126,7 +126,7 @@ mod tests {
         assert_eq!(value("margin: 0"), RAISED_GAP);
         // The small illuminated initial's size, from the web's `.o-initial` rule.
         let rule = css.split("\n.o-initial {").nth(1).expect(".o-initial rule").split('}').next().unwrap();
-        let size: f32 = rule.split("font-size:").nth(1).unwrap().split("em").next().unwrap().trim().parse().unwrap();
+        let size: f32 = rule.split("--o-scale:").nth(1).unwrap().split(';').next().unwrap().trim().parse().unwrap();
         assert_eq!(size, ILLUMINATED_INITIAL_SIZE);
     }
 }

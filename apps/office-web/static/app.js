@@ -91,7 +91,9 @@ document.documentElement.classList.add("js");
   var body = document.createElement("p");
   var extra = document.createElement("div");
   extra.hidden = true;
-  note.append(title, body, extra);
+  var content = document.createElement("div");
+  content.append(title, body, extra);
+  note.append(content);
   document.body.append(note);
   var open = null;
   var openScrollY = 0;
@@ -125,6 +127,15 @@ document.documentElement.classList.add("js");
     note.style.left = left + window.scrollX + "px";
     note.style.top = (below ? r.bottom + 10 : r.top - h - 10) + window.scrollY + "px";
     note.style.setProperty("--gloss-arrow", Math.max(14, Math.min(mid - left, w - 14)) + "px");
+    // In landscape the acrostic may fit on neither side. Bring its answer
+    // into view with the O, without counting that move as reading on.
+    if (!extra.hidden && below) {
+      var overflow = Math.ceil(note.getBoundingClientRect().bottom + margin - window.innerHeight);
+      if (overflow > 0) {
+        window.scrollBy({ top: overflow, behavior: "instant" });
+        openScrollY = window.scrollY;
+      }
+    }
   }
 
   // The settle's way out, as style.css times it (nothing under reduced motion).
@@ -184,7 +195,10 @@ document.documentElement.classList.add("js");
         acrostic.setAttribute("aria-hidden", "true");
         acrostic.setAttribute("lang", "la");
         term.dataset.glossAcrostic.split("|").forEach(function (word, idx) {
-          if (idx > 0) {
+          // The three initials of ERO, then CRAS in two pairs.
+          if (idx === 3 || idx === 5) {
+            acrostic.appendChild(document.createElement("br"));
+          } else if (idx > 0) {
             var sep = document.createElement("span");
             sep.className = "gloss-acrostic-dot";
             sep.textContent = " · ";
@@ -193,8 +207,10 @@ document.documentElement.classList.add("js");
           var initial = document.createElement("span");
           initial.className = "gloss-acrostic-initial";
           initial.textContent = word.slice(0, 1);
-          acrostic.appendChild(initial);
-          acrostic.appendChild(document.createTextNode(word.slice(1)));
+          var invocation = document.createElement("span");
+          invocation.className = "gloss-acrostic-title";
+          invocation.append(initial, word.slice(1));
+          acrostic.appendChild(invocation);
         });
         var answer = document.createElement("p");
         answer.className = "gloss-answer";

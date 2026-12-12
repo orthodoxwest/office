@@ -47,6 +47,7 @@ extension NSAttributedString.Key {
     static let posture = NSAttributedString.Key("org.orthodoxwest.office.posture")
     /// Marks a glossed rubric term's run ("secretly") with its note, as the web's `.gloss-term`.
     static let gloss = NSAttributedString.Key("org.orthodoxwest.office.gloss")
+    static let illuminatedInk = NSAttributedString.Key("org.orthodoxwest.office.illuminatedInk")
 }
 
 /// A rubric term's note (presentation::gloss), carried on its run; equal by its words, so a
@@ -130,18 +131,9 @@ func runs(_ block: BlockView, _ style: TextStyle, color: Color, _ p: Palette, _ 
             a[.kern] = 0.02 * size * 0.774
             a[.foregroundColor] = UIColor(p.muted)
         case .illuminatedInitial:
-            // Great “O” Antiphons of Advent (17–23 December): small illuminated opening O in warm
-            // gold, seated on the baseline with the painted caps' brush-edge shadow (`.o-initial`).
-            let paint = UIColor(p.gold)
-            let shadow = NSShadow()
-            shadow.shadowOffset = CGSize(width: 0, height: 1)
-            shadow.shadowBlurRadius = 0
-            shadow.shadowColor = paint.withAlphaComponent(0.3)
-            let initSize = size * CGFloat(illuminatedInitialSize())
-            a[.font] = garamond(initSize)
-            a[.foregroundColor] = paint
-            a[.shadow] = shadow
-            a[.kern] = 0.03 * initSize
+            // Keep the ordinary advance. ProseLayout paints the larger O over it.
+            a[.foregroundColor] = UIColor.clear
+            a[.illuminatedInk] = UIColor(p.gold)
         }
         if let gloss = run.gloss { a[.gloss] = GlossNote(gloss) }
         out.append(NSAttributedString(string: run.text, attributes: a))
@@ -493,6 +485,21 @@ struct NoteCard: View {
     @Environment(\.metrics) private var m
 
     var body: some View {
+        Group {
+            if acrostic != nil {
+                ViewThatFits(in: .vertical) {
+                    content.fixedSize(horizontal: false, vertical: true)
+                    ScrollView { content }
+                }
+            } else {
+                content
+            }
+        }
+        .presentationCompactAdaptation(.popover)
+        .presentationBackground(p.surface)
+    }
+
+    private var content: some View {
         VStack(alignment: .leading, spacing: m.px(3.2)) {
             if !title.isEmpty {
                 Text(title)
@@ -506,7 +513,7 @@ struct NoteCard: View {
                 .foregroundStyle(p.text)
                 .fixedSize(horizontal: title.isEmpty, vertical: true)
             if let acrostic {
-                VStack(alignment: .leading, spacing: m.px(6.72)) {
+                VStack(spacing: m.px(9.6)) {
                     Text(acrosticTitles(acrostic))
                         .lineSpacing(4 * m.type)
                         .fixedSize(horizontal: false, vertical: true)
@@ -514,7 +521,9 @@ struct NoteCard: View {
                         .lineSpacing(3 * m.type)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                .padding(.top, m.px(4.8))
+                .frame(maxWidth: .infinity)
+                .multilineTextAlignment(.center)
+                .padding(.top, m.px(6.4))
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(acrostic.spoken)
             }
@@ -523,8 +532,6 @@ struct NoteCard: View {
         .padding(.top, m.px(11.2))
         .padding(.bottom, m.px(12.8))
         .frame(width: title.isEmpty ? nil : m.px(304), alignment: .leading)
-        .presentationCompactAdaptation(.popover)
-        .presentationBackground(p.surface)
         .accessibilityElement(children: .combine)
     }
 
@@ -533,7 +540,9 @@ struct NoteCard: View {
         let bodyFont = Font(garamond(15.2 * m.type))
         let initialFont = Font(garamond(15.2 * 1.15 * m.type))
         for (idx, word) in acrostic.titles.enumerated() {
-            if idx > 0 {
+            if idx == 3 || idx == 5 {
+                out += AttributedString("\n")
+            } else if idx > 0 {
                 var sep = AttributedString(" · ")
                 sep.swiftUI.font = bodyFont
                 sep.swiftUI.foregroundColor = p.muted
@@ -542,9 +551,9 @@ struct NoteCard: View {
             guard let first = word.first else { continue }
             var lead = AttributedString(String(first))
             lead.swiftUI.font = initialFont
-            lead.swiftUI.foregroundColor = p.gold
+            lead.swiftUI.foregroundColor = p.dark ? p.gold : Color(hex: 0x76561A)
             out += lead
-            var rest = AttributedString(String(word.dropFirst()))
+            var rest = AttributedString(String(word.dropFirst()).replacingOccurrences(of: " ", with: "\u{00A0}"))
             rest.swiftUI.font = bodyFont
             rest.swiftUI.foregroundColor = p.text
             out += rest

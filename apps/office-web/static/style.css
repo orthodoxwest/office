@@ -3010,10 +3010,10 @@ body.season-passiontide .hour-end-mark::after {
     height: auto;
     transform: none;
   }
-  /* A single-letter illuminated O needs wider horizontal reach without crossing
-     Ant.'s letters to its left (Ant. has a 0.3rem right margin). */
+  /* The initial's scale also enlarges this target. Leave Ant. clear. */
   .js .o-initial.gloss-quiet::before {
-    inset: 50% -0.6rem auto -0.15rem;
+    inset: 50% -0.4rem auto -0.1rem;
+    height: calc(var(--touch-target) / var(--o-scale));
   }
 }
 
@@ -3115,13 +3115,26 @@ body.season-passiontide .hour-end-mark::after {
   margin: 0;
 }
 
+/* At high zoom, allow the reader to scroll the card without dismissing it. */
+.gloss-note:not(.closed) > div:has(.gloss-acrostic) {
+  max-height: calc(100dvh - 6rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
 .gloss-note .gloss-acrostic {
-  margin-top: 0.5rem;
+  margin-top: 0.6rem;
   line-height: 1.55;
+  text-align: center;
+}
+
+.gloss-acrostic-title {
+  white-space: nowrap;
 }
 
 .gloss-acrostic-initial {
-  color: var(--gold);
+  /* Like the ordo's Today, small letters need the darker gold on plaster. */
+  color: var(--today-ink);
   font-size: 1.15em;
   line-height: 0;
 }
@@ -3131,7 +3144,9 @@ body.season-passiontide .hour-end-mark::after {
 }
 
 .gloss-note .gloss-answer {
-  margin-top: 0.42rem;
+  margin-top: 0.6rem;
+  text-align: center;
+  text-wrap: balance;
 }
 
 /* Forced colours paint every word in one ink, so the silent words keep the
@@ -3209,17 +3224,18 @@ body.season-passiontide .hour-end-mark::after {
   margin-right: 0.3rem;
 }
 
-/* Great “O” Antiphons of Advent (17–23 December): a small illuminated initial
-   on the opening O, seated on the baseline in warm gold (--gold) so line
-   height, pointing and wraps stay untouched and the letter catches a faint
-   glint distinct from Ant. on both Nave and Apse. Sized to match
-   render_blocks::initials::ILLUMINATED_INITIAL_SIZE. */
+/* Lay out the ordinary O, then enlarge its ink into the spaces on either
+   side. More room lies toward Ant. EB Garamond's baseline is about 80%
+   down a 1em line. Keep the scale in step with ILLUMINATED_INITIAL_SIZE. */
 .o-initial {
-  font-size: 1.48em;
-  line-height: 0;
+  --o-scale: 1.3;
+  display: inline-block;
+  text-indent: 0;
+  line-height: 1;
+  transform-origin: 65% 80%;
+  transform: scale(var(--o-scale));
   color: var(--gold);
   text-shadow: 0 1px 0 color-mix(in srgb, var(--gold) 30%, transparent);
-  margin-right: 0.03em;
 }
 
 .o-initial.gloss-out {

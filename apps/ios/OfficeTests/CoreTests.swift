@@ -195,6 +195,7 @@ final class CoreTests: XCTestCase {
     /// Great O Antiphons (17–23 Dec, commemorations included) illuminate their opening O, carry
     /// their Latin invocation as a quiet gloss alongside Ant., and reveal ERO CRAS at O Emmanuel;
     /// an ordinary antiphon beginning with O (O Virgin of Virgins, 18 Dec) stays unchanged.
+    @MainActor
     func testGreatOAntiphonsIlluminateAndRevealEroCras() throws {
         let core = try Office.core.get()
         let dec23 = try core.compose(hour: "vespers", year: 2026, month: 12, day: 23, form: "private").sections.flatMap(\.blocks)
@@ -203,7 +204,7 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(lead.text, "O")
         XCTAssertEqual(lead.gloss?.title, "O Emmanuel")
         XCTAssertEqual(lead.gloss?.acrostic?.phrase, "Ero cras")
-        XCTAssertTrue(lead.gloss?.acrostic?.spoken.contains("E, R, O, C, R, A, S") == true)
+        XCTAssertTrue(lead.gloss?.acrostic?.spoken.contains("E, R, O. C, R, A, S") == true)
         XCTAssertTrue(spoken(emmanuel).hasPrefix("Antiphon. O Emmanuel, our King"))
 
         let layout = ProseLayout(spec: proseSpec(emmanuel, .apse, .of(.apse, season: "quiet"), Metrics()), width: 358)
@@ -211,7 +212,15 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(layout.glossTerms[0].note.title, "Antiphon")
         XCTAssertEqual(layout.glossTerms[1].note.title, "O Emmanuel")
         XCTAssertNotNil(layout.glossTerms[1].note.acrostic)
-        XCTAssertFalse(layout.glossTerms[1].rects.isEmpty)
+        XCTAssertNotNil(layout.glossTerms[1].illuminatedInk)
+        let marker = try XCTUnwrap(layout.glossTerms[0].rects.first)
+        let letter = try XCTUnwrap(layout.glossTerms[1].rects.first)
+        let view = ProseView(frame: CGRect(x: 0, y: 0, width: 358, height: layout.height))
+        view.spec = layout.spec
+        view.updateGlossActions()
+        XCTAssertEqual(view.accessibilityCustomActions?.map { $0.name }, ["Explain “Antiphon”", "Explain “O Emmanuel”"])
+        XCTAssertEqual(view.gloss(at: CGPoint(x: marker.maxX - 1, y: marker.midY))?.0, 0)
+        XCTAssertEqual(view.gloss(at: CGPoint(x: letter.minX + 1, y: letter.midY))?.0, 1)
 
         // Commemoration on 20 December 2026 (I Vespers of St Thomas Apostle): O Clavis David.
         let dec20 = try core.compose(hour: "vespers", year: 2026, month: 12, day: 20, form: "private").sections.flatMap(\.blocks)

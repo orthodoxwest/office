@@ -1036,7 +1036,7 @@ fn great_o_antiphons_expose_illuminated_initial_and_ero_cras() {
                 let a = g.acrostic.as_ref().expect("O Emmanuel acrostic");
                 assert_eq!(a.titles, ["Emmanuel", "Rex Gentium", "Oriens", "Clavis David", "Radix Jesse", "Adonai", "Sapientia"]);
                 assert_eq!(a.phrase, "Ero cras");
-                assert!(a.spoken.contains("E, R, O, C, R, A, S"));
+                assert!(a.spoken.contains("E, R, O. C, R, A, S"));
             } else {
                 assert!(g.acrostic.is_none());
             }

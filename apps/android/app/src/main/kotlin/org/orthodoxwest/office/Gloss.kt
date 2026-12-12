@@ -18,7 +18,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
@@ -61,6 +63,9 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.DpOffset
@@ -77,6 +82,8 @@ import androidx.compose.ui.window.PopupProperties
 import org.orthodoxwest.office.core.AcrosticView
 import org.orthodoxwest.office.core.BlockView
 import org.orthodoxwest.office.core.GlossView
+import org.orthodoxwest.office.core.RunStyle
+import org.orthodoxwest.office.core.illuminatedInitialSize
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -126,6 +133,13 @@ fun GlossedText(text: AnnotatedString, block: BlockView, open: Int?, onOpen: (In
     val terms = text.getStringAnnotations(GLOSS, 0, text.length)
     // Read as a tap lands: the tap handler lives across opens and closes.
     val currentOpen by rememberUpdatedState(open)
+    // Enlarge only the ink, keeping the ordinary O's line breaks and tap box.
+    val initial = if (block.runs.firstOrNull()?.style == RunStyle.ILLUMINATED_INITIAL) {
+        rememberTextMeasurer().measure(
+            "O",
+            style.copy(fontSize = style.fontSize * illuminatedInitialSize(), textAlign = TextAlign.Start, textIndent = null),
+        )
+    } else null
     val rise = with(density) { style.fontSize.toPx() * 0.24f }
     Box(modifier) {
         Text(
@@ -138,6 +152,12 @@ fun GlossedText(text: AnnotatedString, block: BlockView, open: Int?, onOpen: (In
                     for (term in terms) {
                         val index = term.item.toInt()
                         val g = glossAt(block, index) ?: continue
+                        if (index == 0 && initial != null) {
+                            val x = l.getBoundingBox(term.start).center.x - initial.size.width / 2f
+                            val y = l.getLineBaseline(l.getLineForOffset(term.start)) - initial.firstBaseline
+                            drawText(initial, color = p.gold.copy(alpha = 0.3f), topLeft = Offset(x, y + 1.dp.toPx()))
+                            drawText(initial, color = p.gold, topLeft = Offset(x, y))
+                        }
                         if (g.quiet) continue
                         val ink = p.rubric.copy(alpha = if (index == open) 1f else 0.4f)
                         for (r in termRects(l, term.start, term.end)) {
@@ -512,27 +532,35 @@ fun Note(words: NoteWords?, rects: () -> List<Rect>, onDismiss: () -> Unit) {
                         // The surface's edge catching the light just inside the top (`inset 0 1px 0`).
                         .drawBehind { drawRect(p.surfaceEdge, Offset(1.dp.toPx(), 1.dp.toPx()), size.copy(width = size.width - 2.dp.toPx(), height = 1.dp.toPx())) }
                         .padding(start = 14.4.dp, end = 14.4.dp, top = 11.2.dp, bottom = 12.8.dp)
-                        .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
+                        .then(
+                            if (said.acrostic == null) {
+                                Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }
+                            } else {
+                                // A merged content description can suppress the heading and body.
+                                Modifier.verticalScroll(rememberScrollState()).clearAndSetSemantics {
+                                    liveRegion = LiveRegionMode.Polite
+                                    contentDescription = "${said.title}. ${said.note} ${said.acrostic.spoken}"
+                                }
+                            },
+                        ),
                 ) {
                     if (said.title.isNotEmpty()) Text(said.title, style = NoteTitle.copy(color = p.rubric), modifier = Modifier.padding(bottom = 3.2.dp))
                     Text(said.note, style = NoteText.copy(color = p.text))
                     said.acrostic?.let { acrostic ->
-                        Column(
-                            Modifier
-                                .padding(top = 8.dp)
-                                .clearAndSetSemantics { contentDescription = acrostic.spoken },
-                        ) {
+                        Column(Modifier.padding(top = 9.6.dp)) {
                             Text(
                                 buildAnnotatedString {
                                     acrostic.titles.forEachIndexed { idx, title ->
-                                        if (idx > 0) withStyle(SpanStyle(color = p.muted)) { append(" · ") }
+                                        if (idx == 3 || idx == 5) append("\n")
+                                        else if (idx > 0) withStyle(SpanStyle(color = p.muted)) { append(" · ") }
                                         if (title.isNotEmpty()) {
-                                            withStyle(SpanStyle(color = p.gold, fontSize = 1.15.em)) { append(title.substring(0, 1)) }
-                                            append(title.substring(1))
+                                            withStyle(SpanStyle(color = if (p.dark) p.gold else Color(0xFF76561A), fontSize = 1.15.em)) { append(title.substring(0, 1)) }
+                                            append(title.substring(1).replace(' ', '\u00a0'))
                                         }
                                     }
                                 },
-                                style = NoteText.copy(color = p.text, lineHeight = 23.56.sp),
+                                style = NoteText.copy(color = p.text, lineHeight = 23.56.sp, textAlign = TextAlign.Center),
+                                modifier = Modifier.fillMaxWidth(),
                             )
                             Text(
                                 buildAnnotatedString {
@@ -540,8 +568,8 @@ fun Note(words: NoteWords?, rects: () -> List<Rect>, onDismiss: () -> Unit) {
                                     append(" — ")
                                     append(acrostic.translation)
                                 },
-                                style = NoteText.copy(color = p.text),
-                                modifier = Modifier.padding(top = 6.72.dp),
+                                style = NoteText.copy(color = p.text, textAlign = TextAlign.Center),
+                                modifier = Modifier.fillMaxWidth().padding(top = 9.6.dp),
                             )
                         }
                     }
