@@ -210,23 +210,7 @@ jobs:
       - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
-          name: apple-${{ matrix.device }}-morning
-          path: apps/ios/build/listing/${{ matrix.prefix }}-[a-g]*.png
-          if-no-files-found: error
-          retention-days: 7
-
-      - uses: actions/upload-artifact@v7.0.2
-        if: always()
-        with:
-          name: apple-${{ matrix.device }}-home
-          path: apps/ios/build/listing/${{ matrix.prefix }}-h*.png
-          if-no-files-found: error
-          retention-days: 7
-
-      - uses: actions/upload-artifact@v7.0.2
-        if: always()
-        with:
-          name: apple-${{ matrix.device }}-office
-          path: apps/ios/build/listing/${{ matrix.prefix }}-[i-z]*.png
+          name: apple-${{ matrix.device }}-guide
+          path: apps/ios/build/listing/${{ matrix.prefix }}-*.png
           if-no-files-found: error
           retention-days: 7

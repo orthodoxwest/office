@@ -55,7 +55,7 @@ class StoreScreenshotTest {
             core.compose(it.hour, it.date.year, it.date.monthValue, it.date.dayOfMonth, "private", false, chant)
         }
         val ordo = (page as? Page.Ordo)?.let { core.ordoMonth(it.year, it.month) }
-        val course = (page as? Page.Year)?.let { core.ordoCourse(it.year) }
+        val course = if (page is Page.About) core.ordoCourse(2026) else (page as? Page.Year)?.let { core.ordoCourse(it.year) }
         val feast = (page as? Page.Feast)?.let { core.feastPage(it.id, today.toCivil()) }
         val reminders = ReminderStore(ApplicationProvider.getApplicationContext()).load().copy(on = true)
         compose.setContent {
@@ -82,7 +82,7 @@ class StoreScreenshotTest {
         list.performScrollToNode(heading)
         compose.waitForIdle()
         val top = compose.onNode(heading).fetchSemanticsNode().boundsInRoot.top
-        val margin = compose.onRoot().fetchSemanticsNode().size.height * 0.06f
+        val margin = compose.onRoot().fetchSemanticsNode().size.height * 0.025f
         list.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, top - margin) }
         compose.waitForIdle()
     }
@@ -94,12 +94,14 @@ class StoreScreenshotTest {
     private fun vespers(device: String) = capture(device, "vespers", Page.Hour(lent, "vespers"))
     private fun chant(device: String) = capture(device, "chant", Page.Hour(lent, "vespers"), chant = true, heading = hasContentDescription("Hymn"))
     private fun complineApse(device: String) = capture(device, "compline-apse", Page.Hour(lent, "compline"), ThemeChoice.APSE, clockHour = 21)
+    private fun about(device: String) = capture(device, "about", Page.About, clockHour = 9)
+    private fun march(device: String) = capture(device, "march", Page.Ordo(2026, 3, 15))
     private fun ordo(device: String) = capture(device, "ordo", Page.Ordo(2026, 3))
     private fun feast(device: String) = capture(device, "feast", Page.Feast("st-benedict"))
     private fun year(device: String) = capture(device, "year", Page.Year(2026))
     private fun reminders(device: String) = capture(device, "reminders", Page.Reminders)
     private fun psalm(device: String) = capture(
-        device, "psalm", Page.Hour(lent, "compline"), clockHour = 21,
+        device, "psalm", Page.Hour(lent, "compline"), ThemeChoice.APSE, clockHour = 21,
         heading = hasContentDescription("Qui habitat in adjutorio", substring = true),
     )
 
@@ -111,6 +113,8 @@ class StoreScreenshotTest {
     @Test fun phoneChant() = chant("phone")
     @Test fun phoneComplineApse() = complineApse("phone")
     @Test fun phoneOrdo() = ordo("phone")
+    @Test fun phoneAbout() = about("phone")
+    @Test fun phoneMarch() = march("phone")
     @Test fun phoneFeast() = feast("phone")
     @Test fun phoneYear() = year("phone")
     @Test fun phoneReminders() = reminders("phone")
@@ -124,6 +128,8 @@ class StoreScreenshotTest {
     @Test @Config(qualifiers = TABLET7) fun tablet7Chant() = chant("tablet7")
     @Test @Config(qualifiers = TABLET7) fun tablet7ComplineApse() = complineApse("tablet7")
     @Test @Config(qualifiers = TABLET7) fun tablet7Ordo() = ordo("tablet7")
+    @Test @Config(qualifiers = TABLET7) fun tablet7About() = about("tablet7")
+    @Test @Config(qualifiers = TABLET7) fun tablet7March() = march("tablet7")
     @Test @Config(qualifiers = TABLET7) fun tablet7Feast() = feast("tablet7")
     @Test @Config(qualifiers = TABLET7) fun tablet7Year() = year("tablet7")
     @Test @Config(qualifiers = TABLET7) fun tablet7Reminders() = reminders("tablet7")
@@ -137,12 +143,14 @@ class StoreScreenshotTest {
     @Test @Config(qualifiers = TABLET10) fun tablet10Chant() = chant("tablet10")
     @Test @Config(qualifiers = TABLET10) fun tablet10ComplineApse() = complineApse("tablet10")
     @Test @Config(qualifiers = TABLET10) fun tablet10Ordo() = ordo("tablet10")
+    @Test @Config(qualifiers = TABLET10) fun tablet10About() = about("tablet10")
+    @Test @Config(qualifiers = TABLET10) fun tablet10March() = march("tablet10")
     @Test @Config(qualifiers = TABLET10) fun tablet10Feast() = feast("tablet10")
     @Test @Config(qualifiers = TABLET10) fun tablet10Year() = year("tablet10")
     @Test @Config(qualifiers = TABLET10) fun tablet10Reminders() = reminders("tablet10")
     @Test @Config(qualifiers = TABLET10) fun tablet10Psalm() = psalm("tablet10")
 }
 
-private const val PHONE = "w360dp-h640dp-xxhdpi"
+private const val PHONE = "w432dp-h768dp-400dpi"
 private const val TABLET7 = "w612dp-h1088dp-xhdpi"
 private const val TABLET10 = "w900dp-h1600dp-xhdpi"

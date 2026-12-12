@@ -263,24 +263,13 @@ shoot_one() {
   xcrun simctl uninstall "$sim" "$id" > /dev/null 2>&1 || true
   xcrun simctl install "$sim" "$app"
   step "app installed"
-  # The same moments on each store device. The score anchor keeps the hymn's heading
-  # above its first stave. The last frame shows Christmas Lauds in its festal border.
+  # Extra views for newcomers, with the sun's path, the calendar brought to today and a night psalm.
   cloister_shots() {
     local prefix=iphone DATE=2026-03-15
     if [ "$role" = ipad ]; then prefix=ipad; fi
-    DATE=2026-04-12 shot_hour=6 one "$sim" "$prefix-home-dawn" -page home -theme nave
-    shot_hour=18 one "$sim" "$prefix-home-vespers" -page home -theme nave
-    shot_hour=21 one "$sim" "$prefix-home-night" -page home -theme apse
-    DATE=2026-04-12 shot_hour=6 one "$sim" "$prefix-lauds-easter" -page hour -hour lauds -theme nave
-    shot_hour=18 one "$sim" "$prefix-vespers" -page hour -hour vespers -theme nave
-    shot_hour=18 one "$sim" "$prefix-chant" -page hour -hour vespers -anchor score -chant YES -theme nave
-    shot_hour=21 one "$sim" "$prefix-compline" -page hour -hour compline -theme apse
-    one "$sim" "$prefix-ordo" -page ordo -theme nave
-    one "$sim" "$prefix-feast" -page feast -feast st-benedict -theme nave
-    one "$sim" "$prefix-year" -page year -theme nave
-    one "$sim" "$prefix-reminders" -page reminders -reminders.on YES -theme nave
-    shot_hour=18 one "$sim" "$prefix-psalm" -page hour -hour vespers -anchor psalm -theme apse
-    DATE=2026-12-25 shot_hour=6 one "$sim" "$prefix-lauds-christmas" -page hour -hour lauds -theme apse
+    one "$sim" "$prefix-about" -page about -theme nave
+    one "$sim" "$prefix-march" -page ordo -day YES -theme nave
+    shot_hour=21 one "$sim" "$prefix-psalm-night" -page hour -hour compline -anchor psalm -theme apse
   }
   phone_shots() {
     for theme in nave apse; do
