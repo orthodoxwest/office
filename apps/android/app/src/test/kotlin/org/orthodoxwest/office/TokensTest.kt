@@ -178,6 +178,61 @@ class TokensTest {
         assertEquals(Nave.titulus, titulusNow(Nave, "quiet"))
     }
 
+    /** Rose Sundays (#1106) and Apse after Compline (#1110) share one set of tokens across web, Android and iOS. */
+    @Test
+    fun roseSundaysAndAfterCompline() {
+        val roseNave = rule(".page-home .home-hero.day-color-rose")
+        val roseNaveBody = rule("body.page-home:has(.home-hero.day-color-rose)")
+        check(roseNave, "niche-ground", RosePanelGround)
+        check(roseNave, "niche-warm", nicheTokens(Nave, rose = true).warm)
+        check(roseNaveBody, "chapel-pool", nicheTokens(Nave, rose = true).pool)
+
+        val roseApse = rule(":root[data-theme=\"dark\"] .page-home .home-hero.day-color-rose")
+        val roseApseBody = rule(":root[data-theme=\"dark\"] body.page-home:has(.home-hero.day-color-rose)")
+        val roseInk = homeInk(Apse, rose = true)
+        check(roseApse, "sky-deep", roseInk.skyDeep)
+        check(roseApse, "sky", roseInk.sky)
+        check(roseApse, "sky-low", roseInk.skyLow)
+        check(roseApseBody, "chapel-pool", nicheTokens(Apse, rose = true).pool)
+
+        val settledRoot = rule(":root[data-theme=\"dark\"][data-after-compline]")
+        val settledHero = rule(":root[data-theme=\"dark\"][data-after-compline] .page-home .home-hero")
+        val settledInk = homeInk(Apse, settled = true)
+        val settledNiche = nicheTokens(Apse.copy(bg = SettledApseBg), settled = true)
+        check(settledRoot, "bg", SettledApseBg)
+        check(settledRoot, "sky-deep", settledInk.skyDeep)
+        check(settledRoot, "sky", settledInk.sky)
+        check(settledRoot, "sky-low", settledInk.skyLow)
+        check(settledRoot, "sky-rim", settledInk.skyRim)
+        check(settledRoot, "tablet-wash", settledInk.tabletWash)
+        check(settledRoot, "now-pool", settledInk.nowPool)
+        check(settledRoot, "chapel-pool", settledNiche.pool)
+        check(settledRoot, "chapel-shade", settledNiche.shade)
+        check(settledRoot, "chapel-beam", settledNiche.beam)
+        check(settledHero, "arch-ground", SettledApseGround)
+        check(settledHero, "arch-stone-foot", SettledApseStoneLo)
+
+        val settledRoseHero = rule(":root[data-theme=\"dark\"][data-after-compline] .page-home .home-hero.day-color-rose")
+        val settledRoseBody = rule(":root[data-theme=\"dark\"][data-after-compline] body.page-home:has(.home-hero.day-color-rose)")
+        val settledRoseInk = homeInk(Apse, rose = true, settled = true)
+        check(settledRoseHero, "sky-deep", settledRoseInk.skyDeep)
+        check(settledRoseHero, "sky", settledRoseInk.sky)
+        check(settledRoseHero, "sky-low", settledRoseInk.skyLow)
+        check(settledRoseBody, "chapel-pool", nicheTokens(Apse.copy(bg = SettledApseBg), rose = true, settled = true).pool)
+
+        // Hold iOS's HomePaint.swift and Niche.swift to the same values.
+        val swiftPaint = File("../../ios/Office/HomePaint.swift").readText()
+        assertTrue(swiftPaint.contains("let rosePanelGround = Color(hex: 0xF7EAE1)"))
+        assertTrue(swiftPaint.contains("let settledApseBg = Color(hex: 0x0D1522)"))
+        assertTrue(swiftPaint.contains("let settledApseGround = Color(hex: 0x131D2D)"))
+        assertTrue(swiftPaint.contains("ink.skyLow = Color(hex: 0x443B45)"))
+        assertTrue(swiftPaint.contains("ink.skyLow = Color(hex: 0x1E3142)"))
+        assertTrue(swiftPaint.contains("ink.skyLow = Color(hex: 0x302A3B)"))
+        assertTrue(swift.contains("Color(rgb: 230, 160, 156, 0.2)"))
+        assertTrue(swift.contains("Color(rgb: 126, 154, 198, 0.045)"))
+        assertTrue(swift.contains("Color(rgb: 166, 118, 144, 0.045)"))
+    }
+
     /** Home's pointed heads are the web's, as tools/genarch.py writes them for both, in its order. */
     @Test
     fun arches() {

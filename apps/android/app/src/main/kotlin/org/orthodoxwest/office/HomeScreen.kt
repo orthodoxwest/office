@@ -147,6 +147,17 @@ fun HomeScreen(
     // Where the niche stands in the room, which the chapel light follows.
     var room by remember { mutableStateOf<LayoutCoordinates?>(null) }
     var nicheBounds by remember { mutableStateOf<Rect?>(null) }
+    val base = LocalPalette.current
+    val night = base.dark
+    val rose = view.color == "rose"
+    val context = LocalContext.current
+    val settled = remember(night, view.complineNightDate, Prayed.version) {
+        night && view.complineNightDate?.let {
+            "compline" in Prayed.hours(context, LocalDate.of(it.year, it.month, it.day))
+        } == true
+    }
+    val palette = if (settled) base.copy(bg = SettledApseBg) else base
+    CompositionLocalProvider(LocalPalette provides palette) {
     BoxWithConstraints(Modifier.fillMaxSize().onGloballyPositioned { room = it }) {
         val top = insets.calculateTopPadding()
         val bottom = insets.calculateBottomPadding()
@@ -155,7 +166,6 @@ fun HomeScreen(
         // the beam.
         // By night the stars are the apse's own, inside the arch (`sky`), on a phone and in the
         // wide niche alike: the wall outside it is plain dark plaster.
-        val night = LocalPalette.current.dark
         if (!night) WallField(Modifier.fillMaxSize(), seam = top) { dark ->
             fun at(d: Dp) = (top + d).toPx() / size.height
             if (dark) {
@@ -168,7 +178,7 @@ fun HomeScreen(
         val screen = maxWidth
         // The height home has under the bars, which sets a phone's tier as the web's viewport does.
         val tall = maxHeight - top - bottom
-        val niche = if (LocalWide.current) nicheTokens(LocalPalette.current) else null
+        val niche = if (LocalWide.current) nicheTokens(palette, rose = rose, settled = settled) else null
         if (niche != null) ChapelLight(niche, nicheBounds)
         // "Change date"'s picker unfolds at the card's foot, under the screen's on a phone: the
         // page rises as it opens (`Unfold`), to show the card's foot and the gutter under it
@@ -216,6 +226,8 @@ fun HomeScreen(
                                     niche = niche,
                                     onFeast = onFeast,
                                     lightMoves = lightMoves,
+                                    rose = rose,
+                                    settled = settled,
                                 )
                             }
                             // Centred under the header: the niche's own room is the space below it.
@@ -238,6 +250,8 @@ fun HomeScreen(
                                 HomeTier(screen = screen, tall = tall, card = card, dyn = LocalDensity.current.fontScale),
                                 onFeast = onFeast,
                                 lightMoves = lightMoves,
+                                rose = rose,
+                                settled = settled,
                             )
                         },
                         foot = Gutter,
@@ -245,6 +259,7 @@ fun HomeScreen(
                 }
             }
         }
+    }
     }
 }
 
@@ -467,6 +482,8 @@ private fun Frontispiece(
     niche: NicheTokens? = null,
     onFeast: (String) -> Unit = {},
     lightMoves: Boolean = false,
+    rose: Boolean = false,
+    settled: Boolean = false,
 ) {
     val p = LocalPalette.current
     val o = LocalOrnament.current
@@ -486,11 +503,11 @@ private fun Frontispiece(
                 // Each frame, the page rises by as much as the card's foot has passed the screen's,
                 // to the frame after the turn settles.
                 do {
-                    val settled = !turn.isRunning && turn.value >= 1f
+                    val atRest = !turn.isRunning && turn.value >= 1f
                     withFrameNanos {}
                     val by = follow.overflow()
                     if (by > 0.5f) follow.scroll.scrollBy(by)
-                } while (!settled)
+                } while (!atRest)
             }
         }
     }
@@ -510,7 +527,7 @@ private fun Frontispiece(
     // would be tan there, and takes the gold line by day.
     val liningDay = if (!p.dark && view.color == "white") p.goldLine else day
     val desk = tier.desk
-    val home = homeInk(p)
+    val home = homeInk(p, rose = rose, settled = settled)
     // By night the head is the apse's sky (the web's `.home-sky`), a phone's and the niche's alike.
     val night = p.dark
     val season = view.ornament
@@ -858,11 +875,11 @@ private fun Frontispiece(
                 // The niche by day: a lancet cut into the wall, its depth told by light on the
                 // reveal, the day's colour one fillet at the back wall's edge. By night it is the
                 // phone's panel, slate course and sky.
-                niche(tier.arch, niche, p, mix(day, niche.revealMid, 0.78f), panelPlaster)
+                niche(tier.arch, niche, p, mix(day, niche.revealMid, 0.78f), panelPlaster, rose = rose)
             } else {
                 // The panel: the day's colour a little toward the frame as a ring at its edge, so
                 // a red or green day edges the head without outshouting the cross.
-                panel(tier.arch, p, if (night) home.skyRim else mix(day, frame, 0.7f), frame, panelPlaster)
+                panel(tier.arch, p, if (night) home.skyRim else mix(day, frame, 0.7f), frame, panelPlaster, rose = rose, settled = settled)
             }
         },
     ) { slots, constraints ->

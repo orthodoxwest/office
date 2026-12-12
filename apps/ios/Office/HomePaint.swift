@@ -28,10 +28,31 @@ struct HomeInk {
     var skyRubric = Color(hex: 0xF0A39C)
     var liningLifted = Color(hex: 0xE0A686)
 
-    static func of(_ p: Palette) -> HomeInk {
-        p.dark
-            ? HomeInk(tabletWash: Color(rgb: 132, 160, 204, 0.12), nowPool: Color(rgb: 140, 170, 216, 0.24), nowGloss: Color(hex: 0xC3CCD8), todayWash: Color(rgb: 132, 160, 204, 0.11))
-            : HomeInk(tabletWash: ochre.opacity(0.19), nowPool: ochre.opacity(0.34), nowGloss: mix(p.text, p.muted, 0.55), todayWash: ochre.opacity(0.12))
+    static func of(_ p: Palette, rose: Bool = false, settled: Bool = false) -> HomeInk {
+        guard p.dark else {
+            return HomeInk(tabletWash: ochre.opacity(0.19), nowPool: ochre.opacity(0.34), nowGloss: mix(p.text, p.muted, 0.55), todayWash: ochre.opacity(0.12))
+        }
+        var ink = HomeInk(
+            tabletWash: settled ? Color(rgb: 112, 142, 194, 0.1) : Color(rgb: 132, 160, 204, 0.12),
+            nowPool: settled ? Color(rgb: 124, 156, 208, 0.22) : Color(rgb: 140, 170, 216, 0.24),
+            nowGloss: Color(hex: 0xC3CCD8),
+            todayWash: Color(rgb: 132, 160, 204, 0.11)
+        )
+        if settled && rose {
+            ink.skyDeep = Color(hex: 0x0F1826)
+            ink.sky = Color(hex: 0x192536)
+            ink.skyLow = Color(hex: 0x302A3B)
+            ink.skyRim = Color(hex: 0x080D16)
+        } else if settled {
+            ink.skyDeep = Color(hex: 0x0F1826)
+            ink.sky = Color(hex: 0x172536)
+            ink.skyLow = Color(hex: 0x1E3142)
+            ink.skyRim = Color(hex: 0x080D16)
+        } else if rose {
+            ink.sky = Color(hex: 0x263340)
+            ink.skyLow = Color(hex: 0x443B45)
+        }
+        return ink
     }
 }
 
@@ -47,6 +68,27 @@ let ochre = Color(hex: 0xC9973F)
 let leafMatteHi = Color(hex: 0xC9A182)
 let leafMatte = Color(hex: 0xA98765)
 let leafMatteLo = Color(hex: 0x7D6248)
+
+/// Rose Sundays (Gaudete, Laetare): warm rose-limewash plaster ground (`--niche-ground`) and its
+/// veil over the baked Nave panel (`panel_nave.jpg`, mean `#F6EDDF` -> `#F7EAE1`).
+let rosePanelGround = Color(hex: 0xF7EAE1)
+let rosePanelVeil = Color(rgb: 255, 192, 252, 0.06)
+let rosePanelGlow = Color(rgb: 214, 128, 152, 0.045)
+/// Apse on Rose Sundays: rose light beneath the vault (`--panel-glow`, half over baked plaster).
+let roseApseGlow = Color(rgb: 204, 144, 170, 0.18)
+
+/// Apse after Compline: deeper night blue wall (`--bg`), panel (`--arch-ground`), stone course,
+/// and softened plaster veils over `plaster_apse.jpg` (`#121C28` -> `#0D1522`) and `panel_apse.jpg`
+/// (`#192436` -> `#131D2D`).
+let settledApseBg = Color(hex: 0x0D1522)
+let settledApseWallVeil = Color(rgb: 3, 8, 22, 0.34)
+let settledApseGround = Color(hex: 0x131D2D)
+let settledApsePanelVeil = Color(rgb: 7, 15, 28, 0.34)
+let settledApseStoneHi = Color(hex: 0x2B384E)
+let settledApseStoneLo = Color(hex: 0x1E2A3C)
+let settledApseGlow = Color(rgb: 116, 148, 200, 0.08)
+let settledRoseApseGlow = Color(rgb: 168, 120, 152, 0.08)
+let settledApseEdge = Color(rgb: 164, 188, 224, 0.08)
 
 /// The current hour's name on its pool: the tituli's ink, lifted by night in the quiet seasons and Passiontide (`--titulus-now`).
 func titulusNow(_ p: Palette, season: String) -> Color {

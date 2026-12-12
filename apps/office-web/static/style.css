@@ -6529,7 +6529,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   --arch-w: calc(var(--arch-cqi, 100cqi) + 2 * var(--pad-x));
   --arch-lift: 2rem;
   --arch-frame: 1px;
-  --arch-ground: var(--surface);
+  --arch-ground: var(--niche-ground, var(--surface));
   /* Room in the point for the cross, then the date set low enough that the
      head is wide enough for it inside the lining. */
   --crown-size: 1.9rem;
@@ -8515,7 +8515,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   }
 
   :root:not([data-theme="light"]) .page-home .home-arch-fill {
-    box-shadow: inset 0 0 0 4px #2a3648;
+    box-shadow: inset 0 0 0 4px var(--arch-stone-foot, #2a3648);
   }
 
   :root:not([data-theme="light"]) .page-home .home-arch-shade::before {
@@ -8536,7 +8536,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 }
 
 :root[data-theme="dark"] .page-home .home-arch-fill {
-  box-shadow: inset 0 0 0 4px #2a3648;
+  box-shadow: inset 0 0 0 4px var(--arch-stone-foot, #2a3648);
 }
 
 :root[data-theme="dark"] .page-home .home-arch-shade::before {
@@ -12638,7 +12638,7 @@ html:where(:has(> body.page-hour))::before {
     --niche-background:
       radial-gradient(ellipse 70% 50% at 50% 0%, var(--niche-warm), transparent 72%),
       linear-gradient(180deg, var(--niche-sheen), transparent 30%),
-      var(--surface);
+      var(--niche-ground, var(--surface));
     --arch-ground: var(--niche-background);
     --arch-frame: 0px;
     --pad-x: 2.25rem;
@@ -12674,11 +12674,11 @@ html:where(:has(> body.page-hour))::before {
       radial-gradient(ellipse 70% 50% at 50% 0%, var(--niche-warm), transparent 72%),
       linear-gradient(180deg, var(--niche-sheen), transparent 30%),
       linear-gradient(
-        color-mix(in srgb, var(--surface) var(--panel-plaster-veil, 0%), transparent),
-        color-mix(in srgb, var(--surface) var(--panel-plaster-veil, 0%), transparent)
+        color-mix(in srgb, var(--niche-ground, var(--surface)) var(--panel-plaster-veil, 0%), transparent),
+        color-mix(in srgb, var(--niche-ground, var(--surface)) var(--panel-plaster-veil, 0%), transparent)
       ),
       url("plaster-panel.jpg") center top / 100% auto repeat-y,
-      var(--surface);
+      var(--niche-ground, var(--surface));
     background-blend-mode: normal, normal, normal, soft-light, normal;
   }
 
@@ -13180,8 +13180,9 @@ html:where(:has(> body.page-hour))::before {
     background:
       linear-gradient(color-mix(in srgb, var(--arch-ground) 50%, transparent), color-mix(in srgb, var(--arch-ground) 50%, transparent)),
       url("plaster-panel.jpg") center top / 100% auto repeat-y,
+      var(--niche-night-glow, linear-gradient(transparent, transparent)),
       var(--arch-ground);
-    background-blend-mode: normal, soft-light, normal;
+    background-blend-mode: normal, soft-light, normal, normal;
   }
 
   :root:not([data-theme="light"]) body.rank-first-class.page-home .home-summary::before {
@@ -13218,12 +13219,142 @@ html:where(:has(> body.page-hour))::before {
     background:
       linear-gradient(color-mix(in srgb, var(--arch-ground) 50%, transparent), color-mix(in srgb, var(--arch-ground) 50%, transparent)),
       url("plaster-panel.jpg") center top / 100% auto repeat-y,
+      var(--niche-night-glow, linear-gradient(transparent, transparent)),
       var(--arch-ground);
-    background-blend-mode: normal, soft-light, normal;
+    background-blend-mode: normal, soft-light, normal, normal;
   }
 
   :root[data-theme="dark"] body.rank-first-class.page-home .home-summary::before {
     content: none;
+  }
+}
+
+/* ── Rose Sundays (Gaudete, Laetare) ──
+   On the two rose Sundays (.day-color-rose), the room takes on the faintest
+   rose tint: warm rose-limewash plaster beneath Nave's arch and a trace of
+   rose in the light beneath Apse's vault. Still, quiet, and keeping AA
+   contrast behind the date, feast, commemorations and fast badges. */
+.page-home .home-hero.day-color-rose {
+  --niche-ground: #f7eae1;
+  --panel-glow: radial-gradient(ellipse 92% calc(0.95 * var(--arch-w)) at 50% calc(0.32 * var(--arch-w)), rgba(214, 128, 152, 0.045), transparent);
+  --niche-warm: rgba(230, 160, 156, 0.2);
+}
+
+body.page-home:has(.home-hero.day-color-rose) {
+  --chapel-pool: rgba(234, 168, 164, 0.2);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .page-home .home-hero.day-color-rose {
+    --sky-deep: #172231;
+    --sky: #263340;
+    --sky-low: #443b45;
+    --panel-glow: radial-gradient(ellipse 100% calc(1.06 * var(--arch-w)) at 50% calc(0.39 * var(--arch-w)), rgba(204, 144, 170, 0.18), transparent);
+    --niche-night-glow: radial-gradient(ellipse 100% calc(1.06 * var(--arch-w)) at 50% calc(0.39 * var(--arch-w)), rgba(204, 144, 170, 0.18), transparent);
+  }
+
+  :root:not([data-theme="light"]) body.page-home:has(.home-hero.day-color-rose) {
+    --chapel-pool: rgba(206, 142, 164, 0.085);
+  }
+}
+
+:root[data-theme="dark"] .page-home .home-hero.day-color-rose {
+  --sky-deep: #172231;
+  --sky: #263340;
+  --sky-low: #443b45;
+  --panel-glow: radial-gradient(ellipse 100% calc(1.06 * var(--arch-w)) at 50% calc(0.39 * var(--arch-w)), rgba(204, 144, 170, 0.18), transparent);
+  --niche-night-glow: radial-gradient(ellipse 100% calc(1.06 * var(--arch-w)) at 50% calc(0.39 * var(--arch-w)), rgba(204, 144, 170, 0.18), transparent);
+}
+
+:root[data-theme="dark"] body.page-home:has(.home-hero.day-color-rose) {
+  --chapel-pool: rgba(206, 142, 164, 0.085);
+}
+
+/* ── Apse after Compline ──
+   Once Compline is marked prayed for the active prayer day (until Lauds at
+   02:00 begins the next), Apse on Home settles into a deeper night blue and
+   softens the light on the plaster while keeping the gold-leaf stars clear.
+   Nave and unrelated calendar dates are untouched; seasonal sky veils and
+   bare black days keep their own rules. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-after-compline] {
+    --bg: #0d1522;
+    --plaster-base: #1a2a44;
+    --sky-deep: #0f1826;
+    --sky: #172536;
+    --sky-low: #1e3142;
+    --sky-rim: #080d16;
+    --tablet-wash: rgba(112, 142, 194, 0.1);
+    --now-pool: rgba(124, 156, 208, 0.22);
+    --chapel-pool: rgba(126, 154, 198, 0.045);
+    --chapel-shade: rgba(2, 6, 13, 0.72);
+    --chapel-beam: rgba(156, 180, 216, 0.035);
+  }
+
+  :root:not([data-theme="light"])[data-after-compline] .page-home .home-hero {
+    --arch-ground: #131d2d;
+    --arch-stone: linear-gradient(180deg, #2b384e, #1e2a3c calc(var(--arch-lift) + var(--arch-rise) * var(--arch-w)));
+    --arch-stone-foot: #1e2a3c;
+    --panel-glow: radial-gradient(ellipse 100% calc(1.06 * var(--arch-w)) at 50% calc(0.39 * var(--arch-w)), rgba(116, 148, 200, 0.08), transparent);
+    --panel-shade: drop-shadow(0 1px 0 rgba(164, 188, 224, 0.08)) drop-shadow(0 0.25rem 1rem rgba(0, 0, 0, 0.36));
+  }
+
+  :root:not([data-theme="light"])[data-after-compline] .page-home .home-hero.day-color-rose {
+    --sky-deep: #0f1826;
+    --sky: #192536;
+    --sky-low: #302a3b;
+    --panel-glow: radial-gradient(ellipse 100% calc(1.06 * var(--arch-w)) at 50% calc(0.39 * var(--arch-w)), rgba(168, 120, 152, 0.08), transparent);
+    --niche-night-glow: radial-gradient(ellipse 100% calc(1.06 * var(--arch-w)) at 50% calc(0.39 * var(--arch-w)), rgba(168, 120, 152, 0.08), transparent);
+  }
+
+  :root:not([data-theme="light"])[data-after-compline] body.page-home:has(.home-hero.day-color-rose) {
+    --chapel-pool: rgba(166, 118, 144, 0.045);
+  }
+}
+
+@media (min-width: 701px) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-after-compline] .page-home .home-hero {
+    --arch-shade: drop-shadow(0 1px 0 rgba(164, 188, 224, 0.08)) drop-shadow(0 0.25rem 1rem rgba(0, 0, 0, 0.36));
+  }
+}
+
+:root[data-theme="dark"][data-after-compline] {
+  --bg: #0d1522;
+  --plaster-base: #1a2a44;
+  --sky-deep: #0f1826;
+  --sky: #172536;
+  --sky-low: #1e3142;
+  --sky-rim: #080d16;
+  --tablet-wash: rgba(112, 142, 194, 0.1);
+  --now-pool: rgba(124, 156, 208, 0.22);
+  --chapel-pool: rgba(126, 154, 198, 0.045);
+  --chapel-shade: rgba(2, 6, 13, 0.72);
+  --chapel-beam: rgba(156, 180, 216, 0.035);
+}
+
+:root[data-theme="dark"][data-after-compline] .page-home .home-hero {
+  --arch-ground: #131d2d;
+  --arch-stone: linear-gradient(180deg, #2b384e, #1e2a3c calc(var(--arch-lift) + var(--arch-rise) * var(--arch-w)));
+  --arch-stone-foot: #1e2a3c;
+  --panel-glow: radial-gradient(ellipse 100% calc(1.06 * var(--arch-w)) at 50% calc(0.39 * var(--arch-w)), rgba(116, 148, 200, 0.08), transparent);
+  --panel-shade: drop-shadow(0 1px 0 rgba(164, 188, 224, 0.08)) drop-shadow(0 0.25rem 1rem rgba(0, 0, 0, 0.36));
+}
+
+:root[data-theme="dark"][data-after-compline] .page-home .home-hero.day-color-rose {
+  --sky-deep: #0f1826;
+  --sky: #192536;
+  --sky-low: #302a3b;
+  --panel-glow: radial-gradient(ellipse 100% calc(1.06 * var(--arch-w)) at 50% calc(0.39 * var(--arch-w)), rgba(168, 120, 152, 0.08), transparent);
+  --niche-night-glow: radial-gradient(ellipse 100% calc(1.06 * var(--arch-w)) at 50% calc(0.39 * var(--arch-w)), rgba(168, 120, 152, 0.08), transparent);
+}
+
+:root[data-theme="dark"][data-after-compline] body.page-home:has(.home-hero.day-color-rose) {
+  --chapel-pool: rgba(166, 118, 144, 0.045);
+}
+
+@media (min-width: 701px) {
+  :root[data-theme="dark"][data-after-compline] .page-home .home-hero {
+    --arch-shade: drop-shadow(0 1px 0 rgba(164, 188, 224, 0.08)) drop-shadow(0 0.25rem 1rem rgba(0, 0, 0, 0.36));
   }
 }
 

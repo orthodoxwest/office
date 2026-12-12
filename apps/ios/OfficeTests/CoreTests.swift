@@ -191,6 +191,36 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(layout.glossTerms.count, 1)
         XCTAssertFalse(layout.glossTerms[0].rects.isEmpty)
     }
+
+    /// Home carries the active prayer day's date for Apse's post-Compline night across midnight
+    /// until 02:00 Lauds, and leaves unrelated dates nil; Rose Sundays and settled Apse adjust
+    /// HomeInk and NicheTokens while leaving Nave unchanged by Compline.
+    func testComplineNightDateAndRoseLighting() throws {
+        let core = try Office.core.get()
+        let oct7 = CivilDate(year: 2026, month: 10, day: 7)
+        let oct8 = CivilDate(year: 2026, month: 10, day: 8)
+        let oct9 = CivilDate(year: 2026, month: 10, day: 9)
+        XCTAssertEqual(try core.home(date: oct7, today: oct7, clockHour: 21).complineNightDate, oct7)
+        XCTAssertEqual(try core.home(date: oct8, today: oct8, clockHour: 1).complineNightDate, oct7)
+        XCTAssertEqual(try core.home(date: oct7, today: oct8, clockHour: 1).complineNightDate, oct7)
+        XCTAssertEqual(try core.home(date: oct8, today: oct8, clockHour: 2).complineNightDate, oct8)
+        XCTAssertNil(try core.home(date: oct7, today: oct8, clockHour: 2).complineNightDate)
+        XCTAssertNil(try core.home(date: oct9, today: oct8, clockHour: 1).complineNightDate)
+
+        // Gaudete and Laetare supply the liturgical rose color; ordinary Sundays stay violet.
+        XCTAssertEqual(try core.home(date: CivilDate(year: 2026, month: 12, day: 13), today: oct7, clockHour: 10).color, "rose")
+        XCTAssertEqual(try core.home(date: CivilDate(year: 2026, month: 3, day: 22), today: oct7, clockHour: 10).color, "rose")
+        XCTAssertEqual(try core.home(date: CivilDate(year: 2026, month: 3, day: 15), today: oct7, clockHour: 10).color, "violet")
+
+        // Rose and settled lighting tokens shift in Apse and Nave without letting Compline touch Nave.
+        XCTAssertEqual(HomeInk.of(.nave, settled: true).tabletWash, HomeInk.of(.nave).tabletWash)
+        XCTAssertNotEqual(HomeInk.of(.apse, settled: true).skyLow, HomeInk.of(.apse).skyLow)
+        XCTAssertNotEqual(HomeInk.of(.apse, rose: true).skyLow, HomeInk.of(.apse).skyLow)
+        XCTAssertNotEqual(HomeInk.of(.apse, rose: true, settled: true).skyLow, HomeInk.of(.apse, settled: true).skyLow)
+        XCTAssertNotEqual(NicheTokens.of(.nave, rose: true).warm, NicheTokens.of(.nave).warm)
+        XCTAssertEqual(NicheTokens.of(.nave, settled: true).pool, NicheTokens.of(.nave).pool)
+        XCTAssertNotEqual(NicheTokens.of(.apse, settled: true).pool, NicheTokens.of(.apse).pool)
+    }
 }
 
 /// What VoiceOver says for the office: every word, and none of the marks meant for the eye.

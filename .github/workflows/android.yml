@@ -69,7 +69,7 @@ jobs:
               /^data\//,
               /^apps\/office-web\/static\/fonts\/eb-garamond-lyrics\.nmet$/,
               /^apps\/office-web\/static\/(style\.css|app\.js)$/,
-              /^apps\/ios\/Office\/(Theme|Niche|Chrome|OrdoScreen|OfficeApp|HourScreen)\.swift$/,
+              /^apps\/ios\/Office\/(Theme|HomePaint|Niche|Chrome|OrdoScreen|OfficeApp|HourScreen)\.swift$/,
               /^Cargo\.(toml|lock)$/,
               /^\.github\/workflows\/android\.yml$/,
             ];

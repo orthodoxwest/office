@@ -234,6 +234,22 @@
           // The eve's gloss shows on wide screens too (style.css, #959).
           gloss.toggleAttribute("data-eve", !!eve);
         }
+        // After Compline, Apse settles into a deeper blue for the rest of that night
+        // (presentation::compline_night_day); app.js keeps it in step on clock turns and storage.
+        try {
+          var prayed = JSON.parse(localStorage.getItem("office-prayed") || "{}");
+          var night = slug(day);
+          var settled = ours && prayed && Array.isArray(prayed[night]) && prayed[night].indexOf("compline") >= 0;
+          document.documentElement.toggleAttribute("data-after-compline", settled);
+          if (settled) {
+            var forced = document.documentElement.getAttribute("data-theme");
+            if (forced !== "light") {
+              document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+                if (forced === "dark" || (m.getAttribute("media") || "").indexOf("dark") !== -1) m.setAttribute("content", "#0d1522");
+              });
+            }
+          }
+        } catch (e) {}
       })();
     </script>
     {# The cross answers a tap: it turns the look over, Nave to Apse or back

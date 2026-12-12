@@ -763,6 +763,7 @@ function plainClickOpensHere(e, link) {
   var THEME_KEY = "office-theme";
   var THEME_LIGHT_COLOR = "#faf3e9";
   var THEME_DARK_COLOR = "#121c28";
+  var THEME_DARK_SETTLED_COLOR = "#0d1522";
 
   var readStoredTheme = function () {
     try {
@@ -792,7 +793,9 @@ function plainClickOpensHere(e, link) {
   };
 
   var syncThemeColorMeta = function () {
-    var forced = document.documentElement.getAttribute("data-theme");
+    var root = document.documentElement;
+    var forced = root.getAttribute("data-theme");
+    var darkColor = root.hasAttribute("data-after-compline") ? THEME_DARK_SETTLED_COLOR : THEME_DARK_COLOR;
     var metas = document.querySelectorAll('meta[name="theme-color"]');
     if (!metas.length) {
       return;
@@ -805,14 +808,14 @@ function plainClickOpensHere(e, link) {
     }
     if (forced === "dark") {
       metas.forEach(function (m) {
-        m.setAttribute("content", THEME_DARK_COLOR);
+        m.setAttribute("content", darkColor);
       });
       return;
     }
     metas.forEach(function (m) {
       var media = m.getAttribute("media") || "";
       if (media.indexOf("dark") !== -1) {
-        m.setAttribute("content", THEME_DARK_COLOR);
+        m.setAttribute("content", darkColor);
       } else {
         m.setAttribute("content", THEME_LIGHT_COLOR);
       }
@@ -936,6 +939,7 @@ function plainClickOpensHere(e, link) {
   };
 
   paintThemeChoice(effectiveThemeChoice());
+  window.addEventListener("officecompline", syncThemeColorMeta);
 
   document.querySelectorAll(".theme-option[data-theme-choice]").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -5592,6 +5596,10 @@ function plainClickOpensHere(e, link) {
       looks.light = looks.dark = null;
       stale();
     });
+    window.addEventListener("officecompline", function () {
+      looks.dark = null;
+      stale();
+    });
     if (window.ResizeObserver) {
       var sizes = new ResizeObserver(function () {
         measured = null;
@@ -6193,7 +6201,8 @@ function plainClickOpensHere(e, link) {
   // name's shoulder, and says "Prayed" to a screen reader.
   if (document.body.classList.contains("page-home")) {
     var paint = function () {
-      var list = load()[day];
+      var all = load();
+      var list = all[day];
       document.querySelectorAll(".home-hour-link[data-hour]").forEach(function (link) {
         var isPrayed = Array.isArray(list) && list.indexOf(link.getAttribute("data-hour")) >= 0;
         var mark = link.querySelector(".home-hour-prayed");
@@ -6217,7 +6226,6 @@ function plainClickOpensHere(e, link) {
         var words = Array.prototype.map.call(label.childNodes, function (n) {
           return n.nodeType === 3 || !n.classList.contains("pray-now-prayed") ? n.textContent : "";
         }).join("").trim();
-        var all = load();
         var done = !!path && words.indexOf("Pray ") === 0 && Array.isArray(all[path[2]]) && all[path[2]].indexOf(path[1]) >= 0;
         var cross = label.querySelector(".pray-now-prayed");
         prayNow.classList.toggle("is-prayed", done);
@@ -6230,10 +6238,30 @@ function plainClickOpensHere(e, link) {
           cross.remove();
         }
       }
+      // After Compline, Apse settles into a deeper blue for the rest of that night
+      // (presentation::compline_night_day), including the hours after midnight before Lauds.
+      var now = new Date();
+      var offset = -1;
+      for (var i = USAGE_HOUR_STARTS.length - 1; i >= 0; i -= 1) {
+        if (now.getHours() >= USAGE_HOUR_STARTS[i][0]) {
+          offset = USAGE_HOUR_STARTS[i][2];
+          break;
+        }
+      }
+      var night = new Date(now.getTime());
+      night.setDate(night.getDate() + offset);
+      var todaySlug = usageLocalDay(now);
+      var nightSlug = usageLocalDay(night);
+      var settled = (day === todaySlug || day === nightSlug) && Array.isArray(all[nightSlug]) && all[nightSlug].indexOf("compline") >= 0;
+      var root = document.documentElement;
+      var wasSettled = root.hasAttribute("data-after-compline");
+      root.toggleAttribute("data-after-compline", settled);
+      if (settled !== wasSettled) window.dispatchEvent(new Event("officecompline"));
     };
     paint();
     window.addEventListener("pageshow", paint);
     window.addEventListener("officeinvitation", paint);
+    window.addEventListener("officenavigation", paint);
     window.addEventListener("storage", function (e) {
       if (e.key === PRAYED_KEY || e.key === null) paint();
     });

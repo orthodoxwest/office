@@ -9,7 +9,7 @@ import UIKit
 struct Palette: Equatable {
     let dark: Bool
     let text: Color
-    let bg: Color
+    var bg: Color
     let accent: Color
     let gold: Color
     let goldLine: Color
@@ -149,6 +149,14 @@ extension Palette {
         var p = self
         if dark { p.titulus = o.flat }
         if season != "eastertide" || !dark { p.moonInk = o.flat }
+        return p
+    }
+
+    /// The Apse wall after Compline: deeper night blue (`settledApseBg`), leaving Nave untouched.
+    func settled(_ on: Bool) -> Palette {
+        guard on && dark else { return self }
+        var p = self
+        p.bg = settledApseBg
         return p
     }
 }
