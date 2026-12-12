@@ -2110,11 +2110,15 @@ test("Apse settles into a deeper blue after Compline until Lauds and leaves Nave
   // Nave is untouched even when Compline has been prayed.
   await openDatedPage(page, "/?date=2026-10-07", "dark");
   await choosePreference(page, "Nave");
+  // The theme changes after the wall fades, which can outlast the menu closing.
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   const naveAfter = await readState();
   expect(naveAfter.bg).toBe("#faf3e9");
   expect(naveAfter.archGround).toBe("#f6eddf");
   expect(naveAfter.themeColorDark).toBe("#faf3e9");
   await choosePreference(page, "Apse");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  expect((await readState()).bg).toBe("#0d1522");
 
   // Across midnight (00:30): both the new calendar day's home and yesterday's tab stay settled.
   await page.clock.setSystemTime(new Date("2026-10-08T00:30:00-04:00"));
