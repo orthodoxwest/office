@@ -249,6 +249,16 @@ final class AppModel: ObservableObject {
     private let pinnedToday: CivilDate?
     /// The hour `-clock` or an in-process snapshot fixes, so screenshots show a fixed invitation.
     private let pinnedClock: Int?
+    /// Fixed wall-clock reference when a snapshot pins the day, or live `Date()` for readers.
+    var referenceDate: Date {
+        guard let pinnedToday else { return Date() }
+        return Calendar.current.date(from: DateComponents(
+            year: Int(pinnedToday.year),
+            month: Int(pinnedToday.month),
+            day: Int(pinnedToday.day),
+            hour: pinnedClock ?? 12
+        )) ?? Date()
+    }
     private var nextEntry = 1
 
     let hours: [String] = hourNames()

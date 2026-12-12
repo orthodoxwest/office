@@ -96,7 +96,7 @@ if found:
     print(found[0]["udid"], runtime, found[0]["name"], sep="\t")
 PY
   }
-  local phone="" ipad=""
+  local phone="" phone63="" phone69="" ipad=""
   if [ "$pinned" = true ]; then
     phone=$(pick iPhone '' "$runtime" "$phone_name")
     ipad=$(pick iPad '' "$runtime" "$ipad_name")
@@ -106,26 +106,39 @@ PY
     fi
   fi
   if [ "$pinned" != true ]; then
-    # A manual run with `store` takes the sizes App Store Connect asks for instead: the 6.9-inch
-    # iPhone (1320 x 2868) and the 13-inch iPad (2064 x 2752).
+    # A manual run with `store` takes the sizes App Store Connect asks for instead: the 6.3-inch
+    # iPhone (1206 x 2622, native @3x), the 6.9-inch iPhone (1320 x 2868), and the 13-inch iPad
+    # (2064 x 2752).
     if [ -n "$store" ]; then
-      phone=$(pick iPhone 'iPhone 18 Pro Max|iPhone 17 Pro Max' '' '') ipad=$(pick iPad 'iPad Pro 13' '' '')
+      phone63=$(pick iPhone 'iPhone 17|iPhone 17 Pro|iPhone 16 Pro' '' '')
+      phone69=$(pick iPhone 'iPhone 18 Pro Max|iPhone 17 Pro Max|iPhone 16 Pro Max' '' '')
+      phone=$phone69
+      ipad=$(pick iPad 'iPad Pro 13' '' '')
     else
       phone=$(pick iPhone 'iPhone 17' '' '') ipad=$(pick iPad 'iPad Pro 11' '' '')
     fi
   fi
-  if [ -z "$phone" ] || [ -z "$ipad" ]; then
-    echo "::error::No iOS $sdk_version-or-older simulator runtime here has both an iPhone and an iPad." >&2
+  if [ -z "$phone" ] || [ -z "$ipad" ] || { [ -n "$store" ] && [ -z "$phone63" ]; }; then
+    echo "::error::No iOS $sdk_version-or-older simulator runtime here has the required iPhone and iPad models." >&2
     exit 1
   fi
   local phone_id=${phone%%$'\t'*} ipad_id=${ipad%%$'\t'*}
-  xcrun simctl list devices | grep -E "$phone_id|$ipad_id" >&2
+  local phone63_id=${phone63%%$'\t'*} phone69_id=${phone69%%$'\t'*}
+  if [ -n "$store" ]; then
+    xcrun simctl list devices | grep -E "$phone63_id|$phone69_id|$ipad_id" >&2
+  else
+    xcrun simctl list devices | grep -E "$phone_id|$ipad_id" >&2
+  fi
   # Nothing is booted here. A simulator's first boot keeps the runner's cores and disk busy for
   # minutes: booted behind the Rust build, the two made it five to ten times slower (unpacking a
   # cached toolchain took five minutes, the core's build seven to fourteen, against a minute and
   # a half on TestFlight's runner of the same image, which boots none). So nothing is built on a
   # runner while a simulator boots there (`boot`).
   echo "phone=$phone_id"
+  if [ -n "$store" ]; then
+    echo "phone63=$phone63_id"
+    echo "phone69=$phone69_id"
+  fi
   echo "ipad=$ipad_id"
   echo "pinned=$pinned"
 }

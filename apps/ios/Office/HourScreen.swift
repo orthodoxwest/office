@@ -549,13 +549,13 @@ struct HourScreen: View {
                     return
                 }
                 // For review screenshots: `-anchor hymn` or `-anchor psalm` opens at the first one.
-                guard let id = anchor(rows) else { return ScreenshotReady.mark(.hour(date, view.hour), in: model) }
+                guard let target = anchor(rows) else { return ScreenshotReady.mark(.hour(date, view.hour), in: model) }
                 // Again once the rows the first move brought in are laid out, as a kept place is:
                 // the first lands on rows taken at a guessed height, a fraction of a point off (#891).
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-                    scroll.scrollTo(id, anchor: .top)
+                    scroll.scrollTo(target.id, anchor: target.point)
                     DispatchQueue.main.async {
-                        scroll.scrollTo(id, anchor: .top)
+                        scroll.scrollTo(target.id, anchor: target.point)
                         // The screenshot waits for the scroll, not a guess at its time.
                         ScreenshotReady.mark(.hour(date, view.hour), in: model)
                     }
@@ -648,19 +648,27 @@ struct HourScreen: View {
         if next != now { endLeaf = (page: page, leaf: next) }
     }
 
-    private func anchor(_ rows: [Row]) -> String? {
+    private func anchor(_ rows: [Row]) -> (id: String, point: UnitPoint)? {
         let asked = model.snapshotAnchor ?? UserDefaults.standard.string(forKey: "anchor")
         let at = rows.firstIndex { row in
             guard case let .block(_, block, _, _, _) = row else { return false }
             switch asked {
             case "hymn": return block.kind == .stanza
             case "psalm": return block.kind == .verse && block.dropCap
-            case "score": return block.kind == .score
+            case "score", "score-store": return block.kind == .score
             default: return false
             }
         }
+        guard let at else { return nil }
+        if asked == "score-store" {
+            let heading = (0..<at).reversed().first { i in
+                if case let .block(_, b, _, _, _) = rows[i] { return b.kind == .heading }
+                return false
+            }
+            return (rows[heading ?? max(0, at - 1)].id, UnitPoint(x: 0.5, y: 0.08))
+        }
         // Two rows before it, so its label shows below the status bar.
-        return at.map { rows[max(0, $0 - 2)].id }
+        return (rows[max(0, at - 2)].id, .top)
     }
 
     /// The office's rows on screen, top-most first, each with the anchor that would stand it where it stands.

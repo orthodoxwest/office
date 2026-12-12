@@ -16,6 +16,7 @@ struct RemindersPage: View {
  * then, where the web gives a calendar link, the switch that asks the phone itself.
  */
 struct RemindersScreen: View {
+    @EnvironmentObject private var model: AppModel
     @Environment(\.palette) private var p
     @Environment(\.ornament) private var o
     @Environment(\.metrics) private var m
@@ -34,7 +35,7 @@ struct RemindersScreen: View {
     var body: some View {
         let text = Scale.body
         // Today's times by the sun, while the hours follow it.
-        let sun = (try? Office.core.get()).flatMap { settings.sunTimes(on: Date(), core: $0) }
+        let sun = (try? Office.core.get()).flatMap { settings.sunTimes(on: model.referenceDate, core: $0) }
         ScrollView {
             VStack(spacing: 0) {
                 SiteHeader()
@@ -233,8 +234,8 @@ struct RemindersScreen: View {
             stale = nil
             return
         }
+        let now = model.referenceDate
         DispatchQueue.global(qos: .userInitiated).async {
-            let now = Date()
             let first = (try? Office.core.get()).flatMap { try? ReminderScheduler.plan(s, now: now, core: $0).first }
             let line = first.map { r -> String in
                 let day = { (d: Date) -> CivilDate in

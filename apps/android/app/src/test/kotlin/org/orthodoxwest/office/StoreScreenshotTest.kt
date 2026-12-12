@@ -3,14 +3,18 @@ package org.orthodoxwest.office
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.core.app.ApplicationProvider
 import com.github.takahirom.roborazzi.captureRoboImage
+import java.time.Instant
 import java.time.LocalDate
+import java.util.TimeZone
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -20,11 +24,16 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Google Play listing screenshots in build/screenshots/store/, so CI's android-screenshots
- * artifact carries them. Every size is 9:16 portrait, the shape Play features: the phone at
- * 1080×1920, a 7-inch tablet at 1224×2176 and a 10-inch one at 1800×3200 (the rail's
- * composition, from 760dp). The pages and the day, the third Sunday of Lent, follow the App
- * Store's set (ios.yml), so both stores show the same screens.
+ * Raw Google Play listing captures in `build/screenshots/store/` (carried by CI's
+ * `android-screenshots` artifact and packaged by `tools/genstoremedia.py play`).
+ *
+ * - Phone: 1242×2208 (9:16 portrait, 414×736 dp @3x — above the 700dp short-phone tier so
+ *   Home renders the full cloister arch and Easter versicle).
+ * - 7-inch tablet: 2176×1224 (16:9 landscape, 1088×612 dp @2x — clears every wide breakpoint
+ *   through 1000dp and stays above the 560dp short-landscape tier).
+ * - 10-inch tablet: 2560×1440 (16:9 landscape, 1280×720 dp @2x — full desktop/tablet spread).
+ *
+ * Dates, seasons, clock hours, and screens stay in step with iOS's `StoreSnapshotTests.swift`.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -33,27 +42,45 @@ class StoreScreenshotTest {
     @get:Rule
     val compose = createComposeRule()
 
-    private val lent = LocalDate.of(2026, 3, 15)
+    private val easter = LocalDate.of(2026, 4, 12)
+    private val pentecost = LocalDate.of(2026, 5, 31)
+    private val nativity = LocalDate.of(2026, 12, 25)
+    private val mayOrdo = LocalDate.of(2026, 5, 3)
+    private val feastToday = LocalDate.of(2026, 4, 1)
+    private val ordinary = LocalDate.of(2026, 9, 6)
+    private val midsummer = LocalDate.of(2026, 6, 21)
 
-    private fun show(page: Page, theme: ThemeChoice, chant: Boolean = false) {
+    private fun show(
+        page: Page,
+        theme: ThemeChoice,
+        today: LocalDate,
+        clockHour: Int = 9,
+        chant: Boolean = false,
+        reminders: ReminderSettings = ReminderStore(ApplicationProvider.getApplicationContext()).load(),
+        status: ReminderStatus = ReminderStatus(notificationsAllowed = true, exactAllowed = true, locationAllowed = true),
+    ) {
         val core = Office.core
-        val home = (page as? Page.Home)?.let { core.home(it.date.toCivil(), lent.toCivil(), 18) }
+        val home = (page as? Page.Home)?.let { core.home(it.date.toCivil(), today.toCivil(), clockHour) }
         val hour = (page as? Page.Hour)?.let {
             core.compose(it.hour, it.date.year, it.date.monthValue, it.date.dayOfMonth, "private", false, chant)
         }
         val ordo = (page as? Page.Ordo)?.let { core.ordoMonth(it.year, it.month) }
-        val course = (page as? Page.Year)?.let { core.ordoCourse(it.year) }
-        val feast = (page as? Page.Feast)?.let { core.feastPage(it.id, lent.toCivil(), false) }
-        val reminders = ReminderStore(ApplicationProvider.getApplicationContext()).load().copy(on = true)
+        val course = when (page) {
+            is Page.Year -> core.ordoCourse(page.year)
+            Page.About -> core.ordoCourse(today.year)
+            else -> null
+        }
+        val feast = (page as? Page.Feast)?.let { core.feastPage(it.id, today.toCivil(), chant) }
         compose.setContent {
             OfficeTheme(choice = theme, season = home?.ornament ?: hour?.ornament ?: "") {
                 OfficeApp(
-                    page, lent, hourNames(), home, hour, ordo, null, "private", theme, TextSize.DEFAULT, PaddingValues(),
+                    page, today, hourNames(), home, hour, ordo, null, "private", theme, TextSize.DEFAULT, PaddingValues(),
                     onOpen = {}, onHome = {}, onForm = {}, onTheme = {}, onTextSize = {},
-                    reminders = reminders, reminderStatus = ReminderStatus(notificationsAllowed = true, exactAllowed = true),
+                    reminders = reminders, reminderStatus = status,
                     onReminders = {}, onTurnOn = {}, onTurnOff = {}, onAllowNotifications = {}, onAllowExact = {},
                     course = course,
                     feast = feast,
+                    clockHour = clockHour,
                 )
             }
         }
@@ -62,15 +89,33 @@ class StoreScreenshotTest {
 
     private fun shoot(name: String) = compose.onRoot().captureRoboImage("build/screenshots/store/$name.png")
 
-    private fun home(theme: ThemeChoice) = show(Page.Home(lent), theme)
-    private fun feast() = show(Page.Feast("st-benedict"), ThemeChoice.NAVE)
-    private fun hour(hour: String, theme: ThemeChoice) = show(Page.Hour(lent, hour), theme)
-    private fun ordo() = show(Page.Ordo(2026, 3), ThemeChoice.NAVE)
-    private fun year() = show(Page.Year(2026), ThemeChoice.NAVE)
+    private fun inNewYork(block: () -> Unit) {
+        val before = TimeZone.getDefault()
+        TimeZone.setDefault(TimeZone.getTimeZone("America/New_York"))
+        try { block() } finally { TimeZone.setDefault(before) }
+    }
 
-    /** Lent's Vespers hymn sung from its notation, its heading brought near the top of the screen. */
-    private fun chant() {
-        show(Page.Hour(lent, "vespers"), ThemeChoice.NAVE, chant = true)
+    private fun sunReminders(): ReminderSettings {
+        val s = ReminderStore(ApplicationProvider.getApplicationContext()).load()
+        val chosen = setOf("lauds", "sext", "vespers", "compline")
+        return s.copy(
+            on = true,
+            hours = s.hours.map { it.copy(chosen = it.hour in chosen) },
+            followSun = true,
+            place = StoredPlace(39.9526, -75.1652, Instant.ofEpochSecond(1_782_057_600L)),
+        )
+    }
+
+    private fun homeNave() = show(Page.Home(easter), ThemeChoice.NAVE, today = easter, clockHour = 6)
+    private fun hourNave() = show(Page.Hour(pentecost, "sext"), ThemeChoice.NAVE, today = pentecost, clockHour = 12)
+    private fun homeApse() = show(Page.Home(nativity), ThemeChoice.APSE, today = nativity, clockHour = 20)
+    private fun ordoNave() = show(Page.Ordo(2026, 5), ThemeChoice.NAVE, today = mayOrdo, clockHour = 9)
+    private fun feastNave() = show(Page.Feast("st-tikhon-moscow"), ThemeChoice.NAVE, today = feastToday, clockHour = 9)
+    private fun complineApse() = show(Page.Hour(ordinary, "compline"), ThemeChoice.APSE, today = ordinary, clockHour = 21)
+
+    /** Pentecost II Vespers hymn (Veni, Creator Spiritus) sung from its square-note chant score. */
+    private fun chantNave() {
+        show(Page.Hour(pentecost, "vespers"), ThemeChoice.NAVE, today = pentecost, clockHour = 17, chant = true)
         val list = compose.onNode(hasScrollToIndexAction())
         list.performScrollToNode(hasContentDescription("Hymn"))
         compose.waitForIdle()
@@ -80,35 +125,55 @@ class StoreScreenshotTest {
         compose.waitForIdle()
     }
 
-    // The phone, in the listing's order.
-    @Test fun phone1Home() { home(ThemeChoice.NAVE); shoot("phone-1-home") }
-    @Test fun phone2Feast() { feast(); shoot("phone-2-feast") }
-    @Test fun phone3Chant() { chant(); shoot("phone-3-chant") }
-    @Test fun phone4Compline() { hour("compline", ThemeChoice.NAVE); shoot("phone-4-compline") }
-    @Test fun phone5ComplineApse() { hour("compline", ThemeChoice.APSE); shoot("phone-5-compline-apse") }
-    @Test fun phone6Ordo() { ordo(); shoot("phone-6-ordo") }
-    @Test fun phone7Year() { year(); shoot("phone-7-year") }
-    @Test fun phone8Reminders() { show(Page.Reminders, ThemeChoice.NAVE); shoot("phone-8-reminders") }
+    /** About the Office in Apse: scrolled to the painted Horologium on phones; full 2-col spread on tablets. */
+    private fun horologiumApse(scrollToHours: Boolean) {
+        show(Page.About, ThemeChoice.APSE, today = ordinary, clockHour = 18)
+        if (scrollToHours) {
+            val top = compose.onNodeWithText("The hours").fetchSemanticsNode().boundsInRoot.top
+            val margin = compose.onRoot().fetchSemanticsNode().size.height * 0.05f
+            compose.onNode(hasScrollAction()).performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, top - margin) }
+            compose.waitForIdle()
+        }
+    }
 
-    // The 7-inch tablet.
-    @Test @Config(qualifiers = TABLET7) fun tablet7a1Home() { home(ThemeChoice.NAVE); shoot("tablet7-1-home") }
-    @Test @Config(qualifiers = TABLET7) fun tablet7a2Chant() { chant(); shoot("tablet7-2-chant") }
-    @Test @Config(qualifiers = TABLET7) fun tablet7a3Feast() { feast(); shoot("tablet7-3-feast") }
-    @Test @Config(qualifiers = TABLET7) fun tablet7a4Vespers() { hour("vespers", ThemeChoice.NAVE); shoot("tablet7-4-vespers") }
-    @Test @Config(qualifiers = TABLET7) fun tablet7a5Ordo() { ordo(); shoot("tablet7-5-ordo") }
-    @Test @Config(qualifiers = TABLET7) fun tablet7a6Year() { year(); shoot("tablet7-6-year") }
-    @Test @Config(qualifiers = TABLET7) fun tablet7a7HomeApse() { home(ThemeChoice.APSE); shoot("tablet7-7-home-apse") }
+    private fun remindersNave() = inNewYork {
+        show(Page.Reminders, ThemeChoice.NAVE, today = midsummer, clockHour = 9, reminders = sunReminders())
+    }
 
-    // The 10-inch tablet, as the iPad's set.
-    @Test @Config(qualifiers = TABLET10) fun tablet10a1Home() { home(ThemeChoice.NAVE); shoot("tablet10-1-home") }
-    @Test @Config(qualifiers = TABLET10) fun tablet10a2Chant() { chant(); shoot("tablet10-2-chant") }
-    @Test @Config(qualifiers = TABLET10) fun tablet10a3Feast() { feast(); shoot("tablet10-3-feast") }
-    @Test @Config(qualifiers = TABLET10) fun tablet10a4Vespers() { hour("vespers", ThemeChoice.NAVE); shoot("tablet10-4-vespers") }
-    @Test @Config(qualifiers = TABLET10) fun tablet10a5Ordo() { ordo(); shoot("tablet10-5-ordo") }
-    @Test @Config(qualifiers = TABLET10) fun tablet10a6Year() { year(); shoot("tablet10-6-year") }
-    @Test @Config(qualifiers = TABLET10) fun tablet10a7HomeApse() { home(ThemeChoice.APSE); shoot("tablet10-7-home-apse") }
+    // Phone (1242×2208, 9:16 portrait) — plated by tools/genstoremedia.py play.
+    @Test fun phoneHomeNave() { homeNave(); shoot("phone-home-nave") }
+    @Test fun phoneHourNave() { hourNave(); shoot("phone-hour-nave") }
+    @Test fun phoneComplineApse() { complineApse(); shoot("phone-compline-apse") }
+    @Test fun phoneChantNave() { chantNave(); shoot("phone-chant-nave") }
+    @Test fun phoneOrdoNave() { ordoNave(); shoot("phone-ordo-nave") }
+    @Test fun phoneFeastNave() { feastNave(); shoot("phone-feast-nave") }
+    @Test fun phoneHorologiumApse() { horologiumApse(scrollToHours = true); shoot("phone-horologium-apse") }
+    @Test fun phoneRemindersNave() { remindersNave(); shoot("phone-reminders-nave") }
+    @Test fun phoneHomeApse() { homeApse(); shoot("phone-home-apse") }
+
+    // 7-inch tablet (2176×1224, 16:9 landscape) — pure full-bleed wide architecture.
+    @Test @Config(qualifiers = TABLET7) fun tablet7HomeNave() { homeNave(); shoot("tablet7-home-nave") }
+    @Test @Config(qualifiers = TABLET7) fun tablet7HourNave() { hourNave(); shoot("tablet7-hour-nave") }
+    @Test @Config(qualifiers = TABLET7) fun tablet7ComplineApse() { complineApse(); shoot("tablet7-compline-apse") }
+    @Test @Config(qualifiers = TABLET7) fun tablet7ChantNave() { chantNave(); shoot("tablet7-chant-nave") }
+    @Test @Config(qualifiers = TABLET7) fun tablet7OrdoNave() { ordoNave(); shoot("tablet7-ordo-nave") }
+    @Test @Config(qualifiers = TABLET7) fun tablet7FeastNave() { feastNave(); shoot("tablet7-feast-nave") }
+    @Test @Config(qualifiers = TABLET7) fun tablet7HorologiumApse() { horologiumApse(scrollToHours = false); shoot("tablet7-horologium-apse") }
+    @Test @Config(qualifiers = TABLET7) fun tablet7RemindersNave() { remindersNave(); shoot("tablet7-reminders-nave") }
+    @Test @Config(qualifiers = TABLET7) fun tablet7HomeApse() { homeApse(); shoot("tablet7-home-apse") }
+
+    // 10-inch tablet (2560×1440, 16:9 landscape) — pure full-bleed desktop/tablet spread.
+    @Test @Config(qualifiers = TABLET10) fun tablet10HomeNave() { homeNave(); shoot("tablet10-home-nave") }
+    @Test @Config(qualifiers = TABLET10) fun tablet10HourNave() { hourNave(); shoot("tablet10-hour-nave") }
+    @Test @Config(qualifiers = TABLET10) fun tablet10ComplineApse() { complineApse(); shoot("tablet10-compline-apse") }
+    @Test @Config(qualifiers = TABLET10) fun tablet10ChantNave() { chantNave(); shoot("tablet10-chant-nave") }
+    @Test @Config(qualifiers = TABLET10) fun tablet10OrdoNave() { ordoNave(); shoot("tablet10-ordo-nave") }
+    @Test @Config(qualifiers = TABLET10) fun tablet10FeastNave() { feastNave(); shoot("tablet10-feast-nave") }
+    @Test @Config(qualifiers = TABLET10) fun tablet10HorologiumApse() { horologiumApse(scrollToHours = false); shoot("tablet10-horologium-apse") }
+    @Test @Config(qualifiers = TABLET10) fun tablet10RemindersNave() { remindersNave(); shoot("tablet10-reminders-nave") }
+    @Test @Config(qualifiers = TABLET10) fun tablet10HomeApse() { homeApse(); shoot("tablet10-home-apse") }
 }
 
-private const val PHONE = "w360dp-h640dp-xxhdpi"
-private const val TABLET7 = "w612dp-h1088dp-xhdpi"
-private const val TABLET10 = "w900dp-h1600dp-xhdpi"
+private const val PHONE = "w414dp-h736dp-xxhdpi"
+private const val TABLET7 = "w1088dp-h612dp-xhdpi"
+private const val TABLET10 = "w1280dp-h720dp-xhdpi"
