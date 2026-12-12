@@ -617,6 +617,15 @@ mod routing_tests {
     }
 
     #[tokio::test]
+    async fn matins_preview_aligns_the_clergy_only_gospel_greeting() {
+        let response = request(Method::GET, "/preview/matins/2026-11-29", Body::empty()).await;
+        assert_eq!(response.status(), StatusCode::OK);
+        let body = String::from_utf8(axum::body::to_bytes(response.into_body(), usize::MAX).await.unwrap().to_vec()).unwrap();
+        assert!(body.contains(r#"data-leader-slot="matins-gospel-greeting" data-leaders="deacon priest""#));
+        assert_eq!(body.matches("The Lesson from the Holy Gospel according to S. Luke.").count(), 1);
+    }
+
+    #[tokio::test]
     async fn matins_preview_is_unlisted_and_not_indexed() {
         async fn body_text(resp: Response<Body>) -> String {
             String::from_utf8(axum::body::to_bytes(resp.into_body(), usize::MAX).await.unwrap().to_vec()).unwrap()
