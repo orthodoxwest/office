@@ -52,7 +52,10 @@ import kotlin.math.pow
 import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import org.orthodoxwest.office.core.CrownRgb
 import org.orthodoxwest.office.core.TwilightFrame
@@ -79,7 +82,22 @@ internal class Play(val choice: ThemeChoice, val dusk: Boolean, val head: CrownH
     var elapsed = 0f
         private set
     val duration = frame.duration.toFloat()
-    val clouds = cloudImage(frame.seed)
+    var clouds by mutableStateOf<ImageBitmap?>(null)
+        private set
+    private var cloudAt = 0f
+
+    fun showClouds(image: ImageBitmap) {
+        cloudAt = elapsed
+        clouds = image
+    }
+
+    // Normally ready during the clear opening. Let a late image join gently.
+    val cloudOpacity: Float
+        get() {
+            val ready = ((elapsed - cloudAt) / 400f).coerceIn(0f, 1f)
+            return frame.clouds * ready * ready * (3f - 2f * ready)
+        }
+
     var wall = 0f
     var lastTap = 0f
     var again = false
@@ -120,6 +138,16 @@ class Crown internal constructor(private val scope: CoroutineScope) {
     internal var head: CrownHead? = null
     internal var rootSize = IntSize.Zero
     private var job: Job? = null
+    private var cloud: Pair<UInt, Deferred<ImageBitmap>>? = null
+
+    // Keep only the selected day's image, including work still in flight on a tap back.
+    internal fun cloudFor(seed: UInt): Deferred<ImageBitmap> {
+        cloud?.takeIf { it.first == seed }?.let { return it.second }
+        val image = scope.async(Dispatchers.Default) { cloudImage(seed) }
+        cloud = seed to image
+        return image
+    }
+
     private var turnedFrom: Pair<ThemeChoice, ThemeChoice>? = null
     val playing: Boolean get() = play != null
 
@@ -153,7 +181,10 @@ class Crown internal constructor(private val scope: CoroutineScope) {
         save(next)
         val p = Play(next, next.dark(deviceDark), h, scale)
         play = p
+        val image = cloudFor(p.frame.seed)
         job = scope.launch {
+            // A cut cancels this delivery without cancelling the cached work.
+            launch { p.showClouds(image.await()) }
             val start = withFrameNanos { it }
             while (play === p) {
                 withFrameNanos { now ->
@@ -286,7 +317,7 @@ internal fun Modifier.crownInk(sky: Boolean = false): Modifier {
     }
 }
 
-/** Convert straight-alpha RGBA to Android's packed ARGB once per play. */
+/** Convert straight-alpha RGBA to Android's packed ARGB on the worker. */
 private fun cloudImage(seed: UInt): ImageBitmap {
     val map = twilightClouds(seed)
     val bytes = map.rgba
@@ -327,11 +358,12 @@ internal fun DrawScope.twilight(play: Play, head: Path) {
     clipPath(head) {
         if (f.opacity > 0f) drawRect(Brush.verticalGradient(f.sky.map { it.color() }), alpha = f.opacity)
         pool(1f - x, 0.23f, 0.87f, 1.15f, cold, f.opacity * f.glow * 0.26f)
-        if (f.clouds > 0f) {
+        val clouds = play.clouds
+        if (clouds != null && play.cloudOpacity > 0f) {
             val shift = (if (play.dusk) -4f else 4f) * density * (f.rise - 0.5f)
             val width = size.width * 1.02f
             translate(shift - 0.01f * size.width) {
-                drawImage(play.clouds, dstSize = IntSize(width.roundToInt(), size.height.roundToInt()), alpha = f.clouds)
+                drawImage(clouds, dstSize = IntSize(width.roundToInt(), size.height.roundToInt()), alpha = play.cloudOpacity)
             }
         }
         // Apply opacity once to the pair of washes so they don't form a bright seam.

@@ -1185,7 +1185,7 @@ final class CrownTests: XCTestCase {
             XCTAssertEqual(run.sample.light.opacity, 0)
             XCTAssertEqual(run.sample.light.daylight, dusk ? 1 : 0)
             XCTAssertEqual(run.sample.ink(inArch: false, night: !dusk).strength, 0)
-            XCTAssertNotNil(run.scene.clouds)
+            XCTAssertNil(run.clouds)
             XCTAssertFalse(run.scene.stars.isEmpty)
             for star in run.scene.stars { XCTAssertEqual(run.sample.visibility(of: star), dusk ? 0 : 1) }
             run.advance(to: 195)
@@ -1210,6 +1210,53 @@ final class CrownTests: XCTestCase {
             XCTAssertEqual(run.sample.light.shimmer, 0)
             for star in run.scene.stars { XCTAssertEqual(run.sample.visibility(of: star), dusk ? 1 : 0) }
         }
+    }
+
+    @MainActor
+    func testCloudsReachThePaintedSkyAndReuseTheDaysImage() async throws {
+        // Render the production Canvas at the same instant with and without its texture.
+        @MainActor func pixels(_ run: CrownRun) throws -> [UInt8] {
+            let sky = CrownSky(run: run, night: Color.black).frame(width: 358, height: 330)
+            let image = try XCTUnwrap(ImageRenderer(content: sky).cgImage)
+            let space = try XCTUnwrap(CGColorSpace(name: CGColorSpace.sRGB))
+            var bytes = [UInt8](repeating: 0, count: 358 * 330 * 4)
+            try bytes.withUnsafeMutableBytes { buffer in
+                let context = try XCTUnwrap(CGContext(data: buffer.baseAddress, width: 358, height: 330,
+                    bitsPerComponent: 8, bytesPerRow: 358 * 4, space: space,
+                    bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+                context.draw(image, in: CGRect(x: 0, y: 0, width: 358, height: 330))
+            }
+            return bytes
+        }
+
+        let cache = CrownCloudCache()
+        for dusk in [false, true] {
+            let run = try play(dusk: dusk, month: 1, day: 6)
+            let clear = try play(dusk: dusk, month: 1, day: 6)
+            let seed = run.sample.light.seed
+            let loaded = await cache.image(for: seed)
+            let image = try XCTUnwrap(loaded)
+            let again = await cache.image(for: seed)
+            XCTAssertTrue(image === again)
+            run.showClouds(image)
+            let peak = dusk ? 6854.0 : 8613.0
+            run.advance(to: 100 + peak)
+            clear.advance(to: 100 + peak)
+            let a = try pixels(run), b = try pixels(clear)
+            let brighter = stride(from: 1, to: a.count, by: 4).filter { Int(a[$0]) - Int(b[$0]) > 5 }
+            XCTAssertGreaterThan(brighter.count, 1000)
+
+            // A worker that finishes after the clear opening cannot flash a whole cloud.
+            clear.showClouds(image)
+            XCTAssertEqual(clear.cloudOpacity, 0)
+            clear.advance(to: 100 + peak + 200)
+            XCTAssertEqual(clear.cloudOpacity, Double(clear.sample.light.clouds) / 2, accuracy: 0.0001)
+            clear.advance(to: 100 + peak + 400)
+            XCTAssertEqual(clear.cloudOpacity, Double(clear.sample.light.clouds))
+        }
+        let next = await cache.image(for: 7)
+        let prior = await cache.image(for: 6)
+        XCTAssertFalse(next === prior)
     }
 
     func testArchAndWallInkFollowTheirSharedTintsOverBothPalettes() throws {

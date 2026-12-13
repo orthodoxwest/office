@@ -118,6 +118,7 @@ final class CrownPlayer: NSObject, ObservableObject {
     @Published private(set) var run: CrownRun?
 
     private var memory = CrownMemory()
+    private let cloudCache = CrownCloudCache()
     private var lastTap = -Double.infinity
     private var link: CADisplayLink?
     private var watcher: CrownTouches?
@@ -167,6 +168,10 @@ final class CrownPlayer: NSObject, ObservableObject {
         // Save at the tap. The system bars and text colours will follow the ambient light.
         model.saveTheme(choice)
         self.run = run
+        let seed = run.sample.light.seed
+        Task { @MainActor [weak run, cloudCache] in
+            if let image = await cloudCache.image(for: seed) { run?.showClouds(image) }
+        }
         let touches = CrownTouches { [weak self] point in self?.touched(point) }
         window.addGestureRecognizer(touches)
         watcher = touches
@@ -408,6 +413,8 @@ struct CrownSky<Night: View>: View {
     private var twilight: some View {
         let sample = run.sample
         let scene = run.scene
+        let image = run.clouds
+        let cloudOpacity = run.cloudOpacity
         return Canvas { ctx, size in
             let light = sample.light
             ctx.clip(to: scene.clip)
@@ -424,9 +431,9 @@ struct CrownSky<Night: View>: View {
             let pearl = Color(hex: dusk ? 0xFFF9BF : 0xFFFDE4)
             let spread = CGFloat(light.halo)
             sky.pool(size, x: 1 - x, y: 0.23, rx: 0.87, ry: 1.15, color: cold, alpha: Double(light.glow) * 0.26)
-            if let image = scene.clouds, light.clouds > 0 {
+            if let image, cloudOpacity > 0 {
                 var clouds = ctx
-                clouds.opacity = Double(light.clouds)
+                clouds.opacity = cloudOpacity
                 let shift: CGFloat = (dusk ? -4 : 4) * (sample.rise - 0.5)
                 clouds.draw(image, in: CGRect(x: shift - size.width * 0.01, y: 0, width: size.width * 1.02, height: size.height))
             }

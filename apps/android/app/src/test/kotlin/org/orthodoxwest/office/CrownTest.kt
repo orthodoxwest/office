@@ -12,8 +12,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asAndroidPath
+import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.captureToImage
@@ -23,14 +27,18 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import com.github.takahirom.roborazzi.captureRoboImage
 import java.time.LocalDate
 import kotlin.math.hypot
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -142,7 +150,10 @@ class CrownTest {
         assertEquals(start, stage.theme)
         assertTrue(play.frame.press < 1f)
         assertEquals(if (dusk) 18000f else 16000f, play.duration, 0f)
-        assertEquals(306, play.clouds.width)
+        // Wait for the real worker before advancing the synthetic clock by seconds.
+        val pending = compose.runOnIdle { stage.crown.cloudFor(play.frame.seed) }
+        val image = runBlocking { pending.await() }
+        assertEquals(306, image.width)
         var at = 160L
         for (ms in listOf(2000L, 4500L, 6850L, 8800L, 9400L, 10150L, 12500L, 15300L)) {
             advance(ms - at)
@@ -150,6 +161,10 @@ class CrownTest {
             assertEquals(ms.toFloat(), play.elapsed, 96f)
             assertEquals(twilightFrame(dusk, day.monthValue, day.dayOfMonth, play.elapsed), play.frame)
             assertEquals(bounds, play.head.tapBox)
+            if (ms == 8800L) {
+                assertSame(image, play.clouds)
+                checkPaintedClouds(play)
+            }
             shoot("crown-" + (if (dusk) "dusk-" else "dawn-") + ms)
         }
         advance(play.duration.toLong() - at + 250L)
@@ -159,6 +174,31 @@ class CrownTest {
         assertEquals(1, stage.ticks)
         assertEquals(end, stage.theme)
         assertEquals(bounds, compose.onNodeWithContentDescription(if (dusk) "Switch to Nave" else "Switch to Apse").fetchSemanticsNode().boundsInRoot)
+    }
+
+    private fun checkPaintedClouds(play: Play) {
+        // Use the same arch and display time. Only the presence of the image differs.
+        fun pixels(p: Play) = ImageBitmap(358, 330).also { target ->
+            CanvasDrawScope().draw(Density(1f), LayoutDirection.Ltr, Canvas(target), Size(358f, 330f)) {
+                twilight(p, archPath(PhoneArch, size.width, -5f, size.height))
+            }
+        }.toPixelMap()
+        val clear = Play(play.choice, play.dusk, play.head, play.scale)
+        clear.advance(play.wall)
+        val a = pixels(play)
+        val b = pixels(clear)
+        var brighter = 0
+        for (y in 0 until a.height) for (x in 0 until a.width) {
+            if (a[x, y].green - b[x, y].green > 5f / 255f) brighter++
+        }
+        assertTrue("Only $brighter pixels caught the cloud light", brighter > 1000)
+
+        clear.showClouds(checkNotNull(play.clouds))
+        assertEquals(0f, clear.cloudOpacity, 0f)
+        clear.advance(play.wall + 200f)
+        assertEquals(clear.frame.clouds / 2, clear.cloudOpacity, 0.0001f)
+        clear.advance(play.wall + 400f)
+        assertEquals(clear.frame.clouds, clear.cloudOpacity, 0f)
     }
 
     @Test
@@ -280,6 +320,8 @@ class CrownTest {
         compose.onNodeWithContentDescription("Switch to Apse").performClick()
         advance(100)
         val out = stage.crown.play!!
+        val pending = compose.runOnIdle { stage.crown.cloudFor(out.frame.seed) }
+        val image = runBlocking { pending.await() }
         compose.onNodeWithContentDescription("Switch to Apse").performClick()
         assertFalse(out.again)
         advance(1400)
@@ -288,6 +330,8 @@ class CrownTest {
         advance(out.duration.toLong())
         val back = stage.crown.play!!
         assertFalse(back.dusk)
+        assertSame(image, back.clouds)
+        assertSame(out.clouds, back.clouds)
         advance(back.duration.toLong() + 200)
         assertFalse(stage.crown.playing)
         assertEquals(ThemeChoice.NAVE, stage.theme)
