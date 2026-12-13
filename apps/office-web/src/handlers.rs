@@ -949,15 +949,18 @@ mod tests {
             for (attr, to_dark) in [("data-dawn", false), ("data-dusk", true)] {
                 let data = body.split_once(&format!("{attr}=\"")).unwrap().1.split('"').next().unwrap();
                 let frame = presentation::crown::twilight_frame(to_dark, 1, day, 7000.);
-                assert!(data.starts_with(&format!("[{:?},[0,", frame.sun)));
+                assert!(data.starts_with(&format!("[[{:.6},{:.6},{}],[0,", frame.origin, frame.halo, frame.seed)));
                 assert!(data.contains(&format!(",[{},", frame.duration)));
                 let row = data.split_once(",[7000,").unwrap().1.split(']').next().unwrap();
                 let values: Vec<u32> = row.split(',').map(|s| s.parse().unwrap()).collect();
-                assert_eq!(values.len(), 47);
+                assert_eq!(values.len(), 52);
                 assert_eq!(values[3], (1000. * frame.ink).round() as u32);
                 assert_eq!(values[9], (1000. * frame.arch_ink).round() as u32);
                 assert_eq!(values[10], (1000. * frame.epiphany).round() as u32);
-                assert_eq!(values[20..], frame.sky.into_iter().flatten().map(u32::from).collect::<Vec<_>>());
+                assert_eq!(values[20], (1000. * frame.rise).round() as u32);
+                assert_eq!(values[22], (1000. * frame.clouds).round() as u32);
+                assert_eq!(values[24], frame.sky_ms.round() as u32);
+                assert_eq!(values[25..], frame.sky.into_iter().flatten().map(u32::from).collect::<Vec<_>>());
             }
         }
     }

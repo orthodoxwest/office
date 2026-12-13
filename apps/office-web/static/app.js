@@ -4511,7 +4511,6 @@ function plainClickOpensHere(e, link) {
     var lining = hero.querySelector(".home-lining");
     var band = hero.querySelector(".home-prayer-card > h2");
     var device = matchMedia("(prefers-color-scheme: dark)");
-    var still = matchMedia("(prefers-reduced-motion: reduce)");
     var contrast = matchMedia("(prefers-contrast: more)");
     var forced = matchMedia("(forced-colors: active)");
     var playing = null, turned = null, lastTap = 0;
@@ -4562,9 +4561,10 @@ function plainClickOpensHere(e, link) {
         press: values[7] / 1000, star: values[8] / 1000, shimmer: values[9] / 1000,
         archInk: values[10] / 1000, epiphany: values[11] / 1000,
         stars: values.slice(12, 21).map(function (x) { return x / 1000; }),
-        sky: [],
+        rise: values[21] / 1000, horizon: values[22] / 1000, clouds: values[23] / 1000,
+        reflection: values[24] / 1000, skyMs: values[25], sky: [],
       };
-      for (var i = 21; i < values.length; i += 3) {
+      for (var i = 26; i < values.length; i += 3) {
         f.sky.push("rgb(" + values.slice(i, i + 3).join(",") + ")");
       }
       return f;
@@ -4652,6 +4652,7 @@ function plainClickOpensHere(e, link) {
       var bright = null, faint = Infinity;
       p.field = Array.from(stars.querySelectorAll("path")).map(function (path) {
         var s = { path: path, r: Number(path.dataset.r), x: Number(path.dataset.x), y: Number(path.dataset.y) };
+        s.nearSun = Math.exp(-4 * (s.x - p.origin) * (s.x - p.origin));
         faint = Math.min(faint, s.r);
         if (!bright || s.r > bright.r || (s.r === bright.r && (s.y < bright.y || (s.y === bright.y && s.x < bright.x)))) bright = s;
         return s;
@@ -4664,6 +4665,100 @@ function plainClickOpensHere(e, link) {
       });
     }
 
+    // Paint one small, repeatable cloud field per prayer day, never during a
+    // frame. The native painter shares this relief through twilight_clouds.
+    var cloud;
+    function cloudMap(seed) {
+      if (cloud) return cloud;
+      var canvas = document.createElement("canvas");
+      var ctx = canvas.getContext("2d");
+      if (!ctx) return null;
+      var w = canvas.width = 306, h = canvas.height = 168;
+      var field = new Float32Array(256 * 256);
+      var state = seed * 1777 + 41;
+      for (var k = 0; k < field.length; k++) {
+        state = (Math.imul(1664525, state) + 1013904223) >>> 0;
+        field[k] = state / 4294967296;
+      }
+      function smooth(x) { return x * x * (3 - 2 * x); }
+      function noise(x, y) {
+        var i = Math.floor(x), j = Math.floor(y);
+        var u = smooth(x - i), v = smooth(y - j);
+        function row(n) {
+          var base = (n & 255) * 256;
+          return mix(field[base + (i & 255)], field[base + ((i + 1) & 255)], u);
+        }
+        return mix(row(j), row(j + 1), v);
+      }
+      var relief = new Float32Array(w * h);
+      for (var j = 0; j < h; j++) {
+        var y = j / h;
+        var veil = smooth(clamp((y - 0.18) / 0.54)) * smooth(clamp((1 - y) / 0.2));
+        if (!veil) continue;
+        for (var i = 0; i < w; i++) {
+          var x = i / w;
+          var bend = 0.23 * noise(x * 9 + 19, y * 8) + 0.78 * noise(x * 4, y * 3) + 0.12 * noise(x * 18, y * 16);
+          var u = 4 * x + 13, v = 16 * y - 2.8 * x + 1.8 * bend;
+          var sum = 0, a = 0.55;
+          for (var octave = 0; octave < 6; octave++) {
+            sum += a * noise(u, v);
+            a *= 0.49;
+            u = 2.08 * u + 8.31;
+            v = 2.02 * v + 1.27;
+          }
+          relief[j * w + i] = smooth(clamp((sum - 0.47) / 0.32)) * veil;
+        }
+      }
+      // Light skims the lower side of each wisp.
+      var pixels = ctx.createImageData(w, h);
+      for (var n = 0; n < relief.length; n++) {
+        var edge = Math.max(0, relief[n] - (relief[n + w * 2] || 0));
+        var silver = clamp(0.45 + edge * 1.6);
+        pixels.data[4 * n] = 127 + 128 * silver;
+        pixels.data[4 * n + 1] = 83 + 130 * silver;
+        pixels.data[4 * n + 2] = 123 + 43 * silver;
+        pixels.data[4 * n + 3] = 185 * relief[n] + 218 * edge;
+      }
+      ctx.putImageData(pixels, 0, 0);
+      cloud = canvas;
+      return canvas;
+    }
+
+    function windowLight(p, f) {
+      var x = p.origin * 100 + (p.dusk ? -1 : 1) * (f.rise - 0.5) * 10;
+      var y = 117 - 33 * f.rise;
+      var right = p.origin > 0.5;
+      var cold = p.dusk ? "44,37,82" : "33,56,113";
+      var warm = p.dusk ? "#fa7741" : "#ffac79";
+      var hot = p.dusk ? "#ffdb84" : "#ffe7ac";
+      var pearl = p.dusk ? "#fff9bf" : "#fffde4";
+      function pool(rx, ry, cx, cy, color) {
+        return "radial-gradient(ellipse " + rx + "% " + ry + "% at " + cx + "% " + cy + "%," + color + ",transparent)";
+      }
+      ground.style.backgroundImage = pool(87, 115, 100 - x, 23, "rgba(" + cold + "," + 0.26 * f.glow + ")") +
+        ",linear-gradient(" + f.sky.join(",") + ")";
+      ground.style.opacity = f.opacity;
+      glow.style.backgroundImage = pool(34 * p.halo, 21, x, y, hot) + "," + pool(76 * p.halo, 60, x, 106, warm);
+      glow.style.opacity = f.glow * (p.dusk ? 0.74 : 0.63);
+      if (p.cloud) {
+        p.cloud.style.opacity = f.clouds;
+        p.cloud.style.transform = "translateX(" + ((p.dusk ? -1 : 1) * (f.rise - 0.5) * 4) + "px)";
+      }
+      p.sill.style.backgroundImage = pool(12 + 11 * f.rise, 6.5, x, 102, pearl + " 4%") + "," + pool(51, 11, x, 104, hot);
+      p.sill.style.opacity = f.horizon;
+      p.gold.style.setProperty("--catch-x", x + "%");
+      p.gold.style.setProperty("--catch-y", (105 - 92 * f.rise) + "%");
+      p.gold.style.opacity = f.gild;
+      p.mark.style.backgroundImage = "radial-gradient(ellipse 96% 88% at " + (right ? 89 : 11) + "% " +
+        (121 - 131 * f.rise) + "%,#fffbe1,#ffdc88 37%,#d0913e 72%,#ad622c)";
+      p.mark.style.opacity = f.glint;
+      p.wall.style.backgroundImage = pool(58, 47, 50 + (x - 50) * 1.8, 55 + 42 * f.rise, "#ffd994,rgba(247,158,73,0.63) 45%") +
+        ",linear-gradient(" + (right ? 238 : 122) + "deg,transparent 26%,rgba(255,226,166,0.54) 43%,transparent 57%,rgba(30,38,78,0.42) 74%,transparent 94%)";
+      p.wall.style.opacity = f.reflection;
+      p.band.style.backgroundImage = pool(42, 200, x, -20, "#ffce75");
+      p.band.style.opacity = f.gild * (0.2 / 0.94);
+    }
+
     function draw(p, ms) {
       var f = sample(p, ms);
       var incoming = p.dusk ? 1 - f.daylight : f.daylight;
@@ -4673,12 +4768,8 @@ function plainClickOpensHere(e, link) {
         syncThemeColorMeta();
         p.barsChanged = true;
       }
-      ground.style.backgroundImage = "linear-gradient(" + f.sky.join(",") + ")";
-      ground.style.opacity = f.opacity;
-      glow.style.opacity = f.glow;
-      p.gold.style.opacity = f.gild;
+      windowLight(p, f);
       sky.style.opacity = 1 - f.daylight;
-      p.mark.style.opacity = f.glint;
       cross.style.opacity = mix(p.crossFrom, p.crossTo, incoming);
       cross.style.transform = "translateX(-50%) scale(" + f.press + ")";
       p.layers.forEach(function (layer) {
@@ -4690,7 +4781,8 @@ function plainClickOpensHere(e, link) {
         var alpha = f.star;
         if (s !== p.featured) {
           alpha = Math.pow(local(f.stars, s.y), 1.35 - 0.7 * s.size);
-          if (s.size >= 0.5) alpha *= 1 - f.shimmer * (0.5 + 0.5 * Math.sin(ms * 0.002 + i * 2.4));
+          if (s.size >= 0.5) alpha *= 1 - f.shimmer * (0.5 + 0.5 * Math.sin(f.skyMs * 0.002 + i * 2.4));
+          alpha *= 1 - 0.43 * s.nearSun * 4 * alpha * (1 - alpha);
         }
         if (s === p.epiphany) alpha = Math.max(alpha, f.epiphany);
         s.path.style.opacity = alpha.toFixed(4);
@@ -4705,14 +4797,15 @@ function plainClickOpensHere(e, link) {
         var strength = word.arch ? Math.max(f.opacity, lift) : lift;
         var at = word.arch ? archInk : ink;
         var color = shade(shade(word.old, from, strength), shade(word.next, to, strength), at);
+        color = shade(color, "#edbd78", 0.41 * 4 * at * (1 - at));
         if (word.color !== color) {
           word.el.style.color = color;
           word.color = color;
         }
         // Keep an impression just under the letters while their ink and
         // the plaster pass through the same mid-tone.
-        var depth = 3 * at * (1 - at);
-        if (depth > 0) word.el.style.textShadow = "0 1px 0.6px rgba(0,0,0," + depth + ")";
+        var depth = 0.77 * (1 - Math.pow(2 * at - 1, 4));
+        if (depth > 0) word.el.style.textShadow = "0 0.78px 0.68px rgba(20,12,25," + depth + "),0 0 1.55px rgba(27,11,19," + depth * 0.65 + ")";
         else if (word.shaded) word.el.style.removeProperty("text-shadow");
         word.shaded = depth > 0;
       });
@@ -4762,10 +4855,13 @@ function plainClickOpensHere(e, link) {
     }
 
     function play(choice, dir, rows) {
-      var sun = rows.shift();
+      var windowInfo = rows.shift();
+      // An older offline page may still carry the previous, shorter rows.
+      if (rows[0].length !== 53) { applyThemeChoice(choice); return; }
       var p = playing = {
         dir: dir, dusk: dir === "dusk", start: null, ms: 0,
         k: parseFloat(getComputedStyle(root).getPropertyValue("--crown-k")) || 1,
+        origin: windowInfo[0], halo: windowInfo[1],
         rows: rows, index: 0, end: rows[rows.length - 1][0], layers: [], undo: [],
       };
       room(p);
@@ -4824,7 +4920,18 @@ function plainClickOpensHere(e, link) {
       hero.classList.add("crown-on", "crown-" + dir);
       document.body.classList.add("crown-room");
       sky.style.backgroundImage = p.wash;
-      glow.style.backgroundImage = "radial-gradient(ellipse 72% 40% at 50% 104%, rgb(" + sun.join(",") + "), transparent)";
+      function decoration(node, name, host, before) {
+        if (!node) return null;
+        node.className = name;
+        node.setAttribute("aria-hidden", "true");
+        host.insertBefore(node, before || null);
+        p.undo.push(function () { node.remove(); });
+        return node;
+      }
+      p.cloud = decoration(cloudMap(windowInfo[2]), "crown-cloud", glow.parentNode, glow);
+      p.sill = decoration(document.createElement("span"), "crown-sill", glow.parentNode, stars);
+      p.wall = decoration(document.createElement("span"), "crown-reflection", document.body);
+      p.band = decoration(document.createElement("span"), "crown-band", band);
       p.layers.forEach(function (layer) {
         if (layer.after === root || layer.after === document.body || layer.after === hero.closest(".home")) document.body.appendChild(layer.node);
         else if (layer.after === hero) hero.prepend(layer.node);
@@ -4859,7 +4966,9 @@ function plainClickOpensHere(e, link) {
       var choice = nextChoice();
       var dir = dark(choice) ? "dusk" : "dawn";
       var open = panels.some(function (d) { return d.open && d.querySelector("summary").getClientRects().length; });
-      if (still.matches || contrast.matches || forced.matches || open || !tap.dataset[dir] ||
+      // Only an explicit crown tap plays the sky. Ordinary theme changes
+      // and automatic effects still respect prefers-reduced-motion.
+      if (contrast.matches || forced.matches || open || !tap.dataset[dir] ||
           hero.classList.contains("day-color-black") || root.classList.contains("vault-hidden")) {
         applyThemeChoice(choice);
       } else {
@@ -4897,7 +5006,7 @@ function plainClickOpensHere(e, link) {
     document.addEventListener("visibilitychange", finish);
     document.addEventListener("scroll", finish, { passive: true, capture: true });
     panels.forEach(function (panel) { panel.addEventListener("toggle", function () { if (panel.open) finish(); }); });
-    [device, still, contrast, forced].forEach(function (query) {
+    [device, contrast, forced].forEach(function (query) {
       if (query.addEventListener) query.addEventListener("change", function () { finish(); label(); });
     });
     new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ["data-theme"] });

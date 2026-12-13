@@ -868,7 +868,7 @@ fn crown_tap_turns_the_look_and_back() {
 #[test]
 fn crown_twilight_frames_match_the_selected_day_and_elapsed_time() {
     let rgb = |p: crate::CrownRgb| [p.r, p.g, p.b];
-    for (to_dark, duration) in [(true, 14_400), (false, 13_000)] {
+    for (to_dark, duration) in [(true, 18_000), (false, 16_000)] {
         for (month, day) in [(1, 6), (2, 29), (6, 21), (12, 21)] {
             for ms in [0.0, 120.0, 5600.0, 6750.5, 7600.0, 11500.0, duration as f32] {
                 let frame = crate::twilight_frame(to_dark, month, day, ms);
@@ -876,7 +876,14 @@ fn crown_twilight_frames_match_the_selected_day_and_elapsed_time() {
                 assert_eq!(frame.duration, duration);
                 assert_eq!(frame.sky.into_iter().map(rgb).collect::<Vec<_>>(), expected.sky);
                 assert_eq!(frame.opacity, expected.opacity);
-                assert_eq!(rgb(frame.sun), expected.sun);
+                assert_eq!(frame.origin, expected.origin);
+                assert_eq!(frame.halo, expected.halo);
+                assert_eq!(frame.seed, expected.seed);
+                assert_eq!(frame.sky_ms, expected.sky_ms);
+                assert_eq!(frame.rise, expected.rise);
+                assert_eq!(frame.horizon, expected.horizon);
+                assert_eq!(frame.clouds, expected.clouds);
+                assert_eq!(frame.reflection, expected.reflection);
                 assert_eq!(frame.glow, expected.glow);
                 assert_eq!(frame.daylight, expected.daylight);
                 assert_eq!(frame.ink, expected.ink);
@@ -1030,4 +1037,16 @@ fn only_a_return_during_this_octave_receives_first_light() {
     assert!(start.glow == 0. && start.stars < 0.);
     assert!(middle.glow > 0. && middle.light > 0. && middle.reach > 0. && middle.reach < 1.);
     assert!(end.light == 0. && end.glow == 0. && end.stars > 1. + 990. / 650.);
+}
+
+#[test]
+fn crown_clouds_are_repeatable_and_independent_of_direction() {
+    let dawn = crate::twilight_frame(false, 1, 6, 0.);
+    let dusk = crate::twilight_frame(true, 1, 6, 7000.);
+    let field = crate::twilight_clouds(dawn.seed);
+    assert_eq!(field.rgba.len(), (4 * field.width * field.height) as usize);
+    assert_eq!(field.rgba, crate::twilight_clouds(dusk.seed).rgba);
+    assert_ne!(field.rgba, crate::twilight_clouds(dawn.seed + 1).rgba);
+    assert!(field.rgba.chunks_exact(4).any(|p| p[3] > 128));
+    assert!(field.rgba[..field.width as usize * 4].chunks_exact(4).all(|p| p[3] == 0));
 }

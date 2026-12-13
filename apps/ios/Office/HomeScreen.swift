@@ -140,6 +140,7 @@ struct HomeScreen: View {
                         }
                     }
                 }
+                if let run { CrownReflection(run: run).ignoresSafeArea() }
             }
         }
         .onPreferenceChange(NicheFrameKey.self) { frame in
@@ -1057,6 +1058,7 @@ private struct Frontispiece: View {
         .background {
             if let run = crownPlayer.run {
                 CrownBlend(run: run, day: Palette.nave.inscriptionGround, night: Palette.apse.inscriptionGround)
+                    .overlay { CrownReflection(run: run, band: true) }
             } else {
                 p.inscriptionGround
             }

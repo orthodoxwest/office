@@ -141,9 +141,10 @@ class CrownTest {
         assertEquals(end, stage.saved)
         assertEquals(start, stage.theme)
         assertTrue(play.frame.press < 1f)
-        assertTrue(play.frame.glint > 0f)
+        assertEquals(if (dusk) 18000f else 16000f, play.duration, 0f)
+        assertEquals(306, play.clouds.width)
         var at = 160L
-        for (ms in listOf(2000L, 4500L, 5600L, 6500L, 7600L, 8000L, 10000L, 12000L)) {
+        for (ms in listOf(2000L, 4500L, 6850L, 8800L, 9400L, 10150L, 12500L, 15300L)) {
             advance(ms - at)
             at = ms
             assertEquals(ms.toFloat(), play.elapsed, 96f)
@@ -187,15 +188,15 @@ class CrownTest {
         val dark = Color(0xFF1A1120)
         val light = Color(0xFFFFF9EA)
         for (night in listOf(false, true)) {
-            assertEquals(mix(dark, light, 0.25f), frame.inkTint(sky = true, night = night))
-            assertEquals(mix(dark, light, 0.75f), frame.inkTint(sky = false, night = night))
+            assertEquals(mix(Color(0xFFEDBD78), mix(dark, light, 0.25f), 0.3075f), frame.inkTint(sky = true, night = night))
+            assertEquals(mix(Color(0xFFEDBD78), mix(dark, light, 0.75f), 0.3075f), frame.inkTint(sky = false, night = night))
         }
         val end = twilightFrame(false, 1, 6, frame.duration.toFloat())
         assertEquals(0f, end.inkTint(sky = true, night = false).alpha, 0f)
         assertEquals(0f, end.inkShadow(sky = true), 0f)
-        assertEquals(0.5625f, frame.inkShadow(sky = true), 0f)
+        assertEquals(0.721875f, frame.inkShadow(sky = true), 0.00001f)
         val midway = frame.copy(archInk = 0.5f, ink = 0f)
-        assertEquals(0.75f, midway.inkShadow(sky = true), 0f)
+        assertEquals(0.77f, midway.inkShadow(sky = true), 0f)
         assertEquals(0f, midway.inkShadow(sky = false), 0f)
     }
 
@@ -204,12 +205,12 @@ class CrownTest {
         val day = LocalDate.of(2026, 12, 21)
         val head = CrownHead(day)
         val p = Play(ThemeChoice.APSE, true, head, 2f)
-        for (ms in listOf(0f, 32f, 3000f, 3200f, 10100f, 13800f, 13816f, 16789f, 22001f, 29000f)) {
+        for (ms in listOf(0f, 32f, 3000f, 3200f, 10100f, 13800f, 13816f, 16789f, 22001f, 29000f, 36000f)) {
             p.advance(ms)
             assertEquals(twilightFrame(true, 12, 21, ms / 2f), p.frame)
-            assertEquals(p.frame.star, p.starLight(0, 0.3f, 1f, true), 0f)
+            assertEquals(p.frame.star, p.starLight(0, 0.3f, 1f, true, 0.5f), 0f)
         }
-        assertEquals(1f, p.starLight(2, 0.5f, 0.7f, false), 0f)
+        assertEquals(1f, p.starLight(2, 0.5f, 0.7f, false, 0.4f), 0f)
     }
 
     @Test
@@ -244,12 +245,10 @@ class CrownTest {
                 val head = CrownHead(LocalDate.of(2026, 1, day))
                 val choice = if (dusk) ThemeChoice.APSE else ThemeChoice.NAVE
                 val play = Play(choice, dusk, head, 1f)
-                val vigil = Play(choice, dusk, CrownHead(LocalDate.of(2026, 1, 5)), 1f)
-                for (ms in listOf(5200f, 9000f, 10500f, 12100f, play.duration)) {
+                for (ms in listOf(5200f, 9000f, 10500f, 12100f, 15300f, play.duration)) {
                     play.advance(ms)
-                    vigil.advance(ms)
                     for (i in field.marks.indices) {
-                        val base = ordinary.visibility(vigil, i)
+                        val base = ordinary.visibility(play, i)
                         val expected = if (!dusk && day <= 13 && i == nearest) maxOf(base, play.frame.epiphany) else base
                         assertEquals(expected, field.visibility(play, i), 0f)
                     }
@@ -330,13 +329,18 @@ class CrownTest {
     }
 
     @Test
-    fun removeAnimationsUsesTheOrdinaryChange() {
+    fun explicitCrownTapPlaysAtNormalSpeedWhenSystemAnimationsAreOff() {
         val stage = Stage(ThemeChoice.NAVE)
         stage.scale = 0f
         show(stage)
         compose.onNodeWithContentDescription("Switch to Apse").performClick()
+        advance(5000)
+        val play = stage.crown.play!!
+        assertEquals(5000f, play.elapsed, 100f)
+        assertTrue(play.frame.clouds > 0f)
+        advance(13500)
         assertFalse(stage.crown.playing)
-        assertEquals(1, stage.plain)
+        assertEquals(0, stage.plain)
         assertEquals(ThemeChoice.APSE, stage.theme)
     }
 

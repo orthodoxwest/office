@@ -15554,10 +15554,41 @@ body.page-home.crown-room::after,
   z-index: 1;
 }
 
+.page-home .crown-cloud {
+  position: absolute;
+  bottom: 0;
+  left: -1%;
+  width: 102%;
+  height: 95%;
+  pointer-events: none;
+}
+
+.page-home .home-vault > .crown-sill {
+  top: var(--arch-lift);
+}
+
+.page-home .crown-reflection {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+}
+
+.page-home .crown-on .home-prayer-card > h2 {
+  position: relative;
+}
+
+.page-home .crown-band {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
 .page-home .crown-glint {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, #e4a254, #fff5c6 43%, #edb657 76%, #b67030);
   pointer-events: none;
 }
 
@@ -15565,7 +15596,7 @@ body.page-home.crown-room::after,
    only a trace of the warm reflection reaching the outer moulding. */
 :root.crown-on .page-home .home-hero .crown-gild::before,
 :root.crown-on .page-home .home-hero .crown-gild::after {
-  background: linear-gradient(180deg, #ffefc7, #e9ac52 24%, #fff0a8 60%, #ffd184);
+  background: radial-gradient(ellipse 67% 45% at var(--catch-x) var(--catch-y), #ffffdf 5%, #ffe696 43%, #e8a557 76%, rgba(212, 138, 65, 0.28));
   opacity: var(--leaf-catch);
   -webkit-mask: none;
   mask: none;

@@ -459,7 +459,14 @@ pub struct TwilightFrame {
     pub duration: u32,
     pub sky: Vec<CrownRgb>,
     pub opacity: f32,
-    pub sun: CrownRgb,
+    pub origin: f32,
+    pub halo: f32,
+    pub seed: u32,
+    pub sky_ms: f32,
+    pub rise: f32,
+    pub horizon: f32,
+    pub clouds: f32,
+    pub reflection: f32,
     pub glow: f32,
     pub daylight: f32,
     pub ink: f32,
@@ -471,6 +478,73 @@ pub struct TwilightFrame {
     pub epiphany: f32,
     pub stars: Vec<f32>,
     pub shimmer: f32,
+}
+
+/// A day's relief is generated once, never on a display tick. Bytes are
+/// straight-alpha sRGB, ordered RGBA, top row first. See app.js cloudMap.
+#[derive(uniffi::Record)]
+pub struct CrownClouds {
+    pub width: u32,
+    pub height: u32,
+    pub rgba: Vec<u8>,
+}
+
+#[uniffi::export]
+pub fn twilight_clouds(seed: u32) -> CrownClouds {
+    const W: usize = 306;
+    const H: usize = 168;
+    fn smooth(x: f32) -> f32 {
+        let x = x.clamp(0., 1.);
+        x * x * (3. - 2. * x)
+    }
+    let mut state = seed.wrapping_mul(1777).wrapping_add(41);
+    let field: Vec<_> = (0..256 * 256)
+        .map(|_| {
+            state = state.wrapping_mul(1664525).wrapping_add(1013904223);
+            state as f32 / 4294967296.
+        })
+        .collect();
+    let noise = |x: f32, y: f32| {
+        let i = x.floor() as i32;
+        let j = y.floor() as i32;
+        let mix = |a: f32, b: f32, t: f32| a + (b - a) * t;
+        let row = |n: i32| {
+            let at = |k: i32| field[((n & 255) * 256 + (k & 255)) as usize];
+            mix(at(i), at(i + 1), smooth(x - x.floor()))
+        };
+        mix(row(j), row(j + 1), smooth(y - y.floor()))
+    };
+    let mut relief = vec![0.; W * (H + 2)];
+    for j in 0..H {
+        let y = j as f32 / H as f32;
+        let veil = smooth((y - 0.18) / 0.54) * smooth((1. - y) / 0.2);
+        if veil == 0. {
+            continue;
+        }
+        for i in 0..W {
+            let x = i as f32 / W as f32;
+            let bend = 0.23 * noise(x * 9. + 19., y * 8.) + 0.78 * noise(x * 4., y * 3.) + 0.12 * noise(x * 18., y * 16.);
+            let mut u = 4. * x + 13.;
+            let mut v = 16. * y - 2.8 * x + 1.8 * bend;
+            let (mut sum, mut a) = (0., 0.55);
+            for _ in 0..6 {
+                sum += a * noise(u, v);
+                a *= 0.49;
+                u = 2.08 * u + 8.31;
+                v = 2.02 * v + 1.27;
+            }
+            relief[j * W + i] = smooth((sum - 0.47) / 0.32) * veil;
+        }
+    }
+    let mut rgba = Vec::with_capacity(W * H * 4);
+    for n in 0..W * H {
+        let edge = (relief[n] - relief[n + 2 * W]).max(0.);
+        let silver = (0.45 + edge * 1.6).min(1.);
+        rgba.extend(
+            [127. + 128. * silver, 83. + 130. * silver, 123. + 43. * silver, 185. * relief[n] + 218. * edge].map(|c| c.round() as u8),
+        );
+    }
+    CrownClouds { width: W as u32, height: H as u32, rgba }
 }
 
 /// The existing star nearest the cross has a longer ray throughout the Epiphany octave.
@@ -488,7 +562,14 @@ pub fn twilight_frame(to_dark: bool, month: i32, day: i32, ms: f32) -> TwilightF
         duration: frame.duration,
         sky: frame.sky.into_iter().map(rgb).collect(),
         opacity: frame.opacity,
-        sun: rgb(frame.sun),
+        origin: frame.origin,
+        halo: frame.halo,
+        seed: frame.seed,
+        sky_ms: frame.sky_ms,
+        rise: frame.rise,
+        horizon: frame.horizon,
+        clouds: frame.clouds,
+        reflection: frame.reflection,
         glow: frame.glow,
         daylight: frame.daylight,
         ink: frame.ink,

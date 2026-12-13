@@ -3,7 +3,7 @@ import { expect } from "@playwright/test";
 import { openDatedPage, testDate } from "./helpers.js";
 
 // Elapsed milliseconds at ordinary speed, including the final star.
-export const DURATION = { dawn: 13_000, dusk: 14_400 };
+export const DURATION = { dawn: 16_000, dusk: 18_000 };
 
 // Drive only the crown's next frame. The browser keeps its own clock for
 // layout, painting, input and any unrelated animation. A large seek models

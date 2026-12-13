@@ -329,7 +329,7 @@ internal fun DrawScope.sky(head: Path, wash: ImageBitmap, ink: HomeInk) {
 
 /** The field is fixed for one layout. Reserve the lines of text and the roundel before
  * choosing a first star, so even a crowded feast has the same stars all the way through. */
-internal class SkyField(arch: Arch, w: Float, band: Float, u: Float, leaf: Leaf, catch: Float, first: Boolean, reserve: List<Rect>, centre: Float, epiphany: Boolean) {
+internal class SkyField(arch: Arch, private val w: Float, band: Float, u: Float, leaf: Leaf, catch: Float, first: Boolean, reserve: List<Rect>, centre: Float, epiphany: Boolean) {
     internal class Mark(val path: Path, val x: Float, val y: Float, val r: Float, val alpha: Float, val delay: Float)
     private val light = Brush.radialGradient(0f to leaf.hi, 0.6f to leaf.mid, 1f to leaf.lo, center = Offset(w / 2f, band * 0.62f), radius = w * 0.72f)
     val marks: List<Mark>
@@ -374,7 +374,7 @@ internal class SkyField(arch: Arch, w: Float, band: Float, u: Float, leaf: Leaf,
 
     fun visibility(play: Play, index: Int): Float {
         val star = marks[index]
-        val ordinary = play.starLight(index, star.y, (star.r - faint) / range, star === brightest)
+        val ordinary = play.starLight(index, star.y, (star.r - faint) / range, star === brightest, star.x / w)
         return if (star === ray) maxOf(ordinary, play.frame.epiphany) else ordinary
     }
 

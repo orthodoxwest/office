@@ -290,6 +290,7 @@ fun HomeScreen(
                 }
             }
         }
+        if (play != null) Spacer(Modifier.fillMaxSize().drawBehind { crownReflection(play) })
     }
 }
 
@@ -641,12 +642,11 @@ private fun Frontispiece(
                                 } else if (first) consecrationCross(Nave.lining, brush = giltBrush(dayGold))
                                 else consecrationCross(Nave.lining, pigment = pigment)
                             }
-                            val highlight = mix(nightGold.hi, Color.White, 0.72f)
                             onDrawBehind {
                                 val f = play.frame
                                 scale(f.press) {
                                     cross(f.daylight)
-                                    if (f.glint > 0f) consecrationCross(highlight, alpha = f.glint)
+                                    crownGlint(f)
                                 }
                             }
                         })
@@ -691,12 +691,12 @@ private fun Frontispiece(
                             if (f != null && skyLayer != null) {
                                 skyLayer.alpha = 1f - f.daylight
                                 drawLayer(skyLayer)
-                                twilight(f, clip)
+                                twilight(play, clip)
                             } else if (night) sky(clip, wash, nightInk)
                             if (field != null) clipPath(clip) { field.draw(this, play, frame) }
                             if (f != null && lines != null) {
                                 lines(f.daylight)
-                                gild(f, line, nightGold)
+                                gild(play, line, nightGold)
                             } else if (night) {
                                 if (!black) skyLining(arch, leaf, catch, hair, first)
                             } else {
@@ -900,6 +900,7 @@ private fun Frontispiece(
                                     drawPath(lower, edge)
                                     drawPath(topLeaf, fillet)
                                     drawPath(bottomLeaf, fillet)
+                                    if (play != null) crownBand(play)
                                 }
                             }
                             .padding(vertical = 3.dp),
