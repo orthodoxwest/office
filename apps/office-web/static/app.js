@@ -3091,6 +3091,12 @@ function plainClickOpensHere(e, link) {
     function tempoMs(name) {
       return parseFloat(window.getComputedStyle(root).getPropertyValue("--" + name)) || 0;
     }
+    function coatAnimations() {
+      return typeof document.getAnimations === "function" ? document.getAnimations().filter(function (animation) {
+        var target = animation.effect && animation.effect.target;
+        return animation.transitionProperty === "opacity" && target && (target === document.body || target.matches(".home-lining, .home-crown, .home-vault-stars, .pray-now, .home-rules"));
+      }) : [];
+    }
     function lay(atOnce) {
       if (laid) {
         return;
@@ -3113,10 +3119,7 @@ function plainClickOpensHere(e, link) {
       // still coming in after the coat was taken off. (Asking for the
       // animations brings the style, and the transitions with it, up to
       // date.) Where no engine lists them, the tempo stands.
-      var coat = typeof document.getAnimations === "function" ? document.getAnimations().filter(function (animation) {
-        var target = animation.effect && animation.effect.target;
-        return animation.transitionProperty === "opacity" && target && (target === document.body || target.matches(".home-lining, .home-crown, .home-vault-stars, .pray-now, .home-rules"));
-      }) : [];
+      var coat = coatAnimations();
       if (coat.length) {
         Promise.all(coat.map(function (animation) {
           return animation.finished.catch(function () {});
@@ -3172,9 +3175,13 @@ function plainClickOpensHere(e, link) {
     document.addEventListener("click", function (e) {
       if (e.target && e.target.closest && e.target.closest(".home-crown-tap")) {
         lay(true);
-        // A tap during the opening fade also hands the cross and stars
-        // to the play immediately. Do not ease each new opacity again.
-        root.classList.remove("wall-coat");
+        // Dropping the class alone can leave opacity transitions running.
+        // Settle the cross, lining and stars before sampling their full paint.
+        if (root.classList.contains("wall-coat")) {
+          var coat = coatAnimations();
+          root.classList.remove("wall-coat");
+          coat.forEach(function (animation) { animation.cancel(); });
+        }
       }
     }, true);
     return {

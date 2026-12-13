@@ -145,6 +145,30 @@ test("a tap on home's crown turns the look over, and the tap back restores the r
   expect(await boxes()).toBe(settled);
 });
 
+test("a tap midway through the opening coat starts with the whole cross", async ({ page }) => {
+  let full;
+  const seek = await holdCrown(page, "dusk", { beforeTap: async () => {
+    full = await page.evaluate(() => {
+      const root = document.documentElement;
+      const cross = document.querySelector(".home-crown");
+      const opacity = () => Number(getComputedStyle(cross).opacity);
+      const initial = opacity();
+      root.classList.add("wall-first");
+      void cross.offsetWidth;
+      root.classList.replace("wall-first", "wall-coat");
+      const fade = cross.getAnimations().find((a) => a.transitionProperty === "opacity");
+      fade.pause();
+      const timing = fade.effect.getTiming();
+      fade.currentTime = timing.delay + timing.duration / 2;
+      return { initial, partial: opacity() };
+    });
+  } });
+  expect(full.partial).toBeLessThan(full.initial);
+  expect(await page.locator(".home-crown").evaluate((el) => Number(getComputedStyle(el).opacity))).toBeCloseTo(full.initial, 3);
+  await seek(DURATION.dusk);
+  await crownAtRest(page);
+});
+
 test("a crown tap during the menu fade supersedes the pending choice", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference", colorScheme: "light" });
   const tap = await openCrown(page, { stored: "light" });
