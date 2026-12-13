@@ -67,6 +67,9 @@ export default defineConfig({
     {
       name: "mobile-webkit",
       testIgnore: "visual.spec.js",
+      // The CI shards allow four workers. With four WebKit pages competing
+      // for raster time, a single crown screenshot can take over two seconds.
+      workers: process.env.CI ? 2 : undefined,
       // WebKit lays out the long hours some three times slower than Chromium.
       timeout: 60_000,
       use: {
