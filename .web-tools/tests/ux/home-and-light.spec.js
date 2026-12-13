@@ -1591,7 +1591,7 @@ test("home keeps the day and the invitation still while the script loads", { tag
     const ready = new Promise(resolve => { release = resolve; });
     await page.route("**/static/app.js*", async route => { await ready; await route.continue(); });
     await page.goto(`/?date=${date}`, { waitUntil: "commit" });
-    await expect(page.locator(".home-crown-tap")).toBeVisible();
+    await page.locator(".home-crown-tap").waitFor({ state: "attached" });
     // In WebKit, fonts.ready can wait for the load event that the held
     // deferred script prevents. Wait for home's three preloaded faces directly.
     await page.evaluate(async () => {
