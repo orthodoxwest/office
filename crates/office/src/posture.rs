@@ -29,10 +29,7 @@ const GOSPEL_CANTICLES: [&str; 2] = ["canticles/benedictus", "canticles/magnific
 const TE_DEUM: &str = "canticles/te-deum";
 const IN_TEXT_DOXOLOGY: &str = "Let us bless the Father";
 const LITTLE_HOURS: [&str; 4] = ["prime", "terce", "sext", "none"];
-/// Left uncued, its Gloria included: the Athanasian Creed, a profession of
-/// faith rather than a psalm, for which the booklets give no pattern (needs
-/// ruling, #973).
-const UNCUED: [&str; 1] = ["proper/trinity-sunday/athanasian-creed"];
+const ATHANASIAN_CREED: &str = "proper/trinity-sunday/athanasian-creed";
 
 /// Whether an hour's psalmody is cued: Matins, Lauds, and Vespers always; the Little
 /// Hours only when a priest or deacon leads (a proxy for praying in choir).
@@ -62,9 +59,6 @@ pub fn mark_postures(hour: &mut OfficeHour, day: &Day, hour_name: &str, form: Pr
                 i += 1;
             }
             let end = i;
-            if UNCUED.contains(&elems[start].source_ref.as_str()) {
-                continue;
-            }
             // Te Deum is sung standing throughout, kneeling for verse 20
             // ("We therefore pray thee, help thy servants", St. Benedict Breviary p. 23).
             if end == start + 1 && elems[start].source_ref == TE_DEUM {
@@ -77,7 +71,12 @@ pub fn mark_postures(hour: &mut OfficeHour, day: &Day, hour_name: &str, form: Pr
             let followed_by_gloria =
                 end < elems.len() && elems[end].kind == ElementType::PsalmDoxology && elems[end].text.trim_start().starts_with("Glory be");
             if followed_by_gloria {
-                if !is_gospel_canticle(&elems[start]) {
+                if elems[start].source_ref == ATHANASIAN_CREED {
+                    // Remain standing from the preceding Gloria. Incline at “we worship
+                    // one God in Trinity” and again at the Gloria (Diurnal XIII, pp. xxxi–xxxii, 405–407).
+                    elems[start].postures.push(PostureCue::new(Posture::Bow, PostureAnchor::AfterMediant(2)));
+                    elems[start].postures.push(PostureCue::new(Posture::StandUpright, PostureAnchor::BeforeVerse(3)));
+                } else if !is_gospel_canticle(&elems[start]) {
                     mark_unit(&mut elems[start..end], None);
                 }
                 let lines = elems[end].text.trim().lines().count();
