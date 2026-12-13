@@ -6,8 +6,13 @@ import SwiftUI
 struct CrownSample {
     let ms: Double
     let light: TwilightFrame
+    let dusk: Bool
+
+    var rise: CGFloat { CGFloat(light.rise) }
+    var x: CGFloat { CGFloat(light.origin) + (dusk ? -1 : 1) * (rise - 0.5) * 0.1 }
 
     init(dusk: Bool, date: CivilDate, ms: Double) {
+        self.dusk = dusk
         self.ms = ms
         light = twilightFrame(toDark: dusk, month: date.month, day: date.day, ms: Float(ms))
     }
@@ -24,10 +29,13 @@ struct CrownSample {
         let i = min(Int(f), strip.count - 2)
         let a = Double(strip[i])
         let local = a + (f - Double(i)) * (Double(strip[i + 1]) - a)
-        let alpha = pow(local, 1.35 - 0.7 * star.brightness)
-        guard star.brightness >= 0.5 else { return alpha }
-        let wave = 0.5 + 0.5 * sin(ms * 0.002 + star.phase)
-        return alpha * (1 - Double(light.shimmer) * wave)
+        var alpha = pow(local, 1.35 - 0.7 * star.brightness)
+        if star.brightness >= 0.5 {
+            let wave = 0.5 + 0.5 * sin(Double(light.skyMs) * 0.002 + star.phase)
+            alpha *= 1 - Double(light.shimmer) * wave
+        }
+        let dx = star.x - Double(light.origin)
+        return alpha * (1 - 0.43 * exp(-4 * dx * dx) * 4 * alpha * (1 - alpha))
     }
 
     /// All the words under the arch change together. The rest of the page follows the wall.
@@ -38,9 +46,14 @@ struct CrownSample {
         let middle = 1 - abs(2 * day - 1)
         let sameInk = night ? darkInk == 0 : darkInk == 1
         let strength = sameInk ? min(1, max(inArch ? Double(light.opacity) : 0, middle * 1.6)) : 1
-        // From #fff9ea to #1a1120 in sRGB, without resolving dynamic colours for each line.
-        let tint = Color(rgb: 255 - 229 * darkInk, 249 - 232 * darkInk, 234 - 202 * darkInk, 1)
-        return (tint, strength, 3 * darkInk * (1 - darkInk))
+        // Warm the ink through #edbd78 as its contrast changes polarity.
+        let gold = 0.41 * 4 * darkInk * (1 - darkInk)
+        func channel(_ start: Double, _ delta: Double, _ warm: Double) -> Double {
+            (start - delta * darkInk) * (1 - gold) + warm * gold
+        }
+        let tint = Color(rgb: channel(255, 229, 237), channel(249, 232, 189), channel(234, 202, 120), 1)
+        let contrast = 2 * darkInk - 1
+        return (tint, strength, 0.77 * (1 - contrast * contrast * contrast * contrast))
     }
 }
 
@@ -48,12 +61,13 @@ struct CrownSample {
 /// view, with the brightest alone as the evening or morning star.
 struct CrownStar {
     let mark: PlacedStar
+    let x: Double
     let y: Double
     let brightness: Double
     let phase: Double
     let single: Bool
 
-    static func field(_ placed: [PlacedStar], height: CGFloat) -> [CrownStar] {
+    static func field(_ placed: [PlacedStar], width: CGFloat, height: CGFloat) -> [CrownStar] {
         guard let brightest = placed.indices.min(by: { i, j in
             let a = placed[i], b = placed[j]
             if a.size != b.size { return a.size > b.size }
@@ -62,7 +76,7 @@ struct CrownStar {
         }), let faintest = placed.map(\.size).min() else { return [] }
         let range = max(0.001, placed[brightest].size - faintest)
         return placed.enumerated().map { i, star in
-            CrownStar(mark: star, y: Double(star.center.y / height), brightness: Double((star.size - faintest) / range),
+            CrownStar(mark: star, x: Double(star.center.x / width), y: Double(star.center.y / height), brightness: Double((star.size - faintest) / range),
                       phase: Double(i) * 2.4, single: i == brightest)
         }
     }
@@ -77,7 +91,25 @@ struct CrownScene {
     let ornament: Ornament
     let lit: Double
 
-    init(head: CrownHead, size: CGSize) {
+    let clouds: Image?
+
+    // Keep one immutable bitmap for the whole run. The provider retains the
+    // RGBA data after the Swift binding's temporary buffer goes away.
+    private static func cloudImage(_ seed: UInt32) -> Image? {
+        let map = twilightClouds(seed: seed)
+        let width = Int(map.width)
+        guard let provider = CGDataProvider(data: map.rgba as CFData),
+              let space = CGColorSpace(name: CGColorSpace.sRGB),
+              let image = CGImage(width: width, height: Int(map.height), bitsPerComponent: 8, bitsPerPixel: 32,
+                                  bytesPerRow: width * 4, space: space,
+                                  bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.last.rawValue),
+                                  provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
+        else { return nil }
+        return Image(decorative: image, scale: 1)
+    }
+
+    init(head: CrownHead, size: CGSize, seed: UInt32) {
+        clouds = Self.cloudImage(seed)
         let w = size.width, h = size.height
         clip = archPath(head.arch, width: w, outset: -5, foot: h + 2)
         line = archPath(head.arch, width: w, outset: -11.5, foot: h, open: true)
@@ -86,7 +118,7 @@ struct CrownScene {
         let centre = CGPoint(x: w / 2, y: head.crownTop + head.crownSize / 2)
         let placed = SkyStar.placed(head.arch, width: w, band: h, first: head.first, reserve: reserve,
                                     epiphanyCentre: epiphany ? centre : nil)
-        stars = CrownStar.field(placed, height: h)
+        stars = CrownStar.field(placed, width: w, height: h)
         let gold = Ornament.of(.apse, season: head.season)
         ornament = gold
         leaf = Sky.starLight(Leaf(gold), width: w, band: h)
@@ -116,7 +148,7 @@ final class CrownRun {
     private var rushFrom: Double?
     var rushing: Bool { rushFrom != nil }
 
-    init?(model: AppModel, choice: ThemeChoice, head: CrownHead, frames: CrownFrames, screen: CGSize, deviceDark: Bool, dusk: Bool, now: Double) {
+    init?(model: AppModel, choice: ThemeChoice, head: CrownHead, frames: CrownFrames, screen: CGSize, deviceDark: Bool, dusk: Bool, now: Double? = nil) {
         guard let card = frames.value["card"], let box = frames.value["head"], box.width > 0, box.height > 0 else { return nil }
         self.model = model
         self.choice = choice
@@ -126,11 +158,12 @@ final class CrownRun {
         self.screen = screen
         self.deviceDark = deviceDark
         self.dusk = dusk
-        scene = CrownScene(head: head, size: box.size)
         let first = CrownSample(dusk: dusk, date: head.date, ms: 0)
+        scene = CrownScene(head: head, size: box.size, seed: first.light.seed)
         duration = Double(first.light.duration)
         sample = first
-        start = now
+        // The first frame gets its full duration even if preparing the sky took time.
+        start = now ?? CrownPlayer.now()
     }
 
     func rush(at now: Double) {

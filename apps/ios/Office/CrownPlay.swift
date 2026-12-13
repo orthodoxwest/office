@@ -47,7 +47,8 @@ private struct CrownInk: ViewModifier {
             }
         }
         .compositingGroup()
-        .shadow(color: .black.opacity(ink?.shadow ?? 0), radius: 0.3, x: 0, y: 1)
+        .shadow(color: Color(hex: 0x1B0B13).opacity((ink?.shadow ?? 0) * 0.65), radius: 0.78)
+        .shadow(color: Color(hex: 0x140C19).opacity(ink?.shadow ?? 0), radius: 0.34, x: 0, y: 0.78)
     }
 }
 
@@ -124,7 +125,7 @@ final class CrownPlayer: NSObject, ObservableObject {
     private override init() {
         super.init()
         let center = NotificationCenter.default
-        for event in [UIApplication.didEnterBackgroundNotification, UIAccessibility.reduceMotionStatusDidChangeNotification,
+        for event in [UIApplication.didEnterBackgroundNotification,
                       UIAccessibility.darkerSystemColorsStatusDidChangeNotification, UIAccessibility.voiceOverStatusDidChangeNotification] {
             center.addObserver(forName: event, object: nil, queue: .main) { [weak self] _ in self?.cut() }
         }
@@ -149,11 +150,13 @@ final class CrownPlayer: NSObject, ObservableObject {
         let deviceDark = CrownPlayer.deviceDark(window)
         let choice = memory.next(stored: model.theme, deviceDark: deviceDark)
         let dusk = choice.dark(deviceDark ? .dark : .light)
-        let still = plain || UIAccessibility.isReduceMotionEnabled || UIAccessibility.isDarkerSystemColorsEnabled
+        // This explicit tap requests the play even with Reduce Motion on.
+        // Automatic lighting and the theme menu retain their own motion rules.
+        let still = plain || UIAccessibility.isDarkerSystemColorsEnabled
             || UIAccessibility.isVoiceOverRunning || head.black || model.overlay != .none
         guard !still, let window,
               let run = CrownRun(model: model, choice: choice, head: head, frames: frames, screen: window.bounds.size,
-                                 deviceDark: deviceDark, dusk: dusk, now: CrownPlayer.now())
+                                 deviceDark: deviceDark, dusk: dusk)
         else {
             withAnimation(restyling) { model.turnTheme(choice) }
             if UIAccessibility.isVoiceOverRunning {
@@ -301,8 +304,6 @@ struct CrownCross: View {
     let run: CrownRun
     private let day: Crown
     private let night: Crown
-    private let highlight: Crown
-    private let gold: Color
 
     init(run: CrownRun) {
         self.run = run
@@ -310,18 +311,21 @@ struct CrownCross: View {
         let size = head.crownSize
         day = crownMark(dark: false, season: head.season, first: head.first, black: false, size: size)
         night = crownMark(dark: true, season: head.season, first: head.first, black: false, size: size)
-        let ink = mix(run.scene.ornament.hi, .white, 0.72)
-        gold = ink
-        highlight = Crown(size: size, ink: ink, shading: .color(ink))
     }
 
     var body: some View {
-        let light = run.sample.light
+        let sample = run.sample
+        let light = sample.light
+        let size = run.head.crownSize
+        let centre = CGPoint(x: size * (light.origin > 0.5 ? 0.89 : 0.11), y: size * (1.21 - 1.31 * sample.rise))
+        let gold = Color(hex: 0xFFDC88)
+        let brush = GraphicsContext.Shading.radialGradient(
+            Gradient(colors: [Color(hex: 0xFFFBE1), gold, Color(hex: 0xD0913E), Color(hex: 0xAD622C)]),
+            center: centre, startRadius: 0, endRadius: size * 0.94
+        )
         ZStack {
             CrownBlend(run: run, day: day, night: night)
-            highlight
-                .shadow(color: gold, radius: 4)
-                .opacity(Double(light.glint))
+            Crown(size: size, ink: gold, shading: brush).opacity(Double(light.glint))
         }
         .scaleEffect(CGFloat(light.press))
         .allowsHitTesting(false)
@@ -331,6 +335,61 @@ struct CrownCross: View {
 
 private extension CrownRgb {
     var color: Color { Color(rgb: Double(r), Double(g), Double(b), 1) }
+}
+
+private extension GraphicsContext {
+    /// A radial wash expressed in fractions of its own painting surface.
+    func pool(_ size: CGSize, x: CGFloat, y: CGFloat, rx: CGFloat, ry: CGFloat, color: Color, alpha: Double = 1, middle: Gradient.Stop? = nil) {
+        let radius = size.width * rx
+        guard radius > 0, size.height > 0, alpha > 0 else { return }
+        var layer = self
+        layer.opacity *= alpha
+        layer.translateBy(x: size.width * x, y: size.height * y)
+        layer.scaleBy(x: 1, y: size.height * ry / radius)
+        let area = CGRect(x: -radius, y: -radius, width: 2 * radius, height: 2 * radius)
+        var stops = [Gradient.Stop(color: color, location: 0)]
+        if let middle { stops.append(middle) }
+        stops.append(.init(color: color.opacity(0), location: 1))
+        layer.fill(Path(ellipseIn: area), with: .radialGradient(Gradient(stops: stops), center: .zero, startRadius: 0, endRadius: radius))
+    }
+}
+
+/// Reflected light on the inscription and the whole room, independent of scroll position.
+struct CrownReflection: View {
+    let run: CrownRun
+    var band = false
+
+    var body: some View {
+        let sample = run.sample
+        Canvas { ctx, size in
+            if band {
+                ctx.pool(size, x: sample.x, y: -0.2, rx: 0.42, ry: 2, color: Color(hex: 0xFFCE75))
+            } else {
+                let right = sample.light.origin > 0.5
+                let shade = Gradient(stops: [
+                    .init(color: .clear, location: 0.26),
+                    .init(color: Color(hex: 0xFFE2A6).opacity(0.54), location: 0.43),
+                    .init(color: .clear, location: 0.57),
+                    .init(color: Color(hex: 0x1E264E).opacity(0.42), location: 0.74),
+                    .init(color: .clear, location: 0.94)
+                ])
+                // Project the screen corners onto the web's fixed 122° / 238° axis.
+                let dx: CGFloat = right ? -0.8480481 : 0.8480481
+                let dy: CGFloat = 0.5299193
+                let half = (abs(dx) * size.width + dy * size.height) / 2
+                let a = CGPoint(x: size.width / 2 - dx * half, y: size.height / 2 - dy * half)
+                let b = CGPoint(x: size.width / 2 + dx * half, y: size.height / 2 + dy * half)
+                ctx.fill(Path(CGRect(origin: .zero, size: size)), with: .linearGradient(shade, startPoint: a, endPoint: b))
+                ctx.pool(size, x: 0.5 + (sample.x - 0.5) * 1.8, y: 0.55 + 0.42 * sample.rise,
+                         rx: 0.58, ry: 0.47, color: Color(hex: 0xFFD994),
+                         middle: .init(color: Color(hex: 0xF79E49).opacity(0.63), location: 0.45))
+            }
+        }
+        .opacity(band ? Double(sample.light.gild) * (0.2 / 0.94) : Double(sample.light.reflection))
+        .blendMode(band ? .screen : .softLight)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
 }
 
 /// Draw the sky directly behind the day's live words. Its upper edge follows the existing
@@ -357,16 +416,32 @@ struct CrownSky<Night: View>: View {
             sky.fill(scene.clip, with: .linearGradient(
                 Gradient(colors: light.sky.map(\.color)), startPoint: .zero, endPoint: CGPoint(x: 0, y: size.height)
             ))
-            if light.glow > 0 {
-                let rx = 0.72 * size.width
-                let ry = 0.4 * size.height
-                var horizon = ctx
-                horizon.translateBy(x: size.width / 2, y: 1.04 * size.height)
-                horizon.scaleBy(x: 1, y: ry / rx)
-                horizon.opacity = Double(light.glow)
-                let sun = light.sun.color
-                horizon.fill(Path(ellipseIn: CGRect(x: -rx, y: -rx, width: 2 * rx, height: 2 * rx)),
-                             with: .radialGradient(Gradient(colors: [sun, sun.opacity(0)]), center: .zero, startRadius: 0, endRadius: rx))
+            let x = sample.x
+            let dusk = sample.dusk
+            let hot = Color(hex: dusk ? 0xFFDB84 : 0xFFE7AC)
+            let warm = Color(hex: dusk ? 0xFA7741 : 0xFFAC79)
+            let cold = Color(hex: dusk ? 0x2C2552 : 0x213871)
+            let pearl = Color(hex: dusk ? 0xFFF9BF : 0xFFFDE4)
+            let spread = CGFloat(light.halo)
+            sky.pool(size, x: 1 - x, y: 0.23, rx: 0.87, ry: 1.15, color: cold, alpha: Double(light.glow) * 0.26)
+            if let image = scene.clouds, light.clouds > 0 {
+                var clouds = ctx
+                clouds.opacity = Double(light.clouds)
+                let shift: CGFloat = (dusk ? -4 : 4) * (sample.rise - 0.5)
+                clouds.draw(image, in: CGRect(x: shift - size.width * 0.01, y: 0, width: size.width * 1.02, height: size.height))
+            }
+            // Composite the nested washes before applying their common opacity.
+            var glow = ctx
+            glow.opacity = Double(light.glow) * (dusk ? 0.74 : 0.63)
+            glow.drawLayer { layer in
+                layer.pool(size, x: x, y: 1.06, rx: 0.76 * spread, ry: 0.6, color: warm)
+                layer.pool(size, x: x, y: 1.17 - 0.33 * sample.rise, rx: 0.34 * spread, ry: 0.21, color: hot)
+            }
+            var sill = ctx
+            sill.opacity = Double(light.horizon)
+            sill.drawLayer { layer in
+                layer.pool(size, x: x, y: 1.04, rx: 0.51, ry: 0.11, color: hot)
+                layer.pool(size, x: x, y: 1.02, rx: 0.12 + 0.11 * sample.rise, ry: 0.065, color: pearl)
             }
             for star in scene.stars {
                 let opacity = sample.visibility(of: star) * star.mark.leaf * scene.lit
@@ -387,8 +462,9 @@ struct CrownGilding: View {
 
     var body: some View {
         let scene = run.scene
-        let light = run.sample.light
-        Canvas { ctx, _ in
+        let sample = run.sample
+        let light = sample.light
+        Canvas { ctx, size in
             if light.gild > 0 {
                 var gild = ctx
                 gild.opacity = Double(light.gild)
@@ -398,7 +474,23 @@ struct CrownGilding: View {
                 }
                 stroke(6, gold.flat.opacity(0.07))
                 stroke(3, gold.hi.opacity(0.17))
-                stroke(1, gold.hi.opacity(0.86))
+                let centre = CGPoint(x: sample.x * size.width, y: (1.05 - 0.92 * sample.rise) * size.height)
+                let highlight = Gradient(stops: [
+                    .init(color: Color(hex: 0xFFFFDF), location: 0.05),
+                    .init(color: Color(hex: 0xFFE696), location: 0.43),
+                    .init(color: Color(hex: 0xE8A557), location: 0.76),
+                    .init(color: Color(hex: 0xD48A41).opacity(0.28), location: 1)
+                ])
+                // Keep the stroke fixed while the highlight follows the aspect ratio of the arch.
+                guard size.width > 0, size.height > 0 else { return }
+                let stroke = StrokeStyle(lineWidth: 1, lineJoin: .miter, miterLimit: 2)
+                gild.clip(to: scene.line.strokedPath(stroke))
+                let radius = size.width * 0.67
+                let scale = size.height * 0.45 / radius
+                gild.scaleBy(x: 1, y: scale)
+                let area = CGRect(x: 0, y: 0, width: size.width, height: size.height / scale)
+                let focus = CGPoint(x: centre.x, y: centre.y / scale)
+                gild.fill(Path(area), with: .radialGradient(highlight, center: focus, startRadius: 0, endRadius: radius))
             }
         }
         .allowsHitTesting(false)

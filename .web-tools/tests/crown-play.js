@@ -3,7 +3,7 @@ import { expect } from "@playwright/test";
 import { openDatedPage, testDate } from "./helpers.js";
 
 // Elapsed milliseconds at ordinary speed, including the final star.
-export const DURATION = { dawn: 13_000, dusk: 14_400 };
+export const DURATION = { dawn: 16_000, dusk: 18_000 };
 
 // Drive only the crown's next frame. The browser keeps its own clock for
 // layout, painting, input and any unrelated animation. A large seek models
@@ -45,6 +45,9 @@ export async function holdCrown(page, dir, { date = testDate, from, beforeTap } 
   const seek = (ms) => clock.evaluate((paint, time) => paint(time), ms);
   await tap.click();
   await seek(0);
+  // The live sky starts immediately. Let its cloud texture finish before
+  // skipping the clear opening seconds in a single frame.
+  await expect(page.locator("canvas.crown-cloud")).toBeAttached();
   await expect(page.locator(`html.crown-on.crown-${dir} .home-hero.crown-on.crown-${dir}`)).toBeVisible();
   return seek;
 }

@@ -31,7 +31,9 @@ native text, screen for screen:
   The words under the arch change colour together as the sky turns. Text elsewhere follows
   the light on the wall (`CrownPlan.swift`, `CrownPlay.swift`). From Epiphany through its
   octave the star nearest the cross has a longer ray and lingers at dawn. The other stars
-  keep their usual timing, as does the whole sky at dusk.
+  keep their usual timing, as does the whole sky at dusk. A deliberate tap plays the full
+  16-second dawn or 18-second dusk even with Reduce Motion enabled. VoiceOver and increased
+  contrast still use the ordinary theme change.
 - **Motion**, as the Android app's: pushes and pops are the stack's own slide and edge swipe; a
   page of the same kind (the next hour, another day or month) changes in place, keeping the
   page shown until the next is composed and then moving along Material's shared axis.

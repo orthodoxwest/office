@@ -32,8 +32,8 @@ const TEMPLATES: [(&str, &str); 13] = [
 ];
 
 /// The web has no Rust runtime. Include both curves with the dated page for offline use.
-/// Each row is real milliseconds, eleven normalized intensities as thousandths, nine local
-/// star intensities and nine sRGB stops. The sun colour is constant for the whole play.
+/// Each row is real milliseconds, normalized intensities as thousandths, nine local
+/// star intensities, sky time and nine sRGB stops. The window and cloud seed are constant.
 /// The browser interpolates at display cadence. Sample the press and the ink change more
 /// densely than the sky, where the fastest pigment moves just a few levels in 200 ms.
 fn twilight_curve(slug: &str, to_dark: bool) -> String {
@@ -41,7 +41,7 @@ fn twilight_curve(slug: &str, to_dark: bool) -> String {
     let Some(date) = calendar::Date::parse(slug) else { return String::new() };
     let sample = |ms| presentation::crown::twilight_frame(to_dark, date.month() as i32, date.day() as i32, ms as f32);
     let start = sample(0);
-    let mut curve = format!("[{:?}", start.sun);
+    let mut curve = format!("[[{:.6},{:.6},{}]", start.origin, start.halo, start.seed);
     let mut ms = 0;
     loop {
         let f = sample(ms);
@@ -49,9 +49,11 @@ fn twilight_curve(slug: &str, to_dark: bool) -> String {
         for v in [f.opacity, f.glow, f.daylight, f.ink, f.gild, f.glint, f.press, f.star, f.shimmer, f.arch_ink, f.epiphany]
             .into_iter()
             .chain(f.stars)
+            .chain([f.rise, f.horizon, f.clouds, f.reflection])
         {
             write!(curve, ",{}", (1000. * v).round() as u32).expect("writing to a String cannot fail");
         }
+        write!(curve, ",{}", f.sky_ms.round() as u32).expect("writing to a String cannot fail");
         for channel in f.sky.into_iter().flatten() {
             write!(curve, ",{channel}").expect("writing to a String cannot fail");
         }
@@ -61,8 +63,7 @@ fn twilight_curve(slug: &str, to_dark: bool) -> String {
         }
         ms += match ms {
             0..400 => 25,
-            400..1000 | 7200..8200 => 50,
-            5200..6000 if !to_dark => 50,
+            400..1000 | 5800..11_400 => 100,
             _ => 200,
         };
     }

@@ -1181,10 +1181,11 @@ final class CrownTests: XCTestCase {
     func testDisplayTimeDrivesTheWholeSkyEvenAcrossALateFrame() throws {
         for dusk in [true, false] {
             let run = try play(dusk: dusk)
-            XCTAssertEqual(run.duration, dusk ? 14_400 : 13_000)
+            XCTAssertEqual(run.duration, dusk ? 18_000 : 16_000)
             XCTAssertEqual(run.sample.light.opacity, 0)
             XCTAssertEqual(run.sample.light.daylight, dusk ? 1 : 0)
             XCTAssertEqual(run.sample.ink(inArch: false, night: !dusk).strength, 0)
+            XCTAssertNotNil(run.scene.clouds)
             XCTAssertFalse(run.scene.stars.isEmpty)
             for star in run.scene.stars { XCTAssertEqual(run.sample.visibility(of: star), dusk ? 0 : 1) }
             run.advance(to: 195)
@@ -1202,7 +1203,7 @@ final class CrownTests: XCTestCase {
             XCTAssertEqual(sample.ink(inArch: true, night: !dusk).strength, 1)
             run.advance(to: 6900)
             XCTAssertEqual(run.sample.ms, 6900)
-            run.advance(to: 15_500)
+            run.advance(to: 19_500)
             XCTAssertEqual(run.sample.ms, run.duration)
             XCTAssertEqual(run.sample.light.daylight, dusk ? 0 : 1)
             XCTAssertEqual(run.sample.light.opacity, 0)
@@ -1224,11 +1225,15 @@ final class CrownTests: XCTestCase {
                 sky.insert(arch.color)
                 for (inArch, share) in [(false, sample.light.ink), (true, sample.light.archInk)] {
                     let t = Double(share)
-                    let expected = Color(rgb: 255 - 229 * t, 249 - 232 * t, 234 - 202 * t, 1)
+                    let gold = 0.41 * 4 * t * (1 - t)
+                    let red = (255 - 229 * t) * (1 - gold) + 237 * gold
+                    let green = (249 - 232 * t) * (1 - gold) + 189 * gold
+                    let blue = (234 - 202 * t) * (1 - gold) + 120 * gold
+                    let expected = Color(rgb: red, green, blue, 1)
                     for night in [true, false] {
                         let ink = sample.ink(inArch: inArch, night: night)
                         XCTAssertEqual(ink.color, expected)
-                        XCTAssertEqual(ink.shadow, 0.75 - 3 * (t - 0.5) * (t - 0.5), accuracy: 0.000001)
+                        XCTAssertEqual(ink.shadow, 0.77 * (1 - pow(2 * t - 1, 4)), accuracy: 0.000001)
                         if t > 0 && t < 1 { XCTAssertEqual(ink.strength, 1) }
                     }
                 }
@@ -1274,15 +1279,15 @@ final class CrownTests: XCTestCase {
             let reserve = Sky.starReserve([], width: 358, crown: 40, top: 20)
             let still = SkyStar.placed(.phone, width: 358, band: 330, first: false, reserve: reserve, epiphanyCentre: centre)
             XCTAssertEqual(still.map { $0.path.boundingRect }, marked.map { $0.mark.path.boundingRect })
-            dawn.advance(to: 12_400)
+            dawn.advance(to: 15_400)
             XCTAssertGreaterThan(dawn.sample.visibility(of: nearest), 0)
             for star in marked where !star.mark.epiphany { XCTAssertEqual(dawn.sample.visibility(of: star), 0) }
             // With no other star in view, the nearest is also the brightest.
-            let lone = try XCTUnwrap(CrownStar.field([nearest.mark], height: 330).first)
+            let lone = try XCTUnwrap(CrownStar.field([nearest.mark], width: 358, height: 330).first)
             XCTAssertTrue(lone.single)
             XCTAssertEqual(dawn.sample.visibility(of: lone), Double(dawn.sample.light.epiphany))
         }
-        plain.advance(to: 12_400)
+        plain.advance(to: 15_400)
         XCTAssertEqual(plain.sample.visibility(of: brightest), 0)
         XCTAssertFalse(epiphanyStar(month: 1, day: 14))
     }
@@ -1321,11 +1326,12 @@ final class CrownTests: XCTestCase {
         for dusk in [true, false] {
             let plain = try play(dusk: dusk, month: 1, day: 5)
             let feast = try play(dusk: dusk, month: 1, day: 6)
-            for ms in [0.0, 4600, 7900, 10_000, 11_800, 12_300, 13_000, 14_400] {
-                plain.advance(to: ms + 100)
+            for ms in [0.0, 4600, 7900, 10_000, 13_000, 15_300, 16_000, 18_000] {
                 feast.advance(to: ms + 100)
                 for (star, marked) in zip(plain.scene.stars, feast.scene.stars) {
-                    let normal = plain.sample.visibility(of: star)
+                    // Use the same date's sunlight on both fields. The direction
+                    // changes a little between the 5th and the 6th.
+                    let normal = feast.sample.visibility(of: star)
                     let extra = !dusk && marked.mark.epiphany ? Double(feast.sample.light.epiphany) : 0
                     XCTAssertEqual(feast.sample.visibility(of: marked), max(normal, extra))
                 }
@@ -1338,6 +1344,10 @@ final class CrownTests: XCTestCase {
         let summer = try play(dusk: true, month: 7)
         winter.advance(to: 7000)
         summer.advance(to: 7000)
+        XCTAssertLessThan(winter.sample.x, summer.sample.x)
+        XCTAssertLessThan(winter.sample.light.halo, summer.sample.light.halo)
+        XCTAssertGreaterThan(winter.sample.light.clouds, 0)
+        XCTAssertGreaterThan(winter.sample.light.reflection, 0)
         XCTAssertNotEqual(winter.sample.light.sky.map(\.b), summer.sample.light.sky.map(\.b))
         XCTAssertEqual(winter.sample.light.daylight, summer.sample.light.daylight)
     }

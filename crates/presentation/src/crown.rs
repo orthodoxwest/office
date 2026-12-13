@@ -59,8 +59,17 @@ pub struct TwilightFrame {
     pub duration: u32,
     pub sky: [Rgb; 9],
     pub opacity: f32,
-    /// Light centred just below the frieze (50%, 104%), falling to zero over 72% × 40%.
-    pub sun: Rgb,
+    /// Direction at the horizon (a fraction of the arch width), seasonal
+    /// spread, and the selected day's deterministic cloud field.
+    pub origin: f32,
+    pub halo: f32,
+    pub seed: u32,
+    /// Time in the sky's original colour scale, and the height of the light.
+    pub sky_ms: f32,
+    pub rise: f32,
+    pub horizon: f32,
+    pub clouds: f32,
+    pub reflection: f32,
     pub glow: f32,
     /// Daylight on the wall and the corresponding ink. Zero is Apse, one is Nave.
     pub daylight: f32,
@@ -150,12 +159,34 @@ fn sky_at(scale: &[Rgb; 9], light: f32, y: f32, tint: [f32; 3]) -> Rgb {
     }))
 }
 
-/// One elapsed clock, in real milliseconds since the tap. Sampling is stateless, so a late
-/// frame, a resumed display or a hurried finish gives exactly the same light at the same time.
-/// The mobile apps sample directly. A cached web page carries samples of this very function.
+/// Face east in the morning and west in the evening. Project the approximate solar
+/// declination into a 114° window at a fixed 42° N. No location or device clock.
+/// Repeat the same sky each calendar year, with Feb 29 halfway to March 1.
+fn window(month: i32, day: i32, dusk: bool) -> (u32, f32, f32) {
+    let before = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+    let ordinal = before[(month.clamp(1, 12) - 1) as usize] + day.clamp(1, 31);
+    let leap = month == 2 && day == 29;
+    let n = ordinal as f32 - if leap { 0.5 } else { 0. };
+    let tilt = 23.44_f32.to_radians();
+    let declination = tilt * ((n - 81.) * std::f32::consts::TAU / 365.2422).sin();
+    let bearing = (declination.sin() / 42_f32.to_radians().cos()).asin() / 114_f32.to_radians();
+    let origin = if dusk { 0.5 + bearing } else { 0.5 - bearing };
+    (if leap { 366 } else { ordinal as u32 }, origin, declination.sin() / tilt.sin())
+}
+
+/// Add time to the coloured middle only. The derivative stays above 0.60
+/// throughout and is one at both joins. Never hold a frame at the peak.
+fn sky_time(dusk: bool, ms: f32) -> f32 {
+    if dusk { ms - 3600. * smooth(3000., 16_600., ms) } else { ms - 3000. * smooth(1500., 13_500., ms) }
+}
+
+/// One elapsed clock, in real milliseconds since the tap. The mobile apps
+/// sample directly. A cached web page carries samples of this very function.
 pub fn twilight_frame(to_dark: bool, month: i32, day: i32, ms: f32) -> TwilightFrame {
-    let duration = if to_dark { 14_400 } else { 13_000 };
-    let t = ms.clamp(0., duration as f32);
+    let duration = if to_dark { 18_000 } else { 16_000 };
+    let elapsed = ms.clamp(0., duration as f32);
+    let t = sky_time(to_dark, elapsed);
+    let (seed, origin, season) = window(month, day, to_dark);
     let colour = tint(month, day);
     let scale = if to_dark { &EVENING } else { &MORNING };
     // The same light reaches the foot first at dawn and leaves it last at dusk.
@@ -165,38 +196,45 @@ pub fn twilight_frame(to_dark: bool, month: i32, day: i32, ms: f32) -> TwilightF
     });
     let sky = std::array::from_fn(|i| sky_at(scale, light[i], i as f32 / 8., colour));
     let stars = light.map(|l| 1. - smooth(0.035, 0.52, l));
-    let peak = if to_dark { 7000. } else { 6900. };
     let pulse = |from, at, until| smooth(from, at, t) * (1. - smooth(at, until, t));
-    let (daylight, glow, star, opacity) = if to_dark {
-        (
-            1. - smooth(3200., 11_400., t),
-            0.29 * pulse(350., 5700., 13_950.),
-            smooth(3950., 6400., t),
-            smooth(0., 3600., t) * (1. - smooth(10_400., 14_400., t)),
-        )
+    let (daylight, star, opacity) = if to_dark {
+        (1. - smooth(3200., 11_400., t), smooth(3950., 6400., t), smooth(0., 3600., t) * (1. - smooth(10_400., 14_400., t)))
     } else {
-        let last = 1. - smooth(9300., 12_150., t);
-        (smooth(3900., 12_100., t), 0.31 * pulse(410., 4300., 9700.), last, smooth(0., 3200., t) * (1. - smooth(11_250., 13_000., t)))
+        (smooth(3900., 12_100., t), 1. - smooth(9300., 12_150., t), smooth(0., 3200., t) * (1. - smooth(11_250., 13_000., t)))
     };
-    let warmth = if to_dark { [249., 155., 87.] } else { [255., 192., 152.] };
+    let leaf = if to_dark { pulse(1700., 7300., 12_100.) } else { pulse(2500., 6700., 11_300.) };
+    let reflected = if to_dark { pulse(120., 5950., 11_550.) } else { pulse(3500., 8400., 12_980.) };
+    // Keep the letters moving in real time. Centre each two-second fade on
+    // the same sky or plaster colour as before the longer twilight.
+    let ink = |mid: f32, half: f32| {
+        let change = smooth(mid - half, mid + half, elapsed);
+        if to_dark { 1. - change } else { change }
+    };
     TwilightFrame {
         duration,
         sky,
         opacity,
-        sun: pigment(std::array::from_fn(|i| warmth[i] + colour[i] * 0.8)),
-        glow,
+        origin,
+        seed,
+        halo: 1. + 0.12 * season,
+        sky_ms: t,
+        rise: if to_dark { 1. - smooth(1100., 12_800., t) } else { smooth(1300., 11_400., t) },
+        // Stagger the broad amber wash and the pale edge. If they crest
+        // together the combined light reverses at the foot of the arch.
+        glow: if to_dark { pulse(400., 8500., 13_000.) } else { pulse(350., 6200., 11_250.) },
+        horizon: if to_dark { 0.83 * pulse(30., 4400., 14_400.) } else { 0.77 * pulse(440., 8100., 12_950.) },
+        clouds: if to_dark { 0.42 * pulse(600., 6150., 12_500.) } else { 0.36 * pulse(1000., 6700., 12_200.) },
+        reflection: reflected * (0.585 + 0.065 * season),
         daylight,
-        ink: smooth(0.423, 0.477, daylight),
-        // As the sky behind the text reaches mid-tone, turn every line together.
-        // At dawn this is well before the plaster below has caught the light.
-        arch_ink: if to_dark { 1. - smooth(7200., 8000., t) } else { smooth(5200., 6000., t) },
-        gild: 0.9 * pulse(3500., peak, 10_600.),
-        glint: 0.8 * pulse(0., 170., 920.) + 0.65 * pulse(4600., peak, 9200.) + 0.34 * pulse(10_250., 11_500., 12_900.),
+        ink: if to_dark { ink(9386., 1050.) } else { ink(10_156., 1075.) },
+        arch_ink: if to_dark { ink(8777., 1040.) } else { ink(6861., 1050.) },
+        gild: 0.94 * leaf,
+        glint: 0.87 * leaf,
         press: 1. - 0.08 * pulse(0., 95., 360.),
         star,
         epiphany: if !to_dark && epiphany_star(month, day) { 1. - smooth(11_250., 13_000., t) } else { 0. },
         stars,
-        shimmer: 0.055 * pulse(1500., peak, 12_800.),
+        shimmer: 0.055 * pulse(1500., if to_dark { 7000. } else { 6900. }, 12_800.),
     }
 }
 
@@ -240,16 +278,19 @@ mod tests {
         for to_dark in [false, true] {
             let start = twilight_frame(to_dark, 7, 1, 0.);
             let end = twilight_frame(to_dark, 7, 1, start.duration as f32);
-            assert!((10_000..=15_000).contains(&end.duration));
+            assert_eq!(end.duration, if to_dark { 18_000 } else { 16_000 });
             assert_eq!(twilight_frame(to_dark, 7, 1, -10.), start);
-            assert_eq!(twilight_frame(to_dark, 7, 1, 16_000.), end);
+            assert_eq!(twilight_frame(to_dark, 7, 1, 19_000.), end);
             for (frame, day) in [(&start, if to_dark { 1. } else { 0. }), (&end, if to_dark { 0. } else { 1. })] {
                 assert_eq!(frame.daylight, day);
                 assert_eq!(frame.ink, day);
                 assert_eq!(frame.arch_ink, day);
                 assert_eq!(frame.star, 1. - day);
                 assert_eq!(frame.stars, [1. - day; 9]);
-                assert_eq!(frame.opacity + frame.glow + frame.gild + frame.shimmer + frame.glint, 0.);
+                assert_eq!(
+                    frame.opacity + frame.glow + frame.gild + frame.shimmer + frame.glint + frame.horizon + frame.clouds + frame.reflection,
+                    0.
+                );
                 assert_eq!(frame.press, 1.);
             }
         }
@@ -263,8 +304,9 @@ mod tests {
                 let f = twilight_frame(to_dark, 3, 15, ms as f32);
                 let sign = if to_dark { -1. } else { 1. };
                 assert!(sign * (f.daylight - prev.daylight) >= 0.);
-                assert!(sign * (f.ink - prev.ink) >= 0.);
-                assert!((0.0..0.031).contains(&(sign * (f.arch_ink - prev.arch_ink))));
+                assert!((9.6..=16.01).contains(&(f.sky_ms - prev.sky_ms)));
+                assert!((0.0..0.012).contains(&(sign * (f.ink - prev.ink))));
+                assert!((0.0..0.012).contains(&(sign * (f.arch_ink - prev.arch_ink))));
                 if (0.0..1.0).contains(&f.arch_ink) && f.arch_ink > 0. {
                     assert_eq!(f.opacity, 1.);
                 }
@@ -280,16 +322,34 @@ mod tests {
     }
 
     #[test]
+    fn lettering_fades_once_at_the_same_light_level_in_both_directions() {
+        for (dusk, arch, wall, a, w) in [(false, 6861., 10156., 5600., 7725.), (true, 8777., 9386., 7380., 7750.)] {
+            assert!((sky_time(dusk, arch) - a).abs() < 1.);
+            assert!((sky_time(dusk, wall) - w).abs() < 1.);
+            assert_eq!(twilight_frame(dusk, 1, 6, arch).arch_ink, 0.5);
+            assert_eq!(twilight_frame(dusk, 1, 6, wall).ink, 0.5);
+            for offset in [-950., 950.] {
+                for share in [twilight_frame(dusk, 1, 6, arch + offset).arch_ink, twilight_frame(dusk, 1, 6, wall + offset).ink] {
+                    assert!(share > 0. && share < 1.);
+                }
+            }
+        }
+    }
+
+    #[test]
     fn the_year_tints_the_middle_of_the_play_without_changing_the_clock() {
         for to_dark in [true, false] {
-            let winter = twilight_frame(to_dark, 1, 15, 6900.);
-            let summer = twilight_frame(to_dark, 7, 15, 6900.);
-            let autumn = twilight_frame(to_dark, 10, 15, 6900.);
+            let ms = if to_dark { 8900. } else { 8600. };
+            let winter = twilight_frame(to_dark, 1, 15, ms);
+            let summer = twilight_frame(to_dark, 7, 15, ms);
+            let autumn = twilight_frame(to_dark, 10, 15, ms);
             assert!(winter.sky[4][2] > summer.sky[4][2]);
             assert!(summer.sky[4][0] > winter.sky[4][0]);
             assert!(autumn.sky[4][2] < summer.sky[4][2]);
             assert_eq!(winter.daylight, summer.daylight);
             assert_eq!(winter.stars, summer.stars);
+            assert_eq!(winter.origin < summer.origin, to_dark);
+            assert!(winter.halo < summer.halo);
             assert!(winter.glow > 0. && winter.gild > 0.85 && winter.glint > 0.6 && winter.star == 1.);
         }
     }
@@ -300,13 +360,13 @@ mod tests {
             let on = (6..=13).contains(&day);
             assert_eq!(epiphany_star(1, day), on);
             assert!(!epiphany_star(2, day));
-            let dawn = twilight_frame(false, 1, day, 12_300.);
+            let dawn = twilight_frame(false, 1, day, 15_300.);
             assert_eq!(dawn.epiphany > 0.25, on);
             assert_eq!(dawn.star, 0.);
             assert_eq!(twilight_frame(false, 1, day, 9000.).star, 1.);
             assert_eq!(twilight_frame(true, 1, day, 5000.).epiphany, 0.);
             assert_eq!(dawn.stars, [0.; 9]);
-            assert_eq!(twilight_frame(false, 1, day, 13_000.).epiphany, 0.);
+            assert_eq!(twilight_frame(false, 1, day, 16_000.).epiphany, 0.);
         }
     }
 }
