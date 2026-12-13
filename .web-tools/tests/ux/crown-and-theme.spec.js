@@ -103,7 +103,18 @@ const crownState = (page) => page.evaluate(() => ({
   pressed: Array.from(document.querySelectorAll(".theme-option[data-theme-choice][aria-pressed='true']"), (b) => b.getAttribute("data-theme-choice")).filter((v, i, all) => all.indexOf(v) === i).join(","),
 }));
 
-test("a tap on home's crown turns the look over, and the tap back restores the reader's choice", { tag: "@webkit" }, async ({ page }) => {
+// Keep the live round trip and both timed plays on one worker. Otherwise
+// the timing checks can measure several simultaneous skies in WebKit.
+// The held-frame and interruption tests can still run independently.
+test.describe("crown playback", { tag: "@webkit" }, () => {
+  test.describe.configure({ mode: "default" });
+  test("a tap on home's crown turns the look over, and the tap back restores the reader's choice", checkRoundTrip);
+  for (const dir of ["dusk", "dawn"]) {
+    test(`the crown's ${dir} keeps time and the page keeps answering`, checkCrownTiming(dir));
+  }
+});
+
+async function checkRoundTrip({ page }) {
   await page.emulateMedia({ reducedMotion: "no-preference", colorScheme: "light" });
   // Default on a light device: the tap turns to Apse and saves it; the tap
   // back is Default again, not Nave.
@@ -143,7 +154,7 @@ test("a tap on home's crown turns the look over, and the tap back restores the r
   // The reloaded page's stars come by the same fetch, so wait for them as above.
   await expect(page.locator(".home-hero")).toHaveAttribute("data-stars", /^\d+$/);
   expect(await boxes()).toBe(settled);
-});
+}
 
 test("a tap midway through the opening coat starts with the whole cross", async ({ page }) => {
   let full;
@@ -211,8 +222,8 @@ test("the crown keeps Default with the device and gives a chosen Apse back", asy
 
 // Use the browser's real clock for duration and responsiveness. Include the
 // opening seconds, where capturing a page used to leave the horizon frozen.
-for (const dir of ["dusk", "dawn"]) {
-  test(`the crown's ${dir} keeps time and the page keeps answering`, { tag: "@webkit" }, async ({ page }) => {
+function checkCrownTiming(dir) {
+  return async ({ page }) => {
     test.setTimeout(60_000);
     const tap = await openCrown(page, { stored: dir === "dusk" ? "light" : "dark", hurry: false });
     // The hit area exists before the cross is painted. Start with the
@@ -262,7 +273,7 @@ for (const dir of ["dusk", "dawn"]) {
     expect(result.gap, JSON.stringify(result)).toBeLessThan(2000);
     expect(result.paintGap, JSON.stringify(result)).toBeLessThan(1000);
     await crownAtRest(page);
-  });
+  };
 }
 
 test("a second tap while the crown plays is kept and plays the way back", async ({ page }) => {

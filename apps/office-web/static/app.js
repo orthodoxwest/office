@@ -4768,8 +4768,10 @@ function plainClickOpensHere(e, link) {
       p.mark.style.backgroundImage = "radial-gradient(ellipse 96% 88% at " + (right ? 89 : 11) + "% " +
         (121 - 131 * f.rise) + "%,#fffbe1,#ffdc88 37%,#d0913e 72%,#ad622c)";
       p.mark.style.opacity = f.glint;
-      p.wall.style.backgroundImage = pool(58, 47, 50 + (x - 50) * 1.8, 55 + 42 * f.rise, "#ffd994,rgba(247,158,73,0.63) 45%") +
-        ",linear-gradient(" + (right ? 238 : 122) + "deg,transparent 26%,rgba(255,226,166,0.54) 43%,transparent 57%,rgba(30,38,78,0.42) 74%,transparent 94%)";
+      // The reflection has fixed radii of 58% and 47% of the viewport.
+      // Translate the painted ellipse in its own coordinates instead of
+      // rasterising both full-screen gradients with each passing frame.
+      p.beam.style.transform = "translate(" + ((x - 50) * 1.8 / 1.16) + "%," + ((5 + 42 * f.rise) / 0.94) + "%)";
       p.wall.style.opacity = f.reflection;
       p.band.style.backgroundImage = pool(42, 200, x, -20, "#ffce75");
       p.band.style.opacity = f.gild * (0.2 / 0.94);
@@ -4957,6 +4959,10 @@ function plainClickOpensHere(e, link) {
       });
       p.sill = decoration(document.createElement("span"), "crown-sill", glow.parentNode, stars);
       p.wall = decoration(document.createElement("span"), "crown-reflection", document.body);
+      p.wall.style.backgroundImage = "linear-gradient(" + (p.origin > 0.5 ? 238 : 122) +
+        "deg,transparent 26%,rgba(255,226,166,0.54) 43%,transparent 57%,rgba(30,38,78,0.42) 74%,transparent 94%)";
+      p.beam = document.createElement("span");
+      p.wall.appendChild(p.beam);
       p.band = decoration(document.createElement("span"), "crown-band", band);
       p.layers.forEach(function (layer) {
         if (layer.after === root || layer.after === document.body || layer.after === hero.closest(".home")) document.body.appendChild(layer.node);

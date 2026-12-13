@@ -15594,8 +15594,16 @@ body.page-home.crown-room::after,
   position: fixed;
   inset: 0;
   z-index: 4;
+  overflow: hidden;
   pointer-events: none;
   mix-blend-mode: soft-light;
+}
+
+.page-home .crown-reflection > span {
+  position: absolute;
+  inset: 3% -8%;
+  background: radial-gradient(ellipse closest-side, #ffd994, rgba(247, 158, 73, 0.63) 45%, transparent);
+  will-change: transform;
 }
 
 .page-home .crown-on .home-prayer-card > h2 {
