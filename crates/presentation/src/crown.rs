@@ -223,7 +223,7 @@ pub fn twilight_frame(to_dark: bool, month: i32, day: i32, ms: f32) -> TwilightF
         // together the combined light reverses at the foot of the arch.
         glow: if to_dark { pulse(400., 8500., 13_000.) } else { pulse(350., 6200., 11_250.) },
         horizon: if to_dark { 0.83 * pulse(30., 4400., 14_400.) } else { 0.77 * pulse(440., 8100., 12_950.) },
-        clouds: if to_dark { 0.42 * pulse(600., 6150., 12_500.) } else { 0.36 * pulse(1000., 6700., 12_200.) },
+        clouds: 0.42 * if to_dark { pulse(600., 6150., 12_500.) } else { pulse(1000., 6700., 12_200.) },
         reflection: reflected * (0.585 + 0.065 * season),
         daylight,
         ink: if to_dark { ink(9386., 1050.) } else { ink(10_156., 1075.) },

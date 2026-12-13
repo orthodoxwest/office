@@ -396,6 +396,64 @@ test("the crown keeps the stone and its masks together behind the moving sky", {
   await expect(page.locator(".crown-frame, .crown-back, .crown-paint, .crown-reflection")).toHaveCount(0);
 });
 
+test("a late cloud image eases into the painted dawn without pausing it", { tag: "@webkit" }, async ({ page }) => {
+  const seek = await holdCrown(page, "dawn", {
+    date: "2026-01-06",
+    waitForCloud: false,
+    beforeTap: () => page.evaluate(() => {
+      const gate = new Promise(resolve => { window.releaseCloud = resolve; });
+      const decode = HTMLImageElement.prototype.decode;
+      HTMLImageElement.prototype.decode = async function () {
+        if (this.src.startsWith("data:image/png")) await gate;
+        return decode.call(this);
+      };
+    }),
+  });
+  await seek(7500);
+  const cloud = page.locator("img.crown-cloud");
+  await expect(cloud).toHaveCount(0);
+  await page.evaluate(() => window.releaseCloud());
+  await expect(cloud).toBeAttached();
+  const opacity = () => cloud.evaluate(el => Number(getComputedStyle(el).opacity));
+  expect(await opacity()).toBe(0);
+  await seek(8200); // Delivery just before a delayed frame must still start transparent.
+  expect(await opacity()).toBe(0);
+  await seek(8300);
+  expect(await opacity()).toBeCloseTo(0.065, 2);
+  await seek(8400);
+  expect(await opacity()).toBeCloseTo(0.21, 2);
+  await seek(8600);
+  expect(await opacity()).toBeCloseTo(0.42, 2);
+
+  // As in the native generator test, find peach highlights on the lower edge.
+  const rims = await cloud.evaluate(image => {
+    const canvas = document.createElement("canvas");
+    const w = canvas.width = image.naturalWidth, h = canvas.height = image.naturalHeight;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(image, 0, 0);
+    const p = ctx.getImageData(0, 0, w, h).data;
+    const below = 2 * w * 4;
+    let count = 0;
+    for (let i = 0; i < p.length - below; i += 4) {
+      if (p[i + 1] >= 225 && p[i + 2] >= 190 && p[i + 3] >= 150 && p[i + 3] - p[i + below + 3] >= 120) count++;
+    }
+    return count;
+  });
+  expect(rims).toBeGreaterThan(500);
+
+  // The image has to reach the screen behind the lettering.
+  const clip = await cloud.boundingBox();
+  const lit = pixels(await page.screenshot({ clip }));
+  await cloud.evaluate(el => { el.style.visibility = "hidden"; });
+  const clear = pixels(await page.screenshot({ clip }));
+  let brighter = 0;
+  for (let i = 1; i < lit.data.length; i += lit.n) {
+    if (lit.data[i] - clear.data[i] > 5) brighter++;
+  }
+  expect(brighter).toBeGreaterThan(lit.width * lit.height * 0.01);
+  await seek(DURATION.dawn);
+});
+
 test("a blocked cloud image leaves the sky clear without adding a live canvas", async ({ page }) => {
   const tap = await openCrown(page, { hurry: false });
   await page.evaluate(() => {

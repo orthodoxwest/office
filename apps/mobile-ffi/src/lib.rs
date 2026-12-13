@@ -539,10 +539,9 @@ pub fn twilight_clouds(seed: u32) -> CrownClouds {
     let mut rgba = Vec::with_capacity(W * H * 4);
     for n in 0..W * H {
         let edge = (relief[n] - relief[n + 2 * W]).max(0.);
-        let silver = (0.45 + edge * 1.6).min(1.);
-        rgba.extend(
-            [127. + 128. * silver, 83. + 130. * silver, 123. + 43. * silver, 185. * relief[n] + 218. * edge].map(|c| c.round() as u8),
-        );
+        // A translucent peach rim on the underside catches the changing horizon.
+        let rim = (3. * edge).min(1.);
+        rgba.extend([185. + 70. * rim, 142. + 90. * rim, 142. + 56. * rim, 185. * relief[n] + 218. * edge].map(|c| c.round() as u8));
     }
     CrownClouds { width: W as u32, height: H as u32, rgba }
 }

@@ -1048,5 +1048,11 @@ fn crown_clouds_are_repeatable_and_independent_of_direction() {
     assert_eq!(field.rgba, crate::twilight_clouds(dusk.seed).rgba);
     assert_ne!(field.rgba, crate::twilight_clouds(dawn.seed + 1).rgba);
     assert!(field.rgba.as_chunks::<4>().0.iter().any(|p| p[3] > 128));
+    // Peach highlights belong on the lower rim, where the relief falls away.
+    let pixels = field.rgba.as_chunks::<4>().0;
+    let below = 2 * field.width as usize;
+    let rims =
+        pixels.iter().zip(&pixels[below..]).filter(|(p, q)| p[1] >= 225 && p[2] >= 190 && p[3] >= 150 && p[3].saturating_sub(q[3]) >= 120);
+    assert!(rims.count() > 500);
     assert!(field.rgba[..field.width as usize * 4].as_chunks::<4>().0.iter().all(|p| p[3] == 0));
 }

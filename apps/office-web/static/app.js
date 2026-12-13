@@ -4752,14 +4752,14 @@ function plainClickOpensHere(e, link) {
           relief[j * w + i] = smooth(clamp((sum - 0.47) / 0.32)) * veil;
         }
       }
-      // Light skims the lower side of each wisp.
+      // Keep the peach rim in the same translucent texture as twilight_clouds.
       var pixels = ctx.createImageData(w, h);
       for (var n = 0; n < relief.length; n++) {
         var edge = Math.max(0, relief[n] - (relief[n + w * 2] || 0));
-        var silver = clamp(0.45 + edge * 1.6);
-        pixels.data[4 * n] = 127 + 128 * silver;
-        pixels.data[4 * n + 1] = 83 + 130 * silver;
-        pixels.data[4 * n + 2] = 123 + 43 * silver;
+        var rim = clamp(3 * edge);
+        pixels.data[4 * n] = 185 + 70 * rim;
+        pixels.data[4 * n + 1] = 142 + 90 * rim;
+        pixels.data[4 * n + 2] = 142 + 56 * rim;
         pixels.data[4 * n + 3] = 185 * relief[n] + 218 * edge;
       }
       ctx.putImageData(pixels, 0, 0);
@@ -4838,7 +4838,10 @@ function plainClickOpensHere(e, link) {
       glow.style.backgroundImage = pool(34 * p.halo, 21, x, y, hot) + "," + pool(76 * p.halo, 60, x, 106, warm);
       glow.style.opacity = f.glow * (p.dusk ? 0.74 : 0.63);
       if (p.cloud) {
-        p.cloud.style.opacity = f.clouds;
+        // Normally ready during the clear opening. A rush mustn't accelerate a late fade.
+        var at = p.rush ? p.rush.at : p.ms;
+        var ready = p.cloudAt === null ? 0 : clamp((at - p.cloudAt) / 400);
+        p.cloud.style.opacity = f.clouds * ready * ready * (3 - 2 * ready);
         p.cloud.style.transform = "translateX(" + ((p.dusk ? -1 : 1) * (f.rise - 0.5) * 4) + "px)";
       }
       p.sill.style.backgroundImage = pool(12 + 11 * f.rise, 6.5, x, 102, pearl + " 4%") + "," + pool(51, 11, x, 104, hot);
@@ -4947,6 +4950,7 @@ function plainClickOpensHere(e, link) {
         return;
       }
       p.ms = ms;
+      if (p.cloud && p.cloudAt === null) p.cloudAt = ms;
       draw(p, ms);
       p.frame = requestAnimationFrame(paintTwilight);
     }
@@ -5037,6 +5041,8 @@ function plainClickOpensHere(e, link) {
       if (!cloud) cloud = cloudMap(windowInfo[2]);
       cloud.then(function (texture) {
         if (playing !== p || !texture) return;
+        // A late decode can finish at the end of a stalled frame. Start on the next tick.
+        p.cloudAt = p.ms === 0 ? 0 : null;
         p.cloud = decoration(texture, "crown-cloud", glow.parentNode, glow);
         windowLight(p, sample(p, p.ms));
       });

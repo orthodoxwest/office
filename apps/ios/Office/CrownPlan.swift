@@ -82,20 +82,13 @@ struct CrownStar {
     }
 }
 
-/// Positions and paths stay fixed for a play. Only the light changes.
-struct CrownScene {
-    let clip: Path
-    let line: Path
-    let stars: [CrownStar]
-    let leaf: GraphicsContext.Shading
-    let ornament: Ornament
-    let lit: Double
+/// Serialize requests off the main actor so even a quick tap back shares one image.
+actor CrownCloudCache {
+    private var current: (seed: UInt32, image: CGImage)?
 
-    let clouds: Image?
-
-    // Keep one immutable bitmap for the whole run. The provider retains the
-    // RGBA data after the Swift binding's temporary buffer goes away.
-    private static func cloudImage(_ seed: UInt32) -> Image? {
+    func image(for seed: UInt32) -> CGImage? {
+        if let current, current.seed == seed { return current.image }
+        // The provider retains the bytes after the binding's temporary buffer goes away.
         let map = twilightClouds(seed: seed)
         let width = Int(map.width)
         guard let provider = CGDataProvider(data: map.rgba as CFData),
@@ -105,11 +98,21 @@ struct CrownScene {
                                   bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.last.rawValue),
                                   provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
         else { return nil }
-        return Image(decorative: image, scale: 1)
+        current = (seed, image)
+        return image
     }
+}
 
-    init(head: CrownHead, size: CGSize, seed: UInt32) {
-        clouds = Self.cloudImage(seed)
+/// Positions and paths stay fixed for a play. Only the light changes.
+struct CrownScene {
+    let clip: Path
+    let line: Path
+    let stars: [CrownStar]
+    let leaf: GraphicsContext.Shading
+    let ornament: Ornament
+    let lit: Double
+
+    init(head: CrownHead, size: CGSize) {
         let w = size.width, h = size.height
         clip = archPath(head.arch, width: w, outset: -5, foot: h + 2)
         line = archPath(head.arch, width: w, outset: -11.5, foot: h, open: true)
@@ -142,6 +145,8 @@ final class CrownRun {
     let dusk: Bool
     let duration: Double
     private(set) var sample: CrownSample
+    private(set) var clouds: Image?
+    private var cloudAt: Double?
     var again = false
     var ticked = false
     private var start: Double
@@ -159,11 +164,28 @@ final class CrownRun {
         self.deviceDark = deviceDark
         self.dusk = dusk
         let first = CrownSample(dusk: dusk, date: head.date, ms: 0)
-        scene = CrownScene(head: head, size: box.size, seed: first.light.seed)
+        scene = CrownScene(head: head, size: box.size)
         duration = Double(first.light.duration)
         sample = first
-        // The first frame gets its full duration even if preparing the sky took time.
         start = now ?? CrownPlayer.now()
+    }
+
+    @discardableResult
+    func prepareClouds(from cache: CrownCloudCache) -> Task<Void, Never> {
+        let seed = sample.light.seed
+        return Task { @MainActor [weak self] in
+            guard let image = await cache.image(for: seed), let self else { return }
+            // A late result can arrive at the end of a stalled frame. Start on the next tick.
+            cloudAt = sample.ms == 0 ? 0 : nil
+            clouds = Image(decorative: image, scale: 1)
+        }
+    }
+
+    // Normally ready during the clear opening. A rush mustn't accelerate a late fade.
+    var cloudOpacity: Double {
+        guard let cloudAt else { return 0 }
+        let ready = min(1, max(0, ((rushFrom ?? sample.ms) - cloudAt) / 400))
+        return Double(sample.light.clouds) * ready * ready * (3 - 2 * ready)
     }
 
     func rush(at now: Double) {
@@ -182,5 +204,6 @@ final class CrownRun {
             ms = elapsed
         }
         sample = CrownSample(dusk: dusk, date: head.date, ms: max(sample.ms, min(ms, duration)))
+        if cloudAt == nil, clouds != nil { cloudAt = sample.ms }
     }
 }
