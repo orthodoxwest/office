@@ -3172,6 +3172,9 @@ function plainClickOpensHere(e, link) {
     document.addEventListener("click", function (e) {
       if (e.target && e.target.closest && e.target.closest(".home-crown-tap")) {
         lay(true);
+        // A tap during the opening fade also hands the cross and stars
+        // to the play immediately. Do not ease each new opacity again.
+        root.classList.remove("wall-coat");
       }
     }, true);
     return {
@@ -4874,7 +4877,7 @@ function plainClickOpensHere(e, link) {
       };
       room(p);
       var head = hero.querySelector(".home-day-head");
-      var words = document.querySelectorAll(".site-header, .site-header a, .site-header summary, .from-feast, .home-day-head *, .home-prayer-card :is(a, h3, span), .home-date-nav summary, .home-day-meta *, footer, footer a");
+      var words = document.querySelectorAll(".site-header, .site-header a, .site-header summary, .from-feast, .home-day-head *, .home-prayer-card :is(a, h3, span), .home-date-nav summary, .home-day-meta *, footer > p, footer a");
       p.inks = Array.from(words).filter(function (el) {
         // A second commemoration carries its “and” in ::before, even when
         // the only child is a link.
@@ -4893,6 +4896,9 @@ function plainClickOpensHere(e, link) {
         });
       }
       colors(document.querySelector(".site-header"), ["--beam", "--material-highlight"]);
+      // On tall screens the colophon is visible below the card. Its soft
+      // clearing must follow the wall, or it flashes the new theme on tap.
+      colors(document.querySelector("footer"), ["--bg", "--lining"]);
       colors(band, ["--inscription-ground", "--inscription-edge", "--inscription-ink"]);
       colors(hero.querySelector(".home-prayer-card"), ["--lining", "--frontal", "--tablet-wash", "--ornament"]);
       var night = function () {

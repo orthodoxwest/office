@@ -191,6 +191,10 @@ for (const dir of ["dusk", "dawn"]) {
   test(`the crown's ${dir} keeps time and the page keeps answering`, { tag: "@webkit" }, async ({ page }) => {
     test.setTimeout(60_000);
     const tap = await openCrown(page, { stored: dir === "dusk" ? "light" : "dark", hurry: false });
+    // The hit area exists before the cross is painted. Start with the
+    // visible, settled page as in holdCrown, and include the tap itself.
+    await page.waitForFunction(() => !document.documentElement.matches(".wall-first, .wall-coat"));
+    await expect(page.locator(".home-vault-stars path").first()).toBeAttached();
     const result = await tap.evaluate((button) => {
       const hero = document.querySelector(".home-hero");
       const glow = hero.querySelector(".home-glow");
@@ -198,13 +202,19 @@ for (const dir of ["dusk", "dawn"]) {
       let first, last, lastPaint, previous, gap = 0, paintGap = 0;
       const tapped = performance.now();
       button.click();
+      const setup = performance.now() - tapped;
+      let gapAt = 0;
       return new Promise((resolve) => {
         const watch = (now) => {
           first ??= now;
-          gap = Math.max(gap, now - (last ?? tapped));
+          const delay = now - (last ?? tapped);
+          if (delay > gap) {
+            gap = delay;
+            gapAt = (last ?? tapped) - tapped;
+          }
           last = now;
           if (!hero.classList.contains("crown-on")) {
-            resolve({ elapsed: now - first, gap, paintGap });
+            resolve({ elapsed: now - first, setup, firstFrame: first - tapped, gap, gapAt, paintGap });
             return;
           }
           // Count time between visible changes, including the first colour.
@@ -225,8 +235,8 @@ for (const dir of ["dusk", "dawn"]) {
     // Allow for the frame that presents the end on a busy CI worker.
     expect(result.elapsed).toBeGreaterThanOrEqual(DURATION[dir] - 50);
     expect(result.elapsed).toBeLessThan(DURATION[dir] + 1000);
-    expect(result.gap).toBeLessThan(2000);
-    expect(result.paintGap).toBeLessThan(1000);
+    expect(result.gap, JSON.stringify(result)).toBeLessThan(2000);
+    expect(result.paintGap, JSON.stringify(result)).toBeLessThan(1000);
     await crownAtRest(page);
   });
 }
@@ -498,6 +508,25 @@ for (const dir of ["dawn", "dusk"]) {
     await crownAtRest(page);
   });
 }
+
+test("the tall tablet footer changes with the wall and stays in place", async ({ page }) => {
+  await page.setViewportSize({ width: 820, height: 1180 });
+  const colophon = page.locator("footer > p").first();
+  const paint = () => colophon.evaluate((el) => {
+    const style = getComputedStyle(el);
+    return [style.backgroundImage, style.color, el.getBoundingClientRect().top];
+  });
+  let before;
+  const seek = await holdCrown(page, "dawn", { beforeTap: async () => { before = await paint(); } });
+  await expect(colophon).toBeInViewport();
+  expect(await paint()).toEqual(before);
+  await seek(9000);
+  const during = await paint();
+  await seek(DURATION.dawn);
+  const after = await paint();
+  expect(new Set([before[0], during[0], after[0]]).size).toBe(3);
+  expect(new Set([before[2], during[2], after[2]]).size).toBe(1);
+});
 
 test("the generated conjunction before a linked commemoration follows the arch ink", async ({ page }) => {
   const seek = await holdCrown(page, "dawn", { date: "2026-12-13" });
