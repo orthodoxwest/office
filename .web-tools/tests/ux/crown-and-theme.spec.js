@@ -127,6 +127,11 @@ test("a tap on home's crown turns the look over, and the tap back restores the r
   expect(await page.evaluate(() => document.getAnimations().map((a) => [
     a.effect?.target?.getAttribute("class"), a.transitionProperty || a.animationName,
   ]))).toEqual([]);
+  // The SVG rule replaces both borders. A late WebKit frame used to
+  // restart their touch transitions as the crown classes came off.
+  const borderFades = await page.locator(".pray-now.is-ruled").evaluate((el) =>
+    [null, "::after"].some((part) => getComputedStyle(el, part).transitionProperty.includes("border")));
+  expect(borderFades).toBe(false);
   // And it is a fresh load's page: the same words and boxes in the same look.
   const boxes = () => page.evaluate(() => Array.from(document.querySelectorAll(".home-hero *"), (el) => {
     const q = el.getBoundingClientRect();

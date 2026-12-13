@@ -15535,9 +15535,20 @@ body.page-home::before {
   pointer-events: none;
 }
 
+/* Once the SVG rules are in place, neither fallback border paints. WebKit
+   can still animate their colours after the crown has returned to rest. */
+.page-home .pray-now.is-ruled {
+  transition-property: background, color;
+}
+
+.page-home .pray-now.is-ruled::after {
+  transition: none;
+}
+
 /* Read the target palette without a hover transition returning the old ink. */
 :root.crown-on .page-home .home-hero :is(.home-date-link, .pray-now, .home-hour-link),
 :root.crown-on .page-home .pray-now::before,
+:root.crown-on .page-home .pray-now::after,
 :root.crown-on .page-home .pray-now .home-rules .r-day {
   transition: none;
 }
