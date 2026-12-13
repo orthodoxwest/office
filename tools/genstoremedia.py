@@ -13,8 +13,8 @@ and EB Garamond faces):
             and iPhone 6.9" (1320x2868), packages pure full-bleed iPad 13"
             (2064x2752) screenshots, and writes Apple's Creative Assets.
   play      Composes Restrained Illuminated Book-Plates for Android Phone
-            (1242x2208, 9:16), packages pure full-bleed 7" (2176x1224, 16:9) and
-            10" (2560x1440, 16:9) landscape tablet screenshots, exports optional
+            (1242x2208, 9:16), packages pure full-bleed 7" (2208x1242, 16:9) and
+            10" (2400x1350, 16:9) landscape tablet screenshots, exports optional
             Apse Home alternates, and writes the Play Feature Graphic & 512px icon.
   validate  Checks every generated PNG for exact dimensions, RGB mode (no alpha),
             file size limits, and non-blank content.
@@ -69,7 +69,7 @@ PLATES: dict[str, PlateSpec] = {
         slug="hour-nave",
         dark=False,
         kicker="Assembled for the Day",
-        headline="Today’s whole hour, on one page.",
+        headline="Today’s full office on one page.",
         micro="No page-flipping · Private, Deacon, and Priest forms",
     ),
     "home-apse": PlateSpec(
@@ -84,8 +84,8 @@ PLATES: dict[str, PlateSpec] = {
         slug="chant-nave",
         dark=False,
         kicker="Optional Chant Notation",
-        headline="Gregorian chant, built right in.",
-        micro="Square-note hymn scores, rendered offline",
+        headline="Gregorian chant inline.",
+        micro="Fully offline notation for hymns and antiphons",
         extra_top_trim_px=10,
     ),
     "ordo-nave": PlateSpec(
@@ -100,27 +100,27 @@ PLATES: dict[str, PlateSpec] = {
         dark=False,
         kicker="Feast & Saint Lookup",
         headline="Every feast’s prayers and date.",
-        micro="Including Western Rite Orthodox saints",
+        micro="Including the full Vicariate calendar",
     ),
     "compline-apse": PlateSpec(
         slug="compline-apse",
         dark=True,
         kicker="Night Prayer",
-        headline="Quiet Compline, easy on the eyes.",
+        headline="Seven times a day do I praise thee.",
         micro="Dark Apse theme · Screen stays awake while you pray",
     ),
     "reminders-nave": PlateSpec(
         slug="reminders-nave",
         dark=False,
         kicker="Gentle Reminders",
-        headline="Timed to your clock—or the sun.",
-        micro="One soft bell, scheduled privately on your device",
+        headline="Set custom reminders for your prayer rule.",
+        micro="Notifications take you directly to the appointed hour",
     ),
     "horologium-apse": PlateSpec(
         slug="horologium-apse",
         dark=True,
         kicker="New to the Hours",
-        headline="Start with one hour, at your pace.",
+        headline="A new tool to keep an ancient discipline.",
         micro="Built-in guide to every hour of the day",
     ),
 }
@@ -628,7 +628,7 @@ def compose_phone_plate(
     max_text_w = round(W * 0.90)
 
     f_kicker = gi.font("eb-garamond-regular", round((34 if is_short_aspect else 36) * s))
-    f_head = fit_font(d, "eb-garamond-regular", spec.headline, max_text_w, round((78 if is_short_aspect else 82) * s), round(64 * s))
+    f_head = fit_font(d, "eb-garamond-regular", spec.headline, max_text_w, round((78 if is_short_aspect else 82) * s), round(58 * s))
     f_micro = fit_font(d, "eb-garamond-italic", spec.micro, max_text_w, round((43 if is_short_aspect else 46) * s), round(34 * s))
 
     c_kicker = (218, 190, 120) if spec.dark else (147, 65, 44)
