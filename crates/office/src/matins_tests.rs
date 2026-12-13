@@ -559,7 +559,7 @@ fn lesser_double_with_common_vigil_or_post_ascension_friday_has_three_lessons() 
 }
 
 #[test]
-fn lenten_feasts_take_the_ferias_first_homily_and_response_even_over_a_proper_twelfth() {
+fn lenten_feasts_take_the_ferias_homily_and_the_response_appointed_for_xii() {
     // SBB pp. 22, 748, 755, 761, 773; Supplement 1 p. 87 (Tikhon).
     for (date, week, weekday) in [
         (Date::new(2026, 3, 12), "lent-sunday-2", "thursday"),
@@ -570,7 +570,10 @@ fn lenten_feasts_take_the_ferias_first_homily_and_response_even_over_a_proper_tw
     ] {
         let h = compose(date, PrayerForm::Priest).unwrap();
         assert_eq!(kinds(&h, ElementType::Lesson)[11].source_ref, format!("proper/{week}/lesson-i-{weekday}"), "{date}");
-        assert_eq!(kinds(&h, ElementType::Responsory)[11].source_ref, format!("proper/{week}/responsory-i-{weekday}"), "{date}");
+        let last = kinds(&h, ElementType::Responsory)[11];
+        assert_eq!(last.source_ref, format!("proper/{week}/responsory-i"), "{date}");
+        assert!(last.text.contains("V. Glory be"), "{date}");
+        assert_eq!(last.text.lines().nth(2), last.text.lines().last(), "{date}");
         assert_eq!(kinds(&h, ElementType::Blessing)[11].source_ref, "ordinary/matins/blessing-12-other-gospel");
         if date.month() == 4 {
             assert_eq!(homily_and_gospel(&h).1.incipit, "Luke 12:32-37");
@@ -579,6 +582,58 @@ fn lenten_feasts_take_the_ferias_first_homily_and_response_even_over_a_proper_tw
     // An earlier Septuagesima feria does not supply a Gospel homily.
     let gregory = compose(Date::new(2027, 3, 12), PrayerForm::Private).unwrap();
     assert_eq!(kinds(&gregory, ElementType::Blessing)[11].source_ref, "ordinary/matins/blessing-12");
+}
+
+#[test]
+fn feast_responses_follow_the_weekdays_explicit_xii_rubric() {
+    for (date, source) in [
+        (Date::new(2027, 3, 19), "quinquagesima/responsory-i"),
+        (Date::new(2027, 3, 22), "lent-sunday-1/responsory-i-monday"),
+        (Date::new(2027, 3, 25), "lent-sunday-1/responsory-i-thursday"),
+        (Date::new(2028, 3, 20), "lent-sunday-3/responsory-i-monday"),
+        (Date::new(2028, 3, 21), "lent-sunday-3/responsory-i-tuesday"),
+        (Date::new(2029, 3, 19), "laetare-sunday/responsory-i-monday"),
+        (Date::new(2035, 3, 21), "lent-sunday-1/responsory-i"),
+        (Date::new(2039, 3, 19), "lent-sunday-2/responsory-i-saturday"),
+    ] {
+        let h = compose(date, PrayerForm::Private).unwrap();
+        let last = kinds(&h, ElementType::Responsory)[11];
+        assert_eq!(last.source_ref, format!("proper/{source}"), "{date}");
+        assert_eq!(last.text.matches("V. Glory be").count(), 1, "{date}");
+    }
+    for (date, source) in [(Date::new(2029, 3, 26), "i-monday"), (Date::new(2051, 4, 25), "i-tuesday"), (Date::new(2027, 4, 23), "ii")] {
+        let h = compose(date, PrayerForm::Private).unwrap();
+        let last = kinds(&h, ElementType::Responsory)[11];
+        assert_eq!(last.source_ref, format!("proper/passion-sunday/responsory-{source}"), "{date}");
+        assert!(!last.text.contains("Glory be"));
+        assert_eq!(last.text.lines().count(), 4);
+        assert_eq!(last.text.lines().next(), last.text.lines().last());
+    }
+}
+
+#[test]
+fn passiontide_sundays_and_ferias_repeat_each_nocturns_last_response() {
+    for (day, count) in [(Date::new(2026, 3, 29), 12), (Date::new(2026, 4, 2), 3), (Date::new(2026, 4, 5), 12), (Date::new(2026, 4, 6), 3)]
+    {
+        let h = compose(day, PrayerForm::Private).unwrap();
+        let responses = kinds(&h, ElementType::Responsory);
+        assert_eq!(responses.len(), count);
+        for (index, rr) in responses.iter().enumerate() {
+            let closes = count == index + 1 || (index + 1) % 4 == 0;
+            assert_eq!(rr.text.lines().next() == rr.text.lines().last(), closes, "{day}: {}", rr.source_ref);
+        }
+    }
+}
+
+#[test]
+fn jerome_takes_the_doctors_responsories_with_his_own_lessons() {
+    let h = compose(Date::new(2026, 9, 30), PrayerForm::Private).unwrap();
+    let rr = kinds(&h, ElementType::Responsory);
+    assert_eq!(rr.len(), 12);
+    assert!(rr.iter().all(|e| e.source_ref.starts_with("commons/confessor-doctor/")));
+    assert!(rr[1].text.contains("Behold a great priest"));
+    assert!(rr[9].text.contains("In the midst of the Church"));
+    assert_eq!(kinds(&h, ElementType::Lesson)[4].source_ref, "proper/st-jerome/lesson-v");
 }
 
 #[test]
@@ -2352,7 +2407,13 @@ fn epiphany_sundays_and_ferias_take_the_responsories_after_the_octave() {
     // scripture set (2026 ordo, 7 February).
     let sat = compose(Date::new(2026, 2, 7), PrayerForm::Private).unwrap();
     assert_eq!(kinds(&sat, ElementType::Lesson)[0].source_ref, "proper/epiphany-sunday-5/lesson-ix");
-    assert_eq!(kinds(&sat, ElementType::Responsory)[0].source_ref, "seasonal/epiphany/responsory-ix");
+    let rr = kinds(&sat, ElementType::Responsory);
+    assert_eq!(rr[0].source_ref, "seasonal/epiphany/responsory-ix");
+    assert_eq!(rr[2].source_ref, "seasonal/epiphany/responsory-xi");
+    assert!(rr[2].text.contains("V. Glory be"));
+    assert_eq!(rr[2].text.lines().nth(2), rr[2].text.lines().last());
+    let sun = compose(Date::new(2026, 1, 25), PrayerForm::Private).unwrap();
+    assert!(!kinds(&sun, ElementType::Responsory)[10].text.contains("V. Glory be"));
     let septuagesima = compose(Date::new(2026, 2, 8), PrayerForm::Private).unwrap();
     assert!(!kinds(&septuagesima, ElementType::Responsory).iter().any(|e| e.source_ref.starts_with("seasonal/epiphany/")));
 }
