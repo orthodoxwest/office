@@ -25,7 +25,7 @@ pub fn apply_leader(hour: &mut OfficeHour, leader: PrayerForm, t: &OfficeTexts) 
                 // A priest absolves, so only he takes the choir Confiteor; a deacon may
                 // greet and bless, so he takes the clergy greeting and the blessing.
                 let choir = leader == PrayerForm::Priest
-                    || (matches!(elem.leader_slot.as_str(), "greeting" | "opening" | "matins-ask-blessing")
+                    || (matches!(elem.leader_slot.as_str(), "greeting" | "opening" | "matins-ask-blessing" | "matins-gospel-greeting")
                         && leader == PrayerForm::Deacon);
                 hour.decisions.push(Decision::new(
                     format!("prayer-form:{}", elem.leader_slot),
@@ -34,6 +34,7 @@ pub fn apply_leader(hour: &mut OfficeHour, leader: PrayerForm, t: &OfficeTexts) 
                 ));
             }
             let replacement: Option<Vec<OfficeElement>> = match elem.leader_slot.as_str() {
+                "matins-gospel-greeting" if leader == PrayerForm::Private => Some(Vec::new()),
                 "greeting" => {
                     let key = if leader == PrayerForm::Private { "greeting-lay" } else { "greeting-clergy" };
                     let greeting = leader_element(ElementType::Versicle, key, t)?;

@@ -905,15 +905,56 @@ fn nocturn_1_renders_kjv_initia_on_major_sundays_and_feasts() {
 }
 
 #[test]
+fn matins_announces_each_homily_and_only_clergy_greet_before_the_gospel() {
+    // St. Benedict Breviary pp. 23, 100, 162–164, 392.
+    for form in PrayerForm::ALL {
+        let hour = compose(Date::new(2026, 11, 29), form).unwrap();
+        let gospel = &hour.sections.iter().find(|s| s.label == "The Holy Gospel").unwrap().elements;
+        let announcement = usize::from(form != PrayerForm::Private);
+        assert_eq!(gospel[announcement].slot_ref, "gospel-announcement");
+        if form != PrayerForm::Private {
+            assert_eq!(gospel[0].source_ref, "shared/leader/greeting-clergy");
+            assert_eq!(gospel[0].text, "V. The Lord be with you.\nR. And with thy spirit.");
+        }
+        let third = &hour.sections.iter().find(|s| s.label == "Third Nocturn").unwrap().elements;
+        let ix = third.iter().position(|e| e.slot_ref == "lesson-ix").unwrap();
+        assert_eq!(third[ix - 2].kind, ElementType::Blessing);
+        assert_eq!(third[ix - 1].text, "The Lesson from the Holy Gospel according to S. Luke.");
+        assert_eq!(third.iter().filter(|e| e.slot_ref == "homily-announcement").count(), 1);
+    }
+    // Septuagesima omits the Te Deum, but still greets before the Gospel.
+    let septuagesima = compose(Date::new(2026, 2, 8), PrayerForm::Priest).unwrap();
+    assert!(!septuagesima.sections.iter().any(|s| s.label == "Te Deum"));
+    let gospel = septuagesima.sections.iter().find(|s| s.label == "The Holy Gospel").unwrap();
+    assert_eq!(gospel.elements[0].source_ref, "shared/leader/greeting-clergy");
+    assert_eq!(gospel.elements[1].slot_ref, "gospel-announcement");
+    for (date, slots) in [
+        (Date::new(2026, 12, 25), &["lesson-ix", "lesson-x", "lesson-xi", "lesson-xii"][..]),
+        (Date::new(2026, 4, 6), &["lesson-i"][..]),
+        (Date::new(2026, 11, 2), &[][..]),
+    ] {
+        let hour = compose(date, PrayerForm::Private).unwrap();
+        let announced: Vec<_> = hour
+            .sections
+            .iter()
+            .flat_map(|s| s.elements.windows(2))
+            .filter(|pair| pair[0].slot_ref == "homily-announcement")
+            .map(|pair| pair[1].slot_ref.as_str())
+            .collect();
+        assert_eq!(announced, slots, "{date}");
+    }
+}
+
+#[test]
 fn matins_gospel_renders_after_te_deum_on_sundays_and_feasts() {
     let m = MoveableDates::compute(2026);
     for (date, expected_key, expected_evangelist) in [
-        (Date::new(2026, 12, 25), "scripture/gospels/christmas", "St. Matthew"),
-        (m.easter, "scripture/gospels/easter-sunday", "St. Mark"),
-        (m.low_sunday, "scripture/gospels/low-sunday", "St. John"),
-        (m.pentecost, "scripture/gospels/pentecost-sunday", "St. John"),
-        (m.trinity_sunday, "scripture/gospels/trinity-sunday", "St. John"),
-        (m.advent1.add_days(-7), "scripture/gospels/pentecost-last", "St. Matthew"),
+        (Date::new(2026, 12, 25), "scripture/gospels/christmas", "S. Matthew"),
+        (m.easter, "scripture/gospels/easter-sunday", "S. Mark"),
+        (m.low_sunday, "scripture/gospels/low-sunday", "S. John"),
+        (m.pentecost, "scripture/gospels/pentecost-sunday", "S. John"),
+        (m.trinity_sunday, "scripture/gospels/trinity-sunday", "S. John"),
+        (m.advent1.add_days(-7), "scripture/gospels/pentecost-last", "S. Matthew"),
     ] {
         let hour = compose(date, PrayerForm::Private).unwrap();
         let gospels: Vec<_> = kinds(&hour, ElementType::Lesson).into_iter().filter(|e| e.slot_ref == "matins-gospel").collect();
@@ -952,7 +993,7 @@ fn matins_gospel_is_the_gospel_of_the_homily() {
     assert_eq!(gospel.source_ref, "scripture/gospels/conception-bvm");
     assert!(gospel.text.starts_with("And in the sixth month the angel Gabriel"));
     let dec8_section = dec8.sections.iter().find(|s| s.label == "The Holy Gospel").unwrap();
-    assert!(dec8_section.elements[0].text.starts_with("V. The Continuation of the holy Gospel according to St. Luke."));
+    assert!(dec8_section.elements[0].text.starts_with("V. The Continuation of the holy Gospel according to S. Luke."));
     // St. Stephen: Matt. 23:34-39 (p. 170), not the Common of a Martyr's.
     let dec26 = compose(Date::new(2026, 12, 26), PrayerForm::Private).unwrap();
     assert_eq!(homily_and_gospel(&dec26).1.incipit, "Matt. 23:34-39");
@@ -960,7 +1001,7 @@ fn matins_gospel_is_the_gospel_of_the_homily() {
     let xmas = compose(Date::new(2026, 12, 25), PrayerForm::Private).unwrap();
     assert_eq!(homily_and_gospel(&xmas).1.incipit, "Matt. 1:1-16");
     let xmas_section = xmas.sections.iter().find(|s| s.label == "The Holy Gospel").unwrap();
-    assert!(xmas_section.elements[0].text.starts_with("V. The Beginning of the holy Gospel according to St. Matthew."));
+    assert!(xmas_section.elements[0].text.starts_with("V. The Beginning of the holy Gospel according to S. Matthew."));
 }
 
 #[test]

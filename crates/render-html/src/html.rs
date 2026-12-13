@@ -707,15 +707,21 @@ fn render_marian_antiphon_scored(text: &str, score: Option<&ChantScore>) -> Stri
     }
 }
 
-/// A line of liturgical text with its " * " mediant styled.
-pub fn chant_line_html(line: &str) -> String {
-    if let Some((before, after)) = line.split_once(" * ") {
-        return format!("{}{MEDIANT}{}", esc_cross(before), esc_cross(after));
+/// Style every division, including both repeats in the Libera me.
+pub fn chant_line_html(mut line: &str) -> String {
+    let mut html = String::new();
+    while let Some((before, after)) = line.split_once(" * ") {
+        html.push_str(&esc_cross(before));
+        html.push_str(MEDIANT);
+        line = after;
     }
     if let Some(before) = line.strip_suffix(" *") {
-        return format!("{}{}", esc_cross(before), MEDIANT.trim_end());
+        html.push_str(&esc_cross(before));
+        html.push_str(MEDIANT.trim_end());
+    } else {
+        html.push_str(&esc_cross(line));
     }
-    esc_cross(line)
+    html
 }
 
 fn render_block(text: &str, mode: Mode) -> String {

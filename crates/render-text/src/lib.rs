@@ -75,14 +75,13 @@ fn lesson_attributions(text: &str) -> String {
         .join("\n")
 }
 
-/// A canticle's section breaks ("[section: Heading]") as their headings, as
-/// the web sets them (#869).
+/// Print canticle headings and scripture references without the corpus markers.
 fn section_headings(text: &str) -> String {
-    if !text.contains("[section:") {
+    if !text.contains("[section:") && !text.contains('!') {
         return text.to_string();
     }
     text.split('\n')
-        .map(|line| section_heading(line.trim()).map_or_else(|| line.to_string(), str::to_string))
+        .map(|line| section_heading(line.trim()).or_else(|| line.strip_prefix('!')).unwrap_or(line))
         .collect::<Vec<_>>()
         .join("\n")
 }
@@ -142,6 +141,7 @@ mod tests {
 
     #[test]
     fn canticle_section_breaks_print_as_headings() {
+        assert_eq!(section_headings("Song\n!Isa. 40:10-17\n\nBEHOLD!"), "Song\nIsa. 40:10-17\n\nBEHOLD!");
         assert_eq!(section_headings("1. A * b.\n[section: Ignis succensus est]\n2. C * d."), "1. A * b.\nIgnis succensus est\n2. C * d.");
     }
 
