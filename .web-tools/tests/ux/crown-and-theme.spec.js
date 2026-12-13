@@ -548,7 +548,7 @@ function lightTravel(values, sign) {
 
 // Both directions record a full screenshot every 200 ms of animation.
 // Keep those two raster-heavy measurements off concurrent WebKit workers.
-test.describe("crown light", () => {
+test.describe("crown light", { tag: "@webkit" }, () => {
   test.describe.configure({ mode: "default" });
   for (const dir of ["dusk", "dawn"]) {
     test(`the crown's ${dir} moves its light one way, without a leap, and keeps the hours readable`, checkLightTravel(dir));

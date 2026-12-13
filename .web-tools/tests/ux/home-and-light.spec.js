@@ -1573,11 +1573,10 @@ for (const size of ["small", "default", "large"]) {
 // The room is drawn before the deferred script arrives. A long verse
 // and a recovery link that our local clock does not need used to push
 // the invitation down for that first frame.
-test("home keeps the day and the invitation still while the script loads", async ({ page }) => {
+test("home keeps the day and the invitation still while the script loads", { tag: "@webkit" }, async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const serverDay = await serverTodaySlug(page);
-  const positions = () => page.evaluate(async () => {
-    await document.fonts.ready;
+  const positions = () => page.evaluate(() => {
     return [".home-date-link", ".home-prayer-card h2", ".pray-now", ".home-hour-links"].map(selector => {
       const { y, height } = document.querySelector(selector).getBoundingClientRect();
       return [y, height];
@@ -1592,13 +1591,23 @@ test("home keeps the day and the invitation still while the script loads", async
     const ready = new Promise(resolve => { release = resolve; });
     await page.route("**/static/app.js*", async route => { await ready; await route.continue(); });
     await page.goto(`/?date=${date}`, { waitUntil: "commit" });
-    await page.locator(".home-crown-tap").waitFor({ state: "attached" });
+    await expect(page.locator(".home-crown-tap")).toBeVisible();
+    // In WebKit, fonts.ready can wait for the load event that the held
+    // deferred script prevents. Wait for home's three preloaded faces directly.
+    await page.evaluate(async () => {
+      await Promise.all([
+        document.fonts.load('16px "EB Garamond"'),
+        document.fonts.load('italic 16px "EB Garamond"'),
+        document.fonts.load('16px "Office Cross"', "✠"),
+      ]);
+    });
     const before = await positions();
     const recovery = await page.locator(".not-today-notice a").evaluateAll(links => links.map(a => a.getAttribute("href")));
     release();
     expect(recovery, date).toEqual(date === today ? [] : [`/?date=${today}`]);
     await page.waitForLoadState("load");
     await expect(page.locator(".home-hour-links.is-ruled")).toHaveCount(1);
+    await page.evaluate(() => document.fonts.ready);
     expect(await positions(), date).toEqual(before);
     await page.unroute("**/static/app.js*");
   }
