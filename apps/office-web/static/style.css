@@ -15500,13 +15500,6 @@ body.page-home::before {
   opacity: 0;
 }
 
-/* Keep the filtered stone and stencil layers out of the per-frame repaint. */
-:root.crown-on::before,
-:root.crown-on body.page-home::before,
-.page-home .crown-on :is(.home-arch, .home-arch-fill, .home-lining, .home-sky, .home-vault, .home-glow) {
-  will-change: opacity;
-}
-
 .page-home .crown-on .home-sky {
   display: block;
 }
@@ -15565,9 +15558,28 @@ body.page-home::before {
   transition: none;
 }
 
-/* These decorative paints have their own layers for the duration of the turn. */
+/* A single opaque painting of the old wall and arch fades over the new
+   one. Only the decoration moves behind the live controls and lettering. */
+body.page-home > .crown-paint {
+  will-change: opacity;
+  overflow: hidden;
+}
+
+.page-home .crown-back {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.page-home .crown-frame {
+  position: absolute;
+  z-index: 0;
+}
+
 body.page-home.crown-room::after,
 .page-home.crown-room .home::before,
+.page-home .home-hero.crown-on :is(.home-arch, .home-arch-fill),
 .page-home .home-hero.crown-on::before,
 .page-home .home-hero.crown-on::after {
   visibility: hidden;
@@ -15591,19 +15603,11 @@ body.page-home.crown-room::after,
 }
 
 .page-home .crown-reflection {
-  position: fixed;
-  inset: 0;
-  z-index: 4;
-  overflow: hidden;
-  pointer-events: none;
-  mix-blend-mode: soft-light;
-}
-
-.page-home .crown-reflection > span {
   position: absolute;
-  inset: 3% -8%;
-  background: radial-gradient(ellipse closest-side, #ffd994, rgba(247, 158, 73, 0.63) 45%, transparent);
-  will-change: transform;
+  left: 0;
+  width: 100%;
+  z-index: 4;
+  pointer-events: none;
 }
 
 .page-home .crown-on .home-prayer-card > h2 {
@@ -15614,7 +15618,6 @@ body.page-home.crown-room::after,
   position: absolute;
   inset: 0;
   pointer-events: none;
-  mix-blend-mode: screen;
 }
 
 .page-home .crown-glint {

@@ -4591,7 +4591,7 @@ function plainClickOpensHere(e, link) {
     var paints = ["backgroundColor", "backgroundImage", "backgroundSize", "backgroundPosition", "backgroundRepeat",
       "backgroundBlendMode", "maskImage", "maskSize", "maskPosition", "maskRepeat", "maskComposite", "boxShadow",
       "clipPath", "filter", "top", "left", "width", "height", "transform", "zIndex", "position"];
-    function surface(p, el, pseudo, host, entering) {
+    function surface(p, el, pseudo, host) {
       var style = getComputedStyle(el, pseudo);
       if (style.display === "none" || style.visibility === "hidden" || (pseudo && style.content === "none")) return null;
       var layer = document.createElement("span");
@@ -4599,40 +4599,66 @@ function plainClickOpensHere(e, link) {
       layer.setAttribute("aria-hidden", "true");
       paints.forEach(function (prop) { layer.style[prop] = style[prop]; });
       var alpha = Number(style.opacity);
-      if (host) host.appendChild(layer);
-      else {
-        layer.style.willChange = "opacity";
-        p.layers.push({ after: el, node: layer, alpha: el === cross ? 1 : alpha, entering: entering });
+      if (host) {
+        // The stone courses are inset on all sides. Keep their insets so
+        // the copies still fit if a late font changes the height of the day.
+        if (style.position === "absolute") {
+          layer.style.right = style.right;
+          layer.style.bottom = style.bottom;
+          layer.style.width = layer.style.height = "auto";
+        }
+        host.appendChild(layer);
+      } else {
+        p.layers.push({ after: el, node: layer, alpha: el === cross ? 1 : alpha });
       }
       layer.style.opacity = alpha;
       return layer;
     }
-    // Fade the frame and the wide layout's chapel light independently.
-    // Avoid changing an inherited property on the whole page every frame.
-    function edges(p, entering) {
-      surface(p, document.body, "::after", null, entering);
-      surface(p, hero.closest(".home"), "::before", null, entering);
-      surface(p, hero, "::before", null, entering);
-      surface(p, hero, "::after", null, entering);
+    // One stationary painting per theme. Each separately promoted polygon
+    // used to need both a backing texture and a clip mask almost as large
+    // as the screen. Dense phones could evict visible tiles mid-transition.
+    function stencil(p, wall, el, pseudo) {
+      var paint = surface(p, el, pseudo, wall);
+      if (paint) paint.style.position = "absolute";
     }
-    function room(p) {
-      var wall = surface(p, root, "::before");
-      // The old wall and the stencilling on it form one opaque plane.
-      if (wall) {
-        wall.style.backgroundColor = getComputedStyle(root).backgroundColor;
-        surface(p, document.body, "::before", wall);
-      }
-      edges(p, false);
-      var stone = surface(p, arch);
+    function surround(p, wall) {
+      stencil(p, wall, document.body, "::after");
+      stencil(p, wall, hero.closest(".home"), "::before");
+      var frame = document.createElement("span");
+      frame.className = "crown-frame";
+      wall.appendChild(frame);
+      p.frames.push(frame);
+      var stone = surface(p, arch, null, frame);
       if (stone) {
         surface(p, arch, "::before", stone);
         Array.from(arch.children).forEach(function (course) { surface(p, course, null, stone); });
         surface(p, arch, "::after", stone);
       }
+      surface(p, hero, "::before", frame);
+      surface(p, hero, "::after", frame);
       var fill = hero.querySelector(".home-arch-fill");
-      var panel = surface(p, fill);
+      var panel = surface(p, fill, null, frame);
       var shadeLayer = panel && surface(p, fill.firstElementChild, null, panel);
       if (shadeLayer) surface(p, fill.firstElementChild, "::before", shadeLayer);
+    }
+    function placeFrames(p) {
+      var box = hero.getBoundingClientRect();
+      var zoom = parseFloat(getComputedStyle(hero).zoom) || 1;
+      p.frames.forEach(function (frame) {
+        frame.style.zoom = zoom;
+        frame.style.left = box.left / zoom + "px";
+        frame.style.top = box.top / zoom + "px";
+        frame.style.width = box.width / zoom + "px";
+        frame.style.height = box.height / zoom + "px";
+      });
+    }
+    function room(p) {
+      var wall = surface(p, root, "::before");
+      if (wall) {
+        wall.style.backgroundColor = getComputedStyle(root).backgroundColor;
+        stencil(p, wall, document.body, "::before");
+        surround(p, wall);
+      }
       var edge = surface(p, lining);
       if (edge) {
         surface(p, lining, "::before", edge);
@@ -4737,7 +4763,62 @@ function plainClickOpensHere(e, link) {
         pixels.data[4 * n + 3] = 185 * relief[n] + 218 * edge;
       }
       ctx.putImageData(pixels, 0, 0);
-      return canvas;
+      // The relief never changes. A live canvas can force Chromium to keep
+      // a separate clip mask and a second layer for everything painted over
+      // it, even the hours far below the arch. Decode just once per day.
+      try {
+        var image = new Image();
+        image.alt = "";
+        image.src = canvas.toDataURL();
+        await image.decode();
+        return image;
+      } catch {
+        // If privacy protections block image export, leave the sky clear.
+        // A live canvas here would bring back the extra full-sized layers.
+        return null;
+      }
+    }
+
+    // The reflection contains only broad gradients. Paint these into a
+    // small texture, independent of the display's pixel density. Its CSS
+    // box still spans the viewport, with the same 122° or 238° light.
+    function reflection(canvas, right) {
+      var ctx = canvas.getContext("2d");
+      if (!ctx) return function () {};
+      // Playback ends on scroll or resize, so this needs no fixed layer.
+      canvas.style.top = window.scrollY + "px";
+      canvas.style.height = innerHeight + "px";
+      var scale = 320 / Math.max(innerWidth, innerHeight);
+      var w = canvas.width = Math.max(1, Math.round(innerWidth * scale));
+      var h = canvas.height = Math.max(1, Math.round(innerHeight * scale));
+      var angle = (right ? 238 : 122) * Math.PI / 180;
+      var dx = Math.sin(angle), dy = -Math.cos(angle);
+      var length = (Math.abs(dx) * w + dy * h) / 2;
+      var wash = ctx.createLinearGradient(w / 2 - length * dx, h / 2 - length * dy, w / 2 + length * dx, h / 2 + length * dy);
+      wash.addColorStop(0.26, "rgba(255,226,166,0)");
+      wash.addColorStop(0.43, "rgba(255,226,166,0.54)");
+      wash.addColorStop(0.57, "transparent");
+      wash.addColorStop(0.74, "rgba(30,38,78,0.42)");
+      wash.addColorStop(0.94, "rgba(30,38,78,0)");
+      var beam = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+      beam.addColorStop(0, "#ffd994");
+      beam.addColorStop(0.45, "rgba(247,158,73,0.63)");
+      beam.addColorStop(1, "rgba(247,158,73,0)");
+      return function (x, rise, alpha) {
+        // A translucent wash approximates soft light without asking the
+        // compositor to sample the whole page into a second backdrop.
+        canvas.style.opacity = 0.32 * alpha;
+        if (!alpha) return;
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = wash;
+        ctx.fillRect(0, 0, w, h);
+        ctx.save();
+        ctx.translate(w * (0.5 + (x - 50) * 0.018), h * (0.55 + 0.42 * rise));
+        ctx.scale(w * 0.58, h * 0.47);
+        ctx.fillStyle = beam;
+        ctx.fillRect(-1, -1, 2, 2);
+        ctx.restore();
+      };
     }
 
     function windowLight(p, f) {
@@ -4768,11 +4849,7 @@ function plainClickOpensHere(e, link) {
       p.mark.style.backgroundImage = "radial-gradient(ellipse 96% 88% at " + (right ? 89 : 11) + "% " +
         (121 - 131 * f.rise) + "%,#fffbe1,#ffdc88 37%,#d0913e 72%,#ad622c)";
       p.mark.style.opacity = f.glint;
-      // The reflection has fixed radii of 58% and 47% of the viewport.
-      // Translate the painted ellipse in its own coordinates instead of
-      // rasterising both full-screen gradients with each passing frame.
-      p.beam.style.transform = "translate(" + ((x - 50) * 1.8 / 1.16) + "%," + ((5 + 42 * f.rise) / 0.94) + "%)";
-      p.wall.style.opacity = f.reflection;
+      p.reflect(x, f.rise, f.reflection);
       p.band.style.backgroundImage = pool(42, 200, x, -20, "#ffce75");
       p.band.style.opacity = f.gild * (0.2 / 0.94);
     }
@@ -4791,10 +4868,9 @@ function plainClickOpensHere(e, link) {
       cross.style.opacity = mix(p.crossFrom, p.crossTo, incoming);
       cross.style.transform = "translateX(-50%) scale(" + f.press + ")";
       p.layers.forEach(function (layer) {
-        layer.node.style.opacity = layer.alpha * (layer.entering ? incoming : 1 - incoming);
+        layer.node.style.opacity = layer.alpha * (1 - incoming);
       });
       lining.style.opacity = incoming;
-      arch.style.opacity = incoming;
       p.field.forEach(function (s, i) {
         var alpha = f.star;
         if (s !== p.featured) {
@@ -4840,6 +4916,7 @@ function plainClickOpensHere(e, link) {
       cancelAnimationFrame(p.frame);
       if (!p.barsChanged) syncThemeColorMeta();
       p.observer.disconnect();
+      if (p.layout) p.layout.disconnect();
       p.layers.forEach(function (layer) { layer.node.remove(); });
       p.gold.remove();
       p.mark.remove();
@@ -4882,7 +4959,7 @@ function plainClickOpensHere(e, link) {
         dir: dir, dusk: dir === "dusk", start: null, ms: 0,
         k: parseFloat(getComputedStyle(root).getPropertyValue("--crown-k")) || 1,
         origin: windowInfo[0], halo: windowInfo[1],
-        rows: rows, index: 0, end: rows[rows.length - 1][0], layers: [], undo: [],
+        rows: rows, index: 0, end: rows[rows.length - 1][0], layers: [], undo: [], frames: [],
       };
       room(p);
       var head = hero.querySelector(".home-day-head");
@@ -4928,8 +5005,14 @@ function plainClickOpensHere(e, link) {
         item.next = getComputedStyle(item.el).getPropertyValue(item.key);
         keep(p, item.el, item.key);
       });
-      edges(p, true);
-      keep(p, arch, "opacity");
+      var back = decoration(document.createElement("span"), "crown-back", document.body);
+      surround(p, back);
+      placeFrames(p);
+      // A late font can change the height of the arch on an early tap.
+      if ("ResizeObserver" in window) {
+        p.layout = new ResizeObserver(function () { placeFrames(p); });
+        p.layout.observe(hero, { box: "border-box" });
+      }
       keep(p, sky, "background-image");
       keep(p, sky, "opacity");
       keep(p, ground, "background-image");
@@ -4952,21 +5035,16 @@ function plainClickOpensHere(e, link) {
         return node;
       }
       if (!cloud) cloud = cloudMap(windowInfo[2]);
-      cloud.then(function (canvas) {
-        if (playing !== p || !canvas) return;
-        p.cloud = decoration(canvas, "crown-cloud", glow.parentNode, glow);
+      cloud.then(function (texture) {
+        if (playing !== p || !texture) return;
+        p.cloud = decoration(texture, "crown-cloud", glow.parentNode, glow);
         windowLight(p, sample(p, p.ms));
       });
       p.sill = decoration(document.createElement("span"), "crown-sill", glow.parentNode, stars);
-      p.wall = decoration(document.createElement("span"), "crown-reflection", document.body);
-      p.wall.style.backgroundImage = "linear-gradient(" + (p.origin > 0.5 ? 238 : 122) +
-        "deg,transparent 26%,rgba(255,226,166,0.54) 43%,transparent 57%,rgba(30,38,78,0.42) 74%,transparent 94%)";
-      p.beam = document.createElement("span");
-      p.wall.appendChild(p.beam);
+      p.reflect = reflection(decoration(document.createElement("canvas"), "crown-reflection", document.body), p.origin > 0.5);
       p.band = decoration(document.createElement("span"), "crown-band", band);
       p.layers.forEach(function (layer) {
-        if (layer.after === root || layer.after === document.body || layer.after === hero.closest(".home")) document.body.appendChild(layer.node);
-        else if (layer.after === hero) hero.prepend(layer.node);
+        if (layer.after === root) document.body.appendChild(layer.node);
         else if (layer.after === cross) cross.appendChild(layer.node);
         else layer.after.after(layer.node);
       });
