@@ -156,7 +156,7 @@ final class CrownPlayer: NSObject, ObservableObject {
             || UIAccessibility.isVoiceOverRunning || head.black || model.overlay != .none
         guard !still, let window,
               let run = CrownRun(model: model, choice: choice, head: head, frames: frames, screen: window.bounds.size,
-                                 deviceDark: deviceDark, dusk: dusk, now: CrownPlayer.now())
+                                 deviceDark: deviceDark, dusk: dusk)
         else {
             withAnimation(restyling) { model.turnTheme(choice) }
             if UIAccessibility.isVoiceOverRunning {
@@ -339,7 +339,7 @@ private extension CrownRgb {
 
 private extension GraphicsContext {
     /// A radial wash expressed in fractions of its own painting surface.
-    func pool(_ size: CGSize, x: CGFloat, y: CGFloat, rx: CGFloat, ry: CGFloat, color: Color, alpha: Double = 1) {
+    func pool(_ size: CGSize, x: CGFloat, y: CGFloat, rx: CGFloat, ry: CGFloat, color: Color, alpha: Double = 1, middle: Gradient.Stop? = nil) {
         let radius = size.width * rx
         guard radius > 0, size.height > 0, alpha > 0 else { return }
         var layer = self
@@ -347,8 +347,10 @@ private extension GraphicsContext {
         layer.translateBy(x: size.width * x, y: size.height * y)
         layer.scaleBy(x: 1, y: size.height * ry / radius)
         let area = CGRect(x: -radius, y: -radius, width: 2 * radius, height: 2 * radius)
-        layer.fill(Path(ellipseIn: area), with: .radialGradient(Gradient(colors: [color, color.opacity(0)]),
-                                                             center: .zero, startRadius: 0, endRadius: radius))
+        var stops = [Gradient.Stop(color: color, location: 0)]
+        if let middle { stops.append(middle) }
+        stops.append(.init(color: color.opacity(0), location: 1))
+        layer.fill(Path(ellipseIn: area), with: .radialGradient(Gradient(stops: stops), center: .zero, startRadius: 0, endRadius: radius))
     }
 }
 
@@ -371,11 +373,16 @@ struct CrownReflection: View {
                     .init(color: Color(hex: 0x1E264E).opacity(0.42), location: 0.74),
                     .init(color: .clear, location: 0.94)
                 ])
-                let a = CGPoint(x: right ? size.width : 0, y: 0)
-                let b = CGPoint(x: right ? 0 : size.width, y: size.height)
+                // Project the screen corners onto the web's fixed 122° / 238° axis.
+                let dx: CGFloat = right ? -0.8480481 : 0.8480481
+                let dy: CGFloat = 0.5299193
+                let half = (abs(dx) * size.width + dy * size.height) / 2
+                let a = CGPoint(x: size.width / 2 - dx * half, y: size.height / 2 - dy * half)
+                let b = CGPoint(x: size.width / 2 + dx * half, y: size.height / 2 + dy * half)
                 ctx.fill(Path(CGRect(origin: .zero, size: size)), with: .linearGradient(shade, startPoint: a, endPoint: b))
                 ctx.pool(size, x: 0.5 + (sample.x - 0.5) * 1.8, y: 0.55 + 0.42 * sample.rise,
-                         rx: 0.58, ry: 0.47, color: Color(hex: 0xFFD994))
+                         rx: 0.58, ry: 0.47, color: Color(hex: 0xFFD994),
+                         middle: .init(color: Color(hex: 0xF79E49).opacity(0.63), location: 0.45))
             }
         }
         .opacity(band ? Double(sample.light.gild) * (0.2 / 0.94) : Double(sample.light.reflection))
@@ -474,8 +481,16 @@ struct CrownGilding: View {
                     .init(color: Color(hex: 0xE8A557), location: 0.76),
                     .init(color: Color(hex: 0xD48A41).opacity(0.28), location: 1)
                 ])
-                gild.stroke(scene.line, with: .radialGradient(highlight, center: centre, startRadius: 0, endRadius: size.width * 0.67),
-                            style: StrokeStyle(lineWidth: 1, lineJoin: .miter, miterLimit: 2))
+                // Keep the stroke fixed while the highlight follows the aspect ratio of the arch.
+                guard size.width > 0, size.height > 0 else { return }
+                let stroke = StrokeStyle(lineWidth: 1, lineJoin: .miter, miterLimit: 2)
+                gild.clip(to: scene.line.strokedPath(stroke))
+                let radius = size.width * 0.67
+                let scale = size.height * 0.45 / radius
+                gild.scaleBy(x: 1, y: scale)
+                let area = CGRect(x: 0, y: 0, width: size.width, height: size.height / scale)
+                let focus = CGPoint(x: centre.x, y: centre.y / scale)
+                gild.fill(Path(area), with: .radialGradient(highlight, center: focus, startRadius: 0, endRadius: radius))
             }
         }
         .allowsHitTesting(false)

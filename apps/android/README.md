@@ -85,8 +85,9 @@ native text, not a restyling of it (`.claude/skills/web-ui-design/SKILL.md`):
   The words inside the arch change colour together. The displayed date sets the seasonal
   colours. From January 6 through 13, the star nearest the cross has one longer ray and
   lingers at dawn. The other stars keep their timing. A second tap queues the return journey.
-  A touch elsewhere brings the change to a close and passes through. On a black day, with
-  the date picker open, or with reduced motion, TalkBack or increased contrast enabled,
+  A touch elsewhere brings the change to a close and passes through. A deliberate tap
+  plays the full 16-second dawn or 18-second dusk even with Remove animations enabled.
+  On a black day, with the date picker open, or with TalkBack or increased contrast enabled,
   the cross uses the menu's ordinary theme change.
 - **Touch.** A light tick under a choice (a setting, a prayer form, a day) and a toggle's tick
   on a checkbox; none for a page opened.

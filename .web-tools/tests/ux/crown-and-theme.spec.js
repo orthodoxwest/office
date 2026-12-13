@@ -191,11 +191,12 @@ for (const dir of ["dusk", "dawn"]) {
       const glow = hero.querySelector(".home-glow");
       const sky = hero.querySelector(".home-vault-ground");
       let first, last, lastPaint, previous, gap = 0, paintGap = 0;
+      const tapped = performance.now();
       button.click();
       return new Promise((resolve) => {
         const watch = (now) => {
           first ??= now;
-          gap = Math.max(gap, now - (last ?? now));
+          gap = Math.max(gap, now - (last ?? tapped));
           last = now;
           if (!hero.classList.contains("crown-on")) {
             resolve({ elapsed: now - first, gap, paintGap });

@@ -219,8 +219,10 @@ pub fn twilight_frame(to_dark: bool, month: i32, day: i32, ms: f32) -> TwilightF
         halo: 1. + 0.12 * season,
         sky_ms: t,
         rise: if to_dark { 1. - smooth(1100., 12_800., t) } else { smooth(1300., 11_400., t) },
-        glow: if to_dark { pulse(400., 7350., 13_850.) } else { pulse(350., 5850., 12_250.) },
-        horizon: if to_dark { 0.84 * pulse(30., 5850., 13_800.) } else { 0.81 * pulse(440., 7600., 12_300.) },
+        // Stagger the broad amber wash and the pale edge. If they crest
+        // together the combined light reverses at the foot of the arch.
+        glow: if to_dark { pulse(400., 8500., 13_000.) } else { pulse(350., 6200., 11_250.) },
+        horizon: if to_dark { 0.83 * pulse(30., 4400., 14_400.) } else { 0.77 * pulse(440., 8100., 12_950.) },
         clouds: if to_dark { 0.42 * pulse(600., 6150., 12_500.) } else { 0.36 * pulse(1000., 6700., 12_200.) },
         reflection: reflected * (0.585 + 0.065 * season),
         daylight,

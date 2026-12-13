@@ -4665,11 +4665,15 @@ function plainClickOpensHere(e, link) {
       });
     }
 
-    // Paint one small, repeatable cloud field per prayer day, never during a
-    // frame. The native painter shares this relief through twilight_clouds.
+    // Build the day's field once, only on demand. The first 600 ms of sky
+    // are clear. Yield between strips so the press and first frames can paint.
+    // The native painter shares this relief through twilight_clouds.
     var cloud;
-    function cloudMap(seed) {
-      if (cloud) return cloud;
+    async function cloudMap(seed) {
+      function yieldToPage() {
+        return new Promise(function (resolve) { setTimeout(resolve, 0); });
+      }
+      await yieldToPage();
       var canvas = document.createElement("canvas");
       var ctx = canvas.getContext("2d");
       if (!ctx) return null;
@@ -4684,14 +4688,17 @@ function plainClickOpensHere(e, link) {
       function noise(x, y) {
         var i = Math.floor(x), j = Math.floor(y);
         var u = smooth(x - i), v = smooth(y - j);
-        function row(n) {
-          var base = (n & 255) * 256;
-          return mix(field[base + (i & 255)], field[base + ((i + 1) & 255)], u);
-        }
-        return mix(row(j), row(j + 1), v);
+        var lo = (j & 255) * 256, hi = ((j + 1) & 255) * 256;
+        var left = i & 255, right = (i + 1) & 255;
+        return mix(mix(field[lo + left], field[lo + right], u), mix(field[hi + left], field[hi + right], u), v);
       }
       var relief = new Float32Array(w * h);
+      var deadline = performance.now() + 3;
       for (var j = 0; j < h; j++) {
+        if (performance.now() >= deadline) {
+          await yieldToPage();
+          deadline = performance.now() + 3;
+        }
         var y = j / h;
         var veil = smooth(clamp((y - 0.18) / 0.54)) * smooth(clamp((1 - y) / 0.2));
         if (!veil) continue;
@@ -4720,7 +4727,6 @@ function plainClickOpensHere(e, link) {
         pixels.data[4 * n + 3] = 185 * relief[n] + 218 * edge;
       }
       ctx.putImageData(pixels, 0, 0);
-      cloud = canvas;
       return canvas;
     }
 
@@ -4928,7 +4934,12 @@ function plainClickOpensHere(e, link) {
         p.undo.push(function () { node.remove(); });
         return node;
       }
-      p.cloud = decoration(cloudMap(windowInfo[2]), "crown-cloud", glow.parentNode, glow);
+      if (!cloud) cloud = cloudMap(windowInfo[2]);
+      cloud.then(function (canvas) {
+        if (playing !== p || !canvas) return;
+        p.cloud = decoration(canvas, "crown-cloud", glow.parentNode, glow);
+        windowLight(p, sample(p, p.ms));
+      });
       p.sill = decoration(document.createElement("span"), "crown-sill", glow.parentNode, stars);
       p.wall = decoration(document.createElement("span"), "crown-reflection", document.body);
       p.band = decoration(document.createElement("span"), "crown-band", band);

@@ -148,7 +148,7 @@ final class CrownRun {
     private var rushFrom: Double?
     var rushing: Bool { rushFrom != nil }
 
-    init?(model: AppModel, choice: ThemeChoice, head: CrownHead, frames: CrownFrames, screen: CGSize, deviceDark: Bool, dusk: Bool, now: Double) {
+    init?(model: AppModel, choice: ThemeChoice, head: CrownHead, frames: CrownFrames, screen: CGSize, deviceDark: Bool, dusk: Bool, now: Double? = nil) {
         guard let card = frames.value["card"], let box = frames.value["head"], box.width > 0, box.height > 0 else { return nil }
         self.model = model
         self.choice = choice
@@ -162,7 +162,8 @@ final class CrownRun {
         scene = CrownScene(head: head, size: box.size, seed: first.light.seed)
         duration = Double(first.light.duration)
         sample = first
-        start = now
+        // The first frame gets its full duration even if preparing the sky took time.
+        start = now ?? CrownPlayer.now()
     }
 
     func rush(at now: Double) {

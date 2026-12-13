@@ -1047,6 +1047,6 @@ fn crown_clouds_are_repeatable_and_independent_of_direction() {
     assert_eq!(field.rgba.len(), (4 * field.width * field.height) as usize);
     assert_eq!(field.rgba, crate::twilight_clouds(dusk.seed).rgba);
     assert_ne!(field.rgba, crate::twilight_clouds(dawn.seed + 1).rgba);
-    assert!(field.rgba.chunks_exact(4).any(|p| p[3] > 128));
-    assert!(field.rgba[..field.width as usize * 4].chunks_exact(4).all(|p| p[3] == 0));
+    assert!(field.rgba.as_chunks::<4>().0.iter().any(|p| p[3] > 128));
+    assert!(field.rgba[..field.width as usize * 4].as_chunks::<4>().0.iter().all(|p| p[3] == 0));
 }

@@ -2,6 +2,9 @@ package org.orthodoxwest.office
 
 import android.app.UiModeManager
 import android.graphics.Bitmap
+import android.graphics.Matrix
+import android.graphics.RadialGradient
+import android.graphics.Shader
 import android.os.Build
 import android.view.accessibility.AccessibilityManager
 import androidx.compose.runtime.Composable
@@ -27,9 +30,11 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
@@ -299,12 +304,17 @@ internal val Play.sunX: Float
     get() = frame.origin + (if (dusk) -1 else 1) * (frame.rise - 0.5f) * 0.1f
 
 /** The radii are independent fractions of the painting surface. */
-private fun DrawScope.pool(x: Float, y: Float, rx: Float, ry: Float, color: Color, alpha: Float = 1f) {
+private fun DrawScope.pool(
+    x: Float, y: Float, rx: Float, ry: Float, color: Color, alpha: Float = 1f,
+    middle: Pair<Float, Color>? = null, blend: BlendMode = BlendMode.SrcOver,
+) {
     if (alpha <= 0f || size.isEmpty()) return
     val c = Offset(size.width * x, size.height * y)
     val radius = rx * size.width
-    val brush = Brush.radialGradient(listOf(color, color.copy(alpha = 0f)), c, radius)
-    scale(1f, size.height * ry / radius, pivot = c) { drawCircle(brush, radius, c, alpha = alpha) }
+    val edge = color.copy(alpha = 0f)
+    val brush = if (middle == null) Brush.radialGradient(listOf(color, edge), c, radius)
+    else Brush.radialGradient(0f to color, middle, 1f to edge, center = c, radius = radius)
+    scale(1f, size.height * ry / radius, pivot = c) { drawCircle(brush, radius, c, alpha = alpha, blendMode = blend) }
 }
 
 internal fun DrawScope.twilight(play: Play, head: Path) {
@@ -352,26 +362,32 @@ internal fun DrawScope.crownReflection(play: Play) {
         alpha = f.reflection * if (Build.VERSION.SDK_INT >= 29) 1f else 0.14f
     }
     drawContext.canvas.withSaveLayer(Rect(Offset.Zero, size), paint) {
+        // Project the screen corners onto the web's fixed 122° / 238° axis.
+        val half = (0.8480481f * size.width + 0.5299193f * size.height) / 2f
+        val axis = Offset(if (right) -0.8480481f else 0.8480481f, 0.5299193f) * half
         drawRect(Brush.linearGradient(
             0.26f to Color.Transparent, 0.43f to Color(0x8AFFE2A6), 0.57f to Color.Transparent,
             0.74f to Color(0x6B1E264E), 0.94f to Color.Transparent,
-            start = Offset(if (right) size.width else 0f, 0f),
-            end = Offset(if (right) 0f else size.width, size.height),
+            start = center - axis, end = center + axis,
         ))
-        pool(0.5f + (play.sunX - 0.5f) * 1.8f, 0.55f + 0.42f * f.rise, 0.58f, 0.47f, Color(0xFFFFD994))
+        pool(0.5f + (play.sunX - 0.5f) * 1.8f, 0.55f + 0.42f * f.rise, 0.58f, 0.47f, Color(0xFFFFD994),
+            middle = 0.45f to Color(0xA1F79E49))
     }
 }
 
 internal fun DrawScope.crownBand(play: Play) {
-    pool(play.sunX, -0.2f, 0.42f, 2f, Color(0xFFFFCE75), play.frame.gild * (0.2f / 0.94f))
+    clipRect {
+        pool(play.sunX, -0.2f, 0.42f, 2f, Color(0xFFFFCE75), play.frame.gild * (0.2f / 0.94f), blend = BlendMode.Screen)
+    }
 }
 
 internal fun DrawScope.crownGlint(f: TwilightFrame) {
     if (f.glint <= 0f || size.isEmpty()) return
-    val center = Offset((if (f.origin > 0.5f) 0.89f else 0.11f) * size.width, (1.21f - 1.31f * f.rise) * size.height)
+    // consecrationCross scales the brush along with its 40-unit paths.
+    val center = Offset((if (f.origin > 0.5f) 0.89f else 0.11f) * 40f, (1.21f - 1.31f * f.rise) * 40f)
     val brush = Brush.radialGradient(
-        listOf(Color(0xFFFFFBE1), Color(0xFFFFDC88), Color(0xFFD0913E), Color(0xFFAD622C)),
-        center, size.width * 0.94f,
+        0f to Color(0xFFFFFBE1), 0.37f to Color(0xFFFFDC88), 0.72f to Color(0xFFD0913E), 1f to Color(0xFFAD622C),
+        center = center, radius = 40f * 0.94f,
     )
     consecrationCross(Color(0xFFFFDC88), brush = brush, alpha = f.glint)
 }
@@ -383,10 +399,14 @@ internal fun DrawScope.gild(play: Play, line: Path, gold: Ornament) {
         drawPath(line, color, alpha = f.gild * alpha, style = Stroke(width * density, miter = 2f))
     stroke(6f, 0.07f, gold.flat)
     stroke(3f, 0.17f, gold.hi)
-    val leaf = Brush.radialGradient(
-        0.05f to Color(0xFFFFFFDF), 0.43f to Color(0xFFFFE696), 0.76f to Color(0xFFE8A557), 1f to Color(0x47D48A41),
-        center = Offset(play.sunX * size.width, (1.05f - 0.92f * f.rise) * size.height), radius = size.width * 0.67f,
-    )
+    // Scale only the shader. The moulding stays one dp wide on a wide tablet.
+    val x = play.sunX * size.width
+    val y = (1.05f - 0.92f * f.rise) * size.height
+    val radius = size.width * 0.67f
+    val leaf = ShaderBrush(RadialGradient(
+        x, y, radius, intArrayOf(0xFFFFFFDF.toInt(), 0xFFFFE696.toInt(), 0xFFE8A557.toInt(), 0x47D48A41),
+        floatArrayOf(0.05f, 0.43f, 0.76f, 1f), Shader.TileMode.CLAMP,
+    ).apply { setLocalMatrix(Matrix().apply { setScale(1f, size.height * 0.45f / radius, x, y) }) })
     drawPath(line, leaf, alpha = f.gild, style = Stroke(density, miter = 2f))
 }
 
