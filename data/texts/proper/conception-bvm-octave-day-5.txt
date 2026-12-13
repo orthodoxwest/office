@@ -1,0 +1,27 @@
+[nocturn-1-antiphon]
+# SOURCE: Breviary Supplemental, December 12 (At Matins, Nocturn I, Antiphon)
+God shall help her * with his countenance: God is in the midst of her, therefore shall she not be removed.
+
+[nocturn-2-antiphon]
+# SOURCE: Breviary Supplemental, December 12 (At Matins, Nocturn II, Antiphon)
+# Intonation from the Common and Conception Office Propers pp. 5–6.
+@use ordinary/matins/common-bvm-ant-6
+
+[lesson-i]
+# SOURCE: Breviary Supplemental, December 12 (At Matins, Lesson I)
+~From the book of S. Epiphanius, Bishop, against heresies, Bk. 3, Her. 78, from the middle
+The blessed Mother of God, Mary is signified by Eve, who was told in an enigma that she was called mother of the living. For she was called mother of the living, even after she heard: Dust thou art, and unto dust thou shalt return, after the transgression. And it is surprising that she had this great title after the transgression. And indeed, as concerning tangible things, all generations of mankind are drawn from that Eve on earth; but here truly this life is begotten from Mary for the world, that she brought forth the living one, and became Mary, mother of all the living. Therefore, Mary is called the enigma Mother of the living.
+
+[lesson-ii]
+# SOURCE: Breviary Supplemental, December 12 (At Matins, Lesson II)
+To Eve it was given to cover her material body because of material nakedness: but to Mary it was given by God, to shew to us a Lamb and sheep, and that from the glory of this very Lamb and sheep should become for us as if from a fleece in wisdom through his virtue a garment of incorruptibility. Eve also became the cause of death to mankind, for through her death entered into the world; but Mary the cause of life, through whom life is born to us, and through her the Son of God came into the world: and where sin abounded, there grace abounded more: and whence death arose, thence life also comes forth, that there should be life instead of death, and that he who through a woman became life to us, might take away the death that was brought in through a woman. And whereas there, Eve, while she was still a virgin, transgressed by disobedience; on the contrary through a virgin the obedience of grace was done, in the announcing of the coming in flesh from heaven, and life everlasting.
+
+[lesson-iii]
+# SOURCE: Breviary Supplemental, December 12 (At Matins, Lesson III)
+Of Mary is taken (I hope I may say this) what is written of the Church: A man shall leave his father and his mother and shall cleave to his wife; and the two shall become one flesh. But the holy Apostle says: This is a great mystery; but I speak concerning Christ and the Church. And behold the great accuracy of speaking in the Scriptures, because it said of Adam indeed, he formed him; but of Eve, that she was not formed, but built. For he took, it says, one of his ribs, and built it into a wife for him. By which it shews that the Lord indeed formed for himself a body from Mary, but from the rib itself the Church was built, in that his own side was pierced and opened, and the mysteries of blood and water became the price of redemption.
+
+[nocturn-2-chapter]
+# SOURCE: Breviary Supplemental, December 12 (At Matins, Nocturn II, Chapter)
+!Ecclus. 24:19, 20
+Come unto me, all ye that be desirous of me, and fill yourselves with my fruits. For my memorial is sweeter than honey, and mine inheritance is more than the honeycomb.
+R. Thanks be to God.

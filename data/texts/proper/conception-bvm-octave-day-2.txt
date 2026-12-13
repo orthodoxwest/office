@@ -1,0 +1,21 @@
+[nocturn-1-antiphon]
+# SOURCE: Breviary Supplemental, December 9 (At Matins, Nocturn I, Antiphon)
+# Intonation from the Common and Conception Office Propers pp. 5–6.
+@use ordinary/matins/common-bvm-ant-1
+
+[nocturn-2-antiphon]
+# SOURCE: Breviary Supplemental, December 9 (At Matins, Nocturn II, Antiphon)
+O holy Mother of God, * thou hast yielded a pleasant odor, like the best myrrh.
+
+[lesson-i]
+# SOURCE: Breviary Supplemental, December 9 (At Matins, Lesson I)
+~Sermon of S. Augustine, Bishop, Sermon 18 on the Saints, in the middle
+Mary exults, and wonders with joy to find herself a mother, and rejoices that she has brought forth by the Holy Spirit: nor does she fear at having brought forth unmarried; but as she has borne a child, she wonders with exultation. O woman above women blessed, who knew no man at all, and surrounded a man in her womb! Mary encloses a man, by believing the Angel, as Eve lost a man, by consenting to the serpent. O happy obedience, O excellent grace: That she, humbly believing, embodied in herself the Maker of heaven. From this she deserved the glory which later she increased. Behold, she says, from henceforth, all generations shall call me blessed.
+
+[lesson-ii]
+# SOURCE: Breviary Supplemental, December 9 (At Matins, Lesson II)
+O Blessed Mary, who is able worthily to return thee vows of thanks and proclamations of praise, who by thine assent alone hast brought help to a lost world? What praise shall the weakness of the human race pay thee, which by thy bargain alone found a means of healing? And so accept thanks however feeble, however unequal to thy deserts: and as thou receivest our vows, make good our faults by praying. Admit our prayers to the sanctuary where they are heard and bring back to us the remedy of reconciliation.
+
+[lesson-iii]
+# SOURCE: Breviary Supplemental, December 9 (At Matins, Lesson III)
+What we offer through thee, may it be made good through thee; What we ask with faithful mind, may it be obtained. Accept what we offer, give in return what we ask, obtain mercy for our fears: for thou art the only hope of sinners. Through thee we hope for pardon of our transgressions, and in thee is our most blessed hope of rewards. O holy Mary, help thou the suffering, strengthen the faint-hearted, comfort the sorrowful, pray for the people, entreat for the clergy, intercede for all womankind vowed unto God: may all acknowledge the help of thy prayer, who celebrate thy holy Conception.
