@@ -15535,6 +15535,18 @@ body.page-home::before {
   pointer-events: none;
 }
 
+/* Even the site-wide 0.01 ms reduced-motion transition returns the old
+   palette on the frame we sample it. While the crown owns the paint, only
+   its clock should interpolate colours, opacity and the visibility of stars. */
+@media (prefers-reduced-motion: reduce) {
+  :root.crown-on,
+  :root.crown-on *,
+  :root.crown-on *::before,
+  :root.crown-on *::after {
+    transition-duration: 0s !important;
+  }
+}
+
 /* Once the SVG rules are in place, neither fallback border paints. WebKit
    can still animate their colours after the crown has returned to rest. */
 .page-home .pray-now.is-ruled {

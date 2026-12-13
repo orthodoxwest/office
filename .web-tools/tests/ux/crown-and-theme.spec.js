@@ -282,17 +282,36 @@ test("Pray tapped while the crown plays opens the hour at once", async ({ page }
   expect(await page.evaluate(() => [localStorage.getItem("office-theme"), document.documentElement.getAttribute("data-theme")])).toEqual(["dark", "dark"]);
 });
 
-test("an explicit crown tap still plays with reduced motion", { tag: "@webkit" }, async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "light" });
-  const seek = await holdCrown(page, "dawn", { date: "2026-01-06" });
-  await seek(6900);
-  await expect(page.locator(".crown-cloud")).toBeVisible();
-  await seek(DURATION.dawn - 1);
-  await expect(page.locator("html")).toHaveClass(/crown-dawn/);
-  await seek(DURATION.dawn);
-  await crownAtRest(page);
-  await expect(page.locator(".crown-cloud, .crown-reflection, .crown-sill, .crown-band")).toHaveCount(0);
-});
+for (const dir of ["dawn", "dusk"]) {
+  test(`an explicit crown tap plays the full ${dir} with reduced motion`, { tag: "@webkit" }, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "light" });
+    const seek = await holdCrown(page, dir, { date: "2026-01-06" });
+    await seek(dir === "dawn" ? 6861 : 8777);
+    const cloud = page.locator(".crown-cloud");
+    await expect(cloud).toBeVisible();
+    expect(await cloud.evaluate((el) => Number(getComputedStyle(el).opacity))).toBeGreaterThan(0);
+
+    // Compare actual RGBA values. The final mix and the resting theme can
+    // express the same pigment as color(srgb …) and rgb(…) respectively.
+    const ink = () => page.evaluate(() => {
+      const ctx = document.createElement("canvas").getContext("2d");
+      return [".home-date-rest", ".home-versicle-line", ".pray-now-label"].flatMap((selector) => {
+        ctx.clearRect(0, 0, 1, 1);
+        ctx.fillStyle = getComputedStyle(document.querySelector(selector)).color;
+        ctx.fillRect(0, 0, 1, 1);
+        return Array.from(ctx.getImageData(0, 0, 1, 1).data);
+      });
+    });
+    await seek(DURATION[dir] - 1);
+    await expect(page.locator("html")).toHaveClass(new RegExp("crown-" + dir));
+    const finalFrame = await ink();
+    await seek(DURATION[dir]);
+    await crownAtRest(page);
+    const settled = await ink();
+    expect(Math.max(...settled.map((value, i) => Math.abs(value - finalFrame[i])))).toBeLessThanOrEqual(2);
+    await expect(page.locator(".crown-cloud, .crown-reflection, .crown-sill, .crown-band")).toHaveCount(0);
+  });
+}
 
 test("the crown plays nothing for higher contrast, on a black day, or under forced colours", async ({ page }) => {
   test.setTimeout(60_000);

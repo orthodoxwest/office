@@ -4840,8 +4840,10 @@ function plainClickOpensHere(e, link) {
       // Commit the final ink and rules while their touch transitions are
       // still disabled. Otherwise WebKit can start fresh transitions when
       // it coalesces this cleanup after a late frame or interruption.
+      // Also hide the field before lifting the root's transition guard.
+      hero.classList.remove("crown-on", "crown-" + p.dir);
       void hero.offsetWidth;
-      [hero, root].forEach(function (el) { el.classList.remove("crown-on", "crown-" + p.dir); });
+      root.classList.remove("crown-on", "crown-" + p.dir);
     }
 
     function paintTwilight(now) {
