@@ -732,15 +732,25 @@ test("the selected day's season changes the colour of dawn", async ({ page }) =>
   for (const date of ["2026-01-14", "2026-07-13"]) {
     const seek = await holdCrown(page, "dawn", { date });
     await seek(7000);
-    const sky = await page.locator(".home-vault-ground").evaluate((ground) => ground.style.backgroundImage);
+    // Sample the same frame in one call. Compare the full cloud maps
+    // without copying two large data URLs into the test trace.
+    const { sky, x, cloud } = await page.evaluate(async () => {
+      const source = document.querySelector(".crown-cloud").src;
+      const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(source));
+      return {
+        sky: document.querySelector(".home-vault-ground").style.backgroundImage,
+        x: parseFloat(document.querySelector(".crown-gild").style.getPropertyValue("--catch-x")),
+        cloud: Array.from(new Uint8Array(hash)),
+      };
+    });
     expect(sky).toContain("gradient");
     colours.push(sky);
-    origins.push(await page.locator(".crown-gild").evaluate((gild) => parseFloat(gild.style.getPropertyValue("--catch-x"))));
-    fields.push(await page.locator(".crown-cloud").evaluate((image) => image.src));
+    origins.push(x);
+    fields.push(cloud);
   }
   expect(origins[0]).toBeGreaterThan(50);
   expect(origins[1]).toBeLessThan(50);
-  expect(fields[0] === fields[1]).toBe(false);
+  expect(fields[0]).not.toEqual(fields[1]);
   expect(colours[0]).not.toEqual(colours[1]);
 });
 
