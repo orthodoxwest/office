@@ -146,7 +146,7 @@ final class CrownRun {
     let duration: Double
     private(set) var sample: CrownSample
     private(set) var clouds: Image?
-    private var cloudAt = 0.0
+    private var cloudAt: Double?
     var again = false
     var ticked = false
     private var start: Double
@@ -170,14 +170,21 @@ final class CrownRun {
         start = now ?? CrownPlayer.now()
     }
 
-    func showClouds(_ image: CGImage) {
-        cloudAt = sample.ms
-        clouds = Image(decorative: image, scale: 1)
+    @discardableResult
+    func prepareClouds(from cache: CrownCloudCache) -> Task<Void, Never> {
+        let seed = sample.light.seed
+        return Task { @MainActor [weak self] in
+            guard let image = await cache.image(for: seed), let self else { return }
+            // A late result can arrive at the end of a stalled frame. Start on the next tick.
+            cloudAt = sample.ms == 0 ? 0 : nil
+            clouds = Image(decorative: image, scale: 1)
+        }
     }
 
-    // Normally ready during the clear opening. Let a late image join gently.
+    // Normally ready during the clear opening. A rush mustn't accelerate a late fade.
     var cloudOpacity: Double {
-        let ready = min(1, max(0, (sample.ms - cloudAt) / 400))
+        guard let cloudAt else { return 0 }
+        let ready = min(1, max(0, ((rushFrom ?? sample.ms) - cloudAt) / 400))
         return Double(sample.light.clouds) * ready * ready * (3 - 2 * ready)
     }
 
@@ -197,5 +204,6 @@ final class CrownRun {
             ms = elapsed
         }
         sample = CrownSample(dusk: dusk, date: head.date, ms: max(sample.ms, min(ms, duration)))
+        if cloudAt == nil, clouds != nil { cloudAt = sample.ms }
     }
 }

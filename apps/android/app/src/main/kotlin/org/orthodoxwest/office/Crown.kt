@@ -84,17 +84,19 @@ internal class Play(val choice: ThemeChoice, val dusk: Boolean, val head: CrownH
     val duration = frame.duration.toFloat()
     var clouds by mutableStateOf<ImageBitmap?>(null)
         private set
-    private var cloudAt = 0f
+    private var cloudAt: Float? = null
 
     fun showClouds(image: ImageBitmap) {
-        cloudAt = elapsed
+        // A late worker may finish at the end of a stalled frame. Start on the next tick.
+        cloudAt = if (elapsed == 0f) 0f else null
         clouds = image
     }
 
-    // Normally ready during the clear opening. Let a late image join gently.
+    // Normally ready during the clear opening. A rush mustn't accelerate a late fade.
     val cloudOpacity: Float
         get() {
-            val ready = ((elapsed - cloudAt) / 400f).coerceIn(0f, 1f)
+            val at = cloudAt ?: return 0f
+            val ready = (((rushAt ?: wall) / scale - at) / 400f).coerceIn(0f, 1f)
             return frame.clouds * ready * ready * (3f - 2f * ready)
         }
 
@@ -114,6 +116,7 @@ internal class Play(val choice: ThemeChoice, val dusk: Boolean, val head: CrownH
             maxOf(ms / scale, start + (duration - start) * ((ms - rush) / 300f).coerceIn(0f, 1f))
         }
         elapsed = time.coerceIn(0f, duration)
+        if (cloudAt == null && clouds != null) cloudAt = elapsed
         frame = sample(elapsed)
     }
 }
@@ -359,11 +362,12 @@ internal fun DrawScope.twilight(play: Play, head: Path) {
         if (f.opacity > 0f) drawRect(Brush.verticalGradient(f.sky.map { it.color() }), alpha = f.opacity)
         pool(1f - x, 0.23f, 0.87f, 1.15f, cold, f.opacity * f.glow * 0.26f)
         val clouds = play.clouds
-        if (clouds != null && play.cloudOpacity > 0f) {
+        val cloudOpacity = play.cloudOpacity
+        if (clouds != null && cloudOpacity > 0f) {
             val shift = (if (play.dusk) -4f else 4f) * density * (f.rise - 0.5f)
             val width = size.width * 1.02f
             translate(shift - 0.01f * size.width) {
-                drawImage(clouds, dstSize = IntSize(width.roundToInt(), size.height.roundToInt()), alpha = play.cloudOpacity)
+                drawImage(clouds, dstSize = IntSize(width.roundToInt(), size.height.roundToInt()), alpha = cloudOpacity)
             }
         }
         // Apply opacity once to the pair of washes so they don't form a bright seam.

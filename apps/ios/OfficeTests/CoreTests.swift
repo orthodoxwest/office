@@ -1230,15 +1230,14 @@ final class CrownTests: XCTestCase {
         }
 
         let cache = CrownCloudCache()
+        let first = await cache.image(for: 6)
+        let original = try XCTUnwrap(first)
         for dusk in [false, true] {
             let run = try play(dusk: dusk, month: 1, day: 6)
             let clear = try play(dusk: dusk, month: 1, day: 6)
-            let seed = run.sample.light.seed
-            let loaded = await cache.image(for: seed)
-            let image = try XCTUnwrap(loaded)
-            let again = await cache.image(for: seed)
-            XCTAssertTrue(image === again)
-            run.showClouds(image)
+            await run.prepareClouds(from: cache).value
+            let again = await cache.image(for: run.sample.light.seed)
+            XCTAssertTrue(original === again)
             let peak = dusk ? 6854.0 : 8613.0
             run.advance(to: 100 + peak)
             clear.advance(to: 100 + peak)
@@ -1247,16 +1246,20 @@ final class CrownTests: XCTestCase {
             XCTAssertGreaterThan(brighter.count, 1000)
 
             // A worker that finishes after the clear opening cannot flash a whole cloud.
-            clear.showClouds(image)
+            await clear.prepareClouds(from: cache).value
+            clear.advance(to: 100 + peak + 600)
             XCTAssertEqual(clear.cloudOpacity, 0)
-            clear.advance(to: 100 + peak + 200)
-            XCTAssertEqual(clear.cloudOpacity, Double(clear.sample.light.clouds) / 2, accuracy: 0.0001)
-            clear.advance(to: 100 + peak + 400)
-            XCTAssertEqual(clear.cloudOpacity, Double(clear.sample.light.clouds))
+            clear.advance(to: 100 + peak + 700)
+            XCTAssertEqual(clear.cloudOpacity, Double(clear.sample.light.clouds) * 0.15625, accuracy: 0.0001)
+            clear.rush(at: 100 + peak + 700)
+            clear.advance(to: 100 + peak + 730)
+            XCTAssertEqual(clear.cloudOpacity, Double(clear.sample.light.clouds) * 0.15625, accuracy: 0.0001)
         }
         let next = await cache.image(for: 7)
         let prior = await cache.image(for: 6)
-        XCTAssertFalse(next === prior)
+        XCTAssertNotNil(next)
+        XCTAssertNotNil(prior)
+        XCTAssertFalse(original === prior)
     }
 
     func testArchAndWallInkFollowTheirSharedTintsOverBothPalettes() throws {

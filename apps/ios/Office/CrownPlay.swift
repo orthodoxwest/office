@@ -168,10 +168,7 @@ final class CrownPlayer: NSObject, ObservableObject {
         // Save at the tap. The system bars and text colours will follow the ambient light.
         model.saveTheme(choice)
         self.run = run
-        let seed = run.sample.light.seed
-        Task { @MainActor [weak run, cloudCache] in
-            if let image = await cloudCache.image(for: seed) { run?.showClouds(image) }
-        }
+        run.prepareClouds(from: cloudCache)
         let touches = CrownTouches { [weak self] point in self?.touched(point) }
         window.addGestureRecognizer(touches)
         watcher = touches

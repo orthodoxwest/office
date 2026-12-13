@@ -37,6 +37,7 @@ import kotlin.math.hypot
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
@@ -194,11 +195,13 @@ class CrownTest {
         assertTrue("Only $brighter pixels caught the cloud light", brighter > 1000)
 
         clear.showClouds(checkNotNull(play.clouds))
+        clear.advance(play.wall + 600f)
         assertEquals(0f, clear.cloudOpacity, 0f)
-        clear.advance(play.wall + 200f)
-        assertEquals(clear.frame.clouds / 2, clear.cloudOpacity, 0.0001f)
-        clear.advance(play.wall + 400f)
-        assertEquals(clear.frame.clouds, clear.cloudOpacity, 0f)
+        clear.advance(play.wall + 700f)
+        assertEquals(clear.frame.clouds * 0.15625f, clear.cloudOpacity, 0.0001f)
+        clear.rushAt = clear.wall
+        clear.advance(play.wall + 730f)
+        assertEquals(clear.frame.clouds * 0.15625f, clear.cloudOpacity, 0.0001f)
     }
 
     @Test
@@ -337,6 +340,11 @@ class CrownTest {
         assertEquals(ThemeChoice.NAVE, stage.theme)
         assertEquals(ThemeChoice.NAVE, stage.saved)
         assertEquals(1, stage.ticks)
+        compose.runOnIdle {
+            val next = stage.crown.cloudFor(back.frame.seed + 1u)
+            assertNotSame(pending, next)
+            assertNotSame(pending, stage.crown.cloudFor(back.frame.seed))
+        }
     }
 
     @Test
