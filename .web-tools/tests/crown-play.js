@@ -47,7 +47,7 @@ export async function holdCrown(page, dir, { date = testDate, from, beforeTap } 
   await seek(0);
   // The live sky starts immediately. Let its cloud texture finish before
   // skipping the clear opening seconds in a single frame.
-  await expect(page.locator("canvas.crown-cloud")).toBeAttached();
+  await expect(page.locator("img.crown-cloud")).toBeAttached();
   await expect(page.locator(`html.crown-on.crown-${dir} .home-hero.crown-on.crown-${dir}`)).toBeVisible();
   return seek;
 }

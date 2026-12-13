@@ -358,6 +358,63 @@ for (const dir of ["dawn", "dusk"]) {
   });
 }
 
+test("the crown keeps the stone and its masks together behind the moving sky", { tag: "@webkit" }, async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  const gutter = { x: 5, y: 100, width: 40, height: 240 };
+  const wall = async () => {
+    const img = pixels(await page.screenshot());
+    return mean(lumas(img, gutter, img.width / 844));
+  };
+  let before;
+  const seek = await holdCrown(page, "dusk", { beforeTap: async () => { before = await wall(); } });
+  // The incoming room's shadow must not paint over the outgoing wall.
+  expect(Math.abs(await wall() - before)).toBeLessThan(2);
+  await seek(9350);
+  const promotion = await page.evaluate(() => {
+    const hero = document.querySelector(".home-hero");
+    const actors = [document.documentElement, document.body, ...document.querySelectorAll(".home-hero *, .crown-paint, .crown-reflection")];
+    return actors.filter(el => {
+      const box = el.getBoundingClientRect();
+      return box.width > hero.clientWidth / 2 && box.height > innerHeight / 2 && getComputedStyle(el).willChange !== "auto";
+    }).map(el => el.className);
+  });
+  expect(promotion).toEqual(["crown-paint"]);
+  const reflection = page.locator(".crown-reflection");
+  expect(await reflection.evaluate(el => Math.max(el.width, el.height))).toBeLessThanOrEqual(320);
+  await expect(reflection).toHaveCSS("mix-blend-mode", "normal");
+  // Simulate a late change in text height at the landscape layout's zoom.
+  await page.locator(".home-hero").evaluate(el => { el.style.paddingBottom = "3rem"; });
+  await seek(9700);
+  const card = await page.locator(".home-hero").boundingBox();
+  const stone = await page.locator(".crown-frame > :first-child").evaluateAll(els =>
+    els.map(el => el.getBoundingClientRect().toJSON()));
+  expect(stone).toHaveLength(2);
+  for (const rect of stone) {
+    for (const key of ["x", "y", "width", "height"]) expect(Math.abs(rect[key] - card[key]), key).toBeLessThan(1);
+  }
+  await seek(DURATION.dusk);
+  await expect(page.locator(".crown-frame, .crown-back, .crown-paint, .crown-reflection")).toHaveCount(0);
+});
+
+test("a blocked cloud image leaves the sky clear without adding a live canvas", async ({ page }) => {
+  const tap = await openCrown(page, { hurry: false });
+  await page.evaluate(() => {
+    const original = HTMLCanvasElement.prototype.toDataURL;
+    HTMLCanvasElement.prototype.toDataURL = function (...args) {
+      if (this.width !== 306 || this.height !== 168) return original.apply(this, args);
+      window.cloudBlocked = true;
+      throw new DOMException("Image export blocked", "SecurityError");
+    };
+  });
+  await tap.click();
+  await page.waitForFunction(() => window.cloudBlocked);
+  await expect(page.locator(".home-hero")).toHaveClass(/crown-dusk/);
+  await expect(page.locator(".crown-cloud")).toHaveCount(0);
+  await page.evaluate(() => window.dispatchEvent(new Event("resize")));
+  await crownAtRest(page);
+  expect((await crownState(page)).look).toBe("dark");
+});
+
 test("the crown plays nothing for higher contrast, on a black day, or under forced colours", async ({ page }) => {
   test.setTimeout(60_000);
   for (const [name, media, date] of [
@@ -431,8 +488,17 @@ function lightTravel(values, sign) {
   return { travel: sign * (values.at(-1) - values[0]), back, step, kick };
 }
 
-for (const dir of ["dusk", "dawn"]) {
-  test(`the crown's ${dir} moves its light one way, without a leap, and keeps the hours readable`, async ({ page }, testInfo) => {
+// Both directions record a full screenshot every 200 ms of animation.
+// Keep those two raster-heavy measurements off concurrent WebKit workers.
+test.describe("crown light", () => {
+  test.describe.configure({ mode: "default" });
+  for (const dir of ["dusk", "dawn"]) {
+    test(`the crown's ${dir} moves its light one way, without a leap, and keeps the hours readable`, checkLightTravel(dir));
+  }
+});
+
+function checkLightTravel(dir) {
+  return async ({ page }, testInfo) => {
     // This checks up to 91 painted frames, independently of playback speed.
     test.setTimeout(180_000);
     const seek = await holdCrown(page, dir);
@@ -502,7 +568,7 @@ for (const dir of ["dusk", "dawn"]) {
     expect(faint.length * SAMPLE).toBeLessThanOrEqual(600);
     expect(Math.min(ink[0], ink.at(-1))).toBeGreaterThan(3.5);
     await crownAtRest(page);
-  });
+  };
 }
 
 for (const dir of ["dawn", "dusk"]) {
@@ -666,15 +732,25 @@ test("the selected day's season changes the colour of dawn", async ({ page }) =>
   for (const date of ["2026-01-14", "2026-07-13"]) {
     const seek = await holdCrown(page, "dawn", { date });
     await seek(7000);
-    const sky = await page.locator(".home-vault-ground").evaluate((ground) => ground.style.backgroundImage);
+    // Sample the same frame in one call. Compare the full cloud maps
+    // without copying two large data URLs into the test trace.
+    const { sky, x, cloud } = await page.evaluate(async () => {
+      const source = document.querySelector(".crown-cloud").src;
+      const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(source));
+      return {
+        sky: document.querySelector(".home-vault-ground").style.backgroundImage,
+        x: parseFloat(document.querySelector(".crown-gild").style.getPropertyValue("--catch-x")),
+        cloud: Array.from(new Uint8Array(hash)),
+      };
+    });
     expect(sky).toContain("gradient");
     colours.push(sky);
-    origins.push(await page.locator(".crown-gild").evaluate((gild) => parseFloat(gild.style.getPropertyValue("--catch-x"))));
-    fields.push(await page.locator(".crown-cloud").evaluate((canvas) => canvas.toDataURL()));
+    origins.push(x);
+    fields.push(cloud);
   }
   expect(origins[0]).toBeGreaterThan(50);
   expect(origins[1]).toBeLessThan(50);
-  expect(fields[0] === fields[1]).toBe(false);
+  expect(fields[0]).not.toEqual(fields[1]);
   expect(colours[0]).not.toEqual(colours[1]);
 });
 
