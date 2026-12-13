@@ -866,77 +866,31 @@ fn crown_tap_turns_the_look_and_back() {
 }
 
 #[test]
-fn crown_plan_carries_presentations_figures() {
-    use presentation::crown as c;
-    for to_dark in [true, false] {
-        let plan = crate::crown_plan(to_dark);
-        let play = c::crown_play(to_dark);
-        assert_eq!(plan.to_dark, to_dark);
-        assert_eq!((plan.turn, plan.end), (play.turn, play.end));
-        assert_eq!((plan.front.at, plan.front.len), (play.front.at, play.front.len));
-        assert_eq!((plan.spread.at, plan.spread.len), (play.spread.at, play.spread.len));
-        assert_eq!((plan.veil_from, plan.veil_to), play.veil);
-        assert_eq!((plan.frieze.at, plan.frieze.len), (play.frieze.at, play.frieze.len));
-        assert_eq!((plan.veil_top, plan.veil_gone, plan.veil_far), (play.veil_top, play.veil_gone, c::VEIL_FAR));
-        assert_eq!([plan.veil_in.x1, plan.veil_in.y1, plan.veil_in.x2, plan.veil_in.y2], play.veil_in);
-        assert_eq!([plan.veil_out.x1, plan.veil_out.y1, plan.veil_out.x2, plan.veil_out.y2], play.veil_out);
-        assert_eq!(
-            (plan.star_kindle, plan.star_snuff, plan.evening_star_alone, plan.stars_bright, plan.stars_bright_apart),
-            (c::STAR_KINDLE, c::STAR_SNUFF, c::EVENING_STAR_ALONE, c::STARS_BRIGHT, c::STARS_BRIGHT_APART)
-        );
-        assert_eq!((plan.dawn_field_out, plan.dawn_star_linger, plan.star_over), (c::DAWN_FIELD_OUT, c::DAWN_STAR_LINGER, c::STAR_OVER));
-        assert_eq!((plan.beat_hold, plan.beat_len), (c::BEAT_HOLD, c::BEAT_LEN));
-        assert_eq!([plan.cross_ember.r, plan.cross_ember.g, plan.cross_ember.b], c::CROSS_EMBER);
-        assert_eq!([plan.cross_ember_veiled.r, plan.cross_ember_veiled.g, plan.cross_ember_veiled.b], c::CROSS_EMBER_VEILED);
-        assert_eq!([plan.veil_ink.r, plan.veil_ink.g, plan.veil_ink.b], play.veil_ink);
-        assert_eq!((plan.veil_peak, plan.ink_at), (play.veil_peak, play.ink_at));
-        let g = plan.glow_ease;
-        assert_eq!([g.x1, g.y1, g.x2, g.y2], play.glow_ease);
-        let f = plan.front_ease;
-        assert_eq!([f.x1, f.y1, f.x2, f.y2], c::FRONT_EASE);
-        let s = plan.spread_ease;
-        assert_eq!([s.x1, s.y1, s.x2, s.y2], c::SPREAD_EASE);
-        assert_eq!(
-            (plan.spread_wide, plan.ink_handover, plan.tap_apart, plan.rush),
-            (c::SPREAD_WIDE, c::INK_HANDOVER, c::TAP_APART, c::RUSH)
-        );
-        assert_eq!(
-            [
-                plan.spread_feather,
-                plan.spread_shape_part,
-                plan.spread_bend,
-                plan.spread_glow_part,
-                plan.veil_lead,
-                plan.veil_part,
-                plan.cross_press,
-                plan.cross_catch_peak
-            ],
-            [
-                c::SPREAD_FEATHER,
-                c::SPREAD_SHAPE_PART,
-                c::SPREAD_BEND,
-                c::SPREAD_GLOW_PART,
-                c::VEIL_LEAD,
-                c::VEIL_PART,
-                c::CROSS_PRESS,
-                c::CROSS_CATCH_PEAK
-            ]
-        );
-        assert_eq!(
-            (plan.cross_press_len, plan.cross_catch_len, plan.cross_ember_at, plan.cross_ember_in),
-            (c::CROSS_PRESS_LEN, c::CROSS_CATCH_LEN, c::CROSS_EMBER_AT, c::CROSS_EMBER_IN)
-        );
-        let rgb = |p: crate::CrownRgb| [p.r, p.g, p.b];
-        assert_eq!(rgb(plan.veil_warm), play.veil_warm);
-        assert_eq!(plan.pace, c::PACE);
-        assert_eq!((plan.linger_span.at, plan.linger_span.len, plan.linger), (play.linger.at, play.linger.len, c::LINGER));
-        assert_eq!(
-            [rgb(plan.sky_ochre), rgb(plan.sky_red_ochre), rgb(plan.sky_ember), rgb(plan.sky_lime), rgb(plan.sky_rose_lilac)],
-            [c::SKY_OCHRE, c::SKY_RED_OCHRE, c::SKY_EMBER, c::SKY_LIME, c::SKY_ROSE_LILAC]
-        );
+fn crown_twilight_frames_match_the_selected_day_and_elapsed_time() {
+    let rgb = |p: crate::CrownRgb| [p.r, p.g, p.b];
+    for (to_dark, duration) in [(true, 14_400), (false, 13_000)] {
+        for (month, day) in [(1, 6), (2, 29), (6, 21), (12, 21)] {
+            for ms in [0.0, 120.0, 5600.0, 6750.5, 7600.0, 11500.0, duration as f32] {
+                let frame = crate::twilight_frame(to_dark, month, day, ms);
+                let expected = presentation::crown::twilight_frame(to_dark, month, day, ms);
+                assert_eq!(frame.duration, duration);
+                assert_eq!(frame.sky.into_iter().map(rgb).collect::<Vec<_>>(), expected.sky);
+                assert_eq!(frame.opacity, expected.opacity);
+                assert_eq!(rgb(frame.sun), expected.sun);
+                assert_eq!(frame.glow, expected.glow);
+                assert_eq!(frame.daylight, expected.daylight);
+                assert_eq!(frame.ink, expected.ink);
+                assert_eq!(frame.arch_ink, expected.arch_ink);
+                assert_eq!(frame.epiphany, expected.epiphany);
+                assert_eq!(frame.gild, expected.gild);
+                assert_eq!(frame.glint, expected.glint);
+                assert_eq!(frame.press, expected.press);
+                assert_eq!(frame.star, expected.star);
+                assert_eq!(frame.stars, expected.stars);
+                assert_eq!(frame.shimmer, expected.shimmer);
+            }
+        }
     }
-    // Light arrives faster than it leaves.
-    assert!(crate::crown_plan(false).end < crate::crown_plan(true).end);
 }
 
 #[test]

@@ -444,22 +444,6 @@ pub fn after_crown_tap(choice: String, device_dark: bool, restore: Option<String
     CrownTap { choice: name(tap.choice).into(), restore: tap.restore.map(|c| name(c).into()) }
 }
 
-/// A stretch of the crown's play: when it begins, in ms from the tap, and how long it runs.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Record)]
-pub struct CrownSpan {
-    pub at: u32,
-    pub len: u32,
-}
-
-/// A cubic-bezier ease, as CSS writes it.
-#[derive(Clone, Copy, Debug, PartialEq, uniffi::Record)]
-pub struct CrownEase {
-    pub x1: f32,
-    pub y1: f32,
-    pub x2: f32,
-    pub y2: f32,
-}
-
 /// A pigment of the crown's play.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Record)]
 pub struct CrownRgb {
@@ -468,82 +452,55 @@ pub struct CrownRgb {
     pub b: u8,
 }
 
-/// One direction of the crown's play (`presentation::crown::CrownPlay`, dusk or dawn), with the
-/// figures both directions share, so the apps draw the web's play to its own numbers. Times are
-/// ms from the tap.
-#[derive(Clone, Copy, Debug, PartialEq, uniffi::Record)]
-pub struct CrownPlan {
-    pub to_dark: bool,
-    pub turn: u32,
-    pub front: CrownSpan,
-    pub spread: CrownSpan,
-    pub veil_from: u32,
-    pub veil_to: u32,
-    pub end: u32,
-    /// The veil's colour where it is faint, and at its height (`presentation::crown`).
-    pub veil_warm: CrownRgb,
-    pub veil_ink: CrownRgb,
-    pub veil_peak: f32,
-    pub ink_at: f32,
-    pub glow_ease: CrownEase,
-    pub front_ease: CrownEase,
-    pub spread_ease: CrownEase,
-    pub spread_wide: u32,
-    pub spread_feather: f32,
-    pub spread_shape_part: f32,
-    pub spread_bend: f32,
-    pub spread_glow_part: f32,
-    pub veil_lead: f32,
-    pub veil_part: f32,
-    pub ink_handover: u32,
-    pub sky_ochre: CrownRgb,
-    pub sky_red_ochre: CrownRgb,
-    pub sky_ember: CrownRgb,
-    pub sky_lime: CrownRgb,
-    pub sky_rose_lilac: CrownRgb,
-    pub tap_apart: u32,
-    pub rush: u32,
-    /// How many times slower than these figures the play is performed: the apps multiply their
-    /// clock by it (`tap_apart` and `rush` stay real ms).
-    pub pace: f32,
-    /// The coloured light: through this stretch of the timetable the play's clock runs `linger`
-    /// times slower (every part together); a rushed play drops it.
-    pub linger_span: CrownSpan,
-    pub linger: f32,
-    /// The frieze's own change: dark first at dusk, light last at dawn.
-    pub frieze: CrownSpan,
-    /// The veil is multiplied over the page: its strength rises to `veil_peak` by `veil_top` of
-    /// its span (`veil_in`) and is gone by `veil_gone` (`veil_out`); it thins to `veil_far` of
-    /// itself at the screen's edge.
-    pub veil_top: f32,
-    pub veil_gone: f32,
-    pub veil_in: CrownEase,
-    pub veil_out: CrownEase,
-    pub veil_far: f32,
-    pub sky_peach: CrownRgb,
-    pub sky_teal: CrownRgb,
-    pub cross_ember: CrownRgb,
-    pub cross_ember_veiled: CrownRgb,
-    /// The cross's answer to the hand, in real ms from the tap (not slowed by `pace`): it gives
-    /// to `cross_press` of its size and back, catches the light (brightest `cross_catch_peak` of
-    /// the way through `cross_catch_len`), and at dusk takes its ember gold at once.
-    pub cross_press: f32,
-    pub cross_press_len: u32,
-    pub cross_catch_len: u32,
-    pub cross_catch_peak: f32,
-    pub cross_ember_at: u32,
-    pub cross_ember_in: u32,
-    /// The stars by magnitude and the ending beat (`presentation::crown` says how).
-    pub star_kindle: u32,
-    pub star_over: f32,
-    pub star_snuff: u32,
-    pub evening_star_alone: u32,
-    pub stars_bright: u32,
-    pub stars_bright_apart: u32,
-    pub dawn_field_out: f32,
-    pub dawn_star_linger: u32,
-    pub beat_hold: u32,
-    pub beat_len: u32,
+/// The sky and its light on the page at one instant of dawn or dusk.
+/// Daylight and ink both run from zero at night to one by day.
+#[derive(Clone, Debug, PartialEq, uniffi::Record)]
+pub struct TwilightFrame {
+    pub duration: u32,
+    pub sky: Vec<CrownRgb>,
+    pub opacity: f32,
+    pub sun: CrownRgb,
+    pub glow: f32,
+    pub daylight: f32,
+    pub ink: f32,
+    pub arch_ink: f32,
+    pub gild: f32,
+    pub glint: f32,
+    pub press: f32,
+    pub star: f32,
+    pub epiphany: f32,
+    pub stars: Vec<f32>,
+    pub shimmer: f32,
+}
+
+/// The existing star nearest the cross has a longer ray throughout the Epiphany octave.
+#[uniffi::export]
+pub fn epiphany_star(month: i32, day: i32) -> bool {
+    presentation::crown::epiphany_star(month, day)
+}
+
+/// Use the civil month and day shown on the page and real milliseconds since the tap.
+#[uniffi::export]
+pub fn twilight_frame(to_dark: bool, month: i32, day: i32, ms: f32) -> TwilightFrame {
+    let frame = presentation::crown::twilight_frame(to_dark, month, day, ms);
+    let rgb = |[r, g, b]: [u8; 3]| CrownRgb { r, g, b };
+    TwilightFrame {
+        duration: frame.duration,
+        sky: frame.sky.into_iter().map(rgb).collect(),
+        opacity: frame.opacity,
+        sun: rgb(frame.sun),
+        glow: frame.glow,
+        daylight: frame.daylight,
+        ink: frame.ink,
+        arch_ink: frame.arch_ink,
+        gild: frame.gild,
+        glint: frame.glint,
+        press: frame.press,
+        star: frame.star,
+        epiphany: frame.epiphany,
+        stars: frame.stars.into(),
+        shimmer: frame.shimmer,
+    }
 }
 
 /// Remember this Pascha locally, then mark it seen at the first return to
@@ -585,76 +542,6 @@ pub fn first_light_at(ms: f32) -> FirstLightFrame {
         reach: ease(180., 1880.),
         light: ease(180., 520.) * (1. - ease(1270., 1880.)),
         stars: (ms - 310.) / 650.,
-    }
-}
-
-/// The play for a tap that turns the page dark (dusk) or light (dawn).
-#[uniffi::export]
-pub fn crown_plan(to_dark: bool) -> CrownPlan {
-    use presentation::crown as c;
-    let span = |s: c::Span| CrownSpan { at: s.at, len: s.len };
-    let ease = |e: c::Ease| CrownEase { x1: e[0], y1: e[1], x2: e[2], y2: e[3] };
-    let rgb = |p: c::Rgb| CrownRgb { r: p[0], g: p[1], b: p[2] };
-    let play = c::crown_play(to_dark);
-    CrownPlan {
-        to_dark,
-        turn: play.turn,
-        front: span(play.front),
-        spread: span(play.spread),
-        veil_from: play.veil.0,
-        veil_to: play.veil.1,
-        end: play.end,
-        veil_warm: rgb(play.veil_warm),
-        veil_ink: rgb(play.veil_ink),
-        veil_peak: play.veil_peak,
-        ink_at: play.ink_at,
-        glow_ease: ease(play.glow_ease),
-        front_ease: ease(c::FRONT_EASE),
-        spread_ease: ease(c::SPREAD_EASE),
-        spread_wide: c::SPREAD_WIDE,
-        spread_feather: c::SPREAD_FEATHER,
-        spread_shape_part: c::SPREAD_SHAPE_PART,
-        spread_bend: c::SPREAD_BEND,
-        spread_glow_part: c::SPREAD_GLOW_PART,
-        veil_lead: c::VEIL_LEAD,
-        veil_part: c::VEIL_PART,
-        ink_handover: c::INK_HANDOVER,
-        sky_ochre: rgb(c::SKY_OCHRE),
-        sky_red_ochre: rgb(c::SKY_RED_OCHRE),
-        sky_ember: rgb(c::SKY_EMBER),
-        sky_lime: rgb(c::SKY_LIME),
-        sky_rose_lilac: rgb(c::SKY_ROSE_LILAC),
-        tap_apart: c::TAP_APART,
-        rush: c::RUSH,
-        pace: c::PACE,
-        linger_span: span(play.linger),
-        linger: c::LINGER,
-        frieze: span(play.frieze),
-        veil_top: play.veil_top,
-        veil_gone: play.veil_gone,
-        veil_in: ease(play.veil_in),
-        veil_out: ease(play.veil_out),
-        veil_far: c::VEIL_FAR,
-        sky_peach: rgb(c::SKY_PEACH),
-        sky_teal: rgb(c::SKY_TEAL),
-        cross_ember: rgb(c::CROSS_EMBER),
-        cross_ember_veiled: rgb(c::CROSS_EMBER_VEILED),
-        cross_press: c::CROSS_PRESS,
-        cross_press_len: c::CROSS_PRESS_LEN,
-        cross_catch_len: c::CROSS_CATCH_LEN,
-        cross_catch_peak: c::CROSS_CATCH_PEAK,
-        cross_ember_at: c::CROSS_EMBER_AT,
-        cross_ember_in: c::CROSS_EMBER_IN,
-        star_kindle: c::STAR_KINDLE,
-        star_over: c::STAR_OVER,
-        star_snuff: c::STAR_SNUFF,
-        evening_star_alone: c::EVENING_STAR_ALONE,
-        stars_bright: c::STARS_BRIGHT,
-        stars_bright_apart: c::STARS_BRIGHT_APART,
-        dawn_field_out: c::DAWN_FIELD_OUT,
-        dawn_star_linger: c::DAWN_STAR_LINGER,
-        beat_hold: c::BEAT_HOLD,
-        beat_len: c::BEAT_LEN,
     }
 }
 

@@ -211,8 +211,7 @@ final class AppModel: ObservableObject {
     }
     /// How the page replaced in place last moves, and the page it moved to.
     @Published private(set) var step: (to: Page, motion: Motion)?
-    /// The header's open overlay, if any. Opening one ends the crown's play: the menu is drawn
-    /// over the page, and the play's photographs would lie over it.
+    /// Opening an overlay settles the page so the menu shows the saved theme immediately.
     @Published private(set) var overlay = Overlay.none {
         didSet {
             if overlay != .none { CrownPlayer.shared.cut() }
@@ -441,10 +440,19 @@ final class AppModel: ObservableObject {
         turnTheme(value)
     }
 
-    /// Saves and shows a theme: the menu's, or the one home's crown turns to under its play.
+    /// The menu saves and shows the choice together. The crown saves it at the tap and
+    /// changes the system bars and text as the light passes through twilight.
     func turnTheme(_ value: ThemeChoice) {
-        theme = value
+        saveTheme(value)
+        showTheme(value)
+    }
+
+    func saveTheme(_ value: ThemeChoice) {
         defaults.set(value.rawValue, forKey: "theme")
+    }
+
+    func showTheme(_ value: ThemeChoice) {
+        theme = value
     }
 
     func chooseTextSize(_ value: TextSize) {

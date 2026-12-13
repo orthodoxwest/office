@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { holdCrown, seekCrown } from "./crown-play.js";
+import { holdCrown } from "./crown-play.js";
 
 const testDate = "2026-03-15";
 
@@ -218,21 +218,16 @@ test("full-size raised alphabet — light", async ({ page }) => {
   await expect(page.locator(".elements")).toHaveScreenshot(`raised-alphabet-light.png`);
 });
 
-// The crown's play, mid-flight (a tap on home's cross turns the look over as
-// dusk or dawn: app.js, "Home: the crown's play"). Each frame is the play
-// stopped and set to a moment of presentation::crown's timetable, in ms
-// from the tap (crown-play.js): the front in the head, the window moment,
-// the wall shaded, crossed and nearly at rest. The ending beat is not
-// here: it is played from script after the stills go.
+// Sample the sky, the change of ink, and the stars on the live page.
+// Each time is in milliseconds from the first frame at ordinary speed.
 for (const [dir, moments] of [
-  ["dusk", [1000, 1500, 2000, 2500, 2900, 3200]],
-  ["dawn", [1000, 1300, 1700, 2000, 2400, 2700]],
+  ["dusk", [2200, 4400, 6600, 8000, 10500, 12700]],
+  ["dawn", [2000, 4000, 6000, 7500, 9500, 11500]],
 ]) {
   test(`the crown's ${dir}, held at six moments`, async ({ page }) => {
-    await holdCrown(page, dir);
+    const seek = await holdCrown(page, dir);
     for (const at of moments) {
-      await seekCrown(page, at);
-      // (The play's animations are held, not to be run to their ends.)
+      await seek(at);
       await expect(page).toHaveScreenshot(`crown-${dir}-${at}.png`, { animations: "allow" });
     }
   });

@@ -300,15 +300,12 @@ fun skyStars(arch: Arch): List<SkyStar> = Fields[arch] ?: emptyList()
  * The apse's sky inside the head by night, a phone's or the wide niche's (the web's `.home-sky`): the slate from deep to
  * light, a lighter and greener glow toward the frieze, and the vault's brushwork (`sky_wash.jpg`)
  * laid over it, clipped to the head inside the slate course and down to the frieze (`band`, from
- * the card's top). Then its gold-leaf stars, leaving out every one that would touch the painter's
- * reserve (`reserve`, rectangles in this scope already padded) or come within 9dp of the frieze;
- * `first` sets them a size larger and fully lit. The fillet and hairline round it are the
- * lining's (`skyLining`).
+ * the card's top). The same star field is used at rest, for the Easter welcome and at twilight.
  */
-fun DrawScope.sky(arch: Arch, band: Float, wash: ImageBitmap, ink: HomeInk, leaf: Leaf, catch: Float, stars: Boolean, first: Boolean, reserve: List<Rect>, crown: CrownSky? = null, welcome: FirstLightFrame? = null, centre: Float = 0f) {
+internal fun DrawScope.sky(head: Path, wash: ImageBitmap, ink: HomeInk) {
+    val band = size.height
     val u = density
     val w = size.width
-    val head = archPath(arch, w, -5f * u, band + 2f * u)
     clipPath(head) {
         val top = -2f * 16f * u
         drawRect(Brush.verticalGradient(0.1f to ink.skyDeep, 0.9f to ink.sky, startY = top, endY = band), Offset(0f, top), Size(w, band - top + 2f * u))
@@ -327,38 +324,72 @@ fun DrawScope.sky(arch: Arch, band: Float, wash: ImageBitmap, ink: HomeInk, leaf
             drawImage(wash, dstOffset = IntOffset(((w - tileW) / 2f).roundToInt(), y.roundToInt()), dstSize = IntSize(tileW.roundToInt(), tileH.roundToInt()), blendMode = androidx.compose.ui.graphics.BlendMode.Softlight)
             y += tileH
         }
-        if (!stars) return@clipPath
+    }
+}
+
+/** The field is fixed for one layout. Reserve the lines of text and the roundel before
+ * choosing a first star, so even a crowded feast has the same stars all the way through. */
+internal class SkyField(arch: Arch, w: Float, band: Float, u: Float, leaf: Leaf, catch: Float, first: Boolean, reserve: List<Rect>, centre: Float, epiphany: Boolean) {
+    internal class Mark(val path: Path, val x: Float, val y: Float, val r: Float, val alpha: Float, val delay: Float)
+    private val light = Brush.radialGradient(0f to leaf.hi, 0.6f to leaf.mid, 1f to leaf.lo, center = Offset(w / 2f, band * 0.62f), radius = w * 0.72f)
+    val marks: List<Mark>
+    val ray: Mark?
+
+    init {
         val scale = if (first) 1.14f else 1f
-        val light = Brush.radialGradient(0f to leaf.hi, 0.6f to leaf.mid, 1f to leaf.lo, center = Offset(w / 2f, band * 0.62f), radius = w * 0.72f)
-        // While home's crown plays, it keeps the stars as drawn and, from the change of look, draws
-        // them itself, above the head's front, each at its own turn (Crown.kt).
-        val playing = crown?.active == true
-        val drawn = if (playing) ArrayList<SkyStarPaint>() else null
-        skyStars(arch).forEachIndexed { index, s ->
+        val placed = skyStars(arch).filter { s ->
             val cx = s.x * w
             val cy = s.y * w
             val r = s.r * scale * u
-            if (cy + r > band - 9f * u) return@forEachIndexed
-            if (reserve.any { cx + r > it.left && cx - r < it.right && cy + r > it.top && cy - r < it.bottom }) return@forEachIndexed
+            cy + r <= band - 9f * u && reserve.none { cx + r > it.left && cx - r < it.right && cy + r > it.top && cy - r < it.bottom }
+        }
+        val nearest = if (epiphany) placed.indices.minByOrNull { i ->
+            hypot(placed[i].x * w - w / 2f, placed[i].y * w - centre)
+        } else null
+        marks = placed.mapIndexed { index, s ->
+            val cx = s.x * w
+            val cy = s.y * w
+            // Lengthen just the lowest point along its existing slope, even on a tilted star.
+            val tipY = if (index == nearest) (1 until s.outline.size step 2).maxBy { s.outline[it] } else -1
             val path = Path().apply {
                 fillType = PathFillType.NonZero
                 for (i in s.outline.indices step 2) {
-                    val px = cx + s.outline[i] * scale * u
-                    val py = cy + s.outline[i + 1] * scale * u
+                    val extension = if (i + 1 == tipY) 1.65f * s.r / s.outline[tipY] else 1f
+                    val px = cx + s.outline[i] * extension * scale * u
+                    val py = cy + s.outline[i + 1] * extension * scale * u
                     if (i == 0) moveTo(px, py) else lineTo(px, py)
                 }
                 close()
             }
             val alpha = catch * if (first) min(1f, s.leaf + 0.25f) else s.leaf
-            drawn?.add(SkyStarPaint(index, path, light, alpha, Offset(cx, cy), s.r))
-            val lit = if (playing) crown.lit else if (welcome != null) {
-                val distance = (hypot(cx - w / 2f, cy - centre) / band).coerceAtMost(1f)
-                val t = (welcome.stars - distance * (990f / 650f)).coerceIn(0f, 1f)
-                t * t * (3f - 2f * t)
-            } else 1f
-            if (lit > 0f) drawPath(path, light, alpha = alpha * lit)
+            val distance = (hypot(cx - w / 2f, cy - centre) / band).coerceAtMost(1f)
+            Mark(path, cx, cy / band, s.r, alpha, distance * (990f / 650f))
         }
-        if (drawn != null) crown!!.record(drawn)
+        ray = nearest?.let { marks[it] }
+    }
+
+    val brightest = marks.minWithOrNull(compareByDescending<Mark> { it.r }.thenBy { it.y }.thenBy { it.x })
+    private val faint = marks.minOfOrNull { it.r } ?: 0f
+    private val range = max(0.001f, (brightest?.r ?: 0f) - faint)
+
+    fun visibility(play: Play, index: Int): Float {
+        val star = marks[index]
+        val ordinary = play.starLight(index, star.y, (star.r - faint) / range, star === brightest)
+        return if (star === ray) maxOf(ordinary, play.frame.epiphany) else ordinary
+    }
+
+    fun draw(scope: DrawScope, play: Play?, welcome: FirstLightFrame?) {
+        marks.forEachIndexed { i, star ->
+            val lit = when {
+                play != null -> visibility(play, i)
+                welcome != null -> {
+                    val t = (welcome.stars - star.delay).coerceIn(0f, 1f)
+                    t * t * (3f - 2f * t)
+                }
+                else -> 1f
+            }
+            if (lit > 0f) scope.drawPath(star.path, light, alpha = star.alpha * lit)
+        }
     }
 }
 

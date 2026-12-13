@@ -50,25 +50,37 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.CacheDrawScope
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.drawscope.inset
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.layer.drawLayer
+import androidx.compose.ui.graphics.withSaveLayer
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.positionInParent
-import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -92,6 +104,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.time.LocalDate
@@ -103,6 +116,7 @@ import kotlinx.coroutines.launch
 import org.orthodoxwest.office.core.HomeView
 import org.orthodoxwest.office.core.LightFrame
 import org.orthodoxwest.office.core.dayNameGloss
+import org.orthodoxwest.office.core.epiphanyStar
 import org.orthodoxwest.office.core.homeGlosses
 import org.orthodoxwest.office.core.homeNight
 import org.orthodoxwest.office.core.hourLightAt
@@ -149,12 +163,14 @@ fun HomeScreen(
     val night = base.dark
     val rose = view.color == "rose"
     val context = LocalContext.current
-    val settled = remember(night, view.complineNightDate, Prayed.version) {
-        night && view.complineNightDate?.let {
+    val crown = LocalCrown.current
+    val play = crown?.play
+    val settled = remember(view.complineNightDate, Prayed.version) {
+        view.complineNightDate?.let {
             "compline" in Prayed.hours(context, LocalDate.of(it.year, it.month, it.day))
         } == true
     }
-    val palette = if (settled) base.copy(bg = SettledApseBg) else base
+    val palette = if (night && settled) base.copy(bg = SettledApseBg) else base
     BoxWithConstraints(Modifier.fillMaxSize().onGloballyPositioned { room = it }) {
         val top = insets.calculateTopPadding()
         val bottom = insets.calculateBottomPadding()
@@ -163,12 +179,11 @@ fun HomeScreen(
         // the beam.
         // By night the stars are the apse's own, inside the arch (`sky`), on a phone and in the
         // wide niche alike: the wall outside it is plain dark plaster.
-        if (!night) WallField(Modifier.fillMaxSize(), seam = top) { dark ->
-            fun at(d: Dp) = (top + d).toPx() / size.height
-            if (dark) {
-                listOf(0f to 0f, at(56.dp) to 0f, at(112.dp) to 1f, maxOf(0.78f, at(112.dp)) to 1f, 1f to 0.6f)
-            } else {
-                listOf(0f to 0f, at(64.dp) to 0f, at(64.dp) to 1f, 1f to 1f)
+        if (!night || play != null) CompositionLocalProvider(LocalPalette provides Nave) {
+            val field = if (play == null) Modifier else Modifier.graphicsLayer { alpha = play.frame.daylight }
+            WallField(field.fillMaxSize(), seam = top) {
+                val seam = (top + 64.dp).toPx() / size.height
+                listOf(0f to 0f, seam to 0f, seam to 1f, 1f to 1f)
             }
         }
         // A wide screen sets the frontispiece in a niche, and lights the room toward it.
@@ -177,7 +192,19 @@ fun HomeScreen(
         // The height home has under the bars, which sets a phone's tier as the web's viewport does.
         val tall = maxHeight - top - bottom
         val niche = if (LocalWide.current) nicheTokens(palette, rose = rose, settled = settled) else null
-        if (niche != null) ChapelLight(niche) { nicheBounds }
+        if (niche != null) {
+            if (play == null) ChapelLight(niche) { nicheBounds }
+            else {
+                val dark = if (settled) Apse.copy(bg = SettledApseBg) else Apse
+                Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }) {
+                    ChapelLight(nicheTokens(Nave, rose), Modifier.graphicsLayer { alpha = play.frame.daylight }) { nicheBounds }
+                    ChapelLight(nicheTokens(dark, rose, settled), Modifier.graphicsLayer {
+                        alpha = 1f - play.frame.daylight
+                        blendMode = BlendMode.Plus
+                    }) { nicheBounds }
+                }
+            }
+        }
         // "Change date"'s picker unfolds at the card's foot, under the screen's on a phone: the
         // page rises as it opens (`Unfold`), to show the card's foot and the gutter under it
         // clear of the navigation bar.
@@ -188,8 +215,7 @@ fun HomeScreen(
         val follow = remember(scroll, density, top, bottom, foot) {
             with(density) { Follow(scroll, { room }, top.toPx(), bottom.toPx(), foot.toPx()) }
         }
-        // The crown's play is made over a still of the screen: a scroll ends it at once.
-        val crown = LocalCrown.current
+        // Scrolling leaves the page immediately in the chosen theme.
         if (crown != null) LaunchedEffect(scroll, crown) { snapshotFlow { scroll.value }.drop(1).collect { crown.cut() } }
         CompositionLocalProvider(LocalPalette provides palette, LocalFollow provides follow, LocalCrownStage provides crown) {
             Column(
@@ -511,9 +537,10 @@ private fun Frontispiece(
 ) {
     val p = LocalPalette.current
     val o = LocalOrnament.current
-    val frame = frontispieceFrame(p)
     val light = rememberHourLight(HourLit(view.currentHour, view.prayNowGloss, view.prayNowLabel, view.prayNowEve), lightMoves)
-    val panelPlaster = ImageBitmap.imageResource(p.panel)
+    // These are the same textures as the resting card. Keep both ready for either direction.
+    val dayPlaster = ImageBitmap.imageResource(Nave.panel)
+    val nightPlaster = ImageBitmap.imageResource(Apse.panel)
     var picking by remember { mutableStateOf(false) }
     val follow = LocalFollow.current
     // How far "Change date" has turned the stage from the hours to the calendar, 0 to 1, on the
@@ -551,14 +578,18 @@ private fun Frontispiece(
     val day = dayColor(view.color, p)
     // The lining's inner line is the day's colour, beside the cross on the plaster; a white day's
     // would be tan there, and takes the gold line by day.
-    val liningDay = if (!p.dark && view.color == "white") p.goldLine else day
+    val liningDay = if (view.color == "white") Nave.goldLine else dayColor(view.color, Nave)
     val desk = tier.desk
     val home = homeInk(p, rose = rose, settled = settled)
     // By night the head is the apse's sky (the web's `.home-sky`), a phone's and the niche's alike.
     val night = p.dark
     val season = view.ornament
     val catch = leafCatch(season)
-    val leaf = Leaf(o)
+    val nightGold = ornament(Apse, season)
+    val dayGold = ornament(Nave, season)
+    val leaf = Leaf(nightGold)
+    val nightInk = homeInk(Apse, rose, settled)
+    val epiphany = remember(date) { epiphanyStar(date.monthValue, date.dayOfMonth) }
     val black = view.color == "black"
     val first = view.firstClass
     // The day's red work and muted ink, lifted on the sky to keep their contrast.
@@ -577,31 +608,13 @@ private fun Frontispiece(
     // The painter's reserve round the day's words, which the sky's stars keep clear of.
     val reserve = remember { Reserve() }
     val side = tier.side
-    // Home's crown: the cross is a button that turns the look over, and nothing says so but its
-    // name (Crown.kt). The play needs the frontispiece's measures and the cross in either look.
+    // Only the cross's accessible name gives away its other use.
     val crown = LocalCrown.current
-    val head = remember(crown) { crown?.let { CrownHead() } }
-    if (head != null) {
-        head.arch = tier.arch
-        head.black = black
-        head.veiled = season == "passiontide"
-        head.picking = picking
-        head.catchInk = mix(Leaf(ornament(Apse, season)).hi, Color.White, 0.62f)
-        head.cross = { dark ->
-            val base = if (dark) Apse else Nave
-            val other = ornament(base, season)
-            when {
-                dark -> {
-                    val l = Leaf(other)
-                    consecrationCross(base.lining, brush = Brush.linearGradient(0f to l.hi, 0.55f to l.mid, 1f to l.lo), alpha = 0.35f + 0.65f * catch)
-                }
-                first -> consecrationCross(base.lining, brush = giltBrush(other))
-                else -> consecrationCross(seasoned(base, season).lining, pigment = pigment)
-            }
-        }
-    }
+    val play = crown?.play
+    val head = remember(crown, date, settled, view.color) { crown?.let { CrownHead(date, settled, view.color) } }
+    head?.black = black
+    head?.picking = picking
     CrownHeadEffect(crown, head)
-    val firmament = crown?.firmament
     val welcome = LocalFirstLight.current?.frame
     val haptics = LocalHapticFeedback.current
     Layout(
@@ -618,8 +631,25 @@ private fun Frontispiece(
                         crown.tap()
                     }
                 Box(Modifier.size(tier.crownTap).then(button).padding(bottom = CrownFoot), contentAlignment = Alignment.BottomCenter) {
-                    val mark = Modifier.crownUnit("cross").size(tier.crownSize)
+                    val mark = Modifier.size(tier.crownSize)
                     when {
+                        play != null -> Spacer(mark.graphicsLayer().drawWithCache {
+                            val cross = crownBlend { dark ->
+                                if (dark) {
+                                    val gold = Brush.linearGradient(0f to leaf.hi, 0.55f to leaf.mid, 1f to leaf.lo)
+                                    consecrationCross(Apse.lining, brush = gold, alpha = 0.35f + 0.65f * catch)
+                                } else if (first) consecrationCross(Nave.lining, brush = giltBrush(dayGold))
+                                else consecrationCross(Nave.lining, pigment = pigment)
+                            }
+                            val highlight = mix(nightGold.hi, Color.White, 0.72f)
+                            onDrawBehind {
+                                val f = play.frame
+                                scale(f.press) {
+                                    cross(f.daylight)
+                                    if (f.glint > 0f) consecrationCross(highlight, alpha = f.glint)
+                                }
+                            }
+                        })
                         night && black -> ConsecrationCross(mark, ink = muted.copy(alpha = 0.7f))
                         night -> ConsecrationCross(mark, brush = Brush.linearGradient(0f to leaf.hi, 0.55f to leaf.mid, 1f to leaf.lo), alpha = 0.35f + 0.65f * catch)
                         first -> ConsecrationCross(mark, brush = giltBrush(o))
@@ -632,24 +662,51 @@ private fun Frontispiece(
             // hairline.
             {
                 Spacer(
-                    Modifier.drawBehind {
-                        val frame = welcome?.value
+                    Modifier.graphicsLayer().drawWithCache {
                         val centre = tier.crownTop.toPx() + tier.crownSize.toPx() / 2f
-                        if (night) {
-                            val crown = tier.crownSize.toPx()
+                        val arch = tier.arch
+                        val clip = archPath(arch, size.width, -5f * density, size.height + 2f * density)
+                        val line = archPath(arch, size.width, -11.5f * density, size.height, open = true)
+                        val field = if (!black && (night || play != null)) {
+                            val mark = tier.crownSize.toPx()
                             val pad = 11.dp.toPx()
                             val clear = reserve.rects.values.flatten().map { Rect(it.left - 14.dp.toPx(), it.top - 6.dp.toPx(), it.right + 14.dp.toPx(), it.bottom + 6.dp.toPx()) } +
-                                Rect((size.width - crown) / 2f - pad, tier.crownTop.toPx() - pad, (size.width + crown) / 2f + pad, tier.crownTop.toPx() + crown + pad)
-                            sky(tier.arch, size.height, wash, home, leaf, catch, stars = !black, first = first, reserve = clear, crown = firmament, welcome = frame, centre = centre)
-                            if (!black) skyLining(tier.arch, leaf, catch, if (view.color == "white") home.limeWhite else day, first)
-                        } else {
-                            // A first-class niche by day gilds one fillet round its head, to the frieze.
-                            if (desk && first) giltHead(tier.arch, o)
-                            lining(tier.arch, tier.lining.toPx(), p.lining, liningDay, pigment)
+                                Rect((size.width - mark) / 2f - pad, tier.crownTop.toPx() - pad, (size.width + mark) / 2f + pad, tier.crownTop.toPx() + mark + pad)
+                            SkyField(arch, size.width, size.height, density, leaf, catch, first, clear, centre, epiphany)
+                        } else null
+                        val skyLayer = if (play == null) null else obtainGraphicsLayer().apply {
+                            record { sky(clip, wash, nightInk) }
                         }
-                        if (frame != null) {
-                            firstLightGlow(frame, o.hi, Offset(size.width / 2f, centre))
-                            firstLightArch(frame, tier.arch, tier.lining.toPx(), night, o.hi)
+                        val hair = if (view.color == "white") nightInk.limeWhite else dayColor(view.color, Apse)
+                        val lines = if (play == null) null else crownBlend { dark ->
+                            if (dark) skyLining(arch, leaf, catch, hair, first)
+                            else {
+                                if (desk && first) giltHead(arch, dayGold)
+                                lining(arch, tier.lining.toPx(), Nave.lining, liningDay, pigment)
+                            }
+                        }
+                        onDrawBehind {
+                            val frame = welcome?.value
+                            val f = play?.frame
+                            if (f != null && skyLayer != null) {
+                                skyLayer.alpha = 1f - f.daylight
+                                drawLayer(skyLayer)
+                                twilight(f, clip)
+                            } else if (night) sky(clip, wash, nightInk)
+                            if (field != null) clipPath(clip) { field.draw(this, play, frame) }
+                            if (f != null && lines != null) {
+                                lines(f.daylight)
+                                gild(f, line, nightGold)
+                            } else if (night) {
+                                if (!black) skyLining(arch, leaf, catch, hair, first)
+                            } else {
+                                if (desk && first) giltHead(arch, o)
+                                lining(arch, tier.lining.toPx(), p.lining, liningDay, pigment)
+                            }
+                            if (frame != null) {
+                                firstLightGlow(frame, o.hi, Offset(size.width / 2f, centre))
+                                firstLightArch(frame, arch, tier.lining.toPx(), night, o.hi)
+                            }
                         }
                     },
                 )
@@ -657,7 +714,7 @@ private fun Frontispiece(
             // The day.
             {
                 Column(Modifier.fillMaxWidth().padding(horizontal = tier.dayClear), horizontalAlignment = Alignment.CenterHorizontally) {
-                    val dateModifier = Modifier.crownUnit("w-date")
+                    val dateModifier = Modifier.crownInk(sky = true)
                         .semantics(mergeDescendants = true) {
                             heading()
                             stateDescription = "Liturgical color: ${view.color}"
@@ -722,7 +779,7 @@ private fun Frontispiece(
                     // The day's feast leads to its page, underlined as the web's `.feast-link`, though in
                     // its own ink: a text decoration takes no colour.
                     val dayGloss = if (view.feastId.isEmpty()) dayNameGloss(view.feastName) else null
-                    val feastBoxMod = Modifier.padding(top = 2.dp).widthIn(max = tier.feastMeasure(heavy)).crownUnit("w-feast")
+                    val feastBoxMod = Modifier.padding(top = 2.dp).widthIn(max = tier.feastMeasure(heavy)).crownInk(sky = true)
                     if (dayGloss != null) {
                         GlossMark(dayGloss, view.feastName, feastBoxMod, reaches = false) {
                             FeastName(
@@ -745,12 +802,12 @@ private fun Frontispiece(
                         )
                     }
                     if (view.octaveNote.isNotEmpty()) {
-                        GlossMark(HOME_GLOSSES.octave, view.octaveNote, Modifier.crownUnit("w-octave").then(reserve.at("octave")), reaches = false) {
+                        GlossMark(HOME_GLOSSES.octave, view.octaveNote, Modifier.crownInk(sky = true).then(reserve.at("octave")), reaches = false) {
                             Text(view.octaveNote, style = Type.small.copy(fontSize = tier.octave.sp, lineHeight = maxOf(19.97f, 1.35f * tier.octave).sp, color = muted, textAlign = TextAlign.Center), onTextLayout = reserve.layout("octave"))
                         }
                     }
                     if (view.penitential.isNotEmpty()) {
-                        FlowRow(Modifier.padding(top = if (desk && tier.heavy) 0.dp else 12.dp).crownUnit("w-fast").semantics(mergeDescendants = true) {}, horizontalArrangement = Arrangement.spacedBy(9.6.dp, Alignment.CenterHorizontally)) {
+                        FlowRow(Modifier.padding(top = if (desk && tier.heavy) 0.dp else 12.dp).crownInk(sky = true).semantics(mergeDescendants = true) {}, horizontalArrangement = Arrangement.spacedBy(9.6.dp, Alignment.CenterHorizontally)) {
                             val fast = Type.small.copy(
                                 fontSize = tier.fast.sp, lineHeight = (tier.fast * 1.4f).sp, textAlign = TextAlign.Center,
                                 color = rubric, fontFeatureSettings = ALL_SMALL_CAPS, letterSpacing = (tier.fast * 0.08f).sp,
@@ -768,7 +825,7 @@ private fun Frontispiece(
                         }
                     }
                     if (view.commemorations.isNotEmpty()) {
-                        Column(Modifier.padding(top = 8.dp).crownUnit("w-also"), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Column(Modifier.padding(top = 8.dp).crownInk(sky = true), horizontalAlignment = Alignment.CenterHorizontally) {
                             Text("ALSO", reserve.at("also").semantics { contentDescription = "Also" }, style = Type.label(tier.soon, 0.1f).copy(color = muted), onTextLayout = reserve.layout("also"))
                             // A second commemoration is joined to the first with "and", as the web's
                             // `.commemorations li + li::before`, so the list reads as a sentence.
@@ -794,7 +851,7 @@ private fun Frontispiece(
                 val style = tier.versicle
                 if (style != null && view.versicle.isNotEmpty()) {
                     Box(Modifier.fillMaxWidth().padding(top = 12.dp), contentAlignment = Alignment.TopCenter) {
-                        Column(Modifier.widthIn(max = tier.versicleMeasure).crownUnit("w-versicle"), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Column(Modifier.widthIn(max = tier.versicleMeasure).crownInk(sky = true), horizontalAlignment = Alignment.CenterHorizontally) {
                             VersicleLine("℣.", view.versicle, style, rubric, reserve, "versicle")
                             VersicleLine("℟.", view.response, style, rubric, reserve, "response")
                         }
@@ -807,7 +864,7 @@ private fun Frontispiece(
                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
                         Text(
                             "GO TO TODAY",
-                            Modifier.crownUnit("w-today").heightIn(min = tier.tap).tap(label = "Go to today") { onDate(today) }.wrapContentHeight().padding(vertical = 12.dp).then(reserve.at("today")).goldUnderline(true, p.goldLine),
+                            Modifier.crownInk(sky = true).heightIn(min = tier.tap).tap(label = "Go to today") { onDate(today) }.wrapContentHeight().padding(vertical = 12.dp).then(reserve.at("today")).goldUnderline(true, p.goldLine),
                             style = Type.label(tier.octave, 0.08f).copy(color = p.accent),
                             onTextLayout = reserve.layout("today"),
                         )
@@ -825,18 +882,25 @@ private fun Frontispiece(
                     Row(
                         Modifier
                             .fillMaxWidth()
-                            .crownUnit("frieze")
                             .semantics(mergeDescendants = true) { heading() }
-                            .background(p.inscriptionGround)
-                            .drawBehind {
+                            .drawWithCache {
                                 val u = density
                                 val w = size.width
                                 val h = size.height
-                                drawPath(ruledLine(0f, 0.6f * u, w, 0.6f * u, 1.3f * u, 11, u), p.inscriptionEdge)
-                                drawPath(ruledLine(0f, h - 0.6f * u, w, h - 0.6f * u, 1.3f * u, 12, u), p.inscriptionEdge)
-                                val fillet = o.ink.copy(alpha = 0.3f)
-                                drawPath(ruledLine(0f, 2.2f * u, w, 2.2f * u, 0.9f * u, 13, u), fillet)
-                                drawPath(ruledLine(0f, h - 2.2f * u, w, h - 2.2f * u, 0.9f * u, 14, u), fillet)
+                                val upper = ruledLine(0f, 0.6f * u, w, 0.6f * u, 1.3f * u, 11, u)
+                                val lower = ruledLine(0f, h - 0.6f * u, w, h - 0.6f * u, 1.3f * u, 12, u)
+                                val topLeaf = ruledLine(0f, 2.2f * u, w, 2.2f * u, 0.9f * u, 13, u)
+                                val bottomLeaf = ruledLine(0f, h - 2.2f * u, w, h - 2.2f * u, 0.9f * u, 14, u)
+                                onDrawBehind {
+                                    val light = play?.frame?.daylight
+                                    drawRect(if (light == null) p.inscriptionGround else mix(Nave.inscriptionGround, Apse.inscriptionGround, light))
+                                    val edge = if (light == null) p.inscriptionEdge else mix(Nave.inscriptionEdge, Apse.inscriptionEdge, light)
+                                    val fillet = (if (light == null) o.ink else mix(dayGold.ink, nightGold.ink, light)).copy(alpha = 0.3f)
+                                    drawPath(upper, edge)
+                                    drawPath(lower, edge)
+                                    drawPath(topLeaf, fillet)
+                                    drawPath(bottomLeaf, fillet)
+                                }
                             }
                             .padding(vertical = 3.dp),
                         horizontalArrangement = Arrangement.Center,
@@ -873,7 +937,7 @@ private fun Frontispiece(
                         prayed = invitePrayed && lit.label == view.prayNowLabel, minHeight = tier.tap,
                     ) { onHour(LocalDate.of(view.prayNowDate.year, view.prayNowDate.month, view.prayNowDate.day), view.prayNowHour) }
                     Spacer(Modifier.height(tier.prayGap))
-                    HourDirectory(lit.hour, light, prayed, tier, titulusNow(p, season), home) { onHour(date, it) }
+                    HourDirectory(lit.hour, light, prayed, tier, titulusNow(p, season), home, dayGold.flat, nightGold.flat) { onHour(date, it) }
                 }
             },
             // The stage's second face: the day's turn and the calendar, always laid out so its
@@ -905,7 +969,7 @@ private fun Frontispiece(
             },
             // The season and "Change date", under the stage.
             {
-                Column(Modifier.fillMaxWidth().padding(horizontal = side).crownUnit("r-meta"), horizontalAlignment = Alignment.CenterHorizontally) {
+                Column(Modifier.fillMaxWidth().padding(horizontal = side).crownInk(), horizontalAlignment = Alignment.CenterHorizontally) {
                     // Season and date control share one line after the hours (`.home-day-meta`), in
                     // small caps, a gilt point between them, open or shut: the calendar opens in the
                     // hours' place above, not under the control.
@@ -917,18 +981,16 @@ private fun Frontispiece(
         modifier = modifier.onGloballyPositioned {
             reserve.root = it
             follow?.target = it
-            head?.origin = it.positionInRoot()
-            head?.width = it.size.width.toFloat()
-        }.drawBehind {
-            if (niche != null && !p.dark) {
-                // The niche by day: a lancet cut into the wall, its depth told by light on the
-                // reveal, the day's colour one fillet at the back wall's edge. By night it is the
-                // phone's panel, slate course and sky.
-                niche(tier.arch, niche, p, mix(day, niche.revealMid, 0.78f), panelPlaster, rose = rose)
+        }.crownPanel(play, night) { dark ->
+            // The niche keeps the same geometry by day and by night.
+            if (niche != null && !dark) {
+                val tokens = nicheTokens(Nave, rose)
+                niche(tier.arch, tokens, Nave, mix(dayColor(view.color, Nave), tokens.revealMid, 0.78f), dayPlaster, rose = rose)
             } else {
-                // The panel: the day's colour a little toward the frame as a ring at its edge, so
-                // a red or green day edges the head without outshouting the cross.
-                panel(tier.arch, p, if (night) home.skyRim else mix(day, frame, 0.7f), frame, panelPlaster, rose = rose, settled = settled)
+                val base = if (!dark) Nave else if (settled) Apse.copy(bg = SettledApseBg) else Apse
+                val frame = frontispieceFrame(base)
+                val ring = if (dark) nightInk.skyRim else mix(dayColor(view.color, Nave), frame, 0.7f)
+                panel(tier.arch, base, ring, frame, if (dark) nightPlaster else dayPlaster, rose = rose, settled = settled)
             }
         },
     ) { slots, constraints ->
@@ -975,7 +1037,6 @@ private fun Frontispiece(
         val hoursAlpha = (1f - turned / 0.46f).coerceIn(0f, 1f)
         val chooserAlpha = ((turned - 0.23f) / 0.77f).coerceIn(0f, 1f)
         layout(width, height) {
-            head?.band = summary.toFloat()
             follow?.pickerTop = summary + band.height
             wall.place(0, 0)
             // The tap box stands on the roundel's foot, so the cross is where it always stood.
@@ -989,6 +1050,48 @@ private fun Frontispiece(
             if (turned < 1f) hours.placeWithLayer(0, summary + band.height) { alpha = hoursAlpha }
             if (turned > 0f) chooser.placeWithLayer(0, summary + band.height) { alpha = chooserAlpha }
             meta.place(0, summary + band.height + stage)
+        }
+    }
+}
+
+/** Mix the two paints in isolation, including their coverage at the edges. Laying one
+ * translucent coat over the other would let a quarter of the wall through at halfway. */
+internal fun CacheDrawScope.crownBlend(
+    area: IntSize = IntSize(size.width.roundToInt(), size.height.roundToInt()),
+    paint: DrawScope.(Boolean) -> Unit,
+): DrawScope.(Float) -> Unit {
+    fun coat(dark: Boolean) = obtainGraphicsLayer().apply { record(size = area) { paint(dark) } }
+    val day = coat(false)
+    val night = coat(true)
+    val bounds = Rect(0f, 0f, area.width.toFloat(), area.height.toFloat())
+    val layer = Paint()
+    return { light ->
+        day.alpha = light
+        night.alpha = 1f - light
+        night.blendMode = if (light > 0f) BlendMode.Plus else BlendMode.SrcOver
+        when (light) {
+            0f -> drawLayer(night)
+            1f -> drawLayer(day)
+            else -> drawContext.canvas.withSaveLayer(bounds, layer) {
+                drawLayer(day)
+                drawLayer(night)
+            }
+        }
+    }
+}
+
+/** Extend the panel's drawing bounds to include its shadow and projecting stonework.
+ * Words, controls and sky remain live above it. */
+private fun Modifier.crownPanel(play: Play?, night: Boolean, paint: DrawScope.(Boolean) -> Unit): Modifier {
+    if (play == null) return drawBehind { paint(night) }
+    return graphicsLayer().drawWithCache {
+        val pad = 64.dp.roundToPx()
+        val expanded = IntSize(size.width.roundToInt() + 2 * pad, size.height.roundToInt() + 2 * pad)
+        val panel = crownBlend(expanded) { dark -> inset(pad.toFloat()) { paint(dark) } }
+        onDrawBehind {
+            translate(-pad.toFloat(), -pad.toFloat()) {
+                panel(play.frame.daylight)
+            }
         }
     }
 }
@@ -1132,21 +1235,43 @@ fun PrayNow(label: String, size: Float, top: Dp, bottom: Dp, frontal: Color, was
     val pressed by source.collectIsPressedAsState()
     val focused by source.collectIsFocusedAsState()
     val held by animateFloatAsState(if (pressed) 1f else 0f, if (pressed) snap() else Tempo.touchOut.spec(), label = "tablet")
-    val deeper = if (p.dark) Color(132, 160, 204).copy(alpha = 0.2f) else Ochre.copy(alpha = 0.29f)
+    val play = LocalCrownStage.current?.play
+    fun deeper(dark: Boolean) = if (dark) Color(132, 160, 204).copy(alpha = 0.2f) else Ochre.copy(alpha = 0.29f)
     Box(
         Modifier
             .fillMaxWidth()
             .heightIn(min = minHeight)
-            .crownUnit("r-pray")
             .tap(source = source, onClick = onClick)
             // Said after the words and the gloss, as the web's "Prayed" and iOS's value.
             .then(if (prayed) Modifier.semantics { stateDescription = "Prayed" } else Modifier)
-            .drawBehind {
-                tabletWash(tablet, lerp(wash, deeper, held))
-                invitationRules(p.lining, frontal)
-                if (held > 0f) invitationRules(Color.Transparent, p.accent.copy(alpha = held), day = 1f)
-                if (focused) focusRing(p.gold)
+            .drawWithCache {
+                // The rules and wash stay outside the lettering's tint. Cache both painted
+                // tablets including their hand-drawn paths, then blend in the changing light.
+                val paints = if (play == null) null else crownBlend { dark ->
+                    val palette = if (dark) Apse else Nave
+                    val home = homeInk(palette, settled = play.head.settled)
+                    val color = play.head.color
+                    val inner = if (color == "white") {
+                        if (dark) home.limeWhite else palette.goldLine
+                    } else dayColor(color, palette)
+                    tabletWash(tablet, lerp(home.tabletWash, deeper(dark), held))
+                    invitationRules(palette.lining, inner)
+                }
+                onDrawBehind {
+                    val daylight = play?.frame?.daylight
+                    if (paints != null && daylight != null) paints(daylight)
+                    else {
+                        tabletWash(tablet, lerp(wash, deeper(p.dark), held))
+                        invitationRules(p.lining, frontal)
+                    }
+                    if (held > 0f) {
+                        val accent = if (daylight == null) p.accent else mix(Nave.accent, Apse.accent, daylight)
+                        invitationRules(Color.Transparent, accent.copy(alpha = held), day = 1f)
+                    }
+                    if (focused) focusRing(if (daylight == null) p.gold else mix(Nave.gold, Apse.gold, daylight))
+                }
             }
+            .crownInk()
             .padding(top = top, bottom = bottom, start = 13.8.dp, end = 13.8.dp),
         contentAlignment = Alignment.Center,
     ) {
@@ -1179,7 +1304,10 @@ fun PrayNow(label: String, size: Float, top: Dp, bottom: Dp, frontal: Color, was
  * The Night's band follows them, Matins alone in it and no link until the app prays it ([NightBand]).
  */
 @Composable
-private fun HourDirectory(current: String, light: HourLightNow?, prayed: Set<String>, tier: HomeTier, now: Color, home: HomeInk, onHour: (String) -> Unit) {
+private fun HourDirectory(
+    current: String, light: HourLightNow?, prayed: Set<String>, tier: HomeTier, now: Color, home: HomeInk,
+    dayGold: Color, nightGold: Color, onHour: (String) -> Unit,
+) {
     val p = LocalPalette.current
     val o = LocalOrnament.current
     val desk = tier.desk
@@ -1197,15 +1325,24 @@ private fun HourDirectory(current: String, light: HourLightNow?, prayed: Set<Str
     val stack = tier.stackHours(labelWidth)
     // Where the periods meet, for the rules between them: the day's three and the Night's band.
     val joints = remember { FloatArray(PERIODS.size) }
+    val play = LocalCrownStage.current?.play
     Column(
-        Modifier.fillMaxWidth().drawBehind {
+        Modifier.fillMaxWidth().drawWithCache {
             val u = 1.dp.toPx()
             val w = size.width
             val h = size.height
-            val frame = p.lining.copy(alpha = 0.78f)
-            drawPath(ruledLine(0f, 0.5f * u, w, 0.5f * u, 1.3f * u, 31, u), frame)
-            drawPath(ruledLine(0f, h - 0.5f * u, w, h - 0.5f * u, 1.3f * u, 32, u), frame)
-            joints.forEachIndexed { i, y -> if (y > 0f) drawPath(ruledLine(0f, y + 0.5f * u, w, y + 0.5f * u, 0.9f * u, 41 + i, u), p.lining.copy(alpha = 0.36f)) }
+            val upper = ruledLine(0f, 0.5f * u, w, 0.5f * u, 1.3f * u, 31, u)
+            val lower = ruledLine(0f, h - 0.5f * u, w, h - 0.5f * u, 1.3f * u, 32, u)
+            val dividers = joints.indices.mapNotNull { i ->
+                val y = joints[i] + 0.5f * u
+                if (joints[i] > 0f) ruledLine(0f, y, w, y, 0.9f * u, 41 + i, u) else null
+            }
+            onDrawBehind {
+                val lining = if (play == null) p.lining else mix(Nave.lining, Apse.lining, play.frame.daylight)
+                drawPath(upper, lining, alpha = 0.78f)
+                drawPath(lower, lining, alpha = 0.78f)
+                dividers.forEach { drawPath(it, lining, alpha = 0.36f) }
+            }
         },
     ) {
         PERIODS.forEachIndexed { k, (period, label, hours) ->
@@ -1218,8 +1355,7 @@ private fun HourDirectory(current: String, light: HourLightNow?, prayed: Set<Str
             PeriodBand(
                 period, label, periodSignAlpha(hours, current), tier, labelStyle, labelWidth,
                 Modifier.padding(top = 1.dp)
-                    .onGloballyPositioned { if (i > 1) joints[i - 2] = it.positionInParent().y - 1f }
-                    .crownUnit("r-period$i"),
+                    .onGloballyPositioned { if (i > 1) joints[i - 2] = it.positionInParent().y - 1f },
             ) { group ->
                 HourCells(group, hours, tier.row, stack) { cell, j, h ->
                     val done = h in prayed
@@ -1231,15 +1367,16 @@ private fun HourDirectory(current: String, light: HourLightNow?, prayed: Set<Str
                     // 9.5rem across (11rem in the niche). A finger lights any hour's ([Lit]).
                     val shape = if (desk) PoolShape(outsetX = 6.dp, outsetY = 4.dp, max = 176.dp) else PoolShape(outsetX = 4.dp, outsetY = 2.dp, max = 152.dp)
                     val lightness = light?.pool(h) ?: if (isNow) 1f else 0f
-                    val pool = if (lightness > 0f) Modifier.drawBehind { poolOfLight(home.nowPool, shape, lightness) } else Modifier
+                    val pool = hourPool(home.nowPool, shape, lightness)
                     Box(
                         cell.then(pool).drawBehind {
-                            // A gilt point before every hour but the first of its band.
+                            // The point straddles two cells. Keep it outside the bounded ink layer.
                             if (j > 0) rotate(45f, Offset(0f, size.height / 2f)) {
                                 val d = 3.5.dp.toPx()
-                                drawRect(o.flat.copy(alpha = 0.7f), Offset(-d / 2f, size.height / 2f - d / 2f), Size(d, d))
+                                val gold = if (play == null) o.flat else mix(dayGold, nightGold, play.frame.daylight)
+                                drawRect(gold.copy(alpha = 0.7f), Offset(-d / 2f, size.height / 2f - d / 2f), Size(d, d))
                             }
-                        }.tap(label = if (said.size > 1) said.joinToString(", ") else null, lit = Lit(home.nowPool, shape, if (p.dark) 1f else 0.7f, isNow)) { onHour(h) },
+                        }.crownInk().tap(label = if (said.size > 1) said.joinToString(", ") else null, lit = Lit(home.nowPool, shape, if (p.dark) 1f else 0.7f, isNow)) { onHour(h) },
                         contentAlignment = Alignment.Center,
                     ) {
                         // An hour prayed today withdraws to the muted ink, a small gilt cross at its
@@ -1278,6 +1415,20 @@ private fun HourDirectory(current: String, light: HourLightNow?, prayed: Set<Str
     }
 }
 
+/** Keep the current hour's translucent pool separate from the words above it. */
+@Composable
+private fun hourPool(color: Color, shape: PoolShape, lightness: Float): Modifier {
+    if (lightness <= 0f) return Modifier
+    val play = LocalCrownStage.current?.play
+    return Modifier.drawWithCache {
+        val day = homeInk(Nave).nowPool
+        val night = homeInk(Apse, settled = play?.head?.settled == true).nowPool
+        onDrawBehind {
+            poolOfLight(if (play == null) color else mix(day, night, play.frame.daylight), shape, lightness)
+        }
+    }
+}
+
 /** Keep the period next to its hours until the longest hour would touch it. */
 @Composable
 private fun PeriodBand(
@@ -1294,7 +1445,7 @@ private fun PeriodBand(
     val ink = LocalOrnament.current.flat
     val icon = Modifier.scale(if (tier.desk) 1.12f else 1.1f)
     val tag: @Composable (Modifier) -> Unit = { box ->
-        val labelBox = box.padding(start = 1.4.dp).semantics(mergeDescendants = true) { heading() }
+        val labelBox = (if (night) box else box.crownInk()).padding(start = 1.4.dp).semantics(mergeDescendants = true) { heading() }
         if (tier.labelAbove(labelWidth) || (night && tier.nightInline && !tier.stackHours(labelWidth))) {
             Row(
                 labelBox.padding(vertical = 4.dp),
@@ -1408,7 +1559,7 @@ private fun NightBand(current: String, tier: HomeTier, labelStyle: TextStyle, la
                     }
                 },
             ),
-            modifier = modifier.fillMaxWidth().padding(top = 1.dp).crownUnit("r-period0"),
+            modifier = modifier.fillMaxWidth().padding(top = 1.dp).crownInk(),
         ) { (labels, lists), constraints ->
             // As [HourList]: the label in the first of three columns, the hour across the others.
             val width = constraints.maxWidth
@@ -1424,7 +1575,7 @@ private fun NightBand(current: String, tier: HomeTier, labelStyle: TextStyle, la
         }
         return
     }
-    PeriodBand(Period.NIGHT, night.label, sign, tier, labelStyle, labelWidth, modifier.padding(top = 1.dp).crownUnit("r-period0")) { group ->
+    PeriodBand(Period.NIGHT, night.label, sign, tier, labelStyle, labelWidth, modifier.padding(top = 1.dp).crownInk()) { group ->
         // The niche's table: no target, so no thumb's height, only 0.35rem over the line and
         // 0.3rem under it (the band 2.156rem high, as [NicheFigures]' fit counts it).
         val cell = when {
@@ -1507,7 +1658,7 @@ private fun HourList(
     Layout(
         contents = listOf(
             {
-                Column(Modifier.padding(end = 22.4.dp).semantics(mergeDescendants = true) { heading() }, horizontalAlignment = Alignment.CenterHorizontally) {
+                Column(Modifier.padding(end = 22.4.dp).crownInk().semantics(mergeDescendants = true) { heading() }, horizontalAlignment = Alignment.CenterHorizontally) {
                     PeriodIcon(period, o.flat, modifier = Modifier.scale(1.25f), alpha = periodSignAlpha(hours, current))
                     Text(label, Modifier.padding(top = 4.dp), softWrap = false, style = labelStyle)
                 }
@@ -1523,9 +1674,9 @@ private fun HourList(
                         // name; a finger lights any hour's ([Lit]).
                         val shape = PoolShape(span = 272.dp, lead = 19.2.dp, outsetY = 3.dp)
                         val lightness = light?.pool(h) ?: if (isNow) 1f else 0f
-                        val pool = if (lightness > 0f) Modifier.drawBehind { poolOfLight(home.nowPool, shape, lightness) } else Modifier
+                        val pool = hourPool(home.nowPool, shape, lightness)
                         Row(
-                            Modifier.fillMaxWidth().heightIn(min = tier.row).then(pool)
+                            Modifier.fillMaxWidth().heightIn(min = tier.row).then(pool).crownInk()
                                 .tap(label = said.joinToString(", "), lit = Lit(home.nowPool, shape, if (p.dark) 1f else 0.7f, isNow)) { onHour(h) },
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
@@ -1548,8 +1699,7 @@ private fun HourList(
             },
         ),
         modifier = Modifier.fillMaxWidth().padding(top = 1.dp)
-            .onGloballyPositioned { if (i > 1) joints[i - 2] = it.positionInParent().y - 1f }
-            .crownUnit("r-period$i"),
+            .onGloballyPositioned { if (i > 1) joints[i - 2] = it.positionInParent().y - 1f },
     ) { (labels, lists), constraints ->
         // grid-template-columns: 1fr middle 1fr, the label in the first column, the hours across
         // the other two.

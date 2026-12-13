@@ -1,88 +1,52 @@
-// The crown's play, held still for a test. A tap on home's consecration
-// cross plays dusk or dawn (app.js, "Home: the crown's play"); these helpers
-// start it, stop every clock it runs on once the transition's first frame
-// is up (every animation paused, every timer of the play's cleared), and
-// set the whole picture to any moment of the timetable by writing each
-// animation's currentTime. A frame taken this way is a function of the
-// moment asked for and nothing else: not of how long the browser took over
-// its stills, nor of when the test got round to looking.
 import zlib from "node:zlib";
 import { expect } from "@playwright/test";
+import { openDatedPage, testDate } from "./helpers.js";
 
-// presentation::crown: the play's pace and the moment the look turns.
-export const PACE = 3.0;
-export const TURN = 650;
-// presentation::crown's LINGER and each play's linger (ms of the timetable).
-export const LINGER = 1.8;
-export const LINGER_SPAN = { dusk: [800, 1500], dawn: [400, 1400] };
-// The page's rest is no earlier than this (ms from the tap, by the
-// timetable); the frames a test may ask for end a little before it, where
-// app.js begins to top the picture up from script.
-export const LAST = { dusk: 3200, dawn: 2700 };
+// Elapsed milliseconds at ordinary speed, including the final star.
+export const DURATION = { dawn: 13_000, dusk: 14_400 };
 
-// Opens home in the look the play leaves, taps the cross, and holds the
-// play just after the transition's first frame. No screenshot may be taken
-// before this returns: a frame read back while the browser makes the
-// transition's stills loses the leaving page's still for the whole play.
-export async function holdCrown(page, dir, { date = "2026-03-15" } = {}) {
-  await page.addInitScript((stored) => localStorage.setItem("office-theme", stored), dir === "dusk" ? "light" : "dark");
-  await page.goto(`/?date=${date}`);
-  await page.evaluate(() => document.fonts.ready);
-  // Home's paint laid (the wall first), as a reader sees it before the tap.
+// Drive only the crown's next frame. The browser keeps its own clock for
+// layout, painting, input and any unrelated animation. A large seek models
+// a missed frame: the entire scene must catch up on that single callback.
+export async function holdCrown(page, dir, { date = testDate, from, beforeTap } = {}) {
+  const params = new URLSearchParams({ date });
+  if (from) params.set("from", from);
+  await openDatedPage(page, `/?${params}`, dir === "dusk" ? "light" : "dark");
   await page.waitForFunction(() => !document.documentElement.matches(".wall-first, .wall-coat"));
   const tap = page.locator(".home-crown-tap");
-  // Shown once the play is set up, in idle time after load; the stars are
-  // fetched, and each has its turn in the play.
   await expect(tap).toBeVisible();
   await expect(page.locator(".home-vault-stars path").first()).toBeAttached();
-  await tap.click();
-  await page.evaluate(
-    () =>
-      new Promise((resolve) => {
-        const ours = (a) => /^crown-/.test(a.animationName || "") || String((a.effect && a.effect.pseudoElement) || "").startsWith("::view-transition");
-        const look = () => {
-          const all = document.getAnimations().filter(ours);
-          const ref = all.find((a) => a.animationName === "crown-glow-in");
-          // The first act is held while the stills are made and resumed in
-          // the frame after them: wait for that, and for every start time.
-          const ready = ref && document.documentElement.classList.contains("crown-new") && all.every((a) => a.playState !== "paused" && typeof a.startTime === "number");
-          if (!ready) {
-            requestAnimationFrame(look);
-            return;
-          }
-          // The play's own timers (the top-up before the stills go, the
-          // settle, the end) would move the picture under a held frame.
-          const top = setTimeout(() => {}, 0);
-          for (let id = 0; id <= top; id += 1) clearTimeout(id);
-          // Two clocks. What began at the tap (the cross, the light on the
-          // horizon) was held through the stills and re-anchored after
-          // them, so its start lies a turn and more before the
-          // transition's; everything else began with the change of look.
-          window.__crownHeld = all.map((a) => ({ a, fromTap: a.startTime < ref.startTime - 500 }));
-          all.forEach((a) => a.pause());
-          resolve();
-        };
-        look();
-      }),
-  );
-  expect(await page.evaluate(() => [document.documentElement.getAttribute("data-crown-plain"), document.documentElement.getAttribute("data-crown-early")])).toEqual([null, null]);
-}
 
-// Sets the held play to `at`, in the timetable's ms from the tap (after the
-// turn). Each part is placed on its own clock, exactly: what began at the
-// tap at `at`, what began with the change of look at `at` less the turn
-// (both times the pace, which is what the page's own clock runs at).
-export async function seekCrown(page, at) {
-  await page.evaluate(
-    ([tap, turn]) => {
-      window.__crownHeld.forEach((p) => {
-        p.a.currentTime = p.fromTap ? tap : turn;
-      });
-      // Two frames: the seek is drawn before anyone looks.
-      return new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-    },
-    [at * PACE, (at - TURN) * PACE],
-  );
+  await beforeTap?.();
+  const clock = await page.evaluateHandle(() => {
+    const request = window.requestAnimationFrame.bind(window);
+    const cancel = window.cancelAnimationFrame.bind(window);
+    const start = Math.floor(performance.now());
+    let pending;
+    let id = 0;
+    window.requestAnimationFrame = (callback) => {
+      if (callback.name !== "paintTwilight") return request(callback);
+      if (pending) throw new Error("The crown scheduled two frames at once");
+      pending = callback;
+      return --id;
+    };
+    window.cancelAnimationFrame = (handle) => {
+      if (pending && handle === id) pending = null;
+      else cancel(handle);
+    };
+    return (ms) => {
+      if (!pending) throw new Error(`No crown frame scheduled at ${ms} ms`);
+      const paint = pending;
+      pending = null;
+      paint(start + ms);
+      return new Promise((resolve) => request(() => request(resolve)));
+    };
+  });
+  const seek = (ms) => clock.evaluate((paint, time) => paint(time), ms);
+  await tap.click();
+  await seek(0);
+  await expect(page.locator(`html.crown-on.crown-${dir} .home-hero.crown-on.crown-${dir}`)).toBeVisible();
+  return seek;
 }
 
 // A PNG's pixels (8-bit RGB or RGBA, not interlaced: what a screenshot is).
