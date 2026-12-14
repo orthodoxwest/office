@@ -164,7 +164,7 @@ impl Server {
         let resp = match route {
             Route::UsageEvent => usage::handle_event(self.usage.as_ref(), method, headers, host, self.canonical.as_deref(), body),
             Route::DayMarks => self.day_marks(method, path.trim_start_matches("/api/day-marks/")),
-            Route::UsageDashboard => usage::handle_dashboard(self.usage.as_ref(), &self.pages, method, &query),
+            Route::UsageDashboard => usage::handle_dashboard(self.usage.as_ref(), &self.cache, &self.pages, method, &query),
             Route::Static => pwa::serve_static(&path, query.get("v")),
             Route::ServiceWorker => pwa::service_worker(self.version()),
             Route::Ics => self.ics(&query, &ics::base_url(headers, host)),

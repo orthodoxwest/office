@@ -183,6 +183,16 @@ test("quiet mobile controls retain full thumb targets", async ({ page }) => {
         ".reminder-help > summary",
       ],
     ],
+    [
+      "/admin/usage?days=30",
+      [
+        ".usage-window a",
+        ".usage-horo-stop",
+        ".usage-hour-row",
+        ".usage-over-time > summary",
+        ".usage-day-toggle",
+      ],
+    ],
   ]) {
     await openDatedPage(page, path);
     for (const selector of selectors) {
@@ -233,6 +243,18 @@ for (const { name, path, theme, knownViolations } of [
     name: "About in the Nave theme",
     path: "/about",
     theme: "light",
+    knownViolations: [],
+  },
+  {
+    name: "Usage in the Nave theme",
+    path: "/admin/usage?days=30",
+    theme: "light",
+    knownViolations: [],
+  },
+  {
+    name: "Usage in the Apse theme",
+    path: "/admin/usage?days=30",
+    theme: "dark",
     knownViolations: [],
   },
 ]) {
@@ -328,11 +350,17 @@ test("the usage report keeps its explorer shut until it is used", async ({ page 
   // A period's link is the period alone, so following it does not open the explorer.
   await expect(tab).toHaveAttribute("href", "?days=7");
   await expect(explorer).not.toHaveAttribute("open", "");
-  // The daily table fits its panel at any width: no sideways scroll inside it.
-  for (const width of [390, 720, 900]) {
+  // The daily table and page fit at phone, mid, and tablet widths: no sideways overflow.
+  for (const width of [390, 720, 900, 950]) {
     await page.setViewportSize({ width, height: 800 });
-    const [scroll, client] = await page.locator(".usage-days").first().evaluate(table => [table.parentElement.scrollWidth, table.parentElement.clientWidth]);
+    const [scroll, client, docScroll, docClient] = await page.locator(".usage-days").first().evaluate(table => [
+      table.parentElement.scrollWidth,
+      table.parentElement.clientWidth,
+      document.documentElement.scrollWidth,
+      document.documentElement.clientWidth,
+    ]);
     expect(scroll, `daily table at ${width}px`).toBeLessThanOrEqual(client);
+    expect(docScroll, `document overflow at ${width}px`).toBeLessThanOrEqual(docClient);
   }
   // Once a control is changed the choice travels with the links, and a link so made opens it.
   await explorer.locator("> summary").click();
@@ -341,6 +369,75 @@ test("the usage report keeps its explorer shut until it is used", async ({ page 
   await tab.click();
   await expect(explorer).toHaveAttribute("open", "");
   await expect(page.locator("#usage-measure input[value=share]")).toBeChecked();
+});
+
+test("the usage report Horologium, Chronicle pin, and daily row details work interactively", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/admin/usage?days=30");
+
+  // Horologium keyboard navigation across stops updates the active hour and in-dome readout.
+  const horo = page.locator("#usage-horologium");
+  await expect(horo).toHaveAttribute("data-active", "lauds");
+  const laudsStop = page.locator('.usage-horo-stop[data-hour="lauds"]');
+  await laudsStop.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(horo).toHaveAttribute("data-active", "prime");
+  await expect(page.locator("#usage-horo-readout")).toContainText("Prime");
+  await page.keyboard.press("End");
+  await expect(horo).toHaveAttribute("data-active", "matins");
+  await expect(page.locator("#usage-horo-readout")).toContainText("Matins");
+
+  // Chronicle SVG click pins a day and Unpin clears the pin strip.
+  const chart = page.locator("#usage-chronicle-svg");
+  await chart.click();
+  const pinActions = page.locator("#usage-chronicle-pin-actions");
+  await expect(pinActions).toBeVisible();
+  await pinActions.getByRole("button", { name: "Unpin" }).click();
+  await expect(pinActions).toBeHidden();
+
+  // Tapping a date row at 390px reveals its feast & Ordo detail without overflowing the viewport.
+  const firstToggle = page.locator(".usage-days tbody .usage-day-toggle").first();
+  await expect(firstToggle).toHaveAttribute("aria-expanded", "false");
+  await firstToggle.click();
+  await expect(firstToggle).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator(".usage-days tbody tr.usage-day-detail")).toBeVisible();
+  const [scroll, client] = await page.locator(".usage-days").first().evaluate(
+    table => [table.parentElement.scrollWidth, table.parentElement.clientWidth]
+  );
+  expect(scroll).toBeLessThanOrEqual(client);
+  await firstToggle.click();
+  await expect(firstToggle).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator(".usage-days tbody tr.usage-day-detail")).toHaveCount(0);
+
+  // Explorer series swatches toggle individual lines and Show all restores them.
+  const explorer = page.locator(".usage-over-time");
+  await explorer.locator("> summary").click();
+  const firstSwatch = page.locator("#usage-explore-legend .usage-series-btn").first();
+  await expect(firstSwatch).toHaveAttribute("aria-pressed", "true");
+  await firstSwatch.click();
+  await expect(firstSwatch).toHaveAttribute("aria-pressed", "false");
+  await page.locator("#usage-explore-legend").getByRole("button", { name: "Show all" }).click();
+  await expect(firstSwatch).toHaveAttribute("aria-pressed", "true");
+});
+
+test("the usage report prints in dark ink on white paper even from Apse", async ({ page }) => {
+  await openDatedPage(page, "/admin/usage?days=30", "dark");
+  await expect(page.locator(".usage-horo-stars")).toHaveCSS("display", "block");
+
+  // US Letter printable width inside 0.9in side margins is ~643px (< 680px mobile breakpoint).
+  await page.setViewportSize({ width: 643, height: 900 });
+  await page.emulateMedia({ media: "print" });
+
+  const printState = await page.evaluate(() => ({
+    starsDisplay: getComputedStyle(document.querySelector(".usage-horo-stars")).display,
+    bodyBg: getComputedStyle(document.body).backgroundColor,
+    headlineColor: getComputedStyle(document.querySelector(".usage-headline")).color,
+    wideHeaderDisplay: getComputedStyle(document.querySelector(".usage-days thead th.usage-wide")).display,
+  }));
+  expect(printState.starsDisplay).toBe("none");
+  expect(printState.bodyBg).toBe("rgb(255, 255, 255)");
+  expect(printState.headlineColor).toBe("rgb(36, 28, 23)");
+  expect(printState.wideHeaderDisplay).toBe("table-cell");
 });
 
 test("the dated archive is freely readable but never counted", async ({ page }) => {
