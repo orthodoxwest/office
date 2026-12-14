@@ -14903,7 +14903,7 @@ body.page-home::before {
   --usage-plume-fill-act: color-mix(in srgb, var(--usage-ink-1) 30%, transparent);
 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .page-usage {
     --usage-rule-frame: color-mix(in srgb, var(--lining) 72%, transparent);
     --usage-rule-inner: color-mix(in srgb, var(--lining) 30%, transparent);
@@ -14939,47 +14939,47 @@ body.page-home::before {
   :root:not([data-theme="light"]) .page-usage .day-color-white { --day-color: #d8bc74; }
 }
 
-:root[data-theme="dark"] .page-usage {
-  --usage-rule-frame: color-mix(in srgb, var(--lining) 72%, transparent);
-  --usage-rule-inner: color-mix(in srgb, var(--lining) 30%, transparent);
-  --usage-rule-hair: color-mix(in srgb, var(--lining) 17%, transparent);
-  --usage-period-ink: color-mix(in srgb, var(--accent) 48%, var(--muted));
-  --usage-ink-1: #7a9ec9;
-  --usage-ink-2: #d8bc74;
-  --usage-ink-3: #cf8c6a;
-  --usage-ink-4: #8ab5a3;
-  --usage-ord-0: #314154;
-  --usage-ord-1: #547294;
-  --usage-ord-2: #8aaad0;
-  --usage-ord-3: #d8bc74;
-  --usage-bar-ret: var(--usage-ink-1);
-  --usage-bar-new: var(--usage-ink-3);
-  --usage-bar-plain: color-mix(in srgb, var(--usage-ink-1) 36%, var(--bg));
-  --usage-trend-line: #e4c77c;
-  --usage-sunday-wash: rgba(208, 176, 106, 0.065);
-  --usage-baseline: color-mix(in srgb, var(--lining) 26%, transparent);
-  --uh-wash-0: rgba(214, 178, 108, 0.22);
-  --uh-wash-1: rgba(46, 72, 108, 0.28);
-  --uh-wash-2: rgba(18, 28, 40, 0);
-  --uh-halo-0: color-mix(in srgb, var(--ornament-hi) 42%, transparent);
-  --usage-plume-stroke: #a9bedf;
-  --usage-plume-fill: color-mix(in srgb, #7a9ec9 22%, transparent);
-  --usage-plume-fill-act: color-mix(in srgb, #7a9ec9 36%, transparent);
+@media screen {
+  :root[data-theme="dark"] .page-usage {
+    --usage-rule-frame: color-mix(in srgb, var(--lining) 72%, transparent);
+    --usage-rule-inner: color-mix(in srgb, var(--lining) 30%, transparent);
+    --usage-rule-hair: color-mix(in srgb, var(--lining) 17%, transparent);
+    --usage-period-ink: color-mix(in srgb, var(--accent) 48%, var(--muted));
+    --usage-ink-1: #7a9ec9;
+    --usage-ink-2: #d8bc74;
+    --usage-ink-3: #cf8c6a;
+    --usage-ink-4: #8ab5a3;
+    --usage-ord-0: #314154;
+    --usage-ord-1: #547294;
+    --usage-ord-2: #8aaad0;
+    --usage-ord-3: #d8bc74;
+    --usage-bar-ret: var(--usage-ink-1);
+    --usage-bar-new: var(--usage-ink-3);
+    --usage-bar-plain: color-mix(in srgb, var(--usage-ink-1) 36%, var(--bg));
+    --usage-trend-line: #e4c77c;
+    --usage-sunday-wash: rgba(208, 176, 106, 0.065);
+    --usage-baseline: color-mix(in srgb, var(--lining) 26%, transparent);
+    --uh-wash-0: rgba(214, 178, 108, 0.22);
+    --uh-wash-1: rgba(46, 72, 108, 0.28);
+    --uh-wash-2: rgba(18, 28, 40, 0);
+    --uh-halo-0: color-mix(in srgb, var(--ornament-hi) 42%, transparent);
+    --usage-plume-stroke: #a9bedf;
+    --usage-plume-fill: color-mix(in srgb, #7a9ec9 22%, transparent);
+    --usage-plume-fill-act: color-mix(in srgb, #7a9ec9 36%, transparent);
+  }
+  :root[data-theme="dark"] .page-usage .day-color-red { --day-color: #c9503f; }
+  :root[data-theme="dark"] .page-usage .day-color-green { --day-color: #4f8a52; }
+  :root[data-theme="dark"] .page-usage .day-color-violet { --day-color: #8d62ad; }
+  :root[data-theme="dark"] .page-usage .day-color-black { --day-color: #6a7380; }
+  :root[data-theme="dark"] .page-usage .day-color-rose { --day-color: #c77b8e; }
+  :root[data-theme="dark"] .page-usage .day-color-white { --day-color: #d8bc74; }
 }
-:root[data-theme="dark"] .page-usage .day-color-red { --day-color: #c9503f; }
-:root[data-theme="dark"] .page-usage .day-color-green { --day-color: #4f8a52; }
-:root[data-theme="dark"] .page-usage .day-color-violet { --day-color: #8d62ad; }
-:root[data-theme="dark"] .page-usage .day-color-black { --day-color: #6a7380; }
-:root[data-theme="dark"] .page-usage .day-color-rose { --day-color: #c77b8e; }
-:root[data-theme="dark"] .page-usage .day-color-white { --day-color: #d8bc74; }
 
 .page-usage main { max-width: 64rem; }
 .usage-page { padding-block: 1.2rem 2.5rem; }
 .usage-page h2 { scroll-margin-top: 1.5rem; }
-.usage-js-only,
-.usage-js-hint { display: none; }
-.js .usage-js-only { display: inline-flex; }
-.js .usage-js-hint { display: inline; }
+:root:not(.js) .usage-js-only,
+:root:not(.js) .usage-js-hint { display: none; }
 
 .usage-lozenge {
   display: inline-block;
@@ -15033,7 +15033,7 @@ body.page-home::before {
     transparent 86%
   );
 }
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .usage-pulse-register::before {
     background: radial-gradient(
       ellipse 70% 62% at 44% 40%,
@@ -15043,13 +15043,15 @@ body.page-home::before {
     );
   }
 }
-:root[data-theme="dark"] .usage-pulse-register::before {
-  background: radial-gradient(
-    ellipse 70% 62% at 44% 40%,
-    rgba(150, 178, 220, 0.13) 0%,
-    rgba(150, 178, 220, 0.045) 54%,
-    transparent 85%
-  );
+@media screen {
+  :root[data-theme="dark"] .usage-pulse-register::before {
+    background: radial-gradient(
+      ellipse 70% 62% at 44% 40%,
+      rgba(150, 178, 220, 0.13) 0%,
+      rgba(150, 178, 220, 0.045) 54%,
+      transparent 85%
+    );
+  }
 }
 .usage-pulse-kicker {
   display: flex;
@@ -15218,7 +15220,7 @@ body.page-home::before {
     transparent 100%
   );
 }
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .usage-scope-horizon {
     background: linear-gradient(
       90deg,
@@ -15229,14 +15231,16 @@ body.page-home::before {
     );
   }
 }
-:root[data-theme="dark"] .usage-scope-horizon {
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    color-mix(in srgb, var(--surface) 60%, transparent) 6%,
-    color-mix(in srgb, var(--surface) 60%, transparent) 94%,
-    transparent 100%
-  );
+@media screen {
+  :root[data-theme="dark"] .usage-scope-horizon {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--surface) 60%, transparent) 6%,
+      color-mix(in srgb, var(--surface) 60%, transparent) 94%,
+      transparent 100%
+    );
+  }
 }
 .usage-scope-label {
   font-size: 0.8rem;
@@ -15345,11 +15349,13 @@ body.page-home::before {
 }
 
 .usage-quiet-link {
+  display: inline-flex;
+  align-items: center;
   background: none;
   border: 0;
   border-bottom: 1px solid var(--gold-line);
   color: var(--titulus);
-  min-height: 2.2rem;
+  min-height: var(--touch-target);
   padding: 0.15rem 0;
   cursor: pointer;
   font: inherit;
@@ -15401,7 +15407,7 @@ body.page-home::before {
 .usage-plot-area { position: relative; }
 .usage-chart-scale {
   position: absolute;
-  inset: 14px 100% 7px auto;
+  inset: 0 100% 0 auto;
   width: 2.2rem;
   margin-right: 0.5rem;
   color: var(--muted);
@@ -15588,8 +15594,8 @@ body.page-home::before {
 /* Act II: Horologium of Practice (About craft) + Grouped Open Hours Directory */
 .usage-horo-spread {
   display: grid;
-  grid-template-columns: 23rem minmax(0, 1fr);
-  gap: 1.5rem 2.75rem;
+  grid-template-columns: minmax(18rem, 23rem) minmax(0, 1fr);
+  gap: 1.5rem 2.25rem;
   align-items: start;
 }
 .usage-horologium { position: relative; }
@@ -15617,7 +15623,7 @@ body.page-home::before {
   --uh-wash-0: rgba(146, 134, 122, 0.16);
   --uh-wash-1: rgba(146, 134, 122, 0.05);
 }
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .usage-horologium[data-active="lauds"],
   :root:not([data-theme="light"]) .usage-horologium[data-active="vespers"] {
     --uh-wash-0: rgba(208, 134, 102, 0.22);
@@ -15633,19 +15639,21 @@ body.page-home::before {
     --uh-wash-1: rgba(34, 56, 88, 0.32);
   }
 }
-:root[data-theme="dark"] .usage-horologium[data-active="lauds"],
-:root[data-theme="dark"] .usage-horologium[data-active="vespers"] {
-  --uh-wash-0: rgba(208, 134, 102, 0.22);
-  --uh-wash-1: rgba(46, 72, 108, 0.28);
-}
-:root[data-theme="dark"] .usage-horologium[data-active="sext"] {
-  --uh-wash-0: rgba(232, 198, 122, 0.26);
-  --uh-wash-1: rgba(46, 72, 108, 0.26);
-}
-:root[data-theme="dark"] .usage-horologium[data-active="compline"],
-:root[data-theme="dark"] .usage-horologium[data-active="matins"] {
-  --uh-wash-0: rgba(154, 182, 224, 0.22);
-  --uh-wash-1: rgba(34, 56, 88, 0.32);
+@media screen {
+  :root[data-theme="dark"] .usage-horologium[data-active="lauds"],
+  :root[data-theme="dark"] .usage-horologium[data-active="vespers"] {
+    --uh-wash-0: rgba(208, 134, 102, 0.22);
+    --uh-wash-1: rgba(46, 72, 108, 0.28);
+  }
+  :root[data-theme="dark"] .usage-horologium[data-active="sext"] {
+    --uh-wash-0: rgba(232, 198, 122, 0.26);
+    --uh-wash-1: rgba(46, 72, 108, 0.26);
+  }
+  :root[data-theme="dark"] .usage-horologium[data-active="compline"],
+  :root[data-theme="dark"] .usage-horologium[data-active="matins"] {
+    --uh-wash-0: rgba(154, 182, 224, 0.22);
+    --uh-wash-1: rgba(34, 56, 88, 0.32);
+  }
 }
 
 .usage-horo-stage {
@@ -15675,10 +15683,12 @@ body.page-home::before {
 .usage-horologium[data-active="vespers"] .usage-horo-stars { opacity: 0.68; }
 .usage-horologium[data-active="compline"] .usage-horo-stars { opacity: 0.88; }
 .usage-horologium[data-active="matins"] .usage-horo-stars { opacity: 0.96; }
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .usage-horo-stars { display: block; }
 }
-:root[data-theme="dark"] .usage-horo-stars { display: block; }
+@media screen {
+  :root[data-theme="dark"] .usage-horo-stars { display: block; }
+}
 
 .usage-horo-cal-arc { fill: none; stroke: var(--lining); stroke-width: 0.6; stroke-dasharray: 1.5 4.5; opacity: 0.28; }
 .usage-horo-cal-label { fill: var(--muted); font-size: 7.2px; }
@@ -15818,6 +15828,7 @@ body.page-home::before {
 .usage-hour-group {
   display: grid;
   grid-template-columns: 4.3rem minmax(0, 1fr);
+  column-gap: 0.5rem;
   border-bottom: 1px solid var(--usage-rule-inner);
 }
 .usage-hour-group:last-child { border-bottom-color: var(--usage-rule-frame); }
@@ -15866,7 +15877,7 @@ body.page-home::before {
   );
 }
 .usage-hour-row:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
-.usage-hour-row.is-active .usage-hour-name { color: var(--titulus-now); }
+.usage-hour-row.is-active .usage-hour-name { color: var(--titulus-now, var(--titulus)); }
 .usage-hour-id { display: block; }
 .usage-hour-name { display: block; line-height: 1.15; }
 .usage-hour-clock { display: block; font-size: 0.74rem; color: var(--muted); font-style: italic; line-height: 1.15; }
@@ -16344,7 +16355,7 @@ body.page-home::before {
   color: var(--muted);
   margin: -0.45rem 0 0.7rem;
 }
-.usage-table-wrap { overflow: auto; max-height: 28rem; scrollbar-color: var(--border) var(--bg); }
+.usage-table-wrap { position: relative; overflow: auto; max-height: 28rem; scrollbar-color: var(--border) var(--bg); }
 .usage-table-wrap:has(> .usage-days) { max-height: none; }
 .usage-table-wrap:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
@@ -16382,6 +16393,8 @@ body.page-home::before {
 #usage-explore-table caption { text-align: left; font-size: 0.85rem; color: var(--muted); padding-block: 0.5rem; }
 
 /* Day-by-day octave rails, inlaid readers filament, and row-relative hour heat */
+.usage-days th,
+.usage-days td { padding-inline: 0.36rem; }
 .usage-days thead th:first-child,
 .usage-days tbody th { padding-left: 0.75rem; }
 .usage-days tbody th { position: relative; }
@@ -16425,7 +16438,7 @@ body.page-home::before {
   font-size: 0.76rem;
   color: var(--muted);
   font-style: italic;
-  max-width: 14.5rem;
+  max-width: 12.5rem;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -16433,10 +16446,10 @@ body.page-home::before {
 .usage-total { position: relative; font-weight: 700; padding-bottom: 0.65rem; }
 .usage-readers-bar {
   position: absolute;
-  right: 0.45rem;
+  right: 0.36rem;
   bottom: 4px;
   height: 3px;
-  max-width: calc(100% - 0.9rem);
+  max-width: calc(100% - 0.72rem);
   background: var(--usage-ink-1);
   opacity: 0.52;
   pointer-events: none;
@@ -16516,9 +16529,12 @@ body.page-home::before {
 }
 
 /* Responsive layout */
-@media (max-width: 940px) {
+@media screen and (max-width: 1020px) {
   .usage-horo-spread { grid-template-columns: 1fr; }
   .usage-horologium { max-width: 24.5rem; margin: 0 auto; }
+}
+
+@media screen and (max-width: 940px) {
   .usage-two-col { grid-template-columns: 1fr; gap: 2rem; }
   .usage-rhythm { grid-template-columns: 1fr; }
   .usage-explore-controls { grid-template-columns: 1fr 1fr; }
@@ -16530,7 +16546,7 @@ body.page-home::before {
   .usage-feast-inline { max-width: 9.5rem; }
 }
 
-@media (max-width: 680px) {
+@media screen and (max-width: 680px) {
   .usage-page { padding-top: 0.6rem; }
   .usage-heading-meta { text-align: left; }
   .usage-pulse-register { padding-bottom: 1.05rem; margin-bottom: 1.7rem; }
@@ -16579,7 +16595,15 @@ body.page-home::before {
   .usage-days td,
   .usage-days tbody th { padding: 0.45rem 0.12rem; }
   .usage-days thead th:first-child,
-  .usage-days tbody th { width: 3.15rem; padding-left: 0.42rem; }
+  .usage-days tbody th { width: 3.35rem; padding-left: 0.42rem; }
+  .usage-days tbody th { padding-block: 0; }
+  .usage-day-toggle {
+    min-height: var(--touch-target);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 0.25rem;
+  }
   .usage-days thead th:nth-child(2) { width: 3.35rem; }
   .usage-days thead th:nth-child(3) { width: 1.95rem; }
   .usage-days .usage-weekday { display: block; margin-left: 0; font-size: 0.68rem; }
@@ -16592,6 +16616,8 @@ body.page-home::before {
   .usage-fleet-seg,
   .usage-fil-bar,
   .usage-filament-fill,
+  .usage-waiting-filament i,
+  .usage-waiting-filament::after,
   .usage-readers-bar,
   .usage-lit-ribbon rect { forced-color-adjust: none; }
   .usage-astrolabe { appearance: auto; }
@@ -16599,7 +16625,23 @@ body.page-home::before {
 
 /* Automatic clean pastoral print report (no UI toggle needed) */
 @media print {
-  .page-usage {
+  :root:is(*, [data-theme="dark"]) .page-usage {
+    --text: #241c17;
+    --bg: #fff;
+    --surface: #f6eddf;
+    --muted: #6b5d54;
+    --titulus: #93412c;
+    --today-ink: #76561a;
+    --lining: #a85a48;
+    --gold: #9a7328;
+    --gold-line: #c9ac72;
+    --ornament: #9a7328;
+    --ornament-hi: #b98d3c;
+    --border: #dccfc3;
+    --rubric: #8b1a1a;
+    --today-wash: rgba(201, 151, 63, 0.12);
+    --now-pool: rgba(201, 151, 63, 0.22);
+    --pressed-wash: rgba(107, 58, 31, 0.08);
     --usage-ink-1: #34507a;
     --usage-ink-2: #b8842e;
     --usage-ink-3: #a85a48;
@@ -16610,19 +16652,30 @@ body.page-home::before {
     --usage-ord-3: #93412c;
     --usage-bar-ret: #34507a;
     --usage-bar-new: #b8842e;
+    --usage-bar-plain: #5d7392;
     --usage-trend-line: #93412c;
+    --usage-sunday-wash: rgba(201, 151, 63, 0.08);
     --usage-rule-frame: #a85a48;
     --usage-rule-inner: #c9b5aa;
     --usage-rule-hair: #ded3cb;
     --usage-baseline: #c9b5aa;
+    --usage-period-ink: #6b5d54;
     --usage-plume-stroke: #34507a;
     --usage-plume-fill: rgba(52, 80, 122, 0.18);
     --usage-plume-fill-act: rgba(52, 80, 122, 0.30);
+    --uh-wash-0: rgba(208, 160, 82, 0.12);
+    --uh-wash-1: rgba(208, 160, 82, 0.04);
+    --uh-wash-2: transparent;
+    --uh-halo-0: rgba(154, 115, 40, 0.22);
+    --uh-halo-1: rgba(154, 115, 40, 0.06);
+    --uh-halo-2: transparent;
+    color: var(--text);
+    background: #fff;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
   .usage-pulse-register::before,
-  .usage-horo-stars { display: none; }
+  .usage-horo-stars { display: none !important; }
   .usage-scope-horizon,
   .usage-window,
   .usage-horo-lenses,
@@ -16638,8 +16691,16 @@ body.page-home::before {
     block-size: auto !important;
     overflow: visible !important;
   }
-  .usage-section,
-  .usage-pulse-register { break-inside: avoid-page; }
+  .usage-section-head { break-after: avoid; }
+  .usage-horo-spread { grid-template-columns: 1fr; }
+  .usage-horologium { max-width: 22rem; margin: 0 auto; }
+  .usage-two-col { gap: 1.4rem 1.8rem; }
+  .usage-pulse-register,
+  .usage-trend,
+  .usage-horo-spread,
+  .usage-rhythm,
+  .usage-ribbon-block,
+  .usage-filament-block { break-inside: avoid-page; }
   .usage-table-wrap { max-height: none; overflow: visible; }
   .usage-table { font-size: 0.72rem; }
   .usage-table th,

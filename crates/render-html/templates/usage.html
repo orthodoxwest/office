@@ -101,6 +101,7 @@
       {% endfor %}
     </div>
     {% endif %}
+    {% if period_partial_note %}<p class="usage-metric-note">{{ period_partial_note }}</p>{% endif %}
     {% if period_note %}<p class="usage-period-note sr-only">{{ period_note }}</p>{% endif %}
   </section>
 
@@ -128,7 +129,7 @@
     <div class="usage-readout-bar" id="usage-chronicle-readout-bar">
       <div class="usage-readout-main" id="usage-chronicle-readout">
         <span class="usage-feast-dot{% if def_bar.color %} day-color-{{ def_bar.color }}{% endif %}" aria-hidden="true"></span>
-        <span><strong>{{ def_bar.weekday }} {{ def_bar.label }}</strong>{% if def_bar.feast %} · <em>{{ def_bar.feast }}</em>{% endif %} — <strong>{{ def_bar.users }}</strong> reader{% if def_bar.users != 1 %}s{% endif %}{% if def_bar.returning is not none %} ({{ def_bar.returning }} returning, {{ def_bar.new_readers }} new){% endif %}{% if def_bar.rolling_avg is not none %} · 7d avg {{ def_bar.rolling_avg }}{% endif %}{% if def_bar.today %} · in progress{% endif %}</span>
+        <span><strong>{{ def_bar.weekday }} {{ def_bar.label }}</strong>{% if def_bar.feast %} · <em>{{ def_bar.feast }}</em>{% endif %} — <strong>{{ def_bar.users }}</strong> reader{% if def_bar.users != 1 %}s{% endif %}{% if def_bar.returning is not none %} ({{ def_bar.returning }} returning, {{ def_bar.new_readers }} new){% endif %}{% if def_bar.rolling_avg is not none %} · 7d avg {{ def_bar.rolling_avg }}{% endif %}{% if def_bar.today %} · in progress{% elif def_bar.excluded %} · excluded from averages{% endif %}</span>
       </div>
       <div class="usage-pin-actions" id="usage-chronicle-pin-actions" hidden></div>
     </div>
@@ -138,13 +139,13 @@
     <figure class="usage-trend">
       <div class="usage-plot">
         <div class="usage-plot-area">
-          <div class="usage-chart-scale" aria-hidden="true">{% for t in ticks %}<span style="--at: {{ t.at }}%">{{ t.label }}</span>{% endfor %}</div>
           {% if has_liturgy %}
           <div class="usage-feast-track" aria-hidden="true">
             {%- for bar in chart %}{% if bar.is_major_feast %}<span class="usage-feast-pip{% if bar.rank == '1cl' %} is-first-class{% else %} day-color-{{ bar.color }}{% endif %}" style="left:{{ bar.cx_pct }}%"></span>{% endif %}{% endfor -%}
           </div>
           {% endif %}
           <div class="usage-chart-box">
+            <div class="usage-chart-scale" aria-hidden="true">{% for t in ticks %}<span style="--at: {{ t.at }}%">{{ t.label }}</span>{% endfor %}</div>
             <svg class="usage-chart" id="usage-chronicle-svg" viewBox="0 0 720 160" preserveAspectRatio="none" role="img" aria-labelledby="usage-chart-title usage-chart-desc" tabindex="0">
               <title id="usage-chart-title">Readers each day</title>
               <desc id="usage-chart-desc">{{ recorded_days }} days, from {{ first_date }} to {{ last_date }}. Highest daily count: {{ max }}. Exact counts appear in the table below.</desc>
@@ -214,6 +215,7 @@
   </section>
 
   {# ACT II: THE HOURS OF THE DAY — ABOUT-GRADE HOROLOGIUM + GROUPED DIRECTORY #}
+  {% if horologium.stops %}
   <section class="usage-section" aria-labelledby="usage-popular-title">
     <div class="usage-section-head">
       <div>
@@ -272,7 +274,7 @@
             </g>
 
             <g id="u-horo-plumes">
-              {%- for s in horologium.stops %}{% if not s.is_matins %}
+              {%- for s in horologium.stops %}{% if not s.is_matins and s.open_str != "—" %}
               <g class="usage-horo-plume{% if s.slug == horologium.active_slug %} is-active{% endif %}">
                 <path class="usage-plume-body" d="{{ s.plume_path }}"/>
                 {% if s.slug == horologium.active_slug %}
@@ -404,6 +406,7 @@
       </div>
     </div>
   </section>
+  {% endif %}
 
   {# ACT III: PASTORAL PORTRAIT #}
   {% if faithfulness_ribbons or new_reader_filament or prayer_form_ribbon or practice_filaments %}
@@ -437,7 +440,7 @@
   {% endif %}
 
   {# MAINTAINER HORIZON #}
-  {% if clients or display_ribbons or trend_groups or builds %}
+  {% if clients or display_ribbons or trend_groups or builds or telemetry_v2_note or telemetry_offline_note %}
   <div class="usage-chapter-divider usage-print-hide">
     <span class="usage-lozenge" aria-hidden="true"></span>
     <span>Platforms, Trends &amp; Release Health</span>
@@ -471,7 +474,7 @@
           {% for c in clients %}
           <tr>
             <th scope="row">{{ c.name }}{% if c.since_note %}<small>{{ c.since_note }}</small>{% endif %}</th>
-            <td class="usage-client-bar-col"><span class="usage-fil-track" aria-hidden="true"><span class="usage-fil-bar usage-seg-tone-{{ c.tone }}" style="width:{{ c.period_width }}%"></span></span></td>
+            <td class="usage-client-bar-col"><span class="usage-fil-cell">{% if c.period_width %}<span class="usage-fil-track" aria-hidden="true"><span class="usage-fil-bar usage-seg-tone-{{ c.tone }}" style="width:{{ c.period_width }}%"></span></span>{% endif %}<span class="usage-fil-val">{{ c.period_share }}</span></span></td>
             <td class="usage-strong">{{ c.period_avg }}</td>
             <td>{% if c.direction == "up" %}<span class="usage-dir is-up" aria-hidden="true">↑</span><span class="sr-only">up to </span>{% elif c.direction == "down" %}<span class="usage-dir is-down" aria-hidden="true">↓</span><span class="sr-only">down to </span>{% endif %}{{ c.now }}</td>
             <td>{{ c.of_new }}</td>
@@ -549,7 +552,7 @@
   {% endif %}
 
   {# ACT IV-C: COLLAPSED RELEASE & TELEMETRY HEALTH DRAWER (PRODUCTION-FIRST FLEET!) #}
-  {% if builds or telemetry_v2_note or corrections %}
+  {% if builds or telemetry_v2_note or telemetry_offline_note %}
   <details class="usage-drawer usage-print-hide" id="usage-release-drawer">
     <summary>
       <span class="usage-drawer-title">Release &amp; telemetry health</span>
@@ -575,39 +578,43 @@
         {% if app.testing %}
         <details class="usage-builds-testing">
           <summary><span>Newer, in testing or rollout: <strong>{{ app.testing_summary }}</strong></span></summary>
-          <table class="usage-table usage-testing-table">
-            <caption class="sr-only">{{ app.name }} newer builds in testing or early rollout</caption>
-            <thead><tr><th scope="col">Build</th><th scope="col">First day</th><th scope="col">On build</th><th scope="col">On it or newer</th></tr></thead>
+          <div class="usage-table-wrap" role="region" aria-label="{{ app.name }} newer builds in testing or rollout" tabindex="0">
+            <table class="usage-table usage-testing-table">
+              <caption class="sr-only">{{ app.name }} newer builds in testing or early rollout</caption>
+              <thead><tr><th scope="col">Build</th><th scope="col">First day</th><th scope="col">On build</th><th scope="col">On it or newer</th></tr></thead>
+              <tbody>
+                {% for b in app.testing %}
+                <tr>
+                  <th scope="row">{{ b.build }}{% if b.today_only %} <span class="usage-today-pill">today</span>{% endif %}</th>
+                  <td>{{ b.first }}</td>
+                  <td>{% if b.exact %}{{ b.exact }}{% else %}<span aria-hidden="true">–</span><span class="sr-only">not yet</span>{% endif %}</td>
+                  <td>{% if b.now %}{{ b.now }}{% else %}<span aria-hidden="true">–</span><span class="sr-only">not yet</span>{% endif %}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </details>
+        {% endif %}
+
+        <div class="usage-table-wrap" role="region" aria-label="{{ app.name }} active fleet builds" tabindex="0">
+          <table class="usage-table usage-builds-table">
+            <caption class="sr-only">{{ app.name }} active fleet builds</caption>
+            <thead><tr><th scope="col">Build</th><th scope="col">First day</th><th scope="col">On build</th><th scope="col">On it or newer</th><th scope="col">Half</th><th scope="col">Nine in ten</th></tr></thead>
             <tbody>
-              {% for b in app.testing %}
+              {% for b in app.builds %}
               <tr>
                 <th scope="row">{{ b.build }}{% if b.today_only %} <span class="usage-today-pill">today</span>{% endif %}</th>
                 <td>{{ b.first }}</td>
-                <td>{{ b.exact }}</td>
-                <td>{{ b.now }}</td>
+                <td class="usage-strong">{% if b.exact %}{{ b.exact }}{% else %}<span aria-hidden="true">–</span><span class="sr-only">not yet</span>{% endif %}</td>
+                <td>{% if b.now %}{{ b.now }}{% else %}<span aria-hidden="true">–</span><span class="sr-only">not yet</span>{% endif %}</td>
+                <td>{% if b.half %}{{ b.half }}{% else %}<span aria-hidden="true">–</span><span class="sr-only">not yet</span>{% endif %}</td>
+                <td>{% if b.most %}{{ b.most }}{% else %}<span aria-hidden="true">–</span><span class="sr-only">not yet</span>{% endif %}</td>
               </tr>
               {% endfor %}
             </tbody>
           </table>
-        </details>
-        {% endif %}
-
-        <table class="usage-table usage-builds-table">
-          <caption class="sr-only">{{ app.name }} active fleet builds</caption>
-          <thead><tr><th scope="col">Build</th><th scope="col">First day</th><th scope="col">On build</th><th scope="col">On it or newer</th><th scope="col">Half</th><th scope="col">Nine in ten</th></tr></thead>
-          <tbody>
-            {% for b in app.builds %}
-            <tr>
-              <th scope="row">{{ b.build }}{% if b.today_only %} <span class="usage-today-pill">today</span>{% endif %}</th>
-              <td>{{ b.first }}</td>
-              <td class="usage-strong">{{ b.exact }}</td>
-              <td>{{ b.now }}</td>
-              <td>{% if b.half %}{{ b.half }}{% else %}<span aria-hidden="true">–</span><span class="sr-only">not yet</span>{% endif %}</td>
-              <td>{% if b.most %}{{ b.most }}{% else %}<span aria-hidden="true">–</span><span class="sr-only">not yet</span>{% endif %}</td>
-            </tr>
-            {% endfor %}
-          </tbody>
-        </table>
+        </div>
 
         {% if app.between %}<p class="usage-metric-note">{{ app.between }} of its readers that day had {{ app.between_count }} minor build{% if app.between_count != 1 %}s{% endif %} between these releases.</p>{% endif %}
         {% if app.earlier %}<p class="usage-metric-note">{{ app.earlier }} of its readers that day had an older numbered build ({{ app.earlier_count }} build{% if app.earlier_count != 1 %}s{% endif %}).</p>{% endif %}
@@ -641,7 +648,7 @@
         <p class="usage-section-sub">Newest first · Ordo colour rail (bound across octaves) · Cell shade shows each day’s share per hour</p>
       </div>
     </div>
-    <p class="usage-mobile-hour-key" aria-hidden="true">L Lauds · P Prime · T Terce · S Sext · N None · V Vespers · C Compline (tap any date for feast &amp; Ordo)</p>
+    <p class="usage-mobile-hour-key" aria-hidden="true">L Lauds · P Prime · T Terce · S Sext · N None · V Vespers · C Compline<span class="usage-js-hint"> (tap any date for feast &amp; Ordo)</span></p>
     <div class="usage-table-wrap" role="region" aria-label="Daily counts" tabindex="0">
 {{ day_table(rows, "Readers each day and in each hour, newest first", true) }}
     </div>

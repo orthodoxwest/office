@@ -150,11 +150,9 @@
       barEls.forEach((el, i) => el.classList.toggle("is-active", i === clamped));
 
       readout.replaceChildren();
-      if (b.color) {
-        const dot = node("span", "", "usage-feast-dot day-color-" + b.color);
-        dot.setAttribute("aria-hidden", "true");
-        readout.append(dot);
-      }
+      const dot = node("span", "", "usage-feast-dot" + (b.color ? " day-color-" + b.color : ""));
+      dot.setAttribute("aria-hidden", "true");
+      readout.append(dot);
       const textSpan = buildReadoutText(b);
       readout.append(textSpan);
 
@@ -339,7 +337,7 @@
 
     function metricVal(s) {
       if (s.matins) return null;
-      if (activeLens === "opened") return s.openPct;
+      if (activeLens === "opened") return s.openStr === "—" ? null : s.openPct;
       if (s.lowN) return null;
       if (activeLens === "timely") return s.timelyPct !== undefined ? s.timelyPct : null;
       return s.prayedPct !== undefined ? s.prayedPct : null;
@@ -604,6 +602,7 @@
     }
 
     stage.addEventListener("pointerdown", ev => {
+      if (ev.pointerType === "mouse" && ev.button !== 0) return;
       if (ev.target && ev.target.closest("button")) return;
       dragging = true;
       if (stage.setPointerCapture) stage.setPointerCapture(ev.pointerId);
@@ -612,9 +611,16 @@
     stage.addEventListener("pointermove", ev => {
       if (dragging) pickFromPointer(ev);
     });
-    const endDrag = () => { dragging = false; };
+    const endDrag = ev => {
+      if (!dragging) return;
+      dragging = false;
+      if (ev && stage.hasPointerCapture && stage.hasPointerCapture(ev.pointerId)) {
+        stage.releasePointerCapture(ev.pointerId);
+      }
+    };
     stage.addEventListener("pointerup", endDrag);
     stage.addEventListener("pointercancel", endDrag);
+    stage.addEventListener("lostpointercapture", endDrag);
 
     selectHour(activeHorologiumSlug, false);
   })();
@@ -744,6 +750,7 @@
     let hiddenSeries = new Set();
     let seriesMatrix = [];
     let chartCeiling = 100;
+    let hasVisibleData = false;
 
     const xOf = index => (buckets.length <= 1 ? 360 : 8 + (704 * index) / (buckets.length - 1));
     const yOf = val => 210 - (200 * val) / chartCeiling;
@@ -824,23 +831,28 @@
       const cx = xOf(current);
       const cursor = get("explore-cursor");
       if (cursor) {
+        cursor.style.display = hasVisibleData ? "" : "none";
         cursor.setAttribute("x1", cx.toFixed(2));
         cursor.setAttribute("x2", cx.toFixed(2));
       }
 
       // HTML overlay beads stay true circles even though SVG uses preserveAspectRatio="none".
       if (beadsEl) {
-        const beads = [];
-        group.Series.forEach((_, s) => {
-          if (hiddenSeries.has(s)) return;
-          const v = seriesMatrix[current] ? seriesMatrix[current][s] : null;
-          if (v === null) return;
-          const bead = node("span", "", "usage-explore-bead " + toneClass(s));
-          bead.style.left = ((cx / 720) * 100).toFixed(2) + "%";
-          bead.style.top = ((yOf(v) / 220) * 100).toFixed(2) + "%";
-          beads.push(bead);
-        });
-        beadsEl.replaceChildren(...beads);
+        if (!hasVisibleData) {
+          beadsEl.replaceChildren();
+        } else {
+          const beads = [];
+          group.Series.forEach((_, s) => {
+            if (hiddenSeries.has(s)) return;
+            const v = seriesMatrix[current] ? seriesMatrix[current][s] : null;
+            if (v === null) return;
+            const bead = node("span", "", "usage-explore-bead " + toneClass(s));
+            bead.style.left = ((cx / 720) * 100).toFixed(2) + "%";
+            bead.style.top = ((yOf(v) / 220) * 100).toFixed(2) + "%";
+            beads.push(bead);
+          });
+          beadsEl.replaceChildren(...beads);
+        }
       }
 
       const allPts = group.Points;
@@ -981,14 +993,20 @@
         });
       });
       const rawPeak = visibleValues.length ? Math.max.apply(null, visibleValues) : 0;
-      const scaled = shares ? [100, 50] : scaleRound(Math.ceil(Math.max(1, rawPeak)));
+      hasVisibleData = rawPeak > 0;
+      const scaled = shares
+        ? (rawPeak > 100 ? scaleRound(Math.ceil(rawPeak)) : [100, 50])
+        : scaleRound(Math.ceil(Math.max(1, rawPeak)));
       chartCeiling = scaled[0];
+
+      const apartAt = i =>
+        i >= 0 && i < buckets.length && !shares && (buckets[i].last === today || (weekly && buckets[i].days < 7));
 
       const lines = get("explore-lines");
       const dotsEl = get("explore-dots");
       lines.replaceChildren();
       const staticDots = [];
-      if (rawPeak > 0) {
+      if (hasVisibleData) {
         group.Series.forEach((_, s) => {
           if (hiddenSeries.has(s)) return;
           let path = "";
@@ -1002,12 +1020,12 @@
             }
             const px = xOf(idx);
             const py = yOf(v);
-            const apart = !shares && (bucket.last === today || (weekly && bucket.days < 7));
+            const apart = apartAt(idx);
             path += (connected && !apart ? "L" : "M") + px.toFixed(2) + "," + py.toFixed(2) + " ";
-            connected = !apart || bucket.last === today;
-            const prevNull = idx === 0 || seriesMatrix[idx - 1][s] === null;
-            const nextNull = idx === buckets.length - 1 || seriesMatrix[idx + 1][s] === null;
-            if (apart || prevNull || nextNull) {
+            connected = !apart;
+            const prevDisconnected = idx === 0 || seriesMatrix[idx - 1][s] === null || apartAt(idx - 1);
+            const nextDisconnected = idx === buckets.length - 1 || seriesMatrix[idx + 1][s] === null || apartAt(idx + 1);
+            if (apart || (prevDisconnected && nextDisconnected)) {
               const dot = node("span", "", "usage-explore-dot " + toneClass(s));
               dot.style.left = ((px / 720) * 100).toFixed(2) + "%";
               dot.style.top = ((py / 220) * 100).toFixed(2) + "%";
@@ -1021,9 +1039,9 @@
       }
       if (dotsEl) dotsEl.replaceChildren(...staticDots);
 
-      get("explore-max").textContent = shares ? "100%" : String(chartCeiling);
+      get("explore-max").textContent = shares ? chartCeiling + "%" : String(chartCeiling);
       const midEl = get("explore-mid");
-      if (midEl) midEl.textContent = shares ? "50%" : String(Math.round(chartCeiling / 2));
+      if (midEl) midEl.textContent = shares ? Math.round(chartCeiling / 2) + "%" : String(Math.round(chartCeiling / 2));
 
       // Borderless diamond multi-series toggle swatches (with Show all reset).
       const legend = get("explore-legend");
@@ -1070,8 +1088,7 @@
       get("explore-last").textContent = formatDate(points[points.length - 1].Day);
       get("explore-chart-title").textContent =
         group.Label + ": " + (shares ? "share of category" : "readers") + " by " + selected(interval);
-      get("explore-empty").hidden = rawPeak > 0;
-      if (rawPeak <= 0 && beadsEl) beadsEl.replaceChildren();
+      get("explore-empty").hidden = hasVisibleData;
 
       slider.max = String(Math.max(0, buckets.length - 1));
       slider.disabled = buckets.length <= 1;

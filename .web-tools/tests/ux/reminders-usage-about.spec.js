@@ -190,6 +190,7 @@ test("quiet mobile controls retain full thumb targets", async ({ page }) => {
         ".usage-horo-stop",
         ".usage-hour-row",
         ".usage-over-time > summary",
+        ".usage-day-toggle",
       ],
     ],
   ]) {
@@ -349,11 +350,17 @@ test("the usage report keeps its explorer shut until it is used", async ({ page 
   // A period's link is the period alone, so following it does not open the explorer.
   await expect(tab).toHaveAttribute("href", "?days=7");
   await expect(explorer).not.toHaveAttribute("open", "");
-  // The daily table fits its panel at any width: no sideways scroll inside it.
-  for (const width of [390, 720, 900]) {
+  // The daily table and page fit at phone, mid, and tablet widths: no sideways overflow.
+  for (const width of [390, 720, 900, 950]) {
     await page.setViewportSize({ width, height: 800 });
-    const [scroll, client] = await page.locator(".usage-days").first().evaluate(table => [table.parentElement.scrollWidth, table.parentElement.clientWidth]);
+    const [scroll, client, docScroll, docClient] = await page.locator(".usage-days").first().evaluate(table => [
+      table.parentElement.scrollWidth,
+      table.parentElement.clientWidth,
+      document.documentElement.scrollWidth,
+      document.documentElement.clientWidth,
+    ]);
     expect(scroll, `daily table at ${width}px`).toBeLessThanOrEqual(client);
+    expect(docScroll, `document overflow at ${width}px`).toBeLessThanOrEqual(docClient);
   }
   // Once a control is changed the choice travels with the links, and a link so made opens it.
   await explorer.locator("> summary").click();
@@ -411,6 +418,26 @@ test("the usage report Horologium, Chronicle pin, and daily row details work int
   await expect(firstSwatch).toHaveAttribute("aria-pressed", "false");
   await page.locator("#usage-explore-legend").getByRole("button", { name: "Show all" }).click();
   await expect(firstSwatch).toHaveAttribute("aria-pressed", "true");
+});
+
+test("the usage report prints in dark ink on white paper even from Apse", async ({ page }) => {
+  await openDatedPage(page, "/admin/usage?days=30", "dark");
+  await expect(page.locator(".usage-horo-stars")).toHaveCSS("display", "block");
+
+  // US Letter printable width inside 0.9in side margins is ~643px (< 680px mobile breakpoint).
+  await page.setViewportSize({ width: 643, height: 900 });
+  await page.emulateMedia({ media: "print" });
+
+  const printState = await page.evaluate(() => ({
+    starsDisplay: getComputedStyle(document.querySelector(".usage-horo-stars")).display,
+    bodyBg: getComputedStyle(document.body).backgroundColor,
+    headlineColor: getComputedStyle(document.querySelector(".usage-headline")).color,
+    wideHeaderDisplay: getComputedStyle(document.querySelector(".usage-days thead th.usage-wide")).display,
+  }));
+  expect(printState.starsDisplay).toBe("none");
+  expect(printState.bodyBg).toBe("rgb(255, 255, 255)");
+  expect(printState.headlineColor).toBe("rgb(36, 28, 23)");
+  expect(printState.wideHeaderDisplay).toBe("table-cell");
 });
 
 test("the dated archive is freely readable but never counted", async ({ page }) => {

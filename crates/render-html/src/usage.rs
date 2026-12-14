@@ -184,8 +184,6 @@ pub struct UsageBuildSegment {
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize)]
 pub struct UsageBuilds {
     pub name: String,
-    /// Compact label for collapsed summary ("Android", "iOS").
-    pub short_name: String,
     /// Total readers of this app on `builds_day`.
     pub readers: i64,
     /// Collapsed drawer KPI, e.g. "Android #2290+ 62% (+4 testing)" or "iOS #2364+ 30%, #2242+ 67%".
@@ -196,8 +194,6 @@ pub struct UsageBuilds {
     pub testing: Vec<UsageBuild>,
     /// Disclosure label for `testing`, e.g. "4 builds (#2367–#2477) · 10% combined"; empty when none.
     pub testing_summary: String,
-    /// Combined `builds_day` share of `testing` ("10%"); empty when 0 readers on `builds_day`.
-    pub testing_share: String,
     /// Minor builds sitting between `builds[0]` and `builds.last()` on `builds_day`; empty/0 when none.
     pub between: String,
     pub between_count: usize,
@@ -448,6 +444,7 @@ pub struct UsageData {
     /// Readers in a calendar week and month, once any client reports them.
     pub period_tiles: Vec<UsageTile>,
     pub withheld_periods: Vec<UsageWithheld>,
+    pub period_partial_note: String,
     pub period_note: String,
     /// The highest daily count the chart is scaled to.
     pub max: i64,
@@ -456,7 +453,6 @@ pub struct UsageData {
     pub chart: Vec<UsageBar>,
     pub default_readout_index: usize,
     pub has_liturgy: bool,
-    pub show_sunday_wash: bool,
     pub sunday_washes: Vec<(String, String)>,
     pub milestones: Vec<UsageMilestone>,
     pub ticks: Vec<UsageTick>,
@@ -565,7 +561,7 @@ const H_RX: f64 = 118.0;
 const H_RY: f64 = 104.0;
 const H_NRY: f64 = 24.0;
 const H_U0: f64 = 7.2;
-const H_LMAX: f64 = 32.0;
+const H_LMAX: f64 = 34.0;
 
 fn whole(n: f64) -> String {
     if n > 0.0 && n < 0.5 { "<1".into() } else { format!("{}", n.round() as i64) }
@@ -699,9 +695,9 @@ fn scale(max: i64) -> (i64, i64) {
     }
 }
 
-/// Escapes `</` inside embedded JSON script blocks so no string can close the `<script>` tag.
+/// Escapes `<` inside embedded JSON script blocks so no string can close `<script>` or open `<!--`.
 fn safe_script_json(raw: String) -> String {
-    raw.replace("</", "<\\/")
+    raw.replace('<', "\\u003c")
 }
 
 /// Builds a proportional woven ribbon strip using Hamilton largest-remainder rounding when
@@ -782,13 +778,13 @@ pub fn usage_data(
 
     summary(&mut d, &all);
     periods(&mut d, &all, &year);
-    chart(&mut d, &all, window, corrections.released, &year);
+    chart(&mut d, &all, window, corrections.released);
     d.rhythm = liturgical_rhythm(&all, window, &d.chart);
     d.clients = clients(&all, window, corrections.released, &year);
     breakdowns(&mut d, &all, window, &year);
     habits(&mut d, &all, window);
     build_horologium(&mut d, window);
-    build_pastoral_and_platforms(&mut d, window, corrections.released);
+    build_pastoral_and_platforms(&mut d, window);
     (d.builds_day, d.builds) = builds(&all, &year);
     build_release_summary(&mut d, window);
 
@@ -830,9 +826,15 @@ fn enrich_table_rows(window: &[UsageDay]) -> Vec<UsageDay> {
             row.hour_heat[h] = (share * 100.0).round() as u8;
         }
         // Day-by-day is newest first: visual upward continuity connects to the chronologically
-        // *later* day (`bound_next`), suppressed on row 0 (Today) so it never bleeds into thead.
-        row.rail_up = idx > 0 && row.liturgy.bound_next;
-        row.rail_down = idx + 1 < window.len() && row.liturgy.bound_prev;
+        // *later* day (`bound_next`), suppressed on row 0 (Today), across the `TABLE_ROWS` table
+        // split, and whenever either day lacks a liturgical rail color.
+        let has_color = !row.liturgy.rail_color.is_empty();
+        row.rail_up = has_color && idx > 0 && idx != TABLE_ROWS && !window[idx - 1].liturgy.rail_color.is_empty() && row.liturgy.bound_next;
+        row.rail_down = has_color
+            && idx + 1 < window.len()
+            && idx + 1 != TABLE_ROWS
+            && !window[idx + 1].liturgy.rail_color.is_empty()
+            && row.liturgy.bound_prev;
     }
     out
 }
@@ -1059,7 +1061,9 @@ fn periods(d: &mut UsageData, all: &[UsageDay], year: &str) {
         d.period_tiles.push(tile);
     }
     if partial {
-        d.period_note = "A figure with a share beside it counts only the readers whose browser or app reports it, so it runs low.".into();
+        d.period_partial_note =
+            "A figure with a share beside it counts only the readers whose browser or app reports it, so it runs low.".into();
+        d.period_note = d.period_partial_note.clone();
     }
     if !withheld.is_empty() {
         for (_, heading, (said, of)) in &withheld {
@@ -1086,7 +1090,7 @@ fn periods(d: &mut UsageData, all: &[UsageDay], year: &str) {
 }
 
 /// The daily bars, their scale, liturgical overlays, release milestones, and trailing average.
-fn chart(d: &mut UsageData, all: &[UsageDay], window: &[UsageDay], released: &[(&str, &str, &str)], year: &str) {
+fn chart(d: &mut UsageData, all: &[UsageDay], window: &[UsageDay], released: &[(&str, &str, &str)]) {
     let peak = window.iter().filter(|r| !r.excluded).map(|r| r.users).max().unwrap_or(0);
     d.max = peak;
     d.empty = window.iter().all(|r| r.users == 0);
@@ -1130,7 +1134,7 @@ fn chart(d: &mut UsageData, all: &[UsageDay], window: &[UsageDay], released: &[(
             .join(" ");
     }
 
-    d.show_sunday_wash = n <= 35;
+    let show_sunday_wash = n <= 35;
     d.has_liturgy = window.iter().any(|r| !r.liturgy.color.is_empty());
 
     for i in (0..n).rev() {
@@ -1157,7 +1161,7 @@ fn chart(d: &mut UsageData, all: &[UsageDay], window: &[UsageDay], released: &[(
         let cx = (bar_idx as f64 + 0.5) * width;
         let cx_pct = 100.0 * cx / 720.0;
         let is_sunday = row.weekday == "Sun";
-        if d.show_sunday_wash && is_sunday {
+        if show_sunday_wash && is_sunday {
             d.sunday_washes.push((format_float(x_left), format_float(width)));
         }
 
@@ -1223,7 +1227,6 @@ fn chart(d: &mut UsageData, all: &[UsageDay], window: &[UsageDay], released: &[(
 
     // Dates beneath the axis: first day, each month's first (clear of both ends), and Today.
     let at = |i: usize| 100.0 * ((n - 1 - i) as f64 + 0.5) / n as f64;
-    let _ = year;
     d.dates.push(UsageTick {
         at: format_float(at(n - 1)),
         label: window[n - 1].label.clone(),
@@ -1269,8 +1272,12 @@ fn liturgical_rhythm(all: &[UsageDay], window: &[UsageDay], bars: &[UsageBar]) -
         let last_comp = comp.first().map(|r| r.label.as_str()).unwrap_or("");
         let avg_u = (comp.iter().map(|r| r.users).sum::<i64>() as f64 / comp.len() as f64).round() as i64;
         let mut sentences = Vec::new();
-        // Name any 1cl or 2cl feast inside the completed week.
-        if let Some(feast_day) = comp.iter().find(|r| matches!(r.liturgy.rank.as_str(), "1cl" | "2cl") && !r.liturgy.feast.is_empty()) {
+        // Prefer a 1st-class feast over a 2nd-class feast inside the completed week.
+        let feast_day = comp
+            .iter()
+            .find(|r| r.liturgy.rank == "1cl" && !r.liturgy.feast.is_empty())
+            .or_else(|| comp.iter().find(|r| r.liturgy.rank == "2cl" && !r.liturgy.feast.is_empty()));
+        if let Some(feast_day) = feast_day {
             sentences.push(format!(
                 "{} ({}) drew {} readers against a {}/day weekly pace.",
                 feast_day.liturgy.feast, feast_day.weekday, feast_day.users, avg_u
@@ -1305,7 +1312,11 @@ fn liturgical_rhythm(all: &[UsageDay], window: &[UsageDay], bars: &[UsageBar]) -
             }
         }
         out.has_content = true;
-        out.compact_kicker = format!("Liturgical note · {first_comp} – {last_comp}");
+        out.compact_kicker = if first_comp == last_comp {
+            format!("Liturgical note · {first_comp}")
+        } else {
+            format!("Liturgical note · {first_comp} – {last_comp}")
+        };
         out.compact_note = sentences.join(" ");
         return out;
     }
@@ -1320,6 +1331,8 @@ fn liturgical_rhythm(all: &[UsageDay], window: &[UsageDay], bars: &[UsageBar]) -
     let mut total_wks = 0usize;
     let mut mid_dip_wks = 0usize;
     let mut comp_rise_wks = 0usize;
+    let mut paired_sun: Vec<&UsageDay> = Vec::new();
+    let mut paired_wk: Vec<&UsageDay> = Vec::new();
     for wdays in by_week.values() {
         let Some(sun) = wdays.iter().copied().find(|r| r.weekday == "Sun" && r.users > 0) else { continue };
         let wk: Vec<&UsageDay> = wdays.iter().copied().filter(|r| r.weekday != "Sun" && r.weekday != "Sat").collect();
@@ -1328,6 +1341,8 @@ fn liturgical_rhythm(all: &[UsageDay], window: &[UsageDay], bars: &[UsageBar]) -
             continue;
         }
         total_wks += 1;
+        paired_sun.push(sun);
+        paired_wk.extend(wk.iter().copied());
         let sun_mid = (sun.hours[2] + sun.hours[3] + sun.hours[4]) as f64 / (3.0 * sun.users as f64);
         let wk_mid = wk.iter().map(|r| r.hours[2] + r.hours[3] + r.hours[4]).sum::<i64>() as f64 / (3.0 * wk_u as f64);
         if sun_mid < wk_mid {
@@ -1340,23 +1355,19 @@ fn liturgical_rhythm(all: &[UsageDay], window: &[UsageDay], bars: &[UsageBar]) -
         }
     }
     if total_wks >= 2 {
-        // Recent 4-week clean shares for display (so older low-traffic weeks don't distort %).
-        let rec: Vec<&UsageDay> = comp.iter().copied().take(28).collect();
-        let rec_sun: Vec<&UsageDay> = rec.iter().copied().filter(|r| r.weekday == "Sun").collect();
-        let rec_wk: Vec<&UsageDay> = rec.iter().copied().filter(|r| r.weekday != "Sun" && r.weekday != "Sat").collect();
-        let s_u: i64 = rec_sun.iter().map(|r| r.users).sum();
-        let w_u: i64 = rec_wk.iter().map(|r| r.users).sum();
+        let s_u: i64 = paired_sun.iter().map(|r| r.users).sum();
+        let w_u: i64 = paired_wk.iter().map(|r| r.users).sum();
         if s_u > 0 && w_u > 0 {
-            let s_mid = pct_int(rec_sun.iter().map(|r| r.hours[2] + r.hours[3] + r.hours[4]).sum(), 3 * s_u);
-            let w_mid = pct_int(rec_wk.iter().map(|r| r.hours[2] + r.hours[3] + r.hours[4]).sum(), 3 * w_u);
-            let s_com = pct_int(rec_sun.iter().map(|r| r.hours[6]).sum(), s_u);
-            let w_com = pct_int(rec_wk.iter().map(|r| r.hours[6]).sum(), w_u);
-            let mid_phrase = if mid_dip_wks * 2 >= total_wks {
+            let s_mid = pct_int(paired_sun.iter().map(|r| r.hours[2] + r.hours[3] + r.hours[4]).sum(), 3 * s_u);
+            let w_mid = pct_int(paired_wk.iter().map(|r| r.hours[2] + r.hours[3] + r.hours[4]).sum(), 3 * w_u);
+            let s_com = pct_int(paired_sun.iter().map(|r| r.hours[6]).sum(), s_u);
+            let w_com = pct_int(paired_wk.iter().map(|r| r.hours[6]).sum(), w_u);
+            let mid_phrase = if mid_dip_wks * 2 > total_wks && s_mid < w_mid {
                 format!("Midday Little Hours (T · S · N) dipped on {mid_dip_wks} of {total_wks} Sundays ({s_mid}% vs. {w_mid}% weekdays)")
             } else {
                 format!("Midday Little Hours averaged {s_mid}% on Sundays vs. {w_mid}% on weekdays")
             };
-            let com_phrase = if comp_rise_wks * 2 >= total_wks {
+            let com_phrase = if comp_rise_wks * 2 > total_wks && s_com > w_com {
                 format!("while Compline rose on {comp_rise_wks} of {total_wks} Sundays ({s_com}% vs. {w_com}%).")
             } else {
                 format!("and Compline averaged {s_com}% on Sundays vs. {w_com}% on weekdays.")
@@ -1440,7 +1451,7 @@ fn liturgical_rhythm(all: &[UsageDay], window: &[UsageDay], bars: &[UsageBar]) -
             let launch_surge = day_has_split && new_share > base_med_new_share + 0.15;
             let reach_z = (r_day.users as f64 - base_med_u) / (r_day.users as f64 + base_med_u).sqrt();
 
-            let sig1 = !launch_surge && depth_lift >= 1.35 && hours_sum >= 60 && ret_lift >= 0.95;
+            let sig1 = !launch_surge && base_med_d >= 0.1 && depth_lift >= 1.35 && hours_sum >= 60 && ret_lift >= 0.95;
             let sig2 = has_split
                 && !launch_surge
                 && reach_lift >= 1.15
@@ -1546,7 +1557,7 @@ fn clients(all: &[UsageDay], window: &[UsageDay], released: &[(&str, &str, &str)
             } else {
                 name.to_string()
             };
-            let since_note = if !since.is_empty() && win_comp.iter().any(|r| r.day.as_str() < since) {
+            let since_note = if !since.is_empty() && !display_name.contains(", since ") && win_comp.iter().any(|r| r.day.as_str() < since) {
                 format!("since {}", date_label(since, year))
             } else {
                 String::new()
@@ -1562,7 +1573,6 @@ fn clients(all: &[UsageDay], window: &[UsageDay], released: &[(&str, &str, &str)
         .collect();
 
     let peak = rows.iter().map(|r| r.4.max(r.6.map_or(0.0, |b| b.0))).fold(0.0, f64::max).max(1.0);
-    let period_peak = rows.iter().map(|r| r.8).max().unwrap_or(0).max(1);
     let new_pcts = hamilton_pct(&rows.iter().map(|r| r.10).collect::<Vec<_>>());
     let share_pcts = hamilton_pct(&rows.iter().map(|r| r.8).collect::<Vec<_>>());
 
@@ -1581,7 +1591,7 @@ fn clients(all: &[UsageDay], window: &[UsageDay], released: &[(&str, &str, &str)
                 } else {
                     small_share(period_sum, period_client_total)
                 },
-                period_width: format_float((100.0 * period_sum as f64 / period_peak as f64).round()),
+                period_width: if period_client_total >= FEW { share_pcts[idx].to_string() } else { String::new() },
                 now: whole(now),
                 before: bef.map_or(String::new(), |(b, _)| whole(b)),
                 direction,
@@ -1813,13 +1823,11 @@ fn builds(all: &[UsageDay], year: &str) -> (String, Vec<UsageBuilds>) {
 
             Some(UsageBuilds {
                 name: name.to_string(),
-                short_name: short_name.to_string(),
                 readers: of,
                 summary,
                 builds: fleet,
                 testing,
                 testing_summary,
-                testing_share,
                 between: if between_readers > 0 { share(between_readers) } else { String::new() },
                 between_count: between_items.len(),
                 earlier: if earlier_readers > 0 { share(earlier_readers) } else { String::new() },
@@ -2023,7 +2031,8 @@ fn habits(d: &mut UsageData, all: &[UsageDay], window: &[UsageDay]) {
 
     // Structured Faithfulness & Roots ribbons + New-reader filament.
     if told > 0 {
-        let past_week = pct_int(tenure[1] + tenure[2], told);
+        let t_pcts = hamilton_pct(&[tenure[0], tenure[1], tenure[2]]);
+        let past_week = t_pcts[1] + t_pcts[2];
         let stat = if told >= FEW { format!("{past_week}% past first week · {told} visits") } else { format!("{told} visits") };
         if let Some(r) = make_ribbon(
             "Reader tenure",
@@ -2035,7 +2044,8 @@ fn habits(d: &mut UsageData, all: &[UsageDay], window: &[UsageDay]) {
         }
     }
     if back > 0 {
-        let kept4 = pct_int(weeks[2] + weeks[3], back);
+        let w_pcts = hamilton_pct(&[weeks[0], weeks[1], weeks[2], weeks[3]]);
+        let kept4 = w_pcts[2] + w_pcts[3];
         let stat = if back >= FEW { format!("{kept4}% kept 4+ days · {back} returning") } else { format!("{back} returning") };
         if let Some(r) = make_ribbon(
             "Days prayed the week before",
@@ -2258,9 +2268,13 @@ fn build_horologium(d: &mut UsageData, window: &[UsageDay]) {
         let contrast = if little_rep >= FEW && major_rep >= FEW {
             let l_prayed = pct_int(sum("prayed:terce") + sum("prayed:sext") + sum("prayed:none"), little_rep);
             let m_prayed = pct_int(sum("prayed:lauds") + sum("prayed:vespers"), major_rep);
-            format!(
-                " Fewer open the Little Hours ({l_range}), yet {l_prayed}% pray them to the end (vs. {m_prayed}% for Lauds & Vespers); Lauds’ clock window closes at 7 am."
-            )
+            if l_prayed > m_prayed && l_max < stops[0].open_pct.min(stops[5].open_pct) {
+                format!(
+                    " Fewer open the Little Hours ({l_range}), yet {l_prayed}% pray them to the end (vs. {m_prayed}% for Lauds & Vespers); Lauds’ clock window closes at 7 am."
+                )
+            } else {
+                " At its time follows the reader’s own clock; Prayed marks an hour read unhurriedly to its end.".into()
+            }
         } else {
             " At its time follows the reader’s own clock; Prayed marks an hour read unhurriedly to its end.".into()
         };
@@ -2291,28 +2305,25 @@ fn build_horologium(d: &mut UsageData, window: &[UsageDay]) {
 }
 
 /// Builds the Liturgical Practice, Platforms, and Display ribbons/filaments from the window.
-fn build_pastoral_and_platforms(d: &mut UsageData, window: &[UsageDay], _released: &[(&str, &str, &str)]) {
+fn build_pastoral_and_platforms(d: &mut UsageData, window: &[UsageDay]) {
     let comp: Vec<&UsageDay> = window.iter().skip(1).filter(|r| !r.excluded).collect();
     let scope: Vec<&UsageDay> = if !comp.is_empty() { comp } else { window.iter().filter(|r| !r.excluded).collect() };
     let sum = |k: &str| scope.iter().map(|r| dim(r, k)).sum::<i64>();
-    let day_n = scope.len().max(1) as f64;
 
     // Liturgical practice
     let (priv_c, deac_c, prst_c) = (sum("prayer-form:private"), sum("prayer-form:deacon"), sum("prayer-form:priest"));
     let forms = priv_c + deac_c + prst_c;
     if forms > 0 {
         let clerical = deac_c + prst_c;
+        let p_pcts = hamilton_pct(&[priv_c, prst_c, deac_c]);
+        let clerical_pct = p_pcts[1] + p_pcts[2];
         let rec7: Vec<&UsageDay> = scope.iter().copied().take(7).collect();
         let r7_n = rec7.len().max(1) as f64;
         let r7_prst = whole(rec7.iter().map(|r| dim(r, "prayer-form:priest")).sum::<i64>() as f64 / r7_n);
         let r7_deac = whole(rec7.iter().map(|r| dim(r, "prayer-form:deacon")).sum::<i64>() as f64 / r7_n);
         let note =
             if clerical > 0 { format!("~{r7_prst} Priest & ~{r7_deac} Deacon daily hour-visits (recent pace)") } else { String::new() };
-        let stat = if forms >= FEW {
-            format!("{} clerical · {forms} hour-visits", percent(clerical, forms))
-        } else {
-            format!("{forms} hour-visits")
-        };
+        let stat = if forms >= FEW { format!("{clerical_pct}% clerical · {forms} hour-visits") } else { format!("{forms} hour-visits") };
         d.prayer_form_ribbon = make_ribbon(
             "Prayer form",
             stat,
@@ -2362,21 +2373,26 @@ fn build_pastoral_and_platforms(d: &mut UsageData, window: &[UsageDay], _release
     let (c_ios, c_and, c_pwa, c_web) = (sum("client:ios"), sum("client:android"), sum("client:pwa"), sum("client:browser"));
     let c_tot_all = c_ios + c_and + c_pwa + c_web;
     if c_tot_all > 0 {
-        let installed = c_ios + c_and + c_pwa;
-        let inst_pct = pct_int(installed, c_tot_all);
-        let web_pct = 100 - inst_pct;
+        let c_pcts = hamilton_pct(&[c_ios, c_and, c_pwa, c_web]);
+        let inst_pct = c_pcts[0] + c_pcts[1] + c_pcts[2];
+        let web_pct = c_pcts[3];
         let first_l = scope.last().map(|r| r.label.as_str()).unwrap_or("");
         let last_l = scope.first().map(|r| r.label.as_str()).unwrap_or("");
-        d.clients_sub = format!("{first_l} – {last_l} · {inst_pct}% in installed apps vs. {web_pct}% browser");
+        let span_lbl = if first_l == last_l { first_l.to_string() } else { format!("{first_l} – {last_l}") };
+        d.clients_sub = if c_tot_all >= FEW {
+            format!("{span_lbl} · {inst_pct}% in installed apps vs. {web_pct}% browser")
+        } else {
+            format!("{span_lbl} · {c_tot_all} daily visits")
+        };
         d.installed_ribbon = make_ribbon(
             "Installed apps vs. browser",
-            format!("{inst_pct}% installed"),
+            if c_tot_all >= FEW { format!("{inst_pct}% installed") } else { format!("{c_tot_all} visits") },
             String::new(),
             &[("iOS", c_ios, "ink-1"), ("Android", c_and, "ink-3"), ("PWA", c_pwa, "ink-2"), ("Browser", c_web, "ink-4")],
         );
         let nc_web = sum("new-client:browser");
         let nc_all = nc_web + sum("new-client:pwa") + sum("new-client:android") + sum("new-client:ios");
-        if nc_all >= FEW {
+        if nc_all >= FEW && c_tot_all >= FEW {
             d.clients_funnel_note = format!(
                 "Browser tabs bring {} of new readers while installed apps hold {inst_pct}% of daily visits. A reader who moves from the browser to an app is new there, and one fewer here.",
                 percent(nc_web, nc_all)
@@ -2390,7 +2406,8 @@ fn build_pastoral_and_platforms(d: &mut UsageData, window: &[UsageDay], _release
     let (nave, apse) = (sum("appearance:nave"), sum("appearance:apse"));
     let ap_tot = nave + apse;
     if ap_tot > 0 {
-        let stat = if ap_tot >= FEW { format!("{} Apse · {ap_tot} reports", percent(apse, ap_tot)) } else { format!("{ap_tot} reports") };
+        let ap_pcts = hamilton_pct(&[apse, nave]);
+        let stat = if ap_tot >= FEW { format!("{}% Apse · {ap_tot} reports", ap_pcts[0]) } else { format!("{ap_tot} reports") };
         if let Some(r) = make_ribbon("Appearance", stat, String::new(), &[("Apse (dark)", apse, "ink-1"), ("Nave (light)", nave, "ink-2")])
         {
             d.display_ribbons.push(r);
@@ -2399,6 +2416,7 @@ fn build_pastoral_and_platforms(d: &mut UsageData, window: &[UsageDay], _release
     let (desk, mob) = (sum("screen:desktop"), sum("screen:mobile"));
     let sc_tot = desk + mob;
     if sc_tot > 0 {
+        let sc_pcts = hamilton_pct(&[mob, desk]);
         let web_readers = c_web + c_pwa;
         let note = if web_readers >= FEW && desk > 0 {
             format!(
@@ -2406,10 +2424,9 @@ fn build_pastoral_and_platforms(d: &mut UsageData, window: &[UsageDay], _release
                 percent(desk.min(web_readers), web_readers)
             )
         } else {
-            let _ = day_n;
             "Native apps always report mobile.".into()
         };
-        let stat = if sc_tot >= FEW { format!("{} mobile · {sc_tot} reports", percent(mob, sc_tot)) } else { format!("{sc_tot} reports") };
+        let stat = if sc_tot >= FEW { format!("{}% mobile · {sc_tot} reports", sc_pcts[0]) } else { format!("{sc_tot} reports") };
         if let Some(r) = make_ribbon("Screen", stat, note, &[("Phone or tablet", mob, "ink-1"), ("Desktop", desk, "ink-4")]) {
             d.display_ribbons.push(r);
         }
@@ -3338,6 +3355,119 @@ mod tests {
         assert!(d.rhythm.has_content);
         assert_eq!(d.rhythm.observances.len(), 1, "only All Souls qualifies; launch surge rejected: {:?}", d.rhythm.observances);
         assert_eq!(d.rhythm.observances[0].feast, "All Souls’ Day");
+    }
+
+    #[test]
+    fn safe_script_json_escapes_script_and_comment_closers() {
+        let escaped = safe_script_json(r#"{"a":"</script><!--"}"#.into());
+        assert_eq!(escaped, r#"{"a":"\u003c/script>\u003c!--"}"#);
+        assert!(!escaped.contains('<'));
+    }
+
+    #[test]
+    fn enrich_table_rows_caps_octave_rails_at_fold_boundary() {
+        let mut rows = days(10, &[10; 18]);
+        for row in &mut rows {
+            row.liturgy = UsageLiturgy {
+                feast: "Octave".into(),
+                color: "white".into(),
+                rail_color: "white".into(),
+                bound_prev: true,
+                bound_next: true,
+                ..UsageLiturgy::default()
+            };
+        }
+        // Clear rail color on row 4 so neighbors 3 and 5 must not bind into an uncolored row.
+        rows[4].liturgy.rail_color.clear();
+        let enriched = enrich_table_rows(&rows);
+        assert!(!enriched[0].rail_up, "Today must not extend rail upward into thead");
+        assert!(enriched[0].rail_down);
+        assert!(enriched[1].rail_up);
+        assert!(!enriched[3].rail_down, "must not bind downward into uncolored row");
+        assert!(!enriched[4].rail_up && !enriched[4].rail_down);
+        assert!(!enriched[5].rail_up, "must not bind upward into uncolored row");
+        assert!(!enriched[TABLE_ROWS - 1].rail_down, "last row before fold must cap downward rail");
+        assert!(!enriched[TABLE_ROWS].rail_up, "first row inside fold must cap upward rail");
+        assert!(!enriched[enriched.len() - 1].rail_down, "final row must cap downward rail");
+    }
+
+    #[test]
+    fn liturgical_rhythm_rejects_crawl_aftershock_and_checks_strict_sunday_majority() {
+        // 30 days ending Sunday 2026-11-15: 4 full Mon–Sun weeks (Oct 19..Nov 15), plus Today = Nov 16.
+        let start = Date::new(2026, 11, 16);
+        let build_weeks = |dip_weeks: usize| -> Vec<UsageDay> {
+            (0..31)
+                .map(|i| {
+                    let dt = start.add_days(-i);
+                    let iso = presentation::date_slug(dt);
+                    let wd = dt.weekday().number(); // 0=Sun..6=Sat
+                    let wk_idx = ((i - 1).max(0) / 7) as usize;
+                    let mut r = with(
+                        UsageDay { day: iso.clone(), users: 40, hours: [12, 8, 8, 8, 8, 12, 10], ordo: 6, ..UsageDay::default() },
+                        &[("visit:first", 6), ("visit:returning", 34)],
+                    );
+                    r.liturgy = UsageLiturgy { feast: "Feria".into(), color: "green".into(), ..UsageLiturgy::default() };
+                    if wd == 0 && i > 0 {
+                        r.liturgy =
+                            UsageLiturgy { feast: "Sunday".into(), color: "green".into(), rank: "2cl".into(), ..UsageLiturgy::default() };
+                        if wk_idx < dip_weeks {
+                            r.hours = [12, 8, 4, 4, 4, 12, 16]; // midday 10% < 20% weekdays; Compline 40% > 25%
+                        } else {
+                            r.hours = [12, 8, 10, 10, 10, 12, 8]; // midday 25% > 20%; Compline 20% < 25%
+                        }
+                    }
+                    r
+                })
+                .collect()
+        };
+
+        // 2 of 4 weeks is a tie (not a strict majority): must use neutral "averaged" copy.
+        let d_tie = data(build_weeks(2), 30, "2026-09-01");
+        assert!(d_tie.rhythm.sunday_copy.contains("averaged"), "2/4 tie should not claim dipped: {}", d_tie.rhythm.sunday_copy);
+        assert!(!d_tie.rhythm.sunday_copy.contains("dipped on 2 of 4"), "{}", d_tie.rhythm.sunday_copy);
+
+        // 3 of 4 weeks is a strict majority with matching aggregate direction (14% vs 20% midday, 35% vs 25% Compline).
+        let mut rows_maj = build_weeks(3);
+        // Add a high-depth feast on 2026-11-02 right next to an excluded crawl on 2026-11-04 (2d apart -> rejected by ±3d guard).
+        for r in &mut rows_maj {
+            if r.day == "2026-11-02" {
+                r.liturgy = UsageLiturgy {
+                    feast: "Commemoration of All the Faithful Departed".into(),
+                    color: "black".into(),
+                    rank: "d".into(),
+                    ..UsageLiturgy::default()
+                };
+                r.hours = [24, 15, 11, 12, 12, 20, 16];
+            }
+        }
+        let corr = Corrections { test_days: &[("2026-11-04", "crawl")], released: &[] };
+        let d_maj = usage_data(rows_maj, 30, Some("2026-09-01"), &DIMENSIONS, &corr);
+        assert!(
+            d_maj.rhythm.sunday_copy.contains("dipped on 3 of 4 Sundays") && d_maj.rhythm.sunday_copy.contains("rose on 3 of 4 Sundays"),
+            "{}",
+            d_maj.rhythm.sunday_copy
+        );
+        assert!(
+            d_maj.rhythm.observances.iter().all(|o| o.day != "2026-11-02"),
+            "±3d crawl-aftershock guard should suppress Nov 2 beside Nov 4 crawl: {:?}",
+            d_maj.rhythm.observances
+        );
+    }
+
+    #[test]
+    fn builds_on_first_day_today_only_populates_main_table() {
+        let rows = vec![with(row("2026-10-06", 5), &[("client:android", 5), ("build:android:101", 5)])];
+        let d = data(rows, 7, "2026-10-06");
+        assert_eq!(d.builds.len(), 1);
+        let app = &d.builds[0];
+        assert!(app.testing.is_empty());
+        assert_eq!(app.builds.len(), 1);
+        assert_eq!(app.builds[0].build, 101);
+        assert!(app.builds[0].today_only);
+        assert_eq!((app.builds[0].exact.as_str(), app.builds[0].now.as_str()), ("", ""));
+        assert_eq!(app.summary, "Android #101 (today)");
+        let html = crate::Pages::new(|name| crate::links::static_url(name, "test")).unwrap().usage(&d).unwrap();
+        assert!(html.contains("Android #101 (today)") && html.contains("usage-today-pill") && html.contains("not yet"), "{html}");
     }
 
     #[test]

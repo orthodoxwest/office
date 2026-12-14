@@ -1304,4 +1304,24 @@ mod tests {
             assert!(parse_event(&format!("{scope} prayer-form:priest")).unwrap().dimensions.is_empty(), "form counted without an office");
         }
     }
+
+    #[test]
+    fn attach_liturgy_spans_year_and_leap_day_boundaries() {
+        let cache = crate::cache::YearCache::new(calendar::CalendarData::load(&tools::fs::FsData::new("../../data")).unwrap());
+        let mut rows = vec![
+            UsageDay { day: "2026-01-01".into(), ..UsageDay::default() },
+            UsageDay { day: "2025-12-31".into(), ..UsageDay::default() },
+            UsageDay { day: "2024-03-01".into(), ..UsageDay::default() },
+            UsageDay { day: "2024-02-29".into(), ..UsageDay::default() },
+            UsageDay { day: "1800-01-01".into(), ..UsageDay::default() },
+        ];
+        attach_liturgy(&mut rows, &cache);
+        assert_eq!(rows[0].liturgy.feast, "Circumcision of Our Lord");
+        assert_eq!(rows[0].liturgy.color, "white");
+        assert!(rows[0].liturgy.bound_prev && rows[1].liturgy.bound_next, "Nativity octave binds across New Year");
+        assert!(!rows[1].liturgy.feast.is_empty() && !rows[1].liturgy.rail_color.is_empty());
+        assert!(!rows[2].liturgy.feast.is_empty() && !rows[2].liturgy.color.is_empty());
+        assert!(!rows[3].liturgy.feast.is_empty() && !rows[3].liturgy.color.is_empty());
+        assert!(rows[4].liturgy.feast.is_empty() && rows[4].liturgy.color.is_empty(), "out-of-range year stays blank");
+    }
 }
