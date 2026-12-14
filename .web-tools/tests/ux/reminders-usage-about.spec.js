@@ -183,6 +183,15 @@ test("quiet mobile controls retain full thumb targets", async ({ page }) => {
         ".reminder-help > summary",
       ],
     ],
+    [
+      "/admin/usage?days=30",
+      [
+        ".usage-window a",
+        ".usage-horo-stop",
+        ".usage-hour-row",
+        ".usage-over-time > summary",
+      ],
+    ],
   ]) {
     await openDatedPage(page, path);
     for (const selector of selectors) {
@@ -233,6 +242,18 @@ for (const { name, path, theme, knownViolations } of [
     name: "About in the Nave theme",
     path: "/about",
     theme: "light",
+    knownViolations: [],
+  },
+  {
+    name: "Usage in the Nave theme",
+    path: "/admin/usage?days=30",
+    theme: "light",
+    knownViolations: [],
+  },
+  {
+    name: "Usage in the Apse theme",
+    path: "/admin/usage?days=30",
+    theme: "dark",
     knownViolations: [],
   },
 ]) {
@@ -341,6 +362,55 @@ test("the usage report keeps its explorer shut until it is used", async ({ page 
   await tab.click();
   await expect(explorer).toHaveAttribute("open", "");
   await expect(page.locator("#usage-measure input[value=share]")).toBeChecked();
+});
+
+test("the usage report Horologium, Chronicle pin, and daily row details work interactively", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/admin/usage?days=30");
+
+  // Horologium keyboard navigation across stops updates the active hour and in-dome readout.
+  const horo = page.locator("#usage-horologium");
+  await expect(horo).toHaveAttribute("data-active", "lauds");
+  const laudsStop = page.locator('.usage-horo-stop[data-hour="lauds"]');
+  await laudsStop.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(horo).toHaveAttribute("data-active", "prime");
+  await expect(page.locator("#usage-horo-readout")).toContainText("Prime");
+  await page.keyboard.press("End");
+  await expect(horo).toHaveAttribute("data-active", "matins");
+  await expect(page.locator("#usage-horo-readout")).toContainText("Matins");
+
+  // Chronicle SVG click pins a day and Unpin clears the pin strip.
+  const chart = page.locator("#usage-chronicle-svg");
+  await chart.click();
+  const pinActions = page.locator("#usage-chronicle-pin-actions");
+  await expect(pinActions).toBeVisible();
+  await pinActions.getByRole("button", { name: "Unpin" }).click();
+  await expect(pinActions).toBeHidden();
+
+  // Tapping a date row at 390px reveals its feast & Ordo detail without overflowing the viewport.
+  const firstToggle = page.locator(".usage-days tbody .usage-day-toggle").first();
+  await expect(firstToggle).toHaveAttribute("aria-expanded", "false");
+  await firstToggle.click();
+  await expect(firstToggle).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator(".usage-days tbody tr.usage-day-detail")).toBeVisible();
+  const [scroll, client] = await page.locator(".usage-days").first().evaluate(
+    table => [table.parentElement.scrollWidth, table.parentElement.clientWidth]
+  );
+  expect(scroll).toBeLessThanOrEqual(client);
+  await firstToggle.click();
+  await expect(firstToggle).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator(".usage-days tbody tr.usage-day-detail")).toHaveCount(0);
+
+  // Explorer series swatches toggle individual lines and Show all restores them.
+  const explorer = page.locator(".usage-over-time");
+  await explorer.locator("> summary").click();
+  const firstSwatch = page.locator("#usage-explore-legend .usage-series-btn").first();
+  await expect(firstSwatch).toHaveAttribute("aria-pressed", "true");
+  await firstSwatch.click();
+  await expect(firstSwatch).toHaveAttribute("aria-pressed", "false");
+  await page.locator("#usage-explore-legend").getByRole("button", { name: "Show all" }).click();
+  await expect(firstSwatch).toHaveAttribute("aria-pressed", "true");
 });
 
 test("the dated archive is freely readable but never counted", async ({ page }) => {

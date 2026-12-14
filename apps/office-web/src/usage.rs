@@ -606,8 +606,45 @@ fn event_at(
     with_usage_headers(resp)
 }
 
+/// Attaches plain liturgical metadata (feast name, color, rank, and canonical bound-octave rail)
+/// to each reporting day from the shared calendar cache, keeping `render-html` independent of the
+/// office engine. Years outside the offered range stay blank.
+fn attach_liturgy(rows: &mut [UsageDay], cache: &crate::cache::YearCache) {
+    let mut years = Vec::new();
+    for r in rows.iter() {
+        if let Some(d) = Date::parse(&r.day)
+            && !years.contains(&d.year())
+        {
+            years.push(d.year());
+        }
+    }
+    let cached: Vec<(i32, std::sync::Arc<crate::cache::YearEntry>)> =
+        years.into_iter().filter_map(|y| cache.get(y).ok().map(|e| (y, e))).collect();
+    for r in rows.iter_mut() {
+        let Some(date) = Date::parse(&r.day) else { continue };
+        let Some((_, entry)) = cached.iter().find(|(y, _)| *y == date.year()) else { continue };
+        let idx = date.ordinal().saturating_sub(1) as usize;
+        let (Some(day), Some(rail)) = (entry.days.get(idx), entry.rails.get(idx)) else { continue };
+        r.liturgy = render_html::usage::UsageLiturgy {
+            feast: presentation::day_name(&day.cal),
+            color: day.cal.color.as_str().into(),
+            rank: day.cal.celebration.as_ref().map_or(String::new(), |c| c.rank.abbrev().into()),
+            rail_color: rail.color.as_str().into(),
+            rail_inset: rail.inset.map_or(String::new(), |c| c.as_str().into()),
+            bound_prev: rail.above,
+            bound_next: rail.below,
+        };
+    }
+}
+
 /// `GET /admin/usage`: the daily report.
-pub fn handle_dashboard(store: Option<&Store>, pages: &render_html::Pages, method: &Method, query: &Query) -> Response<Body> {
+pub fn handle_dashboard(
+    store: Option<&Store>,
+    cache: &crate::cache::YearCache,
+    pages: &render_html::Pages,
+    method: &Method,
+    query: &Query,
+) -> Response<Body> {
     if method != Method::GET && method != Method::HEAD {
         let mut resp = with_usage_headers(http_error("Method not allowed", StatusCode::METHOD_NOT_ALLOWED));
         set(&mut resp, header::ALLOW, "GET, HEAD");
@@ -623,9 +660,10 @@ pub fn handle_dashboard(store: Option<&Store>, pages: &render_html::Pages, metho
         }
     }
     let lookback = days as usize + render_html::usage::LOOKBACK;
-    let (Ok(rows), Ok(since)) = (store.daily(jiff::Timestamp::now(), lookback), store.first_day()) else {
+    let (Ok(mut rows), Ok(since)) = (store.daily(jiff::Timestamp::now(), lookback), store.first_day()) else {
         return with_usage_headers(http_error("Usage temporarily unavailable", StatusCode::SERVICE_UNAVAILABLE));
     };
+    attach_liturgy(&mut rows, cache);
     let data = render_html::usage::usage_data(rows, days, since.as_deref(), &DIMENSIONS, &CORRECTIONS);
     let Ok(body) = pages.usage(&data) else {
         return with_usage_headers(http_error("Unable to render usage", StatusCode::INTERNAL_SERVER_ERROR));
