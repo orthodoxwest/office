@@ -1643,6 +1643,69 @@ fn advent_ember_wednesday_takes_the_office_from_the_conception_octave() {
     }
 }
 
+/// Monastic Diurnal p. 172: the Great Antiphons are said entire before and
+/// after Magnificat, even when the psalms have only their antiphons' openings.
+#[test]
+fn great_antiphons_are_doubled_independently_of_the_psalms() {
+    let (days, moveable) = year(2026);
+    for d in [17, 18, 19, 22, 23] {
+        let date = Date::new(2026, 12, d);
+        let day = &days[date.ordinal() as usize - 1];
+        let key = format!("seasonal/advent/magnificat-antiphon-december-{d}");
+        let feria = d != 19; // I Vespers of Advent IV on the 19th.
+        for form in [PrayerForm::Private, PrayerForm::Deacon, PrayerForm::Priest] {
+            let hour = engine().compose_hour("vespers", day, &moveable, form).unwrap();
+            let elements: Vec<_> = hour.sections.iter().flat_map(|s| &s.elements).collect();
+            let mag = elements.iter().position(|e| e.source_ref == "canticles/magnificat").unwrap();
+            let antiphons: Vec<_> = elements.iter().enumerate().filter(|(_, e)| e.slot_ref == "magnificat-antiphon").collect();
+            assert_eq!(antiphons.len(), 2, "{date} {form:?}");
+            assert!(antiphons[0].0 < mag && mag < antiphons[1].0, "{date} {form:?}");
+            for (_, ant) in antiphons {
+                assert_eq!(ant.source_ref, key, "{date} {form:?}");
+                assert!(!ant.announce, "{date} {form:?}");
+                assert_eq!(ant.display_text(), engine().texts.get(&key), "{date} {form:?}");
+            }
+
+            let openings: Vec<_> =
+                elements.windows(2).filter(|w| w[0].kind == ElementType::Antiphon && w[1].kind == ElementType::Psalm).collect();
+            assert!(!openings.is_empty(), "{date} {form:?}");
+            for pair in openings {
+                assert_eq!(pair[0].announce, feria, "{date} {form:?}");
+                assert_eq!(pair[0].display_text() != pair[0].text, feria, "{date} {form:?}");
+            }
+            let trace = hour.decisions.iter().find(|d| d.rule == "antiphon:doubling").unwrap();
+            assert_eq!(trace.outcome, if feria { "mixed" } else { "doubled" }, "{date} {form:?}");
+            if feria {
+                let detail = trace.detail.as_deref().unwrap();
+                assert!(detail.contains("Psalm antiphons announced") && detail.contains("Great O antiphon doubled"));
+            }
+        }
+    }
+}
+
+/// Monastic Diurnal p. 172: on a feast the Great Antiphon is said once,
+/// in the commemoration of Advent after the feast's collect.
+#[test]
+fn st_thomas_vespers_keep_the_great_antiphon_in_the_commemoration() {
+    let (days, moveable) = year(2026);
+    for d in [20, 21] {
+        let date = Date::new(2026, 12, d);
+        let day = &days[date.ordinal() as usize - 1];
+        let key = format!("seasonal/advent/magnificat-antiphon-december-{d}");
+        for form in [PrayerForm::Private, PrayerForm::Deacon, PrayerForm::Priest] {
+            let hour = engine().compose_hour("vespers", day, &moveable, form).unwrap();
+            let elements: Vec<_> = hour.sections.iter().flat_map(|s| &s.elements).collect();
+            let collect = elements.iter().position(|e| e.source_ref == "proper/st-thomas-apostle/collect").unwrap();
+            let great: Vec<_> = elements.iter().enumerate().filter(|(_, e)| e.source_ref == key).collect();
+            assert_eq!(great.len(), 1, "{date} {form:?}");
+            let (index, ant) = great[0];
+            assert!(index > collect && ant.is_commemoration && !ant.announce, "{date} {form:?}");
+            assert_eq!(ant.slot_ref, "commemoration-antiphon", "{date} {form:?}");
+            assert_eq!(ant.display_text(), engine().texts.get(&key), "{date} {form:?}");
+        }
+    }
+}
+
 #[test]
 fn final_antiphons_turn_at_the_diurnals_hours() {
     // Diurnal pp. 153-155; 2026 ordo pp. 18, 22, 53, 69 (#649). Each Final

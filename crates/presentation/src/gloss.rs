@@ -362,16 +362,16 @@ pub const GREAT_O_EMMANUEL_GLOSS: Gloss = Gloss {
 /// `source_ref` (`seasonal/advent/magnificat-antiphon-december-17..23`), so ordinary antiphons
 /// beginning with “O” (such as *O Virgin of Virgins* on 18 December) remain untouched.
 pub fn great_antiphon_gloss(source_ref: &str) -> Option<&'static Gloss> {
-    match source_ref {
-        "seasonal/advent/magnificat-antiphon-december-17" => Some(&GREAT_O_SAPIENTIA_GLOSS),
-        "seasonal/advent/magnificat-antiphon-december-18" => Some(&GREAT_O_ADONAI_GLOSS),
-        "seasonal/advent/magnificat-antiphon-december-19" => Some(&GREAT_O_RADIX_GLOSS),
-        "seasonal/advent/magnificat-antiphon-december-20" => Some(&GREAT_O_CLAVIS_GLOSS),
-        "seasonal/advent/magnificat-antiphon-december-21" => Some(&GREAT_O_ORIENS_GLOSS),
-        "seasonal/advent/magnificat-antiphon-december-22" => Some(&GREAT_O_REX_GLOSS),
-        "seasonal/advent/magnificat-antiphon-december-23" => Some(&GREAT_O_EMMANUEL_GLOSS),
-        _ => None,
-    }
+    use liturgy::GreatAntiphon;
+    Some(match GreatAntiphon::from_source_ref(source_ref)? {
+        GreatAntiphon::Sapientia => &GREAT_O_SAPIENTIA_GLOSS,
+        GreatAntiphon::Adonai => &GREAT_O_ADONAI_GLOSS,
+        GreatAntiphon::RadixJesse => &GREAT_O_RADIX_GLOSS,
+        GreatAntiphon::ClavisDavid => &GREAT_O_CLAVIS_GLOSS,
+        GreatAntiphon::Oriens => &GREAT_O_ORIENS_GLOSS,
+        GreatAntiphon::RexGentium => &GREAT_O_REX_GLOSS,
+        GreatAntiphon::Emmanuel => &GREAT_O_EMMANUEL_GLOSS,
+    })
 }
 
 pub const ADVENT_GLOSS: Gloss = Gloss::plain(
