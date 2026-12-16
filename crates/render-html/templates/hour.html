@@ -313,7 +313,7 @@
       if (!line) return false;
       var r = line.getBoundingClientRect();
       window.scrollTo(0, window.scrollY + r.top + into * r.height - edge());
-      return true;
+      return line;
     }
     function forget() {
       try {
@@ -339,13 +339,48 @@
         // The prayed watch (app.js, deferred) takes up the reading kept with the place.
         if (Number.isFinite(kept.cursor) && Number.isFinite(kept.read)) window.officePlaceReading = { cursor: Number(kept.cursor), read: Number(kept.read) };
         var settle = function () {
-          if (root.hasAttribute("data-place-settling")) open(kept);
+          if (root.hasAttribute("data-place-settling")) placed = open(kept);
+        };
+        // Keep the stroke outside the prayer's grid, including its verse numbers and
+        // drop caps. A long paragraph can begin well above the hairline.
+        var stroke = document.createElement("span");
+        stroke.className = "place-stroke";
+        stroke.setAttribute("aria-hidden", "true");
+        var position = function () {
+          var r = placed.getBoundingClientRect();
+          var top = Math.max(r.top, edge());
+          // "All:" hangs into this margin. Mark it just above its ink.
+          var centre = placed.querySelector(".sigil-all") ? 2 : 15;
+          stroke.style.left = content.getBoundingClientRect().left + "px";
+          stroke.style.top = window.scrollY + Math.min(top + centre, Math.max(top + 2, r.bottom - 2)) + "px";
         };
         var settled = function () {
+          if (!root.hasAttribute("data-place-settling")) return;
           root.removeAttribute("data-place-settling");
           if (watch) watch.disconnect();
           hands.forEach(function (type) { window.removeEventListener(type, settled, true); });
+          if (!placed || !shown(placed)) return;
+          position();
+          document.body.appendChild(stroke);
+          window.addEventListener("resize", position);
         };
+        // A scroll event also fires for open() itself. Listen for the reader's intent
+        // instead, even if it comes before the last font or score settles.
+        var intents = ["touchstart", "touchmove", "wheel", "keydown", "pagehide"];
+        var resume = function (e) {
+          if (e.type === "keydown" && !["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) return;
+          placed = null;
+          settled();
+          intents.forEach(function (type) { window.removeEventListener(type, resume, true); });
+          window.removeEventListener("resize", position);
+          if (!stroke.isConnected || e.type === "pagehide" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            stroke.remove();
+          } else {
+            stroke.addEventListener("animationend", function () { stroke.remove(); }, { once: true });
+            stroke.classList.add("is-leaving");
+          }
+        };
+        intents.forEach(function (type) { window.addEventListener(type, resume, { capture: true, passive: true }); });
         hands.forEach(function (type) { window.addEventListener(type, settled, { capture: true, passive: true }); });
         if (watch) watch.observe(content);
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
