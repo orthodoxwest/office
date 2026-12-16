@@ -328,36 +328,6 @@
   unicode-range: U+2720;
 }
 
-/* Custom properties accept even unknown functions. Guard the typed image sets
-   so older browsers keep the plain URLs for both backgrounds and masks. */
-:root {
-  --texture-gild: url("gild.png");
-  --texture-leaf: url("leaf.png");
-  --texture-pigment: url("pigment.png");
-  --texture-plaster-panel: url("plaster-panel.jpg");
-  --texture-plaster-soft: url("plaster-soft.jpg");
-  --texture-plaster-wide-soft: url("plaster-wide-soft.jpg");
-  --texture-plaster-wide: url("plaster-wide.jpg");
-  --texture-plaster: url("plaster.jpg");
-  --texture-sky-wash: url("sky-wash.jpg");
-  --texture-tablet: url("tablet.png");
-}
-
-@supports (background-image: image-set(url("#") type("image/webp"))) {
-  :root {
-    --texture-gild: image-set(url("gild.webp") type("image/webp"), url("gild.png") type("image/png"));
-    --texture-leaf: image-set(url("leaf.webp") type("image/webp"), url("leaf.png") type("image/png"));
-    --texture-pigment: image-set(url("pigment.webp") type("image/webp"), url("pigment.png") type("image/png"));
-    --texture-plaster-panel: image-set(url("plaster-panel.webp") type("image/webp"), url("plaster-panel.jpg") type("image/jpeg"));
-    --texture-plaster-soft: image-set(url("plaster-soft.webp") type("image/webp"), url("plaster-soft.jpg") type("image/jpeg"));
-    --texture-plaster-wide-soft: image-set(url("plaster-wide-soft.webp") type("image/webp"), url("plaster-wide-soft.jpg") type("image/jpeg"));
-    --texture-plaster-wide: image-set(url("plaster-wide.webp") type("image/webp"), url("plaster-wide.jpg") type("image/jpeg"));
-    --texture-plaster: image-set(url("plaster.webp") type("image/webp"), url("plaster.jpg") type("image/jpeg"));
-    --texture-sky-wash: image-set(url("sky-wash.webp") type("image/webp"), url("sky-wash.jpg") type("image/jpeg"));
-    --texture-tablet: image-set(url("tablet.webp") type("image/webp"), url("tablet.png") type("image/png"));
-  }
-}
-
 /* Light theme: the nave — rose-tinted plaster, stained oak, gold leaf.
    Dark theme (below): the apse night sky — cooler blue lime wash with gold. */
 :root {
@@ -486,6 +456,36 @@
   --page-gutter: 1.5rem;
   --touch-target: max(2.75rem, 44px);
   --verse-gutter: 1.8rem;
+}
+
+/* Custom properties accept even unknown functions. Guard the typed image sets
+   so older browsers keep the plain URLs for both backgrounds and masks. */
+:root {
+  --texture-gild: url("gild.png");
+  --texture-leaf: url("leaf.png");
+  --texture-pigment: url("pigment.png");
+  --texture-plaster-panel: url("plaster-panel.jpg");
+  --texture-plaster-soft: url("plaster-soft.jpg");
+  --texture-plaster-wide-soft: url("plaster-wide-soft.jpg");
+  --texture-plaster-wide: url("plaster-wide.jpg");
+  --texture-plaster: url("plaster.jpg");
+  --texture-sky-wash: url("sky-wash.jpg");
+  --texture-tablet: url("tablet.png");
+}
+
+@supports (background-image: image-set(url("#") type("image/webp"))) {
+  :root {
+    --texture-gild: image-set(url("gild.webp") type("image/webp"), url("gild.png") type("image/png"));
+    --texture-leaf: image-set(url("leaf.webp") type("image/webp"), url("leaf.png") type("image/png"));
+    --texture-pigment: image-set(url("pigment.webp") type("image/webp"), url("pigment.png") type("image/png"));
+    --texture-plaster-panel: image-set(url("plaster-panel.webp") type("image/webp"), url("plaster-panel.jpg") type("image/jpeg"));
+    --texture-plaster-soft: image-set(url("plaster-soft.webp") type("image/webp"), url("plaster-soft.jpg") type("image/jpeg"));
+    --texture-plaster-wide-soft: image-set(url("plaster-wide-soft.webp") type("image/webp"), url("plaster-wide-soft.jpg") type("image/jpeg"));
+    --texture-plaster-wide: image-set(url("plaster-wide.webp") type("image/webp"), url("plaster-wide.jpg") type("image/jpeg"));
+    --texture-plaster: image-set(url("plaster.webp") type("image/webp"), url("plaster.jpg") type("image/jpeg"));
+    --texture-sky-wash: image-set(url("sky-wash.webp") type("image/webp"), url("sky-wash.jpg") type("image/jpeg"));
+    --texture-tablet: image-set(url("tablet.webp") type("image/webp"), url("tablet.png") type("image/png"));
+  }
 }
 
 :root[data-theme="light"] {
