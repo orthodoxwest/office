@@ -13,8 +13,13 @@ Prime on the preceding day; try `/prime/2026-09-07` with the setting on. Terse
 early-layer notices with no later claim are kept without an exact chronology
 (proposed answer to #476, awaiting confirmation). May 29 (Eleutherius at Arce),
 July 5 (Philomena at San Severino) and July 29 (Seraphina at Mamia) stay held:
-the place is no ancient see or cannot be identified. December 8, 15 and 25 await
+the place is no ancient see or cannot be identified. December 8 and 15 await
 clergy review of their announcements. Held days keep the rubric.
+
+At Prime on December 24, the December 25 entry opens with the full Christmas
+Proclamation, including the printed chronology (1916 Roman Martyrology,
+Introduction and July–December, p. 55, Fr Jason's December 16, 2026 ruling
+on #477, 3a A). The usual eligibility rules apply to the notices that follow.
 
 Leap years follow the source's bissextile rule (January–June, p. 15), as the
 calendar does for the feasts: February 24 reads `02-24-bissextile`, and
@@ -83,5 +88,4 @@ dates and order; retained wording is not edited.
    runtime.
 
 A full year also needs any further moveable-feast announcements (checked
-against the current ordo), the special Christmas announcement, and reviewed
-December 8 wording.
+against the current ordo) and reviewed wording for December 8 and 15.

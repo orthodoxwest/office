@@ -651,6 +651,35 @@ fn alexander_and_raphael_follow_the_roman_leap_shift() {
     }
 }
 
+/// Roman Martyrology (1916), July–December, p. 55. The Christmas proclamation
+/// opens the December 25 reading at Prime on December 24 (#477, 3a A).
+#[test]
+fn christmas_eve_prime_reads_the_proclamation_only_with_martyrology_enabled() {
+    for y in [2026, 2028] {
+        let (days, moveable) = year(y);
+        let eve = &days[Date::new(y, 12, 24).ordinal() as usize - 1];
+        let options = crate::ComposeOptions { martyrology: true, ..Default::default() };
+        let prime = engine().compose_hour_with_options("prime", eve, &moveable, &options).unwrap();
+        let reading = prime
+            .sections
+            .iter()
+            .flat_map(|s| &s.elements)
+            .find(|e| e.kind == ElementType::Reading && e.source_ref == "ordinary/martyrology/12-25")
+            .expect("December 25 Martyrology reading");
+        assert!(reading.text.starts_with("In the year, from the creation of the world"));
+        assert!(reading.text.contains("five thousand, one hundred and ninety-nine"));
+        assert!(reading.text.contains("The Nativity of our Lord Jesus Christ, according to the flesh."));
+        assert!(reading.text.contains("St. Anastasia"));
+        assert!(reading.text.contains("St. Eugenia"));
+        assert!(reading.text.contains("At Nicomedia, many thousand martyrs"));
+        assert!(!reading.text.contains("Peter Nolasco"));
+
+        let plain = engine().compose_hour("prime", eve, &moveable, PrayerForm::Private).unwrap();
+        assert!(!crate::prime::reads_martyrology(&plain));
+        assert!(plain.sections.iter().flat_map(|s| &s.elements).any(|e| e.source_ref == "ordinary/prime/martyrology-rubric"));
+    }
+}
+
 /// #475/#477: the Martyrology announces Holy Name and each vigil on the day
 /// the calendar keeps it, including Sunday anticipation and St Matthias's
 /// leap-year move, whether or not the vigil has an office that day.
