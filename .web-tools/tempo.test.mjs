@@ -77,7 +77,7 @@ const patterns = {
   swift: [
     localTime,
     /\.(?:easeInOut|easeIn|easeOut|linear|spring|smooth|bouncy|snappy)\s*\(/g,
-    /\bwithAnimation\s*\{|\b(?:withAnimation|animation)\(\s*\.(?:default|easeInOut|easeIn|easeOut|linear|spring|smooth|bouncy|snappy)\b/g,
+    /\b(?:withAnimation|animation)\((?:[^(){}]*[?:,]\s*|\s*)(?:Animation)?\.(?:default|easeInOut|easeIn|easeOut|linear|spring|smooth|bouncy|snappy|interactiveSpring|interpolatingSpring)\b|\bwithAnimation\s*(?:\(\s*\))?\s*\{/g,
     /\b(?:duration|delay|response|withDuration)\s*:\s*[\d.]/g,
     /\.(?:delay|milliseconds|seconds|nanoseconds)\(\s*[\d.]/g,
     /\bBeat\s*\(/g,
@@ -125,6 +125,8 @@ test("raw timings fail even across lines", () => {
     ["example.js", "el.animate(frames, {\n duration: 90 });"],
     ["example.js", "el.animate(frames, 120)"],
     ["Example.swift", "withAnimation(.easeIn(\n duration: 0.18)) {}"],
+    ["Example.swift", "withAnimation(reduceMotion ? nil : .default)"],
+    ["Example.swift", ".animation(still ? nil : .easeInOut, value: x)"],
     ["Example.swift", "Animation.timingCurve(0, 0, 1, 1, duration: 0.2)"],
     ["Example.kt", "tween<Float>(\n 180, delayMillis = 60)"],
     ["Example.kt", "delay(250)"],
