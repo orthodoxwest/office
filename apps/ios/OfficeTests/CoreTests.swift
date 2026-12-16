@@ -747,7 +747,27 @@ final class PlaceTests: XCTestCase {
         XCTAssertEqual(place.restoredRow(in: Array(ids.dropLast())), first)
     }
 
-    func testAReplacementStartsAtTheFirstLineOrClosedHeading() {
+    func testAPostureCueKeepsTheGloriaPatriOfTheSamePsalmAtSext() throws {
+        let core = try Office.core.get()
+        func psalmody(_ form: String) throws -> (ids: [String], gloria: Int) {
+            let view = try core.compose(hour: "sext", year: 2026, month: 1, day: 13, form: form)
+            let section = try XCTUnwrap(view.sections.first { $0.blocks.contains { $0.kind == .verse } })
+            let blocks = section.blocks
+            let gloria = try XCTUnwrap(blocks.indices.filter { blocks[$0].kind == .gloriaPatri }.dropFirst().first)
+            var counts: [String: Int] = [:]
+            return (blocks.map { hourBlockID($0, section: "\(section.label)#0", counts: &counts) }, gloria)
+        }
+        let before = try psalmody("private")
+        let after = try psalmody("priest")
+        let row = before.ids[before.gloria]
+        let replacement = after.ids[after.gloria]
+        XCTAssertFalse(row.contains("Bow."))
+        XCTAssertTrue(replacement.contains("Bow."))
+        let place = HourPlace(page: "2026-01-13 sext", row: row, anchor: 0.2, at: 1000, index: before.gloria)
+        XCTAssertEqual(place.restoredRow(in: after.ids), replacement)
+    }
+
+    func testAnOlderPlaceWithoutAnIndexUsesTheFirstLineOrClosedHeading() {
         let place = HourPlace(page: "2026-03-15 prime", row: "Before#0|prayer||Old words#0", anchor: 0.2, at: 1000)
         let heading = "toggle Before#0"
         let first = "Before#0|rubric||New words#0"

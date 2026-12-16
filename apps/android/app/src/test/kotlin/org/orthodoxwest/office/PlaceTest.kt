@@ -141,7 +141,19 @@ class PlaceTest {
     }
 
     @Test
-    fun missingWordsStartTheSectionAndAClosedSectionUsesItsHeading() {
+    fun aPostureCueKeepsTheGloriaPatriOfTheSamePsalmAtSext() {
+        val before = rows(Office.core.compose("sext", 2026, 1, 13, "private"))
+        val after = rows(Office.core.compose("sext", 2026, 1, 13, "priest"))
+        // The Gloria Patri after the second psalm gains a bow.
+        fun gloria(rows: HourRows) = rows.keys.filter { "|GLORIA_PATRI|" in it }[1]
+        val saved = gloria(before)
+        val replacement = gloria(after)
+        assertTrue("Bow." !in saved && "Bow." in replacement)
+        assertEquals(replacement to 0, restored(before, after, saved))
+    }
+
+    @Test
+    fun missingWordsStayInTheSectionAndAClosedSectionUsesItsHeading() {
         val view = Office.core.compose("prime", 2026, 9, 7, "private")
         val before = rows(view)
         val section = before.sections.first()

@@ -212,6 +212,14 @@ private func sectionKeys(_ sections: [SectionView]) -> [String] {
     }
 }
 
+/// Include posture cues so a form change that reflows a line also changes its id.
+func hourBlockID(_ block: BlockView, section: String, counts: inout [String: Int]) -> String {
+    let make = "\(section)|\(block.kind)|\(block.marker)|\(block.runs.map(\.text).joined())"
+    let n = counts[make, default: 0]
+    counts[make] = n + 1
+    return "\(make)#\(n)"
+}
+
 /**
  * Where the reader was when the prayer form or the Martyrology changed, as the web's prayer form
  * notes it (leader.js): the office's rows then on screen, top-most first, each with the anchor
@@ -241,17 +249,17 @@ struct HourPlace: Codable {
     /// The prayed watch's reading then (`PrayedReading`); absent from a place kept before it was carried.
     var cursor: Double?
     var read: Double?
-    /// A last resort if the whole section disappears. Older places have only the row id.
+    /// Locate the nearest line if the words change. Older places have only the row id.
     var index: Int?
 
-    /// As the web's standIn, match the same occurrence of the words in this section's new
-    /// form, then its first line (or its heading if closed). Only an exact match keeps the anchor.
+    /// Hold the reader's place like officeHoldPlace in leader.js. Only an exact row keeps its
+    /// anchor. Try the same words, then the nearest line in the section or its closed heading.
     func restoredRow(in ids: [String]) -> String? {
         guard !ids.isEmpty else { return nil }
         if ids.contains(row) { return row }
         let section = row.hasPrefix("toggle ") ? String(row.dropFirst("toggle ".count)) : String(row.prefix { $0 != "|" })
-        let lines = ids.filter { $0.hasPrefix(section + "|") }
-        guard let first = lines.first else {
+        let spots = ids.indices.filter { ids[$0].hasPrefix(section + "|") }
+        guard let first = spots.first else {
             if ids.contains("toggle " + section) { return "toggle " + section }
             return index.map { ids[min(max(0, $0), ids.count - 1)] }
         }
@@ -262,10 +270,14 @@ struct HourPlace: Codable {
             return parts[3][..<end].split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
         }
         let said = words(row)
-        guard !said.isEmpty, let suffix = row.lastIndex(of: "#"),
-              let n = Int(row[row.index(after: suffix)...]), n >= 0 else { return first }
-        let same = lines.filter { words($0) == said }
-        return same.isEmpty ? first : same[min(n, same.count - 1)]
+        if !said.isEmpty, let suffix = row.lastIndex(of: "#"),
+           let n = Int(row[row.index(after: suffix)...]), n >= 0 {
+            let same = spots.filter { words(ids[$0]) == said }
+            if !same.isEmpty { return ids[same[min(n, same.count - 1)]] }
+        }
+        guard let index else { return ids[first] }
+        let i = max(0, index)
+        return ids[spots.min { abs($0 - i) < abs($1 - i) } ?? first]
     }
 
     /// The reading the hour's prayed watch takes up again at the place.
@@ -687,10 +699,8 @@ struct HourScreen: View {
                 // office's own (the web's `.elements > .section-heading`), the Hymn's and the
                 // Chapter's included, but the page's first.
                 let part = (heading || block.kind == .commemorationHeading) && !section.collapsible
-                let make = "\(key)|\(block.kind)|\(block.marker)|\(block.runs.map(\.text).joined())"
-                let n = made[make, default: 0]
-                made[make] = n + 1
-                out.append(.block(BlockAt(section: i, block: j), block, id: "\(make)#\(n)", space: space, cross: part && !out.isEmpty))
+                let id = hourBlockID(block, section: key, counts: &made)
+                out.append(.block(BlockAt(section: i, block: j), block, id: id, space: space, cross: part && !out.isEmpty))
                 prev = block
             }
         }

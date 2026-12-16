@@ -85,6 +85,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.delay
 import java.time.LocalDate
 import java.util.WeakHashMap
+import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.sqrt
 import org.orthodoxwest.office.core.BlockKind
@@ -796,8 +797,8 @@ internal class HourRows(val sections: List<HourSection>, isOpen: (String, String
     }
 }
 
-/** As the web's standIn: keep the offset only for the very same row. Otherwise start at
- * the same words in the new form, the opening of the section, or its closed heading. */
+/** Hold the reader's place like officeHoldPlace in leader.js. Only an exact row keeps its
+ * offset. Try the same words, then the nearest line in the section or its closed heading. */
 internal fun readingPlace(keys: List<String>, key: String?, index: Int, offset: Int): Pair<Int, Int> {
     val nearest = index.coerceIn(0, maxOf(0, keys.lastIndex))
     if (key == null) return nearest to offset // An older visit saved only the index.
@@ -814,7 +815,7 @@ internal fun readingPlace(keys: List<String>, key: String?, index: Int, offset: 
     val said = words(key)
     val same = if (said.isNullOrEmpty()) emptyList() else lines.filter { words(keys[it]) == said }
     val nth = key.substringAfterLast('#').toIntOrNull() ?: 0
-    return (if (same.isEmpty()) lines.first() else same[nth.coerceIn(0, same.lastIndex)]) to 0
+    return (if (same.isEmpty()) lines.minBy { abs(it - index) } else same[nth.coerceIn(0, same.lastIndex)]) to 0
 }
 
 /**
