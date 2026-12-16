@@ -12951,8 +12951,9 @@ body.page-hour::before {
   --plaster-soft-image: var(--texture-plaster-soft);
 }
 
-/* Apse's pre-paint script in layout.html matches this crop and the hour
-   breakpoint below. Nave leaves the wall to CSS to spare text bandwidth. */
+/* Only Apse home preloads the wall, matching this crop in layout.html.
+   On inner pages even a low-priority preload of the faint wall can delay
+   the prayer text, so leave it to CSS. */
 @media (min-width: 1000px) and (orientation: landscape) {
   :root {
     --plaster-image: var(--texture-plaster-wide);
