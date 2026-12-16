@@ -5,12 +5,16 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.SaverScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.lifecycle.SavedStateHandle
 import androidx.test.core.app.ApplicationProvider
@@ -20,6 +24,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.orthodoxwest.office.core.HourView
 import org.orthodoxwest.office.core.PrayedReading
 import org.orthodoxwest.office.core.hourNames
 import org.orthodoxwest.office.core.reopensAtPlace
@@ -35,6 +40,133 @@ class PlaceTest {
 
     private val app: Application = ApplicationProvider.getApplicationContext()
     private val lent = LocalDate.of(2026, 3, 15)
+    private val keys = List(20) { "row $it" }
+
+    private fun rows(view: HourView) = HourRows(hourSections(view)) { _, _ -> true }
+
+    private fun restored(before: HourRows, after: HourRows, key: String): Pair<String, Int> {
+        val index = before.keys.indexOf(key)
+        assertTrue(index >= 0)
+        val saved = with(placeSaver({ 0L }, { true }, before.keys)) {
+            SaverScope { true }.save(LazyListState(index, 40))
+        }!!
+        val state = placeSaver({ 0L }, { true }, after.keys).restore(saved)!!
+        return after.keys[state.firstVisibleItemIndex] to state.firstVisibleItemScrollOffset
+    }
+
+    @Test
+    fun returningAfterAFormChangeKeepsTheWordsThatMovedAndTheirOffset() {
+        // The priest's longer confession moves the psalms at Compline.
+        val before = rows(Office.core.compose("compline", 2026, 3, 15, "private"))
+        val after = rows(Office.core.compose("compline", 2026, 3, 15, "priest"))
+        val moved = before.keys.first { "|VERSE|" in it }
+        assertTrue(before.keys.indexOf(moved) < after.keys.indexOf(moved))
+        assertEquals(moved to 40, restored(before, after, moved))
+        assertEquals(moved to 40, restored(after, before, moved))
+    }
+
+    @Test
+    fun aFormChosenInPlaceFindsTheReplacementBeforeTheNextMeasure() {
+        val original = Office.core.compose("vespers", 2026, 3, 15, "private")
+        val priest = Office.core.compose("vespers", 2026, 3, 15, "priest")
+        // The same passage with a different marker, and two extra lines before it.
+        val passage = original.sections.first { it.blocks.size > 5 && !it.collapsible }
+        val line = passage.blocks[4]
+        val replacement = passage.copy(blocks = passage.blocks.take(2) + passage.blocks.toMutableList().apply {
+            this[4] = line.copy(marker = "changed")
+        })
+        val before = original.copy(sections = listOf(passage) + original.sections)
+        val after = priest.copy(sections = listOf(replacement) + priest.sections)
+        var form by mutableStateOf("private")
+        var hour by mutableStateOf(before)
+        compose.setContent {
+            OfficeTheme(choice = ThemeChoice.NAVE) {
+                HourScreen(hour, lent, lent, hourNames(), form, {}, PaddingValues(), {}, { form = it }, { _, _ -> }, {})
+            }
+        }
+        compose.onNodeWithText("Prayer form", substring = true).performClick()
+        compose.onNodeWithText(PRAYER_FORMS.first { it.first == "priest" }.third).performClick()
+        compose.waitForIdle()
+        assertEquals("priest", form)
+        val list = compose.onNode(hasScrollToIndexAction())
+        fun position() = list.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value()
+        // The core returns asynchronously. The reader has moved on while waiting.
+        list.performScrollToIndex(7)
+        val old = position()
+        hour = after
+        compose.waitForIdle()
+        val moved = position()
+        list.performScrollToIndex(9)
+        assertTrue(moved > old)
+        assertEquals(position(), moved)
+    }
+
+    @Test
+    fun theMartyrologyMovesThePrayersAfterPrimeWithoutLosingThem() {
+        val off = rows(Office.core.compose("prime", 2026, 9, 7, "private", false, false))
+        val on = rows(Office.core.compose("prime", 2026, 9, 7, "private", true, false))
+        val after = off.keys.first { it.startsWith("toggle Prayers After") }
+        assertTrue(on.keys.indexOf(after) > off.keys.indexOf(after))
+        assertEquals(after to 40, restored(off, on, after))
+        assertEquals(after to 40, restored(on, off, after))
+    }
+
+    @Test
+    fun chantStandsInForTheSameStanzaAndBack() {
+        val said = rows(Office.core.compose("compline", 2026, 10, 7, "private", false, false))
+        val sung = rows(Office.core.compose("compline", 2026, 10, 7, "private", false, true))
+        val stanza = said.keys.first { "|STANZA|" in it && "To thee" in it }
+        val score = sung.keys.first { "|SCORE|" in it && "To thee" in it }
+        assertEquals(score to 0, restored(said, sung, stanza))
+        assertEquals(stanza to 0, restored(sung, said, score))
+    }
+
+    @Test
+    fun repeatedSectionsAndLinesHaveDistinctKeysAndWordSpans() {
+        val view = Office.core.compose("prime", 2026, 9, 7, "private")
+        val section = view.sections.first()
+        val line = section.blocks.first()
+        val twice = section.copy(blocks = listOf(line, line))
+        val before = rows(view.copy(sections = listOf(twice, twice)))
+        assertEquals(before.keys.size, before.keys.distinct().size)
+        assertEquals(4, before.spans.size)
+        val (first, second) = before.sections[1].blocks
+        assertTrue(first.endsWith("#0") && second.endsWith("#1"))
+        assertEquals(before.spans.getValue(first).second, before.spans.getValue(second).first, 0.0)
+        val other = line.copy(marker = "changed")
+        val after = rows(view.copy(sections = listOf(twice, twice.copy(blocks = listOf(other, other)))))
+        assertEquals(after.sections[1].blocks[1] to 0, restored(before, after, second))
+        val fewer = rows(view.copy(sections = listOf(twice, twice.copy(blocks = listOf(other)))))
+        assertEquals(fewer.sections[1].blocks[0] to 0, restored(before, fewer, second))
+    }
+
+    @Test
+    fun missingWordsStartTheSectionAndAClosedSectionUsesItsHeading() {
+        val view = Office.core.compose("prime", 2026, 9, 7, "private")
+        val before = rows(view)
+        val section = before.sections.first()
+        val line = section.blocks.last()
+        val trimmed = rows(view.copy(sections = listOf(view.sections.first().copy(blocks = view.sections.first().blocks.take(1)))))
+        assertEquals(section.blocks.first() to 0, restored(before, trimmed, line))
+        val saved = with(OpenHourSections) { SaverScope { true }.save(mutableStateMapOf(section.key to false)) }!!
+        val open = OpenHourSections.restore(saved)!!
+        val shifted = view.copy(sections = listOf(view.sections[1]) + view.sections)
+        val closed = HourRows(hourSections(shifted)) { key, _ -> open[key] ?: true }
+        assertEquals(section.toggle to 0, restored(before, closed, line))
+        assertTrue(line !in closed.spans)
+        assertTrue(OpenHourSections.restore(listOf(0, 1))!!.isEmpty())
+    }
+
+    @Test
+    fun oldIndicesAreBoundedAndMissingSectionsUseTheNearestPosition() {
+        val saver = placeSaver({ 0L }, { true }, keys)
+        val old = saver.restore(listOf(12L, 40L, 0L, 0L, 0L))!!
+        assertEquals(12, old.firstVisibleItemIndex)
+        assertEquals(40, old.firstVisibleItemScrollOffset)
+        assertEquals(keys.lastIndex, saver.restore(listOf(100L, 0L))!!.firstVisibleItemIndex)
+        assertEquals(0 to 0, readingPlace(emptyList(), "gone#0|rubric||Words#0", 2, 10))
+        assertEquals(10 to 0, readingPlace(keys, "gone#0|rubric||Words#0", 10, 40))
+    }
 
     @Test
     fun theWayBackIsRestored() {
@@ -94,7 +226,7 @@ class PlaceTest {
     fun anHourTakenAwayOpensAtItsPlaceOnlyWithinTheLimit() {
         val now = System.currentTimeMillis()
         fun reopened(leftAt: Long, prayed: Boolean = false): Int {
-            val saver = placeSaver(leftAt = { leftAt }, reopens = { at -> reopensAtPlace(prayed, (System.currentTimeMillis() - at) / 1000.0) })
+            val saver = placeSaver(leftAt = { leftAt }, reopens = { at -> reopensAtPlace(prayed, (System.currentTimeMillis() - at) / 1000.0) }, keys = keys)
             val saved = with(saver) { SaverScope { true }.save(LazyListState(12, 40)) }!!
             return saver.restore(saved)!!.firstVisibleItemIndex
         }
@@ -115,6 +247,7 @@ class PlaceTest {
         fun carried(leftAt: Long): PrayedReading? {
             var got: PrayedReading? = null
             val saver = placeSaver(
+                keys = keys,
                 leftAt = { leftAt },
                 reopens = { at -> reopensAtPlace(false, (System.currentTimeMillis() - at) / 1000.0) },
                 reading = { PrayedReading(640.0, 512.0) },
@@ -127,7 +260,7 @@ class PlaceTest {
         assertEquals(PrayedReading(640.0, 512.0), carried(now - 10 * 60_000L))
         assertEquals(PrayedReading(640.0, 512.0), carried(0L))
         assertEquals(null, carried(now - 46 * 60_000L))
-        val older = placeSaver({ 0L }, { true }).restore(listOf(12L, 40L, now - 60_000L))!!
+        val older = placeSaver({ 0L }, { true }, keys).restore(listOf(12L, 40L, now - 60_000L))!!
         assertEquals(12, older.firstVisibleItemIndex)
     }
 }

@@ -135,9 +135,15 @@ fun HourScreen(
     }
     val context = LocalContext.current
     // Saved with the scroll position: an opened section moves everything below it.
-    val open = rememberSaveable(view.hour, view.dateLabel, saver = OpenSections) {
-        mutableStateMapOf<Int, Boolean>().apply {
-            view.sections.forEachIndexed { i, s -> if (s.collapsible) put(i, SessionPrayers.opens(context, view.hour, s.label)) }
+    val sections = remember(view) { hourSections(view) }
+    val open = rememberSaveable(view.hour, view.dateLabel, saver = OpenHourSections) {
+        mutableStateMapOf<String, Boolean>().apply {
+            sections.forEach { if (it.collapsible) put(it.key, SessionPrayers.opens(context, view.hour, it.label)) }
+        }
+    }
+    val rows = remember(sections, open.toMap()) {
+        HourRows(sections) { key, label ->
+            open[key] ?: SessionPrayers.opens(context, view.hour, label)
         }
     }
     // The ribbon (the core's reopensAtPlace, as the web's office-place and the iOS app's scene
@@ -150,8 +156,9 @@ fun HourScreen(
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     // How far it has been prayed goes with the place, so a reopened hour can still earn its mark.
     val progress = remember(date, view.hour) { PrayedProgress() }
-    val ribbon = remember(date, view.hour) {
+    val ribbon = remember(date, view.hour, rows) {
         placeSaver(
+            keys = rows.keys,
             leftAt = {
                 val away = activity?.isChangingConfigurations != true && !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
                 if (away) System.currentTimeMillis() else 0L
@@ -164,6 +171,17 @@ fun HourScreen(
         )
     }
     val listState = rememberSaveable(view.hour, view.dateLabel, saver = ribbon) { LazyListState() }
+    // The new composition has arrived (including a choice made in HourTitle). Before the
+    // next measure the visible items still name the old rows, even if their indices moved.
+    DisposableEffect(view) {
+        val index = listState.firstVisibleItemIndex
+        val key = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == index }?.key as? String
+        if (key != null && rows.keys.getOrNull(index) != key) {
+            val (target, offset) = readingPlace(rows.keys, key, index, listState.firstVisibleItemScrollOffset)
+            listState.requestScrollToItem(target, offset)
+        }
+        onDispose {}
+    }
     FirstLightOnOpening { !view.bare && listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset == 0 }
     // The office below a section moves to make room only while the section opens or closes,
     // not when a new text size or prayer form sets it again.
@@ -179,16 +197,7 @@ fun HourScreen(
     }
     val placement = if (unfolding) tween<IntOffset>(if (opening) UNFOLD_MS else FOLD_MS, easing = FastOutSlowInEasing) else null
     val index = hours.indexOf(view.hour)
-    // Each shown block's words, from and to, for home's mark of the hours prayed.
-    val wordsOf = remember(view) { view.sections.map { s -> s.blocks.map { blockWords(it).toDouble() } } }
-    val shown = view.sections.indices.filter { !view.sections[it].collapsible || open[it] == true }
-    val spans = remember(wordsOf, shown) {
-        var at = 0.0
-        buildMap<Any, Pair<Double, Double>> {
-            shown.forEach { i -> wordsOf[i].forEachIndexed { j, w -> put("$i-$j", at to at + w); at += w } }
-        }
-    }
-    PrayedWatch(date, view.hour, listState, spans, spans.values.maxOfOrNull { it.second } ?: 0.0, end = "epilogue", state = progress)
+    PrayedWatch(date, view.hour, listState, rows.spans, rows.total, end = "epilogue", state = progress)
     // The cross under the last Amen takes its gold once the hour is marked and the cross stands
     // wholly on the screen; an hour ending bare (the core's `endBare`) takes none.
     val crossAt = with(LocalDensity.current) { EndCrossTop.roundToPx() to EndCrossSize.roundToPx() }
@@ -234,18 +243,19 @@ fun HourScreen(
             // Whether anything of the office stands above: its first part takes no cross.
             var begun = false
             view.sections.forEachIndexed { i, section ->
+                val sectionRows = sections[i]
                 if (section.collapsible) {
-                    val expanded = open[i] == true
+                    val expanded = sectionRows.key in rows.expanded
                     // A section's label stands as a part's heading does: a section's space above
                     // it, unless it opens the hour, and a bind's below.
                     val atTop = !begun
-                    item(key = "toggle-$i") {
+                    item(key = sectionRows.toggle) {
                         CompositionLocalProvider(LocalDensity provides prayer) { Row(
                             Modifier.animateItem(placementSpec = placement).measure().padding(horizontal = inset).padding(top = if (atTop) 0.dp else Space.SECTION.of(line), bottom = if (expanded) Space.BIND.of(line) else 0.dp).heightIn(min = 44.dp)
                                 .semantics { heading() }.tap {
                                     unfolding = true
                                     opening = !expanded
-                                    open[i] = !expanded
+                                    open[sectionRows.key] = !expanded
                                     SessionPrayers.choose(context, view.hour, section.label, !expanded)
                                 }.disclosed(expanded),
                             horizontalArrangement = Arrangement.Center,
@@ -280,7 +290,7 @@ fun HourScreen(
                     begun = true
                     afterClosed = false
                     afterOpen = false
-                    item(key = "$i-$j") {
+                    item(key = sectionRows.blocks[j]) {
                         val sectionGilding = if (view.bare || section.bare) bareGilding else gilding
                         CompositionLocalProvider(LocalDensity provides prayer, LocalOrnament provides sectionGilding) {
                             Block(block, Modifier.animateItem(fadeInSpec = UNFOLD_FADE, placementSpec = placement, fadeOutSpec = FOLD_FADE).measure().padding(horizontal = inset).padding(top = gap), column = columns[i to j], cross = cross)
@@ -739,6 +749,74 @@ private val EndingAir = 52.dp
 private val UNFOLD_FADE = tween<Float>(UNFOLD_MS - 60, delayMillis = 60, easing = LinearOutSlowInEasing)
 private val FOLD_FADE = tween<Float>(FOLD_MS / 2, easing = FastOutLinearInEasing)
 
+internal class HourSection(val key: String, val label: String, val collapsible: Boolean, val blocks: List<String>, val words: List<Double>) {
+    val toggle = "toggle $key"
+}
+
+/** Count like-labelled sections and identical blocks separately, as on iOS. Do the core's
+ * word counts once for each composition, even as the reader opens and closes sections. */
+internal fun hourSections(view: HourView): List<HourSection> {
+    fun MutableMap<String, Int>.unique(make: String): String {
+        val n = getOrDefault(make, 0)
+        put(make, n + 1)
+        return "$make#$n"
+    }
+    val labels = mutableMapOf<String, Int>()
+    return view.sections.map { section ->
+        val key = labels.unique(section.label)
+        val made = mutableMapOf<String, Int>()
+        val blocks = section.blocks.map { block ->
+            made.unique("$key|${block.kind}|${block.marker}|${block.runs.joinToString("") { it.text }}")
+        }
+        HourSection(key, section.label, section.collapsible, blocks, section.blocks.map { blockWords(it).toDouble() })
+    }
+}
+
+/** One order for the LazyColumn, the saved place and the prayed watch. */
+internal class HourRows(val sections: List<HourSection>, isOpen: (String, String) -> Boolean) {
+    val expanded = sections.filter { !it.collapsible || isOpen(it.key, it.label) }.mapTo(mutableSetOf()) { it.key }
+    val spans = mutableMapOf<Any, Pair<Double, Double>>()
+    var total = 0.0
+        private set
+    val keys = buildList {
+        add("band")
+        add("chrome")
+        add("title")
+        sections.forEach { section ->
+            if (section.collapsible) add(section.toggle)
+            if (section.key !in expanded) return@forEach
+            section.blocks.forEachIndexed { i, id ->
+                add(id)
+                val start = total
+                total += section.words[i]
+                spans[id] = start to total
+            }
+        }
+        add("epilogue")
+    }
+}
+
+/** As the web's standIn: keep the offset only for the very same row. Otherwise start at
+ * the same words in the new form, the opening of the section, or its closed heading. */
+internal fun readingPlace(keys: List<String>, key: String?, index: Int, offset: Int): Pair<Int, Int> {
+    val nearest = index.coerceIn(0, maxOf(0, keys.lastIndex))
+    if (key == null) return nearest to offset // An older visit saved only the index.
+    val exact = keys.indexOf(key)
+    if (exact >= 0) return exact to offset
+    val section = key.removePrefix("toggle ").substringBefore('|')
+    val lines = keys.indices.filter { keys[it].startsWith("$section|") }
+    if (lines.isEmpty()) {
+        val heading = keys.indexOf("toggle $section")
+        return (if (heading >= 0) heading else nearest) to 0
+    }
+    val spaces = Regex("\\s+")
+    fun words(id: String) = id.split('|', limit = 4).getOrNull(3)?.substringBeforeLast('#')?.trim()?.replace(spaces, " ")
+    val said = words(key)
+    val same = if (said.isNullOrEmpty()) emptyList() else lines.filter { words(keys[it]) == said }
+    val nth = key.substringAfterLast('#').toIntOrNull() ?: 0
+    return (if (same.isEmpty()) lines.first() else same[nth.coerceIn(0, same.lastIndex)]) to 0
+}
+
 /**
  * An hour's list state as its visit saves it: the place, when the app went into the background
  * with it (`leftAt`, 0 while in front), and the prayed watch's `reading` then. Restored from the
@@ -749,27 +827,41 @@ private val FOLD_FADE = tween<Float>(FOLD_MS / 2, easing = FastOutLinearInEasing
 internal fun placeSaver(
     leftAt: () -> Long,
     reopens: (Long) -> Boolean,
+    keys: List<String>,
     reading: () -> PrayedReading = { PrayedReading(0.0, 0.0) },
     carry: (PrayedReading) -> Unit = {},
-) = listSaver<LazyListState, Long>(
+) = listSaver<LazyListState, Any>(
     save = {
         val r = reading()
-        listOf(it.firstVisibleItemIndex.toLong(), it.firstVisibleItemScrollOffset.toLong(), leftAt(), r.cursor.toRawBits(), r.read.toRawBits())
+        val index = it.firstVisibleItemIndex
+        listOfNotNull(index.toLong(), it.firstVisibleItemScrollOffset.toLong(), leftAt(), r.cursor.toRawBits(), r.read.toRawBits(), keys.getOrNull(index))
     },
     restore = { saved ->
-        val at = saved.getOrElse(2) { 0L }
+        fun number(i: Int) = (saved.getOrNull(i) as? Number)?.toLong() ?: 0L
+        val at = number(2)
         if (at == 0L || reopens(at)) {
-            val cursor = Double.fromBits(saved.getOrElse(3) { 0L })
-            val read = Double.fromBits(saved.getOrElse(4) { 0L })
+            val cursor = Double.fromBits(number(3))
+            val read = Double.fromBits(number(4))
             if (cursor.isFinite() && read.isFinite()) carry(PrayedReading(maxOf(0.0, cursor), maxOf(0.0, read)))
-            LazyListState(saved[0].toInt(), saved[1].toInt())
+            val (index, offset) = readingPlace(keys, saved.getOrNull(5) as? String, number(0).toInt(), number(1).toInt())
+            LazyListState(index, offset)
         } else {
             LazyListState()
         }
     },
 )
 
-/** Which collapsible sections (or a feast page's hymns) are open, as saved state can hold it. */
+// Old visits stored section indices. For those, read the choices by label from SessionPrayers.
+internal val OpenHourSections = listSaver<SnapshotStateMap<String, Boolean>, Any>(
+    save = { m -> m.flatMap { (key, open) -> listOf(key, open) } },
+    restore = { saved ->
+        mutableStateMapOf<String, Boolean>().apply {
+            saved.chunked(2).forEach { (key, open) -> if (key is String && open is Boolean) put(key, open) }
+        }
+    },
+)
+
+/** Which hymns on a feast page are open. */
 internal val OpenSections = listSaver<SnapshotStateMap<Int, Boolean>, Int>(
     save = { m -> m.flatMap { (i, open) -> listOf(i, if (open) 1 else 0) } },
     restore = { l -> mutableStateMapOf<Int, Boolean>().apply { l.chunked(2).forEach { (i, open) -> put(i, open == 1) } } },
