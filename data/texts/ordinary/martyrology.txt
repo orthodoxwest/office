@@ -6393,8 +6393,8 @@ The Feast of the Most Holy Name of Jesus.
 # calendar keeps the vigil: a common vigil falling on Sunday is read on the
 # Saturday before, and St Matthias's moves to February 24 in leap years
 # (January-June, p. 14). Keys name the printed date. Only vigils the AWRV
-# calendar keeps are listed (none for St Thomas); Christmas Eve's awaits the
-# Christmas announcement review.
+# calendar keeps are listed (none for St Thomas); Christmas Eve's is still
+# held (#477).
 
 [vigil-01-05]
 # SOURCE: Roman Martyrology (1916), January-June, p. 2; announcement line
