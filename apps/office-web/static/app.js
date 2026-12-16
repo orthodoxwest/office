@@ -5895,6 +5895,8 @@ function plainClickOpensHere(e, link) {
 
     var currentSlug = horologium.getAttribute("data-active") || "none";
     var pinnedSlug = null;
+    var exploredStop = null;
+    var hoverPaused = false;
     var renderedAngle = (stopBySlug[currentSlug] || stopBySlug.compline).angle;
     var animId = null;
 
@@ -5974,9 +5976,10 @@ function plainClickOpensHere(e, link) {
       }
     }
 
-    function showStop(slug, isPreview) {
+    function showStop(slug, isPreview, returning) {
       var stop = stopBySlug[slug];
       if (!stop) return;
+      var changeHour = currentSlug !== slug;
       updateReadout(stop, isPreview);
 
       var targetAngle = stop.angle;
@@ -5994,6 +5997,10 @@ function plainClickOpensHere(e, link) {
       var startAngle = renderedAngle;
       var startTime = performance.now();
       var duration = Math.abs(targetAngle - startAngle) > 100 ? 620 : 420;
+      if (returning && changeHour) {
+        var readout = horologium.querySelector(".about-horologium-readout");
+        if (readout && readout.animate) readout.animate({ opacity: [0.45, 1] }, { duration: duration, easing: "ease-out" });
+      }
       function step(now) {
         var t = Math.min(1, (now - startTime) / duration);
         // Smooth cubic ease-out along the painted arc.
@@ -6024,7 +6031,7 @@ function plainClickOpensHere(e, link) {
     }
 
     horologium._syncNow = function (nowSlug) {
-      if (!pinnedSlug) showStop(nowSlug || "compline", false);
+      if (!pinnedSlug && !exploredStop) showStop(nowSlug || "compline", false);
     };
 
     // updateAboutNow() runs earlier in app.js and stamps the device's local
@@ -6037,10 +6044,14 @@ function plainClickOpensHere(e, link) {
 
     var suppressNextClick = false;
 
+    function previewHour(slug) {
+      if (!hoverPaused && !pinnedSlug && !exploredStop) showStop(slug, slug !== horologium.getAttribute("data-now"));
+    }
+
     stopButtons.forEach(function (btn, idx) {
       var slug = btn.getAttribute("data-hour");
-      btn.addEventListener("click", function () {
-        if (suppressNextClick) {
+      btn.addEventListener("click", function (e) {
+        if (suppressNextClick && e.detail !== 0) {
           suppressNextClick = false;
           return;
         }
@@ -6053,7 +6064,7 @@ function plainClickOpensHere(e, link) {
         }
       });
       btn.addEventListener("mouseenter", function () {
-        if (!pinnedSlug) showStop(slug, slug !== horologium.getAttribute("data-now"));
+        previewHour(slug);
       });
       btn.addEventListener("keydown", function (e) {
         var next = null;
@@ -6075,8 +6086,17 @@ function plainClickOpensHere(e, link) {
       var dragId = null;
       var dragStartX = 0;
       var dragStartY = 0;
-      var dragging = false;
-      var dragStop = null;
+      var releaseX, releaseY;
+
+      // Releasing capture can synthesize mouseenter over the stop under a still
+      // pointer. Resume even within that same stop, but only after real movement.
+      function resumeHover(e) {
+        if (e.clientX === releaseX && e.clientY === releaseY) return;
+        document.removeEventListener("pointermove", resumeHover);
+        hoverPaused = false;
+        var target = e.target.closest(".about-horologium-stop, .about-hour[data-hour]");
+        if (target && e.pointerType === "mouse") previewHour(target.getAttribute("data-hour"));
+      }
 
       function angleFromEvent(e) {
         var rect = stage.getBoundingClientRect();
@@ -6088,18 +6108,18 @@ function plainClickOpensHere(e, link) {
       }
 
       stage.addEventListener("pointerdown", function (e) {
+        if (exploredStop || (dragId !== null && !e.isPrimary)) return;
         if (e.button !== 0 && e.pointerType === "mouse") return;
         if (e.target.closest(".about-horologium-readout")) return;
+        suppressNextClick = false;
         dragId = e.pointerId;
         dragStartX = e.clientX;
         dragStartY = e.clientY;
-        dragging = false;
-        dragStop = null;
       });
 
       stage.addEventListener("pointermove", function (e) {
         if (e.pointerId !== dragId) return;
-        if (!dragging) {
+        if (!exploredStop) {
           var dx = e.clientX - dragStartX;
           var dy = e.clientY - dragStartY;
           if (Math.hypot(dx, dy) < 6) return;
@@ -6107,7 +6127,7 @@ function plainClickOpensHere(e, link) {
             dragId = null;
             return;
           }
-          dragging = true;
+          pinnedSlug = null;
           if (animId) {
             cancelAnimationFrame(animId);
             animId = null;
@@ -6118,42 +6138,41 @@ function plainClickOpensHere(e, link) {
         renderedAngle = deg;
         placeOrb(deg);
         var nearest = nearestStop(deg);
-        if (nearest && nearest !== dragStop) {
-          dragStop = nearest;
+        if (nearest && nearest !== exploredStop) {
+          exploredStop = nearest;
           updateReadout(nearest, nearest.slug !== horologium.getAttribute("data-now"));
         }
       });
 
       function endDrag(e) {
         if (e.pointerId !== dragId) return;
-        var wasDragging = dragging;
-        var chosen = dragStop;
         dragId = null;
-        dragging = false;
-        dragStop = null;
-        if (wasDragging) {
-          suppressNextClick = true;
-          setTimeout(function () { suppressNextClick = false; }, 0);
-          var target = chosen || nearestStop(renderedAngle);
-          if (target) {
-            pinnedSlug = target.slug;
-            showStop(target.slug, target.slug !== horologium.getAttribute("data-now"));
-          }
-        }
+        if (!exploredStop) return;
+        exploredStop = null;
+        suppressNextClick = true;
+        hoverPaused = true;
+        releaseX = e.clientX;
+        releaseY = e.clientY;
+        document.addEventListener("pointermove", resumeHover);
+        showStop(restSlug(), false, true);
       }
 
       stage.addEventListener("pointerup", endDrag);
       stage.addEventListener("pointercancel", endDrag);
+      stage.addEventListener("lostpointercapture", function (e) {
+        // Touch capture transfers from a stop to the stage as the drag starts.
+        if (e.target === stage) endDrag(e);
+      });
     }
 
     horologium.addEventListener("mouseleave", function () {
-      if (!pinnedSlug) showStop(restSlug(), false);
+      if (!pinnedSlug && !exploredStop && !hoverPaused) showStop(restSlug(), false);
     });
 
     hourRows.forEach(function (row) {
       var slug = row.getAttribute("data-hour");
       row.addEventListener("mouseenter", function () {
-        if (!pinnedSlug) showStop(slug, slug !== horologium.getAttribute("data-now"));
+        previewHour(slug);
       });
       row.addEventListener("focusin", function () {
         if (!pinnedSlug) showStop(slug, slug !== horologium.getAttribute("data-now"));

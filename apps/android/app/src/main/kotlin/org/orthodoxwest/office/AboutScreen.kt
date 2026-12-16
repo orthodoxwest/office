@@ -1,11 +1,12 @@
 package org.orthodoxwest.office
 
+import android.animation.ValueAnimator
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.text.format.DateFormat
-import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -37,12 +38,15 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
@@ -165,7 +169,7 @@ fun AboutScreen(
     val parsed = remember(view) { partitionAboutBlocks(view.blocks) }
 
     // Interactive states shared across the Horologium + hours list, specimen + key, and Ordo ribbon.
-    var pinnedHour by remember { mutableStateOf<String?>(null) }
+    var selection by remember { mutableStateOf(HorologiumSelection()) }
     var specimenForm by remember { mutableStateOf("private") }
     var litKey by remember { mutableStateOf<String?>(null) }
     var selectedColor by remember { mutableStateOf<String?>(null) }
@@ -181,15 +185,16 @@ fun AboutScreen(
                 nightDepth = view.horologiumNightDepth.toFloat(),
                 comingSoon = view.comingSoon,
                 current = currentHour,
-                pinned = pinnedHour,
-                onSelect = { slug -> pinnedHour = if (pinnedHour == slug) null else slug },
-                onPin = { slug -> pinnedHour = slug },
+                selection = selection,
+                onSelect = { selection = selection.tap(it) },
+                onDrag = { selection = it },
+                onFinish = { selection = selection.finishDrag() },
             )
             HoursDirectory(
                 periods = periods,
                 comingSoon = view.comingSoon,
                 current = currentHour,
-                preview = pinnedHour?.takeIf { it != currentHour },
+                preview = selection.hour?.takeIf { it != currentHour },
                 onHour = { onOpen(Page.Hour(today, it)) },
             )
         }
@@ -505,6 +510,30 @@ private val HOROLOGIUM_STARS = listOf(
     VaultStar(192f, 62f, 2.4f, false, 0.72f),
 )
 
+/** A selection with an angle is temporary. Starting a drag replaces any earlier pin. */
+internal data class HorologiumSelection(val hour: String? = null, val dragAngle: Float? = null) {
+    fun active(current: String) = hour ?: current.ifEmpty { "compline" }
+    fun tap(slug: String) = when {
+        dragAngle != null -> this
+        hour == slug -> HorologiumSelection()
+        else -> HorologiumSelection(slug)
+    }
+    fun finishDrag() = if (dragAngle != null) HorologiumSelection() else this
+
+    companion object {
+        fun explore(angle: Float, hours: List<AboutHourView>): HorologiumSelection {
+            val nearest = hours.minBy { kotlin.math.abs(it.angle.toFloat() - angle) }
+            return HorologiumSelection(nearest.hour, angle)
+        }
+    }
+}
+
+internal fun horologiumDuration(span: Float, reduceMotion: Boolean): Int = when {
+    reduceMotion || span < 0.2f -> 0
+    span > 100f -> 620
+    else -> 420
+}
+
 @Composable
 private fun Horologium(
     periods: List<AboutPeriodView>,
@@ -512,28 +541,52 @@ private fun Horologium(
     nightDepth: Float,
     comingSoon: String,
     current: String,
-    pinned: String?,
+    selection: HorologiumSelection,
     onSelect: (String) -> Unit,
-    onPin: (String) -> Unit,
+    onDrag: (HorologiumSelection) -> Unit,
+    onFinish: () -> Unit,
 ) {
     val p = LocalPalette.current
     val o = LocalOrnament.current
     val hours = remember(periods) { periods.flatMap { it.hours } }
-    val activeSlug = pinned ?: current.ifEmpty { "compline" }
+    val activeSlug = selection.active(current)
     val active = hours.firstOrNull { it.hour == activeSlug } ?: hours.firstOrNull { it.hour == "compline" } ?: hours.lastOrNull() ?: return
     val isNow = active.hour == current && current.isNotEmpty()
-    var dragAngle by remember { mutableStateOf<Float?>(null) }
+    val dragAngle = selection.dragAngle
     // The sign's angle as drawn, unwrapped: Matins stands at 270° (−90°), and the sign goes under
     // the horizon by the nearer foot (from an hour at 90° or less by Night, from one past it by
     // Dawn) and comes back up the same way, never sweeping across the sky (app.js's `goTo`).
-    val rendered = remember { Animatable(active.angle.toFloat()) }
-    LaunchedEffect(active.hour) {
-        val (from, target) = horologiumGlide(rendered.value, active.angle.toFloat())
-        rendered.snapTo(from)
-        val span = kotlin.math.abs(target - from)
-        if (span < 0.2f) rendered.snapTo(target) else rendered.animateTo(target, tween(if (span > 100f) 620 else 420, easing = FastOutSlowInEasing))
+    var rendered by remember { mutableFloatStateOf(active.angle.toFloat()) }
+    var lastExplored by remember { mutableStateOf<String?>(null) }
+    var readoutAlpha by remember { mutableFloatStateOf(1f) }
+    val reduceMotion = !ValueAnimator.areAnimatorsEnabled()
+    if (dragAngle != null) {
+        // Snap to every drawn finger position. Leaving this branch starts a fresh
+        // glide even if the finger never left the present hour's station.
+        SideEffect {
+            rendered = dragAngle
+            lastExplored = active.hour
+            readoutAlpha = 1f
+        }
+    } else {
+        LaunchedEffect(active.hour, reduceMotion) {
+            val (from, target) = horologiumGlide(rendered, active.angle.toFloat())
+            val span = kotlin.math.abs(target - from)
+            val duration = horologiumDuration(span, reduceMotion)
+            val fade = lastExplored != null && lastExplored != active.hour
+            lastExplored = null
+            readoutAlpha = 1f
+            if (duration > 0) {
+                animate(0f, 1f, animationSpec = tween(duration, easing = FastOutSlowInEasing)) { fraction, _ ->
+                    rendered = from + (target - from) * fraction
+                    if (fade) readoutAlpha = 0.45f + 0.55f * fraction
+                }
+            }
+            rendered = target
+            readoutAlpha = 1f
+        }
     }
-    val displayAngle = dragAngle ?: rendered.value
+    val displayAngle = dragAngle ?: if (reduceMotion) active.angle.toFloat() else rendered
     // Whether the sign is climbing (its drawn angle increasing), kept from the last angle that
     // differed, so a recomposition at the same angle does not forget it (app.js's `lastDeg`).
     val climb = remember { floatArrayOf(displayAngle, 0f) }
@@ -581,7 +634,7 @@ private fun Horologium(
         Column(
             // Not a live region, as on the web and iOS: each stop already names its hour, and a
             // readout spoken at every pass would talk over the page.
-            mod.clearAndSetSemantics {
+            mod.alpha(if (dragAngle != null || reduceMotion) 1f else readoutAlpha).clearAndSetSemantics {
                 contentDescription = "${if (isNow) "Now, " else ""}${aboutTimeSpoken(active.time)}. ${active.name}, ${active.gloss}"
             },
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -620,19 +673,22 @@ private fun Horologium(
                         val svgX = (pos.x / size.width) * 320f
                         val svgY = (pos.y / size.height) * height
                         val deg = Math.toDegrees(atan2((128f - svgY).toDouble(), (svgX - 160f).toDouble())).toFloat().coerceIn(12f, 168f)
-                        dragAngle = deg
-                        val nearest = hours.minByOrNull { kotlin.math.abs(it.angle.toFloat() - deg) }
-                        if (nearest != null) onPin(nearest.hour)
+                        onDrag(HorologiumSelection.explore(deg, hours))
                     }
-                    detectHorizontalDragGestures(
-                        onDragStart = { updateFromPosition(it) },
-                        onHorizontalDrag = { change, _ ->
-                            change.consume()
-                            updateFromPosition(change.position)
-                        },
-                        onDragEnd = { dragAngle = null },
-                        onDragCancel = { dragAngle = null },
-                    )
+                    try {
+                        detectHorizontalDragGestures(
+                            onDragStart = { updateFromPosition(it) },
+                            onHorizontalDrag = { change, _ ->
+                                change.consume()
+                                updateFromPosition(change.position)
+                            },
+                            onDragEnd = onFinish,
+                            onDragCancel = onFinish,
+                        )
+                    } finally {
+                        // The pointer coroutine itself can be cancelled between events.
+                        onFinish()
+                    }
                 },
         ) {
             val boxW = maxWidth

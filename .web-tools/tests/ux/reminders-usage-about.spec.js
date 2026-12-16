@@ -709,6 +709,90 @@ test("About lights no hour from midnight to 2am, as home does", async ({ page })
   const door = page.locator(".about-door .pray-now");
   await expect(door).toHaveText("Pray Compline");
   await expect(door).toHaveAttribute("href", "/compline/2026-03-14");
+  await expect(page.locator(".about-horologium")).toHaveAttribute("data-active", "compline");
+  await expect(page.locator(".about-horologium-time")).not.toContainText("Now");
+});
+
+test("About's Horologium lets go of a pin after a sweep, even over a stop", { tag: "@webkit" }, async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-03-15T15:00:00-04:00") });
+  await openDatedPage(page, "/about");
+  const horo = page.locator(".about-horologium");
+  const orb = horo.locator(".about-horologium-orb");
+  const title = horo.locator(".about-horologium-title strong");
+  const stop = slug => horo.locator(`button[data-hour="${slug}"]`);
+  await horo.scrollIntoViewIfNeeded();
+  const resting = await orb.getAttribute("transform");
+  const moveTo = async (slug, dx = 0) => {
+    const box = await stop(slug).boundingBox();
+    await page.mouse.move(box.x + box.width / 2 + dx, box.y + box.height / 2);
+  };
+  // A deliberate click holds Matins after leaving the button.
+  await stop("matins").click();
+  await moveTo("lauds");
+  await expect(title).toHaveText("Matins");
+  await page.mouse.down();
+  await moveTo("lauds", 9);
+  await expect(title).toHaveText("Lauds");
+  await moveTo("sext");
+  await expect(title).toHaveText("Sext");
+  await moveTo("vespers");
+  await expect(title).toHaveText("Vespers");
+  await expect(orb).toHaveClass(/is-night/);
+  await page.clock.pauseAt(new Date("2026-03-15T15:01:00-04:00"));
+  const lifted = await orb.getAttribute("transform");
+  await page.mouse.up();
+  await stop("vespers").dispatchEvent("mouseenter");
+  await expect(title).toHaveText("None");
+  await expect(horo.locator(".about-horologium-time")).toContainText("Now");
+  await expect(page.locator(".about-hour.is-preview")).toHaveCount(0);
+  await expect(orb).not.toHaveClass(/is-night/);
+  await expect(orb).toHaveAttribute("transform", lifted);
+  await page.clock.runFor(120);
+  const moving = await orb.getAttribute("transform");
+  expect(moving).not.toBe(lifted);
+  await page.clock.runFor(600);
+  await expect(orb).toHaveAttribute("transform", resting);
+  expect(resting).not.toBe(moving);
+  await expect(stop("none")).toHaveAttribute("aria-pressed", "true");
+  await moveTo("vespers", 2);
+  await expect(title).toHaveText("Vespers");
+
+  // Stay nearest None, but lift off its exact angle. The orb must still glide.
+  await moveTo("none");
+  await page.mouse.down();
+  await moveTo("none", 10);
+  await expect(title).toHaveText("None");
+  await page.mouse.up();
+  expect(await orb.getAttribute("transform")).not.toBe(resting);
+  await page.clock.runFor(700);
+  await expect(orb).toHaveAttribute("transform", resting);
+  await expect(page).toHaveURL(/\/about$/);
+});
+
+test("About's Horologium cancels to the night hour immediately with reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.clock.setFixedTime(new Date("2026-03-15T22:00:00-04:00"));
+  await openDatedPage(page, "/about");
+  const horo = page.locator(".about-horologium");
+  const orb = horo.locator(".about-horologium-orb");
+  const stage = horo.locator(".about-horologium-stage");
+  await expect(horo).toHaveAttribute("data-now", "compline");
+  const resting = await orb.getAttribute("transform");
+  await horo.locator('[data-hour="matins"]').tap();
+  const box = await stage.boundingBox();
+  const pointer = { pointerId: 41, pointerType: "touch", isPrimary: true, clientY: box.y + box.height * 0.15 };
+  await stage.dispatchEvent("pointerdown", { ...pointer, clientX: box.x + box.width * 0.3 });
+  await stage.dispatchEvent("pointermove", { ...pointer, clientX: box.x + box.width * 0.5 });
+  await expect(horo).toHaveAttribute("data-active", "sext");
+  await expect(orb).not.toHaveClass(/is-night/);
+  await stage.dispatchEvent("pointercancel", pointer);
+  expect(await orb.getAttribute("transform")).toBe(resting);
+  await expect(horo.locator(".about-horologium-title strong")).toHaveText("Compline");
+  await expect(orb).toHaveClass(/is-night/);
+  await expect(page.locator(".about-hour.is-preview")).toHaveCount(0);
+  await horo.locator('[data-hour="prime"]').tap();
+  await horo.dispatchEvent("mouseleave");
+  await expect(horo).toHaveAttribute("data-active", "prime");
 });
 
 test("About's Horologium, live specimen leaf, and Ordo ribbon respond to interaction", { tag: "@webkit" }, async ({ page }) => {
@@ -1071,6 +1155,7 @@ test("subtle details: Horologium stars and keys, Specimen clergy note and revers
   await expect(page.locator(".about-horologium")).toHaveAttribute("data-active", "prime");
   await expect(page.locator(".about-horologium-title em .sr-only")).toHaveText(", ");
   await page.keyboard.press("End");
+  await firstStop.hover();
   await expect(page.locator(".about-horologium")).toHaveAttribute("data-active", "matins");
   await page.keyboard.press("ArrowLeft");
   await expect(page.locator(".about-horologium")).toHaveAttribute("data-active", "compline");

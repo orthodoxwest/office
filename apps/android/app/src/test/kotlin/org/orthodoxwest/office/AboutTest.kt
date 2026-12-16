@@ -94,6 +94,51 @@ class AboutTest {
         assertEquals(90f to 1f, horologiumLit(90f, rising = true))
     }
 
+    @Test
+    fun aSweepReplacesThePinAndReleasesToThePresentHour() {
+        val hours = view.periods.flatMap { it.hours }
+        var selection = HorologiumSelection().tap("matins")
+        assertEquals("matins", selection.active("none"))
+        assertEquals(selection, selection.finishDrag()) // No drag to cancel.
+        assertEquals("none", selection.tap("matins").active("none"))
+        for (stop in hours.dropLast(1)) {
+            val angle = stop.angle.toFloat().coerceIn(12f, 168f)
+            selection = HorologiumSelection.explore(angle, hours)
+            assertEquals(stop.hour, selection.active("none"))
+            assertEquals(angle, selection.dragAngle)
+        }
+        assertEquals(selection, selection.tap("compline"))
+        selection = selection.finishDrag()
+        assertEquals(null, selection.dragAngle)
+        assertEquals(null, selection.hour)
+        assertEquals("none", selection.active("none"))
+        assertEquals("prime", selection.tap("prime").active("none"))
+    }
+
+    @Test
+    fun aShortDragGlidesEvenWithinTheSameHourAndCancellationReturnsToNight() {
+        val hours = view.periods.flatMap { it.hours }
+        val short = HorologiumSelection.explore(96f, hours)
+        assertEquals("sext", short.active("sext"))
+        val released = short.finishDrag()
+        val target = hours.first { it.hour == released.active("sext") }.angle.toFloat()
+        val glide = horologiumGlide(requireNotNull(short.dragAngle), target)
+        assertEquals(96f to 90f, glide)
+        val span = kotlin.math.abs(glide.second - glide.first)
+        assertEquals(420, horologiumDuration(span, reduceMotion = false))
+        assertEquals(0, horologiumDuration(span, reduceMotion = true))
+
+        // Cancellation uses the same finish path, including when the clock has changed.
+        val dawn = HorologiumSelection.explore(168f, hours)
+        assertEquals("lauds", dawn.active("vespers"))
+        val cancelled = dawn.finishDrag()
+        assertEquals("compline", cancelled.active("compline"))
+        assertEquals("compline", cancelled.active(""))
+        assertEquals(null, cancelled.hour)
+        assertEquals(620, horologiumDuration(158f, reduceMotion = false))
+        assertEquals(0, horologiumDuration(158f, reduceMotion = true))
+    }
+
     /** AboutScreen opens the ordo and the reminders itself, and leaves the rest to the browser. */
     @Test
     fun linksGoOnlyWhereTheAppCanFollow() {

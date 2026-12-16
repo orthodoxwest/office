@@ -205,6 +205,82 @@ final class CoreTests: XCTestCase {
         }
     }
 
+    func testHorologiumKeepsScrollsAndDragsSeparateUntilReset() {
+        let size = CGSize(width: 320, height: 160)
+        let vertical = CGSize(width: 1, height: 12)
+        let horizontal = CGSize(width: 12, height: 1)
+        let noon = CGPoint(x: 160, y: 24)
+        var drag = HorologiumDrag()
+        drag.update(translation: vertical, location: noon, size: size, height: 160)
+        drag.update(translation: horizontal, location: noon, size: size, height: 160)
+        XCTAssertNil(drag.angle)
+        drag = HorologiumDrag()
+        drag.update(translation: horizontal, location: noon, size: size, height: 160)
+        XCTAssertEqual(drag.angle, 90)
+        drag.update(translation: vertical, location: CGPoint(x: 278, y: 128), size: size, height: 160)
+        XCTAssertEqual(drag.angle, 12)
+    }
+
+    func testHorologiumSweepReplacesAPinAndReleasesToThePresentHour() {
+        let hours = about().periods.flatMap(\.hours)
+        var selection = HorologiumSelection()
+        selection.tap("matins")
+        XCTAssertEqual(selection.resolve(current: "none", angle: nil, hours: hours).active, "matins")
+        selection.beginDrag()
+        XCTAssertNil(selection.pinned)
+        for stop in hours.dropLast() {
+            let angle = max(12, stop.angle)
+            let reading = selection.resolve(current: "none", angle: angle, hours: hours)
+            XCTAssertEqual(reading.active, stop.hour)
+            XCTAssertEqual(reading.preview, stop.hour == "none" ? nil : stop.hour)
+        }
+        let released = selection.resolve(current: "none", angle: nil, hours: hours)
+        XCTAssertEqual(released.active, "none")
+        XCTAssertNil(released.preview)
+        selection.tap("prime")
+        XCTAssertEqual(selection.resolve(current: "none", angle: nil, hours: hours).preview, "prime")
+        selection.tap("prime")
+        XCTAssertNil(selection.pinned)
+    }
+
+    func testHorologiumCancellationUsesTheLatestHourAndNightFallback() {
+        let hours = about().periods.flatMap(\.hours)
+        var selection = HorologiumSelection()
+        selection.tap("prime")
+        var drag = HorologiumDrag()
+        drag.update(translation: CGSize(width: 12, height: 0), location: CGPoint(x: 42, y: 128),
+                    size: CGSize(width: 320, height: 160), height: 160)
+        selection.beginDrag()
+        XCTAssertEqual(selection.resolve(current: "vespers", angle: drag.angle, hours: hours).active, "lauds")
+        // GestureState restores its initial value without an onEnded callback.
+        drag = HorologiumDrag()
+        for current in ["compline", ""] {
+            let cancelled = selection.resolve(current: current, angle: drag.angle, hours: hours)
+            XCTAssertEqual(cancelled.active, "compline")
+            XCTAssertNil(cancelled.preview)
+        }
+        let night = HorologiumTarget(dragAngle: nil, station: 10)
+        XCTAssertEqual(night.move(from: 168, reduceMotion: false).duration, 0.62)
+        XCTAssertEqual(night.move(from: 168, reduceMotion: true).duration, 0)
+        XCTAssertEqual(night.move(from: 168, reduceMotion: true).end, 10)
+    }
+
+    func testHorologiumShortDragGlidesEvenWhenTheHourDoesNotChange() {
+        let hours = about().periods.flatMap(\.hours)
+        let selection = HorologiumSelection()
+        XCTAssertEqual(selection.resolve(current: "sext", angle: 96, hours: hours).active, "sext")
+        let finger = HorologiumTarget(dragAngle: 96, station: 90)
+        let release = HorologiumTarget(dragAngle: nil, station: 90)
+        XCTAssertNotEqual(finger, release)
+        let drawn = finger.move(from: 90, reduceMotion: false)
+        XCTAssertEqual(drawn.end, 96)
+        XCTAssertEqual(drawn.duration, 0)
+        let glide = release.move(from: drawn.end, reduceMotion: false)
+        XCTAssertEqual(glide.end, 90)
+        XCTAssertEqual(glide.duration, 0.42)
+        XCTAssertEqual(release.move(from: drawn.end, reduceMotion: true).duration, 0)
+    }
+
     /// The Horologium's sign goes under the horizon to Matins by the nearer foot, and comes back
     /// up by the foot nearer the hour it goes to, never across the sky; a long move is said so.
     func testTheHorologiumGoesUnderToMatinsByTheNearerFoot() {
