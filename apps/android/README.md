@@ -104,12 +104,13 @@ night-sky ground (carrying the Ordo left liturgical rail, consecration cross, ha
 terracotta divider, and soft light pool) with native `RemoteViews` text views and vector period
 ornaments so text stays crisp at screen DPI and respects system accessibility settings. Under
 the Default theme, day and night grounds and night-qualified resources follow the phone's light
-or dark mode without waking the app; Nave or Apse overrides them. Once an hour is marked prayed,
-the footer settles to a quiet kept state with a gilt cross and names the next hour (or next
-scheduled reminder time). Each refresh sets a non-waking alarm for the next change of hour or
-midnight (`Widgets.nextChange`); clock and time-zone changes, updates, theme and reminder
-changes, marking an hour prayed, and app visits refresh it too. On Android 15+, app visits
-publish a live preview for the widget picker. `WidgetTest` checks its text, memory budget,
+or dark mode without waking the app (with Android 12+ seasonal ornament tints); Nave or Apse
+overrides them. Once an hour is marked prayed, the footer settles to a quiet kept state with a
+gilt cross—naming the next hour (or next scheduled reminder time) on 4×2, while 2×2 and 4×1 keep
+just the hour name and gilt cross. Each refresh sets a non-waking alarm for the next change of
+hour or midnight (`Widgets.nextChange`); reboots, clock and time-zone changes, updates, theme and
+reminder changes, marking an hour prayed, and app visits refresh it too. On Android 15+, app
+visits publish a live preview for the widget picker. `WidgetTest` checks its text, memory budget,
 footprints, TalkBack descriptions, and refreshes, and renders it for review.
 
 ## Accessibility

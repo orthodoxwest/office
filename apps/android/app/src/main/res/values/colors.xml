@@ -19,5 +19,6 @@
     <color name="widget_gold">#9A7328</color>
     <color name="widget_gold_soft">#BF9A7328</color>
     <color name="widget_lining">#85A85A48</color>
+    <color name="widget_lining_solid">#A85A48</color>
     <color name="widget_rail">#EBC9AC72</color>
 </resources>

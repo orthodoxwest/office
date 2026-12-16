@@ -2,13 +2,14 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="horizontal">
+    android:orientation="horizontal"
+    android:weightSum="100">
 
     <LinearLayout
         android:id="@+id/widget_day"
         android:layout_width="0dp"
         android:layout_height="match_parent"
-        android:layout_weight="1"
+        android:layout_weight="65"
         android:background="?android:attr/selectableItemBackground"
         android:clickable="true"
         android:focusable="true"
@@ -76,20 +77,22 @@
 
     <LinearLayout
         android:id="@+id/widget_pray"
-        android:layout_width="104dp"
+        android:layout_width="0dp"
         android:layout_height="match_parent"
+        android:layout_weight="35"
         android:background="?android:attr/selectableItemBackground"
         android:clickable="true"
         android:focusable="true"
         android:gravity="center"
         android:orientation="horizontal"
-        android:paddingStart="8dp"
-        android:paddingEnd="10dp">
+        android:paddingStart="4dp"
+        android:paddingEnd="6dp">
 
         <ImageView
             android:id="@+id/widget_period"
             android:layout_width="12.5dp"
             android:layout_height="8.5dp"
+            android:layout_marginEnd="5dp"
             android:contentDescription="@null"
             android:importantForAccessibility="no"
             android:scaleType="fitCenter"
@@ -99,7 +102,6 @@
             android:id="@+id/widget_pray_label"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="5dp"
             android:ellipsize="end"
             android:fontFamily="serif"
             android:importantForAccessibility="no"
@@ -113,7 +115,6 @@
             android:id="@+id/widget_pray_kept"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="5dp"
             android:ellipsize="end"
             android:fontFamily="serif"
             android:importantForAccessibility="no"

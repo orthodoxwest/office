@@ -49,17 +49,18 @@ data class WidgetData(
 )
 
 /**
- * Draws the painted ground of the Hybrid Diurnal Leaf widget into an opaque RGB_565 bitmap:
- * Nave limewash plaster or Apse night sky with margin stars, the Ordo liturgical rail along the
- * left edge, the consecration cross in the upper right, the single hand-ruled terracotta divider,
- * and the soft light pool behind an unprayed hour. All words and inline ornaments sit above this
- * ground in native RemoteViews TextViews and vector drawables so they stay sharp at screen DPI
- * and follow system accessibility settings.
+ * Draws the painted ground of the Hybrid Diurnal Leaf widget into an ARGB_8888 bitmap clipped to
+ * the widget's rounded corners: Nave limewash plaster or Apse night sky with margin stars, the
+ * Ordo liturgical rail along the left edge, the consecration cross in the upper right, the single
+ * hand-ruled terracotta divider, and the soft light pool behind an unprayed hour. All words and
+ * inline ornaments sit above this ground in native RemoteViews TextViews and vector drawables so
+ * they stay sharp at screen DPI and follow system accessibility settings.
  */
 object WidgetLeaf {
-    internal const val FOOT_4X2_DP = 44f
-    internal const val FOOT_2X2_DP = 42f
-    internal const val STRIP_PRAY_DP = 104f
+    internal const val FOOT_4X2_DP = 46f
+    internal const val FOOT_2X2_DP = 44f
+    /** Matches the 65/35 LinearLayout weights in widget_leaf_4x1_body.xml so the vertical rule aligns at every width. */
+    internal const val STRIP_DAY_SHARE = 0.65f
 
     fun shapeFor(widthDp: Float, heightDp: Float): WidgetShape = when {
         heightDp < 96f -> WidgetShape.STRIP_4X1
@@ -83,8 +84,8 @@ object WidgetLeaf {
         dark: Boolean,
         scale: Float,
     ): Bitmap {
-        val wDp = widthDp.coerceAtLeast(110f)
-        val hDp = heightDp.coerceAtLeast(44f)
+        val wDp = widthDp.coerceIn(110f, 560f)
+        val hDp = heightDp.coerceIn(44f, 260f)
         val wPx = (wDp * scale).roundToInt().coerceAtLeast(1)
         val hPx = (hDp * scale).roundToInt().coerceAtLeast(1)
         val bitmap = Bitmap.createBitmap(wPx, hPx, Bitmap.Config.ARGB_8888)
@@ -93,7 +94,8 @@ object WidgetLeaf {
 
         // Clip to the launcher's rounded corner radius so corners stay cleanly rounded even on
         // pre-Android 12 launchers or software canvases, and use ARGB_8888 so Apse gradients never band.
-        val density = context.resources.displayMetrics.density.coerceAtLeast(1f)
+        val rawDensity = context.resources.displayMetrics.density
+        val density = if (rawDensity > 0f) rawDensity else 1f
         val radiusDp = min(context.resources.getDimension(R.dimen.widget_radius) / density, hDp / 2f)
         val rPx = radiusDp * scale
         val clip = Path().apply { addRoundRect(RectF(0f, 0f, wPx.toFloat(), hPx.toFloat()), rPx, rPx, Path.Direction.CW) }
@@ -207,8 +209,12 @@ object WidgetLeaf {
         }
     }
 
+    /** Downsample source plaster/wash JPEGs by 2× (still exceeds every widget ground size) to cut decode churn 4×. */
     private fun decodeTexture(context: Context, resId: Int): Bitmap? {
-        val opts = BitmapFactory.Options().apply { inPreferredConfig = Bitmap.Config.ARGB_8888 }
+        val opts = BitmapFactory.Options().apply {
+            inPreferredConfig = Bitmap.Config.ARGB_8888
+            inSampleSize = 2
+        }
         return runCatching { BitmapFactory.decodeResource(context.resources, resId, opts) }.getOrNull()
     }
 
@@ -238,11 +244,11 @@ object WidgetLeaf {
         val crossLeft = wDp - 16f - crossSize
         val crossTop = 14f
         if (dark) {
-            // Reserve a conservative safe-zone over the XML text box so stars never collide with
-            // launcher-wrapped lines across different devices or font scales.
+            val quietDay = data.commemorations.isEmpty() && data.feastName.length < 24 && data.feastAlias.isEmpty()
+            val textRight = if (quietDay) (wDp - 96f).coerceAtLeast(150f) else wDp - 44f
             val reserves = listOf(
                 RectF(0f, 0f, 24f, hDp),
-                RectF(22f, 24f, wDp - 44f, hDp - footH - 6f),
+                RectF(22f, 24f, textRight, hDp - footH - 6f),
                 RectF(crossLeft - 8f, crossTop - 6f, wDp, crossTop + crossSize + 8f),
                 RectF(20f, hDp - footH - 4f, wDp - 10f, hDp),
             )
@@ -269,11 +275,16 @@ object WidgetLeaf {
         val crossLeft = wDp - 14f - crossSize
         val crossTop = 13f
         if (dark) {
+            val hasSub = data.commemorations.isNotEmpty() || data.penitential.isNotEmpty()
+            val textBottom = (if (hasSub) 90f else 72f).coerceAtMost(hDp - footH - 12f)
             val reserves = listOf(
                 RectF(0f, 0f, 20f, hDp),
-                RectF(18f, 14f, wDp - 12f, hDp - 10f),
+                RectF(18f, 10f, wDp, 32f),
+                RectF(18f, 32f, wDp - 14f, textBottom),
+                RectF(18f, hDp - footH - 4f, wDp - 8f, hDp),
             )
-            drawStars(canvas, wDp, hDp, u, data, reserves, offsetX = 12f, offsetY = 18f)
+            // Offset the tile so delicate stars settle naturally in the open sky above the divider.
+            drawStars(canvas, wDp, hDp, u, data, reserves, offsetX = 52f, offsetY = 124f)
         }
         drawRail(canvas, x = 11f, y = 18f, w = 3.0f, h = hDp - 36f, u = u, color = tokens.railInk)
         drawConsecrationCross(canvas, crossLeft, crossTop, crossSize, u, data, dark, tokens)
@@ -289,9 +300,10 @@ object WidgetLeaf {
         u: Float,
         tokens: GroundTokens,
     ) {
-        val dividerX = (wDp - STRIP_PRAY_DP).coerceAtLeast(16f)
+        val dividerX = wDp * STRIP_DAY_SHARE
         val prayColW = wDp - dividerX
-        drawRail(canvas, x = 15f, y = 14f, w = 3.2f, h = (hDp - 28f).coerceAtLeast(14f), u = u, color = tokens.railInk)
+        val railX = if (wDp < 200f) 12f else 15f
+        drawRail(canvas, x = railX, y = 14f, w = 3.2f, h = (hDp - 28f).coerceAtLeast(14f), u = u, color = tokens.railInk)
         drawRuledDivider(canvas, dividerX, 12f, dividerX, hDp - 12f, w = 0.9f, seed = 51, u = u, color = tokens.liningInk, alpha = 0.45f)
         drawLightPool(canvas, cxDp = dividerX + prayColW / 2f, cyDp = hDp / 2f, rxDp = prayColW * 0.42f, ryDp = 16f, u = u, color = tokens.poolInk)
     }
@@ -314,17 +326,23 @@ object WidgetLeaf {
         val tileSpan = SkyTile * tileScale
         val margin = 10f
         val leaf = Leaf(ornament(Apse, data.ornament))
+        // Keep seasonal veils (Passiontide, Quiet, Eastertide) pure; warm only ordinary gold slightly.
+        val stops = if (data.ornament.isEmpty()) {
+            intArrayOf(
+                mix(leaf.hi, Color(0xFFDFC496), 0.5f).toArgb(),
+                mix(leaf.mid, Color(0xFFBA9B72), 0.5f).toArgb(),
+                mix(leaf.lo, Color(0xFF8B6E4C), 0.5f).toArgb(),
+            )
+        } else {
+            intArrayOf(leaf.hi.toArgb(), leaf.mid.toArgb(), leaf.lo.toArgb())
+        }
         val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.FILL
             shader = RadialGradient(
                 wDp * 0.5f * u,
                 hDp * 0.62f * u,
                 max(1f, wDp * 0.72f * u),
-                intArrayOf(
-                    mix(leaf.hi, Color(0xFFDFC496), 0.5f).toArgb(),
-                    mix(leaf.mid, Color(0xFFBA9B72), 0.5f).toArgb(),
-                    mix(leaf.lo, Color(0xFF8B6E4C), 0.5f).toArgb(),
-                ),
+                stops,
                 floatArrayOf(0f, 0.58f, 1f),
                 Shader.TileMode.CLAMP,
             )
@@ -376,22 +394,38 @@ object WidgetLeaf {
         tokens: GroundTokens,
     ) {
         val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
-        if (data.firstClass) {
-            val colors = if (dark) {
-                intArrayOf(tokens.orn.hi.toArgb(), Color(0xFFF6EBC9).toArgb(), tokens.orn.flat.toArgb(), tokens.orn.lo.toArgb())
-            } else if (data.ornament.isEmpty()) {
-                intArrayOf(Color(0xFFB98D3C).toArgb(), Color(0xFFC89A3C).toArgb(), Color(0xFF9A7328).toArgb(), Color(0xFF735418).toArgb())
-            } else {
-                intArrayOf(
-                    tokens.orn.hi.toArgb(),
-                    mix(tokens.orn.hi, Color(0xFFF6EBC9), 0.22f).toArgb(),
-                    tokens.orn.flat.toArgb(),
-                    tokens.orn.lo.toArgb(),
-                )
+        when {
+            dark && tokens.black -> paint.color = Color(0xFFB0BAC4).copy(alpha = 0.70f).toArgb()
+            data.firstClass -> {
+                val colors = when {
+                    dark && data.ornament.isEmpty() -> intArrayOf(
+                        tokens.orn.hi.toArgb(),
+                        Color(0xFFF6EBC9).toArgb(),
+                        tokens.orn.flat.toArgb(),
+                        tokens.orn.lo.toArgb(),
+                    )
+                    dark -> intArrayOf(
+                        tokens.orn.hi.toArgb(),
+                        mix(tokens.orn.hi, Color(0xFFF6EBC9), 0.28f).toArgb(),
+                        tokens.orn.flat.toArgb(),
+                        tokens.orn.lo.toArgb(),
+                    )
+                    data.ornament.isEmpty() -> intArrayOf(
+                        Color(0xFFB98D3C).toArgb(),
+                        Color(0xFFC89A3C).toArgb(),
+                        Color(0xFF9A7328).toArgb(),
+                        Color(0xFF735418).toArgb(),
+                    )
+                    else -> intArrayOf(
+                        tokens.orn.hi.toArgb(),
+                        mix(tokens.orn.hi, Color(0xFFF6EBC9), 0.22f).toArgb(),
+                        tokens.orn.flat.toArgb(),
+                        tokens.orn.lo.toArgb(),
+                    )
+                }
+                paint.shader = LinearGradient(0f, 0f, 40f, 40f, colors, floatArrayOf(0.06f, 0.32f, 0.56f, 0.94f), Shader.TileMode.CLAMP)
             }
-            paint.shader = LinearGradient(0f, 0f, 40f, 40f, colors, floatArrayOf(0.06f, 0.32f, 0.56f, 0.94f), Shader.TileMode.CLAMP)
-        } else {
-            paint.color = tokens.liningInk
+            else -> paint.color = tokens.liningInk
         }
         val k = (sizeDp * u) / 40f
         canvas.save()

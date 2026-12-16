@@ -1,11 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Fallback XML preview for Android 8–14 widget pickers and initial inflate before the painted ground renders. -->
+<!-- Fallback XML preview for Android 12–14 widget pickers and initial inflate before the painted ground renders. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@android:id/background"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/widget_preview_ground"
-    android:clipToOutline="true">
+    android:clipToOutline="true"
+    tools:targetApi="s">
+
+    <ImageView
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="14dp"
+        android:layout_marginEnd="16dp"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        android:src="@drawable/widget_preview_cross" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -37,7 +49,8 @@
                 android:layout_height="0dp"
                 android:layout_weight="1"
                 android:gravity="center_vertical"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:paddingEnd="22dp">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -85,7 +98,7 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="38dp"
+                android:layout_height="40dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -106,12 +119,12 @@
                     android:maxLines="1"
                     android:text="@string/widget_preview_pray"
                     android:textColor="@color/widget_now"
-                    android:textSize="14sp" />
+                    android:textSize="13.8sp" />
 
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
+                    android:layout_marginStart="5dp"
                     android:layout_weight="1"
                     android:ellipsize="end"
                     android:fontFamily="serif"
@@ -119,13 +132,14 @@
                     android:maxLines="1"
                     android:text="@string/widget_preview_gloss"
                     android:textColor="@color/widget_muted"
-                    android:textSize="11.4sp"
+                    android:textSize="11sp"
                     android:textStyle="italic" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="serif"
+                    android:importantForAccessibility="no"
                     android:includeFontPadding="false"
                     android:text="@string/widget_chevron"
                     android:textColor="@color/widget_gold_soft"

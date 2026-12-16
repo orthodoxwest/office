@@ -378,11 +378,7 @@ class OfficeViewModel(app: Application, private val saved: SavedStateHandle) : A
     }
 
     fun refreshWidgets() {
-        val app = getApplication<Application>()
-        viewModelScope.launch(Dispatchers.Default) {
-            runCatching { Widgets.refresh(app) }
-            runCatching { Widgets.updatePreview(app) }
-        }
+        Widgets.refreshAsync(getApplication(), includePreview = true)
     }
 
     fun chooseTextSize(value: TextSize) {
