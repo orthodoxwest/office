@@ -83,9 +83,10 @@ npm --prefix .web-tools run install:browser
 make test-ux
 ```
 
-Visual snapshots run only in CI's pinned browser container. For an intentional visual change,
-inspect the Playwright report and add the `update-ux-snapshots` PR label, which commits the
-regenerated snapshots ([workflow](.github/workflows/update-ux-snapshots.yml)).
+`make test-visual` checks visual snapshots in CI's pinned browser image (needs Docker and Node).
+For an intentional visual change, inspect the Playwright report, then run `make test-visual UPDATE=1`
+or add the `update-ux-snapshots` PR label, which commits the regenerated snapshots
+([workflow](.github/workflows/update-ux-snapshots.yml)).
 
 The native apps build with `make android` and `make ios` (macOS); their READMEs give the
 toolchains.

@@ -52,7 +52,6 @@ on:
       - "scripts/test_ios_snapshots.py"
       - ".github/workflows/ios.yml"
   pull_request:
-    branches: [master]
   workflow_dispatch:
     inputs:
       store:
