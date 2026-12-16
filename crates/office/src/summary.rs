@@ -4,11 +4,12 @@
 //! `presentation::day_name` names).
 
 use calendar::{Color, MoveableDates};
-use liturgy::{ElementType, INVITATORY_ANTIPHON, OfficeHour, PrayerForm};
+use liturgy::{ElementType, INVITATORY_ANTIPHON, OfficeHour};
 
 use crate::concurrence::VespersOwner;
 use crate::day::Day;
 use crate::engine::Engine;
+use crate::hourdef::HourSection;
 use crate::matins::{MatinsForm, TE_DEUM, matins_form};
 
 /// One commemoration: its name and its antiphon's incipit.
@@ -34,6 +35,24 @@ pub struct HourSummary {
     /// would be (Rubrics XXXVIII.2; the ordos' "Comm. HC").
     pub cross: bool,
     pub comms: Vec<CommSummary>,
+}
+
+fn is_gospel_antiphon(slot: &str) -> bool {
+    matches!(slot, "benedictus-antiphon" | "magnificat-antiphon")
+}
+
+fn is_gospel_canticle(reference: &str) -> bool {
+    matches!(reference, "canticles/benedictus" | "canticles/magnificat")
+}
+
+/// Keep the entire gospel canticle section. Holy Saturday's antiphon is
+/// identified by its position before the Magnificat, without a proper slot.
+pub(crate) fn contributes_to_summary(section: &HourSection) -> bool {
+    section.label.contains("Suffrage")
+        || section.label.contains("Commemoration of the Cross")
+        || section.elements.iter().any(|e| {
+            matches!(e.kind.as_str(), "preces" | "commemorations") || is_gospel_antiphon(&e.reference) || is_gospel_canticle(&e.reference)
+        })
 }
 
 pub fn summarize_hour(hour: &OfficeHour) -> HourSummary {
@@ -71,12 +90,12 @@ pub fn summarize_hour(hour: &OfficeHour) -> HourSummary {
                     }
                 }
                 s.comms.push(c);
-            } else if s.gospel_ant.is_empty() && (el.slot_ref == "benedictus-antiphon" || el.slot_ref == "magnificat-antiphon") {
+            } else if s.gospel_ant.is_empty() && is_gospel_antiphon(&el.slot_ref) {
                 s.gospel_ant = incipit(&el.text);
                 s.gospel_ant_full = el.text.replace('\n', " ");
             } else if s.gospel_ant.is_empty()
                 && el.kind == ElementType::Canticle
-                && (el.source_ref == "canticles/benedictus" || el.source_ref == "canticles/magnificat")
+                && is_gospel_canticle(&el.source_ref)
                 && i > 0
                 && sec.elements[i - 1].kind == ElementType::Antiphon
             {
@@ -163,7 +182,15 @@ pub struct OrdoDay {
 }
 
 pub fn ordo_day(day: &Day, engine: &Engine, moveable: &MoveableDates) -> OrdoDay {
-    let summarize = |hour: &str| engine.compose_hour(hour, day, moveable, PrayerForm::Private).ok().map(|h| summarize_hour(&h));
+    assemble_ordo_day(
+        day,
+        engine.ordo_hour("lauds", day, moveable),
+        engine.prime_has_preces(day, moveable),
+        engine.ordo_hour("vespers", day, moveable),
+    )
+}
+
+fn assemble_ordo_day(day: &Day, lauds: Option<HourSummary>, hours_preces: bool, vespers: Option<HourSummary>) -> OrdoDay {
     let (rank, rank_full) = match &day.celebration {
         Some(c) => (c.rank.abbrev().to_string(), c.rank.display_name().to_string()),
         None => (String::new(), String::new()),
@@ -177,9 +204,9 @@ pub fn ordo_day(day: &Day, engine: &Engine, moveable: &MoveableDates) -> OrdoDay
         // Named as the hours' headings name them ("St Paul", not "Commemoration of St Paul"),
         // so a day's commemoration can be matched to the one its Lauds or Vespers carries.
         commemorations: day.commemorations.iter().map(|c| c.commemoration_name().to_string()).collect(),
-        lauds: summarize("lauds"),
-        hours_preces: summarize("prime").is_some_and(|h| h.preces),
-        vespers: summarize("vespers"),
+        lauds,
+        hours_preces,
+        vespers,
         vespers_note: match day.vespers.owner() {
             VespersOwner::IIOfPreceding => "II Vespers of preceding".to_string(),
             VespersOwner::IOfFollowing => day.vespers.feast().map(|f| format!("I Vespers of {}", f.name)).unwrap_or_default(),
@@ -214,9 +241,31 @@ pub fn incipit(text: &str) -> String {
 #[cfg(test)]
 mod tests {
     use calendar::{CalendarData, MoveableDates, build_calendar};
+    use liturgy::PrayerForm;
 
     use super::*;
     use crate::{resolve_office_days, testutil::TestData};
+
+    #[test]
+    fn ordo_digest_matches_full_hours_from_2026_through_2053() {
+        let data = TestData("../../data".into());
+        let engine = Engine::load(&data).unwrap();
+        let calendar = CalendarData::load(&data).unwrap();
+        let mut checked = 0;
+        for year in 2026..=2053 {
+            let cal = build_calendar(year, &calendar).unwrap();
+            let offices = resolve_office_days(&cal);
+            let moveable = MoveableDates::compute(year);
+            for (c, o) in cal.days.into_iter().zip(offices) {
+                let day = Day::new(c, o);
+                let full = |name| summarize_hour(&engine.compose_hour(name, &day, &moveable, PrayerForm::Private).unwrap());
+                let expected = assemble_ordo_day(&day, Some(full("lauds")), full("prime").preces, Some(full("vespers")));
+                assert_eq!(ordo_day(&day, &engine, &moveable), expected, "{}", day.date);
+                checked += 1;
+            }
+        }
+        assert_eq!(checked, 10_227);
+    }
 
     fn matins_on(date: &str) -> MatinsSummary {
         let data = TestData("../../data".into());

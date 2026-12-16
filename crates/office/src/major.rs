@@ -12,6 +12,12 @@ use crate::prime::is_bare;
 use crate::psalmody::compose_resolved_psalmody;
 use crate::texts::OfficeTexts;
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Scope {
+    Full,
+    Ordo,
+}
+
 pub struct MajorHourOptions {
     pub hour_name: &'static str,
     pub title: &'static str,
@@ -33,9 +39,9 @@ pub fn compose_major_hour(
     t: &OfficeTexts,
     moveable: Option<&MoveableDates>,
     opts: &MajorHourOptions,
+    scope: Scope,
 ) -> Result<OfficeHour, String> {
     let office_day = (opts.office_day)(day);
-    let psalmody_day = (opts.psalmody_day)(day);
     let mut hour = OfficeHour {
         form: PrayerForm::Private,
         date: day.date,
@@ -52,13 +58,19 @@ pub fn compose_major_hour(
     };
     // Which sections are said must be known up front: whether a
     // commemoration's collect is the last of the run depends on them.
-    let included: Vec<bool> = sections.iter().map(|s| s.condition.is_empty() || s.condition_holds(&office_day, moveable, t)).collect();
+    let included: Vec<bool> = sections
+        .iter()
+        .map(|s| {
+            (scope == Scope::Full || crate::summary::contributes_to_summary(s))
+                && (s.condition.is_empty() || s.condition_holds(&office_day, moveable, t))
+        })
+        .collect();
     for (i, section) in sections.iter().enumerate() {
-        if !section.condition.is_empty() {
+        if scope == Scope::Full && !section.condition.is_empty() {
             record_condition_decision(&mut hour, &section.condition, included[i], &section.name);
-            if !included[i] {
-                continue;
-            }
+        }
+        if !included[i] {
+            continue;
         }
         let mut elems = Vec::new();
         for elem in &section.elements {
@@ -68,6 +80,7 @@ pub fn compose_major_hour(
                     elems.extend(add_commemorations(&office_day, opts.hour_name, t, more));
                 }
                 "proper-psalmody" => {
+                    let psalmody_day = (opts.psalmody_day)(day);
                     let items = resolve_hour_psalmody(&psalmody_day, opts.hour_name, &elem.reference, t)?;
                     elems.extend(compose_resolved_psalmody(&psalmody_day, opts.hour_name, &items, t));
                 }
