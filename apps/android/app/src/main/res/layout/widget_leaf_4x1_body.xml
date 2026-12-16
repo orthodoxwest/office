@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal">
+
+    <LinearLayout
+        android:id="@+id/widget_day"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="?android:attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:paddingStart="26dp"
+        android:paddingEnd="10dp">
+
+        <TextView
+            android:id="@+id/widget_feast"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="serif"
+            android:importantForAccessibility="no"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textColor="@color/widget_text"
+            android:textSize="13.6sp" />
+
+        <TextView
+            android:id="@+id/widget_comm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:fontFamily="serif"
+            android:importantForAccessibility="no"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textColor="@color/widget_muted"
+            android:textSize="10.4sp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/widget_fast"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:fontFamily="serif"
+            android:importantForAccessibility="no"
+            android:includeFontPadding="false"
+            android:letterSpacing="0.09"
+            android:maxLines="1"
+            android:textColor="@color/widget_rubric"
+            android:textSize="8.8sp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/widget_date"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:fontFamily="serif"
+            android:importantForAccessibility="no"
+            android:includeFontPadding="false"
+            android:letterSpacing="0.10"
+            android:maxLines="1"
+            android:textColor="@color/widget_muted"
+            android:textSize="8.8sp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/widget_pray"
+        android:layout_width="104dp"
+        android:layout_height="match_parent"
+        android:background="?android:attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="10dp">
+
+        <ImageView
+            android:id="@+id/widget_period"
+            android:layout_width="12.5dp"
+            android:layout_height="8.5dp"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter"
+            android:src="@drawable/widget_period_evening" />
+
+        <TextView
+            android:id="@+id/widget_pray_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
+            android:ellipsize="end"
+            android:fontFamily="serif"
+            android:importantForAccessibility="no"
+            android:includeFontPadding="false"
+            android:letterSpacing="0.01"
+            android:maxLines="1"
+            android:textColor="@color/widget_now"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/widget_pray_kept"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
+            android:ellipsize="end"
+            android:fontFamily="serif"
+            android:importantForAccessibility="no"
+            android:includeFontPadding="false"
+            android:letterSpacing="0.01"
+            android:maxLines="1"
+            android:textColor="@color/widget_muted"
+            android:textSize="13sp"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/widget_kept_cross"
+            android:layout_width="6.5dp"
+            android:layout_height="6.5dp"
+            android:layout_marginStart="2.5dp"
+            android:layout_marginBottom="3dp"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter"
+            android:src="@drawable/widget_kept_cross"
+            android:visibility="gone" />
+    </LinearLayout>
+</LinearLayout>

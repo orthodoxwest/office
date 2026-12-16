@@ -367,12 +367,22 @@ class OfficeViewModel(app: Application, private val saved: SavedStateHandle) : A
      */
     fun keepTheme(value: ThemeChoice) {
         prefs.edit().putString("theme", value.name).apply()
+        refreshWidgets()
     }
 
     fun chooseTheme(value: ThemeChoice) {
         theme = value
         prefs.edit().putString("theme", value.name).apply()
+        refreshWidgets()
         countVisit()
+    }
+
+    fun refreshWidgets() {
+        val app = getApplication<Application>()
+        viewModelScope.launch(Dispatchers.Default) {
+            runCatching { Widgets.refresh(app) }
+            runCatching { Widgets.updatePreview(app) }
+        }
     }
 
     fun chooseTextSize(value: TextSize) {
@@ -387,6 +397,7 @@ class OfficeViewModel(app: Application, private val saved: SavedStateHandle) : A
         reminders = value
         reminderStore.save(value)
         syncReminders()
+        refreshWidgets()
     }
 
     fun setRemindersOn(on: Boolean) = changeReminders(reminders.copy(on = on))
