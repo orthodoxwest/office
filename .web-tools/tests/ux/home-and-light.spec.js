@@ -1083,6 +1083,30 @@ for (const [width, colorScheme, reducedMotion] of [[390, "light", "no-preference
   });
 }
 
+test("the restored place stroke survives a tap and reflow until a touch drag", { tag: "@webkit" }, async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await losable(page);
+  const hour = "/vespers/2026-11-13";
+  await page.goto(hour);
+  const psalms = page.locator(".psalm");
+  await psalms.nth(2).locator(".verse.numbered").nth(2).evaluate((el) => el.scrollIntoView());
+  await losePage(page, () => page.goto("/about"));
+  await page.goto(hour);
+  await page.evaluate(() => document.fonts.ready);
+  await page.touchscreen.tap(10, 300);
+  const stroke = page.locator(".place-stroke");
+  await expect(stroke).toBeVisible();
+  const top = () => stroke.evaluate((el) => el.getBoundingClientRect().top + scrollY);
+  const before = await top();
+  await psalms.first().evaluate((el) => { el.style.paddingBottom = "100px"; });
+  await expect.poll(top).toBeGreaterThan(before + 80);
+  await page.evaluate(() => {
+    window.dispatchEvent(new Event("touchstart"));
+    window.dispatchEvent(new Event("touchmove"));
+  });
+  await expect(stroke).toHaveCount(0);
+});
+
 test("an hour's place is kept only within the limit, and not once prayed", async ({ page }) => {
   await losable(page);
   const hour = "/vespers/2026-11-13";

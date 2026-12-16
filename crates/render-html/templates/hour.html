@@ -354,6 +354,7 @@
           stroke.style.left = content.getBoundingClientRect().left + "px";
           stroke.style.top = window.scrollY + Math.min(top + centre, Math.max(top + 2, r.bottom - 2)) + "px";
         };
+        var moved = null;
         var settled = function () {
           if (!root.hasAttribute("data-place-settling")) return;
           root.removeAttribute("data-place-settling");
@@ -363,16 +364,21 @@
           position();
           document.body.appendChild(stroke);
           window.addEventListener("resize", position);
+          if ("ResizeObserver" in window) {
+            moved = new ResizeObserver(position);
+            moved.observe(content);
+          }
         };
         // A scroll event also fires for open() itself. Listen for the reader's intent
         // instead, even if it comes before the last font or score settles.
-        var intents = ["touchstart", "touchmove", "wheel", "keydown", "pagehide"];
+        var intents = ["touchmove", "wheel", "keydown", "pagehide"];
         var resume = function (e) {
           if (e.type === "keydown" && !["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) return;
           placed = null;
           settled();
           intents.forEach(function (type) { window.removeEventListener(type, resume, true); });
           window.removeEventListener("resize", position);
+          if (moved) moved.disconnect();
           if (!stroke.isConnected || e.type === "pagehide" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
             stroke.remove();
           } else {
