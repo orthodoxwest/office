@@ -43,7 +43,7 @@ class StoreScreenshotTest {
         }
         val ordo = (page as? Page.Ordo)?.let { core.ordoMonth(it.year, it.month) }
         val course = (page as? Page.Year)?.let { core.ordoCourse(it.year) }
-        val feast = (page as? Page.Feast)?.let { core.feastPage(it.id, lent.toCivil()) }
+        val feast = (page as? Page.Feast)?.let { core.feastPage(it.id, lent.toCivil(), false) }
         val reminders = ReminderStore(ApplicationProvider.getApplicationContext()).load().copy(on = true)
         compose.setContent {
             OfficeTheme(choice = theme, season = home?.ornament ?: hour?.ornament ?: "") {

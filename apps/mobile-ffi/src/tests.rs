@@ -801,7 +801,7 @@ fn finds_a_feast_and_gives_its_page() {
     assert_eq!(core.find_feasts("zzqx".into(), 2026).unwrap().count, "No feast or saint by that name");
 
     let today = CivilDate { year: 2026, month: 10, day: 27 };
-    let page = core.feast_page("st-raphael-of-brooklyn".into(), today).unwrap().unwrap();
+    let page = core.feast_page("st-raphael-of-brooklyn".into(), today, false).unwrap().unwrap();
     assert_eq!(page.years.len(), presentation::feast::FEAST_PAGE_YEARS as usize);
     assert_eq!(page.years[0].year, 2027, "this year's keeping is past");
     assert_eq!(page.next.as_ref().map(|n| n.date_label.as_str()), Some("Saturday, February 27, 2027"));
@@ -821,11 +821,11 @@ fn finds_a_feast_and_gives_its_page() {
         assert_eq!(y.usual, y.kind == "kept", "{} {}: a year kept as usual leaves its status unsaid", y.year, y.kind);
     }
 
-    let benedict = core.feast_page("solemnity-st-benedict".into(), today).unwrap().unwrap();
+    let benedict = core.feast_page("solemnity-st-benedict".into(), today, false).unwrap().unwrap();
     assert!(benedict.texts.is_empty() && !benedict.monastic_note.is_empty());
     assert_eq!(benedict.kept_by_all.map(|f| f.id), Some("st-benedict".into()));
     assert!(benedict.years.iter().all(|y| y.usual), "a monastic observance is kept by monastics, as usual, every year");
-    assert!(core.feast_page("no-such-feast".into(), today).unwrap().is_none());
+    assert!(core.feast_page("no-such-feast".into(), today, false).unwrap().is_none());
 }
 
 #[test]

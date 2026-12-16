@@ -407,16 +407,12 @@ pub fn text_blocks(text: &str, prayer: bool) -> Vec<Block> {
     out
 }
 
-/// A feast page's hymn: its stanzas, spaced as the hours space them, under the fold that names it
+/// A feast page's hymn: choose the chant variant before spacing the stanzas under the fold that names it
 /// (its label and Latin title). The page opens only its collect on a dropped initial, so the
 /// hymn's first stanza has none (as render-html's `render_feast_hymn`).
-pub fn feast_hymn_blocks(text: &str) -> Vec<Block> {
+pub fn feast_hymn_blocks(text: &str, score: Option<&ChantScore>) -> Vec<Block> {
     let mut out = Vec::new();
-    hymn_stanzas(&mut out, text);
-    for b in &mut out {
-        b.drop_cap = false;
-    }
-    space_blocks(&mut out);
+    scored_hymn(&mut out, text, score, false);
     out
 }
 
@@ -520,7 +516,7 @@ fn push_element(out: &mut Vec<Block>, elem: &OfficeElement, doxology: Option<&Of
                     vec![Run::with_quiet_gloss(typeset(&elem.label), RunStyle::Latin, Some(&presentation::gloss::HYMN_TITLE_GLOSS))],
                 ));
             }
-            scored_hymn(out, elem);
+            scored_hymn(out, &elem.text, elem.score.as_ref(), true);
         }
         ElementType::Versicle | ElementType::Response | ElementType::Blessing | ElementType::Doxology | ElementType::Dialogue => {
             liturgical_block(out, &elem.text, Mode::PreserveLines, false);
@@ -1036,10 +1032,10 @@ fn corporate_lord_prayer(out: &mut Vec<Block>, elem: &OfficeElement) {
 
 /// A hymn and its score, if it has one: the tune over the first stanza, or every stanza engraved
 /// (each a score, numbered after the first), beside the words they set.
-fn scored_hymn(out: &mut Vec<Block>, elem: &OfficeElement) {
-    let Some(score) = &elem.score else { return hymn_stanzas(out, &elem.text) };
-    let stanzas = hymn_sung_stanzas(&elem.text);
-    let rubrics = hymn_sung_stanza_rubrics(&elem.text);
+fn scored_hymn(out: &mut Vec<Block>, text: &str, score: Option<&ChantScore>, initial: bool) {
+    let Some(score) = score else { return hymn_stanzas(out, text, initial) };
+    let stanzas = hymn_sung_stanzas(text);
+    let rubrics = hymn_sung_stanza_rubrics(text);
     let parts = score.stanza_parts();
     let start = out.len();
     // The rubrics said before a stanza (kneeling for it), which a whole hymn's score does not carry.
@@ -1054,41 +1050,41 @@ fn scored_hymn(out: &mut Vec<Block>, elem: &OfficeElement) {
         ScoreSpan::WholeHymn if parts.len() == stanzas.len() => {
             for (i, (part, words)) in parts.iter().zip(&stanzas).enumerate() {
                 rubric_blocks(out, rubrics.get(i));
-                let mut block = Block::score(score, part, words, i == 0);
+                let mut block = Block::score(score, part, words, initial && i == 0);
                 if i > 0 {
                     block.marker = format!("{}.", i + 1);
                 }
                 out.push(block);
             }
             let text_start = out.len();
-            hymn_stanzas(out, &elem.text);
+            hymn_stanzas(out, text, initial);
             for b in &mut out[text_start..] {
                 b.chant = ChantVariant::Off;
             }
         }
         ScoreSpan::WholeHymn => {
             rubric_blocks(out, rubrics.first());
-            out.push(Block::score(score, &score.gabc, &stanzas.join(" "), true));
+            out.push(Block::score(score, &score.gabc, &stanzas.join(" "), initial));
             let text_start = out.len();
-            hymn_stanzas(out, &elem.text);
+            hymn_stanzas(out, text, initial);
             for b in &mut out[text_start..] {
                 b.chant = ChantVariant::Off;
             }
         }
         ScoreSpan::FirstStanza | ScoreSpan::Antiphon => {
-            hymn_stanzas(out, &elem.text);
+            hymn_stanzas(out, text, initial);
             // The tune goes before the opening stanza, which it replaces with Chant on.
             if let Some(at) = out[start..].iter().position(|b| b.kind == BlockKind::Stanza).map(|i| start + i) {
                 let words = out[at].plain_text().replace('\n', " ");
                 out[at].chant = ChantVariant::Off;
-                out.insert(at, Block::score(score, &score.gabc, &words, true));
+                out.insert(at, Block::score(score, &score.gabc, &words, initial));
             }
         }
     }
 }
 
 /// A hymn: one block per stanza, a standalone Amen folded into the stanza before it.
-fn hymn_stanzas(out: &mut Vec<Block>, text: &str) {
+fn hymn_stanzas(out: &mut Vec<Block>, text: &str, initial: bool) {
     let hymn = parse_hymn(text);
     if !hymn.title.is_empty() {
         match hymn_rubric_text(&hymn.title) {
@@ -1111,7 +1107,7 @@ fn hymn_stanzas(out: &mut Vec<Block>, text: &str) {
             runs.extend(cross_runs(&amen[0], RunStyle::Plain));
         }
         let mut block = Block::new(BlockKind::Stanza, runs);
-        block.drop_cap = opening;
+        block.drop_cap = initial && opening;
         opening = false;
         out.push(block);
     }

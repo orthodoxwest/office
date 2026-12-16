@@ -5755,6 +5755,7 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
    between visits. Opened, it keeps the hours' rhythm: each stanza a stanza's
    space apart (the steps .elements gives the hour). */
 .feast-hymn {
+  --space-group: calc(var(--line) * 0.75);
   --line: 1.6em;
   --space-line: calc(var(--line) * 0.15);
   --space-bind: calc(var(--line) * 0.3);
@@ -5783,9 +5784,10 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
 }
 .feast-hymn[open] > summary h3::after { content: "▴"; content: "▴" / ""; }
 .feast-hymn-title { flex-basis: 100%; color: var(--muted); font-size: 1.02rem; font-style: italic; }
-.feast-hymn .hymn-verses { margin-top: var(--space-bind); font-size: 1.08rem; }
+.feast-hymn :is(.hymn-verses, .chant-hymn) { margin-top: var(--space-bind); font-size: 1.08rem; }
 .feast-hymn .hymn-verses > * { margin-block: 0; }
 .feast-hymn .hymn-verses > * + * { margin-top: var(--space-stanza); }
+.feast-hymn .hymn-verses > .chant-score:first-child + * { margin-top: 0; }
 /* A black day is bare: its initial in the muted ink, as a bare hour's. */
 .feast-head.day-color-black ~ .feast-body { --cap-ink: var(--muted); }
 
@@ -5863,7 +5865,7 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
   .feast-head.is-plain h1 { font-size: 2.1rem; }
   .feast-body { grid-template-columns: minmax(0, 35rem) 19rem; justify-content: space-between; column-gap: 3rem; }
   .feast-text .liturgical-block { font-size: 1.14rem; line-height: 1.55; }
-  .feast-hymn .hymn-verses { font-size: 1.14rem; }
+  .feast-hymn :is(.hymn-verses, .chant-hymn) { font-size: 1.14rem; }
   .feast-next-date { font-size: 1.3rem; }
 }
 

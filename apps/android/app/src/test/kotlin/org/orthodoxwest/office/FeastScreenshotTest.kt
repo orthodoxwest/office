@@ -12,9 +12,12 @@ import androidx.test.core.app.ApplicationProvider
 import com.github.takahirom.roborazzi.captureRoboImage
 import java.time.LocalDate
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.orthodoxwest.office.core.BlockKind
 import org.orthodoxwest.office.core.OfficeCore
 import org.orthodoxwest.office.core.hourNames
 import org.robolectric.RobolectricTestRunner
@@ -36,7 +39,7 @@ class FeastScreenshotTest {
 
     private fun show(page: Page, theme: ThemeChoice, under: Page? = null, onOpen: (Page) -> Unit = {}) {
         val find = (page as? Page.Find)?.let { core.findFeasts(it.query, today.year) }
-        val feast = (page as? Page.Feast)?.let { core.feastPage(it.id, today.toCivil()) }
+        val feast = (page as? Page.Feast)?.let { core.feastPage(it.id, today.toCivil(), false) }
         val home = (page as? Page.Home)?.let { core.home(it.date.toCivil(), today.toCivil(), 18) }
         val ordo = (page as? Page.Ordo)?.let { core.ordoMonth(it.year, it.month) }
         compose.setContent {
@@ -108,12 +111,28 @@ class FeastScreenshotTest {
     @Config(qualifiers = "w1024dp-h1300dp-xhdpi")
     fun feastDesk() { show(Page.Feast("st-mark"), ThemeChoice.NAVE); shoot("feast-desk") }
 
+    @Test
+    fun feastHymnFollowsChantWithoutADroppedInitial() {
+        val day = LocalDate.of(2026, 8, 15).toCivil()
+        fun hymn(chant: Boolean) = core.feastPage("assumption-bvm", day, chant)!!
+            .texts.first { it.hymnTitle == "Ave, maris stella" }.blocks
+
+        val plain = hymn(false)
+        assertTrue(plain.any { it.kind == BlockKind.STANZA })
+        assertFalse(plain.any { it.kind == BlockKind.SCORE || it.dropCap })
+        val sung = hymn(true)
+        val score = sung.first { it.kind == BlockKind.SCORE }
+        assertTrue(engrave(score.score, score.dropCap, score.phrases, 1000f, 60f).height > 0f)
+        assertFalse(sung.any { it.dropCap })
+        assertFalse(sung.any { it.kind == BlockKind.STANZA && spoken(it).contains("Star of ocean fairest") })
+    }
+
     // The head says the feast's usual date over its name, and the standing the next keeping alone.
     @Test
     @Config(qualifiers = "w390dp-h2000dp-xxhdpi")
     fun headAndStanding() {
         show(Page.Feast("annunciation"), ThemeChoice.NAVE)
-        val view = core.feastPage("annunciation", today.toCivil())!!
+        val view = core.feastPage("annunciation", today.toCivil(), false)!!
         compose.onNodeWithText(view.titulus).assertExists()
         compose.onNodeWithText(view.name).assertExists()
         compose.onNodeWithText("${core_words.daysHours} ›").assertExists()
@@ -125,7 +144,7 @@ class FeastScreenshotTest {
     @Config(qualifiers = "w390dp-h2000dp-xxhdpi")
     fun keptTodaySaysSo() {
         val day = LocalDate.of(2027, 3, 25)
-        val view = core.feastPage("annunciation", day.toCivil())!!
+        val view = core.feastPage("annunciation", day.toCivil(), false)!!
         assertEquals(true, view.next?.today)
         var opened: Page? = null
         compose.setContent {
@@ -154,7 +173,7 @@ class FeastScreenshotTest {
     @Test
     @Config(qualifiers = "w390dp-h844dp-xxhdpi")
     fun wayBackGoesBack() {
-        val view = core.feastPage("st-raphael-of-brooklyn", today.toCivil())!!
+        val view = core.feastPage("st-raphael-of-brooklyn", today.toCivil(), false)!!
         var went = ""
         var back by mutableStateOf<String?>("February 27")
         compose.setContent {

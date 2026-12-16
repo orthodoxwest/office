@@ -31,8 +31,9 @@ struct FeastPage: View {
 
     var body: some View {
         let today = model.today
-        Loaded(key: "\(id)|\(today.iso)", place: id, motion: model.motion(to: .feast(id))) { () throws -> FeastPageView in
-            guard let view = try Office.core.get().feastPage(id: id, today: today) else { throw NoFeast() }
+        let chant = model.chant
+        Loaded(key: "\(id)|\(today.iso)|\(chant)", place: id, motion: model.motion(to: .feast(id))) { () throws -> FeastPageView in
+            guard let view = try Office.core.get().feastPage(id: id, today: today, chant: chant) else { throw NoFeast() }
             return view
         } content: { view in
             FeastScreen(view: view, entry: entry)
@@ -227,7 +228,11 @@ struct FeastScreen: View {
                     } else {
                         VStack(spacing: m.px(22.4)) {
                             if stands { StandingBox(view: view) }
-                            if !view.texts.isEmpty { texts }
+                            if !view.texts.isEmpty {
+                                // Give ScoreRow its measure on the first pass through the unfolding hymn.
+                                let column = wide ? min(704, width - 48) : min(m.px(measure), width - 2 * m.px(gutter))
+                                texts.environment(\.scoreColumn, column)
+                            }
                             years
                         }
                         // With no texts a wide page keeps one column, the web's 36rem.
@@ -249,7 +254,7 @@ struct FeastScreen: View {
         let measure: CGFloat = desk ? min(560, inner - side - gap) : inner - side - gap
         let frontal = frontalInk(view.color, p, o)
         return HStack(alignment: .top, spacing: 0) {
-            texts.frame(width: measure, alignment: .leading)
+            texts.environment(\.scoreColumn, measure).frame(width: measure, alignment: .leading)
             Spacer(minLength: 0)
             VStack(spacing: m.px(22.4)) {
                 if stands { StandingBox(view: view, close: !desk) }

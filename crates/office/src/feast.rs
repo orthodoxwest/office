@@ -4,7 +4,7 @@
 //! keeps the page to what the office says, in that day's season.
 
 use calendar::{Category, MoveableDates};
-use liturgy::{ElementType, OfficeHour, PrayerForm};
+use liturgy::{ChantScore, ElementType, OfficeHour, PrayerForm};
 
 use crate::conclusion::{apply_conclusion, is_concluded};
 use crate::day::Day;
@@ -22,6 +22,8 @@ pub struct FeastText {
     pub prayer: bool,
     /// A hymn, set in stanzas under its Latin title.
     pub hymn: Option<String>,
+    /// The hymn's tune and ending as fitted to this hour.
+    pub score: Option<ChantScore>,
 }
 
 /// The feast's texts and where they came from.
@@ -60,7 +62,13 @@ impl Place {
 }
 
 /// A text and the corpus entry it came from.
-type Sourced = (String, String);
+#[derive(Clone, Default)]
+struct Sourced {
+    text: String,
+    source: String,
+    hymn: Option<String>,
+    score: Option<ChantScore>,
+}
 
 /// What one hour says of the feast: its hymn, antiphon, versicle and collect.
 #[derive(Default)]
@@ -68,7 +76,7 @@ struct Said {
     /// The hour is the feast's own, not one it is commemorated in.
     own: bool,
     /// The hymn and its Latin title: an hour's own, never a commemoration's, which has none.
-    hymn: Option<(Sourced, String)>,
+    hymn: Option<Sourced>,
     antiphon: Option<Sourced>,
     versicle: Option<Sourced>,
     collect: Option<Sourced>,
@@ -104,14 +112,14 @@ pub fn feast_texts(engine: &Engine, is_it: &dyn Fn(&str, &str) -> bool, eve: Opt
         collects.extend(said.collect.map(|c| (place, c)));
     }
     let mut out = FeastTexts::default();
-    let mut push = |label: String, (text, src): Sourced, prayer: bool, hymn: Option<String>| {
-        let common = src.starts_with("commons/");
+    let mut push = |label: String, item: &Sourced, prayer: bool| {
+        let common = item.source.starts_with("commons/");
         if common {
-            out.common = out.common.or_else(|| common_of(&src));
+            out.common = out.common.or_else(|| common_of(&item.source));
         } else {
             out.proper = true;
         }
-        out.texts.push(FeastText { label, text, common, prayer, hymn });
+        out.texts.push(FeastText { label, text: item.text.clone(), common, prayer, hymn: item.hymn.clone(), score: item.score.clone() });
     };
     // With no I Vespers read, the day's Vespers are simply its Vespers.
     let first_read =
@@ -119,20 +127,18 @@ pub fn feast_texts(engine: &Engine, is_it: &dyn Fn(&str, &str) -> bool, eve: Opt
     let name = |places: &[Place]| places_name(places, first_read);
     let antiphons = grouped(antiphons, &own);
     // A hymn is said only in the feast's own hours, so its hours need no keeping apart either.
-    let titles: Vec<(String, String)> = hymns.iter().map(|(_, ((text, _), title))| (text.clone(), title.clone())).collect();
-    let hymns = grouped(hymns.into_iter().map(|(p, (text, _))| (p, text)).collect(), &[]);
-    let title_of = |text: &str| titles.iter().find(|(t, _)| t == text).map(|(_, title)| title.clone()).unwrap_or_default();
+    let hymns = grouped(hymns, &[]);
     // A versicle's label is the same in a commemoration, so its hours are not kept apart.
     let versicles = grouped(versicles, &[]);
     // The collect first: it is the day's, said at every hour, and it names the feast. Then the
     // texts of single hours. The collect as Lauds says it, else as Vespers does.
     if let Some((_, collect)) = collects.iter().find(|(p, _)| *p == Place::Lauds).or_else(|| collects.first()) {
-        push("Collect".to_string(), collect.clone(), true, None);
+        push("Collect".to_string(), collect, true);
     }
     // Each hour's hymn, then its antiphon and versicle.
     for place in [Place::FirstVespers, Place::Lauds, Place::SecondVespers] {
         for (places, text) in hymns.iter().filter(|(p, _)| p[0] == place) {
-            push(format!("Hymn at {}", name(places)), text.clone(), false, Some(title_of(&text.0)));
+            push(format!("Hymn at {}", name(places)), text, false);
         }
         for (places, text) in antiphons.iter().filter(|(p, _)| p[0] == place) {
             // In the feast's own hour the antiphon is the canticle's; in a commemoration, its own.
@@ -142,10 +148,10 @@ pub fn feast_texts(engine: &Engine, is_it: &dyn Fn(&str, &str) -> bool, eve: Opt
                 p if !p.contains(&Place::Lauds) => " · Magnificat",
                 _ => "",
             };
-            push(format!("At {}{what}", name(places)), text.clone(), false, None);
+            push(format!("At {}{what}", name(places)), text, false);
         }
         for (places, text) in versicles.iter().filter(|(p, _)| p[0] == place) {
-            push(format!("Versicle at {}", name(places)), text.clone(), false, None);
+            push(format!("Versicle at {}", name(places)), text, false);
         }
     }
     out
@@ -166,10 +172,12 @@ fn read(hour: &OfficeHour, own: bool, is_it: &dyn Fn(&str, &str) -> bool, t: &Of
         if !ours || !is_feasts(&e.source_ref) || e.text.trim().is_empty() || e.text.starts_with('[') {
             continue;
         }
-        let found = (e.text.clone(), e.source_ref.clone());
+        let mut found = Sourced { text: e.text.clone(), source: e.source_ref.clone(), ..Default::default() };
         match (own, e.slot_ref.as_str()) {
             (true, "hymn") if e.kind == ElementType::Hymn => {
-                said.hymn.get_or_insert((found, e.label.clone()));
+                found.hymn = Some(e.label.clone());
+                found.score = e.score.clone();
+                said.hymn.get_or_insert(found);
             }
             (true, "benedictus-antiphon" | "magnificat-antiphon") | (false, "commemoration-antiphon") => {
                 said.antiphon.get_or_insert(found);
@@ -178,8 +186,10 @@ fn read(hour: &OfficeHour, own: bool, is_it: &dyn Fn(&str, &str) -> bool, t: &Of
                 said.versicle.get_or_insert(found);
             }
             (true, "collect") | (false, "commemoration-collect") if said.collect.is_none() => {
-                let text = if is_concluded(&e.source_refs) { found.0 } else { apply_conclusion(&found.0, &found.1, t).0 };
-                said.collect = Some((text, found.1));
+                if !is_concluded(&e.source_refs) {
+                    found.text = apply_conclusion(&found.text, &found.source, t).0;
+                }
+                said.collect = Some(found);
             }
             _ => {}
         }
@@ -203,7 +213,9 @@ fn common_of(source: &str) -> Option<Category> {
 fn grouped(said: Vec<(Place, Sourced)>, own: &[Place]) -> Vec<(Vec<Place>, Sourced)> {
     let mut out: Vec<(Vec<Place>, Sourced)> = Vec::new();
     for (place, text) in said {
-        let alike = |(p, t): &&mut (Vec<Place>, Sourced)| t.0 == text.0 && own.contains(&p[0]) == own.contains(&place);
+        let alike = |(p, t): &&mut (Vec<Place>, Sourced)| {
+            t.text == text.text && t.score == text.score && own.contains(&p[0]) == own.contains(&place)
+        };
         match out.iter_mut().find(alike) {
             Some((places, _)) => places.push(place),
             None => out.push((vec![place], text)),
@@ -230,6 +242,25 @@ mod tests {
     use super::*;
     use crate::resolve_office_days;
     use crate::testutil::TestData;
+
+    #[test]
+    fn a_hymn_is_shared_only_when_its_tune_is_too() {
+        use Place::*;
+        let hymn = |tune: &str| Sourced {
+            text: "One".into(),
+            hymn: Some("Unus".into()),
+            score: Some(ChantScore { gabc: tune.into(), sets: liturgy::ScoreSpan::FirstStanza }),
+            ..Default::default()
+        };
+        let vespers = hymn("(c4) One(f) (::)");
+        let lauds = hymn("(c4) One(g) (::)");
+        let groups = grouped(vec![(FirstVespers, vespers.clone()), (Lauds, lauds.clone()), (SecondVespers, vespers.clone())], &[]);
+        assert_eq!(groups.len(), 2);
+        assert_eq!(groups[0].0, [FirstVespers, SecondVespers]);
+        assert_eq!(groups[0].1.score, vespers.score);
+        assert_eq!(groups[1].0, [Lauds]);
+        assert_eq!(groups[1].1.score, lauds.score);
+    }
 
     struct Years {
         engine: Engine,

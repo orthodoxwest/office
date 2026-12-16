@@ -356,7 +356,7 @@ class OfficeViewModel(app: Application, private val saved: SavedStateHandle) : A
     fun chooseChant(value: Boolean) {
         chant = value
         prefs.edit().putBoolean("chant", value).apply()
-        // Hours composed with the old setting are composed again when next shown.
+        // Hours and feast pages composed with the old setting are composed again when next shown.
         contents.keys.retainAll(setOf(entry.id))
         load()
     }
@@ -492,7 +492,7 @@ class OfficeViewModel(app: Application, private val saved: SavedStateHandle) : A
                     is Page.Ordo -> Content.Ordo(withContext(Dispatchers.Default) { office.ordoMonth(page.year, page.month) })
                     is Page.Find -> Content.Find(withContext(Dispatchers.Default) { office.findFeasts(page.query, now.year) })
                     is Page.Feast -> Content.Feast(
-                        withContext(Dispatchers.Default) { office.feastPage(page.id, now.toLocalDate().toCivil()) }
+                        withContext(Dispatchers.Default) { office.feastPage(page.id, now.toLocalDate().toCivil(), chant) }
                             ?: throw IllegalArgumentException("No feast by that name."),
                     )
                     // The frontispiece is arithmetic but for the year's course, which the engine

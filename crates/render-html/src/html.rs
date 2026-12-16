@@ -209,15 +209,7 @@ fn render_office_element(elem: &OfficeElement, doxology: Option<&OfficeElement>)
                     esc_text(&elem.label),
                 ));
             }
-            match &elem.score {
-                Some(score) if score.sets == ScoreSpan::WholeHymn => {
-                    sb.push_str(&crate::chant::whole_hymn_html(score, &elem.text));
-                    sb.push_str("<div data-chant-variant=\"off\">");
-                    sb.push_str(&render_hymn_stanzas(&elem.text));
-                    sb.push_str("</div>");
-                }
-                score => sb.push_str(&render_hymn_stanzas_scored(&elem.text, score.as_ref())),
-            }
+            sb.push_str(&render_hymn_stanzas_scored(&elem.text, elem.score.as_ref()));
             sb.push_str("</div>");
         }
         ElementType::Versicle | ElementType::Response | ElementType::Blessing | ElementType::Doxology | ElementType::Dialogue => {
@@ -686,7 +678,7 @@ fn render_marian_antiphon_scored(text: &str, score: Option<&ChantScore>) -> Stri
             let antiphon = marian_antiphon_part(chant);
             let rest = chant.trim_start()[antiphon.len()..].trim();
             let words = ChantScore::spoken(antiphon);
-            let mut sb = crate::chant::score_html(score, &score.gabc, &words);
+            let mut sb = crate::chant::score_html(score, &words, true);
             sb.push_str("<div data-chant-variant=\"off\">");
             sb.push_str(&render_block(antiphon, Mode::PreserveFirstBlock));
             sb.push_str("</div>");
@@ -851,7 +843,7 @@ pub fn render_hymn_stanzas(text: &str) -> String {
     render_hymn_stanzas_scored(text, None)
 }
 
-/// A hymn whose tune, if it has a score, is offered over its first stanza: the score stands
+/// A hymn whose tune, if it has a score, is offered over one or all stanzas: the score stands
 /// beside the stanza's words, and the reader's Chant setting shows one.
 pub fn render_hymn_stanzas_scored(text: &str, score: Option<&ChantScore>) -> String {
     hymn_stanzas_html(text, score, true)
@@ -860,12 +852,17 @@ pub fn render_hymn_stanzas_scored(text: &str, score: Option<&ChantScore>) -> Str
 /// A feast page's hymn, its stanzas under the fold whose summary names it. The page opens only its
 /// collect on a dropped initial, so the hymn's first stanza has none (as
 /// `render_blocks::feast_hymn_blocks`).
-pub fn render_feast_hymn(text: &str) -> String {
-    hymn_stanzas_html(text, None, false)
+pub fn render_feast_hymn(text: &str, score: Option<&ChantScore>) -> String {
+    hymn_stanzas_html(text, score, false)
 }
 
 /// A hymn's stanzas, the first on the hours' dropped initial when `initial`.
 fn hymn_stanzas_html(text: &str, score: Option<&ChantScore>, initial: bool) -> String {
+    if let Some(score) = score.filter(|s| s.sets == ScoreSpan::WholeHymn) {
+        let sung = crate::chant::whole_hymn_html(score, text, initial);
+        let plain = hymn_stanzas_html(text, None, initial);
+        return format!("{sung}<div data-chant-variant=\"off\">{plain}</div>");
+    }
     let hymn = parse_hymn(text);
     let mut sb = String::from("<div class=\"hymn-verses\">");
     if !hymn.title.is_empty() {
@@ -888,7 +885,7 @@ fn hymn_stanzas_html(text: &str, score: Option<&ChantScore>, initial: bool) -> S
         let class = if opening && initial { "hymn-stanza hymn-stanza-opening" } else { "hymn-stanza" };
         let variant = match score.filter(|_| opening) {
             Some(score) => {
-                sb.push_str(&crate::chant::score_html(score, &score.gabc, &stanza.join(" ")));
+                sb.push_str(&crate::chant::score_html(score, &stanza.join(" "), initial));
                 " data-chant-variant=\"off\""
             }
             None => "",

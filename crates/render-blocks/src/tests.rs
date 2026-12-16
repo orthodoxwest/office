@@ -618,7 +618,7 @@ fn a_feasts_texts_carry_the_same_text_as_the_web() {
     let offices = office::resolve_office_days(&cal);
     let days: Vec<office::Day> = cal.days.into_iter().zip(offices).map(|(c, o)| office::Day::new(c, o)).collect();
     let moveable = MoveableDates::compute(2027);
-    let (mut checked, mut hymns) = (0, 0);
+    let (mut checked, mut hymns, mut scored) = (0, 0, 0);
     for (i, day) in days.iter().enumerate() {
         let feasts: Vec<(String, String)> =
             day.celebration.iter().chain(&day.commemorations).map(|f| (f.id.clone(), f.name.clone())).collect();
@@ -628,19 +628,27 @@ fn a_feasts_texts_carry_the_same_text_as_the_web() {
             let eve = i.checked_sub(1).map(|e| DayOf { day: &days[e], moveable: &moveable });
             for t in feast_texts(&engine, &is_it, eve, DayOf { day, moveable: &moveable }).texts {
                 let (html, native) = match &t.hymn {
-                    Some(_) => (render_html::html::render_feast_hymn(&t.text), crate::feast_hymn_blocks(&t.text)),
+                    Some(_) => {
+                        hymns += 1;
+                        scored += usize::from(t.score.is_some());
+                        let html = render_html::html::render_feast_hymn(&t.text, t.score.as_ref());
+                        let blocks = crate::feast_hymn_blocks(&t.text, t.score.as_ref());
+                        assert_eq!(blocks.iter().any(|b| b.kind == BlockKind::Score), t.score.is_some(), "{id} {}", t.label);
+                        assert!(blocks.iter().all(|b| !b.drop_cap), "{id} {}", t.label);
+                        assert_eq!(shown(&blocks, true), web_words(&html, true), "{id} {} {} sung", day.date, t.label);
+                        (html, blocks)
+                    }
                     None if t.prayer => (render_html::html::render_flowing_block(&t.text), text_blocks(&t.text, true)),
                     None => (render_html::html::render_liturgical_block(&t.text), text_blocks(&t.text, false)),
                 };
-                hymns += usize::from(t.hymn.is_some());
-                let native: String = native.iter().map(|b| squeeze(&b.plain_text())).collect();
-                assert_eq!(native, web_words(&html, false), "{id} {} {}", day.date, t.label);
+                assert_eq!(shown(&native, false), web_words(&html, false), "{id} {} {}", day.date, t.label);
                 checked += 1;
             }
         }
     }
     assert!(checked > 1_000, "only {checked} texts checked");
     assert!(hymns > 200, "only {hymns} hymns checked");
+    assert!(scored > 0 && scored < hymns, "expected hymns with and without a score, got {scored} scored of {hymns}");
 }
 
 /// Each block of `hour` on `date` in private prayer, as shown with Chant off: kind, opening an

@@ -974,8 +974,8 @@ pub struct FeastTextRow {
     pub common: bool,
     /// A prayer, set flowing; an antiphon or versicle keeps its lines.
     pub prayer: bool,
-    /// A hymn, set in stanzas under its Latin title (`hymn_title`, which may be empty).
-    pub hymn: bool,
+    /// A hymn's stanzas and any score, rendered together for the reader's Chant setting.
+    pub hymn_html: Option<String>,
     pub hymn_title: String,
 }
 

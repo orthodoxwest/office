@@ -257,7 +257,7 @@ impl OfficeCore {
 
     /// The page of the feast `id` names, or none. `today` is the device's: the years begin with
     /// it while this year's keeping is still ahead.
-    pub fn feast_page(&self, id: String, today: CivilDate) -> Result<Option<FeastPageView>, OfficeError> {
+    pub fn feast_page(&self, id: String, today: CivilDate, chant: bool) -> Result<Option<FeastPageView>, OfficeError> {
         let Some(entry) = is_feast_id(&id).then(|| self.feasts.get(&id)).flatten() else { return Ok(None) };
         let now = today.parse()?;
         let this_year = self.keeping(now.year())?.keeping(entry);
@@ -303,7 +303,12 @@ impl OfficeCore {
                 .into_iter()
                 .map(|t| {
                     let blocks = match &t.hymn {
-                        Some(_) => render_blocks::feast_hymn_blocks(&t.text),
+                        Some(_) => {
+                            let mut blocks = render_blocks::feast_hymn_blocks(&t.text, t.score.as_ref());
+                            crate::select_chant(&mut blocks, chant);
+                            render_blocks::space_blocks(&mut blocks);
+                            blocks
+                        }
                         None => render_blocks::text_blocks(&t.text, t.prayer),
                     };
                     let label_gloss = if t.hymn.is_none() {

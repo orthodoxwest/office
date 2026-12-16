@@ -19,7 +19,7 @@ use render_html::links::{calendar_link, calendar_year_link, feast_link, find_lin
 use render_html::view::{Chrome, FeastPageData, FeastResult, FeastTextRow, FeastYearRow, FindData, LinkRow, NextKeeping};
 
 use crate::Server;
-use crate::handlers::{Req, html, render_failed};
+use crate::handlers::{Req, chant_page, html, render_failed};
 use crate::web_time::now_in;
 
 /// The longest query the search reads; a longer one is cut there.
@@ -209,17 +209,17 @@ impl Server {
                 .into_iter()
                 .map(|t| FeastTextRow {
                     label: t.label,
+                    hymn_html: t.hymn.as_ref().map(|_| render_html::html::render_feast_hymn(&t.text, t.score.as_ref())),
                     text: t.text,
                     common: t.common,
                     prayer: t.prayer,
-                    hymn: t.hymn.is_some(),
                     hymn_title: t.hymn.unwrap_or_default(),
                 })
                 .collect(),
             whole_office,
         };
         match self.pages.feast(&data) {
-            Ok(body) => html(StatusCode::OK, body),
+            Ok(body) => chant_page(req.headers, body),
             Err(e) => render_failed(&e),
         }
     }
