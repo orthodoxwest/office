@@ -8,7 +8,6 @@ Category = confessor-bishop
 ProperName = Raphael
 Month = 2
 Day = 27
-SkipRomanLeapShift = true
 Source = awrv
 Notes = Eastern saint added by the AWRV
 

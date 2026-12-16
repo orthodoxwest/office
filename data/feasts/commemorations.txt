@@ -1578,7 +1578,6 @@ Color = white
 Category = confessor-bishop
 Month = 2
 Day = 26
-SkipRomanLeapShift = true
 Source = awrv
 
 
