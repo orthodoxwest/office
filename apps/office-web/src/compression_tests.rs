@@ -40,7 +40,7 @@ fn decode(encoding: &str, bytes: &[u8]) -> Vec<u8> {
 
 #[tokio::test]
 async fn static_text_negotiates_smaller_copies_of_the_stamped_bytes() {
-    for name in ["style.css", "app.js"] {
+    for name in ["style.css", "app.js", "fonts/eb-garamond-lyrics.nmet"] {
         let path = pwa::asset_url(name);
         let raw = pwa::file(&format!("static/{name}")).unwrap();
         for (accept, encoding) in [

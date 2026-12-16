@@ -40,13 +40,16 @@ fn stamp(bytes: &[u8]) -> String {
 
 /// Build alternatives from the exact bytes that were stamped, including processed CSS.
 fn precompress(name: &str, path: &Path, out_dir: &Path) -> String {
-    if !matches!(path.extension().and_then(|ext| ext.to_str()), Some("css" | "js" | "mjs" | "json" | "svg" | "webmanifest" | "xml" | "txt"))
-    {
+    if !matches!(
+        path.extension().and_then(|ext| ext.to_str()),
+        Some("css" | "js" | "mjs" | "json" | "svg" | "webmanifest" | "xml" | "txt" | "nmet")
+    ) {
         return "None".into();
     }
     let raw = std::fs::read(path).expect("reading asset to compress");
     let mut br = Vec::new();
-    let params = BrotliEncoderParams { quality: 11, ..Default::default() };
+    let quality = if std::env::var("PROFILE").is_ok_and(|p| p == "release") { 11 } else { 5 };
+    let params = BrotliEncoderParams { quality, ..Default::default() };
     brotli::BrotliCompress(&mut raw.as_slice(), &mut br, &params).expect("compressing Brotli asset");
     let mut gzip = GzEncoder::new(Vec::new(), Compression::best());
     gzip.write_all(&raw).expect("compressing gzip asset");
