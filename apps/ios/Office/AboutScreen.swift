@@ -78,6 +78,7 @@ struct AboutScreen: View {
     @Environment(\.openURL) private var openURL
 
     @State private var selection = HorologiumSelection()
+    @State private var exploringHours = false
     @State private var specimenForm = "private"
     @State private var litKey: String?
     @State private var selectedColor: String?
@@ -151,6 +152,7 @@ struct AboutScreen: View {
                     Footer()
                 }
             }
+            .scrollDisabled(exploringHours)
         }
         .task(id: "\(model.today.year)-\(model.today.month)-\(model.today.day) \(location.revision)") { readSun() }
         // A paragraph's links open the app's own pages, or the browser.
@@ -209,7 +211,8 @@ struct AboutScreen: View {
                 height: view.horologiumHeight,
                 nightDepth: view.horologiumNightDepth,
                 comingSoon: view.comingSoon,
-                selection: $selection
+                selection: $selection,
+                exploring: $exploringHours
             )
         }
     }
@@ -598,6 +601,7 @@ private struct AboutHorologium: View {
     /// "coming soon", said after Matins' stop.
     let comingSoon: String
     @Binding var selection: HorologiumSelection
+    @Binding var exploring: Bool
     @Environment(\.palette) private var p
     @Environment(\.ornament) private var o
     @Environment(\.metrics) private var m
@@ -745,6 +749,8 @@ private struct AboutHorologium: View {
                 orbRising = move.end > from
                 orbAngle = move.end
             }
+            .onChange(of: drag.angle != nil) { _, on in exploring = on }
+            .onDisappear { exploring = false }
         }
 
         AboutHoursDirectory(

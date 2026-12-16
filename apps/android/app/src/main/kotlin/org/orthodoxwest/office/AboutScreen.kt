@@ -575,7 +575,7 @@ private fun Horologium(
             val duration = horologiumDuration(span, reduceMotion)
             val fade = lastExplored != null && lastExplored != active.hour
             lastExplored = null
-            readoutAlpha = 1f
+            readoutAlpha = if (fade && duration > 0) 0.45f else 1f
             if (duration > 0) {
                 animate(0f, 1f, animationSpec = tween(duration, easing = FastOutSlowInEasing)) { fraction, _ ->
                     rendered = from + (target - from) * fraction
