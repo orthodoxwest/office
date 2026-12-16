@@ -1143,6 +1143,37 @@ fn septuagesima_eve_dismissal_keeps_the_alleluias() {
     }
 }
 
+#[test]
+fn the_closing_cross_has_two_points_only_at_the_double_alleluia() {
+    let mut years = HashMap::new();
+    for (date, name, expected) in [
+        ("2026-01-17", "vespers", false), // Ordinary Saturday.
+        ("2026-02-07", "lauds", false),
+        ("2026-02-07", "vespers", true),
+        ("2035-02-24", "vespers", true), // St Matthias holds the evening.
+        ("2026-02-08", "lauds", false),
+        ("2026-02-08", "vespers", false),
+        ("2026-04-12", "lauds", true),
+        ("2026-04-12", "prime", false),
+        ("2026-04-12", "terce", false),
+        ("2026-04-12", "sext", false),
+        ("2026-04-12", "none", false),
+        ("2026-04-12", "vespers", true),
+        ("2026-04-12", "compline", false),
+        ("2026-04-18", "lauds", true),
+        ("2026-04-18", "vespers", false), // I Vespers of Low Sunday.
+        ("2026-04-19", "lauds", false),
+        ("2026-04-19", "vespers", false),
+    ] {
+        let date = Date::parse(date).unwrap();
+        let (days, moveable) = years.entry(date.year()).or_insert_with(|| year(date.year()));
+        for form in PrayerForm::ALL {
+            let hour = engine().compose_hour(name, &days[date.ordinal() as usize - 1], moveable, form).unwrap();
+            assert_eq!(presentation::ends_with_alleluia(&hour), expected, "{date} {name} {form:?}");
+        }
+    }
+}
+
 /// Diurnal p. 223: I Vespers of the Epiphany take the "Ants. of Lauds,
 /// omitting the fourth"; II Vespers are "All as at I Vespers" (p. 226), and
 /// every Vespers of the Octave is as on the Feast (pp. 227, 229, 231; 2026

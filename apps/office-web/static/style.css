@@ -2599,16 +2599,28 @@ html[data-newcomer] .home-season {
   margin: 2.75rem auto 0;
 }
 
-/* The hour ends on one mark: a consecration cross in its compass circle,
-   as painted where the bishop anointed the walls. Only the hour's end takes
-   it; the way on below is parted by home's gilt points and ruled under where
-   the wall's field begins (below), and the footer carries no ornament of its
-   own beyond its tailpiece. */
+/* At the double Alleluia two of home's gilt points flank the consecration
+   cross, clear of its mask and independent of the leaf it takes at prayer. */
+.hour-end {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.4rem auto 1.2rem;
+  break-inside: avoid;
+}
+
+.hour-end-point {
+  width: 5px;
+  height: 5px;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  background: var(--ornament);
+  opacity: 0.7;
+}
+
 .hour-end-mark {
   display: block;
   width: 2.5rem;
   height: 2.5rem;
-  margin: 0.4rem auto 1.2rem;
   background: var(--lining);
   -webkit-mask: url("ornaments/consecration.svg") center / contain no-repeat;
   mask: url("ornaments/consecration.svg") center / contain no-repeat;
@@ -14733,6 +14745,16 @@ body.page-home::before {
   .hour-header h1::after {
     background: #888;
     box-shadow: 0 0 0 2px #fff;
+  }
+
+  .hour-end {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .hour-end-point {
+    background: var(--lining);
+    opacity: 1;
   }
 
   .hour-continuation::before {

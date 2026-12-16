@@ -183,7 +183,11 @@
     {#- The cross takes its gold once the hour is prayed (presentation::EndLeaf; app.js gilds it
          in the visit that marks it). An hour home already marks prayed (office-prayed) is gilt
          before it is painted, with nothing moving; a bare hour takes no leaf. #}
-    <span class="hour-end-mark{% if end_bare %} is-bare{% endif %}" aria-hidden="true"></span>
+    <span class="hour-end" aria-hidden="true">
+      {% if ends_with_alleluia %}<span class="hour-end-point"></span>{% endif %}
+      <span class="hour-end-mark{% if end_bare %} is-bare{% endif %}"></span>
+      {% if ends_with_alleluia %}<span class="hour-end-point"></span>{% endif %}
+    </span>
     {%- if not end_bare and not matins_lessons %}
     <script>
       (function () {

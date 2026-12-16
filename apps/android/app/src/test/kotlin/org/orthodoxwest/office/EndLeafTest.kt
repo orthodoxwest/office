@@ -11,6 +11,19 @@ import org.orthodoxwest.office.core.endLeafOpens
 /** The cross under the last Amen takes its gold by the core's rule, once it stands wholly on screen. */
 class EndLeafTest {
     @Test
+    fun thePointsFollowTheDoubleAlleluiaInTheDismissal() {
+        fun points(hour: String, month: Int, day: Int) = Office.core.compose(hour, 2026, month, day, "private").endsWithAlleluia
+        assertFalse(points("vespers", 1, 17))
+        assertTrue(points("vespers", 2, 7))
+        assertFalse(points("vespers", 2, 8))
+        assertTrue(points("lauds", 4, 12))
+        assertFalse(points("sext", 4, 12))
+        assertTrue(points("vespers", 4, 12))
+        assertTrue(points("lauds", 4, 18))
+        assertFalse(points("vespers", 4, 18))
+    }
+
+    @Test
     fun theCrossStandsWholeOnlyBetweenTheTopAndTheFoot() {
         // 40 high, the list's foot (above the system bar) at 800.
         assertTrue(whollyShown(0, 40, 800))

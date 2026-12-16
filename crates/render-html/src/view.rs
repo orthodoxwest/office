@@ -173,6 +173,8 @@ pub struct HourData {
     /// The consecration cross under the last Amen takes no leaf (`presentation::EndLeaf`): a bare
     /// hour, or one whose last section is said bare (Vespers of the Dead after the day's).
     pub end_bare: bool,
+    /// Two gilt points flank the cross when the dismissal carries the double Alleluia.
+    pub ends_with_alleluia: bool,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize)]

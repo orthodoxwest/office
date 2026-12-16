@@ -715,6 +715,21 @@ final class PlaceTests: XCTestCase {
         XCTAssertFalse(reopensAtPlace(prayed: false, secondsAway: -60))
     }
 
+    func testThePointsFollowTheDoubleAlleluiaInTheDismissal() throws {
+        let core = try Office.core.get()
+        func points(_ hour: String, _ month: Int32, _ day: Int32) throws -> Bool {
+            try core.compose(hour: hour, year: 2026, month: month, day: day, form: "private").endsWithAlleluia
+        }
+        XCTAssertFalse(try points("vespers", 1, 17))
+        XCTAssertTrue(try points("vespers", 2, 7))
+        XCTAssertFalse(try points("vespers", 2, 8))
+        XCTAssertTrue(try points("lauds", 4, 12))
+        XCTAssertFalse(try points("sext", 4, 12))
+        XCTAssertTrue(try points("vespers", 4, 12))
+        XCTAssertTrue(try points("lauds", 4, 18))
+        XCTAssertFalse(try points("vespers", 4, 18))
+    }
+
     /// The cross under the last Amen takes its gold by the core's rule: once the hour is marked
     /// and the cross stands wholly on the screen, not as its top first peeps in; once; gilt from
     /// the first paint when prayed before; never on a bare hour.

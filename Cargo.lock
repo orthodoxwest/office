@@ -889,6 +889,7 @@ dependencies = [
  "data-format",
  "liturgy",
  "neuma",
+ "presentation",
  "serde_json",
 ]
 

@@ -20,12 +20,14 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToKey
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -162,6 +164,20 @@ class ScreenshotTest {
     @Test
     @Config(qualifiers = "w390dp-h6000dp-xxhdpi")
     fun vespersEastertideTall() { show(Page.Hour(LocalDate.of(2026, 4, 12), "vespers"), ThemeChoice.NAVE); shoot("vespers-eastertide-tall") }
+
+    @Test
+    fun farewellNave() {
+        show(Page.Hour(LocalDate.of(2026, 2, 7), "vespers"), ThemeChoice.NAVE)
+        compose.onNode(hasScrollToIndexAction()).performScrollToKey("epilogue")
+        shoot("alleluia-farewell-nave")
+    }
+
+    @Test
+    fun easterApse() {
+        show(Page.Hour(LocalDate.of(2026, 4, 12), "lauds"), ThemeChoice.APSE)
+        compose.onNode(hasScrollToIndexAction()).performScrollToKey("epilogue")
+        shoot("alleluia-easter-apse")
+    }
 
     /** The hymn into the psalmody, where the rhythm's steps were first measured against the Diurnal. */
     @Test
