@@ -2,6 +2,8 @@
 //! templates, reminder feed, and optional usage store.
 
 mod cache;
+#[cfg(test)]
+mod compression_tests;
 mod crawl;
 // build.rs trims and stamps the stylesheet with this module; the library
 // compiles it only to test it.
@@ -29,6 +31,10 @@ use calendar::CalendarData;
 use office::Engine;
 use render_html::Pages;
 use tools::fs::FsData;
+use tower_http::compression::{
+    CompressionLayer,
+    predicate::{DefaultPredicate, NotForContentType, Predicate},
+};
 
 use crate::cache::YearCache;
 use crate::handlers::Req;
@@ -165,7 +171,7 @@ impl Server {
             Route::UsageEvent => usage::handle_event(self.usage.as_ref(), method, headers, host, self.canonical.as_deref(), body),
             Route::DayMarks => self.day_marks(method, path.trim_start_matches("/api/day-marks/")),
             Route::UsageDashboard => usage::handle_dashboard(self.usage.as_ref(), &self.cache, &self.pages, method, &query),
-            Route::Static => pwa::serve_static(&path, query.get("v")),
+            Route::Static => pwa::serve_static(&path, query.get("v"), headers),
             Route::ServiceWorker => pwa::service_worker(self.version()),
             Route::Ics => self.ics(&query, &ics::base_url(headers, host)),
             Route::Reminders => self.reminders(&req),
@@ -206,13 +212,11 @@ impl Server {
             let server = Arc::clone(&self);
             any(move |req: Request| entry(Arc::clone(&server), route, req))
         };
+        let root = Arc::clone(&self);
         Router::new()
             .route("/api/usage", endpoint(Route::UsageEvent))
             .route("/api/day-marks/{year}", endpoint(Route::DayMarks))
             .route("/admin/usage", endpoint(Route::UsageDashboard))
-            .route("/static", endpoint(Route::Static))
-            .route("/static/", endpoint(Route::Static))
-            .route("/static/{*path}", endpoint(Route::Static))
             .route("/sw.js", endpoint(Route::ServiceWorker))
             .route("/office.ics", endpoint(Route::Ics))
             .route("/reminders", endpoint(Route::Reminders))
@@ -233,7 +237,12 @@ impl Server {
             .route("/preview/matins/lessons/{date}", endpoint(Route::MatinsPreview))
             .route("/robots.txt", endpoint(Route::Robots))
             .route("/sitemap.xml", endpoint(Route::Sitemap))
-            .fallback(move |req: Request| entry(Arc::clone(&self), Route::Root, req))
+            .fallback(move |req: Request| entry(Arc::clone(&root), Route::Root, req))
+            .layer(CompressionLayer::new().compress_when(DefaultPredicate::new().and(NotForContentType::const_new("font/"))))
+            // Static routes negotiate their own precompressed copies, including identity.
+            .route("/static", endpoint(Route::Static))
+            .route("/static/", endpoint(Route::Static))
+            .route("/static/{*path}", endpoint(Route::Static))
     }
 }
 
@@ -438,7 +447,7 @@ mod routing_tests {
     #[tokio::test]
     async fn an_unchanged_page_is_not_sent_again() {
         let get = |path: &str, cookie: &str, tag: Option<&str>| {
-            let mut request = Request::builder().uri(path).header(header::COOKIE, cookie);
+            let mut request = Request::builder().uri(path).header(header::COOKIE, cookie).header(header::ACCEPT_ENCODING, "br");
             if let Some(tag) = tag {
                 request = request.header(header::IF_NONE_MATCH, tag);
             }
@@ -446,6 +455,10 @@ mod routing_tests {
             let request = request.body(Body::empty()).unwrap();
             async move {
                 let resp = router.oneshot(request).await.unwrap();
+                if resp.status() == StatusCode::NOT_MODIFIED {
+                    assert_eq!(resp.headers()[header::VARY], "Cookie, Accept-Encoding");
+                    assert!(!resp.headers().contains_key(header::CONTENT_ENCODING));
+                }
                 let (status, tag) = (resp.status(), resp.headers().get(header::ETAG).map(|t| t.to_str().unwrap().to_string()));
                 (status, tag, axum::body::to_bytes(resp.into_body(), usize::MAX).await.unwrap().len())
             }

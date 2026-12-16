@@ -6,22 +6,34 @@ use std::io::Read as _;
 use std::path::Path;
 
 use axum::body::Body;
-use axum::http::{Response, StatusCode, header};
+use axum::http::{HeaderMap, Response, StatusCode, header};
 use sha2::{Digest, Sha256};
 
 use crate::http::{http_error, response, set};
+
+struct Asset {
+    name: &'static str,
+    body: &'static [u8],
+    stamp: &'static str,
+    compressed: Option<Compressed>,
+}
+
+struct Compressed {
+    br: Option<&'static [u8]>,
+    gzip: Option<&'static [u8]>,
+}
 
 include!(concat!(env!("OUT_DIR"), "/static_files.rs"));
 
 /// An embedded file's bytes, by path under the embedding directory.
 pub fn file(name: &str) -> Option<&'static [u8]> {
-    FILES.iter().find(|(n, ..)| *n == name).map(|(_, b, _)| *b)
+    FILES.iter().find(|asset| asset.name == name).map(|asset| asset.body)
 }
 
 /// An embedded file's content stamp, the `v` its URLs carry. A file keeps
 /// its stamp, and so its cached copy, across deploys that leave it alone.
 pub fn stamp(name: &str) -> Option<&'static str> {
-    FILES.iter().find(|(n, ..)| *n == name).map(|(.., s)| *s)
+    FILES.iter().find(|asset| asset.name == name).map(|asset| asset.stamp)
 }
 
 /// The URL of an asset under /static/, stamped with its content.
@@ -92,25 +104,91 @@ fn content_type(name: &str, body: &[u8]) -> &'static str {
     }
 }
 
+/// A coding and its quality in thousandths. Ignore malformed weights.
+fn coding(item: &str) -> Option<(&str, u16)> {
+    let Some((name, weight)) = item.split_once(';') else { return Some((item.trim(), 1000)) };
+    let (key, value) = weight.split_once('=')?;
+    if !key.trim().eq_ignore_ascii_case("q") {
+        return None;
+    }
+    let value = value.trim();
+    let (whole, fraction) = value.split_once('.').unwrap_or((value, ""));
+    if fraction.len() > 3 || !fraction.bytes().all(|b| b.is_ascii_digit()) {
+        return None;
+    }
+    let q = match whole {
+        "1" if fraction.bytes().all(|b| b == b'0') => 1000,
+        "0" => fraction.bytes().zip([100, 10, 1]).map(|(b, scale)| u16::from(b - b'0') * scale).sum(),
+        _ => return None,
+    };
+    Some((name.trim(), q))
+}
+
+impl Compressed {
+    /// Explicit weights override the wildcard. Identity is the fallback unless refused.
+    fn negotiate(&self, headers: &HeaderMap, raw: &'static [u8]) -> Option<(Option<&'static str>, &'static [u8])> {
+        let (mut br, mut gzip, mut identity, mut wildcard) = (None, None, None, None);
+        for value in headers.get_all(header::ACCEPT_ENCODING).iter().filter_map(|h| h.to_str().ok()) {
+            for (name, q) in value.split(',').filter_map(coding) {
+                if name.eq_ignore_ascii_case("br") {
+                    br = Some(q);
+                } else if name.eq_ignore_ascii_case("gzip") || name.eq_ignore_ascii_case("x-gzip") {
+                    gzip = Some(q);
+                } else if name.eq_ignore_ascii_case("identity") {
+                    identity = Some(q);
+                } else if name == "*" {
+                    wildcard = Some(q);
+                }
+            }
+        }
+        // max_by_key takes the last of equal weights, so Brotli wins ties.
+        let identity = identity.unwrap_or(if wildcard == Some(0) { 0 } else { 1 });
+        [
+            (identity, None, Some(raw)),
+            (gzip.or(wildcard).unwrap_or(0), Some("gzip"), self.gzip),
+            (br.or(wildcard).unwrap_or(0), Some("br"), self.br),
+        ]
+        .into_iter()
+        .filter(|(q, _, _)| *q > 0)
+        .filter_map(|(q, encoding, bytes)| Some((q, encoding, bytes?)))
+        .max_by_key(|(q, _, _)| *q)
+        .map(|(_, encoding, bytes)| (encoding, bytes))
+    }
+}
+
 /// Serves an exact embedded asset: immutable for a year under its current
 /// stamp, revalidated when unstamped. A stamp from another build (a page
 /// cached before a deploy, or a machine mid-rollout) still gets this build's
 /// bytes but must not be stored, or they would sit under a URL that promises
 /// other content. No host filesystem access or directory listings.
-pub fn serve_static(url_path: &str, v: &str) -> Response<Body> {
+pub fn serve_static(url_path: &str, v: &str, headers: &HeaderMap) -> Response<Body> {
     let Some(name) = url_path.strip_prefix("/static/") else {
         return http_error("404 page not found", StatusCode::NOT_FOUND);
     };
-    let Some(&(_, body, current)) = FILES.iter().find(|(n, ..)| n.strip_prefix("static/") == Some(name)) else {
+    let Some(asset) = FILES.iter().find(|a| a.name.strip_prefix("static/") == Some(name)) else {
         return http_error("404 page not found", StatusCode::NOT_FOUND);
     };
     let cache = match v {
         "" => "no-cache",
-        v if v == current => "public, max-age=31536000, immutable",
+        v if v == asset.stamp => "public, max-age=31536000, immutable",
         _ => "no-store",
     };
-    let mut resp = response(StatusCode::OK, body);
-    set(&mut resp, header::CONTENT_TYPE, content_type(name, body));
+    let mut resp = if let Some(compressed) = &asset.compressed {
+        let Some((encoding, body)) = compressed.negotiate(headers, asset.body) else {
+            let mut resp = response(StatusCode::NOT_ACCEPTABLE, Body::empty());
+            set(&mut resp, header::VARY, "Accept-Encoding");
+            return resp;
+        };
+        let mut resp = response(StatusCode::OK, body);
+        set(&mut resp, header::VARY, "Accept-Encoding");
+        if let Some(encoding) = encoding {
+            set(&mut resp, header::CONTENT_ENCODING, encoding);
+        }
+        resp
+    } else {
+        response(StatusCode::OK, asset.body)
+    };
+    set(&mut resp, header::CONTENT_TYPE, content_type(name, asset.body));
     set(&mut resp, header::CACHE_CONTROL, cache);
     resp
 }
@@ -122,7 +200,7 @@ pub fn service_worker(version: &str) -> Response<Body> {
     let Some(src) = file("static/sw.js") else {
         return http_error("service worker unavailable", StatusCode::INTERNAL_SERVER_ERROR);
     };
-    let stamps: Vec<String> = FILES.iter().map(|(n, _, s)| format!("\"/{n}\": \"{s}\"")).collect();
+    let stamps: Vec<String> = FILES.iter().map(|asset| format!("\"/{}\": \"{}\"", asset.name, asset.stamp)).collect();
     let body = String::from_utf8_lossy(src).replace("__VERSION__", version).replace("/*__ASSET_STAMPS__*/", &stamps.join(", "));
     let mut resp = response(StatusCode::OK, body);
     set(&mut resp, header::CONTENT_TYPE, "text/javascript; charset=utf-8");
@@ -133,6 +211,21 @@ pub fn service_worker(version: &str) -> Response<Body> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn negotiation_uses_only_available_copies_and_respects_exclusions_across_header_lines() {
+        let compressed = Compressed { br: None, gzip: Some(b"gz") };
+        let mut headers = HeaderMap::new();
+        headers.append(header::ACCEPT_ENCODING, "br".parse().unwrap());
+        headers.append(header::ACCEPT_ENCODING, "gzip;q=0.5".parse().unwrap());
+        assert_eq!(compressed.negotiate(&headers, b"raw"), Some((Some("gzip"), b"gz".as_slice())));
+
+        headers.insert(header::ACCEPT_ENCODING, "br;q=0, gzip;q=0".parse().unwrap());
+        headers.append(header::ACCEPT_ENCODING, "identity;q=0".parse().unwrap());
+        let refused = serve_static("/static/style.css", "", &headers);
+        assert_eq!(refused.status(), StatusCode::NOT_ACCEPTABLE);
+        assert_eq!(refused.headers()[header::VARY], "Accept-Encoding");
+    }
 
     /// The chant engine chant.js lays scores out with is built from the neuma the server engraves
     /// with; `make neuma-web` builds it again when the pin moves.
@@ -188,17 +281,18 @@ mod tests {
     #[test]
     fn assets_keep_mime_types_and_stamped_cache_policy() {
         let current = stamp("static/style.css").unwrap();
-        let r = serve_static("/static/style.css", current);
+        let headers = HeaderMap::new();
+        let r = serve_static("/static/style.css", current, &headers);
         assert_eq!(r.status(), StatusCode::OK);
         assert_eq!(r.headers()[header::CONTENT_TYPE], "text/css; charset=utf-8");
         assert_eq!(r.headers()[header::CACHE_CONTROL], "public, max-age=31536000, immutable");
-        let r = serve_static("/static/style.css", "");
+        let r = serve_static("/static/style.css", "", &headers);
         assert_eq!(r.headers()[header::CACHE_CONTROL], "no-cache");
-        let r = serve_static("/static/style.css", "0123456789ab");
+        let r = serve_static("/static/style.css", "0123456789ab", &headers);
         assert_eq!(r.status(), StatusCode::OK);
         assert_eq!(r.headers()[header::CACHE_CONTROL], "no-store", "another build's stamp is never cached");
         for path in ["/static/missing.css", "/static/icons", "/static/style.css/", "/static/index.html"] {
-            let r = serve_static(path, "");
+            let r = serve_static(path, "", &headers);
             assert_eq!(r.status(), StatusCode::NOT_FOUND);
             assert!(!r.headers().contains_key(header::CACHE_CONTROL));
         }

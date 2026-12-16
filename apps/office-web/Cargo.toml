@@ -15,17 +15,22 @@ presentation.workspace = true
 render-html.workspace = true
 tools.workspace = true
 axum.workspace = true
+tower-http = { version = "0.6", features = ["compression-br", "compression-gzip"] }
 tokio.workspace = true
 rusqlite.workspace = true
 jiff.workspace = true
 sha2.workspace = true
 
 [build-dependencies]
+brotli = "9"
+flate2 = "1"
 sha2.workspace = true
 
 [lints]
 workspace = true
 
 [dev-dependencies]
+brotli = "9"
+flate2 = "1"
 tower = { version = "0.5", features = ["util"] }
 serde_json.workspace = true
