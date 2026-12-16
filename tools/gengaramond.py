@@ -5,8 +5,7 @@ EB Garamond's Regular was drawn for print and reads light on a phone's bright
 screen, so the app sets its text a step heavier than Regular: TEXT_WEIGHT on
 the face's weight axis (400 is Regular, 500 Medium). The instances are pinned
 here, once, so the web, Android and iOS all set the very same glyphs and no
-platform has to interpolate a variable font (Android's widgets and iOS's
-UIFont cannot be asked for an axis value).
+platform has to interpolate a variable font.
 
 Three changes to the instances, beyond the weight:
 

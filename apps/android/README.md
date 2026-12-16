@@ -95,17 +95,6 @@ native text, not a restyling of it (`.claude/skills/web-ui-design/SKILL.md`):
   the web's hairline glyphs. They open the day they are tapped; Compline in the small hours is
   the day before's, as "Pray now" reckons it (`ShortcutsTest`).
 
-## Home-screen widget
-
-`OfficeWidget` sets out the day as home's frontispiece does: the date, a double gold rule with
-the day's liturgical colour as its lozenge, the feast, and the invitation to the hour now,
-which opens that hour; the day opens home. On Android 12+ a widget one row high becomes a
-strip. Under the Default theme its colours are night-aware resources, so it follows the phone
-as it changes; Nave or Apse sets them. Each refresh sets a non-waking alarm for the next change
-of hour or midnight (`Widgets.nextChange`), so a sleeping phone is never woken for it; clock and
-time-zone changes, updates, the theme menu and app visits refresh it too. `WidgetTest` checks
-its words and refreshes, and renders it for review.
-
 ## Accessibility
 
 - **The office, spoken.** Each block of an hour is one stop for TalkBack, in words: ℣ and ℟
