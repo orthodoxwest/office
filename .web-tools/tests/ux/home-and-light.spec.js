@@ -818,6 +818,16 @@ test("the end cross follows the farewell and return of Alleluia", async ({ page 
   }
 });
 
+test("only an Alleluia cross prints in exact colour, without its gold leaf", async ({ page }) => {
+  await page.emulateMedia({ media: "print" });
+  const cross = page.locator(".hour-end-mark");
+  await page.goto("/vespers/2026-01-17");
+  await expect(cross).toHaveCSS("print-color-adjust", "economy");
+  await page.goto("/vespers/2026-02-07");
+  await expect(cross).toHaveCSS("print-color-adjust", "exact");
+  expect(await cross.evaluate((el) => getComputedStyle(el, "::after").content)).toBe("none");
+});
+
 test("two gilt points flank the end cross in Nave and Apse", async ({ page }, testInfo) => {
   const end = page.locator(".hour-end");
   await page.emulateMedia({ reducedMotion: "reduce" });

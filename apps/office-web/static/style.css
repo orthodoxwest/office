@@ -14747,9 +14747,13 @@ body.page-home::before {
     box-shadow: 0 0 0 2px #fff;
   }
 
-  .hour-end {
+  .hour-end:has(> .hour-end-point) {
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
+  }
+
+  .hour-end:has(> .hour-end-point) .hour-end-mark::after {
+    content: none;
   }
 
   .hour-end-point {
