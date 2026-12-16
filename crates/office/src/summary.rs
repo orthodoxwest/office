@@ -247,12 +247,12 @@ mod tests {
     use crate::{resolve_office_days, testutil::TestData};
 
     #[test]
-    fn ordo_digest_matches_full_hours_from_2026_through_2053() {
+    fn ordo_digest_matches_full_hours_from_2026_through_2053_and_2078() {
         let data = TestData("../../data".into());
         let engine = Engine::load(&data).unwrap();
         let calendar = CalendarData::load(&data).unwrap();
-        let mut checked = 0;
-        for year in 2026..=2053 {
+        let check_year = |year| {
+            let mut checked = 0;
             let cal = build_calendar(year, &calendar).unwrap();
             let offices = resolve_office_days(&cal);
             let moveable = MoveableDates::compute(year);
@@ -263,8 +263,14 @@ mod tests {
                 assert_eq!(ordo_day(&day, &engine, &moveable), expected, "{}", day.date);
                 checked += 1;
             }
-        }
-        assert_eq!(checked, 10_227);
+            checked
+        };
+        // Include 2078 for the Paschal alleluias on June 23–24.
+        let checked = std::thread::scope(|scope| {
+            let jobs: Vec<_> = (2026..=2053).chain([2078]).map(|year| scope.spawn(move || check_year(year))).collect();
+            jobs.into_iter().map(|job| job.join().unwrap()).sum::<usize>()
+        });
+        assert_eq!(checked, 10_592);
     }
 
     fn matins_on(date: &str) -> MatinsSummary {
