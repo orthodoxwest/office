@@ -2,7 +2,6 @@ package org.orthodoxwest.office
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.LinearEasing
@@ -550,7 +549,7 @@ private fun Frontispiece(
     BackHandler(enabled = picking) { picking = false }
     LaunchedEffect(picking) {
         coroutineScope {
-            launch { turn.animateTo(if (picking) 1f else 0f, tween(if (picking) UNFOLD_MS else FOLD_MS, easing = FastOutSlowInEasing)) }
+            launch { turn.animateTo(if (picking) 1f else 0f, (if (picking) Tempo.unfoldIn else Tempo.unfoldOut).spec()) }
             if (picking && follow != null) launch {
                 // Follow the foot while the first controls are in view. At large type the hours
                 // may already start above the screen, so ease back to their top with the turn.

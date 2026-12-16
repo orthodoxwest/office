@@ -3,10 +3,7 @@ package org.orthodoxwest.office
 import android.text.format.DateFormat
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.FastOutLinearInEasing
-import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
@@ -293,7 +290,7 @@ private fun ReminderSettings.withHour(h: HourReminder) = copy(hours = hours.map 
 private val PERIODS by lazy { reminderPeriods() }
 
 /** How a tick answers, on every front as the web's: 140ms out to the chosen state, 120ms back. */
-private fun <T> tickSpec(on: Boolean) = if (on) tween<T>(140, easing = LinearOutSlowInEasing) else tween<T>(120, easing = FastOutLinearInEasing)
+private fun <T> tickSpec(on: Boolean) = (if (on) Tempo.tickIn else Tempo.tickOut).spec<T>()
 
 /**
  * One hour: the box and its name are one checkbox, and its time a control of its own. The figures,
@@ -446,7 +443,7 @@ private fun RuleLines(
 }
 
 /** The rule's cross-fade: the old words out in 90ms, the new in over 180ms after a beat. */
-private fun ruleFade() = fadeIn(tween(180, delayMillis = 150, easing = LinearOutSlowInEasing)) togetherWith fadeOut(tween(90, easing = FastOutLinearInEasing))
+private fun ruleFade() = fadeIn(Tempo.ruleIn.spec()) togetherWith fadeOut(Tempo.turnOut.spec())
 
 /** What marks each hour's time by the sun, under the time. */
 private val SUN_MARKS = mapOf(

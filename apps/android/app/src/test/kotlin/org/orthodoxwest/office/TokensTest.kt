@@ -320,24 +320,19 @@ class TokensTest {
         }
     }
 
-    /**
-     * A disclosure unfolds and folds alike on every front: UNFOLD_MS and FOLD_MS on the standard
-     * curve are style.css's disclosures, app.js's fallback for browsers without interpolate-size,
-     * and iOS's `unfolding` and `folding`; the ordo's "Show office details" fades the month by
-     * MONTH_OUT_MS and MONTH_IN_MS in app.js and OrdoScreen.swift.
-     */
+    /** Disclosures and the bulk month toggle take their beats from the same table on each front. */
     @Test
     fun oneUnfoldEverywhere() {
         // The figures themselves are Tempo's, which render-blocks holds style.css, Tempo.kt and
         // Tempo.swift to; here, that each front's disclosures take them.
         val standard = "cubic-bezier(0.4, 0, 0.2, 1)"
-        assertEquals(260, UNFOLD_MS)
-        assertEquals(200, FOLD_MS)
+        assertEquals(260, Tempo.unfoldIn.ms)
+        assertEquals(200, Tempo.unfoldOut.ms)
         val at = css.indexOf("@supports (interpolate-size: allow-keywords)").also { assertTrue("no disclosure rules", it >= 0) }
         val folds = css.substring(at, css.indexOf("is-settling", at))
         assertTrue(folds.contains("block-size var(--tempo-unfold-in) var(--tempo-unfold-in-curve)"))
         assertTrue(folds.contains("block-size var(--tempo-unfold-out) var(--tempo-unfold-out-curve)"))
-        assertTrue(folds.contains("opacity calc(var(--tempo-unfold-in) - 60ms) var(--curve-arrive) 60ms"))
+        assertTrue(folds.contains("opacity calc(var(--tempo-unfold-in) - var(--tempo-content-delay)) var(--curve-arrive) var(--tempo-content-delay)"))
         assertTrue(folds.contains("opacity calc(var(--tempo-unfold-out) / 2) var(--curve-leave)"))
         val js = File("../../office-web/static/app.js").readText()
         // app.js's fallback reads style.css's figures rather than keeping its own.
@@ -345,14 +340,28 @@ class TokensTest {
         assertTrue(js.contains("{ duration: duration, easing: curve }"))
         assertTrue(js.contains("stage.style.transition = \"height var(--tempo-unfold-in) var(--tempo-unfold-in-curve)\";"))
         assertFalse("app.js keeps the standard curve's own figures", js.contains(standard))
-        assertTrue(js.contains("{ duration: $MONTH_OUT_MS, easing: \"cubic-bezier(0.4, 0, 1, 1)\", fill: \"forwards\" }"))
-        assertTrue(js.contains("{ duration: $MONTH_IN_MS, easing: \"cubic-bezier(0, 0, 0.2, 1)\" }"))
+        assertTrue(js.contains("fade(1, 0, timing(\"tempo-month-out\", \"forwards\"))"))
+        assertTrue(js.contains("fade(0, 1, timing(\"tempo-month-in\"))"))
+        assertTrue(js.contains("contentIn(\"both\")"))
         val chrome = File("../../ios/Office/Chrome.swift").readText()
         assertTrue(chrome.contains("let unfolding = Tempo.unfoldIn.animation"))
         assertTrue(chrome.contains("let folding = Tempo.unfoldOut.animation"))
         val ordo = File("../../ios/Office/OrdoScreen.swift").readText()
-        assertTrue(ordo.contains("withAnimation(.timingCurve(0.4, 0, 1, 1, duration: ${MONTH_OUT_MS / 1000.0}))"))
-        assertTrue(ordo.contains("withAnimation(.timingCurve(0, 0, 0.2, 1, duration: ${MONTH_IN_MS / 1000.0}))"))
+        assertTrue(ordo.contains("withAnimation(Tempo.monthOut.animation)"))
+        assertTrue(ordo.contains("withAnimation(Tempo.monthIn.animation)"))
+    }
+
+    @Test
+    fun coordinatedFades() {
+        assertEquals(Beat(70, 0, Curve.Leave), Tempo.monthOut)
+        assertEquals(Beat(140, 0, Curve.Arrive), Tempo.monthIn)
+        assertEquals(Beat(200, 60, Curve.Arrive), Tempo.contentIn)
+        assertEquals(Tempo.unfoldIn.ms, Tempo.contentIn.delay + Tempo.contentIn.ms)
+        assertEquals(Beat(100, 0, Curve.Leave), Tempo.contentOut)
+        assertEquals(Beat(180, 60, Curve.Arrive), Tempo.pickerIn)
+        assertEquals(Beat(180, 150, Curve.Arrive), Tempo.ruleIn)
+        assertEquals(Beat(300, 0, Curve.Standard), Tempo.travel)
+        assertEquals(Beat(200, 0, Curve.Arrive), Tempo.preparing)
     }
 
     /**
@@ -367,7 +376,10 @@ class TokensTest {
         assertTrue(css.contains("):is(:active, .is-pressed) {\n  opacity: var(--tempo-touch-quiet);\n}"))
         assertEquals(2, Regex("transition-duration: var\\(--tempo-touch-reach\\);").findAll(css).count())
         for (way in listOf("in", "out")) {
-            assertEquals(3, Regex("opacity var\\(--tempo-settle-$way\\) var\\(--tempo-settle-$way-curve\\)").findAll(css).count())
+            val opacity = "opacity var(--tempo-settle-$way) var(--tempo-settle-$way-curve)"
+            // The note fades alone. Only the menu and Settings pair their fade with a slide.
+            assertTrue(css.contains("transition: $opacity var(--tempo-settle-$way-delay);"))
+            assertEquals(2, Regex(Regex.escape("$opacity,") + "\\s+transform ").findAll(css).count())
         }
         val chrome = File("src/main/kotlin/org/orthodoxwest/office/Chrome.kt").readText()
         assertTrue(chrome.contains("alpha.snapTo(Tempo.TOUCH_QUIET)"))

@@ -1,4 +1,4 @@
-//! The app's motion, as [`crate::Space`] is its rhythm: five named motions and three curves,
+//! The app's motion, as [`crate::Space`] is its rhythm: named motions and three curves,
 //! which every front times by. The web reads them as `--tempo-*` and `--curve-*` custom
 //! properties (style.css), the apps as constants (`Tempo.swift`, `Tempo.kt`); the tests below
 //! read all three and fail when a front drifts from this table. The apps keep their own literals
@@ -62,7 +62,7 @@ const fn beat(ms: u32, delay: u32, curve: Curve) -> Beat {
     Beat { ms, delay, curve }
 }
 
-/// The five things that move.
+/// The motions with distinct ways in and out.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Tempo {
     /// A press: the finger is answered at once, and the answer is let go over a fifth of a
@@ -78,6 +78,11 @@ pub enum Tempo {
     /// Page to page: the old page goes, then the new one comes, so two pages of prayer are never
     /// seen over each other. The way in waits for the way out.
     Turn,
+    /// The ordo month fades out, all its days change together, then it fades back in.
+    /// The change itself separates the beats, so neither needs a delay.
+    Month,
+    /// Selecting and clearing a checkbox or a day of the week.
+    Tick,
     /// The room changing as a whole: theme and text size, one beat. The apps' home comes into the
     /// light on its way in once a launch (never on a return to it within the session), from the
     /// wall the launch screen showed.
@@ -85,7 +90,14 @@ pub enum Tempo {
 }
 
 impl Tempo {
-    pub const ALL: [Tempo; 5] = [Tempo::Touch, Tempo::Settle, Tempo::Unfold, Tempo::Turn, Tempo::Dim];
+    pub const ALL: [Tempo; 7] = [Tempo::Touch, Tempo::Settle, Tempo::Unfold, Tempo::Turn, Tempo::Month, Tempo::Tick, Tempo::Dim];
+
+    /// A small change in place, such as switching between days and months in the picker.
+    pub const CHANGE: Beat = beat(180, 0, Curve::Standard);
+
+    /// Give the disclosure a head start before its contents fade in. The picker and the
+    /// reminder's new words use the same pause.
+    pub const CONTENT_DELAY_MS: u32 = 60;
 
     /// How far bare words (a link, a disclosure's summary, a step of the picker) dim under the
     /// finger, as an opacity: the touch's answer where there is no pool of light to lie under.
@@ -129,6 +141,8 @@ impl Tempo {
             Tempo::Settle => "settle",
             Tempo::Unfold => "unfold",
             Tempo::Turn => "turn",
+            Tempo::Month => "month",
+            Tempo::Tick => "tick",
             Tempo::Dim => "dim",
         }
     }
@@ -140,6 +154,7 @@ impl Tempo {
             Tempo::Settle => beat(160, 0, Curve::Arrive),
             Tempo::Unfold => beat(260, 0, Curve::Standard),
             Tempo::Turn => beat(210, 90, Curve::Arrive),
+            Tempo::Month | Tempo::Tick => beat(140, 0, Curve::Arrive),
             Tempo::Dim => beat(320, 0, Curve::Standard),
         }
     }
@@ -151,6 +166,8 @@ impl Tempo {
             Tempo::Settle => beat(120, 0, Curve::Leave),
             Tempo::Unfold => beat(200, 0, Curve::Standard),
             Tempo::Turn => beat(90, 0, Curve::Leave),
+            Tempo::Month => beat(70, 0, Curve::Leave),
+            Tempo::Tick => beat(120, 0, Curve::Leave),
             Tempo::Dim => beat(320, 0, Curve::Standard),
         }
     }
@@ -204,6 +221,9 @@ mod tests {
             assert_eq!(value(&format!("{base}-curve")), format!("var(--curve-{})", b.curve.name()), "{base}-curve");
         }
         assert_eq!(value("--tempo-touch-quiet"), Tempo::TOUCH_QUIET.to_string());
+        assert_eq!(value("--tempo-content-delay"), format!("{}ms", Tempo::CONTENT_DELAY_MS));
+        assert_eq!(value("--tempo-change"), format!("{}ms", Tempo::CHANGE.ms));
+        assert_eq!(value("--tempo-change-curve"), format!("var(--curve-{})", Tempo::CHANGE.curve.name()));
         let reach = Tempo::TOUCH_REACH;
         assert_eq!(value("--tempo-touch-reach"), format!("{}ms", reach.ms));
         assert_eq!(value("--tempo-touch-reach-delay"), format!("{}ms", reach.delay));
@@ -261,6 +281,13 @@ mod tests {
         }
         let r = Tempo::TOUCH_REACH;
         for line in [
+            format!("static let contentDelay = {}", Tempo::CONTENT_DELAY_MS),
+            format!(
+                "static let change = Beat(ms: {}, delay: {}, curve: .{})",
+                Tempo::CHANGE.ms,
+                Tempo::CHANGE.delay,
+                Tempo::CHANGE.curve.name()
+            ),
             format!("static let touchQuiet = {}", Tempo::TOUCH_QUIET),
             format!("static let touchReach = Beat(ms: {}, delay: {}, curve: .{})", r.ms, r.delay, r.curve.name()),
             format!("static let courseLay = {}", Tempo::COURSE_LAY_MS),
@@ -291,6 +318,13 @@ mod tests {
         }
         let r = Tempo::TOUCH_REACH;
         for line in [
+            format!("const val CONTENT_DELAY_MS = {}", Tempo::CONTENT_DELAY_MS),
+            format!(
+                "val change = Beat(ms = {}, delay = {}, curve = Curve.{})",
+                Tempo::CHANGE.ms,
+                Tempo::CHANGE.delay,
+                title(Tempo::CHANGE.curve.name())
+            ),
             format!("const val TOUCH_QUIET = {}f", Tempo::TOUCH_QUIET),
             format!("val touchReach = Beat(ms = {}, delay = {}, curve = Curve.{})", r.ms, r.delay, title(r.curve.name())),
             format!("const val COURSE_LAY_MS = {}", Tempo::COURSE_LAY_MS),

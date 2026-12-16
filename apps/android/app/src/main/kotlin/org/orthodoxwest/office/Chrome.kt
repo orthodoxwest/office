@@ -6,12 +6,8 @@ import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutLinearInEasing
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -861,10 +857,10 @@ fun Unfold(visible: Boolean, modifier: Modifier = Modifier, reveal: Boolean = tr
     AnimatedVisibility(
         visible,
         modifier.bringIntoViewRequester(bring),
-        enter = if (instant) EnterTransition.None else expandVertically(tween(UNFOLD_MS, easing = FastOutSlowInEasing), expandFrom = Alignment.Top) +
-            fadeIn(tween(UNFOLD_MS - 60, delayMillis = 60, easing = LinearOutSlowInEasing)),
-        exit = if (instant) ExitTransition.None else shrinkVertically(tween(FOLD_MS, easing = FastOutSlowInEasing), shrinkTowards = Alignment.Top) +
-            fadeOut(tween(FOLD_MS / 2, easing = FastOutLinearInEasing)),
+        enter = if (instant) EnterTransition.None else expandVertically(Tempo.unfoldIn.spec(), expandFrom = Alignment.Top) +
+            fadeIn(Tempo.contentIn.spec()),
+        exit = if (instant) ExitTransition.None else shrinkVertically(Tempo.unfoldOut.spec(), shrinkTowards = Alignment.Top) +
+            fadeOut(Tempo.contentOut.spec()),
     ) {
         LaunchedEffect(Unit) {
             if (!reveal || transition.currentState == EnterExitState.Visible) return@LaunchedEffect
@@ -874,21 +870,6 @@ fun Unfold(visible: Boolean, modifier: Modifier = Modifier, reveal: Boolean = tr
         Column(content = content)
     }
 }
-
-/**
- * How long a disclosure takes to unfold and to fold, here, for the hour's sections and for home's
- * turn to the calendar: Tempo's unfold, on the standard curve, as iOS's `unfolding` and
- * `folding` and the web's disclosures (style.css, "Disclosures unfold").
- */
-internal val UNFOLD_MS = Tempo.unfoldIn.ms
-internal val FOLD_MS = Tempo.unfoldOut.ms
-
-/**
- * The ordo's "Show office details": the month fades out, every day changes at once, and it fades
- * back in, as on the web (app.js, calendarExpand) and iOS (OrdoScreen's turnAll).
- */
-internal const val MONTH_OUT_MS = 70
-internal const val MONTH_IN_MS = 140
 
 /** How far back and ahead of this year the picker and the ordo reach (presentation's offered_years), as the web's (app.js YEARS_BACK, YEARS_AHEAD). */
 internal const val YEARS_BACK = 30
@@ -988,7 +969,7 @@ fun DatePicker(shown: LocalDate, today: LocalDate, centred: Boolean = false, onP
             // the one turn with no control under the finger (the iOS app's too).
             val swipe = with(LocalDensity.current) { 48.dp.toPx() }
             var dragged by remember { mutableFloatStateOf(0f) }
-            val daysAlpha by animateFloatAsState(if (months) 0f else 1f, tween(180), label = "days")
+            val daysAlpha by animateFloatAsState(if (months) 0f else 1f, Tempo.change.spec(), label = "days")
             Box(
                 Modifier.fillMaxWidth().draggable(
                     rememberDraggableState { dragged += it },
@@ -1010,8 +991,8 @@ fun DatePicker(shown: LocalDate, today: LocalDate, centred: Boolean = false, onP
                     Modifier.alpha(daysAlpha).then(if (months) Modifier.clearAndSetSemantics {} else Modifier),
                     transitionSpec = {
                         val on = if (targetState > initialState) 1 else -1
-                        (slideInHorizontally(tween(260, easing = FastOutSlowInEasing)) { on * it / 5 } + fadeIn(tween(180, delayMillis = 60))) togetherWith
-                            (slideOutHorizontally(tween(260, easing = FastOutSlowInEasing)) { -on * it / 5 } + fadeOut(tween(90)))
+                        (slideInHorizontally(Tempo.unfoldIn.spec()) { on * it / 5 } + fadeIn(Tempo.pickerIn.spec())) togetherWith
+                            (slideOutHorizontally(Tempo.unfoldIn.spec()) { -on * it / 5 } + fadeOut(Tempo.turnOut.spec()))
                     },
                     label = "month",
                 ) { m -> Column { Days(m, shown, today, live = !months, onPick) } }

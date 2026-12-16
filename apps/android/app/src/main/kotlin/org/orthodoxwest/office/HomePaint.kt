@@ -430,7 +430,7 @@ fun TabletButton(label: String, modifier: androidx.compose.ui.Modifier, enabled:
         }.padding(horizontal = 17.6.dp, vertical = 10.dp),
         contentAlignment = androidx.compose.ui.Alignment.Center,
     ) {
-        androidx.compose.animation.Crossfade(label, animationSpec = androidx.compose.animation.core.tween(180), label = "tablet") { words ->
+        androidx.compose.animation.Crossfade(label, animationSpec = Tempo.change.spec(), label = "tablet") { words ->
             androidx.compose.material3.Text(words, style = Type.body.copy(fontSize = 17.92.sp, lineHeight = 24.sp, letterSpacing = 0.21.sp, color = if (p.dark) home.liningLifted else p.lining))
         }
     }

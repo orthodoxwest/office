@@ -1,8 +1,6 @@
 package org.orthodoxwest.office
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutLinearInEasing
-import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -223,9 +221,9 @@ fun OrdoScreen(
                             turningAll = true
                             scope.launch {
                                 try {
-                                    monthShade.animateTo(0f, tween(MONTH_OUT_MS, easing = FastOutLinearInEasing))
+                                    monthShade.animateTo(0f, Tempo.monthOut.spec())
                                     allDetails = !allDetails
-                                    monthShade.animateTo(1f, tween(MONTH_IN_MS, easing = LinearOutSlowInEasing))
+                                    monthShade.animateTo(1f, Tempo.monthIn.spec())
                                 } finally {
                                     turningAll = false
                                 }

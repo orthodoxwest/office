@@ -1616,6 +1616,26 @@ function plainClickOpensHere(e, link) {
     }
   });
 
+  // CSS resolves the shared Tempo curves on :root. A missing stylesheet
+  // gives a zero-length beat, so the controls still work without motion.
+  function tempo(name) {
+    return window.getComputedStyle(document.documentElement).getPropertyValue("--" + name).trim() || undefined;
+  }
+
+  function tempoMs(name) {
+    return parseFloat(tempo(name)) || 0;
+  }
+
+  function timing(name, fill) {
+    return { duration: tempoMs(name), delay: tempoMs(name + "-delay"), easing: tempo(name + "-curve"), fill: fill || "none" };
+  }
+
+  // The contents finish arriving just as the disclosure reaches full height.
+  function contentIn(fill) {
+    var delay = tempoMs("tempo-content-delay");
+    return { duration: Math.max(0, tempoMs("tempo-unfold-in") - delay), delay: delay, easing: tempo("curve-arrive"), fill: fill };
+  }
+
   // Native disclosures start closed at every width, including without JS.
   // A deliberate bulk action is useful for comparing offices across the year.
   var calendarExpand = document.querySelector(".calendar-expand");
@@ -1623,7 +1643,7 @@ function plainClickOpensHere(e, link) {
     calendarExpand.hidden = false;
     // Thirty days unfolding together is a page in turmoil: the month fades
     // out, every day opens or closes at once, and the month fades back in,
-    // as the apps' ordo does (Chrome.kt's MONTH_OUT_MS and MONTH_IN_MS).
+    // as the apps' ordo does on Tempo.monthOut and Tempo.monthIn.
     // Without motion, or before the page has settled, the days simply change.
     var turnAll = null;
     calendarExpand.addEventListener("click", function () {
@@ -1682,13 +1702,13 @@ function plainClickOpensHere(e, link) {
       document.documentElement.classList.add("is-turning-all");
       // The fades' 210ms and a little over: a hidden tab may never finish them.
       timer = window.setTimeout(end, 400);
-      fade(1, 0, { duration: 70, easing: "cubic-bezier(0.4, 0, 1, 1)", fill: "forwards" }).then(function () {
+      fade(1, 0, timing("tempo-month-out", "forwards")).then(function () {
         if (turnAll !== end) {
           return;
         }
         changed = true;
         change();
-        return fade(0, 1, { duration: 140, easing: "cubic-bezier(0, 0, 0.2, 1)" }).then(function () {
+        return fade(0, 1, timing("tempo-month-in")).then(function () {
           if (turnAll === end) {
             end();
           }
@@ -1738,12 +1758,6 @@ function plainClickOpensHere(e, link) {
   var easesToAuto = window.CSS && typeof CSS.supports === "function" && CSS.supports("interpolate-size", "allow-keywords");
   if (!easesToAuto && window.matchMedia && typeof document.documentElement.animate === "function") {
     var foldStillness = window.matchMedia("(prefers-reduced-motion: no-preference)");
-    // A Tempo figure from style.css's :root, its var() resolved: a beat's
-    // length ("260ms"), or its curve. Unset (no style sheet), undefined, so
-    // the animation takes the platform's defaults rather than failing.
-    var tempo = function (name) {
-      return window.getComputedStyle(document.documentElement).getPropertyValue("--" + name).trim() || undefined;
-    };
     var folds = new WeakMap();
     // A box's height and edges as they stand, and folded away.
     var EDGES = ["paddingTop", "paddingBottom", "borderTopWidth", "borderBottomWidth", "marginTop", "marginBottom"];
@@ -1833,14 +1847,14 @@ function plainClickOpensHere(e, link) {
         });
         details.classList.toggle("is-folding", !opening);
         var beat = opening ? "tempo-unfold-in" : "tempo-unfold-out";
-        var duration = parseFloat(tempo(beat)) || 0;
+        var duration = tempoMs(beat);
         var curve = tempo(beat + "-curve");
         var turns = boxes.map(function (box, i) {
           return box.animate([from[i], to[i]], { duration: duration, easing: curve });
         });
         contents.forEach(function (child) {
           turns.push(opening ?
-            child.animate([{ opacity: 0 }, { opacity: 1 }], { duration: Math.max(0, duration - 60), delay: 60, easing: tempo("curve-arrive"), fill: "backwards" }) :
+            child.animate([{ opacity: 0 }, { opacity: 1 }], contentIn("backwards")) :
             child.animate([{ opacity: 1 }, { opacity: 0 }], { duration: duration / 2, easing: tempo("curve-leave"), fill: "forwards" }));
         });
         var timer = 0;
@@ -2146,7 +2160,7 @@ function plainClickOpensHere(e, link) {
         apply();
         return;
       }
-      ruleTimer = window.setTimeout(apply, 150);
+      ruleTimer = window.setTimeout(apply, tempoMs("tempo-turn-out") + tempoMs("tempo-content-delay"));
     };
 
     // The calendar address, breakable after its slashes and joints rather than anywhere.
@@ -2907,7 +2921,7 @@ function plainClickOpensHere(e, link) {
         return;
       }
       // The turn's 260ms, and a frame or two to see it settle.
-      var until = performance.now() + 300;
+      var until = performance.now() + tempoMs("tempo-unfold-in") + 40;
       function step(now) {
         if (run !== following || !details.open) {
           return;
@@ -2973,8 +2987,8 @@ function plainClickOpensHere(e, link) {
       stage.style.transition = "height var(--tempo-unfold-in) var(--tempo-unfold-in-curve)";
       stage.style.height = to.stage + "px";
       var fades = [
-        outgoing.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: "ease-in", fill: "both" }),
-        incoming.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 60, easing: "ease-out", fill: "both" }),
+        outgoing.animate([{ opacity: 1 }, { opacity: 0 }], timing("tempo-settle-out", "both")),
+        incoming.animate([{ opacity: 0 }, { opacity: 1 }], contentIn("both")),
       ];
       var timer = 0;
       // finished: the turn ran its course, rather than being cut short by
@@ -3091,9 +3105,6 @@ function plainClickOpensHere(e, link) {
     var ready = null;
     var laid = false;
     var waitingOnStars = true;
-    function tempoMs(name) {
-      return parseFloat(window.getComputedStyle(root).getPropertyValue("--" + name)) || 0;
-    }
     function coatAnimations() {
       return typeof document.getAnimations === "function" ? document.getAnimations().filter(function (animation) {
         var target = animation.effect && animation.effect.target;

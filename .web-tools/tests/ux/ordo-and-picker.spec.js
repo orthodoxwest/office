@@ -2,6 +2,42 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { testDate, violationFingerprints, openDatedPage, serverTodaySlug } from "../helpers.js";
 
+// Change the tokens so hardcoded copies of today's values cannot pass.
+test("the picker and month use the stylesheet's beats and skip them under reduced motion", async ({ page }) => {
+  for (const reduce of [false, true]) {
+    await page.emulateMedia({ reducedMotion: reduce ? "reduce" : "no-preference" });
+    for (const [path, control, target, beats] of [
+      ["/?date=" + testDate, ".home-date-nav > summary", ".home-hours-face, .home-chooser", [[83, 0, "leave"], [212, 48, "arrive"]]],
+      ["/calendar/2026/03", ".calendar-expand", ".month-table", [[53, 0, "leave"], [132, 0, "arrive"]]],
+    ]) {
+      await openDatedPage(page, path);
+      await page.locator("html.motion-ready").waitFor();
+      await page.addStyleTag({ content: `:root {
+        --tempo-month-out: 53ms; --tempo-month-in: 132ms;
+        --tempo-settle-out: 83ms; --tempo-content-delay: 48ms;
+      }` });
+      await page.evaluate(selector => {
+        const animate = Element.prototype.animate;
+        window.fadeBeats = [];
+        Element.prototype.animate = function (frames, options) {
+          if (this.matches(selector)) window.fadeBeats.push([options.duration, options.delay, options.easing]);
+          return animate.call(this, frames, options);
+        };
+      }, target);
+      await page.locator(control).click();
+      if (path.startsWith("/calendar")) {
+        await expect(page.locator(control)).toHaveAttribute("aria-pressed", "true");
+        await expect(page.locator("html")).not.toHaveClass(/is-turning-all/);
+      } else {
+        await expect(page.locator(".home-date-nav")).toHaveAttribute("open", "");
+      }
+      const expected = reduce ? [] : beats.map(([ms, delay, curve]) =>
+        [ms, delay, curve === "leave" ? "cubic-bezier(0.4, 0, 1, 1)" : "cubic-bezier(0, 0, 0.2, 1)"]);
+      expect(await page.evaluate(() => window.fadeBeats)).toEqual(expected);
+    }
+  }
+});
+
 // "Change date" turns the invitation and the hours into the calendar in
 // their place, under the band. The head gives up only the difference, or,
 // where it has not the height, keeps its own while the page rises with the

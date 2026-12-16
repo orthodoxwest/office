@@ -9,10 +9,6 @@ import android.view.View
 import androidx.activity.compose.LocalActivity
 import androidx.annotation.RequiresApi
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutLinearInEasing
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.LinearOutSlowInEasing
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -192,7 +188,7 @@ fun HourScreen(
     // The office below a section moves to make room only while the section opens or closes,
     // not when a new text size or prayer form sets it again.
     var unfolding by remember { mutableStateOf(false) }
-    // Which way the section last turned: it opens over UNFOLD_MS and closes over FOLD_MS, on the
+    // Which way the section last turned: it opens over unfoldIn and closes over unfoldOut, on the
     // standard curve, as Unfold, iOS's unfolding and folding and the web's session prayers.
     var opening by remember { mutableStateOf(true) }
     LaunchedEffect(unfolding) {
@@ -201,7 +197,7 @@ fun HourScreen(
             unfolding = false
         }
     }
-    val placement = if (unfolding) tween<IntOffset>(if (opening) UNFOLD_MS else FOLD_MS, easing = FastOutSlowInEasing) else null
+    val placement = if (unfolding) (if (opening) Tempo.unfoldIn else Tempo.unfoldOut).spec<IntOffset>() else null
     val index = hours.indexOf(view.hour)
     PrayedWatch(date, view.hour, listState, rows.spans, rows.total, end = "epilogue", state = progress)
     // The cross under the last Amen takes its gold once the hour is marked and the cross stands
@@ -768,8 +764,8 @@ private val EndingAir = 52.dp
  * A section's blocks fade in as it opens, the office below moving down to make room, and out as it
  * closes: Unfold's fades, so a section turns as every other disclosure does.
  */
-private val UNFOLD_FADE = tween<Float>(UNFOLD_MS - 60, delayMillis = 60, easing = LinearOutSlowInEasing)
-private val FOLD_FADE = tween<Float>(FOLD_MS / 2, easing = FastOutLinearInEasing)
+private val UNFOLD_FADE = Tempo.contentIn.spec<Float>()
+private val FOLD_FADE = Tempo.contentOut.spec<Float>()
 
 internal class HourSection(val key: String, val label: String, val collapsible: Boolean, val blocks: List<String>, val words: List<Double>) {
     val toggle = "toggle $key"

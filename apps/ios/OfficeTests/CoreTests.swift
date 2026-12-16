@@ -5,6 +5,24 @@ import XCTest
 
 /// The Rust core, linked into the app for iPhone: its embedded corpus loads and composes.
 final class CoreTests: XCTestCase {
+    func testTempoKeepsCoordinatedFadesTogether() {
+        func check(_ beat: Beat, _ ms: Int, _ delay: Int, _ curve: TempoCurve) {
+            XCTAssertEqual(beat.ms, ms)
+            XCTAssertEqual(beat.delay, delay)
+            XCTAssertEqual(beat.curve, curve)
+        }
+        check(Tempo.travel, 300, 0, .standard)
+        check(Tempo.contentIn, 200, 60, .arrive)
+        XCTAssertEqual(Tempo.contentIn.delay + Tempo.contentIn.ms, Tempo.unfoldIn.ms)
+        check(Tempo.contentOut, 100, 0, .leave)
+        check(Tempo.pickerIn, 180, 60, .arrive)
+        check(Tempo.preparing, 200, 0, .arrive)
+        check(Tempo.monthOut, 70, 0, .leave)
+        check(Tempo.monthIn, 140, 0, .arrive)
+        check(Tempo.tickIn, 140, 0, .arrive)
+        check(Tempo.tickOut, 120, 0, .leave)
+    }
+
     func testComposesAnHourFromTheEmbeddedCorpus() throws {
         let vespers = try Office.core.get().compose(hour: "vespers", year: 2026, month: 3, day: 15, form: "private")
         XCTAssertEqual(vespers.title, "Vespers")

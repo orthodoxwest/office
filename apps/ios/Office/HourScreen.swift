@@ -91,7 +91,7 @@ struct Loaded<Value, Content: View>: View {
                         try? await Task.sleep(for: .milliseconds(20))
                         guard !Task.isCancelled else { return }
                     }
-                    withAnimation(.easeInOut(duration: 0.3)) { shown = (place, v) }
+                    withAnimation(Tempo.travel.animation) { shown = (place, v) }
                 }
             case let .failure(e):
                 shown = nil
