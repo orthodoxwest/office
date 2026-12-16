@@ -616,6 +616,41 @@ fn little_hours_take_posture_cues_when_a_priest_or_deacon_leads() {
     }
 }
 
+/// #601: the 2024 ordo (26–28 February) shifts both saints. The November
+/// note in the 2017–2026 ordos gives Raphael's leap-year date explicitly.
+#[test]
+fn alexander_and_raphael_follow_the_roman_leap_shift() {
+    const ALEXANDER: &str = "comm-extra-02-26-st-alexander-of-alexandria-bishop-and-confessor";
+    const RAPHAEL: &str = "st-raphael-of-brooklyn";
+    for y in [2024, 2026, 2027, 2028] {
+        let (days, _) = year(y);
+        let feb = |d| &days[Date::new(y, 2, d).ordinal() as usize - 1];
+        let commemorates = |d, id: &str| feb(d).commemorations.iter().any(|c| c.id == id);
+        if matches!(y, 2026 | 2027) {
+            assert!(commemorates(26, ALEXANDER), "{y}");
+            // Friday after Ash Wednesday in 2026, Raphael's own office in 2027.
+            assert_eq!(commemorates(27, RAPHAEL), y == 2026, "{y}");
+            assert_eq!(feb(27).celebration_is(RAPHAEL), y == 2027, "{y}");
+            continue;
+        }
+
+        assert!(!commemorates(26, ALEXANDER), "{y}");
+        assert!(feb(26).vespers.commemorations.iter().any(|c| c.id == ALEXANDER), "{y}");
+        assert!(commemorates(27, ALEXANDER), "{y}");
+        assert!(feb(28).celebration_is(RAPHAEL), "{y}");
+        if y == 2024 {
+            assert!(feb(27).celebration.is_none());
+            assert_eq!(feb(27).vespers.owner(), crate::VespersOwner::IOfFollowing);
+            assert_eq!(feb(27).vespers.feast().unwrap().id, RAPHAEL);
+        } else {
+            assert!(feb(27).celebration_is("quinquagesima"));
+            assert!(!commemorates(27, RAPHAEL));
+            assert_eq!(feb(27).vespers.owner(), crate::VespersOwner::IIOfPreceding);
+            assert!(feb(27).vespers.commemorations.iter().any(|c| c.id == RAPHAEL));
+        }
+    }
+}
+
 /// #475/#477: the Martyrology announces Holy Name and each vigil on the day
 /// the calendar keeps it, including Sunday anticipation and St Matthias's
 /// leap-year move, whether or not the vigil has an office that day.
