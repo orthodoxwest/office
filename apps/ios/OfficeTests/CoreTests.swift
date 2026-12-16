@@ -411,7 +411,7 @@ final class CoreTests: XCTestCase {
 
     /// Great O Antiphons (17–23 Dec, commemorations included) illuminate their opening O, carry
     /// their Latin invocation as a quiet gloss alongside Ant., and reveal ERO CRAS at O Emmanuel;
-    /// an ordinary antiphon beginning with O (O Virgin of Virgins, 18 Dec) stays unchanged.
+    /// an ordinary antiphon beginning with O (O holy Mary, 17 Dec) stays unchanged.
     @MainActor
     func testGreatOAntiphonsIlluminateAndRevealEroCras() throws {
         let core = try Office.core.get()
@@ -454,9 +454,9 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(clavis.runs.first?.gloss?.title, "O Clavis David")
         XCTAssertNil(clavis.runs.first?.gloss?.acrostic)
 
-        // Ordinary O-opening antiphon on 18 December 2026 (Expectation of the BVM) stays untouched.
-        let dec18 = try core.compose(hour: "vespers", year: 2026, month: 12, day: 18, form: "private").sections.flatMap(\.blocks)
-        let virgin = try XCTUnwrap(dec18.first { $0.runs.map(\.text).joined().contains("O Virgin of Virgins") })
+        // Ordinary O-opening antiphon on 17 December 2026 (Expectation of the BVM) stays untouched.
+        let dec17 = try core.compose(hour: "vespers", year: 2026, month: 12, day: 17, form: "private").sections.flatMap(\.blocks)
+        let virgin = try XCTUnwrap(dec17.first { $0.runs.map(\.text).joined().contains("O holy Mary") })
         XCTAssertEqual(virgin.runs.first?.style, .plain)
         XCTAssertNil(virgin.runs.first?.gloss)
     }

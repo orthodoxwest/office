@@ -360,7 +360,7 @@ pub const GREAT_O_EMMANUEL_GLOSS: Gloss = Gloss {
 
 /// Returns the quiet gloss for a Great “O” Antiphon of Advent, keyed on its canonical corpus
 /// `source_ref` (`seasonal/advent/magnificat-antiphon-december-17..23`), so ordinary antiphons
-/// beginning with “O” (such as *O Virgin of Virgins* on 18 December) remain untouched.
+/// beginning with “O” (such as *O holy Mary* on 17 December) remain untouched.
 pub fn great_antiphon_gloss(source_ref: &str) -> Option<&'static Gloss> {
     use liturgy::GreatAntiphon;
     Some(match GreatAntiphon::from_source_ref(source_ref)? {
@@ -877,7 +877,7 @@ mod tests {
             }
         }
         // Ordinary O-opening antiphons and other Advent slots are untouched.
-        assert!(great_antiphon_gloss("proper/expectation-bvm/magnificat-antiphon").is_none());
+        assert!(great_antiphon_gloss("proper/expectation-bvm/magnificat-antiphon-first").is_none());
         assert!(great_antiphon_gloss("seasonal/advent/benedictus-antiphon-december-21").is_none());
         assert!(great_antiphon_gloss("").is_none());
     }

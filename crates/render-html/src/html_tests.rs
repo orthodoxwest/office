@@ -723,12 +723,12 @@ fn great_o_antiphons_illuminate_opening_o_and_reveal_acrostic() {
     has(&dec23, r#"data-gloss-translation="“Tomorrow I shall come.”""#);
     has(&dec23, "E, R, O. C, R, A, S");
 
-    // An ordinary antiphon beginning with O (e.g. Expectation of the B.V.M., 18 Dec) stays untouched.
-    let mut virgin = elem(ElementType::Antiphon, "O Virgin of Virgins, * how shall this be?");
-    virgin.source_ref = "proper/expectation-bvm/magnificat-antiphon".into();
+    // An ordinary antiphon beginning with O (e.g. Expectation of the B.V.M., 17 Dec) stays untouched.
+    let mut virgin = elem(ElementType::Antiphon, "O holy Mary, * help thou the suffering,");
+    virgin.source_ref = "proper/expectation-bvm/magnificat-antiphon-first".into();
     let ordinary = render(&virgin);
     lacks(&ordinary, "o-initial");
-    has(&ordinary, "</em> O Virgin of Virgins,");
+    has(&ordinary, "</em> O holy Mary,");
 
     // Defensive fallback: if a matching source_ref ever lacked a leading 'O', render plain text.
     let mut non_o = elem(ElementType::Antiphon, "Wisdom, * which camest out of the mouth of the Most High.");

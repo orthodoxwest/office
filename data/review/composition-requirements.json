@@ -1,5 +1,43 @@
 [
   {
+    "id": "expectation-first-vespers-and-sunday-commemoration",
+    "source": "Fr Jason, Dec 16, 2026, ruling 1b A (#657). 2025 ordo p. 125 and MD 65*–66*. When Advent III retains II Vespers, use the same antiphon and collect in the commemoration.",
+    "cases": [
+      {
+        "date": "2025-12-17",
+        "hour": "vespers",
+        "slot": "magnificat-antiphon",
+        "contains": "O holy Mary"
+      },
+      {
+        "date": "2025-12-17",
+        "hour": "vespers",
+        "slot": "collect",
+        "ref": "commons/blessed-virgin/collect"
+      },
+      {
+        "date": "2028-12-17",
+        "hour": "vespers",
+        "slot": "magnificat-antiphon",
+        "contains": "O Wisdom"
+      },
+      {
+        "date": "2028-12-17",
+        "hour": "vespers",
+        "commemoration_owner": "expectation-bvm",
+        "slot": "commemoration-antiphon",
+        "contains": "O holy Mary"
+      },
+      {
+        "date": "2028-12-17",
+        "hour": "vespers",
+        "commemoration_owner": "expectation-bvm",
+        "slot": "commemoration-collect",
+        "ref": "commons/blessed-virgin/commemoration-collect"
+      }
+    ]
+  },
+  {
     "id": "apostle-before-evangelist-at-vespers",
     "source": "General Rubrics X.1(d) and XIII.9. Vespers in the 2019 and 2021 ordos on May 10 and the 2022 ordo on May 4 (p. 60).",
     "cases": [

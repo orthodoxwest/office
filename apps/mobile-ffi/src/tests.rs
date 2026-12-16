@@ -1008,14 +1008,14 @@ fn great_o_antiphons_expose_illuminated_initial_and_ero_cras() {
             }
         }
     }
-    // 18 December 2026 commemorates Expectation of the BVM ("O Virgin of Virgins"): untouched.
-    let dec18 = core.compose("vespers".into(), 2026, 12, 18, "private".into(), false, false).unwrap();
-    let virgin = dec18
+    // 17 December 2026 commemorates Expectation of the BVM ("O holy Mary"): untouched.
+    let dec17 = core.compose("vespers".into(), 2026, 12, 17, "private".into(), false, false).unwrap();
+    let virgin = dec17
         .sections
         .iter()
         .flat_map(|s| &s.blocks)
-        .find(|b| b.runs.iter().map(|r| r.text.as_str()).collect::<String>().contains("O Virgin of Virgins"))
-        .expect("O Virgin of Virgins");
+        .find(|b| b.runs.iter().map(|r| r.text.as_str()).collect::<String>().contains("O holy Mary"))
+        .expect("O holy Mary");
     assert_eq!(virgin.runs[0].style, RunStyle::Plain);
     assert!(virgin.runs[0].gloss.is_none());
 }

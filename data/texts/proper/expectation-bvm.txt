@@ -1,131 +1,17 @@
 # Expectation of the B.V.M. (December 18), Greater Double.
-# Source: "Expectation BVM MD Propers.pdf" (Monastic Diurnal-format supplement),
-# pp. 1-2. Slots the supplement leaves to the Common of Feasts B.V.M. (Lauds
-# short responsory "Hail Mary, full of grace") fall through to
-# commons/blessed-virgin. Needs ruling (#657): the 2023 and 2025 ordos give
-# the Common of the B.V.M. instead (61*, 65*-67*); 2017 and 2018 give this
-# proper office, which is kept until clergy rule. Lauds psalmody is the
-# festal Sunday set ("Ps. 93 Dominus regnavit and the rest, p. 34"), which the
-# engine already gives.
+# Fr Jason, Dec 16, 2026, ruling 1b A (#657): until Expectation propers are
+# received, use the Common of Our Lady for the day hours and both Vespers,
+# including commemorations (2025 ordo p. 125, MD 61*, 65*–67*, collect 66*).
+# Matins retains the supplement's collect.
 
-[psalm-antiphon]
-@use proper/expectation-bvm/psalm-antiphon-1
-
-[psalm-antiphon-1]
-# SOURCE: Expectation BVM MD Propers.pdf, p. 1 (At Lauds and the Hours)
-The Angel * Gabriel was sent to Mary, a Virgin espoused to Joseph.
-
-[psalm-antiphon-2]
-# SOURCE: Expectation BVM MD Propers.pdf, p. 1 (At Lauds and the Hours)
-Hail Mary, * thou that art full of grace, the Lord is with thee: blessed art thou among women, alleluia.
-
-[psalm-antiphon-3]
-# SOURCE: Expectation BVM MD Propers.pdf, p. 1 (At Lauds and the Hours; prints "thou has found", corrected to "hast" per Luke 1:30)
-Fear not, Mary, * for thou hast found favour with the Lord: behold, thou shalt conceive, and bring forth a Son, alleluia.
-
-[psalm-antiphon-4]
-# SOURCE: Expectation BVM MD Propers.pdf, p. 1 (At Lauds and the Hours)
-The Lord shall give unto him * the throne of his father David, and he shall reign forever.
-
-[psalm-antiphon-5]
-# SOURCE: Expectation BVM MD Propers.pdf, p. 1 (At Lauds and the Hours)
-Behold the handmaid of the Lord; * be it unto me according to thy word.
-
-[psalm-antiphon-4-first-vespers]
-# SOURCE: Expectation BVM MD Propers.pdf, p. 1 (At I Vespers: Ants. of Lauds, omitting 4th)
-@use proper/expectation-bvm/psalm-antiphon-5
-
-[psalm-antiphon-4-vespers]
-# SOURCE: Expectation BVM MD Propers.pdf, p. 2 (At II Vespers: instead of the 4th Ant.)
-Of the fruit * of thy body shall I set upon thy seat.
-
-[vespers-psalmody-first]
-# SOURCE: Expectation BVM MD Propers.pdf, p. 1 (At I Vespers: Psalms as on Feasts B.V.M., p. 61*)
-@use psalmody/vespers/blessed-virgin
-
-[vespers-psalmody]
-# SOURCE: Expectation BVM MD Propers.pdf, p. 2 (At II Vespers: in place of the last Ps., say Ps. 132)
-@use psalmody/vespers/expectation-bvm
-
-[chapter-lauds]
-# SOURCE: Expectation BVM MD Propers.pdf, p. 1 (At Lauds, Chapter)
-!Isa. 11:1, 2
-There shall come forth a rod out of the stem of Jesse, † and a Branch shall grow out of his roots: * and the Spirit of the Lord shall rest upon him.
-R. Thanks be to God.
-
-[chapter-vespers]
-# SOURCE: Expectation BVM MD Propers.pdf, p. 1 (At I Vespers: Chapter as below at Lauds; II Vespers all as at I Vespers)
-@use proper/expectation-bvm/chapter-lauds
-
-[chapter-terce]
-# SOURCE: Expectation BVM MD Propers.pdf, p. 1 (At Terce: Chapter as above at Lauds)
-@use proper/expectation-bvm/chapter-lauds
-
-[chapter-sext]
-# SOURCE: Expectation BVM MD Propers.pdf, p. 2 (At Sext, Chapter)
-!Isa. 7:14, 15
-Behold, a virgin shall conceive, and bear a son, † and shall call his name Immanuel. * Butter and honey shall he eat, that he may know to refuse the evil, and choose the good.
-R. Thanks be to God.
-
-[chapter-none]
-# SOURCE: Expectation BVM MD Propers.pdf, p. 2 (At None, Chapter; printed "Isaiah 45")
-!Isa. 45:8
-Drop down, ye heavens, from above, and let the skies pour down righteousness: let the earth open, and let them bring forth salvation, and let righteousness spring up together; I the Lord have created it.
-R. Thanks be to God.
-
-[short-responsory-vespers]
-# SOURCE: Expectation BVM MD Propers.pdf, p. 1 (At I Vespers, Short R.; II Vespers all as at I Vespers)
-R. Drop down, ye heavens, from above, * and let the skies pour down righteousness.
-R. Drop down, ye heavens, from above, * and let the skies pour down righteousness.
-V. Let the earth open, and let them bring forth salvation.
-R. And let the skies pour down righteousness.
-Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. Drop down, ye heavens, from above, * and let the skies pour down righteousness.
-
-[hymn-vespers]
-# SOURCE: Expectation BVM MD Propers.pdf, p. 1 (Hymn Conditor, alme siderum, as on the I Sunday in Advent)
-@use seasonal/advent/hymn-vespers
-
-[hymn-lauds]
-# SOURCE: Expectation BVM MD Propers.pdf, p. 1 (Hymn Vox clara ecce intonat, as on the I Sunday in Advent)
-@use seasonal/advent/hymn-lauds
-
-[versicle-vespers]
-# SOURCE: Expectation BVM MD Propers.pdf, p. 1 (At I Vespers; II Vespers all as at I Vespers)
-V. Hail, Mary, full of grace.
-R. The Lord is with thee.
-
-[versicle-lauds]
-# SOURCE: Expectation BVM MD Propers.pdf, p. 1 (At Lauds)
-V. The Holy Ghost shall come upon thee.
-R. And the power of the Highest shall overshadow thee.
-
-[versicle-terce]
-# SOURCE: Expectation BVM MD Propers.pdf, p. 1 (At Terce)
-V. The Angel of the Lord announced unto Mary.
-R. And she conceived by the Holy Ghost.
-
-[versicle-sext]
-# SOURCE: Expectation BVM MD Propers.pdf, p. 2 (At Sext)
-V. Blessed art thou among women.
-R. And blessed is the fruit of thy womb.
-
-[versicle-none]
-# SOURCE: Expectation BVM MD Propers.pdf, p. 2 (At None; same versicle as at Lauds)
-@use proper/expectation-bvm/versicle-lauds
-
+# Appoint both explicitly so the Great O stays in the Advent commemoration
+# when the feast governs (the seasonal antiphon precedes a Common fallback).
 [magnificat-antiphon-first]
-# SOURCE: Expectation BVM MD Propers.pdf, p. 1 (At I Vespers, Ant. on Magnificat)
-The Holy Ghost * shall come upon thee, Mary: and the power of the Highest shall overshadow thee, alleluia.
-
-[benedictus-antiphon]
-# SOURCE: Expectation BVM MD Propers.pdf, p. 1 (At Lauds, Ant. on Benedictus)
-He shall sit upon the throne * of David, and of his kingdom there shall be no end.
+@use commons/blessed-virgin/magnificat-antiphon-first
 
 [magnificat-antiphon]
-# SOURCE: Expectation BVM MD Propers.pdf, p. 2 (At II Vespers, Ant. on Magnificat)
-O Virgin of Virgins, * how shall this be? for neither before thee was any seen like thee, nor shall be after. Daughters of Jerusalem, why marvel ye at me? The thing which ye behold is a divine mystery.
+@use commons/blessed-virgin/magnificat-antiphon
 
-[collect]
+[collect-matins]
 # SOURCE: Expectation BVM MD Propers.pdf, p. 1 (At Lauds, Collect; prints "who believer her", corrected to "believe")
 O God, who didst ordain that thy Word should take flesh in the womb of the blessed Virgin Mary, at the message of an Angel: grant that we thy suppliants, who believe her to be indeed the Mother of God, may be aided by her intercessions before thee.

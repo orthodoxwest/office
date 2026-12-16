@@ -1883,6 +1883,11 @@ test("Great O Antiphons illuminate O, open by touch and keyboard, reveal ERO CRA
   await dec17.click();
   await expect(note.locator(".gloss-title")).toHaveText("O Sapientia");
   await expect(note.locator(".gloss-acrostic")).toHaveCount(0);
+  // The Expectation commemoration begins with O, but only O Wisdom is illuminated.
+  const virgin = page.locator(".antiphon", { hasText: "O holy Mary" });
+  await expect(virgin).toHaveCount(1);
+  await expect(virgin.locator(".o-initial")).toHaveCount(0);
+  await expect(page.locator(".antiphon .o-initial")).toHaveCount(2);
 
   // 20 December (I Vespers of St Thomas Apostle): O Clavis David in a commemoration.
   await openDatedPage(page, "/vespers/2026-12-20", "dark");
@@ -1891,13 +1896,6 @@ test("Great O Antiphons illuminate O, open by touch and keyboard, reveal ERO CRA
   await dec20.scrollIntoViewIfNeeded();
   await dec20.click();
   await expect(note.locator(".gloss-title")).toHaveText("O Clavis David");
-
-  // 18 December: O Adonai is illuminated, while Expectation of the BVM's "O Virgin of Virgins" stays unchanged.
-  await openDatedPage(page, "/vespers/2026-12-18", "light");
-  const virgin = page.locator(".antiphon", { hasText: "O Virgin of Virgins" });
-  await expect(virgin).toHaveCount(1);
-  await expect(virgin.locator(".o-initial")).toHaveCount(0);
-  await expect(page.locator(".antiphon .o-initial")).toHaveCount(2);
 });
 
 test("home keeps feast and octave above the recovery link, including after midnight", async ({ page }) => {
