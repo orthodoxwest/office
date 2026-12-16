@@ -2403,6 +2403,10 @@ fn weekday_versicle_ref(day: &Day, wd: Weekday, paschal: bool) -> &'static str {
 }
 
 fn nocturn_2_chapter_and_versicle(day: &Day, paschal: bool) -> (&'static str, &'static str) {
+    // #864: the Solemnity's Sext versicle already includes the Paschal alleluias.
+    if day.celebration_is("solemnity-st-joseph-octave-day") {
+        return ("proper/solemnity-st-joseph/chapter-sext", "proper/solemnity-st-joseph/versicle-sext");
+    }
     if epiphany_feria(day).is_some() {
         return ("ordinary/matins/nocturn-2-chapter-epiphany", "ordinary/matins/nocturn-2-chapter-versicle-epiphany");
     }

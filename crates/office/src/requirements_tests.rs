@@ -1737,6 +1737,12 @@ fn st_joseph_simple_octave_day_on_a_free_wednesday() {
         }
         assert!(principal(&matins, "responsory-iii").text.contains("Glory be to the Father"));
         assert_eq!(principal(&matins, "hymn").source_ref, "proper/solemnity-st-joseph/hymn-matins");
+        let second = matins.sections.iter().find(|s| s.label == "Second Nocturn").unwrap();
+        let chapter = second.elements.iter().find(|e| e.kind == ElementType::Chapter).unwrap();
+        assert_eq!(chapter.source_ref, "proper/solemnity-st-joseph/chapter-sext");
+        let versicle = second.elements.iter().find(|e| e.kind == ElementType::Versicle).unwrap();
+        assert_eq!(versicle.source_ref, "proper/solemnity-st-joseph/versicle-sext");
+        assert_eq!(versicle.text.matches(", alleluia.").count(), 2);
 
         let lauds = compose(day, "lauds");
         let mut elements = lauds.sections.iter().flat_map(|s| &s.elements);

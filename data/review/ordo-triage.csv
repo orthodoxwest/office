@@ -1,4 +1,13 @@
 year,aspect,date,category,confidence,issue,note
+2017,calendar,05-10,open-question,provisional,864,"May 3 marks St Joseph D1 without SO and May 10 is ferial. The SO designation appears from 2021. Confirm whether the observance changed."
+2017,matins-lessons,05-10,open-question,provisional,864,"The single ferial lesson follows May 3's D1 without SO. The 2023 and 2025 octave days have three lessons."
+2017,benedictus-antiphon,05-10,open-question,provisional,864,"The ferial Benedictus follows May 3's D1 without SO. Later octave days use St Joseph's antiphon."
+2017,magnificat-antiphon,05-10,open-question,provisional,864,"The ferial Magnificat follows May 3's D1 without SO. Later octave days have II Vespers of St Joseph."
+2019,magnificat-antiphon,05-21,open-question,provisional,864,"May 15 omits the Solemnity of St Joseph. The ferial Magnificat on its octave eve differs from I Vespers in 2025."
+2019,calendar,05-22,open-question,provisional,864,"May 15 omits the Solemnity of St Joseph and May 22 is ferial. The SO designation appears from 2021. Confirm whether the observance changed."
+2019,matins-lessons,05-22,open-question,provisional,864,"The single ferial lesson follows the omission of St Joseph on May 15. The 2023 and 2025 octave days have three lessons."
+2019,benedictus-antiphon,05-22,open-question,provisional,864,"The ferial Benedictus follows the omission of St Joseph on May 15. Later octave days use the feast's antiphon."
+2019,magnificat-antiphon,05-22,open-question,provisional,864,"The ferial Magnificat follows the omission of St Joseph on May 15. Later octave days have II Vespers of the feast."
 2024,calendar,05-29,suspected-reference-error,provisional,864,"May 22 marks St Joseph D1 SO but May 29 (p. 68) prints a feria without even a commemoration. GR VII.1,6–7 and the free Wednesdays in 2023 (May 10) and 2025 (May 14) support a Simple octave day."
 2024,magnificat-antiphon,05-28,suspected-reference-error,provisional,864,"May 28 (p. 68) gives the ferial Magnificat despite May 22's SO. The 2025 ordo (May 13) gives I Vespers of the octave day from the Chapter."
 2024,matins-lessons,05-29,suspected-reference-error,provisional,864,"The ferial short lesson on p. 68 follows the omitted octave day. Both free Wednesdays in 2023 and 2025 appoint three lessons."
