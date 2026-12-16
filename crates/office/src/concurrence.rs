@@ -12,8 +12,8 @@ use calendar::model::FERIA_COMMEMORATION_ID;
 use calendar::occurrence::compare_feast_precedence;
 use calendar::traits::{
     is_anticipated_sunday, is_apostolic_companion_commemoration, is_day_within_octave, is_double_or_above, is_ember_day, is_octave_day,
-    is_penitential_feria_season, is_privileged_octave_commemoration, is_rogation_day, is_saturday_bvm, is_simple_octave_day, is_sunday,
-    is_sunday_first_class, is_vigil, octave_parent_id, same_octave_days,
+    is_penitential_feria_season, is_privileged_octave_commemoration, is_rogation_day, is_saturday_bvm, is_semidouble_privileged_octave_day,
+    is_simple_octave_day, is_sunday, is_sunday_first_class, is_vigil, octave_parent_id, same_octave_days,
 };
 use calendar::{CalendarDay, Category, Color, Decision, Feast, FeastRef, Rank, Season, Weekday};
 
@@ -258,23 +258,17 @@ fn occurrence_commemorated_at_first_vespers(comm: &Feast) -> (bool, &'static str
     (true, "commemoration:first-vespers-occurrence-included")
 }
 
-/// Wednesday to Saturday within the Octaves of Easter and Pentecost: days
-/// within a I Class privileged octave, semidouble (General Rubrics II.1,
-/// VII.3), not Doubles I Class. Other feasts are commemorated on them
+/// Wednesday to Saturday within the Octaves of Easter and Pentecost
+/// (General Rubrics II.1, VII.3) commemorate other feasts
 /// (Diurnal VII), Memorials at I Vespers and Lauds, Doubles at both Vespers
 /// and Lauds (XIV.9; Diurnal VIII): every ordo 2017–2026.
-fn semidouble_privileged_octave_day(w: &Feast) -> bool {
-    is_day_within_octave(w)
-        && w.rank == Rank::Double1stClass
-        && !matches!(w.id.as_str(), "pentecost-octave-day-2" | "pentecost-octave-day-3")
-}
-
+///
 /// Easter and Pentecost Monday and Tuesday keep an occurring Double at Lauds
 /// (Fr Jason's #138 ruling), and the ordos give it both Vespers too: Boniface
 /// 2017 and 2023, Ephrem 2019, Alban 2021, Basil 2022, St John before the Latin
 /// Gate 2024. Columba's Monday Vespers 2025 is the one line without it (#380).
 fn double_kept_at_second_vespers(w: &Feast) -> bool {
-    semidouble_privileged_octave_day(w)
+    is_semidouble_privileged_octave_day(w)
         || matches!(w.id.as_str(), "easter-monday" | "easter-tuesday" | "pentecost-octave-day-2" | "pentecost-octave-day-3")
 }
 

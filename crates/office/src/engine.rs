@@ -354,18 +354,20 @@ fn collapse_uniform_antiphons(hour: &mut OfficeHour) {
     }
 }
 
-/// Whether psalm and canticle antiphons are doubled: only Lauds and Vespers
-/// of a Double office (General Rubrics I.4 / XXIV.8), and Matins of a Double,
-/// whose antiphons are "doubled" too (St. Benedict Breviary pp. 4, 25). A Sunday's own office
-/// at Matins precents them only to the asterisk, whatever its rank: "on Sundays & in Offices of
-/// Semi-double & Simple rite", entire both before and after only "in Offices of Double rite"
-/// (p. 4).
+/// Only a Double rite doubles antiphons (General Rubrics I.4, XXIV.8,
+/// St. Benedict Breviary pp. 4, 25). A Sunday's own office and the later
+/// Easter and Whit weekdays are Semidoubles even when given the precedence
+/// of Doubles (#749). Low Sunday, Easter, Pentecost and Trinity are feasts
+/// of the Lord, so they keep their Double rite.
 fn antiphons_doubled(day: &Day, hour_name: &str) -> bool {
     if !matches!(hour_name, "lauds" | "vespers" | "matins") {
         return false;
     }
     let office_day = if hour_name == "vespers" { vespers::vespers_office_day(day) } else { day.clone() };
-    office_day.celebration.as_deref().is_some_and(|c| c.rank.is_double() && !(hour_name == "matins" && traits::is_sunday(c)))
+    office_day
+        .celebration
+        .as_deref()
+        .is_some_and(|c| c.rank.is_double() && !traits::is_sunday(c) && !traits::is_semidouble_privileged_octave_day(c))
 }
 
 /// Flag the opening antiphons that are only announced. Vespers of the Dead

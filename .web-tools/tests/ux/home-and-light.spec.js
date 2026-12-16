@@ -52,6 +52,8 @@ test("mobile navigation stays quiet until opened", { tag: "@webkit" }, async ({ 
 test("psalm spacing groups each antiphon with its own psalm", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(`/lauds/${testDate}`);
+  // Lent III (#749): Psalm 67 stands alone. The announcement after it opens Psalm 51.
+  await expect(page.locator(".elements > .psalm + .antiphon-announce")).toHaveText(/O be favourable and gracious\.$/);
 
   const spacing = await page.evaluate(() => {
     const kids = [...document.querySelector(".elements").children];
@@ -62,7 +64,8 @@ test("psalm spacing groups each antiphon with its own psalm", async ({ page }) =
     const betweenGroups = [];
     for (let i = 0; i < kids.length - 1; i++) {
       const [a, b] = [kids[i], kids[i + 1]];
-      if ((isAnt(a) && isPsalm(b)) || (isPsalm(a) && isAnt(b))) withinGroup.push(gap(a, b));
+      if (isPsalm(a) && b.classList.contains("antiphon-announce")) betweenGroups.push(gap(a, b));
+      else if ((isAnt(a) && isPsalm(b)) || (isPsalm(a) && isAnt(b))) withinGroup.push(gap(a, b));
       if (isAnt(a) && isAnt(b)) betweenGroups.push(gap(a, b));
     }
     // The doxology is not the last verse and must not sit at verse spacing.

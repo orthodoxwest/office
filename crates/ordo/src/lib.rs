@@ -42,14 +42,7 @@ fn pad(s: &str, width: usize) -> String {
 /// Presentation rank: the printed ordos rank days 4–7 of the Easter and
 /// Pentecost octaves Sd despite their privileged precedence.
 fn ordo_display_rank(feast: &Feast) -> Rank {
-    for prefix in ["easter-sunday-octave-day-", "pentecost-octave-day-"] {
-        if let Some(after) = feast.id.strip_prefix(prefix)
-            && matches!(after, "4" | "5" | "6" | "7")
-        {
-            return Rank::SemiDouble;
-        }
-    }
-    feast.rank
+    if calendar::traits::is_semidouble_privileged_octave_day(feast) { Rank::SemiDouble } else { feast.rank }
 }
 
 fn ordo_subtitle(feast: Option<&Feast>) -> Option<&'static str> {
