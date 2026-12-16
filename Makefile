@@ -1,4 +1,4 @@
-.PHONY: help neuma-web build test test-ux parity lint lint-js lint-texts fmt fmt-check check serve ordo validate audit scaffold-propers project-status verify-psalms review-provenance pages tex pdf golden rust-check clean sweep-targets mutate mutate-diff test-coverage android android-bundle android-screenshots ios deploy
+.PHONY: help neuma-web build test test-ux test-visual parity lint lint-js lint-texts fmt fmt-check check serve ordo validate audit scaffold-propers project-status verify-psalms review-provenance pages tex pdf golden rust-check clean sweep-targets mutate mutate-diff test-coverage android android-bundle android-screenshots ios deploy
 
 .DEFAULT_GOAL := help
 
@@ -37,6 +37,9 @@ pages: ## Render and index the Monastic Diurnal and supplement PDFs
 
 test-ux: build ## Run Playwright UX regression tests against Rust
 	npm --prefix .web-tools run test:ux
+
+test-visual: ## Check visual snapshots in Docker (UPDATE=1 to refresh changed snapshots)
+	@scripts/test-visual.sh
 
 lint: ## Run Clippy
 	cargo clippy --workspace --all-targets --locked -- -D warnings

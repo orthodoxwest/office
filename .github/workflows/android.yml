@@ -31,7 +31,6 @@ on:
       - "Cargo.lock"
       - ".github/workflows/android.yml"
   pull_request:
-    branches: [master]
   workflow_dispatch:
 
 concurrency:

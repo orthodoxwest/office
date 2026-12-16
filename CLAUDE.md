@@ -168,7 +168,7 @@ otherwise.
 - **The app shows the assembled hour.** No rubric that only explains an omission; rubrics that
   make sense only in print belong in the diurnal repo, not this corpus. No settings toggles,
   exports or QR codes unless asked.
-- **Checked-in baselines.** Browser snapshots live in `.web-tools/visual.spec.js-snapshots/`, the
+- **Checked-in baselines.** Browser snapshots live in `.web-tools/tests/visual.spec.js-snapshots/`, the
   iOS simulator's in `apps/ios/snapshots/`, and the composed 28-year outputs in
   `tests/fixtures/golden/`. Read them before rebuilding an answer by hand. The
   `update-ux-snapshots` label regenerates the browser snapshots and `update-ios-snapshots` the
@@ -248,13 +248,20 @@ make mutate-diff # Mutation-test only lines changed vs master (local review)
 make test-coverage # Optional local Rust line-coverage diagnostic
 make golden      # Regenerate golden test files after intentional changes
 make rust-check  # Rust workspace: cargo fmt --check, clippy -D warnings, tests
-make test-ux      # Playwright browser suites
+make test-ux      # Playwright behavior tests locally
+make test-visual  # Check browser snapshots in CI’s Jammy image (Docker and Node required)
+make test-visual UPDATE=1  # Refresh only changed or missing snapshots
 make parity      # Check all snapshots, including the full 2026–2053 digest
 make android     # Sideloadable Android preview APK (needs Android SDK/NDK, cargo-ndk)
 make android-screenshots # Render Android screens on the JVM (Robolectric) for review
 make ios         # iOS core (XCFramework + Swift bindings) and Xcode project (macOS, Xcode, XcodeGen)
 make clean       # Remove artifacts
 ```
+
+For visual tests Docker builds and runs `office` in the same Rust image so its glibc
+always matches. Docker caches Cargo builds in a volume and gives the browser a temporary
+`node_modules` volume. On ARM hosts Docker needs amd64 emulation for CI’s Chromium build.
+See `output/playwright/visual/report/` for diffs.
 
 ## PDF booklet pipeline
 
