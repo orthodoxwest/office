@@ -192,11 +192,10 @@ class MainActivity : ComponentActivity() {
         rememberFast(this)
         vm.inFront = true
         vm.refreshReminderStatus()
-        // Every visit keeps the alarm window running ahead, and the widget current; following the
-        // sun, the place is read again and the schedule follows it once it comes.
+        // Each visit extends the reminder schedule. For solar reminders, update it again
+        // when the phone reports its location.
         vm.syncReminders()
         vm.refreshPlace()
-        vm.refreshWidgets()
         // Home may have been left showing an hour that has since passed.
         vm.refreshClock()
         // A return on a new day is that day's visit.
@@ -240,12 +239,8 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    /**
-     * A tapped reminder opens its hour, a launcher shortcut its hour or the ordo, today, and the
-     * widget its hour or home.
-     */
+    /** Reminders open their scheduled hour. Launcher shortcuts resolve the date when tapped. */
     private fun openFrom(intent: Intent?) {
-        if (intent?.action == Widgets.HOME) return vm.goHome()
         val hour = intent?.getStringExtra(EXTRA_HOUR) ?: return
         if (intent.action == Shortcuts.OPEN) {
             Shortcuts.page(hour)?.let(vm::open)
