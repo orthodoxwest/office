@@ -77,7 +77,8 @@ struct AboutScreen: View {
     @Environment(\.metrics) private var m
     @Environment(\.openURL) private var openURL
 
-    @State private var pinnedHour: String?
+    @State private var selection = HorologiumSelection()
+    @State private var exploringHours = false
     @State private var specimenForm = "private"
     @State private var litKey: String?
     @State private var selectedColor: String?
@@ -151,6 +152,7 @@ struct AboutScreen: View {
                     Footer()
                 }
             }
+            .scrollDisabled(exploringHours)
         }
         .task(id: "\(model.today.year)-\(model.today.month)-\(model.today.day) \(location.revision)") { readSun() }
         // A paragraph's links open the app's own pages, or the browser.
@@ -209,15 +211,8 @@ struct AboutScreen: View {
                 height: view.horologiumHeight,
                 nightDepth: view.horologiumNightDepth,
                 comingSoon: view.comingSoon,
-                pinned: pinnedHour,
-                onSelect: { slug in pinnedHour = pinnedHour == slug ? nil : slug },
-                onPin: { slug in pinnedHour = slug }
-            )
-            AboutHoursDirectory(
-                periods: periods,
-                current: current,
-                preview: pinnedHour != current ? pinnedHour : nil,
-                comingSoon: view.comingSoon
+                selection: $selection,
+                exploring: $exploringHours
             )
         }
     }
@@ -523,6 +518,71 @@ func horologiumLit(angle: Double, rising: Bool = false) -> (to: Double, k: Doubl
     return (min(167.5, d), 1)
 }
 
+/// SwiftUI resets this on release and cancellation, including interruptions
+/// that skip onEnded. A swipe that starts as a scroll stays a scroll.
+struct HorologiumDrag: Equatable {
+    private var scrolling = false
+    private(set) var angle: Double? = nil
+
+    mutating func update(translation: CGSize, location: CGPoint, size: CGSize, height: Double) {
+        guard !scrolling, size.width > 0, size.height > 0 else { return }
+        if angle == nil && abs(translation.height) > abs(translation.width) * 1.4 {
+            scrolling = true
+            return
+        }
+        let x = Double(location.x / size.width) * 320
+        let y = Double(location.y / size.height) * height
+        // Only the day's arc is draggable. Matins remains a tap away.
+        angle = min(168, max(12, atan2(128 - y, x - 160) * 180 / Double.pi))
+    }
+}
+
+/// Only a deliberate selection persists between gestures.
+struct HorologiumSelection {
+    private(set) var pinned: String? = nil
+
+    mutating func tap(_ hour: String) {
+        pinned = pinned == hour ? nil : hour
+    }
+
+    mutating func beginDrag() {
+        pinned = nil
+    }
+
+    func resolve(current: String, angle: Double?, hours: [AboutHourView]) -> (active: String, preview: String?) {
+        let selected: String?
+        if let angle {
+            selected = hours.filter { $0.angle <= 180 }.min {
+                abs($0.angle - angle) < abs($1.angle - angle)
+            }?.hour
+        } else {
+            selected = pinned
+        }
+        let active = selected ?? (current.isEmpty ? "compline" : current)
+        return (active, selected != current ? selected : nil)
+    }
+}
+
+/// The finger and a station are distinct targets even when they name the same hour.
+enum HorologiumTarget: Equatable {
+    case finger(Double)
+    case station(Double)
+
+    init(dragAngle: Double?, station: Double) {
+        self = dragAngle.map(HorologiumTarget.finger) ?? .station(station)
+    }
+
+    func move(from: Double, reduceMotion: Bool) -> (end: Double, duration: Double) {
+        switch self {
+        case .finger(let angle):
+            return (angle, 0)
+        case .station(let angle):
+            let glide = horologiumGlide(from: from, to: angle)
+            return (glide.end, reduceMotion ? 0 : (glide.span > 100 ? 0.62 : 0.42))
+        }
+    }
+}
+
 /**
  * The painted Horologium (Arc of the Day): a semicircular solar path with seven tappable stations
  * from Dawn to Night, and Matins under the horizon on the noon axis at the foot of the night's
@@ -540,14 +600,13 @@ private struct AboutHorologium: View {
     let nightDepth: Double
     /// "coming soon", said after Matins' stop.
     let comingSoon: String
-    let pinned: String?
-    let onSelect: (String) -> Void
-    let onPin: (String) -> Void
+    @Binding var selection: HorologiumSelection
+    @Binding var exploring: Bool
     @Environment(\.palette) private var p
     @Environment(\.ornament) private var o
     @Environment(\.metrics) private var m
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var dragAngle: Double?
+    @GestureState private var drag = HorologiumDrag()
     /// The sign's angle as the last move left it, unwrapped by whole turns so a move to or from
     /// Matins goes under the horizon (`horologiumGlide`). Set on appearing and kept set after, so
     /// that a glide always starts from where the sign is drawn: were it nil when the hour changes,
@@ -557,8 +616,6 @@ private struct AboutHorologium: View {
     /// Whether the last move took the sign's angle up, which keeps the gilt dark while it comes
     /// back up from Matins (`horologiumLit`).
     @State private var orbRising = false
-    /// The last move's length: a long one (over 100°, to or from Matins) takes longer.
-    @State private var glideDuration = 0.42
 
     private func starAlpha(for slug: String) -> Double {
         switch slug {
@@ -572,14 +629,49 @@ private struct AboutHorologium: View {
         }
     }
 
+    private func controls(size: CGSize, hours: [AboutHourView], active: String) -> some View {
+        let w = size.width
+        let h = size.height
+        return ZStack {
+            Color.clear.contentShape(Rectangle())
+            // 44pt tap targets over each station (Apple's minimum), Matins' last
+            ForEach(Array(hours.enumerated()), id: \.offset) { _, hr in
+                let rad = hr.angle * .pi / 180.0
+                let px = w * CGFloat((160.0 + cos(rad) * 118.0) / 320.0)
+                let ry: Double = sin(rad) >= 0 ? 104.0 : nightDepth
+                let py = h * CGFloat((128.0 - sin(rad) * ry) / height)
+                Button { selection.tap(hr.hour) } label: {
+                    Color.clear.frame(width: 44, height: 44).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .disabled(drag.angle != nil)
+                .position(x: px, y: py)
+                // Matins' stop says it is coming, as the web's button: "Matins: The
+                // night office, before dawn, coming soon".
+                .accessibilityLabel("\(hr.name): \(hr.gloss), \(aboutTimeSpoken(time: hr.time))" + (hr.comingSoon ? ", \(comingSoon)" : ""))
+                .accessibilityAddTraits(hr.hour == active ? .isSelected : [])
+            }
+        }
+        // Include drags starting on a station and let vertical swipes scroll the page.
+        .simultaneousGesture(
+            DragGesture(minimumDistance: 8)
+                .updating($drag) { value, state, _ in
+                    state.update(translation: value.translation, location: value.location, size: size, height: height)
+                }
+        )
+    }
+
     var body: some View {
         let hours = periods.flatMap(\.hours)
-        let activeSlug = pinned ?? (current.isEmpty ? "compline" : current)
-        if let active = hours.first(where: { $0.hour == activeSlug }) ?? hours.first(where: { $0.hour == "compline" }) ?? hours.last {
+        let resolved = selection.resolve(current: current, angle: drag.angle, hours: hours)
+        if let active = hours.first(where: { $0.hour == resolved.active }) ?? hours.first(where: { $0.hour == "compline" }) ?? hours.last {
             let isNow = active.hour == current && !current.isEmpty
             let largeType = m.type > 1.35
             let readoutSpoken = "\(isNow ? "Now, " : "")\(aboutTimeSpoken(time: active.time)). \(active.name), \(active.gloss)"
-            let displayAngle = dragAngle ?? orbAngle ?? active.angle
+            let target = HorologiumTarget(dragAngle: drag.angle, station: active.angle)
+            let from = orbAngle ?? active.angle
+            let move = target.move(from: from, reduceMotion: reduceMotion)
+            let glide: Animation? = move.duration == 0 ? nil : .easeOut(duration: move.duration)
             let stars = starAlpha(for: active.hour)
             let readout = VStack(spacing: m.px(1)) {
                 Text((isNow ? "Now · " : "") + active.time)
@@ -593,6 +685,8 @@ private struct AboutHorologium: View {
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(readoutSpoken)
+            .contentTransition(.opacity)
+            .animation(glide, value: active.hour)
             VStack(spacing: 0) {
                 ZStack {
                     HorologiumCanvas(
@@ -600,15 +694,15 @@ private struct AboutHorologium: View {
                         activeSlug: active.hour,
                         activeNight: active.night,
                         activeSign: active.sign,
-                        angle: displayAngle,
-                        rising: orbRising,
+                        angle: move.end,
+                        rising: move.end == from ? orbRising : move.end > from,
                         starAlpha: stars,
                         height: height,
                         nightDepth: nightDepth,
                         p: p,
                         o: o
                     )
-                    .animation(reduceMotion || dragAngle != nil ? nil : .easeOut(duration: glideDuration), value: displayAngle)
+                    .animation(glide, value: move.end)
                     .animation(reduceMotion ? nil : .easeInOut(duration: 0.45), value: stars)
 
                     GeometryReader { geo in
@@ -616,33 +710,7 @@ private struct AboutHorologium: View {
                         let h = geo.size.height
                         let cardinal = TextStyle(size: 8.5, line: 11, tracking: 1.2, smallCaps: true)
 
-                        Color.clear
-                            .contentShape(Rectangle())
-                            .gesture(
-                                DragGesture(minimumDistance: 8)
-                                    .onChanged { value in
-                                        guard w > 0, h > 0 else { return }
-                                        let svgX = Double(value.location.x / w) * 320.0
-                                        let svgY = Double(value.location.y / h) * height
-                                        // On the day's arc only: Matins is reached by a tap.
-                                        let deg = min(168.0, max(12.0, atan2(128.0 - svgY, svgX - 160.0) * 180.0 / .pi))
-                                        dragAngle = deg
-                                        // The sign follows the finger, on the day's arc.
-                                        orbAngle = deg
-                                        orbRising = false
-                                        glideDuration = 0.42
-                                        if let nearest = hours.filter({ $0.angle <= 180 }).min(by: { abs($0.angle - deg) < abs($1.angle - deg) }) {
-                                            onPin(nearest.hour)
-                                        }
-                                    }
-                                    .onEnded { _ in
-                                        // It settles on the hour the finger left it nearest, from there.
-                                        if let deg = dragAngle, let nearest = hours.filter({ $0.angle <= 180 }).min(by: { abs($0.angle - deg) < abs($1.angle - deg) }) {
-                                            orbAngle = nearest.angle
-                                        }
-                                        dragAngle = nil
-                                    }
-                            )
+                        controls(size: geo.size, hours: hours, active: active.hour)
 
                         // Under the horizon's ends, where they stood over the day's 144 units.
                         let foot = h * CGFloat(144.0 / height) - 6
@@ -664,23 +732,6 @@ private struct AboutHorologium: View {
                                 .position(x: w / 2, y: h * CGFloat(0.67 * 144.0 / height))
                                 .allowsHitTesting(false)
                         }
-
-                        // 44pt tap targets over each station (Apple's minimum), Matins' last
-                        ForEach(Array(hours.enumerated()), id: \.offset) { _, hr in
-                            let rad = hr.angle * .pi / 180.0
-                            let px = w * CGFloat((160.0 + cos(rad) * 118.0) / 320.0)
-                            let ry: Double = sin(rad) >= 0 ? 104.0 : nightDepth
-                            let py = h * CGFloat((128.0 - sin(rad) * ry) / height)
-                            Button { onSelect(hr.hour) } label: {
-                                Color.clear.frame(width: 44, height: 44).contentShape(Rectangle())
-                            }
-                            .buttonStyle(.plain)
-                            .position(x: px, y: py)
-                            // Matins' stop says it is coming, as the web's button: "Matins: The
-                            // night office, before dawn, coming soon".
-                            .accessibilityLabel("\(hr.name): \(hr.gloss), \(aboutTimeSpoken(time: hr.time))" + (hr.comingSoon ? ", \(comingSoon)" : ""))
-                            .accessibilityAddTraits(hr.hour == active.hour ? .isSelected : [])
-                        }
                     }
                 }
                 .aspectRatio(320.0 / height, contentMode: .fit)
@@ -693,23 +744,19 @@ private struct AboutHorologium: View {
             }
             .padding(.top, m.px(3))
             .padding(.bottom, m.px(13.6))
-            .onAppear {
-                if orbAngle == nil { orbAngle = active.angle }
-            }
-            .onChange(of: active.hour) { old, new in
-                // While a finger drags the sign, it stands where the finger is.
-                guard let to = hours.first(where: { $0.hour == new })?.angle else { return }
-                if let drag = dragAngle {
-                    orbAngle = drag
-                    return
-                }
-                let from = orbAngle ?? hours.first(where: { $0.hour == old })?.angle ?? to
-                let move = horologiumGlide(from: from, to: to)
-                glideDuration = move.span > 100 ? 0.62 : 0.42
+            .onChange(of: target, initial: true) { _, new in
+                if case .finger = new, selection.pinned != nil { selection.beginDrag() }
                 orbRising = move.end > from
                 orbAngle = move.end
             }
+            .onChange(of: drag.angle != nil) { _, on in exploring = on }
+            .onDisappear { exploring = false }
         }
+
+        AboutHoursDirectory(
+            periods: periods, current: current,
+            preview: resolved.preview, comingSoon: comingSoon
+        )
     }
 }
 
