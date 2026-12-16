@@ -74,6 +74,8 @@ DateRule = easter-28
 Name = IV Sunday in Lent
 Rank = double-1st-class
 Color = rose
+# #867: the 2024 (pp. 55–56) and 2025 (pp. 49–50) ordos begin rose on Sunday morning.
+FirstVespersColor = violet
 Category = sunday
 DateRule = easter-21
 

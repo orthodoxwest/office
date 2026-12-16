@@ -95,10 +95,11 @@ fn valid_fixed_date(month: i64, day: i64) -> bool {
 /// Per-day octave name keys, `OctaveDay2` through `OctaveDay8`.
 const OCTAVE_DAY_KEYS: [&str; 7] = ["OctaveDay2", "OctaveDay3", "OctaveDay4", "OctaveDay5", "OctaveDay6", "OctaveDay7", "OctaveDay8"];
 
-const KNOWN_FEAST_KEYS: [&str; 25] = [
+const KNOWN_FEAST_KEYS: [&str; 26] = [
     "Name",
     "Rank",
     "Color",
+    "FirstVespersColor",
     "Category",
     "ProperName",
     "ProperID",
@@ -142,6 +143,9 @@ pub fn section_to_feast(m: &Section, source_file: &str) -> Result<Feast, String>
     f.category = None;
     f.source = Some("base".to_string());
 
+    if let Some(v) = m.get("FirstVespersColor") {
+        f.first_vespers_color = Some(Color::parse(v).map_err(|e| fail(format!("FirstVespersColor: {e}")))?);
+    }
     if let Some(cat) = m.get("Category") {
         f.category = Some(Category::parse(cat).map_err(fail)?);
     }
@@ -394,6 +398,17 @@ mod tests {
             parse("[x]\nName = X\nRank = double\nMonth = 7\nDay = 1\nHasOctave = true\n").unwrap_err(),
             "m.txt: observance \"x\": unrecognized key \"HasOctave\""
         );
+    }
+
+    #[test]
+    fn first_vespers_color_is_optional_and_uses_the_color_vocabulary() {
+        let parse = |extra: &str| {
+            let raw = format!("[x]\nName = X\nRank = double\nColor = white\nMonth = 1\nDay = 14\n{extra}\n");
+            section_to_feast(&parse_ini_sections("f.txt", &raw).unwrap()[0], "f.txt").map(|f| f.first_vespers_color)
+        };
+        assert_eq!(parse(""), Ok(None));
+        assert_eq!(parse("FirstVespersColor = red"), Ok(Some(Color::Red)));
+        assert!(parse("FirstVespersColor = purple").unwrap_err().contains("FirstVespersColor: invalid color"));
     }
 
     #[test]

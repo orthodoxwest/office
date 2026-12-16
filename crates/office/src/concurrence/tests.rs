@@ -270,6 +270,19 @@ fn first_class_second_vespers_keep_only_todays_double() {
 }
 
 #[test]
+fn split_vespers_keeps_the_outgoing_offices_color_when_present() {
+    let simple = with("simple", Rank::Simple, Category::Confessor, |f| f.first_vespers_color = Some(Color::Red));
+    let following = day(Some(&simple), &[]);
+    let outgoing = f("outgoing", Rank::Simple, Category::Martyr);
+    let mut preceding = day(Some(&outgoing), &[]);
+    preceding.color = Color::Violet;
+    let split = resolve_concurrence(&preceding, &following);
+    assert!(split.psalmody_from_preceding());
+    assert_eq!(split.color(), Some(Color::Violet));
+    assert_eq!(resolve_concurrence(&day(None, &[]), &following).color(), Some(Color::Red));
+}
+
+#[test]
 fn simple_preceding_and_nil_days() {
     let simple = f("some-simple", Rank::Simple, Category::Confessor);
     let double = f("some-double", Rank::Double, Category::Martyr);

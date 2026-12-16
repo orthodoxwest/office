@@ -66,7 +66,7 @@ pub enum VespersOffice {
     /// I Vespers of the following day's office.
     First {
         feast: FeastRef,
-        /// The following office's colour, or the outgoing office's when the psalms stay with it
+        /// The following office's I Vespers colour, or the outgoing office's when the psalms stay with it
         /// and the day has an office of its own.
         color: Color,
         season: Season,
@@ -1064,11 +1064,12 @@ fn resolve_concurrence_owner(preceding: &CalendarDay, following: &CalendarDay) -
 
     let first_vespers = |rule: &str, fol: &FeastRef| {
         let (comms, decisions) = boundary_commemorations(Some(fol), prec, preceding, following, false, same_octave);
+        let incoming_color = fol.first_vespers_color.unwrap_or(following.color);
         let (psalms, color) = if splits_vespers_at_chapter(fol) {
             // The colour follows the outgoing office when the day has an office of its own.
-            (VespersPsalms::FromPreceding, if preceding.celebration.is_some() { preceding.color } else { following.color })
+            (VespersPsalms::FromPreceding, if preceding.celebration.is_some() { preceding.color } else { incoming_color })
         } else {
-            (VespersPsalms::Own, following.color)
+            (VespersPsalms::Own, incoming_color)
         };
         let office = VespersOffice::First {
             feast: fol.clone(),
