@@ -3,8 +3,11 @@
 
 use std::collections::HashMap;
 use std::fmt::Write as _;
+use std::io::Write as _;
 use std::path::{Path, PathBuf};
 
+use brotli::enc::BrotliEncoderParams;
+use flate2::{Compression, write::GzEncoder};
 use sha2::{Digest, Sha256};
 
 #[path = "src/css.rs"]
@@ -33,6 +36,34 @@ fn walk(dir: &Path, rel: &str, files: &mut Vec<(String, PathBuf)>) {
 /// Twelve hex digits of the SHA-256, like the build version.
 fn stamp(bytes: &[u8]) -> String {
     Sha256::digest(bytes).iter().map(|b| format!("{b:02x}")).collect::<String>()[..12].to_string()
+}
+
+/// Build alternatives from the exact bytes that were stamped, including processed CSS.
+fn precompress(name: &str, path: &Path, out_dir: &Path) -> String {
+    if !matches!(
+        path.extension().and_then(|ext| ext.to_str()),
+        Some("css" | "js" | "mjs" | "json" | "svg" | "webmanifest" | "xml" | "txt" | "nmet")
+    ) {
+        return "None".into();
+    }
+    let raw = std::fs::read(path).expect("reading asset to compress");
+    let mut br = Vec::new();
+    let quality = if std::env::var("PROFILE").is_ok_and(|p| p == "release") { 11 } else { 5 };
+    let params = BrotliEncoderParams { quality, ..Default::default() };
+    brotli::BrotliCompress(&mut raw.as_slice(), &mut br, &params).expect("compressing Brotli asset");
+    let mut gzip = GzEncoder::new(Vec::new(), Compression::best());
+    gzip.write_all(&raw).expect("compressing gzip asset");
+    let gzip = gzip.finish().expect("finishing gzip asset");
+
+    let embed = |ext: &str, bytes: &[u8]| {
+        if bytes.len() >= raw.len() {
+            return "None".to_string();
+        }
+        let dest = out_dir.join(format!("{}.{ext}", name.replace('/', "__")));
+        std::fs::write(&dest, bytes).expect("writing compressed asset");
+        format!("Some(include_bytes!({dest:?}))")
+    };
+    format!("Some(Compressed {{ br: {}, gzip: {} }})", embed("br", &br), embed("gz", &gzip))
 }
 
 fn main() {
@@ -65,10 +96,11 @@ fn main() {
         embedded.push((name.clone(), dest, stamp(css.as_bytes())));
     }
 
-    let mut out =
-        String::from("/// The embedded files, by path, with their content stamps.\npub static FILES: &[(&str, &[u8], &str)] = &[\n");
+    let mut out = String::from("static FILES: &[Asset] = &[\n");
     for (name, path, stamp) in &embedded {
-        writeln!(out, "    ({name:?}, include_bytes!({:?}), {stamp:?}),", path.display().to_string()).expect("write");
+        let compressed = precompress(name, path, &out_dir);
+        writeln!(out, "    Asset {{ name: {name:?}, body: include_bytes!({path:?}), stamp: {stamp:?}, compressed: {compressed} }},")
+            .expect("write");
     }
     out.push_str("];\n");
     std::fs::write(out_dir.join("static_files.rs"), out).expect("writing static_files.rs");

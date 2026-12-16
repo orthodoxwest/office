@@ -65,6 +65,7 @@ pub fn not_modified(tag: &str) -> Response<Body> {
     let mut resp = response(StatusCode::NOT_MODIFIED, Body::empty());
     set(&mut resp, header::ETAG, tag);
     set(&mut resp, header::CACHE_CONTROL, "no-cache");
-    set(&mut resp, header::VARY, "Cookie");
+    // The compression layer skips empty bodies. Match the page's Vary on revalidation.
+    set(&mut resp, header::VARY, "Cookie, Accept-Encoding");
     resp
 }

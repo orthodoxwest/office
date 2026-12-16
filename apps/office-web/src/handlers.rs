@@ -362,7 +362,8 @@ impl Server {
         };
         let Ok(code) = self.cache.day_marks(year) else { return crate::http::not_found() };
         let body = format!(r#"{{"year":{year},"days":"{code}"}}"#);
-        let mut resp = response(StatusCode::OK, if method == Method::HEAD { String::new() } else { body });
+        // Axum strips HEAD bodies after compression has selected the GET headers.
+        let mut resp = response(StatusCode::OK, body);
         set(&mut resp, header::CONTENT_TYPE, "application/json");
         set(&mut resp, header::X_CONTENT_TYPE_OPTIONS, "nosniff");
         // A deploy may move a feast; a day's old marks do no harm meanwhile.
