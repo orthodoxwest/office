@@ -1751,8 +1751,10 @@ test("Great O Antiphons illuminate O, open by touch and keyboard, reveal ERO CRA
     await openDatedPage(page, "/vespers/2026-12-23", theme);
     const initials = page.locator(".antiphon .o-initial");
     await expect(initials).toHaveCount(2);
-    const fullAntiphon = page.locator(".antiphon").filter({ hasText: "our King and Lawgiver" });
-    const fullInitial = initials.last();
+    const fullAntiphons = page.locator(".antiphon").filter({ hasText: "our King and Lawgiver" });
+    await expect(fullAntiphons).toHaveCount(2);
+    const fullAntiphon = fullAntiphons.last();
+    const fullInitial = fullAntiphon.locator(".o-initial");
     const antLabel = fullAntiphon.locator("em.gloss-quiet");
     await expect(fullInitial).toHaveText("O");
     await expect(fullInitial).toHaveAttribute("role", "button");

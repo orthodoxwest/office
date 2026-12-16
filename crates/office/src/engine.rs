@@ -5,7 +5,7 @@ use std::collections::{HashMap, HashSet};
 
 use calendar::traits::{self, octave_parent_id};
 use calendar::{Category, DataSource, Decision, Feast, MoveableDates, Season};
-use liturgy::{ElementType, OfficeElement, OfficeHour, PrayerForm, VoiceSpan};
+use liturgy::{ElementType, GreatAntiphon, OfficeElement, OfficeHour, PrayerForm, VoiceSpan};
 
 use crate::conclusion::apply_conclusion;
 use crate::concurrence::VespersOwner;
@@ -119,10 +119,11 @@ impl Engine {
         collapse_uniform_antiphons(&mut hour);
         mark_psalm_doxologies(&mut hour);
         crate::posture::mark_postures(&mut hour, day, hour_name, form);
-        mark_announced_antiphons(&mut hour, day, hour_name);
+        let doubling = mark_announced_antiphons(&mut hour, day, hour_name);
         crate::unrepeated::mark_unrepeated_openings(&mut hour);
         crate::chant::attach_scores(&mut hour, t);
         append_context_decisions(&mut hour, day, hour_name, moveable);
+        hour.decisions.push(doubling);
         // A missing corpus entry is a composition failure, never rendered text:
         // the 28-year golden digest then fails before a regression ships.
         if let Some(marker) = hour.sections.iter().flat_map(|s| &s.elements).find_map(|e| unresolved_marker(&e.text)) {
@@ -254,8 +255,6 @@ fn append_context_decisions(hour: &mut OfficeHour, day: &Day, hour_name: &str, m
         }
         _ => {}
     }
-    let outcome = if antiphons_doubled(day, hour_name) { "doubled" } else { "announced" };
-    add(d, "antiphon:doubling", outcome, "");
 }
 
 fn add_marian_decisions(d: &mut Vec<Decision>, day: &Day, hour_name: &str) {
@@ -340,24 +339,36 @@ fn antiphons_doubled(day: &Day, hour_name: &str) -> bool {
     office_day.celebration.as_deref().is_some_and(|c| c.rank.is_double() && !(hour_name == "matins" && traits::is_sunday(c)))
 }
 
-/// Flags the opening antiphon of each psalm when antiphons are not doubled.
-/// Vespers of the Dead is said as a Double.
-fn mark_announced_antiphons(hour: &mut OfficeHour, day: &Day, hour_name: &str) {
-    let doubled = antiphons_doubled(day, hour_name);
-    let mut in_dead = false;
+/// Flag the opening antiphons that are only announced. Vespers of the Dead
+/// is said as a Double. The Great Antiphons are said entire before and after
+/// Magnificat even on ferias (Monastic Diurnal p. 172).
+fn mark_announced_antiphons(hour: &mut OfficeHour, day: &Day, hour_name: &str) -> Decision {
+    if antiphons_doubled(day, hour_name) {
+        return Decision::new("antiphon:doubling", "doubled", "");
+    }
+    let mut great_antiphon = false;
     for section in &mut hour.sections {
         if section.label == VESPERS_OF_THE_DEAD_LABEL {
-            in_dead = true;
+            break;
         }
-        if doubled || in_dead {
-            continue;
-        }
-        let n = section.elements.len();
-        for i in 0..n {
-            if section.elements[i].kind == ElementType::Antiphon && i + 1 < n && section.elements[i + 1].kind.is_psalmody() {
-                section.elements[i].announce = true;
+        for i in 1..section.elements.len() {
+            if !section.elements[i].kind.is_psalmody() {
+                continue;
+            }
+            let opening = &mut section.elements[i - 1];
+            if opening.kind == ElementType::Antiphon {
+                if GreatAntiphon::from_source_ref(&opening.source_ref).is_some() {
+                    great_antiphon = true;
+                } else {
+                    opening.announce = true;
+                }
             }
         }
+    }
+    if great_antiphon {
+        Decision::new("antiphon:doubling", "mixed", "Psalm antiphons announced, Great O antiphon doubled (Diurnal p. 172)")
+    } else {
+        Decision::new("antiphon:doubling", "announced", "")
     }
 }
 

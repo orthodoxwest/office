@@ -698,7 +698,7 @@ fn lesson_attribution_renders_as_chapter_ref_subhead() {
 
 #[test]
 fn great_o_antiphons_illuminate_opening_o_and_reveal_acrostic() {
-    // 17 December: full antiphon and announced antiphon both illuminate O without spoiling ERO CRAS.
+    // 17 December: O Sapientia illuminates O without spoiling ERO CRAS.
     let mut sapientia = elem(ElementType::Antiphon, "O Wisdom, * which camest out of the mouth of the Most High: Come and teach us.");
     sapientia.source_ref = "seasonal/advent/magnificat-antiphon-december-17".into();
     let full = render(&sapientia);
@@ -706,6 +706,7 @@ fn great_o_antiphons_illuminate_opening_o_and_reveal_acrostic() {
     has(&full, ">O</span> Wisdom,\u{a0}<span class=\"mediant\" aria-hidden=\"true\">*</span> which camest");
     lacks(&full, "data-gloss-acrostic");
 
+    // Synthetic input only. The engine always doubles a principal Great O Antiphon.
     sapientia.announce = true;
     let announced = render(&sapientia);
     has(&announced, r#"<p class="antiphon antiphon-announce">"#);

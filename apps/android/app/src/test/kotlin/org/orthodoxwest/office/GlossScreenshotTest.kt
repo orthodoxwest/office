@@ -7,6 +7,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performCustomAccessibilityActionWithLabel
 import androidx.compose.ui.test.performScrollToNode
@@ -103,25 +104,26 @@ class GlossScreenshotTest {
         val antiphon = hasContentDescription("O Emmanuel, our King and Lawgiver", substring = true)
         compose.onNode(hasScrollToIndexAction()).performScrollToNode(antiphon)
         compose.waitForIdle()
-        compose.onNode(antiphon).performCustomAccessibilityActionWithLabel("Explain “O Emmanuel”")
+        compose.onAllNodes(antiphon).onFirst().performCustomAccessibilityActionWithLabel("Explain “O Emmanuel”")
         compose.waitForIdle()
         compose.onNode(hasContentDescription("${gloss.title}. ${gloss.note} ${acrostic.spoken}")).assertExists()
         captureScreenRoboImage("build/screenshots/gloss-o-emmanuel-$name-open.png")
     }
 
-    /** Great O Antiphons illuminate O (announced & full), leave ordinary O antiphons plain, and disambiguate Ant. vs O taps. */
+    /** Great O Antiphons illuminate both full repetitions, leave ordinary O antiphons plain, and disambiguate Ant. vs O taps. */
     @Test
     fun greatOAntiphonsRevealLatinAndEroCras() {
         val view = Office.core.compose("vespers", 2026, 12, 23, "private")
         val blocks = view.sections.flatMap { it.blocks }
-        val announced = blocks.firstOrNull { it.kind == BlockKind.ANNOUNCED_ANTIPHON && it.runs.firstOrNull()?.style == RunStyle.ILLUMINATED_INITIAL }
-        assert(announced != null) { "missing illuminated O on announced antiphon on 23 December" }
-        assertEquals("O Emmanuel", announced!!.runs.first().gloss?.title)
-
-        val full = blocks.firstOrNull { it.kind == BlockKind.ANTIPHON && it.runs.firstOrNull()?.style == RunStyle.ILLUMINATED_INITIAL }
-        assert(full != null) { "missing illuminated O on full antiphon on 23 December" }
-        val gloss = full!!.runs.first().gloss!!
-        assertEquals("O Emmanuel", gloss.title)
+        val illuminated = blocks.filter { it.runs.firstOrNull()?.style == RunStyle.ILLUMINATED_INITIAL }
+        assertEquals(2, illuminated.size)
+        for (block in illuminated) {
+            assertEquals(BlockKind.ANTIPHON, block.kind)
+            assertEquals("O Emmanuel", block.runs.first().gloss?.title)
+            assert(block.runs.joinToString("") { it.text }.contains("our King and Lawgiver"))
+        }
+        val full = illuminated.last()
+        val gloss = full.runs.first().gloss!!
         val acrostic = gloss.acrostic!!
         assertEquals("Ero cras", acrostic.phrase)
         assert(acrostic.spoken.contains("E, R, O. C, R, A, S")) { "missing spelled acrostic: ${acrostic.spoken}" }

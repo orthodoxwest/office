@@ -455,6 +455,34 @@ impl OfficeElement {
     }
 }
 
+/// The seven Great O Antiphons of Advent, in order from December 17 to 23.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum GreatAntiphon {
+    Sapientia,
+    Adonai,
+    RadixJesse,
+    ClavisDavid,
+    Oriens,
+    RexGentium,
+    Emmanuel,
+}
+
+impl GreatAntiphon {
+    /// Identify the antiphon by its canonical corpus key, including in commemorations.
+    pub fn from_source_ref(source_ref: &str) -> Option<Self> {
+        match source_ref.strip_prefix("seasonal/advent/magnificat-antiphon-december-")? {
+            "17" => Some(Self::Sapientia),
+            "18" => Some(Self::Adonai),
+            "19" => Some(Self::RadixJesse),
+            "20" => Some(Self::ClavisDavid),
+            "21" => Some(Self::Oriens),
+            "22" => Some(Self::RexGentium),
+            "23" => Some(Self::Emmanuel),
+            _ => None,
+        }
+    }
+}
+
 /// The words said when an antiphon is only announced before a psalm: those
 /// before the first mediant mark (`*`, `†`, `‡`), closed with a period. Text
 /// with no such mark is returned whole.

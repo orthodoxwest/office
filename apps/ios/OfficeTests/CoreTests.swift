@@ -304,18 +304,20 @@ final class CoreTests: XCTestCase {
     func testGreatOAntiphonsIlluminateAndRevealEroCras() throws {
         let core = try Office.core.get()
         let dec23 = try core.compose(hour: "vespers", year: 2026, month: 12, day: 23, form: "private").sections.flatMap(\.blocks)
-        let announced = try XCTUnwrap(dec23.first { $0.kind == .announcedAntiphon && $0.runs.first?.style == .illuminatedInitial })
-        XCTAssertEqual(announced.runs.first?.text, "O")
-        XCTAssertEqual(announced.runs.first?.gloss?.title, "O Emmanuel")
-        XCTAssertNotNil(announced.runs.first?.gloss?.acrostic)
+        let illuminated = dec23.filter { $0.runs.first?.style == .illuminatedInitial }
+        XCTAssertEqual(illuminated.count, 2)
+        for block in illuminated {
+            XCTAssertEqual(block.kind, .antiphon)
+            XCTAssertEqual(block.runs.first?.text, "O")
+            XCTAssertEqual(block.runs.first?.gloss?.title, "O Emmanuel")
+            XCTAssertNotNil(block.runs.first?.gloss?.acrostic)
+            XCTAssertTrue(spoken(block).hasPrefix("Antiphon. O Emmanuel, our King and Lawgiver"))
+        }
 
-        let emmanuel = try XCTUnwrap(dec23.first { $0.kind == .antiphon && $0.runs.first?.style == .illuminatedInitial })
+        let emmanuel = try XCTUnwrap(illuminated.last)
         let lead = try XCTUnwrap(emmanuel.runs.first)
-        XCTAssertEqual(lead.text, "O")
-        XCTAssertEqual(lead.gloss?.title, "O Emmanuel")
         XCTAssertEqual(lead.gloss?.acrostic?.phrase, "Ero cras")
         XCTAssertTrue(lead.gloss?.acrostic?.spoken.contains("E, R, O. C, R, A, S") == true)
-        XCTAssertTrue(spoken(emmanuel).hasPrefix("Antiphon. O Emmanuel, our King"))
 
         let palette = Palette.apse.seasoned("quiet")
         let layout = ProseLayout(spec: proseSpec(emmanuel, palette, .of(.apse, season: "quiet"), Metrics()), width: 358)
