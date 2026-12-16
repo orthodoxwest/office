@@ -1175,12 +1175,15 @@ test("an hour left by Back, a typed address or a closed tab keeps no place; a re
     // only Chromium shows it here.
     await scrolled();
     await hidePage(tab);
-    await tab.close({ runBeforeUnload: true });
     if (browserName === "chromium") {
+      // runBeforeUnload can return before pagehide marks the saved place as gone.
+      await Promise.all([tab.waitForEvent("close"), tab.close({ runBeforeUnload: true })]);
       const again = await context.newPage();
       await again.goto(hour);
       expect(await again.evaluate(() => scrollY), `closed tab, Navigation API ${navigationApi}`).toBe(0);
       await again.close();
+    } else {
+      await tab.close();
     }
   }
 });
