@@ -2,7 +2,7 @@
 
 use std::collections::{BTreeSet, HashMap};
 
-use calendar::traits::octave_parent_id;
+use calendar::traits::{is_simple_octave_day, octave_parent_id};
 use calendar::{Category, Color, Date, Rank, Season};
 use data_format::{quote, scan_lines};
 use liturgy::OfficeElement;
@@ -184,6 +184,9 @@ fn has_feast_proper_vespers_psalm_antiphons(day: &Day, t: &OfficeTexts) -> bool 
 /// The Vespers psalmody declaration body and its source key.
 pub fn lookup_vespers_psalmody(day: &Day, t: &OfficeTexts) -> (String, String) {
     let Some(c) = day.celebration.as_deref() else { return (String::new(), String::new()) };
+    if is_simple_octave_day(c) {
+        return (FERIAL_WITH_WEEKDAY_ANTIPHONS.to_string(), "rubric/simple-octave-ferial-vespers".to_string());
+    }
     if is_synthesized_feria(c) {
         return (String::new(), String::new());
     }

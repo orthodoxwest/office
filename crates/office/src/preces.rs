@@ -1,5 +1,6 @@
 //! Preces, the Suffrage of All Saints, and the Commemoration of the Cross.
 
+use calendar::traits::{is_day_within_octave, is_octave_day, is_simple_octave_day};
 use calendar::{Category, Feast, MoveableDates, Rank, Season, Weekday};
 
 use crate::day::Day;
@@ -42,7 +43,7 @@ pub fn preces_disposition(day: Option<&Day>, moveable: Option<&MoveableDates>) -
     if day.within_octave_of.is_some() {
         return (false, PRECES_SUPPRESSED_WITHIN_OCTAVE);
     }
-    if day.celebration.as_deref().is_some_and(|c| c.id.contains("octave-day")) {
+    if day.celebration.as_deref().is_some_and(|c| is_simple_octave_day(c) || is_octave_day(c) || is_day_within_octave(c)) {
         return (false, PRECES_SUPPRESSED_OCTAVE_DAY);
     }
     for comm in &day.commemorations {

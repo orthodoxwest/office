@@ -171,6 +171,19 @@ Color = white
 Category = lord
 DateRule = easter+7
 
+# #864: GR III.1(b), VII.1,6–7. Only day eight is kept. The 2023 (May 10)
+# and 2025 (May 14) ordos give its Simple office when free, the 2026 ordo
+# (May 6) its commemoration from the same proper when impeded.
+[solemnity-st-joseph-octave-day]
+Name = Octave of the Solemnity of St Joseph
+Rank = simple
+OctaveClass = simple
+ProperID = solemnity-st-joseph
+Color = white
+Category = confessor
+DateRule = easter+24
+Source = awrv
+
 [ascension]
 Name = Ascension of Our Lord
 Rank = double-1st-class

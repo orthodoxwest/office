@@ -225,6 +225,8 @@ fn should_say_preces_table() {
     easter_sunday.season = Season::Easter;
     let mut easter_feria = make_day(5, 11, None, vec![], None);
     easter_feria.season = Season::Easter;
+    let mut simple_octave = r("octave-day-st-stephen", Rank::Simple);
+    simple_octave.octave_class = calendar::model::OctaveClass::Simple;
     for (name, d, want) in [
         ("ferial day", make_day(3, 11, None, vec![], None), true),
         ("simple feast", make_day(3, 11, Some(r("test", Rank::Simple)), vec![], None), true),
@@ -242,7 +244,7 @@ fn should_say_preces_table() {
         ("Vigil of the Nativity", make_day(12, 24, Some(rc("vigil-nativity", Rank::Double1stClass, Category::Feria)), vec![], None), false),
         ("All Souls", make_day(11, 2, Some(rc("all-souls", Rank::Double, Category::Feria)), vec![], None), false),
         ("within octave", make_day(4, 13, None, vec![], Some("easter-sunday")), false),
-        ("simple octave-day office", make_day(1, 2, Some(r("octave-day-st-stephen", Rank::Simple)), vec![], None), false),
+        ("simple octave-day office", make_day(1, 2, Some(simple_octave), vec![], None), false),
         ("double commemoration", make_day(3, 11, None, vec![r("test", Rank::Double)], None), false),
         ("octave commemoration", make_day(3, 11, None, vec![r("test-octave-day-3", Rank::SemiDouble)], None), false),
         ("vigil of Epiphany", make_day(1, 5, None, vec![], None), false),

@@ -4,7 +4,7 @@
 
 === Commons fallback: 0 feast(s) ===
 
-=== Commemorations on a Common collect: 90 ===
+=== Commemorations on a Common collect: 89 ===
 Check each against the ordo's "Col." citation (scripts/ordo-compare.py collects). Once the
 ordo confirms the Common, add `<id> commemoration-collect` to data/audit-ok.txt.
   St Hyginus of Rome, Bishop & Martyr (comm-01-11-st-hyginus-of-rome-bishop-and-martyr)
@@ -88,7 +88,6 @@ ordo confirms the Common, add `<id> commemoration-collect` to data/audit-ok.txt.
   St Walburga of Heidenheim, Virgin (comm-extra-02-25-st-walburga-of-heidenheim-virgin)
   St Joseph of Arimathea, Confessor (comm-extra-03-17-st-joseph-of-arimathea-confessor)
   St Monica, Widow (comm-extra-05-04-st-monica-widow)
-  Octave of the Solemnity of St Joseph (comm-extra-05-06-octave-of-the-solemnity-of-st-joseph)
   St Alexis Toth, Priest & Confessor (comm-extra-05-07-st-alexis-toth-priest-and-confessor)
   St Basil the Great, Bishop, Confessor & Doctor (comm-extra-06-14-st-basil-the-great-bishop-confessor-and-doctor)
   St Ephrem the Syrian, Deacon, Confessor & Doctor (comm-extra-06-18-st-ephrem-the-syrian-deacon-confessor-and-doctor)

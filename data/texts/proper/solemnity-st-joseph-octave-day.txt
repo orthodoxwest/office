@@ -1,0 +1,21 @@
+# #864: The 2023 and 2025 ordos appoint three lessons of the proper office
+# without specifying divisions. Take the first three of the feast's sermon
+# (Solemnity supplement pp. 1–2, GR VII.4,7).
+[lesson-i]
+@use proper/solemnity-st-joseph/lesson-v
+
+[lesson-ii]
+@use proper/solemnity-st-joseph/lesson-vi
+
+[lesson-iii]
+@use proper/solemnity-st-joseph/lesson-vii
+
+# GR XXX.4: Wednesday takes the first three responses of Nocturn III.
+[responsory-i]
+@use commons/confessor/responsory-ix
+
+[responsory-ii]
+@use commons/confessor/responsory-x
+
+[responsory-iii]
+@use commons/confessor/responsory-xi

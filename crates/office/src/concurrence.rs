@@ -12,8 +12,8 @@ use calendar::model::FERIA_COMMEMORATION_ID;
 use calendar::occurrence::compare_feast_precedence;
 use calendar::traits::{
     is_anticipated_sunday, is_apostolic_companion_commemoration, is_day_within_octave, is_double_or_above, is_ember_day, is_octave_day,
-    is_penitential_feria_season, is_privileged_octave_commemoration, is_rogation_day, is_saturday_bvm, is_sunday, is_sunday_first_class,
-    is_vigil, octave_parent_id, same_octave_days,
+    is_penitential_feria_season, is_privileged_octave_commemoration, is_rogation_day, is_saturday_bvm, is_simple_octave_day, is_sunday,
+    is_sunday_first_class, is_vigil, octave_parent_id, same_octave_days,
 };
 use calendar::{CalendarDay, Category, Color, Decision, Feast, FeastRef, Rank, Season, Weekday};
 
@@ -408,6 +408,11 @@ fn following_office_commemorated_at_second_vespers(winner: Option<&Feast>, follo
         return (false, "commemoration:following-feria-not-at-second-vespers");
     }
     if matches!(feast.rank, Rank::Simple | Rank::Commemoration) {
+        // XIII.12: Gregory keeps II Vespers with a commemoration of
+        // Joseph's Simple octave day (2023 ordo May 9, #864).
+        if is_simple_octave_day(feast) && winner.is_some_and(|w| w.rank.weight() < Rank::Double2ndClass.weight()) {
+            return (true, "commemoration:following-simple-octave-day");
+        }
         // Saturday BVM is Simple, but the AWRV ordo commemorates it at II
         // Vespers of a Friday Double or Greater Double (2026 ordo 2 Oct
         // Guardian Angels, 2025 ordo 24 Oct Raphael, 2022 ordo 25 Nov
@@ -648,7 +653,8 @@ pub fn concurrence_winner(prec: &Feast, fol: &Feast) -> (VespersOwner, &'static 
         return (sunday_wins, "concurrence:sunday-below-class-ii");
     }
     // 5. An octave day against a Double below II Class (XIII.10).
-    if is_octave_day(prec) != is_octave_day(fol) {
+    // A Simple octave day yields by ordinary rank (XIII.12, #864).
+    if is_octave_day(prec) != is_octave_day(fol) && !is_simple_octave_day(fol) {
         let (other, octave_wins, other_wins) =
             if is_octave_day(fol) { (prec, IOfFollowing, IIOfPreceding) } else { (fol, IIOfPreceding, IOfFollowing) };
         if other.rank.weight() >= Rank::Double2ndClass.weight() {
@@ -1116,6 +1122,9 @@ fn resolve_concurrence_owner(preceding: &CalendarDay, following: &CalendarDay) -
         }
         (_, Some(f)) if !prec_has_ii && fol_has_i => first_vespers("concurrence:following-only", f),
         (Some(p), _) if prec_has_ii => second_vespers("concurrence:preceding-only", p, None),
+        // #864: the 2023 and 2025 ordos give the octave's II Vespers
+        // on a free evening. It cannot compete with I Vespers (XIII.17).
+        (Some(p), _) if is_simple_octave_day(p) => second_vespers("concurrence:simple-octave-free-evening", p, None),
         _ => {
             let (comms, decisions) = no_owner_commemorations(preceding, following);
             let mut d = VespersDesignation::new(VespersOffice::Unowned, "concurrence:neither-office-has-rights");

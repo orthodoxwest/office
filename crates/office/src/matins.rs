@@ -153,7 +153,7 @@ pub fn matins_form(day: &Day, moveable: Option<&MoveableDates>) -> MatinsForm {
         {
             return MatinsForm::TwelveLesson;
         }
-        if c.commemoration_class == CommemorationClass::PostAscensionFeria {
+        if traits::is_simple_octave_day(c) || c.commemoration_class == CommemorationClass::PostAscensionFeria {
             return MatinsForm::ThreeLesson;
         }
         if lesser_double(c) || traits::is_saturday_bvm(c) {
@@ -906,6 +906,11 @@ pub(crate) fn resolve_matins_slot(day: &Day, slot: &str, t: &OfficeTexts) -> (St
         let key = format!("proper/conception-bvm/responsory-{}", roman_lesson(number));
         let text = t.get(&key);
         return (if index == 2 { closing_response(text, false) } else { text.to_string() }, key);
+    }
+    // A borrowed third response now closes the nocturn (XXX.2).
+    if slot == "responsory-iii" && day.celebration.as_deref().is_some_and(traits::is_simple_octave_day) {
+        let (text, key) = resolve_ordinary_slot(day, slot, t);
+        return (closing_response(&text, false), key);
     }
     // The octave's three responsories run by weekday pair, ahead of the
     // parent feast's twelve (St. Benedict Breviary pp. 228–229).

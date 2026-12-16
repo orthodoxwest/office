@@ -1,7 +1,7 @@
 //! Predicates over feasts shared by occurrence (here) and concurrence (the office crate). Many
 //! classify generated feasts by their ID shape.
 
-use crate::model::{Category, Feast, Rank, Season};
+use crate::model::{Category, Feast, OctaveClass, Rank, Season};
 
 /// The Greater Sundays of the I Class.
 pub const SUNDAYS_FIRST_CLASS: [&str; 10] = [
@@ -24,6 +24,12 @@ pub fn is_sunday_first_class(f: &Feast) -> bool {
 /// The terminal octave day ("…-octave-day").
 pub fn is_octave_day(f: &Feast) -> bool {
     f.id.ends_with("-octave-day")
+}
+
+/// The Simple office of day eight, including the separately named January
+/// offices. The parent feast can itself carry OctaveClass = simple.
+pub fn is_simple_octave_day(f: &Feast) -> bool {
+    f.rank == Rank::Simple && (f.octave_class == OctaveClass::Simple || is_octave_day(f))
 }
 
 /// A non-terminal day within an octave ("…-octave-day-N").
