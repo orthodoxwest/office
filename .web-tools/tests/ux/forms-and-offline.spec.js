@@ -2,6 +2,30 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { testDate, choosePreference, serverTodaySlug, captureUsage, choosePrayerForm } from "../helpers.js";
 
+test("home and the service worker use one stamped copy of each painted texture", { tag: "@webkit" }, async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ serviceWorkers: "allow", baseURL, viewport: { width: 390, height: 844 } });
+  try {
+    const page = await context.newPage();
+    await page.goto(`/?date=${testDate}`);
+    const { loaded, cached } = await page.evaluate(async () => {
+      await navigator.serviceWorker.ready;
+      const texture = (url) => /^\/static\/[^/]+\.(webp|png|jpg)$/.test(new URL(url).pathname);
+      const loaded = performance.getEntriesByType("resource").map(entry => entry.name).filter(texture);
+      const names = await caches.keys();
+      const keys = await Promise.all(names.map(async name => (await caches.open(name)).keys()));
+      return { loaded, cached: keys.flat().map(request => request.url).filter(texture) };
+    });
+    expect(cached).toHaveLength(10);
+    for (const url of cached) expect(url).toMatch(/\.webp\?v=[a-f0-9]{12}$/);
+    for (const name of ["plaster-panel", "tablet", "pigment"]) {
+      expect(loaded.some(url => url.includes(`/${name}.webp?`))).toBe(true);
+    }
+    for (const url of loaded) expect(cached).toContain(url);
+  } finally {
+    await context.close();
+  }
+});
+
 test("service worker does not cache the usage report", { tag: "@webkit" }, async ({ browser, baseURL }) => {
   const context = await browser.newContext({ serviceWorkers: "allow", baseURL });
   const page = await context.newPage();

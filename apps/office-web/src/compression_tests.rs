@@ -81,6 +81,38 @@ async fn fonts_and_raster_images_keep_their_original_bytes() {
 }
 
 #[tokio::test]
+async fn painted_textures_are_stamped_in_both_css_formats_and_served_as_raw_webp() {
+    let css = std::str::from_utf8(pwa::file("static/style.css").unwrap()).unwrap();
+    for fallback in [
+        "plaster.jpg",
+        "plaster-panel.jpg",
+        "plaster-wide.jpg",
+        "plaster-soft.jpg",
+        "plaster-wide-soft.jpg",
+        "sky-wash.jpg",
+        "leaf.png",
+        "gild.png",
+        "pigment.png",
+        "tablet.png",
+    ] {
+        let (stem, ext) = fallback.rsplit_once('.').unwrap();
+        let webp = format!("{stem}.webp");
+        let mime = if ext == "jpg" { "image/jpeg" } else { "image/png" };
+        let url = |name: &str| format!(r#"url("{name}?v={}")"#, pwa::stamp(&format!("static/{name}")).unwrap());
+        let plain = url(fallback);
+        let set = format!(r#"image-set({} type("image/webp"), {plain} type("{mime}"))"#, url(&webp));
+        assert!(css.contains(&format!("{plain};")), "{fallback}");
+        assert!(css.contains(&set), "{webp}");
+
+        let (headers, bytes) = get_and_head(&pwa::asset_url(&webp), Some("gzip, br")).await;
+        assert_eq!(headers[header::CONTENT_TYPE], "image/webp");
+        assert!(!headers.contains_key(header::CONTENT_ENCODING));
+        assert!(!headers.contains_key(header::VARY));
+        assert!(bytes == pwa::file(&format!("static/{webp}")).unwrap());
+    }
+}
+
+#[tokio::test]
 async fn pages_json_and_the_generated_worker_compress_on_demand() {
     let marks = format!("/api/day-marks/{}", Server::local_year());
     for path in ["/", &marks, "/sw.js"] {

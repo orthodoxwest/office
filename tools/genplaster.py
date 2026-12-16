@@ -4,6 +4,8 @@
 Requires tools/requirements.txt. The portrait field serves phones; generate the
 wide field with --width 1600 --aspect 1.6 --soften 2 --out PATH. Keep source
 photographs outside the repository. Assets are regenerated only for design edits.
+Each field also gets a WebP sibling derived from the saved fallback, so it
+can be rebuilt without the original parish photograph.
 
 Wide hours lay a softened copy of the wall behind the prayer. Derive it from a
 generated field, not the photograph, so it keeps that field's clouds exactly:
@@ -143,6 +145,18 @@ def sky_wash(photo):
     return mirrored_field(Image.fromarray((128 + 32 * hp).astype(np.uint8), "L"))
 
 
+def save_webp(path):
+    webp = path.with_suffix(".webp")
+    with Image.open(path) as field:
+        if "A" in field.getbands():
+            field.save(webp, lossless=True, exact=True, quality=100, method=6)
+        else:
+            # The portrait wall needs a little more detail behind the mobile Ordo.
+            quality = 84 if path.name == "plaster.jpg" else 82
+            field.save(webp, quality=quality, method=6)
+    print("wrote", webp, webp.stat().st_size)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--src", type=Path, default=Path("../resources/design/parish/nave-wall-plaster.jpg"))
@@ -160,35 +174,30 @@ def main():
     args = parser.parse_args()
     if args.leaf:
         leaf_field().save(args.out, optimize=True)
-        print("wrote", args.out)
-        return
-    if args.sky_of:
+    elif args.sky_of:
         with Image.open(args.sky_of) as photo:
             result = sky_wash(photo)
         result.save(args.out, quality=args.quality, optimize=True)
-        print("wrote", args.out, result.size)
-        return
-    if args.mirror_of:
+    elif args.mirror_of:
         with Image.open(args.mirror_of) as field:
             result = mirrored_field(field)
         result.save(args.out, quality=args.quality)
-        print("wrote", args.out, result.size)
-        return
-    if args.soft_of:
+    elif args.soft_of:
         if args.soft_radius < 1 or args.soft_scale < 1:
             parser.error("invalid soft field parameters")
         with Image.open(args.soft_of) as field:
             result = soft_field(field, args.soft_radius, args.soft_scale)
         result.save(args.out, quality=args.quality)
-        print("wrote", args.out, result.size)
-        return
-    if not (args.width > 0 and 0 <= args.crop < 0.5 and args.radius >= 0 and args.aspect >= 0
-            and args.limit > 0 and args.soften >= 0 and 1 <= args.quality <= 95):
-        parser.error("invalid texture dimensions or processing parameters")
-    with Image.open(args.src) as photo:
-        result = texture(photo, args.width, args.radius, args.gain, args.crop, args.aspect, args.limit, args.soften)
-    result.save(args.out, quality=args.quality)
+    else:
+        if not (args.width > 0 and 0 <= args.crop < 0.5 and args.radius >= 0 and args.aspect >= 0
+                and args.limit > 0 and args.soften >= 0 and 1 <= args.quality <= 95):
+            parser.error("invalid texture dimensions or processing parameters")
+        with Image.open(args.src) as photo:
+            result = texture(photo, args.width, args.radius, args.gain, args.crop, args.aspect, args.limit, args.soften)
+        result.save(args.out, quality=args.quality)
     print("wrote", args.out)
+    if args.out.suffix.lower() in (".jpg", ".jpeg", ".png"):
+        save_webp(args.out)
 
 
 if __name__ == "__main__":

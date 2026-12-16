@@ -1889,7 +1889,10 @@ function plainClickOpensHere(e, link) {
   // shell, today's hours, and the ordo, and must not compete with this page
   // for its own fonts and images.
   var registerServiceWorker = function () {
-    navigator.serviceWorker.register("/sw.js").then(function (reg) {
+    // The worker has no CSS.supports. Tell it when the stylesheet uses
+    // plain JPEG/PNG URLs so it precaches only the format this browser loads.
+    var typedImages = window.CSS && typeof CSS.supports === "function" && CSS.supports("background-image", 'image-set(url("#") type("image/webp"))');
+    navigator.serviceWorker.register(typedImages ? "/sw.js" : "/sw.js?fallback").then(function (reg) {
       // Pick up deploys while the PWA stays open across days.
       var askUpdate = function () {
         if (reg.update) {
@@ -3144,6 +3147,12 @@ function plainClickOpensHere(e, link) {
         }
         [[cs.maskImage, true], [cs.webkitMaskImage, true], [cs.backgroundImage, false]].forEach(function (layer) {
           String(layer[0] || "").replace(/url\(\s*["']?([^"')]+)["']?\s*\)/g, function (all, url) {
+            // Computed image-set() lists both candidates. Decode only the
+            // preferred WebP when present, or the plain URL in older CSS.
+            var fallback = url.match(/^(.*)\.(?:jpg|png)(?:\?|$)/);
+            if (fallback && layer[0].indexOf(fallback[1] + ".webp") !== -1) {
+              return all;
+            }
             var key = (layer[1] ? "cors " : "") + url;
             if (found.indexOf(key) < 0) {
               found.push(key);

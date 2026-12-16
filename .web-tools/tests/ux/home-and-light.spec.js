@@ -1822,7 +1822,7 @@ test("home's paint is laid as one coat on a fresh arrival, and never held on a p
   const scriptGoes = new Promise((resolve) => { script = resolve; });
   const washComes = new Promise((resolve) => { wash = resolve; });
   await page.route("**/static/app.js*", async (route) => { await scriptGoes; await route.continue(); });
-  await page.route("**/static/tablet.png*", async (route) => { await washComes; await route.continue(); });
+  await page.route("**/static/tablet.webp*", async (route) => { await washComes; await route.continue(); });
   // Hold layout.html's 6s hang-failsafe while this test deliberately holds
   // app.js (the failsafe itself is covered by the hang test below), so a slow
   // parallel runner cannot release wall-first before the held read runs (#985).
@@ -1861,7 +1861,7 @@ test("home's paint is laid as one coat on a fresh arrival, and never held on a p
   await expect.poll(paint).toEqual(["1", "1", "1", "1", "1", "1"]);
   await expect(root).not.toHaveClass(/\bwall-coat\b/);
   await page.unroute("**/static/app.js*");
-  await page.unroute("**/static/tablet.png*");
+  await page.unroute("**/static/tablet.webp*");
 
   await page.addInitScript(() => {
     document.addEventListener("readystatechange", () => {
@@ -1880,7 +1880,7 @@ test("home's paint is held whole on a black day by night, and every layer comes 
   await page.emulateMedia({ colorScheme: "dark" });
   let wash;
   const washComes = new Promise((resolve) => { wash = resolve; });
-  await page.route("**/static/tablet.png*", async (route) => { await washComes; await route.continue(); });
+  await page.route("**/static/tablet.webp*", async (route) => { await washComes; await route.continue(); });
   await page.goto("/?date=2026-11-02", { waitUntil: "domcontentloaded" });
   await expect(page.locator(".home-hero.day-color-black")).toHaveCount(1);
   await expect(page.locator("html")).toHaveClass(/\bwall-first\b/);
@@ -1894,7 +1894,7 @@ test("home's paint is held whole on a black day by night, and every layer comes 
   await expect(page.locator("html")).not.toHaveClass(/\bwall-(first|coat)\b/);
   expect((await heldLayers(page))[2]).toBe("1");
   await late.evaluate((tag) => tag.remove());
-  await page.unroute("**/static/tablet.png*");
+  await page.unroute("**/static/tablet.webp*");
   const beats = await page.evaluate(() => {
     document.documentElement.classList.add("wall-coat");
     const beat = (selector, pseudo) => {

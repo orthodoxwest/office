@@ -64,6 +64,11 @@ function assetURL(path) {
   return path + (ASSET_STAMPS[path] ? "?v=" + ASSET_STAMPS[path] : ASSET_Q);
 }
 
+// Match style.css's choice on the registering page (app.js).
+function textureURL(path) {
+  return assetURL(self.location.search === "?fallback" ? path : path.replace(/\.(jpg|png)$/, ".webp"));
+}
+
 var CORE_ASSETS = [
   assetURL("/static/style.css"),
   assetURL("/static/app.js"),
@@ -85,19 +90,19 @@ var CORE_ASSETS = [
   // prayer and the Apse vault's leaf mask;
   // precache them all so an installed app looks the same offline whatever it
   // is opened on.
-  assetURL("/static/plaster.jpg"),
-  assetURL("/static/plaster-panel.jpg"),
-  assetURL("/static/plaster-wide.jpg"),
-  assetURL("/static/plaster-soft.jpg"),
-  assetURL("/static/plaster-wide-soft.jpg"),
-  assetURL("/static/leaf.png"),
+  textureURL("/static/plaster.jpg"),
+  textureURL("/static/plaster-panel.jpg"),
+  textureURL("/static/plaster-wide.jpg"),
+  textureURL("/static/plaster-soft.jpg"),
+  textureURL("/static/plaster-wide-soft.jpg"),
+  textureURL("/static/leaf.png"),
   // Home's painted materials (tools/genpaint.py) and, by night on a phone,
   // the apse's sky and its stars (tools/genplaster.py --sky-of,
   // tools/genstars.py).
-  assetURL("/static/pigment.png"),
-  assetURL("/static/tablet.png"),
-  assetURL("/static/gild.png"),
-  assetURL("/static/sky-wash.jpg"),
+  textureURL("/static/pigment.png"),
+  textureURL("/static/tablet.png"),
+  textureURL("/static/gild.png"),
+  textureURL("/static/sky-wash.jpg"),
   assetURL("/static/ornaments/stars.json"),
   assetURL("/static/ornaments/sky-tile.svg"),
   // The painted ornaments style.css masks its colours through

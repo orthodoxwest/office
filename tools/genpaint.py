@@ -15,7 +15,8 @@ token on all three fronts, as tools/genornaments.py's masks do.
                 where lighter and black where darker, laid over the gilt
                 cross's gradient on a first-class day.
 
-Written to apps/office-web/static/ and, for the apps, pigment and tablet to
+Written as PNG and lossless WebP to apps/office-web/static/ and, for the apps,
+pigment and tablet as PNG to
 apps/android/app/src/main/res/drawable-nodpi/ (which the iOS project shares).
 Requires tools/requirements.txt. Seeded, so a rebuild is byte-stable. Run from
 the repository root.
@@ -107,6 +108,9 @@ def main():
     for name, im in images.items():
         im.save(WEB / name, optimize=True)
         print("wrote", WEB / name, (WEB / name).stat().st_size)
+        webp = (WEB / name).with_suffix(".webp")
+        im.save(webp, lossless=True, exact=True, quality=100, method=6)
+        print("wrote", webp, webp.stat().st_size)
     for name in ("pigment.png", "tablet.png"):
         images[name].save(NATIVE / name, optimize=True)
         print("wrote", NATIVE / name)
