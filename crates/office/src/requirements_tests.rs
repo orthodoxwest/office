@@ -1448,6 +1448,46 @@ fn commemoration_collects_follow_the_ordo_citations() {
     assert!(paul.starts_with("We beseech thee, O Lord, let the intercession of blessed Paul"), "{paul}");
 }
 
+/// #867: the 2024 and 2025 ordos give Laetare violet I Vespers and a rose Sunday.
+/// Gaudete begins in rose in all nine available ordos.
+#[test]
+fn laetare_begins_in_violet_and_gaudete_in_rose() {
+    for y in [2024, 2025, 2027] {
+        let (days, m) = year(y);
+        for (date, id, first_color) in [(m.lent4, "laetare-sunday", Color::Violet), (m.advent3, "advent-sunday-3", Color::Rose)] {
+            let eve = &days[date.ordinal() as usize - 2];
+            let sunday = &days[date.ordinal() as usize - 1];
+            assert_eq!(eve.vespers.owner(), crate::VespersOwner::IOfFollowing, "{date}");
+            assert_eq!(eve.vespers.feast().unwrap().id, id, "{date}");
+            assert_eq!(eve.vespers.color(), Some(first_color), "{date}");
+            assert_eq!(sunday.color, Color::Rose, "{date}");
+            assert_eq!(sunday.vespers.owner(), crate::VespersOwner::IIOfPreceding, "{date}");
+            // Compline follows the office that won Vespers.
+            for (day, hour, color) in [
+                (eve, "vespers", first_color),
+                (eve, "compline", first_color),
+                (sunday, "lauds", Color::Rose),
+                (sunday, "vespers", Color::Rose),
+                (sunday, "compline", Color::Rose),
+            ] {
+                let composed = engine().compose_hour(hour, day, &m, PrayerForm::Private).unwrap();
+                assert_eq!(composed.color, Some(color), "{} {hour}", day.date);
+            }
+        }
+    }
+}
+
+#[test]
+fn commemorating_laetare_keeps_st_benedicts_white_second_vespers() {
+    let (days, m) = year(2026);
+    let day = &days[Date::new(2026, 3, 21).ordinal() as usize - 1];
+    assert_eq!(day.vespers.owner(), crate::VespersOwner::IIOfPreceding);
+    assert_eq!(day.vespers.feast().unwrap().id, "st-benedict");
+    assert!(day.vespers.commemorations.iter().any(|f| f.id == "laetare-sunday"));
+    let vespers = engine().compose_hour("vespers", day, &m, PrayerForm::Private).unwrap();
+    assert_eq!(vespers.color, Some(Color::White));
+}
+
 /// #602: the Expectation is a feast of Our Lady in white (2017, 2018, 2023 and
 /// 2025 ordos); when an Ember day takes the office the day is violet.
 #[test]

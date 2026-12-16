@@ -333,6 +333,8 @@ pub struct Feast {
     pub name: String,
     pub rank: Rank,
     pub color: Color,
+    /// Colour for I Vespers when it differs from the day's.
+    pub first_vespers_color: Option<Color>,
     pub category: Option<Category>,
     /// The given name used for "N." substitution in common texts.
     pub proper_name: Option<String>,
@@ -381,6 +383,7 @@ impl Feast {
             name: name.into(),
             rank,
             color,
+            first_vespers_color: None,
             category: Some(category),
             proper_name: None,
             proper_id: None,

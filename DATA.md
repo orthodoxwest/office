@@ -55,6 +55,7 @@ Optional keys:
 | Key | Meaning |
 |---|---|
 | `DateRule` | Moveable date, used instead of `Month`/`Day` |
+| `FirstVespersColor` | Colour for I Vespers, using the same values as `Color`. Defaults to the day's colour. An outgoing office that keeps the psalms retains its colour. Compline follows the office of Vespers. |
 | `HasOctave = true` | Generate an octave |
 | `OctaveDays` | Names the generated days II–VII as the ordo prints them: `{n}` is the day's numeral, `{weekday}` its weekday (`{weekday} in Easter Week`). Default `Day {n} within the Octave of …` |
 | `OctaveDay2` … `OctaveDay8` | Names one generated octave day, over `OctaveDays` (`OctaveDay8 = The Octave of the Ascension`). Day VIII defaults to `Octave Day of …` |
