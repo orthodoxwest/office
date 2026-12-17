@@ -213,7 +213,7 @@ fn render_office_element(elem: &OfficeElement, doxology: Option<&OfficeElement>)
             sb.push_str("</div>");
         }
         ElementType::Versicle | ElementType::Response | ElementType::Blessing | ElementType::Doxology | ElementType::Dialogue => {
-            sb.push_str(&render_liturgical_block(&elem.text));
+            sb.push_str(&render_cued_block(&elem.text, Mode::PreserveLines, &elem.postures));
         }
         ElementType::ShortResponsory | ElementType::Responsory => {
             // Other hours announce their short responsory in a section heading.
@@ -717,6 +717,10 @@ pub fn chant_line_html(mut line: &str) -> String {
 }
 
 fn render_block(text: &str, mode: Mode) -> String {
+    render_cued_block(text, mode, &[])
+}
+
+fn render_cued_block(text: &str, mode: Mode, postures: &[PostureCue]) -> String {
     let short_responsory = matches!(mode, Mode::Responsory { .. });
     let mut sb = String::from(if short_responsory {
         "<div class=\"liturgical-block short-responsory\">"
@@ -776,7 +780,7 @@ fn render_block(text: &str, mode: Mode) -> String {
     // A responsory opens with its response (℟. br.). One that opens with a
     // versicle, such as Compline's Keep us / Hide us, is an ordinary pair.
     let mut opening = short_responsory;
-    for line in parse_block(text) {
+    for (n, line) in parse_block(text).into_iter().enumerate() {
         let at_opening = opening && !matches!(line.kind, BlockKind::Gap | BlockKind::ScriptureRef | BlockKind::LessonAttribution);
         if at_opening {
             opening = false;
@@ -826,11 +830,18 @@ fn render_block(text: &str, mode: Mode) -> String {
         };
         flush(&mut sb, &mut prose, &mut prose_blocks, &mut pending_gap);
         emit_gap(&mut sb, &mut pending_gap);
+        let before = posture_html(postures, PostureAnchor::BeforeVerse(n));
+        let after = posture_html(postures, PostureAnchor::AfterMediant(n));
         sb.push_str(&format!(
-            "<p class=\"{line_class}\">{}<span class=\"sigil-text\">{}</span></p>",
+            "<p class=\"{line_class}\">{}<span class=\"sigil-text\">{before}{}",
             sigil_html(mark_class, sigil),
             chant_line_html(&line.text)
         ));
+        if !after.is_empty() {
+            sb.push(' ');
+            sb.push_str(after.trim_end());
+        }
+        sb.push_str("</span></p>");
     }
     flush(&mut sb, &mut prose, &mut prose_blocks, &mut pending_gap);
     sb.push_str("</div>");

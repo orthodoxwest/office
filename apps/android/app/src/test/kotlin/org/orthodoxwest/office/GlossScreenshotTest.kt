@@ -8,6 +8,7 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performCustomAccessibilityActionWithLabel
 import androidx.compose.ui.test.performScrollToNode
@@ -72,6 +73,16 @@ class GlossScreenshotTest {
     @Test fun terceNave() = open("terce", "is said secretly", "Secretly", ThemeChoice.NAVE, "terce-nave")
     @Test fun terceApse() = open("terce", "is said secretly", "Secretly", ThemeChoice.APSE, "terce-apse")
     @Test fun complineApse() = open("compline", "entirely in secret", "Entirely in secret", ThemeChoice.APSE, "compline-apse")
+
+    @Test
+    fun theKyrieOpensThePostureNote() {
+        val kyrie = Office.core.compose("compline", 2026, 3, 2, "deacon").sections.flatMap { it.blocks }
+            .single { b -> b.kind == BlockKind.VERSICLE && b.runs.any { it.style == RunStyle.POSTURE && it.text == "Kneel." } }
+        compose.setContent { OfficeTheme(choice = ThemeChoice.NAVE) { Block(kyrie) } }
+        compose.onNode(hasContentDescription("Kyrie", substring = true))
+            .performCustomAccessibilityActionWithLabel("Explain “Posture cue”")
+        compose.onNodeWithText("Choir directions", substring = true).assertExists()
+    }
 
     /** The apps gloss the same words the web does. */
     @Test

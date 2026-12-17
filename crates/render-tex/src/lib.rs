@@ -186,7 +186,7 @@ fn tex_element(elem: &OfficeElement, ant: &str, chant: Option<&Chant<'_>>) -> St
         | ElementType::Response
         | ElementType::Dialogue
         | ElementType::Blessing
-        | ElementType::Preces => b.push_str(&format_lines(&elem.text)),
+        | ElementType::Preces => b.push_str(&format_block_as(&elem.text, Prose::Lines, &elem.postures)),
         ElementType::Collect => {
             let v = &elem.voice;
             if v.len() == 2 && v[0].spoken && !v[1].spoken && format!("{}{}", v[0].text, v[1].text) == elem.text {
@@ -707,21 +707,21 @@ enum Prose {
 }
 
 fn format_collect(text: &str) -> String {
-    format_block_as(text, Prose::Initial)
+    format_block_as(text, Prose::Initial, &[])
 }
 
 fn format_block(text: &str) -> String {
-    format_block_as(text, Prose::Flow)
+    format_block_as(text, Prose::Flow, &[])
 }
 
 fn format_lines(text: &str) -> String {
-    format_block_as(text, Prose::Lines)
+    format_block_as(text, Prose::Lines, &[])
 }
 
 /// Versicles, responses, prayers, chapters, blessings, preces: blank lines
 /// break paragraphs, and plain lines flow or keep their breaks by `mode`. A
 /// block that opens on plain prose in capitals sets them in small caps.
-fn format_block_as(text: &str, mode: Prose) -> String {
+fn format_block_as(text: &str, mode: Prose, postures: &[PostureCue]) -> String {
     let mut b = String::new();
     let mut prose: Vec<String> = Vec::new();
     let mut dropped = false;
@@ -744,7 +744,7 @@ fn format_block_as(text: &str, mode: Prose) -> String {
         }
         prose.clear();
     };
-    for line in parse_block(text) {
+    for (n, line) in parse_block(text).into_iter().enumerate() {
         let sigil = match line.kind {
             BlockKind::Gap => {
                 flush(&mut b, &mut prose, &mut dropped);
@@ -761,16 +761,8 @@ fn format_block_as(text: &str, mode: Prose) -> String {
                 b.push_str(&format!("{{\\centering\\scriptureref{{{}}}\\par}}\\nopagebreak\n", tex_line(&line.text)));
                 continue;
             }
-            BlockKind::Versicle => {
-                flush(&mut b, &mut prose, &mut dropped);
-                b.push_str(&format!("\\versicle{{{}}}\n", mediant_line(&line.text)));
-                continue;
-            }
-            BlockKind::Response => {
-                flush(&mut b, &mut prose, &mut dropped);
-                b.push_str(&format!("\\response{{{}}}\n", mediant_line(&line.text)));
-                continue;
-            }
+            BlockKind::Versicle => "versicle",
+            BlockKind::Response => "response",
             BlockKind::Blessing => "blessingline",
             BlockKind::All => "allline",
             BlockKind::Prose => {
@@ -779,7 +771,10 @@ fn format_block_as(text: &str, mode: Prose) -> String {
             }
         };
         flush(&mut b, &mut prose, &mut dropped);
-        b.push_str(&format!("\\{sigil}{{{}}}\n", mediant_line(&line.text)));
+        let before = posture_tex(postures, PostureAnchor::BeforeVerse(n));
+        let after = posture_tex(postures, PostureAnchor::AfterMediant(n));
+        let after = if after.is_empty() { after } else { format!(" {}", after.trim_end()) };
+        b.push_str(&format!("\\{sigil}{{{before}{}{after}}}\n", mediant_line(&line.text)));
     }
     flush(&mut b, &mut prose, &mut dropped);
     b.push('\n');
@@ -926,6 +921,17 @@ mod tests {
     use liturgy::VoiceSpan;
 
     const PSALM_67: &str = "Psalm 67\n\nGOD be merciful unto us, and bless us * and shew us the light of his countenance:\n2. That thy way may be known upon earth * thy saving health among all nations.\nGlory be to the Father, and to the Son, and to the Holy Ghost;\nas it was in the beginning, is now, and ever shall be, world without end. Amen.\n";
+
+    #[test]
+    fn ferial_cues_stay_with_the_dialogue_lines() {
+        let mut kyrie = OfficeElement::new(ElementType::Dialogue, "V. Kyrie, eleison.\nR. Christe, eleison.\nAll: Kyrie, eleison.");
+        let mut dismissal = OfficeElement::new(ElementType::Versicle, "V. Let us bless the Lord.\nR. Thanks be to God.");
+        kyrie.postures.push(PostureCue::new(Posture::Kneel, PostureAnchor::AfterMediant(2)));
+        dismissal.postures.push(PostureCue::new(Posture::Stand, PostureAnchor::BeforeVerse(0)));
+        let body = format_elements_tex(&[kyrie, dismissal], None);
+        assert!(body.contains(r"\allline{Kyrie, eleison. \rubric{Kneel.}}"));
+        assert!(body.contains(r"\versicle{\rubric{Stand.} Let us bless the Lord.}"));
+    }
 
     #[test]
     fn escaping() {

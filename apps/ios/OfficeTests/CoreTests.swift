@@ -495,6 +495,23 @@ final class SpokenTests: XCTestCase {
         XCTAssertTrue(spoken(verse).contains("(\(cue))"), spoken(verse))
     }
 
+    func testComplineKneelingCuesHaveTouchableNotesAndSpokenAsides() throws {
+        let core = try Office.core.get()
+        func check(_ month: Int32, _ day: Int32, _ kind: BlockKind, _ expected: String) throws {
+            let hour = try core.compose(hour: "compline", year: 2026, month: month, day: day, form: "deacon")
+            let block = try XCTUnwrap(hour.sections.flatMap(\.blocks).first { block in
+                block.kind == kind && block.runs.contains { $0.style == .posture && $0.text == "Kneel." }
+            })
+            let layout = ProseLayout(spec: proseSpec(block, .nave, .of(.nave, season: ""), Metrics()), width: 358)
+            XCTAssertEqual(layout.glossTerms.count, 1)
+            let term = try XCTUnwrap(layout.glossTerms.first)
+            XCTAssertFalse(term.rects.isEmpty)
+            XCTAssertEqual(spoken(block), expected)
+        }
+        try check(3, 2, .versicle, "Versicle. (Kneel.) Kyrie, eleison.")
+        try check(2, 25, .all, "All: Kyrie, eleison. (Kneel.)")
+    }
+
     func testChantScoresSpeakCleanWordsAndStanzaNumbers() throws {
         let core = try Office.core.get()
         // (Plain loops: the nested flatMaps took the type checker past its limit.)

@@ -85,6 +85,25 @@ test("the Martyrology at Prime is a Settings choice, off by default, that holds 
   }
 });
 
+test("ferial posture cues follow the prayer form without repeating the Marian rubric", async ({ page }) => {
+  const cues = page.locator(".sigil-text .posture:visible");
+  await page.goto("/compline/2026-03-02");
+  await expect(cues).toHaveCount(0);
+  for (const form of ["deacon", "priest"]) {
+    await choosePrayerForm(page, form);
+    await expect(cues).toHaveText(["Kneel.", "Stand."]);
+    await expect(page.locator(".versicle-line .sigil-text:has(.posture)")).toHaveText(["Kneel. Kyrie, eleison.", "Stand. Let us bless the Lord."]);
+    await expect(page.locator('[data-leader-slot="marian-kneeling"] .rubric:visible')).toHaveCount(1);
+  }
+  await choosePrayerForm(page, "private");
+  await expect(cues).toHaveCount(0);
+  await page.goto("/lauds/2026-10-31");
+  await expect(cues).toHaveText(["Kneel.", "Stand."]);
+  await expect(page.locator(".all-line .sigil-text:has(.posture)")).toHaveText("Kyrie, eleison. Kneel.");
+  await page.goto("/vespers/2026-10-31");
+  await expect(cues).toHaveCount(0);
+});
+
 test("the Final Antiphon kneeling rubric follows the prayer form and civil day", async ({ page }) => {
   await page.goto("/compline/2026-11-23");
   const rubric = page.locator('[data-leader-slot="marian-kneeling"] .rubric:visible');

@@ -194,7 +194,8 @@ impl Posture {
 }
 
 /// Where a posture cue falls, counted in the verses `corpus::parse_psalm`
-/// yields for a psalm or canticle, or in the lines of a psalm doxology.
+/// yields for a psalm or canticle, or in the lines of a doxology,
+/// dialogue or versicle and response.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum PostureAnchor {
     /// After the verse's " * " mediant, or at its end when it has none.

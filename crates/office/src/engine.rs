@@ -146,7 +146,7 @@ impl Engine {
         if scope == Scope::Full {
             collapse_uniform_antiphons(&mut hour);
             mark_psalm_doxologies(&mut hour);
-            crate::posture::mark_postures(&mut hour, day, hour_name, form);
+            crate::posture::mark_postures(&mut hour, day, hour_name, form, moveable);
             let doubling = mark_announced_antiphons(&mut hour, day, hour_name);
             crate::unrepeated::mark_unrepeated_openings(&mut hour);
             crate::chant::attach_scores(&mut hour, t);
@@ -669,7 +669,7 @@ pub fn resolve_hour_element(day: &Day, hour_name: &str, elem: &HourElement, t: &
     }
 }
 
-const BENEDICAMUS_REF: &str = "shared/leader/benedicamus-domino";
+pub(crate) const BENEDICAMUS_REF: &str = "shared/leader/benedicamus-domino";
 const BENEDICAMUS_ALLELUIA_REF: &str = "shared/formulas/benedicamus-domino-alleluia";
 
 /// Diurnal p. 365: "Let us bless the Lord, alleluia, alleluia" at Lauds and
