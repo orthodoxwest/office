@@ -2522,6 +2522,25 @@ html[data-newcomer] .home-season {
   gap: 1.25rem;
 }
 
+/* Centred in the phone's 16px gutter, clear of the first-class frame. */
+.place-stroke {
+  position: absolute;
+  width: 8px;
+  height: 2px;
+  transform: translate(-12px, -1px);
+  border-radius: 1px;
+  background: var(--rubric);
+  pointer-events: none;
+}
+
+.place-stroke.is-leaving {
+  animation: lift-stroke var(--tempo-settle-out) var(--tempo-settle-out-curve) forwards;
+}
+
+@keyframes lift-stroke {
+  to { opacity: 0; }
+}
+
 .hour-epilogue {
   display: grid;
   gap: 1.25rem;
@@ -14630,6 +14649,7 @@ body.page-home::before {
   .matins-view-link,
   .matins-lauds-shortcut,
   .color-band,
+  .place-stroke,
   .hour-scroll-progress,
   .offline-indicator {
     display: none;

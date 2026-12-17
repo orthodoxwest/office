@@ -1,5 +1,6 @@
 package org.orthodoxwest.office
 
+import android.animation.ValueAnimator
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -83,6 +84,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import java.time.LocalDate
 import java.util.WeakHashMap
 import kotlin.math.abs
@@ -157,6 +159,7 @@ fun HourScreen(
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     // How far it has been prayed goes with the place, so a reopened hour can still earn its mark.
     val progress = remember(date, view.hour) { PrayedProgress() }
+    val stroke = remember(date, view.hour) { PlaceStroke() }
     val ribbon = remember(date, view.hour, rows) {
         placeSaver(
             keys = rows.keys,
@@ -169,9 +172,11 @@ fun HourScreen(
             },
             reading = { progress.reading },
             carry = { progress.reading = it },
+            mark = { key -> if (key in rows.spans || key.startsWith("toggle ")) stroke.restore(key) },
         )
     }
     val listState = rememberSaveable(view.hour, view.dateLabel, saver = ribbon) { LazyListState() }
+    LaunchedEffect(listState) { stroke.follow(listState) }
     // The new composition has arrived (including a choice made in HourTitle). Before the
     // next measure the visible items still name the old rows, even if their indices moved.
     DisposableEffect(view) {
@@ -252,7 +257,10 @@ fun HourScreen(
                     val atTop = !begun
                     item(key = sectionRows.toggle) {
                         CompositionLocalProvider(LocalDensity provides prayer) { Row(
-                            Modifier.animateItem(placementSpec = placement).measure().padding(horizontal = inset).padding(top = if (atTop) 0.dp else Space.SECTION.of(line), bottom = if (expanded) Space.BIND.of(line) else 0.dp).heightIn(min = 44.dp)
+                            Modifier.animateItem(placementSpec = placement).measure().padding(horizontal = inset)
+                                .padding(top = if (atTop) 0.dp else Space.SECTION.of(line), bottom = if (expanded) Space.BIND.of(line) else 0.dp)
+                                .placeStroke(stroke, sectionRows.toggle, listState, p.rubric, 22.dp)
+                                .heightIn(min = 44.dp)
                                 .semantics { heading() }.tap {
                                     unfolding = true
                                     opening = !expanded
@@ -294,7 +302,16 @@ fun HourScreen(
                     item(key = sectionRows.blocks[j]) {
                         val sectionGilding = if (view.bare || section.bare) bareGilding else gilding
                         CompositionLocalProvider(LocalDensity provides prayer, LocalOrnament provides sectionGilding) {
-                            Block(block, Modifier.animateItem(fadeInSpec = UNFOLD_FADE, placementSpec = placement, fadeOutSpec = FOLD_FADE).measure().padding(horizontal = inset).padding(top = gap), column = columns[i to j], cross = cross)
+                            // "All:" can hang into the gutter. Keep the stroke above its ink.
+                            val centre = when {
+                                block.kind == BlockKind.ALL -> 2.dp
+                                cross -> 9.92.dp + Space.BIND.of(line) + line / 2
+                                else -> line / 2
+                            }
+                            val modifier = Modifier.animateItem(fadeInSpec = UNFOLD_FADE, placementSpec = placement, fadeOutSpec = FOLD_FADE)
+                                .measure().padding(horizontal = inset).padding(top = gap)
+                                .placeStroke(stroke, sectionRows.blocks[j], listState, p.rubric, centre)
+                            Block(block, modifier, column = columns[i to j], cross = cross)
                         }
                     }
                     prev = block
@@ -822,6 +839,42 @@ internal fun readingPlace(keys: List<String>, key: String?, index: Int, offset: 
     return (if (same.isEmpty()) lines.minBy { abs(it - index) } else same[nth.coerceIn(0, same.lastIndex)]) to 0
 }
 
+/** Draw outside the words, inside the existing gutter, with no layout or TalkBack node.
+ * A long prayer can begin above the viewport. Mark the first visible line in that case. */
+private fun Modifier.placeStroke(stroke: PlaceStroke, key: String, state: LazyListState, ink: Color, centre: Dp): Modifier {
+    if (stroke.row != key) return this
+    return drawBehind {
+        val item = state.layoutInfo.visibleItemsInfo.firstOrNull { it.key == key } ?: return@drawBehind
+        val top = item.offset + item.size - size.height
+        val y = ((-top).coerceAtLeast(0f) + centre.toPx()).coerceAtMost(size.height - 2.dp.toPx())
+        drawRect(ink, Offset(-(Gutter / 2 + 4.dp).toPx(), y - 1.dp.toPx()), Size(8.dp.toPx(), 2.dp.toPx()), alpha = stroke.opacity.value)
+    }
+}
+
+/** A restore seeds LazyListState with the saved offset. Wait for its first idle layout
+ * before showing the stroke and listening for the reader's first scroll. */
+internal class PlaceStroke {
+    private var pending: String? = null
+    var row by mutableStateOf<String?>(null)
+        private set
+    val opacity = Animatable(1f)
+
+    fun restore(key: String) {
+        pending = key
+    }
+
+    suspend fun follow(state: LazyListState) {
+        val key = pending ?: return
+        pending = null
+        snapshotFlow { state.layoutInfo.visibleItemsInfo.isNotEmpty() && !state.isScrollInProgress }.first { it }
+        if (state.layoutInfo.visibleItemsInfo.none { it.key == key }) return
+        row = key
+        snapshotFlow { state.isScrollInProgress }.first { it }
+        if (ValueAnimator.areAnimatorsEnabled()) opacity.animateTo(0f, Tempo.settleOut.spec())
+        row = null
+    }
+}
+
 /**
  * An hour's list state as its visit saves it: the place, when the app went into the background
  * with it (`leftAt`, 0 while in front), and the prayed watch's `reading` then. Restored from the
@@ -835,6 +888,7 @@ internal fun placeSaver(
     keys: List<String>,
     reading: () -> PrayedReading = { PrayedReading(0.0, 0.0) },
     carry: (PrayedReading) -> Unit = {},
+    mark: (String) -> Unit = {},
 ) = listSaver<LazyListState, Any>(
     save = {
         val r = reading()
@@ -849,6 +903,7 @@ internal fun placeSaver(
             val read = Double.fromBits(number(4))
             if (cursor.isFinite() && read.isFinite()) carry(PrayedReading(maxOf(0.0, cursor), maxOf(0.0, read)))
             val (index, offset) = readingPlace(keys, saved.getOrNull(5) as? String, number(0).toInt(), number(1).toInt())
+            if (at != 0L) keys.getOrNull(index)?.let(mark)
             LazyListState(index, offset)
         } else {
             LazyListState()

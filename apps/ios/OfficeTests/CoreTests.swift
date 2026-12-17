@@ -715,6 +715,58 @@ final class PlaceTests: XCTestCase {
         XCTAssertFalse(reopensAtPlace(prayed: false, secondsAway: -60))
     }
 
+    func testTheStrokeAppearsOnlyAfterTheKeptRowSettlesAndLeavesOnce() throws {
+        let row = "Psalm#0|verse|12|That our sons may grow up#0"
+        let place = HourPlace(page: "2026-11-13 vespers", row: row, anchor: 0.1, at: 1000)
+        var stroke = PlaceStroke.absent
+        // A fresh visit or Back has no restore in progress.
+        XCTAssertFalse(stroke.placing)
+        stroke.settled(at: row)
+        XCTAssertEqual(stroke, .absent)
+        XCTAssertNil(place.restoredRow(in: []))
+
+        let target = try XCTUnwrap(place.restoredRow(in: [row]))
+        stroke = .restoring(target)
+        XCTAssertTrue(stroke.placing)
+        stroke.readerScrolled()
+        stroke.settled(at: "another row")
+        XCTAssertEqual(stroke, .restoring(target))
+        stroke.settled(at: target)
+        XCTAssertFalse(stroke.placing)
+        XCTAssertEqual(stroke, .visible(row))
+        stroke.readerScrolled()
+        XCTAssertEqual(stroke, .absent)
+        stroke.settled(at: target)
+        XCTAssertEqual(stroke, .absent)
+    }
+
+    func testAChangedPrayerMarksItsReplacementUnlessTheHourHasGoneAway() throws {
+        let place = HourPlace(page: "2026-11-13 vespers", row: "Collect#0|prayer||Old words#0", anchor: 0, at: 1000)
+        let replacement = "Collect#0|prayer||New words#0"
+        let target = try XCTUnwrap(place.restoredRow(in: [replacement]))
+        var stroke = PlaceStroke.restoring(target)
+        stroke.settled(at: target)
+        XCTAssertEqual(stroke, .visible(replacement))
+        stroke = .restoring(target)
+        stroke = .absent
+        stroke.settled(at: target)
+        XCTAssertEqual(stroke, .absent)
+    }
+
+    func testTheStrokeFitsBetweenTheFrameAndThePrayerAtEveryTextSize() {
+        for size in TextSize.allCases {
+            let m = Metrics(textSize: size, dynamicType: .accessibility3)
+            for width: CGFloat in [320, 360, 390, 1024] {
+                for inset in [0, m.px(12)] {
+                    let x = PlaceStroke.leading(width: width, inset: inset, metrics: m)
+                    let column = min(width - 2 * (inset + m.px(16)), m.px(608))
+                    XCTAssertGreaterThan(x, inset == 0 ? 0 : m.px(8))
+                    XCTAssertLessThan(x + m.px(8), (width - column) / 2)
+                }
+            }
+        }
+    }
+
     func testThePointsFollowTheDoubleAlleluiaInTheDismissal() throws {
         let core = try Office.core.get()
         func points(_ hour: String, _ month: Int32, _ day: Int32) throws -> Bool {

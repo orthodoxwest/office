@@ -2,13 +2,19 @@ package org.orthodoxwest.office
 
 import android.app.Application
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.SaverScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.junit4.StateRestorationTester
@@ -16,6 +22,9 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.SavedStateHandle
 import androidx.test.core.app.ApplicationProvider
 import java.time.LocalDate
@@ -237,15 +246,47 @@ class PlaceTest {
     @Test
     fun anHourTakenAwayOpensAtItsPlaceOnlyWithinTheLimit() {
         val now = System.currentTimeMillis()
-        fun reopened(leftAt: Long, prayed: Boolean = false): Int {
-            val saver = placeSaver(leftAt = { leftAt }, reopens = { at -> reopensAtPlace(prayed, (System.currentTimeMillis() - at) / 1000.0) }, keys = keys)
+        fun reopened(leftAt: Long, prayed: Boolean = false): Pair<Int, String?> {
+            var marked: String? = null
+            val saver = placeSaver(
+                leftAt = { leftAt },
+                reopens = { at -> reopensAtPlace(prayed, (System.currentTimeMillis() - at) / 1000.0) },
+                keys = keys,
+                mark = { marked = it },
+            )
             val saved = with(saver) { SaverScope { true }.save(LazyListState(12, 40)) }!!
-            return saver.restore(saved)!!.firstVisibleItemIndex
+            return saver.restore(saved)!!.firstVisibleItemIndex to marked
         }
-        assertEquals(12, reopened(0L))
-        assertEquals(12, reopened(now - 10 * 60_000L))
-        assertEquals(0, reopened(now - 46 * 60_000L))
-        assertEquals(0, reopened(now - 60_000L, prayed = true))
+        assertEquals(12 to null, reopened(0L))
+        assertEquals(12 to keys[12], reopened(now - 10 * 60_000L))
+        assertEquals(0 to null, reopened(now - 46 * 60_000L))
+        assertEquals(0 to null, reopened(now - 60_000L, prayed = true))
+    }
+
+    @Test
+    fun onlyTheRestoredRowIsMarkedUntilTheFirstSwipe() {
+        val fresh = PlaceStroke()
+        val stroke = PlaceStroke()
+        val saver = placeSaver({ 1L }, { true }, keys, mark = stroke::restore)
+        val saved = with(saver) { SaverScope { true }.save(LazyListState(5, 40)) }!!
+        val state = saver.restore(saved)!!
+        assertEquals(null, stroke.row)
+        compose.setContent {
+            LazyColumn(Modifier.height(300.dp), state = state) {
+                items(keys.size, key = { keys[it] }) { Spacer(Modifier.fillMaxWidth().height(80.dp)) }
+            }
+            LaunchedEffect(state) { fresh.follow(state) }
+            LaunchedEffect(state) { stroke.follow(state) }
+        }
+        compose.waitForIdle()
+        assertEquals(null, fresh.row)
+        assertEquals(keys[5], stroke.row)
+        assertEquals(40, state.firstVisibleItemScrollOffset)
+        compose.onNode(hasScrollToIndexAction()).performTouchInput { swipeUp() }
+        compose.waitForIdle()
+        assertEquals(null, stroke.row)
+        compose.onNode(hasScrollToIndexAction()).performScrollToIndex(5)
+        assertEquals(null, stroke.row)
     }
 
     /**

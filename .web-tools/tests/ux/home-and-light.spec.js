@@ -1021,6 +1021,92 @@ test("an hour the browser closed opens again at the reader's place, already ther
   expect(await again.evaluate(() => scrollY)).toBe(0);
 });
 
+for (const [width, colorScheme, reducedMotion] of [[390, "light", "no-preference"], [360, "dark", "reduce"]]) {
+  test(`the restored place stroke stays in the gutter until the reader scrolls (${width}px)`, { tag: "@webkit" }, async ({ page, browserName }, testInfo) => {
+    await page.emulateMedia({ colorScheme, reducedMotion });
+    await losable(page);
+    await page.goto("/vespers/2026-11-13");
+    const stroke = page.locator(".place-stroke");
+    await expect(stroke).toHaveCount(0);
+    const line = width === 390
+      ? page.locator(".psalm").nth(2).locator(".verse.numbered").nth(2)
+      : page.locator(".collect .plain-line:visible").first();
+    await line.evaluate((el) => el.scrollIntoView());
+    await losePage(page, () => page.goto("/about"));
+    if (width === 360) {
+      await page.evaluate(() => localStorage.setItem("office-text-size", "large"));
+      await page.setViewportSize({ width, height: 780 });
+    }
+    await page.goto("/vespers/2026-11-13");
+    await page.evaluate(() => document.fonts.ready);
+    await expect(stroke).toHaveCount(0);
+    const geometry = () => line.evaluate((el) => [scrollY, document.body.scrollHeight, el.getBoundingClientRect().toJSON()]);
+    const before = await geometry();
+    await expect(stroke).toBeVisible();
+    await expect(page.locator("html")).not.toHaveAttribute("data-place-settling", "");
+    await expect(stroke).toHaveAttribute("aria-hidden", "true");
+    expect(await geometry()).toEqual(before);
+    const mark = await stroke.boundingBox();
+    expect(mark.x).toBeGreaterThan(0);
+    expect(mark.x + mark.width).toBeLessThan(before[2].left);
+    expect(mark.y).toBeGreaterThanOrEqual(before[2].top);
+    expect(mark.y).toBeLessThan(before[2].bottom);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    await testInfo.attach(`place-${colorScheme}`, { body: await page.screenshot(), contentType: "image/png" });
+    await page.keyboard.press("Shift");
+    await page.evaluate(() => window.scrollBy(0, 2));
+    await expect(stroke).toHaveCSS("opacity", "1");
+    if (reducedMotion === "reduce") {
+      expect(await page.evaluate(() => {
+        window.dispatchEvent(new KeyboardEvent("keydown", { key: "PageDown" }));
+        return document.querySelector(".place-stroke") === null;
+      })).toBe(true);
+    } else {
+      await page.emulateMedia({ media: "print" });
+      await expect(stroke).toBeHidden();
+      await page.emulateMedia({ media: "screen" });
+      await page.evaluate(() => {
+        window.addEventListener("animationstart", (e) => {
+          if (e.target.matches(".place-stroke")) window.__lifted = true;
+        });
+      });
+      if (browserName === "webkit") {
+        // Playwright's mobile WebKit has no mouse wheel.
+        await page.evaluate(() => window.dispatchEvent(new Event("touchmove")));
+        await scrollHourBy(page, 120);
+      } else {
+        await page.mouse.wheel(0, 120);
+      }
+      await expect.poll(() => page.evaluate(() => window.__lifted)).toBe(true);
+    }
+    await expect(stroke).toHaveCount(0);
+  });
+}
+
+test("the restored place stroke survives a tap and reflow until a touch drag", { tag: "@webkit" }, async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await losable(page);
+  const hour = "/vespers/2026-11-13";
+  await page.goto(hour);
+  const psalms = page.locator(".psalm");
+  await psalms.nth(2).locator(".verse.numbered").nth(2).evaluate((el) => el.scrollIntoView());
+  await losePage(page, () => page.goto("/about"));
+  await page.goto(hour);
+  await page.evaluate(() => document.fonts.ready);
+  await page.touchscreen.tap(10, 300);
+  const stroke = page.locator(".place-stroke");
+  await expect(stroke).toBeVisible();
+  const top = () => stroke.evaluate((el) => el.getBoundingClientRect().top + scrollY);
+  const before = await top();
+  await psalms.first().evaluate((el) => { el.style.paddingBottom = "100px"; });
+  await expect.poll(top).toBeGreaterThan(before + 80);
+  await page.evaluate(() => {
+    window.dispatchEvent(new Event("touchstart"));
+    window.dispatchEvent(new Event("touchmove"));
+  });
+  await expect(stroke).toHaveCount(0);
+});
+
 test("an hour's place is kept only within the limit, and not once prayed", async ({ page }) => {
   await losable(page);
   const hour = "/vespers/2026-11-13";
@@ -1038,7 +1124,9 @@ test("an hour's place is kept only within the limit, and not once prayed", async
     kept.at -= 46 * 60 * 1000;
     localStorage.setItem("office-place", JSON.stringify(kept));
   })).toBe(0);
+  await expect(page.locator(".place-stroke")).toHaveCount(0);
   expect(await reopened(() => localStorage.setItem("office-prayed", JSON.stringify({ "2026-11-13": ["vespers"] })))).toBe(0);
+  await expect(page.locator(".place-stroke")).toHaveCount(0);
   await page.evaluate(() => localStorage.removeItem("office-prayed"));
   // Another day's Vespers, and another hour, open at their tops.
   await reopened(() => {});
@@ -1066,6 +1154,7 @@ test("an hour left by Back, a typed address or a closed tab keeps no place; a re
     await tab.waitForURL(/\/about/);
     await tab.goto(hour);
     expect(await tab.evaluate(() => scrollY), `Back, Navigation API ${navigationApi}`).toBe(0);
+    await expect(tab.locator(".place-stroke")).toHaveCount(0);
     // A typed address.
     await scrolled();
     await hidePage(tab);

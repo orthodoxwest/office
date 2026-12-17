@@ -290,6 +290,32 @@ struct HourPlace: Codable {
     }
 }
 
+/// Only a kept place can start a restore. The two layout passes have no visible mark,
+/// and a late completion after leaving the hour cannot put the stroke back.
+enum PlaceStroke: Equatable {
+    case absent
+    case restoring(String)
+    case visible(String)
+
+    var placing: Bool {
+        if case .restoring = self { return true }
+        return false
+    }
+
+    mutating func settled(at id: String) {
+        if self == .restoring(id) { self = .visible(id) }
+    }
+
+    mutating func readerScrolled() {
+        if case .visible = self { self = .absent }
+    }
+
+    /// Centre the stroke in the existing gutter, including beside a centred tablet measure.
+    static func leading(width: CGFloat, inset: CGFloat, metrics m: Metrics) -> CGFloat {
+        max(inset + m.px(gutter), (width - m.px(measure)) / 2) - m.px(12)
+    }
+}
+
 /// How far the hour has been prayed. Another prayer form is the same hour, so it carries over, as
 /// the Android app's does; another hour or day begins again (`page`, the one it was prayed on).
 private final class PrayedSoFar {
@@ -326,7 +352,8 @@ struct HourScreen: View {
     /// The ribbon's place, kept with the scene; and whether the page is held unseen while it is
     /// set, so it appears at the place with nothing moving.
     @SceneStorage("hour-place") private var kept = ""
-    @State private var placing = false
+    @State private var stroke = PlaceStroke.absent
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// Whether this hour is the page on screen: an hour under another page in the way back is
     /// kept alive and hears the scene go into the background too, but keeps no place.
     @State private var onScreen = false
@@ -381,7 +408,7 @@ struct HourScreen: View {
                     SiteHeader()
                         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
                     HourTitle(view: view, date: date, pageWidth: width, atTop: {
-                        !placing && keptHere == nil && reading.contentTop >= -1
+                        !stroke.placing && keptHere == nil && reading.contentTop >= -1
                     })
                         .padding(.horizontal, inset)
                     ForEach(Array(rows.enumerated()), id: \.element.id) { n, row in
@@ -425,6 +452,11 @@ struct HourScreen: View {
                             }
                         }
                         .read(row.id, at: n, into: reading)
+                        .overlay(alignment: .topLeading) {
+                            if stroke == .visible(row.id) {
+                                placeStroke(for: row, inset: inset, prayer: prayer, ink: p.rubric)
+                            }
+                        }
                     }
                     Epilogue(
                         leaf: leaf,
@@ -449,7 +481,11 @@ struct HourScreen: View {
                 }
             }
             // Held unseen for the moment the kept place is set.
-            .opacity(placing ? 0 : 1)
+            .opacity(stroke.placing ? 0 : 1)
+            .onReaderScroll {
+                guard case .visible = stroke else { return }
+                withAnimation(reduceMotion ? nil : Tempo.settleOut.animation) { stroke.readerScrolled() }
+            }
             .coordinateSpace(name: Reading.space)
             .onGeometryChange(for: CGSize.self) { $0.size } action: { reading.viewport = $0; width = $0.width }
             // The cross's place in the ending moves with the text size (the menu's Text row).
@@ -477,6 +513,7 @@ struct HourScreen: View {
             // Left by the app's own ways (home, another hour, Back, a page over it): no place.
             .onDisappear {
                 onScreen = false
+                stroke = .absent
                 forget()
             }
             // A new text size sets every row again; the row the reader is at stands where it stood,
@@ -493,17 +530,19 @@ struct HourScreen: View {
                 onScreen = true
                 if let place = keptHere, let id = place.restoredRow(in: rows.map(\.id)) {
                     let point = id == place.row ? UnitPoint(x: 0.5, y: place.anchor) : .top
-                    placing = true
+                    stroke = .restoring(id)
                     // The prayed watch takes up the reading where it was (watchPrayed keeps it for this page).
                     prayed.page = page
                     prayed.reading = place.reading
                     prayed.done = false
                     // Once the rows are laid out, and again once those the first move brought in are.
                     DispatchQueue.main.async {
+                        guard stroke == .restoring(id) else { return }
                         scroll.scrollTo(id, anchor: point)
                         DispatchQueue.main.async {
+                            guard stroke == .restoring(id) else { return }
                             scroll.scrollTo(id, anchor: point)
-                            placing = false
+                            stroke.settled(at: id)
                             ScreenshotReady.mark(.hour(date, view.hour), in: model)
                         }
                     }
@@ -525,6 +564,26 @@ struct HourScreen: View {
         }
         .environment(\.ornament, o)
         .environment(\.palette, p)
+    }
+
+    private func placeStroke(for row: Row, inset: CGFloat, prayer: Metrics, ink: Color) -> some View {
+        let centre: CGFloat
+        switch row {
+        case let .toggle(_, _, _, atTop):
+            centre = (atTop ? 0 : prayer.space(.section)) + 22
+        case let .block(_, block, _, space, cross):
+            let ornament = cross ? m.px(9.92) + prayer.space(.bind) : 0
+            // "All:" can hang into the gutter. Keep the stroke above its ink.
+            let line = block.kind == .all ? m.px(2) : Scale.body.line * prayer.type / 2
+            centre = prayer.space(space) + ornament + line
+        }
+        return Capsule()
+            .fill(ink)
+            .frame(width: m.px(8), height: m.px(2))
+            .offset(x: PlaceStroke.leading(width: width, inset: inset, metrics: m), y: centre - m.px(1))
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+            .transition(.opacity)
     }
 
     /**
@@ -840,6 +899,21 @@ private let anchoredShot = UserDefaults.standard.string(forKey: "anchor") != nil
 private func exact(_ v: CGFloat) -> String { String(format: "%.6f", Double(v)) }
 
 private extension View {
+    /// A programmatic scrollTo never enters the interacting phase. On iOS 17,
+    /// observe the vertical drag alongside the scroll view's own gesture.
+    @ViewBuilder
+    func onReaderScroll(_ action: @escaping () -> Void) -> some View {
+        if #available(iOS 18.0, *) {
+            onScrollPhaseChange { _, phase in
+                if phase == .interacting { action() }
+            }
+        } else {
+            simultaneousGesture(DragGesture().onChanged { value in
+                if abs(value.translation.height) > abs(value.translation.width) { action() }
+            })
+        }
+    }
+
     /// Reports the place on screen of this row, `id`, the `row`th, to `reading`, and its leaving.
     func read(_ id: String, at row: Int, into reading: Reading) -> some View {
         onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Reading.space)) } action: { reading.place(id, at: row, $0) }
