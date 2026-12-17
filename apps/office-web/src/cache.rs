@@ -196,7 +196,7 @@ impl YearCache {
 }
 
 impl YearEntry {
-    fn month(&self, month: u32, engine: &Engine, feasts: &FeastIndex) -> Arc<MonthData> {
+    pub(crate) fn month(&self, month: u32, engine: &Engine, feasts: &FeastIndex) -> Arc<MonthData> {
         Arc::clone(self.months[month as usize - 1].get_or_init(|| {
             let start = self.days.iter().position(|d| d.date.month() == month).unwrap_or(self.days.len());
             let len = self.days[start..].iter().take_while(|d| d.date.month() == month).count();
