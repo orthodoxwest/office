@@ -61,9 +61,9 @@ devices() {
   local sdk_version
   sdk_version=$(xcrun --sdk iphonesimulator --show-sdk-version)
   pick() {
-    python3 - "${RUNNER_TEMP:-/tmp}/devices.json" "$1" "$2" "$3" "$4" "$sdk_version" <<'PY'
+    python3 - "${RUNNER_TEMP:-/tmp}/devices.json" "$1" "$2" "$3" "$4" "$sdk_version" "$store" <<'PY'
 import json, re, sys
-path, family, preferred, runtime, exact_name, sdk_version = sys.argv[1:]
+path, family, preferred, runtime, exact_name, sdk_version, store = sys.argv[1:]
 devices = json.load(open(path))["devices"]
 if runtime:
     if runtime not in devices:
@@ -79,24 +79,30 @@ else:
     # `preferred` is one or more models, best first, split by "|" (a store size's model changes
     # with the image). A point release's runtime can carry only a new model (Xcode 27.1's iOS
     # 27.1 has only the iPhone Duo), so the newest runtime with a preferred model wins, else the
-    # newest with the family.
+    # newest with the family for ordinary review shots. Store slots require a matching model.
     usable = [k for k in devices if re.search(r"iOS-\d", k) and version(k) <= sdk]
-    has = lambda k, prefix: any(d["name"].startswith(prefix) for d in devices[k])
-    for prefix in [*preferred.split("|"), family]:
-        ios = sorted((k for k in usable if has(k, prefix)), key=version)
+    # A store slot needs its native dimensions. A Pro Max also starts with
+    # "iPhone 17", but its shots cannot fill the 6.3-inch slot.
+    def matches(name, prefix):
+        return name == prefix if store and family == "iPhone" else name.startswith(prefix)
+    choices = preferred.split("|")
+    if not store:
+        choices.append(family)
+    for prefix in choices:
+        ios = sorted((k for k in usable if any(matches(d["name"], prefix) for d in devices[k])), key=version)
         if ios:
             break
     if not ios:
         sys.exit(0)
     runtime = ios[-1]
-    found = [d for d in devices[runtime] if d["name"].startswith(prefix)]
+    found = [d for d in devices[runtime] if matches(d["name"], prefix)]
     exact = [d for d in found if d["name"] in preferred.split("|")]
     found = exact or found
 if found:
     print(found[0]["udid"], runtime, found[0]["name"], sep="\t")
 PY
   }
-  local phone="" ipad=""
+  local phone="" phone63="" phone69="" ipad=""
   if [ "$pinned" = true ]; then
     phone=$(pick iPhone '' "$runtime" "$phone_name")
     ipad=$(pick iPad '' "$runtime" "$ipad_name")
@@ -106,26 +112,39 @@ PY
     fi
   fi
   if [ "$pinned" != true ]; then
-    # A manual run with `store` takes the sizes App Store Connect asks for instead: the 6.9-inch
-    # iPhone (1320 x 2868) and the 13-inch iPad (2064 x 2752).
+    # A manual run with `store` takes the sizes App Store Connect asks for instead: the 6.3-inch
+    # iPhone (1206 x 2622, native @3x), the 6.9-inch iPhone (1320 x 2868), and the 13-inch iPad
+    # (2064 x 2752).
     if [ -n "$store" ]; then
-      phone=$(pick iPhone 'iPhone 18 Pro Max|iPhone 17 Pro Max' '' '') ipad=$(pick iPad 'iPad Pro 13' '' '')
+      phone63=$(pick iPhone 'iPhone 17|iPhone 17 Pro|iPhone 16 Pro' '' '')
+      phone69=$(pick iPhone 'iPhone 18 Pro Max|iPhone 17 Pro Max|iPhone 16 Pro Max' '' '')
+      phone=$phone69
+      ipad=$(pick iPad 'iPad Pro 13' '' '')
     else
       phone=$(pick iPhone 'iPhone 17' '' '') ipad=$(pick iPad 'iPad Pro 11' '' '')
     fi
   fi
-  if [ -z "$phone" ] || [ -z "$ipad" ]; then
-    echo "::error::No iOS $sdk_version-or-older simulator runtime here has both an iPhone and an iPad." >&2
+  if [ -z "$phone" ] || [ -z "$ipad" ] || { [ -n "$store" ] && [ -z "$phone63" ]; }; then
+    echo "::error::No iOS $sdk_version-or-older simulator runtime here has the required iPhone and iPad models." >&2
     exit 1
   fi
   local phone_id=${phone%%$'\t'*} ipad_id=${ipad%%$'\t'*}
-  xcrun simctl list devices | grep -E "$phone_id|$ipad_id" >&2
+  local phone63_id=${phone63%%$'\t'*} phone69_id=${phone69%%$'\t'*}
+  if [ -n "$store" ]; then
+    xcrun simctl list devices | grep -E "$phone63_id|$phone69_id|$ipad_id" >&2
+  else
+    xcrun simctl list devices | grep -E "$phone_id|$ipad_id" >&2
+  fi
   # Nothing is booted here. A simulator's first boot keeps the runner's cores and disk busy for
   # minutes: booted behind the Rust build, the two made it five to ten times slower (unpacking a
   # cached toolchain took five minutes, the core's build seven to fourteen, against a minute and
   # a half on TestFlight's runner of the same image, which boots none). So nothing is built on a
   # runner while a simulator boots there (`boot`).
   echo "phone=$phone_id"
+  if [ -n "$store" ]; then
+    echo "phone63=$phone63_id"
+    echo "phone69=$phone69_id"
+  fi
   echo "ipad=$ipad_id"
   echo "pinned=$pinned"
 }

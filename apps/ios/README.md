@@ -155,11 +155,13 @@ branch is not this repository's), and its iOS run publishes no branch; its basel
 on a branch here. Without the label, `python3 scripts/ios-snapshots.py fetch BRANCH` copies a
 branch's last run's set from `ci/ios-screenshots/BRANCH` into `snapshots/`, to commit by hand.
 
-A manual run with **store** ticked takes the same pages at the sizes App Store Connect asks for,
-on a 6.9-inch iPhone and a 13-inch iPad, and publishes them to `ci/ios-screenshots/<branch>-store`.
-Its `store/` folder holds the listing's sets ready to upload (`scripts/ios-snapshots.py store`):
-`iphone-6.9/`, `iphone-6.3/` (the size App Store Connect's 6.3-inch slot takes) and `ipad-13/`, numbered
-in the listing's order and without an alpha channel, which App Store Connect refuses.
+A manual run with **store** ticked renders the 9 App Store listing screens (`StoreSnapshotTests.swift`)
+natively on a 6.3-inch iPhone (`1206×2622`), a 6.9-inch iPhone (`1320×2868`), and a 13-inch iPad
+(`2064×2752`) in parallel, then composes and validates the upload-ready package with
+`tools/genstoremedia.py ios` and publishes it to `ci/ios-screenshots/<branch>-store`. Its `store/`
+folder holds `iphone-6.3/` and `iphone-6.9/` (illuminated book-plates), `ipad-13/` (full-bleed
+portrait), and `creative-assets/` (wordless App Store product header, search results, and universal
+banners), all numbered in upload order as opaque 24-bit RGB PNGs.
 
 ## Signing
 

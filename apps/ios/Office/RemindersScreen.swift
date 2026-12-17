@@ -16,6 +16,7 @@ struct RemindersPage: View {
  * then, where the web gives a calendar link, the switch that asks the phone itself.
  */
 struct RemindersScreen: View {
+    @EnvironmentObject private var model: AppModel
     @Environment(\.palette) private var p
     @Environment(\.ornament) private var o
     @Environment(\.metrics) private var m
@@ -33,15 +34,16 @@ struct RemindersScreen: View {
 
     var body: some View {
         let text = Scale.body
+        let device = UIDevice.current.userInterfaceIdiom == .pad ? "iPad" : "phone"
         // Today's times by the sun, while the hours follow it.
-        let sun = (try? Office.core.get()).flatMap { settings.sunTimes(on: Date(), core: $0) }
+        let sun = (try? Office.core.get()).flatMap { settings.sunTimes(on: model.referenceDate, core: $0) }
         ScrollView {
             VStack(spacing: 0) {
                 SiteHeader()
                 VStack(alignment: .leading, spacing: 0) {
                     PlainHeadpiece()
                     Text("Set prayer reminders").type(text.sized(26, line: 32)).foregroundStyle(p.text).padding(.top, m.px(10)).accessibilityAddTraits(.isHeader)
-                    Text("Choose the hours you pray and their times. Each reminder names the office and the feast of the day. Your schedule stays on this phone, and reminders come without a connection.")
+                    Text("Choose the hours you pray and their times. Each reminder names the office and the feast of the day. Your schedule stays on this \(device), and reminders come without a connection.")
                         .type(text).foregroundStyle(p.muted).padding(.top, m.px(10))
                     TimesGroup(settings: settings, locationDenied: location.denied) { follow in
                         toggled(follow)
@@ -155,7 +157,7 @@ struct RemindersScreen: View {
                     .padding(.top, m.px(28))
                     ruleLines(sun: sun).padding(.top, m.px(18))
                     // The web's "Your calendar link": a titulus over the tablet, no rule between.
-                    Text("On this phone").type(TextStyle(size: 13.12, line: 21, tracking: 1.57, smallCaps: true)).foregroundStyle(p.titulus)
+                    Text("On this \(device)").type(TextStyle(size: 13.12, line: 21, tracking: 1.57, smallCaps: true)).foregroundStyle(p.titulus)
                         .frame(maxWidth: .infinity).padding(.top, m.px(32)).accessibilityAddTraits(.isHeader)
                     phoneSwitch
                 }
@@ -233,8 +235,8 @@ struct RemindersScreen: View {
             stale = nil
             return
         }
+        let now = model.referenceDate
         DispatchQueue.global(qos: .userInitiated).async {
-            let now = Date()
             let first = (try? Office.core.get()).flatMap { try? ReminderScheduler.plan(s, now: now, core: $0).first }
             let line = first.map { r -> String in
                 let day = { (d: Date) -> CivilDate in

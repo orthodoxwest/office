@@ -34,7 +34,7 @@ struct AboutPage: View {
     var body: some View {
         let year = model.today.year
         AboutScreen(view: aboutPage, course: course?.year == year ? course?.months : nil)
-            .screenshotReady(.about, ready: course?.year == year)
+            .screenshotReady(.about, ready: course?.year == year && model.snapshotAnchor != "horologium")
             .background(PlasterWall())
             .toolbar(.hidden, for: .navigationBar)
             .task(id: year) {
@@ -100,56 +100,74 @@ struct AboutScreen: View {
 
         GeometryReader { geo in
             let wide = geo.size.width >= aboutRailFrom
-            ScrollView {
-                VStack(spacing: 0) {
-                    SiteHeader()
-                    Group {
-                        if wide {
-                            VStack(alignment: .leading, spacing: 0) {
-                                AboutHead(
-                                    kicker: view.kicker,
-                                    title: view.title,
-                                    verseText: verse?.text ?? "",
-                                    verseCite: verse?.cite ?? "",
-                                    wide: true
-                                )
-                                HStack(alignment: .top, spacing: 51) {
-                                    VStack(alignment: .leading, spacing: 0) {
-                                        introBlock(intro)
-                                        proseSections(parsed.sections)
+            ScrollViewReader { scroll in
+                ScrollView {
+                    VStack(spacing: 0) {
+                        SiteHeader()
+                        Group {
+                            if wide {
+                                VStack(alignment: .leading, spacing: 0) {
+                                    AboutHead(
+                                        kicker: view.kicker,
+                                        title: view.title,
+                                        verseText: verse?.text ?? "",
+                                        verseCite: verse?.cite ?? "",
+                                        wide: true
+                                    )
+                                    HStack(alignment: .top, spacing: 51) {
+                                        VStack(alignment: .leading, spacing: 0) {
+                                            introBlock(intro)
+                                            proseSections(parsed.sections)
+                                        }
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        VStack(alignment: .leading, spacing: 0) {
+                                            hoursColumn(parsed: parsed, periods: periods, current: currentHour)
+                                            doorBlock(now: now, fillWidth: true)
+                                        }
+                                        .frame(width: min(376, geo.size.width * 0.36), alignment: .leading)
                                     }
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    VStack(alignment: .leading, spacing: 0) {
-                                        hoursColumn(parsed: parsed, periods: periods, current: currentHour)
-                                        doorBlock(now: now, fillWidth: true)
-                                    }
-                                    .frame(width: min(376, geo.size.width * 0.36), alignment: .leading)
+                                    .padding(.top, m.px(8))
                                 }
-                                .padding(.top, m.px(8))
+                                .frame(maxWidth: 1024)
+                                .padding(.horizontal, 24)
+                                .frame(maxWidth: .infinity)
+                            } else {
+                                VStack(alignment: .leading, spacing: 0) {
+                                    AboutHead(
+                                        kicker: view.kicker,
+                                        title: view.title,
+                                        verseText: verse?.text ?? "",
+                                        verseCite: verse?.cite ?? "",
+                                        wide: false
+                                    )
+                                    introBlock(intro)
+                                    hoursColumn(parsed: parsed, periods: periods, current: currentHour)
+                                        .padding(.top, m.px(10))
+                                        .id("horologium")
+                                        .padding(.top, m.px(12))
+                                    proseSections(parsed.sections)
+                                    doorBlock(now: now, fillWidth: false)
+                                }
+                                .measured(m)
                             }
-                            .frame(maxWidth: 1024)
-                            .padding(.horizontal, 24)
-                            .frame(maxWidth: .infinity)
-                        } else {
-                            VStack(alignment: .leading, spacing: 0) {
-                                AboutHead(
-                                    kicker: view.kicker,
-                                    title: view.title,
-                                    verseText: verse?.text ?? "",
-                                    verseCite: verse?.cite ?? "",
-                                    wide: false
-                                )
-                                introBlock(intro)
-                                hoursColumn(parsed: parsed, periods: periods, current: currentHour)
-                                    .padding(.top, m.px(22))
-                                proseSections(parsed.sections)
-                                doorBlock(now: now, fillWidth: false)
-                            }
-                            .measured(m)
+                        }
+                        .padding(.top, m.px(18))
+                        Footer()
+                    }
+                }
+                .onChange(of: course != nil, initial: true) { _, ready in
+                    guard ready, model.snapshotAnchor == "horologium" else { return }
+                    if wide {
+                        ScreenshotReady.mark(.about, in: model)
+                        return
+                    }
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
+                        scroll.scrollTo("horologium", anchor: .top)
+                        DispatchQueue.main.async {
+                            scroll.scrollTo("horologium", anchor: .top)
+                            ScreenshotReady.mark(.about, in: model)
                         }
                     }
-                    .padding(.top, m.px(18))
-                    Footer()
                 }
             }
             .scrollDisabled(exploringHours)
