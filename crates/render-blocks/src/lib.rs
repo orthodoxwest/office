@@ -216,8 +216,7 @@ impl Block {
         Block {
             drop_cap: initial,
             chant: ChantVariant::On,
-            // The opening score carries its mode's figure, which the engine sets over the initial.
-            score: if initial { score.with_mode_figure(gabc) } else { gabc.to_string() },
+            score: gabc.to_string(),
             phrases: score.sets != ScoreSpan::Antiphon,
             ..Block::new(BlockKind::Score, vec![Run::new(typeset(words.trim()), RunStyle::Plain)])
         }

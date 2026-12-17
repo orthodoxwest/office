@@ -131,7 +131,7 @@ parity: build ## Check every snapshot, including the 2026–2053 digest
 golden: build ## Regenerate rendered-office and parity golden files
 	python3 scripts/golden.py
 
-neuma-web: ## Build neuma's browser module at the pinned rev into static/neuma.mjs (after moving the neuma pin)
+neuma-web: ## Rebuild static/neuma.mjs and static/neuma.wasm at the pinned rev
 	scripts/build-neuma-web.sh
 
 android: ## Build the sideloadable Android preview APK (needs Android SDK/NDK and cargo-ndk; see apps/android/README.md)

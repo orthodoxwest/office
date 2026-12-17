@@ -276,7 +276,7 @@ function ordoMonthPath(slug) {
 // shows a score, so they are not precached; but a reader who has them keeps
 // them across deploys, as offline scores need them. carryAssets copies what a
 // cache holds and fetches nothing.
-var CARRIED_ASSETS = [assetURL("/static/neuma.mjs"), assetURL("/static/fonts/eb-garamond-lyrics.nmet")];
+var CARRIED_ASSETS = [assetURL("/static/neuma.mjs"), assetURL("/static/neuma.wasm"), assetURL("/static/fonts/eb-garamond-lyrics.nmet")];
 
 function carryAssets(cache, urls) {
   return Promise.all(urls.map(function (u) {

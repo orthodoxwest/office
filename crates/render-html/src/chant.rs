@@ -16,7 +16,7 @@ use std::collections::HashMap;
 use std::sync::{Arc, Mutex, OnceLock};
 
 use liturgy::{ChantScore, ScoreSpan};
-use neuma::{Chant, ChantOptions, Hyphens, Initial, LayoutOptions, SvgOptions};
+use neuma::{Chant, ChantOptions, Hyphens, Initial, LayoutOptions, ModeCase, SvgOptions};
 
 use crate::escape::html_escape_string;
 use corpus::lines::{hymn_sung_stanza_rubrics, hymn_sung_stanzas};
@@ -49,11 +49,10 @@ const COLUMN_EMS: std::ops::RangeInclusive<f32> = 4.0..=80.0;
 /// span beside the `aria-hidden` SVG so screen readers read and navigate the
 /// words as text rather than an atomic image.
 pub fn score_html(score: &ChantScore, words: &str, initial: bool) -> String {
-    let gabc = if initial { Arc::from(score.with_mode_figure(&score.gabc)) } else { score.gabc.clone() };
     format!(
-        "<div class=\"chant-score\" data-chant-variant=\"on\"><span class=\"sr-only\">{}</span>{}</div>",
+        "<div class=\"chant-score\" data-chant-variant=\"on\"><span class=\"sr-only\">{}</span>{}</div></div>",
         html_escape_string(&typeset(words.trim())),
-        engraved(&gabc, initial, phrased(score))
+        engraved(&score.gabc, initial, phrased(score))
     )
 }
 
@@ -78,10 +77,10 @@ pub fn whole_hymn_html(score: &ChantScore, text: &str, initial: bool) -> String 
         let spoken = if i > 0 { format!("Stanza {}. {lyrics}", i + 1) } else { lyrics };
         let opening = initial && i == 0;
         out.push_str(&format!(
-            "<div class=\"chant-score chant-stanza\"><span class=\"sr-only\">{}</span>{}{}</div>",
+            "<div class=\"chant-score chant-stanza\"><span class=\"sr-only\">{}</span>{}{}</div></div>",
             html_escape_string(&spoken),
+            engraved(&Arc::from(part.as_str()), opening, true),
             if i > 0 { format!("<span class=\"chant-stanza-number\" aria-hidden=\"true\">{}.</span>", i + 1) } else { String::new() },
-            engraved(&Arc::from(if opening { score.with_mode_figure(part) } else { part.clone() }), opening, true)
         ));
     }
     out.push_str("</div>");
@@ -100,7 +99,8 @@ fn phrased(score: &ChantScore) -> bool {
 /// [`FALLBACK_EM`] in [`WIDTH_STEPS`].
 const FALLBACK_STEPS: u32 = FALLBACK_EM as u32 * WIDTH_STEPS;
 
-/// The score's SVGs at [`FALLBACK_EM`], engraved once per score, initial and phrasing.
+/// The opening width box and its SVG. The caller adds any stanza number and closes the box.
+/// Cached at [`FALLBACK_EM`] for each score, initial and phrasing.
 fn engraved(gabc: &Arc<str>, initial: bool, phrases: bool) -> String {
     engraved_at(gabc, initial, phrases, FALLBACK_STEPS)
 }
@@ -152,8 +152,7 @@ impl Engravings {
     }
 }
 
-/// The score's SVGs at `steps` [`WIDTH_STEPS`] of a lyric em, engraved once per score, initial,
-/// phrasing and width (see [`Engravings`]).
+/// As [`engraved`] at `steps` [`WIDTH_STEPS`] of a lyric em (see [`Engravings`]).
 fn engraved_at(gabc: &Arc<str>, initial: bool, phrases: bool, steps: u32) -> String {
     static CACHE: OnceLock<Mutex<Engravings>> = OnceLock::new();
     let cache = CACHE.get_or_init(Default::default);
@@ -187,8 +186,8 @@ pub fn at_width(html: &str, steps: u32) -> String {
     let mut rest = html;
     while let Some(start) = rest.find(OPEN) {
         let box_html = &rest[start..];
-        // The SVG holds no division, so the box ends at the first one closed.
-        let (Some(tag_end), Some(close)) = (box_html.find('>'), box_html.find("</div>")) else { break };
+        // Keep any stanza number after the SVG inside the resized width box.
+        let (Some(tag_end), Some(close)) = (box_html.find('>'), box_html.find("</svg>")) else { break };
         let tag = &box_html[..tag_end];
         let attr = |name: &str| {
             let pat = format!(" {name}=\"");
@@ -199,7 +198,7 @@ pub fn at_width(html: &str, steps: u32) -> String {
         };
         out.push_str(&rest[..start]);
         out.push_str(&engraved_at(&Arc::from(html_unescape(gabc)), initial == "1", phrases == "1", steps));
-        rest = &box_html[close + "</div>".len()..];
+        rest = &box_html[close + "</svg>".len()..];
     }
     out.push_str(rest);
     out
@@ -223,12 +222,13 @@ fn lyric_metrics() -> Arc<neuma::MetricsTable> {
 /// How the page sets a score, as Score.kt, Score.swift and chant.js do: lyrics measured in the
 /// app's own Garamond; a hyphen between every two syllables, as English chant books mark them
 /// for a reader following the words; the initial half the Solesmes size and flush with the
-/// margin, to sit with the page's text initials, the mode's figure over it (the opening score's
-/// `annotation`, `ChantScore::with_mode_figure`); the lyrics nearer their own staff than the
-/// next; the last staff ending at the final bar; and a hymn's phrases each on a staff of its own.
+/// margin, to sit with the page's text initials, the mode in capitals over it;
+/// the lyrics nearer their own staff than the next; the last staff ending at the final bar;
+/// and a hymn's phrases each on a staff of its own.
 fn page_options(phrases: bool) -> ChantOptions {
     ChantOptions::default()
         .with_measure(lyric_metrics())
+        .with_mode_case(ModeCase::Upper)
         .with_hyphens(Hyphens::EverySyllable)
         .with_initial_scale(INITIAL_SCALE)
         .with_initial_margin(0.0)
@@ -259,38 +259,20 @@ fn engrave(gabc: &str, initial: bool, phrases: bool, em: f32) -> String {
     let units_per_em = LYRIC_SPACES * SCALE;
     let units = em * units_per_em;
     let layout = chant.layout_with(units, &LayoutOptions::default().with_scale(SCALE));
-    let svg = layout.svg_with(&SvgOptions::default().with_style(false).with_ids(false).with_prefix(prefix.clone()));
-    let (w, h) = (layout_width(&svg), layout_height(&svg));
+    let svg = layout.svg_with(
+        &SvgOptions::default().with_style(false).with_ids(false).with_decorative(true).with_crisp_staff(true).with_prefix(prefix.clone()),
+    );
+    let (w, h) = layout.size();
+    // A percentage follows the SVG even when max-width shrinks it to the column.
+    let staff = layout.first_staff_top().map(|top| format!(";--chant-staff-top:{:.6}%", 100.0 * top / h)).unwrap_or_default();
     format!(
         "<div class=\"chant-width\" data-gabc=\"{}\" data-chant-initial=\"{}\" data-chant-phrases=\"{}\" data-chant-prefix=\"{prefix}\" \
-         data-chant-units=\"{units:.3}\" style=\"width:{:.3}em;aspect-ratio:{w:.2}/{h:.2}\">{}</div>",
+         data-chant-units=\"{units:.3}\" style=\"width:{:.3}em;aspect-ratio:{w:.2}/{h:.2}{staff}\">{svg}",
         html_escape_string(gabc),
         u8::from(initial),
         u8::from(phrases),
         w / units_per_em,
-        strip_label(&svg)
     )
-}
-
-/// The `<svg>` without its own label: the score's group carries the words.
-fn strip_label(svg: &str) -> String {
-    let Some(start) = svg.find(" role=\"img\" aria-label=\"") else { return svg.to_string() };
-    let rest = &svg[start + " role=\"img\" aria-label=\"".len()..];
-    let Some(end) = rest.find('"') else { return svg.to_string() };
-    format!("{} aria-hidden=\"true\" focusable=\"false\"{}", &svg[..start], &rest[end + 1..])
-}
-
-fn svg_attr(svg: &str, name: &str) -> f32 {
-    let pat = format!(" {name}=\"");
-    svg.find(&pat).and_then(|i| svg[i + pat.len()..].split('"').next()).and_then(|v| v.parse().ok()).unwrap_or(1.0)
-}
-
-fn layout_width(svg: &str) -> f32 {
-    svg_attr(svg, "width")
-}
-
-fn layout_height(svg: &str) -> f32 {
-    svg_attr(svg, "height")
 }
 
 /// A short stable hash for the score's id prefix.
@@ -321,8 +303,7 @@ mod tests {
         assert!(html.starts_with(
             "<div class=\"chant-score\" data-chant-variant=\"on\"><span class=\"sr-only\">To thee, before the close of day,</span>"
         ));
-        let opening = score(HYMN, ScoreSpan::FirstStanza).with_mode_figure(HYMN);
-        assert!(html.contains(&format!(" data-gabc=\"{}\"", html_escape_string(&opening))), "{html}");
+        assert!(html.contains(&format!(" data-gabc=\"{}\"", html_escape_string(HYMN))), "{html}");
         assert!(html.contains(" data-chant-initial=\"1\" data-chant-phrases=\"1\" data-chant-prefix=\"chant"), "{html}");
         assert!(html.contains(">VIII</text>"), "the mode's figure over the initial: {html}");
         assert_eq!(html.matches("<svg").count(), 1);
@@ -369,6 +350,23 @@ mod tests {
     }
 
     #[test]
+    fn a_number_follows_the_first_staff_when_the_column_changes() {
+        let gabc = include_str!("../../../data/texts/chant/ordinary/compline/hymn/archdiocesan.gabc");
+        for (pitch, top) in [("h", 12.892559), ("m", 24.654358)] {
+            let hymn = score(&gabc.replacen("From(h)", &format!("From({pitch})"), 1), ScoreSpan::WholeHymn);
+            let html = whole_hymn_html(&hymn, "Te lucis\n\nFirst.\n\nSecond.\n\nThird.", true);
+            for page in [html.clone(), at_width(&html, column_em("10.25").unwrap())] {
+                let second = page.split("<div class=\"chant-width\"").nth(2).unwrap();
+                assert!(second.contains("</svg><span class=\"chant-stanza-number\" aria-hidden=\"true\">2.</span></div>"));
+                let (_, staff) = second.split_once("--chant-staff-top:").unwrap();
+                let percent: f32 = staff.split('%').next().unwrap().parse().unwrap();
+                let height = heights(&page)[1] * LYRIC_SPACES * SCALE;
+                assert!((percent * height / 100.0 - top).abs() < 0.001);
+            }
+        }
+    }
+
+    #[test]
     fn an_antiphon_is_set_as_prose_and_a_hymn_line_by_line() {
         let antiphon = html_of(HYMN, ScoreSpan::Antiphon, "x");
         assert!(antiphon.contains(" data-chant-phrases=\"0\""), "{antiphon}");
@@ -385,6 +383,9 @@ mod tests {
             format!("var LYRIC_SPACES = {LYRIC_SPACES};"),
             format!("var SCALE = {SCALE};"),
             format!("initialScale: {INITIAL_SCALE},"),
+            "modeCase: \"upper\"".to_string(),
+            "decorative: true".to_string(),
+            "crispStaff: true".to_string(),
             "everyHyphen: true,".to_string(),
             "initialMargin: 0,".to_string(),
             "shortLastStaff: true,".to_string(),
@@ -418,7 +419,7 @@ mod tests {
             .skip(1)
             .map(|s| {
                 let (w, rest) = s.split_once("em;aspect-ratio:").unwrap();
-                let (ratio, _) = rest.split_once('"').unwrap();
+                let ratio = rest.split([';', '"']).next().unwrap();
                 let (rw, rh) = ratio.split_once('/').unwrap();
                 w.parse::<f32>().unwrap() * rh.parse::<f32>().unwrap() / rw.parse::<f32>().unwrap()
             })
@@ -447,7 +448,7 @@ mod tests {
         assert_eq!(narrow.matches("<svg").count(), 2);
         assert_eq!(narrow.matches(&format!(" data-chant-units=\"{:.3}\" ", 10.25 * LYRIC_SPACES * SCALE)).count(), 2, "{narrow}");
         // The same scores, their GABC, initial and prefix as they were, set on more staves.
-        for name in ["data-gabc", "data-chant-initial", "data-chant-phrases", "data-chant-prefix", "aria-label"] {
+        for name in ["data-gabc", "data-chant-initial", "data-chant-phrases", "data-chant-prefix", "aria-hidden"] {
             let values = |html: &str| {
                 html.match_indices(&format!(" {name}=\""))
                     .map(|(i, _)| html[i..].split('"').nth(1).unwrap().to_string())

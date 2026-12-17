@@ -39,8 +39,8 @@ fn decode(encoding: &str, bytes: &[u8]) -> Vec<u8> {
 }
 
 #[tokio::test]
-async fn static_text_negotiates_smaller_copies_of_the_stamped_bytes() {
-    for name in ["style.css", "app.js", "fonts/eb-garamond-lyrics.nmet"] {
+async fn static_assets_negotiate_smaller_copies_of_the_stamped_bytes() {
+    for name in ["style.css", "app.js", "fonts/eb-garamond-lyrics.nmet", "neuma.wasm"] {
         let path = pwa::asset_url(name);
         let raw = pwa::file(&format!("static/{name}")).unwrap();
         for (accept, encoding) in [
@@ -61,7 +61,8 @@ async fn static_text_negotiates_smaller_copies_of_the_stamped_bytes() {
             assert_eq!(headers[header::CACHE_CONTROL], "public, max-age=31536000, immutable");
             assert_eq!(headers.get(header::CONTENT_ENCODING).map(|h| h.to_str().unwrap()), encoding, "{accept:?}");
             if let Some(encoding) = encoding {
-                assert!(bytes.len() < raw.len() / 3);
+                let limit = if name == "neuma.wasm" { raw.len() / 2 } else { raw.len() / 3 };
+                assert!(bytes.len() < limit, "{name} {encoding}");
                 assert!(decode(encoding, &bytes) == raw, "{name} {encoding}");
             } else {
                 assert!(bytes == raw);
