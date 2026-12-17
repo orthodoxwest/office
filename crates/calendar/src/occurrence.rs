@@ -159,6 +159,7 @@ fn day(date: Date, season: Season) -> CalendarDay {
         within_octave_of: None,
         penitential: Penitential::default(),
         monastic: Vec::new(),
+        kept: Vec::new(),
     }
 }
 
@@ -178,6 +179,10 @@ pub fn resolve_day(
         transferred_in.iter().cloned().partition(|_| date.weekday() == Weekday::Sunday);
     let transferred_in = transferred_in.as_slice();
     let mut all: Vec<FeastRef> = candidates.iter().chain(transferred_in).cloned().collect();
+    // A vigil still has an announcement when the season suppresses its office.
+    // Sunday transfers held above have already been excluded.
+    let mut result = day(date, season);
+    result.kept = all.clone();
     let mut transfers_out = held.clone();
     let mut decisions = vec![Decision::new(
         "occurrence:resolution-mode",
@@ -193,7 +198,6 @@ pub fn resolve_day(
     if !transferred_in.is_empty() {
         decisions.push(Decision::new("occurrence:transfer-in", "considered", feast_ids(transferred_in)));
     }
-    let mut result = day(date, season);
     result.color = season_color;
 
     if all.is_empty() {
@@ -280,5 +284,6 @@ pub fn resolve_day(
     result.color = color;
     result.resolution_rule = if is_privileged_mode { "occurrence:privileged-day" } else { "occurrence:general-precedence" }.to_string();
     result.occurrence_decisions = decisions;
+    result.kept.retain(|f| !transfers_out.iter().any(|o| Arc::ptr_eq(o, f)));
     (result, transfers_out)
 }

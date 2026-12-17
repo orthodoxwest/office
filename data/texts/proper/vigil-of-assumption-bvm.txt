@@ -17,3 +17,8 @@ For truly the hope of salvation, apart from divine grace, lies only in our virtu
 [lesson-iii]
 # SOURCE: St. Benedict Breviary.pdf, p. 941-942 (Vigil of the Assumption, Lesson iii)
 But they began to be worthy of admiration only when they excelled in their own virtue. His native land, indeed, which would not follow him, fell, and was consumed by fire; his fellow-citizens were slain and perished miserably; his kinsmen according to the flesh gained nothing towards their salvation, because they were lacking in the protection of virtue. But the Apostles became most outstandingly illustrious, when they united themselves to him in true and desirable friendship and comradeship by means of obedience. We learn here that we always have need of faith and of a life shining with virtues; for this alone will be able to save us.
+
+[martyrology-announcement]
+# SOURCE: Roman Martyrology (1916), Introduction and July-December, p. 16; announcement line
+# Read at Prime the day before the calendar keeps the vigil, in the first place after the date.
+The vigil of the Assumption of the blessed Virgin Mary.

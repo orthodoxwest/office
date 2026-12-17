@@ -85,6 +85,20 @@ test("the Martyrology at Prime is a Settings choice, off by default, that holds 
   }
 });
 
+test("All Souls at Prime shows the announcement only with the Martyrology", { tag: "@webkit" }, async ({ page }) => {
+  await page.goto("/prime/2026-11-02");
+  const reading = page.locator('[data-martyrology-variant="on"]');
+  const conclusion = page.locator(".elements").getByText("The righteous shall be had", { exact: false }).first();
+  await expect(reading).toBeHidden();
+  await expect(conclusion).toBeVisible();
+  await choosePreference(page, "On", ".martyrology-option");
+  await expect(reading).toBeVisible();
+  await expect(reading).toContainText(/Commemoration of All the Faithful Departed[\s\S]*Martyrology for tomorrow, November 3/);
+  await choosePreference(page, "Off", ".martyrology-option");
+  await expect(reading).toBeHidden();
+  await expect(conclusion).toBeVisible();
+});
+
 test("ferial posture cues follow the prayer form without repeating the Marian rubric", async ({ page }) => {
   const cues = page.locator(".sigil-text .posture:visible");
   await page.goto("/compline/2026-03-02");

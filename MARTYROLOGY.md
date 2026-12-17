@@ -30,13 +30,30 @@ on #477, 3a A). The usual eligibility rules apply to the notices that follow.
 
 Leap years follow the source's bissextile rule (January–June, p. 15), as the
 calendar does for the feasts: February 24 reads `02-24-bissextile`, and
-February 25–29 read the printed 24th–28th. Holy Name (`holy-name`, worded as
-every ordo since 2021 prints it) and the vigils (`vigil-MM-DD`, keyed by
-printed date) are read in the first place on the day the calendar keeps them:
-a common vigil falling on Sunday on the Saturday before, the Epiphany's on
-January 5, and St Matthias's on February 24 in leap years. Only vigils the AWRV
-keeps are listed. Both rules are proposed answers awaiting clergy confirmation
-(#475, #477).
+February 25–29 read the printed 24th–28th.
+
+## Announcements
+
+Prime uses the feasts kept after transfers and anticipations. The calendar
+includes vigils even when the season suppresses their offices.
+
+- Holy Name and twelve vigils carry `martyrology-announcement` in their
+  propers. Prime reads these after the heading for tomorrow, before the
+  fixed notices. A common vigil falling on Sunday moves to Saturday.
+  Epiphany’s stays on January 5. St Matthias’s moves to February 24 in leap
+  years. These rules await confirmation (#475, #477).
+- All Souls carries `martyrology-announcement-on-day`. At Prime on the day
+  All Souls is kept, the announcement follows the Collect and precedes
+  tomorrow’s date and reading (Monastic Diurnal, p. 653). If November 2
+  falls on Sunday, this announcement moves to Monday. With the setting off,
+  Prime goes directly from the Collect to “The righteous shall be had”.
+- The short commemoration printed under November 2 in the 1916 Roman
+  Martyrology (Introduction and July–December, p. 40) remains in the fixed
+  reading at Prime on November 1. The longer text is from the Diurnal.
+
+The 1916 Martyrology's other moveable-feast announcements (p. 2: Septuagesima
+through the Sacred Heart, Easter read before the date) fit these two keys; each
+waits on a check that the AWRV keeps the feast and on its reviewed wording.
 
 On the web the setting lives in the browser (`office-martyrology` in
 localStorage, like the theme), so the page never varies by reader: Prime carries
@@ -53,9 +70,9 @@ counts Prime readers on days with a reading, by whether the setting showed it;
 see DEPLOYMENT.md, "Usage metrics".
 
 Tests cover next-day selection, year and leap-year rollover, civil time across
-DST, missing-text fallback, the Triduum, the Conception and its octave, and the
-Christmas Proclamation. They also check that Holy Name and every listed vigil
-are announced on the days the calendar keeps them across 2026–2053.
+DST, missing readings, the Triduum, the Conception and its octave, and the
+Christmas Proclamation. They also check that Holy Name, every listed vigil
+and All Souls follow the calendar across 2026–2053.
 
 ## Eligibility
 
@@ -76,7 +93,7 @@ dates and order; retained wording is not edited.
   Review their AWRV observance and wording separately.
   A feast, octave or devotion announced on its Roman date stays only when the
   AWRV calendar keeps that observance on that date. Vigil lines are left out
-  of the day's entry; Prime adds them from `vigil-MM-DD` on the day the
+  of the day's entry; Prime adds them from the vigil's proper on the day the
   calendar keeps the vigil.
 - Absence from the AWRV office calendar is no reason to omit an eligible
   notice, and presence in it is no exception to the cutoff.

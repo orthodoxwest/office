@@ -17,3 +17,8 @@ And his wife, says the Evangelist, was of the daughters of Aaron. Therefore the 
 [lesson-iii]
 # SOURCE: St. Benedict Breviary.pdf, p. 845–846 (Vigil of S. John Baptist, Lesson iii)
 We must answer them first, What do they mean by a man without sin: whether they mean one who has never sinned at all, or one who has ceased to sin. For if they consider that to be without sin is never to have sinned at all, then I agree with them. For all have sinned, and come short of the glory of God. But if they deny that a man can avoid wrong-doing who has corrected his former fault and transformed the quality of his life in such a way that he can refrain from sin; I cannot agree with their opinion, since we read: Christ so loved the church, that he might present it to himself a glorious church, not having spot, or wrinkle, or any such thing: but that it should be holy and without blemish.
+
+[martyrology-announcement]
+# SOURCE: Roman Martyrology (1916), January-June, p. 46; announcement line
+# Read at Prime the day before the calendar keeps the vigil, in the first place after the date.
+The vigil of St. John the Baptist.
