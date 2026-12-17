@@ -42,7 +42,7 @@ pub fn collect_uses_proper_name(feast: &calendar::Feast, texts: &crate::texts::O
 }
 
 /// The `Type` values the engine recognises; others silently become rubrics.
-const VALID_ELEMENT_TYPES: [&str; 37] = [
+const VALID_ELEMENT_TYPES: [&str; 38] = [
     "officiant-greeting",
     "officiant-confession",
     "officiant-opening",
@@ -65,6 +65,7 @@ const VALID_ELEMENT_TYPES: [&str; 37] = [
     "collect",
     "blessing",
     "marian",
+    "marian-rubric",
     "proper-antiphon",
     "proper-opening-acclamation",
     "proper-collect",
