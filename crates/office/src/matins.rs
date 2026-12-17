@@ -1037,11 +1037,30 @@ pub(crate) fn resolve_matins_slot(day: &Day, slot: &str, t: &OfficeTexts) -> (St
 }
 
 fn resolve_ordinary_slot(day: &Day, slot: &str, t: &OfficeTexts) -> (String, String) {
+    // Vigils of Apostles read their own homily or the Common, with
+    // responsories from the season (Breviary pp. 32*–33*, 1034–1035).
+    let apostle_vigil_lesson = matches!(slot, "lesson-i" | "lesson-ii" | "lesson-iii")
+        && day.celebration.as_deref().is_some_and(|c| {
+            c.is_vigil
+                && matches!(
+                    c.vigil_of.as_deref(),
+                    Some(
+                        "st-andrew"
+                            | "st-matthias"
+                            | "st-james-greater"
+                            | "st-bartholomew"
+                            | "st-matthew"
+                            | "ss-simon-jude"
+                            | "st-thomas-apostle"
+                    )
+                )
+        });
     // In August–November, per-annum Sundays and ordinary ferias take their Nocturn II
     // sermons and responsories from the governing historia week before the Sunday's
     // Nocturn III proper (or the Trinity/Kings seasonal default).
-    if (crate::proper::is_per_annum_sunday(day.celebration.as_deref())
-        || (is_temporal_or_octave_day(day) && day.within_octave_of.is_none()))
+    if !apostle_vigil_lesson
+        && (crate::proper::is_per_annum_sunday(day.celebration.as_deref())
+            || (is_temporal_or_octave_day(day) && day.within_octave_of.is_none()))
         && let Some(id) = crate::seasonal::historia_week_id(day.date)
     {
         let prefix = format!("proper/historia-{id}/");
@@ -1065,21 +1084,7 @@ fn resolve_ordinary_slot(day: &Day, slot: &str, t: &OfficeTexts) -> (String, Str
     if let Some(c) = day.celebration.as_deref()
         && !crate::proper::is_synthesized_feria(c)
     {
-        if c.is_vigil
-            && matches!(
-                c.vigil_of.as_deref(),
-                Some(
-                    "st-andrew"
-                        | "st-matthias"
-                        | "st-james-greater"
-                        | "st-bartholomew"
-                        | "st-matthew"
-                        | "ss-simon-jude"
-                        | "st-thomas-apostle"
-                )
-            )
-            && matches!(slot, "lesson-i" | "lesson-ii" | "lesson-iii")
-        {
+        if apostle_vigil_lesson {
             let key = format!("commons/vigil-apostles/{slot}");
             let text = t.get(&key);
             if !text.is_empty() {
@@ -2119,22 +2124,27 @@ const BVM_BLESSINGS: [&str; 3] = [
 ///   lesson is the feast's, take x, the feast's xi ("May he (or she or they) whose Feast…") and
 ///   xii.
 fn three_lesson_blessings(day: &Day, t: &OfficeTexts) -> [&'static str; 3] {
-    if let Some(c) = day.celebration.as_deref() {
-        let homily = crate::lectionary::is_weekday_nativity_sunday(day)
-            || (day.season == Season::Epiphany && traits::is_anticipated_sunday(c))
-            || traits::is_vigil(c)
-            || traits::is_ember_day(c)
-            || traits::is_rogation_day(c)
-            // Holy Tuesday and Wednesday read Jeremiah with the weekday blessings (pp. 393–396).
-            || (c.is_category(Category::Feria)
-                && matches!(day.season, Season::Lent | Season::Passiontide)
-                && crate::lectionary::GospelCitation::of_text(&resolve_matins_slot(day, "lesson-i", t).0).is_some())
-            || (traits::is_day_within_octave(c)
-                && c.is_category(Category::Lord)
-                && !matches!(c.octave_class, OctaveClass::Common | OctaveClass::Simple));
-        if homily {
-            return ["ordinary/matins/blessing-9", "ordinary/matins/blessing-11", "ordinary/matins/blessing-12"];
-        }
+    // A suppressed vigil can leave a Lenten feria without a named celebration.
+    // Holy Tuesday and Wednesday read Jeremiah instead of a homily (pp. 393–396).
+    let celebration = day.celebration.as_deref();
+    let lenten_feria =
+        matches!(day.season, Season::Lent | Season::Passiontide) && celebration.is_none_or(|c| c.is_category(Category::Feria));
+    let homily = (lenten_feria || celebration.is_some_and(traits::is_vigil))
+        && crate::lectionary::GospelCitation::of_text(&resolve_matins_slot(day, "lesson-i", t).0).is_some();
+    if homily
+        || crate::lectionary::is_weekday_nativity_sunday(day)
+        || celebration.is_some_and(|c| {
+            (day.season == Season::Epiphany && traits::is_anticipated_sunday(c))
+                || traits::is_ember_day(c)
+                || traits::is_rogation_day(c)
+                || (traits::is_day_within_octave(c)
+                    && c.is_category(Category::Lord)
+                    && !matches!(c.octave_class, OctaveClass::Common | OctaveClass::Simple))
+        })
+    {
+        return ["ordinary/matins/blessing-9", "ordinary/matins/blessing-11", "ordinary/matins/blessing-12"];
+    }
+    if let Some(c) = celebration {
         if traits::is_saturday_bvm(c) {
             return BVM_BLESSINGS;
         }
