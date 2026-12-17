@@ -109,6 +109,12 @@ object Widgets {
         }
     }
 
+    /** Runs [refresh] on the serialized [worker] and waits for it (for headless broadcasts holding goAsync()). */
+    fun refreshSync(context: Context) {
+        val app = context.applicationContext
+        runCatching { worker.submit { runCatching { refresh(app) } }.get() }
+    }
+
     fun refresh(context: Context, now: LocalDateTime = LocalDateTime.now()) {
         val manager = AppWidgetManager.getInstance(context) ?: return
         val ids = manager.getAppWidgetIds(ComponentName(context, OfficeWidget::class.java))
@@ -302,7 +308,7 @@ object Widgets {
         }
         // Clamp system font scaling so accessibility text stays legible without clipping lines or
         // pushing kept crosses and chevrons off fixed-height widget footprints.
-        val rawFontScale = context.resources.configuration.fontScale
+        val rawFontScale = context.resources.configuration.fontScale.takeIf { it.isFinite() && it > 0f } ?: 1f
         val textScale = if (shape == WidgetShape.LEAF_4X2) rawFontScale.coerceIn(0.85f, 1.24f) else rawFontScale.coerceIn(0.85f, 1.10f)
 
         return RemoteViews(context.packageName, layout).apply {
@@ -333,7 +339,7 @@ object Widgets {
             when (shape) {
                 WidgetShape.LEAF_4X2 -> bind4x2(data, textScale, mutedSpanInk)
                 WidgetShape.COMPACT_2X2 -> bind2x2(data, widthDp, textScale, mutedSpanInk)
-                WidgetShape.STRIP_4X1 -> bind4x1(data, widthDp, textScale, mutedSpanInk)
+                WidgetShape.STRIP_4X1 -> bind4x1(context, data, widthDp, textScale, mutedSpanInk)
             }
 
             // 3. Explicit Nave/Apse colors, or API 31+ night-aware seasonal ornament colors for Default.
@@ -430,7 +436,13 @@ object Widgets {
         )
     }
 
-    private fun RemoteViews.bind4x1(data: WidgetData, widthDp: Float, textScale: Float, mutedSpanInk: Int?) {
+    private fun RemoteViews.bind4x1(
+        context: Context,
+        data: WidgetData,
+        widthDp: Float,
+        textScale: Float,
+        mutedSpanInk: Int?,
+    ) {
         val narrow = widthDp < 220f
         setTextViewText(R.id.widget_feast, feastSpan(data))
         setDpSize(R.id.widget_feast, if (narrow) 12.4f else 13.6f, textScale)
@@ -471,6 +483,15 @@ object Widgets {
             textScale = textScale,
             showPeriod = !narrow,
         )
+
+        // Bound the strip hour TextView to the remaining width of the 35% pray column so even at
+        // minResizeWidth (140dp) with Compline kept and 200% fontScale, the kept cross never clips.
+        val density = context.resources.displayMetrics.density.takeIf { it.isFinite() && it > 0f } ?: 1f
+        val prayColDp = widthDp.coerceIn(110f, 560f) * (1f - WidgetLeaf.STRIP_DAY_SHARE)
+        val reservedDp = 10f + (if (narrow) 0f else 17.5f) + (if (data.prayed) 9f else 0f)
+        val maxLabelPx = ((prayColDp - reservedDp).coerceAtLeast(24f) * density).toInt()
+        setInt(R.id.widget_pray_label, "setMaxWidth", maxLabelPx)
+        setInt(R.id.widget_pray_kept, "setMaxWidth", maxLabelPx)
     }
 
     private fun RemoteViews.bindFooter(
@@ -691,10 +712,29 @@ object Widgets {
         add("Open today in Daily Office")
     }.joinToString(". ")
 
+    private val SPOKEN_DAYS = mapOf(
+        "Mon " to "Monday",
+        "Tue " to "Tuesday",
+        "Wed " to "Wednesday",
+        "Thu " to "Thursday",
+        "Fri " to "Friday",
+        "Sat " to "Saturday",
+        "Sun " to "Sunday",
+    )
+
+    private fun spokenNextNote(note: String): String {
+        val sep = note.indexOf(" · ")
+        if (sep < 0) return note
+        val hour = note.substring(0, sep)
+        val tail = note.substring(sep + 3)
+        val day = SPOKEN_DAYS.entries.firstOrNull { tail.startsWith(it.key) }
+        return if (day != null) "$hour on ${day.value} at ${tail.removePrefix(day.key)}" else "$hour at $tail"
+    }
+
     internal fun prayDescription(data: WidgetData): String = if (data.prayed) {
         buildList {
             add("${data.hourName} kept")
-            if (data.nextNote.isNotEmpty()) add(data.nextNote.replace(" · ", " at "))
+            if (data.nextNote.isNotEmpty()) add(spokenNextNote(data.nextNote))
             add("Open ${data.hourName}")
         }.joinToString(". ")
     } else {

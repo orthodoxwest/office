@@ -406,6 +406,13 @@ class WidgetTest {
         val prayCol4x1 = v4x1.findViewById<View>(R.id.widget_pray)
         assertTrue("4×1 pray label should clamp to 1.10× max, got ${prayDp4x1}dp", prayDp4x1 <= 14.5f)
         assertTrue("4×1 kept cross must not be clipped on right (${cross4x1.right} <= ${prayCol4x1.width})", cross4x1.right <= prayCol4x1.width)
+
+        // Minimum-width 2×1 (140×64dp) with longest hour name ("Compline") kept at 200% font scale.
+        val (_, v2x1Kept) = renderWidget(dec25, ThemeChoice.APSE, "widget-2x1-kept-font200", 140, 64, ctx = largeCtx)
+        val cross2x1 = v2x1Kept.findViewById<ImageView>(R.id.widget_kept_cross)
+        val prayCol2x1 = v2x1Kept.findViewById<View>(R.id.widget_pray)
+        assertTrue("140×64 kept cross must remain laid out (${cross2x1.width} > 0)", cross2x1.width > 0)
+        assertTrue("140×64 kept cross must not be clipped on right (${cross2x1.right} <= ${prayCol2x1.width})", cross2x1.right <= prayCol2x1.width)
     }
 
     @Test
@@ -495,6 +502,11 @@ class WidgetTest {
         assertTrue("expected natural phrasing, got: $spokenPray", spokenPray.contains("Prime at 7:00 AM"))
         assertFalse(spokenPray.contains("·"))
 
+        val keptWeekday = dec25.copy(prayed = true, nextNote = "Vespers · Sun 6:00 PM")
+        val spokenWeekday = Widgets.prayDescription(keptWeekday)
+        assertTrue("expected full weekday phrasing, got: $spokenWeekday", spokenWeekday.contains("Vespers on Sunday at 6:00 PM"))
+        assertFalse(spokenWeekday.contains("·"))
+
         val plainWithSeason = dec25.copy(penitential = emptyList(), octaveNote = "", season = "Christmastide", commemorations = emptyList())
         assertTrue(Widgets.dayDescription(plainWithSeason).contains("Christmastide"))
     }
@@ -528,8 +540,8 @@ class WidgetTest {
         assertEquals(0, alarms.scheduledAlarms.size)
 
         val widgetId = shadowOf(AppWidgetManager.getInstance(app)).createWidget(OfficeWidget::class.java, R.layout.widget_leaf_4x2)
-        Widgets.worker.submit {}.get()
-        Widgets.refresh(app, LocalDateTime.of(2026, 3, 15, 13, 40))
+        // Synchronous refresh helper (used by ReminderReceiver before goAsync().finish()) completes before returning.
+        Widgets.refreshSync(app)
         // Never waking the phone for it.
         assertEquals(AlarmManager.RTC, alarms.scheduledAlarms.single().getType())
 

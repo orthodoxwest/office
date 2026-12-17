@@ -244,8 +244,8 @@ object WidgetLeaf {
         val crossLeft = wDp - 16f - crossSize
         val crossTop = 14f
         if (dark) {
-            val quietDay = data.commemorations.isEmpty() && data.feastName.length < 24 && data.feastAlias.isEmpty()
-            val textRight = if (quietDay) (wDp - 96f).coerceAtLeast(150f) else wDp - 44f
+            val quietDay = wDp >= 290f && data.commemorations.isEmpty() && data.feastName.length < 24 && data.feastAlias.isEmpty()
+            val textRight = if (quietDay) (wDp - 96f).coerceAtLeast(190f) else wDp - 44f
             val reserves = listOf(
                 RectF(0f, 0f, 24f, hDp),
                 RectF(22f, 24f, textRight, hDp - footH - 6f),
@@ -275,8 +275,11 @@ object WidgetLeaf {
         val crossLeft = wDp - 14f - crossSize
         val crossTop = 13f
         if (dark) {
-            val hasSub = data.commemorations.isNotEmpty() || data.penitential.isNotEmpty()
-            val textBottom = (if (hasSub) 90f else 72f).coerceAtMost(hDp - footH - 12f)
+            val textBottom = when {
+                data.commemorations.isNotEmpty() && data.penitential.isNotEmpty() -> 100f
+                data.commemorations.isNotEmpty() || data.penitential.isNotEmpty() -> 90f
+                else -> 72f
+            }.coerceAtMost(hDp - footH - 10f)
             val reserves = listOf(
                 RectF(0f, 0f, 20f, hDp),
                 RectF(18f, 10f, wDp, 32f),

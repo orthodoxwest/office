@@ -263,8 +263,9 @@ class ReminderReceiver : BroadcastReceiver() {
         Thread {
             try {
                 runCatching { ReminderScheduler.sync(app) }
-                // A clock or time-zone change, reboot or update moves the widget's hour too.
-                if (refreshWidget) Widgets.refreshAsync(app)
+                // A clock or time-zone change, reboot or update moves the widget's hour too; wait
+                // for the serialized refresh before pending?.finish() so Android cannot freeze us first.
+                if (refreshWidget) Widgets.refreshSync(app)
             } finally {
                 pending?.finish()
             }
