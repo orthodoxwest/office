@@ -341,7 +341,7 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
                 );
             }
             MatinsForm::ThreeLesson => {
-                let blessings = three_lesson_blessings(day, wd);
+                let blessings = three_lesson_blessings(day, t);
                 let n1_note = format!("[Preview TODO: Three lessons from {} not yet in corpus.]", scripture.book);
                 append_lessons_or_blessings(
                     &mut n1,
@@ -2112,20 +2112,23 @@ const BVM_BLESSINGS: [&str; 3] = [
 
 /// The blessings before the three lessons (St. Benedict Breviary pp. 32–33, 47, 56):
 /// - a feria reading three lessons of Scripture takes its weekday's set;
-/// - ferias in Lent and Passiontide, Ember days, Rogation Monday, Vigils, and the days within
-///   the privileged octaves of Our Lord, whose lessons are a homily, take ix, xi and xii;
+/// - Gospel homilies on ferias in Lent and Passiontide, Ember days, Rogation Monday,
+///   Vigils and the days within the privileged octaves of Our Lord take ix, xi and xii;
 /// - the Saturday Office of Our Lady has its own set (p. 121*);
 /// - a feast and the days within a common octave, whose third
 ///   lesson is the feast's, take x, the feast's xi ("May he (or she or they) whose Feast…") and
 ///   xii.
-fn three_lesson_blessings(day: &Day, wd: Weekday) -> [&'static str; 3] {
+fn three_lesson_blessings(day: &Day, t: &OfficeTexts) -> [&'static str; 3] {
     if let Some(c) = day.celebration.as_deref() {
         let homily = crate::lectionary::is_weekday_nativity_sunday(day)
             || (day.season == Season::Epiphany && traits::is_anticipated_sunday(c))
             || traits::is_vigil(c)
             || traits::is_ember_day(c)
             || traits::is_rogation_day(c)
-            || (c.is_category(Category::Feria) && matches!(day.season, Season::Lent | Season::Passiontide))
+            // Holy Tuesday and Wednesday read Jeremiah with the weekday blessings (pp. 393–396).
+            || (c.is_category(Category::Feria)
+                && matches!(day.season, Season::Lent | Season::Passiontide)
+                && crate::lectionary::GospelCitation::of_text(&resolve_matins_slot(day, "lesson-i", t).0).is_some())
             || (traits::is_day_within_octave(c)
                 && c.is_category(Category::Lord)
                 && !matches!(c.octave_class, OctaveClass::Common | OctaveClass::Simple));
@@ -2142,7 +2145,7 @@ fn three_lesson_blessings(day: &Day, wd: Weekday) -> [&'static str; 3] {
             return ["ordinary/matins/blessing-10", blessing_11_ref(day), "ordinary/matins/blessing-12"];
         }
     }
-    match wd {
+    match day.date.weekday() {
         Weekday::Monday | Weekday::Thursday | Weekday::Sunday => {
             ["ordinary/matins/blessing-1", "ordinary/matins/blessing-2", "ordinary/matins/blessing-3"]
         }

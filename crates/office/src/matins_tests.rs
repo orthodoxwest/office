@@ -708,9 +708,21 @@ fn three_lesson_blessings_follow_the_kind_of_office() {
     let b = |n: &[&str]| n.iter().map(|k| format!("ordinary/matins/blessing-{k}")).collect::<Vec<_>>();
     // A winter feria reading Scripture takes its weekday's set (Tuesday, Breviary p. 46).
     assert_eq!(blessings(11, 10), b(&["5", "6", "7"]));
-    // Lenten ferias and Ember days read a homily: ix, xi, xii (Breviary p. 32).
+    // A Gospel homily takes ix, xi, xii (Breviary p. 32).
     assert_eq!(blessings(2, 26), b(&["9", "11", "12"]));
     assert_eq!(blessings(3, 4), b(&["9", "11", "12"]));
+    // Holy Monday reads John and Augustine. Tuesday and Wednesday read Jeremiah
+    // with the weekday blessings (Breviary pp. 392–396).
+    for (day, citations, set) in [
+        (6, ["John 12:1-9", "", ""], ["9", "11", "12"]),
+        (7, ["Jer. 11:15-20", "Jer. 12:1-4", "Jer. 12:7-11"], ["5", "6", "7"]),
+        (8, ["Jer. 17:13-18", "Jer. 18:13-18", "Jer. 18:19-23"], ["10", "11", "12"]),
+    ] {
+        let hour = compose(Date::new(2026, 4, day), PrayerForm::Private).unwrap();
+        let lessons = kinds(&hour, ElementType::Lesson);
+        assert_eq!(lessons.iter().map(|e| e.incipit.as_str()).collect::<Vec<_>>(), citations);
+        assert_eq!(source_refs(&hour, ElementType::Blessing), b(&set), "April {day}");
+    }
     // A Double in winter: x, the feast's xi, xii (Breviary pp. 32–33).
     assert_eq!(blessings(1, 20), b(&["10", "11-saints", "12"]));
     // A woman saint's feast: "May she whose Feast…" (Breviary p. 33). St. Agnes, 2026-01-21.
@@ -2289,7 +2301,7 @@ fn benedict_blessing_11_vigil_commemoration_blessings_and_habakkuk_canticles() {
     vigil.is_vigil = true;
     saint_day.cal.commemorations.push(std::sync::Arc::new(vigil));
     assert_eq!(
-        super::three_lesson_blessings(&saint_day, saint_day.date.weekday()),
+        super::three_lesson_blessings(&saint_day, &engine().texts),
         ["ordinary/matins/blessing-9", "ordinary/matins/blessing-11-saint", "ordinary/matins/blessing-12"]
     );
 
