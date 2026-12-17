@@ -8,14 +8,18 @@ all CLI output, the rubric stays. The Triduum still suppresses the whole
 section. Readings follow civil dates regardless of feast transfers; nothing
 else in the calendar or other hours changes.
 
-The corpus covers the whole civil year except the held days below, read at
-Prime on the preceding day; try `/prime/2026-09-07` with the setting on. Terse
-early-layer notices with no later claim are kept without an exact chronology
-(proposed answer to #476, awaiting confirmation). May 29 (Eleutherius at Arce),
-July 5 (Philomena at San Severino) and July 29 (Seraphina at Mamia) stay held:
-the place is no ancient see or cannot be identified. December 8 and 15 stay
-held until their entries are added with the announcement wording ruled on
-December 16, 2026 (#477, 3b A). Held days keep the rubric.
+The corpus covers 362 of 365 dates in a common year and 363 of 366 in a
+leap year. Three dates remain on hold because the place is either unidentified
+or not an ancient see. They are May 29 (Eleutherius at Arce), July 5 (Philomena
+at San Severino) and July 29 (Seraphina at Mamia). Prime on the preceding
+day keeps the rubric. Terse early-layer notices with no later claim are kept
+without an exact chronology (proposed answer to #476, awaiting confirmation).
+
+At Prime on December 7 and 14, the December 8 and 15 entries announce
+“The Conception of the Blessed Virgin Mary” and its octave. Fr Jason's
+December 16, 2026 ruling on #477 (3b A) omits “Immaculate” and the sentence
+on the 1854 definition. All subsequent notices on both days are retained
+(1916 Roman Martyrology, Introduction and July–December, pp. 50, 52).
 
 At Prime on December 24, the December 25 entry opens with the full Christmas
 Proclamation, including the printed chronology (1916 Roman Martyrology,
@@ -47,8 +51,9 @@ counts Prime readers on days with a reading, by whether the setting showed it;
 see DEPLOYMENT.md, "Usage metrics".
 
 Tests cover next-day selection, year and leap-year rollover, civil time across
-DST, missing-text fallback, the Triduum, and (over 2026–2053) that Holy Name and
-every vigil are announced exactly on the days the calendar keeps them.
+DST, missing-text fallback, the Triduum, the Conception and its octave, and the
+Christmas Proclamation. They also check that Holy Name and every listed vigil
+are announced on the days the calendar keeps them across 2026–2053.
 
 ## Eligibility
 
@@ -88,5 +93,4 @@ dates and order; retained wording is not edited.
    becomes live when the setting is on; the corpus is curated, not filtered at
    runtime.
 
-A full year also needs any further moveable-feast announcements (checked
-against the current ordo) and the December 8 and 15 entries.
+Check any further moveable-feast announcements against the current ordo.
