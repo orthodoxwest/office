@@ -11,6 +11,7 @@ use crate::conclusion::apply_conclusion;
 use crate::concurrence::VespersOwner;
 use crate::day::Day;
 use crate::hourdef::{HourElement, HourSection, parse_hour_definition, uses_triduum_form};
+use crate::major::Scope;
 use crate::proper::{resolve_proper_collect_text, resolve_proper_text};
 use crate::psalmody::{DOXOLOGY_REF_PER_OFFICE, VESPERS_OF_THE_DEAD_LABEL, psalm_doxology_ref, says_psalm_doxology};
 use crate::texts::{OfficeTexts, load_texts};
@@ -81,6 +82,29 @@ impl Engine {
         moveable: &MoveableDates,
         options: &ComposeOptions,
     ) -> Result<OfficeHour, String> {
+        self.compose(hour_name, day, moveable, options, Scope::Full)
+    }
+
+    /// The ordo needs only the condition of the section carrying Prime's Preces.
+    pub(crate) fn prime_has_preces(&self, day: &Day, moveable: &MoveableDates) -> bool {
+        self.definitions["prime"]
+            .iter()
+            .any(|s| s.has_element_type(&["preces"]) && (s.condition.is_empty() || s.condition_holds(day, Some(moveable), &self.texts)))
+    }
+
+    pub(crate) fn ordo_hour(&self, name: &str, day: &Day, moveable: &MoveableDates) -> Option<crate::summary::HourSummary> {
+        let hour = self.compose(name, day, moveable, &ComposeOptions::default(), Scope::Ordo).ok()?;
+        Some(crate::summary::summarize_hour(&hour))
+    }
+
+    fn compose(
+        &self,
+        hour_name: &str,
+        day: &Day,
+        moveable: &MoveableDates,
+        options: &ComposeOptions,
+        scope: Scope,
+    ) -> Result<OfficeHour, String> {
         let form = options.form;
         if !COMPOSABLE_HOURS.contains(&hour_name) {
             return Err(format!("unknown hour: {hour_name}"));
@@ -94,8 +118,8 @@ impl Engine {
         let t = &self.texts;
         let composed = match hour_name {
             "matins" => Ok(matins::compose_matins(day, sections, t, Some(moveable))),
-            "lauds" => major::compose_major_hour(day, sections, t, Some(moveable), &major::MajorHourOptions::lauds()),
-            "vespers" => vespers::compose_vespers(day, sections, t, Some(moveable)),
+            "lauds" => major::compose_major_hour(day, sections, t, Some(moveable), &major::MajorHourOptions::lauds(), scope),
+            "vespers" => vespers::compose_vespers(day, sections, t, Some(moveable), scope),
             "prime" => Ok(prime::compose_prime(day, sections, t, Some(moveable), options.martyrology)),
             "compline" => Ok(compline::compose_compline(day, sections, t, Some(moveable))),
             "terce" => Ok(minor::compose_minor_hour("Terce", day, sections, t, Some(moveable))),
@@ -113,17 +137,22 @@ impl Engine {
             hour.decisions.push(Decision::new("context:office-form", "office-of-the-dead", "Diurnal pp. 81*–99*, three Nocturns"));
         }
         add_paschal_alleluias(&mut hour, day, hour_name);
-        crate::leader::apply_leader(&mut hour, form, t)?;
+        if scope == Scope::Full {
+            crate::leader::apply_leader(&mut hour, form, t)?;
+        }
         drop_empty_sections(&mut hour);
+        // The ordo compares the final collect key, including aliases.
         canonicalize_source_refs(&mut hour, t);
-        collapse_uniform_antiphons(&mut hour);
-        mark_psalm_doxologies(&mut hour);
-        crate::posture::mark_postures(&mut hour, day, hour_name, form);
-        let doubling = mark_announced_antiphons(&mut hour, day, hour_name);
-        crate::unrepeated::mark_unrepeated_openings(&mut hour);
-        crate::chant::attach_scores(&mut hour, t);
-        append_context_decisions(&mut hour, day, hour_name, moveable);
-        hour.decisions.push(doubling);
+        if scope == Scope::Full {
+            collapse_uniform_antiphons(&mut hour);
+            mark_psalm_doxologies(&mut hour);
+            crate::posture::mark_postures(&mut hour, day, hour_name, form);
+            let doubling = mark_announced_antiphons(&mut hour, day, hour_name);
+            crate::unrepeated::mark_unrepeated_openings(&mut hour);
+            crate::chant::attach_scores(&mut hour, t);
+            append_context_decisions(&mut hour, day, hour_name, moveable);
+            hour.decisions.push(doubling);
+        }
         // A missing corpus entry is a composition failure, never rendered text:
         // the 28-year golden digest then fails before a regression ships.
         if let Some(marker) = hour.sections.iter().flat_map(|s| &s.elements).find_map(|e| unresolved_marker(&e.text)) {

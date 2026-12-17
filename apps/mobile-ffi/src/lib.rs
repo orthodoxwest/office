@@ -258,8 +258,8 @@ impl OfficeCore {
         Ok(out)
     }
 
-    /// One month of the ordo, each day with its office digest. Composes three
-    /// hours a day, so call it off the main thread.
+    /// One month of the ordo, each day with its office digest. Compute the
+    /// month's digests off the main thread.
     pub fn ordo_month(&self, year: i32, month: i32) -> Result<OrdoMonthView, OfficeError> {
         if !(1..=12).contains(&month) {
             return Err(failed(format!("invalid month {month}")));

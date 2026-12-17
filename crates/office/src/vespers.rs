@@ -7,7 +7,7 @@ use liturgy::OfficeHour;
 use crate::concurrence::VespersOffice;
 use crate::day::{Day, Evening};
 use crate::hourdef::HourSection;
-use crate::major::{MajorHourOptions, compose_major_hour};
+use crate::major::{MajorHourOptions, Scope, compose_major_hour};
 use crate::psalmody::{VESPERS_OF_THE_DEAD_LABEL, dead_office_day, resolve_vespers_psalmody};
 use crate::texts::OfficeTexts;
 
@@ -25,14 +25,17 @@ pub fn compose_vespers(
     sections: &[HourSection],
     t: &OfficeTexts,
     moveable: Option<&MoveableDates>,
+    scope: Scope,
 ) -> Result<OfficeHour, String> {
-    resolve_vespers_psalmody(&vespers_psalmody_day(day), t)?;
-    let mut hour = compose_major_hour(day, sections, t, moveable, &vespers_options())?;
+    if scope == Scope::Full {
+        resolve_vespers_psalmody(&vespers_psalmody_day(day), t)?;
+    }
+    let mut hour = compose_major_hour(day, sections, t, moveable, &vespers_options(), scope)?;
     if day.celebration_is("holy-thursday") {
         hour.color = Some(Color::Violet); // 2026 ordo p. 53
     }
     if day.vespers.appended_office_of_the_dead() {
-        append_vespers_of_the_dead(&mut hour, day, sections, t, moveable)?;
+        append_vespers_of_the_dead(&mut hour, day, sections, t, moveable, scope)?;
     }
     Ok(hour)
 }
@@ -43,8 +46,9 @@ fn append_vespers_of_the_dead(
     sections: &[HourSection],
     t: &OfficeTexts,
     moveable: Option<&MoveableDates>,
+    scope: Scope,
 ) -> Result<(), String> {
-    let mut dead = compose_major_hour(&dead_office_day(day), sections, t, moveable, &vespers_options())?;
+    let mut dead = compose_major_hour(&dead_office_day(day), sections, t, moveable, &vespers_options(), scope)?;
     // Diurnal pp. 642–643; 2026 ordo, November 1: the prayers themselves
     // implement the immediate transition, without a second opening.
     if let Some(first) = dead.sections.iter_mut().find(|s| !s.elements.is_empty()) {
