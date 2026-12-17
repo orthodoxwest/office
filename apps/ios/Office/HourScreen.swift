@@ -212,6 +212,14 @@ private func sectionKeys(_ sections: [SectionView]) -> [String] {
     }
 }
 
+/// Include posture cues so a form change that reflows a line also changes its id.
+func hourBlockID(_ block: BlockView, section: String, counts: inout [String: Int]) -> String {
+    let make = "\(section)|\(block.kind)|\(block.marker)|\(block.runs.map(\.text).joined())"
+    let n = counts[make, default: 0]
+    counts[make] = n + 1
+    return "\(make)#\(n)"
+}
+
 /**
  * Where the reader was when the prayer form or the Martyrology changed, as the web's prayer form
  * notes it (leader.js): the office's rows then on screen, top-most first, each with the anchor
@@ -241,6 +249,36 @@ struct HourPlace: Codable {
     /// The prayed watch's reading then (`PrayedReading`); absent from a place kept before it was carried.
     var cursor: Double?
     var read: Double?
+    /// Locate the nearest line if the words change. Older places have only the row id.
+    var index: Int?
+
+    /// Hold the reader's place like officeHoldPlace in leader.js. Only an exact row keeps its
+    /// anchor. Try the same words, then the nearest line in the section or its closed heading.
+    func restoredRow(in ids: [String]) -> String? {
+        guard !ids.isEmpty else { return nil }
+        if ids.contains(row) { return row }
+        let section = row.hasPrefix("toggle ") ? String(row.dropFirst("toggle ".count)) : String(row.prefix { $0 != "|" })
+        let spots = ids.indices.filter { ids[$0].hasPrefix(section + "|") }
+        guard let first = spots.first else {
+            if ids.contains("toggle " + section) { return "toggle " + section }
+            return index.map { ids[min(max(0, $0), ids.count - 1)] }
+        }
+        // A block id is section|kind|marker|words#n. Words may themselves contain | or #.
+        func words(_ id: String) -> String {
+            let parts = id.split(separator: "|", maxSplits: 3, omittingEmptySubsequences: false)
+            guard parts.count == 4, let end = parts[3].lastIndex(of: "#") else { return "" }
+            return parts[3][..<end].split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
+        }
+        let said = words(row)
+        if !said.isEmpty, let suffix = row.lastIndex(of: "#"),
+           let n = Int(row[row.index(after: suffix)...]), n >= 0 {
+            let same = spots.filter { words(ids[$0]) == said }
+            if !same.isEmpty { return ids[same[min(n, same.count - 1)]] }
+        }
+        guard let index else { return ids[first] }
+        let i = max(0, index)
+        return ids[spots.min { abs($0 - i) < abs($1 - i) } ?? first]
+    }
 
     /// The reading the hour's prayed watch takes up again at the place.
     var reading: PrayedReading { PrayedReading(cursor: max(0, cursor ?? 0), read: max(0, read ?? 0)) }
@@ -452,7 +490,8 @@ struct HourScreen: View {
             }
             .onAppear {
                 onScreen = true
-                if let place = keptHere {
+                if let place = keptHere, let id = place.restoredRow(in: rows.map(\.id)) {
+                    let point = id == place.row ? UnitPoint(x: 0.5, y: place.anchor) : .top
                     placing = true
                     // The prayed watch takes up the reading where it was (watchPrayed keeps it for this page).
                     prayed.page = page
@@ -460,9 +499,9 @@ struct HourScreen: View {
                     prayed.done = false
                     // Once the rows are laid out, and again once those the first move brought in are.
                     DispatchQueue.main.async {
-                        scroll.scrollTo(place.row, anchor: UnitPoint(x: 0.5, y: place.anchor))
+                        scroll.scrollTo(id, anchor: point)
                         DispatchQueue.main.async {
-                            scroll.scrollTo(place.row, anchor: UnitPoint(x: 0.5, y: place.anchor))
+                            scroll.scrollTo(id, anchor: point)
                             placing = false
                             ScreenshotReady.mark(.hour(date, view.hour), in: model)
                         }
@@ -598,7 +637,10 @@ struct HourScreen: View {
     private func keep() {
         guard reading.ratio > 0, let mark = marks().first else { return forget() }
         let sofar = prayed.page == page ? prayed.reading : PrayedReading(cursor: 0, read: 0)
-        kept = HourPlace(page: page, row: mark.id, anchor: Double(mark.anchor.y), at: Date().timeIntervalSince1970, cursor: sofar.cursor, read: sofar.read).encoded
+        kept = HourPlace(
+            page: page, row: mark.id, anchor: Double(mark.anchor.y), at: Date().timeIntervalSince1970,
+            cursor: sofar.cursor, read: sofar.read, index: rows.firstIndex { $0.id == mark.id }
+        ).encoded
     }
 
     /// Lets this hour's place go.
@@ -657,10 +699,8 @@ struct HourScreen: View {
                 // office's own (the web's `.elements > .section-heading`), the Hymn's and the
                 // Chapter's included, but the page's first.
                 let part = (heading || block.kind == .commemorationHeading) && !section.collapsible
-                let make = "\(key)|\(block.kind)|\(block.marker)|\(block.runs.map(\.text).joined())"
-                let n = made[make, default: 0]
-                made[make] = n + 1
-                out.append(.block(BlockAt(section: i, block: j), block, id: "\(make)#\(n)", space: space, cross: part && !out.isEmpty))
+                let id = hourBlockID(block, section: key, counts: &made)
+                out.append(.block(BlockAt(section: i, block: j), block, id: id, space: space, cross: part && !out.isEmpty))
                 prev = block
             }
         }

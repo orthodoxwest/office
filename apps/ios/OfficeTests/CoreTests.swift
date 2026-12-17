@@ -731,6 +731,60 @@ final class PlaceTests: XCTestCase {
         XCTAssertEqual(endLeafOpens(bare: true, prayed: true), .paint)
     }
 
+    func testTheKeptRowTakesPrecedenceOverTheSameWordsAndTheOldIndex() {
+        let row = "Blessing#0|response|R.|Amen.#1"
+        let place = HourPlace(page: "2026-03-15 prime", row: row, anchor: 0.2, at: 1000, index: 0)
+        let ids = ["Blessing#0|response|R.|Amen.#0", "Blessing#0|prayer||Amen.#0", row]
+        XCTAssertEqual(place.restoredRow(in: ids), row)
+    }
+
+    func testTheNewPrayerFormStandsInAtTheSameOccurrenceWithinTheSection() {
+        let place = HourPlace(page: "2026-03-15 prime", row: "Collect#1|response|R.|And  with\nthy spirit.#1", anchor: 0.2, at: 1000)
+        let first = "Collect#1|prayer||And with thy spirit.#0"
+        let second = "Collect#1|prayer||And with thy spirit.#1"
+        let ids = ["Collect#0|prayer||And with thy spirit.#0", "Collect#1|heading||Collect#0", first, second]
+        XCTAssertEqual(place.restoredRow(in: ids), second)
+        XCTAssertEqual(place.restoredRow(in: Array(ids.dropLast())), first)
+    }
+
+    func testAPostureCueKeepsTheGloriaPatriOfTheSamePsalmAtSext() throws {
+        let core = try Office.core.get()
+        func psalmody(_ form: String) throws -> (ids: [String], gloria: Int) {
+            let view = try core.compose(hour: "sext", year: 2026, month: 1, day: 13, form: form)
+            let section = try XCTUnwrap(view.sections.first { $0.blocks.contains { $0.kind == .verse } })
+            let blocks = section.blocks
+            let gloria = try XCTUnwrap(blocks.indices.filter { blocks[$0].kind == .gloriaPatri }.dropFirst().first)
+            var counts: [String: Int] = [:]
+            return (blocks.map { hourBlockID($0, section: "\(section.label)#0", counts: &counts) }, gloria)
+        }
+        let before = try psalmody("private")
+        let after = try psalmody("priest")
+        let row = before.ids[before.gloria]
+        let replacement = after.ids[after.gloria]
+        XCTAssertFalse(row.contains("Bow."))
+        XCTAssertTrue(replacement.contains("Bow."))
+        let place = HourPlace(page: "2026-01-13 sext", row: row, anchor: 0.2, at: 1000, index: before.gloria)
+        XCTAssertEqual(place.restoredRow(in: after.ids), replacement)
+    }
+
+    func testAnOlderPlaceWithoutAnIndexUsesTheFirstLineOrClosedHeading() {
+        let place = HourPlace(page: "2026-03-15 prime", row: "Before#0|prayer||Old words#0", anchor: 0.2, at: 1000)
+        let heading = "toggle Before#0"
+        let first = "Before#0|rubric||New words#0"
+        let other = "After#0|prayer||Old words#0"
+        XCTAssertEqual(place.restoredRow(in: [other, heading, first]), first)
+        XCTAssertEqual(place.restoredRow(in: [other, heading]), heading)
+        XCTAssertNil(place.restoredRow(in: [other]))
+        XCTAssertNil(place.restoredRow(in: []))
+    }
+
+    func testAnOmittedSectionUsesTheNearestRemainingPosition() {
+        let place = HourPlace(page: "2026-03-15 prime", row: "#3|rubric||Martyrology#0", anchor: 0, at: 1000, index: 4)
+        let next = "toggle After#0"
+        XCTAssertEqual(HourPlace.decode(place.encoded)?.restoredRow(in: ["toggle Before#0", next]), next)
+        XCTAssertNil(place.restoredRow(in: []))
+    }
+
     /// The kept place carries the prayed watch's reading, so an hour reopened mid-psalm can still
     /// earn its mark; a place kept before the reading was carried begins the reading again.
     func testTheKeptPlaceCarriesTheReading() {
