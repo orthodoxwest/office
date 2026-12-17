@@ -156,6 +156,14 @@ class UploadTracksTest(unittest.TestCase):
 
 
 class AutoTest(unittest.TestCase):
+    def test_a_day_on_closed_testing_then_all_users_with_the_notes_since_production(self):
+        release = run(["auto"], COMPLETED_100, testing=tested(120, 24))
+        self.assertEqual(release, {"versionCodes": ["120"], "status": "completed",
+                                   "releaseNotes": notes("c100", "c120")})
+        # Production's completed build is handed to the tag step, not the release just sent for review.
+        self.assertEqual(OUTPUTS, [("live", "100")])
+        self.assertEqual(HELD, [])
+
     def test_a_day_on_closed_testing_then_a_fifth_with_the_notes_since_production(self):
         release = run(["auto", "--rollout", "0.2"], COMPLETED_100, testing=tested(120, 24))
         self.assertEqual(release, {"versionCodes": ["120"], "status": "inProgress", "userFraction": 0.2,

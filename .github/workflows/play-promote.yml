@@ -5,15 +5,15 @@ name: Promote to production
 # build back so Play's API can still promote it once it is 24 hours old even if newer merges have
 # replaced Closed testing (scripts/play-promote.py, apps/android/README.md "Promoting to production").
 #
-# Daily: a staged rollout this workflow started two days before (--stage-hours 40, with slack for
-# GitHub's late scheduled starts) is finished (all users); otherwise the newest build on Closed
-# testing or held on Internal testing that is newer than production's and has been on Closed testing
-# at least 24 hours goes to 20% of users. Then (unless production is halted), Internal testing's
-# hold is refreshed from Closed testing whenever nothing newer than production is held, or Closed
-# testing's build is already 24 hours old and newer than the held one. Google's review of each
-# release comes out of those stages. A rollout halted, or started, in Play Console stops the
-# promotions until it is finished, resumed or replaced. Scheduled runs use the `play-auto`
-# environment, with no reviewer.
+# Daily: if a staged rollout started by this workflow (e.g. a manual run below 1) has run at
+# least 40 hours (--stage-hours 40, with slack for GitHub's late scheduled starts), it is
+# finished (all users); otherwise the newest build on Closed testing or held on Internal testing
+# that is newer than production's and has been on Closed testing at least 24 hours goes straight
+# to all users (--rollout 1). Then (unless production is halted), Internal testing's hold is
+# refreshed from Closed testing whenever nothing newer than production is held, or Closed
+# testing's build is already 24 hours old and newer than the held one. A rollout halted, or
+# started, in Play Console stops the promotions until it is finished, resumed or replaced.
+# Scheduled runs use the `play-auto` environment, with no reviewer.
 #
 # A manual run releases a build now (Closed testing's newest unless a version code is given) to
 # the share of users asked for; it uses the `play` environment, which has a required reviewer.
@@ -84,9 +84,9 @@ jobs:
             exit 0
           fi
           if [ "$EVENT" = schedule ]; then
-            # At least 24 hours on Closed testing; 40 hours on a 2-day staged rollout leaves slack
-            # for GitHub starting scheduled runs several hours late.
-            set -- auto --min-age 24 --rollout 0.2 --stage-hours 40
+            # At least 24 hours on Closed testing, then straight to all users. --stage-hours 40
+            # still finishes any workflow-started staged rollout (such as a manual run below 1).
+            set -- auto --min-age 24 --rollout 1 --stage-hours 40
           else
             set -- manual --rollout "${ROLLOUT:-1}"
             if [ -n "$VERSION_CODE" ]; then set -- "$@" --version-code "$VERSION_CODE"; fi

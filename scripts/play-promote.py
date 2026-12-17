@@ -15,7 +15,7 @@ hours even when newer merges have replaced Closed testing.
                  --stage-hours ago, finish it (all users); while it is younger, wait. Otherwise,
                  pick the newest build on Closed testing or held on Internal testing that is newer
                  than production's and has been on Closed testing at least --min-age hours, and
-                 release it to --rollout of users. A halted rollout, or a staged one started
+                 release it to --rollout of users (default 1, all users). A halted rollout, or a staged one started
                  elsewhere, is left alone, and nothing newer goes out until it is finished, resumed
                  or replaced in Play Console. Then (unless production is halted), if Closed testing
                  has a build newer than production and either Internal testing holds nothing newer
@@ -331,7 +331,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("mode", choices=["auto", "manual", "upload-tracks"])
     ap.add_argument("--min-age", type=float, default=24.0, help="hours a build is on Closed testing before production gets it (auto)")
-    ap.add_argument("--rollout", type=float, default=0.2, help="share of users for a new release, above 0 and at most 1")
+    ap.add_argument("--rollout", type=float, default=1.0, help="share of users for a new release, above 0 and at most 1")
     ap.add_argument("--stage-hours", type=float, default=40.0, help="hours a staged rollout runs before it is finished (auto)")
     ap.add_argument("--version-code", type=int, default=0, help="the build to release (manual; default Closed testing's newest) or upload (upload-tracks)")
     ap.add_argument("--notes", default="", help="What's new (manual); empty uses the notes in release-notes/ since production's last completed build")
