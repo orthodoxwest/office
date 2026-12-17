@@ -1071,7 +1071,7 @@ function plainClickOpensHere(e, link) {
   // Martyrology at Prime: Off (the default) / On. The same contract as the
   // text size: localStorage only, so every reader's Prime page (and its
   // offline copy) is the same; the pre-paint script in layout.html sets
-  // data-martyrology, and style.css shows the rubric or the reading.
+  // data-martyrology, and style.css shows or hides the reading.
   var MARTYROLOGY_KEY = "office-martyrology";
 
   var paintMartyrologyChoice = function (choice) {

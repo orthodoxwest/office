@@ -16815,9 +16815,8 @@ body.page-home::before {
   .usage-wide { display: table-cell; }
 }
 
-/* Prime carries the Martyrology section twice, as the rubric and as the
-   reading; the reader's setting (off by default) shows one, before first
-   paint, as the prayer forms are chosen. */
+/* The reader’s setting shows or hides the Martyrology at Prime before
+   first paint. The reading is off by default. */
 :root:not([data-martyrology="on"]) [data-martyrology-variant="on"],
 :root[data-martyrology="on"] [data-martyrology-variant="off"] { display: none !important; }
 

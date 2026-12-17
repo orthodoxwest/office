@@ -223,18 +223,16 @@ impl Pages {
     ) -> Result<String, String> {
         let mut sections = leader_sections(forms)?;
         if !martyrology.is_empty() {
-            let read = leader_sections(martyrology)?;
-            if read.len() != sections.len() {
+            // The reading adds one section before the prayers after Prime. Every
+            // other section must agree, so the setting changes only the reading.
+            let mut read = leader_sections(martyrology)?;
+            let at = sections.iter().zip(&read).take_while(|(a, b)| a == b).count();
+            if read.len() != sections.len() + 1 || read[at + 1..] != sections[at..] {
                 return Err("martyrology section mismatch".into());
             }
-            for (section, read) in sections.iter_mut().zip(read) {
-                if read.label != section.label || read.collapsible != section.collapsible || read.bare != section.bare {
-                    return Err("martyrology section mismatch".into());
-                }
-                if read.html != section.html {
-                    section.martyrology_html = read.html;
-                }
-            }
+            let mut reading = read.remove(at);
+            reading.martyrology_html = std::mem::take(&mut reading.html);
+            sections.insert(at, reading);
         }
         data.leader_sections = sections;
         self.render("hour.html", data)

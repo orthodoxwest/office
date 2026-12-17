@@ -676,7 +676,7 @@ fn christmas_eve_prime_reads_the_proclamation_only_with_martyrology_enabled() {
 
         let plain = engine().compose_hour("prime", eve, &moveable, PrayerForm::Private).unwrap();
         assert!(!crate::prime::reads_martyrology(&plain));
-        assert!(plain.sections.iter().flat_map(|s| &s.elements).any(|e| e.source_ref == "ordinary/prime/martyrology-rubric"));
+        assert!(!plain.sections.iter().flat_map(|s| &s.elements).any(|e| e.source_ref == "ordinary/prime/martyrology-rubric"));
     }
 }
 

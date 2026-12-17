@@ -60,8 +60,8 @@ test("the Martyrology at Prime is a Settings choice, off by default, that holds 
     await page.goto(prime);
     await page.evaluate(() => navigator.serviceWorker.ready);
     await page.reload();
-    // Off by default: the rubric stands, and nothing is stored.
-    await expect(rubric).toBeVisible();
+    // Off by default, with no rubric pointing to a missing reading (#960).
+    await expect(rubric).toHaveCount(0);
     await expect(reading).toBeHidden();
     expect(await page.evaluate(() => localStorage.getItem("office-martyrology"))).toBeNull();
     for (const button of await page.locator('.martyrology-option[data-martyrology-choice="off"]').all()) {
@@ -70,7 +70,6 @@ test("the Martyrology at Prime is a Settings choice, off by default, that holds 
 
     await choosePreference(page, "On", ".martyrology-option");
     await expect(reading).toBeVisible();
-    await expect(rubric).toBeHidden();
     await expect(page.locator(".elements")).not.toContainText("Thomas of Villanova");
     // Remembered, and the same page serves both settings, offline too.
     await context.setOffline(true);
@@ -78,7 +77,7 @@ test("the Martyrology at Prime is a Settings choice, off by default, that holds 
     await expect(page.locator("html")).toHaveAttribute("data-martyrology", "on");
     await expect(reading).toBeVisible();
     await choosePreference(page, "Off", ".martyrology-option");
-    await expect(rubric).toBeVisible();
+    await expect(rubric).toHaveCount(0);
     await expect(reading).toBeHidden();
     expect(await page.evaluate(() => localStorage.getItem("office-martyrology"))).toBe("off");
   } finally {
