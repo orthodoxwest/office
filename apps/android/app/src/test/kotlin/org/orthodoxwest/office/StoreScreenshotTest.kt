@@ -63,7 +63,7 @@ class StoreScreenshotTest {
         val core = Office.core
         val home = (page as? Page.Home)?.let { core.home(it.date.toCivil(), today.toCivil(), clockHour) }
         val hour = (page as? Page.Hour)?.let {
-            core.compose(it.hour, it.date.year, it.date.monthValue, it.date.dayOfMonth, "private", false, chant)
+            core.compose(it.hour, it.date.year, it.date.monthValue, it.date.dayOfMonth, "private", "off", chant)
         }
         val ordo = (page as? Page.Ordo)?.let { core.ordoMonth(it.year, it.month) }
         val course = when (page) {

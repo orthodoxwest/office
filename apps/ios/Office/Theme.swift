@@ -276,6 +276,20 @@ enum ThemeChoice: String, CaseIterable, Identifiable {
     }
 }
 
+/// What follows Prime, using the web's stored values for Nothing, Martyrology and Chapter.
+enum AfterPrime: String, CaseIterable, Identifiable {
+    case off, martyrology = "on", chapter
+
+    var id: String { rawValue }
+    var label: String {
+        switch self {
+        case .off: return "Nothing"
+        case .martyrology: return "Martyrology"
+        case .chapter: return "Chapter"
+        }
+    }
+}
+
 /// The menu's Text row, scaling the whole page as the web scales its root (93%, 100%, 110%).
 enum TextSize: String, CaseIterable, Identifiable {
     case small, standard = "default", large

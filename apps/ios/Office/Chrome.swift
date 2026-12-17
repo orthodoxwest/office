@@ -4,7 +4,7 @@ import UIKit
 /// The reading measure's side gutter (`--page-gutter` on a phone).
 let gutter: CGFloat = 16
 
-/// The lines under the Martyrology and Chant rows, as the web's (`presentation`).
+/// The lines under the After Prime and Chant rows, as the web's (`presentation`).
 private let prefHints = preferenceHints()
 
 /// Wide screens keep the web's prayer measure (`.elements`, 38rem).
@@ -326,9 +326,9 @@ private struct InlineNav: View {
 
 /**
  * The site menu's panel: the Ordo, Reminders and About, the current page underlined in the
- * lining's terracotta; then the Theme, Text and Martyrology rows, muted, the current choice in the
+ * lining's terracotta; then the Theme, Text and After Prime rows, muted, the current choice in the
  * accent over the gilding's rule. `prefsOnly` is the wide header's Settings: the Theme, Text and
- * Martyrology rows alone. Its top edge is the painted line, which follows the season of the page shown.
+ * After Prime rows alone. Its top edge is the painted line, which follows the season of the page shown.
  */
 struct MenuPanel: View {
     var prefsOnly = false
@@ -376,18 +376,27 @@ struct MenuPanel: View {
                 }
             }
             .overlay(alignment: .top) { Hairline(color: p.surfaceEdge) }
-            preference("MARTYROLOGY", toggle: true) {
-                ForEach([false, true], id: \.self) { on in
-                    cell(on ? "ON" : "OFF", on == model.martyrology, .label(12, 0.06), spoken: "Martyrology at Prime \(on ? "on" : "off")") {
-                        guard on != model.martyrology else { return }
-                        chose()
-                        model.chooseMartyrology(on)
+            // What follows Prime: the row's name on a line of its own, and Nothing, Martyrology
+            // and Chapter across the whole row, as on the web (Martyrology is wider than a
+            // theme's cell). Its tracking is a little closer than the themes' for that word.
+            VStack(alignment: .leading, spacing: 0) {
+                Text("AFTER PRIME").type(.label(10.56, 0.08)).foregroundStyle(p.muted)
+                    .padding(.leading, m.px(5.6))
+                    .padding(.top, m.px(8.8))
+                    .accessibilityHidden(true)
+                HStack(spacing: 0) {
+                    ForEach(AfterPrime.allCases) { a in
+                        cell(a.label.uppercased(), a == model.afterPrime, .label(12, 0.02), spoken: "After Prime: \(a.label)") {
+                            guard a != model.afterPrime else { return }
+                            chose()
+                            model.chooseAfterPrime(a)
+                        }
                     }
                 }
             }
             .overlay(alignment: .top) { Hairline(color: p.surfaceEdge) }
             hint(Text(prefHints.martyrology))
-            // Chant, laid out as the Martyrology's row, once a hymn or Marian antiphon has a score.
+            // Chant, once a hymn or Marian antiphon has a score.
             if model.offersChant {
                 preference("CHANT", toggle: true) {
                     ForEach([false, true], id: \.self) { on in
@@ -502,7 +511,7 @@ struct MenuPanel: View {
             VStack(spacing: m.px(4)) {
                 if let theme { sign(theme) }
                 Text(label).type(style).foregroundStyle(current ? p.accent : p.muted)
-                    .lineLimit(1).minimumScaleFactor(0.65)
+                    .lineLimit(1).minimumScaleFactor(0.5)
             }
             .padding(.vertical, theme == nil ? 0 : m.px(7))
             .frame(maxWidth: .infinity, minHeight: 44)

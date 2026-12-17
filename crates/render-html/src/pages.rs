@@ -7,7 +7,7 @@ use minijinja::{AutoEscape, Environment};
 
 use crate::escape::url_start;
 use crate::html::{render_flowing_block, render_liturgical_block, render_section_heading_with_id, typeset};
-use crate::leader::leader_sections;
+use crate::leader::{LeaderSection, leader_sections};
 use crate::links::{home_link, nav_link};
 use crate::usage::UsageData;
 use crate::view::{
@@ -212,27 +212,18 @@ impl Pages {
 
     /// A composed hour. With leader forms, the forms' sections are aligned
     /// into one page.
-    /// `martyrology` is the same hour composed with the Martyrology read at Prime, or empty when
-    /// there is none to read: a section it changes carries both readings, and the reader's
-    /// setting shows one of them, so the page itself never depends on the setting.
+    /// At Prime the full composition carries the optional reading and Chapter
+    /// Office. The same page serves all three choices, including offline.
     pub fn hour(
         &self,
         data: &mut HourData,
         forms: &[(liturgy::PrayerForm, &liturgy::OfficeHour)],
-        martyrology: &[(liturgy::PrayerForm, &liturgy::OfficeHour)],
+        after_prime: &[(liturgy::PrayerForm, &liturgy::OfficeHour)],
     ) -> Result<String, String> {
         let mut sections = leader_sections(forms)?;
-        if !martyrology.is_empty() {
-            // The reading adds one section before the prayers after Prime. Every
-            // other section must agree, so the setting changes only the reading.
-            let mut read = leader_sections(martyrology)?;
-            let at = sections.iter().zip(&read).take_while(|(a, b)| a == b).count();
-            if read.len() != sections.len() + 1 || read[at + 1..] != sections[at..] {
-                return Err("martyrology section mismatch".into());
-            }
-            let mut reading = read.remove(at);
-            reading.martyrology_html = std::mem::take(&mut reading.html);
-            sections.insert(at, reading);
+        if !after_prime.is_empty() {
+            let full = leader_sections(after_prime)?;
+            after_prime_sections(&mut sections, full, after_prime[0].1)?;
         }
         data.leader_sections = sections;
         self.render("hour.html", data)
@@ -273,6 +264,44 @@ impl Pages {
     pub fn usage(&self, data: &UsageData) -> Result<String, String> {
         self.render("usage.html", data)
     }
+}
+
+/// The full office changes only the closing versicle and adds a contiguous
+/// run of sections. On All Souls only the reading is inserted, before the
+/// concluding versicle. Match the unchanged ends before wrapping the middle.
+fn after_prime_sections(base: &mut Vec<LeaderSection>, full: Vec<LeaderSection>, hour: &liturgy::OfficeHour) -> Result<(), String> {
+    let prefix = base.iter().zip(&full).take_while(|(a, b)| a == b).count();
+    let suffix = base[prefix..].iter().rev().zip(full[prefix..].iter().rev()).take_while(|(a, b)| a == b).count();
+    let mut start = prefix;
+    if prefix + suffix < base.len() {
+        let len = base.len();
+        let closing = &mut base[prefix];
+        if prefix + suffix + 1 != len || closing.label != "Blessing" || full.get(prefix).is_none_or(|s| s.label != closing.label) {
+            return Err("after-prime closing mismatch".into());
+        }
+        closing.html =
+            after_prime_variant(&closing.html, &["off", "on"], prefix) + &after_prime_variant(&full[prefix].html, &["chapter"], prefix);
+        start += 1;
+    }
+    for i in start..full.len() - suffix {
+        let mut section = full[i].clone();
+        let reading = hour.sections[i].elements.iter().any(|e| e.source_ref.starts_with("ordinary/martyrology/"));
+        let choices: &[&str] = if reading { &["on", "chapter"] } else { &["chapter"] };
+        let heading =
+            if section.label.is_empty() { String::new() } else { render_section_heading_with_id(&section.label, section.bare, None) };
+        section.label.clear();
+        section.html = after_prime_variant(&(heading + &section.html), choices, i);
+        base.insert(i, section);
+    }
+    Ok(())
+}
+
+/// One reading of a passage, for the After Prime choices that read it: the reader's choice
+/// (`data-martyrology` on the root) shows the variant whose choices name it. `passage` numbers
+/// the passage, so the page can tell a passage's other readings from a neighbouring passage's
+/// (the place kept across a change of setting goes to the same passage read another way).
+fn after_prime_variant(html: &str, choices: &[&str], passage: usize) -> String {
+    format!("<div data-martyrology-variant=\"{}\" data-martyrology-passage=\"{passage}\">{html}</div>", choices.join(" "))
 }
 
 // Template escaping and the undated brand link.

@@ -112,18 +112,22 @@ class PlaceTest {
 
     @Test
     fun theMartyrologyMovesThePrayersAfterPrimeWithoutLosingThem() {
-        val off = rows(Office.core.compose("prime", 2026, 9, 7, "private", false, false))
-        val on = rows(Office.core.compose("prime", 2026, 9, 7, "private", true, false))
+        val off = rows(Office.core.compose("prime", 2026, 9, 7, "private", "off", false))
+        val on = rows(Office.core.compose("prime", 2026, 9, 7, "private", "on", false))
+        val chapter = rows(Office.core.compose("prime", 2026, 9, 7, "private", "chapter", false))
         val after = off.keys.first { it.startsWith("toggle Prayers After") }
         assertTrue(on.keys.indexOf(after) > off.keys.indexOf(after))
         assertEquals(after to 40, restored(off, on, after))
         assertEquals(after to 40, restored(on, off, after))
+        assertTrue(chapter.keys.indexOf(after) > on.keys.indexOf(after))
+        assertEquals(after to 40, restored(on, chapter, after))
+        assertEquals(after to 40, restored(chapter, off, after))
     }
 
     @Test
     fun chantStandsInForTheSameStanzaAndBack() {
-        val said = rows(Office.core.compose("compline", 2026, 10, 7, "private", false, false))
-        val sung = rows(Office.core.compose("compline", 2026, 10, 7, "private", false, true))
+        val said = rows(Office.core.compose("compline", 2026, 10, 7, "private", "off", false))
+        val sung = rows(Office.core.compose("compline", 2026, 10, 7, "private", "off", true))
         val stanza = said.keys.first { "|STANZA|" in it && "To thee" in it }
         val score = sung.keys.first { "|SCORE|" in it && "To thee" in it }
         assertEquals(score to 0, restored(said, sung, stanza))

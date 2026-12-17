@@ -134,7 +134,7 @@ class MainActivity : ComponentActivity() {
                         LocalFirstLight provides if (vm.inFront && !crown.playing) {
                             remember(vm.entry, dark) { FirstLight(vm.entry) }
                         } else null,
-                        LocalMartyrology provides MartyrologyChoice(vm.martyrology) { on -> if (on != vm.martyrology) vm.chooseMartyrology(on) },
+                        LocalAfterPrime provides AfterPrimeChoice(vm.afterPrime) { a -> if (a != vm.afterPrime) vm.chooseAfterPrime(a) },
                         LocalChant provides ChantChoice(vm.offersChant, vm.chant) { on -> if (on != vm.chant) vm.chooseChant(on) },
                     ) {
                         OfficeApp(
