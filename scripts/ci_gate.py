@@ -12,8 +12,8 @@ A run that is still going counts by its jobs, less the --exclude-job ones: Andro
 own gate and preview release, which say nothing about whether the commit is sound, so the other
 publishers need not wait for them, nor stop when the release fails.
 
-A run cancelled because a newer push to master took its place (iOS cancels its master runs; CI
-and Android replace a queued one) is judged by the run that took its place: that commit holds
+A run cancelled because a newer push to master took its place (CI and iOS cancel running checks,
+Android replaces a queued run) is judged by the run that took its place: that commit holds
 this one, so its checks cover this one's. A run cancelled with nothing newer is red.
 
   --sha SHA          The commit (default: $GITHUB_SHA).
@@ -79,7 +79,7 @@ class Client:
     def later_runs(self, run):
         """Runs of run's workflow for pushes to master after it, oldest first."""
         file = workflow_file(run)
-        found = self.get(f"actions/workflows/{file}/runs?branch=master&event=push&per_page=30")["workflow_runs"]
+        found = self.get(f"actions/workflows/{file}/runs?branch=master&event=push&per_page=100")["workflow_runs"]
         return sorted((r for r in found if r["created_at"] > run["created_at"]), key=lambda r: r["created_at"])
 
 
@@ -110,14 +110,18 @@ def judge(client, run, exclude_jobs, depth=0):
     if run["status"] == "completed" and run["conclusion"] in PASSED:
         return "passed", run["conclusion"]
     if run["status"] == "completed" and run["conclusion"] == "cancelled":
-        newer = successor(client, run) if depth < 5 else None
+        newer = successor(client, run) if depth < 20 else None
         if newer is None:
             return "failed", "cancelled"
         state, what = judge(client, newer, exclude_jobs, depth + 1)
         return state, f"cancelled for {newer['head_sha'][:7]}, whose run is {what}  {newer['html_url']}"
     every = client.jobs(run["id"])
     jobs = [j for j in every if j["name"] not in exclude_jobs]
-    bad = [f"{j['name']} {j['conclusion']}" for j in jobs if j["status"] == "completed" and j["conclusion"] not in PASSED]
+    unsuccessful = [j for j in jobs if j["status"] == "completed" and j["conclusion"] not in PASSED]
+    # Jobs can show cancellation before the run does. Wait for its successor unless a check failed.
+    if run["status"] != "completed" and unsuccessful and all(j["conclusion"] == "cancelled" for j in unsuccessful):
+        return "running", "being cancelled"
+    bad = [f"{j['name']} {j['conclusion']}" for j in unsuccessful]
     if bad:
         return "failed", ", ".join(bad)
     # Judging by jobs needs an excluded job in the run: GitHub lists a job only once its

@@ -3,6 +3,7 @@
 publishing workflows' use of it."""
 
 import contextlib
+import datetime as dt
 import io
 import os
 import pathlib
@@ -80,6 +81,20 @@ class Verdict(unittest.TestCase):
         runs = GREEN[:2] + [run("Android", "android.yml", status="queued", id=3)]
         self.assertEqual(verdict(runs)[0], "waiting")
 
+    def test_cancellation_can_reach_jobs_before_the_run(self):
+        ci = run("CI", "ci.yml", status="in_progress")
+        jobs = {1: [job("Build"), job("UX", conclusion="cancelled"), job("Checks", status="in_progress")]}
+        self.assertEqual(ci_gate.judge(Stand([], jobs), ci, set()), ("running", "being cancelled"))
+        self.assertEqual(verdict([ci], jobs)[0], "waiting")
+
+    def test_a_real_failure_still_stops_a_run_being_cancelled(self):
+        ci = run("CI", "ci.yml", status="in_progress")
+        jobs = {1: [job("UX", conclusion="cancelled"), job("Checks", conclusion="failure")]}
+        state, reason = ci_gate.judge(Stand([], jobs), ci, set())
+        self.assertEqual(state, "failed")
+        self.assertIn("Checks failure", reason)
+        self.assertEqual(verdict([ci], jobs)[0], "red")
+
     def test_own_run_and_publishers_are_not_waited_on(self):
         runs = GREEN + [
             run("Publish to Play", "play.yml", status="in_progress", id=4),
@@ -137,6 +152,21 @@ class Superseded(unittest.TestCase):
         last = self.newer(id=21, created="2026-11-27T04:30:00Z")
         later = {2: [middle], 20: [last]}
         self.assertEqual(verdict(runs, later=later)[0], "green")
+
+    def test_master_push_chain_is_followed_for_at_most_twenty_replacements(self):
+        # Space pushes beyond the two-minute grace period so each run has just one successor.
+        def timestamp(index):
+            return (dt.datetime(2026, 11, 27, 4) + dt.timedelta(minutes=3 * index)).isoformat() + "Z"
+
+        for count, expected in [(8, "passed"), (20, "passed"), (21, "failed")]:
+            with self.subTest(cancellations=count):
+                runs = [run("CI", "ci.yml", id=i, sha=f"{i:040x}", created=timestamp(i), updated=timestamp(i + 1),
+                            conclusion="cancelled" if i < count else "success") for i in range(count + 1)]
+                client = ci_gate.Client("owner/repo", None)
+                with mock.patch.object(client, "get", return_value={"workflow_runs": runs[::-1]}) as get:
+                    self.assertEqual(ci_gate.judge(client, runs[0], set())[0], expected)
+                self.assertEqual(get.call_count, min(count, 20))
+                get.assert_called_with("actions/workflows/ci.yml/runs?branch=master&event=push&per_page=100")
 
     def test_cancelled_with_nothing_newer_is_red(self):
         self.assertEqual(verdict([GREEN[0], self.cancelled, GREEN[2]])[0], "red")
