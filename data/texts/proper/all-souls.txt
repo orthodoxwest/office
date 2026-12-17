@@ -361,3 +361,8 @@ V. Ah, that day, that day of anger, of calamity and misery; Ah, that great day, 
 R. When thou shalt come to judge the world by fire.
 V. Rest eternal grant unto them, O Lord, and let light perpetual shine upon them.
 R. Deliver me, O Lord, from death eternal in that day of trembling: when heaven and earth shall be shaken, when thou shalt come to judge the world by fire.
+
+[martyrology-announcement-on-day]
+# SOURCE: Monastic Diurnal.pdf, p. 653
+# Read at Prime on the day the calendar keeps All Souls, before the following day's date.
+On this day is made Commemoration of All the Faithful Departed, in which our common loving Mother the Church, having endeavoured to extol with due praises her children already rejoicing in heaven, now strives to assist, by earnest supplications to Christ her Lord and Spouse, those who still suffer in the pains of purgatory, that they may speedily attain unto the fellowship of the heavenly citizens.

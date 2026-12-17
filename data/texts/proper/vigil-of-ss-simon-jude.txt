@@ -17,3 +17,8 @@ What meaneth then, I am the true vine? Surely in adding the word, True, he could
 [lesson-iii]
 # SOURCE: St. Benedict Breviary.pdf, p. 1035 (Vigil of SS. Simon & Jude, Lesson iii)
 Yea, but he saith, I am the true Vine, to discriminate himself from that to which it is said: How art thou turned into bitterness, O strange vine! For how should that be the true vine, which, when One looked, that it should bring forth grapes, bore thorns? I, saith he, am the true vine, and my Father is the husbandman. Every branch in me that beareth not fruit he will take away: and every branch that beareth fruit, he will purge it, that it may bring forth more fruit.
+
+[martyrology-announcement]
+# SOURCE: Roman Martyrology (1916), Introduction and July-December, p. 38; announcement line
+# Read at Prime the day before the calendar keeps the vigil, in the first place after the date.
+The vigil of the holy apostles Simon and Jude.

@@ -363,3 +363,8 @@ And may we love thee and adore
 With all our hearts for evermore.
 
 Amen.
+
+[martyrology-announcement]
+# SOURCE: 2026 archdiocesan ordo, p. 26 (also 2021-2025): "Today, in the Martyrology reading at Prime, in the 1st place"
+# Read at Prime the day before, in the first place after the date.
+The Feast of the Most Holy Name of Jesus.

@@ -1,7 +1,7 @@
 //! Prime.
 
 use calendar::date::is_leap_year;
-use calendar::{Category, Date, MoveableDates, Season, Weekday};
+use calendar::{Category, Date, MoveableDates, Season};
 use liturgy::{ElementType, OfficeElement, OfficeHour, OfficeSection, PrayerForm};
 
 use crate::day::Day;
@@ -77,18 +77,27 @@ fn resolve_prime_martyrology(day: &Day, t: &OfficeTexts) -> Vec<OfficeElement> {
         source_refs: vec![key.to_string()],
         ..OfficeElement::new(kind, text)
     };
-    let mut elements = vec![sourced(
+    // All Souls precedes the date (Diurnal p. 653). The following day's
+    // announcements come first after the date, before its fixed notices.
+    let announcements = |feasts: &[calendar::FeastRef], key: &str| {
+        feasts
+            .iter()
+            .filter_map(|feast| {
+                crate::proper::feast_proper_ids(feast).into_iter().find_map(|id| {
+                    let reference = format!("proper/{id}/{key}");
+                    let text = t.get(&reference);
+                    (!text.is_empty()).then(|| sourced(ElementType::Reading, text.to_string(), &reference))
+                })
+            })
+            .collect::<Vec<_>>()
+    };
+    let mut elements = announcements(&day.kept, "martyrology-announcement-on-day");
+    elements.push(sourced(
         ElementType::Heading,
         format!("Martyrology for tomorrow, {} {}", MONTH_NAMES[next.month() as usize - 1], next.day()),
         &reference,
-    )];
-    // Announcements the AWRV keeps on this date come first.
-    for key in martyrology_announcement_keys(next) {
-        let announcement = t.get(&key);
-        if !announcement.is_empty() {
-            elements.push(sourced(ElementType::Reading, announcement.to_string(), &key));
-        }
-    }
+    ));
+    elements.extend(announcements(&day.tomorrow, "martyrology-announcement"));
     elements.extend([
         sourced(ElementType::Reading, text.to_string(), &reference),
         sourced(ElementType::Reading, conclusion.to_string(), CONCLUSION),
@@ -108,41 +117,6 @@ fn martyrology_entry_key(date: Date) -> String {
         (2, 25..=29) if is_leap_year(date.year()) => format!("ordinary/martyrology/02-{:02}", day - 1),
         _ => format!("ordinary/martyrology/{month:02}-{day:02}"),
     }
-}
-
-/// Moveable announcements and vigils read on `date`, in order. Holy Name
-/// follows the calendar's rule (the Sunday of January 2–5, else January 2);
-/// every ordo since 2021 has it read "in the 1st place". A vigil is read on
-/// the day the calendar keeps it: printed the day before its feast, moved to
-/// Saturday from Sunday (except the Epiphany's, which keeps January 5), and,
-/// for St Matthias in a leap year, to February 24 (1916 ed., p. 14).
-fn martyrology_announcement_keys(date: Date) -> Vec<String> {
-    let mut keys = Vec::new();
-    let jan2 = Date::new(date.year(), 1, 2);
-    let holy_name = (0..=3).map(|i| jan2.add_days(i)).find(|d| d.weekday() == Weekday::Sunday).unwrap_or(jan2);
-    if date == holy_name {
-        keys.push("ordinary/martyrology/holy-name".to_string());
-    }
-    // In a leap year the printed 23rd moves to the 24th, so nothing is read
-    // from it on the 23rd.
-    let printed_vigil = |d: Date| match (d.month(), d.day()) {
-        (2, 23) if is_leap_year(d.year()) => None,
-        (2, day @ 24..=29) if is_leap_year(d.year()) => Some(format!("ordinary/martyrology/vigil-02-{:02}", day - 1)),
-        (month, day) => Some(format!("ordinary/martyrology/vigil-{month:02}-{day:02}")),
-    };
-    const KEPT_ON_SUNDAY: [&str; 1] = ["ordinary/martyrology/vigil-01-05"];
-    if let Some(own) = printed_vigil(date)
-        && (date.weekday() != Weekday::Sunday || KEPT_ON_SUNDAY.contains(&own.as_str()))
-    {
-        keys.push(own);
-    }
-    if date.weekday() == Weekday::Saturday
-        && let Some(sunday) = printed_vigil(date.add_days(1))
-        && !KEPT_ON_SUNDAY.contains(&sunday.as_str())
-    {
-        keys.push(sunday);
-    }
-    keys
 }
 
 /// An hour titled `name` for the day's own office.

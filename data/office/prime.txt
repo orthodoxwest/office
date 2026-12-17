@@ -433,8 +433,9 @@ Ref = shared/formulas/faithful-departed
 # The rubric marks its place only: Prime reads tomorrow's entry here when the
 # reader turns the Martyrology on, and otherwise ends with May the souls of the
 # faithful, as the Diurnal's Prime does when the Capitular Office is not said (#960).
+# On All Souls the reading follows the Collect, before the concluding versicle (p. 653).
 [Martyrology]
-Condition = not-triduum,not-office-of-the-dead
+Condition = not-triduum
 Type = rubric
 Ref = ordinary/prime/martyrology-rubric
 

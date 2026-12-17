@@ -13,3 +13,8 @@ Multiply upon us thy heavenly grace, O Lord our God: and grant that by a holy pr
 [lesson-iii]
 # SOURCE: St. Benedict Breviary.pdf, p. 1039 (Vigil of All Saints, Lessons i–iii: Common of Many Martyrs)
 @use commons/martyrs/lesson-xi
+
+[martyrology-announcement]
+# SOURCE: Roman Martyrology (1916), Introduction and July-December, p. 39; announcement line
+# Read at Prime the day before the calendar keeps the vigil, in the first place after the date.
+The vigil of All Saints.

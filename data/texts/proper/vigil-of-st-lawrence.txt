@@ -13,3 +13,8 @@ Be favourable, O Lord, to our supplications: and by the intercession of blessed 
 [lesson-iii]
 # SOURCE: St. Benedict Breviary.pdf, p. 935 (Vigil of S. Lawrence, Lessons i–iii: Common of One Martyr)
 @use commons/martyr/lesson-xi
+
+[martyrology-announcement]
+# SOURCE: Roman Martyrology (1916), Introduction and July-December, p. 14; announcement line
+# Read at Prime the day before the calendar keeps the vigil, in the first place after the date.
+The vigil of St. Lawrence, martyr.
