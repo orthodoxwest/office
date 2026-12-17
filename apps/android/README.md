@@ -95,6 +95,24 @@ native text, not a restyling of it (`.claude/skills/web-ui-design/SKILL.md`):
   the web's hairline glyphs. They open the day they are tapped; Compline in the small hours is
   the day before's, as "Pray now" reckons it (`ShortcutsTest`).
 
+## Home-screen widget
+
+`OfficeWidget` presents today's liturgical day, fasting observances, commemorations, and the
+hour now as a quiet Diurnal Leaf (`WidgetLeaf.kt`, `Widgets.kt`), adapting to 4×2 (default),
+2×2, and 4×1 footprints and capped at two rows tall. It pairs a painted Nave plaster or Apse
+night-sky ground (carrying the Ordo left liturgical rail, consecration cross, hand-ruled
+terracotta divider, and soft light pool) with native `RemoteViews` text views and vector period
+ornaments so text stays crisp at screen DPI and respects system accessibility settings. Under
+the Default theme, day and night grounds and night-qualified resources follow the phone's light
+or dark mode without waking the app (with Android 12+ seasonal ornament tints); Nave or Apse
+overrides them. Once an hour is marked prayed, the footer settles to a quiet kept state with a
+gilt cross—naming the next hour (or next scheduled reminder time) on 4×2, while 2×2 and 4×1 keep
+just the hour name and gilt cross. Each refresh sets a non-waking alarm for the next change of
+hour or midnight (`Widgets.nextChange`); reboots, clock and time-zone changes, updates, theme and
+reminder changes, marking an hour prayed, and app visits refresh it too. On Android 15+, app
+visits publish a live preview for the widget picker. `WidgetTest` checks its text, memory budget,
+footprints, TalkBack descriptions, and refreshes, and renders it for review.
+
 ## Accessibility
 
 - **The office, spoken.** Each block of an hour is one stop for TalkBack, in words: ℣ and ℟

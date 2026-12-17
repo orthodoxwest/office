@@ -257,12 +257,17 @@ class ReminderReceiver : BroadcastReceiver() {
             if (!ReminderScheduler.due(context)) return
         }
         // Syncing reads the corpus the first time in a process; keep it off the main thread.
+        val app = context.applicationContext
+        val refreshWidget = intent.action != FIRE
         val pending = goAsync()
         Thread {
             try {
-                ReminderScheduler.sync(context)
+                runCatching { ReminderScheduler.sync(app) }
+                // A clock or time-zone change, reboot or update moves the widget's hour too; wait
+                // for the serialized refresh before pending?.finish() so Android cannot freeze us first.
+                if (refreshWidget) Widgets.refreshSync(app)
             } finally {
-                pending.finish()
+                pending?.finish()
             }
         }.start()
     }

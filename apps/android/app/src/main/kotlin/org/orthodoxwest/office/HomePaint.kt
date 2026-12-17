@@ -266,13 +266,16 @@ private val Fields by lazy {
 /** The ending tile's edge, dp: never scaled (`ornaments/sky-tile.svg`). */
 const val SkyTile = 384f
 
+/** The parsed stars of the sky tile (`ornaments/sky-tile.svg`), shared with the widget's Apse sky. */
+internal val SkyTileField: List<SkyStar> by lazy { parse(StarFields.TILE) }
+
 /**
  * The hour's ending by night (tools/genstars.py's tile): each star of the tile as a path in dp
  * from the tile's top left, with its leaf, and again across each edge it crosses, so the tile
  * repeats without a seam as the web's mask does.
  */
 val SkyTileStars: List<Pair<Float, Path>> by lazy {
-    parse(StarFields.TILE).flatMap { s ->
+    SkyTileField.flatMap { s ->
         val x = s.x * SkyTile
         val y = s.y * SkyTile
         buildList {

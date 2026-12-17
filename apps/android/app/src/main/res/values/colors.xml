@@ -5,4 +5,20 @@
     <color name="apse_page">#121C28</color>
     <color name="icon_ground">#121C28</color>
     <color name="icon_cross">#D8BC74</color>
+    <!-- The widget's night-aware text, vector ornament, hairline and preview tokens (Nave/Apse). -->
+    <color name="nave_edge">#1F6B3A1F</color>
+    <color name="apse_edge">#2ED8BC74</color>
+    <color name="widget_edge">#1F6B3A1F</color>
+    <color name="widget_surface">#F6EDDF</color>
+    <color name="widget_text">#241C17</color>
+    <color name="widget_comm">#3A2F28</color>
+    <color name="widget_titulus">#93412C</color>
+    <color name="widget_rubric">#8B1A1A</color>
+    <color name="widget_now">#93412C</color>
+    <color name="widget_muted">#6B5D54</color>
+    <color name="widget_gold">#9A7328</color>
+    <color name="widget_gold_soft">#BF9A7328</color>
+    <color name="widget_lining">#85A85A48</color>
+    <color name="widget_lining_solid">#A85A48</color>
+    <color name="widget_rail">#EBC9AC72</color>
 </resources>

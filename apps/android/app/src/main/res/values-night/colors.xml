@@ -1,4 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="page">#121C28</color>
+    <color name="widget_edge">#2ED8BC74</color>
+    <color name="widget_surface">#172231</color>
+    <color name="widget_text">#ECE5D4</color>
+    <color name="widget_comm">#D8D2C2</color>
+    <color name="widget_titulus">#D8BC74</color>
+    <color name="widget_rubric">#F0A39C</color>
+    <color name="widget_now">#E0A686</color>
+    <color name="widget_muted">#B0BAC4</color>
+    <color name="widget_gold">#D8BC74</color>
+    <color name="widget_gold_soft">#BFD8BC74</color>
+    <color name="widget_lining">#85CF8C6A</color>
+    <color name="widget_lining_solid">#CF8C6A</color>
+    <color name="widget_rail">#EBD8BC74</color>
 </resources>

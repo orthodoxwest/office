@@ -54,6 +54,7 @@ object Prayed {
         }
         prefs(context).edit().putStringSet(KEY, (kept + "$date/$hour").toSet()).apply()
         version++
+        Widgets.refreshAsync(context)
     }
 }
 

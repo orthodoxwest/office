@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Daily Office</string>
+    <string name="widget_description">Today\'s liturgical day, commemorations, and the hour to pray</string>
+    <!-- Fallback preview for Android 8–14 widget pickers before the live leaf renders. -->
+    <string name="widget_preview_date">WED · JAN 14</string>
+    <string name="widget_preview_feast">St Hilary, Bishop, Confessor &amp; Doctor</string>
+    <string name="widget_preview_comm">ALSO  St Felix of Nola, Priest &amp; Martyr</string>
+    <string name="widget_preview_pray">Pray Vespers</string>
+    <string name="widget_preview_gloss">· Evening prayer</string>
+    <string name="widget_chevron" translatable="false">›</string>
 </resources>

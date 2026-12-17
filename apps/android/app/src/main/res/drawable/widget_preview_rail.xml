@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Liturgical rail capsule for the Android 8–14 XML picker preview. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/widget_rail" />
+    <corners android:radius="2dp" />
+</shape>
