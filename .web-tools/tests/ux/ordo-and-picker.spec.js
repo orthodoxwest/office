@@ -190,8 +190,7 @@ test("the date picker is set in the room, not the platform", { tag: "@webkit" },
   await expect(grid.locator("[aria-current=date]")).toHaveCount(1);
   // Six weeks always, so paging months never moves what lies below.
   await expect(grid.locator("tbody tr")).toHaveCount(6);
-  // Measured once the disclosure has unfolded: WebKit, which cannot ease to auto, folds the
-  // picker's own box open (app.js, turnFold), so until it lands its height is partway.
+  // Wait for the fold to finish. The script fallback animates the picker's own box.
   const height = await picker.evaluate(async (node) => {
     await Promise.allSettled(node.closest("details").getAnimations({ subtree: true }).map((turn) => turn.finished));
     return node.getBoundingClientRect().height;
@@ -613,7 +612,7 @@ for (const width of [390, 800, 1280]) {
 for (const dpr of [1.25, 1.5, 3]) {
   for (const size of ["small", "large"]) {
     for (const width of [320, 850, 1280]) {
-      test(`a vigil's thread meets its rails at ${dpr}x, ${size} text, ${width}px`, async ({ browser }) => {
+      test(`a vigil's thread meets its rails at ${dpr}x, ${size} text, ${width}px`, { tag: dpr === 1.5 && size === "large" && width === 850 ? ["@webkit"] : [] }, async ({ browser }) => {
         const context = await browser.newContext({ deviceScaleFactor: dpr, viewport: { width, height: 360 } });
         await context.addInitScript((textSize) => localStorage.setItem("office-text-size", textSize), size);
         const page = await context.newPage();

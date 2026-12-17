@@ -1363,13 +1363,17 @@ test("the prayers before and after the Office keep the reader's choice for their
   await expect(after()).not.toHaveAttribute("open");
 });
 
-// Where the browser cannot ease a height to auto (WebKit), app.js turns the
+// Where the browser cannot ease a height to auto, app.js turns the
 // disclosures' fold in script. A disclosure folding shut is still [open]:
 // pressed again it opens, and that is the choice kept; the ordo's "Show
 // office details" is not undone by a day that was folding; the hour's date
 // in the header turns the picker on the fold too. Reduced motion cuts.
-test("disclosures folded in script turn back when pressed mid-fold", { tag: "@webkit" }, async ({ page, browserName }) => {
-  test.skip(browserName !== "webkit", "Chromium eases the fold in CSS (interpolate-size); the script's fold is for the other engines");
+test("disclosures folded in script turn back when pressed mid-fold", { tag: "@webkit" }, async ({ page }) => {
+  // Disable the feature in both the CSS guard and the script's feature test.
+  await page.route(/\/static\/(app\.js|style\.css)/, async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: (await response.text()).replaceAll("interpolate-size", "x-no-interpolate-size") });
+  });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   const ready = () => page.waitForFunction(() => document.documentElement.classList.contains("motion-ready"));
 
@@ -1415,6 +1419,46 @@ test("disclosures folded in script turn back when pressed mid-fold", { tag: "@we
   await page.locator("button.hour-meta-date").click();
   expect(await turning()).toBe(false);
   await expect(page.locator("#hour-date-nav")).toHaveAttribute("open");
+});
+
+test("native ::details-content folds reverse mid-opening and unfold gradually", { tag: "@webkit" }, async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await openDatedPage(page, `/sext/${testDate}`);
+  await page.waitForFunction(() => document.documentElement.classList.contains("motion-ready"));
+  const picker = page.locator("#hour-date-nav");
+  expect(await picker.evaluate((node) => typeof node.turnFold)).toBe("undefined");
+
+  // The native transition runs on a pseudo-element. Measure its effect on the page.
+  const fold = (reverse) => page.evaluate(async (reverse) => {
+    const button = document.querySelector("button.hour-meta-date");
+    const height = () => document.documentElement.scrollHeight;
+    const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+    const start = height();
+    const heights = [];
+    let atTurn;
+    const began = await frame();
+    button.click();
+    while (true) {
+      const elapsed = (await frame()) - began;
+      heights.push(height());
+      if (reverse && atTurn === undefined && elapsed >= 100) {
+        atTurn = height();
+        button.click();
+      }
+      if (elapsed >= 500) break;
+    }
+    return { start, atTurn, heights, end: height() };
+  }, reverse);
+
+  const reversed = await fold(true);
+  expect(reversed.atTurn).toBeGreaterThan(reversed.start);
+  expect(reversed.end).toBe(reversed.start);
+  await expect(picker).not.toHaveAttribute("open");
+  await expect(page.locator("button.hour-meta-date")).toHaveAttribute("aria-expanded", "false");
+
+  const opened = await fold(false);
+  await expect(picker).toHaveAttribute("open");
+  expect(opened.heights.some((h) => h > opened.start && h < opened.end)).toBe(true);
 });
 
 test("closing antiphons share one left edge whatever their length", async ({ page }) => {
