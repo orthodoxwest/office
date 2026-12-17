@@ -1648,7 +1648,7 @@ tr.day-color-rose > td:first-child::before { --day-color: #c4607a; }
   color: var(--text);
 }
 
-.home .octave-note {
+.home :is(.octave-note, .ordo-listing) {
   color: var(--muted);
   font-size: 0.9rem;
   font-style: italic;
@@ -4987,23 +4987,22 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
     display: flex;
     margin-left: 0;
   }
-  /* Under a bracketed line the disclosures start their own line. */
-  .day-monastic + .day-disclosures { margin-left: 0; }
+  /* Under a secondary heading the disclosures start their own line. */
+  :is(.day-monastic, .day-listing) + .day-disclosures { margin-left: 0; }
   .month-table td { padding: 0.5rem 0.45rem; }
 }
 @media (min-width: 701px) and (pointer: fine) {
   .day-disclosures summary { min-height: 0; }
 }
-/* The ordo's bracketed line for an observance kept by monastics and oblates
-   only: under the name, quiet like a commemoration, never read as the day. */
-.day-monastic {
+/* Secondary headings sit under the name, quiet like a commemoration. */
+.day-monastic, .day-listing {
   font-family: Georgia, "Times New Roman", "Ordo Cross", serif;
   font-size: 0.85rem;
   font-style: italic;
   line-height: 1.5;
   color: var(--muted);
 }
-.day-monastic p { margin: 0.15rem 0 0; }
+:is(.day-monastic, .day-listing) p { margin: 0.15rem 0 0; }
 .day-monastic abbr { font-style: normal; }
 .day-monastic-office { display: block; }
 .day-feast-name a.feast-link {
@@ -5232,11 +5231,11 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
     grid-column: 2 / -1;
     grid-row: 2;
   }
-  .day-monastic {
+  .day-monastic, .day-listing {
     grid-column: 2 / -1;
     grid-row: 2;
   }
-  .day-monastic + .day-disclosures { grid-row: 3; }
+  :is(.day-monastic, .day-listing) + .day-disclosures { grid-row: 3; }
   .day-disclosures summary { font-size: 0.75rem; }
   .day-office-digest { padding: 0.5rem; }
   .day-office-hour { display: block; }
@@ -12155,7 +12154,7 @@ body.rank-first-class .home-crown {
   }
 
   .page-home .home .commemorations,
-  .page-home .home .octave-note {
+  .page-home .home :is(.octave-note, .ordo-listing) {
     line-height: 1.2;
   }
 
@@ -13236,7 +13235,7 @@ html:where(:has(> body.page-hour))::before {
 
   /* The small words never fall under 12px on the glass, however small the
      niche (a short screen): each stands back from the zoom just enough. */
-  .page-home .home-hero :is(.home-date-weekday, .feast, .home-hour-link-name, .home-hour-link-note, .home-hour-group-label, .penitential-badge, .commemorations, .octave-note, .home-versicle, .home-frieze-text, .not-today-link, .home-season, .home-introduction, .home-date-nav > summary, .home-hour-soon-mark) {
+  .page-home .home-hero :is(.home-date-weekday, .feast, .home-hour-link-name, .home-hour-link-note, .home-hour-group-label, .penitential-badge, .commemorations, .octave-note, .ordo-listing, .home-versicle, .home-frieze-text, .not-today-link, .home-season, .home-introduction, .home-date-nav > summary, .home-hour-soon-mark) {
     zoom: max(1, calc(12 / (var(--niche-zoom) * var(--floor-px))));
   }
 
@@ -13249,7 +13248,7 @@ html:where(:has(> body.page-hour))::before {
     --floor-px: 18.56;
   }
 
-  .page-home .home-hero :is(.commemorations, .octave-note, .home-frieze-text) {
+  .page-home .home-hero :is(.commemorations, .octave-note, .ordo-listing, .home-frieze-text) {
     --floor-px: 16;
   }
 
@@ -13429,7 +13428,7 @@ html:where(:has(> body.page-hour))::before {
   }
 
   .page-home .home .commemorations,
-  .page-home .home .octave-note {
+  .page-home .home :is(.octave-note, .ordo-listing) {
     font-size: 1rem;
   }
 
@@ -13552,28 +13551,28 @@ html:where(:has(> body.page-hour))::before {
    with a fast, a commemoration or an octave) closes up its title, so the
    niche keeps its height. */
 @media (min-width: 701px) {
-  .page-home .home-hero:is(:has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden])):has(.commemorations, .octave-note, .penitential)) {
+  .page-home .home-hero:is(:has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden])):has(.commemorations, .octave-note, .ordo-listing, .penitential)) {
     --crown-top: 3.1rem;
     --crown-size: 2rem;
     --head-pad: 5.8rem;
   }
 
-  .page-home .home-hero:is(:has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden])):has(.commemorations, .octave-note, .penitential)) :is(.feast, .penitential, .not-today-notice) {
+  .page-home .home-hero:is(:has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden])):has(.commemorations, .octave-note, .ordo-listing, .penitential)) :is(.feast, .penitential, .not-today-notice) {
     margin-top: 0;
   }
 
-  .page-home .home-hero:is(:has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden])):has(.commemorations, .octave-note, .penitential)) .home-date-weekday {
+  .page-home .home-hero:is(:has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden])):has(.commemorations, .octave-note, .ordo-listing, .penitential)) .home-date-weekday {
     line-height: 1.4;
   }
 
-  .page-home .home-hero:is(:has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden])):has(.commemorations, .octave-note, .penitential)) .home-day-head {
+  .page-home .home-hero:is(:has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden])):has(.commemorations, .octave-note, .ordo-listing, .penitential)) .home-day-head {
     gap: 0;
     margin-bottom: 0.6rem;
   }
 }
 
 @media (min-width: 701px) and (min-height: 561px) {
-  .page-home .home-hero:has(.commemorations, .penitential, .octave-note) h1 {
+  .page-home .home-hero:has(.commemorations, .penitential, .octave-note, .ordo-listing) h1 {
     font-size: 1.95rem;
   }
 
@@ -13620,7 +13619,7 @@ html:where(:has(> body.page-hour))::before {
   }
 
   .page-home .home .commemorations,
-  .page-home .home .octave-note {
+  .page-home .home :is(.octave-note, .ordo-listing) {
     font-size: 1.04rem;
   }
 
@@ -13746,7 +13745,7 @@ html:where(:has(> body.page-hour))::before {
     --head-pad: 9rem;
   }
 
-  .page-home .home-hero:not(#x):is(:has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden])):has(.commemorations, .octave-note, .penitential)) {
+  .page-home .home-hero:not(#x):is(:has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden])):has(.commemorations, .octave-note, .ordo-listing, .penitential)) {
     --crown-top: 3.9rem;
     --head-pad: 7.4rem;
   }
@@ -13793,7 +13792,7 @@ html:where(:has(> body.page-hour))::before {
   }
 
   .page-home .home .commemorations,
-  .page-home .home .octave-note {
+  .page-home .home :is(.octave-note, .ordo-listing) {
     line-height: 1.26;
   }
 

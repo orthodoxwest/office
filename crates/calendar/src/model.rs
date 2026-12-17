@@ -515,6 +515,13 @@ pub struct CalendarDay {
 }
 
 impl CalendarDay {
+    /// Additional heading in the printed ordo, independent of the office kept.
+    /// Rogation Tuesday appears under both a feria (2026 p. 64) and a Double
+    /// (2024 p. 72). Its listing does not decide the Lauds question in #762.
+    pub fn ordo_listing(&self) -> Option<&'static str> {
+        (self.date == crate::computus::julian_easter(self.date.year()).add_days(37)).then_some("Rogation Tuesday (Comm)")
+    }
+
     /// The office owner's category is feria, including unnamed ferias.
     pub fn is_ferial(&self) -> bool {
         match &self.celebration {

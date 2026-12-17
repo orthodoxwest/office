@@ -348,6 +348,24 @@ test("without JavaScript the native date field still jumps", async ({ browser, b
   await context.close();
 });
 
+test("Rogation Tuesday is visible apart from office details on the month and day", async ({ page }) => {
+  for (const [date, width] of [["2026-05-19", 390], ["2035-06-05", 1280]]) {
+    await page.setViewportSize({ width, height: 844 });
+    await openDatedPage(page, "/calendar/" + date.slice(0, 7).replace("-", "/"));
+    const row = page.locator("#d-" + date);
+    const listing = row.locator(".day-listing");
+    await expect(listing).toBeVisible();
+    await expect(listing).toHaveText("Rogation Tuesday (Comm)");
+    await expect(listing.locator("a, [data-gloss]")).toHaveCount(0);
+    await row.getByText("Office details", { exact: true }).click();
+    await expect(row.locator(".day-office-digest")).toBeVisible();
+    await expect(listing).toBeVisible();
+    await openDatedPage(page, "/?date=" + date);
+    await expect(page.locator(".ordo-listing")).toBeVisible();
+    await expect(page.locator(".ordo-listing")).toHaveText("Rogation Tuesday (Comm)");
+  }
+});
+
 test("a day's commemorations open its office details, each named once", async ({ page }) => {
   // Holy Saturday keeps St Leo at no hour, so the details name him on a row of
   // the day's own; St Paul, kept at Lauds and Vespers on 18 January, is named

@@ -19,6 +19,37 @@ fn year(year: i32) -> (Vec<Day>, MoveableDates) {
     (cal.days.into_iter().zip(offices).map(|(c, o)| Day::new(c, o)).collect(), MoveableDates::compute(year))
 }
 
+/// The 2021 (p. 70) and 2026 (p. 64) ordos list Rogation Tuesday under a
+/// feria. In 2024 (June 11) and 2025 (May 27) they list it under a Double
+/// and also commemorate it at Lauds. The heading is independent of that decision.
+#[test]
+fn rogation_tuesday_is_listed_under_the_office_kept() {
+    for (date, owner) in [
+        ("2021-06-08", None),
+        ("2024-06-11", Some("st-barnabas")),
+        ("2025-05-27", Some("st-bede-venerable")),
+        ("2026-05-19", None),
+        ("2027-06-08", None),
+        ("2035-06-05", Some("st-boniface")),
+    ] {
+        let date = Date::parse(date).unwrap();
+        let (days, m) = year(date.year());
+        let day = &days[date.ordinal() as usize - 1];
+        assert_eq!(day.date, m.ascension.add_days(-2));
+        assert_eq!(day.celebration.as_ref().map(|f| f.id.as_str()), owner, "{date}");
+        let listings: Vec<_> = days.iter().filter_map(|d| d.ordo_listing().map(|s| (d.date, s))).collect();
+        assert_eq!(listings, [(date, "Rogation Tuesday (Comm)")]);
+        if owner.is_none() {
+            let expected = if date.year() == 2026 { vec!["St Pudentiana, Virgin"] } else { vec![] };
+            for form in PrayerForm::ALL {
+                let hour = engine().compose_hour("lauds", day, &m, form).unwrap();
+                let summary = crate::summary::summarize_hour(&hour);
+                assert_eq!(summary.comms.iter().map(|c| c.name.as_str()).collect::<Vec<_>>(), expected, "{date} {form:?}");
+            }
+        }
+    }
+}
+
 #[test]
 fn cited_composition_requirements() {
     let rules: serde_json::Value = serde_json::from_str(include_str!("../../../data/review/composition-requirements.json")).unwrap();

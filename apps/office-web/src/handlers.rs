@@ -180,6 +180,7 @@ pub fn build_month(days: &[Day], rails: &[Rail], engine: &Engine, moveable: &Mov
             fast: o.fast,
             abstinence: o.abstinence,
             commemoration_hrefs: d.commemorations.iter().map(|c| feast_href(feasts, &c.id, &c.name, d.date, &ordo_from(d.date))).collect(),
+            ordo_listing: d.ordo_listing().unwrap_or_default().into(),
             commemorations: o.commemorations,
             monastic: d
                 .monastic
@@ -472,6 +473,7 @@ impl Server {
             feast_name: feast_name.into(),
             feast_alias: feast_alias.into(),
             feast_href: day.celebration.as_ref().map(|c| feast_href(feasts, &c.id, &c.name, date, &slug)).unwrap_or_default(),
+            ordo_listing: day.ordo_listing().unwrap_or_default().into(),
             commemorations: day.commemorations.iter().map(|c| c.name.clone()).collect(),
             commemoration_hrefs: day.commemorations.iter().map(|c| feast_href(feasts, &c.id, &c.name, date, &slug)).collect(),
             from_feast,
@@ -1397,6 +1399,20 @@ mod tests {
         let closing = ordo(&format!("/calendar/{last}/12"));
         let previous = format!("Previous year, {}", last - 1);
         assert!(!closing.contains("Next month") && !closing.contains("Next year") && closing.contains(&previous));
+    }
+
+    #[test]
+    fn rogation_tuesday_is_a_separate_heading_on_the_month_and_day() {
+        for (date, owner) in [("2026-05-19", "Easter feria"), ("2035-06-05", "St Boniface")] {
+            let month = ordo(&format!("/calendar/{}/{}", &date[..4], &date[5..7]));
+            let row = month.split(&format!(r#"id="d-{date}""#)).nth(1).unwrap().split("</tr>").next().unwrap();
+            assert!(row.contains(owner), "{row}");
+            assert!(row.contains(r#"<div class="day-listing"><p>Rogation Tuesday (Comm)</p></div>"#));
+            assert_eq!(month.matches("Rogation Tuesday").count(), 1);
+            let (_, _, home) = get(&format!("/?date={date}"));
+            assert!(home.contains(owner));
+            assert!(home.contains(r#"<p class="ordo-listing">Rogation Tuesday (Comm)</p>"#));
+        }
     }
 
     /// An observance kept by monastics and oblates only is the ordo's bracketed line under the
