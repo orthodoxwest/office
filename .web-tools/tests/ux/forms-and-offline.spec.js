@@ -45,7 +45,7 @@ test("service worker does not cache the usage report", { tag: "@webkit" }, async
   await context.close();
 });
 
-test("the Martyrology at Prime is a Settings choice, off by default, that holds offline", async ({ browser, baseURL, browserName }) => {
+test("what follows Prime is a Settings choice, nothing by default, that holds offline", async ({ browser, baseURL, browserName }) => {
   test.skip(browserName === "webkit", "Playwright's WebKit fails any navigation once context.setOffline(true) is set, even one its service worker would answer; service-worker offline emulation works only in Chromium");
   const context = await browser.newContext({ serviceWorkers: "allow", baseURL });
   try {
@@ -68,33 +68,67 @@ test("the Martyrology at Prime is a Settings choice, off by default, that holds 
       await expect(button).toHaveAttribute("aria-pressed", "true");
     }
 
-    await choosePreference(page, "On", ".martyrology-option");
+    const chapter = page.getByRole("heading", { name: "Chapter Office", exact: true });
+    await expect(chapter).toBeHidden();
+
+    await choosePreference(page, "Martyrology", ".martyrology-option");
     await expect(reading).toBeVisible();
+    await expect(rubric).toHaveCount(0);
+    await expect(chapter).toBeHidden();
     await expect(page.locator(".elements")).not.toContainText("Thomas of Villanova");
-    // Remembered, and the same page serves both settings, offline too.
+    // Remembered, and the same page serves all three settings, offline too.
     await context.setOffline(true);
     await page.reload();
     await expect(page.locator("html")).toHaveAttribute("data-martyrology", "on");
     await expect(reading).toBeVisible();
-    await choosePreference(page, "Off", ".martyrology-option");
+    // The Chapter Office reads the Martyrology within it, and its Blessing ends
+    // with the faithful departed in place of Prime's own versicle.
+    await choosePreference(page, "Chapter", ".martyrology-option");
+    await expect(page.locator("html")).toHaveAttribute("data-martyrology", "chapter");
+    await expect(reading).toBeVisible();
+    await expect(chapter).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Short Lesson", exact: true })).toBeVisible();
+    await expect(page.locator(".elements").getByText("May the souls of the faithful, through the mercy of God, rest in peace.", { exact: true })).toBeHidden();
+    expect(await page.evaluate(() => localStorage.getItem("office-martyrology"))).toBe("chapter");
+    await choosePreference(page, "Nothing", ".martyrology-option");
     await expect(rubric).toHaveCount(0);
     await expect(reading).toBeHidden();
+    await expect(chapter).toBeHidden();
     expect(await page.evaluate(() => localStorage.getItem("office-martyrology"))).toBe("off");
   } finally {
     await context.close();
   }
 });
 
+test("After Prime on a held date keeps the closing or continues straight to Chapter", { tag: "@webkit" }, async ({ page }) => {
+  await page.goto("/prime/2026-05-28");
+  const closing = page.locator('[data-martyrology-variant="off on"]');
+  const chapter = page.getByRole("heading", { name: "Chapter Office", exact: true });
+  await expect(closing).toContainText("May the souls of the faithful");
+  await expect(closing).toBeVisible();
+  await choosePreference(page, "Martyrology", ".martyrology-option");
+  await expect(closing).toBeVisible();
+  await expect(chapter).toBeHidden();
+  await choosePreference(page, "Chapter", ".martyrology-option");
+  await expect(closing).toBeHidden();
+  await expect(chapter).toBeVisible();
+  await expect(page.locator(".elements")).not.toContainText(/Martyrology for tomorrow|this may laudably be done/);
+});
+
 test("All Souls at Prime shows the announcement only with the Martyrology", { tag: "@webkit" }, async ({ page }) => {
   await page.goto("/prime/2026-11-02");
-  const reading = page.locator('[data-martyrology-variant="on"]');
+  const reading = page.locator('[data-martyrology-variant="on chapter"]');
   const conclusion = page.locator(".elements").getByText("The righteous shall be had", { exact: false }).first();
   await expect(reading).toBeHidden();
   await expect(conclusion).toBeVisible();
-  await choosePreference(page, "On", ".martyrology-option");
+  await choosePreference(page, "Martyrology", ".martyrology-option");
   await expect(reading).toBeVisible();
   await expect(reading).toContainText(/Commemoration of All the Faithful Departed[\s\S]*Martyrology for tomorrow, November 3/);
-  await choosePreference(page, "Off", ".martyrology-option");
+  await choosePreference(page, "Chapter", ".martyrology-option");
+  await expect(reading).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Chapter Office", exact: true })).toHaveCount(0);
+  await expect(conclusion).toBeVisible();
+  await choosePreference(page, "Nothing", ".martyrology-option");
   await expect(reading).toBeHidden();
   await expect(conclusion).toBeVisible();
 });
@@ -536,7 +570,11 @@ test('private greetings are not repeated after preces when switching offline or 
       return (text.match(/O Lord, hear my prayer\. And let my cry come unto thee\./g) || []).length;
     };
     expect(await countPrivateResponses()).toBe(privateCount);
-    const omittedGreeting = page.locator('.leader-slot[data-leader-slot="greeting"][data-leaders="deacon priest"]');
+    // The Chapter Office after Prime has its own greeting, shown only when chosen.
+    const chapter = '[data-martyrology-variant~="chapter"]';
+    const omittedGreeting = page.locator(
+      `.leader-slot[data-leader-slot="greeting"][data-leaders="deacon priest"]:not(${chapter}):not(${chapter} *)`,
+    );
     await expect(omittedGreeting).toHaveCount(1);
     await expect(omittedGreeting).not.toBeVisible();
     await context.setOffline(true);

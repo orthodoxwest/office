@@ -419,7 +419,7 @@ test("larger text grows the prayer without breaking the phone layout", async ({ 
       const rects = (sel) =>
         Array.from(document.querySelectorAll(`.menu-prefs ${sel}`)).map((el) => {
           const r = el.getBoundingClientRect();
-          return { left: r.left, width: r.width, height: r.height };
+          return { left: r.left, width: r.width, height: r.height, fits: el.scrollWidth <= el.clientWidth };
         });
       return {
         themes: rects(".theme-option[data-theme-choice]"),
@@ -437,17 +437,15 @@ test("larger text grows the prayer without breaking the phone layout", async ({ 
     .toBeGreaterThanOrEqual(44);
   const cells = await measure();
   const all = [...cells.themes, ...cells.sizes, ...cells.martyrology];
-  expect(all).toHaveLength(8);
+  expect(all).toHaveLength(9);
   expect(Math.min(...all.map((r) => r.height))).toBeGreaterThanOrEqual(44);
   cells.themes.forEach((r, i) => {
     expect(Math.abs(r.left - cells.sizes[i].left)).toBeLessThan(1);
     expect(Math.abs(r.width - cells.sizes[i].width)).toBeLessThan(1);
   });
-  // Off and On sit under the last two themes.
-  cells.martyrology.forEach((r, i) => {
-    expect(Math.abs(r.left - cells.themes[i + 1].left)).toBeLessThan(1);
-    expect(Math.abs(r.width - cells.themes[i + 1].width)).toBeLessThan(1);
-  });
+  // After Prime's Nothing, Martyrology and Chapter share their own row, each word whole.
+  expect(cells.martyrology.every((r) => r.fits)).toBe(true);
+  cells.martyrology.slice(1).forEach((r, i) => expect(r.left).toBeGreaterThan(cells.martyrology[i].left));
   expect(await overflows()).toBe(false);
   await page.locator(".site-menu > summary").click();
 

@@ -7,7 +7,7 @@ use calendar::{Date, MoveableDates};
 use jiff::tz::TimeZone;
 use liturgy::{ElementType, OfficeElement, OfficeHour, PrayerForm};
 use office::day::Day;
-use office::prime::reads_martyrology;
+use office::prime::{AfterPrime, reads_martyrology, says_chapter_office};
 use office::summary::{CommSummary, ordo_day};
 use office::{ComposeOptions, Engine, HOUR_NAMES};
 use presentation::feast::{FeastIndex, is_feast_id};
@@ -556,8 +556,8 @@ impl Server {
         let Some(day) = entry.days.get(date.ordinal() as usize - 1) else {
             return self.error_page(req, StatusCode::BAD_REQUEST, "That date is outside the supported range.");
         };
-        let compose = |form, martyrology| {
-            self.engine.compose_hour_with_options(hour_name, day, &entry.moveable, &ComposeOptions { form, martyrology }).map(|mut h| {
+        let compose = |form, after_prime| {
+            self.engine.compose_hour_with_options(hour_name, day, &entry.moveable, &ComposeOptions { form, after_prime }).map(|mut h| {
                 if matins_lessons {
                     h.sections.retain_mut(|section| {
                         section.elements.retain_mut(keep_matins_reading);
@@ -567,28 +567,26 @@ impl Server {
                 h
             })
         };
-        let hour = match compose(PrayerForm::Private, false) {
+        let hour = match compose(PrayerForm::Private, AfterPrime::Nothing) {
             Ok(h) => h,
             Err(e) => return self.error_page(req, StatusCode::INTERNAL_SERVER_ERROR, &format!("error composing hour: {e}")),
         };
         let mut composed = vec![(PrayerForm::Private, hour.clone())];
         for form in [PrayerForm::Deacon, PrayerForm::Priest] {
-            match compose(form, false) {
+            match compose(form, AfterPrime::Nothing) {
                 Ok(h) => composed.push((form, h)),
                 Err(_) => return self.error_page(req, StatusCode::INTERNAL_SERVER_ERROR, "Unable to compose the selected office form."),
             }
         }
-        // Prime also carries the Martyrology for readers who turned it on in
-        // Settings, so the page (and the offline copy) is the same for everyone.
-        let mut martyrology = Vec::new();
+        // Prime also carries the Martyrology and the Capitular Office for readers who chose
+        // them in Settings, so the page (and the offline copy) is the same for everyone.
+        let mut after_prime = Vec::new();
         if hour_name == "prime" {
             for form in PrayerForm::ALL {
-                match compose(form, true) {
-                    Ok(h) if reads_martyrology(&h) => martyrology.push((form, h)),
+                match compose(form, AfterPrime::ChapterOffice) {
+                    Ok(h) if reads_martyrology(&h) || says_chapter_office(&h) => after_prime.push((form, h)),
                     Ok(_) => break,
-                    Err(_) => {
-                        return self.error_page(req, StatusCode::INTERNAL_SERVER_ERROR, "Unable to compose the selected office form.");
-                    }
+                    Err(_) => return self.error_page(req, StatusCode::INTERNAL_SERVER_ERROR, "Unable to compose Prime."),
                 }
             }
         }
@@ -684,9 +682,9 @@ impl Server {
             ..HourData::default()
         };
         let forms: Vec<(PrayerForm, &OfficeHour)> = composed.iter().map(|(f, h)| (*f, h)).collect();
-        let martyrology: Vec<(PrayerForm, &OfficeHour)> =
-            if martyrology.len() == forms.len() { martyrology.iter().map(|(f, h)| (*f, h)).collect() } else { Vec::new() };
-        match self.pages.hour(&mut data, &forms, &martyrology) {
+        let after_prime: Vec<(PrayerForm, &OfficeHour)> =
+            if after_prime.len() == forms.len() { after_prime.iter().map(|(f, h)| (*f, h)).collect() } else { Vec::new() };
+        match self.pages.hour(&mut data, &forms, &after_prime) {
             Ok(body) => chant_page(req.headers, body),
             Err(e) => render_failed(&e),
         }
@@ -1113,20 +1111,28 @@ mod tests {
         }
     }
 
-    // Prime carries tomorrow's reading for the reader's setting to show or
-    // not; off, it ends with May the souls, with no rubric in its place (#960).
-    // Nothing in the URL changes the page.
+    // Prime carries the closing, tomorrow's reading and the Capitular Office for the reader's
+    // After Prime setting to choose between; nothing in the URL changes the page.
     #[test]
-    fn prime_carries_the_martyrology_for_the_setting() {
+    fn prime_carries_what_follows_it_for_the_setting() {
         let (status, _, body) = get("/prime/2026-09-07");
         assert_eq!(status, StatusCode::OK);
-        let off = body.find("<div data-martyrology-variant=\"off\"></div>").expect("empty variant");
+        // Where a passage read under `choices` opens with `inner`.
+        let wrapped = |choices: &str, inner: &str| -> Option<usize> {
+            let open = format!("<div data-martyrology-variant=\"{choices}\" data-martyrology-passage=\"");
+            body.match_indices(&open).map(|(i, _)| i).find(|&i| {
+                let rest = &body[i + open.len()..];
+                rest.find("\">").is_some_and(|q| rest[..q].bytes().all(|b| b.is_ascii_digit()) && rest[q + 2..].starts_with(inner))
+            })
+        };
         assert!(!body.contains("Martyrology</span> is read"));
-        let on = body
-            .find("<div data-martyrology-variant=\"on\"><h2 class=\"section-heading\">Martyrology for tomorrow, September 8</h2>")
-            .expect("reading");
-        assert!(off < on);
-        assert_eq!(body.matches("data-martyrology-variant=").count(), 2, "only the Martyrology section varies");
+        let on = wrapped("on chapter", "<h2 class=\"section-heading\">Martyrology for tomorrow, September 8</h2>").expect("reading");
+        let chapter = wrapped("chapter", "<h2 class=\"section-heading\">Chapter Office</h2>").expect("Chapter Office");
+        assert!(on < chapter);
+        // The Capitular Office ends with the faithful departed, so Prime's own closing differs.
+        let faithful = "May the souls of the faithful, through the mercy of God, rest in peace.";
+        let closing = &body[..on];
+        assert!(closing.contains("data-martyrology-variant=\"off on\"") && closing.contains(faithful));
         assert_eq!(get("/prime/2026-09-07?preview=martyrology").2, body, "the retired preview flag is ignored");
         // Other hours, and a Prime without the Martyrology (Good Friday), carry no choice.
         for path in ["/lauds/2026-09-07", "/prime/2026-04-10"] {
@@ -1134,7 +1140,7 @@ mod tests {
         }
     }
 
-    // May 29 is held. Both settings give the same complete Prime on May 28.
+    // May 29 is held. Chapter still follows Prime without a reading on May 28.
     #[test]
     fn prime_on_a_held_day_has_neither_martyrology_nor_rubric() {
         for path in ["/prime/2026-05-28", "/prime/2026-05-28?form=private"] {
@@ -1143,7 +1149,8 @@ mod tests {
             assert!(body.contains("May the souls of the faithful"), "{path}");
             assert!(!body.contains("this may laudably be done"), "{path}");
             assert!(!body.contains("Martyrology for tomorrow"), "{path}");
-            assert!(!body.contains("data-martyrology-variant="), "{path}");
+            assert!(!body.contains("data-martyrology-variant=\"on chapter\""), "{path}");
+            assert!(body.contains("data-martyrology-variant=\"chapter\""), "{path}");
         }
     }
 

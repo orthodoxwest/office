@@ -96,7 +96,11 @@ pub fn mark_postures(hour: &mut OfficeHour, day: &Day, hour_name: &str, form: Pr
         for elem in hour.sections.iter_mut().flat_map(|s| &mut s.elements) {
             match elem.source_ref.as_str() {
                 "ordinary/shared/kyrie" => elem.postures.push(PostureCue::new(Posture::Kneel, start)),
-                crate::engine::BENEDICAMUS_REF => elem.postures.push(PostureCue::new(Posture::Stand, PostureAnchor::BeforeVerse(0))),
+                crate::engine::BENEDICAMUS_REF => {
+                    elem.postures.push(PostureCue::new(Posture::Stand, PostureAnchor::BeforeVerse(0)));
+                    // The Kyrie in the optional Chapter Office is outside these prayers.
+                    break;
+                }
                 _ => {}
             }
         }

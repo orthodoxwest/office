@@ -17,9 +17,6 @@ pub struct LeaderSection {
     pub matins_dismissal: bool,
     /// Trusted markup.
     pub html: String,
-    /// The section as read with the Martyrology at Prime, when that differs; empty otherwise.
-    /// Trusted markup.
-    pub martyrology_html: String,
 }
 
 /// Aligns the private, deacon, and priest compositions of one hour. A
@@ -122,7 +119,6 @@ pub fn leader_sections(forms: &[(PrayerForm, &OfficeHour)]) -> Result<Vec<Leader
             bare: section.bare,
             matins_dismissal: section.elements.first().is_some_and(|e| e.source_ref == "ordinary/matins/separated-from-lauds"),
             html,
-            martyrology_html: String::new(),
         });
     }
     Ok(sections)

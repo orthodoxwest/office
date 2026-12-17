@@ -1,12 +1,13 @@
 # Prime Martyrology
 
 Prime normally ends with *May the souls of the faithful*, as the Diurnal's
-Prime does when the Capitular Office is not said (p. 10; #960). A reader who
-turns **Martyrology** on in Settings (off by default; web, Android and iOS)
-then hears the reviewed announcement for the **following civil date**, if
-one exists, along with the common conclusion and response. The CLI omits the
-reading. Prime never prints the Capitular Office rubric “Then the Martyrology
-is read in Choir”. The Triduum still suppresses the whole section. Readings
+Prime does when the Capitular Office is not said (p. 10; #960). The **After Prime**
+setting offers **Nothing** (default), **Martyrology** or **Chapter** on the
+web, Android and iOS. Both optional choices read the reviewed announcement for
+the following civil date, when available, with the common conclusion and
+response. Neither prints a rubric for a missing reading. Chapter adds the
+Capitular Office even when the reading is held. All Souls keeps its own
+conclusion and permits only the reading. The Triduum omits both. Readings
 follow civil dates regardless of feast transfers.
 
 The corpus covers 362 of 365 dates in a common year and 363 of 366 in a
@@ -56,18 +57,40 @@ through the Sacred Heart, Easter read before the date) fit these two keys; each
 waits on a check that the AWRV keeps the feast and on its reviewed wording.
 
 On the web the setting lives in the browser (`office-martyrology` in
-localStorage, like the theme), so the page never varies by reader: Prime carries
-the Martyrology section twice, empty and as the reading
-(`data-martyrology-variant`), and the root's `data-martyrology` shows one before
-first paint. The offline copy therefore serves either setting. The native apps
-compose Prime again when the setting changes. Programmatic use goes through
-`Engine::compose_hour_with_options` with
-`ComposeOptions { martyrology: true, ..Default::default() }`. Making the section
-collapsible is a separate decision.
+localStorage, like the theme: `off`, `on` for the Martyrology, the value the
+earlier On/Off setting kept, or `chapter`), so the page never varies by reader:
+Prime carries what follows it for every choice, each reading of a passage in a
+wrapper naming the choices that read it (`data-martyrology-variant="on chapter"`), and
+the root's `data-martyrology` shows one before first paint. The offline copy
+therefore serves every setting. The native apps compose Prime again when the
+setting changes. Programmatic use goes through
+`Engine::compose_hour_with_options` with `ComposeOptions { after_prime:
+AfterPrime::Martyrology, ..Default::default() }`, and the CLI takes
+`--after-prime on|chapter`. The earlier `?preview=martyrology` URL flag is
+retired and ignored. Making the section collapsible is a separate decision.
 
-The usage report's **Martyrology at Prime** breakdown (`martyrology:shown|hidden`)
-counts Prime readers on days with a reading, by whether the setting showed it;
-see DEPLOYMENT.md, "Usage metrics".
+The usage report's **Martyrology at Prime** breakdown
+(`martyrology:shown|hidden|chapter`) counts Prime readers on days with a
+reading, by their After Prime choice; see DEPLOYMENT.md, "Usage metrics".
+
+## The Capitular Office
+
+The Diurnal brackets what follows *May the souls of the faithful* at Prime as
+"the Capitular Office of Religious Communities. If the Capitular Office is not
+said, Prime ends here" (p. 10), so it is off unless chosen. When chosen, Prime
+leaves out its own *May the souls of the faithful*, which ends the Office's
+Blessing instead (p. 13), and gives the form said out of Choir by one person:
+*Lord, grant a blessing* before the Benediction (p. 11; *Sir, ask a blessing*
+when a priest leads), and the Short Lesson in place of the reading of the Holy
+Rule. The Short Lesson is the season's in the Sunday and Ferial Office (pp.
+11–12), and None's chapter with *But thou, O Lord* in the Office of a feast or
+octave, Our Lady's Saturday, the three privileged Vigils, the Sundays within
+the Octaves of Christmas, the Epiphany, the Ascension and Corpus Christi, and the
+Friday after the Ascension's Octave. The Diurnal's seasons leave out only
+Christmas Eve to January 13; a feria there takes None's chapter too. The Prayer
+Book collect the Diurnal prints after the Collect (P B) is left out, as at Prime
+itself, and the Lesser Litany is the shared Kyrie. The Office is not said in
+the Triduum or on All Souls, whose Prime has its own conclusion (p. 653).
 
 Tests cover next-day selection, year and leap-year rollover, civil time across
 DST, missing readings, the Triduum, the Conception and its octave, and the

@@ -19,10 +19,11 @@ use crate::psalmody::{
 use crate::texts::load_texts;
 
 /// The `Type` values the engine recognises; others silently become rubrics.
-const VALID_ELEMENT_TYPES: [&str; 38] = [
+const VALID_ELEMENT_TYPES: [&str; 39] = [
     "officiant-greeting",
     "officiant-confession",
     "officiant-opening",
+    "officiant-blessing",
     "psalm",
     "canticle",
     "hymn",

@@ -432,10 +432,25 @@ class Prefs(val theme: ThemeChoice, val onTheme: (ThemeChoice) -> Unit, val text
 
 val LocalPrefs = staticCompositionLocalOf<Prefs?> { null }
 
-/** The reader's setting for reading the Martyrology at Prime (off by default), for the menu's last row. */
-class MartyrologyChoice(val on: Boolean, val onChange: (Boolean) -> Unit)
+/**
+ * What follows Prime, stored as the web stores it: nothing (`off`, the default),
+ * the next day's Martyrology read (`on`), or the Capitular Office with the Martyrology in it
+ * (`chapter`).
+ */
+enum class AfterPrime(val value: String, val label: String) {
+    OFF("off", "Nothing"),
+    MARTYROLOGY("on", "Martyrology"),
+    CHAPTER("chapter", "Chapter");
 
-val LocalMartyrology = staticCompositionLocalOf { MartyrologyChoice(false) {} }
+    companion object {
+        fun of(value: String?): AfterPrime? = entries.firstOrNull { it.value == value }
+    }
+}
+
+/** The reader's After Prime setting, for the menu's last row. */
+class AfterPrimeChoice(val choice: AfterPrime, val onChange: (AfterPrime) -> Unit)
+
+val LocalAfterPrime = staticCompositionLocalOf { AfterPrimeChoice(AfterPrime.OFF) {} }
 
 /** The reader's Chant setting, offered only once a text has a score. */
 class ChantChoice(val offered: Boolean, val on: Boolean, val onChange: (Boolean) -> Unit)
@@ -586,12 +601,12 @@ private fun PreferenceRow(name: String, toggle: Boolean = false, spoken: String?
 @Composable
 private fun RowScope.MenuCell(
     label: String, current: Boolean, style: TextStyle, page: Boolean = false,
-    spoken: String? = null, theme: ThemeChoice? = null, onClick: () -> Unit,
+    spoken: String? = null, theme: ThemeChoice? = null, weight: Float = 1f, onClick: () -> Unit,
 ) {
     val p = LocalPalette.current
     val haptics = LocalHapticFeedback.current
     Column(
-        Modifier.weight(1f).heightIn(min = 44.dp).tap(label = spoken, selected = current, lit = Lit(homeInk(p).nowPool)) {
+        Modifier.weight(weight).heightIn(min = 44.dp).tap(label = spoken, selected = current, lit = Lit(homeInk(p).nowPool)) {
             if (!page && !current) haptics.chose()
             onClick()
         }
@@ -636,7 +651,7 @@ private fun ThemeSign(theme: ThemeChoice) {
 
 /**
  * The site menu's dropdown panel: the Ordo, Reminders and About; then the Theme, Text and
- * Martyrology rows, the current choice in the accent over a gold rule. The pages are muted,
+ * After Prime rows, the current choice in the accent over a gold rule. The pages are muted,
  * the current one underlined in the lining. `prefsOnly` is the wide header's Settings: the
  * preference rows alone, under the header's end at `end`.
  */
@@ -734,15 +749,30 @@ fun MenuPanel(
                         MenuCell("A", s == textSize, Type.label(size, 0f), spoken = spoken) { onTextSize(s) }
                     }
                 }
-                val martyrology = LocalMartyrology.current
+                // What follows Prime: the row's name on a line of its own, and Nothing, Martyrology
+                // and Chapter across the whole row, as on the web (Martyrology is wider than a
+                // theme's cell, so its tracking is a little closer and its cell a little wider).
+                val afterPrime = LocalAfterPrime.current
                 Hairline(p.surfaceEdge)
-                PreferenceRow("MARTYROLOGY", toggle = true, spoken = "Martyrology at Prime") {
-                    listOf("OFF" to false, "ON" to true).forEach { (label, on) ->
-                        MenuCell(label, on == martyrology.on, Type.label(12f, 0.06f), spoken = "Martyrology ${label.lowercase()}") { martyrology.onChange(on) }
+                Text(
+                    "AFTER PRIME",
+                    // Said as the web's group names the row.
+                    Modifier.semantics { contentDescription = "After Prime" }.padding(start = 5.6.dp, top = 8.8.dp),
+                    style = Type.label(10.56f, 0.08f).copy(color = p.muted),
+                    maxLines = 1,
+                )
+                MenuRow {
+                    AfterPrime.entries.forEach { a ->
+                        MenuCell(
+                            a.label.uppercase(),
+                            a == afterPrime.choice,
+                            Type.label(12f, 0.02f),
+                            weight = if (a == AfterPrime.MARTYROLOGY) 1.4f else 1f,
+                        ) { afterPrime.onChange(a) }
                     }
                 }
                 PrefHint(AnnotatedString(PREF_HINTS.martyrology))
-                // Chant, laid out as the Martyrology's row, once a hymn or Marian antiphon has a score.
+                // Chant, once a hymn or Marian antiphon has a score.
                 val chant = LocalChant.current
                 if (chant.offered) {
                     Hairline(p.surfaceEdge)
@@ -782,7 +812,7 @@ private fun DrawScope.nightPlaster(plaster: ImageBitmap) {
 private val ShadowRoom: Dp = 16.dp
 private val ShadowRise: Dp = 9.dp
 
-/** The lines under the Martyrology and Chant rows, as the web's (`presentation`). */
+/** The lines under the After Prime and Chant rows, as the web's (`presentation`). */
 private val PREF_HINTS by lazy { preferenceHints() }
 
 /** A quiet italic line under a menu row whose names need saying (the web's `.pref-hint`). */
