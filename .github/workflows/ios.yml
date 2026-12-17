@@ -64,7 +64,7 @@ on:
         default: ""
 
 concurrency:
-  group: ios-${{ github.event.pull_request.number || github.ref }}
+  group: ios-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   # A newer push carries everything an older one did, so only the newest run matters.
   cancel-in-progress: true
 

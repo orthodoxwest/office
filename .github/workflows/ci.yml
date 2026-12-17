@@ -5,16 +5,17 @@ on:
     branches: [master]
   pull_request:
 
-# Superseded PR revisions should not keep consuming runners.
+# Each new master push or PR revision covers the changes in the run it replaces.
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: true
 
 jobs:
   changes:
     name: Detect changes
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       contents: read
       pull-requests: read
     outputs:
@@ -67,6 +68,11 @@ jobs:
               files.some(f => patterns.some(p => p.test(f)));
             const expandPaths = items =>
               items.flatMap(f => (f.previous_filename ? [f.filename, f.previous_filename] : [f.filename]));
+            const runAll = reason => {
+              core.notice(`Running all suites because ${reason}.`);
+              core.setOutput('ux', 'true');
+              core.setOutput('container', 'true');
+            };
 
             let files;
             if (context.eventName === 'pull_request') {
@@ -76,40 +82,39 @@ jobs:
                 per_page: 100,
               });
               if (items.length >= 3000) {
-                core.notice('Running all suites because the pull request file list may be truncated.');
-                core.setOutput('ux', 'true');
-                core.setOutput('container', 'true');
-                return;
+                return runAll('the pull request file list may be truncated');
               }
               files = expandPaths(items);
             } else if (context.eventName === 'push') {
-              const before = context.payload.before;
-              if (!before || /^0+$/.test(before)) {
-                core.notice('Running all suites because this push has no comparison base.');
-                core.setOutput('ux', 'true');
-                core.setOutput('container', 'true');
-                return;
+              try {
+                // Compare with the last push that passed: a run cancelled for this one
+                // leaves its changes to be tested here.
+                const passed = await github.rest.actions.listWorkflowRuns({
+                  ...context.repo,
+                  workflow_id: 'ci.yml',
+                  branch: 'master',
+                  event: 'push',
+                  status: 'success',
+                  per_page: 1,
+                });
+                const before = passed.data.workflow_runs[0]?.head_sha;
+                if (!before || /^0+$/.test(before) || before === context.sha) {
+                  return runAll('this push has no distinct passing comparison base');
+                }
+                const { data } = await github.rest.repos.compareCommitsWithBasehead({
+                  ...context.repo,
+                  basehead: `${before}...${context.sha}`,
+                  per_page: 100,
+                });
+                if (data.status !== 'ahead' || !data.files?.length || data.files.length >= 300) {
+                  return runAll('the push history diverged or the file list is empty or truncated');
+                }
+                files = expandPaths(data.files);
+              } catch (error) {
+                return runAll(`the last passing push could not be compared (${error.message})`);
               }
-              const comparison = await github.rest.repos.compareCommitsWithBasehead({
-                ...context.repo,
-                basehead: `${before}...${context.sha}`,
-                per_page: 100,
-              });
-              const items = comparison.data.files || [];
-              if (
-                (comparison.data.status !== 'ahead' && comparison.data.status !== 'identical') ||
-                items.length >= 300
-              ) {
-                core.notice('Running all suites because the push history diverged or changed-file list may be truncated.');
-                core.setOutput('ux', 'true');
-                core.setOutput('container', 'true');
-                return;
-              }
-              files = expandPaths(items);
             } else {
-              core.setOutput('ux', 'true');
-              core.setOutput('container', 'true');
-              return;
+              return runAll('the event has no comparison base');
             }
 
             const runUx = files.length === 0 || matches(files, uxAllowlist);
