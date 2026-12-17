@@ -1731,8 +1731,8 @@ function plainClickOpensHere(e, link) {
     markMotionReady();
   }
 
-  // Where the browser cannot ease a height to auto (no interpolate-size:
-  // Safari, Firefox), the disclosures' unfold of style.css is turned here
+  // Where the browser cannot ease a height to auto (no interpolate-size),
+  // the disclosures' unfold of style.css is turned here
   // instead, so they unfold on every browser as in the apps, on Tempo's
   // unfold as style.css's --tempo-unfold-* give it: the height over 260ms on
   // the standard curve and the contents fading in over the rest after 60ms;
