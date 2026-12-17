@@ -63,6 +63,8 @@ pub struct HomeData {
     pub feast_alias: String,
     /// The day's feast's page, or empty when it has none (a feria, a Sunday of the season).
     pub feast_href: String,
+    /// Secondary calendar heading, separate from the office commemorations.
+    pub ordo_listing: String,
     pub commemorations: Vec<String>,
     /// Each commemoration's page, in the same order, or empty.
     pub commemoration_hrefs: Vec<String>,
@@ -222,6 +224,8 @@ pub struct DayRow {
     pub feast_href: String,
     pub fast: bool,
     pub abstinence: bool,
+    /// Secondary calendar heading, separate from the office commemorations.
+    pub ordo_listing: String,
     pub commemorations: Vec<String>,
     /// Each commemoration's page, in the same order, or empty.
     pub commemoration_hrefs: Vec<String>,

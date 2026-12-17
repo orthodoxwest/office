@@ -15,6 +15,21 @@ SPEC.loader.exec_module(ORDO_COMPARE)
 
 
 class CommemorationComparisonTest(unittest.TestCase):
+    def test_calendar_listing_is_separate_from_office_and_monastic_lines(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / "ordo.txt"
+            path.write_text("""MAY
+ 19  Tue     Feria                                            w
+           St Pudentiana, Virgin (com)
+           Rogation Tuesday (Comm)
+           Lauds   w · Ben. It behoved Christ to suffer
+               Com. St Pudentiana, Virgin
+""")
+            day = ORDO_COMPARE.our_ordo_days(path)[5, 19]
+            self.assertEqual(day["title"], "Feria")
+            self.assertEqual(day["coms"], ["St Pudentiana, Virgin"])
+            self.assertNotIn("monastic", day)
+
     def test_pdf_commemorations(self):
         cases = [
             ('Lauds W / Ppr. / Comm. Innocents (“These are they” & Col. 202) '

@@ -271,6 +271,18 @@ mod tests {
     }
 
     #[test]
+    fn rogation_tuesday_is_in_the_description_of_the_existing_event() {
+        let ny = crate::web_time::zone("America/New_York").unwrap();
+        let body = ics("lauds=06:45&tz=America/New_York&horizon=3&alarm=15", at(&ny, 2026, 5, 18, 12, 0)).replace("\r\n ", "");
+        assert_eq!(body.matches("BEGIN:VEVENT").count(), 3);
+        assert_eq!(body.matches("BEGIN:VALARM").count(), 3);
+        assert_eq!(body.matches("Rogation Tuesday").count(), 1);
+        let event = body.split("BEGIN:VEVENT").find(|s| s.contains("UID:lauds-2026-05-19@")).unwrap();
+        assert!(event.contains("SUMMARY:Lauds — Easter feria\r\n"), "{event}");
+        assert!(event.lines().any(|l| l.starts_with("DESCRIPTION:") && l.contains("Pudentiana") && l.ends_with("Rogation Tuesday (Comm)")));
+    }
+
+    #[test]
     fn build_ics() {
         let ny = crate::web_time::zone("America/New_York").unwrap();
         // Christmas 2026 (a Friday) falls inside the horizon.

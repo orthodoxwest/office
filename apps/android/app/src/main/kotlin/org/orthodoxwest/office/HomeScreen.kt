@@ -229,7 +229,7 @@ fun HomeScreen(
                     val layout = NicheLayout(screen, tall)
                     val outer = LocalDensity.current
                     val heavy = (view.penitential.isNotEmpty() && view.commemorations.isNotEmpty()) ||
-                        (!view.isToday && (view.commemorations.isNotEmpty() || view.octaveNote.isNotEmpty() || view.penitential.isNotEmpty()))
+                        (!view.isToday && (view.commemorations.isNotEmpty() || view.octaveNote.isNotEmpty() || view.ordoListing.isNotEmpty() || view.penitential.isNotEmpty()))
                     // Where the heaviest day does not fit with the colophon (`--niche-fits`), the header
                     // and niche take the screen and the colophon waits under the fold, rather than
                     // being cut through by it.
@@ -798,6 +798,13 @@ private fun Frontispiece(
                             feastBoxMod.then(if (view.feastId.isEmpty()) Modifier else Modifier.tap(action = "open the feast's page") { onFeast(view.feastId) }),
                             linked = view.feastId.isNotEmpty(),
                             reserve = reserve,
+                        )
+                    }
+                    if (view.ordoListing.isNotEmpty()) {
+                        Text(
+                            view.ordoListing, Modifier.crownInk(sky = true).then(reserve.at("listing")),
+                            style = Type.small.copy(fontSize = tier.octave.sp, lineHeight = maxOf(19.97f, 1.35f * tier.octave).sp, color = muted, textAlign = TextAlign.Center),
+                            onTextLayout = reserve.layout("listing"),
                         )
                     }
                     if (view.octaveNote.isNotEmpty()) {
