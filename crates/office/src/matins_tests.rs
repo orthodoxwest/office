@@ -794,6 +794,30 @@ fn nocturn_1_keeps_the_breviarys_lesson_divisions_from_advent_to_epiphany() {
 }
 
 #[test]
+fn palm_sunday_divides_jeremiah_at_the_responsories_and_resumes_at_verse_29() {
+    // Passion Sunday begins Jeremiah (Breviary p. 374). Palm Sunday reads
+    // chapter 2, with one heading for lessons i–iii and a jump to 29–32 (pp. 387–388).
+    let dates = MoveableDates::compute(2026);
+    let passion = compose(dates.passion_sunday, PrayerForm::Private).unwrap();
+    assert_eq!(kinds(&passion, ElementType::Lesson)[0].source_ref, "scripture/initia/passion-sunday-i");
+
+    let palm = compose(dates.palm_sunday, PrayerForm::Private).unwrap();
+    let lessons = kinds(&palm, ElementType::Lesson);
+    let expected = [
+        ("Jer. 2:12-15", "Be astonished, O ye heavens", "burned without inhabitant."),
+        ("Jer. 2:16-19", "Also the children of Noph", "saith the Lord God of hosts."),
+        ("Jer. 2:20-22", "For of old time I have broken thy yoke", "saith the Lord God."),
+        ("Jer. 2:29-32", "Wherefore will ye plead with me?", "forgotten me days without number."),
+    ];
+    for (lesson, (citation, opening, ending)) in lessons[..4].iter().zip(expected) {
+        assert_eq!(lesson.incipit, citation);
+        assert!(lesson.text.starts_with(opening), "{citation}");
+        assert!(lesson.text.ends_with(ending), "{citation}");
+    }
+    assert!(lessons[2].text.contains("Yet I planted thee a noble vine"));
+}
+
+#[test]
 fn nocturn_1_distinguishes_common_lessons_and_proper_exceptions() {
     for (date, first, last) in [
         (Date::new(2026, 4, 23), "Wisdom 5:1-4", "Wisdom 5:17-20"),
