@@ -212,7 +212,7 @@ struct RemindersScreen: View {
                 .frame(maxWidth: .infinity)
                 .frame(minHeight: 2 * 27 * m.type, alignment: .top)
                 .contentTransition(.opacity)
-                .animation(still ? nil : .easeInOut(duration: 0.18), value: said)
+                .animation(still ? nil : Tempo.change.animation, value: said)
             if let next, settings.on, !empty {
                 Text(next).type(Scale.body.sized(16, line: 23)).foregroundStyle(p.muted)
                     .multilineTextAlignment(.center)
@@ -221,7 +221,7 @@ struct RemindersScreen: View {
                     .transition(.opacity)
             }
         }
-        .animation(still ? nil : .easeInOut(duration: 0.18), value: next)
+        .animation(still ? nil : Tempo.change.animation, value: next)
     }
 
     /// Reads the next reminder from the scheduler's own plan, off the main thread: "Next: Vespers,
@@ -672,7 +672,7 @@ private struct Tick: View {
 
 /// How a tick answers, on every front as the web's: 140ms out to the chosen state, 120ms back.
 private func tickMotion(_ on: Bool, still: Bool) -> Animation? {
-    still ? nil : (on ? .easeOut(duration: 0.14) : .easeIn(duration: 0.12))
+    still ? nil : (on ? Tempo.tickIn : Tempo.tickOut).animation
 }
 
 /// A note about the phone's permissions, with the way to change them.

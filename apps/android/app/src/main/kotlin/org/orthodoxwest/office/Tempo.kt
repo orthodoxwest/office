@@ -5,7 +5,7 @@ import androidx.compose.animation.core.TweenSpec
 import androidx.compose.animation.core.tween
 
 /**
- * The app's motion, `render_blocks::Tempo`: five named motions and three curves, each way of a
+ * The app's motion, `render_blocks::Tempo`: named motions and three curves, each way of a
  * motion a [Beat]. The web times by the same table (style.css's `--tempo-*` and `--curve-*`) and
  * iOS by Tempo.swift; a test in render-blocks reads this file and fails when a figure here drifts
  * from the table, so change one there first.
@@ -44,6 +44,30 @@ object Tempo {
     /** Page to page: the old page goes, then the new one comes; never two at once. */
     val turnIn = Beat(ms = 210, delay = 90, curve = Curve.Arrive)
     val turnOut = Beat(ms = 90, delay = 0, curve = Curve.Leave)
+
+    /** The ordo changes all its days between the two fades, with no additional wait. */
+    val monthIn = Beat(ms = 140, delay = 0, curve = Curve.Arrive)
+    val monthOut = Beat(ms = 70, delay = 0, curve = Curve.Leave)
+
+    /** Choosing and clearing a day or checkbox. */
+    val tickIn = Beat(ms = 140, delay = 0, curve = Curve.Arrive)
+    val tickOut = Beat(ms = 120, delay = 0, curve = Curve.Leave)
+
+    /** A small change in place, including switching the picker between days and months. */
+    val change = Beat(ms = 180, delay = 0, curve = Curve.Standard)
+
+    /** The slide spans both page fades. */
+    val travel = Beat(ms = turnIn.delay + turnIn.ms, delay = 0, curve = Curve.Standard)
+
+    /** Contents arrive after the disclosure starts moving and finish as it settles. */
+    const val CONTENT_DELAY_MS = 60
+    val contentIn = Beat(ms = unfoldIn.ms - CONTENT_DELAY_MS, delay = CONTENT_DELAY_MS, curve = Curve.Arrive)
+    val contentOut = Beat(ms = unfoldOut.ms / 2, delay = 0, curve = Curve.Leave)
+    val pickerIn = Beat(ms = change.ms, delay = CONTENT_DELAY_MS, curve = Curve.Arrive)
+    // The reminder waits until the old words are gone before the pause begins.
+    val ruleIn = pickerIn.copy(delay = turnOut.ms + CONTENT_DELAY_MS)
+    // The preparation message has already waited for a slow load.
+    val preparing = contentIn.copy(delay = 0)
 
     /** The room changing as a whole: theme and text size. */
     val dimIn = Beat(ms = 320, delay = 0, curve = Curve.Standard)

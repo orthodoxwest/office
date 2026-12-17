@@ -832,7 +832,7 @@ private struct Frontispiece: View {
             .padding(.horizontal, side)
             .frame(maxWidth: .infinity)
             .opacity(picking ? 0 : 1)
-            .animation(reduceMotion ? nil : .easeIn(duration: 0.12), value: picking)
+            .animation(reduceMotion ? nil : Tempo.settleOut.animation, value: picking)
             .allowsHitTesting(!picking)
             .accessibilityHidden(picking)
             // The stage's second face: the day's turn and the calendar, laid out only while shown,
@@ -852,7 +852,7 @@ private struct Frontispiece: View {
             .frame(minHeight: 0, maxHeight: .infinity, alignment: .top)
             .clipped()
             .opacity(picking ? 1 : 0)
-            .animation(reduceMotion ? nil : .easeOut(duration: 0.2).delay(0.06), value: picking)
+            .animation(reduceMotion ? nil : Tempo.contentIn.animation, value: picking)
             .allowsHitTesting(picking)
             .accessibilityHidden(!picking)
             .accessibilityAction(.escape) { if picking { togglePicker() } }

@@ -608,7 +608,7 @@ extension View {
         environment(\.reveal, Reveal(
             scroll: { id in
                 // Under Reduce Motion the page is simply there, as the web's and Android's are.
-                withAnimation(UIAccessibility.isReduceMotionEnabled ? nil : .easeInOut(duration: 0.3)) {
+                withAnimation(UIAccessibility.isReduceMotionEnabled ? nil : Tempo.travel.animation) {
                     proxy.scrollTo(id, anchor: .bottom)
                 }
             },
@@ -637,8 +637,8 @@ extension AnyTransition {
     static var unfold: AnyTransition {
         if UIAccessibility.isReduceMotionEnabled { return .identity }
         return .asymmetric(
-            insertion: .opacity.animation(Beat(ms: Tempo.unfoldIn.ms - 60, delay: 60, curve: .arrive).animation).combined(with: .offset(y: -6)),
-            removal: .opacity.animation(Beat(ms: Tempo.unfoldOut.ms / 2, delay: 0, curve: .leave).animation).combined(with: .offset(y: -6))
+            insertion: .opacity.animation(Tempo.contentIn.animation).combined(with: .offset(y: -6)),
+            removal: .opacity.animation(Tempo.contentOut.animation).combined(with: .offset(y: -6))
         )
     }
 }
@@ -777,7 +777,7 @@ struct DayPicker: View {
                 HStack(spacing: 0) {
                     // A month's step in the days, a year's in the months; none past the picker's span.
                     step("‹", back, months ? "Previous year" : "Previous month", width: cell)
-                    Button { withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.18)) { months.toggle() } } label: {
+                    Button { withAnimation(reduceMotion ? nil : Tempo.change.animation) { months.toggle() } } label: {
                         HStack(spacing: 0) {
                             Text(title.uppercased()).type(.label(13, 0.075)).foregroundStyle(p.titulus)
                                 .lineLimit(1).minimumScaleFactor(0.5)
@@ -800,8 +800,8 @@ struct DayPicker: View {
                         .id(year * 12 + month)
                         .task(id: year * 12 + month) { await loadMarks(year, month) }
                         .transition(reduceMotion ? .opacity : .asymmetric(
-                            insertion: .offset(x: travel * turn).combined(with: .opacity.animation(.easeOut(duration: 0.18).delay(0.06))),
-                            removal: .offset(x: -travel * turn).combined(with: .opacity.animation(.easeIn(duration: 0.09)))
+                            insertion: .offset(x: travel * turn).combined(with: .opacity.animation(Tempo.pickerIn.animation)),
+                            removal: .offset(x: -travel * turn).combined(with: .opacity.animation(Tempo.turnOut.animation))
                         ))
                         .opacity(months ? 0 : 1)
                         .accessibilityHidden(months)
@@ -839,7 +839,7 @@ struct DayPicker: View {
     private func turnTo(_ to: (Int, Int)?) {
         guard let to else { return }
         turn = to.0 * 12 + to.1 > year * 12 + month ? 1 : -1
-        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.26)) {
+        withAnimation(reduceMotion ? nil : Tempo.unfoldIn.animation) {
             year = to.0
             month = to.1
         }
@@ -957,7 +957,7 @@ struct DayPicker: View {
                             // Back to the days, fading as the title's turn does, the month's days
                             // coming in the way it lies.
                             if mo != month { turn = mo > month ? 1 : -1 }
-                            withAnimation(.easeInOut(duration: 0.18)) {
+                            withAnimation(Tempo.change.animation) {
                                 month = mo
                                 months = false
                             }
@@ -1208,7 +1208,7 @@ struct Preparing: View {
             .task {
                 try? await Task.sleep(for: .milliseconds(400))
                 guard !Task.isCancelled else { return }
-                withAnimation(.easeOut(duration: 0.2)) { shown = true }
+                withAnimation(Tempo.preparing.animation) { shown = true }
             }
     }
 }

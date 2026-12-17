@@ -19,12 +19,9 @@ import androidx.activity.viewModels
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.ContentTransform
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.SeekableTransitionState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.rememberTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
@@ -723,8 +720,8 @@ private fun AnimatedContentTransitionScope<Shown?>.moving(motion: Motion, travel
         Motion.FADE -> fadeIn(Tempo.turnIn.spec()) togetherWith fadeOut(Tempo.turnOut.spec())
         else -> {
             val on = if (motion == Motion.BACK || motion == Motion.PREVIOUS) -1 else 1
-            (slideInHorizontally(tween(300, easing = FastOutSlowInEasing)) { on * travel } + fadeIn(Tempo.turnIn.spec())) togetherWith
-                (slideOutHorizontally(tween(300, easing = FastOutSlowInEasing)) { -on * travel } + fadeOut(Tempo.turnOut.spec()))
+            (slideInHorizontally(Tempo.travel.spec()) { on * travel } + fadeIn(Tempo.turnIn.spec())) togetherWith
+                (slideOutHorizontally(Tempo.travel.spec()) { -on * travel } + fadeOut(Tempo.turnOut.spec()))
         }
     }
     return transform using null
@@ -743,7 +740,7 @@ private fun Preparing(insets: PaddingValues, active: Boolean) {
         delay(400)
         shown = true
     }
-    val fade by animateFloatAsState(if (shown) 1f else 0f, tween(200, easing = LinearOutSlowInEasing), label = "preparing")
+    val fade by animateFloatAsState(if (shown) 1f else 0f, Tempo.preparing.spec(), label = "preparing")
     Box(Modifier.fillMaxSize().alpha(fade).then(if (shown && active) Modifier else Modifier.clearAndSetSemantics {})) {
         Message("Preparing the office…", insets)
     }

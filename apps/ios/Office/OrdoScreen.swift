@@ -37,7 +37,7 @@ struct YearPage: View {
                 .id(year)
                 .transition(inPlace(model.motion(to: .year(year)), reduceMotion: reduceMotion))
         }
-        .animation(.easeInOut(duration: 0.3), value: year)
+        .animation(Tempo.travel.animation, value: year)
         .background(PlasterWall())
         .toolbar(.hidden, for: .navigationBar)
         .task(id: year) {
@@ -134,7 +134,7 @@ struct OrdoScreen: View {
                             if reduceMotion {
                                 scroll.scrollTo("top", anchor: .top)
                             } else {
-                                withAnimation { scroll.scrollTo("top", anchor: .top) }
+                                withAnimation(Tempo.travel.animation) { scroll.scrollTo("top", anchor: .top) }
                             }
                         }
                         .ordoColumn(m, wide: wide)
@@ -238,11 +238,11 @@ struct OrdoScreen: View {
             UIAccessibility.post(notification: .announcement, argument: notice)
             return
         }
-        withAnimation(.timingCurve(0.4, 0, 1, 1, duration: 0.07)) { dimmed = true } completion: {
+        withAnimation(Tempo.monthOut.animation) { dimmed = true } completion: {
             var still = Transaction()
             still.disablesAnimations = true
             withTransaction(still) { allDetails = next }
-            withAnimation(.timingCurve(0, 0, 0.2, 1, duration: 0.14)) { dimmed = false }
+            withAnimation(Tempo.monthIn.animation) { dimmed = false }
             UIAccessibility.post(notification: .announcement, argument: notice)
         }
     }
