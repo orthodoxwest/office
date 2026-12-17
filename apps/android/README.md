@@ -279,13 +279,14 @@ release may never reach everyone, so its notes go again with the release after i
 tags that completed build (`android/0.1.<code>`) as the record, in a job of its own that alone
 holds a token able to push.
 
-- **Every day** at 15:00 UTC: a staged rollout the workflow started two days before (at least 40
-  hours, leaving slack for GitHub's late scheduled starts) is finished (all users). Otherwise the
-  newest build on Closed testing or held on Internal testing that is newer than production's and
-  has been on Closed testing at least 24 hours goes to 20% of users. Then (unless production is
-  halted), Internal testing's hold is refreshed from Closed testing whenever nothing newer than
-  production is held, or Closed testing's newest build is already 24 hours old and newer than the
-  held one. Google's review of each release (usually hours) comes out of those stages.
+- **Every day** at 15:00 UTC: if a staged rollout started by the workflow (for instance from a
+  manual run below 1) has run at least 40 hours (leaving slack for GitHub's late scheduled starts),
+  it is finished (all users). Otherwise the newest build on Closed testing or held on Internal
+  testing that is newer than production's and has been on Closed testing at least 24 hours goes
+  straight to all users (no staged rollout). Then (unless production is halted), Internal
+  testing's hold is refreshed from Closed testing whenever nothing newer than production is held,
+  or Closed testing's newest build is already 24 hours old and newer than the held one. Google's
+  review of each release (usually hours) still runs before it reaches users.
 - **Why Internal testing holds one build back:** Play's API can release only a build some track
   still holds. Merges land more than once a day and each replaces the build on Closed testing, so
   a build picked from older uploads is usually gone ("APK version codes could not be found"),
@@ -297,8 +298,8 @@ holds a token able to push.
   the build reached Closed testing, and is preserved when copied to Internal testing. A build put
   on Closed testing another way (by hand, or a manual run of Publish to Play) has no such name and
   counts as a day old.
-- **The staged release's name** in Play Console ("0.1.120 staged 2026-11-12T15:00Z") records when
-  it started; that is how the next runs know its age.
+- **A manual staged release's name** in Play Console ("0.1.120 staged 2026-11-12T15:00Z") records
+  when it started; that is how daily runs know when to finish it after 40 hours.
 - **Halting** a rollout in Play Console (*Production → Halt rollout*), or starting one there,
   stops the daily promotions (and freezes Internal testing's hold) until you resume, finish or
   replace it (a manual run can do any of these by releasing a build).

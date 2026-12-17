@@ -23,12 +23,11 @@ apps/ios/README.md ("TestFlight", "The App Store").
 
 Submitting means: create the App Store version for the build's version string (or reuse one
 being prepared, or left on an unsent review submission by a run that stopped, renumbered),
-attach the build, set "What's New", release automatically once
-approved, in Apple's seven-day phased release, and send it for review through a review
-submission. Once it is sent, the live version's phased release is finished if it is still running
-(or paused), so every automatic updater is offered it: the next version would otherwise replace it
-while it had reached only a few percent of them. A version therefore phases in only until the next
-one is submitted, which at a slow pace is the whole seven days. Everything else (the listing, screenshots, App Privacy) App Store Connect carries
+attach the build, set "What's New", release automatically to all users once
+approved (no phased release; any inactive phased release on a reused version is removed), and send
+it for review through a review submission. If the live version still has a phased release running
+(or paused), it is finished once the new version is sent so every automatic updater gets it.
+Everything else (the listing, screenshots, App Privacy) App Store Connect carries
 over from the previous version. Each step looks before it acts, so a re-run after a failure
 picks up where it stopped. A review submission being prepared that holds anything else is left
 alone. Reads are retried, with a timeout, when App Store Connect is slow or busy. --dry-run reads App Store Connect and says what it would do.
@@ -523,7 +522,7 @@ def submit(api: Api, app: str, plan: dict, notes: str) -> str | None:
         api.call("PATCH", f"/v1/builds/{build['id']}", {"data": {
             "type": "builds", "id": build["id"], "attributes": {"usesNonExemptEncryption": False}}})
 
-    if plan["update"]:  # the first release has no "What's New" and no phased release
+    if plan["update"]:  # the first release has no "What's New"
         locs = api.get_all(f"/v1/appStoreVersions/{vid}/appStoreVersionLocalizations")["data"]
         if not locs:
             log(f"::warning::Version {build['version']} has no localizations, so What's New is not set; "
@@ -532,12 +531,10 @@ def submit(api: Api, app: str, plan: dict, notes: str) -> str | None:
             if loc["attributes"].get("whatsNew") != notes:
                 api.call("PATCH", f"/v1/appStoreVersionLocalizations/{loc['id']}", {"data": {
                     "type": "appStoreVersionLocalizations", "id": loc["id"], "attributes": {"whatsNew": notes}}})
-        if not phased_release(api, vid):
-            api.call("POST", "/v1/appStoreVersionPhasedReleases", {"data": {
-                "type": "appStoreVersionPhasedReleases",
-                "attributes": {"phasedReleaseState": "INACTIVE"},
-                "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": vid}}},
-            }})
+        if plan["reuse"] is not None:
+            phased = phased_release(api, vid)
+            if phased and phased["attributes"].get("phasedReleaseState") == "INACTIVE":
+                api.call("DELETE", f"/v1/appStoreVersionPhasedReleases/{phased['id']}")
 
     if draft is None:
         draft = api.call("POST", "/v1/reviewSubmissions", {"data": {
@@ -621,7 +618,7 @@ def run(args: argparse.Namespace) -> None:
     commit = commit_of(build["number"])
     notes = args.notes.strip() or notes_between(live[1] if live else None, commit)
     what = (f"Submitting build {build['number']} as version {build['version']} for App Review, released "
-            f"automatically once approved" + (", phased over seven days" if plan["update"] else ""))
+            f"automatically once approved")
     if plan["resubmit"]:
         what += f" (resubmitting rejected version {plan['reuse']['attributes']['versionString']})"
     elif plan["reuse"] is not None:

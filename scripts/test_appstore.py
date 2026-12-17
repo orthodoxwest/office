@@ -306,26 +306,26 @@ class SubmitTest(unittest.TestCase):
         self.assertIsNotNone(plan, why)
         return plan
 
-    def test_a_missing_phased_release_that_answers_404_is_created(self):
-        api = FakeApi({f"{NEW}/appStoreVersionLocalizations": {"data": [LOCALIZATION]},
-                       f"{NEW}/appStoreVersionPhasedRelease": STORE.ApiError("404 NOT_FOUND", 404)})
-        STORE.submit(api, APP, self.plan([ON_SALE]), "Feast pages redesigned.")
-        self.assertIn(("POST", "/v1/appStoreVersionPhasedReleases"), writes(api))
+    def test_a_missing_phased_release_on_a_reused_version_that_answers_404_is_ignored(self):
+        prepared = version("v101", "1.0.1", "PREPARE_FOR_SUBMISSION")
+        api = FakeApi({"/v1/appStoreVersions/v101/appStoreVersionLocalizations": {"data": [LOCALIZATION]},
+                       "/v1/appStoreVersions/v101/appStoreVersionPhasedRelease": STORE.ApiError("404 NOT_FOUND", 404)})
+        STORE.submit(api, APP, self.plan([ON_SALE, prepared]), "Feast pages redesigned.")
+        self.assertFalse(any("PhasedRelease" in p for _, p in writes(api)))
 
     def test_another_error_reading_the_phased_release_still_stops(self):
-        api = FakeApi({f"{NEW}/appStoreVersionLocalizations": {"data": [LOCALIZATION]},
-                       f"{NEW}/appStoreVersionPhasedRelease": STORE.ApiError("403 FORBIDDEN", 403)})
+        prepared = version("v101", "1.0.1", "PREPARE_FOR_SUBMISSION")
+        api = FakeApi({"/v1/appStoreVersions/v101/appStoreVersionLocalizations": {"data": [LOCALIZATION]},
+                       "/v1/appStoreVersions/v101/appStoreVersionPhasedRelease": STORE.ApiError("403 FORBIDDEN", 403)})
         with self.assertRaisesRegex(STORE.ApiError, "403"):
-            STORE.submit(api, APP, self.plan([ON_SALE]), "Feast pages redesigned.")
+            STORE.submit(api, APP, self.plan([ON_SALE, prepared]), "Feast pages redesigned.")
 
     def test_a_new_version_is_created_filled_in_and_submitted(self):
-        api = FakeApi({f"{NEW}/appStoreVersionLocalizations": {"data": [LOCALIZATION]},
-                       f"{NEW}/appStoreVersionPhasedRelease": {"data": None}})
+        api = FakeApi({f"{NEW}/appStoreVersionLocalizations": {"data": [LOCALIZATION]}})
         self.assertEqual(STORE.submit(api, APP, self.plan([ON_SALE]), "Feast pages redesigned."), "new-appStoreVersions")
         self.assertEqual(writes(api), [
             ("POST", "/v1/appStoreVersions"),
             ("PATCH", "/v1/appStoreVersionLocalizations/loc-en"),
-            ("POST", "/v1/appStoreVersionPhasedReleases"),
             ("POST", "/v1/reviewSubmissions"),
             ("POST", "/v1/reviewSubmissionItems"),
             ("PATCH", "/v1/reviewSubmissions/new-reviewSubmissions"),
@@ -334,12 +334,10 @@ class SubmitTest(unittest.TestCase):
         self.assertEqual(create["attributes"], {"platform": "IOS", "versionString": "1.0.1", "releaseType": "AFTER_APPROVAL"})
         self.assertEqual(create["relationships"]["build"]["data"], {"type": "builds", "id": "build-825"})
         self.assertEqual(api.writes[1][2]["data"]["attributes"], {"whatsNew": "Feast pages redesigned."})
-        self.assertEqual(api.writes[2][2]["data"]["attributes"], {"phasedReleaseState": "INACTIVE"})
-        self.assertEqual(api.writes[2][2]["data"]["relationships"]["appStoreVersion"]["data"]["id"], "new-appStoreVersions")
-        rel = api.writes[4][2]["data"]["relationships"]
+        rel = api.writes[3][2]["data"]["relationships"]
         self.assertEqual(rel["reviewSubmission"]["data"]["id"], "new-reviewSubmissions")
         self.assertEqual(rel["appStoreVersion"]["data"]["id"], "new-appStoreVersions")
-        self.assertEqual(api.writes[5][2]["data"]["attributes"], {"submitted": True})
+        self.assertEqual(api.writes[4][2]["data"]["attributes"], {"submitted": True})
         self.assertEqual(api.version_reads, 1)
 
     def test_it_waits_for_the_version_to_be_ready_before_sending(self):
@@ -365,9 +363,7 @@ class SubmitTest(unittest.TestCase):
         draft = submission("s1", "READY_FOR_REVIEW")
         done = dict(LOCALIZATION, attributes=dict(LOCALIZATION["attributes"], whatsNew="Notes."))
         api = FakeApi({"/v1/appStoreVersions/v101/appStoreVersionLocalizations": {"data": [done]},
-                       "/v1/appStoreVersions/v101/appStoreVersionPhasedRelease": {"data": {
-                           "type": "appStoreVersionPhasedReleases", "id": "p1",
-                           "attributes": {"phasedReleaseState": "INACTIVE"}}},
+                       "/v1/appStoreVersions/v101/appStoreVersionPhasedRelease": {"data": None},
                        "/v1/reviewSubmissions/s1/items?include=appStoreVersion": {"data": [item("i1", "v101")]}})
         STORE.submit(api, APP, self.plan([ON_SALE, waiting], [draft]), "Notes.")
         self.assertEqual(writes(api), [
@@ -375,6 +371,22 @@ class SubmitTest(unittest.TestCase):
             ("PATCH", "/v1/reviewSubmissions/s1"),
         ])
         self.assertEqual(api.writes[0][2], {"data": {"type": "builds", "id": "build-825"}})
+
+    def test_an_inactive_phased_release_on_a_reused_version_is_deleted(self):
+        waiting = version("v101", "1.0.1", "READY_FOR_REVIEW")
+        draft = submission("s1", "READY_FOR_REVIEW")
+        done = dict(LOCALIZATION, attributes=dict(LOCALIZATION["attributes"], whatsNew="Notes."))
+        api = FakeApi({"/v1/appStoreVersions/v101/appStoreVersionLocalizations": {"data": [done]},
+                       "/v1/appStoreVersions/v101/appStoreVersionPhasedRelease": {"data": {
+                           "type": "appStoreVersionPhasedReleases", "id": "p1",
+                           "attributes": {"phasedReleaseState": "INACTIVE"}}},
+                       "/v1/reviewSubmissions/s1/items?include=appStoreVersion": {"data": [item("i1", "v101")]}})
+        STORE.submit(api, APP, self.plan([ON_SALE, waiting], [draft]), "Notes.")
+        self.assertEqual(writes(api), [
+            ("PATCH", "/v1/appStoreVersions/v101/relationships/build"),
+            ("DELETE", "/v1/appStoreVersionPhasedReleases/p1"),
+            ("PATCH", "/v1/reviewSubmissions/s1"),
+        ])
 
     def test_a_draft_holding_something_else_is_left_alone(self):
         prepared = version("v101", "1.0.1", "PREPARE_FOR_SUBMISSION")
@@ -404,11 +416,12 @@ class SubmitTest(unittest.TestCase):
             ("PATCH", "/v1/appStoreVersions/v101"),
             ("PATCH", "/v1/appStoreVersions/v101/relationships/build"),
             ("PATCH", "/v1/appStoreVersionLocalizations/loc-en"),
+            ("DELETE", "/v1/appStoreVersionPhasedReleases/p1"),
             ("PATCH", "/v1/reviewSubmissionItems/i1"),
             ("PATCH", "/v1/reviewSubmissions/s1"),
         ])
         self.assertEqual(api.writes[0][2]["data"]["attributes"], {"versionString": "1.0.2"})
-        self.assertEqual(api.writes[3][2]["data"]["attributes"], {"resolved": True})
+        self.assertEqual(api.writes[4][2]["data"]["attributes"], {"resolved": True})
         self.assertEqual(api.version_reads, 0)
 
     def test_a_prepared_version_is_renumbered_and_set_to_release_on_approval(self):
@@ -562,6 +575,7 @@ class MainTest(unittest.TestCase):
         api, _, err = self.run_main(["manual", "--dry-run"], reads)
         self.assertEqual(api.writes, [])
         self.assertIn("Dry run: Submitting build 825 as version 1.0.1", err)
+        self.assertNotIn("phased", err)
         self.assertIn(STORE.DEFAULT_NOTES, err)
         self.assertNotIn("Notes from HEAD.", err)
 

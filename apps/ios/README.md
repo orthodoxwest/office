@@ -273,14 +273,14 @@ without rebuilding, as the Android app's promotion moves a Closed testing build 
   version than the App Store's is submitted. The day is a soak, in which master's CI for the same
   merge can show a problem; there are no regular TestFlight testers,
   so TestFlight's beta review and the **Testers** group play no part, and what catches a problem
-  after that is App Review and readers' reports, during the phased release.
+  after that is App Review and readers' reports.
   The workflow creates the App Store version for the build's version string (or fills in one
   being prepared), attaches the build, sets *What's New*, chooses *Automatically release this
-  version* and Apple's seven-day phased release, and submits it. Apple's review usually takes a
-  day or two; once approved the version goes out by itself, to a growing share of automatic
-  updaters over seven days (anyone can download it at once). When the next version is
-  submitted, the live one's phased release is finished, so every automatic updater is offered
-  it before it is replaced: a version phases in only until the next is submitted. While a version is with Apple or
+  version* (to all users, with no phased release), and submits it. Apple's review usually takes a
+  day or two; once approved the version goes out to everyone at once. If the live version still
+  has a phased release running or paused (for instance from before phased release was turned off,
+  or enabled by hand), submitting the next version finishes it so every automatic updater gets it.
+  While a version is with Apple or
   waiting to be released nothing more is submitted, so merges in the meantime go out together in
   the next release. A version set to be released by hand (1.0.0 was) waits in *Pending Developer
   Release* until someone presses *Release this version* in App Store Connect, and holds back the
@@ -297,7 +297,6 @@ without rebuilding, as the Android app's promotion moves a Closed testing build 
 - **Pausing**: disable the workflow in the Actions tab. A version in review can be taken back
   with *Remove from Review* in App Store Connect; the next run then fills in that version again
   with the newest build a day old and resubmits it, so disable the workflow first to keep it out.
-  The phased release can be paused (up to 30 days) or finished at once on the version's page.
 - **A run that stopped** partway (App Store Connect slow or refusing) is finished by the next
   run: it reuses the version and draft submission it made, and sends them. A draft submission
   that also holds something else (an in-app event, say) is left alone until it is sent or
