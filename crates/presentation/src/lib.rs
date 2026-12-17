@@ -487,6 +487,12 @@ pub fn ends_bare(bare: bool, sections: &[OfficeSection]) -> bool {
     bare || sections.last().is_some_and(|s| s.bare)
 }
 
+/// The two gilt points beside the closing cross follow the double Alleluia in the
+/// dismissal, even when a feast holds Vespers on the eve of Septuagesima.
+pub fn ends_with_alleluia(hour: &OfficeHour) -> bool {
+    hour.sections.iter().flat_map(|s| &s.elements).any(|e| e.source_ref == "shared/formulas/benedicamus-domino-alleluia")
+}
+
 impl EndLeaf {
     /// The cross as the hour opens: gilt at once if home already marks the hour `prayed`, unless
     /// the hour is `bare`.

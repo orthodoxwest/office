@@ -1889,6 +1889,8 @@ pub struct HourView {
     /// Whether the hour ends bare (`presentation::ends_bare`), so the cross under its last Amen
     /// takes no leaf: a bare hour, or one whose last section is said bare.
     pub end_bare: bool,
+    /// Two gilt points flank the cross when the dismissal carries the double Alleluia.
+    pub ends_with_alleluia: bool,
     pub sections: Vec<SectionView>,
     /// A prefilled GitHub issue naming this hour, date, and form, as the web's "Report a problem".
     pub report_url: String,
@@ -1926,6 +1928,7 @@ impl HourView {
             first_class: !rank_class(hour.rank, hour.color, hour.bare).is_empty(),
             bare: hour.bare,
             end_bare: presentation::ends_bare(hour.bare, &hour.sections),
+            ends_with_alleluia: presentation::ends_with_alleluia(hour),
             sections: blocks.into_iter().map(SectionView::from).collect(),
             report_url: report_url(hour, hour_name, &date_slug(d)),
             martyrology: None,

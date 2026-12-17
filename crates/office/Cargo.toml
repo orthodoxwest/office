@@ -14,5 +14,8 @@ liturgy.workspace = true
 serde_json.workspace = true
 neuma.workspace = true
 
+[dev-dependencies]
+presentation.workspace = true
+
 [lints]
 workspace = true

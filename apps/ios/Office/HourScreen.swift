@@ -428,6 +428,7 @@ struct HourScreen: View {
                     }
                     Epilogue(
                         leaf: leaf,
+                        endsWithAlleluia: view.endsWithAlleluia,
                         previous: index > 0 ? model.hours[index - 1] : nil,
                         next: index >= 0 && index + 1 < model.hours.count ? model.hours[index + 1] : nil,
                         // Compline's next is the morrow's Lauds, as on the web.
@@ -886,6 +887,7 @@ private let endCrossSize: CGFloat = 40
  */
 private struct EndCross: View {
     let leaf: EndLeaf
+    let endsWithAlleluia: Bool
     @Environment(\.palette) private var p
     @Environment(\.metrics) private var m
     @Environment(\.ornament) private var o
@@ -895,11 +897,16 @@ private struct EndCross: View {
 
     var body: some View {
         let size = m.px(endCrossSize)
-        ZStack {
-            PaintedMark(.consecration, size: size, color: p.lining)
-            Crown(size: size, ink: o.flat, shading: endLeafShading(o, dark: p.dark, size: size))
-                .opacity(gold ?? (leaf == .gilt ? 1 : 0))
+        HStack(spacing: m.px(12)) {
+            if endsWithAlleluia { GiltPoint() }
+            ZStack {
+                PaintedMark(.consecration, size: size, color: p.lining)
+                Crown(size: size, ink: o.flat, shading: endLeafShading(o, dark: p.dark, size: size))
+                    .opacity(gold ?? (leaf == .gilt ? 1 : 0))
+            }
+            if endsWithAlleluia { GiltPoint() }
         }
+        .accessibilityHidden(true)
         .onChange(of: leaf) { _, now in
             if now == .gilding { withAnimation(reduceMotion ? nil : Tempo.gild.animation) { gold = 1 } }
         }
@@ -1280,6 +1287,7 @@ struct MetaLine: Layout {
  */
 private struct Epilogue: View {
     let leaf: EndLeaf
+    let endsWithAlleluia: Bool
     let previous: String?
     let next: String?
     let morrow: String?
@@ -1295,9 +1303,7 @@ private struct Epilogue: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            // One mark, as painted where the bishop anointed the walls; the way on below is parted by
-            // home's gilt points and ruled under where the wall's field begins.
-            EndCross(leaf: leaf)
+            EndCross(leaf: leaf, endsWithAlleluia: endsWithAlleluia)
                 .padding(.top, m.px(endCrossTop))
             Continuation(
                 previousLabel: "Previous hour",

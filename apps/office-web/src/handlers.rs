@@ -667,6 +667,7 @@ impl Server {
                 season: season_str(&hour).into(),
             },
             end_bare: presentation::ends_bare(hour.bare, &hour.sections),
+            ends_with_alleluia: presentation::ends_with_alleluia(&hour),
             ..HourData::default()
         };
         let forms: Vec<(PrayerForm, &OfficeHour)> = composed.iter().map(|(f, h)| (*f, h)).collect();

@@ -796,6 +796,60 @@ async function endLeaf(page) {
   });
 }
 
+test("the end cross follows the farewell and return of Alleluia", async ({ page }) => {
+  const end = page.locator(".hour-end");
+  const points = end.locator(".hour-end-point");
+  for (const [path, count] of [
+    ["/vespers/2026-01-17", 0],
+    ["/vespers/2026-02-07", 2],
+    ["/vespers/2035-02-24", 2], // St Matthias holds the evening.
+    ["/vespers/2026-02-08", 0],
+    ["/lauds/2026-04-12", 2],
+    ["/sext/2026-04-12", 0],
+    ["/vespers/2026-04-12", 2],
+    ["/lauds/2026-04-18", 2],
+    ["/vespers/2026-04-18", 0],
+    ["/lauds/2026-04-19", 0],
+  ]) {
+    await page.goto(path, { waitUntil: "domcontentloaded" });
+    await expect(end.locator(".hour-end-mark"), path).toBeVisible();
+    await expect(end, path).toHaveAttribute("aria-hidden", "true");
+    await expect(points, path).toHaveCount(count);
+  }
+});
+
+test("only an Alleluia cross prints in exact colour, without its gold leaf", async ({ page }) => {
+  await page.emulateMedia({ media: "print" });
+  const cross = page.locator(".hour-end-mark");
+  await page.goto("/vespers/2026-01-17");
+  await expect(cross).toHaveCSS("print-color-adjust", "economy");
+  await page.goto("/vespers/2026-02-07");
+  await expect(cross).toHaveCSS("print-color-adjust", "exact");
+  expect(await cross.evaluate((el) => getComputedStyle(el, "::after").content)).toBe("none");
+});
+
+test("two gilt points flank the end cross in Nave and Apse", async ({ page }, testInfo) => {
+  const end = page.locator(".hour-end");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const colorScheme of ["light", "dark"]) {
+    await page.emulateMedia({ colorScheme });
+    await page.goto("/lauds/2026-04-12");
+    const [left, cross, right] = await end.locator(":scope > span").evaluateAll((marks) =>
+      marks.map((el) => {
+        const r = el.getBoundingClientRect();
+        return { left: r.left, right: r.right, middle: r.y + r.height / 2 };
+      }),
+    );
+    expect(left.right).toBeLessThan(cross.left);
+    expect(right.left - cross.right).toBeCloseTo(cross.left - left.right, 1);
+    expect(left.middle).toBeCloseTo(cross.middle, 1);
+    expect(right.middle).toBeCloseTo(cross.middle, 1);
+    await testInfo.attach(`alleluia-${colorScheme}`, { body: await end.screenshot(), contentType: "image/png" });
+  }
+  await page.emulateMedia({ media: "print" });
+  await expect(end.locator(".hour-end-point").first()).toHaveCSS("opacity", "1");
+});
+
 test("the end cross takes its gold once the hour is marked and the cross stands whole", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.clock.pauseAt(new Date("2026-10-07T21:00:00"));

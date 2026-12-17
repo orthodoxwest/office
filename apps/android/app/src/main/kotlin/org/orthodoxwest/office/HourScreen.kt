@@ -307,6 +307,7 @@ fun HourScreen(
                 val nextDate = if (morrow) date.plusDays(1) else date
                 Epilogue(
                     leaf = leaf,
+                    endsWithAlleluia = view.endsWithAlleluia,
                     previous = hours.getOrNull(index - 1),
                     next = next,
                     nextLabel = if (morrow) "Tomorrow" else "Next hour",
@@ -651,6 +652,7 @@ private fun ReadingKeyPanel(key: ReadingKeyView, onAbout: () -> Unit) {
 @Composable
 private fun Epilogue(
     leaf: EndLeaf,
+    endsWithAlleluia: Boolean,
     previous: String?,
     next: String?,
     nextLabel: String,
@@ -663,9 +665,7 @@ private fun Epilogue(
     val p = LocalPalette.current
     val context = LocalContext.current
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-        // The hour ends on one mark, as painted where the bishop anointed the walls; the way on
-        // below is parted by home's gilt points and ruled under where the wall's field begins.
-        EndCross(leaf, Modifier.padding(top = EndCrossTop).size(EndCrossSize))
+        EndCross(leaf, endsWithAlleluia, Modifier.padding(top = EndCrossTop))
         Continuation(
             previousLabel = "Previous hour",
             previous = previous?.let(::hourLabel),
@@ -716,7 +716,7 @@ private val EndCrossSize = 40.dp
  * is [leafBrush] in the season's gilding, by night flat gilt.
  */
 @Composable
-private fun EndCross(leaf: EndLeaf, modifier: Modifier) {
+private fun EndCross(leaf: EndLeaf, endsWithAlleluia: Boolean, modifier: Modifier) {
     val p = LocalPalette.current
     val o = LocalOrnament.current
     val context = LocalContext.current
@@ -733,10 +733,14 @@ private fun EndCross(leaf: EndLeaf, modifier: Modifier) {
         }
     }
     val brush = if (p.dark) null else leafBrush(o)
-    Canvas(modifier) {
-        consecrationCross(p.lining)
-        val a = gold.value
-        if (a > 0f) consecrationCross(o.flat, brush = brush, alpha = a)
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (endsWithAlleluia) GiltPoint()
+        Canvas(Modifier.size(EndCrossSize)) {
+            consecrationCross(p.lining)
+            val a = gold.value
+            if (a > 0f) consecrationCross(o.flat, brush = brush, alpha = a)
+        }
+        if (endsWithAlleluia) GiltPoint()
     }
 }
 
