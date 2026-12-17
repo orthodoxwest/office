@@ -876,6 +876,50 @@ fn maurus_and_benedict_vespers_take_lauds_antiphons_omitting_the_fourth() {
 }
 
 #[test]
+fn lauds_opens_with_psalm_67_and_its_own_gloria_even_on_easter() {
+    // Diurnal pp. 30, 33–35, 44, 363. Parish Lauds for Sundays & Major Feasts,
+    // Easter Day, directs us to Psalm 66 (67) on pp. 3–4 before Antiphon 1.
+    let (days, moveable) = year(2026);
+    for (month, day, first_under_antiphon) in [
+        (1, 19, "psalms/051"),  // Monday feria
+        (10, 4, "psalms/051"),  // Sunday
+        (12, 25, "psalms/093"), // Christmas
+        (4, 12, "psalms/093"),  // Easter Day
+        (4, 13, "psalms/093"),  // Easter Monday
+    ] {
+        let date = Date::new(2026, month, day);
+        for form in PrayerForm::ALL {
+            let hour = engine().compose_hour("lauds", &days[date.ordinal() as usize - 1], &moveable, form).unwrap();
+            let psalms = &hour.sections.iter().find(|s| s.label == "The Psalms").unwrap().elements;
+            let refs: Vec<_> = psalms.iter().map(|e| e.source_ref.as_str()).collect();
+            assert_eq!(refs.iter().filter(|&&r| r == "psalms/067").count(), 1, "{date} {form:?}");
+            assert_eq!(&refs[..2], ["psalms/067", "ordinary/shared/gloria-patri"], "{date} {form:?}");
+            assert_eq!(psalms[2].kind, ElementType::Antiphon, "{date} {form:?}");
+            assert_eq!(refs[3], first_under_antiphon, "{date} {form:?}");
+            if date == moveable.easter {
+                assert_eq!(psalms[2].slot_ref, "easter-antiphon-1");
+                assert!(refs.windows(2).any(|pair| pair == ["psalms/063", "ordinary/shared/gloria-patri"]));
+            }
+        }
+    }
+}
+
+#[test]
+fn triduum_and_dead_lauds_begin_with_the_first_antiphon_without_psalm_67() {
+    // Diurnal pp. 305, 336, 356 and 99*–102*.
+    let (days, moveable) = year(2026);
+    for date in [moveable.easter.add_days(-3), moveable.good_friday, moveable.easter.add_days(-1), Date::new(2026, 11, 2)] {
+        for form in PrayerForm::ALL {
+            let hour = engine().compose_hour("lauds", &days[date.ordinal() as usize - 1], &moveable, form).unwrap();
+            let psalms = &hour.sections.iter().find(|s| s.label == "The Psalms").unwrap().elements;
+            assert_eq!(psalms[0].kind, ElementType::Antiphon, "{date} {form:?}");
+            assert_eq!(psalms[1].source_ref, "psalms/051", "{date} {form:?}");
+            assert!(hour.sections.iter().flat_map(|s| &s.elements).all(|e| e.source_ref != "psalms/067"), "{date} {form:?}");
+        }
+    }
+}
+
+#[test]
 fn easter_and_pentecost_octaves_say_vespers_as_on_sunday() {
     // #608. Diurnal pp. 363–367: Easter Day Vespers takes the "Ants. of
     // Lauds, omitting the fourth. Psalms of Sunday", the Lauds chapter and

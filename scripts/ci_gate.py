@@ -14,7 +14,8 @@ publishers need not wait for them, nor stop when the release fails.
 
 A run cancelled because a newer push to master took its place (CI and iOS cancel running checks,
 Android replaces a queued run) is judged by the run that took its place: that commit holds
-this one, so its checks cover this one's. A run cancelled with nothing newer is red.
+this one, so its checks cover this one's. A run cancelled with nothing newer, or after a check
+already failed on the commit being published, is red.
 
   --sha SHA          The commit (default: $GITHUB_SHA).
   --exclude FILE     A workflow file (play.yml) not to wait on: the publishers, which wait on the
@@ -55,6 +56,7 @@ class Refused(Exception):
 class Client:
     def __init__(self, repo, token):
         self.repo, self.token = repo, token
+        self.listings = {}
 
     def get(self, path):
         headers = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
@@ -71,6 +73,7 @@ class Client:
 
     def runs(self, sha):
         """The workflow runs GitHub started for sha's push, each in its latest attempt."""
+        self.listings.clear()  # Each poll needs fresh successors and their current conclusions.
         return self.get(f"actions/runs?head_sha={sha}&event=push&per_page=100")["workflow_runs"]
 
     def jobs(self, run_id):
@@ -79,8 +82,10 @@ class Client:
     def later_runs(self, run):
         """Runs of run's workflow for pushes to master after it, oldest first."""
         file = workflow_file(run)
-        found = self.get(f"actions/workflows/{file}/runs?branch=master&event=push&per_page=100")["workflow_runs"]
-        return sorted((r for r in found if r["created_at"] > run["created_at"]), key=lambda r: r["created_at"])
+        if file not in self.listings:
+            path = f"actions/workflows/{file}/runs?branch=master&event=push&per_page=100"
+            self.listings[file] = sorted(self.get(path)["workflow_runs"], key=lambda r: r["created_at"])
+        return [r for r in self.listings[file] if r["created_at"] > run["created_at"]]
 
 
 def stamp(text):
@@ -110,6 +115,11 @@ def judge(client, run, exclude_jobs, depth=0):
     if run["status"] == "completed" and run["conclusion"] in PASSED:
         return "passed", run["conclusion"]
     if run["status"] == "completed" and run["conclusion"] == "cancelled":
+        if depth == 0:
+            bad = [j["name"] for j in client.jobs(run["id"])
+                   if j["name"] not in exclude_jobs and j["conclusion"] not in PASSED | {"cancelled", None}]
+            if bad:
+                return "failed", f"cancelled after {', '.join(bad)} failed"
         newer = successor(client, run) if depth < 20 else None
         if newer is None:
             return "failed", "cancelled"

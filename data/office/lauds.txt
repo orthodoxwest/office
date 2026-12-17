@@ -50,6 +50,13 @@ Ref = alleluia
 [Psalmody-Easter]
 Condition = feast-easter-sunday
 Label = The Psalms
+# Diurnal pp. 30, 33–34, 363: the festal psalms replace 51 and 118 after Psalm 67.
+
+Type = psalm
+Ref = psalms/067
+
+Type = gloria-patri
+Ref = ordinary/shared/gloria-patri
 
 Type = proper-antiphon
 Ref = easter-antiphon-1
