@@ -85,14 +85,42 @@
         if (localStorage.getItem("office-martyrology") === "on") document.documentElement.setAttribute("data-martyrology", "on");
         if (localStorage.getItem("office-chant") === "on") document.documentElement.setAttribute("data-chant", "on");
       } catch (e) {}
+      {%- set is_hour = page in ["matins", "lauds", "prime", "terce", "sext", "none", "vespers", "compline"] %}
       {%- if page == "home" %}
+      {# Match the wall in style.css (Parish material) and the typed image-set check
+           in app.js. Each format has its own content stamp. #}
+      try {
+        var theme = document.documentElement.getAttribute("data-theme");
+        var night = theme === "dark" || (theme === null && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (night && !matchMedia("(forced-colors: active)").matches) {
+          var supports = window.CSS && typeof CSS.supports === "function";
+          var typedImages = supports && CSS.supports("background-image", 'image-set(url("#") type("image/webp"))');
+          var preload = function (webp, jpeg) {
+            var link = document.createElement("link");
+            link.rel = "preload";
+            link.as = "image";
+            link.fetchPriority = "low";
+            link.type = typedImages ? "image/webp" : "image/jpeg";
+            link.href = typedImages ? webp : jpeg;
+            document.head.appendChild(link);
+          };
+          preload({{ static("sky-wash.webp")|script_string }}, {{ static("sky-wash.jpg")|script_string }});
+          if (supports && CSS.supports("selector(:has(*))")) {
+            if (matchMedia("(min-width: 1000px) and (orientation: landscape)").matches) {
+              preload({{ static("plaster-wide.webp")|script_string }}, {{ static("plaster-wide.jpg")|script_string }});
+            } else {
+              preload({{ static("plaster.webp")|script_string }}, {{ static("plaster.jpg")|script_string }});
+            }
+          }
+          preload({{ static("plaster-panel.webp")|script_string }}, {{ static("plaster-panel.jpg")|script_string }});
+        }
+      } catch (e) {}
       {# Apse's home shows its gold-leaf stars from the first frames: their field (app.js) is
            fetched with the page, not after it, when the night theme is the one to be painted.
            app.js takes this fetch's answer rather than asking again: WebKit does not reuse a
            `preload as=fetch` for a later fetch(), and fetched the field twice (#850). #}
       try {
-        var night = document.documentElement.getAttribute("data-theme");
-        if (window.fetch && (night === "dark" || (night === null && matchMedia("(prefers-color-scheme: dark)").matches))) {
+        if (night && window.fetch) {
           window.officeStars = fetch("{{ static("ornaments/stars.json")|url|safe }}").then(function (resp) {
             return resp.ok ? resp.json() : null;
           });
@@ -185,7 +213,7 @@
   <link rel="stylesheet" href="{{ static("style.css")|url }}">
   {# An hour's first frame waits for its colour band (it opens the page), so a page turn holds the band
        rather than revealing the hour before the band is parsed. #}
-  {% if page in ["matins", "lauds", "prime", "terce", "sext", "none", "vespers", "compline"] %}<link rel="expect" href="#hour-band" blocking="render">{% endif %}
+  {% if is_hour %}<link rel="expect" href="#hour-band" blocking="render">{% endif %}
   {# Report filters should refresh immediately. A cross-document snapshot
        can hold a dense report's controls while its new view is rendering. #}
   {% if page == "usage" %}<style>@view-transition { navigation: none; }</style>{% endif %}
@@ -207,7 +235,7 @@
 {# SeasonClass retints the gold ornaments for Passiontide/Paschaltide — see
      render.SeasonClass and "Seasonal ornament" in style.css. Empty on pages
      that do not stand on a single day. #}
-<body class="page-{{ page }}{% if page in ["matins", "lauds", "prime", "terce", "sext", "none", "vespers", "compline"] %} page-hour{% endif %}{% if season_class %} {{ season_class }}{% endif %}{% if rank_class %} {{ rank_class }}{% endif %}{% if bare %} hour-bare{% endif %}"{% if usage_when %} data-usage-when="{{ usage_when }}"{% endif %}>
+<body class="page-{{ page }}{% if is_hour %} page-hour{% endif %}{% if season_class %} {{ season_class }}{% endif %}{% if rank_class %} {{ rank_class }}{% endif %}{% if bare %} hour-bare{% endif %}"{% if usage_when %} data-usage-when="{{ usage_when }}"{% endif %}>
   {%- from "macros.html" import prefs %}
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">

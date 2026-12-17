@@ -12951,10 +12951,9 @@ body.page-hour::before {
   --plaster-soft-image: var(--texture-plaster-soft);
 }
 
-/* Not preloaded. On a slow connection a preload arrived before first paint
-   but pushed the prayer text ~300ms later, even at low fetch priority. The
-   wall averages exactly --bg, so arriving late costs only texture, never
-   tone; the service worker makes it immediate on every later visit. */
+/* Only Apse home preloads the wall, matching this crop in layout.html.
+   On inner pages even a low-priority preload of the faint wall can delay
+   the prayer text, so leave it to CSS. */
 @media (min-width: 1000px) and (orientation: landscape) {
   :root {
     --plaster-image: var(--texture-plaster-wide);
