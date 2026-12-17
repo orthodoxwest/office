@@ -1316,8 +1316,8 @@ fn vespers_elements(date: &str) -> Vec<liturgy::OfficeElement> {
     hour.sections.into_iter().flat_map(|s| s.elements).filter(|e| !e.is_commemoration).collect()
 }
 
-fn first_four_psalms(elements: &[liturgy::OfficeElement]) -> Vec<&str> {
-    elements.iter().filter(|e| e.kind == ElementType::Psalm).take(4).map(|e| e.source_ref.as_str()).collect()
+fn first_four_psalms<'a>(elements: impl IntoIterator<Item = &'a liturgy::OfficeElement>) -> Vec<&'a str> {
+    elements.into_iter().filter(|e| e.kind == ElementType::Psalm).take(4).map(|e| e.source_ref.as_str()).collect()
 }
 
 /// General Rubrics XXV.4: a Double of III Lessons without proper antiphons
@@ -1693,26 +1693,120 @@ fn conception_on_advent_ii_sunday_is_transferred_to_monday() {
     }
 }
 
-/// XIV.14(l), (n) and the 2021 ordo May 25–26 name Joseph before Eleutherius.
+const JOSEPH_OCTAVE: &str = "solemnity-st-joseph-octave-day";
+
+fn commemoration_owners(hour: &liturgy::OfficeHour) -> Vec<&str> {
+    hour.sections
+        .iter()
+        .flat_map(|s| &s.elements)
+        .filter(|e| e.slot_ref == "commemoration-antiphon")
+        .map(|e| e.commemoration_owner_id.as_str())
+        .collect()
+}
+
+/// #864: GR III.1(b), VII.1,6–7. The 2023 ordo pp. 62–63 and 2025 p. 62
+/// agree on the Simple office. Follow 2025's "No Comm. HC" at II Vespers.
+#[test]
+fn st_joseph_simple_octave_day_on_a_free_wednesday() {
+    for (y, d) in [(2023, 10), (2025, 14), (2028, 10)] {
+        let (days, m) = year(y);
+        let date = Date::new(y, 5, d);
+        assert_eq!(date, m.easter.add_days(24));
+        let day = &days[date.ordinal() as usize - 1];
+        let eve = &days[date.ordinal() as usize - 2];
+        let memorial = if d == 14 { "comm-05-14-st-boniface-of-tarsus-martyr" } else { "comm-05-10-ss-gordian-and-epimachus-martyrs" };
+        assert!(day.celebration_is(JOSEPH_OCTAVE), "{date}");
+        assert_eq!(day.celebration.as_ref().unwrap().rank, calendar::Rank::Simple);
+        let compose = |civil: &Day, name: &str| {
+            let hour = engine().compose_hour(name, civil, &m, PrayerForm::Private).unwrap();
+            for e in hour.sections.iter().flat_map(|s| &s.elements) {
+                assert_ne!(e.kind, ElementType::Preces, "{} {name}", civil.date);
+                assert!(
+                    !e.source_ref.starts_with("ordinary/shared/suffrage-") && !e.source_ref.starts_with("ordinary/shared/cross-"),
+                    "{} {name}",
+                    civil.date
+                );
+            }
+            hour
+        };
+        let matins = compose(day, "matins");
+        for kind in [ElementType::Lesson, ElementType::Responsory] {
+            let texts: Vec<_> = matins.sections.iter().flat_map(|s| &s.elements).filter(|e| e.kind == kind).collect();
+            assert_eq!(texts.len(), 3, "{date} {kind:?}");
+            assert!(texts.iter().all(|e| e.source_ref.starts_with("proper/solemnity-st-joseph-octave-day/") && !e.text.is_empty()));
+        }
+        assert!(principal(&matins, "responsory-iii").text.contains("Glory be to the Father"));
+        assert_eq!(principal(&matins, "hymn").source_ref, "proper/solemnity-st-joseph/hymn-matins");
+        let second = matins.sections.iter().find(|s| s.label == "Second Nocturn").unwrap();
+        let chapter = second.elements.iter().find(|e| e.kind == ElementType::Chapter).unwrap();
+        assert_eq!(chapter.source_ref, "proper/solemnity-st-joseph/chapter-sext");
+        let versicle = second.elements.iter().find(|e| e.kind == ElementType::Versicle).unwrap();
+        assert_eq!(versicle.source_ref, "proper/solemnity-st-joseph/versicle-sext");
+        assert_eq!(versicle.text.matches(", alleluia.").count(), 2);
+
+        let lauds = compose(day, "lauds");
+        let mut elements = lauds.sections.iter().flat_map(|s| &s.elements);
+        assert_eq!(first_four_psalms(elements.clone()), ["psalms/067", "psalms/051", "psalms/064", "psalms/065"]);
+        assert!(elements.clone().any(|e| e.source_ref == "canticles/judith-16"));
+        assert!(elements.any(|e| e.source_ref == "proper/solemnity-st-joseph/benedictus-antiphon"));
+        assert_eq!(principal(&lauds, "chapter").source_ref, "proper/solemnity-st-joseph/chapter-lauds");
+        assert_eq!(principal(&lauds, "collect").source_ref, "proper/solemnity-st-joseph/collect");
+        assert_eq!(commemoration_owners(&lauds), [memorial]);
+        for (name, n) in [("prime", 1), ("terce", 2), ("sext", 3), ("none", 5)] {
+            let hour = compose(day, name);
+            let antiphon = format!("proper/solemnity-st-joseph/psalm-antiphon-{n}");
+            assert!(hour.sections.iter().flat_map(|s| &s.elements).any(|e| e.source_ref == antiphon), "{date} {name}");
+        }
+        let tuesday = compose(eve, "vespers");
+        let mut elements = tuesday.sections.iter().flat_map(|s| &s.elements);
+        assert_eq!(first_four_psalms(elements.clone()), TUESDAY_VESPERS);
+        assert!(elements.any(|e| e.source_ref == "proper/solemnity-st-joseph/magnificat-antiphon-first"));
+        if d == 14 {
+            assert!(eve.vespers.psalmody_from_preceding());
+            assert_eq!(eve.vespers.feast().unwrap().id, JOSEPH_OCTAVE);
+            assert_eq!(principal(&tuesday, "chapter").source_ref, "proper/solemnity-st-joseph/chapter-vespers");
+            assert_eq!(commemoration_owners(&tuesday), [memorial]);
+        } else {
+            assert_eq!(eve.vespers.owner(), crate::VespersOwner::IIOfPreceding);
+            assert_eq!(eve.vespers.feast().unwrap().id, "st-gregory-nazianzen");
+            assert_eq!(commemoration_owners(&tuesday), [JOSEPH_OCTAVE, memorial]);
+        }
+        let wednesday = compose(day, "vespers");
+        assert_eq!(day.vespers.owner(), crate::VespersOwner::IIOfPreceding);
+        assert_eq!(day.vespers.feast().unwrap().id, JOSEPH_OCTAVE);
+        assert!(commemoration_owners(&wednesday).is_empty());
+        let mut elements = wednesday.sections.iter().flat_map(|s| &s.elements);
+        assert_eq!(first_four_psalms(elements.clone()), ["psalms/135", "psalms/136", "psalms/137", "psalms/138"]);
+        assert!(elements.any(|e| e.source_ref == "proper/solemnity-st-joseph/magnificat-antiphon"));
+        assert_eq!(principal(&wednesday, "chapter").source_ref, "proper/solemnity-st-joseph/chapter-vespers");
+        assert_eq!(principal(&wednesday, "collect").source_ref, "proper/solemnity-st-joseph/collect");
+        compose(day, "compline");
+    }
+}
+
+/// #864, #1117: XIV.14(l), (n) and the 2021 ordo May 25–26 name Joseph
+/// before Eleutherius. St John likewise commemorates Joseph (2026 p. 60).
 #[test]
 fn simple_octave_day_precedes_the_memorial_when_both_are_commemorated() {
-    for y in [2021, 2027] {
+    for (y, d, winner) in [(2021, 26, "st-augustine-canterbury"), (2026, 6, "st-john-latin-gate"), (2027, 26, "st-augustine-canterbury")] {
         let (days, moveable) = year(y);
-        for (day, hour) in [(25, "vespers"), (26, "lauds")] {
+        let mut owners = vec![JOSEPH_OCTAVE];
+        if d == 26 {
+            owners.push("comm-extra-05-26-st-eleutherius-pope-and-martyr");
+        }
+        assert!(days[Date::new(y, 5, d).ordinal() as usize - 1].celebration_is(winner));
+        let eve = &days[Date::new(y, 5, d).ordinal() as usize - 2];
+        assert_eq!(eve.vespers.owner(), crate::VespersOwner::IOfFollowing);
+        assert_eq!(eve.vespers.feast().unwrap().id, winner);
+        for (day, hour, slot) in [(d - 1, "vespers", "magnificat-antiphon-first"), (d, "lauds", "benedictus-antiphon")] {
             let date = Date::new(y, 5, day);
             let office = engine().compose_hour(hour, &days[date.ordinal() as usize - 1], &moveable, PrayerForm::Private).unwrap();
-            let owners: Vec<_> = office
-                .sections
-                .iter()
-                .flat_map(|s| &s.elements)
-                .filter(|e| e.slot_ref == "commemoration-antiphon")
-                .map(|e| e.commemoration_owner_id.as_str())
-                .collect();
-            assert_eq!(
-                owners,
-                ["comm-extra-05-06-octave-of-the-solemnity-of-st-joseph", "comm-extra-05-26-st-eleutherius-pope-and-martyr"],
-                "{date} {hour}"
-            );
+            assert_eq!(commemoration_owners(&office), owners, "{date} {hour}");
+            let joseph = office.sections.iter().flat_map(|s| &s.elements).filter(|e| e.commemoration_owner_id == JOSEPH_OCTAVE);
+            for key in [slot, "collect"] {
+                let source = format!("proper/solemnity-st-joseph/{key}");
+                assert!(joseph.clone().any(|e| e.source_ref == source), "{date} {hour} {key}");
+            }
         }
     }
 }

@@ -6,7 +6,7 @@ use std::sync::Arc;
 use crate::model::{CalendarDay, Category, CommemorationClass, Decision, Feast, FeastRef, OctaveClass, Rank, Season};
 use crate::traits::{
     is_apostolic_companion_commemoration, is_day_within_octave, is_double_or_above, is_ember_day, is_octave_day, is_rogation_day,
-    is_sunday, is_sunday_first_class, is_vigil, same_octave_days,
+    is_simple_octave_day, is_sunday, is_sunday_first_class, is_vigil, same_octave_days,
 };
 
 /// The Lauds commemorations: the occurrence commemorations plus the displaced
@@ -154,9 +154,8 @@ fn commemoration_tier(f: &Feast, season: Option<Season>, prefer_lord: bool) -> i
     if is_vigil(f) {
         return 12;
     }
-    // XIV.14(l) precedes (n) even for a Simple Octave Day entered
-    // only as a commemoration, e.g. the Solemnity of St Joseph (#864).
-    if (f.rank == Rank::Simple && is_octave_day(f)) || f.octave_class == OctaveClass::Simple {
+    // XIV.14(l) precedes (n), e.g. St Joseph before Eleutherius (#1117).
+    if is_simple_octave_day(f) {
         return 13;
     }
     if f.rank != Rank::Commemoration {

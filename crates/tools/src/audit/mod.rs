@@ -166,9 +166,12 @@ pub fn run(src: &dyn DataSource) -> Result<Report, String> {
             continue;
         }
         let category = feast.category.map_or("", |c| c.as_str());
+        // An octave day can supply its own lessons but borrow the feast's
+        // antiphons and collect through ProperID (#864).
+        let proper_ids = office::proper::feast_proper_ids(feast);
         let (mut missing, mut commons, mut ph) = (Vec::new(), Vec::new(), Vec::new());
         for reference in PROPER_REFS {
-            if supp.contains(reference) || derived_ref_present(corpus, &format!("proper/{}/", feast.id), reference) {
+            if supp.contains(reference) || proper_ids.iter().any(|id| derived_ref_present(corpus, &format!("proper/{id}/"), reference)) {
                 continue;
             }
             // A de Tempore commemoration takes the season's or Psalter's versicle (X, p. xxix).
@@ -196,8 +199,10 @@ pub fn run(src: &dyn DataSource) -> Result<Report, String> {
         if feast.rank == Rank::Commemoration || feast.proper_name.as_deref().is_some_and(|n| !n.is_empty()) {
             continue;
         }
+        let proper_ids = office::proper::feast_proper_ids(feast);
         for reference in PROPER_REFS {
-            let mut text = corpus.get(&format!("proper/{}/{reference}", feast.id));
+            let mut text =
+                proper_ids.iter().map(|id| corpus.get(&format!("proper/{id}/{reference}"))).find(|s| !s.is_empty()).unwrap_or_default();
             if text.is_empty()
                 && let Some(category) = feast.category
             {

@@ -1,6 +1,7 @@
 //! Lauds psalmody: the weekday psalter on lesser Doubles and Simples, the festal weekday canticle,
 //! and declared psalmody.
 
+use calendar::traits::is_simple_octave_day;
 use calendar::{Category, Rank, Season, Weekday};
 use data_format::quote;
 
@@ -17,6 +18,11 @@ pub const LAUDS_LAUDATE_PSALMODY_REF: &str = "lauds-laudate-psalmody";
 /// psalter (Diurnal pp.44,46).
 pub fn uses_weekday_lauds_psalmody(day: &Day, t: &OfficeTexts) -> bool {
     let Some(feast) = day.celebration.as_deref() else { return false };
+    // A Simple octave borrows the feast's Chapter and following texts,
+    // not its festal psalms (2025 ordo May 14, #864).
+    if is_simple_octave_day(feast) {
+        return true;
+    }
     if feast.id == SATURDAY_OFFICE_BVM_ID || feast.is_category(Category::Feria) {
         return false;
     }
@@ -50,7 +56,7 @@ pub fn uses_festal_weekday_lauds_canticle(day: &Day, t: &OfficeTexts) -> bool {
         return false;
     }
     let f = day.celebration.as_deref().expect("weekday Lauds psalmody implies a celebration");
-    f.rank == Rank::Double || f.id.contains("octave-day") || f.is_category(Category::Sunday)
+    f.rank == Rank::Double || is_simple_octave_day(f) || f.is_category(Category::Sunday)
 }
 
 /// The weekday psalter's antiphon at Lauds itself.
