@@ -262,13 +262,10 @@ final class SnapshotTests: XCTestCase {
         while !isReady && Date() < deadline {
             RunLoop.main.run(until: Date().addingTimeInterval(0.05))
         }
-        XCTAssertTrue(isReady, "\(shot.name): page did not signal ScreenshotReady within 30s")
-
-        // Let any queued main-thread geometry/layout updates settle, then render the view tree.
-        RunLoop.main.run(until: Date().addingTimeInterval(0.25))
-        hosting.view.frame = window.bounds
-        hosting.view.setNeedsLayout()
-        hosting.view.layoutIfNeeded()
+        guard isReady else {
+            XCTFail("\(shot.name): page did not signal ScreenshotReady within 30s")
+            return
+        }
 
         let format = UIGraphicsImageRendererFormat()
         format.scale = screenScale
@@ -277,12 +274,45 @@ final class SnapshotTests: XCTestCase {
         // never switch backing color space between runs (#1052).
         format.preferredRange = .standard
         let renderer = UIGraphicsImageRenderer(size: screenSize, format: format)
+        // ScreenshotReady can precede both the first paint and the end of SwiftUI's
+        // 320 ms fade, even with UIView animations disabled.
+        let paintDeadline = Date().addingTimeInterval(20)
+        var nextCapture = Date().addingTimeInterval(0.25)
+        var previous: Data?
+        var capture: UIImage?
         var drawn = false
-        let image = renderer.image { _ in
-            drawn = hosting.view.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+        while nextCapture < paintDeadline {
+            while Date() < nextCapture {
+                RunLoop.main.run(until: nextCapture)
+            }
+            guard Date() < paintDeadline else { break }
+            hosting.view.frame = window.bounds
+            hosting.view.setNeedsLayout()
+            hosting.view.setNeedsDisplay()
+            hosting.view.layoutIfNeeded()
+            capture = try autoreleasepool { () throws -> UIImage? in
+                let frame = renderer.image { _ in
+                    drawn = hosting.view.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+                }
+                guard try isStable(drawn ? frame : nil, previous: &previous) else { return nil }
+                return frame
+            }
+            if capture != nil { break }
+            nextCapture = Date().addingTimeInterval(0.15)
         }
-        XCTAssertTrue(drawn, "\(shot.name): drawHierarchy returned false")
 
+        guard let image = capture, Date() <= paintDeadline else {
+            let reason: String
+            if !drawn {
+                reason = "drawHierarchy returned false"
+            } else if previous == nil {
+                reason = "still showing the bare wall"
+            } else {
+                reason = "no two consecutive painted frames matched in time"
+            }
+            XCTFail("\(shot.name): \(reason) within 20s of ScreenshotReady")
+            return
+        }
         let png = try XCTUnwrap(image.pngData(), "\(shot.name): failed to encode PNG")
         let outFile = outDir.appendingPathComponent("\(shot.name).png")
         try png.write(to: outFile, options: .atomic)
@@ -299,5 +329,80 @@ final class SnapshotTests: XCTestCase {
 
         let elapsed = String(format: "%.2f", Date().timeIntervalSince(started))
         print("snapshot \(shot.name): \(expectedW)x\(expectedH) in \(elapsed)s")
+    }
+
+    func testRequiresConsecutiveMatchingPaintedFrames() throws {
+        let renderer = UIGraphicsImageRenderer(size: CGSize(width: 100, height: 200))
+        let wall = renderer.image { context in
+            UIColor.white.setFill()
+            context.fill(CGRect(x: 0, y: 0, width: 100, height: 200))
+            UIColor.black.setFill()
+            context.fill(CGRect(x: 0, y: 0, width: 100, height: 30))
+        }
+        func page(_ ink: UIColor) -> UIImage {
+            renderer.image { context in
+                wall.draw(at: .zero)
+                ink.setFill()
+                context.fill(CGRect(x: 10, y: 100, width: 80, height: 2))
+            }
+        }
+        var previous: Data?
+        XCTAssertFalse(try isStable(wall, previous: &previous))
+        XCTAssertFalse(try isStable(wall, previous: &previous))
+        XCTAssertFalse(try isStable(page(.lightGray), previous: &previous))
+        XCTAssertNotNil(previous)
+        XCTAssertFalse(try isStable(page(.darkGray), previous: &previous))
+        XCTAssertFalse(try isStable(page(.black), previous: &previous))
+        XCTAssertFalse(try isStable(wall, previous: &previous))
+        XCTAssertFalse(try isStable(page(.black), previous: &previous))
+        XCTAssertFalse(try isStable(nil, previous: &previous))
+        XCTAssertFalse(try isStable(page(.black), previous: &previous))
+        XCTAssertTrue(try isStable(page(.black), previous: &previous))
+    }
+
+    // Compare tightly packed full-resolution RGBA, avoiding renderer row padding
+    // and repeated PNG compression. A failed draw or blank breaks the pair.
+    private func isStable(_ image: UIImage?, previous: inout Data?) throws -> Bool {
+        guard let image, try !isBareWall(image) else {
+            previous = nil
+            return false
+        }
+        let frame = try XCTUnwrap(image.cgImage)
+        let rowBytes = frame.width * 4
+        var pixels = Data(count: rowBytes * frame.height)
+        try pixels.withUnsafeMutableBytes { (buffer: UnsafeMutableRawBufferPointer) in
+            let context = try XCTUnwrap(CGContext(
+                data: buffer.baseAddress, width: frame.width, height: frame.height, bitsPerComponent: 8,
+                bytesPerRow: rowBytes, space: CGColorSpaceCreateDeviceRGB(),
+                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+            ))
+            context.draw(frame, in: CGRect(x: 0, y: 0, width: frame.width, height: frame.height))
+        }
+        let matches = previous == pixels
+        previous = pixels
+        return matches
+    }
+
+    // Match scripts/ios-snapshots.py at point resolution. Ignore the top 70 points
+    // so the status bar alone cannot make a blank shot look like a drawn page.
+    private func isBareWall(_ image: UIImage) throws -> Bool {
+        let width = Int(image.size.width)
+        let height = max(1, Int(image.size.height) - 70)
+        var histogram = [Int](repeating: 0, count: 256)
+        var pixels = [UInt8](repeating: 0, count: width * height)
+        try pixels.withUnsafeMutableBytes { buffer in
+            let context = try XCTUnwrap(CGContext(
+                data: buffer.baseAddress, width: width, height: height, bitsPerComponent: 8,
+                bytesPerRow: width, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue
+            ))
+            // Core Graphics starts at bottom left, clipping the top of the image.
+            context.draw(try XCTUnwrap(image.cgImage), in: CGRect(origin: .zero, size: image.size))
+        }
+        for pixel in pixels {
+            histogram[Int(pixel)] += 1
+        }
+        let common = try XCTUnwrap(histogram.indices.max { histogram[$0] < histogram[$1] })
+        let near = histogram[max(0, common - 8)...min(255, common + 8)].reduce(0, +)
+        return Double(pixels.count - near) / Double(pixels.count) < 0.005
     }
 }

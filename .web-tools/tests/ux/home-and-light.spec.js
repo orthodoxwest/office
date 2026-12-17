@@ -1034,6 +1034,8 @@ for (const [width, colorScheme, reducedMotion] of [[390, "light", "no-preference
     const line = width === 390
       ? page.locator(".psalm").nth(2).locator(".verse.numbered").nth(2)
       : page.locator(".collect .plain-line:visible").first();
+    // A font swap between scrolling and hiding the page would save a different offset.
+    await page.evaluate(() => document.fonts.ready);
     await line.evaluate((el) => el.scrollIntoView());
     await losePage(page, () => page.goto("/about"));
     if (width === 360) {
@@ -1042,19 +1044,37 @@ for (const [width, colorScheme, reducedMotion] of [[390, "light", "no-preference
     }
     await page.goto("/vespers/2026-11-13");
     await page.evaluate(() => document.fonts.ready);
-    await expect(stroke).toHaveCount(0);
-    const geometry = () => line.evaluate((el) => [scrollY, document.body.scrollHeight, el.getBoundingClientRect().toJSON()]);
-    const before = await geometry();
     await expect(stroke).toBeVisible();
     await expect(page.locator("html")).not.toHaveAttribute("data-place-settling", "");
     await expect(stroke).toHaveAttribute("aria-hidden", "true");
-    expect(await geometry()).toEqual(before);
+    // Late reflow can move scrollY while restoring the same line. Compare the
+    // settled layout with and without the stroke in a single browser task.
+    const { visible, hidden, edge } = await line.evaluate((el) => {
+      const stroke = document.querySelector(".place-stroke");
+      const geometry = () => ({
+        scrollX, scrollY, height: document.body.scrollHeight, width: document.documentElement.scrollWidth,
+        line: el.getBoundingClientRect().toJSON(),
+      });
+      const edge = document.querySelector(".hour-scroll-progress").getBoundingClientRect().bottom;
+      const visible = geometry();
+      const display = stroke.style.display;
+      try {
+        stroke.style.display = "none";
+        return { visible, hidden: geometry(), edge };
+      } finally {
+        stroke.style.display = display;
+      }
+    });
+    expect(visible.line.top).toBeLessThanOrEqual(edge);
+    expect(visible.line.bottom).toBeGreaterThan(edge);
+    expect(visible).toEqual(hidden);
+    await expect(stroke).toBeVisible();
     const mark = await stroke.boundingBox();
     expect(mark.x).toBeGreaterThan(0);
-    expect(mark.x + mark.width).toBeLessThan(before[2].left);
-    expect(mark.y).toBeGreaterThanOrEqual(before[2].top);
-    expect(mark.y).toBeLessThan(before[2].bottom);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    expect(mark.x + mark.width).toBeLessThan(visible.line.left);
+    expect(mark.y).toBeGreaterThanOrEqual(visible.line.top);
+    expect(mark.y).toBeLessThan(visible.line.bottom);
+    expect(visible.width).toBe(width);
     await testInfo.attach(`place-${colorScheme}`, { body: await page.screenshot(), contentType: "image/png" });
     await page.keyboard.press("Shift");
     await page.evaluate(() => window.scrollBy(0, 2));
@@ -1459,11 +1479,11 @@ async function nicheOnGlass(page) {
   });
 }
 
-test("the wide niche glosses every hour and keeps the day and the hours above the fold", async ({ page }) => {
-  // A laptop's niche once kept only the hour that is now glossed, and a
-  // short window lost the evening hours under the fold. Every gloss is at
-  // least 12px on the glass, whatever the zoom.
-  for (const [width, height] of [[1280, 800], [1180, 820], [1024, 768], [820, 1180], [768, 1024], [701, 900], [1440, 900], [1920, 1080]]) {
+// A laptop's niche once kept only the hour that is now glossed, and a
+// short window lost the evening hours under the fold. Every gloss is at
+// least 12px on the glass, whatever the zoom.
+for (const [width, height] of [[1280, 800], [1180, 820], [1024, 768], [820, 1180], [768, 1024], [701, 900], [1440, 900], [1920, 1080]]) {
+  test(`the wide niche glosses every hour and keeps the day and the hours above the fold at ${width}x${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     for (const date of [testDate, "2026-12-04"]) {
       await openDatedPage(page, `/?date=${date}`);
@@ -1476,8 +1496,8 @@ test("the wide niche glosses every hour and keeps the day and the hours above th
       }
       expect(niche.overflow, at).toBeLessThanOrEqual(0);
     }
-  }
-});
+  });
+}
 
 test("in the wide niche, the current Day hour's gloss shares every other hour's size", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-03-15T10:00:00-04:00"));
