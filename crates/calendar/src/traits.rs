@@ -47,6 +47,12 @@ pub fn is_privileged_octave_commemoration(f: &Feast) -> bool {
     f.is_privileged_octave_day
 }
 
+/// Easter and Whit Wednesday through Saturday have Semidouble rite despite
+/// first-class precedence (2026 ordo pp. 54–55, 68–69, ruling #749).
+pub fn is_semidouble_privileged_octave_day(f: &Feast) -> bool {
+    matches!(f.id.rsplit_once("-octave-day-"), Some(("easter-sunday" | "pentecost", "4" | "5" | "6" | "7")))
+}
+
 /// The parent feast ID of a generated octave day, if `f` is one.
 pub fn octave_parent_id(f: &Feast) -> Option<&str> {
     if let Some(parent) = f.octave_of.as_deref() {

@@ -1843,6 +1843,58 @@ fn advent_ember_wednesday_takes_the_office_from_the_conception_octave() {
     }
 }
 
+/// General Rubrics I.4, XXIV.8 and Fr Jason's ruling #749. The 2026 ordo
+/// gives Laetare Sd1 (p. 48), Easter and Whit Wed–Sat Sd or Sd1, their
+/// Mondays and Tuesdays D1, and Low Sunday Gd (pp. 54–56, 68–69).
+#[test]
+fn antiphons_follow_the_rite_of_the_office_that_owns_the_hour() {
+    let (days, moveable) = year(2026);
+    let check = |date: Date, name: &str, announced: bool| {
+        let day = &days[date.ordinal() as usize - 1];
+        let hour = engine().compose_hour(name, day, &moveable, PrayerForm::Private).unwrap();
+        let antiphons: Vec<_> = hour
+            .sections
+            .iter()
+            .flat_map(|s| &s.elements)
+            .filter(|e| {
+                e.slot_ref.starts_with("psalm-antiphon-") || matches!(e.slot_ref.as_str(), "benedictus-antiphon" | "magnificat-antiphon")
+            })
+            .collect();
+        let (pairs, rest) = antiphons.as_chunks::<2>();
+        assert!(!pairs.is_empty() && rest.is_empty(), "{date} {name}");
+        for [before, after] in pairs {
+            assert_eq!(before.announce, announced, "{date} {name} {}", before.slot_ref);
+            assert!(!after.announce, "{date} {name} {}", after.slot_ref);
+            assert_eq!(after.display_text(), before.text, "{date} {name} {}", after.slot_ref);
+        }
+    };
+
+    // Ordinary Sunday, Septuagesima through Palm Sunday, and Advent I–IV.
+    for week in -1..=8 {
+        check(moveable.septuagesima.add_days(7 * week), "lauds", true);
+    }
+    for date in [moveable.advent1, moveable.advent2, moveable.advent3, Date::new(2026, 12, 20)] {
+        check(date, "lauds", true);
+    }
+    check(Date::new(2026, 3, 22), "vespers", true);
+    check(Date::new(2026, 12, 20), "vespers", false); // I Vespers of St Thomas.
+
+    for sunday in [moveable.easter, moveable.pentecost] {
+        for offset in 0..=7 {
+            let date = sunday.add_days(offset);
+            let day = &days[date.ordinal() as usize - 1];
+            assert_eq!(day.celebration.as_ref().unwrap().rank, calendar::Rank::Double1stClass, "{date}");
+            for name in ["matins", "lauds"] {
+                check(date, name, (3..=6).contains(&offset));
+            }
+            // Saturday evening already belongs to Low Sunday or Trinity.
+            if offset < 7 {
+                check(date, "vespers", (3..=5).contains(&offset));
+            }
+        }
+    }
+}
+
 /// Monastic Diurnal p. 172: the Great Antiphons are said entire before and
 /// after Magnificat, even when the psalms have only their antiphons' openings.
 #[test]
@@ -1852,7 +1904,10 @@ fn great_antiphons_are_doubled_independently_of_the_psalms() {
         let date = Date::new(2026, 12, d);
         let day = &days[date.ordinal() as usize - 1];
         let key = format!("seasonal/advent/magnificat-antiphon-december-{d}");
-        let feria = d != 19; // I Vespers of Advent IV on the 19th.
+        if d == 19 {
+            assert_eq!(day.vespers.first_vespers_of(), Some("IV Sunday of Advent"));
+            assert!(engine().texts.get(&key).starts_with("O Root of Jesse,"));
+        }
         for form in [PrayerForm::Private, PrayerForm::Deacon, PrayerForm::Priest] {
             let hour = engine().compose_hour("vespers", day, &moveable, form).unwrap();
             let elements: Vec<_> = hour.sections.iter().flat_map(|s| &s.elements).collect();
@@ -1870,15 +1925,13 @@ fn great_antiphons_are_doubled_independently_of_the_psalms() {
                 elements.windows(2).filter(|w| w[0].kind == ElementType::Antiphon && w[1].kind == ElementType::Psalm).collect();
             assert!(!openings.is_empty(), "{date} {form:?}");
             for pair in openings {
-                assert_eq!(pair[0].announce, feria, "{date} {form:?}");
-                assert_eq!(pair[0].display_text() != pair[0].text, feria, "{date} {form:?}");
+                assert!(pair[0].announce, "{date} {form:?}");
+                assert_ne!(pair[0].display_text(), pair[0].text, "{date} {form:?}");
             }
             let trace = hour.decisions.iter().find(|d| d.rule == "antiphon:doubling").unwrap();
-            assert_eq!(trace.outcome, if feria { "mixed" } else { "doubled" }, "{date} {form:?}");
-            if feria {
-                let detail = trace.detail.as_deref().unwrap();
-                assert!(detail.contains("Psalm antiphons announced") && detail.contains("Great O antiphon doubled"));
-            }
+            assert_eq!(trace.outcome, "mixed", "{date} {form:?}");
+            let detail = trace.detail.as_deref().unwrap();
+            assert!(detail.contains("Psalm antiphons announced") && detail.contains("Great O antiphon doubled"));
         }
     }
 }
