@@ -183,11 +183,38 @@ test("a feast's hymns are folded under their labels and Latin titles, and open o
   await expect(hymns.first()).toHaveAttribute("open", "");
   await expect(hymns.first().locator(".hymn-stanza").first()).toBeVisible();
   await expect(hymns.first().locator(".hymn-stanza").first()).toContainText("Star of ocean fairest");
+  await expect(hymns.first().locator(".chant-score:visible")).toHaveCount(0);
   await expect(hymns.first().locator(".hymn-stanza-opening")).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   // A commemoration has no hymn.
   await page.goto("/feast/comm-12-25-st-anastasia-virgin-and-martyr");
   await expect(page.locator("details.feast-hymn")).toHaveCount(0);
+});
+
+test("a folded feast hymn lays out its score on opening and returns to words with Chant Off", { tag: "@webkit" }, async ({ page, context }) => {
+  await page.goto("/feast/assumption-bvm");
+  const hymn = page.locator("details.feast-hymn").first();
+  const words = hymn.locator(".hymn-stanza").first();
+  const score = hymn.locator(".chant-score").first();
+  await choosePreference(page, "On", ".chant-option");
+  await expect(score).toBeHidden();
+  await hymn.locator("summary").click();
+  await expect(score.locator("svg")).toBeVisible();
+  await expect(score.locator(".sr-only")).toContainText("Star of ocean fairest");
+  await expect(words).toBeHidden();
+  await expect(hymn.locator("svg [class$='-initial'], svg [class$='-annotation']")).toHaveCount(0);
+  // A closed fold has no measure. chant.js records it when the score becomes visible.
+  const column = await score.evaluate((el) => (Math.round(el.clientWidth / parseFloat(getComputedStyle(el).fontSize) * 16) / 16).toFixed(4));
+  await expect.poll(async () => (await context.cookies()).find((c) => c.name === "chant-width")?.value).toBe(column);
+  await page.setViewportSize({ width: 340, height: 800 });
+  await expect.poll(() => score.evaluate((el) => Math.abs(el.clientWidth - el.querySelector("svg").getBoundingClientRect().width))).toBeLessThan(2);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(340);
+
+  await choosePreference(page, "Off", ".chant-option");
+  await expect(hymn).toHaveAttribute("open", "");
+  await expect(hymn.locator(".chant-score:visible")).toHaveCount(0);
+  await expect(words).toBeVisible();
+  await expect(words).toContainText("Star of ocean fairest");
 });
 
 test("Chant On notes every verse of a whole hymn, its mode's figure once over the initial", { tag: "@webkit" }, async ({ page }) => {

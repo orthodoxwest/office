@@ -117,6 +117,17 @@ pub(crate) fn html(status: StatusCode, body: String) -> Response<Body> {
     resp
 }
 
+/// Engrave at the column chant.js last measured, so a score need not change height on arrival.
+pub(crate) fn chant_page(headers: &HeaderMap, body: String) -> Response<Body> {
+    let body = match cookie(headers, chant::WIDTH_COOKIE).as_deref().and_then(chant::column_em) {
+        Some(steps) => chant::at_width(&body, steps),
+        None => body,
+    };
+    let mut resp = html(StatusCode::OK, body);
+    set(&mut resp, header::VARY, "Cookie");
+    resp
+}
+
 pub(crate) fn render_failed(e: &str) -> Response<Body> {
     crate::http::http_error(e, StatusCode::INTERNAL_SERVER_ERROR)
 }
@@ -674,18 +685,7 @@ impl Server {
         let martyrology: Vec<(PrayerForm, &OfficeHour)> =
             if martyrology.len() == forms.len() { martyrology.iter().map(|(f, h)| (*f, h)).collect() } else { Vec::new() };
         match self.pages.hour(&mut data, &forms, &martyrology) {
-            // Scores engraved at the reader's own column, as chant.js last measured it, so that
-            // none is laid out again under them (render_html::chant::at_width). The page differs
-            // with that cookie, so a cache keeps one reader's copy from another.
-            Ok(body) => {
-                let body = match cookie(req.headers, chant::WIDTH_COOKIE).as_deref().and_then(chant::column_em) {
-                    Some(steps) => chant::at_width(&body, steps),
-                    None => body,
-                };
-                let mut resp = html(StatusCode::OK, body);
-                set(&mut resp, header::VARY, "Cookie");
-                resp
-            }
+            Ok(body) => chant_page(req.headers, body),
             Err(e) => render_failed(&e),
         }
     }

@@ -29,10 +29,10 @@
       <h2 id="feast-texts-heading"><span class="gloss-quiet" data-gloss-title="{{ proper_gloss.title }}" data-gloss="{{ proper_gloss.note }}">{{ feast_words.texts_heading }}</span></h2>
       <p class="feast-source">{{ texts_source|typeset }}</p>
       {% for t in texts %}
-      {% if t.hymn %}
+      {% if t.hymn_html %}
       <details class="feast-text feast-hymn">
         <summary><h3>{{ t.label }}{% if t.common %} <span class="feast-text-common">{{ feast_words.common_mark }}</span>{% endif %}</h3>{% if t.hymn_title %} <span class="feast-hymn-title" lang="la">{{ t.hymn_title }}</span>{% endif %}</summary>
-        {{ t.text|feast_hymn }}
+        {{ t.hymn_html|safe }}
       </details>
       {% else %}
       <div class="feast-text{% if loop.first and t.prayer %} collect{% endif %}">

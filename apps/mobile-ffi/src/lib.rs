@@ -1902,17 +1902,21 @@ pub struct HourView {
     pub chant: Option<bool>,
 }
 
+fn select_chant(blocks: &mut Vec<render_blocks::Block>, chant: bool) {
+    let hidden = if chant { render_blocks::ChantVariant::Off } else { render_blocks::ChantVariant::On };
+    blocks.retain(|b| b.chant != hidden);
+}
+
 impl HourView {
     /// The hour's view, each scored piece shown as its score with `chant` on and as its words
     /// with it off.
     fn new(hour_name: &str, hour: &OfficeHour, chant: bool) -> HourView {
-        let hidden = if chant { render_blocks::ChantVariant::Off } else { render_blocks::ChantVariant::On };
         let d = hour.date;
         let mut blocks = render_blocks::hour_sections(hour);
         let scored = blocks.iter().flat_map(|s| &s.blocks).any(|b| b.chant == render_blocks::ChantVariant::On);
         // Each block's space follows the block shown above it, the other setting's left out.
         for s in &mut blocks {
-            s.blocks.retain(|b| b.chant != hidden);
+            select_chant(&mut s.blocks, chant);
         }
         render_blocks::space_blocks(blocks.iter_mut().flat_map(|s| &mut s.blocks));
         HourView {

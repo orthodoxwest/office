@@ -20,12 +20,30 @@ final class CoreTests: XCTestCase {
         let brooklyn = try XCTUnwrap(found.results.first)
         XCTAssertEqual(brooklyn.id, "st-raphael-of-brooklyn")
         let today = CivilDate(year: 2026, month: 10, day: 27)
-        let page = try XCTUnwrap(core.feastPage(id: brooklyn.id, today: today))
+        let page = try XCTUnwrap(core.feastPage(id: brooklyn.id, today: today, chant: false))
         XCTAssertEqual(page.next?.date, CivilDate(year: 2027, month: 2, day: 27))
         XCTAssertTrue(page.texts.contains { $0.label == "Collect" && !$0.blocks.isEmpty })
-        XCTAssertNil(try core.feastPage(id: "no-such-feast", today: today))
+        XCTAssertNil(try core.feastPage(id: "no-such-feast", today: today, chant: false))
         let home = try core.home(date: CivilDate(year: 2026, month: 2, day: 27), today: today, clockHour: 9)
         XCTAssertEqual(home.commemorationIds, ["st-raphael-of-brooklyn"])
+    }
+
+    func testFeastHymnFollowsChantWithoutADroppedInitial() throws {
+        let core = try Office.core.get()
+        let today = CivilDate(year: 2026, month: 8, day: 15)
+        func hymn(chant: Bool) throws -> [BlockView] {
+            let page = try XCTUnwrap(core.feastPage(id: "assumption-bvm", today: today, chant: chant))
+            return try XCTUnwrap(page.texts.first { $0.hymnTitle == "Ave, maris stella" }).blocks
+        }
+        let plain = try hymn(chant: false)
+        XCTAssertTrue(plain.contains { $0.kind == .stanza })
+        XCTAssertFalse(plain.contains { $0.kind == .score || $0.dropCap })
+        let sung = try hymn(chant: true)
+        let score = try XCTUnwrap(sung.first { $0.kind == .score })
+        XCTAssertFalse(score.score.isEmpty)
+        XCTAssertTrue(spoken(score).contains("Star of ocean fairest"))
+        XCTAssertFalse(sung.contains { $0.dropCap })
+        XCTAssertFalse(sung.contains { $0.kind == .stanza && spoken($0).contains("Star of ocean fairest") })
     }
 
     /// A part's heading takes the rhythm's full step, a body line, which grows with the reader's text.

@@ -1,0 +1,1 @@
+Feast pages now show chant notation for hymns when Chant is on.

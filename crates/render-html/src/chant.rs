@@ -48,11 +48,12 @@ const COLUMN_EMS: std::ops::RangeInclusive<f32> = 4.0..=80.0;
 /// A score in place of the words it sets. The lyrics sit in an `.sr-only`
 /// span beside the `aria-hidden` SVG so screen readers read and navigate the
 /// words as text rather than an atomic image.
-pub fn score_html(score: &ChantScore, gabc: &Arc<str>, words: &str) -> String {
+pub fn score_html(score: &ChantScore, words: &str, initial: bool) -> String {
+    let gabc = if initial { Arc::from(score.with_mode_figure(&score.gabc)) } else { score.gabc.clone() };
     format!(
         "<div class=\"chant-score\" data-chant-variant=\"on\"><span class=\"sr-only\">{}</span>{}</div>",
         html_escape_string(&typeset(words.trim())),
-        engraved(&Arc::from(score.with_mode_figure(gabc)), true, phrased(score))
+        engraved(&gabc, initial, phrased(score))
     )
 }
 
@@ -60,14 +61,14 @@ pub fn score_html(score: &ChantScore, gabc: &Arc<str>, words: &str) -> String {
 /// line with its number, the first alone taking the initial, and each after the rubrics said
 /// before it (kneeling for a stanza), which the score does not carry. Parts that do not pair
 /// with the hymn's stanzas make one score, as written.
-pub fn whole_hymn_html(score: &ChantScore, text: &str) -> String {
+pub fn whole_hymn_html(score: &ChantScore, text: &str, initial: bool) -> String {
     let stanzas = hymn_sung_stanzas(text);
     let rubrics = hymn_sung_stanza_rubrics(text);
     let parts = score.stanza_parts();
     let mut out = String::from("<div class=\"chant-hymn\" data-chant-variant=\"on\">");
     if parts.len() != stanzas.len() {
         rubrics.first().into_iter().flatten().for_each(|r| write_hymn_rubric(&mut out, r));
-        out.push_str(&score_html(score, &score.gabc, &stanza_join(&stanzas)));
+        out.push_str(&score_html(score, &stanza_join(&stanzas), initial));
         out.push_str("</div>");
         return out;
     }
@@ -75,11 +76,12 @@ pub fn whole_hymn_html(score: &ChantScore, text: &str) -> String {
         before.iter().for_each(|r| write_hymn_rubric(&mut out, r));
         let lyrics = typeset(words.trim());
         let spoken = if i > 0 { format!("Stanza {}. {lyrics}", i + 1) } else { lyrics };
+        let opening = initial && i == 0;
         out.push_str(&format!(
             "<div class=\"chant-score chant-stanza\"><span class=\"sr-only\">{}</span>{}{}</div>",
             html_escape_string(&spoken),
             if i > 0 { format!("<span class=\"chant-stanza-number\" aria-hidden=\"true\">{}.</span>", i + 1) } else { String::new() },
-            engraved(&Arc::from(if i == 0 { score.with_mode_figure(part) } else { part.clone() }), i == 0, true)
+            engraved(&Arc::from(if opening { score.with_mode_figure(part) } else { part.clone() }), opening, true)
         ));
     }
     out.push_str("</div>");
@@ -310,7 +312,7 @@ mod tests {
     /// A score's HTML for its own GABC.
     fn html_of(gabc: &str, sets: ScoreSpan, words: &str) -> String {
         let score = score(gabc, sets);
-        score_html(&score, &score.gabc, words)
+        score_html(&score, words, true)
     }
 
     #[test]
@@ -352,7 +354,7 @@ mod tests {
         let parts = score.stanza_parts();
         assert_eq!(parts.len(), 2, "{parts:?}");
         assert!(parts[1].starts_with("name: t;\n%%\n(c4) Three") && parts[1].ends_with("A(gh)men.(g) (::)"), "{}", parts[1]);
-        let html = whole_hymn_html(&score, "/:Kneel.:/\n\nOne two.\n\nThree four.\n\nAmen.");
+        let html = whole_hymn_html(&score, "/:Kneel.:/\n\nOne two.\n\nThree four.\n\nAmen.", true);
         assert_eq!(html.matches("class=\"chant-score chant-stanza\"").count(), 2);
         assert!(
             html.starts_with("<div class=\"chant-hymn\" data-chant-variant=\"on\"><p class=\"rubric hymn-rubric\">Kneel.</p>"),
@@ -433,7 +435,11 @@ mod tests {
         let page = format!(
             "<p>before</p>{}<p>between</p>{}<p>after</p>",
             html_of(LONG, ScoreSpan::Antiphon, "x"),
-            whole_hymn_html(&score(LONG, ScoreSpan::WholeHymn), "O blessed Creator of the light, who makest day with radiance bright,")
+            whole_hymn_html(
+                &score(LONG, ScoreSpan::WholeHymn),
+                "O blessed Creator of the light, who makest day with radiance bright,",
+                true
+            )
         );
         let narrow = at_width(&page, column_em("10.250").unwrap());
         assert!(narrow.starts_with("<p>before</p><div class=\"chant-score\""), "{narrow}");
