@@ -2,16 +2,17 @@
 """Tests for the store media composer and compliance validator (tools/genstoremedia.py)."""
 
 import importlib.util
+import itertools
 import pathlib
 import sys
 import tempfile
 import unittest
 
 try:
-    from PIL import Image, ImageDraw
+    import fontTools  # noqa: F401
     import numpy  # noqa: F401
     import scipy  # noqa: F401
-    import fontTools  # noqa: F401
+    from PIL import Image, ImageDraw
     HAVE_DEPS = True
 except ImportError:
     HAVE_DEPS = False
@@ -50,7 +51,7 @@ class StoreMediaTest(unittest.TestCase):
         self.assertEqual(set(m.PLAY_ORDER) | set(m.PLAY_ALTERNATES), set(m.PLATES))
         # No two consecutive dark plates on either store.
         for label, order in (("ios", m.IOS_ORDER), ("play", m.PLAY_ORDER)):
-            for a, b in zip(order, order[1:]):
+            for a, b in itertools.pairwise(order):
                 self.assertFalse(m.PLATES[a].dark and m.PLATES[b].dark, f"{label}: consecutive dark plates {a}, {b}")
 
     def test_ios_and_play_pipelines_produce_valid_rgb_assets(self):

@@ -37,8 +37,8 @@ ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "apps/office-web/static"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import genicons as gi  # noqa: E402
-import genstars  # noqa: E402
+import genicons as gi
+import genstars
 
 
 @dataclasses.dataclass(frozen=True)
@@ -394,7 +394,7 @@ def stamp_consecration_cross(base: np.ndarray, cx: float, cy: float, diam_px: fl
     x1, y1 = x0 + n, y0 + n
     sh_sigma = max(2.0, diam_px * 0.042)
     sh_shift = max(1, round(diam_px * 0.017))
-    pad = int(round(sh_sigma * 4.0)) + sh_shift + 16
+    pad = round(sh_sigma * 4.0) + sh_shift + 16
     px0, py0 = max(0, x0 - pad), max(0, y0 - pad)
     px1, py1 = min(w, x1 + pad), min(h, y1 + pad)
     if px1 <= px0 or py1 <= py0:
@@ -751,9 +751,9 @@ def build_ios(raw: Path, out: Path, with_creative: bool = True) -> None:
         src_dir = raw / folder
         if not src_dir.is_dir():
             # Allow flat raw directory for single-device testing if prefixed (e.g. ipad-home-nave.png).
-            if folder == "ipad-13" and (raw / "ipad-home-nave.png").is_file():
-                src_dir = raw
-            elif folder == "iphone-6.3" and (raw / "home-nave.png").is_file():
+            if (folder == "ipad-13" and (raw / "ipad-home-nave.png").is_file()) or (
+                folder == "iphone-6.3" and (raw / "home-nave.png").is_file()
+            ):
                 src_dir = raw
             else:
                 raise SystemExit(f"Missing raw iOS store folder: {src_dir}")

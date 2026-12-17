@@ -61,9 +61,9 @@ devices() {
   local sdk_version
   sdk_version=$(xcrun --sdk iphonesimulator --show-sdk-version)
   pick() {
-    python3 - "${RUNNER_TEMP:-/tmp}/devices.json" "$1" "$2" "$3" "$4" "$sdk_version" <<'PY'
+    python3 - "${RUNNER_TEMP:-/tmp}/devices.json" "$1" "$2" "$3" "$4" "$sdk_version" "$store" <<'PY'
 import json, re, sys
-path, family, preferred, runtime, exact_name, sdk_version = sys.argv[1:]
+path, family, preferred, runtime, exact_name, sdk_version, store = sys.argv[1:]
 devices = json.load(open(path))["devices"]
 if runtime:
     if runtime not in devices:
@@ -79,17 +79,23 @@ else:
     # `preferred` is one or more models, best first, split by "|" (a store size's model changes
     # with the image). A point release's runtime can carry only a new model (Xcode 27.1's iOS
     # 27.1 has only the iPhone Duo), so the newest runtime with a preferred model wins, else the
-    # newest with the family.
+    # newest with the family for ordinary review shots. Store slots require a matching model.
     usable = [k for k in devices if re.search(r"iOS-\d", k) and version(k) <= sdk]
-    has = lambda k, prefix: any(d["name"].startswith(prefix) for d in devices[k])
-    for prefix in [*preferred.split("|"), family]:
-        ios = sorted((k for k in usable if has(k, prefix)), key=version)
+    # A store slot needs its native dimensions. A Pro Max also starts with
+    # "iPhone 17", but its shots cannot fill the 6.3-inch slot.
+    def matches(name, prefix):
+        return name == prefix if store and family == "iPhone" else name.startswith(prefix)
+    choices = preferred.split("|")
+    if not store:
+        choices.append(family)
+    for prefix in choices:
+        ios = sorted((k for k in usable if any(matches(d["name"], prefix) for d in devices[k])), key=version)
         if ios:
             break
     if not ios:
         sys.exit(0)
     runtime = ios[-1]
-    found = [d for d in devices[runtime] if d["name"].startswith(prefix)]
+    found = [d for d in devices[runtime] if matches(d["name"], prefix)]
     exact = [d for d in found if d["name"] in preferred.split("|")]
     found = exact or found
 if found:

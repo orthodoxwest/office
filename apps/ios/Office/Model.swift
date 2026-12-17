@@ -252,7 +252,7 @@ final class AppModel: ObservableObject {
     /// Fixed wall-clock reference when a snapshot pins the day, or live `Date()` for readers.
     var referenceDate: Date {
         guard let pinnedToday else { return Date() }
-        return Calendar.current.date(from: DateComponents(
+        return civil.date(from: DateComponents(
             year: Int(pinnedToday.year),
             month: Int(pinnedToday.month),
             day: Int(pinnedToday.day),
