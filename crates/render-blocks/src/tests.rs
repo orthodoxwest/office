@@ -861,7 +861,7 @@ fn great_o_antiphons_illuminate_across_dec_17_to_23_and_commemorations() {
         (22, "O Rex Gentium"),
         (23, "O Emmanuel"),
     ];
-    // 2026 covers ferias (17, 18, 22, 23), Expectation of the BVM commemoration with "O Virgin of Virgins" (18),
+    // 2026 covers ferias (17, 18, 22, 23), Expectation of the BVM commemoration with "O holy Mary" (17),
     // doubled I Vespers of Advent IV (19), and St Thomas Apostle commemorations (20, 21).
     let days = tools::year::office_days(&data, 2026).expect("office days");
     let moveable = MoveableDates::compute(2026);
@@ -880,10 +880,9 @@ fn great_o_antiphons_illuminate_across_dec_17_to_23_and_commemorations() {
             assert_eq!(gloss.title, latin, "2026-12-{day_num}");
             assert_eq!(gloss.acrostic.is_some(), day_num == 23, "2026-12-{day_num}");
         }
-        // On 18 December 2026, Expectation of the BVM's "O Virgin of Virgins" must stay untouched.
-        if day_num == 18 {
-            let virgin =
-                all.iter().find(|b| b.plain_text().contains("O Virgin of Virgins")).expect("Expectation BVM commemoration antiphon");
+        // On 17 December 2026, Expectation of the BVM's "O holy Mary" must stay untouched.
+        if day_num == 17 {
+            let virgin = all.iter().find(|b| b.plain_text().contains("O holy Mary")).expect("Expectation BVM commemoration antiphon");
             assert_ne!(virgin.runs[0].style, RunStyle::IlluminatedInitial);
             assert!(virgin.runs[0].gloss.is_none());
         }

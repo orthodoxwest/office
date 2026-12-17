@@ -128,10 +128,10 @@ class GlossScreenshotTest {
         assertEquals("Ero cras", acrostic.phrase)
         assert(acrostic.spoken.contains("E, R, O. C, R, A, S")) { "missing spelled acrostic: ${acrostic.spoken}" }
 
-        // On 18 December 2026, O Virgin of Virgins is not a Great O Antiphon and stays plain.
-        val dec18 = Office.core.compose("vespers", 2026, 12, 18, "private")
-        val virgin = dec18.sections.flatMap { it.blocks }
-            .first { b -> b.runs.joinToString("") { it.text }.contains("O Virgin of Virgins") }
+        // On 17 December 2026, O holy Mary is not a Great O Antiphon and stays plain.
+        val dec17 = Office.core.compose("vespers", 2026, 12, 17, "private")
+        val virgin = dec17.sections.flatMap { it.blocks }
+            .first { b -> b.runs.joinToString("") { it.text }.contains("O holy Mary") }
         assert(virgin.runs.first().style == RunStyle.PLAIN)
         assert(virgin.runs.first().gloss == null)
 

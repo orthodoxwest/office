@@ -130,7 +130,7 @@ proper/easter-sunday-3/collect through-same
 proper/easter-sunday-octave-day-4/collect through-same
 proper/epiphany/collect through-same
 # Printed "Through the same" in the Expectation B.V.M. supplement, p. 1.
-proper/expectation-bvm/collect through-same
+proper/expectation-bvm/collect-matins through-same
 proper/holy-name-jesus/collect through-same
 # Diurnal p. 282 prints Tuesday in Holy Week's Lauds collect with "Through the same".
 proper/holy-tuesday/collect through-same

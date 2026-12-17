@@ -97,8 +97,7 @@ In prose sections (collects, chapters, prayers) a single newline is a soft wrap
 and the web renderer reflows the paragraph; a blank line starts a new one. Hymn
 and psalm renderers keep their verse structure.
 
-Common sections (the [scaffold catalog](crates/tools/src/scaffold.rs) lists every
-supported key):
+Common sections (see also the [scaffold catalog](crates/tools/src/scaffold.rs)):
 
 | Section | Used in |
 |---------|---------|
@@ -108,6 +107,7 @@ supported key):
 | `[magnificat-antiphon]` | (II) Vespers |
 | `[magnificat-antiphon-first]` | I Vespers |
 | `[collect]` | All hours |
+| `[collect-matins]` | Matins alone, when its collect differs from the one at Lauds. Without this section Matins takes the Lauds collect. |
 | `[chapter-lauds]`, `[chapter-vespers]`, `[chapter-terce]`, … | Chapter, per hour |
 | `[versicle-lauds]`, `[versicle-vespers]`, … | Versicle/response, per hour |
 | `[short-responsory-lauds]`, `[short-responsory-vespers]`, … | Short responsory, per hour |

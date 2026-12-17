@@ -188,6 +188,22 @@ fn separated_from_lauds_matins_ends_with_the_collect_of_vespers() {
 }
 
 #[test]
+fn expectation_keeps_its_matins_collect_when_lauds_uses_the_common() {
+    // Ruling 1b A (#657) leaves Matins separate, including the supplement's
+    // collect and its "Through the same" conclusion (p. 1).
+    for y in [2025, 2028] {
+        let hour = compose(Date::new(y, 12, 18), PrayerForm::Private).unwrap();
+        assert!(hour.decisions.iter().any(|d| d.rule == "context:office-form" && d.outcome == "twelve-lesson"));
+        assert!(kinds(&hour, ElementType::Lesson).iter().any(|e| e.source_ref == "commons/blessed-virgin/lesson-v"));
+        let collect = kinds(&hour, ElementType::Collect);
+        assert_eq!(collect.len(), 1);
+        assert_eq!(collect[0].source_ref, "proper/expectation-bvm/collect-matins");
+        assert!(collect[0].text.starts_with("O God, who didst ordain"));
+        assert!(collect[0].text.contains("Through the same thy Son"));
+    }
+}
+
+#[test]
 fn sunday_per_annum_has_three_nocturns_canticles_and_te_deum() {
     // Sunday after Pentecost (2026-07-05): 12 lessons, 3 Nocturns, Te Deum + Te decet laus.
     let hour = compose(Date::new(2026, 7, 5), PrayerForm::Private).unwrap();

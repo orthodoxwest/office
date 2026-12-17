@@ -301,8 +301,15 @@ pub fn paschal_common_antiphon(
     if !common.0.is_empty() && common.1.contains("-paschal/") { common } else { found }
 }
 
-/// The collect of the Little Hours is the collect of Lauds.
+/// Matins takes the Lauds collect with the Little Hours unless the Proper
+/// appoints a separate collect for Matins (Expectation of Our Lady, #657).
 pub fn resolve_proper_collect_text(day: &Day, hour_name: &str, t: &OfficeTexts) -> (String, String) {
+    if hour_name == "matins" {
+        let own = lookup_feast_proper_text(day, "", "collect-matins", t);
+        if !own.0.is_empty() {
+            return own;
+        }
+    }
     match hour_name {
         "matins" | "terce" | "sext" | "none" => resolve_proper_text(day, "lauds", "collect", t),
         _ => resolve_proper_text(day, hour_name, "collect", t),

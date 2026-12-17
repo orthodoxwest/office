@@ -1531,17 +1531,58 @@ fn expectation_of_the_bvm_is_white() {
     }
 }
 
-/// Needs ruling (#657): the Expectation keeps the supplement's proper office
-/// (2017 and 2018 ordos); 2023 and 2025 give the Common of the B.V.M.
-/// ("Blessed art thou" 66*).
+/// Fr Jason, 1b A (#657), 2025 ordo p. 125: Common of Our Lady, MD 61*, 65*–67*.
 #[test]
-fn expectation_of_the_bvm_keeps_the_supplements_proper_office() {
-    let (days, moveable) = year(2025);
-    let date = Date::new(2025, 12, 18);
-    let lauds = engine().compose_hour("lauds", &days[date.ordinal() as usize - 1], &moveable, PrayerForm::Private).unwrap();
-    let elements: Vec<_> = lauds.sections.into_iter().flat_map(|s| s.elements).collect();
-    assert!(elements.iter().any(|e| e.source_ref == "proper/expectation-bvm/benedictus-antiphon"), "{date}");
-    assert!(elements.iter().any(|e| e.text.contains("He shall sit upon the throne")), "{date}");
+fn expectation_of_the_bvm_uses_our_ladys_common() {
+    for y in [2025, 2028] {
+        let (days, moveable) = year(y);
+        let day = &days[Date::new(y, 12, 18).ordinal() as usize - 1];
+        assert!(day.celebration_is("expectation-bvm"));
+        for (name, opening) in [
+            ("lauds", "Blessed art thou, * O Mary"),
+            ("prime", "While the King"),
+            ("terce", "His left hand"),
+            ("sext", "I am black, but comely"),
+            ("none", "Thou art beautiful"),
+            ("vespers", "All generations"),
+        ] {
+            let hour = engine().compose_hour(name, day, &moveable, PrayerForm::Private).unwrap();
+            let elements: Vec<_> = hour.sections.iter().flat_map(|s| &s.elements).filter(|e| !e.is_commemoration).collect();
+            assert!(elements.iter().any(|e| e.kind == ElementType::Antiphon && e.text.starts_with(opening)), "{y} {name}");
+            if name != "prime" {
+                let collect = elements.iter().find(|e| e.slot_ref == "collect").unwrap();
+                assert_eq!(collect.source_ref, "commons/blessed-virgin/collect", "{y} {name}");
+                assert!(collect.text.starts_with("Grant, we beseech thee, O Lord God"));
+            }
+            if name == "vespers" {
+                let last = elements.iter().rev().find(|e| e.kind == ElementType::Psalm).unwrap();
+                assert_eq!(last.source_ref, "psalms/127", "{y}");
+            }
+        }
+    }
+}
+
+/// Rulings 1a A (#574) and 1b A (#657). The Ember office commemorates the
+/// Greater Double from the Common and omits the Preces (GR XXXVII.2).
+#[test]
+fn advent_ember_friday_commemorates_expectation_without_preces() {
+    let (days, moveable) = year(2026);
+    let day = &days[Date::new(2026, 12, 18).ordinal() as usize - 1];
+    assert!(day.celebration_is("advent-ember-friday"));
+    for name in HOUR_NAMES {
+        let hour = engine().compose_hour(name, day, &moveable, PrayerForm::Private).unwrap();
+        assert!(!hour.sections.iter().flat_map(|s| &s.elements).any(|e| e.kind == ElementType::Preces), "{name}");
+    }
+    for (d, name, opening) in [(17, "vespers", "O holy Mary"), (18, "lauds", "Blessed art thou"), (18, "vespers", "All generations")] {
+        let day = &days[Date::new(2026, 12, d).ordinal() as usize - 1];
+        let hour = engine().compose_hour(name, day, &moveable, PrayerForm::Private).unwrap();
+        let mut comm = hour.sections.iter().flat_map(|s| &s.elements).filter(|e| e.commemoration_owner_id == "expectation-bvm");
+        let ant = comm.find(|e| e.slot_ref == "commemoration-antiphon").unwrap();
+        assert!(ant.text.starts_with(opening), "{d} {name}");
+        let collect = comm.find(|e| e.slot_ref == "commemoration-collect").unwrap();
+        assert_eq!(collect.source_ref, "commons/blessed-virgin/commemoration-collect");
+        assert!(collect.text.starts_with("Grant, we beseech thee, O Lord God"));
+    }
 }
 
 /// General Rubrics VI.2 (#616): a Vigil on a Solemnity has not even a
@@ -1904,6 +1945,9 @@ fn great_antiphons_are_doubled_independently_of_the_psalms() {
         let date = Date::new(2026, 12, d);
         let day = &days[date.ordinal() as usize - 1];
         let key = format!("seasonal/advent/magnificat-antiphon-december-{d}");
+        if d == 17 || d == 18 {
+            assert!(engine().texts.get(&key).starts_with(if d == 17 { "O Wisdom," } else { "O Adonai," }));
+        }
         if d == 19 {
             assert_eq!(day.vespers.first_vespers_of(), Some("IV Sunday of Advent"));
             assert!(engine().texts.get(&key).starts_with("O Root of Jesse,"));
