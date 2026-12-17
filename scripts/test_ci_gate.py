@@ -146,6 +146,29 @@ class Superseded(unittest.TestCase):
         self.assertEqual(verdict(runs, jobs={20: [job("Test", conclusion="failure")]}, later={2: [failed]})[0], "red")
         self.assertEqual(verdict(runs, later={2: [self.newer(status="in_progress")]})[0], "waiting")
 
+    def test_green_successor_cannot_hide_failure_before_cancellation(self):
+        jobs = {2: [job("Checks", conclusion="failure"), job("Build", conclusion="cancelled"),
+                    job(RELEASE_JOB, conclusion="failure"), job("Test", status="queued")]}
+        client = Stand([], jobs, later={2: [self.newer()]})
+        self.assertEqual(ci_gate.judge(client, self.cancelled, {RELEASE_JOB}),
+                         ("failed", "cancelled after Checks failed"))
+        self.assertEqual(ci_gate.judge(client, self.cancelled, {RELEASE_JOB, "Checks"})[0], "passed")
+
+    def test_workflow_listing_is_reused_until_the_next_poll(self):
+        client = ci_gate.Client("owner/repo", None)
+        current = {"workflow_runs": [self.cancelled]}
+        running, finished = self.newer(status="in_progress"), self.newer()
+        replies = [current, {"workflow_runs": [running]}, {"workflow_runs": []},
+                   current, {"workflow_runs": [finished]}]
+        with mock.patch.object(client, "get", side_effect=replies) as get:
+            client.runs(self.cancelled["head_sha"])
+            self.assertEqual(client.later_runs(self.cancelled), [running])
+            self.assertEqual(client.later_runs(GREEN[0]), [])
+            self.assertEqual(client.later_runs(self.cancelled), [running])
+            client.runs(self.cancelled["head_sha"])
+            self.assertEqual(client.later_runs(self.cancelled), [finished])
+            self.assertEqual(get.call_count, 5)
+
     def test_a_chain_of_cancels_is_followed(self):
         runs = [GREEN[0], self.cancelled, GREEN[2]]
         middle = self.newer("cancelled", id=20, updated="2026-11-27T04:30:01Z")
@@ -163,10 +186,11 @@ class Superseded(unittest.TestCase):
                 runs = [run("CI", "ci.yml", id=i, sha=f"{i:040x}", created=timestamp(i), updated=timestamp(i + 1),
                             conclusion="cancelled" if i < count else "success") for i in range(count + 1)]
                 client = ci_gate.Client("owner/repo", None)
-                with mock.patch.object(client, "get", return_value={"workflow_runs": runs[::-1]}) as get:
+                with mock.patch.object(client, "get", return_value={"workflow_runs": runs[::-1]}) as get, \
+                        mock.patch.object(client, "jobs", return_value=[]) as jobs:
                     self.assertEqual(ci_gate.judge(client, runs[0], set())[0], expected)
-                self.assertEqual(get.call_count, min(count, 20))
-                get.assert_called_with("actions/workflows/ci.yml/runs?branch=master&event=push&per_page=100")
+                jobs.assert_called_once_with(0)
+                get.assert_called_once_with("actions/workflows/ci.yml/runs?branch=master&event=push&per_page=100")
 
     def test_cancelled_with_nothing_newer_is_red(self):
         self.assertEqual(verdict([GREEN[0], self.cancelled, GREEN[2]])[0], "red")
