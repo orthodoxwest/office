@@ -1226,10 +1226,10 @@ test("subtle details: Horologium stars and keys, Specimen clergy note and revers
   await page.evaluate(() => window.scrollBy(0, 260));
   await expect(page.locator("#gloss-note")).toHaveClass(/faded/);
 
-  // 7. Passiontide veiling: matte end-mark (no gild.png foil) and veiled cross-ember token.
+  // 7. Passiontide veiling: matte end-mark (no foil) and veiled cross-ember token.
   await page.goto("/lauds/2026-03-30");
   await page.waitForLoadState("load");
   await expect(page.locator("body")).toHaveClass(/season-passiontide/);
   const endBg = await page.locator(".hour-end-mark").evaluate((el) => getComputedStyle(el, "::after").backgroundImage);
-  expect(endBg).not.toContain("gild.png");
+  expect(endBg).not.toMatch(/gild\.(png|webp)/);
 });

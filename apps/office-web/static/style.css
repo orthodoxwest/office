@@ -411,7 +411,7 @@
   /* The menu and wide Settings share the home panel's night plaster. */
   --menu-apse:
     linear-gradient(rgba(25, 36, 54, 0.5), rgba(25, 36, 54, 0.5)),
-    url("plaster-panel.jpg") center top / cover no-repeat,
+    var(--texture-plaster-panel) center top / cover no-repeat,
     #192436;
   --surface-edge: rgba(107, 58, 31, 0.12);
   --pressed-wash: rgba(107, 58, 31, 0.09);
@@ -456,6 +456,36 @@
   --page-gutter: 1.5rem;
   --touch-target: max(2.75rem, 44px);
   --verse-gutter: 1.8rem;
+}
+
+/* Custom properties accept even unknown functions. Guard the typed image sets
+   so older browsers keep the plain URLs for both backgrounds and masks. */
+:root {
+  --texture-gild: url("gild.png");
+  --texture-leaf: url("leaf.png");
+  --texture-pigment: url("pigment.png");
+  --texture-plaster-panel: url("plaster-panel.jpg");
+  --texture-plaster-soft: url("plaster-soft.jpg");
+  --texture-plaster-wide-soft: url("plaster-wide-soft.jpg");
+  --texture-plaster-wide: url("plaster-wide.jpg");
+  --texture-plaster: url("plaster.jpg");
+  --texture-sky-wash: url("sky-wash.jpg");
+  --texture-tablet: url("tablet.png");
+}
+
+@supports (background-image: image-set(url("#") type("image/webp"))) {
+  :root {
+    --texture-gild: image-set(url("gild.webp") type("image/webp"), url("gild.png") type("image/png"));
+    --texture-leaf: image-set(url("leaf.webp") type("image/webp"), url("leaf.png") type("image/png"));
+    --texture-pigment: image-set(url("pigment.webp") type("image/webp"), url("pigment.png") type("image/png"));
+    --texture-plaster-panel: image-set(url("plaster-panel.webp") type("image/webp"), url("plaster-panel.jpg") type("image/jpeg"));
+    --texture-plaster-soft: image-set(url("plaster-soft.webp") type("image/webp"), url("plaster-soft.jpg") type("image/jpeg"));
+    --texture-plaster-wide-soft: image-set(url("plaster-wide-soft.webp") type("image/webp"), url("plaster-wide-soft.jpg") type("image/jpeg"));
+    --texture-plaster-wide: image-set(url("plaster-wide.webp") type("image/webp"), url("plaster-wide.jpg") type("image/jpeg"));
+    --texture-plaster: image-set(url("plaster.webp") type("image/webp"), url("plaster.jpg") type("image/jpeg"));
+    --texture-sky-wash: image-set(url("sky-wash.webp") type("image/webp"), url("sky-wash.jpg") type("image/jpeg"));
+    --texture-tablet: image-set(url("tablet.webp") type("image/webp"), url("tablet.png") type("image/png"));
+  }
 }
 
 :root[data-theme="light"] {
@@ -2664,7 +2694,7 @@ html[data-newcomer] .home-season {
   position: absolute;
   inset: 0;
   background:
-    url("gild.png") 0 0 / 64px 64px,
+    var(--texture-gild) 0 0 / 64px 64px,
     linear-gradient(128deg, var(--ornament-hi) 8%, var(--ornament) 52%, var(--ornament-lo) 92%);
   opacity: 0;
   transition-property: opacity;
@@ -5558,16 +5588,16 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
   height: 2.1rem;
   transform: translate(-50%, -50%);
   background: var(--lining);
-  -webkit-mask: url("ornaments/consecration.svg") center / contain no-repeat, url("pigment.png") 0 0 / 96px 96px;
+  -webkit-mask: url("ornaments/consecration.svg") center / contain no-repeat, var(--texture-pigment) 0 0 / 96px 96px;
   -webkit-mask-composite: source-in;
-  mask: url("ornaments/consecration.svg") center / contain no-repeat, url("pigment.png") 0 0 / 96px 96px;
+  mask: url("ornaments/consecration.svg") center / contain no-repeat, var(--texture-pigment) 0 0 / 96px 96px;
   mask-composite: intersect;
 }
 .feast-head.is-first .feast-crown {
   width: 2.35rem;
   height: 2.35rem;
   background:
-    url("gild.png") 0 0 / 64px 64px,
+    var(--texture-gild) 0 0 / 64px 64px,
     linear-gradient(128deg, var(--ornament-hi) 8%, color-mix(in srgb, var(--ornament-hi) 55%, white) 30%, var(--ornament) 52%, var(--ornament-lo) 92%);
   -webkit-mask: url("ornaments/consecration.svg") center / contain no-repeat;
   mask: url("ornaments/consecration.svg") center / contain no-repeat;
@@ -5652,8 +5682,8 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
   inset: 1px;
   z-index: -1;
   background: var(--tablet-wash);
-  -webkit-mask: url("tablet.png") center / 100% 100% no-repeat;
-  mask: url("tablet.png") center / 100% 100% no-repeat;
+  -webkit-mask: var(--texture-tablet) center / 100% 100% no-repeat;
+  mask: var(--texture-tablet) center / 100% 100% no-repeat;
 }
 .feast-standing::after {
   inset: 3px;
@@ -6911,7 +6941,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 
 .page-home .home-moulding {
   z-index: -1;
-  background: url("plaster-panel.jpg") center top / cover, var(--carving);
+  background: var(--texture-plaster-panel) center top / cover, var(--carving);
   background-blend-mode: soft-light;
 }
 
@@ -9299,9 +9329,9 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   height: 2.15rem;
   transform: translate(-50%, -50%);
   background: var(--lining);
-  -webkit-mask: url("ornaments/consecration.svg") center / contain no-repeat, url("pigment.png") 0 0 / 96px 96px;
+  -webkit-mask: url("ornaments/consecration.svg") center / contain no-repeat, var(--texture-pigment) 0 0 / 96px 96px;
   -webkit-mask-composite: source-in;
-  mask: url("ornaments/consecration.svg") center / contain no-repeat, url("pigment.png") 0 0 / 96px 96px;
+  mask: url("ornaments/consecration.svg") center / contain no-repeat, var(--texture-pigment) 0 0 / 96px 96px;
   mask-composite: intersect;
 }
 
@@ -9895,8 +9925,8 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   inset: 1px;
   z-index: -1;
   background: var(--tablet-wash);
-  -webkit-mask: url("tablet.png") center / 100% 100% no-repeat;
-  mask: url("tablet.png") center / 100% 100% no-repeat;
+  -webkit-mask: var(--texture-tablet) center / 100% 100% no-repeat;
+  mask: var(--texture-tablet) center / 100% 100% no-repeat;
   pointer-events: none;
 }
 
@@ -10613,8 +10643,8 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   inset: 1px;
   z-index: -1;
   background: var(--tablet-wash);
-  -webkit-mask: url("tablet.png") center / 100% 100% no-repeat;
-  mask: url("tablet.png") center / 100% 100% no-repeat;
+  -webkit-mask: var(--texture-tablet) center / 100% 100% no-repeat;
+  mask: var(--texture-tablet) center / 100% 100% no-repeat;
   pointer-events: none;
 }
 
@@ -11176,8 +11206,8 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   inset: 0;
   z-index: -1;
   background: var(--tablet-wash);
-  -webkit-mask: url("tablet.png") center / 100% 100% no-repeat;
-  mask: url("tablet.png") center / 100% 100% no-repeat;
+  -webkit-mask: var(--texture-tablet) center / 100% 100% no-repeat;
+  mask: var(--texture-tablet) center / 100% 100% no-repeat;
   pointer-events: none;
 }
 
@@ -11602,7 +11632,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
         color-mix(in srgb, var(--arch-ground) var(--panel-plaster-veil), transparent),
         color-mix(in srgb, var(--arch-ground) var(--panel-plaster-veil), transparent)
       ),
-      url("plaster-panel.jpg") center top / max(100%, calc(var(--home-card-least) * 800 / 1063)) auto repeat-y,
+      var(--texture-plaster-panel) center top / max(100%, calc(var(--home-card-least) * 800 / 1063)) auto repeat-y,
       var(--panel-glow, linear-gradient(transparent, transparent)),
       var(--arch-ground);
     background-blend-mode: normal, soft-light, normal, normal;
@@ -11808,23 +11838,23 @@ body.season-passiontide .home-hero {
 
 .page-home .home-lining::before,
 .page-home .home-lining::after {
-  -webkit-mask: url("pigment.png") 0 0 / 128px 128px;
-  mask: url("pigment.png") 0 0 / 128px 128px;
+  -webkit-mask: var(--texture-pigment) 0 0 / 128px 128px;
+  mask: var(--texture-pigment) 0 0 / 128px 128px;
 }
 
 /* The painted cross: the lining through the pigment. On a first-class
    feast (presentation::home_first_class) it is gilt, the leaf's squares
    over the season's gilding. */
 .page-home .home-crown {
-  -webkit-mask: url("ornaments/consecration.svg") center / contain no-repeat, url("pigment.png") 0 0 / 96px 96px;
+  -webkit-mask: url("ornaments/consecration.svg") center / contain no-repeat, var(--texture-pigment) 0 0 / 96px 96px;
   -webkit-mask-composite: source-in;
-  mask: url("ornaments/consecration.svg") center / contain no-repeat, url("pigment.png") 0 0 / 96px 96px;
+  mask: url("ornaments/consecration.svg") center / contain no-repeat, var(--texture-pigment) 0 0 / 96px 96px;
   mask-composite: intersect;
 }
 
 body.rank-first-class .home-crown {
   background:
-    url("gild.png") 0 0 / 64px 64px,
+    var(--texture-gild) 0 0 / 64px 64px,
     linear-gradient(128deg, var(--ornament-hi) 8%, color-mix(in srgb, var(--ornament-hi) 55%, white) 30%, var(--ornament) 52%, var(--ornament-lo) 92%);
   -webkit-mask: url("ornaments/consecration.svg") center / contain no-repeat;
   mask: url("ornaments/consecration.svg") center / contain no-repeat;
@@ -11925,7 +11955,7 @@ body.rank-first-class .home-crown {
   position: relative;
   background:
     linear-gradient(color-mix(in srgb, var(--inscription-ground) 72%, transparent), color-mix(in srgb, var(--inscription-ground) 72%, transparent)),
-    url("plaster-panel.jpg") center 38% / 100% auto,
+    var(--texture-plaster-panel) center 38% / 100% auto,
     var(--inscription-ground);
   background-blend-mode: normal, soft-light, normal;
   word-spacing: -0.04em;
@@ -11986,8 +12016,8 @@ body.rank-first-class .home-crown {
   inset: 1px;
   z-index: -1;
   background: var(--tablet-wash);
-  -webkit-mask: url("tablet.png") center / 100% 100% no-repeat;
-  mask: url("tablet.png") center / 100% 100% no-repeat;
+  -webkit-mask: var(--texture-tablet) center / 100% 100% no-repeat;
+  mask: var(--texture-tablet) center / 100% 100% no-repeat;
   pointer-events: none;
 }
 
@@ -12136,7 +12166,7 @@ body.rank-first-class .home-crown {
   bottom: calc(-0.15rem - 2px);
   left: calc(-1 * var(--pad-x) - var(--arch-d));
   background:
-    url("sky-wash.jpg") center top / max(100%, 23rem) auto repeat-y,
+    var(--texture-sky-wash) center top / max(100%, 23rem) auto repeat-y,
     /* Keep the texture's size, placement and blend when the crown carries
        the night paint into a theme without the Apse's pigment variables. */
     radial-gradient(ellipse 85% 60% at 50% 100%, var(--sky-low, transparent), transparent),
@@ -12917,8 +12947,8 @@ body.page-hour::before {
 /* The layers are declared again on the prayer's band so they pick up its
    softened image; a custom property substitutes where it is declared. */
 :root {
-  --plaster-image: url("plaster.jpg");
-  --plaster-soft-image: url("plaster-soft.jpg");
+  --plaster-image: var(--texture-plaster);
+  --plaster-soft-image: var(--texture-plaster-soft);
 }
 
 /* Not preloaded. On a slow connection a preload arrived before first paint
@@ -12927,8 +12957,8 @@ body.page-hour::before {
    tone; the service worker makes it immediate on every later visit. */
 @media (min-width: 1000px) and (orientation: landscape) {
   :root {
-    --plaster-image: url("plaster-wide.jpg");
-    --plaster-soft-image: url("plaster-wide-soft.jpg");
+    --plaster-image: var(--texture-plaster-wide);
+    --plaster-soft-image: var(--texture-plaster-wide-soft);
   }
 }
 
@@ -13276,7 +13306,7 @@ html:where(:has(> body.page-hour))::before {
         color-mix(in srgb, var(--niche-ground, var(--surface)) var(--panel-plaster-veil, 0%), transparent),
         color-mix(in srgb, var(--niche-ground, var(--surface)) var(--panel-plaster-veil, 0%), transparent)
       ),
-      url("plaster-panel.jpg") center top / 100% auto repeat-y,
+      var(--texture-plaster-panel) center top / 100% auto repeat-y,
       var(--niche-ground, var(--surface));
     background-blend-mode: normal, normal, normal, soft-light, normal;
   }
@@ -13306,7 +13336,7 @@ html:where(:has(> body.page-hour))::before {
       linear-gradient(to bottom left, var(--reveal-lit) 49%, transparent 51%) right bottom / var(--reveal) var(--reveal) no-repeat,
       linear-gradient(to bottom, var(--reveal-sill-edge) 0, var(--reveal-sill) 35%, var(--reveal-sill) 100%) center bottom / 100% var(--reveal) no-repeat,
       linear-gradient(to bottom, var(--reveal-soffit) 0, transparent calc(var(--arch-lift) + 0.5 * var(--arch-w))),
-      url("plaster-panel.jpg") center top / 100% auto repeat-y,
+      var(--texture-plaster-panel) center top / 100% auto repeat-y,
       linear-gradient(98deg, var(--reveal-shade) 0%, var(--reveal-shade) 34%, var(--reveal-mid) 56%, var(--reveal-lit) 80%);
     background-blend-mode: normal, normal, normal, normal, soft-light, normal;
   }
@@ -13833,7 +13863,7 @@ html:where(:has(> body.page-hour))::before {
   :root:not([data-theme="light"]) .page-home .home-arch-fill {
     background:
       linear-gradient(color-mix(in srgb, var(--arch-ground) 50%, transparent), color-mix(in srgb, var(--arch-ground) 50%, transparent)),
-      url("plaster-panel.jpg") center top / 100% auto repeat-y,
+      var(--texture-plaster-panel) center top / 100% auto repeat-y,
       var(--niche-night-glow, linear-gradient(transparent, transparent)),
       var(--arch-ground);
     background-blend-mode: normal, soft-light, normal, normal;
@@ -13874,7 +13904,7 @@ html:where(:has(> body.page-hour))::before {
   :root[data-theme="dark"] .page-home .home-arch-fill {
     background:
       linear-gradient(color-mix(in srgb, var(--arch-ground) 50%, transparent), color-mix(in srgb, var(--arch-ground) 50%, transparent)),
-      url("plaster-panel.jpg") center top / 100% auto repeat-y,
+      var(--texture-plaster-panel) center top / 100% auto repeat-y,
       var(--niche-night-glow, linear-gradient(transparent, transparent)),
       var(--arch-ground);
     background-blend-mode: normal, soft-light, normal, normal;
@@ -14091,7 +14121,7 @@ body.page-home:has(.home-hero.day-color-rose) {
      An SVG turbulence filter looked the same but cost 50ms of first paint
      and most of a full scroll's raster time. It shares each field's tile
      origin, so the epilogue and footer stay continuous. */
-  --apse-leaf: url("leaf.png");
+  --apse-leaf: var(--texture-leaf);
   --apse-leaf-size: 1024px 1024px;
 }
 
@@ -17194,7 +17224,7 @@ body.page-home::before {
   top: calc(-1 * var(--arch-lift));
   left: 5px;
   right: 5px;
-  background: url("sky-wash.jpg") center top / max(100%, 23rem) auto repeat-y;
+  background: var(--texture-sky-wash) center top / max(100%, 23rem) auto repeat-y;
   mix-blend-mode: soft-light;
   opacity: 0.46;
 }

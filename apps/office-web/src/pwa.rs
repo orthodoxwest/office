@@ -93,6 +93,7 @@ fn content_type(name: &str, body: &[u8]) -> &'static str {
         "js" | "mjs" => "text/javascript; charset=utf-8",
         "svg" => "image/svg+xml",
         "png" => "image/png",
+        "webp" => "image/webp",
         "jpg" | "jpeg" => "image/jpeg",
         "json" => "application/json",
         "html" | "htm" => "text/html; charset=utf-8",

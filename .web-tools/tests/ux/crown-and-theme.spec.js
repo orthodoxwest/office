@@ -1064,7 +1064,7 @@ test("the home vault is lit from the frontispiece in Apse only", async ({ page }
     const style = getComputedStyle(document.body, "::before");
     return { mask: style.maskImage || style.webkitMaskImage, size: style.maskSize || style.webkitMaskSize };
   });
-  expect(field.mask).toContain("leaf.png");
+  expect(field.mask).toContain("leaf.webp");
   expect(field.size.startsWith("704px 704px")).toBe(true);
   await openDatedPage(page, `/?date=${testDate}`, "light");
   expect(await gilding()).toBe("none");
