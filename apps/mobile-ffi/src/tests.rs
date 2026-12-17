@@ -99,6 +99,14 @@ fn the_martyrology_setting_reads_tomorrows_entry_at_prime() {
     let on = core.compose("prime".into(), 2026, 9, 7, "private".into(), true, false).unwrap();
     assert_eq!((off.martyrology, on.martyrology), (Some(false), Some(true)));
     assert!(!text(&off).contains("Martyrology for tomorrow, September 8") && text(&on).contains("Martyrology for tomorrow, September 8"));
+    assert!(!text(&off).contains("this may laudably be done"));
+    // May 29 is held, so Prime on May 28 has no reading to toggle in either app.
+    for setting in [false, true] {
+        let held = core.compose("prime".into(), 2026, 5, 28, "private".into(), setting, false).unwrap();
+        assert_eq!(held.martyrology, None);
+        assert!(!text(&held).contains("this may laudably be done"));
+        assert!(!text(&held).contains("Martyrology for tomorrow"));
+    }
     // Another hour, and a Prime without the Martyrology (Good Friday), have nothing to show.
     assert_eq!(core.compose("lauds".into(), 2026, 9, 7, "private".into(), true, false).unwrap().martyrology, None);
     for setting in [false, true] {
