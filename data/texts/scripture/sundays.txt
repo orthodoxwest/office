@@ -171,28 +171,28 @@ And he told it to his father, and to his brethren: and his father rebuked him, a
 And he said to him, Go, I pray thee, see whether it be well with thy brethren, and well with the flocks; and bring me word again. So he sent him out of the vale of Hebron, and he came to Shechem. And a certain man found him, and, behold, he was wandering in the field: and the man asked him, saying, What seekest thou? And he said, I seek my brethren: tell me, I pray thee, where they feed their flocks. And the man said, They are departed hence; for I heard them say, Let us go to Dothan. And Joseph went after his brethren, and found them in Dothan.
 
 # ==============================================================================
-# PALM SUNDAY — Jeremiah 2:12-28
+# PALM SUNDAY — Jeremiah 2:12-22, 29-32
 # ==============================================================================
 
 [palm-sunday-i]
-# SOURCE: King James Version (1611), Jeremiah 2:12-16
-!Jer. 2:12-16
-Be astonished, O ye heavens, at this, and be horribly afraid, be ye very desolate, saith the LORD. For my people have committed two evils; they have forsaken me the fountain of living waters, and hewed them out cisterns, broken cisterns, that can hold no water. Is Israel a servant? is he a homeborn slave? why is he spoiled? The young lions roared upon him, and yelled, and they made his land waste: his cities are burned without inhabitant. Also the children of Noph and Tahapanes have broken the crown of thy head.
+# SOURCE: St. Benedict Breviary.pdf, p. 387 (Palm Sunday, Lesson i)
+!Jer. 2:12-15
+Be astonished, O ye heavens, at this, and be horribly afraid, be ye very desolate, saith the Lord. For my people have committed two evils; they have forsaken me the fountain of living waters, and hewed them out cisterns, broken cisterns, that can hold no water. Is Israel a servant? is he a homeborn slave? why is he spoiled? The young lions roared upon him, and yelled, and they made his land waste: his cities are burned without inhabitant.
 
 [palm-sunday-ii]
-# SOURCE: King James Version (1611), Jeremiah 2:17-20
-!Jer. 2:17-20
-Hast thou not procured this unto thyself, in that thou hast forsaken the LORD thy God, when he led thee by the way? And now what hast thou to do in the way of Egypt, to drink the waters of Sihor? or what hast thou to do in the way of Assyria, to drink the waters of the river? Thine own wickedness shall correct thee, and thy backslidings shall reprove thee: know therefore and see that it is an evil thing and bitter, that thou hast forsaken the LORD thy God, and that my fear is not in thee, saith the Lord GOD of hosts. For of old time I have broken thy yoke, and burst thy bands; and thou saidst, I will not transgress; when upon every high hill and under every green tree thou wanderest, playing the harlot.
+# SOURCE: St. Benedict Breviary.pdf, p. 387 (Palm Sunday, Lesson ii)
+!Jer. 2:16-19
+Also the children of Noph and Tahapanes have broken the crown of thy head. Hast thou not procured this unto thyself, in that thou hast forsaken the Lord thy God, when he led thee by the way? And now what hast thou to do in the way of Egypt, to drink the waters of Sihor? or what hast thou to do in the way of Assyria, to drink the waters of the river? Thine own wickedness shall correct thee, and thy backslidings shall reprove thee: know therefore and see that it is an evil thing and bitter, that thou hast forsaken the Lord thy God, and that my fear is not in thee, saith the Lord God of hosts.
 
 [palm-sunday-iii]
-# SOURCE: King James Version (1611), Jeremiah 2:21-24
-!Jer. 2:21-24
-Yet I had planted thee a noble vine, wholly a right seed: how then art thou turned into the degenerate plant of a strange vine unto me? For though thou wash thee with nitre, and take thee much soap, yet thine iniquity is marked before me, saith the Lord GOD. How canst thou say, I am not polluted, I have not gone after Baalim? see thy way in the valley, know what thou hast done: thou art a swift dromedary traversing her ways; a wild ass used to the wilderness, that snuffeth up the wind at her pleasure; in her occasion who can turn her away? all they that seek her will not weary themselves; in her month they shall find her.
+# SOURCE: St. Benedict Breviary.pdf, p. 388 (Palm Sunday, Lesson iii)
+!Jer. 2:20-22
+For of old time I have broken thy yoke, and burst thy bands; and thou saidst, I will not transgress; when upon every high hill and under every green tree thou wanderest, playing the harlot. Yet I planted thee a noble vine, wholly a right seed: how then art thou turned into the degenerate plant of a strange vine unto me? For though thou wash thee with nitre, and take thee much soap, yet thine iniquity is marked before me, saith the Lord God.
 
 [palm-sunday-iv]
-# SOURCE: King James Version (1611), Jeremiah 2:25-28
-!Jer. 2:25-28
-Withhold thy foot from being unshod, and thy throat from thirst: but thou saidst, There is no hope: no; for I have loved strangers, and after them will I go. As the thief is ashamed when he is found, so is the house of Israel ashamed; they, their kings, their princes, and their priests, and their prophets, saying to a stock, Thou art my father; and to a stone, Thou hast brought me forth: for they have turned their back unto me, and not their face: but in the time of their trouble they will say, Arise, and save us. But where are thy gods that thou hast made thee? let them arise, if they can save thee in the time of thy trouble: for according to the number of thy cities are thy gods, O Judah.
+# SOURCE: St. Benedict Breviary.pdf, p. 388 (Palm Sunday, Lesson iv)
+!Jer. 2:29-32
+Wherefore will ye plead with me? ye all have transgressed against me, saith the Lord. In vain have I smitten your children; they received no correction: your own sword hath devoured your prophets, like a destroying lion. O generation, see ye the word of the Lord. Have I been a wilderness unto Israel? a land of darkness? wherefore say my people, We are lords; we will come no more unto thee? Can a maid forget her ornaments, or a bride her attire? yet my people have forgotten me days without number.
 
 # ==============================================================================
 # SECOND SUNDAY AFTER EASTER — Acts 1:1-26
