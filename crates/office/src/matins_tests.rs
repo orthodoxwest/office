@@ -794,6 +794,25 @@ fn nocturn_1_keeps_the_breviarys_lesson_divisions_from_advent_to_epiphany() {
 }
 
 #[test]
+fn passion_sunday_divides_jeremiah_one_at_the_printed_responsories() {
+    // St. Benedict Breviary, pp. 374–375, Nocturn I.
+    let hour = compose(MoveableDates::compute(2026).passion_sunday, PrayerForm::Private).unwrap();
+    let lessons = kinds(&hour, ElementType::Lesson);
+    let expected = [
+        ("Jer. 1:1-6", "The words of Jeremiah", "Ah, Lord God! behold, I cannot speak: for I am a child."),
+        ("Jer. 1:7-13", "But the Lord said unto me", "the face thereof is toward the north."),
+        ("Jer. 1:14-16", "Then the Lord said unto me", "worshipped the works of their own hands."),
+        ("Jer. 1:17-19", "Thou therefore gird up thy loins", "saith the Lord, to deliver thee."),
+    ];
+    for (lesson, (citation, opening, ending)) in lessons[..4].iter().zip(expected) {
+        assert_eq!(lesson.incipit, citation);
+        assert!(lesson.text.starts_with(opening), "{citation}");
+        assert!(lesson.text.ends_with(ending), "{citation}");
+        assert!(!lesson.text.contains("LORD"), "{citation}");
+    }
+}
+
+#[test]
 fn palm_sunday_divides_jeremiah_at_the_responsories_and_resumes_at_verse_29() {
     // Passion Sunday begins Jeremiah (Breviary p. 374). Palm Sunday reads
     // chapter 2, with one heading for lessons i–iii and a jump to 29–32 (pp. 387–388).
