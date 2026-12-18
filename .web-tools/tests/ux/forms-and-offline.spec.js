@@ -85,6 +85,19 @@ test("the Martyrology at Prime is a Settings choice, off by default, that holds 
   }
 });
 
+test("the Final Antiphon kneeling rubric follows the prayer form and civil day", async ({ page }) => {
+  await page.goto("/compline/2026-11-23");
+  const rubric = page.locator('[data-leader-slot="marian-kneeling"] .rubric:visible');
+  await expect(rubric).toHaveText("The Antiphon is said kneeling.");
+  for (const form of ["deacon", "priest"]) {
+    await choosePrayerForm(page, form);
+    await expect(rubric).toHaveText("The Antiphon is said kneeling, the Officiant alone rising at the Collect.");
+  }
+  await page.goto("/vespers/2026-11-28");
+  await expect(page.locator(".marian-antiphon")).toBeVisible();
+  await expect(page.locator('[data-leader-slot="marian-kneeling"]')).toHaveCount(0);
+});
+
 test('prayer forms switch complete sequences and keep reports and print consistent', { tag: "@webkit" }, async ({ page, context }) => {
   await page.goto(`/compline/${testDate}`);
   const prayers = page.locator('.elements');

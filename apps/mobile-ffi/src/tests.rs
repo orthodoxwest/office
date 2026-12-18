@@ -730,6 +730,28 @@ fn the_apps_keep_an_interrupted_hours_place_by_the_shared_rule() {
 }
 
 #[test]
+fn the_final_antiphon_kneeling_rubric_follows_the_prayer_form() {
+    let core = OfficeCore::new().unwrap();
+    for form in ["private", "deacon", "priest"] {
+        let hour = core.compose("compline".into(), 2026, 11, 23, form.into(), false, false).unwrap();
+        let rubrics: Vec<_> = hour
+            .sections
+            .iter()
+            .flat_map(|s| &s.blocks)
+            .filter(|b| b.kind == BlockKind::Rubric)
+            .map(|b| b.runs.iter().map(|r| r.text.as_str()).collect::<String>())
+            .filter(|text| text.starts_with("The Antiphon is said kneeling"))
+            .collect();
+        let expected = if form == "private" {
+            "The Antiphon is said kneeling."
+        } else {
+            "The Antiphon is said kneeling, the Officiant alone rising at the Collect."
+        };
+        assert_eq!(rubrics, [expected], "{form}");
+    }
+}
+
+#[test]
 fn chant_sets_the_hymn_and_marian_antiphon_where_scores_are_in_hand() {
     let core = OfficeCore::new().unwrap();
     assert!(core.offers_chant());

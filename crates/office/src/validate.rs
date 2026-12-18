@@ -19,7 +19,7 @@ use crate::psalmody::{
 use crate::texts::load_texts;
 
 /// The `Type` values the engine recognises; others silently become rubrics.
-const VALID_ELEMENT_TYPES: [&str; 37] = [
+const VALID_ELEMENT_TYPES: [&str; 38] = [
     "officiant-greeting",
     "officiant-confession",
     "officiant-opening",
@@ -42,6 +42,7 @@ const VALID_ELEMENT_TYPES: [&str; 37] = [
     "collect",
     "blessing",
     "marian",
+    "marian-rubric",
     "proper-antiphon",
     "proper-opening-acclamation",
     "proper-collect",
