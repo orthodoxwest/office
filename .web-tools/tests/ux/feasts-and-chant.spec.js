@@ -391,19 +391,15 @@ test("a chant score is drawn at its final height from the first frame once the c
   expect(fetched).toEqual([]);
 });
 
-test("a score laid out anew on arriving never moves the words being read", { tag: "@webkit" }, async ({ page, context }) => {
+test("a score laid out anew on arriving never moves the words being read", { tag: "@webkit" }, async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.addInitScript(() => localStorage.setItem("office-chant", "on"));
-  // The page's faces fetched beforehand (the engine not), and no column reported: without scroll
-  // anchoring a face arriving moves the text too, and this test is about the scores.
-  await page.route("**/static/neuma.mjs*", (route) => route.abort());
-  await page.goto("/compline/2026-11-13");
-  await page.evaluate(() => document.fonts.ready);
-  await expect.poll(async () => (await context.cookies()).some((c) => c.name === "chant-width")).toBe(true);
-  await page.goto("about:blank");
-  await page.unroute("**/static/neuma.mjs*");
-  await context.clearCookies();
-  await logScoreHeights(page);
+  // A fast engine can redraw before the first frame with loaded fonts. Hold
+  // its module until the probe has recorded the server-rendered heights.
+  await page.route("**/static/neuma.mjs*", async (route) => {
+    await page.waitForFunction(() => window.__probe?.length > 0);
+    await route.continue();
+  });
   // A reader brought back below the scores, in a browser that does not anchor scrolling, at a
   // width the page was not engraved at.
   await page.addInitScript(() => {
