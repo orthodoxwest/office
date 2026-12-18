@@ -732,6 +732,33 @@ fn martyrology_announcements_follow_the_calendar() {
     assert_eq!(announced.len(), vigils.len(), "every vigil is announced in some year");
 }
 
+/// #477, 3b A. Prime announces the Conception and its octave by the AWRV
+/// title and continues with the notices on pp. 50 and 52 of the Martyrology.
+#[test]
+fn martyrology_announces_the_conception_by_its_awrv_name() {
+    let options = crate::ComposeOptions { martyrology: true, ..Default::default() };
+    let (days, moveable) = year(2026);
+    for (eve, key, announcement, last_notice) in [
+        (7, "12-08", "The Conception of the Blessed Virgin Mary.", "St. Zeno"),
+        (14, "12-15", "The Octave of the Conception of the Blessed Virgin Mary.", "St. Christiana"),
+    ] {
+        let day = days.iter().find(|d| d.date.month() == 12 && d.date.day() == eve).unwrap();
+        let prime = engine().compose_hour_with_options("prime", day, &moveable, &options).unwrap();
+        assert!(crate::prime::reads_martyrology(&prime), "{key} is read");
+        let reading: Vec<&str> = prime
+            .sections
+            .iter()
+            .flat_map(|s| &s.elements)
+            .filter(|e| e.source_ref == format!("ordinary/martyrology/{key}") && e.kind == ElementType::Reading)
+            .map(|e| e.text.as_str())
+            .collect();
+        assert_eq!(reading.len(), 1, "{key}");
+        assert!(reading[0].starts_with(announcement), "{key}: {}", reading[0]);
+        assert!(reading[0].contains(last_notice), "{key}");
+        assert!(!reading[0].contains("Immaculate") && !reading[0].contains("Pius IX"), "{key}");
+    }
+}
+
 /// The All Saints fast falls on the vigil only, anticipated with it to
 /// Saturday when 31 October is a Sunday (2017–2025 ordos; 2021, 30 October).
 /// The 2026 ordo's extra fast on Friday 30 October is triaged as a reference
