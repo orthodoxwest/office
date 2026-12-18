@@ -916,4 +916,23 @@ mod engine_tests {
         });
         assert!(e.contains("Saturday Vespers' summer"), "{e}");
     }
+
+    #[test]
+    fn every_hymn_score_sets_every_stanza() {
+        let engine = Engine::load(&TestData("../../data".into())).unwrap();
+        let partial: Vec<String> = engine
+            .texts
+            .scores
+            .iter()
+            .filter(|(key, _)| super::SungKind::of_key(key) == Some(super::SungKind::Hymn))
+            .flat_map(|(key, tunes)| {
+                let text = engine.texts.get(key);
+                tunes
+                    .iter()
+                    .filter(|(_, score)| super::SungKind::Hymn.span(text, score.words()) != Some(ScoreSpan::WholeHymn))
+                    .map(move |(tune, _)| format!("{key}/{tune}"))
+            })
+            .collect();
+        assert!(partial.is_empty(), "hymn scores setting only part of the hymn: {partial:?}");
+    }
 }
