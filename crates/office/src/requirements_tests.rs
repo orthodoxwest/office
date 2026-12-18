@@ -2166,33 +2166,33 @@ fn final_antiphons_are_said_kneeling_except_on_sundays_and_in_paschaltide() {
     use calendar::Weekday;
     for y in 2026..=2053 {
         let m = MoveableDates::compute(y);
-        let at = |date: Date| ["lauds", "vespers", "compline"].map(|h| marian_antiphon_said_kneeling(date, h, &m));
+        let at = |date: Date| ["matins", "lauds", "vespers", "compline"].map(|h| marian_antiphon_said_kneeling(date, h, &m));
         let advent_eve = m.advent1.add_days(-1);
         assert_eq!(advent_eve.weekday(), Weekday::Saturday);
-        assert_eq!(at(advent_eve), [true, false, false], "{y}");
-        assert_eq!(at(m.advent1), [false; 3], "{y}");
-        assert_eq!(at(m.advent1.add_days(1)), [true; 3], "{y}");
-        assert_eq!(at(m.holy_wednesday), [true; 3], "{y}");
-        assert!(!at(m.holy_saturday)[2], "{y}");
-        assert_eq!(at(m.easter.add_days(3)), [false; 3], "{y}");
-        assert_eq!(at(m.pentecost.add_days(5)), [false; 3], "{y}");
-        assert_eq!(at(m.pentecost.add_days(6)), [false; 3], "{y}");
-        assert_eq!(at(m.pentecost.add_days(8)), [true; 3], "{y}");
+        assert_eq!(at(advent_eve), [true, true, false, false], "{y}");
+        assert_eq!(at(m.advent1), [false; 4], "{y}");
+        assert_eq!(at(m.advent1.add_days(1)), [true; 4], "{y}");
+        assert_eq!(at(m.holy_wednesday), [true; 4], "{y}");
+        assert!(!at(m.holy_saturday)[3], "{y}");
+        assert_eq!(at(m.easter.add_days(3)), [false; 4], "{y}");
+        assert_eq!(at(m.pentecost.add_days(5)), [false; 4], "{y}");
+        assert_eq!(at(m.pentecost.add_days(6)), [false; 4], "{y}");
+        assert_eq!(at(m.pentecost.add_days(8)), [true; 4], "{y}");
     }
 }
 
 #[test]
 fn the_kneeling_rubric_heads_the_final_antiphon_where_it_is_knelt() {
-    // The rule above, as composed: before the antiphon at Lauds, Vespers and
+    // The rule above, as composed: before the antiphon at Matins, Lauds, Vespers and
     // Compline on the days it is knelt, and in each prayer form's words.
     let (days, m) = year(2026);
     const CHOIR: &str = "shared/formulas/marian-kneeling-rubric";
     const ALONE: &str = "shared/leader/marian-kneeling-private";
     for (date, knelt) in
-        [("2026-11-23", [true, true, true]), ("2026-11-28", [true, false, false]), ("2026-11-29", [false; 3]), ("2026-04-21", [false; 3])]
+        [("2026-11-23", [true; 4]), ("2026-11-28", [true, true, false, false]), ("2026-11-29", [false; 4]), ("2026-04-21", [false; 4])]
     {
         let d = &days[Date::parse(date).unwrap().ordinal() as usize - 1];
-        for (hour, knelt) in ["lauds", "vespers", "compline"].into_iter().zip(knelt) {
+        for (hour, knelt) in ["matins", "lauds", "vespers", "compline"].into_iter().zip(knelt) {
             for form in PrayerForm::ALL {
                 let h = engine().compose_hour(hour, d, &m, form).unwrap();
                 let section = h.sections.iter().find(|s| s.elements.iter().any(|e| e.slot_ref == "marian-antiphon")).unwrap();

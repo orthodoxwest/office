@@ -730,6 +730,52 @@ fn three_lesson_blessings_follow_the_kind_of_office() {
 }
 
 #[test]
+fn lenten_homilies_keep_their_blessings_when_the_matthias_vigil_is_suppressed() {
+    for (date, citation) in [(Date::new(2029, 2, 23), "Matt. 5:43"), (Date::new(2048, 2, 24), "Matt. 25:31, 32")] {
+        let hour = compose(date, PrayerForm::Private).unwrap();
+        assert_eq!(kinds(&hour, ElementType::Lesson)[0].incipit, citation);
+        assert_eq!(
+            source_refs(&hour, ElementType::Blessing),
+            ["ordinary/matins/blessing-9", "ordinary/matins/blessing-11", "ordinary/matins/blessing-12"],
+            "{date}"
+        );
+    }
+}
+
+#[test]
+fn apostle_vigil_keeps_its_proper_homily_with_the_october_responsories() {
+    // The fifth October Sunday has its own lessons (2 Macc. 6), but only
+    // the responsories carry over to this Vigil (Breviary pp. 1034–1035).
+    let hour = compose(Date::new(2031, 10, 27), PrayerForm::Private).unwrap();
+    let lessons = kinds(&hour, ElementType::Lesson);
+    assert_eq!(lessons[0].incipit, "John 15:1-7");
+    assert_eq!(source_refs(&hour, ElementType::Lesson), ["i", "ii", "iii"].map(|n| format!("proper/vigil-of-ss-simon-jude/lesson-{n}")));
+    assert_eq!(
+        source_refs(&hour, ElementType::Responsory),
+        ["i", "ii", "iii"].map(|n| format!("proper/historia-october-5/responsory-{n}"))
+    );
+    assert_eq!(
+        source_refs(&hour, ElementType::Blessing),
+        ["ordinary/matins/blessing-9", "ordinary/matins/blessing-11", "ordinary/matins/blessing-12"]
+    );
+}
+
+#[test]
+fn vigil_blessings_follow_the_lesson_actually_read() {
+    // Pending the second Common of Many Martyrs (#1184), avoid a Gospel
+    // blessing before the seasonal Scripture lessons (Breviary p. 32).
+    let hour = compose(Date::new(2029, 10, 31), PrayerForm::Private).unwrap();
+    let first = kinds(&hour, ElementType::Lesson)[0];
+    assert_eq!(first.incipit, "2 Macc. 6:18-26");
+    assert_eq!(
+        source_refs(&hour, ElementType::Blessing),
+        ["ordinary/matins/blessing-10", "ordinary/matins/blessing-11", "ordinary/matins/blessing-12"]
+    );
+    let homily = compose(Date::new(2026, 10, 31), PrayerForm::Private).unwrap();
+    assert_eq!(source_refs(&homily, ElementType::Blessing)[0], "ordinary/matins/blessing-9");
+}
+
+#[test]
 fn weekday_versicles_take_the_season_in_turn() {
     let versicle = |m, d| {
         let hour = compose(Date::new(2026, m, d), PrayerForm::Private).unwrap();
