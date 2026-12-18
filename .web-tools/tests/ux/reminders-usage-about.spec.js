@@ -703,6 +703,14 @@ test("About lights the hour it is now and ends with home's invitation", async ({
 
 test("About lights no hour from midnight to 2am, as home does", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-03-15T01:00:00-04:00"));
+  // Simulate an evening response even when the runner's clock is outside Compline.
+  await page.route("/about", async route => {
+    const response = await route.fetch();
+    const body = (await response.text())
+      .replace(/class="about-horologium" data-active="[^"]*" data-now="[^"]*"/, 'class="about-horologium" data-active="compline" data-now="compline"')
+      .replace(/<span class="about-horologium-time">.*<\/span>/, '<span class="about-horologium-time">Now · late in the evening</span>');
+    await route.fulfill({ response, body });
+  });
   await openDatedPage(page, "/about");
   await expect(page.locator(".about-hour.is-current")).toHaveCount(0);
   await expect(page.locator('.about-hour dt a[aria-current="time"]')).toHaveCount(0);
