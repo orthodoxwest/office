@@ -240,6 +240,8 @@ test("Chant On notes every verse of a whole hymn, its mode's figure once over th
 
 test("a chant score fills its column at every width and keeps its own when the engine can't load", { tag: "@webkit" }, async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("office-chant", "on"));
+  const wasm = [];
+  page.on("request", (r) => { if (r.url().includes("/static/neuma.wasm")) wasm.push(r.url()); });
   // The hour's last score, off the screen: one on it keeps its first drawing until it leaves.
   const fit = () => page.evaluate(() => {
     const score = [...document.querySelectorAll(".chant-score")].filter((e) => e.offsetParent).pop();
@@ -262,6 +264,10 @@ test("a chant score fills its column at every width and keeps its own when the e
     expect(Math.abs(f.score - f.column), `${width}px: ${JSON.stringify(f)}`).toBeLessThan(1);
     expect(f.overflow, `${width}px`).toBe(0);
   }
+  const stamped = await page.locator('meta[name="neuma-wasm"]').getAttribute("content");
+  expect(stamped).toMatch(/\/static\/neuma\.wasm\?v=[a-f0-9]{12}$/);
+  expect(new Set(wasm)).toEqual(new Set([new URL(stamped, page.url()).href]));
+  await expect(page.locator(".chant-stanza:visible .chant-stanza-number").first()).toHaveText("2.");
   // A narrower window lays it out again.
   await page.setViewportSize({ width: 360, height: 900 });
   await expect.poll(async () => { const f = await fit(); return Math.abs(f.score - f.column) < 1; }).toBe(true);
@@ -279,6 +285,15 @@ test("a chant score fills its column at every width and keeps its own when the e
   await page.setViewportSize({ width: 380, height: 900 });
   await expect.poll(async () => (await fit()).laidOut).toBe(true);
 
+  // If the WASM binary alone fails to load, the fallback stands and a later resize retries cleanly.
+  await page.route(/\/static\/neuma\.wasm/, (route) => route.abort());
+  await openDatedPage(page, "/compline/2026-10-27");
+  await page.waitForTimeout(300);
+  expect((await fit()).laidOut).toBe(false);
+  await page.unroute(/\/static\/neuma\.wasm/);
+  await page.setViewportSize({ width: 370, height: 900 });
+  await expect.poll(async () => (await fit()).laidOut).toBe(true);
+
   // A browser too old for the engine never fetches it.
   const fetched = [];
   page.on("request", (r) => { if (r.url().includes("/static/neuma.mjs")) fetched.push(r.url()); });
@@ -287,6 +302,40 @@ test("a chant score fills its column at every width and keeps its own when the e
   await page.waitForTimeout(300);
   expect((await fit()).laidOut).toBe(false);
   expect(fetched).toEqual([]);
+});
+
+test("a high opening moves the stanza number with its first staff", { tag: "@webkit" }, async ({ page }) => {
+  await openDatedPage(page, "/compline/2026-10-27");
+  const box = page.locator(".chant-stanza .chant-width").nth(1);
+  // Give the browser a high opening in place of the server's ordinary one.
+  await box.evaluate((el) => {
+    el.dataset.gabc = el.dataset.gabc.replace("From(h)", "From(m)");
+    document.documentElement.dataset.chant = "on";
+  });
+  await expect.poll(() => box.evaluate((el) => !el.querySelector("svg").getAttribute("class").endsWith(el.dataset.chantPrefix))).toBe(true);
+  const offsets = await box.evaluate((el) => {
+    const number = el.querySelector(".chant-stanza-number").getBoundingClientRect();
+    const line = el.querySelector('svg [class$="-staff"]').getBoundingClientRect();
+    const em = parseFloat(getComputedStyle(el).fontSize);
+    return { top: (number.top - el.getBoundingClientRect().top) / em, gap: (line.top + line.height / 2 - number.top) / em };
+  });
+  // The m opening starts 1.677em down. The number stays the usual distance from the staff.
+  expect(offsets.top).toBeCloseTo(1.677 - 0.877 - 1.1 * 0.85, 1);
+  expect(offsets.gap).toBeCloseTo(0.877 + 1.1 * 0.85, 1);
+});
+
+test("scores print in Nave inks from either dark theme choice", async ({ page }) => {
+  await openDatedPage(page, "/compline/2026-10-27", "dark");
+  await page.emulateMedia({ media: "print", colorScheme: "dark" });
+  for (const system of [false, true]) {
+    if (system) await page.locator("html").evaluate((el) => el.removeAttribute("data-theme"));
+    const inks = await page.locator("html").evaluate((el) => {
+      const style = getComputedStyle(el);
+      return ["--bg", "--chant-initial", "--chant-staff"].map((name) => style.getPropertyValue(name).trim());
+    });
+    expect(inks.slice(0, 2)).toEqual(["#fff", "#9a7328"]);
+    expect(inks[2]).toContain("82%");
+  }
 });
 
 // Every frame's heights of the scores shown, from the page's first frame. A long page may be

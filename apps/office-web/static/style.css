@@ -3046,7 +3046,7 @@ body.season-passiontide .hour-end-mark::after {
 /* A whole hymn engraved: each stanza's score a group apart, and a band of
    0.4em above it for its number, clear of the last stanza's words (Score.kt
    and Score.swift add the same band). */
-.chant-hymn > * + .chant-stanza:has(> .chant-stanza-number) {
+.chant-hymn > * + .chant-stanza:has(> .chant-width > .chant-stanza-number) {
   margin-top: calc(var(--space-group) + 0.4em);
 }
 
@@ -14749,8 +14749,13 @@ body.page-home::before {
 
   /* Every page prints in the Nave's inks whatever the screen's theme. */
   :root,
+  :root[data-theme="dark"],
+  :root:not([data-theme]),
   .about,
   .privacy {
+    --bg: #fff;
+    --ornament: #9a7328;
+    --chant-staff: color-mix(in srgb, var(--lining) 82%, var(--bg));
     --text: #241c17;
     --accent: #6b3a1f;
     --gold: #9a7328;
@@ -16842,7 +16847,7 @@ body.page-home::before {
 }
 .chant-width { max-width: 100%; }
 .chant-width svg { display: block; width: 100%; height: auto; overflow: visible; }
-.chant-score svg { fill: currentColor; }
+.chant-score svg { fill: currentColor; -webkit-user-select: none; user-select: none; }
 .chant-score svg [class$="-staff"],
 .chant-score svg [class$="-ledger"] { fill: var(--chant-staff); }
 .chant-score svg [class$="-lyric"],
@@ -16860,14 +16865,18 @@ body.page-home::before {
 }
 /* A whole hymn engraved: each stanza from a new line, its number in the
    rubric red at the head of its first staff. */
-.chant-stanza { position: relative; }
+.chant-stanza > .chant-width { position: relative; }
 .chant-stanza-number {
   position: absolute;
   left: 0;
-  top: -1.1em;
+  /* Keep the usual -1.1em offset when the staff starts 0.877045 verse em
+     down (Te lucis, stanza 2). The number itself is set at 0.85 of that size. */
+  top: calc(var(--chant-staff-top, 0.877045em / 0.85) - 0.877045em / 0.85 - 1.1em);
   color: var(--rubric);
   font-size: 0.85em;
   line-height: 1;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 /* A hymn's verse column is as wide as its longest line; with its tune shown

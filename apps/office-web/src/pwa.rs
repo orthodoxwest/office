@@ -91,6 +91,7 @@ fn content_type(name: &str, body: &[u8]) -> &'static str {
     match ext {
         "css" => "text/css; charset=utf-8",
         "js" | "mjs" => "text/javascript; charset=utf-8",
+        "wasm" => "application/wasm",
         "svg" => "image/svg+xml",
         "png" => "image/png",
         "webp" => "image/webp",
@@ -246,6 +247,9 @@ mod tests {
         let module = std::str::from_utf8(file("static/neuma.mjs").expect("static/neuma.mjs")).unwrap();
         let first = module.lines().next().unwrap();
         assert!(first.starts_with(&format!("// neuma {rev} ")), "static/neuma.mjs is not neuma {rev}; run make neuma-web: {first}");
+        let wasm = file("static/neuma.wasm").expect("static/neuma.wasm");
+        assert!(wasm.starts_with(b"\0asm"));
+        assert_eq!(content_type("neuma.wasm", wasm), "application/wasm");
     }
 
     #[test]

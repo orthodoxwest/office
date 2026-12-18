@@ -850,24 +850,15 @@ dependencies = [
 [[package]]
 name = "neuma"
 version = "0.1.0"
-source = "git+https://github.com/orthodoxwest/neuma?rev=946ef36376ba796a5a021f79a81b293cf10da762#946ef36376ba796a5a021f79a81b293cf10da762"
+source = "git+https://github.com/orthodoxwest/neuma?rev=30ac67123b7c6ff7c25b9d54da68c2f8dcacc47a#30ac67123b7c6ff7c25b9d54da68c2f8dcacc47a"
 
 [[package]]
 name = "neuma-mobile"
 version = "0.1.0"
-source = "git+https://github.com/orthodoxwest/neuma?rev=946ef36376ba796a5a021f79a81b293cf10da762#946ef36376ba796a5a021f79a81b293cf10da762"
+source = "git+https://github.com/orthodoxwest/neuma?rev=30ac67123b7c6ff7c25b9d54da68c2f8dcacc47a#30ac67123b7c6ff7c25b9d54da68c2f8dcacc47a"
 dependencies = [
  "neuma",
- "neuma-tones",
  "uniffi",
-]
-
-[[package]]
-name = "neuma-tones"
-version = "0.1.0"
-source = "git+https://github.com/orthodoxwest/neuma?rev=946ef36376ba796a5a021f79a81b293cf10da762#946ef36376ba796a5a021f79a81b293cf10da762"
-dependencies = [
- "neuma",
 ]
 
 [[package]]

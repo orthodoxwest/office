@@ -12,6 +12,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.orthodoxwest.neuma.Item
+import org.orthodoxwest.neuma.TextRole
 import org.orthodoxwest.office.core.BlockKind
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -29,7 +31,7 @@ class ScoreScreenshotTest {
     @get:Rule
     val compose = createComposeRule()
 
-    private val gabc = "name: Te lucis;\nmode: 8;\nannotation: VIII;\n%%\n(c4) To(e) thee,(f) be(h)fore(g) the(h) close(i) of(h) day,(g.) (;) " +
+    private val gabc = "name: Te lucis;\nmode: 8;\n%%\n(c4) To(e) thee,(f) be(h)fore(g) the(h) close(i) of(h) day,(g.) (;) " +
         "Cre(h)a(i)tor(j) of(i) the(h) world,(ih) we(g) pray(h.) (;) That(h) with(hg) thy(f) won(g)ted(h) fa(g)vour,(f) thou(e.) (;) " +
         "Wouldst(e) be(f) our(g) guard(h) and(gf) keep(e)er(f) now.(e.) (::)"
 
@@ -58,6 +60,7 @@ class ScoreScreenshotTest {
     fun engraves() {
         val page = engrave(gabc, initial = true, phrases = true, width = 1000f, lyric = 60f)
         assertTrue(page.height > 0f && page.items.size > 40)
+        assertTrue(page.items.any { it is Item.Text && it.role == TextRole.ANNOTATION && it.runs.joinToString("") { run -> run.text } == "VIII" })
         assertTrue(page.altText, page.altText.startsWith("To thee, before the close of day"))
     }
 }

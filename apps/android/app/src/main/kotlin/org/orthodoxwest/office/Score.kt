@@ -2,10 +2,10 @@ package org.orthodoxwest.office
 
 import android.graphics.Paint
 import android.graphics.Typeface
+import android.util.LruCache
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -25,7 +25,6 @@ import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.layout.FirstBaseline
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
@@ -37,10 +36,13 @@ import org.orthodoxwest.neuma.Ink
 import org.orthodoxwest.neuma.Item
 import org.orthodoxwest.neuma.LayoutOptions
 import org.orthodoxwest.neuma.LyricFont
+import org.orthodoxwest.neuma.ModeCase
 import org.orthodoxwest.neuma.Page
+import org.orthodoxwest.neuma.PathCommand
 import org.orthodoxwest.neuma.TextRole
 import org.orthodoxwest.neuma.glyphOutline
 import org.orthodoxwest.office.core.BlockView
+import kotlin.math.roundToInt
 
 /** Staff spaces per lyric em: neuma's default lyric size, as the web's render-html/src/chant.rs. */
 private const val LYRIC_SPACES = 2.45f
@@ -48,13 +50,16 @@ private const val LYRIC_SPACES = 2.45f
 /** The band above a numbered stanza's score for its number, in the verse's em (style.css's `.chant-stanza`). */
 private const val NUMBER_BAND = 0.4f
 
+/** Te lucis stanza 2's first line, in verse ems. Its number's baseline was 0.44em above the score. */
+private const val NORMAL_STAFF_TOP = 0.877045f
+
 /**
  * A chant score (a `BlockKind.SCORE` block, with the Chant setting on): neuma engraves its GABC
  * at the column's width with its lyrics at the hymn's text size, as the web's chant.js lays it
  * out at its column's, and the staff takes a tint of the theme's lining, as the web's
  * `.chant-score` does. The score keeps to the hymn's measure, as the web's `.hymn-verses`. The
- * opening score carries its mode's figure over the initial, which neuma engraves (its GABC's
- * annotation, set by the core), and a whole hymn's stanzas after the first carry their number
+ * opening score carries its mode's figure over the initial, which neuma engraves in capitals,
+ * and a whole hymn's stanzas after the first carry their number
  * (the marker), in the rubric's red above the score.
  */
 @Composable
@@ -64,36 +69,42 @@ fun Score(block: BlockView, modifier: Modifier) {
     val lyric = with(density) { Type.verse.fontSize.toPx() }
     val ornament = LocalOrnament.current
     val faces = scoreFaces()
+    val inks = remember(p, ornament) { ScoreInks.of(p, ornament) }
+    val paint = remember { Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG) }
     Box(modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
         // A numbered stanza takes a band above it for its number (`NUMBER_BAND`, the web's
         // `.chant-stanza` margin), clear of the last stanza's words.
         val band = if (block.marker.isEmpty()) 0f else lyric * NUMBER_BAND
-        Column(Modifier.padding(top = with(density) { band.toDp() }).widthIn(max = HymnMax).fillMaxWidth()) {
+        BoxWithConstraints(Modifier.padding(top = with(density) { band.toDp() }).widthIn(max = HymnMax).fillMaxWidth()) {
+            val width = constraints.maxWidth.toFloat()
+            val page = remember(block.score, block.dropCap, block.phrases, width, lyric) {
+                engrave(block.score, block.dropCap, block.phrases, width, lyric)
+            }
+            // A custos may reach past the measure: the whole score is fitted to the column.
+            val fit = if (page.width > width) width / page.width else 1f
+            Canvas(Modifier.fillMaxWidth().height(with(density) { (page.height * fit).toDp() })) {
+                scale(fit, Offset.Zero) { drawScore(page, inks, faces, paint, fit) }
+            }
             if (block.marker.isNotEmpty()) {
-                // A stanza's number stands in the space above its staff and takes none of its own (the
-                // web's `.chant-stanza-number`, 1.1em up), so the stanzas keep the hymn's group apart.
+                val staffTop = page.firstStaffTop?.let { it * fit } ?: (NORMAL_STAFF_TOP * lyric)
+                val baseline = (staffTop - (NORMAL_STAFF_TOP + 0.44f) * lyric).roundToInt()
                 Text(
                     block.marker,
                     Modifier.layout { measurable, constraints ->
                         val number = measurable.measure(constraints)
-                        // Set by its baseline, as the web's line-height 1 box puts it.
-                        layout(number.width, 0) { number.place(0, -number[FirstBaseline] - (Type.verse.fontSize * 0.44f).roundToPx()) }
+                        layout(number.width, 0) { number.place(0, baseline - number[FirstBaseline]) }
                     },
                     style = Type.rubric.copy(color = p.rubric, fontSize = Type.verse.fontSize * 0.85f),
                 )
             }
-            BoxWithConstraints(Modifier.fillMaxWidth()) {
-                val width = constraints.maxWidth.toFloat()
-                val page = remember(block.score, block.dropCap, block.phrases, width, lyric) { engrave(block.score, block.dropCap, block.phrases, width, lyric) }
-                // A custos may reach past the measure: the whole score is fitted to the column.
-                val fit = if (page.width > width) width / page.width else 1f
-                Canvas(Modifier.fillMaxWidth().height(with(density) { (page.height * fit).toDp() })) {
-                    scale(fit, Offset.Zero) { drawScore(page, ScoreInks.of(p, ornament), faces, fit) }
-                }
-            }
         }
     }
 }
+
+private data class PageKey(val gabc: String, val initial: Boolean, val phrases: Boolean, val width: Float, val lyric: Float)
+
+// LazyColumn discards a row's remember state as the reader scrolls away.
+private val pages = LruCache<PageKey, Page>(64)
 
 /**
  * The score laid out `width` pixels wide with its lyrics `lyric` pixels high; the first stanza
@@ -103,8 +114,10 @@ fun Score(block: BlockView, modifier: Modifier) {
  * margin, the mode's figure over it; the lyrics nearer their own staff than the next; the last
  * staff ending at the final bar; and a hymn's phrases each on a staff of their own.
  */
-internal fun engrave(gabc: String, initial: Boolean, phrases: Boolean, width: Float, lyric: Float): Page =
-    Chant(
+internal fun engrave(gabc: String, initial: Boolean, phrases: Boolean, width: Float, lyric: Float): Page {
+    val key = PageKey(gabc, initial, phrases, width, lyric)
+    pages.get(key)?.let { return it }
+    return Chant(
         gabc,
         ChantOptions(
             initial = if (initial) 1 else 0,
@@ -115,10 +128,12 @@ internal fun engrave(gabc: String, initial: Boolean, phrases: Boolean, width: Fl
             shortLastStaff = true,
             phraseLines = phrases,
             lyricDrop = 2.6f,
+            modeCase = ModeCase.UPPER,
         ),
     ).use { chant ->
         chant.layout(width, LayoutOptions(scale = lyric / LYRIC_SPACES)).use { it.page() }
-    }
+    }.also { pages.put(key, it) }
+}
 
 /**
  * The theme's inks for a score, the web's `--chant-*` tokens (style.css): neumes and lyrics in
@@ -155,7 +170,19 @@ private fun scoreFaces(): ScoreFaces {
 private val outlines = HashMap<Int, Path?>()
 
 private fun outline(id: Int): Path? = synchronized(outlines) {
-    outlines.getOrPut(id) { glyphOutline(id)?.let { PathParser().parsePathString(it.path).toPath() } }
+    outlines.getOrPut(id) {
+        val commands = glyphOutline(id)?.commands ?: return@synchronized null
+        Path().apply {
+            for (command in commands) {
+                when (command) {
+                    is PathCommand.MoveTo -> moveTo(command.x, command.y)
+                    is PathCommand.LineTo -> lineTo(command.x, command.y)
+                    is PathCommand.CubicTo -> cubicTo(command.x1, command.y1, command.x2, command.y2, command.x, command.y)
+                    PathCommand.Close -> close()
+                }
+            }
+        }
+    }
 }
 
 /**
@@ -163,9 +190,8 @@ private fun outline(id: Int): Path? = synchronized(outlines) {
  * ligatures off. Drawn at `fit` of its size: staff and ledger lines are snapped to whole device
  * pixels, so every line of a staff is as crisp and as heavy as the others.
  */
-internal fun DrawScope.drawScore(page: Page, inks: ScoreInks, faces: ScoreFaces, fit: Float = 1f) {
+internal fun DrawScope.drawScore(page: Page, inks: ScoreInks, faces: ScoreFaces, paint: Paint, fit: Float) {
     fun ink(role: Ink) = if (role == Ink.STAFF || role == Ink.LEDGER) inks.staff else inks.note
-    val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG)
     for (item in page.items) {
         when (item) {
             is Item.Glyph -> outline(item.glyph)?.let { path ->
@@ -183,6 +209,7 @@ internal fun DrawScope.drawScore(page: Page, inks: ScoreInks, faces: ScoreFaces,
                 for (run in item.runs) {
                     paint.typeface = if (run.italic) faces.italic else faces.regular
                     paint.isFakeBoldText = run.bold
+                    paint.isUnderlineText = run.underline
                     paint.textSize = item.size
                     paint.fontFeatureSettings = if (run.smallCaps) "'liga' 0, 'smcp' 1" else "'liga' 0"
                     paint.color = when {

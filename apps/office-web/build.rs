@@ -42,7 +42,7 @@ fn stamp(bytes: &[u8]) -> String {
 fn precompress(name: &str, path: &Path, out_dir: &Path) -> String {
     if !matches!(
         path.extension().and_then(|ext| ext.to_str()),
-        Some("css" | "js" | "mjs" | "json" | "svg" | "webmanifest" | "xml" | "txt" | "nmet")
+        Some("css" | "js" | "mjs" | "json" | "svg" | "webmanifest" | "xml" | "txt" | "nmet" | "wasm")
     ) {
         return "None".into();
     }

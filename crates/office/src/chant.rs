@@ -84,7 +84,7 @@ impl Score {
             let parts = ChantScore { gabc: self.gabc.clone(), sets: ScoreSpan::WholeHymn }.stanza_parts();
             let first_stanza = (parts.len() > 1).then(|| {
                 let first = parts[0].clone();
-                let sung = words(&neuma::Chant::new(&first).summary().text);
+                let sung = words(&neuma::summarize(&first).text);
                 (Arc::from(first), sung)
             });
             ReadScore { words: words(&chant.summary().text), errors, first_stanza }

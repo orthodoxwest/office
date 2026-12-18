@@ -11,7 +11,7 @@ private let lyricSpaces: Float = 2.45
  * column's width with its lyrics at the hymn's text size, as the web's chant.js lays it out at its
  * column's, and the staff takes a tint of the theme's lining, as the web's `.chant-score` does. The
  * score keeps to the hymn's measure, as the web's `.hymn-verses`. The opening score carries its
- * mode's figure over the initial, which neuma engraves (its GABC's annotation, set by the core),
+ * mode's figure over the initial, which neuma engraves in capitals,
  * and a whole hymn's stanzas after the first carry their number (the marker), in the rubric's red
  * above the score.
  */
@@ -32,25 +32,22 @@ struct ScoreRow: View {
         let page = width > 0
             ? Engraving.page(block.score, initial: block.dropCap, phrases: block.phrases, width: Float(width.rounded(.down)), lyric: lyric)
             : nil
-        VStack(alignment: .leading, spacing: m.px(2)) {
-            // A custos may reach past the measure: the whole score is fitted to the column.
-            let fit = page.map { $0.width > Float(width) ? width / CGFloat($0.width) : 1 } ?? 1
-            Canvas { context, _ in
-                context.scaleBy(x: fit, y: fit)
-                if let page { draw(page, in: &context, fit: fit * displayScale) }
-            }
-            .frame(maxWidth: .infinity)
-            .frame(height: page.map { CGFloat($0.height) * fit } ?? 0)
-            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { self.width = $0 }
+        // A custos may reach past the measure: the whole score is fitted to the column.
+        let fit = page.map { $0.width > Float(width) ? width / CGFloat($0.width) : 1 } ?? 1
+        Canvas { context, _ in
+            context.scaleBy(x: fit, y: fit)
+            if let page { draw(page, in: &context, fit: fit * displayScale) }
         }
+        .frame(maxWidth: .infinity)
+        .frame(height: page.map { CGFloat($0.height) * fit } ?? 0)
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { self.width = $0 }
         .overlay(alignment: .topLeading) {
-            // A stanza's number stands in the space above its staff and takes none of its own (the
-            // web's `.chant-stanza-number`, 1.1em up), so the stanzas keep the hymn's group apart.
-            // Set by its baseline, as the web's line-height 1 box puts it.
             if !block.marker.isEmpty {
+                let staffTop = page?.firstStaffTop.map { CGFloat($0) * fit } ?? normalStaffTop * CGFloat(lyric)
+                let rise = (normalStaffTop + 0.44) * CGFloat(lyric) - staffTop
                 Text(block.marker).font(Font(garamond(Scale.verse.size * 0.85 * m.type))).foregroundStyle(p.rubric)
                     .fixedSize()
-                    .alignmentGuide(.top) { $0[.firstTextBaseline] + Scale.verse.size * numberRise * m.type }
+                    .alignmentGuide(.top) { $0[.firstTextBaseline] + rise }
             }
         }
         // A numbered stanza takes a band above it for its number, clear of the last stanza's words
@@ -76,8 +73,10 @@ struct ScoreRow: View {
             switch item {
             case let .glyph(glyph, x, y, scale, role, _):
                 guard let path = Engraving.outline(glyph) else { continue }
-                let placed = CGAffineTransform(translationX: CGFloat(x), y: CGFloat(y)).scaledBy(x: CGFloat(scale), y: CGFloat(scale))
-                context.fill(path.applying(placed), with: .color(ink(role)))
+                var g = context
+                g.translateBy(x: CGFloat(x), y: CGFloat(y))
+                g.scaleBy(x: CGFloat(scale), y: CGFloat(scale))
+                g.fill(path, with: .color(ink(role)))
             case let .rect(x, y, w, h, role, _):
                 var (top, height) = (CGFloat(y), CGFloat(h))
                 if role == .staff || role == .ledger, fit > 0 {
@@ -88,17 +87,23 @@ struct ScoreRow: View {
             case let .text(x, baseline, size, runs, role, _):
                 let line = NSMutableAttributedString()
                 for run in runs {
-                    line.append(NSAttributedString(string: run.text, attributes: [
+                    var attributes: [NSAttributedString.Key: Any] = [
                         .font: garamond(CGFloat(size), italic: run.italic, smallCaps: run.smallCaps),
                         .ligature: 0,
                         .foregroundColor: UIColor(role == .initial ? o.cap ?? o.flat : run.rubric || role == .rubric || role == .annotation ? p.rubric : p.text),
-                    ]))
+                    ]
+                    if run.underline { attributes[.underlineStyle] = NSUnderlineStyle.single.rawValue }
+                    line.append(NSAttributedString(string: run.text, attributes: attributes))
                 }
                 context.withCGContext { cg in
-                    // Core Text sets type upright in a y-up space; the canvas runs y down.
-                    cg.textMatrix = CGAffineTransform(scaleX: 1, y: -1)
-                    cg.textPosition = CGPoint(x: CGFloat(x), y: CGFloat(baseline))
+                    // Flip the CTM so Core Text draws both glyphs and underlines right-side up in SwiftUI's y-down canvas.
+                    cg.saveGState()
+                    cg.translateBy(x: CGFloat(x), y: CGFloat(baseline))
+                    cg.scaleBy(x: 1, y: -1)
+                    cg.textMatrix = .identity
+                    cg.textPosition = .zero
                     CTLineDraw(CTLineCreateWithAttributedString(line), cg)
+                    cg.restoreGState()
                 }
             }
         }
@@ -108,7 +113,8 @@ struct ScoreRow: View {
 /// Scores engraved once per width and text size, and neuma's glyph outlines fetched once.
 private enum Engraving {
     private static let lock = NSLock()
-    private static var pages: [String: Neuma.Page] = [:]
+    private static var pages: [String: (page: Neuma.Page, used: UInt64)] = [:]
+    private static var clock: UInt64 = 0
     private static var outlines: [Int32: Path] = [:]
 
     /// The score laid out `width` points wide with its lyrics `lyric` points high; the first stanza alone takes the
@@ -117,9 +123,15 @@ private enum Engraving {
         let key = "\(initial) \(phrases) \(width) \(lyric)\n\(gabc)"
         lock.lock()
         defer { lock.unlock() }
-        if let page = pages[key] { return page }
+        clock += 1
+        if let entry = pages[key] {
+            pages[key] = (entry.page, clock)
+            return entry.page
+        }
         // Each rotation, Split View resize or text size engraves anew; keep the cache from growing without end.
-        if pages.count >= 64 { pages.removeAll() }
+        if pages.count >= 64, let oldest = pages.min(by: { $0.value.used < $1.value.used }) {
+            pages.removeValue(forKey: oldest.key)
+        }
         // Set as the web sets it (`page_options` in render-html's chant.rs): lyrics measured in the app's
         // own Garamond (the table the core sets, `.custom`); a hyphen between every two syllables; the
         // initial half the Solesmes size and flush with the margin, the mode's figure over it; the lyrics
@@ -127,11 +139,11 @@ private enum Engraving {
         // phrases each on a staff of their own.
         let options = ChantOptions(
             initial: initial ? 1 : 0, font: .custom, everyHyphen: true, initialScale: 0.5, initialMargin: 0,
-            shortLastStaff: true, phraseLines: phrases, lyricDrop: 2.6
+            shortLastStaff: true, phraseLines: phrases, lyricDrop: 2.6, modeCase: .upper
         )
         let chant = Chant(gabc: gabc, options: options)
         let page = chant.layout(width: width, options: LayoutOptions(scale: lyric / lyricSpaces)).page()
-        pages[key] = page
+        pages[key] = (page, clock)
         return page
     }
 
@@ -139,8 +151,18 @@ private enum Engraving {
         lock.lock()
         defer { lock.unlock() }
         if let path = outlines[id] { return path }
-        guard let d = glyphOutline(id: id)?.path else { return nil }
-        let path = svg(d)
+        guard let commands = glyphOutline(id: id)?.commands else { return nil }
+        func point(_ x: Float, _ y: Float) -> CGPoint { CGPoint(x: CGFloat(x), y: CGFloat(y)) }
+        var path = Path()
+        for command in commands {
+            switch command {
+            case let .moveTo(x, y): path.move(to: point(x, y))
+            case let .lineTo(x, y): path.addLine(to: point(x, y))
+            case let .cubicTo(x1, y1, x2, y2, x, y):
+                path.addCurve(to: point(x, y), control1: point(x1, y1), control2: point(x2, y2))
+            case .close: path.closeSubpath()
+            }
+        }
         outlines[id] = path
         return path
     }
@@ -157,9 +179,8 @@ extension EnvironmentValues {
     }
 }
 
-/// How far above its staff a stanza's number stands, to its baseline, in the verse's em: the
-/// web's `.chant-stanza-number` box (0.85em, line-height 1) from 1.1em up.
-private let numberRise: CGFloat = 0.44
+/// Te lucis stanza 2's first staff top in verse ems. Its number's baseline was 0.44em above the score.
+private let normalStaffTop: CGFloat = 0.877045
 
 /// The band above a numbered stanza's score for its number, in the verse's em (style.css's
 /// `.chant-stanza`).

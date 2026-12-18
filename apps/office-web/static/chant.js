@@ -22,9 +22,10 @@
   if (!("ResizeObserver" in window) || typeof WebAssembly !== "object") return;
   if (!(window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports("importmap"))) return;
   var engineURL = document.querySelector('meta[name="neuma"]');
+  var wasmURL = document.querySelector('meta[name="neuma-wasm"]');
   var metricsURL = document.querySelector('meta[name="neuma-metrics"]');
   var boxes = Array.from(document.querySelectorAll(".chant-width[data-gabc]"));
-  if (!boxes.length || !engineURL) return;
+  if (!boxes.length || !engineURL || !wasmURL) return;
   // Staff spaces per lyric em and SVG units per staff space, as chant.rs sets them.
   var LYRIC_SPACES = 2.45;
   var SCALE = 6;
@@ -71,25 +72,25 @@
       // A failed fetch (offline, say) is tried again the next time a score is
       // shown or resized. A document keeps a failed module for its URL, so each
       // try names it afresh; the fragment never reaches the cache or server.
-      // The lyrics are measured in the face the page draws them in (the
-      // app's own Garamond, as chant.rs and the apps measure them), so the
-      // engine waits for its metrics; without them it measures Google's.
+      // Always fetch the stamped WASM URL, including from the offline cache.
+      var wasm = fetch(wasmURL.content).then(function (r) {
+        if (!r.ok) throw new Error("Loading neuma.wasm failed: " + r.status);
+        return r.arrayBuffer();
+      });
       var metrics = metricsURL
         ? fetch(metricsURL.content).then(function (r) { return r.ok ? r.arrayBuffer() : null; }).catch(function () { return null; })
         : Promise.resolve(null);
-      engine = Promise.all([import(engineURL.content + "#" + attempts++), metrics]).then(function (got) {
-        var neuma = got[0];
-        return neuma.init().then(function () {
-          if (got[1]) {
-            try {
-              neuma.setLyricMetrics(new Uint8Array(got[1]));
-              font = "custom";
-            } catch {
-              // An unreadable table: Google's metrics, as before.
-            }
+      engine = Promise.all([import(engineURL.content + "#" + attempts++), wasm, metrics]).then(async function ([neuma, wasmBytes, metricsBytes]) {
+        await neuma.init(new Uint8Array(wasmBytes));
+        if (metricsBytes) {
+          try {
+            neuma.setLyricMetrics(new Uint8Array(metricsBytes));
+            font = "custom";
+          } catch {
+            // Without a readable table the engine approximates the lyrics' widths.
           }
-          return neuma;
-        });
+        }
+        return neuma;
       });
       engine.catch(function () { engine = null; });
     }
@@ -101,19 +102,20 @@
     return rect.bottom > 0 && rect.top < window.innerHeight;
   };
 
-  var show = function (box, drawn) {
-    waiting.delete(box);
-    shown.set(box, drawn.units);
+  // Measure and engrave the whole batch before changing any score's height.
+  var show = function (ready) {
+    if (!ready.length) return;
     var draw = function () {
-      box.style.width = (drawn.width / (LYRIC_SPACES * SCALE)).toFixed(3) + "em";
-      box.style.aspectRatio = drawn.width.toFixed(2) + "/" + drawn.height.toFixed(2);
-      box.innerHTML = drawn.svg;
-      // The score's group carries the words it sets, not its SVG.
-      var svg = box.firstElementChild;
-      svg.removeAttribute("role");
-      svg.removeAttribute("aria-label");
-      svg.setAttribute("aria-hidden", "true");
-      svg.setAttribute("focusable", "false");
+      ready.forEach(function (drawn) {
+        var box = drawn.box;
+        waiting.delete(box);
+        shown.set(box, drawn.units);
+        box.style.width = (drawn.width / (LYRIC_SPACES * SCALE)).toFixed(3) + "em";
+        box.style.aspectRatio = drawn.width.toFixed(2) + "/" + drawn.height.toFixed(2);
+        box.style.setProperty("--chant-staff-top", drawn.staffTop);
+        // Keep the stanza number after the SVG, as chant.rs's at_width does.
+        if (box.firstElementChild) box.firstElementChild.outerHTML = drawn.svg;
+      });
     };
     if (window.officeHoldPlace) window.officeHoldPlace(draw);
     else draw();
@@ -121,24 +123,28 @@
 
   // A score waiting to be drawn anew is drawn once it is off the screen.
   var away = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
+    var ready = [];
     entries.forEach(function (entry) {
       var box = byScore.get(entry.target);
       if (entry.isIntersecting || !waiting.has(box)) return;
+      var drawn = waiting.get(box);
+      waiting.delete(box);
       away.unobserve(entry.target);
-      show(box, waiting.get(box));
+      ready.push(drawn);
     });
+    show(ready);
   }) : null;
 
   var layOut = function (neuma, box, first) {
     var column = measure(box);
-    if (!column || fits(box, column.units)) return;
+    if (!column || fits(box, column.units) || (first && waiting.has(box))) return;
     var state = states.get(box);
     if (!state) {
-      // As chant.rs's page_options, and the apps' Score.kt and Score.swift: the mode's
-      // figure (the opening score's annotation header) over the initial, as the engine's default.
+      // As chant.rs's page_options and the apps' Score.kt and Score.swift.
       var chant = new neuma.Chant(box.getAttribute("data-gabc"), {
         initial: box.getAttribute("data-chant-initial") === "1" ? 1 : 0,
         font: font,
+        modeCase: "upper",
         everyHyphen: true,
         initialScale: 0.5,
         initialMargin: 0,
@@ -149,8 +155,11 @@
       state = { chant: chant, prefix: box.getAttribute("data-chant-prefix") + "c" + serial++ };
       states.set(box, state);
     }
-    var page = state.chant.layout(column.units, { scale: SCALE, prefix: state.prefix, ids: false, style: false });
-    var drawn = { width: page.width, height: page.height, svg: page.svg, units: column.units };
+    var page = state.chant.layout(column.units, { scale: SCALE, prefix: state.prefix, ids: false, style: false, decorative: true, crispStaff: true });
+    var drawn = {
+      box: box, width: page.width, height: page.height, svg: page.svg, units: column.units,
+      staffTop: page.firstStaffTop == null ? "" : (100 * page.firstStaffTop / page.height).toFixed(6) + "%",
+    };
     page.free();
     // Arriving, a score the reader can see keeps its first drawing until it
     // leaves the screen, unless the new one stands exactly in its place. A
@@ -161,7 +170,7 @@
       away.observe(box.parentNode);
       return;
     }
-    show(box, drawn);
+    return drawn;
   };
 
   var pending = new Set();
@@ -191,13 +200,16 @@
     pending.clear();
     if (!due.length) return;
     load().then(function (neuma) {
+      var ready = [];
       due.forEach(function (one) {
         try {
-          layOut(neuma, one.box, one.first);
+          var drawn = layOut(neuma, one.box, one.first);
+          if (drawn) ready.push(drawn);
         } catch {
           // This score keeps what it shows; the others are laid out still.
         }
       });
+      show(ready);
     }, function () {
       // No engine: the page's own scores stand.
     });
