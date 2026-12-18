@@ -1,0 +1,31 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun build/dd/Build/Products/Office_iphonesimulator27.1-arm64.xctestrun "-only-testing:OfficeTests/SnapshotTests/testRenderIPadSnapshots" -testLanguage en -testRegion US -destination id=AFB5081C-5C5C-4641-9D87-655A12D168E5
+
+2026-12-18 17:37:35.220 xcodebuild[1918:10479] Writing error result bundle to /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/ResultBundle_2026-18-12_17-37-0029.xcresult
+xcodebuild: error: Unable to find a device matching the provided destination specifier:
+		{ id:AFB5081C-5C5C-4641-9D87-655A12D168E5 }
+
+	The requested device could not be found because no available devices matched the request.
+
+	Destinations compatible with the "Office" scheme:
+		{ platform:macOS, arch:arm64e, id:1bdc66299cd2ed88f9300520a604c3031da5ca6d, name:My Mac }
+		{ platform:macOS, arch:arm64, id:1bdc66299cd2ed88f9300520a604c3031da5ca6d, name:My Mac }
+		{ platform:macOS, arch:x86_64, id:1bdc66299cd2ed88f9300520a604c3031da5ca6d, name:My Mac }
+		{ platform:macOS, arch:arm64e, variant:Mac Catalyst, id:1bdc66299cd2ed88f9300520a604c3031da5ca6d, name:My Mac }
+		{ platform:macOS, arch:arm64, variant:Mac Catalyst, id:1bdc66299cd2ed88f9300520a604c3031da5ca6d, name:My Mac }
+		{ platform:macOS, arch:x86_64, variant:Mac Catalyst, id:1bdc66299cd2ed88f9300520a604c3031da5ca6d, name:My Mac }
+		{ platform:macOS, arch:arm64e, variant:DriverKit, id:1bdc66299cd2ed88f9300520a604c3031da5ca6d, name:My Mac }
+		{ platform:macOS, arch:arm64, variant:DriverKit, id:1bdc66299cd2ed88f9300520a604c3031da5ca6d, name:My Mac }
+		{ platform:macOS, arch:arm64e, variant:Designed for [iPad,iPhone], id:1bdc66299cd2ed88f9300520a604c3031da5ca6d, name:My Mac }
+		{ platform:macOS, arch:arm64, variant:Designed for [iPad,iPhone], id:1bdc66299cd2ed88f9300520a604c3031da5ca6d, name:My Mac }
+		{ platform:DriverKit, name:Any DriverKit Host }
+		{ platform:iOS, id:dvtdevice-DVTiPhonePlaceholder-iphoneos:placeholder, name:Any iOS Device }
+		{ platform:iOS Simulator, id:dvtdevice-DVTiOSDeviceSimulatorPlaceholder-iphonesimulator:placeholder, name:Any iOS Simulator Device }
+		{ platform:macOS, name:Any Mac }
+		{ platform:macOS, variant:Mac Catalyst, name:Any Mac }
+		{ platform:tvOS, id:dvtdevice-DVTiOSDevicePlaceholder-appletvos:placeholder, name:Any tvOS Device }
+		{ platform:tvOS Simulator, id:dvtdevice-DVTiOSDeviceSimulatorPlaceholder-appletvsimulator:placeholder, name:Any tvOS Simulator Device }
+		{ platform:visionOS, id:dvtdevice-DVTiOSDevicePlaceholder-xros:placeholder, name:Any visionOS Device }
+		{ platform:visionOS Simulator, id:dvtdevice-DVTiOSDeviceSimulatorPlaceholder-xrsimulator:placeholder, name:Any visionOS Simulator Device }
+		{ platform:watchOS, id:dvtdevice-DVTiOSDevicePlaceholder-watchos:placeholder, name:Any watchOS Device }
+		{ platform:watchOS Simulator, id:dvtdevice-DVTiOSDeviceSimulatorPlaceholder-watchsimulator:placeholder, name:Any watchOS Simulator Device }
