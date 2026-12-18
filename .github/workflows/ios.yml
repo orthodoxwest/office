@@ -656,7 +656,14 @@ jobs:
           git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" add -A
           git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" \
             commit -q -m "iOS screenshots for ${GITHUB_SHA::7}"
-          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/$BRANCH"
+          push_screenshots() {
+            git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/$BRANCH"
+          }
+          if ! push_screenshots; then
+            echo "::warning::Screenshot push failed, retrying once in 10 seconds"
+            sleep 10
+            push_screenshots
+          fi
           commit=$(git rev-parse HEAD)
           echo "commit=$commit" >> "$GITHUB_OUTPUT"
           echo "Every shot of this run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$commit" >> "$GITHUB_STEP_SUMMARY"

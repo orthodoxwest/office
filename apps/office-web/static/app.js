@@ -6055,9 +6055,10 @@ function plainClickOpensHere(e, link) {
     };
 
     // updateAboutNow() runs earlier in app.js and stamps the device's local
-    // hour onto data-now; snap to it immediately if it differs from SSR.
+    // hour onto data-now. Refresh even when both clocks select Compline,
+    // since after midnight it no longer carries the Now label.
     var initialTarget = restSlug();
-    if (initialTarget !== currentSlug && stopBySlug[initialTarget]) {
+    if (stopBySlug[initialTarget]) {
       renderedAngle = stopBySlug[initialTarget].angle;
       showStop(initialTarget, false);
     }
