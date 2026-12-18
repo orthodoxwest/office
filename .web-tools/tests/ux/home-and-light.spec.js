@@ -1275,13 +1275,19 @@ test("a place hidden by another prayer form or the Martyrology opens where the w
   }, [LINES, amen("private")]);
   expect(confession.index).toBe(privateAmen);
   expect(confession.at).toBeLessThanOrEqual(1);
-  // A day in the Martyrology; with the Martyrology off, the line said in its place.
+  // A day in the Martyrology; with the Martyrology off, Prime says nothing in its place (#960), so
+  // the line after it.
   await page.evaluate(() => localStorage.setItem("office-prayer-form", "priest"));
   const martyrology = await reopened(
     (all) => all.filter((l) => l.closest('[data-martyrology-variant="on"]'))[5],
     () => localStorage.setItem("office-martyrology", "off"),
   );
-  expect(await page.evaluate(([LINES, i]) => !!document.querySelectorAll(LINES)[i].closest('[data-martyrology-variant="off"]'), [LINES, martyrology.index])).toBe(true);
+  const after = await page.evaluate(([LINES]) => {
+    const all = [...document.querySelectorAll(LINES)];
+    const read = all.filter((l) => l.closest('[data-martyrology-variant="on"]')).pop();
+    return all.findIndex((l, i) => i > all.indexOf(read) && l.getClientRects().length > 0);
+  }, [LINES]);
+  expect(martyrology.index).toBe(after);
   expect(martyrology.at).toBeLessThanOrEqual(1);
 });
 

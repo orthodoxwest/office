@@ -1,18 +1,20 @@
 # Prime Martyrology
 
-Prime normally ends with a rubric pointing to the Martyrology. A reader who
+Prime normally ends with *May the souls of the faithful*, as the Diurnal's
+Prime does when the Capitular Office is not said (p. 10; #960). A reader who
 turns **Martyrology** on in Settings (off by default; web, Android and iOS)
-instead hears the reviewed announcement for the **following civil date**, if
-one exists, along with the common conclusion and response. Otherwise, and in
-all CLI output, the rubric stays. The Triduum still suppresses the whole
-section. Readings follow civil dates regardless of feast transfers; nothing
-else in the calendar or other hours changes.
+then hears the reviewed announcement for the **following civil date**, if
+one exists, along with the common conclusion and response. The CLI omits the
+reading. Prime never prints the Capitular Office rubric “Then the Martyrology
+is read in Choir”. The Triduum still suppresses the whole section. Readings
+follow civil dates regardless of feast transfers.
 
 The corpus covers 362 of 365 dates in a common year and 363 of 366 in a
 leap year. Three dates remain on hold because the place is either unidentified
 or not an ancient see. They are May 29 (Eleutherius at Arce), July 5 (Philomena
-at San Severino) and July 29 (Seraphina at Mamia). Prime on the preceding
-day keeps the rubric. Terse early-layer notices with no later claim are kept
+at San Severino) and July 29 (Seraphina at Mamia). Prime on May 28, July 4
+and July 28 omits both the reading and its rubric even with the setting on.
+Terse early-layer notices with no later claim are kept
 without an exact chronology (proposed answer to #476, awaiting confirmation).
 
 At Prime on December 7 and 14, the December 8 and 15 entries announce
@@ -38,7 +40,7 @@ keeps are listed. Both rules are proposed answers awaiting clergy confirmation
 
 On the web the setting lives in the browser (`office-martyrology` in
 localStorage, like the theme), so the page never varies by reader: Prime carries
-the Martyrology section twice, as the rubric and as the reading
+the Martyrology section twice, empty and as the reading
 (`data-martyrology-variant`), and the root's `data-martyrology` shows one before
 first paint. The offline copy therefore serves either setting. The native apps
 compose Prime again when the setting changes. Programmatic use goes through
