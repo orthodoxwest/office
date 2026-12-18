@@ -4828,12 +4828,12 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
 .month-table .day-thread.to-feast {
   bottom: -2px;
   height: calc(0.65rem + 3px);
-  background: linear-gradient(var(--thread-own), var(--thread-mid));
+  background: linear-gradient(var(--thread-own), var(--thread-mid)) 0 0 / 2px 100%;
 }
 .month-table .day-thread.from-vigil {
   top: -1px;
   height: calc(0.75rem + 2px);
-  background: linear-gradient(var(--thread-mid), var(--thread-own));
+  background: linear-gradient(var(--thread-mid), var(--thread-own)) 0 0 / 2px 100%;
 }
 .month-table .day-feast > .day-lead { display: none; }
 /* A held row's rail runs its full height over the thread. */
@@ -6576,8 +6576,8 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
      60; folding, the height over 200ms and the contents out over 100ms
      (Tempo's unfold, render_blocks::tempo; Android's unfoldIn and unfoldOut, iOS's
      unfolding, folding and .unfold).
-     interpolate-size lets a 0 → auto height animate, Chromium 129+; where it
-     is missing (Safari, Firefox) app.js turns the same fold in script, so this
+     interpolate-size lets a 0 → auto height animate. Where it is missing,
+     app.js turns the same fold in script, so this
      whole path stands behind @supports and the two never run together.
 
      Gated on .motion-ready after initial navigation setup. Native disclosures
