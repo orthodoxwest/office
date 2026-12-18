@@ -518,7 +518,7 @@ fn push_element(out: &mut Vec<Block>, elem: &OfficeElement, doxology: Option<&Of
             scored_hymn(out, &elem.text, elem.score.as_ref(), true);
         }
         ElementType::Versicle | ElementType::Response | ElementType::Blessing | ElementType::Doxology | ElementType::Dialogue => {
-            liturgical_block(out, &elem.text, Mode::PreserveLines, false);
+            cued_block(out, &elem.text, Mode::PreserveLines, false, &elem.postures);
         }
         ElementType::Invitatory => {
             if let Some(label) = psalm_label(elem) {
@@ -869,11 +869,15 @@ fn flush_prose(out: &mut Vec<Block>, prose: &mut Prose<String>, mode: Mode) {
 
 /// Versicles, responses, and prose; a short responsory opens with its response unmarked.
 fn liturgical_block(out: &mut Vec<Block>, text: &str, mode: Mode, short_responsory: bool) {
+    cued_block(out, text, mode, short_responsory, &[]);
+}
+
+fn cued_block(out: &mut Vec<Block>, text: &str, mode: Mode, short_responsory: bool, postures: &[PostureCue]) {
     let mut prose = Prose::new();
     // A responsory opens with its response (℟. br.). One that opens with a
     // versicle, such as Compline's Keep us / Hide us, is an ordinary pair.
     let mut opening = short_responsory;
-    for line in parse_block(text) {
+    for (n, line) in parse_block(text).into_iter().enumerate() {
         let at_opening = opening && !matches!(line.kind, LineKind::Gap | LineKind::ScriptureRef | LineKind::LessonAttribution);
         if at_opening {
             opening = false;
@@ -903,7 +907,17 @@ fn liturgical_block(out: &mut Vec<Block>, text: &str, mode: Mode, short_responso
                 let (kind, marker) = sigil_line(line.kind).expect("sigil line");
                 flush_prose(out, &mut prose, mode);
                 prose.emit_gap(out);
-                out.push(Block::marked(kind, marker, chant_runs(&line.text)));
+                let mut runs = chant_runs(&line.text);
+                if !postures.is_empty() {
+                    let mut before = Vec::new();
+                    push_postures(&mut before, postures, PostureAnchor::BeforeVerse(n));
+                    runs.splice(..0, before);
+                    for cue in posture_cues_at(postures, PostureAnchor::AfterMediant(n)) {
+                        runs.push(Run::new(" ", RunStyle::Plain));
+                        runs.push(Run::with_quiet_gloss(cue, RunStyle::Posture, Some(&POSTURE_GLOSS)));
+                    }
+                }
+                out.push(Block::marked(kind, marker, runs));
             }
         }
     }

@@ -1086,3 +1086,29 @@ fn crown_clouds_are_repeatable_and_independent_of_direction() {
     assert!(rims.count() > 500);
     assert!(field.rgba[..field.width as usize * 4].as_chunks::<4>().0.iter().all(|p| p[3] == 0));
 }
+
+#[test]
+fn ferial_dialogue_cues_reach_the_apps_as_posture_runs() {
+    let core = OfficeCore::new().unwrap();
+    for form in ["private", "deacon", "priest"] {
+        for name in ["lauds", "prime", "terce", "sext", "none", "vespers", "compline"] {
+            for (month, day, start) in [(3, 2, BlockKind::Versicle), (2, 25, BlockKind::All)] {
+                let view = core.compose(name.into(), 2026, month, day, form.into(), false, false).unwrap();
+                let cues: Vec<_> = view
+                    .sections
+                    .iter()
+                    .flat_map(|s| &s.blocks)
+                    .filter(|b| matches!(b.kind, BlockKind::Versicle | BlockKind::All))
+                    .flat_map(|b| {
+                        b.runs.iter().filter(|r| r.style == RunStyle::Posture).map(|r| (b.kind, r.text.as_str(), r.gloss.is_some()))
+                    })
+                    .collect();
+                if form == "private" && !matches!(name, "lauds" | "vespers") {
+                    assert!(cues.is_empty(), "{form} {name}");
+                } else {
+                    assert_eq!(cues, [(start, "Kneel.", true), (BlockKind::Versicle, "Stand.", true)], "{form} {name}");
+                }
+            }
+        }
+    }
+}

@@ -2665,3 +2665,94 @@ fn prime_after_the_ascension_octave_takes_the_sundays_antiphon() {
         assert!(ant.text.starts_with("Ye men of Galilee"), "{date}: {}", ant.text);
     }
 }
+
+/// General Rubrics VI.5, XIII.18, XXXVII.3–4, XXXIX.3. The Diurnal
+/// includes the Kyrie on pp. 163 and 250–251, but names the Our Father
+/// on p. 243. The choir rises at the Benedicamus after all the Collects.
+#[test]
+fn ferial_kneeling_follows_the_office_and_prayer_form() {
+    use liturgy::Posture;
+    let kyrie = Some(PostureAnchor::BeforeVerse(0));
+    let pater = Some(PostureAnchor::AfterMediant(2));
+    let mut years = HashMap::new();
+    // Pending #1179, follow the Diurnal on common vigils even where
+    // the ordo omits a kneeling mark.
+    for (date, daytime, evening) in [
+        ("2026-12-03", kyrie, kyrie), // Advent
+        ("2026-12-16", kyrie, kyrie), // Advent Ember Wednesday
+        ("2026-12-18", kyrie, kyrie), // a commemorated Double suppresses the Preces
+        ("2026-12-19", kyrie, None),  // Saturday, then Sunday I Vespers
+        ("2026-12-01", kyrie, None),  // then I Vespers of St Peter Chrysologus
+        ("2026-02-25", pater, pater), // Ash Wednesday
+        ("2026-03-02", kyrie, kyrie), // Monday after Lent I
+        ("2026-03-04", kyrie, kyrie), // Lenten Ember Wednesday
+        ("2026-03-11", kyrie, None),  // then St Gregory
+        ("2026-03-30", pater, pater), // Passiontide
+        ("2026-04-08", pater, pater), // Holy Wednesday
+        ("2026-09-18", pater, None),  // September Ember Friday ends at None
+        ("2027-02-23", pater, None),  // St Matthias
+        ("2032-02-24", pater, None),  // leap year
+        ("2026-10-31", pater, None),  // All Saints
+        ("2026-11-28", pater, None),  // St Andrew anticipated
+        ("2026-01-05", None, None),   // Epiphany vigil (Semidouble)
+        ("2026-02-23", None, None),   // St Matthias vigil impeded
+        ("2026-03-01", None, None),   // Lenten Sunday
+        ("2026-03-19", None, None),   // Double
+        ("2026-04-09", None, None),
+        ("2026-04-10", None, None),
+        ("2026-04-11", None, None),
+        ("2026-04-21", None, None), // Paschaltide
+        ("2026-05-20", None, None), // Ascension vigil
+        ("2026-05-30", None, None), // Pentecost vigil
+        ("2026-06-03", None, None), // Pentecost Ember days
+        ("2026-06-05", None, None),
+        ("2026-06-06", None, None),
+        ("2026-09-17", None, None), // ordinary feria
+        ("2026-11-02", None, None), // Dead
+        ("2026-12-20", None, None), // Advent Sunday
+        ("2026-12-24", None, None), // Nativity vigil
+    ] {
+        let date = Date::parse(date).unwrap();
+        let (days, m) = years.entry(date.year()).or_insert_with(|| year(date.year()));
+        let day = &days[date.ordinal() as usize - 1];
+        for name in ["lauds", "prime", "terce", "sext", "none", "vespers", "compline"] {
+            for form in PrayerForm::ALL {
+                let hour = engine().compose_hour(name, day, m, form).unwrap();
+                let elements: Vec<_> = hour.sections.iter().flat_map(|s| &s.elements).collect();
+                let cues: Vec<_> = elements
+                    .iter()
+                    .enumerate()
+                    .filter(|(_, e)| !e.kind.is_psalmody() && e.kind != ElementType::PsalmDoxology)
+                    .flat_map(|(i, e)| e.postures.iter().map(move |c| (i, c.posture, c.at)))
+                    .collect();
+                let start = if form == PrayerForm::Private && !matches!(name, "lauds" | "vespers") {
+                    None
+                } else if matches!(name, "vespers" | "compline") {
+                    evening
+                } else {
+                    daytime
+                };
+                let case = format!("{date} {name} {form:?}");
+                let Some(start) = start else {
+                    assert!(cues.is_empty(), "{case}: {cues:?}");
+                    continue;
+                };
+                let index = |key: &str| elements.iter().position(|e| e.source_ref == key).unwrap_or_else(|| panic!("{case}: {key}"));
+                let kneel = index("ordinary/shared/kyrie");
+                let stand = index("shared/leader/benedicamus-domino");
+                assert_eq!(cues, [(kneel, Posture::Kneel, start), (stand, Posture::Stand, PostureAnchor::BeforeVerse(0))], "{case}");
+                assert_eq!(elements[kneel + 1].source_ref, "ordinary/shared/our-father", "{case}");
+                let prayers = &elements[kneel + 1..stand];
+                assert!(prayers.iter().any(|e| e.kind == ElementType::Collect), "{case}");
+                if matches!(name, "prime" | "compline") && matches!(date.to_string().as_str(), "2026-03-02" | "2026-12-03") {
+                    assert!(prayers.iter().any(|e| e.kind == ElementType::Preces), "{case}");
+                }
+                if matches!(name, "lauds" | "vespers" | "compline") {
+                    let marian: Vec<_> = elements.iter().enumerate().filter(|(_, e)| e.leader_slot == "marian-kneeling").collect();
+                    assert_eq!(marian.len(), 1, "{case}");
+                    assert!(marian[0].0 > stand + 1, "{case}");
+                }
+            }
+        }
+    }
+}

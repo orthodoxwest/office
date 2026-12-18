@@ -3128,9 +3128,9 @@ body.season-passiontide .hour-end-mark::after {
   line-height: 1.5;
 }
 
-/* Congregational posture cues inside psalmody (Sit., Stand., Bow., Stand
-   upright.), set as the parish booklets set them: red roman runs in the verse.
-   Inline, so the line height is the verse's own. */
+/* Congregational posture cues in the psalmody and closing prayers follow
+   the parish booklets. Red roman text sits inline so the cue shares the
+   line height of its verse or dialogue. */
 .posture {
   color: var(--rubric);
   font-style: normal;

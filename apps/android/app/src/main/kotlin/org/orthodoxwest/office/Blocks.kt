@@ -219,7 +219,7 @@ fun Block(block: BlockView, modifier: Modifier = Modifier, column: Dp? = null, c
                 val hang = if (block.kind == BlockKind.ALL) AllHang else 0.dp
                 Text(block.marker, Modifier.sigilColumn(hang).alignByBaseline(), softWrap = false, style = text.copy(color = p.rubric))
                 Spacer(Modifier.width(SigilGap))
-                Text(runs(block), Modifier.alignByBaseline(), style = text)
+                rubricText(Modifier.alignByBaseline(), text)
             }
         }
         // "Blessing." run in before its words in the rubrics' small red, as the Monastic Diurnal

@@ -1,5 +1,9 @@
-//! Congregational posture cues in the psalmody, as the parish booklets print
-//! them for Lauds and Vespers and as the Breviary rubrics govern Matins: all sit
+//! Congregational posture cues in the psalmody and closing prayers. On
+//! qualifying ferias and vigils the congregation kneels from the Kyrie or
+//! Our Father through the last Collect and stands at the Benedicamus.
+//!
+//! The parish booklets for Lauds and Vespers and the Breviary rubrics for
+//! Matins give the pattern for psalmody. All sit
 //! after the mediant of a unit's first verse, stand at the mediant of the verse
 //! before its doxology, bow at "Glory be" and stand upright at "As it was". A
 //! unit is the run of psalms said under one doxology, so a psalm said on without
@@ -17,8 +21,12 @@
 //! Matins, Lauds and Vespers are always cued. The Little Hours (Prime, Terce,
 //! Sext and None) take the same pattern only when a priest or deacon leads, the
 //! prayer form standing in for an office said in choir; said privately, they
-//! stay uncued. Compline is never cued.
+//! stay uncued. Compline takes only the closing prayer cues, in choir.
 
+use calendar::{
+    MoveableDates, Season, Weekday,
+    traits::{is_ember_day, is_privileged_vigil},
+};
 use corpus::lines::{PsalmItem, parse_psalm};
 use liturgy::{ElementType, OfficeElement, OfficeHour, Posture, PostureAnchor, PostureCue, PrayerForm};
 
@@ -40,9 +48,60 @@ pub fn cues_postures(hour_name: &str, form: PrayerForm) -> bool {
     }
 }
 
-/// Marks the posture cues on the psalmody of the hours [`cues_postures`] names.
-pub fn mark_postures(hour: &mut OfficeHour, day: &Day, hour_name: &str, form: PrayerForm) {
-    if !cues_postures(hour_name, form) {
+/// General Rubrics VI.5, XIII.18 and XXXVII.4. A feast or Sunday taking
+/// I Vespers also takes Compline. September Ember days and common vigils
+/// end at None. The Advent or Lenten feria can continue into the evening.
+fn kneeling_start(day: &Day, name: &str, m: &MoveableDates) -> Option<PostureAnchor> {
+    let evening = matches!(name, "vespers" | "compline");
+    if !day.is_ferial()
+        || day.date.weekday() == Weekday::Sunday
+        || crate::hourdef::is_triduum(day)
+        || (evening && (day.date.weekday() == Weekday::Saturday || matches!(day.vespers.office, crate::VespersOffice::First { .. })))
+    {
+        return None;
+    }
+    // The Diurnal includes the Kyrie on pp. 163 and 250–251. Otherwise
+    // kneel after its final response, just before the Our Father (pp. 243,
+    // 274 and XXXVII.4). The Preces, when appointed, follow without a break.
+    let pater = PostureAnchor::AfterMediant(2);
+    let kyrie = PostureAnchor::BeforeVerse(0);
+    if let Some(f) = day.celebration.as_deref() {
+        // Follow the Diurnal (p. xxxii) and VI.1 pending #1179. The ordos
+        // vary in marking common vigils and XXXVII.4 specifies fasted vigils.
+        if f.is_vigil {
+            return (!evening && !is_privileged_vigil(f) && !day.is_paschaltide(name)).then_some(pater);
+        }
+        if is_ember_day(f) && !evening && !day.is_paschaltide(name) && day.season == Season::Pentecost {
+            return Some(pater);
+        }
+    }
+    match day.season {
+        Season::Advent => Some(kyrie),
+        Season::Lent if day.date > m.lent1 => Some(kyrie),
+        Season::Lent | Season::Passiontide => Some(pater),
+        Season::Christmas | Season::Epiphany | Season::Septuagesima | Season::Easter | Season::Pentecost => None,
+    }
+}
+
+/// Mark the congregation’s cues in the psalmody selected by [`cues_postures`]
+/// and in the closing prayers of the office kept at this hour.
+pub fn mark_postures(hour: &mut OfficeHour, day: &Day, hour_name: &str, form: PrayerForm, moveable: &MoveableDates) {
+    let psalmody = cues_postures(hour_name, form);
+    if hour_name != "matins"
+        && (psalmody || (hour_name == "compline" && form != PrayerForm::Private))
+        && let Some(start) = kneeling_start(day, hour_name, moveable)
+    {
+        // Congregational cues: the Officiant alone rises at the greeting.
+        // Everyone else stays kneeling through the last Collect (XXXVII.4).
+        for elem in hour.sections.iter_mut().flat_map(|s| &mut s.elements) {
+            match elem.source_ref.as_str() {
+                "ordinary/shared/kyrie" => elem.postures.push(PostureCue::new(Posture::Kneel, start)),
+                crate::engine::BENEDICAMUS_REF => elem.postures.push(PostureCue::new(Posture::Stand, PostureAnchor::BeforeVerse(0))),
+                _ => {}
+            }
+        }
+    }
+    if !psalmody {
         return;
     }
     let in_text_doxology = says_psalm_doxology(day, hour_name) && !is_office_of_the_dead(day);
