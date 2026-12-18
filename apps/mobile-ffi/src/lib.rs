@@ -174,6 +174,7 @@ impl OfficeCore {
             ornament: ornament(gilding_class(Some(day.season), Some(day.color), day_in_paschaltide(day, &year.moveable))),
             first_class: home_first_class(day, &year.moveable),
             penitential: day.penitential.labels().into_iter().map(String::from).collect(),
+            ordo_listing: day.ordo_listing().unwrap_or_default().into(),
             commemorations: day.commemorations.iter().map(|c| typeset(&c.name)).collect(),
             feast_id: day.celebration.as_ref().map(|c| self.feast_id(&c.id, &c.name, shown)).unwrap_or_default(),
             commemoration_ids: day.commemorations.iter().map(|c| self.feast_id(&c.id, &c.name, shown)).collect(),
@@ -1653,6 +1654,8 @@ pub struct HomeView {
     pub first_class: bool,
     /// "Fasting", "Abstinence" and the like, set as red work.
     pub penitential: Vec<String>,
+    /// Secondary calendar heading, separate from the office commemorations.
+    pub ordo_listing: String,
     pub commemorations: Vec<String>,
     /// The page id of the day's feast (`feast_page`), or empty when it has none.
     pub feast_id: String,
@@ -1768,6 +1771,8 @@ pub struct OrdoDayView {
     pub rail_lead_from: String,
     pub fast: bool,
     pub abstinence: bool,
+    /// Secondary calendar heading, separate from the office commemorations.
+    pub ordo_listing: String,
     pub commemorations: Vec<String>,
     /// Each commemoration's page id, in the same order, or empty.
     pub commemoration_ids: Vec<String>,
@@ -1816,6 +1821,7 @@ impl OrdoDayView {
             rail_lead_from: rail.lead_from.map(|c| c.as_str().to_string()).unwrap_or_default(),
             fast: o.fast,
             abstinence: o.abstinence,
+            ordo_listing: d.ordo_listing().unwrap_or_default().into(),
             commemorations: o.commemorations.iter().map(|c| typeset(c)).collect(),
             commemoration_ids: d.commemorations.iter().map(|c| core.feast_id(&c.id, &c.name, d.date)).collect(),
             monastic: d

@@ -321,6 +321,29 @@ fn home_parts_a_feast_from_its_familiar_name() {
 }
 
 #[test]
+fn rogation_tuesday_reaches_the_month_home_and_reminders() {
+    let core = OfficeCore::new().unwrap();
+    for (year, month, day, principal) in [(2025, 5, 27, "St Bede"), (2026, 5, 19, "Easter feria"), (2027, 6, 8, "Easter feria")] {
+        let date = civil(year, month, day);
+        let home = core.home(date, date, 9).unwrap();
+        let rows = core.ordo_month(year, month).unwrap();
+        let row = &rows.days[day as usize - 1];
+        assert_eq!(row.ordo_listing, "Rogation Tuesday (Comm)");
+        assert_eq!(home.ordo_listing, row.ordo_listing);
+        assert!(home.feast.starts_with(principal), "{}", home.feast);
+        assert_eq!(row.feast, home.feast);
+        assert_eq!(row.commemoration_ids, home.commemoration_ids);
+        assert_eq!(row.commemoration_ids.len(), row.commemorations.len());
+        assert!(row.monastic.is_empty());
+        let choice = ReminderChoice { hour: "lauds".into(), hour_of_day: 7, minute: 0 };
+        let reminders = core.reminders(date, 1, vec![choice], vec![true; 7], None).unwrap();
+        assert_eq!(reminders.len(), 1);
+        assert_eq!(reminders[0].feast, home.feast);
+        assert!(reminders[0].description.ends_with(&row.ordo_listing));
+    }
+}
+
+#[test]
 fn the_ordo_month_matches_the_web_rows() {
     let core = OfficeCore::new().unwrap();
     let march = core.ordo_month(2026, 3).unwrap();

@@ -809,6 +809,7 @@ private fun DayRow(d: OrdoDayView, isToday: Boolean, allDetails: Boolean, turnin
     val spoken = listOfNotNull(
         date.format(DateTimeFormatter.ofPattern("EEEE, MMMM d", Locale.US)) + if (isToday) ", today" else "",
         d.feast,
+        d.ordoListing.takeIf { it.isNotEmpty() },
         "liturgical color: ${d.color}",
         "fasting".takeIf { d.fast },
         "abstinence".takeIf { d.abstinence },
@@ -899,7 +900,7 @@ private fun DayRow(d: OrdoDayView, isToday: Boolean, allDetails: Boolean, turnin
                             OrdoMarks(d, fast = { Text("§", style = Type.small.copy(fontSize = 12.sp, color = p.muted)) }, rank = { Text(d.rank, style = Type.small.copy(fontSize = 12.sp, lineHeight = 16.8.sp, color = p.muted)) })
                         }
                     }
-                    Monastic(d)
+                    Listings(d)
                     secondLine()
                 }
                 unfolded()
@@ -972,13 +973,11 @@ private fun DrawScope.dayRail(inks: RailInks, reach: Float, top: Float, bottom: 
     if (inks.inset != null) drawRect(inks.inset, Offset(6.dp.toPx(), top), Size(3.dp.toPx(), bottom - top))
 }
 
-/**
- * The ordo's bracketed line for an observance kept by monastics and oblates only (the web's
- * `.day-monastic`): quiet like a commemoration, never read as the day.
- */
+/** Secondary headings under the day, with brackets reserved for monastic observances. */
 @Composable
-private fun Monastic(d: OrdoDayView) {
+private fun Listings(d: OrdoDayView) {
     val style = Type.small.copy(fontSize = 13.6.sp, lineHeight = 20.4.sp, color = LocalPalette.current.muted, fontStyle = FontStyle.Italic)
+    if (d.ordoListing.isNotEmpty()) Text(d.ordoListing, Modifier.padding(top = 2.4.dp).clearAndSetSemantics {}, style = style)
     d.monastic.forEach { m ->
         FlowRow(
             Modifier.padding(top = 2.4.dp),
@@ -1093,11 +1092,11 @@ private fun DayTableRow(
             Text(d.weekday, Modifier.width(WeekCol).fillMaxHeight().then(rowTap).padding(horizontal = 7.2.dp, vertical = 3.dp).clearAndSetSemantics {}, style = Type.small.copy(fontSize = 12.8.sp, color = p.muted))
             Column(Modifier.weight(1f).padding(horizontal = 7.2.dp)) {
                 val name = Type.body.copy(fontSize = 16.sp, lineHeight = 22.4.sp)
-                // A bracketed line sits under the name, so the disclosures drop below it as on the web.
-                if (anyOpen || d.monastic.isNotEmpty()) {
+                // A secondary heading sits under the name, so the disclosures drop below it as on the web.
+                if (anyOpen || d.ordoListing.isNotEmpty() || d.monastic.isNotEmpty()) {
                     Column(rowTap) {
                         FeastName(d, name, Modifier.wrapContentWidth(Alignment.Start), onFeast)
-                        Monastic(d)
+                        Listings(d)
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(9.6.dp)) { buttons() }
                     }
                 } else {

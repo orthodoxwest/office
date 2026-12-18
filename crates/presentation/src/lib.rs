@@ -553,6 +553,9 @@ pub fn reminder_description(day: &CalendarDay) -> String {
     parts.push(title_case(day.season.as_str()));
     parts.push(day.color.as_str().to_string());
     parts.extend(day.commemorations.iter().map(|c| format!("Comm. {}", c.name)));
+    if let Some(listing) = day.ordo_listing() {
+        parts.push(listing.to_string());
+    }
     parts.join(" · ")
 }
 

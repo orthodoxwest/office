@@ -108,6 +108,10 @@ pub fn format_day(day: &Day, engine: Option<&Engine>, moveable: &MoveableDates) 
         lines.push(format!("{INDENT}{} ({})", comm.commemoration_name(), comm.rank.abbrev()));
     }
 
+    if let Some(listing) = day.ordo_listing() {
+        lines.push(format!("{INDENT}{listing}"));
+    }
+
     let compose = |hour_name: &str| -> Option<HourSummary> {
         let engine = engine?;
         engine.compose_hour(hour_name, day, moveable, PrayerForm::Private).ok().map(|h| summarize_hour(&h))
