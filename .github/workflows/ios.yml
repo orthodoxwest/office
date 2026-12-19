@@ -297,10 +297,11 @@ jobs:
           # 4–8+ minutes on Xcode 27 simulators.
           xctestrun=$(ls build/dd/Build/Products/*.xctestrun | head -n 1)
           status=0
-          xcodebuild test-without-building -xctestrun "$xctestrun" \
+          # Stopped by its watchdog after 15 minutes, so that a stalled run fails with its log
+          # instead of being cancelled without it (run-tests.sh).
+          ./run-tests.sh "$PHONE" build/logs/xcodebuild-phone.log 900 -xctestrun "$xctestrun" \
             -skip-testing:OfficeTests/SnapshotTests/testRenderIPadSnapshots \
-            -testLanguage en -testRegion US \
-            -destination "id=$PHONE" > build/logs/xcodebuild-phone.log 2>&1 || status=$?
+            -testLanguage en -testRegion US || status=$?
           echo "phone xcodebuild finished at $((SECONDS - start))s (status=$status)"
           copied=false
           if data=$(xcrun simctl get_app_container "$PHONE" org.orthodoxwest.office data 2>/dev/null) && [ -d "$data/tmp/review" ]; then
@@ -377,10 +378,10 @@ jobs:
           # SnapshotTests pins appearance and Dynamic Type in-process (see phone step).
           xctestrun=$(ls build/dd/Build/Products/*.xctestrun | head -n 1)
           status=0
-          xcodebuild test-without-building -xctestrun "$xctestrun" \
+          # Stopped by its watchdog after 15 minutes (see the phone step).
+          ./run-tests.sh "$IPAD" build/logs/xcodebuild-ipad.log 900 -xctestrun "$xctestrun" \
             -only-testing:OfficeTests/SnapshotTests/testRenderIPadSnapshots \
-            -testLanguage en -testRegion US \
-            -destination "id=$IPAD" > build/logs/xcodebuild-ipad.log 2>&1 || status=$?
+            -testLanguage en -testRegion US || status=$?
           echo "iPad xcodebuild finished at $((SECONDS - start))s (status=$status)"
           copied=false
           if data=$(xcrun simctl get_app_container "$IPAD" org.orthodoxwest.office data 2>/dev/null) && [ -d "$data/tmp/review" ]; then

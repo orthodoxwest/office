@@ -216,10 +216,9 @@ jobs:
           # SnapshotTests pins appearance and Dynamic Type in-process; calling `xcrun simctl ui`
           # right after boot stalls for 4–8+ minutes on Xcode 27 simulators.
           ./screenshots.sh booted "$PHONE"
-          if ! xcodebuild test-without-building -xctestrun "$xctestrun" \
+          if ! ./run-tests.sh "$PHONE" build/review/xcodebuild-phone.log 900 -xctestrun "$xctestrun" \
             -only-testing:OfficeTests/SnapshotTests/testRenderPhoneSnapshots \
-            -testLanguage en -testRegion US \
-            -destination "id=$PHONE" > build/review/xcodebuild-phone.log 2>&1; then
+            -testLanguage en -testRegion US; then
             grep -E "error:|: error|FAILED|failed|Assertion Failure" build/review/xcodebuild-phone.log | head -n 120 || true
             tail -n 40 build/review/xcodebuild-phone.log
             exit 1
@@ -229,10 +228,9 @@ jobs:
           xcrun simctl shutdown "$PHONE" || true
 
           ./screenshots.sh booted "$IPAD"
-          if ! xcodebuild test-without-building -xctestrun "$xctestrun" \
+          if ! ./run-tests.sh "$IPAD" build/review/xcodebuild-ipad.log 900 -xctestrun "$xctestrun" \
             -only-testing:OfficeTests/SnapshotTests/testRenderIPadSnapshots \
-            -testLanguage en -testRegion US \
-            -destination "id=$IPAD" > build/review/xcodebuild-ipad.log 2>&1; then
+            -testLanguage en -testRegion US; then
             grep -E "error:|: error|FAILED|failed|Assertion Failure" build/review/xcodebuild-ipad.log | head -n 120 || true
             tail -n 40 build/review/xcodebuild-ipad.log
             exit 1
