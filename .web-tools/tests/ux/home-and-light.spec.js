@@ -755,6 +755,23 @@ test("an hour read through at a praying pace is marked prayed on home", async ({
   await expect(page.locator(".home-hour-link.is-prayed")).toHaveCount(0);
 });
 
+// A swipe that carries the page past the place being prayed, scrolled back a
+// moment later, still lets the words passed over be read (presentation::Reading).
+test("an hour prayed through with swipes that overshoot is still marked prayed", async ({ page }) => {
+  await page.clock.pauseAt(new Date("2026-10-07T21:00:00"));
+  await page.goto("/compline/2026-10-07");
+  for (let i = 0; i < 60 && !(await atHourEnd(page)); i++) {
+    await page.clock.runFor(20_000);
+    await scrollHourBy(page, 1200);
+    await page.clock.runFor(2000);
+    if (await atHourEnd(page)) break;
+    await scrollHourBy(page, -800);
+  }
+  await page.clock.runFor(30_000);
+  await page.goto("/?date=2026-10-07");
+  await expect(page.locator('.home-hour-link[data-hour="compline"]')).toHaveClass(/is-prayed/);
+});
+
 // The cross under the last Amen takes its gold (presentation::EndLeaf). The
 // hour is read through at a praying pace until the cross's top first peeps in,
 // and the watch marks the hour with only its top 8px showing; the gold waits
@@ -1304,7 +1321,10 @@ test("an hour reopened at its place can still be marked prayed", async ({ page }
   await readOn(() => page.evaluate((y) => scrollY > y, half));
   await losePage(page, async () => {
     const kept = await page.evaluate(() => JSON.parse(localStorage.getItem("office-place")));
-    expect(kept.read).toBeGreaterThan(0);
+    // The stretches read, as start and end pairs: the first begins at the hour's first word.
+    expect(kept.spans.length % 2).toBe(0);
+    expect(kept.spans[0]).toBe(0);
+    expect(kept.spans[1]).toBeGreaterThan(0);
     await page.goto("/about");
   });
   await page.goto(hour);

@@ -703,12 +703,15 @@ fn a_quick_scroll_does_not_pray_an_hour() {
     let mut at = 0.0;
     // A block at a time, each on screen until it has been read.
     for w in &words {
-        while slow.cursor < at + w {
+        while slow.read < at + w {
             slow = prayed_reading_advance(slow, at, at + w, 5.0);
         }
         at += w;
     }
-    assert!(prayed_reading_done(slow, total, true) && !prayed_reading_done(slow, total, false));
+    assert!(prayed_reading_done(slow.clone(), total, true) && !prayed_reading_done(slow.clone(), total, false));
+    assert_eq!(slow.spans, vec![0.0, total]);
+    assert_eq!(prayed_reading_kept(slow.spans.clone()), slow);
+    assert_eq!(prayed_reading_kept(vec![3.0]), PrayedReading::default());
 }
 
 #[test]

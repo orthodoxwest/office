@@ -5534,19 +5534,21 @@ function plainClickOpensHere(e, link) {
   var end = document.querySelector(".hour-end-mark");
   if (!hour || !content || !end || content.closest(".matins-lessons")) return;
 
-  var cursor = 0;
-  var read = 0;
+  // The stretches of the hour's words read, flat as start and end pairs (presentation::Reading).
+  var spans = [];
   var done = false;
   var last = Date.now();
   // The ribbon (hour.html): the reading so far goes with the kept place, and an hour opened
-  // again at the place takes it up, so it can still earn its mark.
+  // again at the place takes it up, so it can still earn its mark. Stretches kept whole only
+  // (presentation::Reading::from_flat).
   var carried = window.officePlaceReading;
-  if (carried && Number.isFinite(carried.cursor) && Number.isFinite(carried.read)) {
-    cursor = Math.max(0, carried.cursor);
-    read = Math.max(0, carried.read);
+  if (Array.isArray(carried) && carried.length % 2 === 0 && carried.every(function (n, i) {
+    return Number.isFinite(n) && n >= 0 && (i === 0 || n > carried[i - 1]);
+  })) {
+    spans = carried.slice();
   }
   window.officeReading = function () {
-    return { cursor: cursor, read: read };
+    return spans.slice();
   };
 
   // The words of the shown text, in order: each text node's count and box.
@@ -5611,20 +5613,52 @@ function plainClickOpensHere(e, link) {
     return { total: total, first: first, through: through };
   }
 
+  // presentation::Reading::advance: the words on screen, from `first` to `through`, are read
+  // in order from the first unread among them, each once, at the praying pace; a word passed
+  // over unread is read when it is on screen again.
+  function advance(first, through, seconds) {
+    var budget = Math.min(Math.max(seconds, 0), PRAYED_LONGEST_STEP) * PRAYED_WORDS_PER_SECOND;
+    var at = Math.max(first, 0);
+    var i = 0;
+    while (budget > 0 && at < through) {
+      while (i < spans.length && spans[i + 1] <= at) i += 2;
+      if (i < spans.length && spans[i] <= at) {
+        at = spans[i + 1];
+        continue;
+      }
+      var gapEnd = i < spans.length ? Math.min(spans[i], through) : through;
+      var to = Math.min(at + budget, gapEnd);
+      // A budget too small to move past `at` (a rounding's remainder) reads nothing more.
+      if (!(to > at)) break;
+      budget -= to - at;
+      spans.splice(i, 0, at, to);
+      at = to;
+    }
+    var joined = [];
+    for (var j = 0; j < spans.length; j += 2) {
+      var n = joined.length;
+      if (n && spans[j] <= joined[n - 1]) joined[n - 1] = Math.max(joined[n - 1], spans[j + 1]);
+      else joined.push(spans[j], spans[j + 1]);
+    }
+    spans = joined;
+  }
+
+  // presentation::Reading::prayed: the words read, a stretch past the end counting to the end.
+  function readTo(total) {
+    var read = 0;
+    for (var j = 0; j < spans.length; j += 2) read += Math.max(0, Math.min(spans[j + 1], total) - Math.max(spans[j], 0));
+    return read;
+  }
+
   function tick() {
     var now = Date.now();
     var seconds = (now - last) / 1000;
     last = now;
     if (done || document.visibilityState !== "visible") return;
     var seen = wordsOnScreen();
-    // presentation::Reading::advance
-    cursor = Math.max(cursor, seen.first);
-    var pace = Math.min(Math.max(seconds, 0), PRAYED_LONGEST_STEP) * PRAYED_WORDS_PER_SECOND;
-    var step = Math.max(0, Math.min(pace, seen.through - cursor));
-    cursor += step;
-    read += step;
+    advance(seen.first, seen.through, seconds);
     var atEnd = end.getBoundingClientRect().top < window.innerHeight;
-    if (atEnd && seen.total > 0 && read >= seen.total * PRAYED_SHARE) {
+    if (atEnd && seen.total > 0 && readTo(seen.total) >= seen.total * PRAYED_SHARE) {
       done = true;
       markPrayed(hour);
       lookAtLeaf();

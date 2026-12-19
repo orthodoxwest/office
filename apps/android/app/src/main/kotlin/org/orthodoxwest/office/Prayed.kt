@@ -64,7 +64,7 @@ object Prayed {
  * mark, as the web's office-place carries it.
  */
 class PrayedProgress {
-    var reading = PrayedReading(0.0, 0.0)
+    var reading = PrayedReading(emptyList(), 0.0)
     var done = false
 }
 

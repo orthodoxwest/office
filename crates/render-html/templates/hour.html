@@ -337,7 +337,7 @@
         var watch = "ResizeObserver" in window ? new ResizeObserver(function () { settle(); }) : null;
         var hands = ["touchstart", "wheel", "keydown", "pointerdown"];
         // The prayed watch (app.js, deferred) takes up the reading kept with the place.
-        if (Number.isFinite(kept.cursor) && Number.isFinite(kept.read)) window.officePlaceReading = { cursor: Number(kept.cursor), read: Number(kept.read) };
+        if (Array.isArray(kept.spans)) window.officePlaceReading = kept.spans;
         var settle = function () {
           if (root.hasAttribute("data-place-settling")) placed = open(kept);
         };
@@ -414,10 +414,7 @@
       if (gone) at.gone = true;
       // How far the hour has been prayed (app.js), so it can still earn its mark at the place.
       var reading = typeof window.officeReading === "function" ? window.officeReading() : null;
-      if (reading) {
-        at.cursor = reading.cursor;
-        at.read = reading.read;
-      }
+      if (reading) at.spans = reading;
       try {
         localStorage.setItem(KEY, JSON.stringify(at));
       } catch (e) {}
