@@ -440,6 +440,10 @@ impl Reading {
             }
             let gap_end = self.spans.get(i).map_or(end, |s| s.0.min(end));
             let to = (at + budget).min(gap_end);
+            // A budget too small to move past `at` (a rounding's remainder) reads nothing more.
+            if to <= at {
+                break;
+            }
             budget -= to - at;
             self.spans.insert(i, (at, to));
             at = to;
@@ -983,6 +987,9 @@ mod tests {
         // Reading resumes at the first unread word on screen, between stretches already read.
         let holes = Reading { spans: vec![(0.0, 10.0), (20.0, 30.0)] }.advance(0.0, 40.0, 2.0);
         assert_eq!(holes.spans, vec![(0.0, 36.0)]);
+        // A remainder too small to move past a word far into the hour ends the step.
+        let far = Reading { spans: vec![(0.0, 1000.0)] }.advance(1000.0, 1200.0, 1e-15);
+        assert_eq!(far.spans.len(), 1);
         let ahead = Reading { spans: vec![(50.0, 60.0)] }.advance(0.0, 100.0, 1.0);
         assert_eq!(ahead.spans, vec![(0.0, 8.0), (50.0, 60.0)]);
         // A stretch past the end (a section folded away after it was read) counts to the end.

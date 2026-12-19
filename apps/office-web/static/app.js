@@ -5628,6 +5628,8 @@ function plainClickOpensHere(e, link) {
       }
       var gapEnd = i < spans.length ? Math.min(spans[i], through) : through;
       var to = Math.min(at + budget, gapEnd);
+      // A budget too small to move past `at` (a rounding's remainder) reads nothing more.
+      if (!(to > at)) break;
       budget -= to - at;
       spans.splice(i, 0, at, to);
       at = to;
