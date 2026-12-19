@@ -303,15 +303,15 @@ class PlaceTest {
                 keys = keys,
                 leftAt = { leftAt },
                 reopens = { at -> reopensAtPlace(false, (System.currentTimeMillis() - at) / 1000.0) },
-                reading = { PrayedReading(640.0, 512.0) },
+                reading = { PrayedReading(listOf(0.0, 384.0, 512.0, 640.0), 512.0) },
                 carry = { got = it },
             )
             val saved = with(saver) { SaverScope { true }.save(LazyListState(12, 40)) }!!
             saver.restore(saved)
             return got
         }
-        assertEquals(PrayedReading(640.0, 512.0), carried(now - 10 * 60_000L))
-        assertEquals(PrayedReading(640.0, 512.0), carried(0L))
+        assertEquals(PrayedReading(listOf(0.0, 384.0, 512.0, 640.0), 512.0), carried(now - 10 * 60_000L))
+        assertEquals(PrayedReading(listOf(0.0, 384.0, 512.0, 640.0), 512.0), carried(0L))
         assertEquals(null, carried(now - 46 * 60_000L))
         val older = placeSaver({ 0L }, { true }, keys).restore(listOf(12L, 40L, now - 60_000L))!!
         assertEquals(12, older.firstVisibleItemIndex)

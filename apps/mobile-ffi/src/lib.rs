@@ -670,25 +670,44 @@ pub fn ordo_mark_words() -> OrdoMarkWords {
 }
 
 /// A reader's way through an hour's words, for home's mark of the hours prayed
-/// (`presentation::Reading`).
-#[derive(Clone, Copy, Debug, Default, PartialEq, uniffi::Record)]
+/// (`presentation::Reading`): the stretches of the hour's words read, flat as start and end
+/// pairs, and how many words they hold.
+#[derive(Clone, Debug, Default, PartialEq, uniffi::Record)]
 pub struct PrayedReading {
-    pub cursor: f64,
+    pub spans: Vec<f64>,
     pub read: f64,
+}
+
+impl From<presentation::Reading> for PrayedReading {
+    fn from(reading: presentation::Reading) -> Self {
+        PrayedReading { spans: reading.flat(), read: reading.read() }
+    }
+}
+
+impl From<&PrayedReading> for presentation::Reading {
+    fn from(reading: &PrayedReading) -> Self {
+        presentation::Reading::from_flat(&reading.spans)
+    }
 }
 
 /// The reading after `seconds` more on the page, with the hour's words from `first` to
 /// `through` on screen.
 #[uniffi::export]
 pub fn prayed_reading_advance(reading: PrayedReading, first: f64, through: f64, seconds: f64) -> PrayedReading {
-    let next = presentation::Reading { cursor: reading.cursor, read: reading.read }.advance(first, through, seconds);
-    PrayedReading { cursor: next.cursor, read: next.read }
+    presentation::Reading::from(&reading).advance(first, through, seconds).into()
 }
 
 /// Whether the reader, now at the hour's end (`at_end`), has prayed its `total` words.
 #[uniffi::export]
 pub fn prayed_reading_done(reading: PrayedReading, total: f64, at_end: bool) -> bool {
-    presentation::Reading { cursor: reading.cursor, read: reading.read }.prayed(total, at_end)
+    presentation::Reading::from(&reading).prayed(total, at_end)
+}
+
+/// A reading kept with the reader's place, read back: its stretches when they are whole, else
+/// none read.
+#[uniffi::export]
+pub fn prayed_reading_kept(spans: Vec<f64>) -> PrayedReading {
+    presentation::Reading::from_flat(&spans).into()
 }
 
 /// Whether an hour the system closed opens again at the reader's place rather than its top
