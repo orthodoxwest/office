@@ -473,7 +473,8 @@ impl Reading {
 
     /// Stretches a front kept, read back: pairs in order, apart and finite, else none.
     pub fn from_flat(flat: &[f64]) -> Reading {
-        let spans: Vec<(f64, f64)> = flat.chunks_exact(2).map(|p| (p[0], p[1])).collect();
+        let (pairs, _) = flat.as_chunks::<2>();
+        let spans: Vec<(f64, f64)> = pairs.iter().map(|&[a, b]| (a, b)).collect();
         let ok = flat.len().is_multiple_of(2)
             && spans.iter().all(|&(a, b)| a.is_finite() && b.is_finite() && 0.0 <= a && a < b)
             && spans.windows(2).all(|w| w[0].1 < w[1].0);
