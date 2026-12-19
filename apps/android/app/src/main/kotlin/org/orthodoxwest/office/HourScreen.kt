@@ -95,6 +95,7 @@ import org.orthodoxwest.office.core.PrayedReading
 import org.orthodoxwest.office.core.ReadingKeyView
 import org.orthodoxwest.office.core.blockWords
 import org.orthodoxwest.office.core.dayNameGloss
+import org.orthodoxwest.office.core.prayedReadingKept
 import org.orthodoxwest.office.core.readingKey
 import org.orthodoxwest.office.core.reopensAtPlace
 import org.orthodoxwest.office.core.seasonGloss
@@ -882,23 +883,22 @@ internal fun placeSaver(
     leftAt: () -> Long,
     reopens: (Long) -> Boolean,
     keys: List<String>,
-    reading: () -> PrayedReading = { PrayedReading(0.0, 0.0) },
+    reading: () -> PrayedReading = { PrayedReading(emptyList(), 0.0) },
     carry: (PrayedReading) -> Unit = {},
     mark: (String) -> Unit = {},
 ) = listSaver<LazyListState, Any>(
     save = {
         val r = reading()
         val index = it.firstVisibleItemIndex
-        listOfNotNull(index.toLong(), it.firstVisibleItemScrollOffset.toLong(), leftAt(), r.cursor.toRawBits(), r.read.toRawBits(), keys.getOrNull(index))
+        listOfNotNull(index.toLong(), it.firstVisibleItemScrollOffset.toLong(), leftAt(), r.spans.toDoubleArray(), keys.getOrNull(index))
     },
     restore = { saved ->
         fun number(i: Int) = (saved.getOrNull(i) as? Number)?.toLong() ?: 0L
         val at = number(2)
         if (at == 0L || reopens(at)) {
-            val cursor = Double.fromBits(number(3))
-            val read = Double.fromBits(number(4))
-            if (cursor.isFinite() && read.isFinite()) carry(PrayedReading(maxOf(0.0, cursor), maxOf(0.0, read)))
-            val (index, offset) = readingPlace(keys, saved.getOrNull(5) as? String, number(0).toInt(), number(1).toInt())
+            // The stretches read, taken up only when whole (the core's prayedReadingKept).
+            (saved.getOrNull(3) as? DoubleArray)?.let { carry(prayedReadingKept(it.toList())) }
+            val (index, offset) = readingPlace(keys, saved.getOrNull(4) as? String, number(0).toInt(), number(1).toInt())
             if (at != 0L) keys.getOrNull(index)?.let(mark)
             LazyListState(index, offset)
         } else {

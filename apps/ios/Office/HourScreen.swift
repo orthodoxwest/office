@@ -246,9 +246,9 @@ struct HourPlace: Codable {
     let anchor: Double
     /// When it was kept, in seconds since 1970.
     let at: Double
-    /// The prayed watch's reading then (`PrayedReading`); absent from a place kept before it was carried.
-    var cursor: Double?
-    var read: Double?
+    /// The prayed watch's reading then: the stretches of the hour's words read, as start and end
+    /// pairs (`PrayedReading`); absent from a place kept before it was carried.
+    var spans: [Double]?
     /// Locate the nearest line if the words change. Older places have only the row id.
     var index: Int?
 
@@ -281,7 +281,7 @@ struct HourPlace: Codable {
     }
 
     /// The reading the hour's prayed watch takes up again at the place.
-    var reading: PrayedReading { PrayedReading(cursor: max(0, cursor ?? 0), read: max(0, read ?? 0)) }
+    var reading: PrayedReading { prayedReadingKept(spans: spans ?? []) }
 
     var encoded: String { (try? JSONEncoder().encode(self)).flatMap { String(data: $0, encoding: .utf8) } ?? "" }
 
@@ -320,7 +320,7 @@ enum PlaceStroke: Equatable {
 /// the Android app's does; another hour or day begins again (`page`, the one it was prayed on).
 private final class PrayedSoFar {
     var page = ""
-    var reading = PrayedReading(cursor: 0, read: 0)
+    var reading = PrayedReading(spans: [], read: 0)
     var done = false
 }
 
@@ -596,7 +596,7 @@ struct HourScreen: View {
         let page = "\(date.iso) \(view.hour)"
         if prayed.page != page {
             prayed.page = page
-            prayed.reading = PrayedReading(cursor: 0, read: 0)
+            prayed.reading = PrayedReading(spans: [], read: 0)
             prayed.done = false
         }
         var last = Date()
@@ -696,10 +696,10 @@ struct HourScreen: View {
     /// Keeps the reader's place as the app goes into the background; none while still at the hour's head.
     private func keep() {
         guard reading.ratio > 0, let mark = marks().first else { return forget() }
-        let sofar = prayed.page == page ? prayed.reading : PrayedReading(cursor: 0, read: 0)
+        let sofar = prayed.page == page ? prayed.reading : PrayedReading(spans: [], read: 0)
         kept = HourPlace(
             page: page, row: mark.id, anchor: Double(mark.anchor.y), at: Date().timeIntervalSince1970,
-            cursor: sofar.cursor, read: sofar.read, index: rows.firstIndex { $0.id == mark.id }
+            spans: sofar.spans, index: rows.firstIndex { $0.id == mark.id }
         ).encoded
     }
 

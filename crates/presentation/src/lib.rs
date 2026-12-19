@@ -409,28 +409,75 @@ pub const PRAYED_SHARE: f64 = 0.7;
 pub const PRAYED_LONGEST_STEP: f64 = 5.0;
 
 /// A reader's way through an hour's words, for home's mark of the hours prayed. Words are
-/// read in order, at no more than [`PRAYED_WORDS_PER_SECOND`], and only while on screen:
-/// words scrolled past unread stay unread, and time spent at the end does not read the
-/// beginning.
-#[derive(Clone, Copy, Debug, Default, PartialEq)]
+/// read only while on screen, at no more than [`PRAYED_WORDS_PER_SECOND`], each once, and in
+/// order from the first unread word on screen: words scrolled past unread stay unread until
+/// they are on screen again, and time spent at the end does not read the beginning.
+///
+/// The words read are kept as stretches of the hour's words, not as one point reached: a reader
+/// whose swipe carries the page past the place being prayed, and who scrolls back to it, reads
+/// the words passed over when they are said, as a reader turning a page too far does. A front
+/// sends and keeps the stretches flat, as start and end pairs ([`Reading::flat`]).
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct Reading {
-    /// How far through the hour's words reading has come.
-    pub cursor: f64,
-    /// How many words have been read.
-    pub read: f64,
+    /// The stretches of the hour's words read, in order, apart, each from its start to its end.
+    pub spans: Vec<(f64, f64)>,
 }
 
 impl Reading {
     /// `seconds` more on the page, with the hour's words from `first` to `end` on screen.
-    pub fn advance(self, first: f64, end: f64, seconds: f64) -> Reading {
-        let cursor = self.cursor.max(first);
-        let step = (seconds.clamp(0.0, PRAYED_LONGEST_STEP) * PRAYED_WORDS_PER_SECOND).min(end - cursor).max(0.0);
-        Reading { cursor: cursor + step, read: self.read + step }
+    pub fn advance(mut self, first: f64, end: f64, seconds: f64) -> Reading {
+        let mut budget = seconds.clamp(0.0, PRAYED_LONGEST_STEP) * PRAYED_WORDS_PER_SECOND;
+        let mut at = first.max(0.0);
+        let mut i = 0;
+        while budget > 0.0 && at < end {
+            // Past the stretches that end before here; one that holds `at` moves it to its end.
+            while i < self.spans.len() && self.spans[i].1 <= at {
+                i += 1;
+            }
+            if i < self.spans.len() && self.spans[i].0 <= at {
+                at = self.spans[i].1;
+                continue;
+            }
+            let gap_end = self.spans.get(i).map_or(end, |s| s.0.min(end));
+            let to = (at + budget).min(gap_end);
+            budget -= to - at;
+            self.spans.insert(i, (at, to));
+            at = to;
+        }
+        self.spans.dedup_by(|b, a| {
+            let join = b.0 <= a.1;
+            if join {
+                a.1 = a.1.max(b.1);
+            }
+            join
+        });
+        self
     }
 
-    /// Whether the reader, now at the hour's end, has prayed its `total` words.
-    pub fn prayed(self, total: f64, at_end: bool) -> bool {
-        at_end && total > 0.0 && self.read >= total * PRAYED_SHARE
+    /// How many words have been read.
+    pub fn read(&self) -> f64 {
+        self.spans.iter().map(|(a, b)| b - a).sum()
+    }
+
+    /// Whether the reader, now at the hour's end, has prayed its `total` words. A stretch past
+    /// the end (read before a section was folded away) counts only to the end.
+    pub fn prayed(&self, total: f64, at_end: bool) -> bool {
+        let read: f64 = self.spans.iter().map(|&(a, b)| (b.min(total) - a.max(0.0)).max(0.0)).sum();
+        at_end && total > 0.0 && read >= total * PRAYED_SHARE
+    }
+
+    /// The stretches as a front sends and keeps them: start, end, start, end.
+    pub fn flat(&self) -> Vec<f64> {
+        self.spans.iter().flat_map(|&(a, b)| [a, b]).collect()
+    }
+
+    /// Stretches a front kept, read back: pairs in order, apart and finite, else none.
+    pub fn from_flat(flat: &[f64]) -> Reading {
+        let spans: Vec<(f64, f64)> = flat.chunks_exact(2).map(|p| (p[0], p[1])).collect();
+        let ok = flat.len().is_multiple_of(2)
+            && spans.iter().all(|&(a, b)| a.is_finite() && b.is_finite() && 0.0 <= a && a < b)
+            && spans.windows(2).all(|w| w[0].1 < w[1].0);
+        Reading { spans: if ok { spans } else { Vec::new() } }
     }
 }
 
@@ -891,7 +938,7 @@ mod tests {
         assert!(!quick.prayed(total, true));
         // Left at the end: only the end's own words are read, however long.
         let parked = (0..60).fold(Reading::default().advance(1130.0, 1200.0, 1.0), |r, _| r.advance(1130.0, 1200.0, 5.0));
-        assert_eq!(parked.read, 70.0);
+        assert_eq!(parked.read(), 70.0);
         assert!(!parked.prayed(total, true));
         // A screen at a time, with a minute on each: prayed, but only once at the end.
         let mut slow = Reading::default();
@@ -901,12 +948,54 @@ mod tests {
                 slow = slow.advance(first, first + 100.0, 5.0);
             }
         }
-        assert_eq!(slow.read, total);
+        assert_eq!(slow.read(), total);
+        assert_eq!(slow.spans, vec![(0.0, total)]);
         assert!(slow.prayed(total, true) && !slow.prayed(total, false));
         // A whole hour on one screen still takes reading time; a sleeping device counts five seconds.
         let tall = Reading::default().advance(0.0, total, 3600.0);
-        assert_eq!(tall.read, PRAYED_LONGEST_STEP * PRAYED_WORDS_PER_SECOND);
+        assert_eq!(tall.read(), PRAYED_LONGEST_STEP * PRAYED_WORDS_PER_SECOND);
         assert!(!Reading::default().prayed(0.0, true));
+    }
+
+    #[test]
+    fn words_passed_over_are_read_when_the_reader_scrolls_back_to_them() {
+        let total = 1200.0;
+        // Each page turn overshoots by a screen and is scrolled back three seconds later: the
+        // screen passed over is read when it is said, not lost.
+        let mut reading = Reading::default();
+        for screen in 0..12 {
+            let first = f64::from(screen) * 100.0;
+            let beyond = (first + 100.0).min(total - 100.0);
+            for _ in 0..3 {
+                reading = reading.advance(beyond, beyond + 100.0, 1.0);
+            }
+            for _ in 0..12 {
+                reading = reading.advance(first, first + 100.0, 5.0);
+            }
+        }
+        assert_eq!(reading.spans, vec![(0.0, total)]);
+        assert!(reading.prayed(total, true));
+        // Each word is read once: back and forth over one screen reads that screen and no more.
+        let sway =
+            (0..60).fold(Reading::default(), |r, i| if i % 2 == 0 { r.advance(0.0, 100.0, 5.0) } else { r.advance(50.0, 150.0, 5.0) });
+        assert_eq!(sway.read(), 150.0);
+        // Reading resumes at the first unread word on screen, between stretches already read.
+        let holes = Reading { spans: vec![(0.0, 10.0), (20.0, 30.0)] }.advance(0.0, 40.0, 2.0);
+        assert_eq!(holes.spans, vec![(0.0, 36.0)]);
+        let ahead = Reading { spans: vec![(50.0, 60.0)] }.advance(0.0, 100.0, 1.0);
+        assert_eq!(ahead.spans, vec![(0.0, 8.0), (50.0, 60.0)]);
+        // A stretch past the end (a section folded away after it was read) counts to the end.
+        assert!(!Reading { spans: vec![(0.0, 50.0), (100.0, 200.0)] }.prayed(150.0, true));
+        assert!(Reading { spans: vec![(0.0, 60.0), (100.0, 200.0)] }.prayed(150.0, true));
+    }
+
+    #[test]
+    fn a_kept_reading_comes_back_only_when_whole() {
+        let reading = Reading { spans: vec![(0.0, 40.0), (90.0, 120.5)] };
+        assert_eq!(Reading::from_flat(&reading.flat()), reading);
+        for bad in [&[1.0][..], &[5.0, 5.0], &[10.0, 20.0, 15.0, 30.0], &[f64::NAN, 3.0], &[-1.0, 3.0]] {
+            assert_eq!(Reading::from_flat(bad), Reading::default(), "{bad:?}");
+        }
     }
 
     #[test]
