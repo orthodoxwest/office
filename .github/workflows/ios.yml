@@ -281,8 +281,8 @@ jobs:
           path: ${{ runner.temp }}/ios-test-products
 
       - name: Run unit tests and render phone snapshots
-        # Failed, not cancelled, if it outlasts run-tests.sh's watchdog, so its log and the
-        # uploads after it are kept: with them, within the job's 25 minutes.
+        # Failed, not cancelled, when it runs long: a cancelled job loses its log, and the
+        # uploads after it need their minutes within the job's 25.
         timeout-minutes: 15
         working-directory: apps/ios
         env:
@@ -298,13 +298,16 @@ jobs:
           # SnapshotTests pins overrideUserInterfaceStyle and preferredContentSizeCategory /
           # dynamicTypeSize in-process; calling `xcrun simctl ui` right after boot stalls for
           # 4–8+ minutes on Xcode 27 simulators.
+          # -collect-test-diagnostics never: after every run, passing ones too, xcodebuild
+          # collected diagnostics from the simulator, which held these jobs five to eleven
+          # minutes after tests that had finished in one, and once gave up after 600 seconds.
+          # A failing test still names itself in the log.
           xctestrun=$(ls build/dd/Build/Products/*.xctestrun | head -n 1)
           status=0
-          # Stopped by its watchdog after 10 minutes, so that a stalled run fails with its log
-          # instead of being cancelled without it (run-tests.sh).
-          ./run-tests.sh "$PHONE" build/logs/xcodebuild-phone.log 600 -xctestrun "$xctestrun" \
+          xcodebuild test-without-building -xctestrun "$xctestrun" \
             -skip-testing:OfficeTests/SnapshotTests/testRenderIPadSnapshots \
-            -testLanguage en -testRegion US || status=$?
+            -testLanguage en -testRegion US -collect-test-diagnostics never \
+            -destination "id=$PHONE" > build/logs/xcodebuild-phone.log 2>&1 || status=$?
           echo "phone xcodebuild finished at $((SECONDS - start))s (status=$status)"
           copied=false
           # Bounded: on a simulator left wedged, simctl itself can wait for good.
@@ -327,6 +330,12 @@ jobs:
           count=$(find build/review -maxdepth 1 -name '*.png' | wc -l | tr -d ' ')
           echo "Collected $count phone snapshots"
           test "$count" -eq 28
+
+      - name: Show where a run that timed out stood
+        if: failure()
+        timeout-minutes: 1
+        working-directory: apps/ios
+        run: tail -n 60 build/logs/xcodebuild-phone.log || true
 
       - uses: actions/upload-artifact@v7.0.2
         if: always()
@@ -371,8 +380,8 @@ jobs:
           path: ${{ runner.temp }}/ios-test-products
 
       - name: Render iPad snapshots
-        # Failed, not cancelled, if it outlasts run-tests.sh's watchdog, so its log and the
-        # uploads after it are kept: with them, within the job's 25 minutes.
+        # Failed, not cancelled, when it runs long: a cancelled job loses its log, and the
+        # uploads after it need their minutes within the job's 25.
         timeout-minutes: 15
         working-directory: apps/ios
         env:
@@ -387,10 +396,10 @@ jobs:
           # SnapshotTests pins appearance and Dynamic Type in-process (see phone step).
           xctestrun=$(ls build/dd/Build/Products/*.xctestrun | head -n 1)
           status=0
-          # Stopped by its watchdog after 10 minutes (see the phone step).
-          ./run-tests.sh "$IPAD" build/logs/xcodebuild-ipad.log 600 -xctestrun "$xctestrun" \
+          xcodebuild test-without-building -xctestrun "$xctestrun" \
             -only-testing:OfficeTests/SnapshotTests/testRenderIPadSnapshots \
-            -testLanguage en -testRegion US || status=$?
+            -testLanguage en -testRegion US -collect-test-diagnostics never \
+            -destination "id=$IPAD" > build/logs/xcodebuild-ipad.log 2>&1 || status=$?
           echo "iPad xcodebuild finished at $((SECONDS - start))s (status=$status)"
           copied=false
           # Bounded: on a simulator left wedged, simctl itself can wait for good.
@@ -412,6 +421,12 @@ jobs:
           count=$(find build/review -maxdepth 1 -name '*.png' | wc -l | tr -d ' ')
           echo "Collected $count iPad snapshots"
           test "$count" -eq 10
+
+      - name: Show where a run that timed out stood
+        if: failure()
+        timeout-minutes: 1
+        working-directory: apps/ios
+        run: tail -n 60 build/logs/xcodebuild-ipad.log || true
 
       - uses: actions/upload-artifact@v7.0.2
         if: always()

@@ -96,11 +96,7 @@ shares the web's faces with the Android app (`apps/android/app/src/main/res/font
 
 `.github/workflows/ios.yml` runs on macOS: it builds the core, generates the project, runs
 `OfficeTests` in the simulator, and launches the app at fixed pages to take screenshots
-(`screenshots.sh`). Each page is shot on an iPhone and an iPad, in both themes. The tests run
-through `run-tests.sh`, which skips xcodebuild's after-test diagnostics (they held jobs up to ten
-minutes after tests that had passed), gives each test four minutes, and stops a run that has gone
-on for ten, printing where it stood so the job fails with its log instead of being cancelled
-without it.
+(`screenshots.sh`). Each page is shot on an iPhone and an iPad, in both themes.
 
 The screenshots come from launch arguments:
 
