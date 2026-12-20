@@ -4,7 +4,7 @@
 #   run-tests.sh SIM LOG LIMIT [XCODEBUILD TEST ARGUMENTS...]
 #
 # Runs `xcodebuild test-without-building` on SIM with the arguments given, writing its output to
-# LOG with the time before each line, and exits with xcodebuild's status. Each test may run for
+# LOG, and exits with xcodebuild's status. Each test may run for
 # four minutes at most (the longest takes under a minute): one that runs longer is stopped and
 # named as failing, and the run goes on.
 #
@@ -26,16 +26,14 @@ shift 3
 logs=$(dirname "$log")
 mkdir -p "$logs"
 
-(
-  set -o pipefail
-  xcodebuild test-without-building "$@" \
-    -collect-test-diagnostics never \
-    -test-timeouts-enabled YES \
-    -default-test-execution-time-allowance 240 \
-    -maximum-test-execution-time-allowance 240 \
-    -destination "id=$sim" 2>&1 |
-    perl -MPOSIX=strftime -ne 'BEGIN { $| = 1 } print strftime("%H:%M:%S ", localtime), $_'
-) > "$log" &
+# Straight to the file, not through a pipe: xcodebuild leaves services running that inherit its
+# output, and a pipe they hold open never ends.
+xcodebuild test-without-building "$@" \
+  -collect-test-diagnostics never \
+  -test-timeouts-enabled YES \
+  -default-test-execution-time-allowance 240 \
+  -maximum-test-execution-time-allowance 240 \
+  -destination "id=$sim" > "$log" 2>&1 < /dev/null &
 run=$!
 
 start=$SECONDS
@@ -49,20 +47,16 @@ while kill -0 "$run" 2> /dev/null; do
     # shellcheck disable=SC2009 # several names, with their arguments, in one listing
     ps -axo pid,ppid,etime,%cpu,state,command | grep -E "xcodebuild|xctest|XCTest|testmanagerd|Office|launchd_sim|CoreSimulator" | grep -v -e grep -e run-tests.sh | cut -c1-220 || true
     if xcode=$(pgrep -x xcodebuild | head -n 1); then
-      sample "$xcode" 5 -file "$logs/xcodebuild-sample.txt" > /dev/null 2>&1 || true
+      perl -e 'alarm 30; exec @ARGV' sample "$xcode" 5 -file "$logs/xcodebuild-sample.txt" > /dev/null 2>&1 < /dev/null || true
       echo "--- the main thread of xcodebuild, sampled"
       grep -m 1 -A 40 "Thread_.*DispatchQueue_1:" "$logs/xcodebuild-sample.txt" | cut -c1-200 || true
     fi
     # The simulator's own log, bounded: `log show` can itself be slow on a wedged simulator.
     perl -e 'alarm 60; exec @ARGV' xcrun simctl spawn "$sim" log show --last 5m --style compact \
-      > "$logs/simulator-last-5m.log" 2>&1 || true
-    # xcodebuild and the timestamping beside it; not waited for, as a test runner it started
-    # may still hold the pipe open.
+      > "$logs/simulator-last-5m.log" 2>&1 < /dev/null || true
     pkill -TERM -x xcodebuild || true
-    pkill -TERM -P "$run" || true
     sleep 5
     pkill -KILL -x xcodebuild || true
-    pkill -KILL -P "$run" || true
     exit 124
   fi
   sleep 5

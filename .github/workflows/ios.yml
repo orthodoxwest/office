@@ -281,6 +281,9 @@ jobs:
           path: ${{ runner.temp }}/ios-test-products
 
       - name: Run unit tests and render phone snapshots
+        # Failed, not cancelled, if it outlasts run-tests.sh's watchdog, so its log and the
+        # uploads after it are kept.
+        timeout-minutes: 20
         working-directory: apps/ios
         env:
           PHONE: ${{ steps.sim.outputs.phone }}
@@ -365,6 +368,9 @@ jobs:
           path: ${{ runner.temp }}/ios-test-products
 
       - name: Render iPad snapshots
+        # Failed, not cancelled, if it outlasts run-tests.sh's watchdog, so its log and the
+        # uploads after it are kept.
+        timeout-minutes: 20
         working-directory: apps/ios
         env:
           IPAD: ${{ steps.sim.outputs.ipad }}
