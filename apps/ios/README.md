@@ -99,7 +99,7 @@ shares the web's faces with the Android app (`apps/android/app/src/main/res/font
 (`screenshots.sh`). Each page is shot on an iPhone and an iPad, in both themes. The tests run
 through `run-tests.sh`, which skips xcodebuild's after-test diagnostics (they held jobs up to ten
 minutes after tests that had passed), gives each test four minutes, and stops a run that has gone
-on for fifteen, printing where it stood so the job fails with its log instead of being cancelled
+on for ten, printing where it stood so the job fails with its log instead of being cancelled
 without it.
 
 The screenshots come from launch arguments:

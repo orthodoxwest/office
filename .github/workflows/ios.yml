@@ -282,8 +282,8 @@ jobs:
 
       - name: Run unit tests and render phone snapshots
         # Failed, not cancelled, if it outlasts run-tests.sh's watchdog, so its log and the
-        # uploads after it are kept.
-        timeout-minutes: 20
+        # uploads after it are kept: with them, within the job's 25 minutes.
+        timeout-minutes: 15
         working-directory: apps/ios
         env:
           PHONE: ${{ steps.sim.outputs.phone }}
@@ -300,18 +300,19 @@ jobs:
           # 4–8+ minutes on Xcode 27 simulators.
           xctestrun=$(ls build/dd/Build/Products/*.xctestrun | head -n 1)
           status=0
-          # Stopped by its watchdog after 15 minutes, so that a stalled run fails with its log
+          # Stopped by its watchdog after 10 minutes, so that a stalled run fails with its log
           # instead of being cancelled without it (run-tests.sh).
-          ./run-tests.sh "$PHONE" build/logs/xcodebuild-phone.log 900 -xctestrun "$xctestrun" \
+          ./run-tests.sh "$PHONE" build/logs/xcodebuild-phone.log 600 -xctestrun "$xctestrun" \
             -skip-testing:OfficeTests/SnapshotTests/testRenderIPadSnapshots \
             -testLanguage en -testRegion US || status=$?
           echo "phone xcodebuild finished at $((SECONDS - start))s (status=$status)"
           copied=false
-          if data=$(xcrun simctl get_app_container "$PHONE" org.orthodoxwest.office data 2>/dev/null) && [ -d "$data/tmp/review" ]; then
+          # Bounded: on a simulator left wedged, simctl itself can wait for good.
+          if data=$(perl -e 'alarm 60; exec @ARGV' xcrun simctl get_app_container "$PHONE" org.orthodoxwest.office data 2>/dev/null) && [ -d "$data/tmp/review" ]; then
             cp -R "$data/tmp/review/." build/review/
             copied=true
           fi
-          xcrun simctl shutdown "$PHONE" || true
+          perl -e 'alarm 60; exec @ARGV' xcrun simctl shutdown "$PHONE" || true
           if [ "$status" -ne 0 ]; then
             grep -E "error:|: error|FAILED|failed|Assertion Failure" build/logs/xcodebuild-phone.log | head -n 120 || true
             tail -n 40 build/logs/xcodebuild-phone.log
@@ -329,6 +330,7 @@ jobs:
 
       - uses: actions/upload-artifact@v7.0.2
         if: always()
+        timeout-minutes: 3
         with:
           name: ios-shots-phone
           path: apps/ios/build/review/
@@ -337,6 +339,7 @@ jobs:
 
       - uses: actions/upload-artifact@v7.0.2
         if: always()
+        timeout-minutes: 3
         with:
           name: ios-log-phone
           path: apps/ios/build/logs/
@@ -369,8 +372,8 @@ jobs:
 
       - name: Render iPad snapshots
         # Failed, not cancelled, if it outlasts run-tests.sh's watchdog, so its log and the
-        # uploads after it are kept.
-        timeout-minutes: 20
+        # uploads after it are kept: with them, within the job's 25 minutes.
+        timeout-minutes: 15
         working-directory: apps/ios
         env:
           IPAD: ${{ steps.sim.outputs.ipad }}
@@ -384,17 +387,18 @@ jobs:
           # SnapshotTests pins appearance and Dynamic Type in-process (see phone step).
           xctestrun=$(ls build/dd/Build/Products/*.xctestrun | head -n 1)
           status=0
-          # Stopped by its watchdog after 15 minutes (see the phone step).
-          ./run-tests.sh "$IPAD" build/logs/xcodebuild-ipad.log 900 -xctestrun "$xctestrun" \
+          # Stopped by its watchdog after 10 minutes (see the phone step).
+          ./run-tests.sh "$IPAD" build/logs/xcodebuild-ipad.log 600 -xctestrun "$xctestrun" \
             -only-testing:OfficeTests/SnapshotTests/testRenderIPadSnapshots \
             -testLanguage en -testRegion US || status=$?
           echo "iPad xcodebuild finished at $((SECONDS - start))s (status=$status)"
           copied=false
-          if data=$(xcrun simctl get_app_container "$IPAD" org.orthodoxwest.office data 2>/dev/null) && [ -d "$data/tmp/review" ]; then
+          # Bounded: on a simulator left wedged, simctl itself can wait for good.
+          if data=$(perl -e 'alarm 60; exec @ARGV' xcrun simctl get_app_container "$IPAD" org.orthodoxwest.office data 2>/dev/null) && [ -d "$data/tmp/review" ]; then
             cp -R "$data/tmp/review/." build/review/
             copied=true
           fi
-          xcrun simctl shutdown "$IPAD" || true
+          perl -e 'alarm 60; exec @ARGV' xcrun simctl shutdown "$IPAD" || true
           if [ "$status" -ne 0 ]; then
             grep -E "error:|: error|FAILED|failed|Assertion Failure" build/logs/xcodebuild-ipad.log | head -n 120 || true
             tail -n 40 build/logs/xcodebuild-ipad.log
@@ -411,6 +415,7 @@ jobs:
 
       - uses: actions/upload-artifact@v7.0.2
         if: always()
+        timeout-minutes: 3
         with:
           name: ios-shots-ipad
           path: apps/ios/build/review/
@@ -419,6 +424,7 @@ jobs:
 
       - uses: actions/upload-artifact@v7.0.2
         if: always()
+        timeout-minutes: 3
         with:
           name: ios-log-ipad
           path: apps/ios/build/logs/
