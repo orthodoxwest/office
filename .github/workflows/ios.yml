@@ -281,6 +281,9 @@ jobs:
           path: ${{ runner.temp }}/ios-test-products
 
       - name: Run unit tests and render phone snapshots
+        # Failed, not cancelled, when it runs long: a cancelled job loses its log, and the
+        # uploads after it need their minutes within the job's 25.
+        timeout-minutes: 15
         working-directory: apps/ios
         env:
           PHONE: ${{ steps.sim.outputs.phone }}
@@ -295,11 +298,15 @@ jobs:
           # SnapshotTests pins overrideUserInterfaceStyle and preferredContentSizeCategory /
           # dynamicTypeSize in-process; calling `xcrun simctl ui` right after boot stalls for
           # 4–8+ minutes on Xcode 27 simulators.
+          # -collect-test-diagnostics never: after every run, passing ones too, xcodebuild
+          # collected diagnostics from the simulator, which held these jobs five to eleven
+          # minutes after tests that had finished in one, and once gave up after 600 seconds.
+          # A failing test still names itself in the log.
           xctestrun=$(ls build/dd/Build/Products/*.xctestrun | head -n 1)
           status=0
           xcodebuild test-without-building -xctestrun "$xctestrun" \
             -skip-testing:OfficeTests/SnapshotTests/testRenderIPadSnapshots \
-            -testLanguage en -testRegion US \
+            -testLanguage en -testRegion US -collect-test-diagnostics never \
             -destination "id=$PHONE" > build/logs/xcodebuild-phone.log 2>&1 || status=$?
           echo "phone xcodebuild finished at $((SECONDS - start))s (status=$status)"
           copied=false
@@ -323,8 +330,15 @@ jobs:
           echo "Collected $count phone snapshots"
           test "$count" -eq 28
 
+      - name: Show where a run that timed out stood
+        if: failure()
+        timeout-minutes: 1
+        working-directory: apps/ios
+        run: tail -n 60 build/logs/xcodebuild-phone.log || true
+
       - uses: actions/upload-artifact@v7.0.2
         if: always()
+        timeout-minutes: 3
         with:
           name: ios-shots-phone
           path: apps/ios/build/review/
@@ -333,6 +347,7 @@ jobs:
 
       - uses: actions/upload-artifact@v7.0.2
         if: always()
+        timeout-minutes: 3
         with:
           name: ios-log-phone
           path: apps/ios/build/logs/
@@ -364,6 +379,9 @@ jobs:
           path: ${{ runner.temp }}/ios-test-products
 
       - name: Render iPad snapshots
+        # Failed, not cancelled, when it runs long: a cancelled job loses its log, and the
+        # uploads after it need their minutes within the job's 25.
+        timeout-minutes: 15
         working-directory: apps/ios
         env:
           IPAD: ${{ steps.sim.outputs.ipad }}
@@ -379,7 +397,7 @@ jobs:
           status=0
           xcodebuild test-without-building -xctestrun "$xctestrun" \
             -only-testing:OfficeTests/SnapshotTests/testRenderIPadSnapshots \
-            -testLanguage en -testRegion US \
+            -testLanguage en -testRegion US -collect-test-diagnostics never \
             -destination "id=$IPAD" > build/logs/xcodebuild-ipad.log 2>&1 || status=$?
           echo "iPad xcodebuild finished at $((SECONDS - start))s (status=$status)"
           copied=false
@@ -402,8 +420,15 @@ jobs:
           echo "Collected $count iPad snapshots"
           test "$count" -eq 10
 
+      - name: Show where a run that timed out stood
+        if: failure()
+        timeout-minutes: 1
+        working-directory: apps/ios
+        run: tail -n 60 build/logs/xcodebuild-ipad.log || true
+
       - uses: actions/upload-artifact@v7.0.2
         if: always()
+        timeout-minutes: 3
         with:
           name: ios-shots-ipad
           path: apps/ios/build/review/
@@ -412,6 +437,7 @@ jobs:
 
       - uses: actions/upload-artifact@v7.0.2
         if: always()
+        timeout-minutes: 3
         with:
           name: ios-log-ipad
           path: apps/ios/build/logs/

@@ -218,7 +218,7 @@ jobs:
           ./screenshots.sh booted "$PHONE"
           if ! xcodebuild test-without-building -xctestrun "$xctestrun" \
             -only-testing:OfficeTests/SnapshotTests/testRenderPhoneSnapshots \
-            -testLanguage en -testRegion US \
+            -testLanguage en -testRegion US -collect-test-diagnostics never \
             -destination "id=$PHONE" > build/review/xcodebuild-phone.log 2>&1; then
             grep -E "error:|: error|FAILED|failed|Assertion Failure" build/review/xcodebuild-phone.log | head -n 120 || true
             tail -n 40 build/review/xcodebuild-phone.log
@@ -231,7 +231,7 @@ jobs:
           ./screenshots.sh booted "$IPAD"
           if ! xcodebuild test-without-building -xctestrun "$xctestrun" \
             -only-testing:OfficeTests/SnapshotTests/testRenderIPadSnapshots \
-            -testLanguage en -testRegion US \
+            -testLanguage en -testRegion US -collect-test-diagnostics never \
             -destination "id=$IPAD" > build/review/xcodebuild-ipad.log 2>&1; then
             grep -E "error:|: error|FAILED|failed|Assertion Failure" build/review/xcodebuild-ipad.log | head -n 120 || true
             tail -n 40 build/review/xcodebuild-ipad.log
