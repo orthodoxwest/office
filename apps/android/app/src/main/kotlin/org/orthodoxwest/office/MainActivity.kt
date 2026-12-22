@@ -31,11 +31,15 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -58,7 +62,10 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -74,6 +81,7 @@ import org.orthodoxwest.office.core.HomeView
 import org.orthodoxwest.office.core.HourView
 import org.orthodoxwest.office.core.OrdoMonthView
 import org.orthodoxwest.office.core.about
+import org.orthodoxwest.office.core.failureWords
 import org.orthodoxwest.office.core.ordoYear
 
 /** The scrims `enableEdgeToEdge` gives a three-button navigation bar by default (Android 8–9). */
@@ -569,7 +577,8 @@ fun OfficeApp(
                     val content = visit.content
                     VisitSurface(content, front) {
                         when {
-                            content is Content.Failed -> Message(content.message, insets)
+                            content is Content.Failed && content.title.isEmpty() -> Message(content.message, insets)
+                            content is Content.Failed -> Failure(content, insets, onToday = { onOpen(Page.Home(today)) })
                             page is Page.Home && content is Content.Home -> CompositionLocalProvider(LocalFirstLight provides welcome) {
                                 HomeScreen(
                                     view = content.view,
@@ -743,6 +752,36 @@ private fun Preparing(insets: PaddingValues, active: Boolean) {
     val fade by animateFloatAsState(if (shown) 1f else 0f, Tempo.preparing.spec(), label = "preparing")
     Box(Modifier.fillMaxSize().alpha(fade).then(if (shown && active) Modifier else Modifier.clearAndSetSemantics {})) {
         Message("Preparing the office…", insets)
+    }
+}
+
+/**
+ * A page that could not be shown, as the web's notice: its title in the day's ink, what failed in
+ * the muted ink, and the ways on, to today and to report it.
+ */
+@Composable
+private fun Failure(failed: Content.Failed, insets: PaddingValues, onToday: () -> Unit) {
+    val p = LocalPalette.current
+    val context = LocalContext.current
+    Box(Modifier.fillMaxSize().padding(insets), contentAlignment = Alignment.Center) {
+        Column(Modifier.padding(24.dp).widthIn(max = 480.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(failed.title, Modifier.semantics { heading() }, style = Type.dayName.copy(color = p.text, textAlign = TextAlign.Center))
+            if (failed.message.isNotEmpty()) {
+                Text(failed.message, Modifier.padding(top = 8.dp), style = Type.body.copy(color = p.muted, textAlign = TextAlign.Center))
+            }
+            Text(
+                "Go to today",
+                Modifier.padding(top = 12.dp).heightIn(min = 44.dp).tap { onToday() }.padding(vertical = 12.dp).goldUnderline(true, p.goldLine),
+                style = Type.label(16f, 0.08f).copy(color = p.accent, fontFeatureSettings = ALL_SMALL_CAPS),
+            )
+            Text(
+                "Report a problem",
+                Modifier.heightIn(min = 44.dp).tap(action = "report a problem") {
+                    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(failureWords().reportUrl))) }
+                }.wrapContentHeight(),
+                style = Type.small.copy(color = p.accent, textDecoration = TextDecoration.Underline, textAlign = TextAlign.Center),
+            )
+        }
     }
 }
 

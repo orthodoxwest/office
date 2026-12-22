@@ -610,6 +610,8 @@ pub fn reminder_description(day: &CalendarDay) -> String {
 
 /// The GitHub new-issue endpoint behind "Report a problem".
 const REPO_ISSUES_URL: &str = "https://github.com/orthodoxwest/office/issues/new";
+/// "Report a problem" where no hour is composed to name (a page that could not be shown).
+pub const REPORT_ISSUE_URL: &str = REPO_ISSUES_URL;
 
 /// Escapes a query component; spaces become `+`.
 pub fn query_escape(s: &str) -> String {

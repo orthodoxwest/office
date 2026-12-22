@@ -654,6 +654,30 @@ pub fn day_nav_words() -> DayNavWords {
     DayNavWords { previous: presentation::PREVIOUS_DAY.into(), next: presentation::NEXT_DAY.into() }
 }
 
+/// What a page that cannot be shown says, as the web's notice words it: its title
+/// (`presentation::FAILED_TITLE`), what failed for an hour (`HOUR_FAILED`) or another page
+/// (`FAILED_MESSAGE`), a missing feast (`FEAST_MISSING`), and where to report it. The engine's own
+/// words go to the log, never to the reader.
+#[derive(Clone, Debug, PartialEq, Eq, uniffi::Record)]
+pub struct FailureWords {
+    pub title: String,
+    pub hour: String,
+    pub page: String,
+    pub feast_missing: String,
+    pub report_url: String,
+}
+
+#[uniffi::export]
+pub fn failure_words() -> FailureWords {
+    FailureWords {
+        title: presentation::FAILED_TITLE.into(),
+        hour: presentation::HOUR_FAILED.into(),
+        page: presentation::FAILED_MESSAGE.into(),
+        feast_missing: presentation::FEAST_MISSING.into(),
+        report_url: presentation::REPORT_ISSUE_URL.into(),
+    }
+}
+
 /// What the ordo's § and fish say in the note a tap opens, as the web's titles word them
 /// (`presentation::FAST_DAY`, `ABSTINENCE_DAY`); a rank's letters say the day's `rank_full`.
 /// With them, the link at the head of a day's opened details (`presentation::OPEN_THIS_DAY`).

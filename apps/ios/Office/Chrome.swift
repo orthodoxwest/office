@@ -1186,6 +1186,48 @@ extension Footer where Matter == EmptyView {
 }
 
 /// A message in place of a page: while it is prepared, or when it cannot be.
+/**
+ * A page that could not be shown, as the web's notice (Android's `Failure`): its title in the
+ * day's ink, what failed in the muted ink, and the ways on, to today and to report it.
+ */
+struct Failure: View {
+    let title: String
+    let message: String
+    @EnvironmentObject private var model: AppModel
+    @Environment(\.palette) private var p
+    @Environment(\.metrics) private var m
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Text(title).type(Scale.dayName).foregroundStyle(p.text).multilineTextAlignment(.center)
+                .accessibilityAddTraits(.isHeader)
+            if !message.isEmpty {
+                Text(message).type(Scale.body).foregroundStyle(p.muted).multilineTextAlignment(.center)
+                    .padding(.top, m.px(8))
+            }
+            Button { model.open(.home(model.today)) } label: {
+                Text("Go to today").type(TextStyle(size: 16, line: 25.6, tracking: 1.28, smallCaps: true)).foregroundStyle(p.accent)
+                    .goldUnderline(true, p.goldLine)
+                    .padding(.vertical, m.px(12))
+            }
+            .buttonStyle(Quiet())
+            .padding(.top, m.px(12))
+            Button {
+                if let url = URL(string: failureWords().reportUrl) { openURL(url) }
+            } label: {
+                Text("Report a problem").underline().type(Scale.small).foregroundStyle(p.accent)
+                    .frame(minHeight: 44)
+            }
+            .buttonStyle(Quiet())
+            .accessibilityHint("Opens the report form in your browser")
+        }
+        .padding(24)
+        .frame(maxWidth: 480)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+}
+
 struct Message: View {
     let text: String
     @Environment(\.palette) private var p
