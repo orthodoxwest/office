@@ -54,7 +54,7 @@ const exceptions = {
   "MainActivity.kt": ["delay(400)"],
   "FeastScreens.swift": [".milliseconds(250)"], // search debounce
   "FeastScreens.kt": ["delay(250)"],
-  "HourScreen.swift": [".milliseconds(20)", ".seconds(1)"], // next frame, reading clock
+  "HourScreen.swift": [".milliseconds(20)", ".seconds(1)", ".seconds(5)"], // next frame, reading clock, screen sleep check
   "HourScreen.kt": ["delay(600)", "delay(5_000)"], // stop tracking placement, clear announcement
   "Prayed.kt": ["delay(1000)"], // reading clock
   "OfficeViewModel.kt": ["delay(60_000)"], // minute refresh

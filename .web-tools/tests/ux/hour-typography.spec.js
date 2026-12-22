@@ -2159,3 +2159,41 @@ test("escaped page links retain navigation and report query values", async ({ pa
   await page.locator(".next-hour").click();
   await expect(page).toHaveURL(/\/prime\/2026-06-07/);
 });
+
+// The screen stays awake while an hour is prayed, and sleeps a minute after
+// the last touch once the closing cross is in sight (or ten minutes after it
+// anywhere); the next scroll wakes it again.
+test("an hour lets the screen sleep once its end has been left in sight", async ({ page }) => {
+  await page.clock.install();
+  await page.addInitScript(() => {
+    window.__wake = { requests: 0, held: 0 };
+    const sentinel = () => {
+      const target = new EventTarget();
+      window.__wake.held++;
+      let released = false;
+      target.release = () => {
+        if (!released) { released = true; window.__wake.held--; target.dispatchEvent(new Event("release")); }
+        return Promise.resolve();
+      };
+      return target;
+    };
+    Object.defineProperty(navigator, "wakeLock", {
+      configurable: true,
+      value: { request: () => { window.__wake.requests++; return Promise.resolve(sentinel()); } },
+    });
+  });
+  await openDatedPage(page, "/compline/2026-12-23");
+  await expect.poll(() => page.evaluate(() => window.__wake.held)).toBe(1);
+  // Mid-hour, a minute's stillness keeps it.
+  await page.clock.runFor(90_000);
+  expect(await page.evaluate(() => window.__wake.held)).toBe(1);
+  // At the end, a minute's stillness lets it go.
+  await page.evaluate(() => document.querySelector(".hour-end").scrollIntoView({ block: "center" }));
+  await page.clock.runFor(30_000);
+  expect(await page.evaluate(() => window.__wake.held)).toBe(1);
+  await page.clock.runFor(40_000);
+  expect(await page.evaluate(() => window.__wake.held)).toBe(0);
+  // The next scroll takes it again.
+  await page.mouse.wheel(0, -200);
+  await expect.poll(() => page.evaluate(() => window.__wake.held)).toBe(1);
+});

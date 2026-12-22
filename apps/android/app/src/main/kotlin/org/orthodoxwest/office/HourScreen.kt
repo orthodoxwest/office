@@ -80,6 +80,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.first
 import java.time.LocalDate
 import java.util.WeakHashMap
@@ -103,6 +104,10 @@ import org.orthodoxwest.office.core.seasonGloss
 /** How many hours hold each window awake. */
 private val hoursAwake = WeakHashMap<View, Int>()
 
+/** How long the screen stays on after the last scroll with the hour's end in sight, and anywhere (app.js's WAKE_END_MS, WAKE_IDLE_MS). */
+private const val WAKE_END_MS = 60_000L
+private const val WAKE_IDLE_MS = 600_000L
+
 /** An hour, as the web's hour page: colour band, header, title, controls, the office, its epilogue. */
 @Composable
 fun HourScreen(
@@ -121,18 +126,6 @@ fun HourScreen(
     onAbout: () -> Unit = {},
 ) {
     val p = LocalPalette.current
-    // Like the web's wake lock: the screen stays on while an hour is open.
-    val host = LocalView.current
-    // Counted, as one hour can still be leaving while the next comes in.
-    DisposableEffect(host) {
-        hoursAwake[host] = (hoursAwake[host] ?: 0) + 1
-        host.keepScreenOn = true
-        onDispose {
-            val left = (hoursAwake[host] ?: 1) - 1
-            hoursAwake[host] = left
-            if (left == 0) host.keepScreenOn = false
-        }
-    }
     val context = LocalContext.current
     // Saved with the scroll position: an opened section moves everything below it.
     val sections = remember(view) { hourSections(view) }
@@ -173,6 +166,30 @@ fun HourScreen(
         )
     }
     val listState = rememberSaveable(view.hour, view.dateLabel, saver = ribbon) { LazyListState() }
+    // Like the web's wake lock: the screen stays on while an hour is open, and sleeps once the
+    // reader is done: a minute after the last scroll with the hour's end in sight (a phone set
+    // down on Compline's end, at night), or ten minutes after it anywhere. The next scroll wakes it.
+    val host = LocalView.current
+    var awake by remember(view.hour, view.dateLabel) { mutableStateOf(true) }
+    LaunchedEffect(listState) {
+        snapshotFlow { listState.firstVisibleItemIndex to listState.firstVisibleItemScrollOffset }.collectLatest {
+            awake = true
+            val endInSight = listState.layoutInfo.visibleItemsInfo.any { it.key == "epilogue" }
+            delay(if (endInSight) WAKE_END_MS else WAKE_IDLE_MS)
+            awake = false
+        }
+    }
+    // Counted, as one hour can still be leaving while the next comes in.
+    DisposableEffect(host, awake) {
+        if (!awake) return@DisposableEffect onDispose {}
+        hoursAwake[host] = (hoursAwake[host] ?: 0) + 1
+        host.keepScreenOn = true
+        onDispose {
+            val left = (hoursAwake[host] ?: 1) - 1
+            hoursAwake[host] = left
+            if (left == 0) host.keepScreenOn = false
+        }
+    }
     LaunchedEffect(listState) { stroke.follow(listState) }
     // The new composition has arrived (including a choice made in HourTitle). Before the
     // next measure the visible items still name the old rows, even if their indices moved.

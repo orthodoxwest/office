@@ -4442,28 +4442,69 @@ function plainClickOpensHere(e, link) {
 
   // Keep the screen awake on hour pages only (not home / ordo / reminders).
   // Opening an hour is the intent signal; the lock releases when the tab is
-  // hidden or the user navigates away, and is re-acquired on return.
+  // hidden or the user navigates away, and is re-acquired on return. It also
+  // lets the screen sleep once the reader is done: a minute after the last
+  // touch with the hour's closing cross in sight (a phone set down on
+  // Compline's end, at night), or WAKE_IDLE_MS after it anywhere. The next
+  // scroll, touch or key takes it again.
   if (officeHour && "wakeLock" in navigator) {
+    var WAKE_END_MS = 60 * 1000;
+    var WAKE_IDLE_MS = 10 * 60 * 1000;
     var hourWakeLock = null;
-    var requestHourWakeLock = function () {
-      if (document.visibilityState !== "visible") {
+    var wakeAsked = false;
+    var lastTouch = Date.now();
+    var idleTimer = 0;
+    var hourEnd = officeHour.querySelector(".hour-end");
+    var endInSight = function () {
+      if (!hourEnd) return false;
+      var box = hourEnd.getBoundingClientRect();
+      return box.top < window.innerHeight && box.bottom > 0;
+    };
+    var letScreenSleep = function () {
+      idleTimer = 0;
+      if (!hourWakeLock) return;
+      var idle = Date.now() - lastTouch;
+      var after = endInSight() ? WAKE_END_MS : WAKE_IDLE_MS;
+      if (idle < after) {
+        idleTimer = window.setTimeout(letScreenSleep, Math.min(after, WAKE_END_MS) - idle % WAKE_END_MS);
         return;
       }
+      if (hourWakeLock) {
+        var lock = hourWakeLock;
+        hourWakeLock = null;
+        lock.release().catch(function () {});
+      }
+    };
+    var requestHourWakeLock = function () {
+      if (document.visibilityState !== "visible" || hourWakeLock || wakeAsked) {
+        return;
+      }
+      wakeAsked = true;
       navigator.wakeLock.request("screen").then(function (lock) {
+        wakeAsked = false;
         hourWakeLock = lock;
         lock.addEventListener("release", function () {
           if (hourWakeLock === lock) {
             hourWakeLock = null;
           }
         });
+        if (!idleTimer) idleTimer = window.setTimeout(letScreenSleep, WAKE_END_MS);
       }).catch(function () {
         // Unsupported, denied, or non-secure context — prayer still works.
+        wakeAsked = false;
       });
     };
+    var readerHere = function () {
+      lastTouch = Date.now();
+      requestHourWakeLock();
+    };
+    ["scroll", "pointerdown", "keydown"].forEach(function (type) {
+      window.addEventListener(type, readerHere, { passive: true });
+    });
     requestHourWakeLock();
     document.addEventListener("visibilitychange", function () {
       if (document.visibilityState === "visible") {
-        requestHourWakeLock();
+        readerHere();
       }
     });
   }

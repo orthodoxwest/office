@@ -177,6 +177,11 @@ struct HourPage: View {
     }
 }
 
+/// When the reader last moved an hour's page (HourScreen's `keepAwake`).
+private final class LastMoved {
+    var at = Date()
+}
+
 /// An hour as composed, and the prayer form and Martyrology setting it was composed in.
 private struct ComposedHour {
     let view: HourView
@@ -357,6 +362,10 @@ struct HourScreen: View {
     /// Whether this hour is the page on screen: an hour under another page in the way back is
     /// kept alive and hears the scene go into the background too, but keeps no place.
     @State private var onScreen = false
+    /// When the reader last moved the page: the screen sleeps a minute after it with the hour's
+    /// end in sight, or ten minutes after it anywhere (app.js's wake lock, `keepAwake`).
+    /// A plain box, not observed: a drag writes it many times a second without redrawing the page.
+    @State private var lastMoved = LastMoved()
     @Environment(\.scenePhase) private var phase
 
     init(view: HourView, date: CivilDate, composition: String) {
@@ -483,6 +492,8 @@ struct HourScreen: View {
             // Held unseen for the moment the kept place is set.
             .opacity(stroke.placing ? 0 : 1)
             .onReaderScroll {
+                lastMoved.at = Date()
+                UIApplication.shared.isIdleTimerDisabled = true
                 guard case .visible = stroke else { return }
                 withAnimation(reduceMotion ? nil : Tempo.settleOut.animation) { stroke.readerScrolled() }
             }
@@ -495,6 +506,7 @@ struct HourScreen: View {
             .revealing(scroll)
             // Begun again on the hour composed in another form, so it reads the rows now shown.
             .task(id: "\(date.iso)/\(view.hour)/\(composition)") { await watchPrayed() }
+            .task(id: "\(date.iso)/\(view.hour)") { await keepAwake() }
             // The cross takes its gold once the hour is marked and it stands wholly on the screen.
             .onChange(of: page, initial: true) {
                 endLeaf = (page: page, leaf: endLeafOpens(bare: endBare, prayed: model.hoursPrayed(on: date).contains(view.hour)))
@@ -641,6 +653,20 @@ struct HourScreen: View {
      * marked, which is as the ending first comes into sight, but once it has been marked and the
      * cross stands wholly on the screen.
      */
+    /// Like the web's wake lock: the screen stays on while the hour is open (the page's
+    /// `isIdleTimerDisabled`), and sleeps once the reader is done: a minute after the page last
+    /// moved with the closing cross in sight (a phone set down on Compline's end, at night), or ten
+    /// minutes after it anywhere. The next scroll wakes it (`onReaderScroll`).
+    private func keepAwake() async {
+        lastMoved.at = Date()
+        while !Task.isCancelled {
+            try? await Task.sleep(for: .seconds(5))
+            guard !Task.isCancelled, onScreen else { continue }
+            let still = Date().timeIntervalSince(lastMoved.at)
+            UIApplication.shared.isIdleTimerDisabled = still < (reading.endMarkShown ? 60 : 600)
+        }
+    }
+
     private func lookAtLeaf() {
         let now = leaf
         guard now == .paint, reading.endMarkShown else { return }
