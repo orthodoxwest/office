@@ -39,6 +39,9 @@ pub enum AboutBlock {
     /// native apps and their stores ([`crate::stores::ABOUT_APPS`]), and the apps name the
     /// website ([`ABOUT_ON_THE_WEB`]), for those who found one and not the other.
     Elsewhere,
+    /// A paragraph each front words for itself, which may carry links: `web` on the website,
+    /// `apps` in the native apps (what is kept for a reader without a connection differs).
+    Fronted { web: &'static str, apps: &'static str },
     /// Home's invitation to pray the hour it is now ([`crate::invitation`]): the same tablet,
     /// words and link as home's, still, as the page's last word before its tailpiece.
     Invitation,
@@ -125,8 +128,8 @@ pub const ABOUT_NEWCOMER_DAYS: i64 = 7;
 /// column as wide as the widest of the seven, measured, so the glosses line up and Prime's
 /// ("Prayer as work begins") keeps one line beside it on a 390-point phone.
 pub const ABOUT_HOURS: [(&str, &[(&str, &str)]); 3] = [
-    ("Morning", &[("lauds", "at daybreak"), ("prime", "about 7 am")]),
-    ("Day", &[("terce", "about 9 am"), ("sext", "at noon"), ("none", "about 3 pm")]),
+    ("Morning", &[("lauds", "at daybreak"), ("prime", "about 7 AM")]),
+    ("Day", &[("terce", "about 9 AM"), ("sext", "at noon"), ("none", "about 3 PM")]),
     ("Evening", &[("vespers", "toward sunset"), ("compline", "late in the evening")]),
 ];
 
@@ -169,17 +172,17 @@ pub const ABOUT_SUN_HOURS: [(&str, &str); 6] = [
     ("vespers", "sunset"),
 ];
 
-/// An hour's time on the About page while the hours follow the sun: "sunrise · 6:48 am", the
-/// clock time `clock` in the reader's own style, set in the table's lower case. None for an hour
+/// An hour's time on the About page while the hours follow the sun: "sunrise · 6:48 AM", the
+/// clock time `clock` in the reader's own style, as the reminders write it. None for an hour
 /// the sun does not time (Compline), which keeps [`ABOUT_HOURS`]' words.
 pub fn about_sun_time(slug: &str, clock: &str) -> Option<String> {
     let (_, lead) = ABOUT_SUN_HOURS.iter().find(|(s, _)| *s == slug)?;
     let clock = clock.trim();
-    (!clock.is_empty()).then(|| format!("{lead} · {}", clock.to_lowercase()))
+    (!clock.is_empty()).then(|| format!("{lead} · {clock}"))
 }
 
 /// What a screen reader says for an hour's time on the About page: the time as set, its middle
-/// dot a pause ("sunrise, 6:48 am").
+/// dot a pause ("sunrise, 6:48 AM").
 pub fn about_time_spoken(time: &str) -> String {
     time.replace(" · ", ", ")
 }
@@ -282,7 +285,7 @@ pub const ABOUT: &[AboutBlock] = &[
         tail: "",
         spoken: "Versicle and response",
         ink: KeyInk::Symbol,
-        text: "A versicle and its response. When praying alone, say both.",
+        text: "A versicle and its response. When praying privately, say both.",
     },
     AboutBlock::Key { id: "cross", mark: "✠", tail: "", spoken: "Cross", ink: KeyInk::Cross, text: "Make the sign of the cross." },
     AboutBlock::Key {
@@ -291,7 +294,7 @@ pub const ABOUT: &[AboutBlock] = &[
         tail: "Father…",
         spoken: "Our Father…",
         ink: KeyInk::Secret,
-        text: "Grey text is prayed silently; lines in full ink at the start or close of a silent prayer are spoken aloud.",
+        text: "Gray text is prayed silently; lines in full ink at the start or close of a silent prayer are spoken aloud.",
     },
     AboutBlock::Key {
         id: "form",
@@ -299,7 +302,7 @@ pub const ABOUT: &[AboutBlock] = &[
         tail: "",
         spoken: "Prayer form",
         ink: KeyInk::Form,
-        text: "At the top of each hour, switches between praying alone or in a group led by a deacon or priest.",
+        text: "At the top of each hour, switches between praying privately and praying with others, led by a deacon or priest.",
     },
     AboutBlock::Heading("An ancient prayer"),
     AboutBlock::Era {
@@ -308,7 +311,7 @@ pub const ABOUT: &[AboutBlock] = &[
                had known in Israel. The Holy Spirit came at Pentecost at the third hour; St Peter went up \
                to pray at the sixth; St Peter and St John went into the Temple at the ninth, “the hour of \
                prayer.” By the third century Tertullian and St Cyprian of Carthage wrote of prayer at the \
-               third, sixth and ninth hours, and at morning and evening.",
+               third, sixth, and ninth hours, and at morning and evening.",
     },
     AboutBlock::Era {
         period: "The Desert & St Benedict",
@@ -337,18 +340,23 @@ pub const ABOUT: &[AboutBlock] = &[
     ),
     AboutBlock::OrdoRibbon,
     AboutBlock::Heading("This app"),
+    AboutBlock::Fronted {
+        web: "The psalms follow Coverdale’s translation as printed in the 1662 Book of Common Prayer \
+              (not the 1928 revision), and the texts are checked against the printed Western Rite books. \
+              You can set up [Reminders](/reminders) for the hours you pray, and in Settings (the Menu, on \
+              a phone) choose the Nave or Apse theme, the text size, the Martyrology at Prime, and chant \
+              notation where available. The pages you have opened lately and the next two weeks of hours \
+              stay on this device, to pray without a connection.",
+        apps: "The psalms follow Coverdale’s translation as printed in the 1662 Book of Common Prayer \
+               (not the 1928 revision), and the texts are checked against the printed Western Rite books. \
+               You can set up [Reminders](/reminders) for the hours you pray, and in Settings (the Menu, on \
+               a phone) choose the Nave or Apse theme, the text size, the Martyrology at Prime, and chant \
+               notation where available. Every hour of every day is in the app, to pray without a connection.",
+    },
     AboutBlock::Paragraph(
-        "The psalms follow Coverdale’s translation as printed in the 1662 Book of Common Prayer (not \
-         the 1928 revision), and the texts are checked against the printed Western Rite books. You \
-         can set up [Reminders](/reminders) for the hours you pray, or open Settings (under Menu on \
-         a phone) to switch between the Nave and Apse themes, adjust text \
-         size, include the Martyrology at Prime, or display chant notation where available. The mobile \
-         apps work without a connection.",
-    ),
-    AboutBlock::Paragraph(
-        "Your preferences stay on your device—there are no accounts, no third-party trackers, and \
-         no ads (see [Privacy](/privacy)). If you spot a typo or a rubrical error, please report it on the \
-         [issue tracker](https://github.com/orthodoxwest/office/issues/new).",
+        "Your preferences stay on your device—there are no accounts, no advertising, and no \
+         third-party trackers (see [Privacy](/privacy)). If you spot a typo or a mistake in the order \
+         of an hour, please [report a problem](https://github.com/orthodoxwest/office/issues/new).",
     ),
     AboutBlock::Elsewhere,
     AboutBlock::Invitation,
@@ -499,12 +507,12 @@ mod tests {
 
     #[test]
     fn the_sun_times_every_hour_but_compline() {
-        assert_eq!(about_sun_time("lauds", "6:48 AM").as_deref(), Some("sunrise · 6:48 am"));
-        assert_eq!(about_sun_time("prime", "7:43 AM").as_deref(), Some("first hour · 7:43 am"));
+        assert_eq!(about_sun_time("lauds", "6:48 AM").as_deref(), Some("sunrise · 6:48 AM"));
+        assert_eq!(about_sun_time("prime", "7:43 AM").as_deref(), Some("first hour · 7:43 AM"));
         assert_eq!(about_sun_time("sext", "12:14").as_deref(), Some("solar noon · 12:14"));
-        assert_eq!(about_sun_time("vespers", "5:19 PM").as_deref(), Some("sunset · 5:19 pm"));
-        assert_eq!(about_time_spoken("sunrise · 6:48 am"), "sunrise, 6:48 am");
-        assert_eq!(about_time_spoken("about 7 am"), "about 7 am");
+        assert_eq!(about_sun_time("vespers", "5:19 PM").as_deref(), Some("sunset · 5:19 PM"));
+        assert_eq!(about_time_spoken("sunrise · 6:48 AM"), "sunrise, 6:48 AM");
+        assert_eq!(about_time_spoken("about 7 AM"), "about 7 AM");
         // No longer in the readout than the longest of the table's own, with its "Now · ".
         let longest = ABOUT_HOURS.iter().flat_map(|(_, h)| h.iter().map(|(_, t)| t.chars().count())).max().unwrap();
         for (slug, _) in ABOUT_SUN_HOURS {

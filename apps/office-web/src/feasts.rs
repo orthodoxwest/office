@@ -123,7 +123,11 @@ impl Server {
                 ..Chrome::default()
             },
             subtitle: search_years(year),
-            count: results_count(&query, found.len()),
+            count: match results_count(&query, found.len()) {
+                // A query typed but too short says so, not nothing.
+                count if count.is_empty() && !query.trim().is_empty() => presentation::feast::SEARCH_TOO_SHORT.into(),
+                count => count,
+            },
             query,
             results,
         };
@@ -281,6 +285,8 @@ mod tests {
         assert!(none.contains("No feast or saint by that name"));
         assert!(none.contains(r#"Try part of the name, or <a href="/calendar">browse the ordo</a>."#), "nothing found offers a next step");
         assert!(page("/calendar/find").contains(r#"<a href="/calendar">browse the ordo</a>"#), "so does the empty search");
+        assert!(get("/calendar/find?q=a").2.contains("Type at least two letters"));
+        assert!(!get("/calendar/find").2.contains("Type at least two letters"));
         assert!(page("/calendar/find?q=Candlemas").contains(r#"href="/feast/purification-bvm""#));
         assert_eq!(get("/calendar/find/extra").0, StatusCode::NOT_FOUND);
         let long = format!("/calendar/find?q={}", "a".repeat(5000));
@@ -290,7 +296,8 @@ mod tests {
     #[test]
     fn a_feast_page_gives_its_years_and_its_texts() {
         let body = page("/feast/st-raphael-of-brooklyn");
-        assert!(body.contains("<h1>St Raphael of Brooklyn</h1>"));
+        // The name keeps its short words with what follows (corpus::typography::keep_together).
+        assert!(body.contains("<h1>St\u{a0}Raphael of Brooklyn</h1>"));
         // The head: the date as the titulus over the name, the rank and colour parted by a point.
         assert!(body.contains(r#"<header class="feast-head is-feast day-color-white""#));
         assert!(body.contains(r#"<p class="feast-titulus">February 27</p>"#));

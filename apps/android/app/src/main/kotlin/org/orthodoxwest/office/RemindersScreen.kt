@@ -97,8 +97,8 @@ import org.orthodoxwest.office.core.sunUnavailableNote
 /** Whether the phone will let reminders through, and on the minute, and tell the app where it is. */
 data class ReminderStatus(val notificationsAllowed: Boolean, val exactAllowed: Boolean, val locationAllowed: Boolean = true)
 
-/** Monday first, as the web's Days row. */
-private val WEEK = DayOfWeek.entries.toList()
+/** Sunday first, as the web's Days row and every calendar in the app. */
+private val WEEK = listOf(DayOfWeek.SUNDAY) + DayOfWeek.entries.filter { it != DayOfWeek.SUNDAY }
 
 /**
  * The reminders page, set as the web's: the hours with their times, the days, how long before;
@@ -504,7 +504,7 @@ private fun Times(
         // Choosing the sun unfolds its paragraph, as a disclosure does, rather than jumping it in.
         Unfold(settings.followSun && !unavailable, reveal = false) {
             Text(
-                "Lauds at sunrise, Vespers at sunset, and the little hours at the first, third, sixth and ninth hours of daylight. " +
+                "Lauds at sunrise, Vespers at sunset, and the little hours at the first, third, sixth, and ninth hours of daylight. " +
                     "Times for where you were when you last opened the app.",
                 Modifier.padding(top = 2.dp, bottom = 10.dp),
                 style = Type.body.copy(fontSize = 16.sp, lineHeight = 23.sp, color = p.muted),

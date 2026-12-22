@@ -44,9 +44,8 @@ struct FeastPage: View {
     }
 }
 
-private struct NoFeast: Error, CustomStringConvertible {
-    var description: String { "No feast by that name." }
-}
+/// A feast's page asked for an id the engine does not know: the page says `failureWords().feastMissing`.
+struct NoFeast: Error {}
 
 extension View {
     /// The feast pages' column: the prayer measure on a phone, the web's 44rem on a wide screen.

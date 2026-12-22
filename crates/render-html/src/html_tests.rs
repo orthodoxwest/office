@@ -292,7 +292,7 @@ fn rubric_marks_its_glossed_term_with_the_note() {
     ];
     has(
         &render(&whole),
-        r#"data-gloss-title="Entirely in secret" data-gloss="The whole prayer, shown in grey, is said silently.">entirely in secret</span>"#,
+        r#"data-gloss-title="Entirely in secret" data-gloss="The whole prayer, shown in gray, is said silently.">entirely in secret</span>"#,
     );
 
     lacks(&render(&elem(ElementType::Rubric, "All kneel.")), "gloss");
@@ -427,7 +427,7 @@ fn commemoration_heading_preserves_name_and_escapes_markup() {
     let got = render_section_heading("Commemoration of St A & St B <test>");
     has(&got, r#"class="commemoration-kicker gloss-quiet""#);
     has(&got, r#">Commemoration of</span> "#);
-    has(&got, "St A &amp; St B &lt;test&gt;");
+    has(&got, "St\u{a0}A\u{a0}&amp; St\u{a0}B &lt;test&gt;");
     assert_eq!(render_section_heading("Lauds"), r#"<h2 class="section-heading">Lauds</h2>"#);
 }
 

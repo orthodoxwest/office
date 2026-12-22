@@ -91,6 +91,8 @@ impl Pages {
         }
         env.add_filter("url", |s: String| url_start(&s));
         env.add_filter("typeset", |s: String| typeset(&s));
+        // A name or a heading: typeset, its short words kept with what follows (as the apps').
+        env.add_filter("name", |s: String| corpus::typography::keep_together(&typeset(&s)));
         // A JSON string literal that stays inside its <script> (the home's WebSite data).
         env.add_filter("script_string", |s: String| Value::from_safe_string(script_string(&s)));
         env.add_filter("titlecase", |s: String| title_case(&s));
@@ -404,7 +406,7 @@ mod tests {
         assert!(afternoon.contains(r#"<a class="pray-now" href="&#x2f;none&#x2f;2026-11-13">Pray None</a>"#));
         // The door is the page's last word, after the last paragraph.
         let door = afternoon.find("about-door").unwrap();
-        assert!(afternoon.find("issues/new\">issue tracker</a>").unwrap() < door);
+        assert!(afternoon.find("issues/new\">report a problem</a>").unwrap() < door);
         // From midnight to 2am home lights no hour, and invites to yesterday's Compline.
         let late = pages.about(&AboutData::new(chrome(), today, 1)).unwrap();
         assert!(!late.contains("is-current"));

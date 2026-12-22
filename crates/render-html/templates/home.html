@@ -1,4 +1,4 @@
-{% extends "layout.html" %}{% block title %}{% if noindex %}Daily Office — {{ date_str }}{% else %}Daily Office — The Benedictine Divine Office for the Orthodox Western Rite{% endif %}{% endblock %}{% block content %}
+{% extends "layout.html" %}{% block title %}{% if noindex %}{{ date_str }} — Daily Office{% else %}Daily Office — The Benedictine Divine Office for the Orthodox Western Rite{% endif %}{% endblock %}{% block content %}
 {%- from "macros.html" import period_ornament %}
 <div class="home">
   {% if from_feast %}<a class="from-feast" href="{{ from_feast.href|url }}"><span aria-hidden="true">&lsaquo;&nbsp;</span>{{ from_feast.label|typeset }}</a>{% endif %}
@@ -36,12 +36,12 @@
         <h1 id="home-date-heading">
           {# The phone's link is a flex box for its touch target: the date
              is one item inside it, so its words keep their spaces. #}
-          <a class="home-date-link" href="{{ calendar_link|url }}" title="See this day in the ordo">{% set date_parts = date_str|split(", ", 1)|list %}{% if date_parts|length == 2 %}<span><span class="home-date-weekday">{{ date_parts[0] }}<span class="home-date-comma">,</span></span> <span class="home-date-rest">{{ date_parts[1] }}</span></span>{% else %}{{ date_str }}{% endif %}</a>
+          <a class="home-date-link" href="{{ calendar_link|url }}" title="See this day in the ordo">{% set date_parts = date_str|split(", ", 1)|list %}{% if date_parts|length == 2 %}<span aria-hidden="true"><span class="home-date-weekday">{{ date_parts[0] }}<span class="home-date-comma">,</span></span> <span class="home-date-rest">{{ date_parts[1] }}</span></span><span class="sr-only">{{ date_str }}</span>{% else %}{{ date_str }}{% endif %}</a>
         </h1>
         {# A familiar name the ordo gives in parentheses ("(Corpus Christi)")
            is set apart from the name, so it is kept whole and, when the two
            cannot share a line, takes the next line of its own. #}
-        {% if feast_name %}{% set dg = "" if feast_href else (feast_name|day_name_gloss) %}<p class="feast{% if feast_alias %} has-alias{% endif %}">{% if feast_href %}<a class="feast-link" href="{{ feast_href|url }}" title="About this feast">{% elif dg %}<span class="gloss-quiet" data-gloss-title="{{ dg.title }}" data-gloss="{{ dg.note }}">{% endif %}{% if feast_alias %}<span class="feast-name">{{ feast_name|typeset }}</span> <span class="feast-alias">{{ feast_alias|typeset }}</span>{% else %}{{ feast_name|typeset }}{% endif %}{% if feast_href %}</a>{% elif dg %}</span>{% endif %}</p>{% endif %}
+        {% if feast_name %}{% set dg = "" if feast_href else (feast_name|day_name_gloss) %}<p class="feast{% if feast_alias %} has-alias{% endif %}">{% if feast_href %}<a class="feast-link" href="{{ feast_href|url }}" title="About this feast">{% elif dg %}<span class="gloss-quiet" data-gloss-title="{{ dg.title }}" data-gloss="{{ dg.note }}">{% endif %}{% if feast_alias %}<span class="feast-name">{{ feast_name|name }}</span> <span class="feast-alias">{{ feast_alias|typeset }}</span>{% else %}{{ feast_name|name }}{% endif %}{% if feast_href %}</a>{% elif dg %}</span>{% endif %}</p>{% endif %}
         {% if octave_note %}<p class="octave-note"><span class="gloss-quiet" data-gloss-title="{{ octave_gloss.title }}" data-gloss="{{ octave_gloss.note }}">{{ octave_note }}</span></p>{% endif %}
         {% if penitential %}
         <p class="penitential">
@@ -58,7 +58,7 @@
         <div class="commemorations">
           <span class="commemorations-label">Also</span>
           <ul>
-            {% for name in commemorations %}<li>{% set href = commemoration_hrefs[loop.index0] if loop.index0 < commemoration_hrefs|length else "" %}{% if href %}<a class="feast-link" href="{{ href|url }}">{{ name|typeset }}</a>{% else %}{{ name|typeset }}{% endif %}</li>{% endfor %}
+            {% for name in commemorations %}<li>{% set href = commemoration_hrefs[loop.index0] if loop.index0 < commemoration_hrefs|length else "" %}{% if href %}<a class="feast-link" href="{{ href|url }}">{{ name|name }}</a>{% else %}{{ name|name }}{% endif %}</li>{% endfor %}
           </ul>
         </div>
         {% endif %}

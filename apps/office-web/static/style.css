@@ -2886,7 +2886,7 @@ body.season-passiontide .hour-end-mark::after {
   line-height: 1.25;
 }
 
-.page-hour .hour-continuation-link > span:last-child {
+.page-hour .hour-continuation-link > .continuation-label + span {
   font-size: 1.06rem;
 }
 
@@ -4219,28 +4219,6 @@ body.season-passiontide .hour-end-mark::after {
     left: 50%;
     transform: translateX(-50%);
   }
-}
-
-.offline-page {
-  text-align: center;
-  padding: 3rem 0 4rem;
-}
-
-.offline-page h1 {
-  font-size: 2rem;
-  font-weight: normal;
-  color: var(--accent);
-  margin-bottom: 1rem;
-}
-
-.offline-page p {
-  color: var(--muted);
-  max-width: 32rem;
-  margin: 0 auto 0.85rem;
-}
-
-.offline-actions {
-  margin-top: 1.5rem;
 }
 
 /* ── Calendar page ── */

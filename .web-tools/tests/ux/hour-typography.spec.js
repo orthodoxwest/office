@@ -1704,7 +1704,7 @@ test("a glossed term keeps the rubric's stop on its line", async ({ page }) => {
 test("entirely in secret takes its own note", async ({ page }) => {
   await openDatedPage(page, `/compline/${testDate}`);
   await page.getByRole("button", { name: "entirely in secret" }).click();
-  await expect(page.locator("#gloss-note")).toContainText("The whole prayer, shown in grey, is said silently.");
+  await expect(page.locator("#gloss-note")).toContainText("The whole prayer, shown in gray, is said silently.");
 });
 
 // One note answers a glossed word and an ordo mark alike: the same card,
@@ -2146,8 +2146,10 @@ test("error pages display hostile input as text", async ({ page }) => {
   const payload = '<img src=x onerror="window.unsafeMarkup=true"> + " & / café';
   const response = await page.goto(`/?date=${encodeURIComponent(payload)}`);
   expect(response.status()).toBe(400);
+  await expect(page.locator("h1")).toHaveText("No such day");
+  // In curly quotes, and the example is the reader's today.
   await expect(page.locator(".not-found-msg")).toHaveText(
-    `Invalid date ${JSON.stringify(payload)} — please use YYYY-MM-DD format.`,
+    new RegExp(`^“${payload.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}” is not a date\\. Dates in an address are written year-month-day, like \\d{4}-\\d{2}-\\d{2}\\.$`),
   );
   await expect(page.locator(".not-found img")).toHaveCount(0);
   expect(await page.evaluate(() => window.unsafeMarkup)).toBeUndefined();

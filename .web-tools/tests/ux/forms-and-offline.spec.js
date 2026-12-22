@@ -400,7 +400,7 @@ test("a page beyond the saved fortnight waits for a slow server, and offline ans
     const before = hour();
     const response = await page.goto(far);
     expect(response.status()).toBe(200);
-    await expect(page.locator("#offline-heading")).toHaveCount(0);
+    await expect(page.getByRole("heading", { level: 1, name: "You’re offline" })).toHaveCount(0);
     await expect(page.locator(`a[href^="/calendar/${year}"]`).first()).toBeAttached();
     // One fetch for the page, not a second racing it.
     expect(asked).toHaveLength(1);
@@ -416,11 +416,14 @@ test("a page beyond the saved fortnight waits for a slow server, and offline ans
     await context.setOffline(true);
     const started = Date.now();
     await page.goto(`/calendar/${year}/08`);
-    await expect(page.locator("#offline-heading")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "You’re offline" })).toBeVisible();
     expect(Date.now() - started).toBeLessThan(2000);
+    // It is the server's notice saved with the shell, in the site's own chrome.
+    await expect(page.locator(".site-menu-panel")).toBeAttached();
+    await expect(page.getByRole("link", { name: "Go to today’s hours" })).toBeVisible();
     // A page it holds still opens offline.
     await page.goto(far);
-    await expect(page.locator("#offline-heading")).toHaveCount(0);
+    await expect(page.getByRole("heading", { level: 1, name: "You’re offline" })).toHaveCount(0);
   } finally { await context.close(); }
 });
 

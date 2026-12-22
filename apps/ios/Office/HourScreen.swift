@@ -37,15 +37,19 @@ struct Loaded<Value, Content: View>: View {
     let arrival: Arrival?
     let load: () throws -> Value
     let content: (Value) -> Content
+    /// What the page says if it cannot be composed, under `failureWords().title`: by default that
+    /// the page could not be put together; an hour says it of the hour.
+    let failed: String?
     @State private var shown: (place: String, value: Value)?
-    @State private var failure: String?
+    @State private var failure: Error?
     /// The first content coming into the light, as it is inserted.
     @State private var lighting = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     /// `key` names what is composed; `place`, the page it is (by default the same).
-    init(key: String, place: String? = nil, motion: Motion = .fade, arrival: Arrival? = nil, load: @escaping () throws -> Value, @ViewBuilder content: @escaping (Value) -> Content) {
+    init(key: String, place: String? = nil, motion: Motion = .fade, arrival: Arrival? = nil, failed: String? = nil, load: @escaping () throws -> Value, @ViewBuilder content: @escaping (Value) -> Content) {
         self.key = key
+        self.failed = failed
         self.place = place ?? key
         self.motion = motion
         self.arrival = arrival
@@ -58,7 +62,13 @@ struct Loaded<Value, Content: View>: View {
             if let shown {
                 content(shown.value).id(shown.place).transition(lighting ? AnyTransition.opacity.animation(Tempo.dimIn.animation) : transition)
             } else if let failure {
-                Message(text: failure)
+                // The engine's own words go to the log, never to the reader.
+                if failure is NoFeast {
+                    Failure(title: failureWords().feastMissing, message: "")
+                } else {
+                    let words = failureWords()
+                    Failure(title: words.title, message: failed ?? words.page)
+                }
             } else {
                 Preparing()
             }
@@ -95,7 +105,8 @@ struct Loaded<Value, Content: View>: View {
                 }
             case let .failure(e):
                 shown = nil
-                failure = "\(e)"
+                NSLog("Office: could not show %@: %@", key, "\(e)")
+                failure = e
             }
         }
     }
@@ -156,7 +167,7 @@ struct HourPage: View {
         let composition = "\(form) \(martyrology) \(chant)"
         // Another prayer form, or the Martyrology or Chant turned on or off, is the same page
         // composed again: the reader keeps their place and the sections they opened.
-        Loaded(key: "\(date.iso) \(hour) \(composition)", place: "\(date.iso) \(hour)", motion: model.motion(to: .hour(date, hour))) { () throws -> ComposedHour in
+        Loaded(key: "\(date.iso) \(hour) \(composition)", place: "\(date.iso) \(hour)", motion: model.motion(to: .hour(date, hour)), failed: failureWords().hour) { () throws -> ComposedHour in
             let view = try Office.core.get().compose(hour: hour, year: date.year, month: date.month, day: date.day, form: form, martyrology: martyrology, chant: chant)
             return ComposedHour(view: view, composition: composition)
         } content: { (composed: ComposedHour) in

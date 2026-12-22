@@ -49,6 +49,40 @@ pub fn typeset(s: &str) -> String {
     b
 }
 
+/// Words that read with the word after them, so a heading or a name never leaves one at a
+/// line's end: the articles ("Final Antiphon / of the Blessed Virgin Mary", not "…of the /
+/// Blessed…"), and a saint's "St" and "Ss". "Of" holds to one of them ([`keep_together`]).
+const BOUND_TO_NEXT: [&str; 5] = ["the", "a", "an", "st", "ss"];
+
+const MONTHS: [&str; 12] =
+    ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+/// A heading's or a name's breaks, for display: the space after each of [`BOUND_TO_NEXT`] (and
+/// after a month before its day) becomes a no-break space, so a balanced wrap breaks before the
+/// short word rather than after it. Every front sets names and headings through it; prayer text,
+/// which keeps its own breaks, never does.
+pub fn keep_together(s: &str) -> String {
+    if !s.contains(' ') {
+        return s.to_string();
+    }
+    let words: Vec<&str> = s.split(' ').collect();
+    let mut out = String::with_capacity(s.len() + 8);
+    for (i, word) in words.iter().enumerate() {
+        out.push_str(word);
+        let Some(next) = words.get(i + 1) else { break };
+        let bare = word.trim_start_matches(['(', '“', '‘', '"', '\'']).trim_end_matches('.');
+        let is = |w: &str, set: &[&str]| set.iter().any(|b| w.eq_ignore_ascii_case(b));
+        // "of" holds only to an article or a saint's title ("of the", "of St"): a lone "of" at a
+        // line's end reads well enough, and binding it would cost long names a line.
+        let bound = !next.is_empty()
+            && (is(bare, &BOUND_TO_NEXT)
+                || (bare.eq_ignore_ascii_case("of") && is(next.trim_start_matches('('), &BOUND_TO_NEXT))
+                || (MONTHS.contains(&bare) && next.starts_with(|c: char| c.is_ascii_digit())));
+        out.push(if bound { '\u{a0}' } else { ' ' });
+    }
+    out
+}
+
 fn starts_elision(rest: &str) -> bool {
     let end = rest.find(|c: char| !is_letter(c)).unwrap_or(rest.len());
     ELIDED_WORDS.contains(&rest[..end].to_lowercase().as_str())
@@ -122,4 +156,23 @@ pub fn soften_drop_cap_opening(s: &str) -> String {
         rest = &rest[end..];
     }
     if changed { out } else { s.to_string() }
+}
+
+#[cfg(test)]
+mod keep_together_tests {
+    use super::*;
+
+    #[test]
+    fn names_and_headings_keep_their_short_words_with_what_follows() {
+        let nb = |s: &str| s.replace('_', "\u{a0}");
+        assert_eq!(keep_together("Final Antiphon of the Blessed Virgin Mary"), nb("Final Antiphon of_the_Blessed Virgin Mary"));
+        assert_eq!(keep_together("Translation of St Raphael of Brooklyn"), nb("Translation of_St_Raphael of Brooklyn"));
+        assert_eq!(keep_together("Sunday within the Octave of Corpus Christi"), nb("Sunday within the_Octave of Corpus Christi"));
+        assert_eq!(keep_together("Everyone keeps it on March 21."), nb("Everyone keeps it on March_21."));
+        assert_eq!(keep_together("THE SONG OF THE BLESSED VIRGIN MARY"), nb("THE_SONG OF_THE_BLESSED VIRGIN MARY"));
+        // A word that only begins like one is left alone, and so is the last word.
+        assert_eq!(keep_together("Theophany Stephen of"), "Theophany Stephen of");
+        assert_eq!(keep_together("Lauds"), "Lauds");
+        assert_eq!(keep_together("Commemoration of All the Faithful Departed"), nb("Commemoration of All the_Faithful Departed"));
+    }
 }

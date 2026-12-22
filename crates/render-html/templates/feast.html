@@ -5,7 +5,7 @@
     <span class="feast-crown" aria-hidden="true"></span>
     {#- A trailing familiar name is set apart as home sets it: in italic, kept whole. #}
     {%- set na = name|alias_parts %}
-    {% if na[1] %}<h1 class="has-alias"><span class="feast-name">{{ na[0]|typeset }}</span> <span class="feast-alias">{{ na[1]|typeset }}</span></h1>{% else %}<h1>{{ name|typeset }}</h1>{% endif %}
+    {% if na[1] %}<h1 class="has-alias"><span class="feast-name">{{ na[0]|name }}</span> <span class="feast-alias">{{ na[1]|typeset }}</span></h1>{% else %}<h1>{{ name|name }}</h1>{% endif %}
     <p class="feast-titulus">{{ titulus }}</p>
     <p class="feast-rank">{% set parts = subtitle|split(" · ")|list %}{% for part in parts %}{% if not loop.first %}<span class="feast-rank-next"><span class="feast-point" aria-hidden="true"></span><span class="sr-only">, </span>{% endif %}{% set rg = part|rank_gloss %}{% if rg %}<span class="gloss-quiet" data-gloss-title="{{ rg.title }}" data-gloss="{{ rg.note }}">{{ part|typeset }}</span>{% else %}<span>{{ part|typeset }}</span>{% endif %}{% if not loop.first %}</span>{% endif %}{% endfor %}</p>
   </header>
@@ -14,7 +14,7 @@
     <div class="feast-standing{% if monastic_note %} is-monastic{% endif %}{% if next %} day-color-{{ next.color }}{% endif %}">
       {% if monastic_note %}
       <p class="feast-standing-label"><span class="gloss-quiet" data-gloss-title="{{ monastic_gloss.title }}" data-gloss="{{ monastic_gloss.note }}">{{ feast_words.monastic_heading }}</span></p>
-      {% if kept_by_all %}<p class="feast-everyone">{{ feast_words.everyone_keeps }} <a href="{{ kept_by_all.href|url }}">{{ kept_by_all.label|typeset }}</a> {{ kept_by_all_note }}</p>{% endif %}
+      {% if kept_by_all %}<p class="feast-everyone">{{ feast_words.everyone_keeps }} <a href="{{ kept_by_all.href|url }}">{{ kept_by_all.label|name }}</a> {{ kept_by_all_note }}</p>{% endif %}
       <p class="feast-standing-note">{{ monastic_note|typeset }}</p>
       {% endif %}
       {% if next %}

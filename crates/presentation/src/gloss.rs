@@ -46,8 +46,8 @@ impl Gloss {
 
 /// Longest first, so "entirely in secret" and "out of Choir" are never read as shorter terms inside them.
 const GLOSSES: &[Gloss] = &[
-    Gloss::plain("entirely in secret", "Entirely in secret", "The whole prayer, shown in grey, is said silently."),
-    Gloss::plain("secretly throughout", "Secretly throughout", "The whole prayer, shown in grey, is said silently."),
+    Gloss::plain("entirely in secret", "Entirely in secret", "The whole prayer, shown in gray, is said silently."),
+    Gloss::plain("secretly throughout", "Secretly throughout", "The whole prayer, shown in gray, is said silently."),
     Gloss::plain(
         "under the rite of a double",
         "Rite of a Double",
@@ -60,7 +60,7 @@ const GLOSSES: &[Gloss] = &[
         "The daily reading of the saints and martyrs commemorated on the coming day. You can turn it on in Settings.",
     ),
     Gloss::plain("in choir", "In Choir", "Prayed together in church or community, rather than privately."),
-    Gloss::plain("secretly", "Secretly", "Only the first words are said aloud. The rest of the prayer, shown in grey, is said silently."),
+    Gloss::plain("secretly", "Secretly", "Only the first words are said aloud. The rest of the prayer, shown in gray, is said silently."),
 ];
 
 /// Quiet structural glosses inside an hour: tappable without an underline at rest, so repeating
@@ -130,7 +130,7 @@ pub const CANTICLE_ANTIPHON_GLOSS: Gloss = Gloss::plain(
 );
 
 pub const VERSICLE_GLOSS: Gloss =
-    Gloss::plain("Versicle", "Versicle", "A short verse (℣.) paired with a response (℟.). When praying alone, say both.");
+    Gloss::plain("Versicle", "Versicle", "A short verse (℣.) paired with a response (℟.). When praying privately, say both.");
 
 pub const COMMEMORATION_OF_CROSS_GLOSS: Gloss = Gloss::plain(
     "Commemoration of the Cross",
@@ -141,7 +141,7 @@ pub const COMMEMORATION_OF_CROSS_GLOSS: Gloss = Gloss::plain(
 pub const POSTURE_GLOSS: Gloss = Gloss::plain(
     "Posture cue",
     "Posture cue",
-    "Choir directions (Sit., Stand., Bow., Kneel.) for praying in community; optional when praying alone.",
+    "Choir directions (Sit., Stand., Bow., Kneel.) for praying in community; optional when praying privately.",
 );
 
 pub const INVITATORY_HEADING_GLOSS: Gloss = Gloss::plain(
@@ -235,7 +235,7 @@ pub const ORDO_COMMEMORATION_GLOSS: Gloss = Gloss::plain(
 pub const FIRST_VESPERS_GLOSS: Gloss = Gloss::plain(
     "I Vespers",
     "First Vespers",
-    "Major feasts begin at Vespers the evening before. This evening’s Vespers already belongs to tomorrow’s feast.",
+    "Sundays and major feasts begin at Vespers the evening before. This evening’s Vespers already belongs to tomorrow.",
 );
 
 pub const SECOND_VESPERS_GLOSS: Gloss =
@@ -343,20 +343,18 @@ pub const MARIAN_SALVE_GLOSS: Gloss = Gloss::plain(
 /// The seven Great “O” Antiphons of Advent, sung at Vespers from 17 to 23 December.
 /// Each reveals the Latin invocation behind the English opening; at O Emmanuel (23 December),
 /// the note sets the seven titles in reverse order to reveal the *Ero cras* acrostic.
-pub const GREAT_O_SAPIENTIA_GLOSS: Gloss = Gloss::plain("O", "O Sapientia", "“O Wisdom” — the first of Advent’s seven Great Antiphons.");
+pub const GREAT_O_SAPIENTIA_GLOSS: Gloss = Gloss::plain("O", "O Sapientia", "“O Wisdom”—the first of Advent’s seven Great Antiphons.");
 
-pub const GREAT_O_ADONAI_GLOSS: Gloss = Gloss::plain("O", "O Adonai", "“O Lord” — the second of Advent’s seven Great Antiphons.");
+pub const GREAT_O_ADONAI_GLOSS: Gloss = Gloss::plain("O", "O Adonai", "“O Lord”—the second of Advent’s seven Great Antiphons.");
 
-pub const GREAT_O_RADIX_GLOSS: Gloss =
-    Gloss::plain("O", "O Radix Jesse", "“O Root of Jesse” — the third of Advent’s seven Great Antiphons.");
+pub const GREAT_O_RADIX_GLOSS: Gloss = Gloss::plain("O", "O Radix Jesse", "“O Root of Jesse”—the third of Advent’s seven Great Antiphons.");
 
 pub const GREAT_O_CLAVIS_GLOSS: Gloss =
-    Gloss::plain("O", "O Clavis David", "“O Key of David” — the fourth of Advent’s seven Great Antiphons.");
+    Gloss::plain("O", "O Clavis David", "“O Key of David”—the fourth of Advent’s seven Great Antiphons.");
 
-pub const GREAT_O_ORIENS_GLOSS: Gloss = Gloss::plain("O", "O Oriens", "“O Day-spring” — the fifth of Advent’s seven Great Antiphons.");
+pub const GREAT_O_ORIENS_GLOSS: Gloss = Gloss::plain("O", "O Oriens", "“O Day-spring”—the fifth of Advent’s seven Great Antiphons.");
 
-pub const GREAT_O_REX_GLOSS: Gloss =
-    Gloss::plain("O", "O Rex Gentium", "“O King of Nations” — the sixth of Advent’s seven Great Antiphons.");
+pub const GREAT_O_REX_GLOSS: Gloss = Gloss::plain("O", "O Rex Gentium", "“O King of Nations”—the sixth of Advent’s seven Great Antiphons.");
 
 pub const GREAT_O_EMMANUEL_GLOSS: Gloss = Gloss {
     term: "O",
@@ -451,9 +449,11 @@ pub fn vespers_note_gloss(note: &str) -> Option<&'static Gloss> {
     }
 }
 
-/// Returns a quiet gloss for a liturgical season label, as `season_label` names it.
+/// Returns a quiet gloss for a liturgical season label, as `season_label` names it, or for the
+/// "First Vespers" an hour's header sets where the season stands (`crate::hour_heading`).
 pub fn season_gloss(label: &str) -> Option<&'static Gloss> {
     match label.trim() {
+        crate::FIRST_VESPERS => Some(&FIRST_VESPERS_GLOSS),
         "Advent" => Some(&ADVENT_GLOSS),
         "Christmastide" => Some(&CHRISTMASTIDE_GLOSS),
         "Epiphanytide" => Some(&EPIPHANYTIDE_GLOSS),
@@ -467,7 +467,9 @@ pub fn season_gloss(label: &str) -> Option<&'static Gloss> {
 
 /// Returns a quiet gloss for a plain day name without a feast page ("Feria", "Advent feria", "Vigil of …").
 pub fn day_name_gloss(name: &str) -> Option<&'static Gloss> {
-    let name = name.trim();
+    // A name as the fronts set it keeps its short words with no-break spaces.
+    let name = name.trim().replace('\u{a0}', " ");
+    let name = name.as_str();
     if name == "Feria" || name.ends_with(" feria") {
         Some(&FERIA_GLOSS)
     } else if name.starts_with("Vigil of ") {
@@ -616,8 +618,8 @@ pub const READING_KEY_ITEMS: &[ReadingKeyItem] = &[
         text: "Antiphon: a short verse framing a psalm or canticle. Tap it, a psalm’s number in parentheses or a heading like Chapter for a note.",
     },
     ReadingKeyItem {
-        mark: "Grey type",
-        spoken: "Grey type",
+        mark: "Gray type",
+        spoken: "Gray type",
         style: ReadingKeyStyle::Unsaid,
         text: "Said silently, or opening words already spoken in the antiphon.",
     },

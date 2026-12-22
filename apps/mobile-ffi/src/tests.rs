@@ -94,7 +94,8 @@ fn the_little_hours_show_posture_cues_when_a_priest_or_deacon_leads() {
 #[test]
 fn the_martyrology_setting_reads_tomorrows_entry_at_prime() {
     let core = OfficeCore::new().unwrap();
-    let text = |v: &HourView| format!("{:?}", v.sections);
+    // Debug escapes the no-break spaces a heading keeps (corpus::typography::keep_together).
+    let text = |v: &HourView| format!("{:?}", v.sections).replace("\\u{a0}", " ");
     let off = core.compose("prime".into(), 2026, 9, 7, "private".into(), false, false).unwrap();
     let on = core.compose("prime".into(), 2026, 9, 7, "private".into(), true, false).unwrap();
     assert_eq!((off.martyrology, on.martyrology), (Some(false), Some(true)));
@@ -303,11 +304,12 @@ fn home_sets_the_days_versicle_on_a_plain_day() {
 fn home_parts_a_feast_from_its_familiar_name() {
     let core = OfficeCore::new().unwrap();
     let corpus = core.home(civil(2026, 6, 11), civil(2026, 6, 11), 9).unwrap();
+    // Its short words kept with what follows (corpus::typography::keep_together).
     assert_eq!(
         (corpus.feast_name.as_str(), corpus.feast_alias.as_str()),
-        ("The Feast of the Most Holy Body of Christ", "(Corpus Christi)")
+        ("The\u{a0}Feast of\u{a0}the\u{a0}Most Holy Body of Christ", "(Corpus Christi)")
     );
-    assert_eq!(corpus.feast, "The Feast of the Most Holy Body of Christ (Corpus Christi)");
+    assert_eq!(corpus.feast, "The\u{a0}Feast of\u{a0}the\u{a0}Most Holy Body of Christ (Corpus Christi)");
     let placidus = core.home(civil(2026, 10, 5), civil(2026, 10, 5), 9).unwrap();
     assert_eq!((placidus.feast_name.as_str(), placidus.feast_alias.as_str()), (placidus.feast.as_str(), ""));
 }
@@ -319,7 +321,7 @@ fn the_ordo_month_matches_the_web_rows() {
     assert_eq!((march.name.as_str(), march.days.len()), ("March", 31));
     let first = &march.days[0];
     assert_eq!((first.feast.as_str(), first.rank.as_str(), first.weekday.as_str()), ("I Sunday in Lent", "1cl", "Sun"));
-    assert_eq!(first.commemorations, ["St David of Wales, Bishop & Confessor"]);
+    assert_eq!(first.commemorations, ["St\u{a0}David of Wales, Bishop & Confessor"]);
     assert_eq!(first.benedictus_antiphon, "Then was Jesus");
     assert!(first.lauds_suffrage);
     assert_eq!(first.vespers_note, "II Vespers of preceding");
