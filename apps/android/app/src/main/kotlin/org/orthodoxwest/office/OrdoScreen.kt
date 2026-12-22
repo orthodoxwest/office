@@ -355,7 +355,7 @@ private fun OrdoHeader(
             GlossMark(ORDO_GLOSSES.ordo, "$year Ordo", Modifier.padding(top = 2.dp), isHeading = true, reaches = false) {
                 Text(
                     "$year Ordo",
-                    style = Type.body.copy(fontSize = if (wide) 34.4.sp else 28.sp, lineHeight = if (wide) 39.6.sp else 34.sp, color = p.text, fontFeatureSettings = "lnum"),
+                    style = Type.body.copy(fontSize = if (wide) 34.4.sp else 28.sp, lineHeight = if (wide) 39.6.sp else 34.sp, color = p.text, fontFeatureSettings = "onum"),
                 )
             }
             // The frontispiece reads as the printed ordo's title page.
@@ -372,7 +372,8 @@ private fun OrdoHeader(
     }
     val yearNav: @Composable (Modifier) -> Unit = { m ->
         Row(m.height(IntrinsicSize.Min).heightIn(min = 44.dp), verticalAlignment = Alignment.CenterVertically) {
-            val nav = Type.body.copy(fontSize = 12.8.sp, lineHeight = 20.5.sp, color = p.accent, fontFeatureSettings = "lnum")
+            // Old-style, as the web's `.year-nav a` and the title.
+            val nav = Type.body.copy(fontSize = 12.8.sp, lineHeight = 20.5.sp, color = p.accent, fontFeatureSettings = "onum")
             val cell = if (wide) Modifier else Modifier.weight(1f)
             // The years stop where the date picker's do (PICKER_YEARS), as the web's.
             if (year - 1 in PICKER_YEARS) {
