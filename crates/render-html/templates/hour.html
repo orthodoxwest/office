@@ -146,6 +146,9 @@
     {%- macro leader_section_html(section) %}{% if section.martyrology_html %}<div data-martyrology-variant="off">{{ section.html|safe }}</div><div data-martyrology-variant="on">{{ section.martyrology_html|safe }}</div>{% else %}{{ section.html|safe }}{% endif %}{% endmacro %}
     {% for section in leader_sections %}
       {% if section.collapsible %}
+      {#- Heading navigation reaches the session prayers too: a summary is no
+           heading, and a heading inside one is flattened by VoiceOver. #}
+      <h2 class="sr-only session-prayers-heading">{{ section.label }}</h2>
       <details class="session-prayers" data-prayers="{{ hour_name }}/{{ section.label }}"{% if prayers_open %} open{% endif %}>
         <summary>{{ section.label }}</summary>
         <div class="session-prayers-content">{{ leader_section_html(section) }}</div>

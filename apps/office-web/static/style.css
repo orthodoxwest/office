@@ -2997,6 +2997,12 @@ body.season-passiontide .hour-end-mark::after {
   margin-top: var(--space-section);
 }
 
+/* Its heading for heading navigation is the screen reader's alone, and
+   takes no part in the rhythm: the hour's first section stays at its top. */
+.elements > .session-prayers-heading:first-child + .session-prayers {
+  margin-top: 0;
+}
+
 .elements > .session-prayers[open] > summary {
   margin-bottom: var(--space-bind);
 }

@@ -2197,3 +2197,13 @@ test("an hour lets the screen sleep once its end has been left in sight", async 
   await page.mouse.wheel(0, -200);
   await expect.poll(() => page.evaluate(() => window.__wake.held)).toBe(1);
 });
+
+// Heading navigation reaches the prayers before and after the Office, whose
+// labels are disclosures, without moving the hour's first line.
+test("the session prayers stand in the hour's heading outline", async ({ page }) => {
+  await openDatedPage(page, "/lauds/2026-12-22");
+  const headings = await page.getByRole("heading", { level: 2 }).allTextContents();
+  expect(headings[0]).toBe("Prayers Before the Office");
+  expect(headings.at(-1)).toBe("Prayers After the Office");
+  await expect(page.locator(".elements > .session-prayers").first()).toHaveCSS("margin-top", "0px");
+});
