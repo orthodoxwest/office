@@ -156,7 +156,7 @@
   {% for m in months %}
   <section class="month" id="{{ m.slug }}">
     {# The heading is sticky, so its jump link stays reachable all year. #}
-    <h2 aria-label="{{ m.name }}">{{ m.name }}<a class="month-top" href="#calendar-top" title="Back to the top of the year"><span aria-hidden="true">&uarr;</span><span class="sr-only">Back to the top of the year</span></a></h2>
+    <h2 aria-label="{{ m.name }}">{{ m.name }}{% set top = "Back to the top of the year" if view == "all" else "Back to the top" %}<a class="month-top" href="#calendar-top" title="{{ top }}"><span aria-hidden="true">&uarr;</span><span class="sr-only">{{ top }}</span></a></h2>
     <table class="month-table">
       <caption class="sr-only">{{ m.name }} {{ year }} ordo with feast, penitential observances, liturgical color, and rank.</caption>
       <thead>
