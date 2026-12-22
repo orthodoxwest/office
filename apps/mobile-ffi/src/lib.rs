@@ -1505,7 +1505,7 @@ pub fn about() -> AboutView {
             AboutBlock::Verse { text, cite } => AboutBlockView { text: text.into(), cite: cite.into(), ..block("verse") },
             AboutBlock::Intro(text) => AboutBlockView { text: text.into(), ..block("intro") },
             AboutBlock::Heading(text) => AboutBlockView { text: text.into(), ..block("heading") },
-            AboutBlock::Paragraph(text) => paragraph(text),
+            AboutBlock::Paragraph(text) | AboutBlock::Fronted { apps: text, .. } => paragraph(text),
             // The apps' word on the other front is the website, set as any paragraph.
             AboutBlock::Elsewhere => paragraph(ABOUT_ON_THE_WEB),
             AboutBlock::Hours => block("hours"),

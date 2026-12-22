@@ -39,6 +39,9 @@ pub enum AboutBlock {
     /// native apps and their stores ([`crate::stores::ABOUT_APPS`]), and the apps name the
     /// website ([`ABOUT_ON_THE_WEB`]), for those who found one and not the other.
     Elsewhere,
+    /// A paragraph each front words for itself, which may carry links: `web` on the website,
+    /// `apps` in the native apps (what is kept for a reader without a connection differs).
+    Fronted { web: &'static str, apps: &'static str },
     /// Home's invitation to pray the hour it is now ([`crate::invitation`]): the same tablet,
     /// words and link as home's, still, as the page's last word before its tailpiece.
     Invitation,
@@ -337,18 +340,23 @@ pub const ABOUT: &[AboutBlock] = &[
     ),
     AboutBlock::OrdoRibbon,
     AboutBlock::Heading("This app"),
+    AboutBlock::Fronted {
+        web: "The psalms follow Coverdale’s translation as printed in the 1662 Book of Common Prayer \
+              (not the 1928 revision), and the texts are checked against the printed Western Rite books. \
+              You can set up [Reminders](/reminders) for the hours you pray, and in Settings (the Menu, on \
+              a phone) choose the Nave or Apse theme, the text size, the Martyrology at Prime, and chant \
+              notation where available. The pages you have opened lately and the next two weeks of hours \
+              stay on this device, to pray without a connection.",
+        apps: "The psalms follow Coverdale’s translation as printed in the 1662 Book of Common Prayer \
+               (not the 1928 revision), and the texts are checked against the printed Western Rite books. \
+               You can set up [Reminders](/reminders) for the hours you pray, and in Settings (the Menu, on \
+               a phone) choose the Nave or Apse theme, the text size, the Martyrology at Prime, and chant \
+               notation where available. Every hour of every day is in the app, to pray without a connection.",
+    },
     AboutBlock::Paragraph(
-        "The psalms follow Coverdale’s translation as printed in the 1662 Book of Common Prayer (not \
-         the 1928 revision), and the texts are checked against the printed Western Rite books. You \
-         can set up [Reminders](/reminders) for the hours you pray, or open Settings (under Menu on \
-         a phone) to switch between the Nave and Apse themes, adjust text \
-         size, include the Martyrology at Prime, or display chant notation where available. The mobile \
-         apps work without a connection.",
-    ),
-    AboutBlock::Paragraph(
-        "Your preferences stay on your device—there are no accounts, no third-party trackers, and \
-         no ads (see [Privacy](/privacy)). If you spot a typo or a rubrical error, please report it on the \
-         [issue tracker](https://github.com/orthodoxwest/office/issues/new).",
+        "Your preferences stay on your device—there are no accounts, no advertising, and no \
+         third-party trackers (see [Privacy](/privacy)). If you spot a typo or a mistake in the order \
+         of an hour, please [report a problem](https://github.com/orthodoxwest/office/issues/new).",
     ),
     AboutBlock::Elsewhere,
     AboutBlock::Invitation,

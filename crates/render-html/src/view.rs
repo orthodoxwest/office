@@ -683,7 +683,7 @@ impl AboutData {
                     }
                 }
                 AboutBlock::Hours => {}
-                AboutBlock::Paragraph(text) => {
+                AboutBlock::Paragraph(text) | AboutBlock::Fronted { web: text, .. } => {
                     let html = about_runs(text)
                         .into_iter()
                         .map(|run| match run {
