@@ -56,7 +56,9 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -111,7 +113,10 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -390,6 +395,9 @@ fun Modifier.disclosed(open: Boolean): Modifier = this.semantics { stateDescript
 @Composable
 fun Caret(open: Boolean, ink: Color, lighter: Boolean = true) = Caret(open, ink, lighter, 5.5f, 5.5f, 4.5f)
 
+/** The small caret's room in a line of text (see [Disclosure]): its 5.5sp gap and width, its 4.5sp height. */
+private val CaretRoom = Placeholder(11.sp, 4.5.sp, PlaceholderVerticalAlign.TextCenter)
+
 /**
  * The caret beside a section heading that opens (the web's `.session-prayers summary::after`): the
  * glyph at 0.75em of the 19.2px heading, 0.35em from it, rather than the small label's.
@@ -483,10 +491,19 @@ fun SiteHeader(onHome: () -> Unit, menuOpen: Boolean, onMenu: () -> Unit, nav: S
         Row(
             // The web's nav shell: held to 68rem, so the whole list fits on one line.
             Modifier.fillMaxWidth().wrapContentWidth().widthIn(max = if (wide) 1088.dp else Dp.Infinity).fillMaxWidth()
-                .padding(start = Gutter, end = Gutter, top = 6.4.dp, bottom = 5.6.dp).heightIn(min = 44.dp),
+                // On a phone the beam is laid in the header's 5.6dp foot, as the web paints it inside
+                // the padding, so the header is the web's 56dp whole and the beam's top stands at 52.
+                .padding(start = Gutter, end = Gutter, top = 6.4.dp, bottom = if (wide) 5.6.dp else 0.6.dp).heightIn(min = 44.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(Modifier.crownInk().tap(label = "Daily Office, home", onClick = onHome).padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            // The menu (or the wide header's links) keeps its whole width and the brand takes what
+            // is left, breaking between its words before it would push MENU onto two lines or cut
+            // its caret: at Android's largest font sizes on a narrow phone it cannot have one line.
+            Row(
+                Modifier.weight(1f, fill = false).crownInk().tap(label = "Daily Office, home", onClick = onHome).padding(vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 // The brand's mark, 18dp: the roundel that ends every hour. Centred on the
                 // row it sits on the text box's middle, 0.21em above the baseline (0.71em
                 // ascent, 0.29em descent); the capitals' middle is 0.325em above it. Raised by
@@ -494,14 +511,13 @@ fun SiteHeader(onHome: () -> Unit, menuOpen: Boolean, onMenu: () -> Unit, nav: S
                 ConsecrationCross(Modifier.offset(y = -(14.4f * 0.115f).dp).size(18.dp))
                 // A word space follows the mark's margin on a wide screen; the phone's brand is a
                 // flex box, whose words drop the space they begin with.
-                Text(if (LocalWide.current) " DAILY OFFICE" else "DAILY OFFICE", Modifier.padding(start = 6.08.dp), style = Type.brand.copy(color = p.text))
+                Text(if (LocalWide.current) " DAILY OFFICE" else "DAILY OFFICE", Modifier.weight(1f, fill = false).padding(start = 6.08.dp), style = Type.brand.copy(color = p.text))
             }
-            Spacer(Modifier.weight(1f))
             if (wide) {
                 InlineNav(nav, modifier = Modifier.crownInk())
             } else {
                 Row(Modifier.crownInk().tap(label = "Menu", onClick = onMenu).disclosed(menuOpen).padding(start = 12.8.dp, end = 3.2.dp).heightIn(min = 44.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text("MENU", style = Type.menu.copy(color = p.accent))
+                    Text("MENU", style = Type.menu.copy(color = p.accent), softWrap = false, maxLines = 1)
                     Caret(menuOpen, p.accent)
                 }
             }
@@ -811,15 +827,22 @@ fun Disclosure(
     val ink = if (open) p.accent else (style?.color?.takeIf { it.isSpecified } ?: p.muted)
     val cased = { s: String -> if (upper) s.uppercase() else s }
     Row(modifier.heightIn(min = 44.dp).tap(onClick = onToggle).disclosed(open).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        // The caret is set in the line, joined to the last word: when the reader's font size leaves
+        // the words no line of their own they break between label and value, and the caret goes
+        // with the value rather than being cut or left at the edge.
+        val words = cased(label) + (value?.let { " " + cased(it) } ?: "")
         Text(
             buildAnnotatedString {
                 append(cased(label))
                 if (value != null) withStyle(SpanStyle(color = p.text)) { append(" " + cased(value)) }
+                append("\u2060")
+                appendInlineContent("caret")
             },
+            // Heard as its words alone: the caret is drawn, and the row says expanded or collapsed.
+            Modifier.clearAndSetSemantics { text = AnnotatedString(words) },
             style = (style ?: Type.control).copy(color = ink),
-            softWrap = style == null,
+            inlineContent = mapOf("caret" to InlineTextContent(CaretRoom) { Caret(open, ink) }),
         )
-        Caret(open, ink)
     }
 }
 

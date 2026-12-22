@@ -181,6 +181,59 @@ class AccessibilityTest {
         compose.onRoot().captureRoboImage("build/screenshots/font-200-compline.png")
     }
 
+    /**
+     * The largest font on the commonest Android width and on a small phone: the header keeps MENU
+     * and its caret whole, Prayer form wraps rather than clipping, and the date line drops its dot
+     * when the season goes under the date.
+     */
+    @Test
+    @Config(fontScale = 2.0f, qualifiers = "w360dp-h1600dp-xxhdpi")
+    fun largestFontHourOnANarrowPhone() {
+        show(Page.Hour(lent, "lauds"))
+        compose.onRoot().captureRoboImage("build/screenshots/font-200-lauds-360.png")
+        assertWhole("MENU", 360)
+        assertInside("Prayer form: Private", 360)
+    }
+
+    @Test
+    @Config(fontScale = 2.0f, qualifiers = "w320dp-h1600dp-xxhdpi")
+    fun largestFontHourOnASmallPhone() {
+        show(Page.Hour(lent, "lauds"))
+        compose.onRoot().captureRoboImage("build/screenshots/font-200-lauds-320.png")
+        assertWhole("MENU", 320)
+        assertInside("Prayer form: Private", 320)
+    }
+
+    /** The ordo's month strip and tools at the largest font: no month name broken, the tools wrapped apart. */
+    @Test
+    @Config(fontScale = 2.0f, qualifiers = "w360dp-h1600dp-xxhdpi")
+    fun largestFontOrdo() {
+        show(Page.Ordo(2026, 3))
+        compose.onRoot().captureRoboImage("build/screenshots/font-200-ordo-360.png")
+        listOf("JAN", "MAR", "AUG", "NOV").forEach { assertOneLine(it) }
+    }
+
+    /** A text set whole on the screen: inside its width, on one line, its layout not cut short. */
+    private fun assertWhole(text: String, width: Int) {
+        assertInside(text, width)
+        assertOneLine(text)
+    }
+
+    private fun assertInside(text: String, width: Int) {
+        val node = compose.onNodeWithText(text, useUnmergedTree = true).fetchSemanticsNode()
+        val d = app.resources.displayMetrics.density
+        assertTrue("$text runs off the screen", node.boundsInRoot.right / d <= width + 0.5f)
+    }
+
+    private fun assertOneLine(text: String) {
+        val node = compose.onNodeWithText(text, useUnmergedTree = true).fetchSemanticsNode()
+        val layout = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
+        node.config[SemanticsActions.GetTextLayoutResult].action?.invoke(layout)
+        val l = layout.single()
+        val needs = l.multiParagraph.intrinsics.maxIntrinsicWidth
+        assertTrue("$text breaks or is cut: ${l.lineCount} lines, $needs px in ${node.size.width}", l.lineCount == 1 && needs <= node.size.width + 1)
+    }
+
     @Test
     @Config(fontScale = 2.0f, qualifiers = "w390dp-h2400dp-xxhdpi")
     fun largestFontHome() {

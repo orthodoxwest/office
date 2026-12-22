@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.Build
 import android.view.RoundedCorner
 import android.view.View
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
 import androidx.annotation.RequiresApi
 import androidx.compose.animation.core.Animatable
@@ -54,6 +55,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -253,8 +255,14 @@ fun HourScreen(
             contentPadding = PaddingValues(top = insets.calculateTopPadding(), bottom = insets.calculateBottomPadding()),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            item(key = "band") { Box(Modifier.fillMaxWidth().height(3.dp).background(bandColor(view.color, p))) }
-            item(key = "chrome") { chrome() }
+            // The day's colour band lies across the header's top, as the web's fixed `.color-band`
+            // does at the page's top, rather than above it; it scrolls away with the header.
+            item(key = "chrome") {
+                Box {
+                    chrome()
+                    Box(Modifier.fillMaxWidth().height(3.dp).background(bandColor(view.color, p)))
+                }
+            }
             item(key = "title") { Box(Modifier.padding(horizontal = inset)) { HourTitle(view, date, today, form, onDate, onForm, onFeast, onAbout) } }
             // Each block's space depends on the one before it, across sections.
             var prev: BlockView? = null
@@ -302,7 +310,8 @@ fun HourScreen(
                         afterClosed -> minOf(block.space.of(line), Space.GROUP.of(line))
                         // An open section's label holds the space below itself.
                         afterOpen -> 0.dp
-                        else -> (if (heading) Space.BIND else Space.NONE).of(line)
+                        // The hour's first block stands at the top of the office, under the title's gap.
+                        else -> 0.dp
                     }
                     // A small painted cross before each of the office's parts after the first, as the
                     // web's `.elements > .section-heading`: a section's heading, or a heading standing
@@ -375,7 +384,7 @@ private fun Modifier.firstClassFrame(on: Boolean, state: LazyListState, lining: 
         val top = when {
             title != null -> y(title)
             // The title has scrolled past: the frame runs in from the top of the screen.
-            items.first().key.let { it != "band" && it != "chrome" } -> 0f
+            items.first().key != "chrome" -> 0f
             else -> return@drawBehind
         }
         val epilogue = items.firstOrNull { it.key == "epilogue" }
@@ -401,8 +410,8 @@ private val FrameInset = 12.dp
 /** The width from which a first-class frame stands clear of the measure: room for 40dp outside the text each side. */
 private val FrameClear = Measure + 80.dp
 
-/** The items above the office: the colour band, the header and the title. */
-private const val BEFORE_OFFICE = 3
+/** The items above the office: the header (the colour band across its top) and the title. */
+private const val BEFORE_OFFICE = 2
 
 /**
  * The gold hairline across the top, as the web's `.hour-scroll-progress`: how far through the
@@ -513,6 +522,13 @@ private fun HourTitle(
     var picking by remember { mutableStateOf(false) }
     var choosing by remember { mutableStateOf(false) }
     var reading by remember { mutableStateOf(false) }
+    // Back first folds an open date picker, Prayer form or How to read, as home's Back closes its
+    // calendar; only then does it leave the hour.
+    BackHandler(enabled = picking || choosing || reading) {
+        picking = false
+        choosing = false
+        reading = false
+    }
     // What a screen reader hears when the form changes (the web's `#leader-status`).
     var status by remember { mutableStateOf("") }
     // Once said, the words are taken down, so a later swipe does not find them lingering.
@@ -553,23 +569,27 @@ private fun HourTitle(
         // the accent while the picker is open, and a screen reader hears a button that changes
         // the date. The season and the day's name are read after it, as the web reads them.
         Column(Modifier.padding(top = 2.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            // Each part whole; at the reader's largest sizes the season goes under the date.
+            // Each part whole; at the reader's largest sizes the season goes under the date, and
+            // the dot between them is dropped rather than left at a line's end.
             val parts = listOf(view.dateLabel, view.seasonLabel).filter { it.isNotEmpty() }
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(3.6.dp, Alignment.CenterHorizontally)) {
+            MetaLine {
                 parts.forEachIndexed { j, part ->
-                    val text = if (j < parts.lastIndex) "$part\u00A0·" else part
-                    if (part == view.dateLabel && j == 0) {
-                        Text(
-                            text,
-                            Modifier.tap(label = part, action = "change date") { picking = !picking; choosing = false; reading = false }.disclosed(picking),
-                            style = Type.meta.copy(color = if (picking) p.accent else p.muted, textAlign = TextAlign.Center),
-                        )
-                    } else {
-                        val sg = seasonGloss(part)
-                        if (sg != null) {
-                            GlossMark(sg, part, reaches = false) { Text(text, style = Type.meta.copy(color = p.muted, textAlign = TextAlign.Center)) }
+                    if (j > 0) Text("\u00A0·", Modifier.clearAndSetSemantics {}, style = Type.meta.copy(color = p.muted))
+                    // One box to a part, as MetaLine lays out three children (a gloss's note is a sibling node).
+                    Box {
+                        if (part == view.dateLabel && j == 0) {
+                            Text(
+                                part,
+                                Modifier.tap(label = part, action = "change date") { picking = !picking; choosing = false; reading = false }.disclosed(picking),
+                                style = Type.meta.copy(color = if (picking) p.accent else p.muted, textAlign = TextAlign.Center),
+                            )
                         } else {
-                            Text(text, Modifier.semantics { contentDescription = part }, style = Type.meta.copy(color = p.muted, textAlign = TextAlign.Center))
+                            val sg = seasonGloss(part)
+                            if (sg != null) {
+                                GlossMark(sg, part, reaches = false) { Text(part, style = Type.meta.copy(color = p.muted, textAlign = TextAlign.Center)) }
+                            } else {
+                                Text(part, Modifier.semantics { contentDescription = part }, style = Type.meta.copy(color = p.muted, textAlign = TextAlign.Center))
+                            }
                         }
                     }
                 }
@@ -601,8 +621,8 @@ private fun HourTitle(
             Modifier.padding(top = 4.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
         ) {
-            Disclosure("Prayer form:", choosing, { choosing = !choosing; picking = false; reading = false }, value = PRAYER_FORMS.first { it.first == form }.second, style = Type.smallCapsControl, upper = false)
-            Disclosure(key.label, reading, { reading = !reading; choosing = false; picking = false }, style = Type.smallCapsControl, upper = false)
+            Disclosure("Prayer form:", choosing, { choosing = !choosing; picking = false; reading = false }, value = PRAYER_FORMS.first { it.first == form }.second, style = Type.smallCapsControl.copy(textAlign = TextAlign.Center), upper = false)
+            Disclosure(key.label, reading, { reading = !reading; choosing = false; picking = false }, style = Type.smallCapsControl.copy(textAlign = TextAlign.Center), upper = false)
         }
         // Previous · Next keep to the edges up to 540dp, and gather in the middle above it; the header's
         // Go to today stands above, so the picker does not offer Today again.
@@ -617,6 +637,45 @@ private fun HourTitle(
         Unfold(reading) { ReadingKeyPanel(key) { reading = false; onAbout() } }
         Spacer(Modifier.fillMaxWidth().height(7.2.dp).semantics { liveRegion = LiveRegionMode.Polite; if (status.isNotEmpty()) contentDescription = status })
         Hairline(p.lining.copy(alpha = 0.3f))
+        // The office stands clear of the rule, as the web's: the header's 0.6rem margin and the
+        // page grid's 1.25rem gap before `.elements`.
+        Spacer(Modifier.height(29.6.dp))
+    }
+}
+
+/**
+ * The hour's date line: its parts (the date, then a dot and the season) on one centred line when
+ * they fit, the dot tied to the date by a no-break space and a word space after it; else each part
+ * centred on its own line, without the dot, which would be stranded at a line's end (the web's
+ * `.hour-meta-line`).
+ */
+@Composable
+private fun MetaLine(content: @Composable () -> Unit) {
+    val gap = 3.6.dp
+    Layout(content) { items, constraints ->
+        val loose = constraints.copy(minWidth = 0, minHeight = 0)
+        val placeables = items.map { it.measure(loose) }
+        if (placeables.size < 3) {
+            val only = placeables.firstOrNull()
+            return@Layout layout(only?.width ?: 0, only?.height ?: 0) { only?.place(0, 0) }
+        }
+        val (first, dot, second) = placeables
+        val space = gap.roundToPx()
+        val together = first.width + dot.width + space + second.width
+        if (together <= constraints.maxWidth) {
+            val height = maxOf(first.height, dot.height, second.height)
+            layout(together, height) {
+                first.place(0, 0)
+                dot.place(first.width, 0)
+                second.place(first.width + dot.width + space, 0)
+            }
+        } else {
+            val width = minOf(maxOf(first.width, second.width), constraints.maxWidth)
+            layout(width, first.height + second.height) {
+                first.place((width - first.width) / 2, 0)
+                second.place((width - second.width) / 2, first.height)
+            }
+        }
     }
 }
 
@@ -816,7 +875,6 @@ internal class HourRows(val sections: List<HourSection>, isOpen: (String, String
     var total = 0.0
         private set
     val keys = buildList {
-        add("band")
         add("chrome")
         add("title")
         sections.forEach { section ->

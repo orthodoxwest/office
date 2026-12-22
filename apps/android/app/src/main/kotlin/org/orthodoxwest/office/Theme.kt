@@ -256,11 +256,13 @@ object Type {
     // A commemoration's name, in mixed case under its small-caps kicker, as the web's `.commemoration-name`.
     val commemorationName = face(19.2f, 25.92f).copy(letterSpacing = 0.29.sp, textAlign = TextAlign.Center)
     val itemLabel = face(20f, 27f).copy(fontFeatureSettings = "$ALL_SMALL_CAPS, lnum", letterSpacing = 1.4.sp, textAlign = TextAlign.Center)
-    val reference = face(17f, 23.8f).copy(textAlign = TextAlign.Center)
-    val verseNumber = face(15.6f, 25.74f).copy(textAlign = TextAlign.End)
+    // References, verse numbers, the date line and the day's name take old-style figures, as the
+    // web's "Old-style figures" block sets them in running text; controls and day numbers stay lining.
+    val reference = face(17f, 23.8f).copy(textAlign = TextAlign.Center, fontFeatureSettings = "onum")
+    val verseNumber = face(15.6f, 25.74f).copy(textAlign = TextAlign.End, fontFeatureSettings = "onum")
     val speaker = face(17f, 22.1f).copy(fontFeatureSettings = ALL_SMALL_CAPS, letterSpacing = 0.94.sp)
     val hourTitle = face(24.8f, 39.68f).copy(letterSpacing = 1.984.sp, textAlign = TextAlign.Center)
-    val meta = face(14.4f, 20.88f).copy(textAlign = TextAlign.Center)
+    val meta = face(14.4f, 20.88f).copy(textAlign = TextAlign.Center, fontFeatureSettings = "onum")
 
     /** Uppercase working labels: "Change date", "Menu", continuation labels. */
     fun label(size: Float, tracking: Float) = face(size, size * 1.6f).copy(letterSpacing = (size * tracking).sp)
@@ -274,7 +276,7 @@ object Type {
      */
     val smallCapsControl = label(14.4f, 0.08f).copy(fontFeatureSettings = ALL_SMALL_CAPS)
     /** The day's name under an hour's title, in the text's ink (`.hour-meta-feast`). */
-    val dayName = face(17.28f, 22.46f).copy(textAlign = TextAlign.Center, lineBreak = androidx.compose.ui.text.style.LineBreak.Heading)
+    val dayName = face(17.28f, 22.46f).copy(textAlign = TextAlign.Center, fontFeatureSettings = "onum", lineBreak = androidx.compose.ui.text.style.LineBreak.Heading)
     val small = face(12.48f, 19.97f)
 }
 
@@ -293,6 +295,9 @@ fun OfficeTheme(
     val palette = seasoned(base, season)
     val scheme = (if (dark) darkColorScheme() else lightColorScheme()).copy(
         primary = palette.accent,
+        // What stands on the accent (the time dialog's numeral on its handle) is in the ground's
+        // ink, not Material's baseline white or, by night, its purple.
+        onPrimary = palette.bg,
         background = palette.bg,
         surface = palette.surface,
         onBackground = palette.text,

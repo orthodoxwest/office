@@ -25,6 +25,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -33,6 +35,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TimeInput
@@ -73,6 +76,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
@@ -133,9 +137,10 @@ fun RemindersScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         chrome()
-        Column(Modifier.measure().padding(top = 24.dp)) {
+        // The web's 1.1rem under the header, the headpiece's 0.9rem line and 0.55rem under it.
+        Column(Modifier.measure().padding(top = 17.6.dp)) {
             PlainHeadpiece()
-            Text("Set prayer reminders", Modifier.padding(top = 10.dp).semantics { heading() }, style = body.copy(fontSize = 26.sp, lineHeight = 32.sp))
+            Text("Set prayer reminders", Modifier.padding(top = 8.8.dp).semantics { heading() }, style = body.copy(fontSize = 26.sp, lineHeight = 32.sp))
             Text(
                 "Choose the hours you pray and their times. Each reminder names the office and the feast of the day. " +
                     "Your schedule stays on this phone, and reminders come without a connection.",
@@ -579,9 +584,10 @@ private fun Remark(text: String) {
 fun PlainHeadpiece() {
     val ink = LocalPalette.current.lining
     val rule = ink.copy(alpha = 0.55f)
-    Row(verticalAlignment = Alignment.CenterVertically) {
+    // As tall as the web's headpiece (14.4dp), the cross's taller line standing out of it.
+    Row(Modifier.height(14.4.dp), verticalAlignment = Alignment.CenterVertically) {
         Canvas(Modifier.width(22.dp).height(1.dp)) { drawRect(rule) }
-        Text("✠", Modifier.padding(horizontal = 8.dp).clearAndSetSemantics {}, style = TextStyle(fontFamily = CrossFont, fontSize = 11.sp, color = ink))
+        Text("✠", Modifier.wrapContentHeight(unbounded = true).padding(horizontal = 8.dp).clearAndSetSemantics {}, style = TextStyle(fontFamily = CrossFont, fontSize = 11.sp, color = ink))
         Canvas(Modifier.width(22.dp).height(1.dp)) { drawRect(rule) }
     }
 }
@@ -664,7 +670,9 @@ private fun Note(text: String, action: String, onAction: () -> Unit) {
  * The time of one hour's reminder, on Material's own dial and its keyboard entry, in the church's
  * frame: a square dialog ruled as the menu panel with the painted line across its top, the hour's
  * name as a titulus beside its period's sun or moon, and "Set" and "Cancel" as the app's worded
- * links. The dial's figures are left as Material sets them.
+ * links. Material's dial keeps its shapes, but its figures are set in Garamond (lining, as a
+ * control's are on the web) and its colours are the palette's, the numeral on the dial's handle
+ * in the ground's ink. On a phone it keeps the page's gutter at either side.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -678,12 +686,15 @@ private fun TimeDialog(hour: HourReminder, is24: Boolean, onDismiss: () -> Unit,
     val pickerColors = TimePickerDefaults.colors(
         clockDialColor = p.bg,
         selectorColor = p.accent,
+        clockDialSelectedContentColor = p.bg,
+        clockDialContentColor = p.text,
         timeSelectorSelectedContainerColor = p.pressedWash,
         timeSelectorSelectedContentColor = p.text,
         timeSelectorContainerColor = p.bg,
         timeSelectorContentColor = p.muted,
         periodSelectorSelectedContainerColor = p.pressedWash,
         periodSelectorSelectedContentColor = p.text,
+        periodSelectorContainerColor = p.bg,
         periodSelectorContentColor = p.muted,
         periodSelectorBorderColor = p.border,
     )
@@ -692,6 +703,7 @@ private fun TimeDialog(hour: HourReminder, is24: Boolean, onDismiss: () -> Unit,
     val inputColors = TimeInputDefaults.colors(
         periodSelectorSelectedContainerColor = p.pressedWash,
         periodSelectorSelectedContentColor = p.text,
+        periodSelectorContainerColor = p.bg,
         periodSelectorContentColor = p.muted,
         periodSelectorBorderColor = p.border,
         timeTextFieldColors = OutlinedTextFieldDefaults.colors(
@@ -701,40 +713,58 @@ private fun TimeDialog(hour: HourReminder, is24: Boolean, onDismiss: () -> Unit,
             unfocusedTextColor = p.muted,
         ),
     )
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        modifier = Modifier.border(1.dp, p.border, RectangleShape).drawWithContent {
-            drawContent()
-            drawRect(o.line, size = size.copy(height = 2.dp.toPx()))
-        },
-        shape = RectangleShape,
-        containerColor = p.surface,
-        title = {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                Row(Modifier.semantics(mergeDescendants = true) { heading() }, verticalAlignment = Alignment.CenterVertically) {
-                    PeriodIcon(period, o.flat)
-                    Text(hour.name, Modifier.padding(start = 6.dp), style = Type.label(13.12f, 0.12f).copy(color = p.titulus, fontFeatureSettings = ALL_SMALL_CAPS))
-                }
-                Text(
-                    if (keyboard) "Clock dial" else "Keyboard",
-                    Modifier.heightIn(min = 44.dp).tap(label = if (keyboard) "Switch to clock dial" else "Switch to keyboard time input") { keyboard = !keyboard }
-                        .padding(horizontal = 4.dp, vertical = 10.dp),
-                    style = Type.small.copy(fontSize = 13.6.sp, lineHeight = 20.sp, color = p.accent),
-                )
-            }
-        },
-        confirmButton = {
-            Text(
-                "Set",
-                Modifier.heightIn(min = 44.dp).tap { onPick(LocalTime.of(state.hour, state.minute)) }.padding(horizontal = 8.dp, vertical = 10.dp).goldUnderline(true, p.goldLine),
-                style = link.copy(color = p.accent),
-            )
-        },
-        dismissButton = {
-            Text("Cancel", Modifier.heightIn(min = 44.dp).tap(onClick = onDismiss).padding(horizontal = 8.dp, vertical = 10.dp), style = link.copy(color = p.muted))
-        },
-        text = {
-            if (keyboard) TimeInput(state, colors = inputColors) else TimePicker(state, colors = pickerColors)
-        },
+    // The roles Material's picker and its keyboard entry read: the hour and minute (display), AM
+    // and PM (title), the dial's figures (body) and the fields' labels.
+    val m = MaterialTheme.typography
+    fun garamond(style: TextStyle) = style.copy(fontFamily = Garamond, fontFeatureSettings = "lnum")
+    val figures = m.copy(
+        displayLarge = garamond(m.displayLarge),
+        displayMedium = garamond(m.displayMedium),
+        titleMedium = garamond(m.titleMedium),
+        labelMedium = garamond(m.labelMedium),
+        bodyLarge = garamond(m.bodyLarge),
+        bodySmall = garamond(m.bodySmall),
     )
+    // Wide enough for the dial and its frame (256dp and 24dp a side), it keeps the gutter beside it.
+    val roomy = LocalConfiguration.current.screenWidthDp >= 360
+    MaterialTheme(typography = figures) {
+        AlertDialog(
+            onDismissRequest = onDismiss,
+            properties = DialogProperties(usePlatformDefaultWidth = false),
+            modifier = Modifier.padding(horizontal = if (roomy) Gutter else 0.dp).widthIn(max = 400.dp)
+                .border(1.dp, p.border, RectangleShape).drawWithContent {
+                    drawContent()
+                    drawRect(o.line, size = size.copy(height = 2.dp.toPx()))
+                },
+            shape = RectangleShape,
+            containerColor = p.surface,
+            title = {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.semantics(mergeDescendants = true) { heading() }, verticalAlignment = Alignment.CenterVertically) {
+                        PeriodIcon(period, o.flat)
+                        Text(hour.name, Modifier.padding(start = 6.dp), style = Type.label(13.12f, 0.12f).copy(color = p.titulus, fontFeatureSettings = ALL_SMALL_CAPS))
+                    }
+                    Text(
+                        if (keyboard) "Clock dial" else "Keyboard",
+                        Modifier.heightIn(min = 44.dp).tap(label = if (keyboard) "Switch to clock dial" else "Switch to keyboard time input") { keyboard = !keyboard }
+                            .padding(horizontal = 4.dp, vertical = 10.dp),
+                        style = Type.small.copy(fontSize = 13.6.sp, lineHeight = 20.sp, color = p.accent),
+                    )
+                }
+            },
+            confirmButton = {
+                Text(
+                    "Set",
+                    Modifier.heightIn(min = 44.dp).tap { onPick(LocalTime.of(state.hour, state.minute)) }.padding(horizontal = 8.dp, vertical = 10.dp).goldUnderline(true, p.goldLine),
+                    style = link.copy(color = p.accent),
+                )
+            },
+            dismissButton = {
+                Text("Cancel", Modifier.heightIn(min = 44.dp).tap(onClick = onDismiss).padding(horizontal = 8.dp, vertical = 10.dp), style = link.copy(color = p.muted))
+            },
+            text = {
+                if (keyboard) TimeInput(state, colors = inputColors) else TimePicker(state, colors = pickerColors)
+            },
+        )
+    }
 }

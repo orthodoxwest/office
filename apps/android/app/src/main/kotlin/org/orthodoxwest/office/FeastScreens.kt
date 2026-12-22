@@ -12,11 +12,14 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -65,6 +68,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.offset
@@ -121,10 +125,13 @@ fun FindScreen(
 ) {
     val p = LocalPalette.current
     val listState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
+    // Edge to edge the keyboard no longer resizes the window: the list's foot clears it itself, so
+    // the last results scroll up above the keyboard rather than staying under it.
+    val keyboard = WindowInsets.ime.asPaddingValues().calculateBottomPadding()
     LazyColumn(
         Modifier.fillMaxSize(),
         state = listState,
-        contentPadding = PaddingValues(top = insets.calculateTopPadding(), bottom = insets.calculateBottomPadding()),
+        contentPadding = PaddingValues(top = insets.calculateTopPadding(), bottom = maxOf(insets.calculateBottomPadding(), keyboard)),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         item(key = "chrome") { chrome() }
@@ -508,6 +515,9 @@ private fun Standing(view: FeastPageView, narrow: Boolean, onFeast: (String) -> 
     }
 }
 
+/** The feast's texts against the hour's body: the web's 1.08rem over 1.25rem. */
+private const val FeastTextScale = 1.08f / 1.25f
+
 /**
  * The feast's texts under their heading and source, the collect first, then the day it is said in
  * full (`.feast-texts`). Each text's label is in the tituli's ink, and the collect opens on the
@@ -520,7 +530,12 @@ private fun FeastTexts(view: FeastPageView, onDay: (LocalDate) -> Unit, modifier
     val p = LocalPalette.current
     val w = FEAST_WORDS
     val note = noteType()
-    val columns = hymnColumns(view.texts.map { SectionView(label = "", collapsible = false, bare = false, blocks = it.blocks) })
+    // The texts are set a size under the hour's, as reference rather than prayer (the web's
+    // `.feast-text .liturgical-block`, 1.08rem against the hour's 1.25rem): their type, initials,
+    // hymn columns and the rhythm between their blocks scale together, as the wide hour scales up.
+    val base = LocalDensity.current
+    val reference = remember(base) { Density(base.density, base.fontScale * FeastTextScale) }
+    val columns = hymnColumns(view.texts.map { SectionView(label = "", collapsible = false, bare = false, blocks = it.blocks) }, reference)
     // Saved with the list: the texts are one item of it, disposed when scrolled away or turned.
     val open = rememberSaveable(view.id, saver = OpenSections) { mutableStateMapOf<Int, Boolean>() }
     Column(modifier) {
@@ -537,7 +552,7 @@ private fun FeastTexts(view: FeastPageView, onDay: (LocalDate) -> Unit, modifier
             }
             val labelStyle = Type.body.copy(fontSize = 16.sp, lineHeight = 22.sp, color = p.titulus, fontFeatureSettings = "smcp", letterSpacing = 0.8.sp)
             val commonStyle = Type.body.copy(fontSize = 13.6.sp, lineHeight = 22.sp, color = p.muted, fontStyle = FontStyle.Italic)
-            val line = LocalDensity.current.bodyLine()
+            val line = reference.bodyLine()
             val title = t.hymnTitle
             if (title != null) {
                 // The hymn's fold: its label and caret, its Latin title beneath, one touch target.
@@ -553,8 +568,10 @@ private fun FeastTexts(view: FeastPageView, onDay: (LocalDate) -> Unit, modifier
                     if (title.isNotEmpty()) Text(title, style = Type.body.copy(fontSize = 16.3.sp, lineHeight = 22.sp, color = p.muted, fontStyle = FontStyle.Italic))
                 }
                 Unfold(expanded) {
-                    t.blocks.forEachIndexed { i, b ->
-                        Block(b, Modifier.padding(top = if (i == 0) Space.BIND.of(line) else b.space.of(line)), column = columns[n to i])
+                    CompositionLocalProvider(LocalDensity provides reference) {
+                        t.blocks.forEachIndexed { i, b ->
+                            Block(b, Modifier.padding(top = if (i == 0) Space.BIND.of(line) else b.space.of(line)), column = columns[n to i])
+                        }
                     }
                 }
             } else {
@@ -580,7 +597,7 @@ private fun FeastTexts(view: FeastPageView, onDay: (LocalDate) -> Unit, modifier
                 // A black day's initial is left ungilt, in the muted ink, as a bare hour's (the web's
                 // `--cap-ink` under `.feast-head.day-color-black`).
                 val gilding = LocalOrnament.current
-                CompositionLocalProvider(LocalOrnament provides if (view.color == "black") gilding.copy(cap = p.muted) else gilding) {
+                CompositionLocalProvider(LocalOrnament provides if (view.color == "black") gilding.copy(cap = p.muted) else gilding, LocalDensity provides reference) {
                     t.blocks.forEachIndexed { i, b ->
                         val block = if (collect && i == 0 && b.kind == BlockKind.PARAGRAPH) b.copy(dropCap = true) else b
                         Block(block, Modifier.padding(top = if (i == 0) 0.dp else b.space.of(line)), column = columns[n to i])
@@ -785,8 +802,8 @@ fun SearchField(query: String, onQuery: (String) -> Unit, modifier: Modifier, au
 }
 
 /**
- * The ordo's way into the search: the field as the web draws it on the ordo, which opens the
- * search page with the cursor in its field.
+ * The ordo's way into the search: the field as the web draws it on the ordo (`.find-field`, 45px
+ * tall), which opens the search page with the cursor in its field.
  */
 @Composable
 fun SearchEntry(onOpen: () -> Unit, modifier: Modifier) {
@@ -795,7 +812,7 @@ fun SearchEntry(onOpen: () -> Unit, modifier: Modifier) {
         modifier.drawBehind {
             val w = 1.dp.toPx()
             drawLine(p.goldLine, Offset(0f, size.height - w / 2f), Offset(size.width, size.height - w / 2f), w)
-        }.heightIn(min = 48.dp).tap(label = FEAST_WORDS.findPrompt, action = "search", onClick = onOpen),
+        }.heightIn(min = 45.dp).tap(label = FEAST_WORDS.findPrompt, action = "search", onClick = onOpen),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Magnifier(p.gold)

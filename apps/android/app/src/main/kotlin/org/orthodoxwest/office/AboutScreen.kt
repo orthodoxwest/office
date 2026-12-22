@@ -230,9 +230,12 @@ fun AboutScreen(
                     space = Space.NONE,
                 )
             }
+            // The introduction is set a size under the hour's body, as the web's `.about-intro`
+            // (1.08rem, 1.14rem on a wide screen, both at 1.58).
+            val size = if (LocalWide.current) 18.24f else 17.28f
             Opening(
                 dropCapBlock,
-                body,
+                body.copy(fontSize = size.sp, lineHeight = (size * 1.58f).sp),
                 Modifier.padding(top = 4.dp).clearAndSetSemantics { contentDescription = intro },
                 textStart = 0.dp,
             )
@@ -311,7 +314,9 @@ fun AboutScreen(
             } else {
                 Modifier.measure()
             }
-            Column(containerMod.padding(top = 18.dp)) {
+            // The head's ruled course stands where the web's does under the header: 19.4dp under a
+            // phone's beam, the crown's middle on it; 43.4dp under the wide header.
+            Column(containerMod.padding(top = if (wide) 25.4.dp else 1.4.dp)) {
                 AboutHead(view.kicker, view.title, verse?.text.orEmpty(), verse?.cite.orEmpty(), wide = wide)
                 if (wide) {
                     Row(
@@ -423,7 +428,8 @@ private fun AboutHead(kicker: String, title: String, verseText: String, verseCit
             }
             Text(
                 title,
-                Modifier.padding(top = 2.4.dp).semantics { heading() },
+                // The web's kicker keeps 0.9rem under it (`.about-kicker`).
+                Modifier.padding(top = 14.4.dp).semantics { heading() },
                 style = Type.body.copy(
                     fontSize = titleSize.sp,
                     lineHeight = (titleSize * 1.12f).sp,
