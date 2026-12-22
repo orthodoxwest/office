@@ -1,4 +1,4 @@
-{% extends "layout.html" %}{% block title %}{% if noindex %}Daily Office — {{ date_str }}{% else %}Daily Office — The Benedictine Divine Office for the Orthodox Western Rite{% endif %}{% endblock %}{% block content %}
+{% extends "layout.html" %}{% block title %}{% if noindex %}{{ date_str }} — Daily Office{% else %}Daily Office — The Benedictine Divine Office for the Orthodox Western Rite{% endif %}{% endblock %}{% block content %}
 {%- from "macros.html" import period_ornament %}
 <div class="home">
   {% if from_feast %}<a class="from-feast" href="{{ from_feast.href|url }}"><span aria-hidden="true">&lsaquo; </span>{{ from_feast.label|typeset }}</a>{% endif %}

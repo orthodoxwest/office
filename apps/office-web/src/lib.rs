@@ -556,9 +556,9 @@ mod routing_tests {
             "{today}"
         );
         assert!(home.contains("data-nosnippet") && today.contains("data-nosnippet"));
-        assert_eq!(title(&dated), "Lauds — Friday, December 25, 2026", "a dated hour keeps its date");
+        assert_eq!(title(&dated), "Lauds — Friday, December 25, 2026 — Daily Office", "a dated hour keeps its date");
         let (_, dated_home) = get("example.org", "/?date=2026-12-25").await;
-        assert_eq!(title(&dated_home), "Daily Office — Friday, December 25, 2026");
+        assert_eq!(title(&dated_home), "Friday, December 25, 2026 — Daily Office");
         assert!(!dated_home.contains("ld+json") && !today.contains("ld+json"), "only home names the site");
         let site_data = home
             .split("<script type=\"application/ld+json\">")
