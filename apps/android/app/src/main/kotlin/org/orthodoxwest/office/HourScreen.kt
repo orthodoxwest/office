@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.Build
 import android.view.RoundedCorner
 import android.view.View
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
 import androidx.annotation.RequiresApi
 import androidx.compose.animation.core.Animatable
@@ -504,6 +505,13 @@ private fun HourTitle(
     var picking by remember { mutableStateOf(false) }
     var choosing by remember { mutableStateOf(false) }
     var reading by remember { mutableStateOf(false) }
+    // Back first folds an open date picker, Prayer form or How to read, as home's Back closes its
+    // calendar; only then does it leave the hour.
+    BackHandler(enabled = picking || choosing || reading) {
+        picking = false
+        choosing = false
+        reading = false
+    }
     // What a screen reader hears when the form changes (the web's `#leader-status`).
     var status by remember { mutableStateOf("") }
     // Once said, the words are taken down, so a later swipe does not find them lingering.
