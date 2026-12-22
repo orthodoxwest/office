@@ -359,15 +359,24 @@ or impose a redesign on an unrelated change.
 - An hour's way on is set as home's hours: small-capital labels, names at
   1.06rem, gilt points between the three, and one rule struck under them
   with home's pen (`rule()` in app.js, seed 51; a border without script).
-- Hours keep date switching secondary, wake lock scoped to `.office-hour`,
-  and issue reporting after the prayer. The header's date, set as plain
+- Hours keep date switching secondary, wake lock scoped to `.office-hour`
+  (let go a minute after the last scroll with the closing cross in sight,
+  ten minutes after it anywhere, as the apps' idle timers), and issue
+  reporting after the prayer. The header's date, set as plain
   text with no "Change date" label (home keeps the labelled control),
   unfolds the hand-set month grid from `app.js` (days are links, the grid
   pattern's keys): a button to assistive tech, found by the thumb through a
   pressed wash and the accent while open. Without script the disclosure
   keeps its summary; the native date field is only the no-script fallback, since its
-  popup is the platform's and belongs to no theme here. Print expands session prayers and
-  hides navigation/progress controls. Don't add persistent mobile chrome
+  popup is the platform's and belongs to no theme here. Away from today the
+  header's "Go to today" is the only Today; the picker's row leaves its own
+  out. At the browser's 200% text a phone's hour stays on the screen: the
+  hour's and the prayer's grids are `minmax(0, 1fr)`, and the header's
+  container queries (in rem, so they follow the text) stack the date over
+  the season, the day's turn, and the brand over Menu. Print expands session
+  prayers, keeps the headpiece and closing cross (masks need
+  `print-color-adjust: exact`), and hides navigation, the way on included,
+  and progress controls. Don't add persistent mobile chrome
   without checking how much prayer remains visible.
 - Ordo is a working page: keep columns near their content and the office
   digest within reading measure. Avoid dotted underlines on abbreviations.
