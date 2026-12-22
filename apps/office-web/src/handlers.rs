@@ -928,7 +928,8 @@ impl Server {
                         .collect(),
                 })
                 .collect(),
-            days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+            // Sunday first, as every calendar in the app sets its week.
+            days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
                 .iter()
                 .map(|d| ReminderDay { name: d.to_string(), slug: d.to_lowercase() })
                 .collect(),
@@ -1563,7 +1564,7 @@ mod tests {
     #[test]
     fn ordo_whole_year_keeps_every_day_and_jumps_within_itself() {
         let body = ordo("/calendar/2026/all");
-        assert!(body.contains("<title>Ordo 2026 — Whole year — Daily Office</title>"));
+        assert!(body.contains("<title>2026 Ordo — Whole year — Daily Office</title>"));
         assert_eq!(body.matches(r#"<tr class="day "#).count(), 365);
         assert!(body.contains(r##"<a href="#january" aria-label="January""##));
         assert!(body.contains(r#"<section class="month" id="december">"#));

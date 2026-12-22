@@ -550,7 +550,7 @@ private struct TimesGroup: View {
             if unavailable {
                 Remark(text: sunUnavailableNote())
             } else if settings.followSun {
-                Text("Lauds at sunrise, Vespers at sunset, and the little hours at the first, third, sixth and ninth hours of daylight. Times for where you were when you last opened the app.")
+                Text("Lauds at sunrise, Vespers at sunset, and the little hours at the first, third, sixth, and ninth hours of daylight. Times for where you were when you last opened the app.")
                     .type(Scale.body.sized(16, line: 23)).foregroundStyle(p.muted)
                     .padding(.top, m.px(2)).padding(.bottom, m.px(10))
                     .transition(.unfold)

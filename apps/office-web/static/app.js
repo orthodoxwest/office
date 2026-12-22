@@ -2061,8 +2061,10 @@ function plainClickOpensHere(e, link) {
         var t = remindersForm.querySelector("input[name=time-" + cb.value + "]");
         hours.push({ slug: cb.value, time: t && t.value ? ruleClock(t.value) : "" });
       });
-      var days = Array.from(remindersForm.querySelectorAll("input[name=day]")).map(function (cb) {
-        return cb.checked;
+      // The rule reads the week Monday first (presentation::reminders), whatever the row's order.
+      var days = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"].map(function (slug) {
+        var cb = remindersForm.querySelector("input[name=day][value=" + slug + "]");
+        return Boolean(cb && cb.checked);
       });
       var daysPhrase = ruleDays(days);
       if (hours.length === 0 || daysPhrase === null) {
