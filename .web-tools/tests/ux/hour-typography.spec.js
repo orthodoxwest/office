@@ -82,6 +82,12 @@ test("an hour at the browser's 200% text stays on a phone's screen", async ({ pa
   const rows = await page.locator(".hour-meta-line > .hour-meta-part").evaluateAll((els) => els.map((el) => el.getBoundingClientRect().top));
   expect(rows[1]).toBeGreaterThan(rows[0]);
   await expect(page.locator(".hour-meta-day")).toHaveText("December 25, 2026");
+  // Stacked, the date button stands centred like the lines under it.
+  const [date, meta] = await page.evaluate(() => [".hour-meta-date", ".hour-meta"].map((s) => {
+    const r = document.querySelector(s).getBoundingClientRect();
+    return (r.left + r.right) / 2;
+  }));
+  expect(Math.abs(date - meta)).toBeLessThan(1);
   // The picker opened: the day's turn and the month keep to the screen.
   await page.locator("button.hour-meta-date").click();
   await expect(page.locator(".date-picker")).toBeVisible();

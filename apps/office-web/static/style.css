@@ -17132,6 +17132,8 @@ body.page-home::before {
 @container hour-header (width < 17rem) {
   .page-hour .hour-meta-line { white-space: normal; }
   .page-hour .hour-meta-line > .hour-meta-part { display: block; }
+  /* A block button shrinks to its words, so it is centred by its margins. */
+  .page-hour .hour-meta-line > button.hour-meta-part { margin-inline: auto; }
   .page-hour .hour-meta-sep { display: none; }
 }
 /* Where a disclosure's label is wider than the header (11.5rem for "Prayer
