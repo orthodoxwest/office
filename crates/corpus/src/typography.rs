@@ -50,8 +50,8 @@ pub fn typeset(s: &str) -> String {
 }
 
 /// Words that read with the word after them, so a heading or a name never leaves one at a
-/// line's end: the articles ("Final Antiphon / of the Blessed Virgin Mary", not "…of the /
-/// Blessed…"), and a saint's "St" and "Ss". "Of" holds to one of them ([`keep_together`]).
+/// line's end: the articles ("Final Antiphon of / the Blessed Virgin Mary", not "…of the /
+/// Blessed…"), and a saint's "St" and "Ss" ([`keep_together`]).
 const BOUND_TO_NEXT: [&str; 5] = ["the", "a", "an", "st", "ss"];
 
 const MONTHS: [&str; 12] =
@@ -59,26 +59,41 @@ const MONTHS: [&str; 12] =
 
 /// A heading's or a name's breaks, for display: the space after each of [`BOUND_TO_NEXT`] (and
 /// after a month before its day) becomes a no-break space, so a balanced wrap breaks before the
-/// short word rather than after it. Every front sets names and headings through it; prayer text,
-/// which keeps its own breaks, never does.
+/// short word rather than after it, except a name's first word. Only two words are ever held together: a bound word that
+/// another bound word leads into ("the St Raphael") lets go of the one before it, so no chain
+/// of three grows too wide for a narrow column at a large text size. "Of" is never bound: a
+/// lone "of" at a line's end reads well enough. Every front sets names and headings through
+/// it; prayer text, which keeps its own breaks, never does.
 pub fn keep_together(s: &str) -> String {
     if !s.contains(' ') {
         return s.to_string();
     }
     let words: Vec<&str> = s.split(' ').collect();
+    let is = |w: &str, set: &[&str]| set.iter().any(|b| w.eq_ignore_ascii_case(b));
+    let mut bound: Vec<bool> = words
+        .windows(2)
+        .enumerate()
+        .map(|(i, pair)| {
+            let (word, next) = (pair[0], pair[1]);
+            let bare = word.trim_start_matches(['(', '“', '‘', '"', '\'']).trim_end_matches('.');
+            // A name's first word ("The", "St") ends a line alone only where the next word
+            // cannot share its line: there, binding the two would only push them past a narrow
+            // column ("St Benedict, Abbot" at a phone's largest text).
+            !next.is_empty()
+                && ((i > 0 && is(bare, &BOUND_TO_NEXT)) || (MONTHS.contains(&bare) && next.starts_with(|c: char| c.is_ascii_digit())))
+        })
+        .collect();
+    for i in 1..bound.len() {
+        if bound[i] && bound[i - 1] {
+            bound[i - 1] = false;
+        }
+    }
     let mut out = String::with_capacity(s.len() + 8);
     for (i, word) in words.iter().enumerate() {
         out.push_str(word);
-        let Some(next) = words.get(i + 1) else { break };
-        let bare = word.trim_start_matches(['(', '“', '‘', '"', '\'']).trim_end_matches('.');
-        let is = |w: &str, set: &[&str]| set.iter().any(|b| w.eq_ignore_ascii_case(b));
-        // "of" holds only to an article or a saint's title ("of the", "of St"): a lone "of" at a
-        // line's end reads well enough, and binding it would cost long names a line.
-        let bound = !next.is_empty()
-            && (is(bare, &BOUND_TO_NEXT)
-                || (bare.eq_ignore_ascii_case("of") && is(next.trim_start_matches('('), &BOUND_TO_NEXT))
-                || (MONTHS.contains(&bare) && next.starts_with(|c: char| c.is_ascii_digit())));
-        out.push(if bound { '\u{a0}' } else { ' ' });
+        if let Some(&b) = bound.get(i) {
+            out.push(if b { '\u{a0}' } else { ' ' });
+        }
     }
     out
 }
@@ -165,11 +180,18 @@ mod keep_together_tests {
     #[test]
     fn names_and_headings_keep_their_short_words_with_what_follows() {
         let nb = |s: &str| s.replace('_', "\u{a0}");
-        assert_eq!(keep_together("Final Antiphon of the Blessed Virgin Mary"), nb("Final Antiphon of_the_Blessed Virgin Mary"));
-        assert_eq!(keep_together("Translation of St Raphael of Brooklyn"), nb("Translation of_St_Raphael of Brooklyn"));
+        assert_eq!(keep_together("Final Antiphon of the Blessed Virgin Mary"), nb("Final Antiphon of the_Blessed Virgin Mary"));
+        assert_eq!(keep_together("Translation of St Raphael of Brooklyn"), nb("Translation of St_Raphael of Brooklyn"));
+        // Never three words in one piece: a chain lets go of its first link.
+        assert_eq!(keep_together("Friday of the Preparation"), nb("Friday of the_Preparation"));
+        assert_eq!(keep_together("Feast of the St Raphael Icon"), nb("Feast of the St_Raphael Icon"));
         assert_eq!(keep_together("Sunday within the Octave of Corpus Christi"), nb("Sunday within the_Octave of Corpus Christi"));
         assert_eq!(keep_together("Everyone keeps it on March 21."), nb("Everyone keeps it on March_21."));
-        assert_eq!(keep_together("THE SONG OF THE BLESSED VIRGIN MARY"), nb("THE_SONG OF_THE_BLESSED VIRGIN MARY"));
+        assert_eq!(keep_together("THE SONG OF THE BLESSED VIRGIN MARY"), nb("THE SONG OF THE_BLESSED VIRGIN MARY"));
+        // A name's first word is left free, where binding it buys nothing.
+        assert_eq!(keep_together("The Transfiguration of Our Lord"), "The Transfiguration of Our Lord");
+        assert_eq!(keep_together("St Benedict, Abbot"), "St Benedict, Abbot");
+        assert_eq!(keep_together("December 25, 2026"), nb("December_25, 2026"));
         // A word that only begins like one is left alone, and so is the last word.
         assert_eq!(keep_together("Theophany Stephen of"), "Theophany Stephen of");
         assert_eq!(keep_together("Lauds"), "Lauds");

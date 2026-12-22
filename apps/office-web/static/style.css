@@ -5763,10 +5763,13 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
   letter-spacing: 0.15em;
   line-height: 1.5;
 }
+/* On a phone the name keeps to the screen's width (10.5vw) at a large text size, so a long
+   word ("Purification", "Transfiguration") stands whole on its line; at the reader's usual
+   size the rem wins. */
 .feast-head h1 {
   margin: 0.1rem 0 0;
   color: var(--feast-name);
-  font-size: 1.95rem;
+  font-size: min(1.95rem, 10.5vw);
   font-weight: normal;
   line-height: 1.14;
   text-wrap: balance;
@@ -5781,9 +5784,19 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
   column-gap: 0.25em;
 }
 .feast-head h1 .feast-name { text-wrap: balance; }
-.feast-head h1 .feast-alias { white-space: nowrap; font-style: italic; }
-.feast-head.is-first h1 { font-size: 2.1rem; }
-.feast-head.is-plain h1 { color: var(--text); font-size: 1.7rem; }
+/* Whole on its own line where it fits there (a flex item takes a line of its own before it
+   wraps within); at a phone's largest text it wraps rather than run off the screen. */
+.feast-head h1 .feast-alias { font-style: italic; }
+.feast-head.is-first h1 { font-size: min(2.1rem, 10.5vw); }
+/* The valve for names at a large text size in a narrow column: their short words are held to
+   the next (corpus::typography::keep_together), and a pair or a long word that cannot fit a
+   line breaks within it rather than running off the screen. `anywhere` where a flex item
+   must be let shrink; `break-word` elsewhere, which leaves every intrinsic width as it was. */
+.feast-head h1,
+.feast-head h1 > span { overflow-wrap: anywhere; }
+:is(.day-feast-name, .find-name, .day-office-comm, .section-heading, .commemoration-heading,
+  .hour-meta-feast, .home .feast, .home .commemorations li, .feast-everyone) { overflow-wrap: break-word; }
+.feast-head.is-plain h1 { color: var(--text); font-size: min(1.7rem, 10.5vw); }
 .feast-rank {
   display: flex;
   flex-wrap: wrap;
