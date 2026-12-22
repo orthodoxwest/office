@@ -52,6 +52,8 @@ struct HomeScreen: View {
     /// Where the crown's play finds home's parts; kept apart from the view's state, so a scroll
     /// that moves them does not lay home out again.
     @State private var crownFrames = CrownFrames()
+    /// How far the page is scrolled, kept apart from the view's state as `crownFrames` is.
+    @State private var page = HomeScroll()
     @ObservedObject private var crownPlayer = CrownPlayer.shared
 
     var body: some View {
@@ -73,60 +75,68 @@ struct HomeScreen: View {
                 }
                 ScrollViewReader { scroll in
                 ScrollView {
-                    // Home is at least a screen tall, a wide home's colophon at the foot. The
-                    // tiers go by the height home has and the screen's width, in the web's pixels.
-                    let tall = geo.size.height
-                    if let niche {
-                        // Centred between the header and the foot, as the web's wide home: a
-                        // lancet for the screen's orientation at one scale, which the niche's
-                        // metrics carry, so every measure inside it, its type included, is zoomed
-                        // as the web's `zoom` does.
-                        let layout = NicheLayout(width: screen / m.layout, height: tall / m.layout)
-                        let zoomed = m.zoomed(layout.zoom)
-                        let heavy = (!view.penitential.isEmpty && !view.commemorations.isEmpty)
-                            || (!view.isToday && (!view.commemorations.isEmpty || !view.octaveNote.isEmpty || !view.penitential.isEmpty))
-                        // Where the heaviest day does not fit with the colophon (`--niche-fits`),
-                        // the header and niche take the screen and the colophon waits under the
-                        // fold, rather than being cut through by it.
-                        VStack(spacing: 0) {
+                    Group {
+                        // Home is at least a screen tall, a wide home's colophon at the foot. The
+                        // tiers go by the height home has and the screen's width, in the web's pixels.
+                        let tall = geo.size.height
+                        if let niche {
+                            // Centred between the header and the foot, as the web's wide home: a
+                            // lancet for the screen's orientation at one scale, which the niche's
+                            // metrics carry, so every measure inside it, its type included, is zoomed
+                            // as the web's `zoom` does.
+                            let layout = NicheLayout(width: screen / m.layout, height: tall / m.layout)
+                            let zoomed = m.zoomed(layout.zoom)
+                            let heavy = (!view.penitential.isEmpty && !view.commemorations.isEmpty)
+                                || (!view.isToday && (!view.commemorations.isEmpty || !view.octaveNote.isEmpty || !view.penitential.isEmpty))
+                            // Where the heaviest day does not fit with the colophon (`--niche-fits`),
+                            // the header and niche take the screen and the colophon waits under the
+                            // fold, rather than being cut through by it.
                             VStack(spacing: 0) {
-                                SiteHeader(twilight: run)
-                                Spacer(minLength: 0)
-                                Frontispiece(view: view, date: date, tier: HomeTier(screen: screen / m.layout, tall: tall / m.layout, card: layout.card, dyn: m.type / m.layout, wide: layout, heavy: heavy), niche: niche, frames: crownFrames, rose: rose, settled: settled)
-                                    .background(GeometryReader { card in
-                                        Color.clear.preference(key: NicheFrameKey.self, value: card.frame(in: .global))
-                                    })
-                                    .frame(maxWidth: zoomed.px(layout.card))
-                                    .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: {
-                                        ScreenshotGeometry.note("home.card", "\($0) of \(zoomed.px(layout.card)) at zoom \(layout.zoom) in \(geo.size)")
-                                    }
-                                    .environment(\.metrics, zoomed)
-                                    .padding(.horizontal, 24)
-                                    // The header's last 20pt are clear wall for the top of
-                                    // the reveal. They stay outside the niche's zoom.
-                                    .padding(.top, m.px(20) + zoomed.px(layout.air))
-                                Spacer(minLength: 0)
+                                VStack(spacing: 0) {
+                                    SiteHeader(twilight: run)
+                                    Spacer(minLength: 0)
+                                    Frontispiece(view: view, date: date, tier: HomeTier(screen: screen / m.layout, tall: tall / m.layout, card: layout.card, dyn: m.type / m.layout, wide: layout, heavy: heavy), niche: niche, frames: crownFrames, page: page, rose: rose, settled: settled)
+                                        .background(GeometryReader { card in
+                                            Color.clear.preference(key: NicheFrameKey.self, value: card.frame(in: .global))
+                                        })
+                                        .frame(maxWidth: zoomed.px(layout.card))
+                                        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: {
+                                            ScreenshotGeometry.note("home.card", "\($0) of \(zoomed.px(layout.card)) at zoom \(layout.zoom) in \(geo.size)")
+                                        }
+                                        .environment(\.metrics, zoomed)
+                                        .padding(.horizontal, 24)
+                                        // The header's last 20pt are clear wall for the top of
+                                        // the reveal. They stay outside the niche's zoom.
+                                        .padding(.top, m.px(20) + zoomed.px(layout.air))
+                                    Spacer(minLength: 0)
+                                }
+                                .frame(minHeight: layout.fits ? nil : tall)
+                                Footer(reserve: true, twilight: run.map { ($0, Palette.apse.settled(settled).bg) })
                             }
-                            .frame(minHeight: layout.fits ? nil : tall)
-                            Footer(reserve: true, twilight: run.map { ($0, Palette.apse.settled(settled).bg) })
-                        }
-                        .frame(minHeight: tall)
-                    } else {
-                        // Leave clear wall beyond the moulding at both ends. Whatever height
-                        // home has beyond its own goes to the panel above the band.
-                        let card = HomeTier.phoneCardWidth(screen: screen / m.layout, height: tall / m.layout)
-                        let crowded = view.commemorations.count > 1
-                            || (!view.penitential.isEmpty && !view.commemorations.isEmpty) || !view.isToday
-                        PhoneHome(height: tall, foot: m.px(HomeTier.phoneFoot)) {
-                            SiteHeader(twilight: run)
-                            Frontispiece(view: view, date: date, tier: HomeTier(screen: screen / m.layout, tall: tall / m.layout, card: card, dyn: m.type / m.layout, crowded: crowded), niche: nil, frames: crownFrames, rose: rose, settled: settled)
-                                .frame(width: m.px(card))
-                                .frame(maxWidth: .infinity)
-                                .padding(.top, m.px(22))
+                            .frame(minHeight: tall)
+                        } else {
+                            // Leave clear wall beyond the moulding at both ends. Whatever height
+                            // home has beyond its own goes to the panel above the band.
+                            let card = HomeTier.phoneCardWidth(screen: screen / m.layout, height: tall / m.layout)
+                            let crowded = view.commemorations.count > 1
+                                || (!view.penitential.isEmpty && !view.commemorations.isEmpty) || !view.isToday
+                            PhoneHome(height: tall, foot: m.px(HomeTier.phoneFoot)) {
+                                SiteHeader(twilight: run)
+                                Frontispiece(view: view, date: date, tier: HomeTier(screen: screen / m.layout, tall: tall / m.layout, card: card, dyn: m.type / m.layout, crowded: crowded), niche: nil, frames: crownFrames, page: page, rose: rose, settled: settled)
+                                    .frame(width: m.px(card))
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.top, m.px(22))
+                            }
                         }
                     }
+                    .background(alignment: .top) {
+                        Color.clear.frame(height: 0).id(homeTop)
+                            .onGeometryChange(for: CGFloat.self) { -$0.frame(in: .named(homeScrollSpace)).minY } action: { page.y = $0 }
+                    }
                 }
+                .coordinateSpace(.named(homeScrollSpace))
                 .revealing(scroll)
+                .onAppear { page.toTop = { scroll.scrollTo(homeTop, anchor: .top) } }
                 }
                 // Paint from the card's measured position in this layout pass. The light
                 // starts at the niche and follows it without relaying out the whole page.
@@ -182,6 +192,29 @@ struct HomeScreen: View {
 
 /// The part of the calendar and foot brought into view when "Change date" opens.
 private let homePickerTarget = "home-picker-target"
+/// The top of home's page, and the space its scroll is measured in.
+private let homeTop = "home-top"
+private let homeScrollSpace = "home-scroll"
+
+/**
+ * How far home's page is scrolled, and where "Change date" found and left it: folding lets the
+ * page back down to where it stood before the open raised it, so long as the reader has not
+ * scrolled it since (app.js's raisedFrom and raisedTo, Android's `raised`). A class, so a scroll
+ * lays nothing out again. SwiftUI scrolls only to a view, so the page is let down only when the
+ * open raised it from its top, as it does from a fresh home.
+ */
+final class HomeScroll {
+    var y: CGFloat = 0
+    var from: CGFloat?
+    var to: CGFloat?
+    var toTop: () -> Void = {}
+
+    /// Whether the open raised the page from its top and the reader has left it where it rose to.
+    var raised: Bool {
+        guard let from, let to else { return false }
+        return from <= 0.5 && to > from + 0.5 && abs(y - to) <= 1
+    }
+}
 
 /// The niche's frame on the screen.
 private struct NicheFrameKey: PreferenceKey {
@@ -605,6 +638,8 @@ private struct Frontispiece: View {
     let niche: NicheTokens?
     /// Where home's parts stand, for the crown's play.
     let frames: CrownFrames
+    /// Home's page, which "Change date" raises and lets back down.
+    var page: HomeScroll? = nil
     var rose: Bool = false
     var settled: Bool = false
     @EnvironmentObject private var model: AppModel
@@ -1019,12 +1054,29 @@ private struct Frontispiece: View {
     /// under Reduce Motion the stage turns at once, as the web's and Android's then do.
     private func togglePicker() {
         let opening = !picking
+        let page = self.page
+        // Folding, the page comes down on the same curve to where the open found it.
+        let back = !opening && page?.raised == true
+        if opening {
+            page?.from = page?.y
+        } else {
+            page?.from = nil
+        }
+        page?.to = nil
         if reduceMotion {
             unfolded = opening
             picking.toggle()
-            if picking { reveal.alongside(homePickerTarget) }
+            if picking {
+                reveal.alongside(homePickerTarget)
+                DispatchQueue.main.async { page?.to = page?.y }
+            } else if back {
+                page?.toTop()
+            }
         } else if picking {
-            withAnimation(folding) { picking = false } completion: {
+            withAnimation(folding) {
+                picking = false
+                if back { page?.toTop() }
+            } completion: {
                 // Opened again while it folded, it stays.
                 if !picking { unfolded = false }
             }
@@ -1034,6 +1086,8 @@ private struct Frontispiece: View {
             withAnimation(unfolding) {
                 picking = true
                 reveal.alongside(homePickerTarget)
+            } completion: {
+                if picking { page?.to = page?.y }
             }
         }
         if UIAccessibility.isVoiceOverRunning {

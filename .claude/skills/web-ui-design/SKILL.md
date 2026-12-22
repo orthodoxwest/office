@@ -242,7 +242,8 @@ or impose a redesign on an unrelated change.
   otherwise the arch keeps its shape and the page rises with the turn,
   frame by frame, to the card's foot and its gutter (app.js; Android's
   `Follow`, iOS's `Reveal.alongside`). Never press the arch and then
-  scroll. The larger type waits
+  scroll. Folding brings the page back down as far as the open raised it,
+  frame by frame with the stage, unless the reader has scrolled since. The larger type waits
   for 375px wide and 830px high; narrower or shorter phones need the
   height for wrapped lines. On a past date "Go to today" follows the
   day's facts (feast, fasts, commemorations) rather than parting them.

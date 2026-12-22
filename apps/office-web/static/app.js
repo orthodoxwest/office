@@ -2870,6 +2870,11 @@ function plainClickOpensHere(e, link) {
     var held = false;
     // The turn under way: its end, run early when turned again.
     var turning = null;
+    // Where the page stood before the open raised it, and where the open
+    // left it: folding lets the page back down by the same distance, so
+    // long as the reader has not scrolled it since.
+    var raisedFrom = null;
+    var raisedTo = null;
 
     function show(open) {
       hero.classList.toggle("is-choosing", open);
@@ -2952,6 +2957,14 @@ function plainClickOpensHere(e, link) {
       // where the card stood past the screen's foot already (Android's Gutter).
       var rest = window.innerHeight - hero.getBoundingClientRect().bottom;
       var gap = rest > 0 && rest <= 32 ? rest : 16;
+      var lower = 0;
+      if (open) {
+        raisedFrom = window.scrollY;
+        raisedTo = null;
+      } else if (raisedTo !== null && Math.abs(window.scrollY - raisedTo) <= 1) {
+        lower = raisedTo - raisedFrom;
+      }
+      raisedTo = null;
       var from = sizes();
       var wasHeld = held;
       release();
@@ -2970,9 +2983,11 @@ function plainClickOpensHere(e, link) {
       if (!animated) {
         if (!open) {
           release();
+          if (lower > 0) settle(window.scrollY, lower, 1);
           if (restoreFocus) summary.focus({ preventScroll: true });
         } else {
           follow(gap, false);
+          raisedTo = window.scrollY;
           focusChooser();
         }
         return;
@@ -3009,9 +3024,11 @@ function plainClickOpensHere(e, link) {
         // The stage at its own height now: the foot where it finally rests.
         if (finished && open && details.open) {
           follow(gap, false);
+          raisedTo = window.scrollY;
           focusChooser();
-        } else if (finished && !open && restoreFocus) {
-          summary.focus({ preventScroll: true });
+        } else if (finished && !open) {
+          if (lower > 0) settle(raisedFrom + lower, lower, 1);
+          if (restoreFocus) summary.focus({ preventScroll: true });
         }
       }
       function ended(event) {
@@ -3029,7 +3046,37 @@ function plainClickOpensHere(e, link) {
       }, 400);
       if (open) {
         follow(gap, true);
+      } else if (lower > 0) {
+        lowerWith(from.stage, to.stage, lower);
       }
+    }
+
+    // Folding, the page comes down with the stage frame by frame, as it
+    // rose with it, and rests where it stood before the open: each frame at
+    // the share of the raise that the stage has given back (never pushing
+    // the page up where it has come down on its own, as a page shorter
+    // than the screen does).
+    function settle(from, by, share) {
+      var target = Math.round(from - by * share);
+      if (window.scrollY > target) {
+        window.scrollTo(window.scrollX, target);
+      }
+    }
+
+    function lowerWith(fromHeight, toHeight, by) {
+      var run = ++following;
+      var top = window.scrollY;
+      var span = fromHeight - toHeight;
+      function step() {
+        if (run !== following || details.open || !turning) {
+          return;
+        }
+        var zoom = parseFloat(getComputedStyle(hero).zoom) || 1;
+        var now = stage.getBoundingClientRect().height / zoom;
+        settle(top, by, span > 0.5 ? Math.min(1, Math.max(0, (fromHeight - now) / span)) : 1);
+        window.requestAnimationFrame(step);
+      }
+      window.requestAnimationFrame(step);
     }
 
     // The summary toggles the disclosure itself, so the stage turns in the

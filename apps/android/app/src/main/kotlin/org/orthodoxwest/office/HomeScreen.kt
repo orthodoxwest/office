@@ -566,11 +566,17 @@ private fun Frontispiece(
     // How far "Change date" has turned the stage from the hours to the calendar, 0 to 1, on the
     // disclosures' curves; while it opens, the page follows the card's foot where it lengthens.
     val turn = remember { Animatable(if (picking) 1f else 0f) }
+    // Where the page stood before the open raised it, and where the open left it: folding lets
+    // the page back down by the same distance, so long as the reader has not scrolled it since
+    // (app.js's raisedFrom and raisedTo).
+    val raised = remember { floatArrayOf(Float.NaN, Float.NaN) }
     BackHandler(enabled = picking) { picking = false }
     LaunchedEffect(picking) {
         coroutineScope {
             launch { turn.animateTo(if (picking) 1f else 0f, (if (picking) Tempo.unfoldIn else Tempo.unfoldOut).spec()) }
             if (picking && follow != null) launch {
+                raised[0] = follow.scroll.value.toFloat()
+                raised[1] = Float.NaN
                 // Follow the foot while the first controls are in view. At large type the hours
                 // may already start above the screen, so ease back to their top with the turn.
                 val initial = minOf(0f, follow.shift())
@@ -581,6 +587,24 @@ private fun Frontispiece(
                     val by = if (shift < 0f) minOf(0f, shift - initial * (1f - turn.value)) else shift
                     if (abs(by) > 0.5f) follow.scroll.scrollBy(by)
                 } while (!atRest)
+                raised[1] = follow.scroll.value.toFloat()
+            }
+            val from = raised[0]
+            val top = raised[1]
+            if (!picking && follow != null && !top.isNaN() && top > from && abs(follow.scroll.value - top) <= 1f) launch {
+                // Folding, the page comes down with the stage frame by frame, as it rose with
+                // it, and rests where it stood before the open; never pushed up where it has
+                // come down on its own.
+                do {
+                    val atRest = !turn.isRunning && turn.value <= 0f
+                    withFrameNanos {}
+                    val by = top - (top - from) * (1f - turn.value) - follow.scroll.value
+                    if (by < -0.5f) follow.scroll.scrollBy(by)
+                } while (!atRest)
+            }
+            if (!picking) {
+                raised[0] = Float.NaN
+                raised[1] = Float.NaN
             }
         }
     }
