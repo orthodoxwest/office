@@ -416,15 +416,19 @@ struct MenuPanel: View {
         .background {
             // By night the menu opens on home's blue plaster (the phone panel's baked Apse plaster),
             // not a flat slab of the surface: the web's `.site-menu-panel` by night.
+            // Filled to the panel's own size from its top: a frame with no minimum would take the
+            // filled image's height and spill above the panel over the header's words.
             if p.dark, let plaster = UIImage(named: p.panel) {
                 Image(uiImage: plaster).resizable().scaledToFill()
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                    .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity, alignment: .top)
                     .clipped()
                     .accessibilityHidden(true)
             } else {
                 p.surface
             }
         }
+        // Nothing of the ground reaches past the panel's edges; its rules and shadow are drawn over them.
+        .clipShape(Rectangle())
         .overlay(Rectangle().stroke(p.border, lineWidth: 1))
         // The panel's top edge is the painted line (`--ornament-line`).
         .overlay(alignment: .top) { Rectangle().fill(o.line).frame(height: 2) }
