@@ -14703,6 +14703,7 @@ body.page-home::before {
   .hour-date-nav,
   .year-nav,
   .report-issue,
+  .hour-continuation,
   .not-today-notice,
   .preview-notice,
   .matins-view-link,
@@ -14822,8 +14823,21 @@ body.page-home::before {
     -webkit-print-color-adjust: exact;
   }
 
+  /* The sun, the moon and the closing cross are masks over a background,
+     which paper drops unless told to keep it: the rule printed with an
+     empty break in it, and the hour ended with no mark. */
+  .hour-header .ornament-headpiece,
+  .hour-end {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
   .hour-header .ornament-headpiece {
     color: #888;
+  }
+
+  .hour-header .ornament-headpiece > span[data-sign] {
+    background: #888;
   }
 
   .hour-header h1::after {
@@ -14831,22 +14845,14 @@ body.page-home::before {
     box-shadow: 0 0 0 2px #fff;
   }
 
-  .hour-end:has(> .hour-end-point) {
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
-  }
-
-  .hour-end:has(> .hour-end-point) .hour-end-mark::after {
+  /* The cross prints in the lining; its leaf is the screen's. */
+  .hour-end-mark::after {
     content: none;
   }
 
   .hour-end-point {
     background: var(--lining);
     opacity: 1;
-  }
-
-  .hour-continuation::before {
-    color: #888;
   }
 
   /* ℣, ℟, "All:" and "Blessing." are rubrics too; the booklet sets them in
