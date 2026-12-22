@@ -1529,8 +1529,11 @@ function plainClickOpensHere(e, link) {
     var modal = overlayOpen() === "menu";
     var main = document.getElementById("main-content");
     var footer = document.querySelector("footer");
+    // The skip link leads into main, which the open menu has made inert.
+    var skip = document.querySelector(".skip-link");
     if (main) main.inert = modal;
     if (footer) footer.inert = modal;
+    if (skip) skip.inert = modal;
   };
   var closeOverlay = function (focusSummary) {
     var open = overlayElement(overlayOpen());
