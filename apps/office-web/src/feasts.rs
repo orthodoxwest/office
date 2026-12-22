@@ -320,9 +320,9 @@ mod tests {
         assert!(body.contains(r#"Everyone keeps <a href="/feast/st-benedict">"#));
         assert!(!body.contains("Proper of the feast"), "its office is in the Monastic Diurnal, not this app");
         // Its years say what the parish keeps, not "Monastics & Oblates" eight times over.
-        assert!(body.contains("the parish keeps") && !body.contains("<b>Monastics &amp; Oblates</b>"));
+        assert!(body.contains("The parish keeps") && !body.contains("<b>Monastics &amp; Oblates</b>"));
         let everyone = body.find("Everyone keeps").unwrap();
-        assert!(everyone < body.find("The ordo keeps this observance").unwrap(), "the feast everyone keeps leads");
+        assert!(everyone < body.find("Parishes keep the day").unwrap(), "the feast everyone keeps leads");
     }
 
     #[test]

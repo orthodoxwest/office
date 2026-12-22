@@ -4905,7 +4905,7 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
 .is-today .day-mobile-date::after { visibility: visible; }
 :where(.calendar:not(.target-released)) .month-table tr:target > td { border-bottom-color: var(--gold-line); }
 .day-mobile-head { display: none; }
-.day-feast-name { color: var(--text); }
+.day-feast-name { color: var(--text); text-wrap: pretty; }
 .month-table th:nth-child(1), .month-table td.day-num { width: 2.8rem; }
 .month-table th:first-child,
 .month-table td.day-num {
@@ -5449,7 +5449,7 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
   gap: 1rem;
 }
 .find-feast h2 { margin: 0; font-size: 1.35rem; font-weight: normal; line-height: 1.25; }
-.find-name { color: var(--text); text-decoration: none; }
+.find-name { color: var(--text); text-decoration: none; text-wrap: pretty; }
 .find-name:hover { text-decoration: underline; text-decoration-color: var(--gold-line); text-underline-offset: 0.18em; }
 .find-name.is-greater { color: var(--rubric); }
 .find-name.is-double { color: var(--kalendar-blue); }
@@ -5654,6 +5654,17 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
   line-height: 1.14;
   text-wrap: balance;
 }
+/* A trailing familiar name ("(All Souls' Day)") is set as home sets it: in
+   italic and kept whole, beside the name when both fit, else on its own
+   line under the balanced name. */
+.feast-head h1.has-alias {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.25em;
+}
+.feast-head h1 .feast-name { text-wrap: balance; }
+.feast-head h1 .feast-alias { white-space: nowrap; font-style: italic; }
 .feast-head.is-first h1 { font-size: 2.1rem; }
 .feast-head.is-plain h1 { color: var(--text); font-size: 1.7rem; }
 .feast-rank {
@@ -5666,6 +5677,13 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
   color: var(--muted);
   font-size: 0.98rem;
   font-style: italic;
+}
+/* The point leads the part after it, so a wrapped rank line never ends on
+   a point. */
+.feast-rank-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
 }
 .feast-point {
   flex: none;
@@ -5732,6 +5750,8 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
   font-size: 0.86rem;
   font-variant-caps: all-small-caps;
   letter-spacing: 0.15em;
+  text-align: center;
+  text-wrap: balance;
 }
 .feast-next-date {
   font-size: 1.3rem;
@@ -5756,9 +5776,10 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
   font-variant-caps: all-small-caps;
   letter-spacing: 0.15em;
   text-align: center;
+  text-wrap: balance;
 }
-.feast-everyone { font-size: 1.05rem; }
-.feast-standing-note { color: var(--muted); font-size: 0.92rem; line-height: 1.4; }
+.feast-everyone { font-size: 1.05rem; text-wrap: pretty; }
+.feast-standing-note { color: var(--muted); font-size: 0.92rem; line-height: 1.4; text-wrap: pretty; }
 .is-monastic .feast-next { margin-top: 0.3rem; padding-top: 0.7rem; border-top: 1px dotted var(--border); }
 .is-monastic .feast-next.is-ruled { border-top-color: transparent; }
 .feast-everyone a,
@@ -5783,6 +5804,7 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
   font-weight: normal;
   font-variant-caps: all-small-caps;
   letter-spacing: 0.15em;
+  text-wrap: balance;
 }
 .feast-section h2.is-ruled { border-bottom-color: transparent; }
 .feast-source { margin: 0.4rem 0 0.3rem; color: var(--muted); font-size: 0.9rem; font-style: italic; }
@@ -9406,6 +9428,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 
 .about .about-verse p {
   margin: 0;
+  text-wrap: balance;
   font-size: 1.1rem;
   font-style: italic;
   line-height: 1.4;
@@ -9873,6 +9896,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 
 .about-hour-soon {
   color: color-mix(in srgb, var(--accent) 50%, var(--muted));
+  white-space: nowrap;
   font-variant-caps: all-small-caps;
   letter-spacing: 0.12em;
 }
@@ -10951,10 +10975,15 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   cursor: pointer;
 }
 
+/* An unchosen hour's time is still read (it is where the eye goes to add the
+   hour), so it keeps the muted ink at full strength: the missing gold rule
+   and caret, and the muted ink against the chosen times' accent, mark it. */
 .reminder-hour-row input[type="time"]:disabled {
   background-size: 0 1px;
   color: var(--muted);
-  opacity: 0.55;
+  /* Safari fades a disabled field's figures on its own. */
+  -webkit-text-fill-color: currentColor;
+  opacity: 1;
   pointer-events: none;
   transition-duration: var(--tempo-tick-out);
   transition-timing-function: var(--tempo-tick-out-curve);
