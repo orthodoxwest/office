@@ -9533,6 +9533,14 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   border-bottom-color: transparent;
 }
 
+/* By night About's panels (the verse's and the specimen's) lift the ground
+   under their red work, so the rubric is lifted as home's niche lifts it:
+   the night rubric is 4.4:1 on them, the lifted 5.5:1. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .about :is(.about-verse, .about-specimen) { --rubric: #e08585; }
+}
+:root[data-theme="dark"] .about :is(.about-verse, .about-specimen) { --rubric: #e08585; }
+
 /* ── Painted Horologium (Arc of the Day) ── */
 .about-horologium {
   position: relative;
