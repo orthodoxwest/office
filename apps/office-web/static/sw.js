@@ -510,6 +510,7 @@ function offlineFallback() {
   return "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\">" +
     "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">" +
     "<meta name=\"robots\" content=\"noindex\">" +
+    "<meta name=\"theme-color\" content=\"#faf3e9\">" +
     "<title>You’re offline — Daily Office</title>" +
     "<link rel=\"stylesheet\" href=\"" + assetURL("/static/style.css") + "\">" +
     "<link rel=\"icon\" type=\"image/svg+xml\" href=\"" + assetURL("/static/favicon.svg") + "\">" +

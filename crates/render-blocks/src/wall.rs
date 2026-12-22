@@ -80,7 +80,7 @@ mod tests {
         assert!(manifest.contains(&format!(r#""background_color": "{nave}""#)), "the manifest's launch");
         assert!(manifest.contains(&format!(r#""theme_color": "{nave}""#)));
         let sw = read("apps/office-web/static/sw.js");
-        assert!(sw.contains(&format!(r#"<meta name=\"theme-color\" content=\"{nave}\">"#)), "the offline page");
+        assert!(sw.contains(&format!(r#"<meta name=\"theme-color\" content=\"{nave}\">"#)), "the offline page's plain copy");
     }
 
     /// iOS: the launch screen's colour (the phone's light or dark) and the palettes' `bg`.
