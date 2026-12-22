@@ -633,6 +633,34 @@ pub fn season_str(hour: &OfficeHour) -> &'static str {
     hour.season.map(|s| s.as_str()).unwrap_or("")
 }
 
+/// What an hour's header names on the muted line after the date, where the season stands, on
+/// the evening whose Vespers already keeps the morrow ([`gloss::FIRST_VESPERS_GLOSS`]).
+pub const FIRST_VESPERS: &str = "First Vespers";
+
+/// An hour's header under its title: the muted line after the date, and the day's name under it.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct HourHeading {
+    /// The season as [`season_label`] names it ("Advent"), or [`FIRST_VESPERS`] on an evening
+    /// whose Vespers is the morrow's First Vespers: the date is today's and the name below it the
+    /// morrow's, so the line says why, and the morrow's season would read as today's. Empty when
+    /// the season goes unnamed (after Pentecost).
+    pub season: String,
+    /// The celebration the hour belongs to, or on a feria the day's name as home gives it
+    /// ([`day_name`]: "Tuesday after Advent IV", "Advent feria"), so the hour names the day
+    /// home named.
+    pub feast: String,
+}
+
+/// The header of `hour`, composed for `day`; `first_vespers` when the hour is Vespers and the
+/// evening is the First Vespers of the morrow's feast or Sunday (`VespersDesignation::first_vespers_of`).
+pub fn hour_heading(hour: &OfficeHour, day: &CalendarDay, first_vespers: bool) -> HourHeading {
+    let first_vespers = first_vespers && hour.hour.eq_ignore_ascii_case("vespers") && !hour.feast.is_empty();
+    HourHeading {
+        season: if first_vespers { FIRST_VESPERS.into() } else { season_label(season_str(hour)) },
+        feast: if hour.feast.is_empty() { day_name(day) } else { hour.feast.clone() },
+    }
+}
+
 fn celebration(hour: &OfficeHour) -> String {
     if hour.feast.is_empty() { format!("{} feria", title_case(season_str(hour))) } else { hour.feast.clone() }
 }

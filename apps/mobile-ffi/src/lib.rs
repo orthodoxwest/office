@@ -136,6 +136,10 @@ impl OfficeCore {
         if !composed.feast.is_empty() {
             view.feast_id = self.feast_id("", &composed.feast, date);
         }
+        // The header as the web's: "First Vespers" after the date on the eve, a feria's name.
+        let heading = presentation::hour_heading(&composed, office_day, office_day.vespers.first_vespers_of().is_some());
+        view.feast = typeset(&heading.feast);
+        view.season_label = heading.season;
         // Whether the setting had a reading to show or hide, as the usage beacon reports it.
         let has_reading = if martyrology { reads_martyrology(&composed) } else { hour == "prime" && reads_martyrology(&compose(true)?) };
         view.martyrology = has_reading.then_some(martyrology);
@@ -1883,14 +1887,16 @@ pub struct HourView {
     pub title: String,
     /// "Wednesday, September 30, 2026".
     pub date_label: String,
-    /// The day's celebration; empty on a feria.
+    /// The day's celebration, or on a feria the day's name as home gives it.
     pub feast: String,
     /// Feast identifier for the hour's celebration, or empty when none.
     #[uniffi(default = "")]
     pub feast_id: String,
     /// The season in lower case ("pentecost"), empty when none.
     pub season: String,
-    /// The season as the hour header names it ("Lent", "Eastertide"); empty after Pentecost.
+    /// The season as the hour header names it ("Lent", "Eastertide"), or "First Vespers" on an
+    /// evening whose Vespers keeps the morrow (`presentation::hour_heading`), glossed by
+    /// `season_gloss` as a season is; empty after Pentecost.
     pub season_label: String,
     /// The ornament season: "quiet", "passiontide", "eastertide", or empty.
     pub ornament: String,

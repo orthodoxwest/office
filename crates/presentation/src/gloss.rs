@@ -228,7 +228,7 @@ pub const ORDO_COMMEMORATION_GLOSS: Gloss = Gloss::plain(
 pub const FIRST_VESPERS_GLOSS: Gloss = Gloss::plain(
     "I Vespers",
     "First Vespers",
-    "Major feasts begin at Vespers the evening before. This evening’s Vespers already belongs to tomorrow’s feast.",
+    "Sundays and major feasts begin at Vespers the evening before. This evening’s Vespers already belongs to tomorrow.",
 );
 
 pub const SECOND_VESPERS_GLOSS: Gloss =
@@ -444,9 +444,11 @@ pub fn vespers_note_gloss(note: &str) -> Option<&'static Gloss> {
     }
 }
 
-/// Returns a quiet gloss for a liturgical season label, as `season_label` names it.
+/// Returns a quiet gloss for a liturgical season label, as `season_label` names it, or for the
+/// "First Vespers" an hour's header sets where the season stands (`crate::hour_heading`).
 pub fn season_gloss(label: &str) -> Option<&'static Gloss> {
     match label.trim() {
+        crate::FIRST_VESPERS => Some(&FIRST_VESPERS_GLOSS),
         "Advent" => Some(&ADVENT_GLOSS),
         "Christmastide" => Some(&CHRISTMASTIDE_GLOSS),
         "Epiphanytide" => Some(&EPIPHANYTIDE_GLOSS),

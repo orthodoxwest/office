@@ -28,8 +28,7 @@ use crate::http::{Query, cookie, redirect, response, set};
 use crate::web_time::{load_location, local, now_in, parse_date};
 use presentation::{
     MONTHS, REMINDER_DEFAULTS, Versicle, date_slug, day_heading, day_in_paschaltide, day_name, gilding_class, home_first_class,
-    home_shows_versicle, hour_gloss, hour_versicle, invitation, long_date, month_name, rank_class, report_url, season_str, split_alias,
-    title_case,
+    home_shows_versicle, hour_gloss, hour_versicle, invitation, long_date, month_name, rank_class, report_url, split_alias, title_case,
 };
 
 /// What a page handler reads from the request.
@@ -602,6 +601,7 @@ impl Server {
         let report_path = if preview { preview_path.as_str() } else { hour_name };
         let today_slug = date_slug(now_in(&loc).0);
         let offered = presentation::offered_years(Server::local_year());
+        let heading = presentation::hour_heading(&hour, day, day.vespers.first_vespers_of().is_some());
         let mut data = HourData {
             chrome: Chrome {
                 page: hour_name.into(),
@@ -674,8 +674,8 @@ impl Server {
                     };
                     feast_href(self.cache.feasts(), "", &hour.feast, date, &from)
                 },
-                feast: hour.feast.clone(),
-                season: season_str(&hour).into(),
+                feast: heading.feast,
+                season: heading.season,
             },
             end_bare: presentation::ends_bare(hour.bare, &hour.sections),
             ends_with_alleluia: presentation::ends_with_alleluia(&hour),
@@ -1180,6 +1180,26 @@ mod tests {
         assert!(eve.contains(r#"data-hour="vespers" data-eve="First Vespers of the Nativity of Our Lord""#), "{eve}");
         assert!(get("/?date=2026-11-28").2.contains(r#"data-eve="First Vespers of I Sunday of Advent""#));
         assert!(!get("/?date=2026-12-23").2.contains("data-eve=\""));
+    }
+
+    /// An hour's header says why today's date stands over the morrow's feast: at its First
+    /// Vespers the season's place says "First Vespers", glossed; a feria names its day as home does.
+    #[test]
+    fn the_hour_header_names_first_vespers_and_the_feria() {
+        let meta = |path: &str| {
+            let body = get(path).2;
+            let start = body.find(r#"<p class="hour-meta">"#).expect(path);
+            let end = start + body[start..].find("</p>").unwrap();
+            body[start..end].to_string()
+        };
+        let eve = meta("/vespers/2026-12-24");
+        assert!(eve.contains(r#"data-gloss-title="First Vespers""#) && eve.contains(">First Vespers</span>"), "{eve}");
+        assert!(!eve.contains("Christmastide"), "{eve}");
+        assert!(meta("/vespers/2027-03-20").contains(">First Vespers</span>"));
+        for path in ["/compline/2026-12-24", "/vespers/2026-12-25", "/lauds/2026-12-24"] {
+            assert!(!meta(path).contains("First Vespers"), "{path}");
+        }
+        assert!(meta("/sext/2026-12-22").contains("Tuesday after Advent IV"));
     }
 
     /// 1 January is the Nativity's eighth day (#833; the 2026 ordo's "(Octave Day of the

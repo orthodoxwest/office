@@ -133,6 +133,8 @@ pub struct HourHeader {
     pub feast: String,
     /// The feast's overview page, or empty when the day has none.
     pub feast_href: String,
+    /// The muted line's word after the date: the season's name, or "First Vespers"
+    /// (`presentation::hour_heading`).
     pub season: String,
 }
 
