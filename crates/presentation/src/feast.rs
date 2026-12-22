@@ -597,9 +597,22 @@ pub fn feast_register(e: &FeastEntry) -> &'static str {
     }
 }
 
-/// The feast page's way back to the day it was opened from: "Today", or "November 10".
+/// The feast page's way back to the day it was opened from: "Today", "November 10", or
+/// "February 27, 2027" when the day is not in this year.
 pub fn back_to_day(d: Date, today: Date) -> String {
-    if d == today { FEAST_WORDS.back_today.to_string() } else { month_day(d) }
+    if d == today { FEAST_WORDS.back_today.to_string() } else { day_this_year(d, today) }
+}
+
+/// The feast page's way back to the hour it was opened from: "Lauds" for today's,
+/// "Lauds, November 10" for another day's, with the year when it is not this one.
+pub fn back_to_hour(hour: &str, d: Date, today: Date) -> String {
+    let hour = crate::title_case(hour);
+    if d == today { hour } else { format!("{hour}, {}", day_this_year(d, today)) }
+}
+
+/// "November 10", or "February 27, 2027" when `d` is not in `today`'s year.
+fn day_this_year(d: Date, today: Date) -> String {
+    if d.year() == today.year() { month_day(d) } else { format!("{}, {}", month_day(d), crate::format_year(d.year())) }
 }
 
 /// The feast page's way back to the ordo's month it was opened from: "Ordo, November 2026".
@@ -763,7 +776,11 @@ pub(crate) mod tests {
     fn the_feast_pages_words_for_its_head_and_its_ways_back() {
         let today = Date::new(2026, 11, 10);
         assert_eq!(back_to_day(today, today), "Today");
-        assert_eq!(back_to_day(Date::new(2027, 2, 27), today), "February 27");
+        assert_eq!(back_to_day(Date::new(2026, 2, 27), today), "February 27");
+        assert_eq!(back_to_day(Date::new(2027, 2, 27), today), "February 27, 2027");
+        assert_eq!(back_to_hour("lauds", today, today), "Lauds");
+        assert_eq!(back_to_hour("lauds", Date::new(2026, 11, 9), today), "Lauds, November 9");
+        assert_eq!(back_to_hour("vespers", Date::new(2027, 2, 27), today), "Vespers, February 27, 2027");
         assert_eq!(back_to_ordo(today), "Ordo, November 2026");
         assert_eq!(back_to_ordo_year(2026), "2026 Ordo");
         assert_eq!(next_label(&Keeping::Kept, false), "Next kept");

@@ -195,7 +195,7 @@ pub fn feast_words() -> FeastWordsView {
 }
 
 /// The feast page's way back to the day's page it was opened from, as the web's: "Today" when
-/// `date` is `today`, else "November 10". A date that is no date gives the search's name.
+/// `date` is `today`, else "November 10" ("February 27, 2027" in another year). A date that is no date gives the search's name.
 #[uniffi::export]
 pub fn feast_back_to_day(date: CivilDate, today: CivilDate) -> String {
     match (date.parse(), today.parse()) {
