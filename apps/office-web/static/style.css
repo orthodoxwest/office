@@ -13864,6 +13864,19 @@ html:where(:has(> body.page-hour))::before {
     white-space: normal;
     text-wrap: balance;
   }
+
+  /* The cells' names share one line, whichever glosses wrap, and the
+     glosses hang under them; the gilt point stands on the names' line (the
+     padding, then half a name's line at its 12px floor) rather than at the
+     cell's middle, so a gloss that runs the cell's width passes under it
+     rather than into it. */
+  .page-home .home-hour-link {
+    justify-content: flex-start;
+  }
+
+  .page-home .home-hour-link + .home-hour-link::before {
+    top: calc(0.45rem + max(0.696rem, 7.2px / var(--niche-zoom)) + 0.1em);
+  }
 }
 
 /* A first-class day: one fillet of matte leaf round the head, as the

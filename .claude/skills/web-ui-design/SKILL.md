@@ -289,7 +289,10 @@ or impose a redesign on an unrelated change.
   labels, weekday, feast, fasts, commemorations, frieze, foot) stands back
   from the zoom just enough to keep 12px on the glass (an element `zoom` of
   `max(1, 12 / (zoom × its size))`, `legible()` in the apps), hour targets
-  keep 44px, and a gloss wider than its cell takes a second line. Compose
+  keep 44px, and a gloss wider than its cell takes a second line: the
+  cells' names stay on one line, the glosses hang under them, and the gilt
+  point stands on the names' line, clear of a gloss that runs the cell's
+  width. Compose
   (`nicheZoom` in `Niche.kt`, carried by a zoomed `LocalDensity`) and SwiftUI
   (`nicheZoom` in `Niche.swift`, carried by zoomed `Metrics`) use the same
   formula, and take a square screen as upright, as CSS's `orientation`
