@@ -355,9 +355,18 @@ or impose a redesign on an unrelated change.
 - Names and headings (the day's name, the ordo's rows, feast names, section
   and item labels) go through `corpus::typography::keep_together` (the web's
   `name` filter, render-blocks for the apps): "the", "a", "an", "St" and "Ss"
-  are bound to the next word, "of" only before one of them ("of the", "of St"),
-  and a month to its day, so a balanced wrap never leaves one at a line's end
-  (a lone "of" may end a line: binding it costs long names a line). Prayer text never takes it. Form controls are set by hand where the platform's would break the
+  are bound to the next word, and a month to its day, so a balanced wrap
+  never leaves one at a line's end. Never more than two words hold together:
+  "of" is never bound (a lone "of" may end a line), a chain lets go of its
+  first link, and a name's first word ("The", "St") stays free, since it
+  ends a line only where binding would push the pair off a narrow column.
+  The web's names keep a safety valve (`overflow-wrap: anywhere` on the
+  feast head, `break-word` elsewhere), and a phone's feast heading is capped
+  at 10.5vw so a long word stands whole at 200% text. Prayer text never
+  takes it.
+- Where a thumb's box drawn round small words meets a neighbouring control
+  ("Go to today" under the header's feast, "Report a problem" above the app
+  link), the control stands above the box. Form controls are set by hand where the platform's would break the
   theme (the prayer form's radios, Reminders' checkboxes): a ruled box
   filled with oak inside a margin of ground, with `appearance: auto`
   restored under forced colours.
