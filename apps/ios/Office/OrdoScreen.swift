@@ -736,7 +736,7 @@ private struct DayRow: View {
     /// The ordo's bracketed line for an observance kept by monastics and oblates only (the web's
     /// `.day-monastic`): quiet like a commemoration, never read as the day.
     @ViewBuilder private var monastic: some View {
-        let style = TextStyle(size: 13.6, line: 20.4, italic: true)
+        let style = TextStyle(size: 13.6, line: 20.4, italic: true, oldstyle: true)
         ForEach(d.monastic, id: \.heading) { o in
             if o.rank.isEmpty {
                 monasticHeading(o, style: style)

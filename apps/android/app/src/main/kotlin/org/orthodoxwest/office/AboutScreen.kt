@@ -1363,7 +1363,7 @@ private fun LineageList(eras: List<AboutBlockView>, body: TextStyle) {
                             lineHeight = 18.sp,
                             letterSpacing = 1.45.sp,
                             color = p.titulus,
-                            fontFeatureSettings = ALL_SMALL_CAPS,
+                            fontFeatureSettings = "$ALL_SMALL_CAPS, onum",
                         ),
                     )
                     Text(era.text, style = body)

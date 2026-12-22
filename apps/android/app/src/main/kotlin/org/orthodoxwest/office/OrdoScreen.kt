@@ -955,7 +955,7 @@ private fun DayRow(d: OrdoDayView, isToday: Boolean, allDetails: Boolean, turnin
                         // The phone's marks stay quiet, as the web's card sets them: the name carries the rank's ink.
                         // Each names itself in a note when tapped ([OrdoMarks]).
                         Row(Modifier.padding(start = 8.dp, top = 2.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                            OrdoMarks(d, fast = { Text("§", style = Type.small.copy(fontSize = 12.sp, color = p.muted)) }, rank = { Text(d.rank, style = Type.small.copy(fontSize = 12.sp, lineHeight = 16.8.sp, color = p.muted)) })
+                            OrdoMarks(d, fast = { Text("§", style = Type.small.copy(fontSize = 12.sp, color = p.muted)) }, rank = { Text(d.rank, style = Type.small.copy(fontSize = 12.sp, lineHeight = 16.8.sp, color = p.muted, fontFeatureSettings = "onum")) })
                         }
                     }
                     Monastic(d)
@@ -1037,7 +1037,7 @@ private fun DrawScope.dayRail(inks: RailInks, reach: Float, top: Float, bottom: 
  */
 @Composable
 private fun Monastic(d: OrdoDayView) {
-    val style = Type.small.copy(fontSize = 13.6.sp, lineHeight = 20.4.sp, color = LocalPalette.current.muted, fontStyle = FontStyle.Italic)
+    val style = Type.small.copy(fontSize = 13.6.sp, lineHeight = 20.4.sp, color = LocalPalette.current.muted, fontStyle = FontStyle.Italic, fontFeatureSettings = "onum")
     d.monastic.forEach { m ->
         FlowRow(
             Modifier.padding(top = 2.4.dp),
@@ -1177,7 +1177,7 @@ private fun DayTableRow(
             }
             // A Kalendar has no hyperlinks: the rank keeps its ink and loses the rule.
             Box(Modifier.width(RankCol).padding(end = 7.2.dp, top = 3.dp), contentAlignment = Alignment.TopEnd) {
-                OrdoMarks(d, fast = null, abstinence = false, rank = { Text(d.rank, style = Type.small.copy(fontSize = 12.48.sp, lineHeight = 17.5.sp, color = rankInk(d.rank, p))) })
+                OrdoMarks(d, fast = null, abstinence = false, rank = { Text(d.rank, style = Type.small.copy(fontSize = 12.48.sp, lineHeight = 17.5.sp, color = rankInk(d.rank, p), fontFeatureSettings = "onum")) })
             }
         }
         RowHairline(d)
@@ -1394,7 +1394,8 @@ private fun DigestHour(
     onFeast: (String) -> Unit,
 ) {
     val p = LocalPalette.current
-    val line = Type.small.copy(fontSize = 13.6.sp, lineHeight = 20.4.sp, color = p.muted, fontStyle = FontStyle.Italic)
+    // Old-style figures, as the web's `.day-office-hour`.
+    val line = Type.small.copy(fontSize = 13.6.sp, lineHeight = 20.4.sp, color = p.muted, fontStyle = FontStyle.Italic, fontFeatureSettings = "onum")
     Column(Modifier.padding(bottom = 4.dp)) {
         Text(name.uppercase(), Modifier.padding(bottom = 2.4.dp), style = Type.label(12f, 0.06f).copy(color = p.accent, lineHeight = 18.sp))
         notes.forEach { note ->
