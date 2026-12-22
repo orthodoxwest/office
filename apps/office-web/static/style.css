@@ -764,6 +764,17 @@ summary:focus-visible {
   color: var(--text);
 }
 
+/* Home's room is shaded toward the screen's edges (body.page-home::after),
+   and on a wide screen the header's quieter words stand in that shade,
+   where the muted ink fell under 4.5:1 by day: there they take a little of
+   the text's ink. */
+@media (min-width: 1000px) {
+  .page-home .site-menu nav a.nav-secondary:not(.active, :hover),
+  .page-home .site-settings > summary:not(:hover) {
+    color: color-mix(in srgb, var(--muted) 70%, var(--text));
+  }
+}
+
 /* Home keeps the same header rhythm as hour pages — avoid an empty band
    between the nav rule and the day title. */
 .page-home .site-header {
