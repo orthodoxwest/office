@@ -104,6 +104,35 @@ test("the open picker does not repeat the header's Go to today", async ({ page }
   await expect(page.locator(".day-nav .today-link")).toBeHidden();
 });
 
+// A thumb's box drawn round a few small words never takes another control's
+// ground: "Go to today" under the feast's name, and "Report a problem" over
+// the app link, answer on every point of their own 44px boxes.
+test("the header's feast link and the footer's app link leave their neighbours' boxes alone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.addInitScript(() => document.documentElement.setAttribute("data-platform", "android"));
+  const owned = (selector) => page.evaluate((selector) => {
+    const link = [...document.querySelectorAll(selector)].find((el) => el.getClientRects().length);
+    link.scrollIntoView({ block: "center" });
+    const box = link.getBoundingClientRect();
+    let mine = 0;
+    let all = 0;
+    for (let x = box.left + 1; x < box.right - 1; x += 3) {
+      for (let y = box.top + 1; y < box.bottom - 1; y += 2) {
+        all += 1;
+        if (document.elementFromPoint(x, y)?.closest("a, button") === link) mine += 1;
+      }
+    }
+    return { share: mine / all, height: box.height };
+  }, selector);
+  for (const path of ["/lauds/2026-12-26", "/lauds/2026-11-02"]) {
+    await openDatedPage(page, path);
+    const notice = await owned(".not-today-notice .not-today-link");
+    expect(notice.height, path).toBeGreaterThanOrEqual(44);
+    expect(notice.share, path).toBe(1);
+    expect((await owned("footer .report-issue a")).share, path).toBe(1);
+  }
+});
+
 // On a first-class day the frame narrows the measure: each disclosure under
 // the title keeps one line, its caret beside its words, and where the two do
 // not fit side by side they stand one above the other.
@@ -2168,9 +2197,9 @@ test("escaped page links retain navigation and report query values", async ({ pa
   await expect(page).toHaveURL(/\/prime\/2026-06-07/);
 });
 
-// The screen stays awake while an hour is prayed, and sleeps a minute after
-// the last touch once the closing cross is in sight (or ten minutes after it
-// anywhere); the next scroll wakes it again.
+// The screen stays awake while an hour is prayed, and sleeps three minutes
+// after the closing cross came wholly into view (or ten minutes after the last
+// touch anywhere); a return to the page or the next scroll wakes it again.
 test("an hour lets the screen sleep once its end has been left in sight", async ({ page }) => {
   await page.clock.install();
   await page.addInitScript(() => {
@@ -2190,20 +2219,35 @@ test("an hour lets the screen sleep once its end has been left in sight", async 
       value: { request: () => { window.__wake.requests++; return Promise.resolve(sentinel()); } },
     });
   });
+  const held = () => page.evaluate(() => window.__wake.held);
   await openDatedPage(page, "/compline/2026-12-23");
-  await expect.poll(() => page.evaluate(() => window.__wake.held)).toBe(1);
-  // Mid-hour, a minute's stillness keeps it.
-  await page.clock.runFor(90_000);
-  expect(await page.evaluate(() => window.__wake.held)).toBe(1);
-  // At the end, a minute's stillness lets it go.
+  await expect.poll(held).toBe(1);
+  // Mid-hour, five minutes' stillness keeps it.
+  await page.clock.runFor(5 * 60_000);
+  expect(await held()).toBe(1);
+  // The cross only partly in view starts nothing.
+  await page.evaluate(() => {
+    const cross = document.querySelector(".hour-end-mark").getBoundingClientRect();
+    window.scrollBy(0, cross.top - innerHeight + cross.height / 2);
+  });
+  await page.clock.runFor(4 * 60_000);
+  expect(await held()).toBe(1);
+  // Wholly in view, the last screen keeps the light for three minutes, then lets it go.
   await page.evaluate(() => document.querySelector(".hour-end").scrollIntoView({ block: "center" }));
-  await page.clock.runFor(30_000);
-  expect(await page.evaluate(() => window.__wake.held)).toBe(1);
-  await page.clock.runFor(40_000);
-  expect(await page.evaluate(() => window.__wake.held)).toBe(0);
-  // The next scroll takes it again.
+  await page.clock.runFor(150_000);
+  expect(await held()).toBe(1);
+  await page.clock.runFor(60_000);
+  expect(await held()).toBe(0);
+  // A return to the page takes it again and restarts the clock.
+  await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+  await expect.poll(held).toBe(1);
+  await page.clock.runFor(150_000);
+  expect(await held()).toBe(1);
+  await page.clock.runFor(60_000);
+  expect(await held()).toBe(0);
+  // So does the next scroll.
   await page.mouse.wheel(0, -200);
-  await expect.poll(() => page.evaluate(() => window.__wake.held)).toBe(1);
+  await expect.poll(held).toBe(1);
 });
 
 // Heading navigation reaches the prayers before and after the Office, whose

@@ -1323,8 +1323,11 @@ body:is(.page-home, .page-hour) footer > p {
 
 footer .app-stores {
   margin: 0.3rem 0 0;
-  /* The small words' floor, 12px at the default size, as the niche's. */
+  /* The small words' floor, 12px at the default size, as the niche's. Its
+     line stays the 0.74rem line it was, as the report line's does: the
+     footer's height is the wide hours' vault seam (--apse-rest-seam). */
   font-size: 0.75rem;
+  line-height: 1.184rem;
   color: var(--muted);
 }
 
@@ -3286,7 +3289,15 @@ body.season-passiontide .hour-end-mark::after {
   footer .app-stores a::before {
     content: "";
     position: absolute;
-    inset: calc((var(--touch-target) - 1lh) / -2) -0.25rem;
+    inset: -0.35rem -0.25rem calc((var(--touch-target) - 1lh) / -2);
+  }
+  /* Where a drawn box meets a neighbouring control, the control wins: "Go to
+     today" under the feast's name, and "Report a problem" above the app link
+     (whose box reaches only a little way up into it). */
+  .page-hour .not-today-notice .not-today-link,
+  footer .report-issue a {
+    position: relative;
+    z-index: 1;
   }
 }
 
