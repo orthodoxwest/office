@@ -236,8 +236,14 @@ fun HourScreen(
             contentPadding = PaddingValues(top = insets.calculateTopPadding(), bottom = insets.calculateBottomPadding()),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            item(key = "band") { Box(Modifier.fillMaxWidth().height(3.dp).background(bandColor(view.color, p))) }
-            item(key = "chrome") { chrome() }
+            // The day's colour band lies across the header's top, as the web's fixed `.color-band`
+            // does at the page's top, rather than above it; it scrolls away with the header.
+            item(key = "chrome") {
+                Box {
+                    chrome()
+                    Box(Modifier.fillMaxWidth().height(3.dp).background(bandColor(view.color, p)))
+                }
+            }
             item(key = "title") { Box(Modifier.padding(horizontal = inset)) { HourTitle(view, date, today, form, onDate, onForm, onFeast, onAbout) } }
             // Each block's space depends on the one before it, across sections.
             var prev: BlockView? = null
@@ -358,7 +364,7 @@ private fun Modifier.firstClassFrame(on: Boolean, state: LazyListState, lining: 
         val top = when {
             title != null -> y(title)
             // The title has scrolled past: the frame runs in from the top of the screen.
-            items.first().key.let { it != "band" && it != "chrome" } -> 0f
+            items.first().key != "chrome" -> 0f
             else -> return@drawBehind
         }
         val epilogue = items.firstOrNull { it.key == "epilogue" }
@@ -384,8 +390,8 @@ private val FrameInset = 12.dp
 /** The width from which a first-class frame stands clear of the measure: room for 40dp outside the text each side. */
 private val FrameClear = Measure + 80.dp
 
-/** The items above the office: the colour band, the header and the title. */
-private const val BEFORE_OFFICE = 3
+/** The items above the office: the header (the colour band across its top) and the title. */
+private const val BEFORE_OFFICE = 2
 
 /**
  * The gold hairline across the top, as the web's `.hour-scroll-progress`: how far through the
@@ -798,7 +804,6 @@ internal class HourRows(val sections: List<HourSection>, isOpen: (String, String
     var total = 0.0
         private set
     val keys = buildList {
-        add("band")
         add("chrome")
         add("title")
         sections.forEach { section ->

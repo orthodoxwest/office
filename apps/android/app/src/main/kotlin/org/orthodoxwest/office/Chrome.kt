@@ -483,10 +483,19 @@ fun SiteHeader(onHome: () -> Unit, menuOpen: Boolean, onMenu: () -> Unit, nav: S
         Row(
             // The web's nav shell: held to 68rem, so the whole list fits on one line.
             Modifier.fillMaxWidth().wrapContentWidth().widthIn(max = if (wide) 1088.dp else Dp.Infinity).fillMaxWidth()
-                .padding(start = Gutter, end = Gutter, top = 6.4.dp, bottom = 5.6.dp).heightIn(min = 44.dp),
+                // On a phone the beam is laid in the header's 5.6dp foot, as the web paints it inside
+                // the padding, so the header is the web's 56dp whole and the beam's top stands at 52.
+                .padding(start = Gutter, end = Gutter, top = 6.4.dp, bottom = if (wide) 5.6.dp else 0.6.dp).heightIn(min = 44.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(Modifier.crownInk().tap(label = "Daily Office, home", onClick = onHome).padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            // The menu (or the wide header's links) keeps its whole width and the brand takes what
+            // is left, breaking between its words before it would push MENU onto two lines or cut
+            // its caret: at Android's largest font sizes on a narrow phone it cannot have one line.
+            Row(
+                Modifier.weight(1f, fill = false).crownInk().tap(label = "Daily Office, home", onClick = onHome).padding(vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 // The brand's mark, 18dp: the roundel that ends every hour. Centred on the
                 // row it sits on the text box's middle, 0.21em above the baseline (0.71em
                 // ascent, 0.29em descent); the capitals' middle is 0.325em above it. Raised by
@@ -494,14 +503,13 @@ fun SiteHeader(onHome: () -> Unit, menuOpen: Boolean, onMenu: () -> Unit, nav: S
                 ConsecrationCross(Modifier.offset(y = -(14.4f * 0.115f).dp).size(18.dp))
                 // A word space follows the mark's margin on a wide screen; the phone's brand is a
                 // flex box, whose words drop the space they begin with.
-                Text(if (LocalWide.current) " DAILY OFFICE" else "DAILY OFFICE", Modifier.padding(start = 6.08.dp), style = Type.brand.copy(color = p.text))
+                Text(if (LocalWide.current) " DAILY OFFICE" else "DAILY OFFICE", Modifier.weight(1f, fill = false).padding(start = 6.08.dp), style = Type.brand.copy(color = p.text))
             }
-            Spacer(Modifier.weight(1f))
             if (wide) {
                 InlineNav(nav, modifier = Modifier.crownInk())
             } else {
                 Row(Modifier.crownInk().tap(label = "Menu", onClick = onMenu).disclosed(menuOpen).padding(start = 12.8.dp, end = 3.2.dp).heightIn(min = 44.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text("MENU", style = Type.menu.copy(color = p.accent))
+                    Text("MENU", style = Type.menu.copy(color = p.accent), softWrap = false, maxLines = 1)
                     Caret(menuOpen, p.accent)
                 }
             }
