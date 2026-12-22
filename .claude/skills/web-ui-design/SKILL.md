@@ -333,7 +333,9 @@ or impose a redesign on an unrelated change.
   (`.tabula-figures`: the surface thinned, a frame ruled twice with
   quatrefoil knops, one mask over one pseudo-element); today is a painted
   band (home's wash thinned, `--today-wash`, thinning toward the phone's
-  gutters, ruled in `--gold-line`, the number in gold), not a selected row.
+  gutters, ruled in `--gold-line`, the number and its "Today" note in
+  `--today-ink`, the gold darkened by day to hold small type on the wash),
+  not a selected row.
   No row keeps a line for "Today": on a phone it is said once at the right
   of today's second line, from 1000px it is a note in the left margin, and
   between them it keeps the reserved line under the number. The phone's

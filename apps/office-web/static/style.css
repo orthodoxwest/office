@@ -4487,9 +4487,17 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
   display: block !important;
   visibility: hidden;
 }
+/* Focus moving up the ordo is scrolled clear of the pinned month heading
+   (WCAG 2.4.11): the page keeps the heading's height and a little air as
+   scroll padding. The anchors below take that padding back out of their own
+   margins, so a month or a day asked for rests where it did. */
+html:has(.month-table) {
+  --month-pin: calc(var(--touch-target) + 1rem);
+  scroll-padding-top: var(--month-pin);
+}
 .month {
   margin-bottom: 1.5rem;
-  scroll-margin-top: 1rem;
+  scroll-margin-top: calc(1rem - var(--month-pin, 0px));
 }
 .month h2 {
   position: sticky;
@@ -4762,7 +4770,7 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
    neighbours (--day-row: one plain row; the phone's cards are taller). The
    apps bring the day before under the heading (OrdoScreen.swift, .kt). */
 .month-table { --day-row: 2.5rem; }
-.month-table tr.day { scroll-margin-top: calc(3.5rem + var(--day-row)); }
+.month-table tr.day { scroll-margin-top: calc(3.5rem + var(--day-row) - var(--month-pin, 0px)); }
 .month-table tr.day > td:first-child { position: relative; }
 .month-table tr.day > td:first-child::before {
   content: "";
@@ -4883,9 +4891,11 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
     inset 0 -1px 0 var(--gold-line);
 }
 
+/* Today's number in the gold's darker ink, which holds small type on the
+   wash (the gold itself is 3.5:1 there); by night it is the gold. */
 .month-table .is-today .day-num a,
 .is-today .day-mobile-num {
-  color: var(--gold);
+  color: var(--today-ink);
 }
 
 /* The marker occupies an existing line in the date column. It never adds
@@ -4959,14 +4969,21 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
   outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
-/* A finger needs more than a § or a two-letter rank to tap for its name. */
+/* A finger needs more than a § or a two-letter rank to tap for its name:
+   each mark answers to a box at least 24px square about its centre
+   (WCAG 2.5.8), and the phone's marks are spaced so no two boxes overlap. */
 @media (pointer: coarse) {
   .month-table abbr::before,
   .find-rank::before {
     content: "";
     position: absolute;
-    inset: -0.7rem -0.35rem;
+    top: -0.7rem;
+    bottom: -0.7rem;
+    left: 50%;
+    width: max(100% + 0.7rem, 24px);
+    transform: translateX(-50%);
   }
+  .month-table .day-mobile-flags { gap: 0.95rem; }
 }
 .day-disclosures {
   display: flex;
@@ -5357,7 +5374,7 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
     top: 0.62rem;
     right: 100%;
     margin-right: 0.8rem;
-    color: var(--gold);
+    color: var(--today-ink);
     font-family: inherit;
     font-size: 0.85rem;
     font-variant-caps: all-small-caps;
@@ -10706,8 +10723,10 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 
 /* An action is home's invitation, not a filled slab: a thin wash
    (`tablet.png`, `--tablet-wash`) inside the lining's rule with a finer one
-   inside it, its words in the lining (lifted by night). Reminders' "Subscribe
-   in calendar app"; the apps' "Turn on reminders". */
+   inside it, its words in the titulus by day, as home's "Pray" (the lining
+   is 3.9:1 on the wash), and in the lifted lining by night. Reminders'
+   "Subscribe in calendar app" and store buttons; the apps' "Turn on
+   reminders". */
 .reminder-subscribe {
   position: relative;
   isolation: isolate;
@@ -10717,7 +10736,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   outline-offset: -5px;
   padding: 0.6rem 1.1rem 0.64rem;
   background: none;
-  color: var(--lining-lifted, var(--lining));
+  color: var(--lining-lifted, var(--titulus));
   font-size: 1.12rem;
   letter-spacing: 0.012em;
 }

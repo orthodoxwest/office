@@ -753,11 +753,14 @@ private struct DayRow: View {
         .padding(.top, m.px(2.5))
     }
 
-    /// "Today", in small caps and the gold of today's number, darkened by day (the web's
-    /// `--today-ink`): the gold reads 3.9:1 on limewash, too light for type this small.
+    /// Today's number and note: the gold, darkened by day (the web's `--today-ink`), since the
+    /// gold reads 3.5:1 on today's wash, too light for type this small.
+    private var todayInk: Color { p.dark ? p.gold : Color(hex: 0x76561A) }
+
+    /// "Today", in small caps and the ink of today's number.
     private var todayNote: some View {
         Text("Today").type(TextStyle(size: 13.12, line: 18, tracking: 1.31, smallCaps: true))
-            .foregroundStyle(p.dark ? p.gold : Color(hex: 0x76561A))
+            .foregroundStyle(todayInk)
             .accessibilityHidden(true)
     }
 
@@ -791,7 +794,7 @@ private struct DayRow: View {
                 Color.clear.frame(width: 3, height: m.px(1.6 + 37.6))
                 Button(action: openDay) {
                     VStack(spacing: 0) {
-                        Text("\(d.date.day)").type(TextStyle(size: 21.6, line: 23.76, lining: true)).foregroundStyle(isToday ? p.gold : p.accent)
+                        Text("\(d.date.day)").type(TextStyle(size: 21.6, line: 23.76, lining: true)).foregroundStyle(isToday ? todayInk : p.accent)
                         Text(d.weekday.uppercased()).type(TextStyle.label(12, 0.06).sized(12, line: 16.8)).foregroundStyle(p.muted)
                     }
                     .frame(width: m.px(59))
@@ -839,7 +842,7 @@ private struct DayRow: View {
             HStack(alignment: .top, spacing: 0) {
                 Button(action: openDay) {
                     VStack(spacing: 0) {
-                        Text("\(d.date.day)").type(TextStyle(size: 19.2, line: 23, lining: true)).foregroundStyle(isToday ? p.gold : p.accent)
+                        Text("\(d.date.day)").type(TextStyle(size: 19.2, line: 23, lining: true)).foregroundStyle(isToday ? todayInk : p.accent)
                         if isToday && !margin { Text("Today").type(Scale.small.sized(11.2, line: 15.7)).foregroundStyle(p.accent) }
                     }
                     .padding(.leading, dayColumnPad)
