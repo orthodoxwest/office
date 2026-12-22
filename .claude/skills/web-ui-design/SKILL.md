@@ -315,7 +315,15 @@ or impose a redesign on an unrelated change.
   wide hours' vault seam and must not change.
 - Notices (404 and other errors) are `page-notice`: the wall, the
   headpiece, a title in the text's ink, the verse and its reference as red
-  work. Form controls are set by hand where the platform's would break the
+  work. Their titles and words are a reader's, never HTTP's ("No such day",
+  "Something went wrong"; the engine's error goes to the log). The offline
+  page is the server's `/offline` notice, saved with the shell by sw.js, so it
+  wears the reader's theme and menu.
+- Names and headings (the day's name, the ordo's rows, feast names, section
+  and item labels) go through `corpus::typography::keep_together` (the web's
+  `name` filter, render-blocks for the apps): "the", "of", "a", "an", "St" and
+  "Ss" are bound to the next word, and a month to its day, so a balanced wrap
+  never leaves one at a line's end. Prayer text never takes it. Form controls are set by hand where the platform's would break the
   theme (the prayer form's radios, Reminders' checkboxes): a ruled box
   filled with oak inside a margin of ground, with `appearance: auto`
   restored under forced colours.
