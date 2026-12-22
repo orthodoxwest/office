@@ -259,7 +259,7 @@ fun FeastScreen(
                     },
                 ) {
                     Box(Modifier.weight(1f).padding(end = if (desk) 48.dp else 40.dp)) {
-                        FeastTexts(view, onDay, if (desk) Modifier.widthIn(max = FeastTextsMax) else Modifier)
+                        FeastTexts(view, onDay, if (desk) Modifier.widthIn(max = FeastTextsMax) else Modifier, desk = desk)
                     }
                     Column(Modifier.width(railWidth)) {
                         Standing(view, tablet && !desk, onFeast, onDay)
@@ -515,8 +515,15 @@ private fun Standing(view: FeastPageView, narrow: Boolean, onFeast: (String) -> 
     }
 }
 
-/** The feast's texts against the hour's body: the web's 1.08rem over 1.25rem. */
+/**
+ * The feast's texts against the hour's body, and their prose's leading: the web's
+ * `.feast-text .liturgical-block`, 1.08rem/1.5 over the hour's 1.25rem, and from 960dp
+ * 1.14rem/1.55 (iOS's `BlockSet.feast`).
+ */
 private const val FeastTextScale = 1.08f / 1.25f
+private const val FeastTextLeading = 1.5f
+private const val FeastDeskTextScale = 1.14f / 1.25f
+private const val FeastDeskTextLeading = 1.55f
 
 /**
  * The feast's texts under their heading and source, the collect first, then the day it is said in
@@ -526,7 +533,7 @@ private const val FeastTextScale = 1.08f / 1.25f
  * its longest line, centred, as the hours set them (`.feast-hymn .hymn-verses`).
  */
 @Composable
-private fun FeastTexts(view: FeastPageView, onDay: (LocalDate) -> Unit, modifier: Modifier) {
+private fun FeastTexts(view: FeastPageView, onDay: (LocalDate) -> Unit, modifier: Modifier, desk: Boolean = false) {
     val p = LocalPalette.current
     val w = FEAST_WORDS
     val note = noteType()
@@ -534,7 +541,8 @@ private fun FeastTexts(view: FeastPageView, onDay: (LocalDate) -> Unit, modifier
     // `.feast-text .liturgical-block`, 1.08rem against the hour's 1.25rem): their type, initials,
     // hymn columns and the rhythm between their blocks scale together, as the wide hour scales up.
     val base = LocalDensity.current
-    val reference = remember(base) { Density(base.density, base.fontScale * FeastTextScale) }
+    val reference = remember(base, desk) { Density(base.density, base.fontScale * if (desk) FeastDeskTextScale else FeastTextScale) }
+    val leading = if (desk) FeastDeskTextLeading else FeastTextLeading
     val columns = hymnColumns(view.texts.map { SectionView(label = "", collapsible = false, bare = false, blocks = it.blocks) }, reference)
     // Saved with the list: the texts are one item of it, disposed when scrolled away or turned.
     val open = rememberSaveable(view.id, saver = OpenSections) { mutableStateMapOf<Int, Boolean>() }
@@ -568,7 +576,7 @@ private fun FeastTexts(view: FeastPageView, onDay: (LocalDate) -> Unit, modifier
                     if (title.isNotEmpty()) Text(title, style = Type.body.copy(fontSize = 16.3.sp, lineHeight = 22.sp, color = p.muted, fontStyle = FontStyle.Italic))
                 }
                 Unfold(expanded) {
-                    CompositionLocalProvider(LocalDensity provides reference) {
+                    CompositionLocalProvider(LocalDensity provides reference, LocalProseLeading provides leading) {
                         t.blocks.forEachIndexed { i, b ->
                             Block(b, Modifier.padding(top = if (i == 0) Space.BIND.of(line) else b.space.of(line)), column = columns[n to i])
                         }
@@ -597,7 +605,7 @@ private fun FeastTexts(view: FeastPageView, onDay: (LocalDate) -> Unit, modifier
                 // A black day's initial is left ungilt, in the muted ink, as a bare hour's (the web's
                 // `--cap-ink` under `.feast-head.day-color-black`).
                 val gilding = LocalOrnament.current
-                CompositionLocalProvider(LocalOrnament provides if (view.color == "black") gilding.copy(cap = p.muted) else gilding, LocalDensity provides reference) {
+                CompositionLocalProvider(LocalOrnament provides if (view.color == "black") gilding.copy(cap = p.muted) else gilding, LocalDensity provides reference, LocalProseLeading provides leading) {
                     t.blocks.forEachIndexed { i, b ->
                         val block = if (collect && i == 0 && b.kind == BlockKind.PARAGRAPH) b.copy(dropCap = true) else b
                         Block(block, Modifier.padding(top = if (i == 0) 0.dp else b.space.of(line)), column = columns[n to i])
