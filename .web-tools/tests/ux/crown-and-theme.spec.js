@@ -1009,11 +1009,16 @@ test("the mobile home vault is one stable full-page layer without scroll", { tag
   }
 
   // On the day itself a phone's home fits its viewport whole, every hour in
-  // reach without scrolling, on a 375x667 screen as well, even on the year's
-  // longest heading (Gaudete with three commemorations and abstinence).
-  for (const date of [testDate, "2026-12-13"]) {
-    const small = await read({ width: 375, height: 667, theme: "light", scheme: "light", asToday: true, date });
-    expect(small.scrolls).toBe(false);
+  // reach without scrolling, on a 375x667 and a 390x844 screen, even on the
+  // year's longest headings: Gaudete with three commemorations and
+  // abstinence, and the octave days of Corpus Christi with three (2027-07-02
+  // with abstinence, 2026-06-14 with two names on two lines). A day browsed
+  // from another may scroll.
+  for (const date of [testDate, "2026-12-13", "2026-06-14", "2027-07-02"]) {
+    for (const [width, height] of [[375, 667], [390, 844]]) {
+      const phone = await read({ width, height, theme: "light", scheme: "light", asToday: true, date });
+      expect(phone.scrolls, `${date} at ${width}x${height}`).toBe(false);
+    }
   }
 
   // Representative phone corners (short, mid, tall). Tile size and top-centre

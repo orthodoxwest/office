@@ -764,6 +764,17 @@ summary:focus-visible {
   color: var(--text);
 }
 
+/* Home's room is shaded toward the screen's edges (body.page-home::after),
+   and on a wide screen the header's quieter words stand in that shade,
+   where the muted ink fell under 4.5:1 by day: there they take a little of
+   the text's ink. */
+@media (min-width: 1000px) {
+  .page-home .site-menu nav a.nav-secondary:not(.active, :hover),
+  .page-home .site-settings > summary:not(:hover) {
+    color: color-mix(in srgb, var(--muted) 70%, var(--text));
+  }
+}
+
 /* Home keeps the same header rhythm as hour pages — avoid an empty band
    between the nav rule and the day title. */
 .page-home .site-header {
@@ -7366,7 +7377,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
     var(--arch-t) 100%);
 }
 
-@media (max-width: 700px) and (min-height: 800px) {
+@media (max-width: 700px) and (min-height: 800px) and (max-aspect-ratio: 4/7) {
   .page-home .home-hero {
     --arch-name: tall;
     --arch-rise: 0.615;
@@ -7580,7 +7591,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   }
 }
 
-@media (max-width: 700px) and (min-height: 880px) {
+@media (max-width: 700px) and (min-height: 880px) and (max-aspect-ratio: 4/7) {
   .page-home .home-hero {
     --arch-name: taller;
     --arch-rise: 0.65;
@@ -8390,12 +8401,20 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
    alias takes the next line of its own and the name balances its lines
    above it, rather than the pair breaking wherever the measure falls
    ("Saturday before Low / Sunday (Sabbato in Albis)"). The name and alias
-   are the two items of a wrapping row, parted by a word space. */
-.page-home .home .feast.has-alias {
+   are the two items of a wrapping row, parted by a word space: the
+   paragraph's own, or the link's or gloss's that holds them both when the
+   feast has a page ("Friday of the Preparation / (Good Friday)"). */
+.page-home .home .feast.has-alias,
+.page-home .home .feast.has-alias > :is(.feast-link, .gloss-quiet) {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   column-gap: 0.25em;
+}
+
+.page-home .home .feast.has-alias > :is(.feast-link, .gloss-quiet) {
+  display: inline-flex;
+  max-width: 100%;
 }
 
 .page-home .home .feast-name {
@@ -8801,11 +8820,80 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   }
 
   /* And its sign stands beside its label, not over it, so the band is one
-     line high. */
+     line high (see "Night's label on one line"). */
+  .page-home .home-hour-group-night .home-hour-group-label {
+    padding-block: 0.25rem;
+  }
+}
+
+/* A taller phone, on a day with no height to give (two commemorations, a
+   fast with a commemoration, or a day opened from another, which adds "Go
+   to today"), sets Matins as the shorter phone does: one line, its sign
+   beside its label (below), so the heaviest days of the year still fit
+   the screen. */
+@media (max-width: 700px) and (min-height: 761px) {
+  .page-home .home-hero:is(:has(.commemorations li + li), :has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden]))) .home-hour-link.home-hour-soon {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0.6em;
+    min-height: 0;
+    padding-block: 0.1rem;
+    align-self: center;
+  }
+
+  .page-home .home-hero:is(:has(.commemorations li + li), :has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden]))) .home-hour-group-night {
+    align-items: baseline;
+  }
+
+  .page-home .home-hero:is(:has(.commemorations li + li), :has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden]))) .home-hour-group-night .home-hour-group-label {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.2rem;
+    padding-block: 0.25rem;
+  }
+
+  .page-home .home-hero:is(:has(.commemorations li + li), :has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden]))) .home-hour-group-night .home-period-ornament {
+    align-self: center;
+    margin-inline-start: -1.52rem;
+  }
+}
+
+/* Night's label on one line: wherever Matins' band is one line (a shorter
+   phone, and the niche's glossed table) the sign stands beside the word,
+   not over it. The word keeps the column's centre, as MORNING, DAY and
+   EVENING above it do, and the sign hangs before it in the margin (the
+   star's drawing is narrower than its box, so the column holds it); the
+   word sits on Matins' line. */
+@media (max-width: 700px) and (max-height: 760px), (min-width: 701px) {
+  .page-home .home-hour-group-night {
+    align-items: baseline;
+  }
+
   .page-home .home-hour-group-night .home-hour-group-label {
     flex-direction: row;
-    gap: 0.3rem;
-    padding-block: 0.25rem;
+    align-items: baseline;
+    gap: 0.2rem;
+  }
+
+  .page-home .home-hour-group-night .home-period-ornament {
+    align-self: center;
+    margin-inline-start: -1.52rem;
+  }
+}
+
+/* The niche's label column is only a little wider than EVENING: there the
+   word stands 0.3rem right of the column's centre, the star
+   against it (its drawing's own side bearing is the gap), so the star's
+   point rests at the column's edge rather than out in the reveal. */
+@media (min-width: 701px) {
+  .page-home .home-hour-group-night .home-hour-group-label {
+    gap: 0;
+  }
+
+  .page-home .home-hour-group-night .home-period-ornament {
+    margin-inline-start: -0.75rem;
   }
 }
 
@@ -8863,6 +8951,16 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   outline-offset: 3px;
 }
 
+/* The day block's own stops (the date, the feast and commemoration links
+   and the quiet glosses) take the same ring, held at 2px on the glass. */
+.page-home .home-summary :is(.home-date-link, .feast-link, .gloss-quiet):focus-visible {
+  outline: calc(2px / var(--niche-zoom, 1) + 0.01px) solid var(--gold);
+}
+
+.page-home .home-summary .feast-link:focus-visible {
+  outline-offset: 2px;
+}
+
 /* The hour that is now: the light rests on it, a pool with no edge (a
    brushed patch read as a highlight box), and its name is rubricated. On the
    wide niche the cell is wide, and the pool keeps its own size. */
@@ -8877,6 +8975,15 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 
 .page-home .home-hour-link.is-current .home-hour-link-name {
   color: var(--titulus-now, var(--titulus));
+}
+
+/* In forced colours the pool and the titulus ink are gone, and with them
+   the only sign of the hour that is now: it is underlined instead. */
+@media (forced-colors: active) {
+  .page-home .home-hour-link.is-current .home-hour-link-name {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.22em;
+  }
 }
 
 .page-home .home-hour-link-state {
@@ -9075,6 +9182,14 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
     min-height: 1.8rem;
     border-right: 0;
     padding: 0.25rem;
+  }
+  /* Night's sign stands beside its word as the others' do here. */
+  .page-home .home-hour-group-night .home-hour-group-label {
+    gap: 0.4rem;
+  }
+
+  .page-home .home-hour-group-night .home-period-ornament {
+    margin-inline-start: 0;
   }
 }
 
@@ -11666,6 +11781,23 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   }
 }
 
+/* Three commemorations (a day within two octaves, with a saint or two) are
+   the year's longest heads: on a phone their lines are set closer, and up
+   to 760 high their type gives way a little more, so each name keeps to
+   one line and the card still ends above the screen's foot. The touch
+   targets keep their size, and the cross its air. */
+@media (max-width: 700px) {
+  .page-home .home-hero:has(.commemorations li + li + li) .commemorations {
+    line-height: 1.18;
+  }
+}
+
+@media (max-width: 700px) and (max-height: 760px) {
+  .page-home .home-hero:has(.commemorations li + li + li) .commemorations {
+    font-size: 0.8rem;
+  }
+}
+
 /* A taller phone has height to spare under the card. Rather than leave it
    as bare wall, the card takes it, as a taller design rather than the
    small one stretched: the head rises further and comes to a sharper
@@ -11800,7 +11932,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 }
 
 /* The taller heads' geometry, at every phone width. */
-@media (max-width: 700px) and (min-height: 800px) {
+@media (max-width: 700px) and (min-height: 800px) and (max-aspect-ratio: 4/7) {
   .page-home .home-hero {
     --crown-size: 2.2rem;
     --crown-top: 3.1rem;
@@ -11822,7 +11954,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 
 }
 
-@media (max-width: 700px) and (min-height: 880px) {
+@media (max-width: 700px) and (min-height: 880px) and (max-aspect-ratio: 4/7) {
   .page-home .home-hero {
     --crown-size: 2.5rem;
     --crown-top: 3.4rem;
@@ -11838,7 +11970,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 
 /* Share extra space between the head and the four rows continuously:
    44px at 760 high, 54.4px at 830 and 62.4px at 880. */
-@media (min-width: 375px) and (max-width: 700px) and (min-height: 761px) {
+@media (min-width: 375px) and (max-width: 700px) and (min-height: 761px) and (max-aspect-ratio: 4/7) {
   .page-home .home-hour-link {
     min-height: max(var(--touch-target), clamp(2.75rem, 15.33svh - 72.5px, 3.9rem));
   }
@@ -11852,7 +11984,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 /* Their larger rows and controls, from 375px wide and 830px high (the head's
    type grows with the screen on its own, above): a narrower or shorter phone
    needs the height for the lines its day block wraps to. */
-@media (min-width: 375px) and (max-width: 700px) and (min-height: 830px) {
+@media (min-width: 375px) and (max-width: 700px) and (min-height: 830px) and (max-aspect-ratio: 4/7) {
   .page-home .home h1 {
     /* The larger date's fitted measure: still the head's width where its
        first line stands, so a long weekday takes a line of its own. */
@@ -11882,7 +12014,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   }
 }
 
-@media (min-width: 375px) and (max-width: 700px) and (min-height: 880px) {
+@media (min-width: 375px) and (max-width: 700px) and (min-height: 880px) and (max-aspect-ratio: 4/7) {
   .page-home .home h1 {
     /* The sharpest head's fitted measure for the larger date. */
     max-width: calc(0.255 * var(--arch-w) + 112px);
@@ -13294,11 +13426,11 @@ html:where(:has(> body.page-hour))::before {
      niche's height at 1 on its heaviest day with the footer's zoomed margin
      (--niche-fit), and the air above it (--niche-air). No more than
      --niche-share of the screen's width, and up to 1.5 on a large monitor.
-     It never falls under --niche-least: a laptop keeps a generous niche, its
-     hours above the fold, and on a day too heavy for the screen the
-     colophon waits under the fold (--niche-fits is 0 when the heaviest day
-     does not fit, and main then stands a screen tall) rather than being cut
-     through by it. One formula, which the apps share (Niche.kt's and
+     It never falls under --niche-least where the hours stand above the fold
+     at it: a laptop keeps a generous niche, and on a day too heavy for the
+     screen the colophon waits under the fold (--niche-fits is 0 when the
+     heaviest day does not fit, and main then stands a screen tall) rather
+     than being cut through by it. One formula, which the apps share (Niche.kt's and
      Niche.swift's nicheZoom); each layout gives its own figures, which
      TokensTest holds the apps to. */
   .page-home main {
@@ -13307,12 +13439,19 @@ html:where(:has(> body.page-hour))::before {
     /* NicheFigures.landscape */
     --card-w: 37.5rem;
     --niche-fit: 49.40625rem;
+    --niche-hours: 44.125rem;
     --niche-air: 1.6rem;
     --niche-least: 0.96;
     --niche-share: 0.62;
     --niche-raw: tan(atan2(100svh - var(--niche-above) - var(--niche-below), var(--niche-fit) + var(--niche-air)));
-    --niche-zoom: clamp(var(--niche-least), min(var(--niche-raw), tan(atan2(var(--niche-share) * 100vw, var(--card-w)))), 1.5);
-    --niche-fits: clamp(0, (var(--niche-raw) - var(--niche-least)) * 1000 + 1, 1);
+    /* The least eases down, to no less than 0.62, where the screen is too
+       short for the hours at it (a laptop's browser window): the niche's
+       height at 1 from main's top to the hours' closing rule on its
+       heaviest day (--niche-hours) then stands in the height under the
+       header, less 1rem. */
+    --niche-floor: min(var(--niche-least), max(0.62, tan(atan2(100svh - var(--niche-above) - 1rem, var(--niche-hours)))));
+    --niche-zoom: clamp(var(--niche-floor), min(var(--niche-raw), tan(atan2(var(--niche-share) * 100vw, var(--card-w)))), 1.5);
+    --niche-fits: clamp(0, (var(--niche-raw) - var(--niche-floor)) * 1000 + 1, 1);
     min-height: calc((1 - var(--niche-fits)) * (100svh - var(--niche-above)));
     max-width: none;
     padding-top: 0;
@@ -13690,6 +13829,7 @@ html:where(:has(> body.page-hour))::before {
     /* NicheFigures.landscapeList */
     --card-w: 37.5rem;
     --niche-fit: 64.75rem;
+    --niche-hours: 60.125rem;
     --niche-air: 1.6rem;
     --niche-least: 0.96;
     --niche-share: 0.62;
@@ -13730,6 +13870,23 @@ html:where(:has(> body.page-hour))::before {
   .page-home .home-period-ornament {
     width: 1.5rem;
     height: 1rem;
+  }
+
+  /* Matins has a row of its own here: Night's sign stands over its word
+     again, as the other periods' do. */
+  .page-home .home-hour-group-night {
+    align-items: stretch;
+  }
+
+  .page-home .home-hour-group-night .home-hour-group-label {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .page-home .home-hour-group-night .home-period-ornament {
+    align-self: auto;
+    margin-inline-start: 0;
   }
 
   .page-home .home-hour-group .home-hour-group-links,
@@ -13820,6 +13977,7 @@ html:where(:has(> body.page-hour))::before {
     /* NicheFigures.upright */
     --card-w: 34.5rem;
     --niche-fit: 50.90625rem;
+    --niche-hours: 47.1875rem;
     --niche-air: 2.4rem;
     --niche-least: 0.9;
     --niche-share: 0.8;
@@ -13841,6 +13999,7 @@ html:where(:has(> body.page-hour))::before {
     /* NicheFigures.uprightList */
     --card-w: 34.5rem;
     --niche-fit: 66.25rem;
+    --niche-hours: 62.375rem;
     --niche-air: 2.4rem;
     --niche-least: 0.9;
     --niche-share: 0.8;
@@ -13864,6 +14023,7 @@ html:where(:has(> body.page-hour))::before {
     /* NicheFigures.short */
     --card-w: 37.5rem;
     --niche-fit: 35.25rem;
+    --niche-hours: 35.25rem;
     --niche-air: 0.5rem;
     --niche-least: 0.5;
     --niche-share: 0.62;
@@ -13909,6 +14069,19 @@ html:where(:has(> body.page-hour))::before {
   .page-home .home-hour-link.is-current .home-hour-link-note {
     white-space: normal;
     text-wrap: balance;
+  }
+
+  /* The cells' names share one line, whichever glosses wrap, and the
+     glosses hang under them; the gilt point stands on the names' line (the
+     padding, then half a name's line at its 12px floor) rather than at the
+     cell's middle, so a gloss that runs the cell's width passes under it
+     rather than into it. */
+  .page-home .home-hour-link {
+    justify-content: flex-start;
+  }
+
+  .page-home .home-hour-link + .home-hour-link::before {
+    top: calc(0.45rem + max(0.696rem, 7.2px / var(--niche-zoom)) + 0.1em);
   }
 }
 

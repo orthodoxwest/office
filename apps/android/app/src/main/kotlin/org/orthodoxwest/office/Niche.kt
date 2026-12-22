@@ -96,16 +96,17 @@ fun nicheTokens(p: Palette, rose: Boolean = false, settled: Boolean = false): Ni
  * One layout's figures, in rem (16dp), as style.css's `.page-home main` gives them for it (each
  * rule marked `NicheFigures.<name>`; TokensTest holds the two to each other and to Niche.swift):
  * the card's width before the zoom, the niche's height at 1 on its heaviest day with the
- * colophon's zoomed margin (on a short screen, down to the invitation), the air above it, the
- * least zoom and the share of the screen's width it may take.
+ * colophon's zoomed margin (on a short screen, down to the invitation), its height at 1 from the
+ * header to the hours' closing rule on that day, the air above it, the least zoom and the share of
+ * the screen's width it may take.
  */
-data class NicheFigures(val card: Float, val fit: Float, val air: Float, val least: Float, val share: Float) {
+data class NicheFigures(val card: Float, val fit: Float, val hours: Float, val air: Float, val least: Float, val share: Float) {
     companion object {
-        val Landscape = NicheFigures(card = 37.5f, fit = 49.40625f, air = 1.6f, least = 0.96f, share = 0.62f)
-        val LandscapeList = NicheFigures(card = 37.5f, fit = 64.75f, air = 1.6f, least = 0.96f, share = 0.62f)
-        val Upright = NicheFigures(card = 34.5f, fit = 50.90625f, air = 2.4f, least = 0.9f, share = 0.8f)
-        val UprightList = NicheFigures(card = 34.5f, fit = 66.25f, air = 2.4f, least = 0.9f, share = 0.8f)
-        val Short = NicheFigures(card = 37.5f, fit = 35.25f, air = 0.5f, least = 0.5f, share = 0.62f)
+        val Landscape = NicheFigures(card = 37.5f, fit = 49.40625f, hours = 44.125f, air = 1.6f, least = 0.96f, share = 0.62f)
+        val LandscapeList = NicheFigures(card = 37.5f, fit = 64.75f, hours = 60.125f, air = 1.6f, least = 0.96f, share = 0.62f)
+        val Upright = NicheFigures(card = 34.5f, fit = 50.90625f, hours = 47.1875f, air = 2.4f, least = 0.9f, share = 0.8f)
+        val UprightList = NicheFigures(card = 34.5f, fit = 66.25f, hours = 62.375f, air = 2.4f, least = 0.9f, share = 0.8f)
+        val Short = NicheFigures(card = 37.5f, fit = 35.25f, hours = 35.25f, air = 0.5f, least = 0.5f, share = 0.62f)
 
         /** What is not zoomed above the niche (the header) and below it (the colophon), in rem. */
         const val ABOVE = 5.0625f
@@ -114,6 +115,12 @@ data class NicheFigures(val card: Float, val fit: Float, val air: Float, val lea
         const val LIST_LANDSCAPE = 1203f
         /** A short screen, to this high: the niche is fitted down to the invitation. */
         const val SHORT = 560f
+        /**
+         * How far the least may ease down where the screen is too short for the hours at it (a
+         * laptop's window), and the room left under their closing rule, in rem.
+         */
+        const val FLOOR = 0.62f
+        const val HOURS_MARGIN = 1f
     }
 }
 
@@ -145,27 +152,33 @@ class NicheLayout(width: Dp, height: Dp) {
     val listMiddle: Dp = if (upright) 118.4.dp else 108.dp
     private val below = if (short) 0f else NicheFigures.BELOW
     private val raw = (height.value - 16f * (NicheFigures.ABOVE + below)) / (16f * (figures.fit + figures.air))
+    /** The least as the screen's height lets it stand: eased down where the hours would stand under the fold at it (`--niche-floor`). */
+    private val least = minOf(
+        figures.least,
+        maxOf(NicheFigures.FLOOR, (height.value - 16f * (NicheFigures.ABOVE + NicheFigures.HOURS_MARGIN)) / (16f * figures.hours)),
+    )
 
     /**
      * The one scale (`--niche-zoom`): the height the screen leaves under the header and above the
      * colophon over the niche's own on its heaviest day with the air above it, no more than a
      * share of the screen's width, never under the least, and at most 1.5.
      */
-    val zoom: Float = nicheZoom(raw, width.value, figures)
+    val zoom: Float = nicheZoom(raw, width.value, figures, least)
 
     /**
      * Whether the heaviest day fits with the colophon (`--niche-fits`). Where it does not, the
      * colophon waits under the fold rather than being cut through by it; a short screen's always does.
      */
-    val fits = !short && raw >= figures.least
+    val fits = !short && raw >= least
 }
 
 /**
- * `clamp(least, min(raw, share * width / card), 1.5)`, `raw` the height's ratio: style.css's
+ * `clamp(least, min(raw, share * width / card), 1.5)`, `raw` the height's ratio and `least` the
+ * layout's least as the screen's height lets it stand (`--niche-floor`): style.css's
  * `--niche-zoom`, and Niche.swift's `nicheZoom`.
  */
-fun nicheZoom(raw: Float, width: Float, f: NicheFigures): Float =
-    maxOf(f.least, minOf(raw, f.share * width / (16f * f.card), 1.5f))
+fun nicheZoom(raw: Float, width: Float, f: NicheFigures, least: Float = f.least): Float =
+    maxOf(least, minOf(raw, f.share * width / (16f * f.card), 1.5f))
 
 /** Draws `path` blurred, for a CSS blur of `blur` (its Gaussian sigma is half the radius). */
 private fun DrawScope.blurred(path: Path, color: Color, blur: Float) {

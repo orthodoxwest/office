@@ -219,9 +219,17 @@ or impose a redesign on an unrelated change.
   screen's foot, short of it by the 16px side gutter (`--home-card-least`
   on the web, `PhoneHome`'s `foot` in the apps), so a long day's heading
   has that height to grow into. With it, every day of a year fits 375×667
-  and 390×844 as today; the wide home keeps its colophon.
+  and 390×844 as today (the heaviest are three commemorations within two
+  octaves, as 2027-07-02: their lines close up on a phone, and their type
+  gives way to 0.8rem up to 760px high so each name keeps to a line; and
+  on a day with no height to give, two commemorations, a fast with a
+  commemoration or a day opened from another, a taller phone sets Matins'
+  band on one line as a shorter one does); a browsed day may scroll. The
+  wide home keeps its colophon.
   Taller phones get a taller design, not the small one stretched: from
-  800px and 880px high the head rises further to a sharper point
+  800px and 880px high (on a slender screen, no wider than 4:7, so a
+  foldable's inner screen or a split iPad keeps the standard head that fits
+  it) the head rises further to a sharper point
   (genarch's "tall" and "taller" shapes, 131° and 123°), the cross, date,
   feast and invitation grow, the hours' rows get a fixed taller minimum
   (never stretched), and the card stands down to the screen's foot,
@@ -234,7 +242,8 @@ or impose a redesign on an unrelated change.
   otherwise the arch keeps its shape and the page rises with the turn,
   frame by frame, to the card's foot and its gutter (app.js; Android's
   `Follow`, iOS's `Reveal.alongside`). Never press the arch and then
-  scroll. The larger type waits
+  scroll. Folding brings the page back down as far as the open raised it,
+  frame by frame with the stage, unless the reader has scrolled since. The larger type waits
   for 375px wide and 830px high; narrower or shorter phones need the
   height for wrapped lines. On a past date "Go to today" follows the
   day's facts (feast, fasts, commemorations) rather than parting them.
@@ -274,8 +283,14 @@ or impose a redesign on an unrelated change.
   fixed margin and the body's padding (6.375rem); `fit` the niche's height
   at 1 on its heaviest day of the year plus the footer's zoomed margin, and
   `air` the zoomed space above it. Figures (`--card-w`, fit, air, least,
-  share): landscape 37.5, 47.25, 1.6rem, 0.96, 0.62; its list 37.5, 61; upright
-  34.5, 48.75, 2.4rem, 0.9, 0.8; its list 34.5, 62.5. Each rule is marked
+  share): landscape 37.5, 49.40625, 1.6rem, 0.96, 0.62; its list 37.5,
+  64.75; upright 34.5, 50.90625, 2.4rem, 0.9, 0.8; its list 34.5, 66.25.
+  Where a screen is too short for the hours at the least (a laptop's
+  browser window, 1366×657), the least eases down to fit them, to no less
+  than 0.62: `--niche-floor`, from `--niche-hours`, the niche's height at 1
+  from main's top to the hours' closing rule on its heaviest day (44.125,
+  60.125, 47.1875 and 62.375rem), in the height under the header less
+  1rem. Each rule is marked
   `NicheFigures.<name>`, and Android's `TokensTest` holds style.css,
   `Niche.kt` and `Niche.swift` to the same figures and `--reveal-*` colours.
   Where the heaviest day fits, a lighter day is centred in the same room
@@ -289,7 +304,13 @@ or impose a redesign on an unrelated change.
   labels, weekday, feast, fasts, commemorations, frieze, foot) stands back
   from the zoom just enough to keep 12px on the glass (an element `zoom` of
   `max(1, 12 / (zoom × its size))`, `legible()` in the apps), hour targets
-  keep 44px, and a gloss wider than its cell takes a second line. Compose
+  keep 44px, and a gloss wider than its cell takes a second line: the
+  cells' names stay on one line, the glosses hang under them, and the gilt
+  point stands on the names' line, clear of a gloss that runs the cell's
+  width. Wherever Matins' band is one line (a short or crowded phone, the
+  niche's table) Night's star stands beside its word, the word on the
+  label column's centre (0.3rem right of it in the niche's narrower
+  column) and the star hung before it. Compose
   (`nicheZoom` in `Niche.kt`, carried by a zoomed `LocalDensity`) and SwiftUI
   (`nicheZoom` in `Niche.swift`, carried by zoomed `Metrics`) use the same
   formula, and take a square screen as upright, as CSS's `orientation`
