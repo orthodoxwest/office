@@ -1866,11 +1866,18 @@ tr.day-color-rose > td:first-child::before { --day-color: #c4607a; }
   text-wrap: balance;
 }
 
-/* The date and the season share one muted line, kept whole (the longest,
-   "Wednesday, February 24, 2027 · Septuagesima", fits a 320px phone inside
-   a first-class frame), so its dot is never stranded at a line's end. */
+/* The date and the season share one muted line, kept whole, so its dot is
+   never stranded at a line's end. The longest, "Wednesday, December 30,
+   2026 · Christmastide", is 16.9rem; where the header is narrower than that
+   (a 320px phone inside a first-class frame, or the reader's large text)
+   the date and the season stand one above the other with no dot, and the
+   date breaks, if it must, only after the weekday. */
 .hour-meta-line {
   display: block;
+  white-space: nowrap;
+}
+
+.hour-meta-day {
   white-space: nowrap;
 }
 
@@ -2490,7 +2497,7 @@ html[data-newcomer] .home-season {
 
 .date-picker-months {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: repeat(4, 1fr);
 }
 
@@ -2511,6 +2518,16 @@ html[data-newcomer] .home-season {
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+/* With the browser's text at 200% a month's name in tracked capitals is
+   wider than a third of the picker: the names follow the column, as the
+   weekdays do, and keep their thumb's height. */
+@container (width < 15rem) {
+  .date-picker-month {
+    padding-inline: 0.15rem;
+    font-size: min(0.72rem, 4.2cqi);
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -2553,6 +2570,11 @@ html[data-newcomer] .home-season {
 
 .office-hour {
   display: grid;
+  /* One track that may shrink below its content's widest word, as the
+     first-class frame's middle track does: an implicit auto track cannot,
+     and with the browser's text at 200% a phone's hour was laid out wider
+     than the screen. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
 }
 
@@ -2853,6 +2875,10 @@ body.season-passiontide .hour-end-mark::after {
 .elements,
 .session-prayers-content {
   display: grid;
+  /* One track that may shrink below its widest word (an implicit auto
+     track cannot), so a long tracked heading at the browser's 200% text
+     wraps inside the screen rather than widening the prayer past it. */
+  grid-template-columns: minmax(0, 1fr);
   /* Comfortable reading measure for the office text on wide screens */
   max-width: 38rem;
   width: 100%;
@@ -17012,13 +17038,16 @@ body.page-home::before {
 .page-hour .hour-header { container: hour-header / inline-size; }
 .page-matins :is(.hour-header, .elements) { min-width: 0; overflow-wrap: anywhere; }
 /* With browser text enlargement the reading column can be narrower
-   than the brand and menu, or the links after the last prayer. */
+   than the brand and menu, or the links after the last prayer. The header
+   is every page's, so every page's brand and Menu stand one above the
+   other there rather than push Menu off the screen. */
 @media screen and (max-width: 700px) {
-  .page-hour :is(.site-header, .hour-epilogue) { container: hour-nav / inline-size; }
+  .site-header,
+  .page-hour .hour-epilogue { container: hour-nav / inline-size; }
 }
 @container hour-nav (width < 16rem) {
-  .page-hour .site-nav-shell { flex-wrap: wrap; justify-content: center; gap: 0; }
-  .page-hour .site-brand { max-width: 100%; white-space: normal; }
+  .site-nav-shell { flex-wrap: wrap; justify-content: center; gap: 0; }
+  .site-brand { max-width: 100%; white-space: normal; }
   .page-hour .hour-continuation { grid-template-columns: 1fr; }
   .page-hour .hour-continuation-link { text-align: center; }
   .page-hour .day-hours-link::before,
@@ -17041,7 +17070,34 @@ body.page-home::before {
     align-items: center;
   }
   .page-hour .hour-context-controls:has(> :is(.leader-selector, .reading-key)):not(:has(> .matins-view-link)) > details { display: block; }
+}
+@container hour-header (width < 17rem) {
   .page-hour .hour-meta-line { white-space: normal; }
+  .page-hour .hour-meta-line > .hour-meta-part { display: block; }
+  .page-hour .hour-meta-sep { display: none; }
+}
+/* Where a disclosure's label is wider than the header (11.5rem for "Prayer
+   form: Private"; with the browser's text at 200%), it breaks between its
+   words, balanced, rather than run off the screen; the title's tracked
+   capitals give up their side padding as Matins' do. */
+/* Where the day's turn cannot keep one row (the browser's text at 200%),
+   Previous day and Next day stand one above the other, each whole, rather
+   than break word by word with their arrows at the screen's edges. */
+@container hour-header (width < 15rem) {
+  .js .page-hour .hour-date-nav .day-nav {
+    flex-direction: column;
+    align-items: center;
+  }
+  .js .page-hour .hour-date-nav .day-nav a { white-space: nowrap; }
+  .page-hour .reading-key-list li { grid-template-columns: minmax(0, 1fr); }
+}
+@container hour-header (width < 11.75rem) {
+  .page-hour .hour-context-controls :is(.leader-selector, .reading-key) > summary {
+    white-space: normal;
+    flex-wrap: wrap;
+    text-wrap: balance;
+  }
+  .page-hour .hour-header h1 { padding-inline: 0; }
 }
 /* Without script Change date keeps its summary and needs a wider row. */
 @container hour-header (max-width: 28rem) {

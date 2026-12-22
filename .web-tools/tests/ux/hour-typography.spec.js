@@ -64,6 +64,31 @@ test("the hour's date line never strands its separator", async ({ page }) => {
   expect(ink.larger).toBe(true);
 });
 
+// A reader's browser text at 200% (Android Chrome's largest text scaling):
+// nothing runs off a phone, the date and season stand one above the other
+// with no stranded dot, and the date breaks only after its weekday.
+test("an hour at the browser's 200% text stays on a phone's screen", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "font sizes are set through Chromium's DevTools protocol");
+  await page.setViewportSize({ width: 375, height: 667 });
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Page.enable");
+  await cdp.send("Page.setFontSizes", { fontSizes: { standard: 32, fixed: 26 } });
+  for (const path of ["/lauds/2027-03-26", "/compline/2026-11-02", "/vespers/2026-12-25", "/feast/st-benedict", "/"]) {
+    await openDatedPage(page, path);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(375);
+  }
+  await openDatedPage(page, "/vespers/2026-12-25");
+  await expect(page.locator(".hour-meta-sep")).toBeHidden();
+  const rows = await page.locator(".hour-meta-line > .hour-meta-part").evaluateAll((els) => els.map((el) => el.getBoundingClientRect().top));
+  expect(rows[1]).toBeGreaterThan(rows[0]);
+  await expect(page.locator(".hour-meta-day")).toHaveText("December 25, 2026");
+  // The picker opened: the day's turn and the month keep to the screen.
+  await page.locator("button.hour-meta-date").click();
+  await expect(page.locator(".date-picker")).toBeVisible();
+  expect(await page.evaluate(() => Math.max(...[...document.querySelectorAll(".hour-date-nav *")]
+    .map((el) => el.getBoundingClientRect()).filter((r) => r.width).map((r) => r.right)))).toBeLessThanOrEqual(375.5);
+});
+
 // On a first-class day the frame narrows the measure: each disclosure under
 // the title keeps one line, its caret beside its words, and where the two do
 // not fit side by side they stand one above the other.

@@ -29,12 +29,24 @@ document.documentElement.classList.add("js");
 // and the dot goes: a separator ending a line alone separates nothing. CSS
 // cannot see where a line broke, so the labels are measured with the dot in
 // place, and re-measured when the measure or the text size changes.
+//
+// A canticle's name is bound by no-break spaces (office's canticle_label), so
+// the incipit moves down before the name breaks. Where the name alone is wider
+// than the line (the browser's text at 200% on a phone), it breaks between its
+// words instead of running off the screen, and is bound again when it fits.
 (function () {
   var labels = Array.from(document.querySelectorAll(".item-label > .label-sep")).map(function (sep) { return sep.parentNode; });
-  if (!labels.length) return;
+  var bound = Array.from(document.querySelectorAll(".elements .item-label")).filter(function (label) {
+    var name = label.firstChild;
+    return name && name.nodeType === 3 && name.nodeValue.indexOf("\u00a0") >= 0;
+  });
+  if (!labels.length && !bound.length) return;
   var scheduled = false;
   function measure() {
     scheduled = false;
+    bound.forEach(function (label) {
+      if (label.dataset.boundName) label.firstChild.nodeValue = label.dataset.boundName;
+    });
     labels.forEach(function (label) { label.classList.remove("stacked"); });
     var stacked = labels.filter(function (label) {
       var sep = label.querySelector(".label-sep");
@@ -42,6 +54,13 @@ document.documentElement.classList.add("js");
       return incipit.getBoundingClientRect().top - sep.getBoundingClientRect().top > 2;
     });
     stacked.forEach(function (label) { label.classList.add("stacked"); });
+    bound.filter(function (label) {
+      return label.scrollWidth > label.clientWidth + 1;
+    }).forEach(function (label) {
+      var name = label.firstChild;
+      label.dataset.boundName = name.nodeValue;
+      name.nodeValue = name.nodeValue.replace(/\u00a0/g, " ");
+    });
   }
   function schedule() {
     if (scheduled) return;
@@ -50,7 +69,7 @@ document.documentElement.classList.add("js");
   }
   measure();
   window.addEventListener("resize", schedule);
-  if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(labels[0].closest(".elements") || document.body);
+  if ("ResizeObserver" in window) new ResizeObserver(schedule).observe((labels[0] || bound[0]).closest(".elements") || document.body);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
 })();
 
@@ -2797,8 +2816,11 @@ function plainClickOpensHere(e, link) {
     var button = el("button", date.className);
     button.type = "button";
     button.setAttribute("aria-controls", details.id);
-    button.textContent = date.textContent;
     button.setAttribute("aria-label", date.textContent + ", change date");
+    // The date's parts move over whole: it breaks only after the weekday.
+    while (date.firstChild) {
+      button.appendChild(date.firstChild);
+    }
     var sync = function () {
       button.setAttribute("aria-expanded", details.open ? "true" : "false");
     };
