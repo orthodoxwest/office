@@ -8306,12 +8306,20 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
    alias takes the next line of its own and the name balances its lines
    above it, rather than the pair breaking wherever the measure falls
    ("Saturday before Low / Sunday (Sabbato in Albis)"). The name and alias
-   are the two items of a wrapping row, parted by a word space. */
-.page-home .home .feast.has-alias {
+   are the two items of a wrapping row, parted by a word space: the
+   paragraph's own, or the link's or gloss's that holds them both when the
+   feast has a page ("Friday of the Preparation / (Good Friday)"). */
+.page-home .home .feast.has-alias,
+.page-home .home .feast.has-alias > :is(.feast-link, .gloss-quiet) {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   column-gap: 0.25em;
+}
+
+.page-home .home .feast.has-alias > :is(.feast-link, .gloss-quiet) {
+  display: inline-flex;
+  max-width: 100%;
 }
 
 .page-home .home .feast-name {
