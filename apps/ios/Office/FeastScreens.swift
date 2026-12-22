@@ -438,7 +438,7 @@ private struct FeastHead: View {
         let rank = TextStyle(size: 15.68, line: 22, italic: true)
         let parts = view.subtitle.components(separatedBy: " · ")
         VStack(spacing: 0) {
-            Text(view.titulus).type(TextStyle(size: 16, line: 24, tracking: 2.4, smallCaps: true)).foregroundStyle(p.titulus)
+            Text(view.titulus).type(TextStyle(size: 16, line: 24, tracking: 2.4, smallCaps: true, oldstyle: true)).foregroundStyle(p.titulus)
                 .multilineTextAlignment(.center)
                 .accessibilitySortPriority(1)
             // By night the name is in the text's ink, as home's date is.
@@ -599,9 +599,10 @@ private struct StandingBox: View {
     private func keeping(_ next: NextKeepingView, go: String, ruled: Bool) -> some View {
         let date: CGFloat = close ? 19.2 : 20.8
         return VStack(spacing: 0) {
-            Text(next.label).type(TextStyle(size: 13.76, line: 19, tracking: 2.06, smallCaps: true)).foregroundStyle(p.titulus)
+            Text(next.label).type(TextStyle(size: 13.76, line: 19, tracking: 2.06, smallCaps: true, oldstyle: true)).foregroundStyle(p.titulus)
                 .multilineTextAlignment(.center)
-            Text(next.dateLabel).type(TextStyle(size: date, line: date * 1.3)).foregroundStyle(p.text)
+            // A date standing as a title: old-style figures, proportional (`.feast-next-date`).
+            Text(next.dateLabel).type(TextStyle(size: date, line: date * 1.3, oldstyle: true, proportional: true)).foregroundStyle(p.text)
                 .multilineTextAlignment(.center)
             Text("\(go) ›").type(TextStyle(size: 19.2, line: 26, tracking: 0.23)).foregroundStyle(p.dark ? p.lining : p.rubric)
                 .multilineTextAlignment(.center)
@@ -783,7 +784,7 @@ private struct FeastYears: View {
         let quiet = y.kind == "monastic" || y.kind == "not-kept"
         let point = y.color == "white" ? o.flat : titleColor(y.color, p)
         return HStack(alignment: .firstTextBaseline, spacing: m.px(8.8)) {
-            Text(String(y.year)).type(TextStyle(size: 16, line: 24, tracking: 0.64)).foregroundStyle(mix(p.titulus, p.muted, 0.55))
+            Text(String(y.year)).type(TextStyle(size: 16, line: 24, tracking: 0.64, oldstyle: true)).foregroundStyle(mix(p.titulus, p.muted, 0.55))
                 .frame(width: 46.4 * max(m.layout, m.type), alignment: .leading)
             // The point stands at the middle of the date's small letters.
             Rectangle().fill(point.opacity(0.85)).frame(width: 4.5, height: 4.5)
@@ -868,7 +869,7 @@ private struct YearRow: View {
         let compact = y.kind == "kept" && y.note.isEmpty && m.type <= m.layout * 1.2
         return HStack(alignment: .top, spacing: 0) {
             Rectangle().fill(titleColor(y.color, p)).frame(width: 3)
-            Text(String(y.year)).type(Scale.body.sized(16, line: 24)).foregroundStyle(p.muted)
+            Text(String(y.year)).type(Scale.body.sized(16, line: 24).textFigures()).foregroundStyle(p.muted)
                 .frame(width: m.px(44), alignment: .leading)
                 .padding(.leading, m.px(10))
             VStack(alignment: .leading, spacing: 0) {

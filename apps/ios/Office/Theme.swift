@@ -332,7 +332,8 @@ struct Metrics: Equatable {
 
 /**
  * A text style from the type scale, in the web's CSS pixels at a phone's width: EB Garamond 12,
- * with small capitals, lining figures and tracking where the web sets them.
+ * with small capitals, lining or old-style figures and tracking where the web sets them. The
+ * face's own figures are lining, as the web's are where it asks for none.
  */
 struct TextStyle: Equatable {
     var size: CGFloat
@@ -341,10 +342,15 @@ struct TextStyle: Equatable {
     var smallCaps = false
     var lining = false
     var italic = false
+    /// Old-style figures, where style.css asks for `oldstyle-nums`: numbers set among words (an
+    /// hour's date, verse numbers, references, the ordo's title and years, a feast's titulus).
+    var oldstyle = false
+    /// Proportional figures with them (`proportional-nums`), where a date stands alone as a title.
+    var proportional = false
 
     /// The face at `k` times its size, with its OpenType features turned on.
     func uiFont(_ k: CGFloat = 1) -> UIFont {
-        garamond(size * k, italic: italic, smallCaps: smallCaps, lining: lining)
+        garamond(size * k, italic: italic, smallCaps: smallCaps, lining: lining, oldstyle: oldstyle, proportional: proportional)
     }
 
     func uiFont(_ m: Metrics) -> UIFont { uiFont(m.type) }
@@ -363,6 +369,15 @@ struct TextStyle: Equatable {
         return s
     }
 
+    /// This style with old-style figures (`oldstyle-nums`), proportional too if asked.
+    func textFigures(proportional: Bool = false) -> TextStyle {
+        var s = self
+        s.oldstyle = true
+        s.lining = false
+        s.proportional = proportional
+        return s
+    }
+
     /// Uppercase working labels: "Change date", "Menu", continuation labels.
     static func label(_ size: CGFloat, _ tracking: CGFloat) -> TextStyle {
         TextStyle(size: size, line: size * 1.6, tracking: size * tracking)
@@ -370,7 +385,8 @@ struct TextStyle: Equatable {
 }
 
 /// EB Garamond at `size`, the web's own instances (tools/gengaramond.py). Regular and Italic only: the Office sets nothing bold.
-func garamond(_ size: CGFloat, italic: Bool = false, smallCaps: Bool = false, lining: Bool = false) -> UIFont {
+/// Its figures are lining unless `oldstyle` asks for text figures (`onum`), and tabular unless `proportional` (`pnum`).
+func garamond(_ size: CGFloat, italic: Bool = false, smallCaps: Bool = false, lining: Bool = false, oldstyle: Bool = false, proportional: Bool = false) -> UIFont {
     let base = UIFont(name: italic ? "EBGaramond-Italic" : "EBGaramond-Regular", size: size) ?? UIFont.systemFont(ofSize: size)
     var features: [[UIFontDescriptor.FeatureKey: Int]] = []
     if smallCaps {
@@ -379,6 +395,11 @@ func garamond(_ size: CGFloat, italic: Bool = false, smallCaps: Bool = false, li
     }
     if lining {
         features.append([.type: kNumberCaseType, .selector: kUpperCaseNumbersSelector])
+    } else if oldstyle {
+        features.append([.type: kNumberCaseType, .selector: kLowerCaseNumbersSelector])
+    }
+    if proportional {
+        features.append([.type: kNumberSpacingType, .selector: kProportionalNumbersSelector])
     }
     if features.isEmpty { return base }
     return UIFont(descriptor: base.fontDescriptor.addingAttributes([.featureSettings: features]), size: size)
@@ -399,11 +420,14 @@ enum Scale {
     // A commemoration's name, in mixed case under its small-caps kicker, as the web's `.commemoration-name`.
     static let commemorationName = TextStyle(size: 19.2, line: 25.92, tracking: 0.29)
     static let itemLabel = TextStyle(size: 20, line: 27, tracking: 1.4, smallCaps: true, lining: true)
-    static let reference = TextStyle(size: 17, line: 23.8)
-    static let verseNumber = TextStyle(size: 15.6, line: 25.74)
+    // References and verse numbers take old-style figures among the words (style.css's
+    // `.chapter-ref`, `.scripture-ref`, `.verse-num`).
+    static let reference = TextStyle(size: 17, line: 23.8, oldstyle: true)
+    static let verseNumber = TextStyle(size: 15.6, line: 25.74, oldstyle: true)
     static let speaker = TextStyle(size: 17, line: 22.1, tracking: 0.94, smallCaps: true)
     static let hourTitle = TextStyle(size: 24.8, line: 39.68, tracking: 1.984)
-    static let meta = TextStyle(size: 14.4, line: 20.88)
+    /// The date under an hour's title, in old-style figures (`.hour-meta`).
+    static let meta = TextStyle(size: 14.4, line: 20.88, oldstyle: true)
     static let small = TextStyle(size: 12.48, line: 19.97)
     static let brand = TextStyle.label(14.4, 0.08)
     static let menu = TextStyle.label(12.48, 0.08)
@@ -411,7 +435,7 @@ enum Scale {
     /// Home's foot letter, true small capitals: an hour's Prayer form under its title.
     static let smallCapsControl = TextStyle(size: 14.4, line: 23.04, tracking: 14.4 * 0.08, smallCaps: true)
     /// The day's name under an hour's title, in the text's ink (`.hour-meta-feast`).
-    static let dayName = TextStyle(size: 17.28, line: 22.46)
+    static let dayName = TextStyle(size: 17.28, line: 22.46, oldstyle: true)
 }
 
 // The page's palette, gilding, measures and composition, as the Android app's composition locals.

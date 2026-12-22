@@ -1411,7 +1411,7 @@ private struct AboutLineageList: View {
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: m.px(4)) {
                         Text(era.period)
-                            .type(TextStyle(size: 13.12, line: 18, tracking: 1.45, smallCaps: true))
+                            .type(TextStyle(size: 13.12, line: 18, tracking: 1.45, smallCaps: true, oldstyle: true))
                             .foregroundStyle(p.titulus)
                             .accessibilityAddTraits(.isHeader)
                         Text(era.text)

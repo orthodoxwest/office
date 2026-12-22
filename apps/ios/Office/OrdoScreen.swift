@@ -327,7 +327,7 @@ private struct OrdoHeader: View {
         VStack(spacing: 0) {
             Headpiece()
             GlossMark(gloss: detailGlosses.ordo, label: "\(String(year)) Ordo", reaches: false) {
-                Text("\(String(year)) Ordo").type(TextStyle(size: wide ? 34.4 : 28, line: wide ? 39.6 : 34, lining: true)).foregroundStyle(p.text)
+                Text("\(String(year)) Ordo").type(TextStyle(size: wide ? 34.4 : 28, line: wide ? 39.6 : 34, oldstyle: true)).foregroundStyle(p.text)
             }
             .padding(.top, m.px(2))
             .accessibilityAddTraits(.isHeader)
@@ -345,7 +345,8 @@ private struct OrdoHeader: View {
     }
 
     private var yearNav: some View {
-        let nav = TextStyle(size: 12.8, line: 20.5, lining: true)
+        // Old-style figures among the words, as the web's `.year-nav a`.
+        let nav = TextStyle(size: 12.8, line: 20.5, oldstyle: true)
         let t = model.today
         return HStack(spacing: 0) {
             // The years stop where the date picker's do (pickerYears), as the web's.
@@ -809,7 +810,7 @@ private struct DayRow: View {
                                 if d.fast { fastMark { Text("§").type(Scale.small.sized(12)).foregroundStyle(p.muted) } }
                                 if d.abstinence { abstinenceMark }
                                 if !d.rank.isEmpty {
-                                    rankMark { Text(d.rank).type(Scale.small.sized(12, line: 16.8)).foregroundStyle(p.muted) }
+                                    rankMark { Text(d.rank).type(Scale.small.sized(12, line: 16.8).textFigures()).foregroundStyle(p.muted) }
                                 }
                             }
                             .padding(.leading, m.px(8))
@@ -896,7 +897,7 @@ private struct DayRow: View {
                 .frame(width: flagColumn)
                 // A Kalendar has no hyperlinks: the rank keeps its ink and loses the rule.
                 Group {
-                    if !d.rank.isEmpty { rankMark { Text(d.rank).type(Scale.small.sized(12.48, line: 17.5)).foregroundStyle(rankInk ?? p.text) } }
+                    if !d.rank.isEmpty { rankMark { Text(d.rank).type(Scale.small.sized(12.48, line: 17.5).textFigures()).foregroundStyle(rankInk ?? p.text) } }
                 }
                 .padding(.trailing, 7.2).padding(.top, 3)
                 .frame(width: rankColumn, alignment: .trailing)
@@ -1122,8 +1123,9 @@ private struct Digest: View {
     }
 
     private func hour(_ name: String, notes: [String], antiphonKind: String?, antiphon: String?, preces: Bool, suffrage: Bool, cross: Bool = false, comms: [CommemorationView]) -> some View {
-        let line = TextStyle(size: 13.6, line: 20.4, italic: true)
-        let rubricLine = TextStyle(size: 13.6, line: 20.4)
+        // Old-style figures, as the web's `.day-office-hour`.
+        let line = TextStyle(size: 13.6, line: 20.4, italic: true, oldstyle: true)
+        let rubricLine = TextStyle(size: 13.6, line: 20.4, oldstyle: true)
         return VStack(alignment: .leading, spacing: 0) {
             Text(name.uppercased()).type(TextStyle.label(12, 0.06).sized(12, line: 18)).foregroundStyle(p.accent).padding(.bottom, m.px(2.4))
                 .accessibilityLabel(name)

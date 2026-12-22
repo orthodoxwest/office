@@ -668,8 +668,9 @@ private struct Frontispiece: View {
                                 .minimumScaleFactor(0.6)
                                 .reserved("weekday")
                                 .frame(maxWidth: m.px(tier.weekdayMeasure))
+                            // Old-style figures, proportional, as the web's `.home-date-rest`.
                             Text(unbroken(String(view.dateLabel[comma.upperBound...])))
-                                .type(tier.rest(heavy: heavy))
+                                .type(tier.rest(heavy: heavy).textFigures(proportional: true))
                                 .foregroundStyle(p.text)
                                 .lineLimit(tier.monthLines)
                                 .minimumScaleFactor(0.75)
@@ -682,7 +683,7 @@ private struct Frontispiece: View {
                         .accessibilityLabel(view.dateLabel)
                     } else {
                         Text(unbroken(view.dateLabel))
-                            .type(tier.date)
+                            .type(tier.date.textFigures())
                             .foregroundStyle(p.text)
                             .multilineTextAlignment(.center)
                             .reserved("date")

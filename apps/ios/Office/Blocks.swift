@@ -112,11 +112,11 @@ func runs(_ block: BlockView, _ style: TextStyle, color: Color, _ p: Palette, _ 
         case .kicker:
             // "Commemoration of", on its own line in the heading's small caps and tracking, as the
             // web's `.commemoration-kicker`; the name beneath stays in mixed case.
-            a[.font] = garamond(size * 0.78, italic: style.italic, smallCaps: true, lining: style.lining)
+            a[.font] = garamond(size * 0.78, italic: style.italic, smallCaps: true, lining: style.lining, oldstyle: style.oldstyle)
             a[.foregroundColor] = UIColor(p.muted)
             a[.kern] = Scale.heading.tracking * k
         case .posture:
-            a[.font] = garamond(size * 0.9, italic: style.italic, smallCaps: style.smallCaps, lining: style.lining)
+            a[.font] = garamond(size * 0.9, italic: style.italic, smallCaps: style.smallCaps, lining: style.lining, oldstyle: style.oldstyle)
             a[.foregroundColor] = UIColor(p.rubric)
             a[.posture] = true
         case .numeral:
