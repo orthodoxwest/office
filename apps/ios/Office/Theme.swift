@@ -484,6 +484,23 @@ private struct Typeface: ViewModifier {
     }
 }
 
+/**
+ * The half-leading a `Typeface` leaves out: SwiftUI's `lineSpacing` goes only between lines, so a
+ * `Text` stands in its font's own box. Padded above and below by half the difference, it stands in
+ * the web's line box, whatever its lines, as the prose's TextKit lines do.
+ */
+private struct LineBox: ViewModifier {
+    let style: TextStyle
+    @Environment(\.metrics) private var m
+
+    func body(content: Content) -> some View {
+        content.padding(.vertical, max(0, style.line * m.type - style.uiFont(m).lineHeight) / 2)
+    }
+}
+
 extension View {
     func type(_ style: TextStyle) -> some View { modifier(Typeface(style: style)) }
+
+    /// Set in `style` in the web's whole line box, its half-leading above and below (`LineBox`).
+    func typeInLineBox(_ style: TextStyle) -> some View { modifier(Typeface(style: style)).modifier(LineBox(style: style)) }
 }

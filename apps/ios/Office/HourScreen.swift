@@ -1086,8 +1086,13 @@ private struct HourTitle: View {
                     }
                     .frame(height: m.px(16.8))
                 }
-                Text(title).type(style).foregroundStyle(p.text)
+                // In the web's h1 box: its 39.68px line, its 10.8px padding over the headpiece's
+                // -11.4px margin above, and its 3.2px padding over the rule's 3px below (the rule
+                // here is 9pt with its lines about the middle, so 3pt of that padding is in it).
+                Text(title).typeInLineBox(style).foregroundStyle(p.text)
                     .multilineTextAlignment(.center)
+                    .padding(.top, m.px(10.8 - 11.4))
+                    .padding(.bottom, m.px(3.2 + 1.5 - 4.5))
                     .padding(.horizontal, m.px(20.8))
                     .accessibilityLabel(view.title)
                     .accessibilityAddTraits(.isHeader)
@@ -1108,7 +1113,7 @@ private struct HourTitle: View {
                         let text = i < meta.count - 1 ? part + "\u{00a0}·" : part
                         if i == 0 && part == view.dateLabel {
                             Button(action: togglePicker) {
-                                Text(text).type(Scale.meta).foregroundStyle(picking ? p.accent : p.muted).multilineTextAlignment(.center)
+                                Text(text).typeInLineBox(Scale.meta).foregroundStyle(picking ? p.accent : p.muted).multilineTextAlignment(.center)
                             }
                             .buttonStyle(Quiet())
                             .accessibilityLabel(part)
@@ -1116,10 +1121,10 @@ private struct HourTitle: View {
                             .accessibilityValue(picking ? "Expanded" : "Collapsed")
                         } else if let sg = seasonGloss(label: part) {
                             GlossMark(gloss: sg, label: part, reaches: false) {
-                                Text(text).type(Scale.meta).foregroundStyle(p.muted).multilineTextAlignment(.center)
+                                Text(text).typeInLineBox(Scale.meta).foregroundStyle(p.muted).multilineTextAlignment(.center)
                             }
                         } else {
-                            Text(text).type(Scale.meta).foregroundStyle(p.muted).multilineTextAlignment(.center)
+                            Text(text).typeInLineBox(Scale.meta).foregroundStyle(p.muted).multilineTextAlignment(.center)
                                 .accessibilityLabel(part)
                         }
                     }
@@ -1127,7 +1132,7 @@ private struct HourTitle: View {
                 if !view.feast.isEmpty {
                     if !view.feastId.isEmpty {
                         Button { model.open(.feast(view.feastId)) } label: {
-                            Text(view.feast).type(Scale.dayName).foregroundStyle(p.text)
+                            Text(view.feast).typeInLineBox(Scale.dayName).foregroundStyle(p.text)
                                 .multilineTextAlignment(.center)
                         }
                         .buttonStyle(Quiet())
@@ -1135,23 +1140,25 @@ private struct HourTitle: View {
                         .accessibilityHint("About this feast")
                     } else if let dg = dayNameGloss(name: view.feast) {
                         GlossMark(gloss: dg, label: view.feast, reaches: false) {
-                            Text(view.feast).type(Scale.dayName).foregroundStyle(p.text)
+                            Text(view.feast).typeInLineBox(Scale.dayName).foregroundStyle(p.text)
                                 .multilineTextAlignment(.center)
                         }
                         .padding(.top, m.px(1.9))
                     } else {
-                        Text(view.feast).type(Scale.dayName).foregroundStyle(p.text)
+                        Text(view.feast).typeInLineBox(Scale.dayName).foregroundStyle(p.text)
                             .multilineTextAlignment(.center)
                             .padding(.top, m.px(1.9))
                     }
                 }
             }
-            .padding(.top, m.px(2))
+            // The date and the day in their line boxes (`.hour-meta`), 4px under the h1's rule:
+            // the rule's 9pt frame holds 3pt of it below its lines.
+            .padding(.top, m.px(4 + 1.5 - 4.5))
             if date != model.today {
                 Button { model.open(.hour(model.today, view.hour)) } label: {
                     Text("Go to today").type(TextStyle(size: 16, line: 25.6, tracking: 1.28, smallCaps: true)).foregroundStyle(p.accent)
                         .goldUnderline(true, p.goldLine)
-                        .padding(.vertical, m.px(12))
+                        .frame(minHeight: max(44, m.px(44)))
                 }
                 .buttonStyle(Quiet())
                 .padding(.top, m.px(5.6))
@@ -1178,7 +1185,8 @@ private struct HourTitle: View {
                     }
                 }
             }
-            .padding(.top, m.px(4))
+            // 5.6px under the day (`.hour-meta`'s margin), or 8px under "Go to today" (the notice's).
+            .padding(.top, m.px(date != model.today ? 8 : 5.6))
             if picking {
                 DayPicker(shown: date, today: model.today, centred: pageWidth > 540) { d in
                     picking = false
