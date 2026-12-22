@@ -460,7 +460,9 @@ pub fn season_gloss(label: &str) -> Option<&'static Gloss> {
 
 /// Returns a quiet gloss for a plain day name without a feast page ("Feria", "Advent feria", "Vigil of …").
 pub fn day_name_gloss(name: &str) -> Option<&'static Gloss> {
-    let name = name.trim();
+    // A name as the fronts set it keeps its short words with no-break spaces.
+    let name = name.trim().replace('\u{a0}', " ");
+    let name = name.as_str();
     if name == "Feria" || name.ends_with(" feria") {
         Some(&FERIA_GLOSS)
     } else if name.starts_with("Vigil of ") {

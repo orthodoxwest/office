@@ -11,6 +11,7 @@ use liturgy::{
 
 pub(crate) use corpus::typography::soften_drop_cap_opening;
 pub use corpus::typography::typeset;
+use corpus::typography::keep_together;
 
 use crate::escape::html_escape_string;
 use presentation::gloss::{
@@ -140,13 +141,13 @@ pub fn render_section_heading_with_id(label: &str, bare: bool, id: Option<&str>)
             "<h2 class=\"section-heading commemoration-heading{bare}\"{id_attr}><span class=\"commemoration-kicker gloss-quiet\" data-gloss-title=\"{}\" data-gloss=\"{}\">Commemoration of</span> <span class=\"commemoration-name\">{}</span></h2>",
             esc_text(kicker.title),
             esc_text(kicker.note),
-            esc_text(name)
+            esc_text(&keep_together(name))
         );
     }
     if let Some(gloss) = heading_gloss(label) {
-        return format!("<h2 class=\"section-heading{bare}\"{id_attr}><span{}>{}</span></h2>", quiet_gloss_attrs(gloss), esc_text(label));
+        return format!("<h2 class=\"section-heading{bare}\"{id_attr}><span{}>{}</span></h2>", quiet_gloss_attrs(gloss), esc_text(&keep_together(label)));
     }
-    format!("<h2 class=\"section-heading{bare}\"{id_attr}>{}</h2>", esc_text(label))
+    format!("<h2 class=\"section-heading{bare}\"{id_attr}>{}</h2>", esc_text(&keep_together(label)))
 }
 
 fn render_office_element(elem: &OfficeElement, doxology: Option<&OfficeElement>) -> String {
@@ -363,7 +364,7 @@ fn psalm_label_html(elem: &OfficeElement) -> String {
             }
             sb.push_str("</span>");
         }
-        None => sb.push_str(&esc_text(&elem.label)),
+        None => sb.push_str(&esc_text(&keep_together(&elem.label))),
     }
     if !elem.incipit.is_empty() {
         // The dot stays with the label; the space outside aria-hidden keeps the

@@ -13,6 +13,12 @@ use std::sync::{Arc, Mutex};
 
 use calendar::{CalendarData, Date, MoveableDates, build_calendar};
 use corpus::typography::typeset;
+
+/// A name or a heading as every front sets it: typeset, its short words kept with what follows
+/// (`corpus::typography::keep_together`, the web's `name` filter).
+pub(crate) fn name(s: &str) -> String {
+    corpus::typography::keep_together(&typeset(s))
+}
 use liturgy::{OfficeHour, PrayerForm};
 use office::prime::reads_martyrology;
 use office::summary::{CommSummary, HourSummary, ordo_day};
@@ -138,7 +144,7 @@ impl OfficeCore {
         }
         // The header as the web's: "First Vespers" after the date on the eve, a feria's name.
         let heading = presentation::hour_heading(&composed, office_day, office_day.vespers.first_vespers_of().is_some());
-        view.feast = typeset(&heading.feast);
+        view.feast = name(&heading.feast);
         view.season_label = heading.season;
         // Whether the setting had a reading to show or hide, as the usage beacon reports it.
         let has_reading = if martyrology { reads_martyrology(&composed) } else { hour == "prime" && reads_martyrology(&compose(true)?) };
@@ -169,8 +175,8 @@ impl OfficeCore {
         let (feast_name, feast_alias) = split_alias(&heading.feast);
         Ok(HomeView {
             date_label: long_date(shown),
-            feast: typeset(&heading.feast),
-            feast_name: typeset(feast_name),
+            feast: name(&heading.feast),
+            feast_name: name(feast_name),
             feast_alias: typeset(feast_alias),
             octave_note: heading.octave_note,
             season: heading.season,
@@ -178,7 +184,7 @@ impl OfficeCore {
             ornament: ornament(gilding_class(Some(day.season), Some(day.color), day_in_paschaltide(day, &year.moveable))),
             first_class: home_first_class(day, &year.moveable),
             penitential: day.penitential.labels().into_iter().map(String::from).collect(),
-            commemorations: day.commemorations.iter().map(|c| typeset(&c.name)).collect(),
+            commemorations: day.commemorations.iter().map(|c| name(&c.name)).collect(),
             feast_id: day.celebration.as_ref().map(|c| self.feast_id(&c.id, &c.name, shown)).unwrap_or_default(),
             commemoration_ids: day.commemorations.iter().map(|c| self.feast_id(&c.id, &c.name, shown)).collect(),
             versicle: versicle.as_ref().map(|v| typeset(&v.versicle)).unwrap_or_default(),
@@ -1839,7 +1845,7 @@ impl OrdoDayView {
         let comms = |c: &[CommSummary]| {
             c.iter()
                 .map(|c| CommemorationView {
-                    name: typeset(&c.name),
+                    name: name(&c.name),
                     incipit: typeset(&c.incipit),
                     feast_id: core.feast_id("", &c.name, d.date),
                 })
@@ -1850,7 +1856,7 @@ impl OrdoDayView {
         OrdoDayView {
             date: CivilDate::from(d.date),
             weekday: d.date.weekday().name()[..3].to_string(),
-            feast: typeset(&day_name(d)),
+            feast: name(&day_name(d)),
             feast_id: d.celebration.as_ref().map(|c| core.feast_id(&c.id, &c.name, d.date)).unwrap_or_default(),
             rank: o.rank,
             rank_full: o.rank_full,
@@ -1863,7 +1869,7 @@ impl OrdoDayView {
             rail_lead_from: rail.lead_from.map(|c| c.as_str().to_string()).unwrap_or_default(),
             fast: o.fast,
             abstinence: o.abstinence,
-            commemorations: o.commemorations.iter().map(|c| typeset(c)).collect(),
+            commemorations: o.commemorations.iter().map(|c| name(c)).collect(),
             commemoration_ids: d.commemorations.iter().map(|c| core.feast_id(&c.id, &c.name, d.date)).collect(),
             monastic: d
                 .monastic
@@ -1972,7 +1978,7 @@ impl HourView {
             hour: hour_name.to_string(),
             title: hour.title.clone(),
             date_label: long_date(d),
-            feast: typeset(&hour.feast),
+            feast: name(&hour.feast),
             feast_id: String::new(),
             season: hour.season.map(|s| s.as_str().to_string()).unwrap_or_default(),
             season_label: hour.season.map(|s| season_label(s.as_str())).unwrap_or_default(),

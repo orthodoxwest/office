@@ -1176,6 +1176,9 @@ mod tests {
     fn prime_carries_the_martyrology_for_the_setting() {
         let (status, _, body) = get("/prime/2026-09-07");
         assert_eq!(status, StatusCode::OK);
+        assert!(body.contains("Martyrology for tomorrow, September\u{a0}8"), "a month keeps its day");
+        let raw = body.clone();
+        let body = body.replace('\u{a0}', " ");
         let off = body
             .find("<div data-martyrology-variant=\"off\"><p class=\"rubric\">Then the <span class=\"gloss-term\"")
             .expect("rubric variant");
@@ -1185,7 +1188,7 @@ mod tests {
             .expect("reading");
         assert!(off < on);
         assert_eq!(body.matches("data-martyrology-variant=").count(), 2, "only the Martyrology section varies");
-        assert_eq!(get("/prime/2026-09-07?preview=martyrology").2, body, "the retired preview flag is ignored");
+        assert_eq!(get("/prime/2026-09-07?preview=martyrology").2, raw, "the retired preview flag is ignored");
         // Other hours, and a Prime without the Martyrology (Good Friday), carry no choice.
         for path in ["/lauds/2026-09-07", "/prime/2026-04-10"] {
             assert!(!get(path).2.contains("data-martyrology-variant=\""), "{path}");
@@ -1492,7 +1495,8 @@ mod tests {
     /// parish office, never the day itself.
     #[test]
     fn ordo_brackets_monastic_observances_under_the_day() {
-        let body = ordo("/calendar/2026/07");
+        // Names keep their short words with no-break spaces; read them as plain spaces here.
+        let body = ordo("/calendar/2026/07").replace('\u{a0}', " ");
         let row = |slug: &str| body.split(&format!(r#"id="d-{slug}""#)).nth(1).and_then(|r| r.split("</tr>").next()).unwrap().to_string();
         let benedict = row("2026-07-11");
         assert!(benedict.contains("Saturday Office of the B.V.M."), "{benedict}");

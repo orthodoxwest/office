@@ -244,7 +244,7 @@ impl OfficeCore {
                 [year, year + 1].iter().map(|&y| self.keeping(y).map(|i| year_view(&i.keeping(e), false))).collect::<Result<_, _>>()?;
             results.push(FeastResultView {
                 id: e.id.clone(),
-                name: typeset(&e.name),
+                name: crate::name(&e.name),
                 rank: e.rank.abbrev().into(),
                 rank_full: e.rank.display_name().into(),
                 rank_tone: rank_tone(e.rank).into(),
@@ -275,7 +275,7 @@ impl OfficeCore {
         let kept_by_all = self.feasts.kept_by_all(entry);
         Ok(Some(FeastPageView {
             id: entry.id.clone(),
-            name: typeset(&entry.name),
+            name: crate::name(&entry.name),
             subtitle: typeset(&feast_subtitle(entry)),
             rank_gloss: presentation::gloss::rank_gloss(entry.rank.display_name()).map(|g| GlossView::of(g, true)),
             date: feast_date(entry),
@@ -283,7 +283,7 @@ impl OfficeCore {
             register: feast_register(entry).into(),
             color: entry.color.as_str().into(),
             monastic_note: if entry.monastic.is_some() { typeset(&monastic_note(entry)) } else { String::new() },
-            kept_by_all: kept_by_all.map(|e| FeastLinkView { id: e.id.clone(), name: typeset(&e.name) }),
+            kept_by_all: kept_by_all.map(|e| FeastLinkView { id: e.id.clone(), name: crate::name(&e.name) }),
             kept_by_all_note: kept_by_all.map(kept_by_all_note).unwrap_or_default(),
             next: next.and_then(|k| {
                 let d = k.date?;

@@ -91,6 +91,8 @@ impl Pages {
         }
         env.add_filter("url", |s: String| url_start(&s));
         env.add_filter("typeset", |s: String| typeset(&s));
+        // A name or a heading: typeset, its short words kept with what follows (as the apps').
+        env.add_filter("name", |s: String| corpus::typography::keep_together(&typeset(&s)));
         // A JSON string literal that stays inside its <script> (the home's WebSite data).
         env.add_filter("script_string", |s: String| Value::from_safe_string(script_string(&s)));
         env.add_filter("titlecase", |s: String| title_case(&s));
