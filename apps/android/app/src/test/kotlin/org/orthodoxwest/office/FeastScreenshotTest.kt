@@ -210,7 +210,7 @@ class FeastScreenshotTest {
         var opened: Page? = null
         show(Page.Home(LocalDate.of(2026, 2, 27)), ThemeChoice.NAVE) { opened = it }
         shoot("home-commemoration")
-        compose.onNodeWithText("St\u00A0Raphael of Brooklyn", substring = true).performClick()
+        compose.onNodeWithText("St Raphael of Brooklyn", substring = true).performClick()
         assertEquals(Page.Feast("st-raphael-of-brooklyn"), opened)
     }
 
