@@ -166,9 +166,11 @@ pub fn day_heading(day: &CalendarDay) -> DayHeading {
     };
     // Named as the hour header names it ([`season_label`]): a bare "Pentecost" or "Easter"
     // under an October or April date reads as that feast day. Still left out when the day's
-    // own name already says it ("Easter Day", "Monday in Easter Week").
-    let raw = day.season.as_str();
-    let season = if !raw.is_empty() && lower.contains(raw) { String::new() } else { season_label(raw) };
+    // own name already says it ("III Sunday in Lent", "Ember Wednesday in Advent"). A tide is
+    // not said by naming its feast: "Day II within the Octave of the Epiphany" and "II Sunday
+    // after Easter" keep "Epiphanytide" and "Eastertide", as their hours' headers do.
+    let label = season_label(day.season.as_str());
+    let season = if !label.is_empty() && lower.contains(&label.to_lowercase()) { String::new() } else { label };
     DayHeading { feast, octave_note, season }
 }
 
@@ -871,8 +873,12 @@ mod tests {
         assert_eq!(day_heading(&bare_day(Season::Easter, "St Mark")).season, "Eastertide");
         assert_eq!(day_heading(&bare_day(Season::Lent, "St Joseph")).season, "Lent");
         // A name that already says the season keeps it off the line.
-        assert_eq!(day_heading(&bare_day(Season::Easter, "Monday in Easter Week")).season, "");
         assert_eq!(day_heading(&bare_day(Season::Lent, "III Sunday in Lent")).season, "");
+        assert_eq!(day_heading(&bare_day(Season::Advent, "Ember Wednesday in Advent")).season, "");
+        // Naming a tide's feast does not name the tide.
+        assert_eq!(day_heading(&bare_day(Season::Epiphany, "Day II within the Octave of the Epiphany")).season, "Epiphanytide");
+        assert_eq!(day_heading(&bare_day(Season::Epiphany, "II Sunday after Epiphany")).season, "Epiphanytide");
+        assert_eq!(day_heading(&bare_day(Season::Easter, "Monday in Easter Week")).season, "Eastertide");
     }
 
     #[test]

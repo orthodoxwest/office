@@ -174,6 +174,9 @@ fn home_invites_to_the_current_office_only_today() {
     assert_eq!(home.feast, "III Sunday in Lent");
     // The celebration already names the season.
     assert_eq!(home.season, "");
+    // An octave day names the Epiphany, not Epiphanytide, so the season stays.
+    let octave = core.home(civil(2027, 1, 7), civil(2027, 1, 7), 9).unwrap();
+    assert_eq!((octave.feast.as_str(), octave.season.as_str()), ("Day II within the\u{a0}Octave of the\u{a0}Epiphany", "Epiphanytide"));
     assert_eq!(home.color, "violet");
     assert_eq!((home.pray_now_label.as_str(), home.current_hour.as_str()), ("Pray Vespers", "vespers"));
     assert_eq!(home.pray_now_gloss, "Evening prayer");
