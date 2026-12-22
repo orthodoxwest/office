@@ -55,13 +55,25 @@ fn getnum(s: &[u8], fixed: bool) -> Option<(u32, &[u8])> {
     }
 }
 
-fn days_in(month: u32, year: i32) -> u32 {
+pub fn days_in(month: u32, year: i32) -> u32 {
     match month {
         2 if calendar::date::is_leap_year(year) => 29,
         2 => 28,
         4 | 6 | 9 | 11 => 30,
         _ => 31,
     }
+}
+
+/// A real day written without a month's or a day's leading zero ("2026-1-5"), which
+/// [`parse_date`] refuses: the address it means, to be sent on to.
+pub fn unpadded_date(s: &str) -> Option<Date> {
+    let mut parts = s.split('-');
+    let (year, month, day) = (parts.next()?, parts.next()?, parts.next()?);
+    if parts.next().is_some() {
+        return None;
+    }
+    let pad = |p: &str| (matches!(p.len(), 1..=2) && p.bytes().all(|b| b.is_ascii_digit())).then(|| format!("{p:0>2}"));
+    parse_date(&format!("{year}-{}-{}", pad(month)?, pad(day)?))
 }
 
 /// Parses a four-digit year, two-digit month and day, and a day that exists in that month.

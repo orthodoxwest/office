@@ -25,7 +25,7 @@ use render_html::view::{
 
 use crate::Server;
 use crate::http::{Query, cookie, redirect, response, set};
-use crate::web_time::{load_location, local, now_in, parse_date};
+use crate::web_time::{days_in, load_location, local, now_in, parse_date, unpadded_date};
 use presentation::{
     MONTHS, REMINDER_DEFAULTS, Versicle, date_slug, day_heading, day_in_paschaltide, day_name, gilding_class, home_first_class,
     home_shows_versicle, hour_gloss, hour_versicle, invitation, long_date, month_name, rank_class, report_url, split_alias, title_case,
@@ -223,7 +223,8 @@ pub fn build_month(days: &[Day], rails: &[Rail], engine: &Engine, moveable: &Mov
 
 /// What the notice says of a date in an address that names no day: an impossible day of a
 /// real month says so ("There is no February 30, 2026."); anything else says how an address
-/// writes a date, by `today`'s.
+/// writes a date, by `today`'s. (A real day written without its zeros is sent on to its
+/// address, [`unpadded_date`], and never reaches here.)
 fn invalid_date(s: &str, today: Date) -> String {
     let parts: Vec<&str> = s.split('-').collect();
     let number = |p: &str, len: std::ops::RangeInclusive<usize>| {
@@ -231,6 +232,7 @@ fn invalid_date(s: &str, today: Date) -> String {
     };
     if let [y, m, d] = parts[..]
         && let (Some(year), Some(month @ 1..=12), Some(day @ 1..=99)) = (number(y, 4..=4), number(m, 1..=2), number(d, 1..=2))
+        && day > days_in(month, year as i32)
     {
         let name = month_name(Date::new(year as i32, month as i32, 1));
         return format!("There is no {name} {day}, {year}.");
@@ -466,7 +468,10 @@ impl Server {
         } else {
             match parse_date(ds) {
                 Some(d) => d,
-                None => return self.error_page(req, StatusCode::BAD_REQUEST, &invalid_date(ds, now_in(&loc).0)),
+                None => match unpadded_date(ds) {
+                    Some(d) => return redirect(&format!("/?{}", req.query.with("date", &date_slug(d))), StatusCode::MOVED_PERMANENTLY),
+                    None => return self.error_page(req, StatusCode::BAD_REQUEST, &invalid_date(ds, now_in(&loc).0)),
+                },
             }
         };
         if !crate::cache::offered_year(date.year()) {
@@ -587,13 +592,26 @@ impl Server {
             } else {
                 match parse_date(ds) {
                     Some(d) => (d, ds.to_string()),
-                    None => return self.error_page(req, StatusCode::BAD_REQUEST, &invalid_date(ds, now_in(&loc).0)),
+                    None => match unpadded_date(ds) {
+                        Some(d) => {
+                            let to = format!("{}?{}", req.path, req.query.with("date", &date_slug(d)));
+                            return redirect(&to, StatusCode::MOVED_PERMANENTLY);
+                        }
+                        None => return self.error_page(req, StatusCode::BAD_REQUEST, &invalid_date(ds, now_in(&loc).0)),
+                    },
                 }
             }
         } else {
             match parse_date(date_str) {
                 Some(d) => (d, date_str.to_string()),
-                None => return self.error_page(req, StatusCode::BAD_REQUEST, &invalid_date(date_str, now_in(&loc).0)),
+                None => match (unpadded_date(date_str), req.path.strip_suffix(date_str)) {
+                    (Some(d), Some(base)) => {
+                        let query = req.query.encoded();
+                        let query = if query.is_empty() { String::new() } else { format!("?{query}") };
+                        return redirect(&format!("{base}{}{query}", date_slug(d)), StatusCode::MOVED_PERMANENTLY);
+                    }
+                    _ => return self.error_page(req, StatusCode::BAD_REQUEST, &invalid_date(date_str, now_in(&loc).0)),
+                },
             }
         };
         // Years beyond the ones every front offers are not built (see `YearCache::get`).
@@ -605,7 +623,7 @@ impl Server {
             Err(e) => return self.error_page(req, StatusCode::INTERNAL_SERVER_ERROR, &format!("error building calendar: {e}")),
         };
         let Some(day) = entry.days.get(date.ordinal() as usize - 1) else {
-            return self.error_page(req, StatusCode::BAD_REQUEST, "That date is outside the supported range.");
+            return self.beyond_the_years(req);
         };
         let compose = |form, martyrology| {
             self.engine.compose_hour_with_options(hour_name, day, &entry.moveable, &ComposeOptions { form, martyrology }).map(|mut h| {
@@ -776,7 +794,8 @@ impl Server {
             _ if parts.len() == 3 => return self.not_found_page(req),
             _ => {
                 let shown: String = parts[1].chars().take(40).collect();
-                return self.notice(req, StatusCode::BAD_REQUEST, "No such year", &format!("“{shown}” is not a year."));
+                let message = format!("“{shown}” is not a year. The ordo’s address is {}.", calendar_year_link(now_in(&self.user_location(req)).0.year()));
+                return self.notice(req, StatusCode::BAD_REQUEST, "No such year", &message);
             }
         };
         let view = match parts.get(2) {
@@ -1251,6 +1270,7 @@ mod tests {
         let today = Date::new(2026, 12, 22);
         assert_eq!(invalid_date("2026-02-30", today), "There is no February 30, 2026.");
         assert_eq!(invalid_date("2026-2-31", today), "There is no February 31, 2026.");
+        assert!(invalid_date("2026-2-28", today).starts_with("“2026-2-28” is not a date."));
         assert_eq!(
             invalid_date("garbage", today),
             "“garbage” is not a date. Dates in an address are written year-month-day, like 2026-12-22."
@@ -1263,7 +1283,19 @@ mod tests {
         assert_eq!(status, StatusCode::NOT_FOUND);
         assert!(body.contains("<h1>Beyond these years</h1>") && body.contains("The Office here covers the years"), "{body}");
         assert!(get("/calendar/3000").2.contains("Beyond these years"));
-        assert!(get("/calendar/abc").2.contains("“abc” is not a year."));
+        assert!(get("/calendar/abc").2.contains("“abc” is not a year. The ordo’s address is &#x2f;calendar&#x2f;"));
+        // A real day written without its zeros is sent on to its address, the rest of the query kept.
+        for (from, to) in [
+            ("/?date=2026-1-5", "/?date=2026-01-05"),
+            ("/?date=2026-2-28&form=priest", "/?date=2026-02-28&form=priest"),
+            ("/lauds/2026-12-1", "/lauds/2026-12-01"),
+            ("/vespers/2026-2-5?form=priest", "/vespers/2026-02-05?form=priest"),
+            ("/lauds?date=2026-02-5", "/lauds?date=2026-02-05"),
+        ] {
+            let (status, headers, _) = get(from);
+            assert_eq!((status, headers[header::LOCATION].to_str().unwrap()), (StatusCode::MOVED_PERMANENTLY, to), "{from}");
+        }
+        assert_eq!(get("/lauds/2026-2-30").0, StatusCode::BAD_REQUEST);
     }
 
     /// An hour's header says why today's date stands over the morrow's feast: at its First
