@@ -126,6 +126,7 @@ struct FindScreen: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("\(heading). \(r.meta)")
             .accessibilityAddTraits([.isButton, .isHeader])
+            .accessibilityHeading(.h2)
             .accessibilityHint("Opens the feast's page")
             // Over the feast's button, so a tap on the rank names it in a note (as the ordo's marks
             // do) rather than opening the feast.
@@ -230,7 +231,7 @@ struct FeastScreen: View {
                             if !view.texts.isEmpty {
                                 // Give ScoreRow its measure on the first pass through the unfolding hymn.
                                 let column = wide ? min(704, width - 48) : min(m.px(measure), width - 2 * m.px(gutter))
-                                texts.environment(\.scoreColumn, column)
+                                texts(.feast(desk: false)).environment(\.scoreColumn, column)
                             }
                             years
                         }
@@ -253,7 +254,7 @@ struct FeastScreen: View {
         let measure: CGFloat = desk ? min(560, inner - side - gap) : inner - side - gap
         let frontal = frontalInk(view.color, p, o)
         return HStack(alignment: .top, spacing: 0) {
-            texts.environment(\.scoreColumn, measure).frame(width: measure, alignment: .leading)
+            texts(.feast(desk: desk)).environment(\.scoreColumn, measure).frame(width: measure, alignment: .leading)
             Spacer(minLength: 0)
             VStack(spacing: m.px(22.4)) {
                 if stands { StandingBox(view: view, close: !desk) }
@@ -315,12 +316,13 @@ struct FeastScreen: View {
         return blocks
     }
 
-    private var texts: some View {
+    /// The proper texts, set as the web's `.feast-text`: a size under the hour's, more closely led (`set`).
+    private func texts(_ set: BlockSet) -> some View {
         let w = feastWordsShared
         // A hymn's stanzas stand in a column as wide as its longest line, centred, as the hours
         // set them (the web's `.feast-hymn .hymn-verses`).
         let opened = openHymnsOf == view.id ? openHymns : []
-        let columns = hymnColumns(view.texts.map { SectionView(label: "", collapsible: false, bare: false, blocks: $0.blocks) }, p, o, m)
+        let columns = hymnColumns(view.texts.map { SectionView(label: "", collapsible: false, bare: false, blocks: $0.blocks) }, p, o, set.scaled(m))
         return VStack(alignment: .leading, spacing: 0) {
             SectionHeading(text: w.textsHeading, seed: 71, gloss: feastGlossesShared.proper).padding(.bottom, m.px(4.8))
             Text(view.textsSource).type(TextStyle(size: 14.4, line: 21, italic: true)).foregroundStyle(p.muted).padding(.top, m.px(6.4))
@@ -383,6 +385,7 @@ struct FeastScreen: View {
                 .accessibilityHint("Opens the day")
             }
         }
+        .environment(\.blockSet, set)
     }
 }
 
@@ -437,7 +440,7 @@ private struct FeastHead: View {
         let rank = TextStyle(size: 15.68, line: 22, italic: true)
         let parts = view.subtitle.components(separatedBy: " · ")
         VStack(spacing: 0) {
-            Text(view.titulus).type(TextStyle(size: 16, line: 24, tracking: 2.4, smallCaps: true)).foregroundStyle(p.titulus)
+            Text(view.titulus).type(TextStyle(size: 16, line: 24, tracking: 2.4, smallCaps: true, oldstyle: true)).foregroundStyle(p.titulus)
                 .multilineTextAlignment(.center)
                 .accessibilitySortPriority(1)
             // By night the name is in the text's ink, as home's date is.
@@ -445,6 +448,7 @@ private struct FeastHead: View {
                 .multilineTextAlignment(.center)
                 .padding(.top, m.px(1.6))
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityHeading(.h1)
                 .accessibilitySortPriority(2)
             MetaLine(space: m.px(9.6)) {
                 ForEach(Array(parts.enumerated()), id: \.offset) { i, part in
@@ -598,9 +602,10 @@ private struct StandingBox: View {
     private func keeping(_ next: NextKeepingView, go: String, ruled: Bool) -> some View {
         let date: CGFloat = close ? 19.2 : 20.8
         return VStack(spacing: 0) {
-            Text(next.label).type(TextStyle(size: 13.76, line: 19, tracking: 2.06, smallCaps: true)).foregroundStyle(p.titulus)
+            Text(next.label).type(TextStyle(size: 13.76, line: 19, tracking: 2.06, smallCaps: true, oldstyle: true)).foregroundStyle(p.titulus)
                 .multilineTextAlignment(.center)
-            Text(next.dateLabel).type(TextStyle(size: date, line: date * 1.3)).foregroundStyle(p.text)
+            // A date standing as a title: old-style figures, proportional (`.feast-next-date`).
+            Text(next.dateLabel).type(TextStyle(size: date, line: date * 1.3, oldstyle: true, proportional: true)).foregroundStyle(p.text)
                 .multilineTextAlignment(.center)
             Text("\(go) ›").type(TextStyle(size: 19.2, line: 26, tracking: 0.23)).foregroundStyle(p.dark ? p.lining : p.rubric)
                 .multilineTextAlignment(.center)
@@ -628,7 +633,8 @@ private struct TextLabel: View {
     @Environment(\.metrics) private var m
 
     var body: some View {
-        let caps = TextStyle(size: 16, line: 22, tracking: 0.8, smallCaps: true)
+        // The label's capitals stand full height (`.feast-text h3`, `small-caps`).
+        let caps = TextStyle(size: 16, line: 22, tracking: 0.8, smallCaps: true, capitals: true)
         let commonStyle = TextStyle(size: 13.6, line: 22, italic: true)
         if caret == nil && (labelGloss != nil || commonGloss != nil) {
             // Beside the label where the line holds both; a long label takes its line and "Common"
@@ -655,6 +661,7 @@ private struct TextLabel: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isHeader)
+            .accessibilityHeading(.h3)
         }
     }
 
@@ -665,9 +672,11 @@ private struct TextLabel: View {
                 Text(label).type(caps).foregroundStyle(p.titulus)
             }
             .accessibilityAddTraits(.isHeader)
+            .accessibilityHeading(.h3)
         } else {
             Text(label).type(caps).foregroundStyle(p.titulus)
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityHeading(.h3)
         }
     }
 
@@ -700,6 +709,7 @@ private struct FeastHeader: View {
                 .multilineTextAlignment(.center)
                 .padding(.top, m.px(2))
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityHeading(.h1)
             Text(subtitle).type(Scale.small).foregroundStyle(p.muted).multilineTextAlignment(.center).padding(.top, m.px(4.8))
         }
         .frame(maxWidth: .infinity)
@@ -730,6 +740,7 @@ private struct SectionHeading: View {
         .padding(.bottom, m.px(6.4))
         .overlay(alignment: .bottom) { Stroke(weight: 1.3, seed: seed, color: p.lining.opacity(0.78), foot: true) }
         .accessibilityAddTraits(.isHeader)
+        .accessibilityHeading(.h2)
     }
 }
 
@@ -782,7 +793,7 @@ private struct FeastYears: View {
         let quiet = y.kind == "monastic" || y.kind == "not-kept"
         let point = y.color == "white" ? o.flat : titleColor(y.color, p)
         return HStack(alignment: .firstTextBaseline, spacing: m.px(8.8)) {
-            Text(String(y.year)).type(TextStyle(size: 16, line: 24, tracking: 0.64)).foregroundStyle(mix(p.titulus, p.muted, 0.55))
+            Text(String(y.year)).type(TextStyle(size: 16, line: 24, tracking: 0.64, oldstyle: true)).foregroundStyle(mix(p.titulus, p.muted, 0.55))
                 .frame(width: 46.4 * max(m.layout, m.type), alignment: .leading)
             // The point stands at the middle of the date's small letters.
             Rectangle().fill(point.opacity(0.85)).frame(width: 4.5, height: 4.5)
@@ -867,7 +878,7 @@ private struct YearRow: View {
         let compact = y.kind == "kept" && y.note.isEmpty && m.type <= m.layout * 1.2
         return HStack(alignment: .top, spacing: 0) {
             Rectangle().fill(titleColor(y.color, p)).frame(width: 3)
-            Text(String(y.year)).type(Scale.body.sized(16, line: 24)).foregroundStyle(p.muted)
+            Text(String(y.year)).type(Scale.body.sized(16, line: 24).textFigures()).foregroundStyle(p.muted)
                 .frame(width: m.px(44), alignment: .leading)
                 .padding(.leading, m.px(10))
             VStack(alignment: .leading, spacing: 0) {

@@ -115,7 +115,7 @@ struct AboutScreen: View {
                                 )
                                 HStack(alignment: .top, spacing: 51) {
                                     VStack(alignment: .leading, spacing: 0) {
-                                        introBlock(intro)
+                                        introBlock(intro, wide: true)
                                         proseSections(parsed.sections)
                                     }
                                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -139,7 +139,7 @@ struct AboutScreen: View {
                                     verseCite: verse?.cite ?? "",
                                     wide: false
                                 )
-                                introBlock(intro)
+                                introBlock(intro, wide: false)
                                 hoursColumn(parsed: parsed, periods: periods, current: currentHour)
                                     .padding(.top, m.px(22))
                                 proseSections(parsed.sections)
@@ -184,7 +184,8 @@ struct AboutScreen: View {
         sunPeriods = sun == nil ? nil : aboutSunPeriods(view.periods, sun: sun)
     }
 
-    @ViewBuilder private func introBlock(_ text: String) -> some View {
+    /// The opening, a size under the hour's prose, as the web's `.about-intro` (`BlockSet.aboutIntro`).
+    @ViewBuilder private func introBlock(_ text: String, wide: Bool) -> some View {
         if !text.isEmpty {
             BlockRow(block: BlockView(
                 kind: .paragraph,
@@ -196,6 +197,7 @@ struct AboutScreen: View {
                 phrases: false,
                 space: .none
             ), flushDropCap: true)
+            .environment(\.blockSet, .aboutIntro(wide: wide))
             .padding(.top, m.px(4))
         }
     }
@@ -406,6 +408,7 @@ private struct AboutHead: View {
                 .multilineTextAlignment(.center)
                 .padding(.top, m.px(2.4))
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityHeading(.h1)
             if !verseText.isEmpty {
                 Text(verseText)
                     .type(Scale.bodyItalic.sized(wide ? 18.6 : 17.6, line: 25))
@@ -477,6 +480,7 @@ private struct AboutSectionHeading: View {
             }
             .padding(.bottom, m.px(13.6))
             .accessibilityAddTraits(.isHeader)
+            .accessibilityHeading(.h2)
     }
 }
 
@@ -703,7 +707,9 @@ private struct AboutHorologium: View {
                         o: o
                     )
                     .animation(glide, value: move.end)
-                    .animation(reduceMotion ? nil : .easeInOut(duration: 0.45), value: stars)
+                    // The web's own `.about-horologium-stars` fade, outside the Tempo table: 0.45s on
+                    // CSS's `ease` (Android's 450ms tween).
+                    .animation(reduceMotion ? nil : .timingCurve(0.25, 0.1, 0.25, 1, duration: 0.45), value: stars)
 
                     GeometryReader { geo in
                         let w = geo.size.width
@@ -1049,6 +1055,7 @@ private struct AboutHoursDirectory: View {
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel(period.label)
                     .accessibilityAddTraits(.isHeader)
+                    .accessibilityHeading(.h3)
 
                     VStack(spacing: 0) {
                         ForEach(Array(period.hours.enumerated()), id: \.offset) { j, h in
@@ -1411,7 +1418,7 @@ private struct AboutLineageList: View {
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: m.px(4)) {
                         Text(era.period)
-                            .type(TextStyle(size: 13.12, line: 18, tracking: 1.45, smallCaps: true))
+                            .type(TextStyle(size: 13.12, line: 18, tracking: 1.45, smallCaps: true, oldstyle: true))
                             .foregroundStyle(p.titulus)
                             .accessibilityAddTraits(.isHeader)
                         Text(era.text)

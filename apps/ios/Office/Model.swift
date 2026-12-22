@@ -217,6 +217,9 @@ final class AppModel: ObservableObject {
             if overlay != .none { CrownPlayer.shared.cut() }
         }
     }
+    /// The foot of the header beam the menu or Settings hangs from, in the window's space: the
+    /// page's own header, measured, wherever the band above it or the page's scroll leaves it.
+    @Published private(set) var headerFoot: CGFloat?
     /// Whether a frontispiece has laid the year's course in yet: once a launch, as the web's once
     /// a session. Not published: it only answers whether the next stroke runs.
     var courseLaid = false
@@ -345,6 +348,11 @@ final class AppModel: ObservableObject {
     /// Opens `shown` if another overlay or none is open, and closes it if it is.
     func toggle(_ shown: Overlay) {
         overlay = overlay == shown ? .none : shown
+    }
+
+    /// Hangs the header's overlay from a header whose beam ends at `y` in the window.
+    func hang(from y: CGFloat) {
+        if headerFoot != y { headerFoot = y }
     }
 
     /// Closes the header's overlay.

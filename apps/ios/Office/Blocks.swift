@@ -16,6 +16,44 @@ extension Metrics {
     func space(_ step: Space) -> CGFloat { CGFloat(spaceLines(space: step)) * Scale.body.line * type }
 }
 
+/**
+ * How a page other than an hour sets the hour's blocks: their type at `size` times the hour's,
+ * and prose (all but a hymn's or psalm's lines, which keep their own) at `leading` times its
+ * size. A feast's texts are the web's `.feast-text .liturgical-block` (1.08rem/1.5, from 960px
+ * 1.14rem/1.55) and About's opening its `.about-intro` (1.08rem/1.58, from 840px 1.14rem), where
+ * the hour's body is 1.25rem.
+ */
+struct BlockSet: Equatable {
+    var size: CGFloat = 1
+    var leading: CGFloat?
+
+    static let hour = BlockSet()
+
+    static func feast(desk: Bool) -> BlockSet {
+        desk ? BlockSet(size: 1.14 / 1.25, leading: 1.55) : BlockSet(size: 1.08 / 1.25, leading: 1.5)
+    }
+
+    static func aboutIntro(wide: Bool) -> BlockSet {
+        BlockSet(size: (wide ? 1.14 : 1.08) / 1.25, leading: 1.58)
+    }
+
+    /// The page's measures with the blocks' type scaled.
+    func scaled(_ m: Metrics) -> Metrics {
+        var s = m
+        s.type *= size
+        return s
+    }
+}
+
+private struct BlockSetKey: EnvironmentKey { static let defaultValue = BlockSet.hour }
+
+extension EnvironmentValues {
+    var blockSet: BlockSet {
+        get { self[BlockSetKey.self] }
+        set { self[BlockSetKey.self] = newValue }
+    }
+}
+
 /// What a block is set in: its style, colour and alignment (the web's class for the same text).
 private struct Setting {
     let style: TextStyle
@@ -112,11 +150,11 @@ func runs(_ block: BlockView, _ style: TextStyle, color: Color, _ p: Palette, _ 
         case .kicker:
             // "Commemoration of", on its own line in the heading's small caps and tracking, as the
             // web's `.commemoration-kicker`; the name beneath stays in mixed case.
-            a[.font] = garamond(size * 0.78, italic: style.italic, smallCaps: true, lining: style.lining)
+            a[.font] = garamond(size * 0.78, italic: style.italic, smallCaps: true, lining: style.lining, oldstyle: style.oldstyle)
             a[.foregroundColor] = UIColor(p.muted)
             a[.kern] = Scale.heading.tracking * k
         case .posture:
-            a[.font] = garamond(size * 0.9, italic: style.italic, smallCaps: style.smallCaps, lining: style.lining)
+            a[.font] = garamond(size * 0.9, italic: style.italic, smallCaps: style.smallCaps, lining: style.lining, oldstyle: style.oldstyle)
             a[.foregroundColor] = UIColor(p.rubric)
             a[.posture] = true
         case .numeral:
@@ -237,9 +275,13 @@ private func initial(_ letter: String, _ style: TextStyle, _ o: Ornament, _ m: M
 }
 
 /// How a block is typeset: its text, face, measure and any initial, as the Android app's `Block`.
-func proseSpec(_ block: BlockView, _ p: Palette, _ o: Ornament, _ m: Metrics, flushDropCap: Bool = false) -> ProseSpec {
+func proseSpec(_ block: BlockView, _ p: Palette, _ o: Ornament, _ m: Metrics, flushDropCap: Bool = false, leading: CGFloat? = nil) -> ProseSpec {
     let look = setting(block.kind)
-    let style = look.style
+    var style = look.style
+    // A page's own leading for its prose; a hymn's and a psalm's lines keep theirs (`BlockSet`).
+    if let leading, ![.stanza, .verse, .gloriaPatri].contains(block.kind) {
+        style = style.sized(style.size, line: style.size * leading)
+    }
     let color = p[keyPath: look.color]
     let font = style.uiFont(m)
     let line = style.line * m.type
@@ -377,6 +419,25 @@ private func labelPart(_ block: BlockView, _ runs: ArraySlice<RunView>) -> Block
     return part
 }
 
+/// A heading block's level for the rotor, as the web tags it: a section's heading (a
+/// commemoration's too) h2 under the hour's h1, a psalm's or canticle's label h3, a canticle's
+/// part h4. Other blocks are no headings (`.unspecified`).
+func headingLevel(_ kind: BlockKind) -> AccessibilityHeadingLevel {
+    switch kind {
+    case .heading, .commemorationHeading: return .h2
+    case .itemLabel: return .h3
+    case .canticleSection: return .h4
+    default: return .unspecified
+    }
+}
+
+extension View {
+    /// A heading's level, leaving a block that is no heading as it is.
+    @ViewBuilder func heading(_ level: AccessibilityHeadingLevel) -> some View {
+        if level == .unspecified { self } else { accessibilityHeading(level) }
+    }
+}
+
 /**
  * One block of a composed hour, styled after the web's classes for the same text. A hymn's
  * stanzas and rubrics are set in `column`, the width of the hymn's longest line (see `hymnColumns`).
@@ -387,7 +448,10 @@ struct BlockRow: View {
     var flushDropCap: Bool = false
     @Environment(\.palette) private var p
     @Environment(\.ornament) private var o
-    @Environment(\.metrics) private var m
+    @Environment(\.metrics) private var page
+    @Environment(\.blockSet) private var set
+    /// The page's measures, with the type as the page sets its blocks.
+    private var m: Metrics { set.scaled(page) }
     /// A rubric's glossed term whose note is open, and that term's box.
     @State private var openGloss: Int?
     @State private var glossRect: CGRect = .zero
@@ -399,9 +463,9 @@ struct BlockRow: View {
             // A source's blank line: its space is the block's own, above it.
             Color.clear.frame(height: 0).accessibilityHidden(true)
         } else if block.kind == .score {
-            ScoreRow(block: block)
+            ScoreRow(block: block).environment(\.metrics, m)
         } else {
-            let spec = proseSpec(block, p, o, m, flushDropCap: flushDropCap)
+            let spec = proseSpec(block, p, o, m, flushDropCap: flushDropCap, leading: set.leading)
             let glosses: [GlossView] = (block.markerGloss.map { [$0] } ?? []) + block.runs.compactMap(\.gloss)
             let tapGloss: ((Int, CGRect) -> Void)? = glosses.isEmpty ? nil : { i, rect in
                 glossRect = rect
@@ -416,6 +480,7 @@ struct BlockRow: View {
                 openGloss: openGloss,
                 onGloss: tapGloss
             )
+            .heading(headingLevel(block.kind))
             let popoverBinding = Binding(get: { openGloss != nil }, set: { if !$0 { openGloss = nil } })
             if block.kind == .itemLabel, let latin = block.runs.firstIndex(where: { $0.style == .latin }), latin > 0 {
                 // A psalm's number and its Latin incipit share a line, a dot between them. When the
@@ -428,14 +493,15 @@ struct BlockRow: View {
                 ViewThatFits(in: .horizontal) {
                     noted(prose.fixedSize(horizontal: true, vertical: false), glosses, popoverBinding)
                     VStack(spacing: 0) {
-                        noted(Prose(spec: proseSpec(title, p, o, m), openGloss: openGloss, onGloss: tapGloss), glosses, popoverBinding)
-                        Prose(spec: proseSpec(incipit, p, o, m))
+                        noted(Prose(spec: proseSpec(title, p, o, m, leading: set.leading), openGloss: openGloss, onGloss: tapGloss), glosses, popoverBinding)
+                        Prose(spec: proseSpec(incipit, p, o, m, leading: set.leading))
                     }
                 }
                 .frame(maxWidth: .infinity)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(spoken(block))
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityHeading(.h3)
                 .accessibilityActions {
                     ForEach(Array(glosses.enumerated()), id: \.offset) { i, g in
                         Button("Explain “\(g.title)”") {

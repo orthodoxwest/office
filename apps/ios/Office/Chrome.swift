@@ -211,6 +211,12 @@ struct SiteNav {
     }
 }
 
+/// Where a header's beam ends in the window, kept out of the view's state so a scroll that moves
+/// it does not set the header again.
+final class HeaderFoot {
+    var y: CGFloat = 0
+}
+
 /// The header beam: the brand's roundel and "Daily Office" home, and the menu, or on a wide screen the links themselves.
 struct SiteHeader: View {
     var twilight: CrownRun? = nil
@@ -218,6 +224,7 @@ struct SiteHeader: View {
     @Environment(\.palette) private var p
     @Environment(\.metrics) private var m
     @Environment(\.wide) private var wide
+    @State private var foot = HeaderFoot()
 
     var body: some View {
         let nav = SiteNav(model)
@@ -243,9 +250,12 @@ struct SiteHeader: View {
                 .accessibilityLabel("Daily Office, home")
                 Spacer(minLength: m.px(8))
                 if wide {
-                    InlineNav(nav: nav)
+                    InlineNav(nav: nav, foot: foot)
                 } else {
-                    Button { model.toggle(.menu) } label: {
+                    Button {
+                        model.hang(from: foot.y)
+                        model.toggle(.menu)
+                    } label: {
                         HStack(spacing: 0) {
                             Text("MENU").type(Scale.menu).foregroundStyle(p.accent)
                             Caret(open: model.overlay == .menu, color: p.accent)
@@ -277,12 +287,19 @@ struct SiteHeader: View {
             }
             Rectangle().fill(p.oak.opacity(0.55)).frame(height: 4).accessibilityHidden(true)
         }
+        // The menu and Settings hang from the beam (RootView). Its place is handed on only while
+        // one is open, or as it opens, so a scroll never sets the page again.
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
+            foot.y = frame.maxY
+            if model.overlay != .none && abs(frame.minX) < 1 { model.hang(from: frame.maxY) }
+        }
     }
 }
 
 /// The desktop header's links (`.site-menu nav`), muted: the current one in ink over the lining's terracotta; Reminders and About quieter.
 private struct InlineNav: View {
     let nav: SiteNav
+    let foot: HeaderFoot
     @EnvironmentObject private var model: AppModel
     @Environment(\.palette) private var p
     @Environment(\.metrics) private var m
@@ -294,7 +311,10 @@ private struct InlineNav: View {
             // Every page's header reaches About, an hour's too (#927).
             link(aboutPage.menu, nav.aboutCurrent, secondary: true, action: nav.onAbout)
             // Settings closes the links, quiet as Reminders; its panel holds the theme and text size.
-            Button { model.toggle(.settings) } label: {
+            Button {
+                model.hang(from: foot.y)
+                model.toggle(.settings)
+            } label: {
                 HStack(spacing: 0) {
                     Text("SETTINGS").type(.label(11.52, 0.04)).foregroundStyle(p.muted)
                     Caret(open: model.overlay == .settings, color: p.muted)
@@ -343,12 +363,11 @@ struct MenuPanel: View {
         let style = TextStyle.label(13.12, 0.06)
         return VStack(spacing: 0) {
             if !prefsOnly {
-                // Ordo, Reminders and About share one three-up row.
-                HStack(spacing: 0) {
-                    link("ORDO", nav.ordoCurrent, style, action: nav.onOrdo)
-                    // Habit setup and the page for newcomers, not hours: quieter than the Ordo, as on the web.
-                    link("REMINDERS", nav.remindersCurrent, .label(11.52, 0.04), action: nav.onReminders)
-                    link(aboutPage.menu.uppercased(), nav.aboutCurrent, .label(11.52, 0.04), action: nav.onAbout)
+                // Ordo, Reminders and About share one three-up row; where the reader's type is too
+                // large for it, each takes a row of its own rather than shrinking back.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 0) { links(nav, style) }
+                    VStack(spacing: 0) { links(nav, style) }
                 }
                 Hairline(color: p.border).padding(.top, m.px(6.4)).padding(.bottom, m.px(6.4))
             }
@@ -416,15 +435,19 @@ struct MenuPanel: View {
         .background {
             // By night the menu opens on home's blue plaster (the phone panel's baked Apse plaster),
             // not a flat slab of the surface: the web's `.site-menu-panel` by night.
+            // Filled to the panel's own size from its top: a frame with no minimum would take the
+            // filled image's height and spill above the panel over the header's words.
             if p.dark, let plaster = UIImage(named: p.panel) {
                 Image(uiImage: plaster).resizable().scaledToFill()
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                    .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity, alignment: .top)
                     .clipped()
                     .accessibilityHidden(true)
             } else {
                 p.surface
             }
         }
+        // Nothing of the ground reaches past the panel's edges; its rules and shadow are drawn over them.
+        .clipShape(Rectangle())
         .overlay(Rectangle().stroke(p.border, lineWidth: 1))
         // The panel's top edge is the painted line (`--ornament-line`).
         .overlay(alignment: .top) { Rectangle().fill(o.line).frame(height: 2) }
@@ -465,6 +488,14 @@ struct MenuPanel: View {
                 content()
             }
         }
+    }
+
+    /// The Ordo, Reminders and About.
+    @ViewBuilder private func links(_ nav: SiteNav, _ style: TextStyle) -> some View {
+        link("ORDO", nav.ordoCurrent, style, action: nav.onOrdo)
+        // Habit setup and the page for newcomers, not hours: quieter than the Ordo, as on the web.
+        link("REMINDERS", nav.remindersCurrent, .label(11.52, 0.04), action: nav.onReminders)
+        link(aboutPage.menu.uppercased(), nav.aboutCurrent, .label(11.52, 0.04), action: nav.onAbout)
     }
 
     /// A link of the site's navigation: muted, the current page in ink over the lining's terracotta.

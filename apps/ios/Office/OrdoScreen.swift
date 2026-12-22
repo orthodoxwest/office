@@ -73,6 +73,8 @@ struct OrdoScreen: View {
     @Environment(\.metrics) private var m
     @Environment(\.wide) private var wide
     @State private var allDetails = false
+    /// Whether a phone's rank key is unfolded (the web's `.calendar-ranks-toggle`); never kept.
+    @State private var ranksOpen = false
     /// The month faded out while "Show office details" changes every day at once.
     @State private var dimmed = false
     @State private var focused = false
@@ -107,11 +109,15 @@ struct OrdoScreen: View {
             ScrollView {
                 LazyVStack(spacing: 0, pinnedViews: [.sectionHeaders]) {
                     SiteHeader().id("top")
-                    OrdoHeader(year: year, month: number, roman: nil, course: month.course).ordoColumn(m, wide: wide).padding(.top, m.px(17.6))
-                    // The web's search field under the ordo's title, which opens the search page.
-                    SearchEntry { model.open(.find("")) }.ordoColumn(m, wide: wide).padding(.top, m.px(8))
-                    tools.ordoColumn(m, wide: wide).padding(.top, m.px(8))
-                    rankKey.ordoColumn(m, wide: wide).padding(.bottom, m.px(15.6))
+                    OrdoHeader(year: year, month: number, roman: nil, course: month.course, onFind: { model.open(.find("")) })
+                        .ordoColumn(m, wide: wide).padding(.top, m.px(17.6))
+                    tools.ordoColumn(m, wide: wide).padding(.top, m.px(wide ? 16 : 10.4))
+                    // A phone keeps the key folded under "Rank key", as the web's; a wide screen
+                    // keeps it open, its ranks' titles a hover away on the web.
+                    VStack(spacing: 0) {
+                        if wide || ranksOpen { rankKey.transition(.unfold) }
+                    }
+                    .ordoColumn(m, wide: wide).padding(.bottom, m.px(wide || ranksOpen ? 15.6 : 10.4))
                     // The month's heading stays pinned while its days scroll under it (the web's
                     // sticky `.month h2`), so the way back to the top stays in reach.
                     Section {
@@ -247,24 +253,60 @@ struct OrdoScreen: View {
         }
     }
 
+    /// The marks' key and "Show office details", and on a phone "Rank key", on one line where it
+    /// holds them, spread across it as the web's `.calendar-tools`; else the key over the two.
     private var tools: some View {
         let small = Scale.small.sized(12, line: 17.4)
-        return HStack(spacing: 0) {
-            HStack(spacing: 0) {
-                Text("§ Fasting · ").type(small).foregroundStyle(p.muted)
-                FishIcon(color: p.muted).padding(.trailing, m.px(3))
-                Text("Abstinence").type(small).foregroundStyle(p.muted)
+        let legend = HStack(spacing: 0) {
+            Text("§ Fasting · ").type(small).foregroundStyle(p.muted)
+            FishIcon(color: p.muted).padding(.trailing, m.px(3))
+            Text("Abstinence").type(small).foregroundStyle(p.muted)
+        }
+        .fixedSize()
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Section mark: fasting. Fish: abstinence.")
+        let details = Button { turnAll() } label: {
+            Text(allDetails ? "Hide office details" : "Show office details").type(Scale.small).foregroundStyle(p.accent).underline()
+                .fixedSize()
+                .padding(.vertical, m.px(12))
+        }
+        .buttonStyle(Quiet())
+        return ViewThatFits(in: .horizontal) {
+            HStack(spacing: m.px(16)) {
+                legend
+                Spacer(minLength: 0)
+                details
+                if !wide {
+                    Spacer(minLength: 0)
+                    ranksToggle
+                }
             }
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel("Section mark: fasting. Fish: abstinence.")
-            Spacer()
-            Button { turnAll() } label: {
-                Text(allDetails ? "Hide office details" : "Show office details").type(Scale.small).foregroundStyle(p.accent).underline()
-                    .padding(.vertical, m.px(12))
+            VStack(alignment: .leading, spacing: 0) {
+                legend.frame(minHeight: 44)
+                HStack(spacing: m.px(16)) {
+                    details
+                    Spacer(minLength: 0)
+                    if !wide { ranksToggle }
+                }
             }
-            .buttonStyle(Quiet())
         }
         .frame(minHeight: 44)
+    }
+
+    /// "Rank key ▾", in the accent, as the web's phone toggle: it unfolds the key under the tools.
+    private var ranksToggle: some View {
+        Button {
+            withAnimation(disclosing(!ranksOpen)) { ranksOpen.toggle() }
+        } label: {
+            HStack(spacing: 0) {
+                Text("Rank key").type(Scale.small.sized(12.48, line: 18)).foregroundStyle(p.accent)
+                Caret(open: ranksOpen, color: p.accent, scale: 12.48 / 11.52)
+            }
+            .fixedSize()
+            .frame(minHeight: 44)
+        }
+        .buttonStyle(Quiet())
+        .accessibilityValue(ranksOpen ? "Expanded" : "Collapsed")
     }
 }
 
@@ -282,6 +324,8 @@ private struct OrdoHeader: View {
     var laid: Double = 1
     var selectedColor: String? = nil
     var rareColors: Set<String> = []
+    /// Opens the search, whose field stands between the header and the strip.
+    var onFind: (() -> Void)? = nil
     @EnvironmentObject private var model: AppModel
     @Environment(\.palette) private var p
     @Environment(\.ornament) private var o
@@ -289,29 +333,40 @@ private struct OrdoHeader: View {
     @Environment(\.wide) private var wide
 
     var body: some View {
-        if wide {
-            // The web's desktop header: the title beside the year's navigation, then the months on one line.
-            VStack(spacing: 0) {
-                HStack {
-                    title
-                    Spacer(minLength: 32)
-                    yearNav
+        // As the web's ordo: the title and the year's links over a hairline, the search, then the
+        // month strip, the page's parts a little apart (`.calendar`'s gap, 1rem from 701px).
+        let gap = m.px(wide ? 16 : 10.4)
+        VStack(spacing: 0) {
+            Group {
+                if wide {
+                    // The web's desktop header: the title beside the year's navigation, then the months on one line.
+                    HStack {
+                        title
+                        Spacer(minLength: 32)
+                        yearNav
+                    }
+                } else {
+                    VStack(spacing: 0) {
+                        title
+                        yearNav.padding(.top, m.px(8))
+                    }
                 }
-                .padding(.top, m.px(10.4))
-                .padding(.bottom, m.px(16))
-                .background(rules)
-                strip.overlay(alignment: .bottom) { Rectangle().fill(p.border).frame(height: 1) }
-            }
-        } else {
-            VStack(spacing: 0) {
-                title
-                yearNav.padding(.top, m.px(8))
-                Hairline(color: p.border).padding(.top, m.px(8))
-                strip
             }
             .padding(.top, m.px(10.4))
             .padding(.bottom, m.px(16))
             .background(rules)
+            if let onFind {
+                // The web's search field under the ordo's title, which opens the search page.
+                SearchEntry(action: onFind).padding(.top, gap)
+            }
+            Group {
+                if wide {
+                    strip.overlay(alignment: .bottom) { Rectangle().fill(p.border).frame(height: 1) }
+                } else {
+                    strip
+                }
+            }
+            .padding(.top, gap)
         }
     }
 
@@ -327,10 +382,11 @@ private struct OrdoHeader: View {
         VStack(spacing: 0) {
             Headpiece()
             GlossMark(gloss: detailGlosses.ordo, label: "\(String(year)) Ordo", reaches: false) {
-                Text("\(String(year)) Ordo").type(TextStyle(size: wide ? 34.4 : 28, line: wide ? 39.6 : 34, lining: true)).foregroundStyle(p.text)
+                Text("\(String(year)) Ordo").type(TextStyle(size: wide ? 34.4 : 28, line: wide ? 39.6 : 34, oldstyle: true)).foregroundStyle(p.text)
             }
             .padding(.top, m.px(2))
             .accessibilityAddTraits(.isHeader)
+            .accessibilityHeading(.h1)
             // The frontispiece reads as the printed ordo's title page.
             let isFrontispiece = month == nil && !(roman ?? "").isEmpty
             let subtitle = isFrontispiece ? "Anno Domini \(roman ?? "")" : "Feasts & daily observances"
@@ -345,7 +401,8 @@ private struct OrdoHeader: View {
     }
 
     private var yearNav: some View {
-        let nav = TextStyle(size: 12.8, line: 20.5, lining: true)
+        // Old-style figures among the words, as the web's `.year-nav a`.
+        let nav = TextStyle(size: 12.8, line: 20.5, oldstyle: true)
         let t = model.today
         return HStack(spacing: 0) {
             // The years stop where the date picker's do (pickerYears), as the web's.
@@ -503,9 +560,10 @@ private struct MonthHeading: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            Text(name).type(TextStyle(size: 21.6, line: 28, tracking: 1.3, smallCaps: true)).foregroundStyle(p.titulus)
+            Text(name).type(TextStyle(size: 21.6, line: 28, tracking: 1.3, smallCaps: true, capitals: true)).foregroundStyle(p.titulus)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityHeading(.h2)
             Button(action: top) {
                 Text("↑").type(Scale.body.sized(16, line: 20)).foregroundStyle(p.muted).padding(.horizontal, m.px(14)).padding(.vertical, m.px(6))
             }
@@ -812,7 +870,7 @@ private struct DayRow: View {
                                 if d.fast { fastMark { Text("§").type(Scale.small.sized(12)).foregroundStyle(p.muted) } }
                                 if d.abstinence { abstinenceMark }
                                 if !d.rank.isEmpty {
-                                    rankMark { Text(d.rank).type(Scale.small.sized(12, line: 16.8)).foregroundStyle(p.muted) }
+                                    rankMark { Text(d.rank).type(Scale.small.sized(12, line: 16.8).textFigures()).foregroundStyle(p.muted) }
                                 }
                             }
                             .padding(.leading, m.px(8))
@@ -899,7 +957,7 @@ private struct DayRow: View {
                 .frame(width: flagColumn)
                 // A Kalendar has no hyperlinks: the rank keeps its ink and loses the rule.
                 Group {
-                    if !d.rank.isEmpty { rankMark { Text(d.rank).type(Scale.small.sized(12.48, line: 17.5)).foregroundStyle(rankInk ?? p.text) } }
+                    if !d.rank.isEmpty { rankMark { Text(d.rank).type(Scale.small.sized(12.48, line: 17.5).textFigures()).foregroundStyle(rankInk ?? p.text) } }
                 }
                 .padding(.trailing, 7.2).padding(.top, 3)
                 .frame(width: rankColumn, alignment: .trailing)
@@ -1125,8 +1183,9 @@ private struct Digest: View {
     }
 
     private func hour(_ name: String, notes: [String], antiphonKind: String?, antiphon: String?, preces: Bool, suffrage: Bool, cross: Bool = false, comms: [CommemorationView]) -> some View {
-        let line = TextStyle(size: 13.6, line: 20.4, italic: true)
-        let rubricLine = TextStyle(size: 13.6, line: 20.4)
+        // Old-style figures, as the web's `.day-office-hour`.
+        let line = TextStyle(size: 13.6, line: 20.4, italic: true, oldstyle: true)
+        let rubricLine = TextStyle(size: 13.6, line: 20.4, oldstyle: true)
         return VStack(alignment: .leading, spacing: 0) {
             Text(name.uppercased()).type(TextStyle.label(12, 0.06).sized(12, line: 18)).foregroundStyle(p.accent).padding(.bottom, m.px(2.4))
                 .accessibilityLabel(name)
@@ -1231,7 +1290,8 @@ struct OrdoYearScreen: View {
                     course: course,
                     laid: laid ?? (model.courseLaid ? 1 : 0),
                     selectedColor: selectedColor,
-                    rareColors: rare
+                    rareColors: rare,
+                    onFind: { model.open(.find("")) }
                 ).ordoColumn(m, wide: wide).padding(.top, m.px(17.6))
                 OrdoColorKey(
                     colors: ordoColorLegend,
@@ -1239,8 +1299,8 @@ struct OrdoYearScreen: View {
                     year: view.year,
                     selected: selectedColor,
                     onSelect: { slug in selectedColor = selectedColor == slug ? nil : slug }
-                ).ordoColumn(m, wide: wide).padding(.top, m.px(12))
-                SearchEntry { model.open(.find("")) }.ordoColumn(m, wide: wide).padding(.top, m.px(8))
+                // Under the strip by the page's gap and the key's own 0.85rem (`.ordo-color-key`).
+                ).ordoColumn(m, wide: wide).padding(.top, m.px((wide ? 16 : 10.4) + 13.6))
                 VStack(spacing: 0) {
                     TabulaHeading()
                     if wide {
@@ -1328,13 +1388,14 @@ private struct TabulaHeading: View {
 
     var body: some View {
         GlossMark(gloss: detailGlosses.tabula, label: "Tabula Temporaria", reaches: false) {
-            Text("Tabula Temporaria").type(TextStyle(size: 21.6, line: 28, tracking: 1.3, smallCaps: true)).foregroundStyle(p.titulus)
+            Text("Tabula Temporaria").type(TextStyle(size: 21.6, line: 28, tracking: 1.3, smallCaps: true, capitals: true)).foregroundStyle(p.titulus)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.vertical, m.px(6.4))
         // Ringed in the page's ground, as the web's box-shadow parts the rules around it.
         .overlay(alignment: .bottom) { OrnamentRule(lozengeSize: 2.5, ring: p.bg) }
         .accessibilityAddTraits(.isHeader)
+        .accessibilityHeading(.h2)
     }
 }
 
@@ -1430,8 +1491,9 @@ private struct TabulaTable: View {
                 }
                 .padding(.vertical, m.px(5.6))
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityHeading(.h3)
             } else {
-                Text(title.uppercased()).type(.label(11.2, 0.06)).foregroundStyle(p.muted).padding(.vertical, m.px(5.6)).accessibilityAddTraits(.isHeader)
+                Text(title.uppercased()).type(.label(11.2, 0.06)).foregroundStyle(p.muted).padding(.vertical, m.px(5.6)).accessibilityAddTraits(.isHeader).accessibilityHeading(.h3)
             }
             Hairline(color: p.border)
             ForEach(rows, id: \.label) { r in
