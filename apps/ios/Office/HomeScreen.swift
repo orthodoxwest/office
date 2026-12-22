@@ -250,6 +250,7 @@ struct HomeTier {
     /// so its fourth band costs as little height as it can.
     let shortPhone: Bool
     private let step: Int
+    private let slender: Bool
     private let roomy: Bool
     private let short: Bool
     private let card: CGFloat
@@ -268,7 +269,10 @@ struct HomeTier {
         soonInline = !desk && tall <= 760 && dyn <= 1.3
         shortPhone = !desk && tall <= 760
         self.heavy = heavy
-        step = desk ? 0 : tall >= 880 ? 2 : tall >= 800 ? 1 : 0
+        // The taller designs are for a slender phone (the web's `max-aspect-ratio: 4/7`): a
+        // squatter window (an iPad in split view) keeps the standard head, which fits it.
+        slender = screen <= tall * 4 / 7
+        step = desk || !slender ? 0 : tall >= 880 ? 2 : tall >= 800 ? 1 : 0
         roomy = screen >= 375
         short = !desk && tall <= 700
         self.card = card
@@ -306,8 +310,8 @@ struct HomeTier {
     /// Between the short, tall and tallest phone measures, avoid a jump in all four rows at once.
     private func fit(_ short: CGFloat, _ regular: CGFloat, _ high: CGFloat, _ highest: CGFloat) -> CGFloat {
         let end = roomy ? high : regular
-        let first = min(1, max(0, (tall - 760) / 70))
-        let second = roomy ? min(1, max(0, (tall - 830) / 50)) : 0
+        let first = slender ? min(1, max(0, (tall - 760) / 70)) : 0
+        let second = slender && roomy ? min(1, max(0, (tall - 830) / 50)) : 0
         return short + (end - short) * first + (highest - end) * second
     }
 

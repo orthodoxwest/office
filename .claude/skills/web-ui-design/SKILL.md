@@ -221,7 +221,9 @@ or impose a redesign on an unrelated change.
   has that height to grow into. With it, every day of a year fits 375×667
   and 390×844 as today; the wide home keeps its colophon.
   Taller phones get a taller design, not the small one stretched: from
-  800px and 880px high the head rises further to a sharper point
+  800px and 880px high (on a slender screen, no wider than 4:7, so a
+  foldable's inner screen or a split iPad keeps the standard head that fits
+  it) the head rises further to a sharper point
   (genarch's "tall" and "taller" shapes, 131° and 123°), the cross, date,
   feast and invitation grow, the hours' rows get a fixed taller minimum
   (never stretched), and the card stands down to the screen's foot,

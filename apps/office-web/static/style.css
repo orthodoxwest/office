@@ -7293,7 +7293,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
     var(--arch-t) 100%);
 }
 
-@media (max-width: 700px) and (min-height: 800px) {
+@media (max-width: 700px) and (min-height: 800px) and (max-aspect-ratio: 4/7) {
   .page-home .home-hero {
     --arch-name: tall;
     --arch-rise: 0.615;
@@ -7507,7 +7507,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   }
 }
 
-@media (max-width: 700px) and (min-height: 880px) {
+@media (max-width: 700px) and (min-height: 880px) and (max-aspect-ratio: 4/7) {
   .page-home .home-hero {
     --arch-name: taller;
     --arch-rise: 0.65;
@@ -11754,7 +11754,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 }
 
 /* The taller heads' geometry, at every phone width. */
-@media (max-width: 700px) and (min-height: 800px) {
+@media (max-width: 700px) and (min-height: 800px) and (max-aspect-ratio: 4/7) {
   .page-home .home-hero {
     --crown-size: 2.2rem;
     --crown-top: 3.1rem;
@@ -11776,7 +11776,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 
 }
 
-@media (max-width: 700px) and (min-height: 880px) {
+@media (max-width: 700px) and (min-height: 880px) and (max-aspect-ratio: 4/7) {
   .page-home .home-hero {
     --crown-size: 2.5rem;
     --crown-top: 3.4rem;
@@ -11792,7 +11792,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 
 /* Share extra space between the head and the four rows continuously:
    44px at 760 high, 54.4px at 830 and 62.4px at 880. */
-@media (min-width: 375px) and (max-width: 700px) and (min-height: 761px) {
+@media (min-width: 375px) and (max-width: 700px) and (min-height: 761px) and (max-aspect-ratio: 4/7) {
   .page-home .home-hour-link {
     min-height: max(var(--touch-target), clamp(2.75rem, 15.33svh - 72.5px, 3.9rem));
   }
@@ -11806,7 +11806,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 /* Their larger rows and controls, from 375px wide and 830px high (the head's
    type grows with the screen on its own, above): a narrower or shorter phone
    needs the height for the lines its day block wraps to. */
-@media (min-width: 375px) and (max-width: 700px) and (min-height: 830px) {
+@media (min-width: 375px) and (max-width: 700px) and (min-height: 830px) and (max-aspect-ratio: 4/7) {
   .page-home .home h1 {
     /* The larger date's fitted measure: still the head's width where its
        first line stands, so a long weekday takes a line of its own. */
@@ -11836,7 +11836,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   }
 }
 
-@media (min-width: 375px) and (max-width: 700px) and (min-height: 880px) {
+@media (min-width: 375px) and (max-width: 700px) and (min-height: 880px) and (max-aspect-ratio: 4/7) {
   .page-home .home h1 {
     /* The sharpest head's fitted measure for the larger date. */
     max-width: calc(0.255 * var(--arch-w) + 112px);

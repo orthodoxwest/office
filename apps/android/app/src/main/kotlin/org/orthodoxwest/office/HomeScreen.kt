@@ -357,10 +357,15 @@ private class HomeTier(
     val listNameWidth = maxOf(113.6f, 106f * dyn).dp
     /** A short screen's niche (a phone on its side), fitted down to the invitation. */
     val shortScreen = wide?.short == true
-    private val step = if (desk) 0 else if (tall >= 880.dp) 2 else if (tall >= 800.dp) 1 else 0
+    /**
+     * The taller designs are for a slender phone (the web's `max-aspect-ratio: 4/7`): a squatter
+     * window (a foldable's inner screen, a tablet in split view) keeps the standard head, which fits it.
+     */
+    private val slender = screen.value <= tall.value * 4f / 7f
+    private val step = if (desk || !slender) 0 else if (tall >= 880.dp) 2 else if (tall >= 800.dp) 1 else 0
     private val narrow = screen < 375.dp
-    private val toTall = ((tall.value - 760f) / 70f).coerceIn(0f, 1f)
-    private val toTaller = ((tall.value - 830f) / 50f).coerceIn(0f, 1f)
+    private val toTall = if (slender) ((tall.value - 760f) / 70f).coerceIn(0f, 1f) else 0f
+    private val toTaller = if (slender) ((tall.value - 830f) / 50f).coerceIn(0f, 1f) else 0f
     private fun fit(short: Float, tall: Float, taller: Float, narrowPhone: Float): Float =
         if (narrow) short + (narrowPhone - short) * toTall
         else short + (tall - short) * toTall + (taller - tall) * toTaller
