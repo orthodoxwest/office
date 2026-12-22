@@ -223,8 +223,7 @@ pub fn build_month(days: &[Day], rails: &[Rail], engine: &Engine, moveable: &Mov
 
 /// The offline notice's words (`offline_page`), which sw.js's plain fallback repeats.
 const OFFLINE_TITLE: &str = "You’re offline";
-const OFFLINE_MESSAGE: &str =
-    "This page hasn’t been saved on this device. The hours of the next two weeks, and the pages you’ve opened lately, are here without a connection.";
+const OFFLINE_MESSAGE: &str = "This page hasn’t been saved on this device. The hours of the next two weeks, and the pages you’ve opened lately, are here without a connection.";
 const OFFLINE_HOME: &str = "Go to today’s hours";
 
 /// What the notice says of a date in an address that names no day: an impossible day of a
@@ -798,7 +797,10 @@ impl Server {
             _ if parts.len() == 3 => return self.not_found_page(req),
             _ => {
                 let shown: String = parts[1].chars().take(40).collect();
-                let message = format!("“{shown}” is not a year. The ordo’s address is {}.", calendar_year_link(now_in(&self.user_location(req)).0.year()));
+                let message = format!(
+                    "“{shown}” is not a year. The ordo’s address is {}.",
+                    calendar_year_link(now_in(&self.user_location(req)).0.year())
+                );
                 return self.notice(req, StatusCode::BAD_REQUEST, "No such year", &message);
             }
         };
