@@ -8818,9 +8818,18 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 /* The Night's one office, alone and centred in its band: Matins, not yet
    prayed in the app, so no link. Its name stands in the quiet ink and
    "coming soon" is set under it in small capitals, where the day's form
-   ("twelve lessons") will stand once it is. */
+   ("twelve lessons") will stand once it is. Its one cell is a flex line,
+   not a grid: where Night's word sits on Matins' line (below) the cell is
+   aligned by its baseline, and WebKit sizes a baseline-aligned grid's row as
+   if "coming soon" broke over two lines, so the band stood 42px taller and
+   the heaviest days scrolled a 375x667 phone. */
 .page-home .home-hour-group-night .home-hour-group-links {
-  grid-template-columns: minmax(0, 1fr);
+  display: flex;
+}
+
+.page-home .home-hour-group-night .home-hour-group-links > * {
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 .page-home .home-hour-soon {
