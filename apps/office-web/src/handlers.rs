@@ -221,8 +221,23 @@ pub fn build_month(days: &[Day], rails: &[Rail], engine: &Engine, moveable: &Mov
     month
 }
 
-fn invalid_date(s: &str) -> String {
-    format!("Invalid date {} — please use YYYY-MM-DD format.", data_format::quote(s))
+/// What the notice says of a date in an address that names no day: an impossible day of a
+/// real month says so ("There is no February 30, 2026."); anything else says how an address
+/// writes a date, by `today`'s.
+fn invalid_date(s: &str, today: Date) -> String {
+    let parts: Vec<&str> = s.split('-').collect();
+    let number = |p: &str, len: std::ops::RangeInclusive<usize>| {
+        (len.contains(&p.len()) && p.bytes().all(|b| b.is_ascii_digit())).then(|| p.parse::<u32>().ok()).flatten()
+    };
+    if let [y, m, d] = parts[..]
+        && let (Some(year), Some(month @ 1..=12), Some(day @ 1..=99)) = (number(y, 4..=4), number(m, 1..=2), number(d, 1..=2))
+    {
+        let name = month_name(Date::new(year as i32, month as i32, 1));
+        return format!("There is no {name} {day}, {year}.");
+    }
+    let shown: String = s.chars().take(60).collect();
+    let shown = if shown.len() < s.len() { format!("{shown}…") } else { shown };
+    format!("“{shown}” is not a date. Dates in an address are written year-month-day, like {}.", date_slug(today))
 }
 
 /// Which ordo page a URL names.
@@ -306,11 +321,23 @@ impl Server {
         date_slug(now_in(&self.user_location(req)).0)
     }
 
-    /// The styled page for a 4xx or 5xx condition.
+    /// The styled page for a 4xx or 5xx condition, titled in a reader's words: a 400 here is
+    /// always a day an address cannot name. A server's failure is logged, and the reader is told
+    /// only that something went wrong.
     pub fn error_page(&self, req: &Req, status: StatusCode, message: &str) -> Response<Body> {
+        if status.is_server_error() {
+            eprintln!("error: {}: {message}", req.path);
+            return self.notice(req, status, presentation::FAILED_TITLE, presentation::FAILED_MESSAGE);
+        }
+        let title = if status == StatusCode::BAD_REQUEST { "No such day" } else { "Page not found" };
+        self.notice(req, status, title, message)
+    }
+
+    /// The notice page: a title, a verse and a message, with the way back.
+    fn notice(&self, req: &Req, status: StatusCode, title: &str, message: &str) -> Response<Body> {
         let data = ErrorData {
             chrome: Chrome { page: "notice".into(), nav_date: self.nav_date_now(req), noindex: true, ..Chrome::default() },
-            title: status.canonical_reason().unwrap_or("").to_string(),
+            title: title.to_string(),
             message: message.to_string(),
         };
         match self.pages.error_page(&data) {
@@ -318,6 +345,13 @@ impl Server {
             // Preserve the response status if the error page itself cannot render.
             Err(_) => html(status, String::new()),
         }
+    }
+
+    /// A real day in a year the Office here does not reach (`presentation::offered_years`).
+    fn beyond_the_years(&self, req: &Req) -> Response<Body> {
+        let offered = presentation::offered_years(Server::local_year());
+        let message = format!("The Office here covers the years {} to {}.", offered.start(), offered.end());
+        self.notice(req, StatusCode::NOT_FOUND, "Beyond these years", &message)
     }
 
     pub fn about(&self, req: &Req) -> Response<Body> {
@@ -412,11 +446,11 @@ impl Server {
         } else {
             match parse_date(ds) {
                 Some(d) => d,
-                None => return self.error_page(req, StatusCode::BAD_REQUEST, &invalid_date(ds)),
+                None => return self.error_page(req, StatusCode::BAD_REQUEST, &invalid_date(ds, now_in(&loc).0)),
             }
         };
         if !crate::cache::offered_year(date.year()) {
-            return self.not_found_page(req);
+            return self.beyond_the_years(req);
         }
         let slug = date_slug(date);
         let entry = match self.cache.get(date.year()) {
@@ -533,18 +567,18 @@ impl Server {
             } else {
                 match parse_date(ds) {
                     Some(d) => (d, ds.to_string()),
-                    None => return self.error_page(req, StatusCode::BAD_REQUEST, &invalid_date(ds)),
+                    None => return self.error_page(req, StatusCode::BAD_REQUEST, &invalid_date(ds, now_in(&loc).0)),
                 }
             }
         } else {
             match parse_date(date_str) {
                 Some(d) => (d, date_str.to_string()),
-                None => return self.error_page(req, StatusCode::BAD_REQUEST, &invalid_date(date_str)),
+                None => return self.error_page(req, StatusCode::BAD_REQUEST, &invalid_date(date_str, now_in(&loc).0)),
             }
         };
         // Years beyond the ones every front offers are not built (see `YearCache::get`).
         if !crate::cache::offered_year(date.year()) {
-            return self.not_found_page(req);
+            return self.beyond_the_years(req);
         }
         let entry = match self.cache.get(date.year()) {
             Ok(e) => e,
@@ -716,10 +750,14 @@ impl Server {
         let year = match data_format::atoi(parts[1]) {
             // Years beyond the ones every front offers are not built (see `YearCache::get`).
             Ok(y) if i32::try_from(y).is_ok_and(crate::cache::offered_year) => y as i32,
+            Ok(_) if parts.len() == 2 || month_segment(parts[2]).is_some() || parts[2] == "all" => return self.beyond_the_years(req),
             Ok(_) => return self.not_found_page(req),
             // Beneath a year that is not one, there is no page at all.
             _ if parts.len() == 3 => return self.not_found_page(req),
-            _ => return self.error_page(req, StatusCode::BAD_REQUEST, &format!("Invalid year {}.", data_format::quote(parts[1]))),
+            _ => {
+                let shown: String = parts[1].chars().take(40).collect();
+                return self.notice(req, StatusCode::BAD_REQUEST, "No such year", &format!("“{shown}” is not a year."));
+            }
         };
         let view = match parts.get(2) {
             None => OrdoView::Year,
@@ -1180,6 +1218,28 @@ mod tests {
         assert!(eve.contains(r#"data-hour="vespers" data-eve="First Vespers of the Nativity of Our Lord""#), "{eve}");
         assert!(get("/?date=2026-11-28").2.contains(r#"data-eve="First Vespers of I Sunday of Advent""#));
         assert!(!get("/?date=2026-12-23").2.contains("data-eve=\""));
+    }
+
+    /// A notice speaks a reader's words: an impossible day is named, anything else is told how
+    /// an address writes a date, and a year beyond the Office's says which years it covers.
+    #[test]
+    fn notices_name_the_day_an_address_cannot() {
+        let today = Date::new(2026, 12, 22);
+        assert_eq!(invalid_date("2026-02-30", today), "There is no February 30, 2026.");
+        assert_eq!(invalid_date("2026-2-31", today), "There is no February 31, 2026.");
+        assert_eq!(
+            invalid_date("garbage", today),
+            "“garbage” is not a date. Dates in an address are written year-month-day, like 2026-12-22."
+        );
+        assert!(invalid_date("2026-13-01", today).starts_with("“2026-13-01” is not a date."));
+        let (status, _, body) = get("/?date=2026-02-30");
+        assert_eq!(status, StatusCode::BAD_REQUEST);
+        assert!(body.contains("<h1>No such day</h1>") && !body.contains("Bad Request"), "{body}");
+        let (status, _, body) = get("/lauds/1900-01-01");
+        assert_eq!(status, StatusCode::NOT_FOUND);
+        assert!(body.contains("<h1>Beyond these years</h1>") && body.contains("The Office here covers the years"), "{body}");
+        assert!(get("/calendar/3000").2.contains("Beyond these years"));
+        assert!(get("/calendar/abc").2.contains("“abc” is not a year."));
     }
 
     /// An hour's header says why today's date stands over the morrow's feast: at its First

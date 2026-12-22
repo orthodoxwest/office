@@ -738,7 +738,7 @@ pub fn results_count(query: &str, n: usize) -> String {
         return String::new();
     }
     match n {
-        0 => "No feast or saint by that name".into(),
+        0 => crate::FEAST_MISSING.into(),
         1 => "1 feast".into(),
         n if n > MAX_RESULTS => format!("The first {MAX_RESULTS} of {n} feasts"),
         n => format!("{n} feasts"),

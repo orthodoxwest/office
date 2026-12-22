@@ -633,6 +633,15 @@ pub fn season_str(hour: &OfficeHour) -> &'static str {
     hour.season.map(|s| s.as_str()).unwrap_or("")
 }
 
+/// The notice's title when a page fails to be put together, on every front.
+pub const FAILED_TITLE: &str = "Something went wrong";
+/// What the web's notice says under [`FAILED_TITLE`]; the engine's own words go to the log.
+pub const FAILED_MESSAGE: &str = "This page could not be put together. Please try again in a moment.";
+/// What the apps say when an hour cannot be composed, under [`FAILED_TITLE`].
+pub const HOUR_FAILED: &str = "This hour could not be put together.";
+/// What every front says when a feast's page or a search finds no feast.
+pub const FEAST_MISSING: &str = "No feast or saint by that name";
+
 /// What an hour's header names on the muted line after the date, where the season stands, on
 /// the evening whose Vespers already keeps the morrow ([`gloss::FIRST_VESPERS_GLOSS`]).
 pub const FIRST_VESPERS: &str = "First Vespers";
