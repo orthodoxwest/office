@@ -1191,6 +1191,20 @@ test("hymn-embedded kneeling rubric is an instruction, not a Latin title", async
   }
 });
 
+// Ave Regina's Q: its tail sweeps past the letter's box, so the next source
+// line steps in clear of it where it stands beside the initial, and not where
+// the opening has wrapped and the line starts at the margin.
+test("a Marian Q's tail keeps clear of the line beside it", async ({ page }) => {
+  for (const [width, beside] of [[390, true], [1280, true], [320, false]]) {
+    await page.setViewportSize({ width, height: 900 });
+    await openDatedPage(page, "/compline/2027-03-26");
+    const next = page.locator(".marian-antiphon .chant-line-opening + .chant-line");
+    await expect(next).toHaveText(/^Thou the dawn/);
+    if (beside) await expect(next).toHaveClass(/beside-tail/);
+    else await expect(next).not.toHaveClass(/beside-tail/);
+  }
+});
+
 test("Marian antiphon initial clears its second chant line", async ({ page }) => {
   // Salve Regina (Ordinary Time) is the long English form. The opening pair
   // shares one block so a two-line drop cap can float beside both source

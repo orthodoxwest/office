@@ -4075,6 +4075,13 @@ body.season-passiontide .hour-end-mark::after {
   text-indent: -1.2rem;
 }
 
+/* Q's tail sweeps past its box under the second line, toward the next
+   source line where that line stands beside the initial (app.js marks it):
+   the line steps in clear of the tail. */
+.marian-antiphon .chant-line.beside-tail {
+  text-indent: calc(-1.2rem + 0.5em);
+}
+
 /* Session prayers are part of the office, not a settings card. Summary
    matches .section-heading; open state has no panel chrome. */
 .session-prayers {
@@ -11505,7 +11512,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 .about-intro[data-initial="T"] { --initial-gap: -0.15; --initial-tuck: 0.65; --initial-hang: -0.06; }
 .elements [data-initial="U"] { --initial-gap: -0.055; --initial-tuck: 0.35; }
 .elements [data-initial="V"] { --initial-gap: -0.265; --initial-tuck: 1; --initial-hang: -0.025; }
-.elements [data-initial="W"] { --initial-gap: -0.215; --initial-tuck: 0.85; --initial-hang: -0.025; }
+.elements [data-initial="W"] { --initial-gap: -0.215; --initial-tuck: 0.75; --initial-hang: -0.025; }
 .elements [data-initial="X"] { --initial-gap: 0.06; --initial-tuck: 0; }
 .elements [data-initial="Y"] { --initial-gap: -0.1; --initial-tuck: 0.6; --initial-hang: -0.025; }
 .elements [data-initial="Z"] { --initial-gap: 0.06; --initial-tuck: -0.05; }

@@ -420,6 +420,27 @@ document.documentElement.classList.add("js");
   var adaptive = openings.filter(function (opening) {
     return !opening.matches(".hymn-line, .chant-line-opening, .short-responsory-opening .sigil-text");
   });
+  // Q's tail sweeps out past its letter's box under the second line. Where a
+  // Marian antiphon's next source line stands beside the initial (its third
+  // row), it steps in clear of the tail; where the opening has wrapped and the
+  // next line starts at the margin, it does not.
+  var tails = openings.filter(function (opening) {
+    return opening.matches(".marian-antiphon .chant-line-opening") && opening.dataset.initial === "Q" &&
+      opening.nextElementSibling && opening.nextElementSibling.matches(".chant-line");
+  });
+  function clearTails() {
+    var lines = tails.map(function (opening) { return opening.nextElementSibling; });
+    lines.forEach(function (line) { line.classList.remove("beside-tail"); });
+    var beside = lines.map(function (line) {
+      var text = line.firstChild;
+      if (!text || text.nodeType !== Node.TEXT_NODE || !text.textContent.length) return false;
+      var range = document.createRange();
+      range.setStart(text, 0);
+      range.setEnd(text, 1);
+      return range.getBoundingClientRect().left - line.getBoundingClientRect().left > 1;
+    });
+    lines.forEach(function (line, index) { line.classList.toggle("beside-tail", beside[index]); });
+  }
 
   // Measure the words rather than the paragraph's box: the initial can extend
   // below a single text line, and the mediant sits above the text baseline.
@@ -463,6 +484,7 @@ document.documentElement.classList.add("js");
   var frame = 0;
   function typeset() {
     frame = 0;
+    clearTails();
     var changed = adaptive.filter(function (opening) {
       var style = getComputedStyle(opening);
       var width = opening.getBoundingClientRect().width;
