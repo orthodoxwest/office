@@ -705,7 +705,9 @@ private struct AboutHorologium: View {
                         o: o
                     )
                     .animation(glide, value: move.end)
-                    .animation(reduceMotion ? nil : .easeInOut(duration: 0.45), value: stars)
+                    // The web's own `.about-horologium-stars` fade, outside the Tempo table: 0.45s on
+                    // CSS's `ease` (Android's 450ms tween).
+                    .animation(reduceMotion ? nil : .timingCurve(0.25, 0.1, 0.25, 1, duration: 0.45), value: stars)
 
                     GeometryReader { geo in
                         let w = geo.size.width

@@ -363,12 +363,11 @@ struct MenuPanel: View {
         let style = TextStyle.label(13.12, 0.06)
         return VStack(spacing: 0) {
             if !prefsOnly {
-                // Ordo, Reminders and About share one three-up row.
-                HStack(spacing: 0) {
-                    link("ORDO", nav.ordoCurrent, style, action: nav.onOrdo)
-                    // Habit setup and the page for newcomers, not hours: quieter than the Ordo, as on the web.
-                    link("REMINDERS", nav.remindersCurrent, .label(11.52, 0.04), action: nav.onReminders)
-                    link(aboutPage.menu.uppercased(), nav.aboutCurrent, .label(11.52, 0.04), action: nav.onAbout)
+                // Ordo, Reminders and About share one three-up row; where the reader's type is too
+                // large for it, each takes a row of its own rather than shrinking back.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 0) { links(nav, style) }
+                    VStack(spacing: 0) { links(nav, style) }
                 }
                 Hairline(color: p.border).padding(.top, m.px(6.4)).padding(.bottom, m.px(6.4))
             }
@@ -489,6 +488,14 @@ struct MenuPanel: View {
                 content()
             }
         }
+    }
+
+    /// The Ordo, Reminders and About.
+    @ViewBuilder private func links(_ nav: SiteNav, _ style: TextStyle) -> some View {
+        link("ORDO", nav.ordoCurrent, style, action: nav.onOrdo)
+        // Habit setup and the page for newcomers, not hours: quieter than the Ordo, as on the web.
+        link("REMINDERS", nav.remindersCurrent, .label(11.52, 0.04), action: nav.onReminders)
+        link(aboutPage.menu.uppercased(), nav.aboutCurrent, .label(11.52, 0.04), action: nav.onAbout)
     }
 
     /// A link of the site's navigation: muted, the current page in ink over the lining's terracotta.
