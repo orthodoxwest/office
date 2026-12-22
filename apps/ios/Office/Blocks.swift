@@ -449,9 +449,9 @@ struct BlockRow: View {
     @Environment(\.palette) private var p
     @Environment(\.ornament) private var o
     @Environment(\.metrics) private var page
-    @Environment(\.blockSet) private var set
+    @Environment(\.blockSet) private var blockSet
     /// The page's measures, with the type as the page sets its blocks.
-    private var m: Metrics { set.scaled(page) }
+    private var m: Metrics { blockSet.scaled(page) }
     /// A rubric's glossed term whose note is open, and that term's box.
     @State private var openGloss: Int?
     @State private var glossRect: CGRect = .zero
@@ -465,7 +465,7 @@ struct BlockRow: View {
         } else if block.kind == .score {
             ScoreRow(block: block).environment(\.metrics, m)
         } else {
-            let spec = proseSpec(block, p, o, m, flushDropCap: flushDropCap, leading: set.leading)
+            let spec = proseSpec(block, p, o, m, flushDropCap: flushDropCap, leading: blockSet.leading)
             let glosses: [GlossView] = (block.markerGloss.map { [$0] } ?? []) + block.runs.compactMap(\.gloss)
             let tapGloss: ((Int, CGRect) -> Void)? = glosses.isEmpty ? nil : { i, rect in
                 glossRect = rect
@@ -493,8 +493,8 @@ struct BlockRow: View {
                 ViewThatFits(in: .horizontal) {
                     noted(prose.fixedSize(horizontal: true, vertical: false), glosses, popoverBinding)
                     VStack(spacing: 0) {
-                        noted(Prose(spec: proseSpec(title, p, o, m, leading: set.leading), openGloss: openGloss, onGloss: tapGloss), glosses, popoverBinding)
-                        Prose(spec: proseSpec(incipit, p, o, m, leading: set.leading))
+                        noted(Prose(spec: proseSpec(title, p, o, m, leading: blockSet.leading), openGloss: openGloss, onGloss: tapGloss), glosses, popoverBinding)
+                        Prose(spec: proseSpec(incipit, p, o, m, leading: blockSet.leading))
                     }
                 }
                 .frame(maxWidth: .infinity)
