@@ -1086,3 +1086,14 @@ fn the_eves_vespers_and_compline_say_first_vespers() {
     assert_eq!(label("compline", 25), "Christmastide");
     assert_eq!(label("lauds", 24), "Advent");
 }
+
+/// The apps head Compline's opening reading "Short Lesson", as the web does (render-blocks'
+/// section heading from the liturgy's `chapter_heading`).
+#[test]
+fn the_apps_head_complines_short_lesson() {
+    let core = OfficeCore::new().unwrap();
+    let compline = format!("{:?}", core.compose("compline".into(), 2026, 12, 22, "private".into(), false, false).unwrap());
+    let lesson = compline.find("\"Short Lesson\"").expect("the Short Lesson's heading");
+    let chapter = compline.find("\"Chapter\"").expect("the later Chapter's heading");
+    assert!(lesson < chapter);
+}

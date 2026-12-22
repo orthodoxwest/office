@@ -221,6 +221,12 @@ pub fn build_month(days: &[Day], rails: &[Rail], engine: &Engine, moveable: &Mov
     month
 }
 
+/// The offline notice's words (`offline_page`), which sw.js's plain fallback repeats.
+const OFFLINE_TITLE: &str = "You’re offline";
+const OFFLINE_MESSAGE: &str =
+    "This page hasn’t been saved on this device. The hours of the next two weeks, and the pages you’ve opened lately, are here without a connection.";
+const OFFLINE_HOME: &str = "Go to today’s hours";
+
 /// What the notice says of a date in an address that names no day: an impossible day of a
 /// real month says so ("There is no February 30, 2026."); anything else says how an address
 /// writes a date, by `today`'s. (A real day written without its zeros is sent on to its
@@ -356,11 +362,9 @@ impl Server {
     fn offline_page(&self) -> Response<Body> {
         let data = ErrorData {
             chrome: Chrome { page: "notice".into(), noindex: true, ..Chrome::default() },
-            title: "You’re offline".into(),
-            message: "This page hasn’t been saved on this device. The hours of the next two weeks, and the pages \
-                      you’ve opened lately, are here without a connection."
-                .into(),
-            home_label: "Go to today’s hours".into(),
+            title: OFFLINE_TITLE.into(),
+            message: OFFLINE_MESSAGE.into(),
+            home_label: OFFLINE_HOME.into(),
         };
         match self.pages.error_page(&data) {
             Ok(body) => html(StatusCode::OK, body),
@@ -1322,6 +1326,27 @@ mod tests {
             assert!(!meta(path).contains("First Vespers"), "{path}");
         }
         assert!(meta("/sext/2026-12-22").contains("Tuesday after Advent IV"));
+    }
+
+    /// The service worker's plain fallback says what the server's offline notice says.
+    #[test]
+    fn the_service_workers_offline_words_are_the_servers() {
+        let sw = String::from_utf8(crate::pwa::file("static/sw.js").unwrap().to_vec()).unwrap();
+        // Its strings joined as the script joins them.
+        let joined = sw.replace("\" +\n    \"", "");
+        for words in [OFFLINE_TITLE, OFFLINE_MESSAGE, OFFLINE_HOME] {
+            assert!(joined.contains(words), "sw.js does not say {words:?}");
+        }
+    }
+
+    /// Compline's opening reading is headed "Short Lesson", as the Monastic Diurnal heads it
+    /// (p. 147), glossed; its later chapter keeps "Chapter".
+    #[test]
+    fn compline_heads_its_short_lesson() {
+        let body = get("/compline/2026-12-22").2;
+        let lesson = body.find(r#"data-gloss-title="Short Lesson""#).expect("the Short Lesson's heading");
+        let chapter = body.find(r#"data-gloss-title="Chapter""#).expect("the later Chapter's heading");
+        assert!(lesson < chapter);
     }
 
     /// 1 January is the Nativity's eighth day (#833; the 2026 ordo's "(Octave Day of the

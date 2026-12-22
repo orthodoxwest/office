@@ -90,7 +90,7 @@ pub const CHAPTER_GLOSS: Gloss =
 pub const SHORT_LESSON_GLOSS: Gloss = Gloss::plain(
     "Short Lesson",
     "Short Lesson",
-    "A brief Scripture reading that opens Compline, calling to watchfulness before the night.",
+    "A brief Scripture reading near the start of Compline, calling to watchfulness before the night.",
 );
 
 pub const PRECES_GLOSS: Gloss =
@@ -577,7 +577,7 @@ const VERSICLE_RESPONSE: ReadingKeyItem = ReadingKeyItem {
     mark: "℣.  ℟.",
     spoken: "Versicle and response",
     style: ReadingKeyStyle::Rubric,
-    text: "Versicle and response. Praying alone, say both.",
+    text: "Versicle and response. When praying privately, say both.",
 };
 
 pub const MATINS_LESSONS_KEY: &[ReadingKeyItem] = &[
