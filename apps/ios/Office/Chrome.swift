@@ -707,6 +707,9 @@ struct DayPicker: View {
     /// Previous · Today · Next gathered in the middle (home, and an hour wider than 540pt), or
     /// spread to the edges (an hour on a phone), as the web's `.day-nav`.
     let centred: Bool
+    /// Whether the day's turn offers Today. An hour's header already says "Go to today" above
+    /// the picker away from today, so there it does not say it twice (the web's `.day-nav`).
+    let offersToday: Bool
     let pick: (CivilDate) -> Void
     @State private var year: Int
     @State private var month: Int
@@ -721,10 +724,11 @@ struct DayPicker: View {
     @Environment(\.metrics) private var m
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    init(shown: CivilDate, today: CivilDate, centred: Bool, pick: @escaping (CivilDate) -> Void) {
+    init(shown: CivilDate, today: CivilDate, centred: Bool, offersToday: Bool = true, pick: @escaping (CivilDate) -> Void) {
         self.shown = shown
         self.today = today
         self.centred = centred
+        self.offersToday = offersToday
         self.pick = pick
         let y = Int(shown.year)
         _year = State(initialValue: min(max(y, pickerYears.lowerBound), pickerYears.upperBound))
@@ -740,7 +744,7 @@ struct DayPicker: View {
         }
         .buttonStyle(Quiet()).accessibilityLabel(dayNav.previous)
         Spacer(minLength: 0)
-        if shown != today {
+        if offersToday && shown != today {
             Button { pick(today) } label: {
                 Text("TODAY").type(Scale.control).foregroundStyle(p.muted).frame(minWidth: 44, minHeight: 44)
             }

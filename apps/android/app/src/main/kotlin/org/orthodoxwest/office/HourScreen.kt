@@ -587,8 +587,9 @@ private fun HourTitle(
             Disclosure("Prayer form:", choosing, { choosing = !choosing; picking = false; reading = false }, value = PRAYER_FORMS.first { it.first == form }.second, style = Type.smallCapsControl, upper = false)
             Disclosure(key.label, reading, { reading = !reading; choosing = false; picking = false }, style = Type.smallCapsControl, upper = false)
         }
-        // Previous · Today · Next keep to the edges up to 540dp, and gather in the middle above it.
-        Unfold(picking) { DatePicker(date, today, centred = LocalConfiguration.current.screenWidthDp > 540) { picking = false; onDate(it) } }
+        // Previous · Next keep to the edges up to 540dp, and gather in the middle above it; the header's
+        // Go to today stands above, so the picker does not offer Today again.
+        Unfold(picking) { DatePicker(date, today, centred = LocalConfiguration.current.screenWidthDp > 540, offersToday = false) { picking = false; onDate(it) } }
         Unfold(choosing) {
             FormChooser(form) {
                 choosing = false

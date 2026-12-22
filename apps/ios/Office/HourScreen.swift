@@ -1180,7 +1180,7 @@ private struct HourTitle: View {
             }
             .padding(.top, m.px(4))
             if picking {
-                DayPicker(shown: date, today: model.today, centred: pageWidth > 540) { d in
+                DayPicker(shown: date, today: model.today, centred: pageWidth > 540, offersToday: false) { d in
                     picking = false
                     model.open(.hour(d, view.hour))
                 }

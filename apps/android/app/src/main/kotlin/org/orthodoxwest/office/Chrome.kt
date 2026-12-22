@@ -885,10 +885,11 @@ internal val PICKER_YEARS: IntRange get() = LocalDate.now().year.let { it - YEAR
  * months, and back; both views keep six weeks' height, so turning between them moves nothing
  * below. The grid is seven thumb-wide days at most, centred (`.date-picker`). `centred` sets
  * Previous · Today · Next together in the middle (`.day-nav`) rather than at the edges, as the
- * web's home does at every width and an hour above 540px.
+ * web's home does at every width and an hour above 540px. `offersToday` false leaves Today out:
+ * an hour's header already says "Go to today" above the picker away from today.
  */
 @Composable
-fun DatePicker(shown: LocalDate, today: LocalDate, centred: Boolean = false, onPick: (LocalDate) -> Unit) {
+fun DatePicker(shown: LocalDate, today: LocalDate, centred: Boolean = false, offersToday: Boolean = true, onPick: (LocalDate) -> Unit) {
     val p = LocalPalette.current
     val haptics = LocalHapticFeedback.current
     var month by remember(shown) { mutableStateOf(YearMonth.from(shown).coerceIn(PICKER_YEARS)) }
@@ -906,7 +907,7 @@ fun DatePicker(shown: LocalDate, today: LocalDate, centred: Boolean = false, onP
                 val target = Modifier.heightIn(min = 44.dp)
                 val pad = if (centred) 4.dp else 16.dp
                 Text("← ${DAY_NAV.previous}", target.tap(label = DAY_NAV.previous) { onPick(shown.minusDays(1)) }.padding(horizontal = pad).wrapContentHeight(), style = link, textAlign = TextAlign.Center)
-                if (shown != today) Text("TODAY", target.tap(label = "Today") { onPick(today) }.wrapContentHeight(), style = Type.control.copy(color = p.muted))
+                if (offersToday && shown != today) Text("TODAY", target.tap(label = "Today") { onPick(today) }.wrapContentHeight(), style = Type.control.copy(color = p.muted))
                 Text("${DAY_NAV.next} →", target.tap(label = DAY_NAV.next) { onPick(shown.plusDays(1)) }.padding(horizontal = pad).wrapContentHeight(), style = link, textAlign = TextAlign.Center)
             },
         ) { turns, constraints ->
