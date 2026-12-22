@@ -233,9 +233,10 @@ or impose a redesign on an unrelated change.
   octaves, as 2027-07-02: their lines close up on a phone, and their type
   gives way to 0.8rem up to 760px high so each name keeps to a line; and
   on a day with no height to give, two commemorations, a fast with a
-  commemoration or a day opened from another, a taller phone sets Matins'
-  band on one line as a shorter one does); a browsed day may scroll. The
-  wide home keeps its colophon.
+  commemoration or a day opened from another (its "Go to today") with a
+  commemoration or a fast, a taller phone sets Matins' band on one line as
+  a shorter one does); a browsed day may scroll. The wide home keeps its
+  colophon.
   Taller phones get a taller design, not the small one stretched: from
   800px and 880px high (on a slender screen, no wider than 4:7, so a
   foldable's inner screen or a split iPad keeps the standard head that fits
@@ -403,8 +404,11 @@ or impose a redesign on an unrelated change.
   1.06rem, gilt points between the three, and one rule struck under them
   with home's pen (`rule()` in app.js, seed 51; a border without script).
 - Hours keep date switching secondary, wake lock scoped to `.office-hour`
-  (let go a minute after the last scroll with the closing cross in sight,
-  ten minutes after it anywhere, as the apps' idle timers), and issue
+  (let go three minutes after the closing cross came wholly into view,
+  or after the last scroll if later, while it stays in view; ten minutes
+  after the last scroll anywhere. A return to the page restarts the clock
+  and any scroll counts, assistive tech's too. The apps' idle timers keep
+  the same rule), and issue
   reporting after the prayer. The header's date, set as plain
   text with no "Change date" label (home keeps the labelled control),
   unfolds the hand-set month grid from `app.js` (days are links, the grid

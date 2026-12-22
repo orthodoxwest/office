@@ -271,9 +271,11 @@ fun HomeScreen(
                     // cap the width again to keep the invitation under the arch in view.
                     val panel = minOf(576.dp, screen - 23.dp * 2, maxOf(344.dp, tall * 1.02f)).coerceAtLeast(0.dp)
                     // A day with no height to give (the web's heavy phone days): two
-                    // commemorations, a fast with a commemoration, or a day opened from another.
+                    // commemorations, a fast with a commemoration, or a day opened from another (its
+                    // "Go to today") with a commemoration or a fast.
                     val crowded = view.commemorations.size > 1 ||
-                        (view.penitential.isNotEmpty() && view.commemorations.isNotEmpty()) || !view.isToday
+                        (view.penitential.isNotEmpty() && view.commemorations.isNotEmpty()) ||
+                        (!view.isToday && (view.commemorations.isNotEmpty() || view.penitential.isNotEmpty()))
                     PhoneHome(
                         tall,
                         header = chrome,
@@ -345,7 +347,8 @@ private class HomeTier(
      * A phone up to 760 high has no height for a fourth band of a thumb's height, and Matins is no
      * target: its mark follows its name on one line there (the web's max-width 700, max-height 760).
      * A taller phone does the same on a day with no height to give (`crowded`: two commemorations,
-     * a fast with a commemoration, or a day opened from another), so the heaviest days still fit.
+     * a fast with a commemoration, or a day opened from another with a commemoration or a fast), so
+     * the heaviest days still fit.
      */
     val nightInline = !desk && (tall <= 760.dp || crowded)
     /** The wide niche's hours one to a line (from 1000 high), else its glossed table. */

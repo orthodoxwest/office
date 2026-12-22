@@ -119,7 +119,8 @@ struct HomeScreen: View {
                             // home has beyond its own goes to the panel above the band.
                             let card = HomeTier.phoneCardWidth(screen: screen / m.layout, height: tall / m.layout)
                             let crowded = view.commemorations.count > 1
-                                || (!view.penitential.isEmpty && !view.commemorations.isEmpty) || !view.isToday
+                                || (!view.penitential.isEmpty && !view.commemorations.isEmpty)
+                                || (!view.isToday && (!view.commemorations.isEmpty || !view.penitential.isEmpty))
                             PhoneHome(height: tall, foot: m.px(HomeTier.phoneFoot)) {
                                 SiteHeader(twilight: run)
                                 Frontispiece(view: view, date: date, tier: HomeTier(screen: screen / m.layout, tall: tall / m.layout, card: card, dyn: m.type / m.layout, crowded: crowded), niche: nil, frames: crownFrames, page: page, rose: rose, settled: settled)
@@ -303,7 +304,7 @@ struct HomeTier {
         shortScreen = wide?.short ?? false
         // A taller phone sets Matins as a short one does on a day with no height to give
         // (`crowded`: two commemorations, a fast with a commemoration, or a day opened from
-        // another), so the heaviest days still fit.
+        // another with a commemoration or a fast), so the heaviest days still fit.
         soonInline = !desk && (tall <= 760 || crowded) && dyn <= 1.3
         nightBeside = !desk && (tall <= 760 || crowded)
         self.heavy = heavy

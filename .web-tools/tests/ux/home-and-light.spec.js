@@ -287,7 +287,8 @@ test("home hour directory fits thumb targets across phone widths and text sizes"
       const geometry = await page.evaluate(() => ({
         overflows: document.documentElement.scrollWidth > window.innerWidth + 1,
         // Matins, not yet published, is a line of words and no target: on a
-        // crowded day (a browsed date's notice) it closes to one line.
+        // crowded day (a browsed date's notice with a commemoration or a fast) it
+        // closes to one line.
         targetHeights: Array.from(document.querySelectorAll("a.home-hour-link")).map(
           (link) => link.getBoundingClientRect().height,
         ),

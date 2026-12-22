@@ -8893,11 +8893,11 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 
 /* A taller phone, on a day with no height to give (two commemorations, a
    fast with a commemoration, or a day opened from another, which adds "Go
-   to today"), sets Matins as the shorter phone does: one line, its sign
+   to today", with a commemoration or a fast), sets Matins as the shorter phone does: one line, its sign
    beside its label (below), so the heaviest days of the year still fit
    the screen. */
 @media (max-width: 700px) and (min-height: 761px) {
-  .page-home .home-hero:is(:has(.commemorations li + li), :has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden]))) .home-hour-link.home-hour-soon {
+  .page-home .home-hero:is(:has(.commemorations li + li), :has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden])):has(.commemorations, .penitential)) .home-hour-link.home-hour-soon {
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
@@ -8908,18 +8908,18 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
     align-self: center;
   }
 
-  .page-home .home-hero:is(:has(.commemorations li + li), :has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden]))) .home-hour-group-night {
+  .page-home .home-hero:is(:has(.commemorations li + li), :has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden])):has(.commemorations, .penitential)) .home-hour-group-night {
     align-items: baseline;
   }
 
-  .page-home .home-hero:is(:has(.commemorations li + li), :has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden]))) .home-hour-group-night .home-hour-group-label {
+  .page-home .home-hero:is(:has(.commemorations li + li), :has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden])):has(.commemorations, .penitential)) .home-hour-group-night .home-hour-group-label {
     flex-direction: row;
     align-items: baseline;
     gap: 0.2rem;
     padding-block: 0.25rem;
   }
 
-  .page-home .home-hero:is(:has(.commemorations li + li), :has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden]))) .home-hour-group-night .home-period-ornament {
+  .page-home .home-hero:is(:has(.commemorations li + li), :has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden])):has(.commemorations, .penitential)) .home-hour-group-night .home-period-ornament {
     align-self: center;
     margin-inline-start: -1.52rem;
   }
@@ -12251,18 +12251,18 @@ body.rank-first-class .home-crown {
 
 /* Taller phones keep the roomier title, except on the days that have no
    room to give (two commemorations, or a day opened from another, which
-   adds "Go to today"): there the title closes up to a one-line date's
+   adds "Go to today", with a commemoration or a fast): there the title closes up to a one-line date's
    height. */
 @media (max-width: 700px) and (min-height: 701px) {
-  .page-home .home-day-head:is(:has(.commemorations li + li), :has(.not-today-notice:not([hidden]))) .home-date-weekday {
+  .page-home .home-day-head:is(:has(.commemorations li + li), :has(.not-today-notice:not([hidden])):has(.commemorations, .penitential)) .home-date-weekday {
     line-height: 1.06;
   }
 
-  .page-home .home-day-head:is(:has(.commemorations li + li), :has(.not-today-notice:not([hidden]))) .home-date-rest {
+  .page-home .home-day-head:is(:has(.commemorations li + li), :has(.not-today-notice:not([hidden])):has(.commemorations, .penitential)) .home-date-rest {
     font-size: 1.02em;
   }
 
-  .page-home .home-day-head:is(:has(.commemorations li + li), :has(.not-today-notice:not([hidden]))) h1 {
+  .page-home .home-day-head:is(:has(.commemorations li + li), :has(.not-today-notice:not([hidden])):has(.commemorations, .penitential)) h1 {
     line-height: 1;
   }
 }
