@@ -295,6 +295,9 @@ fun OfficeTheme(
     val palette = seasoned(base, season)
     val scheme = (if (dark) darkColorScheme() else lightColorScheme()).copy(
         primary = palette.accent,
+        // What stands on the accent (the time dialog's numeral on its handle) is in the ground's
+        // ink, not Material's baseline white or, by night, its purple.
+        onPrimary = palette.bg,
         background = palette.bg,
         surface = palette.surface,
         onBackground = palette.text,
