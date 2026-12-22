@@ -1744,8 +1744,20 @@ function plainClickOpensHere(e, link) {
       }
       turnAll = end;
       document.documentElement.classList.add("is-turning-all");
-      // The fades' 210ms and a little over: a hidden tab may never finish them.
-      timer = window.setTimeout(end, 400);
+      // A hidden tab may never finish the fades, so their 210ms and a little over
+      // ends the turn there. A visible one is only slow (a busy device): it waits
+      // for its fades up to two seconds rather than cutting the arrival short.
+      var waited = 0;
+      (function guard() {
+        timer = window.setTimeout(function () {
+          waited += 400;
+          if (document.hidden || waited >= 2000) {
+            end();
+          } else {
+            guard();
+          }
+        }, 400);
+      })();
       fade(1, 0, timing("tempo-month-out", "forwards")).then(function () {
         if (turnAll !== end) {
           return;
