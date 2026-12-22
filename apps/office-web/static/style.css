@@ -1289,7 +1289,8 @@ body:is(.page-home, .page-hour) footer > p {
 
 footer .app-stores {
   margin: 0.3rem 0 0;
-  font-size: 0.74rem;
+  /* The small words' floor, 12px at the default size, as the niche's. */
+  font-size: 0.75rem;
   color: var(--muted);
 }
 
@@ -1405,7 +1406,11 @@ body:is(.page-home, .page-hour) footer > p.app-stores {
 /* On the hours it is footer matter, under the tailpiece and the colophon. */
 footer .report-issue {
   margin-top: 0.3rem;
-  font-size: 0.74rem;
+  /* The small words' floor, 12px at the default size. Its line stays the
+     0.74rem line it was, since the footer's height is the wide hours' vault
+     seam (--apse-rest-seam). */
+  font-size: 0.75rem;
+  line-height: 1.184rem;
 }
 
 body.page-hour footer .report-issue {
@@ -3220,6 +3225,29 @@ body.season-passiontide .hour-end-mark::after {
 .gloss-quiet:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
+}
+
+/* The header's feast name is a link to its feast page, and the footer's
+   app link is a few words of small type: each answers to a thumb's height
+   drawn round it, as the date beside the feast does, without moving a line.
+   The feast's box reaches down into the air under it, not up into the
+   date's; positioned, it also stands above the date's box where they meet,
+   which before took the top half of the feast's name for the date. */
+@media (pointer: coarse) {
+  .hour-meta-feast .hour-feast-link,
+  footer .app-stores a {
+    position: relative;
+  }
+  .hour-meta-feast .hour-feast-link::before {
+    content: "";
+    position: absolute;
+    inset: -0.1rem -0.35rem -1.1rem;
+  }
+  footer .app-stores a::before {
+    content: "";
+    position: absolute;
+    inset: calc((var(--touch-target) - 1lh) / -2) -0.25rem;
+  }
 }
 
 /* A finger needs more than one word of 0.9em type. */
@@ -17143,7 +17171,7 @@ body.page-home::before {
   width: 100%;
   padding: 0 0 .65rem;
   color: var(--muted);
-  font-size: .7rem;
+  font-size: .75rem;
   letter-spacing: .1em;
   text-transform: uppercase;
 }
@@ -17195,7 +17223,7 @@ body.page-home::before {
 .reading-key-title {
   margin: 0 0 0.55rem;
   color: var(--muted);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
