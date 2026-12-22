@@ -1667,6 +1667,8 @@ test("home's day stands clear of the lining's hairline, up the head as at its si
         const words = document.createTreeWalker(document.querySelector(".home-day-head"), NodeFilter.SHOW_TEXT);
         for (let node = words.nextNode(); node; node = words.nextNode()) {
           if (!node.textContent.trim() || !node.parentElement.checkVisibility()) continue;
+          // The screen reader's copy of the date is clipped to nothing.
+          if (node.parentElement.closest(".sr-only")) continue;
           const range = document.createRange();
           range.selectNodeContents(node);
           for (const line of range.getClientRects()) {

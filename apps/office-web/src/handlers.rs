@@ -1466,8 +1466,8 @@ mod tests {
         let unruled = |page: String| page.replace(r#" rel="nofollow""#, "");
         let body = unruled(body);
         for want in [
-            r#"href="/calendar/2026/08"><span class="continuation-label">Previous month</span><span class="sr-only">: </span><span><span aria-hidden="true">&larr; </span>August</span>"#,
-            r#"href="/calendar/2026/10"><span class="continuation-label">Next month</span><span class="sr-only">: </span><span>October<span aria-hidden="true"> &rarr;</span></span>"#,
+            r#"href="/calendar/2026/08"><span class="continuation-label" aria-hidden="true">Previous month</span><span aria-hidden="true"><span>&larr; </span>August</span><span class="sr-only">Previous month: August</span>"#,
+            r#"href="/calendar/2026/10"><span class="continuation-label" aria-hidden="true">Next month</span><span aria-hidden="true">October<span> &rarr;</span></span><span class="sr-only">Next month: October</span>"#,
             r#"<a class="day-hours-link" href="/calendar/2026">2026 Ordo</a>"#,
         ] {
             assert!(body.contains(want), "month continuation missing {want:?}");
@@ -1475,10 +1475,10 @@ mod tests {
         // Neighbours across the year name their year.
         assert!(
             unruled(ordo("/calendar/2026/12"))
-                .contains(r#"href="/calendar/2027/01"><span class="continuation-label">Next month</span><span class="sr-only">: </span><span>January 2027<span aria-hidden="true"> &rarr;</span></span>"#)
+                .contains(r#"href="/calendar/2027/01"><span class="continuation-label" aria-hidden="true">Next month</span><span aria-hidden="true">January 2027<span> &rarr;</span></span><span class="sr-only">Next month: January 2027</span>"#)
         );
         assert!(unruled(ordo("/calendar/2026/01")).contains(
-            r#"href="/calendar/2025/12"><span class="continuation-label">Previous month</span><span class="sr-only">: </span><span><span aria-hidden="true">&larr; </span>December 2025</span>"#
+            r#"href="/calendar/2025/12"><span class="continuation-label" aria-hidden="true">Previous month</span><span aria-hidden="true"><span>&larr; </span>December 2025</span><span class="sr-only">Previous month: December 2025</span>"#
         ));
         // The ordo runs over the years every front offers, and stops at their ends.
         let years = presentation::offered_years(Server::local_year());

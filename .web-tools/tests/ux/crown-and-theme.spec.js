@@ -1280,7 +1280,7 @@ test("Vespers of the Dead on the eve of All Souls goes bare where it begins", as
       };
     });
     expect(got.bare).toBe(false);
-    expect(got.heading).toBe("Vespers of the Dead");
+    expect(got.heading.replace(/\u00a0/g, " ")).toBe("Vespers of the Dead");
     expect(got.before.length).toBeGreaterThan(0);
     expect(got.within.length).toBe(6); // five psalms and the Magnificat
     expect(got.before.every((c) => c === rgb(got.ornament))).toBe(true);

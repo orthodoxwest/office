@@ -579,9 +579,12 @@ mod routing_tests {
         assert_eq!(far.matches("rel=\"nofollow\"").count(), 2, "neither neighbour of a far year is indexed");
         // Nor month by month across the years.
         let (_, january) = get("example.org", &format!("/calendar/{}/01", this_year - 10)).await;
-        assert!(january.contains("rel=\"nofollow\"><span class=\"continuation-label\">Previous month"), "{january}");
+        assert!(january.contains("rel=\"nofollow\"><span class=\"continuation-label\" aria-hidden=\"true\">Previous month"), "{january}");
         let (_, this_january) = get("example.org", &format!("/calendar/{this_year}/12")).await;
-        assert!(!this_january.contains("rel=\"nofollow\"><span class=\"continuation-label\">Next month"), "next year is indexed");
+        assert!(
+            !this_january.contains("rel=\"nofollow\"><span class=\"continuation-label\" aria-hidden=\"true\">Next month"),
+            "next year is indexed"
+        );
         // Nor is a year beyond the ones every front offers built at all.
         let years = presentation::offered_years(this_year);
         let (before, after) = (years.start() - 1, years.end() + 1);
