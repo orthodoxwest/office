@@ -858,10 +858,7 @@ pub(crate) mod tests {
             texts_source(true, Some(Category::Martyr), Date::new(2027, 1, 20), true),
             "Texts marked Common are from the Common of One Martyr. As said on Wednesday, January 20, 2027."
         );
-        assert_eq!(
-            texts_source(true, None, Date::new(2027, 1, 4), false),
-            "As said in its commemoration on Monday, January 4, 2027."
-        );
+        assert_eq!(texts_source(true, None, Date::new(2027, 1, 4), false), "As said in its commemoration on Monday, January 4, 2027.");
     }
 
     /// The data directory, read as the calendar loader reads it.
