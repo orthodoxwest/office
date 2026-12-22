@@ -149,7 +149,10 @@ test("the rhythm reaches into a prayer form's part and the Martyrology", async (
       label: (() => {
         const after = [...document.querySelectorAll(".session-prayers")].pop();
         const box = after.querySelector("summary").getBoundingClientRect();
-        const before = after.previousElementSibling.getBoundingClientRect();
+        // Past the section's heading for screen readers, which takes no room.
+        let previous = after.previousElementSibling;
+        if (previous.matches(".sr-only")) previous = previous.previousElementSibling;
+        const before = previous.getBoundingClientRect();
         return (box.top - before.bottom) / line;
       })(),
       under: (() => {
@@ -838,14 +841,18 @@ test("the end cross follows the farewell and return of Alleluia", async ({ page 
   }
 });
 
-test("only an Alleluia cross prints in exact colour, without its gold leaf", async ({ page }) => {
+test("the end cross prints in exact colour, without its gold leaf, Alleluia or not", async ({ page }) => {
   await page.emulateMedia({ media: "print" });
   const cross = page.locator(".hour-end-mark");
-  await page.goto("/vespers/2026-01-17");
-  await expect(cross).toHaveCSS("print-color-adjust", "economy");
-  await page.goto("/vespers/2026-02-07");
-  await expect(cross).toHaveCSS("print-color-adjust", "exact");
-  expect(await cross.evaluate((el) => getComputedStyle(el, "::after").content)).toBe("none");
+  for (const path of ["/vespers/2026-01-17", "/vespers/2026-02-07"]) {
+    await page.goto(path);
+    await expect(cross, path).toHaveCSS("print-color-adjust", "exact");
+    expect(await cross.evaluate((el) => getComputedStyle(el, "::after").content), path).toBe("none");
+  }
+  // The headpiece's sun prints too, and the way on does not.
+  await page.goto("/lauds/2026-02-07");
+  await expect(page.locator(".hour-header .ornament-headpiece")).toHaveCSS("print-color-adjust", "exact");
+  await expect(page.locator(".hour-continuation")).toBeHidden();
 });
 
 test("two gilt points flank the end cross in Nave and Apse", async ({ page }, testInfo) => {
@@ -1237,7 +1244,7 @@ test("a place hidden by another prayer form or the Martyrology opens where the w
     if (!localStorage.getItem("office-martyrology")) localStorage.setItem("office-martyrology", "on");
   });
   const hour = "/prime/2026-10-29";
-  const LINES = ".office-hour .elements :is(p, h2, h3, h4, summary, .chant-score)";
+  const LINES = ".office-hour .elements :is(p, h2:not(.sr-only), h3, h4, summary, .chant-score)";
   const said = (l) => l.textContent.replace(/\s+/g, " ").trim().slice(0, 60);
   // Kept at `pick`'s line, the page lost, and `change` made elsewhere meanwhile: the first line
   // below the hairline when the hour opens again.
