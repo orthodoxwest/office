@@ -54,6 +54,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -291,7 +292,8 @@ fun HourScreen(
                         afterClosed -> minOf(block.space.of(line), Space.GROUP.of(line))
                         // An open section's label holds the space below itself.
                         afterOpen -> 0.dp
-                        else -> (if (heading) Space.BIND else Space.NONE).of(line)
+                        // The hour's first block stands at the top of the office, under the title's gap.
+                        else -> 0.dp
                     }
                     // A small painted cross before each of the office's parts after the first, as the
                     // web's `.elements > .section-heading`: a section's heading, or a heading standing
@@ -542,23 +544,27 @@ private fun HourTitle(
         // the accent while the picker is open, and a screen reader hears a button that changes
         // the date. The season and the day's name are read after it, as the web reads them.
         Column(Modifier.padding(top = 2.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            // Each part whole; at the reader's largest sizes the season goes under the date.
+            // Each part whole; at the reader's largest sizes the season goes under the date, and
+            // the dot between them is dropped rather than left at a line's end.
             val parts = listOf(view.dateLabel, view.seasonLabel).filter { it.isNotEmpty() }
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(3.6.dp, Alignment.CenterHorizontally)) {
+            MetaLine {
                 parts.forEachIndexed { j, part ->
-                    val text = if (j < parts.lastIndex) "$part\u00A0·" else part
-                    if (part == view.dateLabel && j == 0) {
-                        Text(
-                            text,
-                            Modifier.tap(label = part, action = "change date") { picking = !picking; choosing = false; reading = false }.disclosed(picking),
-                            style = Type.meta.copy(color = if (picking) p.accent else p.muted, textAlign = TextAlign.Center),
-                        )
-                    } else {
-                        val sg = seasonGloss(part)
-                        if (sg != null) {
-                            GlossMark(sg, part, reaches = false) { Text(text, style = Type.meta.copy(color = p.muted, textAlign = TextAlign.Center)) }
+                    if (j > 0) Text("\u00A0·", Modifier.clearAndSetSemantics {}, style = Type.meta.copy(color = p.muted))
+                    // One box to a part, as MetaLine lays out three children (a gloss's note is a sibling node).
+                    Box {
+                        if (part == view.dateLabel && j == 0) {
+                            Text(
+                                part,
+                                Modifier.tap(label = part, action = "change date") { picking = !picking; choosing = false; reading = false }.disclosed(picking),
+                                style = Type.meta.copy(color = if (picking) p.accent else p.muted, textAlign = TextAlign.Center),
+                            )
                         } else {
-                            Text(text, Modifier.semantics { contentDescription = part }, style = Type.meta.copy(color = p.muted, textAlign = TextAlign.Center))
+                            val sg = seasonGloss(part)
+                            if (sg != null) {
+                                GlossMark(sg, part, reaches = false) { Text(part, style = Type.meta.copy(color = p.muted, textAlign = TextAlign.Center)) }
+                            } else {
+                                Text(part, Modifier.semantics { contentDescription = part }, style = Type.meta.copy(color = p.muted, textAlign = TextAlign.Center))
+                            }
                         }
                     }
                 }
@@ -590,8 +596,8 @@ private fun HourTitle(
             Modifier.padding(top = 4.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
         ) {
-            Disclosure("Prayer form:", choosing, { choosing = !choosing; picking = false; reading = false }, value = PRAYER_FORMS.first { it.first == form }.second, style = Type.smallCapsControl, upper = false)
-            Disclosure(key.label, reading, { reading = !reading; choosing = false; picking = false }, style = Type.smallCapsControl, upper = false)
+            Disclosure("Prayer form:", choosing, { choosing = !choosing; picking = false; reading = false }, value = PRAYER_FORMS.first { it.first == form }.second, style = Type.smallCapsControl.copy(textAlign = TextAlign.Center), upper = false)
+            Disclosure(key.label, reading, { reading = !reading; choosing = false; picking = false }, style = Type.smallCapsControl.copy(textAlign = TextAlign.Center), upper = false)
         }
         // Previous · Today · Next keep to the edges up to 540dp, and gather in the middle above it.
         Unfold(picking) { DatePicker(date, today, centred = LocalConfiguration.current.screenWidthDp > 540) { picking = false; onDate(it) } }
@@ -605,6 +611,45 @@ private fun HourTitle(
         Unfold(reading) { ReadingKeyPanel(key) { reading = false; onAbout() } }
         Spacer(Modifier.fillMaxWidth().height(7.2.dp).semantics { liveRegion = LiveRegionMode.Polite; if (status.isNotEmpty()) contentDescription = status })
         Hairline(p.lining.copy(alpha = 0.3f))
+        // The office stands clear of the rule, as the web's: the header's 0.6rem margin and the
+        // page grid's 1.25rem gap before `.elements`.
+        Spacer(Modifier.height(29.6.dp))
+    }
+}
+
+/**
+ * The hour's date line: its parts (the date, then a dot and the season) on one centred line when
+ * they fit, the dot tied to the date by a no-break space and a word space after it; else each part
+ * centred on its own line, without the dot, which would be stranded at a line's end (the web's
+ * `.hour-meta-line`).
+ */
+@Composable
+private fun MetaLine(content: @Composable () -> Unit) {
+    val gap = 3.6.dp
+    Layout(content) { items, constraints ->
+        val loose = constraints.copy(minWidth = 0, minHeight = 0)
+        val placeables = items.map { it.measure(loose) }
+        if (placeables.size < 3) {
+            val only = placeables.firstOrNull()
+            return@Layout layout(only?.width ?: 0, only?.height ?: 0) { only?.place(0, 0) }
+        }
+        val (first, dot, second) = placeables
+        val space = gap.roundToPx()
+        val together = first.width + dot.width + space + second.width
+        if (together <= constraints.maxWidth) {
+            val height = maxOf(first.height, dot.height, second.height)
+            layout(together, height) {
+                first.place(0, 0)
+                dot.place(first.width, 0)
+                second.place(first.width + dot.width + space, 0)
+            }
+        } else {
+            val width = minOf(maxOf(first.width, second.width), constraints.maxWidth)
+            layout(width, first.height + second.height) {
+                first.place((width - first.width) / 2, 0)
+                second.place((width - second.width) / 2, first.height)
+            }
+        }
     }
 }
 

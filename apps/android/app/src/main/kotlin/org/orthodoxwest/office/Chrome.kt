@@ -56,7 +56,9 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -111,7 +113,10 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -389,6 +394,9 @@ fun Modifier.disclosed(open: Boolean): Modifier = this.semantics { stateDescript
  */
 @Composable
 fun Caret(open: Boolean, ink: Color, lighter: Boolean = true) = Caret(open, ink, lighter, 5.5f, 5.5f, 4.5f)
+
+/** The small caret's room in a line of text (see [Disclosure]): its 5.5sp gap and width, its 4.5sp height. */
+private val CaretRoom = Placeholder(11.sp, 4.5.sp, PlaceholderVerticalAlign.TextCenter)
 
 /**
  * The caret beside a section heading that opens (the web's `.session-prayers summary::after`): the
@@ -819,15 +827,22 @@ fun Disclosure(
     val ink = if (open) p.accent else (style?.color?.takeIf { it.isSpecified } ?: p.muted)
     val cased = { s: String -> if (upper) s.uppercase() else s }
     Row(modifier.heightIn(min = 44.dp).tap(onClick = onToggle).disclosed(open).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        // The caret is set in the line, joined to the last word: when the reader's font size leaves
+        // the words no line of their own they break between label and value, and the caret goes
+        // with the value rather than being cut or left at the edge.
+        val words = cased(label) + (value?.let { " " + cased(it) } ?: "")
         Text(
             buildAnnotatedString {
                 append(cased(label))
                 if (value != null) withStyle(SpanStyle(color = p.text)) { append(" " + cased(value)) }
+                append("\u2060")
+                appendInlineContent("caret")
             },
+            // Heard as its words alone: the caret is drawn, and the row says expanded or collapsed.
+            Modifier.clearAndSetSemantics { text = AnnotatedString(words) },
             style = (style ?: Type.control).copy(color = ink),
-            softWrap = style == null,
+            inlineContent = mapOf("caret" to InlineTextContent(CaretRoom) { Caret(open, ink) }),
         )
-        Caret(open, ink)
     }
 }
 
