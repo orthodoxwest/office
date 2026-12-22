@@ -137,9 +137,10 @@ fun RemindersScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         chrome()
-        Column(Modifier.measure().padding(top = 24.dp)) {
+        // The web's 1.1rem under the header, the headpiece's 0.9rem line and 0.55rem under it.
+        Column(Modifier.measure().padding(top = 17.6.dp)) {
             PlainHeadpiece()
-            Text("Set prayer reminders", Modifier.padding(top = 10.dp).semantics { heading() }, style = body.copy(fontSize = 26.sp, lineHeight = 32.sp))
+            Text("Set prayer reminders", Modifier.padding(top = 8.8.dp).semantics { heading() }, style = body.copy(fontSize = 26.sp, lineHeight = 32.sp))
             Text(
                 "Choose the hours you pray and their times. Each reminder names the office and the feast of the day. " +
                     "Your schedule stays on this phone, and reminders come without a connection.",
@@ -583,9 +584,10 @@ private fun Remark(text: String) {
 fun PlainHeadpiece() {
     val ink = LocalPalette.current.lining
     val rule = ink.copy(alpha = 0.55f)
-    Row(verticalAlignment = Alignment.CenterVertically) {
+    // As tall as the web's headpiece (14.4dp), the cross's taller line standing out of it.
+    Row(Modifier.height(14.4.dp), verticalAlignment = Alignment.CenterVertically) {
         Canvas(Modifier.width(22.dp).height(1.dp)) { drawRect(rule) }
-        Text("✠", Modifier.padding(horizontal = 8.dp).clearAndSetSemantics {}, style = TextStyle(fontFamily = CrossFont, fontSize = 11.sp, color = ink))
+        Text("✠", Modifier.wrapContentHeight(unbounded = true).padding(horizontal = 8.dp).clearAndSetSemantics {}, style = TextStyle(fontFamily = CrossFont, fontSize = 11.sp, color = ink))
         Canvas(Modifier.width(22.dp).height(1.dp)) { drawRect(rule) }
     }
 }
