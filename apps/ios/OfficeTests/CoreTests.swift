@@ -215,8 +215,8 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(time("prime"), periods.flatMap(\.hours).first { $0.hour == "prime" }?.time)
         // Matins is not timed by the sun: it keeps its words, and that it is coming soon.
         XCTAssertEqual(hours.last, periods.last?.hours.last)
-        XCTAssertEqual(aboutSunTime(hour: "lauds", clock: "6:48 AM"), "sunrise · 6:48 am")
-        XCTAssertEqual(aboutTimeSpoken(time: "sunrise · 6:48 am"), "sunrise, 6:48 am")
+        XCTAssertEqual(aboutSunTime(hour: "lauds", clock: "6:48 AM"), "sunrise · 6:48 AM")
+        XCTAssertEqual(aboutTimeSpoken(time: "sunrise · 6:48 AM"), "sunrise, 6:48 AM")
     }
 
     /// Home's Night row is Matins, coming soon, in the core's words; its sign is the night's star,

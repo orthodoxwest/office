@@ -292,7 +292,7 @@ fn rubric_marks_its_glossed_term_with_the_note() {
     ];
     has(
         &render(&whole),
-        r#"data-gloss-title="Entirely in secret" data-gloss="The whole prayer, shown in grey, is said silently.">entirely in secret</span>"#,
+        r#"data-gloss-title="Entirely in secret" data-gloss="The whole prayer, shown in gray, is said silently.">entirely in secret</span>"#,
     );
 
     lacks(&render(&elem(ElementType::Rubric, "All kneel.")), "gloss");

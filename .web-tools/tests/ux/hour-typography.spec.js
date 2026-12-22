@@ -1650,7 +1650,7 @@ test("a glossed term keeps the rubric's stop on its line", async ({ page }) => {
 test("entirely in secret takes its own note", async ({ page }) => {
   await openDatedPage(page, `/compline/${testDate}`);
   await page.getByRole("button", { name: "entirely in secret" }).click();
-  await expect(page.locator("#gloss-note")).toContainText("The whole prayer, shown in grey, is said silently.");
+  await expect(page.locator("#gloss-note")).toContainText("The whole prayer, shown in gray, is said silently.");
 });
 
 // One note answers a glossed word and an ordo mark alike: the same card,
