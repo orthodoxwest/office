@@ -504,7 +504,7 @@ private struct MonthHeading: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            Text(name).type(TextStyle(size: 21.6, line: 28, tracking: 1.3, smallCaps: true)).foregroundStyle(p.titulus)
+            Text(name).type(TextStyle(size: 21.6, line: 28, tracking: 1.3, smallCaps: true, capitals: true)).foregroundStyle(p.titulus)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityAddTraits(.isHeader)
             Button(action: top) {
@@ -1327,7 +1327,7 @@ private struct TabulaHeading: View {
 
     var body: some View {
         GlossMark(gloss: detailGlosses.tabula, label: "Tabula Temporaria", reaches: false) {
-            Text("Tabula Temporaria").type(TextStyle(size: 21.6, line: 28, tracking: 1.3, smallCaps: true)).foregroundStyle(p.titulus)
+            Text("Tabula Temporaria").type(TextStyle(size: 21.6, line: 28, tracking: 1.3, smallCaps: true, capitals: true)).foregroundStyle(p.titulus)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.vertical, m.px(6.4))

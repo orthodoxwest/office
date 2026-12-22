@@ -342,6 +342,9 @@ struct TextStyle: Equatable {
     var smallCaps = false
     var lining = false
     var italic = false
+    /// With `smallCaps`, the capitals kept full height (`font-variant: small-caps`, "Collect"); without
+    /// it every letter is a small capital (`all-small-caps`, "COLLECT" as one even line).
+    var capitals = false
     /// Old-style figures, where style.css asks for `oldstyle-nums`: numbers set among words (an
     /// hour's date, verse numbers, references, the ordo's title and years, a feast's titulus).
     var oldstyle = false
@@ -350,7 +353,7 @@ struct TextStyle: Equatable {
 
     /// The face at `k` times its size, with its OpenType features turned on.
     func uiFont(_ k: CGFloat = 1) -> UIFont {
-        garamond(size * k, italic: italic, smallCaps: smallCaps, lining: lining, oldstyle: oldstyle, proportional: proportional)
+        garamond(size * k, italic: italic, smallCaps: smallCaps, capitals: capitals, lining: lining, oldstyle: oldstyle, proportional: proportional)
     }
 
     func uiFont(_ m: Metrics) -> UIFont { uiFont(m.type) }
@@ -386,12 +389,13 @@ struct TextStyle: Equatable {
 
 /// EB Garamond at `size`, the web's own instances (tools/gengaramond.py). Regular and Italic only: the Office sets nothing bold.
 /// Its figures are lining unless `oldstyle` asks for text figures (`onum`), and tabular unless `proportional` (`pnum`).
-func garamond(_ size: CGFloat, italic: Bool = false, smallCaps: Bool = false, lining: Bool = false, oldstyle: Bool = false, proportional: Bool = false) -> UIFont {
+/// `smallCaps` sets every letter in small capitals unless `capitals` keeps the capitals' own.
+func garamond(_ size: CGFloat, italic: Bool = false, smallCaps: Bool = false, capitals: Bool = false, lining: Bool = false, oldstyle: Bool = false, proportional: Bool = false) -> UIFont {
     let base = UIFont(name: italic ? "EBGaramond-Italic" : "EBGaramond-Regular", size: size) ?? UIFont.systemFont(ofSize: size)
     var features: [[UIFontDescriptor.FeatureKey: Int]] = []
     if smallCaps {
         features.append([.type: kLowerCaseType, .selector: kLowerCaseSmallCapsSelector])
-        features.append([.type: kUpperCaseType, .selector: kUpperCaseSmallCapsSelector])
+        if !capitals { features.append([.type: kUpperCaseType, .selector: kUpperCaseSmallCapsSelector]) }
     }
     if lining {
         features.append([.type: kNumberCaseType, .selector: kUpperCaseNumbersSelector])

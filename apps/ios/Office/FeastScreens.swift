@@ -632,7 +632,8 @@ private struct TextLabel: View {
     @Environment(\.metrics) private var m
 
     var body: some View {
-        let caps = TextStyle(size: 16, line: 22, tracking: 0.8, smallCaps: true)
+        // The label's capitals stand full height (`.feast-text h3`, `small-caps`).
+        let caps = TextStyle(size: 16, line: 22, tracking: 0.8, smallCaps: true, capitals: true)
         let commonStyle = TextStyle(size: 13.6, line: 22, italic: true)
         if caret == nil && (labelGloss != nil || commonGloss != nil) {
             // Beside the label where the line holds both; a long label takes its line and "Common"
