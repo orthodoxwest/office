@@ -408,6 +408,7 @@ private struct AboutHead: View {
                 .multilineTextAlignment(.center)
                 .padding(.top, m.px(2.4))
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityHeading(.h1)
             if !verseText.isEmpty {
                 Text(verseText)
                     .type(Scale.bodyItalic.sized(wide ? 18.6 : 17.6, line: 25))
@@ -479,6 +480,7 @@ private struct AboutSectionHeading: View {
             }
             .padding(.bottom, m.px(13.6))
             .accessibilityAddTraits(.isHeader)
+            .accessibilityHeading(.h2)
     }
 }
 
@@ -1053,6 +1055,7 @@ private struct AboutHoursDirectory: View {
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel(period.label)
                     .accessibilityAddTraits(.isHeader)
+                    .accessibilityHeading(.h3)
 
                     VStack(spacing: 0) {
                         ForEach(Array(period.hours.enumerated()), id: \.offset) { j, h in

@@ -40,7 +40,7 @@ struct RemindersScreen: View {
                 SiteHeader()
                 VStack(alignment: .leading, spacing: 0) {
                     PlainHeadpiece()
-                    Text("Set prayer reminders").type(text.sized(26, line: 32)).foregroundStyle(p.text).padding(.top, m.px(10)).accessibilityAddTraits(.isHeader)
+                    Text("Set prayer reminders").type(text.sized(26, line: 32)).foregroundStyle(p.text).padding(.top, m.px(10)).accessibilityAddTraits(.isHeader).accessibilityHeading(.h1)
                     Text("Choose the hours you pray and their times. Each reminder names the office and the feast of the day. Your schedule stays on this phone, and reminders come without a connection.")
                         .type(text).foregroundStyle(p.muted).padding(.top, m.px(10))
                     TimesGroup(settings: settings, locationDenied: location.denied) { follow in
@@ -156,7 +156,7 @@ struct RemindersScreen: View {
                     ruleLines(sun: sun).padding(.top, m.px(18))
                     // The web's "Your calendar link": a titulus over the tablet, no rule between.
                     Text("On this phone").type(TextStyle(size: 13.12, line: 21, tracking: 1.57, smallCaps: true)).foregroundStyle(p.titulus)
-                        .frame(maxWidth: .infinity).padding(.top, m.px(32)).accessibilityAddTraits(.isHeader)
+                        .frame(maxWidth: .infinity).padding(.top, m.px(32)).accessibilityAddTraits(.isHeader).accessibilityHeading(.h2)
                     phoneSwitch
                 }
                 .measured(m)

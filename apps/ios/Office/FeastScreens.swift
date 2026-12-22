@@ -127,6 +127,7 @@ struct FindScreen: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("\(heading). \(r.meta)")
             .accessibilityAddTraits([.isButton, .isHeader])
+            .accessibilityHeading(.h2)
             .accessibilityHint("Opens the feast's page")
             // Over the feast's button, so a tap on the rank names it in a note (as the ordo's marks
             // do) rather than opening the feast.
@@ -448,6 +449,7 @@ private struct FeastHead: View {
                 .multilineTextAlignment(.center)
                 .padding(.top, m.px(1.6))
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityHeading(.h1)
                 .accessibilitySortPriority(2)
             MetaLine(space: m.px(9.6)) {
                 ForEach(Array(parts.enumerated()), id: \.offset) { i, part in
@@ -660,6 +662,7 @@ private struct TextLabel: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isHeader)
+            .accessibilityHeading(.h3)
         }
     }
 
@@ -670,9 +673,11 @@ private struct TextLabel: View {
                 Text(label).type(caps).foregroundStyle(p.titulus)
             }
             .accessibilityAddTraits(.isHeader)
+            .accessibilityHeading(.h3)
         } else {
             Text(label).type(caps).foregroundStyle(p.titulus)
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityHeading(.h3)
         }
     }
 
@@ -705,6 +710,7 @@ private struct FeastHeader: View {
                 .multilineTextAlignment(.center)
                 .padding(.top, m.px(2))
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityHeading(.h1)
             Text(subtitle).type(Scale.small).foregroundStyle(p.muted).multilineTextAlignment(.center).padding(.top, m.px(4.8))
         }
         .frame(maxWidth: .infinity)
@@ -735,6 +741,7 @@ private struct SectionHeading: View {
         .padding(.bottom, m.px(6.4))
         .overlay(alignment: .bottom) { Stroke(weight: 1.3, seed: seed, color: p.lining.opacity(0.78), foot: true) }
         .accessibilityAddTraits(.isHeader)
+        .accessibilityHeading(.h2)
     }
 }
 

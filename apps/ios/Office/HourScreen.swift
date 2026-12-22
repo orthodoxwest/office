@@ -428,6 +428,7 @@ struct HourScreen: View {
                                 }
                                 .buttonStyle(Quiet())
                                 .accessibilityAddTraits(.isHeader)
+                                .accessibilityHeading(.h2)
                                 .accessibilityValue(expanded ? "Expanded" : "Collapsed")
                                 // A section's label stands as a part's heading does: a section's
                                 // space above it, unless it opens the hour, and a bind's below.
@@ -1096,6 +1097,7 @@ private struct HourTitle: View {
                     .padding(.horizontal, m.px(20.8))
                     .accessibilityLabel(view.title)
                     .accessibilityAddTraits(.isHeader)
+                    .accessibilityHeading(.h1)
                 DoubleRule(lozengeColor: titleColor(view.color, p))
             }
             .frame(maxWidth: max(m.px(384), titleWidth))

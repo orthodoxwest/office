@@ -419,6 +419,25 @@ private func labelPart(_ block: BlockView, _ runs: ArraySlice<RunView>) -> Block
     return part
 }
 
+/// A heading block's level for the rotor, as the web tags it: a section's heading (a
+/// commemoration's too) h2 under the hour's h1, a psalm's or canticle's label h3, a canticle's
+/// part h4. Other blocks are no headings (`.unspecified`).
+func headingLevel(_ kind: BlockKind) -> AccessibilityHeadingLevel {
+    switch kind {
+    case .heading, .commemorationHeading: return .h2
+    case .itemLabel: return .h3
+    case .canticleSection: return .h4
+    default: return .unspecified
+    }
+}
+
+extension View {
+    /// A heading's level, leaving a block that is no heading as it is.
+    @ViewBuilder func heading(_ level: AccessibilityHeadingLevel) -> some View {
+        if level == .unspecified { self } else { accessibilityHeading(level) }
+    }
+}
+
 /**
  * One block of a composed hour, styled after the web's classes for the same text. A hymn's
  * stanzas and rubrics are set in `column`, the width of the hymn's longest line (see `hymnColumns`).
@@ -461,6 +480,7 @@ struct BlockRow: View {
                 openGloss: openGloss,
                 onGloss: tapGloss
             )
+            .heading(headingLevel(block.kind))
             let popoverBinding = Binding(get: { openGloss != nil }, set: { if !$0 { openGloss = nil } })
             if block.kind == .itemLabel, let latin = block.runs.firstIndex(where: { $0.style == .latin }), latin > 0 {
                 // A psalm's number and its Latin incipit share a line, a dot between them. When the
@@ -481,6 +501,7 @@ struct BlockRow: View {
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(spoken(block))
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityHeading(.h3)
                 .accessibilityActions {
                     ForEach(Array(glosses.enumerated()), id: \.offset) { i, g in
                         Button("Explain “\(g.title)”") {

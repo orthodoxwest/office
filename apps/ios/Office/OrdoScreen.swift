@@ -386,6 +386,7 @@ private struct OrdoHeader: View {
             }
             .padding(.top, m.px(2))
             .accessibilityAddTraits(.isHeader)
+            .accessibilityHeading(.h1)
             // The frontispiece reads as the printed ordo's title page.
             let isFrontispiece = month == nil && !(roman ?? "").isEmpty
             let subtitle = isFrontispiece ? "Anno Domini \(roman ?? "")" : "Feasts & daily observances"
@@ -562,6 +563,7 @@ private struct MonthHeading: View {
             Text(name).type(TextStyle(size: 21.6, line: 28, tracking: 1.3, smallCaps: true, capitals: true)).foregroundStyle(p.titulus)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityHeading(.h2)
             Button(action: top) {
                 Text("↑").type(Scale.body.sized(16, line: 20)).foregroundStyle(p.muted).padding(.horizontal, m.px(14)).padding(.vertical, m.px(6))
             }
@@ -1390,6 +1392,7 @@ private struct TabulaHeading: View {
         // Ringed in the page's ground, as the web's box-shadow parts the rules around it.
         .overlay(alignment: .bottom) { OrnamentRule(lozengeSize: 2.5, ring: p.bg) }
         .accessibilityAddTraits(.isHeader)
+        .accessibilityHeading(.h2)
     }
 }
 
@@ -1485,8 +1488,9 @@ private struct TabulaTable: View {
                 }
                 .padding(.vertical, m.px(5.6))
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityHeading(.h3)
             } else {
-                Text(title.uppercased()).type(.label(11.2, 0.06)).foregroundStyle(p.muted).padding(.vertical, m.px(5.6)).accessibilityAddTraits(.isHeader)
+                Text(title.uppercased()).type(.label(11.2, 0.06)).foregroundStyle(p.muted).padding(.vertical, m.px(5.6)).accessibilityAddTraits(.isHeader).accessibilityHeading(.h3)
             }
             Hairline(color: p.border)
             ForEach(rows, id: \.label) { r in
