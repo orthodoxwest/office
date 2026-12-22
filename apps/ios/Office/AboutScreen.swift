@@ -115,7 +115,7 @@ struct AboutScreen: View {
                                 )
                                 HStack(alignment: .top, spacing: 51) {
                                     VStack(alignment: .leading, spacing: 0) {
-                                        introBlock(intro)
+                                        introBlock(intro, wide: true)
                                         proseSections(parsed.sections)
                                     }
                                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -139,7 +139,7 @@ struct AboutScreen: View {
                                     verseCite: verse?.cite ?? "",
                                     wide: false
                                 )
-                                introBlock(intro)
+                                introBlock(intro, wide: false)
                                 hoursColumn(parsed: parsed, periods: periods, current: currentHour)
                                     .padding(.top, m.px(22))
                                 proseSections(parsed.sections)
@@ -184,7 +184,8 @@ struct AboutScreen: View {
         sunPeriods = sun == nil ? nil : aboutSunPeriods(view.periods, sun: sun)
     }
 
-    @ViewBuilder private func introBlock(_ text: String) -> some View {
+    /// The opening, a size under the hour's prose, as the web's `.about-intro` (`BlockSet.aboutIntro`).
+    @ViewBuilder private func introBlock(_ text: String, wide: Bool) -> some View {
         if !text.isEmpty {
             BlockRow(block: BlockView(
                 kind: .paragraph,
@@ -196,6 +197,7 @@ struct AboutScreen: View {
                 phrases: false,
                 space: .none
             ), flushDropCap: true)
+            .environment(\.blockSet, .aboutIntro(wide: wide))
             .padding(.top, m.px(4))
         }
     }

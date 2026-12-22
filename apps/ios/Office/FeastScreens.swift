@@ -231,7 +231,7 @@ struct FeastScreen: View {
                             if !view.texts.isEmpty {
                                 // Give ScoreRow its measure on the first pass through the unfolding hymn.
                                 let column = wide ? min(704, width - 48) : min(m.px(measure), width - 2 * m.px(gutter))
-                                texts.environment(\.scoreColumn, column)
+                                texts(.feast(desk: false)).environment(\.scoreColumn, column)
                             }
                             years
                         }
@@ -254,7 +254,7 @@ struct FeastScreen: View {
         let measure: CGFloat = desk ? min(560, inner - side - gap) : inner - side - gap
         let frontal = frontalInk(view.color, p, o)
         return HStack(alignment: .top, spacing: 0) {
-            texts.environment(\.scoreColumn, measure).frame(width: measure, alignment: .leading)
+            texts(.feast(desk: desk)).environment(\.scoreColumn, measure).frame(width: measure, alignment: .leading)
             Spacer(minLength: 0)
             VStack(spacing: m.px(22.4)) {
                 if stands { StandingBox(view: view, close: !desk) }
@@ -316,12 +316,13 @@ struct FeastScreen: View {
         return blocks
     }
 
-    private var texts: some View {
+    /// The proper texts, set as the web's `.feast-text`: a size under the hour's, more closely led (`set`).
+    private func texts(_ set: BlockSet) -> some View {
         let w = feastWordsShared
         // A hymn's stanzas stand in a column as wide as its longest line, centred, as the hours
         // set them (the web's `.feast-hymn .hymn-verses`).
         let opened = openHymnsOf == view.id ? openHymns : []
-        let columns = hymnColumns(view.texts.map { SectionView(label: "", collapsible: false, bare: false, blocks: $0.blocks) }, p, o, m)
+        let columns = hymnColumns(view.texts.map { SectionView(label: "", collapsible: false, bare: false, blocks: $0.blocks) }, p, o, set.scaled(m))
         return VStack(alignment: .leading, spacing: 0) {
             SectionHeading(text: w.textsHeading, seed: 71, gloss: feastGlossesShared.proper).padding(.bottom, m.px(4.8))
             Text(view.textsSource).type(TextStyle(size: 14.4, line: 21, italic: true)).foregroundStyle(p.muted).padding(.top, m.px(6.4))
@@ -384,6 +385,7 @@ struct FeastScreen: View {
                 .accessibilityHint("Opens the day")
             }
         }
+        .environment(\.blockSet, set)
     }
 }
 
