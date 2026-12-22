@@ -1360,7 +1360,7 @@ private struct HourDirectory: View {
                             periodHead(row.period, row.label, row.hours, label: label, labelInk: labelInk, width: labelWidth, above: layout.above)
                             cells {
                                 ForEach(Array(row.hours.enumerated()), id: \.offset) { j, h in
-                                    cell(h, separated: j > 0 && !layout.single)
+                                    cell(h, separated: j > 0 && !layout.single, stacked: layout.single)
                                 }
                             }
                         }
@@ -1374,7 +1374,7 @@ private struct HourDirectory: View {
                     HourList(period: .night, label: night.label, hours: [night.hour], current: current, light: light, prayed: prayed, tier: tier, now: now, home: home, settled: settled, labelStyle: label, labelInk: labelInk, night: night, open: open)
                 } else {
                     band {
-                        periodHead(.night, night.label, [night.hour], label: label, labelInk: labelInk, width: labelWidth, above: layout.above, night: true)
+                        periodHead(.night, night.label, [night.hour], label: label, labelInk: labelInk, width: labelWidth, above: layout.above, night: true, stacked: layout.single)
                         soonCell(night, stacked: layout.single || tier.shortScreen)
                             .frame(minHeight: tier.soonInline || tier.desk ? 0 : m.px(tier.row))
                     }
@@ -1399,13 +1399,14 @@ private struct HourDirectory: View {
     /// one hour takes no more: on a short or crowded phone, and in the niche's table, its star stands
     /// beside "Night", not over it (the web's row, 0.25rem over and under on a phone, no padding of
     /// its own in the niche); either way its label's line is 1.2, as the web's.
-    private func periodHead(_ period: Period, _ text: String, _ hours: [String], label: TextStyle, labelInk: Color, width: CGFloat, above: Bool, night: Bool = false) -> some View {
+    private func periodHead(_ period: Period, _ text: String, _ hours: [String], label: TextStyle, labelInk: Color, width: CGFloat, above: Bool, night: Bool = false, stacked: Bool = false) -> some View {
         // The Night's star stands beside its word wherever Matins' band is one line (a short or
         // crowded phone, the niche's table). The word keeps the column's centre as the other
         // periods' do, the star hanging before it (3.2 apart on a phone, so the row shifts by
         // half the star and the gap); the niche's column is narrower, so there the word stands
         // 4.8 right of centre, the star against it (style.css's "Night's label on one line").
-        let hung = night && !above && (tier.nightBeside || (tier.desk && !tier.list))
+        // Not where the hours stand one to a line (Android's `stackHours`).
+        let hung = night && !above && !stacked && (tier.nightBeside || (tier.desk && !tier.list))
         let beside = above || hung
         let tight = night && (tier.nightBeside || tier.desk)
         let stack = beside ? AnyLayout(HStackLayout(spacing: m.px(above ? 6.4 : !hung ? 4.8 : tier.desk ? 0 : 3.2))) : AnyLayout(VStackLayout(spacing: m.px(2)))
@@ -1490,7 +1491,7 @@ private struct HourDirectory: View {
 
     /// One hour of a band: its name, its gloss (in the niche every hour's, on a phone none), the
     /// pool of light on the hour that is now, a gilt point before it.
-    private func cell(_ h: String, separated: Bool) -> some View {
+    private func cell(_ h: String, separated: Bool, stacked: Bool = false) -> some View {
         let desk = tier.desk
         let done = prayed.contains(h)
         let isNow = h == current
@@ -1499,8 +1500,9 @@ private struct HourDirectory: View {
         let pool = light?.pool(h) ?? (isNow ? 1 : 0)
         // A phone on its side: a gloss wider than its cell takes a second line, so the cells start
         // at their names, which keep one line, the glosses hanging under them, and the point stands
-        // on the names' line, clear of a long gloss (the web's short-screen niche).
-        let hang = tier.shortScreen
+        // on the names' line, clear of a long gloss (the web's short-screen niche). Not where the
+        // hours stand one to a line, as Android's.
+        let hang = tier.shortScreen && !stacked
         return Button { open(h) } label: {
             VStack(spacing: 0) {
                 // Never broken mid-word: at the largest sizes a name steps down to fit its cell.
