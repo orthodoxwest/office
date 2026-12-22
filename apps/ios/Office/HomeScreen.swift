@@ -1416,6 +1416,10 @@ private struct HourDirectory: View {
         let gloss = desk ? hourNote(slug: h) : ""
         let size = isNow ? tier.hourNow : tier.hour
         let pool = light?.pool(h) ?? (isNow ? 1 : 0)
+        // A phone on its side: a gloss wider than its cell takes a second line, so the cells start
+        // at their names, which keep one line, the glosses hanging under them, and the point stands
+        // on the names' line, clear of a long gloss (the web's short-screen niche).
+        let hang = tier.shortScreen
         return Button { open(h) } label: {
             VStack(spacing: 0) {
                 // Never broken mid-word: at the largest sizes a name steps down to fit its cell.
@@ -1447,14 +1451,15 @@ private struct HourDirectory: View {
                 }
             }
             .padding(.horizontal, m.px(2))
-            .frame(minWidth: 0, maxWidth: .infinity, minHeight: max(44, m.px(tier.row)), maxHeight: .infinity)
+            .padding(.top, hang ? m.px(7.2) : 0)
+            .frame(minWidth: 0, maxWidth: .infinity, minHeight: max(44, m.px(tier.row)), maxHeight: .infinity, alignment: hang ? .top : .center)
             // A gilt point before every hour but the first of its band.
-            .overlay(alignment: .leading) {
+            .overlay(alignment: hang ? .topLeading : .leading) {
                 if separated {
                     CrownPaint { _, gold in gold.flat.opacity(0.7) }
                         .frame(width: 3.5, height: 3.5)
                         .rotationEffect(.degrees(45))
-                        .offset(x: -1.75)
+                        .offset(x: -1.75, y: hang ? m.px(7.2) + m.px(tier.hour * 1.2) / 2 - 1.75 : 0)
                         .accessibilityHidden(true)
                 }
             }

@@ -1368,16 +1368,22 @@ private fun HourDirectory(
                     val shape = if (desk) PoolShape(outsetX = 6.dp, outsetY = 4.dp, max = 176.dp) else PoolShape(outsetX = 4.dp, outsetY = 2.dp, max = 152.dp)
                     val lightness = light?.pool(h) ?: if (isNow) 1f else 0f
                     val pool = hourPool(home.nowPool, shape, lightness)
+                    // A phone on its side: a gloss wider than its cell takes a second line, so the
+                    // cells start at their names, which keep one line, the glosses hanging under
+                    // them, and the point stands on the names' line, clear of a long gloss (the
+                    // web's short-screen niche).
+                    val hang = tier.shortScreen && !stack
                     Box(
                         cell.then(pool).drawBehind {
                             // The point straddles two cells. Keep it outside the bounded ink layer.
-                            if (j > 0) rotate(45f, Offset(0f, size.height / 2f)) {
+                            val y = if (hang) HangTop.toPx() + (tier.hour * 1.2f).sp.toPx() / 2f else size.height / 2f
+                            if (j > 0) rotate(45f, Offset(0f, y)) {
                                 val d = 3.5.dp.toPx()
                                 val gold = if (play == null) o.flat else mix(dayGold, nightGold, play.frame.daylight)
-                                drawRect(gold.copy(alpha = 0.7f), Offset(-d / 2f, size.height / 2f - d / 2f), Size(d, d))
+                                drawRect(gold.copy(alpha = 0.7f), Offset(-d / 2f, y - d / 2f), Size(d, d))
                             }
                         }.crownInk().tap(label = if (said.size > 1) said.joinToString(", ") else null, lit = Lit(home.nowPool, shape, if (p.dark) 1f else 0.7f, isNow)) { onHour(h) },
-                        contentAlignment = Alignment.Center,
+                        contentAlignment = if (hang) Alignment.TopCenter else Alignment.Center,
                     ) {
                         // An hour prayed today withdraws to the muted ink, a small gilt cross at its
                         // shoulder, as the web's `.is-prayed`; the cross takes no width.
@@ -1385,7 +1391,7 @@ private fun HourDirectory(
                         val size = if (isNow) tier.hourNow else tier.hour
                         val name = Type.body.copy(fontSize = size.sp, lineHeight = (if (desk) size * 1.2f else 22.4f).sp, letterSpacing = if (desk) 0.31.sp else 0.15.sp, color = ink)
                         val seat = light?.name(h) ?: 1f
-                        Column(if (desk) Modifier else Modifier.offset(y = 1.6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Column(if (hang) Modifier.padding(top = HangTop) else if (desk) Modifier else Modifier.offset(y = 1.6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                             Box(if (seat < 1f) Modifier.alpha(seat) else Modifier) {
                                 // Never broken mid-word: at the largest font sizes a name steps down to fit its cell.
                                 BasicText(
@@ -1496,6 +1502,9 @@ private fun HourCells(
         }
     }
 }
+
+/** Above the names where the cells start at them (a phone on its side): the web's 0.45rem. */
+private val HangTop = 7.2.dp
 
 /**
  * The niche's table's gap between Matins and its gloss: the web's 0.75em of the link's 1.1875rem
