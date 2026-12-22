@@ -8736,11 +8736,80 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   }
 
   /* And its sign stands beside its label, not over it, so the band is one
-     line high. */
+     line high (see "Night's label on one line"). */
+  .page-home .home-hour-group-night .home-hour-group-label {
+    padding-block: 0.25rem;
+  }
+}
+
+/* A taller phone, on a day with no height to give (two commemorations, a
+   fast with a commemoration, or a day opened from another, which adds "Go
+   to today"), sets Matins as the shorter phone does: one line, its sign
+   beside its label (below), so the heaviest days of the year still fit
+   the screen. */
+@media (max-width: 700px) and (min-height: 761px) {
+  .page-home .home-hero:is(:has(.commemorations li + li), :has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden]))) .home-hour-link.home-hour-soon {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0.6em;
+    min-height: 0;
+    padding-block: 0.1rem;
+    align-self: center;
+  }
+
+  .page-home .home-hero:is(:has(.commemorations li + li), :has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden]))) .home-hour-group-night {
+    align-items: baseline;
+  }
+
+  .page-home .home-hero:is(:has(.commemorations li + li), :has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden]))) .home-hour-group-night .home-hour-group-label {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.2rem;
+    padding-block: 0.25rem;
+  }
+
+  .page-home .home-hero:is(:has(.commemorations li + li), :has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden]))) .home-hour-group-night .home-period-ornament {
+    align-self: center;
+    margin-inline-start: -1.52rem;
+  }
+}
+
+/* Night's label on one line: wherever Matins' band is one line (a shorter
+   phone, and the niche's glossed table) the sign stands beside the word,
+   not over it. The word keeps the column's centre, as MORNING, DAY and
+   EVENING above it do, and the sign hangs before it in the margin (the
+   star's drawing is narrower than its box, so the column holds it); the
+   word sits on Matins' line. */
+@media (max-width: 700px) and (max-height: 760px), (min-width: 701px) {
+  .page-home .home-hour-group-night {
+    align-items: baseline;
+  }
+
   .page-home .home-hour-group-night .home-hour-group-label {
     flex-direction: row;
-    gap: 0.3rem;
-    padding-block: 0.25rem;
+    align-items: baseline;
+    gap: 0.2rem;
+  }
+
+  .page-home .home-hour-group-night .home-period-ornament {
+    align-self: center;
+    margin-inline-start: -1.52rem;
+  }
+}
+
+/* The niche's label column is only a little wider than EVENING: there the
+   word stands 0.3rem right of the column's centre, the star
+   against it (its drawing's own side bearing is the gap), so the star's
+   point rests at the column's edge rather than out in the reveal. */
+@media (min-width: 701px) {
+  .page-home .home-hour-group-night .home-hour-group-label {
+    gap: 0;
+  }
+
+  .page-home .home-hour-group-night .home-period-ornament {
+    margin-inline-start: -0.75rem;
   }
 }
 
@@ -9029,6 +9098,14 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
     min-height: 1.8rem;
     border-right: 0;
     padding: 0.25rem;
+  }
+  /* Night's sign stands beside its word as the others' do here. */
+  .page-home .home-hour-group-night .home-hour-group-label {
+    gap: 0.4rem;
+  }
+
+  .page-home .home-hour-group-night .home-period-ornament {
+    margin-inline-start: 0;
   }
 }
 
@@ -11620,6 +11697,23 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   }
 }
 
+/* Three commemorations (a day within two octaves, with a saint or two) are
+   the year's longest heads: on a phone their lines are set closer, and up
+   to 760 high their type gives way a little more, so each name keeps to
+   one line and the card still ends above the screen's foot. The touch
+   targets keep their size, and the cross its air. */
+@media (max-width: 700px) {
+  .page-home .home-hero:has(.commemorations li + li + li) .commemorations {
+    line-height: 1.18;
+  }
+}
+
+@media (max-width: 700px) and (max-height: 760px) {
+  .page-home .home-hero:has(.commemorations li + li + li) .commemorations {
+    font-size: 0.8rem;
+  }
+}
+
 /* A taller phone has height to spare under the card. Rather than leave it
    as bare wall, the card takes it, as a taller design rather than the
    small one stretched: the head rises further and comes to a sharper
@@ -13692,6 +13786,23 @@ html:where(:has(> body.page-hour))::before {
   .page-home .home-period-ornament {
     width: 1.5rem;
     height: 1rem;
+  }
+
+  /* Matins has a row of its own here: Night's sign stands over its word
+     again, as the other periods' do. */
+  .page-home .home-hour-group-night {
+    align-items: stretch;
+  }
+
+  .page-home .home-hour-group-night .home-hour-group-label {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .page-home .home-hour-group-night .home-period-ornament {
+    align-self: auto;
+    margin-inline-start: 0;
   }
 
   .page-home .home-hour-group .home-hour-group-links,

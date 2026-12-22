@@ -270,6 +270,10 @@ fun HomeScreen(
                     // The two stone surrounds keep the same room. On a phone turned sideways
                     // cap the width again to keep the invitation under the arch in view.
                     val panel = minOf(576.dp, screen - 23.dp * 2, maxOf(344.dp, tall * 1.02f)).coerceAtLeast(0.dp)
+                    // A day with no height to give (the web's heavy phone days): two
+                    // commemorations, a fast with a commemoration, or a day opened from another.
+                    val crowded = view.commemorations.size > 1 ||
+                        (view.penitential.isNotEmpty() && view.commemorations.isNotEmpty()) || !view.isToday
                     PhoneHome(
                         tall,
                         header = chrome,
@@ -277,7 +281,7 @@ fun HomeScreen(
                             Frontispiece(
                                 view, date, today, onDate, onHour, onOrdoDay, introduction, onIntroduction,
                                 Modifier.width(panel).padding(top = 22.dp),
-                                HomeTier(screen = screen, tall = tall, card = panel, dyn = LocalDensity.current.fontScale, textScale = textScale),
+                                HomeTier(screen = screen, tall = tall, card = panel, dyn = LocalDensity.current.fontScale, textScale = textScale, crowded = crowded),
                                 onFeast = onFeast,
                                 lightMoves = lightMoves,
                                 rose = rose,
@@ -334,13 +338,16 @@ private class HomeTier(
     textScale: Float,
     val wide: NicheLayout? = null,
     val heavy: Boolean = false,
+    crowded: Boolean = false,
 ) {
     val desk = wide != null
     /**
      * A phone up to 760 high has no height for a fourth band of a thumb's height, and Matins is no
      * target: its mark follows its name on one line there (the web's max-width 700, max-height 760).
+     * A taller phone does the same on a day with no height to give (`crowded`: two commemorations,
+     * a fast with a commemoration, or a day opened from another), so the heaviest days still fit.
      */
-    val nightInline = !desk && tall <= 760.dp
+    val nightInline = !desk && (tall <= 760.dp || crowded)
     /** The wide niche's hours one to a line (from 1000 high), else its glossed table. */
     val list = wide?.list == true
     private val upright = wide?.upright == true
@@ -453,6 +460,14 @@ private class HomeTier(
     /** A short phone's commemorations give way, so a past date with them still fits. */
     val commemoration = if (!desk && tall <= 700.dp) 13.6f else if (desk) legible(if (list) 16.64f else 16f) else fitted(0.046f * inline, 0.0175f * tall.value, 12.8f, 17.6f)
     val commemorationLine = if (!desk && tall <= 700.dp) 1.3f else 1.4f
+    /**
+     * Three commemorations are the year's longest heads: on a phone their lines are set closer,
+     * and up to 760 high their type gives way a little more, so each name keeps to a line and
+     * the card still ends above the screen's foot (the web's `li + li + li` rules).
+     */
+    private val shortOrMid = !desk && tall <= 760.dp
+    fun commemorationSize(count: Int) = if (count > 2 && shortOrMid) 12.8f else commemoration
+    fun commemorationLeading(count: Int) = if (count > 2 && !desk) 1.18f else commemorationLine
     val fast = legible(if (desk) 14.4f else 14f)
     val octave = legible(12.48f)
     val soon = legible(12.8f)
@@ -842,7 +857,7 @@ private fun Frontispiece(
                                 Text(
                                     text,
                                     reserve.at("also$i").then(if (id.isEmpty()) Modifier else Modifier.tap(action = "open the feast's page") { onFeast(id) }),
-                                    style = Type.small.copy(color = p.text, textAlign = TextAlign.Center, fontSize = tier.commemoration.sp, lineHeight = (tier.commemoration * tier.commemorationLine).sp),
+                                    style = Type.small.copy(color = p.text, textAlign = TextAlign.Center, fontSize = tier.commemorationSize(view.commemorations.size).sp, lineHeight = (tier.commemorationSize(view.commemorations.size) * tier.commemorationLeading(view.commemorations.size)).sp),
                                     onTextLayout = reserve.layout("also$i"),
                                 )
                             }
@@ -1457,10 +1472,20 @@ private fun PeriodBand(
     val icon = Modifier.scale(if (tier.desk) 1.12f else 1.1f)
     val tag: @Composable (Modifier) -> Unit = { box ->
         val labelBox = (if (night) box else box.crownInk()).padding(start = 1.4.dp).semantics(mergeDescendants = true) { heading() }
-        if (tier.labelAbove(labelWidth) || (night && tier.nightInline && !tier.stackHours(labelWidth))) {
+        val above = tier.labelAbove(labelWidth)
+        // The Night's label on one line, wherever Matins' band is one (a short or crowded phone,
+        // the niche's table): its star beside the word, not over it. The word keeps the column's
+        // centre as the other periods' do, the star hanging before it (a phone's 3.2 apart, so
+        // the row shifts by half the star and the gap); the niche's column is narrower, so there
+        // the word stands 4.8 right of centre, the star against it (style.css's "Night's label
+        // on one line").
+        val beside = night && !above && !tier.list &&
+            ((tier.nightInline && !tier.stackHours(labelWidth)) || (tier.desk && !tier.stackHours(labelWidth)))
+        if (above || beside) {
             Row(
-                labelBox.padding(vertical = 4.dp),
-                horizontalArrangement = Arrangement.spacedBy(4.8.dp, Alignment.CenterHorizontally),
+                labelBox.padding(vertical = if (beside && tier.desk) 0.dp else 4.dp)
+                    .offset(x = if (!beside) 0.dp else if (tier.desk) (-4.7).dp else (-11.1).dp),
+                horizontalArrangement = Arrangement.spacedBy(if (!beside) 4.8.dp else if (tier.desk) 0.dp else 3.2.dp, Alignment.CenterHorizontally),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 PeriodIcon(period, ink, icon, alpha = sign)

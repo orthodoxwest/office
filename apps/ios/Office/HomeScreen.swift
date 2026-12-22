@@ -115,9 +115,11 @@ struct HomeScreen: View {
                         // Leave clear wall beyond the moulding at both ends. Whatever height
                         // home has beyond its own goes to the panel above the band.
                         let card = HomeTier.phoneCardWidth(screen: screen / m.layout, height: tall / m.layout)
+                        let crowded = view.commemorations.count > 1
+                            || (!view.penitential.isEmpty && !view.commemorations.isEmpty) || !view.isToday
                         PhoneHome(height: tall, foot: m.px(HomeTier.phoneFoot)) {
                             SiteHeader(twilight: run)
-                            Frontispiece(view: view, date: date, tier: HomeTier(screen: screen / m.layout, tall: tall / m.layout, card: card, dyn: m.type / m.layout), niche: nil, frames: crownFrames, rose: rose, settled: settled)
+                            Frontispiece(view: view, date: date, tier: HomeTier(screen: screen / m.layout, tall: tall / m.layout, card: card, dyn: m.type / m.layout, crowded: crowded), niche: nil, frames: crownFrames, rose: rose, settled: settled)
                                 .frame(width: m.px(card))
                                 .frame(maxWidth: .infinity)
                                 .padding(.top, m.px(22))
@@ -242,13 +244,13 @@ struct HomeTier {
     let listMiddle: CGFloat
     /// A short screen's niche (a phone on its side), fitted down to the invitation.
     let shortScreen: Bool
-    /// A phone to 760 high (the web's `max-height: 760px`) at up to 130% type: Matins' band is one line, its mark
-    /// after its name, as tall as the line.
+    /// A phone to 760 high (the web's `max-height: 760px`), or a taller one on a crowded day, at up to 130%
+    /// type: Matins' band is one line, its mark after its name, as tall as the line.
     let soonInline: Bool
-    /// A phone to 760 high, at any type size (the web's `max-width: 700px` and `max-height: 760px`): the
-    /// joints below the frieze close up there on every day, and the Night's star stands beside its label,
-    /// so its fourth band costs as little height as it can.
-    let shortPhone: Bool
+    /// A phone to 760 high, at any type size (the web's `max-width: 700px` and `max-height: 760px`), or a
+    /// taller one on a crowded day: the Night's star stands beside its label, so its fourth band costs as
+    /// little height as it can.
+    let nightBeside: Bool
     private let step: Int
     private let slender: Bool
     private let roomy: Bool
@@ -257,7 +259,7 @@ struct HomeTier {
     private let tall: CGFloat
     private let dyn: CGFloat
 
-    init(screen: CGFloat, tall: CGFloat, card: CGFloat, dyn: CGFloat = 1, wide: NicheLayout? = nil, heavy: Bool = false) {
+    init(screen: CGFloat, tall: CGFloat, card: CGFloat, dyn: CGFloat = 1, wide: NicheLayout? = nil, heavy: Bool = false, crowded: Bool = false) {
         let desk = wide != nil
         self.desk = desk
         list = wide?.list ?? false
@@ -266,8 +268,11 @@ struct HomeTier {
         zoom = wide?.zoom ?? 1
         listMiddle = wide?.listMiddle ?? 0
         shortScreen = wide?.short ?? false
-        soonInline = !desk && tall <= 760 && dyn <= 1.3
-        shortPhone = !desk && tall <= 760
+        // A taller phone sets Matins as a short one does on a day with no height to give
+        // (`crowded`: two commemorations, a fast with a commemoration, or a day opened from
+        // another), so the heaviest days still fit.
+        soonInline = !desk && (tall <= 760 || crowded) && dyn <= 1.3
+        nightBeside = !desk && (tall <= 760 || crowded)
         self.heavy = heavy
         // The taller designs are for a slender phone (the web's `max-aspect-ratio: 4/7`): a
         // squatter window (an iPad in split view) keeps the standard head, which fits it.
@@ -411,6 +416,14 @@ struct HomeTier {
         }
         let size = fitted(0.046 * inline, 0.0175 * tall, 12.8, 17.6)
         return TextStyle(size: size, line: size * 1.4)
+    }
+    /// Three commemorations are the year's longest heads: on a phone their lines are set closer,
+    /// and up to 760 high their type gives way a little more, so each name keeps to a line and the
+    /// card still ends above the screen's foot (the web's `li + li + li` rules).
+    func commemoration(count: Int) -> TextStyle {
+        guard count > 2, !desk else { return commemoration }
+        let size = tall <= 760 ? 12.8 : commemoration.size
+        return TextStyle(size: size, line: size * 1.18)
     }
     /// The fasts, as red work: a little larger in the niche.
     var fast: TextStyle {
@@ -747,12 +760,13 @@ private struct Frontispiece: View {
                         // Each leads to its feast's page.
                         ForEach(Array(view.commemorations.enumerated()), id: \.offset) { i, c in
                             let id = i < view.commemorationIds.count ? view.commemorationIds[i] : ""
-                            let line = (i == 0 ? Text("") : Text("and ").font(Font(garamond(tier.commemoration.size * m.type, italic: true)))) + Text(c).underline(!id.isEmpty, color: p.goldLine)
+                            let style = tier.commemoration(count: view.commemorations.count)
+                            let line = (i == 0 ? Text("") : Text("and ").font(Font(garamond(style.size * m.type, italic: true)))) + Text(c).underline(!id.isEmpty, color: p.goldLine)
                             if id.isEmpty {
-                                line.type(tier.commemoration).foregroundStyle(p.text).multilineTextAlignment(.center).reserved("also \(i)")
+                                line.type(style).foregroundStyle(p.text).multilineTextAlignment(.center).reserved("also \(i)")
                             } else {
                                 Button { model.open(.feast(id)) } label: {
-                                    line.type(tier.commemoration).foregroundStyle(p.text).multilineTextAlignment(.center).reserved("also \(i)")
+                                    line.type(style).foregroundStyle(p.text).multilineTextAlignment(.center).reserved("also \(i)")
                                 }
                                 .buttonStyle(Quiet())
                                 .accessibilityHint("Opens the feast's page")
@@ -1326,13 +1340,19 @@ private struct HourDirectory: View {
 
     /// A band's period in the margin: its sign over its label, the sign dimmed while another
     /// period's hour is now. The Night's (`night`) gives its band only a line's height where its
-    /// one hour takes no more: on a short phone its star stands beside "Night", not over it (the
-    /// web's row, 0.3rem apart, 0.25rem over and under), and in the niche's table it has no padding
-    /// of its own; either way its label's line is 1.2, as the web's.
+    /// one hour takes no more: on a short or crowded phone, and in the niche's table, its star stands
+    /// beside "Night", not over it (the web's row, 0.25rem over and under on a phone, no padding of
+    /// its own in the niche); either way its label's line is 1.2, as the web's.
     private func periodHead(_ period: Period, _ text: String, _ hours: [String], label: TextStyle, labelInk: Color, width: CGFloat, above: Bool, night: Bool = false) -> some View {
-        let beside = above || (night && tier.shortPhone)
-        let tight = night && (tier.shortPhone || tier.desk)
-        let stack = beside ? AnyLayout(HStackLayout(spacing: m.px(above ? 6.4 : 4.8))) : AnyLayout(VStackLayout(spacing: m.px(2)))
+        // The Night's star stands beside its word wherever Matins' band is one line (a short or
+        // crowded phone, the niche's table). The word keeps the column's centre as the other
+        // periods' do, the star hanging before it (3.2 apart on a phone, so the row shifts by
+        // half the star and the gap); the niche's column is narrower, so there the word stands
+        // 4.8 right of centre, the star against it (style.css's "Night's label on one line").
+        let hung = night && !above && (tier.nightBeside || (tier.desk && !tier.list))
+        let beside = above || hung
+        let tight = night && (tier.nightBeside || tier.desk)
+        let stack = beside ? AnyLayout(HStackLayout(spacing: m.px(above ? 6.4 : !hung ? 4.8 : tier.desk ? 0 : 3.2))) : AnyLayout(VStackLayout(spacing: m.px(2)))
         return stack {
             CrownPaint { _, gold in
                 PeriodIcon(period: period, color: gold.flat, alpha: periodSignAlpha(hours, current))
@@ -1340,7 +1360,8 @@ private struct HourDirectory: View {
             .scaleEffect(tier.desk ? 1.12 : 1.1)
             Text(text).type(tight ? label.sized(label.size, line: label.size * 1.2) : label).foregroundStyle(labelInk).lineLimit(1).fixedSize().crownInk()
         }
-        .padding(.vertical, m.px(beside ? 4 : tight ? 0 : 6))
+        .offset(x: hung ? m.px(tier.desk ? -4.7 : -11.1) : 0)
+        .padding(.vertical, m.px(hung && tier.desk ? 0 : beside ? 4 : tight ? 0 : 6))
         .padding(.leading, m.px(1.4))
         .frame(width: above ? nil : width)
         .frame(minHeight: above ? m.px(28.8) : nil, maxHeight: above ? nil : .infinity)

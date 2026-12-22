@@ -219,7 +219,13 @@ or impose a redesign on an unrelated change.
   screen's foot, short of it by the 16px side gutter (`--home-card-least`
   on the web, `PhoneHome`'s `foot` in the apps), so a long day's heading
   has that height to grow into. With it, every day of a year fits 375×667
-  and 390×844 as today; the wide home keeps its colophon.
+  and 390×844 as today (the heaviest are three commemorations within two
+  octaves, as 2027-07-02: their lines close up on a phone, and their type
+  gives way to 0.8rem up to 760px high so each name keeps to a line; and
+  on a day with no height to give, two commemorations, a fast with a
+  commemoration or a day opened from another, a taller phone sets Matins'
+  band on one line as a shorter one does); a browsed day may scroll. The
+  wide home keeps its colophon.
   Taller phones get a taller design, not the small one stretched: from
   800px and 880px high (on a slender screen, no wider than 4:7, so a
   foldable's inner screen or a split iPad keeps the standard head that fits
@@ -300,7 +306,10 @@ or impose a redesign on an unrelated change.
   keep 44px, and a gloss wider than its cell takes a second line: the
   cells' names stay on one line, the glosses hang under them, and the gilt
   point stands on the names' line, clear of a gloss that runs the cell's
-  width. Compose
+  width. Wherever Matins' band is one line (a short or crowded phone, the
+  niche's table) Night's star stands beside its word, the word on the
+  label column's centre (0.3rem right of it in the niche's narrower
+  column) and the star hung before it. Compose
   (`nicheZoom` in `Niche.kt`, carried by a zoomed `LocalDensity`) and SwiftUI
   (`nicheZoom` in `Niche.swift`, carried by zoomed `Metrics`) use the same
   formula, and take a square screen as upright, as CSS's `orientation`
