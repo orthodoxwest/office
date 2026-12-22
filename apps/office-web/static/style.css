@@ -748,10 +748,20 @@ summary:focus-visible {
   text-decoration: underline;
 }
 
-/* The current page is underlined in the lining's terracotta. */
+/* The current page is underlined in the lining's terracotta, drawn inside
+   the link's box so it takes no height: as a border it made the current
+   page's header 0.5-1px taller and stepped the beam between pages. Forced
+   colours drop the shadow, so there the link is underlined instead. */
 .site-menu nav a.active {
   color: var(--text);
-  border-bottom: 1.5px solid var(--lining);
+  box-shadow: inset 0 -1.5px 0 var(--lining);
+}
+@media (forced-colors: active) {
+  .site-menu nav a.active {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
 }
 
 /* Habit setup, not an hour — quieter than Lauds…Compline / Ordo. */
@@ -1212,8 +1222,6 @@ summary:focus-visible {
      cell reads as a settings panel. */
   .site-menu nav a.active {
     background-color: transparent;
-    border-bottom: none;
-    box-shadow: inset 0 -1.5px 0 var(--lining);
   }
 
   /* Preferences close the menu, below a rule. */
@@ -5939,9 +5947,17 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
   background: radial-gradient(ellipse 60% 90% at 30% 50%, var(--now-pool), transparent 75%);
 }
 
+/* Below the rail the page is one column, held to the prayer's measure
+   (about 70 characters a line) rather than the page's width. */
+@media (max-width: 759px) {
+  .feast-body { max-width: 32rem; width: 100%; justify-self: center; margin-inline: auto; }
+}
+
 /* From 760px the standing and the years are a rail beside the texts, so the
    prayer keeps its measure on a tablet; on a first-class feast one upright
-   course (the lining and its colour) runs between them. */
+   course (the lining and its colour) runs between them. The texts' column
+   never grows past 32rem (35rem at 960px, where the type grows with it);
+   the slack goes between it and the rail. */
 @media (min-width: 760px) {
   .page-feast main { max-width: 62rem; }
   .feast-head h1 { font-size: 2.3rem; }
@@ -5949,7 +5965,8 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
   .feast-head.is-plain h1 { font-size: 1.95rem; }
   .feast-body {
     position: relative;
-    grid-template-columns: minmax(0, 1fr) 17rem;
+    grid-template-columns: minmax(0, 32rem) 17rem;
+    justify-content: space-between;
     grid-template-areas: "texts standing" "texts years";
     grid-template-rows: auto 1fr;
     column-gap: 2.5rem;
@@ -9337,7 +9354,8 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   --h-halo-0: color-mix(in srgb, var(--ornament-hi) 36%, transparent);
   --h-halo-1: color-mix(in srgb, var(--ornament) 12%, transparent);
   --h-halo-2: transparent;
-  max-width: 38rem;
+  /* One column below the folio (840px), held to about 75 characters a line. */
+  max-width: 35rem;
   margin: 0 auto;
   line-height: 1.56;
 }
