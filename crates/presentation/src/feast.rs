@@ -773,6 +773,19 @@ pub const FEAST_PAGE_YEARS: i32 = 8;
 /// apps' live search leaves unsaid while the reader is still typing.
 pub const SEARCH_TOO_SHORT: &str = "Type at least two letters";
 
+/// The search's next step when it shows no feast, before [`FeastWords::browse_ordo`]: before a
+/// search or one too short to make, how to search; after one that found nothing, to shorten
+/// it. None when `query` found `n` feasts to show.
+pub fn find_hint(query: &str, n: usize) -> Option<&'static str> {
+    if normalize(query).chars().filter(|c| c.is_alphanumeric()).count() < MIN_QUERY {
+        Some(FEAST_WORDS.find_hint_start)
+    } else if n == 0 {
+        Some(FEAST_WORDS.find_hint_none)
+    } else {
+        None
+    }
+}
+
 /// The search page's summary of the `n` feasts `query` found: nothing until it is long enough to
 /// search, so a first letter typed in the apps' live search does not read as no feast.
 pub fn results_count(query: &str, n: usize) -> String {
@@ -808,6 +821,13 @@ pub(crate) mod tests {
         assert_eq!(back_to_day(Date::new(2026, 2, 27), today), "February 27");
         assert_eq!(back_to_day(Date::new(2027, 2, 27), today), "February 27, 2027");
         assert_eq!(back_to_hour("lauds", today, today), "Lauds");
+        // The search's next step: how to search before one (or one too short), to shorten one that
+        // found nothing, none beside results; and the too-short words count MIN_QUERY's letters.
+        assert_eq!(find_hint("", 0), Some(FEAST_WORDS.find_hint_start));
+        assert_eq!(find_hint("a", 3), Some(FEAST_WORDS.find_hint_start));
+        assert_eq!(find_hint("zzz", 0), Some(FEAST_WORDS.find_hint_none));
+        assert_eq!(find_hint("st", 40), None);
+        assert_eq!((MIN_QUERY, SEARCH_TOO_SHORT), (2, "Type at least two letters"));
         assert_eq!(back_to_hour("lauds", Date::new(2026, 11, 9), today), "Lauds, November 9");
         assert_eq!(back_to_hour("vespers", Date::new(2027, 2, 27), today), "Vespers, February 27, 2027");
         assert_eq!(back_to_ordo(today), "Ordo, November 2026");

@@ -991,6 +991,12 @@ final class PlaceTests: XCTestCase {
         model.open(.find("raphael"))
         model.open(.feast("st-raphael-of-brooklyn"))
         XCTAssertNil(model.feastBack(model.path[4].id), "from the search the way back is the search")
+
+        // From an hour, the hour, with its day when it is not today's.
+        model.open(.hour(CivilDate(year: 2027, month: 2, day: 27), "lauds"))
+        model.open(.feast("st-raphael-of-brooklyn"))
+        XCTAssertEqual(model.feastBack(model.path[6].id), feastBackToHour(hour: "lauds", date: CivilDate(year: 2027, month: 2, day: 27), today: model.today))
+        XCTAssertTrue(model.feastBack(model.path[6].id)?.hasPrefix("Lauds, February 27") ?? false)
     }
 
     func testCivilDatesStepAcrossMonths() {

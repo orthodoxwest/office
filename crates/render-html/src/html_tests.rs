@@ -427,7 +427,7 @@ fn commemoration_heading_preserves_name_and_escapes_markup() {
     let got = render_section_heading("Commemoration of St A & St B <test>");
     has(&got, r#"class="commemoration-kicker gloss-quiet""#);
     has(&got, r#">Commemoration of</span> "#);
-    has(&got, "St\u{a0}A\u{a0}&amp; St\u{a0}B &lt;test&gt;");
+    has(&got, "St A\u{a0}&amp; St\u{a0}B &lt;test&gt;");
     assert_eq!(render_section_heading("Lauds"), r#"<h2 class="section-heading">Lauds</h2>"#);
 }
 

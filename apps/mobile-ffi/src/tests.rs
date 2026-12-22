@@ -804,6 +804,13 @@ fn finds_a_feast_and_gives_its_page() {
     assert!(core.find_feasts(String::new(), 2026).unwrap().count.is_empty());
     assert!(core.find_feasts("S".into(), 2026).unwrap().count.is_empty(), "a first letter is not yet a search");
     assert_eq!(core.find_feasts("zzqx".into(), 2026).unwrap().count, "No feast or saint by that name");
+    // The next step, as the web's: how to search before one, to shorten one that found nothing.
+    let hint = |q: &str| core.find_feasts(q.into(), 2026).unwrap().hint;
+    assert_eq!(hint(""), presentation::feast::FEAST_WORDS.find_hint_start);
+    assert_eq!(hint("S"), presentation::feast::FEAST_WORDS.find_hint_start);
+    assert_eq!(hint("zzqx"), presentation::feast::FEAST_WORDS.find_hint_none);
+    assert!(found.hint.is_empty());
+    assert_eq!(feast_words().browse_ordo, "browse the ordo");
 
     let today = CivilDate { year: 2026, month: 10, day: 27 };
     let page = core.feast_page("st-raphael-of-brooklyn".into(), today, false).unwrap().unwrap();
@@ -845,6 +852,11 @@ fn a_feast_page_names_its_way_back() {
     assert_eq!(feast_back_to_day(no_day, today), "Find a feast");
     assert_eq!(feast_back_to_ordo(no_day), "Find a feast");
     assert_eq!(feast_back_to_ordo_year(2026), "2026 Ordo");
+    // From an hour, the hour, with its day when not today's (the web's `back_to_hour`).
+    assert_eq!(feast_back_to_hour("lauds".into(), today, today), "Lauds");
+    assert_eq!(feast_back_to_hour("lauds".into(), CivilDate { year: 2026, month: 11, day: 9 }, today), "Lauds, November 9");
+    assert_eq!(feast_back_to_hour("vespers".into(), CivilDate { year: 2027, month: 2, day: 27 }, today), "Vespers, February 27, 2027");
+    assert_eq!(feast_back_to_hour("lauds".into(), no_day, today), "Lauds");
 }
 
 #[test]

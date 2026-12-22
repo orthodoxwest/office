@@ -967,6 +967,9 @@ pub struct FindData {
     pub subtitle: String,
     /// What was found, or empty before a search.
     pub count: String,
+    /// The next step when there is nothing to show (`presentation::feast::find_hint`), before
+    /// the link to the ordo; empty beside results.
+    pub hint: String,
     pub results: Vec<FeastResult>,
 }
 

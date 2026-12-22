@@ -84,6 +84,19 @@ struct FindScreen: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .feastColumn(m, wide: wide).padding(.top, m.px(14))
                 }
+                // With no feast to show, the next step: how to search, or a shorter name; or the
+                // ordo itself (the web's `.find-hint`).
+                if !view.hint.isEmpty {
+                    let today = model.today
+                    Button { model.open(.ordo(year: Int(today.year), month: Int(today.month), day: Int(today.day))) } label: {
+                        (Text(view.hint + " ") + Text(w.browseOrdo).foregroundColor(p.accent).underline(color: p.goldLine) + Text("."))
+                            .type(Scale.small.sized(15.2, line: 22)).foregroundStyle(p.muted).multilineTextAlignment(.leading)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    .buttonStyle(Quiet())
+                    .accessibilityHint("Opens the ordo")
+                    .feastColumn(m, wide: wide).padding(.top, m.px(view.count.isEmpty ? 14 : 0))
+                }
                 ForEach(view.results, id: \.id) { r in
                     result(r).feastColumn(m, wide: wide).padding(.top, m.px(16))
                 }

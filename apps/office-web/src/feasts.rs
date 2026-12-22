@@ -128,6 +128,7 @@ impl Server {
                 count if count.is_empty() && !query.trim().is_empty() => presentation::feast::SEARCH_TOO_SHORT.into(),
                 count => count,
             },
+            hint: presentation::feast::find_hint(&query, found.len()).unwrap_or_default().into(),
             query,
             results,
         };

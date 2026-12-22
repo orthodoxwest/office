@@ -635,6 +635,7 @@ fun OfficeApp(
                                 onQuery = onSearch,
                                 onFeast = { onOpen(Page.Feast(it)) },
                                 onDay = { onOpen(Page.Home(it)) },
+                                onOrdo = { onOpen(Page.Ordo(today.year, today.monthValue, today.dayOfMonth)) },
                             )
                             page is Page.Feast && content is Content.Feast -> FeastScreen(
                                 view = content.view,

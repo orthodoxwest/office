@@ -95,6 +95,7 @@ import org.orthodoxwest.office.core.GlossView
 import org.orthodoxwest.office.core.SectionView
 import org.orthodoxwest.office.core.Space
 import org.orthodoxwest.office.core.feastBackToDay
+import org.orthodoxwest.office.core.feastBackToHour
 import org.orthodoxwest.office.core.feastBackToOrdo
 import org.orthodoxwest.office.core.feastBackToOrdoYear
 import org.orthodoxwest.office.core.feastGlosses
@@ -122,6 +123,7 @@ fun FindScreen(
     onQuery: (String) -> Unit,
     onFeast: (String) -> Unit,
     onDay: (LocalDate) -> Unit,
+    onOrdo: () -> Unit = {},
 ) {
     val p = LocalPalette.current
     val listState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
@@ -143,6 +145,22 @@ fun FindScreen(
                     view.count,
                     feastColumn().padding(top = 14.dp).semantics { liveRegion = LiveRegionMode.Polite },
                     style = Type.small.copy(fontSize = 14.4.sp, lineHeight = 21.sp, color = p.muted),
+                )
+            }
+        }
+        // With no feast to show, the next step: how to search, or a shorter name; or the ordo
+        // itself (the web's `.find-hint`).
+        if (view.hint.isNotEmpty()) {
+            item(key = "hint") {
+                Text(
+                    buildAnnotatedString {
+                        append(view.hint + " ")
+                        withStyle(SpanStyle(color = p.accent, textDecoration = TextDecoration.Underline)) { append(FEAST_WORDS.browseOrdo) }
+                        append(".")
+                    },
+                    feastColumn().padding(top = if (view.count.isEmpty()) 14.dp else 0.dp).heightIn(min = 44.dp)
+                        .tap(label = "${view.hint} ${FEAST_WORDS.browseOrdo}", action = "open the ordo", onClick = onOrdo),
+                    style = Type.small.copy(fontSize = 15.2.sp, lineHeight = 22.sp, color = p.muted),
                 )
             }
         }
@@ -180,14 +198,15 @@ fun FindScreen(
 
 /**
  * The name of a feast page's way back to the page under it (the web's `back_link`): "Today" or
- * "November 10" for a day's page, "Ordo, November 2026" for the ordo's month, or null for the
+ * "November 10" for a day's page, "Lauds" or "Lauds, November 10" for an hour's, "Ordo, November
+ * 2026" for the ordo's month, or null for the
  * search or nothing, whose way back is the search.
  */
 fun feastBack(under: Page?, today: LocalDate): String? = when (under) {
     is Page.Home -> feastBackToDay(under.date.toCivil(), today.toCivil())
     is Page.Ordo -> feastBackToOrdo(CivilDate(under.year, under.month, 1))
     is Page.Year -> feastBackToOrdoYear(under.year)
-    is Page.Hour -> hourLabel(under.hour)
+    is Page.Hour -> feastBackToHour(under.hour, under.date.toCivil(), today.toCivil())
     else -> null
 }
 
