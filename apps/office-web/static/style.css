@@ -3426,8 +3426,19 @@ body.season-passiontide .hour-end-mark::after {
    system's grey that the note names, and the acrostic's initials keep a
    visible weight without relying on colour. */
 @media (forced-colors: active) {
-  .secret-text {
+  /* How to read names both: the words said silently, and the opening words
+     the antiphon has already said. */
+  .secret-text,
+  .unrepeated {
     color: GrayText;
+  }
+
+  /* On an hour the date is the button that opens the month: with the
+     wash and the accent gone, a dotted underline says it is a control. */
+  .hour-header button.hour-meta-date {
+    color: ButtonText;
+    text-decoration: underline dotted;
+    text-underline-offset: 0.2em;
   }
 
   .gloss-acrostic-initial {
