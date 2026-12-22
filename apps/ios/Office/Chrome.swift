@@ -1220,7 +1220,9 @@ extension Footer where Matter == EmptyView {
     }
 }
 
-/// A message in place of a page: while it is prepared, or when it cannot be.
+/// A failed page's words, as every front says them: read once from the core, not on every redraw.
+let failureWordsShared = failureWords()
+
 /**
  * A page that could not be shown, as the web's notice (Android's `Failure`): its title in the
  * day's ink, what failed in the muted ink, and the ways on, to today and to report it.
@@ -1249,7 +1251,7 @@ struct Failure: View {
             .buttonStyle(Quiet())
             .padding(.top, m.px(12))
             Button {
-                if let url = URL(string: failureWords().reportUrl) { openURL(url) }
+                if let url = URL(string: failureWordsShared.reportUrl) { openURL(url) }
             } label: {
                 Text("Report a problem").underline().type(Scale.small).foregroundStyle(p.accent)
                     .frame(minHeight: 44)
@@ -1263,6 +1265,7 @@ struct Failure: View {
     }
 }
 
+/// A message in place of a page: while it is prepared, or when it cannot be.
 struct Message: View {
     let text: String
     @Environment(\.palette) private var p

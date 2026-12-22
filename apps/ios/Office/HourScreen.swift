@@ -64,9 +64,9 @@ struct Loaded<Value, Content: View>: View {
             } else if let failure {
                 // The engine's own words go to the log, never to the reader.
                 if failure is NoFeast {
-                    Failure(title: failureWords().feastMissing, message: "")
+                    Failure(title: failureWordsShared.feastMissing, message: "")
                 } else {
-                    let words = failureWords()
+                    let words = failureWordsShared
                     Failure(title: words.title, message: failed ?? words.page)
                 }
             } else {
@@ -167,7 +167,7 @@ struct HourPage: View {
         let composition = "\(form) \(martyrology) \(chant)"
         // Another prayer form, or the Martyrology or Chant turned on or off, is the same page
         // composed again: the reader keeps their place and the sections they opened.
-        Loaded(key: "\(date.iso) \(hour) \(composition)", place: "\(date.iso) \(hour)", motion: model.motion(to: .hour(date, hour)), failed: failureWords().hour) { () throws -> ComposedHour in
+        Loaded(key: "\(date.iso) \(hour) \(composition)", place: "\(date.iso) \(hour)", motion: model.motion(to: .hour(date, hour)), failed: failureWordsShared.hour) { () throws -> ComposedHour in
             let view = try Office.core.get().compose(hour: hour, year: date.year, month: date.month, day: date.day, form: form, martyrology: martyrology, chant: chant)
             return ComposedHour(view: view, composition: composition)
         } content: { (composed: ComposedHour) in
