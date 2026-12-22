@@ -73,7 +73,11 @@ test("an hour at the browser's 200% text stays on a phone's screen", async ({ pa
   const cdp = await page.context().newCDPSession(page);
   await cdp.send("Page.enable");
   await cdp.send("Page.setFontSizes", { fontSizes: { standard: 32, fixed: 26 } });
-  for (const path of ["/lauds/2027-03-26", "/compline/2026-11-02", "/vespers/2026-12-25", "/feast/st-benedict", "/"]) {
+  // Names hold their short words together, never more than two to a piece, and
+  // a long name still keeps to the screen: the ordo's narrow name column, Find,
+  // and the feast pages' headings.
+  for (const path of ["/lauds/2027-03-26", "/compline/2026-11-02", "/vespers/2026-12-25", "/feast/st-benedict",
+    "/feast/purification-bvm", "/feast/good-friday", "/calendar/2026/08", "/calendar/2026/04", "/calendar/find?q=st", "/"]) {
     await openDatedPage(page, path);
     expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(375);
   }
