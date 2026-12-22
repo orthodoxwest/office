@@ -8787,6 +8787,16 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   outline-offset: 3px;
 }
 
+/* The day block's own stops (the date, the feast and commemoration links
+   and the quiet glosses) take the same ring, held at 2px on the glass. */
+.page-home .home-summary :is(.home-date-link, .feast-link, .gloss-quiet):focus-visible {
+  outline: calc(2px / var(--niche-zoom, 1) + 0.01px) solid var(--gold);
+}
+
+.page-home .home-summary .feast-link:focus-visible {
+  outline-offset: 2px;
+}
+
 /* The hour that is now: the light rests on it, a pool with no edge (a
    brushed patch read as a highlight box), and its name is rubricated. On the
    wide niche the cell is wide, and the pool keeps its own size. */
