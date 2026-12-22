@@ -4495,37 +4495,46 @@ function plainClickOpensHere(e, link) {
   // Keep the screen awake on hour pages only (not home / ordo / reminders).
   // Opening an hour is the intent signal; the lock releases when the tab is
   // hidden or the user navigates away, and is re-acquired on return. It also
-  // lets the screen sleep once the reader is done: a minute after the last
-  // touch with the hour's closing cross in sight (a phone set down on
-  // Compline's end, at night), or WAKE_IDLE_MS after it anywhere. The next
-  // scroll, touch or key takes it again.
+  // lets the screen sleep once the reader is done: three minutes after the
+  // closing cross came wholly into view (or after the last touch, if later)
+  // while it stays in view (a phone set down on Compline's end, at night), or
+  // WAKE_IDLE_MS after the last touch anywhere. A return to the page restarts
+  // the clock, and any scroll (assistive tech's included), touch or key takes
+  // the lock again. The apps' idle timers follow the same rule.
   if (officeHour && "wakeLock" in navigator) {
-    var WAKE_END_MS = 60 * 1000;
+    var WAKE_END_MS = 3 * 60 * 1000;
     var WAKE_IDLE_MS = 10 * 60 * 1000;
+    var WAKE_LOOK_MS = 30 * 1000;
     var hourWakeLock = null;
     var wakeAsked = false;
     var lastTouch = Date.now();
     var idleTimer = 0;
-    var hourEnd = officeHour.querySelector(".hour-end");
-    var endInSight = function () {
-      if (!hourEnd) return false;
-      var box = hourEnd.getBoundingClientRect();
-      return box.top < window.innerHeight && box.bottom > 0;
+    var endMark = officeHour.querySelector(".hour-end-mark");
+    // When the closing cross came wholly into view; 0 while it is not.
+    var endSeen = 0;
+    var endInView = function () {
+      var whole = false;
+      if (endMark) {
+        var box = endMark.getBoundingClientRect();
+        whole = box.height > 0 && box.top >= 0 && box.bottom <= window.innerHeight;
+      }
+      if (!whole) endSeen = 0;
+      else if (!endSeen) endSeen = Date.now();
+      return whole;
     };
     var letScreenSleep = function () {
       idleTimer = 0;
       if (!hourWakeLock) return;
-      var idle = Date.now() - lastTouch;
-      var after = endInSight() ? WAKE_END_MS : WAKE_IDLE_MS;
-      if (idle < after) {
-        idleTimer = window.setTimeout(letScreenSleep, Math.min(after, WAKE_END_MS) - idle % WAKE_END_MS);
+      var left = endInView()
+        ? Math.max(lastTouch, endSeen) + WAKE_END_MS - Date.now()
+        : lastTouch + WAKE_IDLE_MS - Date.now();
+      if (left > 0) {
+        idleTimer = window.setTimeout(letScreenSleep, Math.min(left, WAKE_LOOK_MS));
         return;
       }
-      if (hourWakeLock) {
-        var lock = hourWakeLock;
-        hourWakeLock = null;
-        lock.release().catch(function () {});
-      }
+      var lock = hourWakeLock;
+      hourWakeLock = null;
+      lock.release().catch(function () {});
     };
     var requestHourWakeLock = function () {
       if (document.visibilityState !== "visible" || hourWakeLock || wakeAsked) {
@@ -4540,7 +4549,7 @@ function plainClickOpensHere(e, link) {
             hourWakeLock = null;
           }
         });
-        if (!idleTimer) idleTimer = window.setTimeout(letScreenSleep, WAKE_END_MS);
+        if (!idleTimer) idleTimer = window.setTimeout(letScreenSleep, WAKE_LOOK_MS);
       }).catch(function () {
         // Unsupported, denied, or non-secure context — prayer still works.
         wakeAsked = false;
@@ -4548,9 +4557,10 @@ function plainClickOpensHere(e, link) {
     };
     var readerHere = function () {
       lastTouch = Date.now();
+      endInView();
       requestHourWakeLock();
     };
-    ["scroll", "pointerdown", "keydown"].forEach(function (type) {
+    ["scroll", "pointerdown", "keydown", "pageshow"].forEach(function (type) {
       window.addEventListener(type, readerHere, { passive: true });
     });
     requestHourWakeLock();

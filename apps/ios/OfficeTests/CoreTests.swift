@@ -818,6 +818,46 @@ final class PlaceTests: XCTestCase {
         XCTAssertFalse(try points("vespers", 4, 18))
     }
 
+    /// The screen stays on as the web's wake lock keeps it (app.js and Android's WakeTest): ten
+    /// minutes after the page last moved anywhere; three minutes after the closing cross came
+    /// wholly onto the screen, or after the page last moved if later, while it stays there, and
+    /// not while it only peeps in. Any move of the page, VoiceOver's scroll too, restarts it.
+    func testTheScreenSleepsThreeMinutesAfterTheEndCameWhollyIntoView() {
+        let reading = Reading()
+        reading.rows = 3
+        reading.viewport = CGSize(width: 390, height: 800)
+        reading.endMark = (top: 20, size: 40)
+        let start = reading.moved
+        XCTAssertTrue(reading.keepsAwake(at: start + 300))
+        XCTAssertFalse(reading.keepsAwake(at: start + 601))
+        // The cross only partly on the screen starts nothing: still the ten minutes.
+        reading.place(Reading.ending, at: 3, CGRect(x: 0, y: 750, width: 390, height: 200))
+        XCTAssertFalse(reading.endMarkShown)
+        reading.contentTop = -100
+        let moved = reading.moved
+        XCTAssertGreaterThanOrEqual(moved, start)
+        XCTAssertTrue(reading.keepsAwake(at: moved + 300))
+        XCTAssertFalse(reading.keepsAwake(at: moved + 601))
+        // Wholly shown, three minutes from when it came.
+        reading.place(Reading.ending, at: 3, CGRect(x: 0, y: 450, width: 390, height: 200))
+        XCTAssertTrue(reading.endMarkShown)
+        let seen = max(reading.moved, reading.endSeen!)
+        XCTAssertTrue(reading.keepsAwake(at: seen + 170))
+        XCTAssertFalse(reading.keepsAwake(at: seen + 181))
+        // A later move (a return to the page, a scroll by any hand) counts from itself.
+        reading.moved = seen + 1000
+        XCTAssertTrue(reading.keepsAwake(at: seen + 1170))
+        XCTAssertFalse(reading.keepsAwake(at: seen + 1181))
+        reading.moved = .distantPast
+        reading.contentTop = -101
+        XCTAssertGreaterThan(reading.moved, Date.distantPast)
+        // Scrolled back up from the end: the ten minutes again.
+        reading.place(Reading.ending, at: 3, CGRect(x: 0, y: 900, width: 390, height: 200))
+        XCTAssertFalse(reading.endMarkShown)
+        XCTAssertNil(reading.endSeen)
+        XCTAssertTrue(reading.keepsAwake(at: reading.moved + 300))
+    }
+
     /// The cross under the last Amen takes its gold by the core's rule: once the hour is marked
     /// and the cross stands wholly on the screen, not as its top first peeps in; once; gilt from
     /// the first paint when prayed before; never on a bare hour.

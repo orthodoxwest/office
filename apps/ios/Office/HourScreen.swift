@@ -188,11 +188,6 @@ struct HourPage: View {
     }
 }
 
-/// When the reader last moved an hour's page (HourScreen's `keepAwake`).
-private final class LastMoved {
-    var at = Date()
-}
-
 /// An hour as composed, and the prayer form and Martyrology setting it was composed in.
 private struct ComposedHour {
     let view: HourView
@@ -373,10 +368,6 @@ struct HourScreen: View {
     /// Whether this hour is the page on screen: an hour under another page in the way back is
     /// kept alive and hears the scene go into the background too, but keeps no place.
     @State private var onScreen = false
-    /// When the reader last moved the page: the screen sleeps a minute after it with the hour's
-    /// end in sight, or ten minutes after it anywhere (app.js's wake lock, `keepAwake`).
-    /// A plain box, not observed: a drag writes it many times a second without redrawing the page.
-    @State private var lastMoved = LastMoved()
     @Environment(\.scenePhase) private var phase
 
     init(view: HourView, date: CivilDate, composition: String) {
@@ -436,6 +427,7 @@ struct HourScreen: View {
                             switch row {
                             case let .toggle(key, label, expanded, atTop):
                                 Button {
+                                    readerHere()
                                     withAnimation(disclosing(!expanded)) { open[key] = !expanded }
                                     SessionPrayers.choose(view.hour, label, open: !expanded)
                                 } label: {
@@ -504,8 +496,7 @@ struct HourScreen: View {
             // Held unseen for the moment the kept place is set.
             .opacity(stroke.placing ? 0 : 1)
             .onReaderScroll {
-                lastMoved.at = Date()
-                UIApplication.shared.isIdleTimerDisabled = true
+                readerHere()
                 guard case .visible = stroke else { return }
                 withAnimation(reduceMotion ? nil : Tempo.settleOut.animation) { stroke.readerScrolled() }
             }
@@ -527,12 +518,17 @@ struct HourScreen: View {
             .onChange(of: model.prayed) { lookAtLeaf() }
             // The row the reader is at stays where it stood while the office changes around it, as
             // the web's prayer form keeps the first element on screen in its place.
-            .onChange(of: model.form) { hold() }
+            .onChange(of: model.form) {
+                readerHere()
+                hold()
+            }
             .onChange(of: model.martyrology) { hold() }
             .onChange(of: model.chant) { hold() }
             .onChange(of: composition) { restore(scroll) }
             .onChange(of: phase) { _, now in
                 if now == .background, onScreen { keep() }
+                // Back from the background, the idle clock starts again (the web's visibilitychange).
+                if now == .active, onScreen { readerHere() }
             }
             // Left by the app's own ways (home, another hour, Back, a page over it): no place.
             .onDisappear {
@@ -552,6 +548,8 @@ struct HourScreen: View {
             }
             .onAppear {
                 onScreen = true
+                // Come back to, from the background or a page over it: the idle clock starts again.
+                readerHere()
                 if let place = keptHere, let id = place.restoredRow(in: rows.map(\.id)) {
                     let point = id == place.row ? UnitPoint(x: 0.5, y: place.anchor) : .top
                     stroke = .restoring(id)
@@ -660,25 +658,33 @@ struct HourScreen: View {
         return endLeafOpens(bare: endBare, prayed: model.hoursPrayed(on: date).contains(view.hour))
     }
 
+    /// Like the web's wake lock: the screen stays on while the hour is open (the page's
+    /// `isIdleTimerDisabled`), and sleeps once the reader is done: three minutes after the closing
+    /// cross came wholly onto the screen (or after the page last moved, if later) while it stays
+    /// there, a phone set down on Compline's end at night; or ten minutes after the page last
+    /// moved anywhere. Any scroll counts, VoiceOver's too (`Reading.moved`), and so do a return to
+    /// the page, a section opened and a form chosen (`readerHere`).
+    private func keepAwake() async {
+        reading.moved = Date()
+        while !Task.isCancelled {
+            try? await Task.sleep(for: .seconds(5))
+            guard !Task.isCancelled, onScreen else { continue }
+            let awake = reading.keepsAwake(at: Date())
+            if UIApplication.shared.isIdleTimerDisabled != awake { UIApplication.shared.isIdleTimerDisabled = awake }
+        }
+    }
+
+    /// The reader is at the page: the idle clock starts again and the screen stays on.
+    private func readerHere() {
+        reading.moved = Date()
+        if !UIApplication.shared.isIdleTimerDisabled { UIApplication.shared.isIdleTimerDisabled = true }
+    }
+
     /**
      * The cross under the last Amen takes its gold (`presentation::EndLeaf`): not as the hour is
      * marked, which is as the ending first comes into sight, but once it has been marked and the
      * cross stands wholly on the screen.
      */
-    /// Like the web's wake lock: the screen stays on while the hour is open (the page's
-    /// `isIdleTimerDisabled`), and sleeps once the reader is done: a minute after the page last
-    /// moved with the closing cross in sight (a phone set down on Compline's end, at night), or ten
-    /// minutes after it anywhere. The next scroll wakes it (`onReaderScroll`).
-    private func keepAwake() async {
-        lastMoved.at = Date()
-        while !Task.isCancelled {
-            try? await Task.sleep(for: .seconds(5))
-            guard !Task.isCancelled, onScreen else { continue }
-            let still = Date().timeIntervalSince(lastMoved.at)
-            UIApplication.shared.isIdleTimerDisabled = still < (reading.endMarkShown ? 60 : 600)
-        }
-    }
-
     private func lookAtLeaf() {
         let now = leaf
         guard now == .paint, reading.endMarkShown else { return }
@@ -836,7 +842,31 @@ final class Reading {
     @ObservationIgnored private var heights: [Int: CGFloat] = [:]
     /// Where the list's top stands on screen: minus how far it has scrolled.
     @ObservationIgnored var contentTop: CGFloat = 0 {
-        didSet { if contentTop != oldValue { update() } }
+        didSet {
+            guard contentTop != oldValue else { return }
+            moved = Date()
+            update()
+        }
+    }
+    /// When the page last moved, by any hand: the reader's, VoiceOver's or the page's own; the
+    /// screen's idle clock (HourScreen's `keepAwake`).
+    @ObservationIgnored var moved = Date()
+    /// When the cross that ends the hour came wholly onto the screen, while it stays there.
+    @ObservationIgnored private(set) var endSeen: Date?
+    /// How long the screen stays on with the closing cross wholly shown, and anywhere else, after
+    /// the page last moved (app.js's WAKE_END_MS and WAKE_IDLE_MS, Android's WAKE_END_MS and
+    /// WAKE_IDLE_MS).
+    static let wakeEnd: TimeInterval = 180
+    static let wakeIdle: TimeInterval = 600
+
+    /// Whether the screen stays on at `now`: until three minutes after the closing cross came
+    /// wholly onto the screen, or after the page last moved if later, while it stays there; or
+    /// ten minutes after the page last moved anywhere.
+    func keepsAwake(at now: Date) -> Bool {
+        if endMarkShown, let endSeen {
+            return now.timeIntervalSince(max(moved, endSeen)) < Reading.wakeEnd
+        }
+        return now.timeIntervalSince(moved) < Reading.wakeIdle
     }
     @ObservationIgnored private var frames: [String: (row: Int, frame: CGRect)] = [:]
     /// Where the cross that ends the hour stands in the ending, from its top, and its size; and
@@ -887,6 +917,11 @@ final class Reading {
         let mark = frames[Reading.ending].map { $0.frame.minY + endMark.top }
         let shown = mark.map { Reading.whollyShown(from: $0, size: endMark.size, foot: viewport.height) } ?? false
         if shown != endMarkShown { endMarkShown = shown }
+        if !shown {
+            endSeen = nil
+        } else if endSeen == nil {
+            endSeen = Date()
+        }
     }
 
     private func read() -> CGFloat {

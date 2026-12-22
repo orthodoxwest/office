@@ -42,6 +42,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.listSaver
@@ -80,6 +81,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
@@ -106,8 +108,11 @@ import org.orthodoxwest.office.core.seasonGloss
 /** How many hours hold each window awake. */
 private val hoursAwake = WeakHashMap<View, Int>()
 
-/** How long the screen stays on after the last scroll with the hour's end in sight, and anywhere (app.js's WAKE_END_MS, WAKE_IDLE_MS). */
-private const val WAKE_END_MS = 60_000L
+/**
+ * How long the screen stays on with the closing cross wholly in view, from when it came into view
+ * or the last scroll if later, and after the last scroll anywhere (app.js's WAKE_END_MS, WAKE_IDLE_MS).
+ */
+private const val WAKE_END_MS = 180_000L
 private const val WAKE_IDLE_MS = 600_000L
 
 /** An hour, as the web's hour page: colour band, header, title, controls, the office, its epilogue. */
@@ -169,15 +174,29 @@ fun HourScreen(
     }
     val listState = rememberSaveable(view.hour, view.dateLabel, saver = ribbon) { LazyListState() }
     // Like the web's wake lock: the screen stays on while an hour is open, and sleeps once the
-    // reader is done: a minute after the last scroll with the hour's end in sight (a phone set
-    // down on Compline's end, at night), or ten minutes after it anywhere. The next scroll wakes it.
+    // reader is done: three minutes after the closing cross came wholly into view (or the last
+    // scroll, if later) while it stays there, a phone set down on Compline's end at night; or ten
+    // minutes after the last scroll anywhere. Any scroll counts, TalkBack's too, and so do a
+    // return to the app, a section opened and a form chosen (a new `rows` or `view`).
     val host = LocalView.current
+    // The cross under the last Amen: its place in the epilogue, for the wake rule and its leaf.
+    val crossAt = with(LocalDensity.current) { EndCrossTop.roundToPx() to EndCrossSize.roundToPx() }
     var awake by remember(view.hour, view.dateLabel) { mutableStateOf(true) }
-    LaunchedEffect(listState) {
-        snapshotFlow { listState.firstVisibleItemIndex to listState.firstVisibleItemScrollOffset }.collectLatest {
+    var returns by remember { mutableIntStateOf(0) }
+    LifecycleResumeEffect(Unit) {
+        returns++
+        onPauseOrDispose {}
+    }
+    LaunchedEffect(listState, returns, rows, view, crossAt) {
+        snapshotFlow {
+            Triple(
+                listState.firstVisibleItemIndex,
+                listState.firstVisibleItemScrollOffset,
+                endCrossShown(listState.layoutInfo, "epilogue", crossAt.first, crossAt.second),
+            )
+        }.collectLatest { (_, _, endShown) ->
             awake = true
-            val endInSight = listState.layoutInfo.visibleItemsInfo.any { it.key == "epilogue" }
-            delay(if (endInSight) WAKE_END_MS else WAKE_IDLE_MS)
+            delay(if (endShown) WAKE_END_MS else WAKE_IDLE_MS)
             awake = false
         }
     }
@@ -222,7 +241,6 @@ fun HourScreen(
     PrayedWatch(date, view.hour, listState, rows.spans, rows.total, end = "epilogue", state = progress)
     // The cross under the last Amen takes its gold once the hour is marked and the cross stands
     // wholly on the screen; an hour ending bare (the core's `endBare`) takes none.
-    val crossAt = with(LocalDensity.current) { EndCrossTop.roundToPx() to EndCrossSize.roundToPx() }
     val leaf = rememberEndLeaf(
         date, view.hour, listState,
         bare = view.endBare,
