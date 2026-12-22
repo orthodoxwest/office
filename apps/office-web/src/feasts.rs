@@ -123,7 +123,11 @@ impl Server {
                 ..Chrome::default()
             },
             subtitle: search_years(year),
-            count: results_count(&query, found.len()),
+            count: match results_count(&query, found.len()) {
+                // A query typed but too short says so, not nothing.
+                count if count.is_empty() && !query.trim().is_empty() => presentation::feast::SEARCH_TOO_SHORT.into(),
+                count => count,
+            },
             query,
             results,
         };
@@ -279,6 +283,8 @@ mod tests {
         assert!(body.contains(" autofocus"));
         let none = page("/calendar/find?q=zzzzzz");
         assert!(none.contains("No feast or saint by that name"));
+        assert!(get("/calendar/find?q=a").2.contains("Type at least two letters"));
+        assert!(!get("/calendar/find").2.contains("Type at least two letters"));
         assert!(page("/calendar/find?q=Candlemas").contains(r#"href="/feast/purification-bvm""#));
         assert_eq!(get("/calendar/find/extra").0, StatusCode::NOT_FOUND);
         let long = format!("/calendar/find?q={}", "a".repeat(5000));

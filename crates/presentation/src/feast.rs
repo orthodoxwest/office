@@ -12,7 +12,7 @@ use calendar::{CalendarData, CalendarDay, Category, Color, Date, Rank};
 use crate::{MONTHS, day_name};
 
 /// Familiar names the calendar's own names do not carry, by feast id.
-pub const ALIASES: [(&str, &str); 14] = [
+pub const ALIASES: [(&str, &str); 19] = [
     ("Candlemas", "purification-bvm"),
     ("Meeting of the Lord", "purification-bvm"),
     ("Lady Day", "annunciation"),
@@ -21,12 +21,17 @@ pub const ALIASES: [(&str, &str); 14] = [
     ("All Hallows", "all-saints"),
     ("Christmas", "christmas"),
     ("Easter", "easter-sunday"),
+    ("Easter Day", "easter-sunday"),
     ("Pascha", "easter-sunday"),
     ("Whitsunday", "pentecost"),
+    ("Whit Sunday", "pentecost"),
     ("Holy Cross Day", "exaltation-holy-cross"),
     ("Theophany", "epiphany"),
     ("Dormition", "assumption-bvm"),
+    ("Maundy Thursday", "holy-thursday"),
+    ("Holy Thursday", "holy-thursday"),
     ("Good Friday", "good-friday"),
+    ("New Year’s Day", "circumcision"),
 ];
 
 /// How many matches a search lists.
@@ -731,6 +736,10 @@ pub fn texts_source(proper: bool, common: Option<Category>, said: Date, kept: bo
 /// How many years the feast page lists; [`YEARS_HEADING`] names it.
 pub const FEAST_PAGE_YEARS: i32 = 8;
 
+/// What the web's search page says of a query too short to search ([`MIN_QUERY`]), which the
+/// apps' live search leaves unsaid while the reader is still typing.
+pub const SEARCH_TOO_SHORT: &str = "Type at least two letters";
+
 /// The search page's summary of the `n` feasts `query` found: nothing until it is long enough to
 /// search, so a first letter typed in the apps' live search does not read as no feast.
 pub fn results_count(query: &str, n: usize) -> String {
@@ -866,6 +875,16 @@ pub(crate) mod tests {
             assert!(index.get(id).is_some(), "{alias} names {id}, which is not a feast");
         }
         assert_eq!(index.search("candlemas")[0].id, "purification-bvm");
+        // The names people use for days the calendar names otherwise.
+        for (q, id) in [
+            ("maundy thursday", "holy-thursday"),
+            ("holy thursday", "holy-thursday"),
+            ("new year", "circumcision"),
+            ("easter day", "easter-sunday"),
+            ("whit sunday", "pentecost"),
+        ] {
+            assert_eq!(index.search(q).first().map(|e| e.id.as_str()), Some(id), "{q}");
+        }
     }
 
     #[test]
