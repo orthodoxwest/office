@@ -1948,7 +1948,7 @@ test("home's versicle takes only the height its head has to spare", async ({ pag
 });
 
 test("first-class hours stand in a frame that leaves the measure and ends at the prayer", async ({ page }) => {
-  for (const [width, height] of [[390, 844], [1280, 900]]) {
+  for (const [width, height] of [[390, 844], [1280, 900], [1920, 1080]]) {
     await page.setViewportSize({ width, height });
     await openDatedPage(page, "/lauds/2026-12-25");
     await expect(page.locator("body")).toHaveClass(/rank-first-class/);
@@ -1989,6 +1989,32 @@ test("first-class hours stand in a frame that leaves the measure and ends at the
   await openDatedPage(page, "/lauds/2026-10-07");
   await expect(page.locator("body")).not.toHaveClass(/rank-first-class/);
   expect(await page.locator(".office-hour").evaluate(el => getComputedStyle(el, "::before").content)).toBe("none");
+});
+
+// From 1680px the Apse vault stands in the margins beside the prayer. Its
+// fixed layers are main's, so a first-class day keeps both its frame and its stars.
+test("the wide hours' vault and a first-class frame keep their own layers", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("office-theme", "dark"));
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await openDatedPage(page, "/vespers/2026-12-25");
+  await expect(page.locator("body")).toHaveClass(/rank-first-class/);
+  const layers = await page.evaluate(() => {
+    const hour = document.querySelector(".office-hour");
+    const main = document.querySelector("main");
+    const frame = getComputedStyle(hour, "::before");
+    return {
+      frame: frame.borderLeftStyle, framePosition: frame.position,
+      vault: ["::before", "::after"].map((p) => {
+        const s = getComputedStyle(main, p);
+        return [s.position, Math.round(parseFloat(s.width))];
+      }),
+    };
+  });
+  expect(layers.frame).toBe("double");
+  expect(layers.framePosition).not.toBe("fixed");
+  if (await page.evaluate(() => CSS.supports("animation-timeline", "scroll()"))) {
+    expect(layers.vault).toEqual([["fixed", 1920], ["fixed", 1920]]);
+  }
 });
 
 test("Compline openings preserve words and align response columns around the blessing", async ({ page }) => {

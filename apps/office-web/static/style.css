@@ -6671,8 +6671,8 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   :root.theme-anim.vault-hidden::before,
   :root.theme-anim.vault-hidden body:is(.page-home, .page-hour)::before,
   :root.theme-anim.vault-hidden body.page-hour .hour-epilogue::before,
-  :root.theme-anim.vault-hidden body.page-hour .office-hour::before,
-  :root.theme-anim.vault-hidden body.page-hour .office-hour::after,
+  :root.theme-anim.vault-hidden body.page-hour main::before,
+  :root.theme-anim.vault-hidden body.page-hour main::after,
   :root.theme-anim.vault-hidden body.page-hour footer::after {
     opacity: 0 !important;
     transition: var(--vault-dip, opacity 100ms ease) !important;
@@ -14439,7 +14439,9 @@ body.page-hour .report-issue {
    come to rest at every text size, and follows the fields it replaces:
    clear through the continuation links, full around the report link, and
    thinning under the footer. Browsers without scroll timelines keep the
-   scrolling epilogue field and plain margins. */
+   scrolling epilogue field and plain margins. The layers are main's, not
+   the hour's: .office-hour's own pseudo-elements draw a first-class day's
+   frame, and sharing them left this layer 0px wide and the frame gone. */
 @keyframes apse-vault-in {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -14447,8 +14449,8 @@ body.page-hour .report-issue {
 
 @media (min-width: 1680px) {
   @supports (animation-timeline: scroll()) {
-    body.page-hour .office-hour::before,
-    body.page-hour .office-hour::after {
+    body.page-hour main::before,
+    body.page-hour main::after {
       content: "";
       position: fixed;
       inset: 0;
@@ -14482,7 +14484,7 @@ body.page-hour .report-issue {
       display: none;
     }
 
-    body.page-hour .office-hour::before {
+    body.page-hour main::before {
       /* Set from the seam, following the scrolling fields it replaces:
          full from the seam up through the epilogue's bottom padding and
          gone above the hour navigation; below the seam the footer's fade,
@@ -14492,7 +14494,7 @@ body.page-hour .report-issue {
       animation-range: calc(100% - 9rem) 100%;
     }
 
-    body.page-hour .office-hour::after {
+    body.page-hour main::after {
       -webkit-mask-image: var(--apse-vault), linear-gradient(to right, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6) calc(50% - 31rem), transparent calc(50% - 26.5rem), transparent calc(50% + 26.5rem), rgba(0, 0, 0, 0.6) calc(50% + 31rem), rgba(0, 0, 0, 0.6)), var(--apse-leaf);
       mask-image: var(--apse-vault), linear-gradient(to right, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6) calc(50% - 31rem), transparent calc(50% - 26.5rem), transparent calc(50% + 26.5rem), rgba(0, 0, 0, 0.6) calc(50% + 31rem), rgba(0, 0, 0, 0.6)), var(--apse-leaf);
       animation-range: 0 50vh;
@@ -14944,8 +14946,8 @@ body.page-home::before {
   }
 
   body:is(.page-home, .page-hour)::before,
-  body.page-hour .office-hour::before,
-  body.page-hour .office-hour::after,
+  body.page-hour main::before,
+  body.page-hour main::after,
   html::before {
     content: none;
   }
