@@ -14,8 +14,8 @@ pub use corpus::typography::typeset;
 
 use crate::escape::html_escape_string;
 use presentation::gloss::{
-    ANTIPHON_GLOSS, CHAPTER_GLOSS, Gloss, GlossRun, INVITATORY_GLOSS, ORDO_COMMEMORATION_GLOSS, POSTURE_GLOSS, PSALM_NUMBER_GLOSS,
-    gloss_runs, great_antiphon_gloss, heading_gloss,
+    ANTIPHON_GLOSS, Gloss, GlossRun, INVITATORY_GLOSS, ORDO_COMMEMORATION_GLOSS, POSTURE_GLOSS, PSALM_NUMBER_GLOSS, gloss_runs,
+    great_antiphon_gloss, heading_gloss,
 };
 
 fn quiet_gloss_attrs(gloss: &Gloss) -> String {
@@ -317,10 +317,8 @@ fn render_office_element(elem: &OfficeElement, doxology: Option<&OfficeElement>)
             }
         }
         ElementType::Chapter => {
-            sb.push_str(&format!(
-                "<div class=\"chapter\"><h2 class=\"section-heading\"><span{}>Chapter</span></h2>",
-                quiet_gloss_attrs(&CHAPTER_GLOSS)
-            ));
+            sb.push_str("<div class=\"chapter\">");
+            sb.push_str(&render_section_heading(elem.chapter_heading()));
             if !elem.label.is_empty() {
                 sb.push_str("<p class=\"chapter-ref\">");
                 sb.push_str(&esc_text(&elem.label));

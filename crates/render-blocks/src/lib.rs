@@ -595,7 +595,7 @@ fn push_element(out: &mut Vec<Block>, elem: &OfficeElement, doxology: Option<&Of
             }
         }
         ElementType::Chapter => {
-            out.push(section_heading("Chapter"));
+            out.push(section_heading(elem.chapter_heading()));
             if !elem.label.is_empty() {
                 out.push(Block::new(BlockKind::ChapterRef, text_runs(&elem.label)));
             }

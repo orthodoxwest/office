@@ -87,6 +87,12 @@ pub const PSALM_NUMBER_GLOSS: Gloss = Gloss::plain(
 pub const CHAPTER_GLOSS: Gloss =
     Gloss::plain("Chapter", "Chapter", "A brief Scripture reading (capitulum) appointed for this hour, usually a single verse.");
 
+pub const SHORT_LESSON_GLOSS: Gloss = Gloss::plain(
+    "Short Lesson",
+    "Short Lesson",
+    "A brief Scripture reading that opens Compline, calling to watchfulness before the night.",
+);
+
 pub const PRECES_GLOSS: Gloss =
     Gloss::plain("Preces", "Preces", "Ferial prayers: extra versicles and responses said kneeling on penitential weekdays.");
 
@@ -166,6 +172,7 @@ pub const HOLY_GOSPEL_GLOSS: Gloss = Gloss::plain(
 pub fn heading_gloss(label: &str) -> Option<&'static Gloss> {
     match label.trim() {
         "Chapter" => Some(&CHAPTER_GLOSS),
+        "Short Lesson" => Some(&SHORT_LESSON_GLOSS),
         "Preces" => Some(&PRECES_GLOSS),
         "Suffrage" | "Suffrage of All Saints" => Some(&SUFFRAGE_GLOSS),
         "Collect" => Some(&COLLECT_GLOSS),
@@ -753,6 +760,7 @@ mod tests {
         // The labels as data/office writes them, so a renamed section is caught here.
         for (file, label) in [
             ("lauds.txt", "Chapter"),
+            ("compline.txt", "Short Lesson"),
             ("prime.txt", "Preces"),
             ("compline.txt", "Preces"),
             ("prime.txt", "Collect"),
@@ -771,7 +779,8 @@ mod tests {
         ] {
             let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/office").join(file);
             let text = std::fs::read_to_string(&path).unwrap();
-            if label != "Chapter" {
+            // A chapter's heading comes from its element, not a section label.
+            if label != "Chapter" && label != "Short Lesson" {
                 assert!(text.lines().any(|l| l.trim() == format!("Label = {label}")), "{file} has no {label}");
             }
             assert!(heading_gloss(label).is_some(), "{label}");

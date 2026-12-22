@@ -199,7 +199,7 @@ fn tex_element(elem: &OfficeElement, ant: &str, chant: Option<&Chant<'_>>) -> St
             }
         }
         ElementType::Chapter => {
-            b.push_str("\\sectionheading{Chapter}\n\n");
+            b.push_str(&format!("\\sectionheading{{{}}}\n\n", elem.chapter_heading()));
             if !elem.label.is_empty() {
                 b.push_str(&format!("{{\\centering\\scriptureref{{{}}}\\par}}\\nopagebreak\n", tex_line(&elem.label)));
             }
