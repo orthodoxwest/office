@@ -211,6 +211,12 @@ struct SiteNav {
     }
 }
 
+/// Where a header's beam ends in the window, kept out of the view's state so a scroll that moves
+/// it does not set the header again.
+final class HeaderFoot {
+    var y: CGFloat = 0
+}
+
 /// The header beam: the brand's roundel and "Daily Office" home, and the menu, or on a wide screen the links themselves.
 struct SiteHeader: View {
     var twilight: CrownRun? = nil
@@ -218,6 +224,7 @@ struct SiteHeader: View {
     @Environment(\.palette) private var p
     @Environment(\.metrics) private var m
     @Environment(\.wide) private var wide
+    @State private var foot = HeaderFoot()
 
     var body: some View {
         let nav = SiteNav(model)
@@ -243,9 +250,12 @@ struct SiteHeader: View {
                 .accessibilityLabel("Daily Office, home")
                 Spacer(minLength: m.px(8))
                 if wide {
-                    InlineNav(nav: nav)
+                    InlineNav(nav: nav, foot: foot)
                 } else {
-                    Button { model.toggle(.menu) } label: {
+                    Button {
+                        model.hang(from: foot.y)
+                        model.toggle(.menu)
+                    } label: {
                         HStack(spacing: 0) {
                             Text("MENU").type(Scale.menu).foregroundStyle(p.accent)
                             Caret(open: model.overlay == .menu, color: p.accent)
@@ -277,12 +287,19 @@ struct SiteHeader: View {
             }
             Rectangle().fill(p.oak.opacity(0.55)).frame(height: 4).accessibilityHidden(true)
         }
+        // The menu and Settings hang from the beam (RootView). Its place is handed on only while
+        // one is open, or as it opens, so a scroll never sets the page again.
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
+            foot.y = frame.maxY
+            if model.overlay != .none && abs(frame.minX) < 1 { model.hang(from: frame.maxY) }
+        }
     }
 }
 
 /// The desktop header's links (`.site-menu nav`), muted: the current one in ink over the lining's terracotta; Reminders and About quieter.
 private struct InlineNav: View {
     let nav: SiteNav
+    let foot: HeaderFoot
     @EnvironmentObject private var model: AppModel
     @Environment(\.palette) private var p
     @Environment(\.metrics) private var m
@@ -294,7 +311,10 @@ private struct InlineNav: View {
             // Every page's header reaches About, an hour's too (#927).
             link(aboutPage.menu, nav.aboutCurrent, secondary: true, action: nav.onAbout)
             // Settings closes the links, quiet as Reminders; its panel holds the theme and text size.
-            Button { model.toggle(.settings) } label: {
+            Button {
+                model.hang(from: foot.y)
+                model.toggle(.settings)
+            } label: {
                 HStack(spacing: 0) {
                     Text("SETTINGS").type(.label(11.52, 0.04)).foregroundStyle(p.muted)
                     Caret(open: model.overlay == .settings, color: p.muted)
