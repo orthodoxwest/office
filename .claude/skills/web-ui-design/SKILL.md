@@ -44,7 +44,17 @@ or impose a redesign on an unrelated change.
   the sun and Vespers' and Compline's the moon. One mark per threshold.
 - Current controls use a gold underline (the header's current page takes the
   lining's terracotta); disclosure carets take their label's ink at 70%.
-  Keep Default / Nave / Apse labels and visible keyboard focus.
+  Keep Default / Nave / Apse labels and visible keyboard focus. Focus rings
+  are 2px and come in two inks, by what is focused: the chrome's links,
+  buttons, fields and summaries take the accent; what is painted or gilt
+  on the page (home's card, About's leaf, the glossed terms, the ordo's
+  marks, the hours' section headings) takes the gold, at least 3:1 on
+  plaster, tablet and today's wash. A new control takes its neighbours' ink.
+- Arrows by role: `‹ ›` for a compact step (the month grid's and the ordo's
+  year links), a way back (`‹ Ordo, December 2026`) and a way into a day
+  (`The day's hours ›`, `Open this day ›`); `← →` only for the worded
+  continuation at a page's foot (previous and next day, hour or month). The
+  glyph keeps a no-break space to its word, which a flex link would drop.
 - The starfield belongs to Apse home (on a phone, the apse sky inside the
   head instead: see the painted page below), the post-office epilogue, and, on
   screens 1680px and wider, the margins beside an hour's prayer, which run
@@ -335,8 +345,9 @@ or impose a redesign on an unrelated change.
   padding is returned by a negative margin; the footer's height feeds the
   wide hours' vault seam and must not change.
 - Notices (404 and other errors) are `page-notice`: the wall, the
-  headpiece, a title in the text's ink, the verse and its reference as red
-  work. Form controls are set by hand where the platform's would break the
+  headpiece, a title in the text's ink, the verse in ink as its matter and
+  its reference as red work in spaced small capitals (About's epigraph
+  cites its psalm so). Form controls are set by hand where the platform's would break the
   theme (the prayer form's radios, Reminders' checkboxes): a ruled box
   filled with oak inside a margin of ground, with `appearance: auto`
   restored under forced colours.
@@ -353,7 +364,9 @@ or impose a redesign on an unrelated change.
   (`.tabula-figures`: the surface thinned, a frame ruled twice with
   quatrefoil knops, one mask over one pseudo-element); today is a painted
   band (home's wash thinned, `--today-wash`, thinning toward the phone's
-  gutters, ruled in `--gold-line`, the number in gold), not a selected row.
+  gutters, ruled in `--gold-line`, the number and its "Today" note in
+  `--today-ink`, the gold darkened by day to hold small type on the wash),
+  not a selected row.
   No row keeps a line for "Today": on a phone it is said once at the right
   of today's second line, from 1000px it is a note in the left margin, and
   between them it keeps the reserved line under the number. The phone's

@@ -403,6 +403,11 @@
   --chant-initial: var(--ornament);
   --chant-mode: var(--rubric);
   --titulus: #93412c;
+  /* A page's section tituli (About's, Reminders', Privacy's): one size and
+     one tracking for the level. The feast page's and the ordo's larger
+     tituli are a second level on purpose. */
+  --section-titulus-size: 0.95rem;
+  --section-titulus-tracking: 0.14em;
   --kalendar-blue: #34507a;
   --moon-ink: var(--gold);
   /* A small tonal step separates the frontispiece from the plaster. */
@@ -743,10 +748,20 @@ summary:focus-visible {
   text-decoration: underline;
 }
 
-/* The current page is underlined in the lining's terracotta. */
+/* The current page is underlined in the lining's terracotta, drawn inside
+   the link's box so it takes no height: as a border it made the current
+   page's header 0.5-1px taller and stepped the beam between pages. Forced
+   colours drop the shadow, so there the link is underlined instead. */
 .site-menu nav a.active {
   color: var(--text);
-  border-bottom: 1.5px solid var(--lining);
+  box-shadow: inset 0 -1.5px 0 var(--lining);
+}
+@media (forced-colors: active) {
+  .site-menu nav a.active {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
 }
 
 /* Habit setup, not an hour — quieter than Lauds…Compline / Ordo. */
@@ -1184,6 +1199,16 @@ summary:focus-visible {
       0 0.45rem 1rem rgba(36, 28, 23, 0.09);
   }
 
+  /* Up to the larger phones the panel would fall a few pixels short of the
+     left gutter, which reads as a slip rather than a drop-down: there it
+     runs gutter to gutter. */
+  @media (max-width: 420px) {
+    .site-menu-panel {
+      left: max(var(--page-gutter), env(safe-area-inset-left));
+      width: auto;
+    }
+  }
+
   .site-menu:not([open]) > .site-menu-panel {
     display: none;
   }
@@ -1208,8 +1233,6 @@ summary:focus-visible {
      cell reads as a settings panel. */
   .site-menu nav a.active {
     background-color: transparent;
-    border-bottom: none;
-    box-shadow: inset 0 -1.5px 0 var(--lining);
   }
 
   /* Preferences close the menu, below a rule. */
@@ -4259,6 +4282,14 @@ body.season-passiontide .hour-end-mark::after {
   font-size: 0.7rem;
 }
 .calendar-title .ornament-sprig { height: 0.75rem; }
+/* Beside the year links the ordo's head is set flush left, as its month
+   headings and the Tabula are: centring each line inside a block sized to
+   the title left the subtitle a few pixels in from the title's edge. A
+   phone stacks the head and centres it (below). */
+@media (min-width: 701px) {
+  .page-calendar .calendar-title { text-align: start; }
+  .page-calendar .calendar-title .ornament-headpiece { margin-inline: 0; }
+}
 .calendar-subtitle {
   margin: 0.3rem 0 0;
   color: var(--muted);
@@ -4559,9 +4590,17 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
   display: block !important;
   visibility: hidden;
 }
+/* Focus moving up the ordo is scrolled clear of the pinned month heading
+   (WCAG 2.4.11): the page keeps the heading's height and a little air as
+   scroll padding. The anchors below take that padding back out of their own
+   margins, so a month or a day asked for rests where it did. */
+html:has(.month-table) {
+  --month-pin: calc(var(--touch-target) + 1rem);
+  scroll-padding-top: var(--month-pin);
+}
 .month {
   margin-bottom: 1.5rem;
-  scroll-margin-top: 1rem;
+  scroll-margin-top: calc(1rem - var(--month-pin, 0px));
 }
 .month h2 {
   position: sticky;
@@ -4834,7 +4873,7 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
    neighbours (--day-row: one plain row; the phone's cards are taller). The
    apps bring the day before under the heading (OrdoScreen.swift, .kt). */
 .month-table { --day-row: 2.5rem; }
-.month-table tr.day { scroll-margin-top: calc(3.5rem + var(--day-row)); }
+.month-table tr.day { scroll-margin-top: calc(3.5rem + var(--day-row) - var(--month-pin, 0px)); }
 .month-table tr.day > td:first-child { position: relative; }
 .month-table tr.day > td:first-child::before {
   content: "";
@@ -4955,9 +4994,11 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
     inset 0 -1px 0 var(--gold-line);
 }
 
+/* Today's number in the gold's darker ink, which holds small type on the
+   wash (the gold itself is 3.5:1 there); by night it is the gold. */
 .month-table .is-today .day-num a,
 .is-today .day-mobile-num {
-  color: var(--gold);
+  color: var(--today-ink);
 }
 
 /* The marker occupies an existing line in the date column. It never adds
@@ -4977,7 +5018,7 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
 .is-today .day-mobile-date::after { visibility: visible; }
 :where(.calendar:not(.target-released)) .month-table tr:target > td { border-bottom-color: var(--gold-line); }
 .day-mobile-head { display: none; }
-.day-feast-name { color: var(--text); }
+.day-feast-name { color: var(--text); text-wrap: pretty; }
 .month-table th:nth-child(1), .month-table td.day-num { width: 2.8rem; }
 .month-table th:first-child,
 .month-table td.day-num {
@@ -5031,14 +5072,21 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
   outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
-/* A finger needs more than a § or a two-letter rank to tap for its name. */
+/* A finger needs more than a § or a two-letter rank to tap for its name:
+   each mark answers to a box at least 24px square about its centre
+   (WCAG 2.5.8), and the phone's marks are spaced so no two boxes overlap. */
 @media (pointer: coarse) {
   .month-table abbr::before,
   .find-rank::before {
     content: "";
     position: absolute;
-    inset: -0.7rem -0.35rem;
+    top: -0.7rem;
+    bottom: -0.7rem;
+    left: 50%;
+    width: max(100% + 0.7rem, 24px);
+    transform: translateX(-50%);
   }
+  .month-table .day-mobile-flags { gap: 0.95rem; }
 }
 .day-disclosures {
   display: flex;
@@ -5429,7 +5477,7 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
     top: 0.62rem;
     right: 100%;
     margin-right: 0.8rem;
-    color: var(--gold);
+    color: var(--today-ink);
     font-family: inherit;
     font-size: 0.85rem;
     font-variant-caps: all-small-caps;
@@ -5512,6 +5560,14 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
 .find-page .calendar-title { width: auto; }
 
 .find-count { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.find-hint { margin: 0; color: var(--muted); font-size: 0.95rem; text-wrap: pretty; }
+.find-hint a {
+  color: var(--accent);
+  text-decoration-color: var(--gold-line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+.find-hint a:hover { text-decoration-color: currentColor; }
 .find-feast { padding: 0.2rem 0 1.1rem; border-bottom: 1px solid var(--border); }
 .find-feast:last-child { border-bottom: 0; }
 .find-feast-head {
@@ -5521,7 +5577,7 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
   gap: 1rem;
 }
 .find-feast h2 { margin: 0; font-size: 1.35rem; font-weight: normal; line-height: 1.25; }
-.find-name { color: var(--text); text-decoration: none; }
+.find-name { color: var(--text); text-decoration: none; text-wrap: pretty; }
 .find-name:hover { text-decoration: underline; text-decoration-color: var(--gold-line); text-underline-offset: 0.18em; }
 .find-name.is-greater { color: var(--rubric); }
 .find-name.is-double { color: var(--kalendar-blue); }
@@ -5726,6 +5782,17 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
   line-height: 1.14;
   text-wrap: balance;
 }
+/* A trailing familiar name ("(All Souls' Day)") is set as home sets it: in
+   italic and kept whole, beside the name when both fit, else on its own
+   line under the balanced name. */
+.feast-head h1.has-alias {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.25em;
+}
+.feast-head h1 .feast-name { text-wrap: balance; }
+.feast-head h1 .feast-alias { white-space: nowrap; font-style: italic; }
 .feast-head.is-first h1 { font-size: 2.1rem; }
 .feast-head.is-plain h1 { color: var(--text); font-size: 1.7rem; }
 .feast-rank {
@@ -5738,6 +5805,13 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
   color: var(--muted);
   font-size: 0.98rem;
   font-style: italic;
+}
+/* The point leads the part after it, so a wrapped rank line never ends on
+   a point. */
+.feast-rank-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
 }
 .feast-point {
   flex: none;
@@ -5804,6 +5878,8 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
   font-size: 0.86rem;
   font-variant-caps: all-small-caps;
   letter-spacing: 0.15em;
+  text-align: center;
+  text-wrap: balance;
 }
 .feast-next-date {
   font-size: 1.3rem;
@@ -5828,9 +5904,10 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
   font-variant-caps: all-small-caps;
   letter-spacing: 0.15em;
   text-align: center;
+  text-wrap: balance;
 }
-.feast-everyone { font-size: 1.05rem; }
-.feast-standing-note { color: var(--muted); font-size: 0.92rem; line-height: 1.4; }
+.feast-everyone { font-size: 1.05rem; text-wrap: pretty; }
+.feast-standing-note { color: var(--muted); font-size: 0.92rem; line-height: 1.4; text-wrap: pretty; }
 .is-monastic .feast-next { margin-top: 0.3rem; padding-top: 0.7rem; border-top: 1px dotted var(--border); }
 .is-monastic .feast-next.is-ruled { border-top-color: transparent; }
 .feast-everyone a,
@@ -5855,6 +5932,7 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
   font-weight: normal;
   font-variant-caps: all-small-caps;
   letter-spacing: 0.15em;
+  text-wrap: balance;
 }
 .feast-section h2.is-ruled { border-bottom-color: transparent; }
 .feast-source { margin: 0.4rem 0 0.3rem; color: var(--muted); font-size: 0.9rem; font-style: italic; }
@@ -5964,9 +6042,17 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
   background: radial-gradient(ellipse 60% 90% at 30% 50%, var(--now-pool), transparent 75%);
 }
 
+/* Below the rail the page is one column, held to the prayer's measure
+   (about 70 characters a line) rather than the page's width. */
+@media (max-width: 759px) {
+  .feast-body { max-width: 32rem; width: 100%; justify-self: center; margin-inline: auto; }
+}
+
 /* From 760px the standing and the years are a rail beside the texts, so the
    prayer keeps its measure on a tablet; on a first-class feast one upright
-   course (the lining and its colour) runs between them. */
+   course (the lining and its colour) runs between them. The texts' column
+   never grows past 32rem (35rem at 960px, where the type grows with it);
+   the slack goes between it and the rail. */
 @media (min-width: 760px) {
   .page-feast main { max-width: 62rem; }
   .feast-head h1 { font-size: 2.3rem; }
@@ -5974,7 +6060,8 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
   .feast-head.is-plain h1 { font-size: 1.95rem; }
   .feast-body {
     position: relative;
-    grid-template-columns: minmax(0, 1fr) 17rem;
+    grid-template-columns: minmax(0, 32rem) 17rem;
+    justify-content: space-between;
     grid-template-areas: "texts standing" "texts years";
     grid-template-rows: auto 1fr;
     column-gap: 2.5rem;
@@ -9366,11 +9453,13 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   margin-bottom: 0.2rem;
 }
 
-/* A scripture reference is red work here as in the hours. */
+/* A scripture reference is red work here as in the hours, in spaced small
+   capitals as About's epigraph cites its psalm. */
 .not-found-ref {
   font-size: 0.85rem;
   color: var(--rubric);
-  letter-spacing: 0.04em;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.1em;
   margin-bottom: 2rem;
 }
 
@@ -9464,7 +9553,8 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   --h-halo-0: color-mix(in srgb, var(--ornament-hi) 36%, transparent);
   --h-halo-1: color-mix(in srgb, var(--ornament) 12%, transparent);
   --h-halo-2: transparent;
-  max-width: 38rem;
+  /* One column below the folio (840px), held to about 75 characters a line. */
+  max-width: 35rem;
   margin: 0 auto;
   line-height: 1.56;
 }
@@ -9582,6 +9672,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 
 .about .about-verse p {
   margin: 0;
+  text-wrap: balance;
   font-size: 1.1rem;
   font-style: italic;
   line-height: 1.4;
@@ -9630,16 +9721,24 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   padding-bottom: 0.38rem;
   border-bottom: 1px solid var(--about-rule-frame);
   color: var(--titulus);
-  font-size: 0.98rem;
+  font-size: var(--section-titulus-size);
   font-weight: normal;
   font-variant-caps: all-small-caps;
-  letter-spacing: 0.15em;
+  letter-spacing: var(--section-titulus-tracking);
   line-height: 1.3;
 }
 
 .about-section > h2.is-ruled {
   border-bottom-color: transparent;
 }
+
+/* By night About's panels (the verse's and the specimen's) lift the ground
+   under their red work, so the rubric is lifted as home's niche lifts it:
+   the night rubric is 4.4:1 on them, the lifted 5.5:1. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .about :is(.about-verse, .about-specimen) { --rubric: #e08585; }
+}
+:root[data-theme="dark"] .about :is(.about-verse, .about-specimen) { --rubric: #e08585; }
 
 /* ── Painted Horologium (Arc of the Day) ── */
 .about-horologium {
@@ -10049,6 +10148,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 
 .about-hour-soon {
   color: color-mix(in srgb, var(--accent) 50%, var(--muted));
+  white-space: nowrap;
   font-variant-caps: all-small-caps;
   letter-spacing: 0.12em;
 }
@@ -10820,12 +10920,14 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 }
 
 .privacy h2 {
-  margin: 1.6rem 0 0.35rem;
-  color: var(--accent);
-  font-size: 0.95rem;
+  margin: 1.6rem 0 0.6rem;
+  padding: 0 0 0.3rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--lining) 60%, transparent);
+  color: var(--titulus);
+  font-size: var(--section-titulus-size);
   font-weight: normal;
   font-variant-caps: all-small-caps;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--section-titulus-tracking);
 }
 
 .privacy p {
@@ -10846,8 +10948,10 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 
 /* An action is home's invitation, not a filled slab: a thin wash
    (`tablet.png`, `--tablet-wash`) inside the lining's rule with a finer one
-   inside it, its words in the lining (lifted by night). Reminders' "Subscribe
-   in calendar app"; the apps' "Turn on reminders". */
+   inside it, its words in the titulus by day, as home's "Pray" (the lining
+   is 3.9:1 on the wash), and in the lifted lining by night. Reminders'
+   "Subscribe in calendar app" and store buttons; the apps' "Turn on
+   reminders". */
 .reminder-subscribe {
   position: relative;
   isolation: isolate;
@@ -10857,7 +10961,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   outline-offset: -5px;
   padding: 0.6rem 1.1rem 0.64rem;
   background: none;
-  color: var(--lining-lifted, var(--lining));
+  color: var(--lining-lifted, var(--titulus));
   font-size: 1.12rem;
   letter-spacing: 0.012em;
 }
@@ -10901,9 +11005,9 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   padding: 0 0 0.3rem;
   border-bottom: 1px solid color-mix(in srgb, var(--lining) 60%, transparent);
   color: var(--titulus);
-  font-size: 0.82rem;
+  font-size: var(--section-titulus-size);
   font-variant-caps: all-small-caps;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--section-titulus-tracking);
 }
 
 /* The hours in home's three periods: each period's painted sun or moon over its
@@ -11125,10 +11229,15 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   cursor: pointer;
 }
 
+/* An unchosen hour's time is still read (it is where the eye goes to add the
+   hour), so it keeps the muted ink at full strength: the missing gold rule
+   and caret, and the muted ink against the chosen times' accent, mark it. */
 .reminder-hour-row input[type="time"]:disabled {
   background-size: 0 1px;
   color: var(--muted);
-  opacity: 0.55;
+  /* Safari fades a disabled field's figures on its own. */
+  -webkit-text-fill-color: currentColor;
+  opacity: 1;
   pointer-events: none;
   transition-duration: var(--tempo-tick-out);
   transition-timing-function: var(--tempo-tick-out-curve);
@@ -11267,13 +11376,18 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   text-align: center;
 }
 
+/* Its titulus is ruled flush left as the legends above it are; only the
+   actions under it are centred. */
 .reminder-result h2 {
   margin-bottom: 0.8rem;
+  padding: 0 0 0.3rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--lining) 60%, transparent);
   color: var(--titulus);
-  font-size: 0.82rem;
+  font-size: var(--section-titulus-size);
   font-variant-caps: all-small-caps;
   font-weight: normal;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--section-titulus-tracking);
+  text-align: start;
 }
 
 .reminder-result .reminder-address {
@@ -11478,11 +11592,6 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   text-underline-offset: 0.22em;
 }
 
-@media (max-width: 540px) {
-  .reminders h1 {
-    font-size: 1.6rem;
-  }
-}
 
 /* ===== Typographic polish =====
    Appended as one block so the rules that need to win on source order (the
@@ -13203,7 +13312,7 @@ body.page-hour::before {
   }
 }
 
-html:where(:has(> body:is(.page-home, .page-about, .page-calendar, .page-find, .page-feast, .page-reminders, .page-usage, .page-hour, .page-notice))) {
+html:where(:has(> body:is(.page-home, .page-about, .page-calendar, .page-find, .page-feast, .page-reminders, .page-privacy, .page-usage, .page-hour, .page-notice))) {
   background-color: var(--bg);
 }
 
@@ -13213,13 +13322,14 @@ body.page-calendar,
 body.page-find,
 body.page-feast,
 body.page-reminders,
+body.page-privacy,
 body.page-usage,
 body.page-hour,
 body.page-notice {
   background: transparent;
 }
 
-html:where(:has(> body:is(.page-home, .page-about, .page-calendar, .page-find, .page-feast, .page-reminders, .page-usage, .page-hour, .page-notice)))::before {
+html:where(:has(> body:is(.page-home, .page-about, .page-calendar, .page-find, .page-feast, .page-reminders, .page-privacy, .page-usage, .page-hour, .page-notice)))::before {
   content: "";
   position: fixed;
   inset: 0;
@@ -13227,7 +13337,7 @@ html:where(:has(> body:is(.page-home, .page-about, .page-calendar, .page-find, .
   pointer-events: none;
 }
 
-html:where(:has(> body:is(.page-home, .page-about, .page-calendar, .page-find, .page-feast, .page-reminders, .page-usage, .page-hour, .page-notice)))::before,
+html:where(:has(> body:is(.page-home, .page-about, .page-calendar, .page-find, .page-feast, .page-reminders, .page-privacy, .page-usage, .page-hour, .page-notice)))::before,
 .page-calendar .month h2 {
   background: var(--plaster-layers);
   background-blend-mode: normal, multiply, screen, color-dodge, darken, normal;

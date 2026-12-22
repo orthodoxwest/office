@@ -1,11 +1,13 @@
 {% extends "layout.html" %}{% block title %}{{ name }} — Daily Office{% endblock %}{% block description %}{{ name }}: {{ date }}, and how it is kept in the Benedictine Divine Office of the Antiochian Western Rite Vicariate in the years ahead.{% endblock %}{% block content %}{% from "macros.html" import feast_years %}
 <div class="calendar feast-page">
-  <a class="find-back" href="{{ back.href|url }}"><span aria-hidden="true">&lsaquo; </span>{{ back.label|typeset }}</a>
+  <a class="find-back" href="{{ back.href|url }}"><span aria-hidden="true">&lsaquo;&nbsp;</span>{{ back.label|typeset }}</a>
   <header class="feast-head is-{{ register }} day-color-{{ color }}" id="calendar-top">
     <span class="feast-crown" aria-hidden="true"></span>
-    <h1>{{ name|typeset }}</h1>
+    {#- A trailing familiar name is set apart as home sets it: in italic, kept whole. #}
+    {%- set na = name|alias_parts %}
+    {% if na[1] %}<h1 class="has-alias"><span class="feast-name">{{ na[0]|typeset }}</span> <span class="feast-alias">{{ na[1]|typeset }}</span></h1>{% else %}<h1>{{ name|typeset }}</h1>{% endif %}
     <p class="feast-titulus">{{ titulus }}</p>
-    <p class="feast-rank">{% set parts = subtitle|split(" · ")|list %}{% for part in parts %}{% if not loop.first %}<span class="feast-point" aria-hidden="true"></span><span class="sr-only">, </span>{% endif %}{% set rg = part|rank_gloss %}{% if rg %}<span class="gloss-quiet" data-gloss-title="{{ rg.title }}" data-gloss="{{ rg.note }}">{{ part|typeset }}</span>{% else %}<span>{{ part|typeset }}</span>{% endif %}{% endfor %}</p>
+    <p class="feast-rank">{% set parts = subtitle|split(" · ")|list %}{% for part in parts %}{% if not loop.first %}<span class="feast-rank-next"><span class="feast-point" aria-hidden="true"></span><span class="sr-only">, </span>{% endif %}{% set rg = part|rank_gloss %}{% if rg %}<span class="gloss-quiet" data-gloss-title="{{ rg.title }}" data-gloss="{{ rg.note }}">{{ part|typeset }}</span>{% else %}<span>{{ part|typeset }}</span>{% endif %}{% if not loop.first %}</span>{% endif %}{% endfor %}</p>
   </header>
   <div class="feast-body{% if not texts %} no-texts{% endif %}">
     {% if monastic_note or next %}

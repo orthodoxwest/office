@@ -162,7 +162,8 @@ class FeastScreenshotTest {
     @Test
     fun wayBackNamesWhereTheReaderCameFrom() {
         assertEquals(core_words.backToday, feastBack(Page.Home(today), today))
-        assertEquals("February 27", feastBack(Page.Home(LocalDate.of(2027, 2, 27)), today))
+        assertEquals("February 27, 2027", feastBack(Page.Home(LocalDate.of(2027, 2, 27)), today))
+        assertEquals("February 27", feastBack(Page.Home(LocalDate.of(2026, 2, 27)), today))
         assertEquals("Ordo, February 2026", feastBack(Page.Ordo(2026, 2, 27), today))
         assertEquals("Ordo, March 2026", feastBack(Page.Ordo(2026, 3), today))
         assertEquals(null, feastBack(Page.Find("raphael"), today))

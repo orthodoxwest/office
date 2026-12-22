@@ -883,7 +883,7 @@ private fun DayRow(d: OrdoDayView, isToday: Boolean, allDetails: Boolean, turnin
             // The rail's room, as tall as it stands at rest.
             Spacer(Modifier.width(3.dp).height((1.6 + 37.6).dp))
             Column(Modifier.width(59.dp).tap(label = spoken, action = "open the day", source = held) { onDay(date) }, horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("${d.date.day}", style = Type.body.copy(fontSize = 21.6.sp, lineHeight = 23.76.sp, color = if (isToday) p.gold else p.accent, fontFeatureSettings = "lnum"))
+                Text("${d.date.day}", style = Type.body.copy(fontSize = 21.6.sp, lineHeight = 23.76.sp, color = if (isToday) p.todayInk() else p.accent, fontFeatureSettings = "lnum"))
                 Text(d.weekday.uppercase(), style = Type.label(12f, 0.06f).copy(color = p.muted, lineHeight = 16.8.sp))
             }
             Column(Modifier.weight(1f)) {
@@ -1087,7 +1087,7 @@ private fun DayTableRow(
                     .padding(start = 10.4.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Text("${d.date.day}", style = Type.body.copy(fontSize = 19.2.sp, lineHeight = 23.sp, color = if (isToday) p.gold else p.accent, fontFeatureSettings = "lnum"))
+                Text("${d.date.day}", style = Type.body.copy(fontSize = 19.2.sp, lineHeight = 23.sp, color = if (isToday) p.todayInk() else p.accent, fontFeatureSettings = "lnum"))
                 if (isToday && !margin) Text("Today", style = Type.small.copy(fontSize = 11.2.sp, lineHeight = 15.7.sp, color = p.accent))
             }
             Text(d.weekday, Modifier.width(WeekCol).fillMaxHeight().then(rowTap).padding(horizontal = 7.2.dp, vertical = 3.dp).clearAndSetSemantics {}, style = Type.small.copy(fontSize = 12.8.sp, color = p.muted))
@@ -1275,11 +1275,14 @@ private fun SmallDisclosure(label: String, open: Boolean, onToggle: () -> Unit) 
 }
 
 /**
- * "Today", in small caps and the gold of today's number, darkened by day (the web's
- * `--today-ink`): the gold reads 3.9:1 on limewash, too light for type this small.
+ * Today's number and note: the gold, darkened by day (the web's `--today-ink`), since the gold
+ * reads 3.5:1 on today's wash, too light for type this small.
  */
+private fun Palette.todayInk(): Color = if (dark) gold else Color(0xFF76561A)
+
+/** "Today", in small caps and the ink of today's number. */
 private val TodayNote: TextStyle
-    @Composable get() = Type.label(13.12f, 0.1f).copy(color = LocalPalette.current.let { if (it.dark) it.gold else Color(0xFF76561A) }, fontFeatureSettings = ALL_SMALL_CAPS)
+    @Composable get() = Type.label(13.12f, 0.1f).copy(color = LocalPalette.current.todayInk(), fontFeatureSettings = ALL_SMALL_CAPS)
 
 /** Notes for abbreviations and headings on the Ordo (`presentation::gloss`). */
 private val ORDO_GLOSSES by lazy { ordoDetailGlosses() }

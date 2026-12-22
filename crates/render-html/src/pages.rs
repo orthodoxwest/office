@@ -113,6 +113,9 @@ impl Pages {
                 ("everyone_keeps", w.everyone_keeps),
                 ("monastic_heading", w.monastic_heading),
                 ("todays_hours", w.todays_hours),
+                ("find_hint_none", w.find_hint_none),
+                ("find_hint_start", w.find_hint_start),
+                ("browse_ordo", w.browse_ordo),
             ]),
         );
         env.add_function("nav_link", |base: String, date: String| nav_link(&base, &date));
@@ -179,6 +182,12 @@ impl Pages {
         env.add_filter("day_name_gloss", |s: String| presentation::gloss::day_name_gloss(&s).map(gloss_value));
         env.add_filter("penitential_gloss", |s: String| presentation::gloss::penitential_gloss(&s).map(gloss_value));
         env.add_filter("rank_gloss", |s: String| presentation::gloss::rank_gloss(&s).map(gloss_value));
+        // A name parted from the familiar name the ordo gives after it: [name, alias], the alias
+        // empty when it has none (presentation::split_alias), as home sets its feast.
+        env.add_filter("alias_parts", |s: String| {
+            let (name, alias) = presentation::split_alias(&s);
+            vec![name.to_string(), alias.to_string()]
+        });
         env.add_filter("feast_text_gloss", |s: String| presentation::gloss::feast_text_gloss(&s).map(gloss_value));
         Ok(Pages { env })
     }

@@ -940,7 +940,9 @@ final class PlaceTests: XCTestCase {
         XCTAssertEqual(model.feastBack(model.path[1].id), "Ordo, February 2026")
         model.open(.home(CivilDate(year: 2027, month: 2, day: 27)))
         model.open(.feast("st-raphael-of-brooklyn"))
-        XCTAssertEqual(model.feastBack(model.path[3].id), "February 27")
+        // "February 27", with its year when that is not this year's.
+        XCTAssertEqual(model.feastBack(model.path[3].id), feastBackToDay(date: CivilDate(year: 2027, month: 2, day: 27), today: model.today))
+        XCTAssertTrue(model.feastBack(model.path[3].id)?.hasPrefix("February 27") ?? false)
         model.back(from: model.path[1].id)
         XCTAssertEqual(model.path.count, 4, "only the page in front goes back")
         model.back(from: model.path[3].id)

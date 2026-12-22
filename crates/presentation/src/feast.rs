@@ -472,6 +472,12 @@ pub struct FeastWords {
     pub todays_hours: &'static str,
     /// The way back to today's page, from a feast reached there.
     pub back_today: &'static str,
+    /// The search's next step when nothing is found, before [`FeastWords::browse_ordo`].
+    pub find_hint_none: &'static str,
+    /// The search's next step before a search (or one too short to make), likewise.
+    pub find_hint_start: &'static str,
+    /// The link to the ordo that ends either hint.
+    pub browse_ordo: &'static str,
 }
 
 pub const FEAST_WORDS: FeastWords = FeastWords {
@@ -486,6 +492,9 @@ pub const FEAST_WORDS: FeastWords = FeastWords {
     monastic_heading: "Monastics & Oblates only",
     todays_hours: "Today’s hours",
     back_today: "Today",
+    find_hint_none: "Try part of the name, or",
+    find_hint_start: "Search by any part of a feast’s or saint’s name, or",
+    browse_ordo: "browse the ordo",
 };
 
 /// The status a year's row leads with.
@@ -523,13 +532,15 @@ pub fn is_usual(e: &FeastEntry, k: &Keeping) -> bool {
     }
 }
 
-/// The line under the status: why it is kept so, or empty.
+/// The line under the status: why it is kept so, or empty. A note that stands as a line of its
+/// own begins with a capital ("A feria holds the day", "The parish keeps a feria"); "from April
+/// 25" continues the status before it ("Transferred from April 25").
 pub fn keeping_note(k: &Keeping) -> String {
     match k {
         Keeping::Kept => String::new(),
         Keeping::Transferred { from } => format!("from {}", month_day(*from)),
         Keeping::Commemorated { holder } => format!("{} holds the day", capitalized(&in_sentence(holder))),
-        Keeping::Monastic { parish } => format!("the parish keeps {}", in_sentence(parish)),
+        Keeping::Monastic { parish } => format!("The parish keeps {}", in_sentence(parish)),
         Keeping::NotKept { holder } if holder.is_empty() => String::new(),
         Keeping::NotKept { holder } => format!("{} holds the day", capitalized(&in_sentence(holder))),
     }
@@ -597,9 +608,22 @@ pub fn feast_register(e: &FeastEntry) -> &'static str {
     }
 }
 
-/// The feast page's way back to the day it was opened from: "Today", or "November 10".
+/// The feast page's way back to the day it was opened from: "Today", "November 10", or
+/// "February 27, 2027" when the day is not in this year.
 pub fn back_to_day(d: Date, today: Date) -> String {
-    if d == today { FEAST_WORDS.back_today.to_string() } else { month_day(d) }
+    if d == today { FEAST_WORDS.back_today.to_string() } else { day_this_year(d, today) }
+}
+
+/// The feast page's way back to the hour it was opened from: "Lauds" for today's,
+/// "Lauds, November 10" for another day's, with the year when it is not this one.
+pub fn back_to_hour(hour: &str, d: Date, today: Date) -> String {
+    let hour = crate::title_case(hour);
+    if d == today { hour } else { format!("{hour}, {}", day_this_year(d, today)) }
+}
+
+/// "November 10", or "February 27, 2027" when `d` is not in `today`'s year.
+fn day_this_year(d: Date, today: Date) -> String {
+    if d.year() == today.year() { month_day(d) } else { format!("{}, {}", month_day(d), crate::format_year(d.year())) }
 }
 
 /// The feast page's way back to the ordo's month it was opened from: "Ordo, November 2026".
@@ -683,7 +707,7 @@ pub fn is_entry(entry: &FeastEntry, id: &str, name: &str) -> bool {
 /// The feast page's note for a monastic observance.
 pub fn monastic_note(e: &FeastEntry) -> String {
     let office = e.monastic.as_ref().map(|m| m.office.as_str()).unwrap_or_default();
-    let mut note = "The ordo keeps this observance for monastics and oblates only. Parishes keep the day's own office, and that is what this app's hours show.".to_string();
+    let mut note = "Parishes keep the day's own office, and that is what this app's hours show.".to_string();
     if !office.is_empty() {
         note.push_str(&format!(" Its office: {office}."));
     }
@@ -691,8 +715,13 @@ pub fn monastic_note(e: &FeastEntry) -> String {
 }
 
 /// The feast page's pointer from a monastic observance to the feast everyone keeps.
+/// A fixed date's "on March 21." is kept whole, so the line never ends on "on" or parts the
+/// month from its day.
 pub fn kept_by_all_note(e: &FeastEntry) -> String {
-    format!("on {}.", feast_date(e))
+    match e.fixed {
+        Some(_) => format!("on\u{a0}{}.", feast_date(e).replace(' ', "\u{a0}")),
+        None => format!("on {}.", feast_date(e)),
+    }
 }
 
 /// The feast page's heading over the next date it is kept, by how it is kept then, and whether
@@ -703,8 +732,9 @@ pub fn next_label(k: &Keeping, today: bool) -> &'static str {
         (Keeping::Kept | Keeping::Transferred { .. }, true) => "Kept today",
         (Keeping::Commemorated { .. }, false) => "Next commemorated",
         (Keeping::Commemorated { .. }, true) => "Commemorated today",
-        (Keeping::Monastic { .. }, false) => "Next kept by monastics and oblates",
-        (Keeping::Monastic { .. }, true) => "Kept today by monastics and oblates",
+        // The standing's own heading says it is for monastics and oblates only.
+        (Keeping::Monastic { .. }, false) => "Next kept",
+        (Keeping::Monastic { .. }, true) => "Kept today",
         (Keeping::NotKept { .. }, _) => "",
     }
 }
@@ -715,17 +745,20 @@ pub fn next_keeping(years: &[YearKeeping], today: Date) -> Option<&YearKeeping> 
     years.iter().filter(|y| !matches!(y.keeping, Keeping::NotKept { .. })).find(|y| y.date.is_some_and(|d| d >= today))
 }
 
-/// The feast page's line over its texts: whether they are the feast's own (`proper`) or from a
-/// Common, and the day they are said as shown, `kept` or commemorated.
+/// The feast page's line over its texts: the Common they are from or partly borrow from, if any
+/// (the titulus over them already calls them the feast's proper), and the day they are said as
+/// shown, `kept` or commemorated.
 pub fn texts_source(proper: bool, common: Option<Category>, said: Date, kept: bool) -> String {
     let common_name = common.map(common_name).unwrap_or_default();
+    // The titulus over the texts already says they are the feast's proper, so only a Common
+    // they borrow from is named.
     let source = match (proper, common_name.is_empty()) {
-        (true, false) => format!("Proper to the feast; texts marked Common are from the {common_name}."),
-        (false, false) => format!("From the {common_name}."),
-        _ => "Proper to the feast.".to_string(),
+        (true, false) => format!("Texts marked Common are from the {common_name}. "),
+        (false, false) => format!("From the {common_name}. "),
+        _ => String::new(),
     };
     let how = if kept { "As said" } else { "As said in its commemoration" };
-    format!("{source} {how} on {}.", crate::long_date(said))
+    format!("{source}{how} on {}.", crate::long_date(said))
 }
 
 /// How many years the feast page lists; [`YEARS_HEADING`] names it.
@@ -763,7 +796,11 @@ pub(crate) mod tests {
     fn the_feast_pages_words_for_its_head_and_its_ways_back() {
         let today = Date::new(2026, 11, 10);
         assert_eq!(back_to_day(today, today), "Today");
-        assert_eq!(back_to_day(Date::new(2027, 2, 27), today), "February 27");
+        assert_eq!(back_to_day(Date::new(2026, 2, 27), today), "February 27");
+        assert_eq!(back_to_day(Date::new(2027, 2, 27), today), "February 27, 2027");
+        assert_eq!(back_to_hour("lauds", today, today), "Lauds");
+        assert_eq!(back_to_hour("lauds", Date::new(2026, 11, 9), today), "Lauds, November 9");
+        assert_eq!(back_to_hour("vespers", Date::new(2027, 2, 27), today), "Vespers, February 27, 2027");
         assert_eq!(back_to_ordo(today), "Ordo, November 2026");
         assert_eq!(back_to_ordo_year(2026), "2026 Ordo");
         assert_eq!(next_label(&Keeping::Kept, false), "Next kept");
@@ -797,10 +834,10 @@ pub(crate) mod tests {
         assert_eq!(keeping_note(&Keeping::Commemorated { holder: "Quinquagesima Sunday".into() }), "Quinquagesima Sunday holds the day");
         assert_eq!(keeping_note(&Keeping::Commemorated { holder: "Easter feria".into() }), "An Easter feria holds the day");
         assert_eq!(keeping_note(&Keeping::NotKept { holder: "Feria".into() }), "A feria holds the day");
-        assert_eq!(keeping_note(&Keeping::Monastic { parish: "Feria".into() }), "the parish keeps a feria");
+        assert_eq!(keeping_note(&Keeping::Monastic { parish: "Feria".into() }), "The parish keeps a feria");
         assert_eq!(
             keeping_note(&Keeping::Monastic { parish: "III Sunday after Pentecost".into() }),
-            "the parish keeps the III Sunday after Pentecost"
+            "The parish keeps the III Sunday after Pentecost"
         );
         assert_eq!(keeping_note(&Keeping::Kept), "");
         assert_eq!(row_date(Date::new(2027, 2, 27)), "Sat, Feb 27");
@@ -809,8 +846,12 @@ pub(crate) mod tests {
             "From the Common of a Confessor and Bishop. As said on Saturday, February 27, 2027."
         );
         assert_eq!(
+            texts_source(true, Some(Category::Martyr), Date::new(2027, 1, 20), true),
+            "Texts marked Common are from the Common of One Martyr. As said on Wednesday, January 20, 2027."
+        );
+        assert_eq!(
             texts_source(true, None, Date::new(2027, 1, 4), false),
-            "Proper to the feast. As said in its commemoration on Monday, January 4, 2027."
+            "As said in its commemoration on Monday, January 4, 2027."
         );
     }
 

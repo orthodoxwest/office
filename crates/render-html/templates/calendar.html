@@ -205,7 +205,7 @@
             <details class="day-office-details">
               <summary>Office details</summary>
               {# The row's tap opens these in place; this leads on to the day. #}
-              <a class="day-office-open" href="{{ home_link(d.date_slug)|url }}">{{ open_this_day }}<span aria-hidden="true"> ›</span></a>
+              <a class="day-office-open" href="{{ home_link(d.date_slug)|url }}">{{ open_this_day }}<span aria-hidden="true">&nbsp;›</span></a>
               <dl class="day-office-digest">
               {% if d.commemorations %}
               <div class="day-office-hour">
