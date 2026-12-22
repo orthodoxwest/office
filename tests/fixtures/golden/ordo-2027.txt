@@ -51,7 +51,7 @@ JANUARY
   5  Tue     The Vigil of the Epiphany                  [sd]  w
            St Telesphorus of Rome, Bishop & Martyr (com)
            Matins  III Lessons · Invit. "Unto us Christ is born" · Hymn Christe, Redemptor Omnium
-           Lauds   w · Ben. While all things were in quiet silence · No Preces · No Suff.
+           Lauds   w · Ben. While all things · No Preces · No Suff.
                Com. St Telesphorus of Rome, Bishop & Martyr ("He that hateth his life")
            Hours   No Preces
            Vespers w · I fol. (Epiphany of Our Lord) · Mag. The wise men · No Suff.
@@ -201,16 +201,16 @@ JANUARY
            Hours   No Preces
            Vespers g · II prec. · Mag. Lord, if thou wilt · No Suff.
                Com. Conversion of St Paul ("Go forth, Ananias")
-               Com. St Peter ("Thou art the shepherd of the sheep, O chief…")
+               Com. St Peter ("Thou art the shepherd of the sheep")
                Com. St Timothy, Bishop & Martyr ("Whosoever will come after me")
  25  Mon     Conversion of St Paul                      [gd]  w
            St Peter (com)
            Matins  XII Lessons · Te Deum · Invit. "For the conversion of the Doctor of the Gentiles" · Hymn Doctor egregie Paule
            Lauds   w · Ben. Ye which have followed me · No Preces · No Suff.
-               Com. St Peter ("Thou art the shepherd of the sheep, O chief…")
+               Com. St Peter ("Thou art the shepherd of the sheep")
            Hours   No Preces
            Vespers w · II prec. · Mag. O holy Apostle Paul · No Suff.
-               Com. St Peter ("Thou art the shepherd of the sheep, O chief…")
+               Com. St Peter ("Thou art the shepherd of the sheep")
                Com. St Polycarp of Smyrna, Bishop & Martyr ("This is a Martyr")
  26  Tue     Feria                                            g
            St Polycarp of Smyrna, Bishop & Martyr (com)
@@ -601,7 +601,7 @@ MARCH
            Lauds   w · Ben. Benedict · No Preces · No Suff.
                Com. Monday after Lent I ("Come, ye blessed")
            Hours   No Preces
-           Vespers w · II prec. · Mag. To-day holy Benedict · No Suff.
+           Vespers w · II prec. · Mag. To-day · No Suff.
                Com. Monday after Lent I ("That which ye have done")
  23  Tue  L§ Tuesday after Lent I                       [f2]  v
            Matins  III Lessons · Invit. "It shall not be lost labour that ye haste…" · Hymn Ex more docti
@@ -881,7 +881,7 @@ MAY
            Matins  XII Lessons · Te Deum · Invit. "The Lord is risen indeed" · Hymn Rex sempiterne
            Lauds   w · Ben. Jesus stood · No Preces · No Suff.
            Hours   No Preces
-           Vespers w · II prec. · Mag. Behold My Hands · No Suff.
+           Vespers w · II prec. · Mag. Behold my hands · No Suff.
   5  Wed     Wednesday in Easter Week                   [sd]  w
            Matins  III Lessons · Invit. "The Lord is risen indeed" · Hymn Rex sempiterne
            Lauds   w · Ben. Cast the net · No Preces · No Suff.
@@ -2469,7 +2469,7 @@ DECEMBER
   5  Sun  L  II Sunday of Advent                        [2cl] v
            St Sabbas of Judæa, Abbot (com)
            Matins  XII Lessons · Te Deum · Invit. "The Lord, the King that is to come" · Hymn Verbum supernum
-           Lauds   v · Ben. Now when John · No Preces · No Suff.
+           Lauds   v · Ben. Now when John had heard · No Preces · No Suff.
                Com. St Sabbas of Judæa, Abbot ("Well done, good and faithful servant")
            Hours   Preces
            Vespers v · II prec. · Mag. Art thou he · No Suff.
@@ -2637,7 +2637,7 @@ DECEMBER
            Lauds   w · Ben. This is the same John · No Preces · No Suff.
                Com. Day III within the Nativity Octave ("Glory")
            Hours   No Preces
-           Vespers w · II prec. · Mag. There went this saying abroad · No Suff.
+           Vespers w · II prec. · Mag. There went · No Suff.
                Com. The Holy Innocents, Martyrs ("These are they")
                Com. Day III within the Nativity Octave ("To-day")
  28  Tue     The Holy Innocents, Martyrs                [2cl] r
