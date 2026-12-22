@@ -4103,28 +4103,6 @@ body.season-passiontide .hour-end-mark::after {
   }
 }
 
-.offline-page {
-  text-align: center;
-  padding: 3rem 0 4rem;
-}
-
-.offline-page h1 {
-  font-size: 2rem;
-  font-weight: normal;
-  color: var(--accent);
-  margin-bottom: 1rem;
-}
-
-.offline-page p {
-  color: var(--muted);
-  max-width: 32rem;
-  margin: 0 auto 0.85rem;
-}
-
-.offline-actions {
-  margin-top: 1.5rem;
-}
-
 /* ── Calendar page ── */
 
 /* Only the long calendar must keep its first face to hold a scroll

@@ -339,11 +339,30 @@ impl Server {
             chrome: Chrome { page: "notice".into(), nav_date: self.nav_date_now(req), noindex: true, ..Chrome::default() },
             title: title.to_string(),
             message: message.to_string(),
+            home_label: String::new(),
         };
         match self.pages.error_page(&data) {
             Ok(body) => html(status, body),
             // Preserve the response status if the error page itself cannot render.
             Err(_) => html(status, String::new()),
+        }
+    }
+
+    /// The page the service worker shows for a page it has not saved while the reader has no
+    /// connection (sw.js `offlineResponse`): saved with the shell, so it wears the reader's theme
+    /// and menu. Undated, since the copy outlives the day it was saved.
+    fn offline_page(&self) -> Response<Body> {
+        let data = ErrorData {
+            chrome: Chrome { page: "notice".into(), noindex: true, ..Chrome::default() },
+            title: "You’re offline".into(),
+            message: "This page hasn’t been saved on this device. The hours of the next two weeks, and the pages \
+                      you’ve opened lately, are here without a connection."
+                .into(),
+            home_label: "Go to today’s hours".into(),
+        };
+        match self.pages.error_page(&data) {
+            Ok(body) => html(StatusCode::OK, body),
+            Err(e) => render_failed(&e),
         }
     }
 
@@ -432,6 +451,7 @@ impl Server {
         }
         let parts: Vec<&str> = path.split('/').collect();
         match parts.as_slice() {
+            ["offline"] => self.offline_page(),
             [hour] => self.hour(req, hour, ""),
             [hour, date] => self.hour(req, hour, date),
             _ => self.not_found_page(req),

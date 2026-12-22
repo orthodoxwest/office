@@ -920,6 +920,8 @@ pub struct ErrorData {
     pub chrome: Chrome,
     pub title: String,
     pub message: String,
+    /// The way back's words; empty for "Return to the Daily Office".
+    pub home_label: String,
 }
 
 /// A feast's keeping in one year, as a row leading to that day.
