@@ -645,7 +645,8 @@ pub const HOUR_FAILED: &str = "This hour could not be put together.";
 pub const FEAST_MISSING: &str = "No feast or saint by that name";
 
 /// What an hour's header names on the muted line after the date, where the season stands, on
-/// the evening whose Vespers already keeps the morrow ([`gloss::FIRST_VESPERS_GLOSS`]).
+/// the evening whose Vespers (and the Compline after it) already keeps the morrow
+/// ([`gloss::FIRST_VESPERS_GLOSS`]).
 pub const FIRST_VESPERS: &str = "First Vespers";
 
 /// An hour's header under its title: the muted line after the date, and the day's name under it.
@@ -662,10 +663,12 @@ pub struct HourHeading {
     pub feast: String,
 }
 
-/// The header of `hour`, composed for `day`; `first_vespers` when the hour is Vespers and the
-/// evening is the First Vespers of the morrow's feast or Sunday (`VespersDesignation::first_vespers_of`).
+/// The header of `hour`, composed for `day`; `first_vespers` when the evening is the First
+/// Vespers of the morrow's feast or Sunday (`VespersDesignation::first_vespers_of`). Vespers and
+/// the Compline that follows it on that evening both keep the morrow, so both say so.
 pub fn hour_heading(hour: &OfficeHour, day: &CalendarDay, first_vespers: bool) -> HourHeading {
-    let first_vespers = first_vespers && hour.hour.eq_ignore_ascii_case("vespers") && !hour.feast.is_empty();
+    let evening = hour.hour.eq_ignore_ascii_case("vespers") || hour.hour.eq_ignore_ascii_case("compline");
+    let first_vespers = first_vespers && evening && !hour.feast.is_empty();
     HourHeading {
         season: if first_vespers { FIRST_VESPERS.into() } else { season_label(season_str(hour)) },
         feast: if hour.feast.is_empty() { day_name(day) } else { hour.feast.clone() },

@@ -1280,7 +1280,13 @@ mod tests {
         assert!(eve.contains(r#"data-gloss-title="First Vespers""#) && eve.contains(">First Vespers</span>"), "{eve}");
         assert!(!eve.contains("Christmastide"), "{eve}");
         assert!(meta("/vespers/2027-03-20").contains(">First Vespers</span>"));
-        for path in ["/compline/2026-12-24", "/vespers/2026-12-25", "/lauds/2026-12-24"] {
+        // Compline on that evening keeps the morrow too, and says so.
+        for path in ["/compline/2026-12-24", "/compline/2026-12-19"] {
+            let night = meta(path);
+            assert!(night.contains(">First Vespers</span>"), "{night}");
+            assert!(!night.contains("Christmastide") && !night.contains(">Advent<"), "{night}");
+        }
+        for path in ["/compline/2026-12-23", "/vespers/2026-12-25", "/compline/2026-12-25", "/lauds/2026-12-24"] {
             assert!(!meta(path).contains("First Vespers"), "{path}");
         }
         assert!(meta("/sext/2026-12-22").contains("Tuesday after Advent IV"));

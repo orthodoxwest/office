@@ -1925,7 +1925,8 @@ pub struct HourView {
     /// The season in lower case ("pentecost"), empty when none.
     pub season: String,
     /// The season as the hour header names it ("Lent", "Eastertide"), or "First Vespers" on an
-    /// evening whose Vespers keeps the morrow (`presentation::hour_heading`), glossed by
+    /// evening whose Vespers keeps the morrow, at its Vespers and Compline
+    /// (`presentation::hour_heading`), glossed by
     /// `season_gloss` as a season is; empty after Pentecost.
     pub season_label: String,
     /// The ornament season: "quiet", "passiontide", "eastertide", or empty.

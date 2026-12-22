@@ -235,7 +235,7 @@ pub const ORDO_COMMEMORATION_GLOSS: Gloss = Gloss::plain(
 pub const FIRST_VESPERS_GLOSS: Gloss = Gloss::plain(
     "I Vespers",
     "First Vespers",
-    "Sundays and major feasts begin at Vespers the evening before. This evening’s Vespers already belongs to tomorrow.",
+    "Sundays and feasts begin at Vespers the evening before, so this evening’s Vespers and Compline already belong to tomorrow.",
 );
 
 pub const SECOND_VESPERS_GLOSS: Gloss =

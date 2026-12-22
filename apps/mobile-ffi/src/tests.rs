@@ -1062,3 +1062,15 @@ fn crown_clouds_are_repeatable_and_independent_of_direction() {
     assert!(rims.count() > 500);
     assert!(field.rgba[..field.width as usize * 4].as_chunks::<4>().0.iter().all(|p| p[3] == 0));
 }
+
+/// The apps' hour header says "First Vespers" where the web's does: at the eve's Vespers and the
+/// Compline after it, not the morrow's own evening.
+#[test]
+fn the_eves_vespers_and_compline_say_first_vespers() {
+    let core = OfficeCore::new().unwrap();
+    let label = |hour: &str, day: i32| core.compose(hour.into(), 2026, 12, day, "private".into(), false, false).unwrap().season_label;
+    assert_eq!(label("vespers", 24), "First Vespers");
+    assert_eq!(label("compline", 24), "First Vespers");
+    assert_eq!(label("compline", 25), "Christmastide");
+    assert_eq!(label("lauds", 24), "Advent");
+}
