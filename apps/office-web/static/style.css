@@ -5440,6 +5440,14 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
 .find-page .calendar-title { width: auto; }
 
 .find-count { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.find-hint { margin: 0; color: var(--muted); font-size: 0.95rem; text-wrap: pretty; }
+.find-hint a {
+  color: var(--accent);
+  text-decoration-color: var(--gold-line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+.find-hint a:hover { text-decoration-color: currentColor; }
 .find-feast { padding: 0.2rem 0 1.1rem; border-bottom: 1px solid var(--border); }
 .find-feast:last-child { border-bottom: 0; }
 .find-feast-head {
@@ -9212,11 +9220,13 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   margin-bottom: 0.2rem;
 }
 
-/* A scripture reference is red work here as in the hours. */
+/* A scripture reference is red work here as in the hours, in spaced small
+   capitals as About's epigraph cites its psalm. */
 .not-found-ref {
   font-size: 0.85rem;
   color: var(--rubric);
-  letter-spacing: 0.04em;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.1em;
   margin-bottom: 2rem;
 }
 

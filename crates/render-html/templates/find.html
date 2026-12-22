@@ -9,6 +9,8 @@
   </div>
   {{ feast_search(query, true) }}
   {% if count %}<p class="find-count" role="status">{{ count }}</p>{% endif %}
+  {#- With nothing to show, the next step: a shorter name, or the ordo itself. #}
+  {% if not results %}<p class="find-hint">{% if count %}{{ feast_words.find_hint_none }}{% else %}{{ feast_words.find_hint_start }}{% endif %} <a href="/calendar">{{ feast_words.browse_ordo }}</a>.</p>{% endif %}
   {% for r in results %}
   <article class="find-feast">
     <header class="find-feast-head">

@@ -472,6 +472,12 @@ pub struct FeastWords {
     pub todays_hours: &'static str,
     /// The way back to today's page, from a feast reached there.
     pub back_today: &'static str,
+    /// The search's next step when nothing is found, before [`FeastWords::browse_ordo`].
+    pub find_hint_none: &'static str,
+    /// The search's next step before a search (or one too short to make), likewise.
+    pub find_hint_start: &'static str,
+    /// The link to the ordo that ends either hint.
+    pub browse_ordo: &'static str,
 }
 
 pub const FEAST_WORDS: FeastWords = FeastWords {
@@ -486,6 +492,9 @@ pub const FEAST_WORDS: FeastWords = FeastWords {
     monastic_heading: "Monastics & Oblates only",
     todays_hours: "Today’s hours",
     back_today: "Today",
+    find_hint_none: "Try part of the name, or",
+    find_hint_start: "Search by any part of a feast’s or saint’s name, or",
+    browse_ordo: "browse the ordo",
 };
 
 /// The status a year's row leads with.

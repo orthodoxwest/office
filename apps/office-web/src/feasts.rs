@@ -279,6 +279,8 @@ mod tests {
         assert!(body.contains(" autofocus"));
         let none = page("/calendar/find?q=zzzzzz");
         assert!(none.contains("No feast or saint by that name"));
+        assert!(none.contains(r#"Try part of the name, or <a href="/calendar">browse the ordo</a>."#), "nothing found offers a next step");
+        assert!(page("/calendar/find").contains(r#"<a href="/calendar">browse the ordo</a>"#), "so does the empty search");
         assert!(page("/calendar/find?q=Candlemas").contains(r#"href="/feast/purification-bvm""#));
         assert_eq!(get("/calendar/find/extra").0, StatusCode::NOT_FOUND);
         let long = format!("/calendar/find?q={}", "a".repeat(5000));

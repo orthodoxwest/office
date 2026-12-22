@@ -314,8 +314,9 @@ or impose a redesign on an unrelated change.
   padding is returned by a negative margin; the footer's height feeds the
   wide hours' vault seam and must not change.
 - Notices (404 and other errors) are `page-notice`: the wall, the
-  headpiece, a title in the text's ink, the verse and its reference as red
-  work. Form controls are set by hand where the platform's would break the
+  headpiece, a title in the text's ink, the verse in ink as its matter and
+  its reference as red work in spaced small capitals (About's epigraph
+  cites its psalm so). Form controls are set by hand where the platform's would break the
   theme (the prayer form's radios, Reminders' checkboxes): a ruled box
   filled with oak inside a margin of ground, with `appearance: auto`
   restored under forced colours.

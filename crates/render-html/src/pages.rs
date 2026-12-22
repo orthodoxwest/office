@@ -113,6 +113,9 @@ impl Pages {
                 ("everyone_keeps", w.everyone_keeps),
                 ("monastic_heading", w.monastic_heading),
                 ("todays_hours", w.todays_hours),
+                ("find_hint_none", w.find_hint_none),
+                ("find_hint_start", w.find_hint_start),
+                ("browse_ordo", w.browse_ordo),
             ]),
         );
         env.add_function("nav_link", |base: String, date: String| nav_link(&base, &date));
