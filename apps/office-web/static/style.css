@@ -2819,7 +2819,7 @@ body.season-passiontide .hour-end-mark::after {
   line-height: 1.25;
 }
 
-.page-hour .hour-continuation-link > span:last-child {
+.page-hour .hour-continuation-link > .continuation-label + span {
   font-size: 1.06rem;
 }
 

@@ -36,7 +36,7 @@
         <h1 id="home-date-heading">
           {# The phone's link is a flex box for its touch target: the date
              is one item inside it, so its words keep their spaces. #}
-          <a class="home-date-link" href="{{ calendar_link|url }}" title="See this day in the ordo">{% set date_parts = date_str|split(", ", 1)|list %}{% if date_parts|length == 2 %}<span><span class="home-date-weekday">{{ date_parts[0] }}<span class="home-date-comma">,</span></span> <span class="home-date-rest">{{ date_parts[1] }}</span></span>{% else %}{{ date_str }}{% endif %}</a>
+          <a class="home-date-link" href="{{ calendar_link|url }}" title="See this day in the ordo">{% set date_parts = date_str|split(", ", 1)|list %}{% if date_parts|length == 2 %}<span aria-hidden="true"><span class="home-date-weekday">{{ date_parts[0] }}<span class="home-date-comma">,</span></span> <span class="home-date-rest">{{ date_parts[1] }}</span></span><span class="sr-only">{{ date_str }}</span>{% else %}{{ date_str }}{% endif %}</a>
         </h1>
         {# A familiar name the ordo gives in parentheses ("(Corpus Christi)")
            is set apart from the name, so it is kept whole and, when the two
