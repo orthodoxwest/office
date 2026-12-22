@@ -9,9 +9,9 @@ use liturgy::{
     posture_cues_at, split_words,
 };
 
+use corpus::typography::keep_together;
 pub(crate) use corpus::typography::soften_drop_cap_opening;
 pub use corpus::typography::typeset;
-use corpus::typography::keep_together;
 
 use crate::escape::html_escape_string;
 use presentation::gloss::{
@@ -145,7 +145,11 @@ pub fn render_section_heading_with_id(label: &str, bare: bool, id: Option<&str>)
         );
     }
     if let Some(gloss) = heading_gloss(label) {
-        return format!("<h2 class=\"section-heading{bare}\"{id_attr}><span{}>{}</span></h2>", quiet_gloss_attrs(gloss), esc_text(&keep_together(label)));
+        return format!(
+            "<h2 class=\"section-heading{bare}\"{id_attr}><span{}>{}</span></h2>",
+            quiet_gloss_attrs(gloss),
+            esc_text(&keep_together(label))
+        );
     }
     format!("<h2 class=\"section-heading{bare}\"{id_attr}>{}</h2>", esc_text(&keep_together(label)))
 }
