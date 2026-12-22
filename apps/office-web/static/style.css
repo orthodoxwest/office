@@ -8813,6 +8813,15 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   color: var(--titulus-now, var(--titulus));
 }
 
+/* In forced colours the pool and the titulus ink are gone, and with them
+   the only sign of the hour that is now: it is underlined instead. */
+@media (forced-colors: active) {
+  .page-home .home-hour-link.is-current .home-hour-link-name {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.22em;
+  }
+}
+
 .page-home .home-hour-link-state {
   margin-left: 0;
 }
