@@ -276,8 +276,14 @@ or impose a redesign on an unrelated change.
   fixed margin and the body's padding (6.375rem); `fit` the niche's height
   at 1 on its heaviest day of the year plus the footer's zoomed margin, and
   `air` the zoomed space above it. Figures (`--card-w`, fit, air, least,
-  share): landscape 37.5, 47.25, 1.6rem, 0.96, 0.62; its list 37.5, 61; upright
-  34.5, 48.75, 2.4rem, 0.9, 0.8; its list 34.5, 62.5. Each rule is marked
+  share): landscape 37.5, 49.40625, 1.6rem, 0.96, 0.62; its list 37.5,
+  64.75; upright 34.5, 50.90625, 2.4rem, 0.9, 0.8; its list 34.5, 66.25.
+  Where a screen is too short for the hours at the least (a laptop's
+  browser window, 1366×657), the least eases down to fit them, to no less
+  than 0.62: `--niche-floor`, from `--niche-hours`, the niche's height at 1
+  from main's top to the hours' closing rule on its heaviest day (44.125,
+  60.125, 47.1875 and 62.375rem), in the height under the header less
+  1rem. Each rule is marked
   `NicheFigures.<name>`, and Android's `TokensTest` holds style.css,
   `Niche.kt` and `Niche.swift` to the same figures and `--reveal-*` colours.
   Where the heaviest day fits, a lighter day is centred in the same room

@@ -250,7 +250,8 @@ class TokensTest {
 
     /**
      * The niche's zoom figures are the web's: each `NicheFigures.<name>` rule in style.css, the
-     * Kotlin figures and Niche.swift's, and the unzoomed header and colophon round them.
+     * Kotlin figures and Niche.swift's, the unzoomed header and colophon round them, and the floor
+     * the least eases down to where the hours would stand under the fold.
      */
     @Test
     fun nicheFigures() {
@@ -262,14 +263,14 @@ class TokensTest {
             "short" to NicheFigures.Short,
         )
         fun number(block: String, token: String) = (value(block, token) ?: error("--$token missing")).trim().removeSuffix("rem").toFloat()
-        val swiftFigures = Regex("static let (\\w+) = NicheFigures\\(card: ([0-9.]+), fit: ([0-9.]+), air: ([0-9.]+), least: ([0-9.]+), share: ([0-9.]+)\\)")
+        val swiftFigures = Regex("static let (\\w+) = NicheFigures\\(card: ([0-9.]+), fit: ([0-9.]+), hours: ([0-9.]+), air: ([0-9.]+), least: ([0-9.]+), share: ([0-9.]+)\\)")
             .findAll(swift).associate { m -> m.groupValues[1] to m.groupValues.drop(2).map { it.toFloat() } }
         assertEquals(kotlin.keys, swiftFigures.keys)
         for ((name, f) in kotlin) {
             val at = css.indexOf("/* NicheFigures.$name */").also { assertTrue("no NicheFigures.$name rule", it >= 0) }
             val block = css.substring(at, css.indexOf("}", at))
-            val web = listOf(number(block, "card-w"), number(block, "niche-fit"), number(block, "niche-air"), number(block, "niche-least"), number(block, "niche-share"))
-            val app = listOf(f.card, f.fit, f.air, f.least, f.share)
+            val web = listOf(number(block, "card-w"), number(block, "niche-fit"), number(block, "niche-hours"), number(block, "niche-air"), number(block, "niche-least"), number(block, "niche-share"))
+            val app = listOf(f.card, f.fit, f.hours, f.air, f.least, f.share)
             assertEquals("NicheFigures.$name", web, app)
             assertEquals("Niche.swift's $name", web, swiftFigures[name])
         }
@@ -278,6 +279,10 @@ class TokensTest {
         assertEquals(NicheFigures.BELOW, number(main, "niche-below"))
         assertTrue(swift.contains("static let above: CGFloat = ${NicheFigures.ABOVE}"))
         assertTrue(swift.contains("static let below: CGFloat = ${NicheFigures.BELOW}"))
+        // The least eases down to the same floor, leaving the same room under the hours.
+        assertTrue(css.contains("max(${NicheFigures.FLOOR}, tan(atan2(100svh - var(--niche-above) - ${NicheFigures.HOURS_MARGIN.toInt()}rem, var(--niche-hours))))"))
+        assertTrue(swift.contains("static let floor: CGFloat = ${NicheFigures.FLOOR}"))
+        assertTrue(swift.contains("static let hoursMargin: CGFloat = ${NicheFigures.HOURS_MARGIN.toInt()}"))
         // The list on a screen on its side, and the short screen, from the same heights.
         assertTrue(css.contains("(min-width: 701px) and (min-height: ${NicheFigures.LIST_LANDSCAPE.toInt()}px)"))
         assertTrue(css.contains("(min-width: 701px) and (max-height: ${NicheFigures.SHORT.toInt()}px)"))

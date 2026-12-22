@@ -13248,11 +13248,11 @@ html:where(:has(> body.page-hour))::before {
      niche's height at 1 on its heaviest day with the footer's zoomed margin
      (--niche-fit), and the air above it (--niche-air). No more than
      --niche-share of the screen's width, and up to 1.5 on a large monitor.
-     It never falls under --niche-least: a laptop keeps a generous niche, its
-     hours above the fold, and on a day too heavy for the screen the
-     colophon waits under the fold (--niche-fits is 0 when the heaviest day
-     does not fit, and main then stands a screen tall) rather than being cut
-     through by it. One formula, which the apps share (Niche.kt's and
+     It never falls under --niche-least where the hours stand above the fold
+     at it: a laptop keeps a generous niche, and on a day too heavy for the
+     screen the colophon waits under the fold (--niche-fits is 0 when the
+     heaviest day does not fit, and main then stands a screen tall) rather
+     than being cut through by it. One formula, which the apps share (Niche.kt's and
      Niche.swift's nicheZoom); each layout gives its own figures, which
      TokensTest holds the apps to. */
   .page-home main {
@@ -13261,12 +13261,19 @@ html:where(:has(> body.page-hour))::before {
     /* NicheFigures.landscape */
     --card-w: 37.5rem;
     --niche-fit: 49.40625rem;
+    --niche-hours: 44.125rem;
     --niche-air: 1.6rem;
     --niche-least: 0.96;
     --niche-share: 0.62;
     --niche-raw: tan(atan2(100svh - var(--niche-above) - var(--niche-below), var(--niche-fit) + var(--niche-air)));
-    --niche-zoom: clamp(var(--niche-least), min(var(--niche-raw), tan(atan2(var(--niche-share) * 100vw, var(--card-w)))), 1.5);
-    --niche-fits: clamp(0, (var(--niche-raw) - var(--niche-least)) * 1000 + 1, 1);
+    /* The least eases down, to no less than 0.62, where the screen is too
+       short for the hours at it (a laptop's browser window): the niche's
+       height at 1 from main's top to the hours' closing rule on its
+       heaviest day (--niche-hours) then stands in the height under the
+       header, less 1rem. */
+    --niche-floor: min(var(--niche-least), max(0.62, tan(atan2(100svh - var(--niche-above) - 1rem, var(--niche-hours)))));
+    --niche-zoom: clamp(var(--niche-floor), min(var(--niche-raw), tan(atan2(var(--niche-share) * 100vw, var(--card-w)))), 1.5);
+    --niche-fits: clamp(0, (var(--niche-raw) - var(--niche-floor)) * 1000 + 1, 1);
     min-height: calc((1 - var(--niche-fits)) * (100svh - var(--niche-above)));
     max-width: none;
     padding-top: 0;
@@ -13644,6 +13651,7 @@ html:where(:has(> body.page-hour))::before {
     /* NicheFigures.landscapeList */
     --card-w: 37.5rem;
     --niche-fit: 64.75rem;
+    --niche-hours: 60.125rem;
     --niche-air: 1.6rem;
     --niche-least: 0.96;
     --niche-share: 0.62;
@@ -13774,6 +13782,7 @@ html:where(:has(> body.page-hour))::before {
     /* NicheFigures.upright */
     --card-w: 34.5rem;
     --niche-fit: 50.90625rem;
+    --niche-hours: 47.1875rem;
     --niche-air: 2.4rem;
     --niche-least: 0.9;
     --niche-share: 0.8;
@@ -13795,6 +13804,7 @@ html:where(:has(> body.page-hour))::before {
     /* NicheFigures.uprightList */
     --card-w: 34.5rem;
     --niche-fit: 66.25rem;
+    --niche-hours: 62.375rem;
     --niche-air: 2.4rem;
     --niche-least: 0.9;
     --niche-share: 0.8;
@@ -13818,6 +13828,7 @@ html:where(:has(> body.page-hour))::before {
     /* NicheFigures.short */
     --card-w: 37.5rem;
     --niche-fit: 35.25rem;
+    --niche-hours: 35.25rem;
     --niche-air: 0.5rem;
     --niche-least: 0.5;
     --niche-share: 0.62;
