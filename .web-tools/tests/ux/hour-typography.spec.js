@@ -89,6 +89,15 @@ test("an hour at the browser's 200% text stays on a phone's screen", async ({ pa
     .map((el) => el.getBoundingClientRect()).filter((r) => r.width).map((r) => r.right)))).toBeLessThanOrEqual(375.5);
 });
 
+// Away from today the header says "Go to today" once, above the picker.
+test("the open picker does not repeat the header's Go to today", async ({ page }) => {
+  await openDatedPage(page, "/sext/2026-12-25");
+  await expect(page.locator(".not-today-link")).toBeVisible();
+  await page.locator("button.hour-meta-date").click();
+  await expect(page.locator(".date-picker")).toBeVisible();
+  await expect(page.locator(".day-nav .today-link")).toBeHidden();
+});
+
 // On a first-class day the frame narrows the measure: each disclosure under
 // the title keeps one line, its caret beside its words, and where the two do
 // not fit side by side they stand one above the other.

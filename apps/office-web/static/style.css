@@ -2290,6 +2290,12 @@ html[data-newcomer] .home-season {
   text-transform: uppercase;
 }
 
+/* An hour's header already offers "Go to today" above the picker whenever
+   the page is not today's, so the picker's row does not say it twice. */
+.hour-header:has(> .not-today-notice:not([hidden])) .day-nav .today-link {
+  display: none;
+}
+
 /* The hand-set date picker (app.js). It replaces the native field, whose
    popup is the platform's, with a month set like the ordo's: lining figures
    in a square grid of thumb-sized days, Sundays in rubric, the page's day
