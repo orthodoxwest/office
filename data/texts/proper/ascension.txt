@@ -22,7 +22,7 @@ Exalt ye * the King of kings, and sing a hymn unto God, alleluia.
 
 [psalm-antiphon-5]
 # SOURCE: draft archdiocesan Lauds book, p. 293 (The Ascension of Our Lord)
-While they beheld, * he was taken up, and a cloud received him out of their sight, alleluia.
+While they beheld * he was taken up, and a cloud received him out of their sight, alleluia.
 
 [benedictus-antiphon]
 # SOURCE: draft archdiocesan Lauds book, p. 297 (The Ascension of Our Lord)

@@ -49,13 +49,13 @@ R. Thanks be to God.
 [chapter-sext]
 # SOURCE: monastic diurnal, p. 226 (Epiphany, At Sext)
 !Isa. 60:4
-Lift up thine eyes round about, and see: all they gather themselves together, they come to thee: * thy sons shall come from far, and thy daughters shall be nursed at thy side.
+Lift up thine eyes round about, and see: all they gather themselves together, they come to thee: † thy sons shall come from far, * and thy daughters shall be nursed at thy side.
 R. Thanks be to God.
 
 [chapter-none]
 # SOURCE: monastic diurnal, p. 226 (Epiphany, At None)
 !Isa. 60:6
-All they from Sheba shall come: * they shall bring gold and incense; and they shall shew forth the praises of the Lord.
+All they from Sheba shall come: † they shall bring gold and incense; * and they shall shew forth the praises of the Lord.
 R. Thanks be to God.
 
 [hymn-lauds]
@@ -100,15 +100,15 @@ Who gives the crown that lasts for aye.
 To greet his birth the wise men went,
 Led by the star before them sent;
 Called on by light, towards Light they pressed,
-And by their gifts they God confessed.
+And by their gifts their God confessed.
 
 In holy Jordan's purest wave
 The heavenly Lamb vouchsafed to lave;
 That he, to whom was sin unknown,
 Might cleanse his people from their own.
 
-New miracle of power divine!
-The water reddens into wine:
+New miracle of power divine,
+The water reddens into wine;
 He spake the word, and poured the wave
 In other streams than nature gave.
 

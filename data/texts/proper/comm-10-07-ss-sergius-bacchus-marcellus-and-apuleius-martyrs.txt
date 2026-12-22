@@ -30,7 +30,7 @@
 #
 [commemoration-collect]
 # SOURCE: diurnal p. 621
-May the blessed deeds of thy holy Martyrs Sergius, Bacchus, Marcellus, and Apuleius plead for us, O Lord: and make us ever fervent in thy love.
+May the blessed deeds of thy holy Martyrs Sergius, Bacchus, Marcellus, and Apuleius plead for us, O Lord; and make us ever fervent in thy love.
 
 # [collect]
 # Collect of this feast (used when it is celebrated, or as commemoration fallback).

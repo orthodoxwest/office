@@ -12,7 +12,7 @@
 #
 [collect]
 # SOURCE: diurnal p. 459
-Almighty God, mercifully look upon our infirmity: and because we are oppressed by the burden of our own deeds, may the glorious intercessions of thy blessed Martyrs Fabian and Sebastian defend us.
+Almighty God, mercifully look upon our infirmity: and because we are oppressed by the burden of our own deeds, may the glorious intercession of thy blessed Martyrs Fabian and Sebastian defend us.
 
 # [benedictus-antiphon]
 # Antiphon on the Benedictus at Lauds.

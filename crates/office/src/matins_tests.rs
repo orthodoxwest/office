@@ -1229,7 +1229,7 @@ fn seasonal_invitatories_and_hymns_follow_breviary_routing() {
 fn common_hymn_endings_follow_the_breviary() {
     let hymn = |y, m, d| kinds(&compose(Date::new(y, m, d), PrayerForm::Private).unwrap(), ElementType::Hymn)[0].clone();
     const VIRGIN_BORN: &str = "O Jesu, Virgin-born, to thee;";
-    const ASCENDING: &str = "Ascending o'er the stars today;";
+    const ASCENDING: &str = "Ascending o'er the stars to-day;";
 
     let stephen = hymn(2026, 12, 26);
     assert_eq!(stephen.source_ref, "ordinary/matins/hymn-common-martyr");

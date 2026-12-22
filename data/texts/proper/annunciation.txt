@@ -3,11 +3,11 @@
 
 [psalm-antiphon-1]
 # SOURCE: draft archdiocesan Lauds book, p. 432 (Annunciation; out of Paschaltide)
-The Angel Gabriel was sent * to Mary, a Virgin espoused to Joseph.
+The Angel * Gabriel was sent to Mary, a Virgin espoused to Joseph.
 
 [psalm-antiphon-1-easter]
 # SOURCE: monastic diurnal, p. 502 (Annunciation, At Lauds), with the one Alleluia of p. 6* §3, written ", alleluia."
-The Angel Gabriel was sent * to Mary, a Virgin espoused to Joseph, alleluia.
+The Angel * Gabriel was sent to Mary, a Virgin espoused to Joseph, alleluia.
 
 [psalm-antiphon-2]
 # SOURCE: draft archdiocesan Lauds book, p. 433 (Annunciation; out of Paschaltide)

@@ -383,7 +383,7 @@ Be thou ready * to save us all the days of our life, O Lord.
 
 [psalm-antiphon-5-tuesday]
 # SOURCE: Copy of OCP Ferial Lauds.pdf, p. 28 (Tuesday)
-All ye angels of his, * O praise the Lord of heaven.
+All ye Angels of his, * O praise the Lord of heaven.
 
 [psalm-antiphon-1-wednesday]
 # SOURCE: draft archdiocesan Lauds book, p. 179 (Wednesday)
@@ -407,7 +407,7 @@ O all ye heavens, * praise ye the Lord.
 
 [psalm-antiphon-1-thursday]
 # SOURCE: Copy of OCP Ferial Lauds.pdf, p. 56 (Thursday)
-Against thee only * have I sinned, O Lord: have mercy upon me.
+Against thee only * have I sinned, O Lord; have mercy upon me.
 
 [psalm-antiphon-2-thursday]
 # SOURCE: Copy of OCP Ferial Lauds.pdf, p. 57 (Thursday)
@@ -415,7 +415,7 @@ Let my prayer * O Lord, enter into thy presence.
 
 [psalm-antiphon-3-thursday]
 # SOURCE: Copy of OCP Ferial Lauds.pdf, p. 58 (Thursday)
-O Lord * thou hast been our refuge.
+O Lord, * thou hast been our refuge.
 
 [psalm-antiphon-4-thursday]
 # SOURCE: Copy of OCP Ferial Lauds.pdf, p. 60 (Thursday)
@@ -439,7 +439,7 @@ It is a good thing * to give thanks unto the Lord.
 
 [psalm-antiphon-4-friday]
 # SOURCE: Copy of OCP Ferial Lauds.pdf, p. 79 (Friday)
-O Lord * I have heard thy speech, and was afraid.
+O Lord, * I have heard thy speech, and was afraid.
 
 [psalm-antiphon-5-friday]
 # SOURCE: Copy of OCP Ferial Lauds.pdf, p. 82 (Friday)
@@ -499,11 +499,11 @@ Extol * the everlasting King in all your doings, alleluia.
 
 [festal-canticle-antiphon-wednesday]
 # SOURCE: Monastic Diurnal pp. 58–59
-O Lord, thou art great and glorious, wonderful in strength and invincible.
+O Lord, thou art great * and glorious, wonderful in strength and invincible.
 
 [festal-canticle-antiphon-wednesday-easter]
 # SOURCE: Monastic Diurnal pp. 58–59 (P.T. addition)
-O Lord, thou art great and glorious, wonderful in strength and invincible, alleluia.
+O Lord, thou art great * and glorious, wonderful in strength and invincible, alleluia.
 
 [festal-canticle-antiphon-thursday]
 # SOURCE: Monastic Diurnal pp. 65

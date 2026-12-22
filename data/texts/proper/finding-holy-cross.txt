@@ -3,7 +3,7 @@
 
 [psalm-antiphon-1]
 # SOURCE: draft archdiocesan Lauds/Vespers books, pp. 453, 375 (Finding of the Holy Cross)
-O mighty work of mercy! * death then died, when life died upon the Tree, alleluia.
+O mighty * work of mercy! death then died, when life died upon the Tree, alleluia.
 
 [psalm-antiphon-2]
 # SOURCE: draft archdiocesan Lauds/Vespers books, pp. 453, 376 (Finding of the Holy Cross)
@@ -11,7 +11,7 @@ Save us, * O Christ our Saviour, by the virtue of the Cross: thou who savedst Pe
 
 [psalm-antiphon-3]
 # SOURCE: draft archdiocesan Lauds/Vespers books, pp. 454, 377 (Finding of the Holy Cross)
-Behold the Cross of the Lord; * flee away, ye adversaries: the Lion of the tribe of Judah, the Root of David hath prevailed, alleluia.
+Behold the Cross of the Lord; * flee away, ye adversaries: the Lion of the tribe of Judah, the Root of David, hath prevailed, alleluia.
 
 [psalm-antiphon-4]
 # SOURCE: draft archdiocesan Lauds book, p. 455 (Finding of the Holy Cross)
@@ -19,7 +19,7 @@ But as for us, * it behoveth us to glory in the Cross of our Lord Jesus Christ, 
 
 [psalm-antiphon-5]
 # SOURCE: draft archdiocesan Lauds book, p. 457 (Finding of the Holy Cross)
-By the sign of the Cross, * deliver us from our enemies, O our God, alleluia.
+By the sign * of the Cross, deliver us from our enemies, O our God, alleluia.
 
 [vespers-psalmody]
 @use ordinary/vespers/festal-psalmody
@@ -30,7 +30,7 @@ Thou alone * excellest in stature all the cedars of Lebanon: for on thee the Lif
 
 [magnificat-antiphon]
 # SOURCE: draft archdiocesan Vespers book, II Vespers of the Finding of the Holy Cross
-He the holy Cross endured, * burst the gates of hell in twain: begirt with might and majesty, on Easter morn he rose again, alleluia.
+He the holy Cross endured, * Burst the gates of hell in twain: Begirt with might and majesty, On Easter morn he rose again, alleluia.
 
 [magnificat-antiphon-first]
 # SOURCE: draft archdiocesan Vespers book, p. 381 (I Vespers, Finding of the Holy Cross)
@@ -56,7 +56,7 @@ R. When the Lord shall come to judgment, alleluia.
 
 [collect]
 # SOURCE: draft archdiocesan Lauds/Vespers books, pp. 462, 383 (Finding of the Holy Cross)
-O God, who in the glorious Finding of thy saving Cross didst renew the wonders of thy Passion: grant, that by the ransom brought us by the Tree of Life, we may obtain election unto Life eternal.
+O God, who in the glorious Finding of thy saving Cross didst renew the wonders of thy Passion: grant, that by the ransom brought us by the Tree of Life, we may obtain election unto life eternal.
 
 [chapter-lauds]
 @use proper/exaltation-holy-cross/chapter-lauds

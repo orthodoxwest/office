@@ -11,7 +11,7 @@ Grant, O Lord, unto thy faithful people: that they may enter upon the venerable 
 
 [collect-vespers]
 # SOURCE: draft archdiocesan Vespers book, pp. 131–132 (Ash Wednesday)
-Look favourably, O Lord, on those who bow themselves before thy Majesty; that they who have been refreshed with the divine Gift may ever be sustained by thy heavenly aid.
+Look favourably, O Lord, on those who bow themselves before thy Majesty: that they who have been refreshed with the divine Gift may ever be sustained by thy heavenly aid.
 
 [hymn-lauds]
 # Diurnal p. 243: "all is said as in the Psalter throughout the Year" (Wednesday at Lauds, pp. 59-60).
@@ -19,12 +19,12 @@ Look favourably, O Lord, on those who bow themselves before thy Majesty; that th
 
 [short-responsory-lauds]
 # SOURCE: draft archdiocesan Lauds book, p. 185; Copy of OCP Ferial Lauds.pdf
-R. Heal my soul * for I have sinned against thee.
-R. Heal my soul * for I have sinned against thee.
-V. I said: Lord, be merciful unto me.
+R. Heal my soul, * for I have sinned against thee.
+R. Heal my soul, * for I have sinned against thee.
+V. I said, Lord be merciful unto me.
 R. For I have sinned against thee.
 Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. Heal my soul * for I have sinned against thee.
+R. Heal my soul, * for I have sinned against thee.
 
 [versicle-lauds]
 # SOURCE: draft archdiocesan Lauds book, p. 187 (Ash Wednesday)

@@ -1,14 +1,14 @@
 [psalm-antiphon-lauds]
 # SOURCE: draft archdiocesan Lauds book, p. 320 (Sunday within the Octave of Corpus Christi)
-Wisdom hath builded her house, * she hath mingled her wine, and furnished her table, alleluia.
+Wisdom * hath builded her house, she hath mingled her wine, and furnished her table, alleluia.
 
 [psalm-antiphon-1-lauds]
 # SOURCE: draft archdiocesan Lauds book, p. 320 (Sunday within the Octave of Corpus Christi)
-Wisdom hath builded her house, * she hath mingled her wine, and furnished her table, alleluia.
+Wisdom * hath builded her house, she hath mingled her wine, and furnished her table, alleluia.
 
 [psalm-antiphon-2-lauds]
 # SOURCE: Monastic Diurnal.pdf, p. 415, 418
-Thou feddest * thine people with angels' food, and didst send them bread from heaven, alleluia.
+Thou feddest * thine own people with angels' food, and didst send them bread from heaven, alleluia.
 
 [psalm-antiphon-3-lauds]
 # SOURCE: draft archdiocesan Lauds book, p. 321 (Sunday within the Octave of Corpus Christi)
@@ -28,7 +28,7 @@ Christ the Lord, * a Priest for ever after the order of Melchisedech, offered br
 
 [psalm-antiphon-2-first-vespers]
 # SOURCE: draft archdiocesan Vespers book, p. 199 (Saturday within the Octave of Corpus Christi)
-The merciful and gracious Lord * hath given meat unto them that fear him, in remembrance of his marvellous doings.
+The merciful * and gracious Lord hath given meat unto them that fear him, in remembrance of his marvellous doings.
 
 [psalm-antiphon-3-first-vespers]
 # SOURCE: draft archdiocesan Vespers book, p. 200 (Saturday within the Octave of Corpus Christi)
@@ -56,7 +56,7 @@ O Lord, who never failest to help and govern those whom thou dost bring up in th
 
 [collect-first-vespers]
 # SOURCE: Monastic Diurnal.pdf, p. 418, 419
-O Lord, who never failest to help and govern those whom thou dost bring up in thy stedfast fear and love: Keep us, we beseech thee, under the protection of thy good providence, and make us to have a perpetual fear and love of thy holy Name.
+O Lord, who never failest to help and govern those whom thou dost bring up in thy stedfast fear and love; Keep us, we beseech thee, under the protection of thy good providence, and make us to have a perpetual fear and love of thy holy Name.
 
 [chapter-lauds]
 # SOURCE: draft archdiocesan Lauds book, p. 325 (Sunday within the Octave of Corpus Christi)
@@ -99,7 +99,7 @@ To foemen for his death athirst,
 Himself, the living Bread from heaven,
 He gave to his disciples first.
 
-To them he gave in twofold kind,
+To them he gave, in twofold kind,
 His Flesh and Blood in very deed;
 For man is of these two combined,
 And he the whole of man would feed.
@@ -152,9 +152,9 @@ Keeps the Feast its rites demand;
 Then, more precious Food supplying,
 Gives himself with his own hand.
 
-Word-made-Flesh, by word he maketh,
+Word-made-Flesh, by word he maketh
 Very bread his Flesh to be;
-Man in wine Christ's Blood partaketh:
+Man in wine Christ's Blood partaketh,
 And if senses fail to see,
 Faith alone the true heart waketh
 To behold the Mystery.
@@ -164,11 +164,11 @@ This great Sacrament revere;
 Types and shadows have their ending,
 For the newer rite is here;
 Faith, our outward sense befriending,
-Makes the inward vision clear.
+Makes our inward vision clear.
 
 Glory let us give, and blessing,
 To the Father, and the Son,
-Honour, might, and praise addressing,
+Honour, might and praise addressing,
 While unending ages run;
 Ever too his love confessing
 Who from One with both is One.

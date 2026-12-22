@@ -45,7 +45,7 @@ O holy Apostle Paul, * thou preacher of the truth and Doctor of the Gentiles, in
 
 [magnificat-antiphon-first]
 # SOURCE: monastic diurnal, p. 463 (Conversion of St Paul, At I Vespers)
-Go forth, Ananias, * and enquire for Saul; for behold, he prayeth: for he is a chosen vessel unto me, to bear my Name before the Gentiles, and Kings, and the children of Israel.
+Go forth, Ananias, * and enquire for Saul, for behold, he prayeth: for he is a chosen vessel unto me, to bear my Name before the Gentiles, and Kings, and the children of Israel.
 
 [chapter-lauds]
 # SOURCE: monastic diurnal, p. 464 (Conversion of St Paul, At Lauds)

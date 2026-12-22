@@ -1168,7 +1168,7 @@ fn nativity_hymn_ending_on_corpus_christi_and_offices_of_our_lady() {
 /// Hours, from I Vespers (p. 582) (#636).
 #[test]
 fn epiphany_hymn_ending_ends_with_the_octave_and_transfiguration_has_its_own() {
-    const EPIPHANY: &str = "For thine Epiphany today;";
+    const EPIPHANY: &str = "For thine Epiphany to-day;";
     const TRANSFIGURED: &str = "Transfigured on the mount to-day;";
     let hymn = |date: &str, name: &str| {
         let date = Date::parse(date).unwrap();

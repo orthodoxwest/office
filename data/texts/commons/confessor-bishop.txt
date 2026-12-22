@@ -86,7 +86,7 @@ R. Thanks be to God.
 
 [hymn-lauds]
 # SOURCE: Monastic Diurnal.pdf, p. 36*
-Jesu Redemptor omnium
+Jesu, Redemptor omnium
 
 Jesu, the world's Redeemer, hear;
 Thy Bishop's fadeless Crown, draw near:

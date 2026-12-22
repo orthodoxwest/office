@@ -88,7 +88,7 @@ R. Thanks be to God.
 
 [hymn-lauds]
 # SOURCE: Monastic Diurnal.pdf, p. 48*
-Jesu, corona Virginum
+Jesu, corona virginum
 
 Jesu, the Virgins' Crown, do thou
 Accept us, as in prayer we bow;

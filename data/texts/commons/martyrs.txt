@@ -66,7 +66,7 @@ In the heavenly kingdom * rejoice the souls of the Blessed, who followed the foo
 
 [magnificat-antiphon-first]
 # SOURCE: draft archdiocesan Vespers book, p. 594 (I Vespers, Common of Many Martyrs out of Paschaltide)
-For theirs is the kingdom of heaven, * who despised worldly living: who have won the rewards of the kingdom and have washed their robes in the blood of the Lamb.
+For theirs is the kingdom of heaven, * who despised worldly living: who have won the rewards of the kingdom, and have washed their robes in the blood of the Lamb.
 
 [commemoration-antiphon]
 # SOURCE: lauds-commons-manual-noted.pdf (Istorum est enim) — parish noted manual
@@ -94,14 +94,14 @@ O God, who dost suffer us to honour the birthday of thy holy Martyrs N.: grant u
 
 [hymn-lauds]
 # SOURCE: draft archdiocesan Lauds book, p. 638 (Common of Many Martyrs out of Paschaltide)
-Rex gloriose martyrum
+Rex gloriose Martyrum
 
 All glorious King of Martyrs thou,
 Crown of Confessors here below,
 Whom, casting earthly joys away,
-Thou guidest to celestial day.
+Thou guidest to celestial day:
 
-Thine ear of mercy, Saviour, lend,
+Thine ear in mercy, Saviour, lend,
 While unto thee our prayers ascend:
 And as we count their triumphs won,
 Forgive the sins that we have done.
@@ -182,7 +182,7 @@ The merits of the Saints,
 Blessed for evermore,
 Their love that never faints,
 The toils they bravely bore;
-For these the Church today
+For these the Church to-day
 Pours forth her joyous lay:
 These victors win the noblest bay.
 
@@ -220,7 +220,7 @@ They won the laurel from their God.
 
 To thee, O Lord Most High,
 One in Three Persons still,
-To pardon us we cry
+To pardon us we cry,
 And to preserve from ill:
 Here give thy servants peace,
 Hereafter glad release,

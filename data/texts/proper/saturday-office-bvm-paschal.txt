@@ -1,6 +1,6 @@
 [magnificat-antiphon]
 # SOURCE: Monastic Diurnal.pdf, p. 71* (Office of Saint Mary on Saturday, III In Paschaltide, At Vespers)
-O Queen of heaven, * be joyful, alleluia; Because whom so meetly thou barest, alleluia, Hath arisen, as he promised, alleluia: Pray for us to the Father, alleluia.
+O Queen of heaven, * be joyful, alleluia; Because he whom so meetly thou barest, alleluia, Hath arisen, as he promised, alleluia: Pray for us to the Father, alleluia.
 
 [versicle-vespers]
 # SOURCE: Monastic Diurnal.pdf, p. 71* (Office of Saint Mary on Saturday, III In Paschaltide, At Vespers)
@@ -13,12 +13,12 @@ R. Because God hath blessed thee for ever, alleluia.
 
 [short-responsory-lauds]
 # SOURCE: Copy of OCP Ferial Lauds.pdf, p. 120
-R. Hail Mary, full of grace, the Lord is with thee: * Alleluia, alleluia.
-R. Hail Mary, full of grace, the Lord is with thee: * Alleluia, alleluia.
+R. Hail Mary, full of grace, the Lord is with thee, * Alleluia, alleluia.
+R. Hail Mary, full of grace, the Lord is with thee, * Alleluia, alleluia.
 V. Blessed art thou among women, and blessed is the fruit of thy womb.
 R. Alleluia, alleluia.
 Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. Hail Mary, full of grace, the Lord is with thee: * Alleluia, alleluia.
+R. Hail Mary, full of grace, the Lord is with thee, * Alleluia, alleluia.
 
 [short-responsory-vespers]
 # Vespers takes the Short R. "as on Feasts B.V.M." (Diurnal p. 68*), whose

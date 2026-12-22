@@ -7,7 +7,7 @@ Hail, precious Cross, * receive the disciple of him who hanged on thee, my Maste
 
 [psalm-antiphon-2]
 # SOURCE: draft archdiocesan Lauds book, p. 350; Vespers book, pp. 227, 235 (St Andrew)
-Blessed Andrew * prayed, saying, O Lord, King of eternal glory, sustain me, as I hang upon the tree.
+Blessed Andrew * prayed, saying: O Lord, King of eternal glory, sustain me, as I hang upon the tree.
 
 [psalm-antiphon-3]
 # SOURCE: draft archdiocesan Lauds book, p. 351; Vespers book, pp. 228, 236 (St Andrew)
@@ -42,7 +42,7 @@ R. Thanks be to God.
 [chapter-sext]
 # SOURCE: monastic diurnal, p. 445 (St Andrew, At Sext)
 !Rom. 10:12, 13
-For there is no difference between the Jew and the Greek: * for the same Lord over all is rich unto all that call upon him. For whosoever shall call upon the Name of the Lord shall be saved.
+For there is no difference between the Jew and the Greek: † for the same Lord over all is rich unto all that call upon him. * For whosoever shall call upon the Name of the Lord shall be saved.
 R. Thanks be to God.
 
 [chapter-vespers]

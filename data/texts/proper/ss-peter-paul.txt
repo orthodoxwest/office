@@ -7,7 +7,7 @@ Peter and John * went up together into the temple at the ninth hour, being the h
 
 [psalm-antiphon-2]
 # SOURCE: draft archdiocesan Vespers book, pp. 401, 409 (Saints Peter and Paul, Apostles)
-Silver and gold have I none; * but such as I have, give I thee.
+Silver * and gold have I none; but such as I have, give I thee.
 
 [psalm-antiphon-3]
 # SOURCE: draft archdiocesan Lauds book, p. 474 (Saints Peter and Paul, Apostles)
@@ -15,7 +15,7 @@ The Angel said unto Peter, * Cast thy garment about thee, and follow me.
 
 [psalm-antiphon-4]
 # SOURCE: draft archdiocesan Lauds book, p. 475 (Saints Peter and Paul, Apostles)
-The Lord hath sent his Angel, * and hath delivered me out of the hand of Herod, alleluia.
+The Lord hath sent * his Angel, and hath delivered me out of the hand of Herod, alleluia.
 
 [psalm-antiphon-5]
 @use proper/ss-peter-paul/psalm-antiphon-4-first-vespers

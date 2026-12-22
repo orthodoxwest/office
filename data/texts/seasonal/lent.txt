@@ -1,5 +1,5 @@
 [alleluia]
-Praise be to thee, O Lord, King of eternal glory.
+Praise be to thee, O Lord, * King of eternal glory.
 
 [psalm-antiphon-1-prime]
 # SOURCE: monastic diurnal, p. 250 (The Ordinary of the Ferial Office in Lent, At Prime)
@@ -39,7 +39,7 @@ Return thereby to grace, and thee.
 
 Let all the world from shore to shore
 Thee, gracious Trinity, adore;
-Right soon thy loving pardon grant
+Right soon thy loving pardon grant,
 That we our new-made song may chant.
 
 Amen.
@@ -55,7 +55,7 @@ R. He shall deliver thee, * From the snare of the hunter.
 
 [versicle-lauds]
 # SOURCE: Copy of OCP Ferial Lauds.pdf, p. 125
-V. God shall give his angels charge over thee.
+V. God shall give his Angels charge over thee.
 R. To keep thee in all thy ways.
 
 [hymn-vespers]
@@ -68,13 +68,13 @@ Towards thy seat of mercy sent
 In this most holy fast of Lent.
 
 Each heart is manifest to thee;
-Thou knowest our infirmity.
+Thou knowest our infirmity;
 Forgive thou then each soul that fain
 Would seek to thee, and turn again.
 
 Our sins are manifold and sore,
 But pardon them that sin deplore:
-And for thy Name's sake, make each soul
+And, for thy Name's sake, make each soul
 That feels and owns its languor, whole.
 
 So mortify we every sense
@@ -125,7 +125,7 @@ R. He shall defend thee * under his wings.
 [chapter-terce]
 # SOURCE: diurnal p. 250
 !Joel 2:12, 13
-Turn ye even to me with all your heart, and with fasting, and with weeping, and with mourning; * and rend your heart, and not your garments, saith the Lord Almighty.
+Turn ye even to me with all your heart, and with fasting, and with weeping, and with mourning; † and rend your heart, and not your garments, * saith the Lord Almighty.
 R. Thanks be to God.
 
 [chapter-sext]
@@ -137,7 +137,7 @@ R. Thanks be to God.
 [chapter-none]
 # SOURCE: diurnal p. 251
 !Isa. 58:7
-Deal thy bread to the hungry, and bring the poor that are cast out to thy house: * when thou seest the naked, cover him; and hide not thyself from thine own flesh.
+Deal thy bread to the hungry, and bring the poor that are cast out to thy house: * when thou seest the naked, cover thou him; and hide not thyself from thine own flesh.
 R. Thanks be to God.
 
 [versicle-terce]
