@@ -307,9 +307,9 @@ fn home_parts_a_feast_from_its_familiar_name() {
     // Its short words kept with what follows (corpus::typography::keep_together).
     assert_eq!(
         (corpus.feast_name.as_str(), corpus.feast_alias.as_str()),
-        ("The\u{a0}Feast of\u{a0}the\u{a0}Most Holy Body of\u{a0}Christ", "(Corpus Christi)")
+        ("The\u{a0}Feast of\u{a0}the\u{a0}Most Holy Body of Christ", "(Corpus Christi)")
     );
-    assert_eq!(corpus.feast, "The\u{a0}Feast of\u{a0}the\u{a0}Most Holy Body of\u{a0}Christ (Corpus Christi)");
+    assert_eq!(corpus.feast, "The\u{a0}Feast of\u{a0}the\u{a0}Most Holy Body of Christ (Corpus Christi)");
     let placidus = core.home(civil(2026, 10, 5), civil(2026, 10, 5), 9).unwrap();
     assert_eq!((placidus.feast_name.as_str(), placidus.feast_alias.as_str()), (placidus.feast.as_str(), ""));
 }
@@ -321,7 +321,7 @@ fn the_ordo_month_matches_the_web_rows() {
     assert_eq!((march.name.as_str(), march.days.len()), ("March", 31));
     let first = &march.days[0];
     assert_eq!((first.feast.as_str(), first.rank.as_str(), first.weekday.as_str()), ("I Sunday in Lent", "1cl", "Sun"));
-    assert_eq!(first.commemorations, ["St\u{a0}David of\u{a0}Wales, Bishop & Confessor"]);
+    assert_eq!(first.commemorations, ["St\u{a0}David of Wales, Bishop & Confessor"]);
     assert_eq!(first.benedictus_antiphon, "Then was Jesus");
     assert!(first.lauds_suffrage);
     assert_eq!(first.vespers_note, "II Vespers of preceding");

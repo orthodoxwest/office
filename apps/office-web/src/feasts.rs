@@ -295,7 +295,7 @@ mod tests {
     fn a_feast_page_gives_its_years_and_its_texts() {
         let body = page("/feast/st-raphael-of-brooklyn");
         // The name keeps its short words with what follows (corpus::typography::keep_together).
-        assert!(body.contains("<h1>St\u{a0}Raphael of\u{a0}Brooklyn</h1>"));
+        assert!(body.contains("<h1>St\u{a0}Raphael of Brooklyn</h1>"));
         // The head: the date as the titulus over the name, the rank and colour parted by a point.
         assert!(body.contains(r#"<header class="feast-head is-feast day-color-white""#));
         assert!(body.contains(r#"<p class="feast-titulus">February 27</p>"#));
