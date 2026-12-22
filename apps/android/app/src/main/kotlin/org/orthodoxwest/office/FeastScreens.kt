@@ -12,11 +12,14 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -121,10 +124,13 @@ fun FindScreen(
 ) {
     val p = LocalPalette.current
     val listState = rememberSaveable(saver = LazyListState.Saver) { LazyListState() }
+    // Edge to edge the keyboard no longer resizes the window: the list's foot clears it itself, so
+    // the last results scroll up above the keyboard rather than staying under it.
+    val keyboard = WindowInsets.ime.asPaddingValues().calculateBottomPadding()
     LazyColumn(
         Modifier.fillMaxSize(),
         state = listState,
-        contentPadding = PaddingValues(top = insets.calculateTopPadding(), bottom = insets.calculateBottomPadding()),
+        contentPadding = PaddingValues(top = insets.calculateTopPadding(), bottom = maxOf(insets.calculateBottomPadding(), keyboard)),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         item(key = "chrome") { chrome() }
