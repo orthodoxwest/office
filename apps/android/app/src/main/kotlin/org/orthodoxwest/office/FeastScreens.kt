@@ -785,8 +785,8 @@ fun SearchField(query: String, onQuery: (String) -> Unit, modifier: Modifier, au
 }
 
 /**
- * The ordo's way into the search: the field as the web draws it on the ordo, which opens the
- * search page with the cursor in its field.
+ * The ordo's way into the search: the field as the web draws it on the ordo (`.find-field`, 45px
+ * tall), which opens the search page with the cursor in its field.
  */
 @Composable
 fun SearchEntry(onOpen: () -> Unit, modifier: Modifier) {
@@ -795,7 +795,7 @@ fun SearchEntry(onOpen: () -> Unit, modifier: Modifier) {
         modifier.drawBehind {
             val w = 1.dp.toPx()
             drawLine(p.goldLine, Offset(0f, size.height - w / 2f), Offset(size.width, size.height - w / 2f), w)
-        }.heightIn(min = 48.dp).tap(label = FEAST_WORDS.findPrompt, action = "search", onClick = onOpen),
+        }.heightIn(min = 45.dp).tap(label = FEAST_WORDS.findPrompt, action = "search", onClick = onOpen),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Magnifier(p.gold)
