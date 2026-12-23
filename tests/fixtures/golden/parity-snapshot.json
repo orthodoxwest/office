@@ -5286,10 +5286,8 @@
       "winner": "st-lucy"
     }
   ],
-  "corpus": "1f841551661fac1b5c300640c53ab66be184e11c2f74c376083e67d4b96e4f23",
-  "date_hours": 71589,
   "dump_format": "office-dump/2",
-  "format": "office-parity/3",
+  "format": "office-parity/4",
   "start_year": 2026,
   "year_count": 28,
   "years": [

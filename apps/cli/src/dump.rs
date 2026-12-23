@@ -24,8 +24,9 @@ pub(super) const PRAYER_FORMS: [&str; 3] = liturgy::PrayerForm::NAMES;
 const USAGE: &str = "usage: office dump -start YEAR [-years N] [-hours LIST] [-forms LIST] [-groups LIST] [-digest]
        office dump -dates YYYY-MM-DD,... [-hours LIST] [-forms LIST] [-groups LIST] [-digest]
 
--digest prints the parity snapshot of the selection instead: per-year hashes of each record
-group, computed in memory one civil year per worker.";
+-digest prints the parity snapshot of the selection instead: per-year hashes of the calendar,
+office and hours groups, computed in memory one civil year per worker. The corpus group is not
+digested; texts reach the snapshot through the hours they change.";
 
 /// A slice of the record stream: whole civil years or individual dates.
 #[derive(Clone, Debug, Default)]
@@ -361,7 +362,7 @@ fn posture(c: &PostureCue) -> Value {
 
 /// Every resolvable corpus key in byte order with its directive and resolved
 /// body, then the appointment scopes in file order.
-pub(crate) fn corpus_records(texts: &OfficeTexts) -> Vec<Value> {
+fn corpus_records(texts: &OfficeTexts) -> Vec<Value> {
     let c = &texts.corpus;
     let text = |s: Option<&str>| s.map_or(Value::Null, |s| if s.is_empty() { Value::Null } else { Value::String(s.to_string()) });
     let mut out = Vec::new();

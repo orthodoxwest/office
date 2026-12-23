@@ -204,9 +204,10 @@ when an intentional data/logic change moved the golden files and when the PR is 
 merge conflicts.
 
 Conflicts are auto-settled **only** inside `tests/fixtures/golden/`. Those files include
-whole-corpus rollups — `parity-snapshot.json` digests an entire year per row — so two PRs
-fixing unrelated corpus entries always collide there, and the correct merged value is neither
-side's: it has to be recomputed. A conflict anywhere else aborts the merge untouched and the
+whole-year rollups — `parity-snapshot.json` digests an entire year per hour and form — so two
+PRs that change the same hour in the same year collide there, and the correct merged value is
+neither side's: it has to be recomputed. The snapshot holds no corpus hash: a text edit that
+changes no composed day hour (a Matins text, say) leaves it untouched. A conflict anywhere else aborts the merge untouched and the
 job comments with the paths that need a human. In particular `data/review/provenance.csv`
 (sorted by key, so it usually auto-merges) is never resolved automatically.
 
