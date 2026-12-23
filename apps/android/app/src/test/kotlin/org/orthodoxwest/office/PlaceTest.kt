@@ -245,12 +245,13 @@ class PlaceTest {
      */
     @Test
     fun anHourTakenAwayOpensAtItsPlaceOnlyWithinTheLimit() {
+        // One instant for the leaving and the reopening, so the ages are exact whatever the runner's speed.
         val now = System.currentTimeMillis()
         fun reopened(leftAt: Long, prayed: Boolean = false): Pair<Int, String?> {
             var marked: String? = null
             val saver = placeSaver(
                 leftAt = { leftAt },
-                reopens = { at -> reopensAtPlace(prayed, (System.currentTimeMillis() - at) / 1000.0) },
+                reopens = { at -> reopensAtPlace(prayed, (now - at) / 1000.0) },
                 keys = keys,
                 mark = { marked = it },
             )
@@ -302,7 +303,7 @@ class PlaceTest {
             val saver = placeSaver(
                 keys = keys,
                 leftAt = { leftAt },
-                reopens = { at -> reopensAtPlace(false, (System.currentTimeMillis() - at) / 1000.0) },
+                reopens = { at -> reopensAtPlace(false, (now - at) / 1000.0) },
                 reading = { PrayedReading(listOf(0.0, 384.0, 512.0, 640.0), 512.0) },
                 carry = { got = it },
             )
