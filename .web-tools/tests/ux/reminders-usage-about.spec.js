@@ -6,6 +6,7 @@ import path from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { testDate, violationFingerprints, openDatedPage, captureUsage } from "../helpers.js";
+import { SERVER_NOW, serverDay } from "../now.js";
 
 test("reminder choices update the subscription URL", { tag: "@webkit" }, async ({ page }) => {
   await page.goto("/reminders");
@@ -271,12 +272,12 @@ for (const { name, path, theme, knownViolations } of [
 
 // Usage metrics: exercise the normal CI behavior-test entry point.
 
-// Reporting days are Eastern, so "today" must be computed there and not from
-// the runner's clock or a literal that would rot into the archive tomorrow.
-function easternDay(offsetDays = 0) {
-  const now = new Date(Date.now() + offsetDays * 864e5);
-  return now.toLocaleDateString("en-CA", { timeZone: "America/New_York" });
-}
+// Reporting days are Eastern. "Today" is the server's fixed day, and a test
+// that counts a current page pins the browser to it (pinToday), as the beacon
+// asks the browser's clock whether a page is current: neither turns at a real
+// midnight between the test's reading and the page's.
+const easternDay = serverDay;
+const pinToday = (page) => page.clock.setFixedTime(SERVER_NOW);
 
 // A beacon body is the page scope followed by the dimensions describing how
 // that page was rendered; most of these tests care only about the scope.
@@ -292,12 +293,14 @@ const HUMAN_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/53
   "(KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36";
 
 test("engaged visits to a current page send an event, passive and background ones do not", { tag: "@webkit" }, async ({ page }) => {
+  await pinToday(page);
   const events = [];
   await captureUsage(page, events);
 
   // Rendering alone is not use: a scraper that renders and leaves must not count.
   await page.goto(`/lauds/${easternDay()}`);
-  await page.waitForTimeout(1500);
+  // A beacon sent at load would be on the network: wait for it to go quiet.
+  await page.waitForLoadState("networkidle");
   expect(events).toEqual([]);
 
   // A touch is engagement.
@@ -328,6 +331,7 @@ test("engaged visits to a current page send an event, passive and background one
 // Matins is counted as an hour, from its unlisted preview as from the page it will have, with the
 // prayer form it was read in; a past day's preview is the archive and is not.
 test("the Matins preview is counted as Matins", async ({ page }) => {
+  await pinToday(page);
   const events = [];
   await captureUsage(page, events);
   await page.goto(`/preview/matins/${easternDay()}`);
@@ -441,13 +445,14 @@ test("the usage report prints in dark ink on white paper even from Apse", async 
 });
 
 test("the dated archive is freely readable but never counted", async ({ page }) => {
+  await pinToday(page);
   const events = [];
   await captureUsage(page, events);
   // Deep past, far future, and a distant ordo year: all render, none report.
   for (const path of ["/lauds/2019-03-04", "/?date=2045-06-01", "/calendar/2050", "/vespers/2031-12-25"]) {
     await page.goto(path);
     await engage(page);
-    await page.waitForTimeout(300);
+    await page.waitForLoadState("networkidle");
     await expect(page.locator("body")).toBeVisible();
   }
   expect(events).toEqual([]);
@@ -461,9 +466,10 @@ test("the dated archive is freely readable but never counted", async ({ page }) 
 });
 
 test("the current ordo page is tracked in its own column, not just the site total", async ({ page }) => {
+  await pinToday(page);
   const events = [];
   await captureUsage(page, events);
-  const year = new Date().getFullYear();
+  const year = Number(serverDay().slice(0, 4));
   await page.goto(`/calendar/${year}/01`);
   await engage(page);
   await expect.poll(() => events.length).toBe(1);
@@ -491,6 +497,7 @@ test("generating a reminder feed link is tracked separately from viewing the pag
 
 // The default project emulates a phone, which is what most readers use.
 test("the beacon reports the appearance the page was read in", async ({ page }) => {
+  await pinToday(page);
   const events = [];
   await captureUsage(page, events);
   const read = async (label) => {
@@ -518,6 +525,7 @@ test("the beacon reports the appearance the page was read in", async ({ page }) 
 });
 
 test("the installed web app reports itself apart from a browser tab", async ({ page }) => {
+  await pinToday(page);
   const events = [];
   await captureUsage(page, events);
   // Safari's home-screen app says so on navigator; others match display-mode: standalone.
@@ -650,6 +658,7 @@ test("the beacon says how a reader keeps the hours", { tag: "@webkit" }, async (
 // Home offers the introduction beside Change date for a reader's first week, in the season's
 // place; after that, and for a reader from before first days were kept, About is in the menu.
 test("home introduces the Office to a reader in their first week", async ({ page }) => {
+  await pinToday(page);
   // Kept off the real usage store, which the deduplication test counts from in parallel.
   await captureUsage(page, []);
   const introduction = page.locator(".home-introduction");
@@ -703,7 +712,8 @@ test("About lights the hour it is now and ends with home's invitation", async ({
 
 test("About lights no hour from midnight to 2am, as home does", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-03-15T01:00:00-04:00"));
-  // Simulate an evening response even when the runner's clock is outside Compline.
+  // The page as the server sent it late in the evening, opened after midnight
+  // (the test server's own clock stands at SERVER_NOW, an afternoon).
   await page.route("/about", async route => {
     const response = await route.fetch();
     const body = (await response.text())
@@ -914,6 +924,7 @@ test.describe("on a screen with a mouse", () => {
   });
 
   test("the beacon separates a desk from a narrowed window", async ({ page }) => {
+    await pinToday(page);
     const events = [];
     await captureUsage(page, events);
     const read = async (label) => {
@@ -962,7 +973,7 @@ async function startIsolatedUsageServer(fallbackBaseURL) {
   const url = `http://127.0.0.1:${port}`;
   const child = spawn(binary, ["serve", `127.0.0.1:${port}`], {
     cwd: repoRoot,
-    env: { ...process.env, OFFICE_USAGE_DB: dbPath },
+    env: { ...process.env, OFFICE_USAGE_DB: dbPath, OFFICE_NOW: SERVER_NOW },
     stdio: ["ignore", "ignore", "pipe"],
   });
   let stderr = "";
@@ -1027,6 +1038,7 @@ test("real events deduplicate per browser and exclude crawlers", async ({ browse
 
     readerCtx = await browser.newContext({ baseURL: server.url, userAgent: HUMAN_UA, timezoneId: "America/New_York" });
     const reader = await readerCtx.newPage();
+    await pinToday(reader);
     const before = await today(reader);
 
     // One browser reading several hours is one visitor, however many pages.
@@ -1046,6 +1058,7 @@ test("real events deduplicate per browser and exclude crawlers", async ({ browse
       });
       try {
         const bot = await botCtx.newPage();
+        await pinToday(bot);
         const reply = bot.waitForResponse(isUsageReply);
         await bot.goto(visitPath);
         await engage(bot);

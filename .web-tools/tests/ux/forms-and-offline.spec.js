@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { testDate, choosePreference, serverTodaySlug, captureUsage, choosePrayerForm } from "../helpers.js";
+import { testDate, choosePreference, deviceTodaySlug, serverTodaySlug, captureUsage, choosePrayerForm } from "../helpers.js";
+import { SERVER_NOW } from "../now.js";
 
 test("home and the service worker use one stamped copy of each painted texture", { tag: "@webkit" }, async ({ browser, baseURL }) => {
   const context = await browser.newContext({ serviceWorkers: "allow", baseURL, viewport: { width: 390, height: 844 } });
@@ -145,6 +146,8 @@ test('prayer form persists and explicit review links override it without changin
 test('prayer-form metrics record the rendered form and subsequent switches only on office pages', async ({ page }) => {
   const bodies = [];
   await captureUsage(page, bodies);
+  // The beacon asks the browser's clock whether the server's today is current.
+  await page.clock.setFixedTime(SERVER_NOW);
   const today = await serverTodaySlug(page);
   bodies.length = 0;
   await page.goto(`/lauds/${today}`);
@@ -167,6 +170,8 @@ test('prayer-form metrics record the rendered form and subsequent switches only 
 test('an hour with a score reports whether its chant notation is shown, and no other page does', async ({ page }) => {
   const bodies = [];
   await captureUsage(page, bodies);
+  // The beacon asks the browser's clock whether the server's today is current.
+  await page.clock.setFixedTime(SERVER_NOW);
   const today = await serverTodaySlug(page);
   // Compline closes with a scored Marian antiphon on every day but the Triduum's.
   await page.goto(`/compline/${today}`);
@@ -190,7 +195,7 @@ test('cached prayer pages include every form and preserve an explicit form throu
   const context = await browser.newContext({ serviceWorkers: 'allow', baseURL });
   try {
     const page = await context.newPage();
-    const today = await serverTodaySlug(page);
+    const today = await deviceTodaySlug(page);
     const compline = `/compline/${today}`;
     await page.goto(compline);
     // Home registered the worker, so it can activate before this page exists and never claim it;
@@ -212,7 +217,7 @@ test("the ordo's current month and frontispiece are saved for offline use", asyn
   const context = await browser.newContext({ serviceWorkers: 'allow', baseURL });
   try {
     const page = await context.newPage();
-    const today = await serverTodaySlug(page);
+    const today = await deviceTodaySlug(page);
     const month = `/calendar/${today.slice(0, 4)}/${today.slice(5, 7)}`;
     const year = `/calendar/${today.slice(0, 4)}`;
     await page.goto(`/lauds/${today}`);
@@ -240,7 +245,7 @@ test("a deploy carries the saved fortnight over, downloading only the pages it c
   const context = await browser.newContext({ serviceWorkers: "allow", baseURL });
   try {
     const page = await context.newPage();
-    const today = await serverTodaySlug(page);
+    const today = await deviceTodaySlug(page);
     await page.goto(`/lauds/${today}`);
     await page.evaluate(() => navigator.serviceWorker.ready);
     // The fortnight is saved once the day's top-up has stamped itself and dropped the buckets
@@ -306,7 +311,7 @@ test("a failed precache fetch keeps earlier buckets and leaves the day unstamped
   const context = await browser.newContext({ serviceWorkers: "allow", baseURL });
   try {
     const page = await context.newPage();
-    const today = await serverTodaySlug(page);
+    const today = await deviceTodaySlug(page);
     await page.goto(`/lauds/${today}`);
     await page.evaluate(() => navigator.serviceWorker.ready);
     const stamped = () => page.evaluate(async () => {
@@ -377,7 +382,7 @@ test("a page beyond the saved fortnight waits for a slow server, and offline ans
   const context = await browser.newContext({ serviceWorkers: "allow", baseURL });
   try {
     const page = await context.newPage();
-    const today = await serverTodaySlug(page);
+    const today = await deviceTodaySlug(page);
     await page.goto(`/lauds/${today}`);
     // The navigations below are the worker's once it is active; avoid waiting on controllerchange,
     // which never fires if the worker activated before this page existed.
@@ -394,10 +399,8 @@ test("a page beyond the saved fortnight waits for a slow server, and offline ans
       asked.push({ held, status: answer.status() });
       await route.fulfill({ response: answer });
     });
-    // The tag names the reader's hour (America/New_York, whole hours from UTC), so a check
-    // made in the next hour is answered with the page.
-    const hour = () => Math.floor(Date.now() / 3600000);
-    const before = hour();
+    // The tag names the reader's hour, and the test server's clock stands still
+    // (SERVER_NOW), so the check is always made in the same hour.
     const response = await page.goto(far);
     expect(response.status()).toBe(200);
     await expect(page.locator("#offline-heading")).toHaveCount(0);
@@ -410,7 +413,7 @@ test("a page beyond the saved fortnight waits for a slow server, and offline ans
     await page.goto(far);
     await expect.poll(() => asked.length).toBe(2);
     expect(asked[1].held).toMatch(/^W\/"/);
-    expect(asked[1].status).toBe(hour() === before ? 304 : 200);
+    expect(asked[1].status).toBe(304);
 
     // With no connection, a page the cache does not hold says so without waiting.
     await context.setOffline(true);

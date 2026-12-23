@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { testDate, openDatedPage, serverTodaySlug, choosePreference, scrollHourBy } from "../helpers.js";
+import { SERVER_NOW } from "../now.js";
 
 test("mobile navigation stays quiet until opened", { tag: "@webkit" }, async ({ page }) => {
   await openDatedPage(page, `/?date=${testDate}`);
@@ -1996,6 +1997,8 @@ test("a link chosen in the open phone menu puts the menu away before the page go
 });
 
 test("the brand on today's home stays put", async ({ page, baseURL }) => {
+  // Today's home is the server's (its clock is fixed); the browser keeps the same day.
+  await page.clock.setFixedTime(SERVER_NOW);
   // The server's today is the reader's zone's, as a returning reader's
   // cookie names it; without it, between midnight in UTC and midnight in
   // New York the server's home is tomorrow's and not the browser's today.

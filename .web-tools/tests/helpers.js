@@ -200,6 +200,18 @@ export async function expectInitialInkClear(page, specimen, capSelector, label, 
 // later request in the test will also see — is computed in the one
 // timezone the whole test actually runs in, rather than racing the
 // container's clock across the day boundary for several hours a day.
+// Today as the device keeps it, in the suite's zone, after the same visit
+// home (which registers the service worker). A service worker reads the
+// device's clock, which neither page.clock nor the server's fixed clock
+// reaches: the offline tests' "today" is this one.
+export async function deviceTodaySlug(page) {
+  await page.goto("/");
+  await page.reload();
+  return page.evaluate(() => new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" }));
+}
+
+// The server's today (its clock is fixed: tests/now.js). A page that then
+// asks the browser's clock too wants page.clock pinned to SERVER_NOW.
 export async function serverTodaySlug(page) {
   await page.goto("/");
   await page.reload();
