@@ -21,6 +21,16 @@ export async function openDatedPage(page, path, theme = "light") {
   await page.evaluate(() => document.fonts.ready);
 }
 
+// Lets the page draw `n` frames. For a "nothing happened" check on work the
+// page itself schedules by frames (a ResizeObserver's answer, then a frame's
+// task): the frames, not a span of the runner's time, are what it waits on.
+export async function frames(page, n = 3) {
+  await page.evaluate((count) => new Promise((resolve) => {
+    const step = () => (--count > 0 ? requestAnimationFrame(step) : resolve());
+    requestAnimationFrame(step);
+  }), n);
+}
+
 // Lays out the openings as a browser without initial-letter does (WebKit,
 // Firefox): the stylesheet's own fallback block, applied unconditionally,
 // with initial-letter turned off. Remove the returned tag to restore.

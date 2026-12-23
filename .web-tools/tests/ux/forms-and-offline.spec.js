@@ -159,7 +159,9 @@ test('prayer-form metrics record the rendered form and subsequent switches only 
   await expect.poll(() => bodies.some(body => body.includes('prayer-form:deacon'))).toBe(true);
   const count = bodies.length;
   await choosePrayerForm(page, 'private');
-  await page.waitForTimeout(150);
+  // The switch is heard at once, and a beacon it sent would be on the
+  // network: once the network is quiet, nothing more is coming.
+  await page.waitForLoadState('networkidle');
   expect(bodies).toHaveLength(count);
   await page.goto('/');
   await page.locator('.site-brand').click();

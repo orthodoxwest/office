@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { openDatedPage, choosePreference, scrollHourBy } from "../helpers.js";
+import { openDatedPage, choosePreference, frames as drawFrames, scrollHourBy } from "../helpers.js";
 
 test("Clear returns to an empty search field without submitting the old query", { tag: "@webkit" }, async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
@@ -275,7 +275,9 @@ test("a chant score fills its column at every width and keeps its own when the e
   // Without the engine the page's own score stands, inside the column.
   await page.route(/\/static\/neuma\.mjs/, (route) => route.abort());
   await openDatedPage(page, "/compline/2026-10-27");
-  await page.waitForTimeout(300);
+  // Past chant.js's decision (the scores' first ResizeObserver answer and the
+  // frame after it): a score it found unfit would have asked for the engine.
+  await drawFrames(page, 10);
   const fallback = await fit();
   expect(fallback.laidOut).toBe(false);
   expect(fallback.score).toBeLessThanOrEqual(fallback.column + 0.5);
@@ -288,7 +290,7 @@ test("a chant score fills its column at every width and keeps its own when the e
   // If the WASM binary alone fails to load, the fallback stands and a later resize retries cleanly.
   await page.route(/\/static\/neuma\.wasm/, (route) => route.abort());
   await openDatedPage(page, "/compline/2026-10-27");
-  await page.waitForTimeout(300);
+  await drawFrames(page, 10);
   expect((await fit()).laidOut).toBe(false);
   await page.unroute(/\/static\/neuma\.wasm/);
   await page.setViewportSize({ width: 370, height: 900 });
@@ -298,8 +300,9 @@ test("a chant score fills its column at every width and keeps its own when the e
   const fetched = [];
   page.on("request", (r) => { if (r.url().includes("/static/neuma.mjs")) fetched.push(r.url()); });
   await page.addInitScript(() => { HTMLScriptElement.supports = () => false; });
+  // chant.js is a module script, run before the load event openDatedPage
+  // waits for: it gives up there and then, so nothing is fetched later.
   await openDatedPage(page, "/compline/2026-10-27");
-  await page.waitForTimeout(300);
   expect((await fit()).laidOut).toBe(false);
   expect(fetched).toEqual([]);
 });
@@ -377,7 +380,9 @@ test("a chant score is drawn at its final height from the first frame once the c
   page.on("request", (r) => { if (r.url().includes("/static/neuma.mjs")) fetched.push(r.url()); });
   for (const path of ["/compline/2026-11-13", "/terce/2026-11-13"]) {
     await openDatedPage(page, path);
-    await page.waitForTimeout(800);
+    // chant.js decides at the scores' first ResizeObserver answer and the
+    // frame after it; a score it found unfit would fetch the engine then.
+    await drawFrames(page, 10);
     const frames = await page.evaluate(() => window.__scores);
     const changed = frames.reduce((seen, frame) => {
       frame.split("/").forEach((h, i) => (seen[i] ||= new Set()).add(h));
@@ -423,7 +428,8 @@ test("a score laid out anew on arriving never moves the words being read", { tag
   await page.goto("/compline/2026-11-13");
   // The scores above were laid out again at the column while the line was watched...
   await expect.poll(() => page.evaluate(() => { const f = window.__probe; return f.length > 0 && f[0].scores !== f[f.length - 1].scores; })).toBe(true);
-  await page.waitForTimeout(300);
+  // Some frames after the change, where a late correction would show.
+  await drawFrames(page, 10);
   // ...and the line being read stood still.
   const probe = await page.evaluate(() => window.__probe.map((f) => f.top));
   expect(Math.max(...probe) - Math.min(...probe)).toBeLessThan(1);
@@ -499,7 +505,8 @@ test("closing the prayers after the Office at the page's end leaves its summary 
   const top = await summary.evaluate((s) => s.getBoundingClientRect().top);
   await summary.click();
   await expect(after).not.toHaveAttribute("open", "");
-  await page.waitForTimeout(400);
+  // Read the summary's place once the fold has ended, not by the clock.
+  await expect.poll(() => after.evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
   expect(Math.abs((await summary.evaluate((s) => s.getBoundingClientRect().top)) - top)).toBeLessThan(1);
   // Scrolling back up gives the room back, without moving what is on the screen.
   await scrollHourBy(page, -2000);

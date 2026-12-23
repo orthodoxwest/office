@@ -1881,7 +1881,8 @@ test("home's paint is laid as one coat on a fresh arrival, and never held on a p
   script();
   await expect(page.locator(".home-hour-links.is-ruled")).toHaveCount(1);
   expect(await paint()).toEqual(["0", "0", "0", "0", "0", "0"]);
-  await page.waitForTimeout(300);
+  // app.js has taken the wall over (it says so on window) and holds it for the wash.
+  await page.waitForFunction(() => window.officeWallFirst === true);
   await expect(root).toHaveClass(/\bwall-first\b/);
   wash();
   await expect(root).not.toHaveClass(/\bwall-first\b/);
@@ -2007,8 +2008,13 @@ test("the brand on today's home stays put", async ({ page, baseURL }) => {
   await expect(page.locator(".site-brand")).toHaveAttribute("aria-current", "page");
   let navigations = 0;
   page.on("framenavigated", () => { navigations += 1; });
+  // app.js's document listener cancels the link's own navigation: a window
+  // listener, heard after it, sees whether it did.
+  await page.evaluate(() => {
+    window.brandClick = new Promise((resolve) => addEventListener("click", (e) => resolve(e.defaultPrevented), { once: true }));
+  });
   await page.locator(".site-brand").click();
-  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => window.brandClick)).toBe(true);
   expect(navigations).toBe(0);
 });
 

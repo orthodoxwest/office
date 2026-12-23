@@ -54,9 +54,10 @@ for (const { name, path, system, stored, width, height, expected } of [
     expect(links.map(url => url.match(texture)?.[1]).sort()).toEqual(expected);
     for (const url of links) expect(url).toMatch(/\.webp\?v=[a-f0-9]{12}$/);
     if (expected.length) {
-      // Browsers report unused preloads a few seconds after load.
+      await expect.poll(() => requests.slice().sort()).toEqual(links.slice().sort());
+      // Chromium warns of an unused preload by its own timer, some seconds
+      // after load. No event says it has decided, so this one waits.
       await page.waitForTimeout(4000);
-      expect(requests.sort()).toEqual(links.sort());
       expect(warnings).toEqual([]);
     } else {
       expect(requests.filter(url => url.includes("sky-wash"))).toEqual([]);

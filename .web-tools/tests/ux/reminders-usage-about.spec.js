@@ -342,7 +342,8 @@ test("the Matins preview is counted as Matins", async ({ page }) => {
   expect(events[0]).not.toMatch(/ (timely|prayed):/);
   await page.goto(`/preview/matins/${easternDay(-30)}`);
   await engage(page);
-  await page.waitForTimeout(1000);
+  // The press is heard at once; a beacon it sent would be on the network.
+  await page.waitForLoadState("networkidle");
   expect(events.length).toBe(1);
 });
 
@@ -632,8 +633,8 @@ test("the beacon says how a reader keeps the hours", { tag: "@webkit" }, async (
   // it is offline without Playwright's emulated outage, which intercepts the page's network
   // and can fail the next navigation in WebKit (#924).
   await page.evaluate(() => Object.defineProperty(navigator, "onLine", { configurable: true, get: () => false }));
+  // The pageshow listener reads navigator.onLine and keeps the miss in storage there and then.
   await page.evaluate(() => window.dispatchEvent(new Event("pageshow")));
-  await page.waitForTimeout(200);
   expect(await page.evaluate(() => localStorage.getItem("office-offline"))).toBe(null);
   expect(events.length).toBe(2);
   // Lauds now is out of its time; its beacon fails, and the next that arrives says so, once.
