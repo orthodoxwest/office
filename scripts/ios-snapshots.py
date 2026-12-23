@@ -2,6 +2,7 @@
 """The iOS app's checked-in screenshot baselines (apps/ios/snapshots/).
 
     ios-snapshots.py compare RAW BASELINES --updates DIR --diffs DIR [--summary FILE] [--changes FILE]
+    ios-snapshots.py publish REVIEW OUT --state STATE [--changes FILE]
     ios-snapshots.py environment RAW
     ios-snapshots.py probe RAW [--summary FILE]
     ios-snapshots.py fetch BRANCH [--remote origin]
@@ -23,9 +24,10 @@ A blank shot (one colour below the status bar: a page not yet drawn) fails the r
 offered as a baseline; `fetch` refuses a set with one. `blank` asks the same of one full-size shot
 while it is taken (apps/ios/screenshots.sh), exiting 0 when it is blank.
 
-It exits 0 when every shot matches, when there are no baselines yet (with a notice) or when the
-shots were not compared (another environment, with a warning); 1 when a shot changed, is new or is
-gone; 2 when a shot is blank or none was taken. --output gets the state (matched, no-baselines,
+It exits 0 when every shot matches or when there are no baselines yet (with a notice); 1 when a
+shot changed, is new or is gone, or when the shots were not compared (another Xcode or runtime
+than the baselines': an error, since nothing then guards the app until they are taken again);
+2 when a shot is blank or none was taken. --output gets the state (matched, no-baselines,
 not-compared, differ, blank or none), --summary a section for each of them, and --changes a JSON
 object listing the changed, new and gone shots by name (ios.yml's comment shows them). Shots from another Xcode or runtime than the baselines'
 (environment.json) are not compared: they differ in ways no page changed.
@@ -39,9 +41,18 @@ shot N times, as NAME-1.png to NAME-N.png) and says, for each page, which launch
 other pixels than the first, at any difference at all, with the geometry notes that differ. It
 exits 1 when any did.
 
+`publish` gathers into OUT what ios.yml pushes to ci/ios-screenshots/BRANCH, the folder REVIEW
+holding the run's shots, logs and the comparison's snapshots/ and snapshot-diffs/: the logs and
+environment always; for differing shots the changes JSON (as changes.json), each changed shot's
+diff picture and each changed or new shot at point scale with its geometry note, which is all the
+pull request's comment shows; with no baselines, or not compared, the whole point-scale set, which
+is what refreshing them takes. Never the full-size captures (the artifact keeps those).
+
 `fetch` copies the comparable set a CI run published to ci/ios-screenshots/BRANCH (its
 snapshots/ folder) into apps/ios/snapshots/, for when the label cannot be used: on the pull
-request that first adds the workflow, which pull_request_target reads from master.
+request that first adds the workflow, which pull_request_target reads from master. A branch with
+changes.json holds only the changed and new shots: those replace or join the baselines, the gone
+ones are removed, and the rest stay as they are.
 
 `store` takes a store-size run's shots in RAW (a 6.9-inch iPhone and a 13-inch iPad) and writes
 the App Store's sets to OUT, numbered in STORE_SHOTS' order: iphone-6.9/, iphone-6.3/ (the 6.9's
@@ -236,17 +247,18 @@ def compare(raw, baselines, updates, diffs, summary=None, changes=None):
         for name, path in shots.items():
             take(name, reduce(path))
         lines.append(
-            "::warning::These shots were taken with "
+            "::error title=iOS screenshots not compared::These shots were taken with "
             f"{taken_in['xcode']}, {taken_in['runtime']} ({taken_in['phone']}, {taken_in['ipad']}), "
             f"the baselines with {recorded['xcode']}, {recorded['runtime']} ({recorded['phone']}, {recorded['ipad']}); "
-            "nothing compared. Add the update-ios-snapshots label to a pull request to take them again."
+            "nothing compared, so this check fails until the baselines are taken again on this image "
+            "(the update-ios-snapshots label)."
         )
         write_summary(summary, "not compared",
                       f"These shots were taken with {taken_in['xcode']}, {taken_in['runtime']} ({taken_in['phone']}, "
                       f"{taken_in['ipad']}), the baselines with {recorded['xcode']}, {recorded['runtime']} "
-                      f"({recorded['phone']}, {recorded['ipad']}), which this runner lacks; nothing was compared. "
-                      "The `update-ios-snapshots` label takes the baselines again on this image.")
-        return 0, "not-compared", lines
+                      f"({recorded['phone']}, {recorded['ipad']}), which this runner lacks; nothing was compared, "
+                      "so the iOS check fails. The `update-ios-snapshots` label takes the baselines again on this image.")
+        return 1, "not-compared", lines
 
     changed, new, gone, same = [], [], [], []
     for name, path in shots.items():
@@ -329,6 +341,9 @@ def fetch(branch, remote="origin", into=BASELINES):
     names = [n for n in listing if n.endswith((".png", GEOMETRY)) or n == f"snapshots/{ENVIRONMENT}"]
     if not any(n.endswith(".png") for n in names):
         raise SystemExit(f"{ref} has no snapshots/; has its iOS run finished?")
+    # A branch of changed and new shots only (publish) says so with its changes.json.
+    partial = subprocess.run(["git", "show", "FETCH_HEAD:changes.json"], cwd=ROOT, capture_output=True)
+    gone = json.loads(partial.stdout).get("gone", []) if partial.returncode == 0 else None
     blobs = {n: subprocess.run(["git", "show", f"FETCH_HEAD:{n}"], cwd=ROOT, check=True, capture_output=True).stdout
              for n in names}
     from PIL import Image
@@ -342,11 +357,49 @@ def fetch(branch, remote="origin", into=BASELINES):
     if blank:
         raise SystemExit(f"{ref} has blank shots, which must not become baselines: {', '.join(blank)}")
     into.mkdir(parents=True, exist_ok=True)
-    for old in [*into.glob("*.png"), *into.glob(f"*{GEOMETRY}")]:
-        old.unlink()
+    if gone is None:
+        olds = [*into.glob("*.png"), *into.glob(f"*{GEOMETRY}")]
+    else:
+        olds = [into / f"{n}{suffix}" for n in gone if SAFE_NAME.fullmatch(n) for suffix in (".png", GEOMETRY)]
+    for old in olds:
+        old.unlink(missing_ok=True)
     for name, blob in blobs.items():
         (into / pathlib.PurePosixPath(name).name).write_bytes(blob)
     print(f"{len(names)} files from {ref} into {into.relative_to(ROOT)}")
+
+
+# A shot's name as it may appear in a published path (ios.yml's comment checks the same).
+SAFE_NAME = re.compile(r"[A-Za-z0-9._-]{1,80}")
+
+
+def publish(review, out, state, changes=None):
+    """Copies into out what the screenshots branch keeps of the run in review (see the module's
+    notes). Returns the paths copied, relative to out."""
+    out.mkdir(parents=True, exist_ok=True)
+    picked = [p for p in sorted(review.iterdir()) if p.is_file() and p.suffix in (".log", ".json")]
+    picked += sorted(p for p in review.glob("*-not-drawn.*") if p.suffix != ".png")
+    # The tests' own notes (screenshots.sh test): the shots expected and how the bundle went.
+    picked += sorted(review.glob("tests-*/*.txt"))
+    snapshots, diffs = review / "snapshots", review / "snapshot-diffs"
+    if state in ("no-baselines", "not-compared") and snapshots.is_dir():
+        picked += sorted(p for p in snapshots.iterdir() if p.is_file())
+    elif state == "differ" and changes and pathlib.Path(changes).is_file():
+        listed = json.loads(pathlib.Path(changes).read_text())
+        shutil.copyfile(changes, out / "changes.json")
+        changed = [n for n in listed.get("changed", []) if SAFE_NAME.fullmatch(n)]
+        new = [n for n in listed.get("new", []) if SAFE_NAME.fullmatch(n)]
+        for name in changed + new:
+            picked += [p for p in (snapshots / f"{name}.png", snapshots / f"{name}{GEOMETRY}") if p.is_file()]
+        picked += [p for p in (diffs / f"{n}.png" for n in changed) if p.is_file()]
+        if (snapshots / ENVIRONMENT).is_file():
+            picked.append(snapshots / ENVIRONMENT)
+    copied = ["changes.json"] if (out / "changes.json").is_file() else []
+    for path in picked:
+        rel = path.relative_to(review)
+        (out / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(path, out / rel)
+        copied.append(str(rel))
+    return copied
 
 
 # The App Store's screenshots, in the order the listing shows them.
@@ -432,6 +485,11 @@ def main(argv=None):
     pr = sub.add_parser("probe")
     pr.add_argument("raw", type=pathlib.Path)
     pr.add_argument("--summary")
+    pu = sub.add_parser("publish")
+    pu.add_argument("review", type=pathlib.Path)
+    pu.add_argument("out", type=pathlib.Path)
+    pu.add_argument("--state", default="")
+    pu.add_argument("--changes")
     f = sub.add_parser("fetch")
     f.add_argument("branch")
     f.add_argument("--remote", default="origin")
@@ -449,6 +507,10 @@ def main(argv=None):
             return 0 if is_blank(image.convert("RGB").reduce(2 if args.ipad else 3)) else 1
     if args.command == "store":
         store(args.raw, args.out)
+        return 0
+    if args.command == "publish":
+        copied = publish(args.review, args.out, args.state, args.changes)
+        print(f"{len(copied)} files to publish: {', '.join(copied)}")
         return 0
     if args.command == "fetch":
         fetch(args.branch, args.remote)

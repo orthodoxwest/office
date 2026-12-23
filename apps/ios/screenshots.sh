@@ -12,6 +12,11 @@
 #   screenshots.sh shoot PHONE IPAD APP OUT
 #                                    both on one runner, one after the other, and the joined
 #                                    environment.json
+#   screenshots.sh test ROLE SIM XCTESTRUN OUT LOGS
+#                                    ROLE is phone (the unit tests and the phone's shots) or ipad
+#                                    (the iPad's shots): run them on the booted SIM from the
+#                                    built XCTESTRUN, the shots written straight to OUT and the
+#                                    log to LOGS/xcodebuild-ROLE.log; see test_role below
 #
 # ios.yml shoots the phone and the iPad on runners of their own (shoot-one), each booting only
 # its own simulator; update-ios-snapshots.yml's fallback takes both on one (shoot).
@@ -53,7 +58,7 @@ devices() {
       sudo xcode-select -s "$found/Contents/Developer"
       pinned=true
     else
-      echo "::warning::The iOS baselines were taken with Xcode ${xcode/_/ build }, which this runner lacks; the screenshots will not be compared. Add the update-ios-snapshots label to a pull request to take them again on this image." >&2
+      echo "::warning::The iOS baselines were taken with Xcode ${xcode/_/ build }, which this runner lacks; the screenshots will not be compared, and the iOS check fails until they are taken again. Add the update-ios-snapshots label to a pull request to take them again on this image." >&2
     fi
   fi
   xcodebuild -version >&2
@@ -101,7 +106,7 @@ PY
     phone=$(pick iPhone '' "$runtime" "$phone_name")
     ipad=$(pick iPad '' "$runtime" "$ipad_name")
     if [ -z "$phone" ] || [ -z "$ipad" ]; then
-      echo "::warning::The iOS baselines were taken on $phone_name and $ipad_name with $runtime, which this runner lacks; the screenshots will not be compared. Add the update-ios-snapshots label to a pull request to take them again on this image." >&2
+      echo "::warning::The iOS baselines were taken on $phone_name and $ipad_name with $runtime, which this runner lacks; the screenshots will not be compared, and the iOS check fails until they are taken again. Add the update-ios-snapshots label to a pull request to take them again on this image." >&2
       pinned=false
     fi
   fi
@@ -378,6 +383,126 @@ shoot() {
   python3 "$here/../../scripts/ios-snapshots.py" environment "$out"
 }
 
+# Runs one device's tests (ios.yml's test-phone and test-ipad) without waiting on xcodebuild
+# after they are done. On the runners xcodebuild has gone on for minutes after tests that took
+# seconds (once 1023 s for 23 s of tests), and simctl with it, which ran jobs into their limit.
+# So the tests write their shots straight to OUT, and SnapshotTests' TestsFinishedNote writes
+# LOGS/tests-ROLE/finished.txt with the whole bundle's counts once it has run. GRACE seconds
+# after that note xcodebuild is stopped if it has not finished; the run then passes only when the
+# note gives no failures and every shot the tests listed (expected.txt) is in OUT.
+# xcodebuild's own exit, when it comes first, still decides: a failure fails, and a pass needs
+# every shot too. With no note BUDGET seconds after xcodebuild started (a test or the app hung
+# or never launched), xcodebuild is stopped and the run fails, naming the shots not written.
+test_role() {
+  local role=$1 sim=$2 xctestrun=$3 out=$4 logs=$5
+  local select
+  case "$role" in
+    phone) select=-skip-testing:OfficeTests/SnapshotTests/testRenderIPadSnapshots ;;
+    ipad) select=-only-testing:OfficeTests/SnapshotTests/testRenderIPadSnapshots ;;
+    *) echo "test: ROLE is phone or ipad, not $role" >&2; exit 2 ;;
+  esac
+  local budget=${TEST_BUDGET:-360} grace=${TEST_GRACE:-30} poll=${TEST_POLL:-2}
+  local notes=$logs/tests-$role log=$logs/xcodebuild-$role.log
+  rm -rf "$notes"
+  mkdir -p "$notes" "$out"
+  # Absolute, since the test process runs elsewhere; TEST_RUNNER_X reaches it as X.
+  TEST_RUNNER_SNAPSHOT_DIR=$(cd "$out" && pwd)
+  TEST_RUNNER_SNAPSHOT_NOTES=$(cd "$notes" && pwd)
+  export TEST_RUNNER_SNAPSHOT_DIR TEST_RUNNER_SNAPSHOT_NOTES
+  # -collect-test-diagnostics never: after every run, passing ones too, xcodebuild collected
+  # diagnostics from the simulator, which held these jobs five to eleven minutes after tests
+  # that had finished in one. A failing test still names itself in the log.
+  local start=$SECONDS
+  xcodebuild test-without-building -xctestrun "$xctestrun" "$select" \
+    -testLanguage en -testRegion US -collect-test-diagnostics never \
+    -destination "id=$sim" > "$log" 2>&1 &
+  local pid=$! status="" finished="" stopped=""
+  while :; do
+    if ! kill -0 "$pid" 2> /dev/null; then
+      status=0
+      wait "$pid" || status=$?
+      echo "$role: xcodebuild finished $((SECONDS - start))s in (status=$status)"
+      break
+    fi
+    if [ -z "$finished" ] && [ -f "$notes/finished.txt" ]; then
+      finished=$SECONDS
+      echo "$role: the tests said they had finished $((finished - start))s in"
+    fi
+    if [ -n "$finished" ] && [ $((SECONDS - finished)) -ge "$grace" ]; then
+      stopped=after-tests
+      break
+    fi
+    if [ -z "$finished" ] && [ $((SECONDS - start)) -ge "$budget" ]; then
+      stopped=hung
+      break
+    fi
+    sleep "$poll"
+  done
+  if [ -n "$stopped" ]; then
+    kill -TERM "$pid" 2> /dev/null || true
+    local waited=0
+    while kill -0 "$pid" 2> /dev/null && [ "$waited" -lt 15 ]; do sleep 1; waited=$((waited + 1)); done
+    kill -KILL "$pid" 2> /dev/null || true
+    wait "$pid" 2> /dev/null || true
+  fi
+
+  # The shots the tests said they would write, else (they never got so far) the baselines'.
+  local expected=() missing=() name
+  if [ -s "$notes/expected.txt" ]; then
+    while IFS= read -r name; do [ -n "$name" ] && expected+=("$name"); done < "$notes/expected.txt"
+  else
+    local path
+    for path in "$here"/snapshots/*.png; do
+      [ -f "$path" ] || continue
+      name=$(basename "$path" .png)
+      if [[ $name == ipad-* ]]; then
+        if [ "$role" = ipad ]; then expected+=("$name"); fi
+      elif [ "$role" = phone ]; then
+        expected+=("$name")
+      fi
+    done
+  fi
+  # ${a[@]+...}: an empty array is unset to bash before 4.4 under set -u.
+  for name in ${expected[@]+"${expected[@]}"}; do
+    if [ ! -s "$out/$name.png" ]; then missing+=("$name"); fi
+  done
+  local missing_text="${#missing[@]} of ${#expected[@]} shots were never written${missing[*]+: ${missing[*]}}"
+  failed() {
+    echo "::error::$role: $1"
+    grep -E "error:|: error|FAILED|failed|Assertion Failure" "$log" | head -n 120 || true
+    tail -n 40 "$log" || true
+    exit 1
+  }
+
+  if [ "$stopped" = hung ]; then
+    failed "the tests had not finished ${budget}s after xcodebuild started, so it was stopped (a test or the app hung, or the app never launched); $missing_text."
+  fi
+  if [ -n "$status" ] && [ "$status" -ne 0 ]; then
+    failed "xcodebuild failed (status $status); $missing_text."
+  fi
+  if [ -f "$notes/finished.txt" ]; then
+    local tests failures
+    tests=$(sed -n 's/^tests=//p' "$notes/finished.txt")
+    failures=$(sed -n 's/^failures=//p' "$notes/finished.txt")
+    sed -n 's/^issue: /  /p' "$notes/finished.txt" | head -n 60
+    if ! [[ $tests =~ ^[0-9]+$ ]] || [ "$tests" -eq 0 ] || [ "$failures" != 0 ]; then
+      failed "the tests reported ${failures:-unknown} failures in ${tests:-no} tests; $missing_text."
+    fi
+    if [ "$stopped" = after-tests ]; then
+      echo "::warning::$role: xcodebuild was still running ${grace}s after the tests finished (${tests} tests, no failures), so it was stopped rather than waited on."
+    fi
+  elif [ "$stopped" = after-tests ]; then
+    failed "the tests' note went missing after they finished."
+  fi
+  if [ "${#missing[@]}" -gt 0 ]; then
+    failed "the tests passed, but $missing_text."
+  fi
+  grep -E "Test Case .*(passed|failed)|Executed [0-9]+ test|snapshot " "$log" | tail -n 60 || true
+  # Shut down in the background: on a runner that has slowed, simctl can take minutes too, and the
+  # runner is thrown away after the job.
+  (xcrun simctl shutdown "$sim" > /dev/null 2>&1 &)
+}
+
 case "${1:-}" in
   devices) shift; devices "$@" ;;
   boot) shift; boot "$@" ;;
@@ -385,5 +510,6 @@ case "${1:-}" in
   shoot-one) shift; shoot_one "$@" ;;
   shoot) shift; shoot "$@" ;;
   write-env) shift; write_env "$@" ;;
-  *) echo "usage: $0 devices [store] | boot SIM | booted SIM | shoot-one ROLE SIM APP OUT | shoot PHONE IPAD APP OUT | write-env PHONE IPAD OUT" >&2; exit 2 ;;
+  test) shift; test_role "$@" ;;
+  *) echo "usage: $0 devices [store] | boot SIM | booted SIM | shoot-one ROLE SIM APP OUT | shoot PHONE IPAD APP OUT | write-env PHONE IPAD OUT | test ROLE SIM XCTESTRUN OUT LOGS" >&2; exit 2 ;;
 esac

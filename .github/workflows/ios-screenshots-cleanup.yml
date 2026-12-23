@@ -1,0 +1,44 @@
+name: Delete iOS screenshots branch
+
+# ios.yml pushes each pull request's iOS screenshots to ci/ios-screenshots/<head branch> (and a
+# manual store-size or probe run of that branch to the same name with -store or -probe). Once the
+# pull request is closed, merged or not, nobody reads them, and every clone would still fetch
+# them, so they are deleted here. ios.yml's publish step pushes nothing for a closed pull request.
+on:
+  pull_request:
+    types: [closed]
+
+concurrency:
+  group: ios-screenshots-cleanup-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  delete:
+    name: Delete the pull request's screenshots branch
+    # A fork's pull request never had a branch here, and its token could not delete one.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - name: Delete ci/ios-screenshots/<head branch>
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD: ${{ github.head_ref }}
+        run: |
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git init -q "$RUNNER_TEMP/cleanup"
+          cd "$RUNNER_TEMP/cleanup"
+          deleted=0
+          for suffix in "" -store -probe; do
+            ref="refs/heads/ci/ios-screenshots/${HEAD}${suffix}"
+            # Exactly this ref: ls-remote's patterns match by suffix, so check the name it gives.
+            found=$(git ls-remote --heads "$remote" "$ref" | cut -f2)
+            if grep -qxF "$ref" <<< "$found"; then
+              git push -q "$remote" --delete "$ref"
+              echo "Deleted $ref"
+              deleted=$((deleted + 1))
+            fi
+          done
+          echo "Deleted $deleted screenshots branch(es) for $HEAD." >> "$GITHUB_STEP_SUMMARY"

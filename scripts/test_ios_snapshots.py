@@ -163,8 +163,9 @@ class CompareTest(unittest.TestCase):
         self.seed()
         self.shot("home-nave", "Something else", env={**ENV, "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0"})
         status, state, lines = self.run_compare()
-        self.assertEqual(status, 0)
-        self.assertIn("::warning::", lines[0])
+        # A failure, never a pass with a warning: nothing guards the app until they are taken again.
+        self.assertEqual(status, 1)
+        self.assertIn("::error title=iOS screenshots not compared::", lines[0])
         self.assertEqual(state, "not-compared")
         self.assertIn("not compared", self.summary.read_text())
         self.assertIn("iOS-27-0", (self.updates / "environment.json").read_text())
@@ -225,6 +226,49 @@ class CompareTest(unittest.TestCase):
             del SNAP.EXCLUDED["reminders-nave"]
         self.assertEqual([p.name for p in self.updates.glob("*.png")], ["home-nave.png"])
 
+
+    def publish(self, state, changes=None):
+        review = pathlib.Path(self.tmp.name) / "review"
+        out = pathlib.Path(self.tmp.name) / f"out-{state}"
+        SNAP.publish(review, out, state, changes)
+        return sorted(str(p.relative_to(out)) for p in out.rglob("*") if p.is_file())
+
+    def review_of_a_changed_run(self):
+        """A report job's folder: full-size shots and logs, and the comparison's folders."""
+        root = pathlib.Path(self.tmp.name)
+        self.shot("home-nave", "Vespers")
+        self.shot("about-nave")
+        self.shot("ordo-nave")
+        self.seed()
+        self.raw = root / "review"
+        self.raw.mkdir()
+        self.shot("home-nave", "Compline")
+        self.shot("about-nave")
+        self.shot("year-nave")
+        (self.raw / "xcodebuild-phone.log").write_text("log")
+        (self.raw / "tests-phone").mkdir()
+        (self.raw / "tests-phone" / "finished.txt").write_text("tests=3\nfailures=0\n")
+        changes = root / "changes.json"
+        status, state, _ = SNAP.compare(self.raw, self.base, self.raw / "snapshots", self.raw / "snapshot-diffs",
+                                        changes=changes)
+        self.assertEqual((status, state), (1, "differ"))
+        return changes
+
+    def test_a_differing_run_publishes_only_what_the_comment_shows(self):
+        changes = self.review_of_a_changed_run()
+        self.assertEqual(self.publish("differ", changes), [
+            "changes.json", "environment.json", "snapshot-diffs/home-nave.png", "snapshots/environment.json",
+            "snapshots/home-nave.png", "snapshots/year-nave.png", "tests-phone/finished.txt",
+            "xcodebuild-phone.log",
+        ])
+
+    def test_a_run_not_compared_publishes_the_whole_point_scale_set(self):
+        self.review_of_a_changed_run()
+        published = self.publish("not-compared")
+        self.assertIn("snapshots/about-nave.png", published)
+        self.assertFalse([p for p in published if p.endswith(".png") and "/" not in p], "no full-size shots")
+        self.assertEqual(self.publish("matched"), [
+            "environment.json", "tests-phone/finished.txt", "xcodebuild-phone.log"])
 
 
 @unittest.skipIf(Image is None, "Pillow is not installed")

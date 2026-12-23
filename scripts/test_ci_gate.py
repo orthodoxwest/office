@@ -73,6 +73,10 @@ class Verdict(unittest.TestCase):
             runs = GREEN[:2] + [run("Android", "android.yml", conclusion=conclusion, id=3)]
             self.assertEqual(verdict(runs, jobs={3: [job("Build", conclusion=conclusion)]})[0], "red", conclusion)
 
+    def test_neutral_is_red(self):
+        runs = GREEN[:1] + [run("iOS", "ios.yml", conclusion="neutral", id=2)] + GREEN[2:]
+        self.assertEqual(verdict(runs, jobs={2: [job("iOS", conclusion="neutral")]})[0], "red")
+
     def test_a_failed_run_without_jobs_is_red(self):
         runs = GREEN[:2] + [run("Android", "android.yml", conclusion="startup_failure", id=3)]
         self.assertEqual(verdict(runs)[0], "red")

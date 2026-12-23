@@ -42,7 +42,9 @@ import urllib.request
 
 API = "https://api.github.com"
 MASTER = "refs/heads/master"
-PASSED = {"success", "skipped", "neutral"}
+# Neutral is not passing: nothing here means it to be, and a check that ran but could not judge
+# (iOS shots not compared with their baselines) must stop an upload, not wave it through.
+PASSED = {"success", "skipped"}
 # How long to wait for a run that should exist (--require) before deciding it never started.
 START_GRACE = 10 * 60
 # How long to wait after GitHub refuses for rate limiting before asking again.
