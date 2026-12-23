@@ -14,7 +14,8 @@ publishers need not wait for them, nor stop when the release fails.
 
 A run cancelled because a newer push to master took its place (CI and iOS cancel running checks,
 Android replaces a queued run) is judged by the run that took its place: that commit holds
-this one, so its checks cover this one's. A run cancelled with nothing newer, or after a check
+this one, so its checks cover this one's. An iOS run that failed only because GitHub's Mac never
+started is about to be re-run (ios-retry.yml), so it is waited on a while. A run cancelled with nothing newer, or after a check
 already failed on the commit being published, is red.
 
   --sha SHA          The commit (default: $GITHUB_SHA).
@@ -40,6 +41,8 @@ import time
 import urllib.error
 import urllib.request
 
+import ios_retry
+
 API = "https://api.github.com"
 MASTER = "refs/heads/master"
 # Neutral is not passing: nothing here means it to be, and a check that ran but could not judge
@@ -47,6 +50,8 @@ MASTER = "refs/heads/master"
 PASSED = {"success", "skipped"}
 # How long to wait for a run that should exist (--require) before deciding it never started.
 START_GRACE = 10 * 60
+# How long after an iOS run ends its re-run (ios-retry.yml) may still be on its way.
+RETRY_GRACE = dt.timedelta(minutes=15)
 # How long to wait after GitHub refuses for rate limiting before asking again.
 RATE_LIMIT_WAIT = 5 * 60
 
@@ -81,6 +86,9 @@ class Client:
     def jobs(self, run_id):
         return self.get(f"actions/runs/{run_id}/jobs?per_page=100")["jobs"]
 
+    def annotations(self, job_id):
+        return self.get(f"check-runs/{job_id}/annotations?per_page=100")
+
     def later_runs(self, run):
         """Runs of run's workflow for pushes to master after it, oldest first."""
         file = workflow_file(run)
@@ -112,10 +120,22 @@ def successor(client, run):
     return later[-1] if later else None
 
 
+def rerun_coming(client, run):
+    """Whether this is an iOS run whose Mac never started, which ios-retry.yml re-runs once."""
+    if workflow_file(run) != ios_retry.WORKFLOW or run.get("run_attempt") != 1:
+        return False
+    if run["status"] == "completed" and (
+            run["conclusion"] != "failure" or dt.datetime.now(dt.UTC) - stamp(run["updated_at"]) > RETRY_GRACE):
+        return False
+    return bool(ios_retry.mac_never_started(client.jobs(run["id"]), client.annotations))
+
+
 def judge(client, run, exclude_jobs, depth=0):
     """("passed" | "failed" | "running", what it is) for one run."""
     if run["status"] == "completed" and run["conclusion"] in PASSED:
         return "passed", run["conclusion"]
+    if rerun_coming(client, run):
+        return "running", "to be re-run, since GitHub's Mac never started"
     if run["status"] == "completed" and run["conclusion"] == "cancelled":
         if depth == 0:
             bad = [j["name"] for j in client.jobs(run["id"])

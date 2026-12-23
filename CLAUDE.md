@@ -161,7 +161,10 @@ otherwise.
   three in the same PR. Not being able to build a native app locally is not a reason to defer:
   CI builds both. Before calling such a PR done, confirm the Android and iOS jobs passed.
 - **No tolerated flakes.** Never re-run a red test until it passes or accept "passed N of N"
-  locally: find the cause, or remove the test with a reason.
+  locally: find the cause, or remove the test with a reason. A test that fails on a PR that could
+  not have caused it is fixed or removed that day. The one exception is not a test: an iOS run
+  that failed only because no Mac took a job or a simulator did not boot is re-run once, by
+  `ios-retry.yml`, never by hand.
 - **Follow-ups are issues.** Side findings and deferred work go into GitHub issues on the right
   repo (print-only matters on orthodoxwest/diurnal), not into PR text or a Markdown list.
   Questions for clergy are `needs ruling` issues.

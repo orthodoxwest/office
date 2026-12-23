@@ -1,0 +1,32 @@
+name: Re-run iOS when no Mac started
+
+# The one exception to "never re-run a red check" (CLAUDE.md): an iOS run that failed only because
+# no macOS runner took a job, or a simulator did not boot, is re-run once, and the pull request
+# says so. scripts/ios_retry.py decides; nothing that ran the app's code is ever re-run.
+on:
+  workflow_run:
+    workflows: [iOS]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  retry:
+    name: Re-run once if GitHub's Mac failed
+    if: github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      checks: read
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Look at what failed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          # master's script, never the branch's that failed: this token can write.
+          git clone -q --depth 1 --branch "$GITHUB_REF_NAME" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$RUNNER_TEMP/office"
+          python3 "$RUNNER_TEMP/office/scripts/ios_retry.py" "$RUN_ID"

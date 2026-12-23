@@ -33,6 +33,7 @@ XCODEBUILD = textwrap.dedent("""\
     done
     case "$FAKE" in
       failed-then-hang) printf 'tests=3\\nfailures=1\\nskipped=0\\nissue: home: not drawn\\n' > "$notes/finished.txt"; exec sleep 600 ;;
+      crashed-then-hang) printf 'tests=1\\nfailures=0\\nskipped=0\\n' > "$notes/finished.txt"; exec sleep 600 ;;
       exit-failure) echo "Test Case 'x' failed"; exit 65 ;;
       exit-ok) echo "** TEST EXECUTE SUCCEEDED **"; exit 0 ;;
     esac
@@ -50,9 +51,12 @@ class WatchdogTest(unittest.TestCase):
             path = bin_dir / name
             path.write_text(body)
             path.chmod(path.stat().st_mode | stat.S_IEXEC)
+        # Three tests on the phone, the fourth being the iPad's shots.
+        (self.tmp / "tests").mkdir()
+        (self.tmp / "tests/T.swift").write_text("".join(f"    func test{n}() throws {{\n" for n in "ABCD"))
         self.out, self.logs = self.tmp / "review", self.tmp / "logs"
         self.env = {**os.environ, "PATH": f"{bin_dir}:{os.environ['PATH']}",
-                    "TEST_BUDGET": "3", "TEST_GRACE": "1", "TEST_POLL": "0.2"}
+                    "TESTS_DIR": str(self.tmp / "tests"), "TEST_BUDGET": "3", "TEST_GRACE": "1", "TEST_POLL": "0.2"}
 
     def tearDown(self):
         shutil.rmtree(self.tmp)
@@ -77,6 +81,11 @@ class WatchdogTest(unittest.TestCase):
         self.assertEqual(status, 1, output)
         self.assertIn("reported 1 failures in 3 tests", output)
         self.assertIn("home: not drawn", output)
+
+    def test_a_crash_the_tests_were_relaunched_past_fails(self):
+        status, output = self.run_test("crashed-then-hang")
+        self.assertEqual(status, 1, output)
+        self.assertIn("counts 1 of 3 tests", output)
 
     def test_xcodebuild_failing_fails(self):
         status, output = self.run_test("exit-failure")

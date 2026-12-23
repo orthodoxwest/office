@@ -401,6 +401,7 @@ test_role() {
     ipad) select=-only-testing:OfficeTests/SnapshotTests/testRenderIPadSnapshots ;;
     *) echo "test: ROLE is phone or ipad, not $role" >&2; exit 2 ;;
   esac
+  local tests_dir=${TESTS_DIR:-$here/OfficeTests}
   local budget=${TEST_BUDGET:-360} grace=${TEST_GRACE:-30} poll=${TEST_POLL:-2}
   local notes=$logs/tests-$role log=$logs/xcodebuild-$role.log
   rm -rf "$notes"
@@ -487,6 +488,15 @@ test_role() {
     sed -n 's/^issue: /  /p' "$notes/finished.txt" | head -n 60
     if ! [[ $tests =~ ^[0-9]+$ ]] || [ "$tests" -eq 0 ] || [ "$failures" != 0 ]; then
       failed "the tests reported ${failures:-unknown} failures in ${tests:-no} tests; $missing_text."
+    fi
+    # A test that crashes the app is relaunched past, and the note then counts only the tests after
+    # it, so it must account for every test there is (the other device's shots apart).
+    local declared=1
+    if [ "$role" = phone ]; then
+      declared=$(($(cat "$tests_dir"/*.swift | grep -cE 'func test[A-Za-z0-9_]*\(\)') - 1))
+    fi
+    if [ "$tests" -ne "$declared" ]; then
+      failed "the tests' note counts $tests of $declared tests, so some crashed or never ran; $missing_text."
     fi
     if [ "$stopped" = after-tests ]; then
       echo "::warning::$role: xcodebuild was still running ${grace}s after the tests finished (${tests} tests, no failures), so it was stopped rather than waited on."

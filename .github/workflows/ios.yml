@@ -6,7 +6,9 @@ name: iOS
 # diff pictures (scripts/ios-snapshots.py publish), are also force-pushed to the branch
 # ci/ios-screenshots/<branch>, one commit holding the latest run's, so they can be read with git
 # where artifact downloads are not reachable; a pull request's comment shows them inline, and
-# ios-screenshots-cleanup.yml deletes the branch when the pull request closes.
+# ios-screenshots-cleanup.yml deletes the branch when the pull request closes. A run that failed
+# only because no Mac took a job or a simulator did not boot is re-run once (ios-retry.yml, which
+# knows this file's job and boot-step names).
 #   changes     decides whether this change touches iOS
 #   build       on macOS: builds the Rust core, app, and tests with no simulator running
 #   test-phone  on macOS: boots the phone simulator, runs unit tests and 28 phone snapshots
@@ -304,21 +306,33 @@ jobs:
           name: ios-test-products
           path: ${{ runner.temp }}/ios-test-products
 
-      # Boots took 50 to 180 s (90th percentile about 140).
+      - name: Unpack the built app
+        timeout-minutes: 2
+        working-directory: apps/ios
+        run: |
+          mkdir -p build/dd/Build build/logs build/review
+          tar -xf "$RUNNER_TEMP/ios-test-products/ios-test-products.tar" -C build/dd/Build
+
+      # Boots took 50 to 180 s (90th percentile about 140). Nothing but the boot goes in this step:
+      # its failure is GitHub's Mac's, and ios-retry.yml re-runs the job once for it by this name.
       - name: Boot the phone simulator
         timeout-minutes: 7
         working-directory: apps/ios
         env:
           PHONE: ${{ steps.sim.outputs.phone }}
-          IPAD: ${{ steps.sim.outputs.ipad }}
         run: |
-          mkdir -p build/dd/Build build/logs build/review
-          tar -xf "$RUNNER_TEMP/ios-test-products/ios-test-products.tar" -C build/dd/Build
           start=$SECONDS
           ./screenshots.sh booted "$PHONE"
           echo "phone booted after $((SECONDS - start))s of waiting"
-          # Before the tests, while simctl answers promptly.
-          ./screenshots.sh write-env "$PHONE" "$IPAD" build/review/environment.json
+
+      # Before the tests, while simctl answers promptly.
+      - name: Note what the shots are taken with
+        timeout-minutes: 2
+        working-directory: apps/ios
+        env:
+          PHONE: ${{ steps.sim.outputs.phone }}
+          IPAD: ${{ steps.sim.outputs.ipad }}
+        run: ./screenshots.sh write-env "$PHONE" "$IPAD" build/review/environment.json
 
       # From xcodebuild's start to the tests' end took 60 s at the median and 96 at the 90th
       # percentile, so the watchdog gives them 360 (TEST_BUDGET) and xcodebuild 30 more after
@@ -389,15 +403,20 @@ jobs:
           name: ios-test-products
           path: ${{ runner.temp }}/ios-test-products
 
-      # Time limits as the phone's.
+      - name: Unpack the built app
+        timeout-minutes: 2
+        working-directory: apps/ios
+        run: |
+          mkdir -p build/dd/Build build/logs build/review
+          tar -xf "$RUNNER_TEMP/ios-test-products/ios-test-products.tar" -C build/dd/Build
+
+      # Nothing but the boot, and the time limits, as the phone's.
       - name: Boot the iPad simulator
         timeout-minutes: 7
         working-directory: apps/ios
         env:
           IPAD: ${{ steps.sim.outputs.ipad }}
         run: |
-          mkdir -p build/dd/Build build/logs build/review
-          tar -xf "$RUNNER_TEMP/ios-test-products/ios-test-products.tar" -C build/dd/Build
           start=$SECONDS
           ./screenshots.sh booted "$IPAD"
           echo "iPad booted after $((SECONDS - start))s of waiting"
