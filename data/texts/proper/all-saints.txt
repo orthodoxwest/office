@@ -17,7 +17,7 @@ And all the Angels * stood round about the throne, and fell before the throne on
 
 [psalm-antiphon-3]
 # SOURCE: draft archdiocesan Lauds/Vespers books, pp. 593, 526, 533 (The Feast of All Saints)
-Thou hast redeemed us * O Lord our God, by thy blood out of every kindred, and tongue, and people, and nation; and hast made us unto our God a kingdom.
+Thou hast redeemed us, * O Lord our God, by thy blood out of every kindred, and tongue, and people, and nation; and hast made us unto our God a kingdom.
 
 [psalm-antiphon-4]
 # SOURCE: diurnal p. 638
@@ -57,13 +57,13 @@ R. Thanks be to God.
 [chapter-sext]
 # SOURCE: monastic diurnal, p. 640 (All Saints, At Sext)
 !Rev. 7:9
-After this I beheld, and, lo, a great multitude, which no man could number, * of all nations, and kindreds, and people, and tongues, stood before the throne, and before the Lamb, clothed with white robes, and palms in their hands.
+After this I beheld, and, lo, a great multitude, which no man could number, † of all nations, and kindreds, and people, and tongues, stood before the throne, and before the Lamb, * clothed with white robes, and palms in their hands.
 R. Thanks be to God.
 
 [chapter-none]
 # SOURCE: monastic diurnal, pp. 640–641 (All Saints, At None)
 !Rev. 7:12
-Blessing, and glory, and wisdom, and thanksgiving, * and honour, and power, and might, be unto our God for ever and ever. Amen.
+Blessing, and glory, and wisdom, and thanksgiving, † and honour, and power, and might, be unto our God * for ever and ever. Amen.
 R. Thanks be to God.
 
 [hymn-lauds]
@@ -71,7 +71,7 @@ R. Thanks be to God.
 Jesu, Salvator sæculi
 
 Jesu, who camest the world to save,
-By thee redeemed, thine aid we crave,
+By thee redeemed, thine aid we crave:
 Mother of God, in time of need,
 For contrite hearts salvation plead.
 
@@ -106,7 +106,7 @@ Amen.
 # SOURCE: Monastic Diurnal.pdf, p. 637, 638
 Christe, Redemptor Omnium, conserva
 
-O Christ Redeemer of us all,
+O Christ, Redeemer of us all,
 Protect thy servants when they call,
 And hear with reconciling care
 The blessed Virgin's holy prayer.
@@ -127,7 +127,7 @@ Let all your orisons unite
 To bear us to the realms of light.
 
 O sacred Virgin choirs, may ye,
-With Monks of holy ministry,
+With Monks of holy ministry
 And every Saint of Christ, obtain
 That we his fellowship may gain.
 

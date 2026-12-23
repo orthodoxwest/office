@@ -91,9 +91,11 @@ proper/holy-thursday/collect who-liveth
 proper/holy-saturday/collect who-liveth
 proper/holy-wednesday/collect who-liveth
 proper/holy-wednesday/collect-vespers who-liveth
-# The restored final Christ clauses are printed on pp. 265, 430, and 441.
+# The restored final Christ clauses are printed on pp. 265, 430, 435, 436, and 441.
 proper/laetare-sunday/collect who-liveth
 proper/pentecost-sunday-3/collect who-liveth
+proper/pentecost-sunday-11/collect who-liveth
+proper/pentecost-sunday-12/collect who-liveth
 proper/pentecost-sunday-23/collect who-liveth
 # Vicariate Missal prints "Who liveth" (PDF p. 820): the collect ends on Christ.
 proper/st-catherine-alexandria/collect who-liveth
@@ -141,7 +143,8 @@ proper/st-anne/collect through-same
 proper/st-joachim/collect through-same
 proper/transfiguration/collect through-same
 proper/vigil-epiphany/collect through-same
-# Diurnal pp. 489 and 510 print St Cyril's and St Justin's collects with "Through the same".
+# Diurnal pp. 466, 489, and 510 print Ss Cyril and Justin's collects with "Through the same".
+proper/st-cyril-alexandria/collect through-same
 proper/st-cyril-jerusalem/collect through-same
 proper/comm-04-14-st-justin-martyr/commemoration-collect through-same
 

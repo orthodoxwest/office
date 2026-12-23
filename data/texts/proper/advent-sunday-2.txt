@@ -104,7 +104,7 @@ The Lord shall set up an ensign * for the nations, and shall assemble the outcas
 
 [benedictus-antiphon]
 # SOURCE: draft archdiocesan Lauds book, p. 26 (The Second Sunday in Advent)
-Now when John * had heard in the prison the works of Christ, he sent two of his disciples, and said unto him: Art thou he that should come, or do we look for another?
+Now when John had heard * in the prison the works of Christ, he sent two of his disciples, and said unto him: Art thou he that should come, or do we look for another?
 
 [magnificat-antiphon]
 # SOURCE: monastic diurnal, p. 168 (II Sunday in Advent, At II Vespers)
@@ -112,7 +112,7 @@ Art thou he * that should come, or do we look for another? Go and shew John thos
 
 [magnificat-antiphon-first]
 # SOURCE: draft archdiocesan Vespers book, p. 18 (The Second Sunday in Advent, I Vespers)
-Come, O Lord, in peace, * visit us with thy salvation, that we may rejoice before thee with a perfect heart.
+Come, O Lord, in peace; * visit us with thy salvation, that we may rejoice before thee with a perfect heart.
 
 [psalm-antiphon-4-vespers]
 # Spelled out with 1-3 because I Vespers on Saturday reads only the -vespers set

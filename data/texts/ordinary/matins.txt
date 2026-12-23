@@ -328,7 +328,7 @@ Doth live and reign eternally.
 Amen.
 
 [ask-blessing-private]
-# SOURCE: Monastic Diurnal p. 147 (private form of Jube, domne, benedicere); St. Benedict Breviary p. 9 (the book prints "Pray, ask a blessing.")
+# SOURCE: Monastic Diurnal p. 11 (private form of Jube, domne, benedicere); St. Benedict Breviary p. 9 (the book prints "Pray, ask a blessing.")
 V. Lord, grant a blessing.
 
 [ask-blessing-choir]

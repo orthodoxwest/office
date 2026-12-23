@@ -1104,7 +1104,7 @@ mod tests {
         );
         assert!(placidus.contains(r#"class="home-versicle-line gloss-quiet""#), "{placidus}");
         // Laetare, in rose, keeps it.
-        assert!(versicle("2026-03-22").is_some_and(|v| v.contains("God shall give his angels charge over thee.")));
+        assert!(versicle("2026-03-22").is_some_and(|v| v.contains("God shall give his Angels charge over thee.")));
         // A Lenten feria (violet), Passion Sunday, Maundy Thursday, and a day with a commemoration.
         for date in ["2026-03-11", "2026-03-29", "2026-04-09", "2026-10-12"] {
             assert_eq!(versicle(date), None, "{date}");

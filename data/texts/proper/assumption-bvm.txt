@@ -11,7 +11,7 @@ The Virgin Mary * is taken up into heavenly chambers, wherein the King of kings 
 
 [psalm-antiphon-3]
 # SOURCE: parish Sanctoral Lauds booklet, PDF p. 173 (The Assumption of the B.V.M.; In odorem)
-We will run after thee, * because of the savour of thine ointments: exceedingly do the virgins love thee.
+We will run after thee * because of the savour of thine ointments: exceedingly do the virgins love thee.
 
 [psalm-antiphon-4]
 # SOURCE: parish Sanctoral Lauds booklet, PDF p. 174 (The Assumption of the B.V.M.; Benedicta filia)
@@ -46,7 +46,7 @@ R. Thanks be to God.
 [chapter-sext]
 # SOURCE: monastic diurnal, p. 590 (Assumption of the B.V.M., At Sext)
 !Ecclus. 24:10-12
-So was I established in Sion: likewise in the beloved city he gave me rest, and in Jerusalem was my power; * and I took root in an honourable people, even in the portion of the Lord's inheritance, and my abode is in the assembly of the saints.
+So was I established in Sion: likewise in the beloved city he gave me rest, and in Jerusalem was my power; † and I took root in an honourable people, even in the portion of the Lord's inheritance, * and my abode is in the assembly of the saints.
 R. Thanks be to God.
 
 [chapter-none]

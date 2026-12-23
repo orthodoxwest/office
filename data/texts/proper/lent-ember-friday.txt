@@ -1,6 +1,6 @@
 [benedictus-antiphon]
 # SOURCE: diurnal p. 253
-An Angel of the Lord * went down from heaven and troubled the water, and one was healed.
+An Angel of the Lord * went down from heaven, and troubled the water, and one was healed.
 
 [magnificat-antiphon]
 # SOURCE: diurnal p. 254

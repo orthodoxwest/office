@@ -1,6 +1,6 @@
 [magnificat-antiphon-first]
 # SOURCE: Antiphons on the Magnificat for Saturday Vespers Throughout the Year.docx, p. 9 (Vidi Dominum)
-I saw the Lord also * sitting upon a throne, high and lifted up, and his train filled the temple: the whole earth was full of the majesty of his glory.
+I saw the Lord also, * sitting upon a throne, high and lifted up, and his train filled the temple: the whole earth was full of the majesty of his glory.
 
 [responsory-i]
 # SOURCE: St. Benedict Breviary.pdf, p. 553 (Sundays in November, Responsory i)

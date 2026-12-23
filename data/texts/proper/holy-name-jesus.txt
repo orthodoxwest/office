@@ -46,7 +46,7 @@ He gave himself * that he might deliver his people, and get him a perpetual Name
 
 [magnificat-antiphon]
 # SOURCE: draft Temporal Cycle Vespers book, p. 100 (II Vespers, Holy Name of Jesus)
-Thou shalt call * his name Jesus, for he shall save his people from their sins, alleluia.
+Thou shalt call * his Name Jesus, for he shall save his people from their sins, alleluia.
 
 [magnificat-antiphon-first]
 # SOURCE: draft Temporal Cycle Vespers book, p. 100 (I Vespers, Holy Name of Jesus)
@@ -110,7 +110,7 @@ Amen.
 Jesu, dulcis memoria
 
 Jesu! the very thought is sweet;
-In that dear Name all heart-joys meet:
+In that dear name all heart-joys meet:
 But sweeter than the honey far
 The glimpses of his presence are.
 
@@ -126,7 +126,7 @@ But what art thou to them that find?
 
 No tongue of mortal can express,
 No letters write its blessedness:
-Alone who hath thee in his heart,
+Alone who hath thee in his heart
 Knows, love of Jesus, what thou art.
 
 Be thou our joy, and thou our guard,
@@ -156,20 +156,20 @@ R. From this time forth for evermore, alleluia.
 [short-responsory-lauds]
 # SOURCE: draft archdiocesan Lauds book, p. 118 (Holy Name of Jesus)
 R. Blessed be the Name of the Lord, * alleluia, alleluia.
-R. Blessed be the Name of the Lord, alleluia, alleluia.
+R. Blessed be the Name of the Lord, * alleluia, alleluia.
 V. From this time forth for evermore.
 R. Alleluia, alleluia.
 Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. Blessed be the Name of the Lord, alleluia, alleluia.
+R. Blessed be the Name of the Lord, * alleluia, alleluia.
 
 [short-responsory-vespers]
 # SOURCE: draft archdiocesan Vespers book, p. 102 (Holy Name of Jesus)
 R. Our help standeth in the Name of the Lord, * alleluia, alleluia.
-R. Our help standeth in the Name of the Lord, alleluia, alleluia.
+R. Our help standeth in the Name of the Lord, * alleluia, alleluia.
 V. Who hath made heaven and earth.
 R. Alleluia, alleluia.
 Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. Our help standeth in the Name of the Lord, alleluia, alleluia.
+R. Our help standeth in the Name of the Lord, * alleluia, alleluia.
 
 [versicle-terce]
 # SOURCE: Monastic Diurnal.pdf, p. 217 (Little Hours versicle; replaces a derived short responsory)

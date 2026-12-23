@@ -35,7 +35,7 @@ Lo, Mary * hath brought forth to us the Saviour; whom when John beheld, he cried
 
 [benedictus-antiphon]
 # SOURCE: Monastic Diurnal.pdf, p. 222
-While all things were in quiet silence, * and that night was in the midst of her swift course, thine Almighty Word, O Lord, leaped down out of thy royal throne, alleluia.
+While all things * were in quiet silence, and that night was in the midst of her swift course, thine Almighty Word, O Lord, leaped down out of thy royal throne, alleluia.
 
 [magnificat-antiphon]
 # SOURCE: draft archdiocesan Vespers book, p. 112 (Vigil of the Epiphany; dormant at the January 5 Epiphany boundary)
@@ -94,7 +94,7 @@ A solis ortus cardine
 
 From lands that see the sun arise,
 To earth's remotest boundaries,
-The Virgin born today we sing,
+The Virgin-born to-day we sing,
 The Son of Mary, Christ the King.
 
 Blest Author of this earthly frame,
@@ -115,7 +115,7 @@ Conceived in her womb the Son.
 That Son, that royal Son she bore
 Whom Gabriel's voice had told afore;
 Whom, in his Mother yet concealed,
-The Infant Baptist had revealed.
+The infant Baptist had revealed.
 
 The manger and the straw he bore,
 The cradle did he not abhor:
@@ -138,14 +138,14 @@ Amen.
 # SOURCE: Monastic Diurnal.pdf, p. 209, 210
 Christe, Redemptor omnium, ex Patre
 
-Jesu, the Father's only son;
+Jesu, the Father's only Son,
 Whose death for all redemption won,
 Before the worlds, of God Most High,
 Begotten all ineffably.
 
 The Father's Light and Splendour thou,
-Their endless hope to thee that bow:
-Accept the prayers and praise today
+Their endless Hope to thee that bow:
+Accept the prayers and praise to-day
 That through the world thy servants pay.
 
 Salvation's Author, call to mind
@@ -163,9 +163,9 @@ And earth, and all that therein is,
 Shall still, with laud and carol meet,
 The Author of thine Advent greet.
 
-And we who, by thy precious Blood,
+And we who, by thy precious Blood
 From sin redeemed, are marked for God,
-On this, the day that saw thy Birth,
+On this, the day that saw thy birth,
 Sing the new song of ransomed earth.
 
 All honour, laud, and glory be,

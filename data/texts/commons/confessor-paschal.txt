@@ -33,7 +33,7 @@ Good and faithful servant, * enter thou into the joy of thy Lord, alleluia.
 
 [psalm-antiphon-1-vespers]
 # SOURCE: draft archdiocesan Commons Vespers book, p. 678 (Common of a Confessor not a Bishop, Paschaltide)
-Lord, thou deliveredst unto me five talents: * behold, I have gained beside them five talents more, alleluia.
+Lord, thou deliveredst * unto me five talents: behold, I have gained beside them five talents more, alleluia.
 
 [psalm-antiphon-2-vespers]
 # SOURCE: draft archdiocesan Commons Vespers book, p. 679 (Common of a Confessor not a Bishop, Paschaltide)

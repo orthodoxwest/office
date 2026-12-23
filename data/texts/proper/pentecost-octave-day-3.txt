@@ -1,6 +1,6 @@
 [collect]
 # SOURCE: Monastic Diurnal.pdf, p. 400 (Tuesday within the Octave of Pentecost)
-Let the power of the Holy Spirit come upon us, O Lord, we beseech thee: that it may both mercifully cleanse our hearts, and defend us from all adversities.
+Let the power of the Holy Spirit come upon us, O Lord, we beseech thee: that he may both mercifully cleanse our hearts, and defend us from all adversities.
 
 [benedictus-antiphon]
 # SOURCE: monastic diurnal, p. 400 (Tuesday within the Octave of Pentecost)

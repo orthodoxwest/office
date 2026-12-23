@@ -15,7 +15,7 @@ Have I been * so long time with you, and yet hast thou not known me, Philip? he 
 
 [psalm-antiphon-4]
 # SOURCE: draft archdiocesan Lauds book, p. 451 (Saints Philip and James)
-If ye had known me, * ye should have known my Father also, and from henceforth ye know him, and have seen him, alleluia, alleluia, alleluia.
+If ye had known me, * ye should have known my Father also: and from henceforth ye know him, and have seen him, alleluia, alleluia, alleluia.
 
 [psalm-antiphon-5]
 @use proper/ss-philip-james/psalm-antiphon-4-first-vespers

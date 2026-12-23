@@ -9,7 +9,7 @@
 
 [psalm-antiphon-1]
 # SOURCE: draft archdiocesan Lauds book, p. 603 (Common of Apostles and Evangelists out of Paschaltide)
-This is my commandment * that ye love one another, as I have loved you.
+This is my commandment, * that ye love one another, as I have loved you.
 
 [psalm-antiphon-2]
 # SOURCE: draft archdiocesan Lauds book, p. 604 (Common of Apostles and Evangelists out of Paschaltide)
@@ -17,11 +17,11 @@ Greater love hath no man * than this, that a man lay down his life for his frien
 
 [psalm-antiphon-3]
 # SOURCE: draft archdiocesan Lauds book, p. 604 (Common of Apostles and Evangelists out of Paschaltide)
-Ye are my friends * if ye do whatsoever I command you, saith the Lord.
+Ye are my friends, * if ye do whatsoever I command you, saith the Lord.
 
 [psalm-antiphon-4]
 # SOURCE: draft archdiocesan Lauds book, p. 605 (Common of Apostles and Evangelists out of Paschaltide)
-Blessed are the peacemakers * blessed are the pure in heart, for they shall see God.
+Blessed are the peacemakers, * blessed are the pure in heart, for they shall see God.
 
 [psalm-antiphon-5]
 @use commons/apostle/psalm-antiphon-4-first-vespers
@@ -40,7 +40,7 @@ In your patience * possess ye your souls.
 
 [psalm-antiphon-1-vespers]
 # SOURCE: draft archdiocesan Vespers book, p. 547 (II Vespers for Common of Apostles out of Paschaltide)
-The Lord sware * and will not repent: Thou art a Priest for ever.
+The Lord sware, * and will not repent: Thou art a Priest for ever.
 
 [psalm-antiphon-2-vespers]
 # SOURCE: draft archdiocesan Vespers book, p. 548 (II Vespers for Common of Apostles out of Paschaltide)
@@ -56,7 +56,7 @@ Firmly stablished * is their princedom: and highly honoured are thy friends, O G
 
 [benedictus-antiphon]
 # SOURCE: lauds-commons-manual-noted.pdf (Common of Apostles and Evangelists) — parish noted manual
-Ye which have forsaken all * and followed me, shall receive an hundredfold, and shall inherit everlasting life.
+Ye which have forsaken all, * and followed me, shall receive an hundredfold, and shall inherit everlasting life.
 
 [magnificat-antiphon]
 # SOURCE: monastic diurnal, p. 16* (Common of Apostles out of Paschaltide, At II Vespers)

@@ -78,8 +78,8 @@ Almighty God, we beseech thee graciously to behold this thy family, for which ou
 
 [versicle-lauds]
 # SOURCE: Monastic Diurnal.pdf, p. 311 (Maundy Thursday at Lauds)
-V. Mine own familiar friend whom I trusted.
-R. Who did also eat of my bread, hath laid wait for me.
+V. Mine own familiar friend whom I trusted:
+R. Who did also eat of my bread, hath laid great wait for me.
 
 # [magnificat-antiphon-first]
 # Antiphon on the Magnificat at I Vespers (omit if the same as II Vespers).

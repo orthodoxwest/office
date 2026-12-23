@@ -76,7 +76,7 @@ To-day * the Christ is born; to-day hath a Saviour appeared: to-day on earth Ang
 
 [magnificat-antiphon-first]
 # SOURCE: draft archdiocesan Vespers book, p. 49 (I Vespers of Christmas)
-When the sun hath risen * in the heavens, ye shall see the King of kings, proceeding from the Father, as a bridegroom out of his chamber.
+When the sun hath risen * in the heavens, ye shall see the King of kings proceeding from the Father, as a bridegroom out of his chamber.
 
 [commemoration-antiphon]
 # SOURCE: 2026 ordo pp. 127-129; Monastic Diurnal p. 197 (Nativity commemoration at Vespers)

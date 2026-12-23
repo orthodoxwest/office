@@ -40,7 +40,7 @@ Now I go my way * to him that sent me; and none of you asketh me, Whither goest 
 
 [magnificat-antiphon]
 # SOURCE: Monastic Diurnal.pdf, p. 383
-Now I go my way * to him that sent me: but because I said these things unto you, sorrow hath filled your heart, alleluia.
+Now I go my way * to him that sent me: but because I have said these things unto you, sorrow hath filled your heart, alleluia.
 
 [magnificat-antiphon-first]
 @use proper/easter-sunday-4/benedictus-antiphon
@@ -64,7 +64,7 @@ R. Thanks be to God.
 [chapter-none]
 # SOURCE: diurnal p. 383
 !James 1:21
-Wherefore lay apart all filthiness and superfluity of naughtiness, * and receive with meekness the engrafted word, which is able to save your souls.
+Wherefore lay apart all filthiness and superfluity of naughtiness, † and receive with meekness the engrafted word, * which is able to save your souls.
 R. Thanks be to God.
 
 [chapter-lauds]

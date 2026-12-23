@@ -12,7 +12,7 @@ When the Son of man * cometh, shall he find faith on the earth?
 
 [psalm-antiphon-3-late-monday]
 # SOURCE: Monastic Diurnal.pdf, p. 174 (Antiphons at Lauds and the Hours, Dec. 17–23, Monday)
-Lo, now cometh * the fulness of the time, wherein God sent his Son into the world.
+Lo, now cometh * the fulness of the time, wherein God sent forth his Son into the world.
 
 [psalm-antiphon-4-late-monday]
 # SOURCE: Monastic Diurnal.pdf, p. 174 (Antiphons at Lauds and the Hours, Dec. 17–23, Monday)
@@ -20,7 +20,7 @@ With joy shall ye draw * water out of the wells of salvation.
 
 [psalm-antiphon-5-late-monday]
 # SOURCE: Monastic Diurnal.pdf, p. 174 (Antiphons at Lauds and the Hours, Dec. 17–23, Monday)
-The Lord shall go * forth out of his holy place: he shall come to save his people.
+The Lord shall go forth * out of his holy place: he shall come to save his people.
 
 [psalm-antiphon-1-late-tuesday]
 # SOURCE: Monastic Diurnal.pdf, p. 174 (Antiphons at Lauds and the Hours, Dec. 17–23, Tuesday)
@@ -76,7 +76,7 @@ From Sion * cometh he that is to reign as Lord: Emmanuel is his mighty Name.
 
 [psalm-antiphon-4-late-thursday]
 # SOURCE: Monastic Diurnal.pdf, p. 175 (Antiphons at Lauds and the Hours, Dec. 17–23, Thursday)
-Lo, my God, * and I will give him honour: my fathers' God, and I will exalt him.
+Lo, he is my God, * and I will give him honour: my fathers' God, and I will exalt him.
 
 [psalm-antiphon-5-late-thursday]
 # SOURCE: Monastic Diurnal.pdf, p. 175 (Antiphons at Lauds and the Hours, Dec. 17–23, Thursday)
@@ -109,7 +109,7 @@ The word of the Lord * shall be looked for as the rain, and as the dew shall our
 [chapter-lauds]
 # SOURCE: Copy of OCP Ferial Lauds.pdf, p. 122
 !Isa. 2:3
-Come ye, and let us go up to the mountain of the Lord, to the house of the God of Jacob, and he will teach us of his ways, and we will walk in his paths: for out of Sion shall go forth the law, and the word of the Lord from Jerusalem.
+Come ye, and let us go up to the mountain of the Lord, to the house of the God of Jacob; and he will teach us of his ways, and we will walk in his paths: for out of Sion shall go forth the law, and the word of the Lord from Jerusalem.
 R. Thanks be to God.
 
 [hymn-lauds]
@@ -151,7 +151,7 @@ Thy people's everlasting light,
 Jesu, Redeemer, save us all,
 And hear thy servants when they call.
 
-Thou grieving that the ancient curse
+Thou, grieving that the ancient curse
 Should doom to death an universe,
 Hast found the medicine, full of grace,
 To save and heal a ruined race.
@@ -204,7 +204,7 @@ R. Shew us * thy mercy, O Lord.
 
 [versicle-lauds]
 # SOURCE: draft archdiocesan Lauds book, pp. 14, 25, 37, 47 (Advent Sundays I–IV)
-V. The voice of one crying in the wilderness, prepare ye the way of the Lord.
+V. The voice of one crying in the wilderness, Prepare ye the way of the Lord.
 R. Make his paths straight.
 
 [versicle-vespers]
@@ -251,19 +251,19 @@ O Emmanuel, * our King and Lawgiver, the Desire of all nations and their Salvati
 [chapter-terce]
 # SOURCE: diurnal p. 163
 !Jer. 23:5
-Behold, the days come, saith the Lord, that I will raise unto David a righteous Branch, * and a King shall reign and prosper, and shall execute judgment and justice in the earth.
+Behold, the days come, saith the Lord, † that I will raise unto David a righteous Branch, and a King shall reign and prosper, * and shall execute judgment and justice in the earth.
 R. Thanks be to God.
 
 [chapter-sext]
 # SOURCE: diurnal p. 164
 !Jer. 23:6
-In his days Judah shall be saved, and Israel shall dwell safely: * and this is his name whereby he shall be called, The Lord our Righteousness.
+In his days Judah shall be saved, and Israel shall dwell safely; † and this is his Name whereby he shall be called, * The Lord our Righteousness.
 R. Thanks be to God.
 
 [chapter-none]
 # SOURCE: diurnal p. 164
 !Isa. 13:22-14:1
-Her time is near to come, and her days shall not be prolonged: * for the Lord will have mercy on Jacob, and will yet choose Israel.
+Her time is near to come, and her days shall not be prolonged: † for the Lord will have mercy on Jacob, * and will yet choose Israel.
 R. Thanks be to God.
 
 [versicle-terce]

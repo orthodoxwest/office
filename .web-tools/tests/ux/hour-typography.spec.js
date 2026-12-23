@@ -1227,7 +1227,7 @@ test("Marian antiphon initial clears its second chant line", async ({ page }) =>
     expect(geometry.cap, `${label} drop cap glyph`).not.toBeNull();
     expect(geometry.following, `${label} rest of first word`).not.toBeNull();
     expect(geometry.second, `${label} second source line`).not.toBeNull();
-    expect(geometry.secondSnippet, `${label} second source text`).toMatch(/Mary our comfort/i);
+    expect(geometry.secondSnippet, `${label} second source text`).toMatch(/Mary, our comfort/i);
     expect(
       geometry.following.left,
       `${label} first-line rest clears the drop cap`,

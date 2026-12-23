@@ -2,14 +2,14 @@
 @use proper/holy-monday/psalm-antiphon-1
 
 [psalm-antiphon-1]
-I hid not my face * from shame and spitting.
+I hid not * my face from shame and spitting.
 
 [psalm-antiphon-2]
 Awake, O sword, * against them that scatter my flock.
 
 [psalm-antiphon-3]
 # SOURCE: diurnal p. 281
-So they weighed * for my price thirty pieces of silver, the price that I was prized at of them.
+So they weighed * for my price thirty pieces of silver, the price that I was prised at of them.
 
 [psalm-antiphon-4]
 # SOURCE: diurnal p. 281
@@ -24,7 +24,7 @@ Behold, O Lord, * the lips of them that rise up against me, and their devices.
 O Father, glorify thou me * with thine own self, with the glory which I had with thee before the world began.
 
 [magnificat-antiphon]
-Thou couldest have no power * at all against Me, except it were given thee from above.
+Thou couldest have no power * at all against me, except it were given thee from above.
 
 [collect]
 # SOURCE: diurnal p. 281

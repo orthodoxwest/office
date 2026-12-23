@@ -7,7 +7,7 @@ May the children * of the Church be like the olive-branches, round about the tab
 
 [magnificat-antiphon]
 # SOURCE: draft Temporal Cycle Vespers book, p. 203 (I Vespers of Corpus Christi)
-O how sweet * is thy Spirit, O Lord, who that thou mightest shew thy kindness unto thy children, givest them that sweetest bread from heaven, fillest the hungry with good things, and sendest the rich and scornful empty away.
+O how sweet * is thy Spirit, O Lord, who, that thou mightest shew thy kindness unto thy children, givest them that sweetest bread from heaven, fillest the hungry with good things, and sendest the rich and scornful empty away.
 
 [lesson-i]
 # SOURCE: St. Benedict Breviary.pdf, p. 539 (Tuesday within the Octave of Corpus Christi, Lesson i)

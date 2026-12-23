@@ -36,19 +36,19 @@ I am the resurrection * and the life, saith the Lord: he that believeth in me, t
 
 [psalm-antiphon-1-vespers]
 # SOURCE: Monastic Diurnal.pdf, p. 72* (Vespers of the Dead)
-I will walk before the Lord * in the land of the living.
+I will walk * before the Lord in the land of the living.
 
 [psalm-antiphon-2-vespers]
 # SOURCE: Monastic Diurnal.pdf, p. 73* (Vespers of the Dead)
 Woe is me * that I am constrained to dwell with Mesech.
 
 [psalm-antiphon-3-vespers]
-# SOURCE: Monastic Diurnal.pdf, p. 74* (Vespers of the Dead)
-The Lord shall preserve thee from all evil: * yea, it is even he that shall keep thy soul.
+# SOURCE: Monastic Diurnal.pdf, pp. 73*-74* (Vespers of the Dead)
+The Lord * shall preserve thee from all evil: yea, it is even he that shall keep thy soul.
 
 [psalm-antiphon-4-vespers]
 # SOURCE: Monastic Diurnal.pdf, p. 74* (Vespers of the Dead)
-If thou, Lord, wilt be extreme to mark what is done amiss, * O Lord, who may abide it?
+If thou, Lord, wilt be extreme * to mark what is done amiss, O Lord, who may abide it?
 
 [psalm-antiphon-5-vespers]
 # SOURCE: Monastic Diurnal.pdf, p. 75* (Vespers of the Dead)
@@ -56,7 +56,7 @@ Despise not then, * O Lord, the works of thine own hands.
 
 [magnificat-antiphon]
 # SOURCE: Monastic Diurnal.pdf, p. 75* (Vespers of the Dead, Ant. on Magnificat)
-All that the Father giveth me * shall come to me; and him that cometh to me, I will in no wise cast out.
+All that the Father * giveth me shall come to me; and him that cometh to me, I will in no wise cast out.
 
 # The Office of the Dead has no chapter, hymn or short responsory at either
 # hour: Lauds "begins at once" with the first antiphon (Monastic Diurnal

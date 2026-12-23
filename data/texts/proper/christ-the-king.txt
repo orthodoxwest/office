@@ -52,7 +52,7 @@ His kingdom * is an everlasting kingdom, and all dominions shall serve and obey 
 
 [psalm-antiphon-3-first-vespers]
 # SOURCE: draft archdiocesan Vespers book, p. 517 (I Vespers, Christ the King)
-Behold the man * whose name is the Branch; he shall sit and rule upon his throne, and he shall speak peace unto the heathen.
+Behold the man * whose name is The Branch; he shall sit and rule upon his throne, and he shall speak peace unto the heathen.
 
 [psalm-antiphon-4-first-vespers]
 # SOURCE: draft archdiocesan Vespers book, p. 518 (I Vespers, Christ the King)
@@ -77,19 +77,19 @@ Almighty and everlasting God, who didst will to restore all things in thy well b
 [chapter-lauds]
 # SOURCE: draft archdiocesan Lauds book, p. 587 (Christ the King)
 !Col. 1:12, 13
-Brethren: Let us give thanks unto the Father, which hath made us meet to be partakers of the inheritance of the saints in light, who hath delivered us from the power of darkness, and hath translated us into the kingdom of his dear Son.
+Brethren: Let us give thanks unto the Father, which hath made us meet to be partakers of the inheritance of the saints in light: who hath delivered us from the power of darkness, and hath translated us into the kingdom of his dear Son.
 R. Thanks be to God.
 
 [chapter-sext]
 # SOURCE: monastic diurnal, p. 631 (Christ the King, At Sext)
 !Col. 1:16-18
-All things were created by him, and for him: and he is before all things, and by him all things consist. * And he is the head of the body, the Church: who is the beginning, the firstborn from the dead; that in all things he might have the preeminence.
+All things were created by him, and for him: and he is before all things, and by him all things consist. † And he is the head of the body, the Church: who is the beginning, the firstborn from the dead; * that in all things he might have the preeminence.
 R. Thanks be to God.
 
 [chapter-none]
 # SOURCE: monastic diurnal, p. 631 (Christ the King, At None)
 !Col. 1:19, 20
-For it pleased the Father that in him should all fulness dwell; and, having made peace through the blood of his cross, * to reconcile all things unto himself, whether they be things in earth, or things in heaven, in Christ Jesus our Lord.
+For it pleased the Father that in him should all fulness dwell; and, having made peace through the blood of his cross, † to reconcile all things unto himself, whether they be things in earth, or things in heaven, * in Christ Jesus our Lord.
 R. Thanks be to God.
 
 [hymn-lauds]
@@ -109,7 +109,7 @@ By love alone draws all men nigh.
 How trebly blessed is the land
 Obedient unto Christ's command,
 Which urges laws that prove the worth
-Of heavenly edicts here on earth.
+Of heavenly edicts here on earth!
 
 No armed rebellion kindles there,
 Peace strengthens union everywhere,
@@ -118,8 +118,8 @@ The civil order safe abides.
 
 There married faith is kept secure;
 There ripening youth is ever pure;
-And modest households flourish fair
-With sweet and homely virtues there.
+And modest households flourish, fair
+With sweet and homely virtues, there.
 
 Pour down that longed-for light of thine
 Upon us all, dear King divine;
@@ -128,7 +128,7 @@ In shining peace for evermore.
 
 All glory, Lord, to thee, whose sway
 The world's dominion doth obey;
-All glory as is ever meet,
+All glory, as is ever meet,
 To Father and to Paraclete.
 
 Amen.
@@ -160,7 +160,7 @@ Transfixed by the cruel dart.
 For this thy pierced side doth shed,
 Beneath the forms of wine and bread,
 Thy grace upon thy sons; yet thou
-Art hidden in the Altar now.
+Art hidden at the Altar now.
 
 The rulers of the nations raise
 To thee their meed of public praise;
@@ -174,7 +174,7 @@ Be subject to thy kind command.
 
 All glory, Lord, to thee, whose sway
 The world's dominion doth obey;
-All glory as is ever meet,
+All glory, as is ever meet,
 To Father and to Paraclete.
 
 Amen.
@@ -205,11 +205,11 @@ R. There is given unto me * all power.
 [short-responsory-vespers]
 # SOURCE: draft archdiocesan Vespers book, p. 519 (Christ the King)
 R. Ascribe unto the Lord, * O ye kindreds of the people.
-R. Ascribe unto the Lord, O ye kindreds of the people.
+R. Ascribe unto the Lord, * O ye kindreds of the people.
 V. Ascribe unto the Lord glory and dominion.
 R. O ye kindreds of the people.
 Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. Ascribe unto the Lord, O ye kindreds of the people.
+R. Ascribe unto the Lord, * O ye kindreds of the people.
 
 [versicle-terce]
 # SOURCE: Monastic Diurnal.pdf, p. 631 (Little Hours versicle; replaces a derived short responsory)

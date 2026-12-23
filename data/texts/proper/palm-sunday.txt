@@ -31,11 +31,11 @@ For it is written, * I will smite the shepherd, and the sheep shall be scattered
 
 [collect]
 # SOURCE: draft archdiocesan Lauds book, p. 256 (Palm Sunday)
-Almighty and everlasting God, who, of thy tender love towards mankind, hast sent thy Son, our Saviour Jesus Christ, to take upon him our flesh, and to suffer death upon the cross, that all mankind should follow the example of his great humility; mercifully grant, that we may both follow the example of his patience, and also be made partakers of his resurrection.
+Almighty and everlasting God, who, of thy tender love towards mankind, hast sent thy Son, our Saviour Jesus Christ, to take upon him our flesh, and to suffer death upon the cross, that all mankind should follow the example of his great humility; Mercifully grant, that we may both follow the example of his patience, and also be made partakers of his resurrection.
 
 [chapter-lauds]
 # SOURCE: monastic diurnal, p. 279 (Palm Sunday, At Lauds)
-!Phil. 2:5-7
+!Phil. 2:5-8
 Brethren: Let this mind be in you, which was also in Christ Jesus: who, being in the form of God, thought it not robbery to be equal with God; but made himself of no reputation, and took upon him the form of a servant, and was made in the likeness of men: * and was found in fashion as a man.
 R. Thanks be to God.
 
