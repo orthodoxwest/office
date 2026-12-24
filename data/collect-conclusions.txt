@@ -10,6 +10,8 @@
 #   through-same   the Son is mentioned before, but not at, the ending
 #   who-liveth     the Son is mentioned at the ending of the collect
 #   who-livest     the collect is ADDRESSED to the Son (second person)
+#   who-livest-one-god  the collect is addressed to the Holy Trinity (Trinity
+#                  Sunday only, printed in full on Diurnal pp. 404-405)
 #   ...-spirit     any of the above, when the Holy Spirit is also mentioned
 #                  ("in the unity of the SAME Holy Ghost")
 #
@@ -50,6 +52,8 @@ proper/advent-sunday-3/collect who-livest
 proper/advent-sunday-4/collect who-livest
 proper/all-souls/collect who-livest
 proper/chair-peter-antioch/collect who-livest
+# The same prayer in the Matins supplement's copy.
+proper/chair-peter-rome/collect who-livest
 # This is the same collect whose Diurnal form is printed for the commemoration
 # of St Peter on p. 463 with "Who with God the Father ... livest".
 proper/comm-01-25-commemoration-of-st-peter/commemoration-collect who-livest
@@ -80,6 +84,11 @@ proper/advent-ember-saturday/collect-lauds who-livest
 proper/vigil-of-assumption-bvm/collect who-livest
 # Diurnal p. 569 prints Who with God the Father ... livest.
 proper/st-mary-magdalene/collect who-livest
+# Diurnal p. 594 prints Who with God the Father ... livest.
+proper/beheading-john-baptist/collect who-livest
+
+# --- Addressed to the Trinity: "Who livest and reignest, one God" ---
+proper/trinity-sunday/collect who-livest-one-god
 
 # --- The Son is mentioned at the ending: "Who with thee ... liveth" ---
 proper/ascension/collect who-liveth
@@ -137,6 +146,8 @@ proper/epiphany/collect through-same
 # Printed "Through the same" in the Expectation B.V.M. supplement, p. 1.
 proper/expectation-bvm/collect-matins through-same
 proper/holy-name-jesus/collect through-same
+# Diurnal p. 621 prints the Holy Rosary's collect with "Through the same".
+proper/holy-rosary-bvm/collect through-same
 # Diurnal p. 282 prints Tuesday in Holy Week's Lauds collect with "Through the same".
 proper/holy-tuesday/collect through-same
 proper/motherhood-bvm/collect through-same
@@ -152,11 +163,14 @@ proper/st-cyril-jerusalem/collect through-same
 proper/comm-04-14-st-justin-martyr/commemoration-collect through-same
 
 # --- The Holy Spirit is mentioned: "in the unity of the same Holy Ghost" ---
-proper/pentecost/collect through-spirit
+# Diurnal p. 665 abbreviates this ending to a bare "Through."; the collect names
+# the Holy Ghost, so General Rubrics XII adds "the same".
 proper/presentation-bvm/collect through-spirit
 proper/pentecost-octave-day-2/collect through-spirit
 proper/pentecost-octave-day-3/collect through-spirit
 proper/pentecost-octave-day-6/collect through-spirit
 proper/pentecost-octave-day-7/collect through-spirit
-# Names both the Comforter and, at the end, the Son.
+# Each names both the Holy Spirit and, at the end, the Son. Pentecost's own ending
+# is printed out on Diurnal p. 398 as "Who liveth ... of the same Spirit".
+proper/pentecost/collect who-liveth-spirit
 proper/pentecost-octave-day-4/collect who-liveth-spirit

@@ -4029,5 +4029,35 @@
         "contains": "livest and reignest"
       }
     ]
+  },
+  {
+    "id": "collect-endings-from-the-diurnal",
+    "source": "Monastic Diurnal, printed endings: p. 594 (\"Who with God the Father ... livest\"), p. 621 (\"Through the same\"), pp. 404-405 (\"Who livest and reignest, one God\"), p. 398 (\"through the merits of Christ Jesus our Saviour. Who liveth ... in the unity of the same Spirit\"); General Rubrics XII, p. xxxi.",
+    "cases": [
+      {
+        "date": "2026-08-29",
+        "hour": "lauds",
+        "slot": "collect",
+        "contains": "Who with God the Father"
+      },
+      {
+        "date": "2026-10-07",
+        "hour": "lauds",
+        "slot": "collect",
+        "contains": "Through the same thy Son"
+      },
+      {
+        "date": "2026-06-07",
+        "hour": "lauds",
+        "slot": "collect",
+        "contains": "Who livest and reignest, one God, world without end."
+      },
+      {
+        "date": "2026-05-31",
+        "hour": "lauds",
+        "slot": "collect",
+        "contains": "through the merits of Christ Jesus our Saviour.\nWho with thee in the unity of the same"
+      }
+    ]
   }
 ]
