@@ -169,6 +169,11 @@ jobs:
             }
             decide(true, 'no run has passed with these files');
 
+  # The simulators run on macOS 26 with Xcode 26, though TestFlight archives with Xcode 27: since
+  # xcode-27's image of 2026-12-16 a booted simulator keeps the Mac overloaded (load 637 after ten
+  # minutes, against 29 after seven on macos-26), and up to half the test jobs stalled or failed
+  # (actions/runner-images#15553). Go back once that is fixed, and take the baselines again.
+  #
   # Builds the Rust core, app, and tests once with no simulator running, then hands the built
   # products to parallel phone and iPad simulator runners. Booting a second simulator sequentially
   # on the same xcode-27 VM stalled xcodebuild and triggered runner cancellations (~27% of master
@@ -177,7 +182,7 @@ jobs:
     name: Build app and tests
     needs: changes
     if: needs.changes.outputs.build == 'true' && !inputs.store && inputs.probe == ''
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 25
     permissions:
       contents: read
@@ -273,7 +278,7 @@ jobs:
     name: Unit tests and phone snapshots
     needs: [changes, build]
     if: needs.build.result == 'success'
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 35
     permissions:
       contents: read
@@ -371,7 +376,7 @@ jobs:
     name: iPad snapshots
     needs: [changes, build]
     if: needs.build.result == 'success'
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 35
     permissions:
       contents: read
@@ -455,7 +460,7 @@ jobs:
     name: App Store / probe screenshots
     needs: changes
     if: needs.changes.outputs.build == 'true' && (inputs.store || inputs.probe != '')
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 50
     permissions:
       contents: read
