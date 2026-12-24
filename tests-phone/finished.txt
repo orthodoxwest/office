@@ -1,0 +1,4 @@
+tests=93
+failures=0
+skipped=0
+issue: -[SnapshotTests testRenderPhoneSnapshots]: Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.

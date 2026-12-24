@@ -1,0 +1,33 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun build/dd/Build/Products/Office_iphonesimulator26.5-arm64.xctestrun "-only-testing:OfficeTests/SnapshotTests/testRenderIPadSnapshots" -testLanguage en -testRegion US -collect-test-diagnostics never -destination id=E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5
+
+2026-12-24 19:09:54.011 xcodebuild[17402:60610] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-24 19:09:54.240 xcodebuild[17402:60610] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-24 19:10:56.551 xcodebuild[17402:60610] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-24 19:11:01.938 xcodebuild[17402:60610] Writing error result bundle to /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/ResultBundle_2026-24-12_19-10-0058.xcresult
+xcodebuild: error: Unable to find a device matching the provided destination specifier:
+		{ id:E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5 }
+
+	The requested device could not be found because no available devices matched the request.
+
+	Available destinations for the "Office" scheme:
+		{ platform:macOS, arch:arm64e, id:8fbad9361fd70438ddba248da571cfd57c173847, name:My Mac }
+		{ platform:macOS, arch:arm64, id:8fbad9361fd70438ddba248da571cfd57c173847, name:My Mac }
+		{ platform:macOS, arch:x86_64, id:8fbad9361fd70438ddba248da571cfd57c173847, name:My Mac }
+		{ platform:macOS, arch:arm64e, variant:Mac Catalyst, id:8fbad9361fd70438ddba248da571cfd57c173847, name:My Mac }
+		{ platform:macOS, arch:arm64, variant:Mac Catalyst, id:8fbad9361fd70438ddba248da571cfd57c173847, name:My Mac }
+		{ platform:macOS, arch:x86_64, variant:Mac Catalyst, id:8fbad9361fd70438ddba248da571cfd57c173847, name:My Mac }
+		{ platform:macOS, arch:arm64e, variant:DriverKit, id:8fbad9361fd70438ddba248da571cfd57c173847, name:My Mac }
+		{ platform:macOS, arch:arm64, variant:DriverKit, id:8fbad9361fd70438ddba248da571cfd57c173847, name:My Mac }
+		{ platform:macOS, arch:arm64e, variant:Designed for [iPad,iPhone], id:8fbad9361fd70438ddba248da571cfd57c173847, name:My Mac }
+		{ platform:macOS, arch:arm64, variant:Designed for [iPad,iPhone], id:8fbad9361fd70438ddba248da571cfd57c173847, name:My Mac }
+		{ platform:iOS, id:dvtdevice-DVTiPhonePlaceholder-iphoneos:placeholder, name:Any iOS Device }
+		{ platform:iOS Simulator, id:dvtdevice-DVTiOSDeviceSimulatorPlaceholder-iphonesimulator:placeholder, name:Any iOS Simulator Device }
+		{ platform:macOS, name:Any Mac }
+		{ platform:macOS, variant:Mac Catalyst, name:Any Mac }
+		{ platform:tvOS, id:dvtdevice-DVTiOSDevicePlaceholder-appletvos:placeholder, name:Any tvOS Device }
+		{ platform:tvOS Simulator, id:dvtdevice-DVTiOSDeviceSimulatorPlaceholder-appletvsimulator:placeholder, name:Any tvOS Simulator Device }
+		{ platform:visionOS, id:dvtdevice-DVTiOSDevicePlaceholder-xros:placeholder, name:Any visionOS Device }
+		{ platform:visionOS Simulator, id:dvtdevice-DVTiOSDeviceSimulatorPlaceholder-xrsimulator:placeholder, name:Any visionOS Simulator Device }
+		{ platform:watchOS, id:dvtdevice-DVTiOSDevicePlaceholder-watchos:placeholder, name:Any watchOS Device }
+		{ platform:watchOS Simulator, id:dvtdevice-DVTiOSDeviceSimulatorPlaceholder-watchsimulator:placeholder, name:Any watchOS Simulator Device }
