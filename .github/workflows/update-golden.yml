@@ -145,6 +145,7 @@ jobs:
       # A commit pushed with this token starts no workflow, and the merge queue takes no pull request
       # whose head lacks the CI, iOS and Android checks, so they are started here.
       - name: Check the pushed commit
+        continue-on-error: true
         if: steps.push.outputs.pushed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -152,7 +153,8 @@ jobs:
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
         run: |
           for workflow in ci.yml ios.yml android.yml; do
-            gh workflow run "$workflow" --ref "$HEAD_REF"
+            gh workflow run "$workflow" --ref "$HEAD_REF" \
+              || echo "::warning::$workflow did not start; the branch may predate master's. Merge master into it and push."
           done
 
       - name: Remove label and report result

@@ -66,6 +66,13 @@ class RetryTest(unittest.TestCase):
         self.assertEqual(stand.comments[0][0], 5)
         self.assertIn(PHONE, stand.comments[0][1])
 
+    def test_a_run_of_the_merge_queue_says_to_queue_again(self):
+        stand = Stand([job(PHONE, "cancelled"), GATE], pull_requests=[],
+                      head_branch="gh-readonly-queue/master/pr-1198-" + SHA)
+        ios_retry.retry(stand, 1)
+        self.assertEqual(stand.comments[0][0], 1198)
+        self.assertIn("queue it again", stand.comments[0][1])
+
     def test_a_simulator_that_did_not_boot_is_rerun(self):
         self.assertEqual(self.reruns([job(IPAD, "failure", "Boot the iPad simulator"), GATE]), 1)
 

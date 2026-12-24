@@ -36,7 +36,9 @@ name: iOS
 # artifact named for the hash of those files (ios-passed-<hash>), and the `changes` job skips the
 # Macs when it finds one, or when the change leaves them as its base had them. So a push that
 # touches nothing of the app's, the merge queue when master has not moved the app since the pull
-# request passed, and master after the queue all pass without a Mac.
+# request passed, and master after the queue all pass without a Mac. The hash knows nothing of the
+# runner's image: when Xcode moves, a pass stands for up to the artifact's 7 days, and the first
+# run that changes the app then fails as not compared.
 on:
   push:
     branches: [master]
@@ -80,7 +82,8 @@ on:
 
 concurrency:
   group: ios-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
-  # A newer push to a pull request carries everything the older one did. Master's runs finish.
+  # A newer push to a pull request carries everything the older one did. A running
+  # master check is left to finish; one still pending gives way to a newer push.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -150,10 +153,16 @@ jobs:
                 per_page: 100,
               });
               // A fork's pull request can upload an artifact of any name; only this repository's count.
-              const passed = data.artifacts.find(a =>
-                !a.expired && a.workflow_run?.head_repository_id === context.payload.repository.id);
-              if (passed) {
-                return decide(false, `the same app passed in run ${passed.workflow_run.id}`);
+              for (const a of data.artifacts) {
+                if (a.expired || a.workflow_run?.head_repository_id !== context.payload.repository.id) continue;
+                // Nor another workflow's, nor a run that went on to fail.
+                const { data: run } = await github.rest.actions.getWorkflowRun({
+                  ...context.repo,
+                  run_id: a.workflow_run.id,
+                });
+                if (run.path.split('@')[0] === '.github/workflows/ios.yml' && run.conclusion === 'success') {
+                  return decide(false, `the same app passed in run ${run.id}`);
+                }
               }
             } catch (err) {
               core.notice(`No earlier pass could be looked up (${err.message}).`);
@@ -869,7 +878,8 @@ jobs:
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    permissions: {}
+    permissions:
+      statuses: write
     steps:
       - name: Summarize iOS check
         id: summary
@@ -928,4 +938,16 @@ jobs:
         with:
           name: ios-passed-${{ needs.changes.outputs.inputs }}
           path: passed
-          retention-days: 14
+          retention-days: 7
+
+      # The label workflows start this on the commit they push (a push with the workflow token starts
+      # nothing), and a pull request's required checks do not count a manual run's jobs. They do
+      # count a commit status of the same name.
+      - name: Say so on the commit
+        if: always() && github.event_name == 'workflow_dispatch' && !inputs.store && !inputs.probe
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATE: ${{ job.status == 'success' && 'success' || 'failure' }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" --silent -f context=iOS -f state="$STATE" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

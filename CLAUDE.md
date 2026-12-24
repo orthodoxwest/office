@@ -204,9 +204,14 @@ All changes must go through a pull request — do not push directly to `master`.
    would cover commits the maintainer has not seen). If one needs a change, say so and wait for
    it to be taken out.
 
-The queue tests each PR on top of the newest master (CI with the whole WebKit suite, iOS and
-Android) and merges it only if that passes; otherwise the PR drops out and stays open. Base a PR on
-`master`, not on another PR's branch.
+The queue tests each PR on top of the newest master (CI, with the whole WebKit suite, iOS and
+Android; each skips what the PR does not touch) and merges it only if that passes; otherwise the PR
+drops out and stays open. Base a PR on `master`, not on another PR's branch.
+
+The ruleset on `master` must require the checks `CI`, `iOS` and `Android` and keep the queue on
+merge commits, "Require all queue entries to pass required checks" (each entry is tested against the
+one before it, so a later pass says nothing of an earlier failure) and a status check timeout of
+180 minutes (Macs queue).
 
 ### The `update-golden` label
 

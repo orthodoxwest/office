@@ -12,8 +12,8 @@ A run that is still going counts by its jobs, less the --exclude-job ones: Andro
 own gate and preview release, which say nothing about whether the commit is sound, so the other
 publishers need not wait for them, nor stop when the release fails.
 
-A run cancelled because a newer push to master took its place (CI and iOS cancel running checks,
-Android replaces a queued run) is judged by the run that took its place: that commit holds
+A run cancelled because a newer push to master took its place (a pending run gives way to
+a newer one) is judged by the run that took its place: that commit holds
 this one, so its checks cover this one's. An iOS run that failed only because GitHub's Mac never
 started is about to be re-run (ios-retry.yml), so it is waited on a while. A run cancelled with nothing newer, or after a check
 already failed on the commit being published, is red.

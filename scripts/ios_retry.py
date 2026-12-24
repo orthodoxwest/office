@@ -17,6 +17,7 @@ re-run instead of taking the first attempt's failure for the answer.
 
 import json
 import os
+import re
 import sys
 import urllib.parse
 import urllib.request
@@ -113,10 +114,16 @@ def retry(client, run_id):
         return "not re-run: its branch has a newer run"
     client.rerun_failed(run_id)
     why = "; ".join(f"**{name}**: {what}" for name, what in sorted(reasons.items()))
-    for pr in run.get("pull_requests") or []:
-        client.comment(pr["number"],
-                       f"{MARKER}\nGitHub's Mac failed before any test ran on {run['head_sha'][:7]}, so "
-                       f"[the iOS run]({run['html_url']}) was re-run once. {why}.")
+    said = (f"{MARKER}\nGitHub's Mac failed before any test ran on {run['head_sha'][:7]}, so "
+            f"[the iOS run]({run['html_url']}) was re-run once. {why}.")
+    numbers = [pr["number"] for pr in run.get("pull_requests") or []]
+    # The merge queue drops a pull request at the first failure, and a re-run cannot put it back.
+    if queued := re.match(r"gh-readonly-queue/.+/pr-(\d+)-", run["head_branch"]):
+        numbers = [int(queued[1])]
+        said += (" The merge queue has dropped this pull request meanwhile: once that re-run passes, "
+                 "queue it again (iOS will not need a Mac if master has not moved the app).")
+    for number in numbers:
+        client.comment(number, said)
     return f"re-run once. {why}."
 
 

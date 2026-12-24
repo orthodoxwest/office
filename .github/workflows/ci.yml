@@ -9,8 +9,8 @@ on:
   # update-golden.yml, update-ios-snapshots.yml and update-ux-snapshots.yml check the commit they push.
   workflow_dispatch:
 
-# A new revision of a pull request covers the run it replaces. Master's runs finish: the queue
-# spaces them out, and the publishers wait on them.
+# A new revision of a pull request covers the run it replaces. A running master check is
+# left to finish, since the publishers wait on it; one still pending gives way to a newer push.
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -430,7 +430,7 @@ jobs:
   # The behavior suite is CPU-bound on one runner (more than 4 workers buys
   # nothing), so it is sharded across runners and the visual suite runs beside
   # it. Pull requests run the curated @webkit compatibility smoke subset while
-  # pushes to master (and webkit-nightly.yml) run all 3 full WebKit shards.
+  # the merge queue and pushes to master (and webkit-nightly.yml) run all 3 full WebKit shards.
   # The container image version is read from .web-tools/package-lock.json and
   # stays on Jammy (matching build's ubuntu-22.04 glibc and the checked-in
   # visual baselines) so no separate server build or apt install is needed.
@@ -660,7 +660,8 @@ jobs:
     needs: [changes, fast-checks, build, rust, golden, ux, container]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
-    permissions: {}
+    permissions:
+      statuses: write
 
     steps:
       - name: Summarize CI checks
@@ -713,3 +714,15 @@ jobs:
               exit 1
               ;;
           esac
+
+      # The label workflows start this on the commit they push (a push with the workflow token starts
+      # nothing), and a pull request's required checks do not count a manual run's jobs. They do
+      # count a commit status of the same name.
+      - name: Say so on the commit
+        if: always() && github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATE: ${{ job.status == 'success' && 'success' || 'failure' }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" --silent -f context=CI -f state="$STATE" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
