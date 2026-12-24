@@ -5,7 +5,7 @@ use liturgy::{
     ChantScore, ElementType, OfficeElement, OfficeHour, OfficeSection, Posture, PostureAnchor, PostureCue, PrayerForm, RubricSpan,
     ScoreSpan, Unrepeated, VoiceSpan,
 };
-use office::{Engine, HOUR_NAMES};
+use office::{COMPOSABLE_HOURS, Engine, HOUR_NAMES};
 use tools::fs::FsData;
 
 use super::*;
@@ -294,6 +294,10 @@ fn matins_of_the_dead_carries_the_same_text_as_the_web() {
     }
 }
 
+/// Every day of Matins (all five forms, chant off and on, weekly deacon/priest) matches the web's
+/// visible text, canticle headings, and glosses. Spoken markers (repeated invitatory antiphons and
+/// Matins responsories) and Lesson heading level (`BlockKind::Heading` vs `<h3>`) stay tracked for
+/// the native Matins release, after which Matins folds directly into `blocks_carry_the_same_text_as_the_web`.
 #[test]
 fn ordinary_matins_forms_carry_the_same_text_as_the_web() {
     let src = FsData::new(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data"));
@@ -301,35 +305,42 @@ fn ordinary_matins_forms_carry_the_same_text_as_the_web() {
     let data = CalendarData::load(&src).expect("calendar data");
     let days = tools::year::office_days(&data, 2026).expect("office days");
     let moveable = MoveableDates::compute(2026);
-    // Twelve-lesson Sunday (Jul 5), three-lesson winter feria (Nov 10), and one-lesson summer feria (Jul 13).
-    for (month, day_num) in [(7, 5), (11, 10), (7, 13)] {
-        let day = &days[calendar::Date::new(2026, month, day_num).ordinal() as usize - 1];
-        for form in PrayerForm::ALL {
+    let mut checked = 0;
+    for (i, day) in days.iter().enumerate() {
+        let forms: &[PrayerForm] = if i % 7 == 0 { &PrayerForm::ALL } else { &[PrayerForm::Private] };
+        for &form in forms {
             let hour = engine.compose_hour("matins", day, &moveable, form).expect("compose");
             for section in &hour.sections {
                 let html = render_html::html::render_section_elements(&section.elements);
                 let section_blocks = element_blocks(&section.elements);
+                for on in [false, true] {
+                    assert_eq!(
+                        shown(&section_blocks, on),
+                        web_words(&html, on),
+                        "matins {} {} section {:?} chant {on}",
+                        day.date,
+                        form.as_str(),
+                        section.label
+                    );
+                }
+                let block_h4 = section_blocks.iter().filter(|b| b.kind == BlockKind::CanticleSection).count();
                 assert_eq!(
-                    shown(&section_blocks, false),
-                    web_words(&html, false),
-                    "{} {} section {:?}",
+                    block_h4,
+                    html.matches("<h4 class=\"canticle-section\">").count(),
+                    "matins {} section {:?} h4",
                     day.date,
-                    form.as_str(),
                     section.label
                 );
+                let underlined = section_blocks.iter().flat_map(|b| &b.runs).filter(|r| r.gloss.is_some() && !r.quiet_gloss).count();
+                assert_eq!(underlined, html.matches("class=\"gloss-term\"").count(), "matins {} rubric glosses", day.date);
                 let quiet = section_blocks.iter().filter(|b| b.marker_gloss.is_some()).count()
                     + section_blocks.iter().flat_map(|b| &b.runs).filter(|r| r.gloss.is_some() && r.quiet_gloss).count();
-                assert_eq!(
-                    quiet,
-                    html.matches("gloss-quiet").count(),
-                    "{} {} section {:?} quiet glosses",
-                    day.date,
-                    form.as_str(),
-                    section.label
-                );
+                assert_eq!(quiet, html.matches("gloss-quiet").count(), "matins {} quiet glosses", day.date);
+                checked += 1;
             }
         }
     }
+    assert!(checked > 4_000, "only {checked} Matins sections checked");
 }
 
 const HYMN: &str = "To thee before the close of day,\nCreator of the world, we pray\n\nFrom all ill dreams defend our eyes,\nFrom nightly fears and fantasies;\n\nAmen.";
@@ -744,7 +755,7 @@ fn the_rhythm_holds_across_a_year() {
     let moveable = MoveableDates::compute(year);
     let mut checked = 0;
     for day in tools::year::office_days(&data, year).expect("office days") {
-        for hour_name in HOUR_NAMES {
+        for hour_name in COMPOSABLE_HOURS {
             let hour = engine.compose_hour(hour_name, &day, &moveable, PrayerForm::Private).expect("compose");
             let blocks: Vec<Block> = hour_sections(&hour).into_iter().flat_map(|s| s.blocks).collect();
             for (i, b) in blocks.iter().enumerate() {

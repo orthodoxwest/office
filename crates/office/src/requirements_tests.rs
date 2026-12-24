@@ -5,7 +5,7 @@ use std::sync::OnceLock;
 use calendar::{CalendarData, Category, Color, Date, MoveableDates, Season, build_calendar};
 use liturgy::{ElementType, PostureAnchor, PrayerForm};
 
-use crate::{Day, Engine, HOUR_NAMES, resolve_office_days, testutil::TestData};
+use crate::{COMPOSABLE_HOURS, Day, Engine, HOUR_NAMES, resolve_office_days, testutil::TestData};
 
 fn engine() -> &'static Engine {
     static ENGINE: OnceLock<Engine> = OnceLock::new();
@@ -306,7 +306,7 @@ fn composition_structure_across_calendars() {
     for y in 2024..=2028 {
         let (days, moveable) = year(y);
         for day in &days {
-            for name in HOUR_NAMES {
+            for name in COMPOSABLE_HOURS {
                 let hour = engine().compose_hour(name, day, &moveable, PrayerForm::Private).unwrap();
                 let context = format!("{} {name}", day.date);
                 let mut labels = HashSet::new();

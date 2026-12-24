@@ -141,6 +141,7 @@ pub struct MatinsCoverageReport {
     pub nocturn3_rubric_days: usize,
     pub gospel_populated_days: usize,
     pub gospel_rubric_days: usize,
+    pub responsory_rubric_days: usize,
 }
 
 /// Composes Matins for every day of `year` and summarizes lesson/Gospel coverage.
@@ -165,6 +166,7 @@ pub fn sweep_matins_year(src: &dyn DataSource, year: i32) -> Result<MatinsCovera
         nocturn3_rubric_days: 0,
         gospel_populated_days: 0,
         gospel_rubric_days: 0,
+        responsory_rubric_days: 0,
     };
 
     for day in &days {
@@ -178,12 +180,15 @@ pub fn sweep_matins_year(src: &dyn DataSource, year: i32) -> Result<MatinsCovera
             office::matins::MatinsForm::Triduum => r.triduum_days += 1,
             office::matins::MatinsForm::Dead => r.dead_days += 1,
         }
+        if hour.sections.iter().flat_map(|s| &s.elements).any(|e| e.source_ref == "ordinary/matins/responsory-placeholder") {
+            r.responsory_rubric_days += 1;
+        }
         for section in &hour.sections {
             match section.label.as_str() {
                 "First Nocturn" => {
                     if section.elements.iter().any(|e| e.source_ref == "ordinary/matins/lesson-placeholder") {
                         r.nocturn1_rubric_days += 1;
-                    } else if section.elements.iter().any(|e| e.slot_ref.starts_with("lesson-")) {
+                    } else if section.elements.iter().any(|e| e.slot_ref.starts_with("lesson-") || e.slot_ref == "short-lesson") {
                         r.nocturn1_lessons_days += 1;
                     }
                 }
@@ -201,7 +206,7 @@ pub fn sweep_matins_year(src: &dyn DataSource, year: i32) -> Result<MatinsCovera
                         r.nocturn3_lessons_days += 1;
                     }
                 }
-                "Te Deum" | "Gospel" => {
+                "Te Deum" | "Gospel" | "The Holy Gospel" => {
                     if section.elements.iter().any(|e| e.slot_ref == "matins-gospel") {
                         r.gospel_populated_days += 1;
                     } else if section.elements.iter().any(|e| e.source_ref == "ordinary/matins/gospel-rubric") {

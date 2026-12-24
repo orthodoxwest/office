@@ -18,7 +18,7 @@ const GROUP_CALENDAR: &str = "calendar";
 const GROUP_OFFICE: &str = "office";
 const GROUP_HOURS: &str = "hours";
 const GROUPS: [&str; 4] = [GROUP_CORPUS, GROUP_CALENDAR, GROUP_OFFICE, GROUP_HOURS];
-pub(super) use office::HOUR_NAMES;
+pub(super) use office::COMPOSABLE_HOURS;
 pub(super) const PRAYER_FORMS: [&str; 3] = liturgy::PrayerForm::NAMES;
 
 const USAGE: &str = "usage: office dump -start YEAR [-years N] [-hours LIST] [-forms LIST] [-groups LIST]
@@ -58,7 +58,7 @@ impl Selection {
         } else if self.start_year < 1 || self.years < 1 {
             return Err("select dates or a year window (start year and at least one year)".to_string());
         }
-        self.hours = canonical_subset("hour", &self.hours, &HOUR_NAMES)?;
+        self.hours = canonical_subset("hour", &self.hours, &COMPOSABLE_HOURS)?;
         self.groups = canonical_subset("record group", &self.groups, &GROUPS)?;
         self.forms = canonical_subset("prayer form", &self.forms, &PRAYER_FORMS)?;
         Ok(self)
@@ -497,4 +497,44 @@ pub(crate) fn check_record(v: &Value) -> Result<(), String> {
 pub fn marshal(v: &Value) -> Result<String, String> {
     check(v, &mut Vec::new())?;
     Ok(serde_json::to_string(v).expect("serializing a Value cannot fail"))
+}
+
+#[cfg(test)]
+mod tests {
+    use std::path::Path;
+
+    use super::*;
+
+    fn repo_data() -> FsData {
+        FsData::new(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data"))
+    }
+
+    #[test]
+    fn dump_accepts_matins_and_tex_renders_every_matins_form() {
+        let src = repo_data();
+        let mut out = Vec::new();
+        let args: Vec<String> =
+            ["-dates", "2026-11-29", "-hours", "matins", "-forms", "private", "-groups", "hours"].into_iter().map(str::to_string).collect();
+        cmd_dump(&src, &args, &mut out).unwrap();
+        let text = String::from_utf8(out).unwrap();
+        let records: Vec<Value> = text.lines().map(|l| serde_json::from_str(l).unwrap()).collect();
+        assert_eq!(records.len(), 2);
+        assert_eq!(records[1]["kind"], "hour");
+        assert_eq!(records[1]["hour"], "matins");
+
+        // All five Matins forms (12-lesson w/ and w/o Te Deum, 3-lesson, 1-lesson, Triduum, Dead)
+        // render cleanly to LuaLaTeX booklets.
+        let engine = office::Engine::load(&src).unwrap();
+        let data = CalendarData::load(&src).unwrap();
+        let days = tools::year::office_days(&data, 2026).unwrap();
+        let moveable = MoveableDates::compute(2026);
+        for d in ["2026-03-15", "2026-04-09", "2026-04-12", "2026-07-13", "2026-11-02", "2026-11-19", "2026-11-29", "2026-12-25"] {
+            let date = Date::parse(d).unwrap();
+            let day = &days[date.ordinal() as usize - 1];
+            let hour = engine.compose_hour("matins", day, &moveable, PrayerForm::Private).unwrap();
+            let tex = render_tex::format_office_hour_tex(&hour, None);
+            assert!(tex.contains("\\begin{document}") && tex.contains("\\end{document}"), "{d}");
+            assert!(tex.contains("Matins"), "{d}");
+        }
+    }
 }
