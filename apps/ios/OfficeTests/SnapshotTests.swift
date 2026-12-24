@@ -292,11 +292,30 @@ final class SnapshotTests: XCTestCase {
         // never switch backing color space between runs (#1052).
         format.preferredRange = .standard
         let renderer = UIGraphicsImageRenderer(size: screenSize, format: format)
-        var drawn = false
-        let image = renderer.image { _ in
-            drawn = hosting.view.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+        func draw() throws -> (image: UIImage, pixels: Data) {
+            var drawn = false
+            let image = renderer.image { _ in
+                drawn = hosting.view.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+            }
+            XCTAssertTrue(drawn, "\(shot.name): drawHierarchy returned false")
+            let pixels = try XCTUnwrap(image.cgImage?.dataProvider?.data as Data?, "\(shot.name): no pixels")
+            return (image, pixels)
         }
-        XCTAssertTrue(drawn, "\(shot.name): drawHierarchy returned false")
+        // The page's words can reach the screen some frames after it says it is ready (a slow
+        // simulator drew six of 38 pages as the bare wall), so it is drawn until something is on
+        // the wall and two drawings in a row are the same, not once after a fixed wait.
+        var (image, pixels) = try draw()
+        var settled = false
+        var drawings = 1
+        let drawnBy = Date().addingTimeInterval(20)
+        while !settled && Date() < drawnBy {
+            RunLoop.main.run(until: Date().addingTimeInterval(0.1))
+            let next = try draw()
+            drawings += 1
+            settled = next.pixels == pixels && !Self.isBareWall(next.image)
+            (image, pixels) = next
+        }
+        XCTAssertTrue(settled, "\(shot.name): the page was not drawn, or kept changing, for 20s")
 
         let png = try XCTUnwrap(image.pngData(), "\(shot.name): failed to encode PNG")
         let outFile = outDir.appendingPathComponent("\(shot.name).png")
@@ -313,7 +332,30 @@ final class SnapshotTests: XCTestCase {
         }
 
         let elapsed = String(format: "%.2f", Date().timeIntervalSince(started))
-        print("snapshot \(shot.name): \(expectedW)x\(expectedH) in \(elapsed)s")
+        print("snapshot \(shot.name): \(expectedW)x\(expectedH) in \(elapsed)s, \(drawings) drawings")
+    }
+
+    /// Whether nearly every pixel below the status bar is one grey: a page not yet drawn, by the
+    /// measure scripts/ios-snapshots.py fails a blank shot with (`is_blank`).
+    private static func isBareWall(_ image: UIImage) -> Bool {
+        guard let cg = image.cgImage else { return true }
+        let width = Int(image.size.width), height = Int(image.size.height), status = 70
+        var grey = [UInt8](repeating: 0, count: width * height)
+        let drawn = grey.withUnsafeMutableBytes { bytes -> Bool in
+            guard let context = CGContext(
+                data: bytes.baseAddress, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width,
+                space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue
+            ) else { return false }
+            context.draw(cg, in: CGRect(x: 0, y: 0, width: width, height: height))
+            return true
+        }
+        guard drawn else { return true }
+        var histogram = [Int](repeating: 0, count: 256)
+        for value in grey[(status * width)...] { histogram[Int(value)] += 1 }
+        let common = histogram.indices.max { histogram[$0] < histogram[$1] } ?? 0
+        let near = histogram[max(0, common - 8)...min(255, common + 8)].reduce(0, +)
+        let total = width * (height - status)
+        return Double(total - near) / Double(total) < 0.005
     }
 }
 
