@@ -149,3 +149,104 @@ Peter the Apostle * and Paul the Doctor of the Gentiles: these have taught us th
 [collect]
 # SOURCE: Monastic Diurnal p. 560; 2026 ordo p. 78
 O God, whose right hand upheld blessed Peter lest he should sink while walking on the waves; and delivered his fellow-Apostle Paul from the depth of the sea when thrice he suffered shipwreck: mercifully hear us, and grant that by the merits of them both we may attain unto the glory of eternal life.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, pp. 890, 34* (Octave of SS. Peter & Paul, Nocturn I from the Common)
+@use scripture/commons/apostle-i
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 890, 34* (Octave of SS. Peter & Paul, Nocturn I from the Common)
+@use scripture/commons/apostle-ii
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 890, 34* (Octave of SS. Peter & Paul, Nocturn I from the Common)
+@use scripture/commons/apostle-iii
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, pp. 890, 34* (Octave of SS. Peter & Paul, Nocturn I from the Common)
+@use scripture/commons/apostle-iv
+
+[responsory-i]
+# SOURCE: St. Benedict Breviary.pdf, pp. 890, 34*–38* (Octave of SS. Peter & Paul, all from the Common)
+@use commons/apostle/responsory-i
+
+[responsory-ii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 890, 34*–38* (Octave of SS. Peter & Paul, all from the Common)
+@use commons/apostle/responsory-ii
+
+[responsory-iii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 890, 34*–38* (Octave of SS. Peter & Paul, all from the Common)
+@use commons/apostle/responsory-iii
+
+[responsory-iv]
+# SOURCE: St. Benedict Breviary.pdf, pp. 890, 34*–38* (Octave of SS. Peter & Paul, all from the Common)
+@use commons/apostle/responsory-iv
+
+[responsory-v]
+# SOURCE: St. Benedict Breviary.pdf, pp. 890, 34*–38* (Octave of SS. Peter & Paul, all from the Common)
+@use commons/apostle/responsory-v
+
+[responsory-vi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 890, 34*–38* (Octave of SS. Peter & Paul, all from the Common)
+@use commons/apostle/responsory-vi
+
+[responsory-vii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 890, 34*–38* (Octave of SS. Peter & Paul, all from the Common)
+@use commons/apostle/responsory-vii
+
+[responsory-viii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 890, 34*–38* (Octave of SS. Peter & Paul, all from the Common)
+@use commons/apostle/responsory-viii
+
+[responsory-ix]
+# SOURCE: St. Benedict Breviary.pdf, pp. 890, 34*–38* (Octave of SS. Peter & Paul, all from the Common)
+@use commons/apostle/responsory-ix
+
+[responsory-x]
+# SOURCE: St. Benedict Breviary.pdf, pp. 890, 34*–38* (Octave of SS. Peter & Paul, all from the Common)
+@use commons/apostle/responsory-x
+
+[responsory-xi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 890, 34*–38* (Octave of SS. Peter & Paul, all from the Common)
+@use commons/apostle/responsory-xi
+
+[responsory-xii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 890, 34*–38* (Octave of SS. Peter & Paul, all from the Common)
+@use commons/apostle/responsory-xii
+
+[lesson-v]
+# SOURCE: St. Benedict Breviary.pdf, p. 890 (Octave of SS. Peter & Paul, Lesson v)
+~Sermon by S. John Chrysostom, Metaphrastes
+What thanks can we pay you, O blessed Apostles, for all the toils that you have undergone for our sakes? I remember what you did, Peter, and am amazed: I recall your doings, O Paul with thankful tears. As I think of your afflictions I know not what to say, or how to speak. How many prisons you sanctified! how many chains you adorned! how much suffering you endured! how many calumnies you withstood! how you bore Christ within you! how you gladdened the Church with your preaching! your tongues were blessed instruments: your limbs were blood-spattered for the sake of the Church.
+
+[lesson-vi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 890–891 (Octave of SS. Peter & Paul, Lesson vi)
+You were made like unto Christ in all things. Your sound has gone out into all lands, and your words into the ends of the world. Rejoice, Peter, that it was given you to glory in the wood of the cross. And you willed to be crucified, not upright, as your Master Christ the Lord had been, but head towards the earth, as though you were making a way from earth to heaven.
+
+[lesson-vii]
+# SOURCE: St. Benedict Breviary.pdf, p. 891 (Octave of SS. Peter & Paul, Lesson vii)
+Blessed are the nails that pierced those holy limbs. With sure confidence you surrendered your spirit into the hands of the Lord, you who had so zealously served both him and his Church, who had loved your Lord with so ardent a spirit, most faithful of all the Apostles. Do you also rejoice, O Paul, whose head was struck off by the sword, and whose virtues no words can express.
+
+[lesson-viii]
+# SOURCE: St. Benedict Breviary.pdf, p. 891 (Octave of SS. Peter & Paul, Lesson viii)
+What sword was it that severed your holy neck, you, I say, who are the Lord's instrument, held in awe by heaven and revered by the earth? What place was it which received your blood, that blood appearing as drops of milk on the tunic of your executioner? That blood which made that barbarian's soul exceeding meek, and gave the faith to him and his companions. Give me that sword for a crown, and Peter's nails for jewels to set in the diadem.
+
+[lesson-ix]
+# SOURCE: St. Benedict Breviary.pdf, p. 891 (Octave of SS. Peter & Paul, Lesson ix)
+!Matt. 14:22
+Jesus constrained his disciples to get into a ship, and to go before him unto the other side, while he sent the multitudes away.
+
+~Homily by S. Jerome, Priest, Bk. 2 Comm. on Matt. 14, v. 22
+The Lord told his disciples to cross the sea, and he constrained them to get into a ship. This saying shows that they were unwilling to be left alone by the Lord, and by reason of their love for their Commander, they did not want to be separated from him even for a moment. And when he had sent the multitudes away he went up into a mountain apart to pray. If Peter and James and John, who had seen him transfigured in glory, had been with him, perhaps they would have gone up into the mountain with him; but the multitudes could not go up into the heights, they could follow him only when he taught them on the seashore and fed them in a desert place.
+
+[lesson-x]
+# SOURCE: St. Benedict Breviary.pdf, p. 891 (Octave of SS. Peter & Paul, Lesson x)
+Now the words, He went apart to pray, do not refer to him who satisfied five thousand men, beside women and children; but to him who on hearing of the death of John departed into a desert place apart: not that we would divide the person of the Lord, but the works that he did as God may be distinguished from those that he did as man.
+
+[lesson-xi]
+# SOURCE: St. Benedict Breviary.pdf, pp. 891–892 (Octave of SS. Peter & Paul, Lesson xi)
+But the ship was now in the midst of the sea, tossed with waves: for the wind was contrary. Rightly were the Apostles unwilling and reluctant to go away from the Lord, lest, as he was not with them, they should suffer shipwreck. And then, while the Lord remained on the mountain summit, there suddenly arose a contrary wind, and the sea was turbulent, and the Apostles were endangered; they were in constant, imminent peril of shipwreck until such time as Jesus would come.
+
+[lesson-xii]
+# SOURCE: St. Benedict Breviary.pdf, p. 892 (Octave of SS. Peter & Paul, Lesson xii)
+And in the fourth watch of the night Jesus went unto them, walking on the sea. Sentries and soldiers on watch divide the night into periods of three hours. Therefore when it is said that the Lord came to them in the fourth watch, it shows that they were in peril all through the night: and at the ending of the night, which also means the end of the world, he comes to their aid.

@@ -43,6 +43,7 @@ fn day(celebration: Option<&FeastRef>, commemorations: &[&FeastRef]) -> Calendar
         feria_commemoration: None,
         temporal_week_id: None,
         within_octave_of: None,
+        octave_office: None,
         penitential: Penitential::default(),
         monastic: Vec::new(),
     }

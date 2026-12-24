@@ -11,11 +11,3 @@ This tomb is holier than the ark of Moses, blessed not with types and shadows, b
 # SOURCE: Supplement 1.pdf, p. 168-169 (Day 7 in the Octave of the Assumption, Lesson iii)
 Let the air resound with praise and instrument, and the sun gladden this day of salvation. Rejoice, O heavens, and may the clouds rain righteousness. Be glad, O divine Apostles, the chosen ones of God's flock, who seem to reach the highest visions, as lofty mountain tops. And you God's sheep, and his holy people, the flock of the Church, who look to the high mountains of perfection, be sad, for the Fountain of life, God's Mother, is dead. It was necessary that what was made of earth should return to earth, and thus be assumed to heaven. It was fitting that the earthly tenement should be cast off, as gold is purified, so that the flesh in death might become pure and immortal, and rise in shining immortality from the tomb.
 
-[responsory-i]
-@use proper/assumption-bvm/responsory-i
-
-[responsory-ii]
-@use proper/assumption-bvm/responsory-ii
-
-[responsory-iii]
-@use proper/assumption-bvm/responsory-iii

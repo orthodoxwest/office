@@ -1,0 +1,115 @@
+# Occurrent Scripture in the I Nocturn of a XII-lesson feast in November.
+# The Breviary (pp. 608–620) marks the additional division with ¶.
+# These are the six possible ferias for the Octave Day of All Saints (November 8, p. 1053).
+
+# Thursday after the I Sunday in November
+
+[november-1-thu-i]
+@use scripture/ferias/november-1-thu-i
+
+[november-1-thu-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 608 (Thursday after the I Sunday in November, XII Lessons, Lesson ii)
+!Ezek. 13:7, 8
+Have ye not seen a vain vision, and have ye not spoken a lying divination, whereas ye say, The Lord saith it; albeit I have not spoken? Therefore thus saith the Lord God; Because ye have spoken vanity, and seen lies, therefore, behold, I am against you, saith the Lord God.
+
+[november-1-thu-iii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 608–609 (Thursday after the I Sunday in November, XII Lessons, Lesson iii)
+!Ezek. 13:9, 10
+And mine hand shall be upon the prophets that see vanity, and that divine lies: they shall not be in the assembly of my people, neither shall they be written in the writing of the house of Israel, neither shall they enter into the land of Israel; and ye shall know that I am the Lord God. Because, even because they have seduced my people, saying, Peace; and there was no peace; and one built up a wall, and, lo, others daubed it with untempered morter.
+
+[november-1-thu-iv]
+@use scripture/ferias/november-1-thu-iii
+
+# Friday after the I Sunday in November
+
+[november-1-fri-i]
+@use scripture/ferias/november-1-fri-i
+
+[november-1-fri-ii]
+@use scripture/ferias/november-1-fri-ii
+
+[november-1-fri-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 609 (Friday after the I Sunday in November, XII Lessons, Lesson iii)
+!Ezek. 16:1-3
+Again the word of the Lord came unto me, saying, Son of man, cause Jerusalem to know her abominations, and say, Thus saith the Lord God unto Jerusalem; Thy birth and thy nativity is of the land of Canaan; thy father was an Amorite, and thy mother an Hittite.
+
+[november-1-fri-iv]
+# SOURCE: St. Benedict Breviary.pdf, pp. 609–610 (Friday after the I Sunday in November, XII Lessons, Lesson iv)
+!Ezek. 16:4, 5
+And as for thy nativity, in the day thou wast born thy navel was not cut, neither wast thou washed in water to supple thee; thou wast not salted at all, nor swaddled at all. None eye pitied thee, to do any of these unto thee, to have compassion upon thee; but thou wast cast out in the open field, to the lothing of thy person, in the day that thou wast born.
+
+# Saturday after the I Sunday in November
+
+[november-1-sat-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 610 (Saturday after the I Sunday in November, XII Lessons, Lesson i)
+!Ezek. 19:1-4
+Moreover take thou up a lamentation for the princes of Israel, and say, What is thy mother? A lioness: she lay down among lions, she nourished her whelps among young lions. And she brought up one of her whelps: it became a young lion, and it learned to catch the prey; it devoured men. The nations also heard of him; he was taken in their pit, and they brought him with chains unto the land of Egypt.
+
+[november-1-sat-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 610 (Saturday after the I Sunday in November, XII Lessons, Lesson ii)
+!Ezek. 19:5-7
+Now when she saw that she had waited, and her hope was lost, then she took another of her whelps, and made him a young lion. And he went up and down among the lions, he became a young lion, and learned to catch the prey, and devoured men. And he knew their desolate palaces, and he laid waste their cities; and the land was desolate, and the fulness thereof, by the noise of his roaring.
+
+[november-1-sat-iii]
+@use scripture/ferias/november-1-sat-ii
+
+[november-1-sat-iv]
+@use scripture/ferias/november-1-sat-iii
+
+# Wednesday after the II Sunday in November
+
+[november-2-wed-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 614 (Wednesday after the II Sunday in November, XII Lessons, Lesson i)
+!Ezek. 40:1
+In the five and twentieth year of our captivity, in the beginning of the year, in the tenth day of the month, in the fourteenth year after that the city was smitten, in the selfsame day the hand of the Lord was upon me, and brought me thither.
+
+[november-2-wed-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 614 (Wednesday after the II Sunday in November, XII Lessons, Lesson ii)
+!Ezek. 40:2, 3a
+In the visions of God brought he me into the land of Israel, and set me upon a very high mountain, by which was as the frame of a city on the south. And he brought me thither.
+
+[november-2-wed-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 614 (Wednesday after the II Sunday in November, XII Lessons, Lesson iii)
+!Ezek. 40:3b, 4
+And, behold, there was a man, whose appearance was like the appearance of brass, with a line of flax in his hand, and a measuring reed; and he stood in the gate. And the man said unto me, Son of man, behold with thine eyes, and hear with thine ears, and set thine heart upon all that I shall shew thee; for to the intent that I might shew them unto thee art thou brought hither: declare all that thou seest to the house of Israel.
+
+[november-2-wed-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 614 (Wednesday after the II Sunday in November, XII Lessons, Lesson iv)
+!Ezek. 40:5, 6
+And behold a wall on the outside of the house round about, and in the man's hand a measuring reed of six cubits long by the cubit and an hand breadth: so he measured the breadth of the building, one reed; and the height, one reed. Then came he unto the gate which looketh toward the east, and went up the stairs thereof, and measured the threshold of the gate, which was one reed broad; and the other threshold of the gate, which was one reed broad.
+
+# Monday after the III Sunday in November
+
+[november-3-mon-i]
+@use scripture/ferias/november-3-mon-i
+
+[november-3-mon-ii]
+@use scripture/ferias/november-3-mon-ii
+
+[november-3-mon-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 619 (Monday after the III Sunday in November, XII Lessons, Lesson iii)
+!Dan. 2:41, 42
+And whereas thou sawest the feet and toes, part of potters' clay, and part of iron, the kingdom shall be divided; but there shall be in it of the strength of the iron, forasmuch as thou sawest the iron mixed with miry clay. And as the toes of the feet were part of iron, and part of clay, so the kingdom shall be partly strong, and partly broken.
+
+[november-3-mon-iv]
+# SOURCE: St. Benedict Breviary.pdf, pp. 619–620 (Monday after the III Sunday in November, XII Lessons, Lesson iv)
+!Dan. 2:43, 44
+And whereas thou sawest iron mixed with miry clay, they shall mingle themselves with the seed of men: but they shall not cleave one to another, even as iron is not mixed with clay. And in the days of these kings shall the God of heaven set up a kingdom, which shall never be destroyed: and the kingdom shall not be left to other people, but it shall break in pieces and consume all these kingdoms, and it shall stand for ever.
+
+# Tuesday after the III Sunday in November
+
+[november-3-tue-i]
+@use scripture/ferias/november-3-tue-i
+
+[november-3-tue-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 620 (Tuesday after the III Sunday in November, XII Lessons, Lesson ii)
+!Dan. 3:16, 17
+Shadrach, Meshach, and Abed-nego, answered and said to the king, O Nebuchadnezzar, we are not careful to answer thee in this matter. If it be so, our God whom we serve is able to deliver us from the burning fiery furnace, and he will deliver us out of thine hand, O king.
+
+[november-3-tue-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 620 (Tuesday after the III Sunday in November, XII Lessons, Lesson iii)
+!Dan. 3:18, 19
+But if not, be it known unto thee, O king, that we will not serve thy gods, nor worship the golden image which thou hast set up. Then was Nebuchadnezzar full of fury, and the form of his visage was changed against Shadrach, Meshach, and Abed-nego: therefore he spake, and commanded that they should heat the furnace one seven times more than it was wont to be heated.
+
+[november-3-tue-iv]
+@use scripture/ferias/november-3-tue-iii

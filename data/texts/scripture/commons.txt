@@ -3,28 +3,28 @@
 # Where cited, the St. Benedict Breviary supplies the wording and lesson divisions.
 
 # ==============================================================================
-# COMMON OF APOSTLES — 1 Corinthians 4:1-15
+# COMMON OF APOSTLES — 1 Corinthians 4
 # ==============================================================================
 
 [apostle-i]
-# SOURCE: King James Version (1611), 1 Corinthians 4:1-5
-!1 Cor. 4:1-5
-Let a man so account of us, as of the ministers of Christ, and stewards of the mysteries of God. Moreover it is required in stewards, that a man be found faithful. But with me it is a very small thing that I should be judged of you, or of man's judgment: yea, I judge not mine own self. For I know nothing by myself; yet am I not hereby justified: but he that judgeth me is the Lord. Therefore judge nothing before the time, until the Lord come, who both will bring to light the hidden things of darkness, and will make manifest the counsels of the hearts: and then shall every man have praise of God.
+# SOURCE: St. Benedict Breviary.pdf, p. 34* (Common of Apostles, Lesson i)
+!1 Cor. 4:1-4
+Let a man so account of us, as of the ministers of Christ, and stewards of the mysteries of God. Moreover it is required in stewards, that a man be found faithful. But with me it is a very small thing that I should be judged of you, or of man's judgment: yea, I judge not mine own self. For I know nothing by myself; yet am I not hereby justified: but he that judgeth me is the Lord.
 
 [apostle-ii]
-# SOURCE: King James Version (1611), 1 Corinthians 4:6-9
-!1 Cor. 4:6-9
-And these things, brethren, I have in a figure transferred to myself and to Apollos for your sakes; that ye might learn in us not to think of men above that which is written, that no one of you be puffed up for one against another. For who maketh thee to differ from another? and what hast thou that thou didst not receive? now if thou didst receive it, why dost thou glory, as if thou hadst not received it? Now ye are full, now ye are rich, ye have reigned as kings without us: and I would to God ye did reign, that we also might reign with you. For I think that God hath set forth us the apostles last, as it were appointed to death: for we are made a spectacle unto the world, and to angels, and to men.
+# SOURCE: St. Benedict Breviary.pdf, p. 34* (Common of Apostles, Lesson ii)
+!1 Cor. 4:5-7
+Therefore judge nothing before the time, until the Lord come, who both will bring to light the hidden things of darkness, and will make manifest the counsels of the hearts: and then shall every man have praise of God. And these things, brethren, I have in a figure transferred to myself and to Apollos for your sakes; that ye might learn in us not to think of men above that which is written, that no one of you be puffed up for one against another. For who maketh thee to differ from another? and what hast thou that thou didst not receive? now if thou didst receive it, why dost thou glory, as if thou hadst not received it?
 
 [apostle-iii]
-# SOURCE: King James Version (1611), 1 Corinthians 4:10-12
-!1 Cor. 4:10-12
-We are fools for Christ's sake, but ye are wise in Christ; we are weak, but ye are strong; ye are honourable, but we are despised. Even unto this present hour we both hunger, and thirst, and are naked, and are buffeted, and have no certain dwellingplace; and labour, working with our own hands: being reviled, we bless; being persecuted, we suffer it.
+# SOURCE: St. Benedict Breviary.pdf, pp. 34*–35* (Common of Apostles, Lesson iii)
+!1 Cor. 4:8-10
+Now ye are full, now ye are rich, ye have reigned as kings without us: and I would to God ye did reign, that we also might reign with you. For I think that God hath set forth us the apostles last, as it were appointed to death: for we are made a spectacle unto the world, and to angels, and to men. We are fools for Christ's sake, but ye are wise in Christ; we are weak, but ye are strong; ye are honourable, but we are despised.
 
 [apostle-iv]
-# SOURCE: King James Version (1611), 1 Corinthians 4:13-15
-!1 Cor. 4:13-15
-Being defamed, we intreat: we are made as the filth of the world, and are the offscouring of all things unto this day. I write not these things to shame you, but as my beloved sons I warn you. For though ye have ten thousand instructors in Christ, yet have ye not many fathers: for in Christ Jesus I have begotten you through the gospel.
+# SOURCE: St. Benedict Breviary.pdf, p. 35* (Common of Apostles, Lesson iv)
+!1 Cor. 4:11-15
+Even unto this present hour we both hunger, and thirst, and are naked, and are buffeted, and have no certain dwellingplace; and labour, working with our own hands: being reviled, we bless; being persecuted, we suffer it: being defamed, we intreat: we are made as the filth of the world, and are the offscouring of all things unto this day. I write not these things to shame you, but as my beloved sons I warn you. For though ye have ten thousand instructors in Christ, yet have ye not many fathers: for in Christ Jesus I have begotten you through the gospel.
 
 # ==============================================================================
 # COMMON OF EVANGELISTS — Ezekiel 1:1-12 (shared with November I)
@@ -167,76 +167,76 @@ He that believeth in the Lord taketh heed to the commandment; and he that truste
 The spirit of those that fear the Lord shall live; for their hope is in him that saveth them. Whoso feareth the Lord shall not fear nor be afraid; for he is his hope. Blessed is the soul of him that feareth the Lord: to whom doth he look? and who is his strength? For the eyes of the Lord are upon them that love him, he is their mighty protection and strong stay, a defence from heat, and a cover from the sun at noon, a preservation from stumbling, and an help from falling. He raiseth up the soul, and lighteneth the eyes: he giveth health, life, and blessing.
 
 # ==============================================================================
-# COMMON OF VIRGINS — 1 Corinthians 7:25-38
+# COMMON OF VIRGINS — 1 Corinthians 7
 # ==============================================================================
 
 [virgin-i]
-# SOURCE: King James Version (1611), 1 Corinthians 7:25-28
+# SOURCE: St. Benedict Breviary.pdf, p. 1069 (S. Cecilia, Lesson i)
 !1 Cor. 7:25-28
 Now concerning virgins I have no commandment of the Lord: yet I give my judgment, as one that hath obtained mercy of the Lord to be faithful. I suppose therefore that this is good for the present distress, I say, that it is good for a man so to be. Art thou bound unto a wife? seek not to be loosed. Art thou loosed from a wife? seek not a wife. But and if thou marry, thou hast not sinned; and if a virgin marry, she hath not sinned. Nevertheless such shall have trouble in the flesh: but I spare you.
 
 [virgin-ii]
-# SOURCE: King James Version (1611), 1 Corinthians 7:29-31
+# SOURCE: St. Benedict Breviary.pdf, p. 1070 (S. Cecilia, Lesson ii)
 !1 Cor. 7:29-31
 But this I say, brethren, the time is short: it remaineth, that both they that have wives be as though they had none; and they that weep, as though they wept not; and they that rejoice, as though they rejoiced not; and they that buy, as though they possessed not; and they that use this world, as not abusing it: for the fashion of this world passeth away.
 
 [virgin-iii]
-# SOURCE: King James Version (1611), 1 Corinthians 7:32-34
-!1 Cor. 7:32-34
-But I would have you without carefulness. He that is unmarried careth for the things that belong to the Lord, how he may please the Lord: but he that is married careth for the things that are of the world, how he may please his wife. There is difference also between a wife and a virgin. The unmarried woman careth for the things of the Lord, that she may be holy both in body and in spirit: but she that is married careth for the things of the world, how she may please her husband.
+# SOURCE: St. Benedict Breviary.pdf, p. 1070 (S. Cecilia, Lesson iii)
+!1 Cor. 7:32-35
+But I would have you without carefulness. He that is unmarried careth for the things that belong to the Lord, how he may please the Lord: but he that is married careth for the things that are of the world, how he may please his wife. There is difference also between a wife and a virgin. The unmarried woman careth for the things of the Lord, that she may be holy both in body and in spirit: but she that is married careth for the things of the world, how she may please her husband. And this I speak for your own profit; not that I may cast a snare upon you, but for that which is comely, and that ye may attend upon the Lord without distraction.
 
 [virgin-iv]
-# SOURCE: King James Version (1611), 1 Corinthians 7:35-38
-!1 Cor. 7:35-38
-And this I speak for your own profit; not that I may cast a snare upon you, but for that which is comely, and that ye may attend upon the Lord without distraction. But if any man think that he behaveth himself uncomely toward his virgin, if she pass the flower of her age, and need so require, let him do what he will, he sinneth not: let them marry. Nevertheless he that standeth stedfast in his heart, having no necessity, but hath power over his own will, and hath so decreed in his heart that he will keep his virgin, doeth well. So then he that giveth her in marriage doeth well; but he that giveth her not in marriage doeth better.
+# SOURCE: St. Benedict Breviary.pdf, p. 1070 (S. Cecilia, Lesson iv)
+!1 Cor. 7:36-40
+But if any man think that he behaveth himself uncomely toward his virgin, if she pass the flower of her age, and need so require, let him do what he will, he sinneth not: let them marry. Nevertheless he that standeth stedfast in his heart, having no necessity, but hath power over his own will, and hath so decreed in his heart that he will keep his virgin, doeth well. So then he that giveth her in marriage doeth well; but he that giveth her not in marriage doeth better. The wife is bound by the law as long as her husband liveth; but if her husband be dead, she is at liberty to be married to whom she will; only in the Lord. But she is happier if she so abide, after my judgment: and I think also that I have the Spirit of God.
 
 # ==============================================================================
-# COMMON OF HOLY WOMEN — Proverbs 31:10-31
+# COMMON OF HOLY WOMEN — Proverbs 31
 # ==============================================================================
 
 [holy-woman-i]
-# SOURCE: King James Version (1611), Proverbs 31:10-15
+# SOURCE: St. Benedict Breviary.pdf, p. 88* (Common of Holy Women, Lesson i)
 !Prov. 31:10-15
 Who can find a virtuous woman? for her price is far above rubies. The heart of her husband doth safely trust in her, so that he shall have no need of spoil. She will do him good and not evil all the days of her life. She seeketh wool, and flax, and worketh willingly with her hands. She is like the merchants' ships; she bringeth her food from afar. She riseth also while it is yet night, and giveth meat to her household, and a portion to her maidens.
 
 [holy-woman-ii]
-# SOURCE: King James Version (1611), Proverbs 31:16-21
-!Prov. 31:16-21
-She considereth a field, and buyeth it: with the fruit of her hands she planteth a vineyard. She girdeth her loins with strength, and strengtheneth her arms. She perceiveth that her merchandise is good: her candle goeth not out by night. She layeth her hands to the spindle, and her hands hold the distaff. She stretcheth out her hand to the poor; yea, she reacheth forth her hands to the needy. She is not afraid of the snow for her household: for all her household are clothed with scarlet.
+# SOURCE: St. Benedict Breviary.pdf, p. 88* (Common of Holy Women, Lesson ii)
+!Prov. 31:16-20
+She considereth a field, and buyeth it: with the fruit of her hands she planteth a vineyard. She girdeth her loins with strength, and strengtheneth her arms. She perceiveth that her merchandise is good: her candle goeth not out by night. She layeth her hands to the spindle, and her hands hold the distaff. She stretcheth out her hand to the poor; yea, she reacheth forth her hands to the needy.
 
 [holy-woman-iii]
-# SOURCE: King James Version (1611), Proverbs 31:22-26
-!Prov. 31:22-26
-She maketh herself coverings of tapestry; her clothing is silk and purple. Her husband is known in the gates, when he sitteth among the elders of the land. She maketh fine linen, and selleth it; and delivereth girdles unto the merchant. Strength and honour are her clothing; and she shall rejoice in time to come. She openeth her mouth with wisdom; and in her tongue is the law of kindness.
+# SOURCE: St. Benedict Breviary.pdf, pp. 88*–89* (Common of Holy Women, Lesson iii)
+!Prov. 31:21-26
+She is not afraid of the snow for her household: for all her household are clothed with scarlet. She maketh herself coverings of tapestry; her clothing is silk and purple. Her husband is known in the gates, when he sitteth among the elders of the land. She maketh fine linen, and selleth it; and delivereth girdles unto the merchant. Strength and honour are her clothing; and she shall rejoice in time to come. She openeth her mouth with wisdom; and in her tongue is the law of kindness.
 
 [holy-woman-iv]
-# SOURCE: King James Version (1611), Proverbs 31:27-31
+# SOURCE: St. Benedict Breviary.pdf, p. 89* (Common of Holy Women, Lesson iv)
 !Prov. 31:27-31
-She looketh well to the ways of her household, and eateth not the bread of idleness. Her children arise up, and call her blessed; her husband also, and he praiseth her. Many daughters have done virtuously, but thou excellest them all. Favour is deceitful, and beauty is vain: but a woman that feareth the LORD, she shall be praised. Give her of the fruit of her hands; and let her own works praise her in the gates.
+She looketh well to the ways of her household, and eateth not the bread of idleness. Her children arise up, and call her blessed; her husband also, and he praiseth her. Many daughters have done virtuously, but thou excellest them all. Favour is deceitful, and beauty is vain: but a woman that feareth the Lord, she shall be praised. Give her of the fruit of her hands; and let her own works praise her in the gates.
 
 # ==============================================================================
-# COMMON OF FEASTS OF THE BLESSED VIRGIN MARY — Proverbs 8:12-36
+# COMMON OF FEASTS OF THE BLESSED VIRGIN MARY — Proverbs 8-9
 # ==============================================================================
 
 [bvm-i]
-# SOURCE: King James Version (1611), Proverbs 8:12-17
+# SOURCE: St. Benedict Breviary.pdf, pp. 114*–115* (Common of Feasts of S. Mary, Lesson i)
 !Prov. 8:12-17
-I wisdom dwell with prudence, and find out knowledge of witty inventions. The fear of the LORD is to hate evil: pride, and arrogancy, and the evil way, and the froward mouth, do I hate. Counsel is mine, and sound wisdom: I am understanding; I have strength. By me kings reign, and princes decree justice. By me princes rule, and nobles, even all the judges of the earth. I love them that love me; and those that seek me early shall find me.
+I wisdom dwell with prudence, and find out knowledge of witty inventions. The fear of the Lord is to hate evil: pride, and arrogancy, and the evil way, and the froward mouth, do I hate. Counsel is mine, and sound wisdom: I am understanding; I have strength. By me kings reign, and princes decree justice. By me princes rule, and nobles, even all the judges of the earth. I love them that love me; and those that seek me early shall find me.
 
 [bvm-ii]
-# SOURCE: King James Version (1611), Proverbs 8:18-24
-!Prov. 8:18-24
-Riches and honour are with me; yea, durable riches and righteousness. My fruit is better than gold, yea, than fine gold; and my revenue than choice silver. I lead in the way of righteousness, in the midst of the paths of judgment: that I may cause those that love me to inherit substance; and I will fill their treasures. The LORD possessed me in the beginning of his way, before his works of old. I was set up from everlasting, from the beginning, or ever the earth was. When there were no depths, I was brought forth; when there were no fountains abounding with water.
+# SOURCE: St. Benedict Breviary.pdf, p. 115* (Common of Feasts of S. Mary, Lesson ii)
+!Prov. 8:18-22
+Riches and honour are with me; yea, durable riches and righteousness. My fruit is better than gold, yea, than fine gold; and my revenue than choice silver. I lead in the way of righteousness, in the midst of the paths of judgment: that I may cause those that love me to inherit substance; and I will fill their treasures. The Lord possessed me in the beginning of his way, before his works of old.
 
 [bvm-iii]
-# SOURCE: King James Version (1611), Proverbs 8:25-31
-!Prov. 8:25-31
-Before the mountains were settled, before the hills was I brought forth: while as yet he had not made the earth, nor the fields, nor the highest part of the dust of the world. When he prepared the heavens, I was there: when he set a compass upon the face of the depth: when he established the clouds above: when he strengthened the fountains of the deep: when he gave to the sea his decree, that the waters should not pass his commandment: when he appointed the foundations of the earth: then I was by him, as one brought up with him: and I was daily his delight, rejoicing always before him; rejoicing in the habitable part of his earth; and my delights were with the sons of men.
+# SOURCE: St. Benedict Breviary.pdf, p. 115* (Common of Feasts of S. Mary, Lesson iii)
+!Prov. 8:23-25, 34
+I was set up from everlasting, from the beginning, or ever the earth was. When there were no depths, I was brought forth; when there were no fountains abounding with water. Before the mountains were settled, before the hills was I brought forth: Blessed is the man that heareth me, watching daily at my gates, waiting at the posts of my doors.
 
 [bvm-iv]
-# SOURCE: King James Version (1611), Proverbs 8:32-36
-!Prov. 8:32-36
-Now therefore hearken unto me, O ye children: for blessed are they that keep my ways. Hear instruction, and be wise, and refuse it not. Blessed is the man that heareth me, watching daily at my gates, waiting at the posts of my doors. For whoso findeth me findeth life, and shall obtain favour of the LORD. But he that sinneth against me wrongeth his own soul: all they that hate me love death.
+# SOURCE: St. Benedict Breviary.pdf, p. 115* (Common of Feasts of S. Mary, Lesson iv)
+!Prov. 8:35-9:5
+For whoso findeth me findeth life, and shall obtain favour of the Lord. But he that sinneth against me wrongeth his own soul: all they that hate me love death. Wisdom hath builded her house, she hath hewn out her seven pillars: she hath killed her beasts; she hath mingled her wine; she hath also furnished her table. She hath sent forth her maidens: she crieth upon the highest places of the city, Whoso is simple, let him turn in hither: as for him that wanteth understanding, she saith to him, Come, eat of my bread, and drink of the wine which I have mingled.
 
 # ==============================================================================
 # COMMON OF THE DEDICATION OF A CHURCH — 2 Chronicles 7:1-9, 11-16

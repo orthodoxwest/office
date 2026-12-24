@@ -366,3 +366,81 @@ Fostering Spirit; one and only Godhead
 Through all the ages.
 
 Amen.
+
+[matins-antiphon-1]
+# SOURCE: St. Benedict Breviary.pdf, p. 847 (Nativity of S. John Baptist, Matins Ant. 1)
+Before I formed thee in the belly * I knew thee; and before thou camest forth out of the womb I sanctified thee.
+
+[matins-antiphon-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 847 (Nativity of S. John Baptist, Matins Ant. 2)
+Thou shalt go to all * that I shall send thee, saith the Lord: Be not afraid, and whatsoever I command thee thou shalt speak.
+
+[matins-antiphon-3]
+# SOURCE: St. Benedict Breviary.pdf, p. 847 (Nativity of S. John Baptist, Matins Ant. 3)
+Be not afraid * of their faces: for I am with thee, saith the Lord.
+
+[matins-antiphon-4]
+# SOURCE: St. Benedict Breviary.pdf, p. 847 (Nativity of S. John Baptist, Matins Ant. 4)
+The Lord * put forth his hand, and touched my mouth; and the Lord ordained me a prophet unto the nations.
+
+[matins-antiphon-5]
+# SOURCE: St. Benedict Breviary.pdf, p. 847 (Nativity of S. John Baptist, Matins Ant. 5)
+Behold, * I have put my words into thy mouth. See, I have this day set thee over the nations and over the kingdoms.
+
+[matins-antiphon-6]
+# SOURCE: St. Benedict Breviary.pdf, p. 847 (Nativity of S. John Baptist, Matins Ant. 6)
+The Lord hath called me * from the womb: from the bowels of my mother hath he made mention of my name.
+
+[nocturn-1-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 847 (Nativity of S. John Baptist, Nocturn I versicle)
+V. There was a man sent from God.
+R. Whose name was John.
+
+[matins-antiphon-7]
+# SOURCE: St. Benedict Breviary.pdf, p. 849 (Nativity of S. John Baptist, Matins Ant. 7)
+The Lord * hath made my mouth like a sharp sword; in the shadow of his hand hath he hid me.
+
+[matins-antiphon-8]
+# SOURCE: St. Benedict Breviary.pdf, p. 849 (Nativity of S. John Baptist, Matins Ant. 8)
+And now, saith the Lord * that formed me from the womb to be his servant, I will also give thee for a light to the Gentiles, that thou mayest be my salvation unto the end of the earth.
+
+[matins-antiphon-9]
+# SOURCE: St. Benedict Breviary.pdf, p. 849 (Nativity of S. John Baptist, Matins Ant. 9)
+Kings shall see * and arise, princes also shall worship the Lord thy God who hath chosen thee.
+
+[matins-antiphon-10]
+# SOURCE: St. Benedict Breviary.pdf, p. 850 (Nativity of S. John Baptist, Matins Ant. 10)
+This child * shall be called a Nazarite, he shall drink neither wine nor strong drink, neither shall he eat any unclean thing, even from his mother's womb.
+
+[matins-antiphon-11]
+# SOURCE: St. Benedict Breviary.pdf, p. 850 (Nativity of S. John Baptist, Matins Ant. 11)
+He shall be great * in the sight of the Lord, for the hand of the Lord is with him.
+
+[matins-antiphon-12]
+# SOURCE: St. Benedict Breviary.pdf, p. 850 (Nativity of S. John Baptist, Matins Ant. 12)
+He shall go before him * in the spirit and power of Elias, to make ready a people prepared for the Lord.
+
+[nocturn-2-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 850 (Nativity of S. John Baptist, Nocturn II versicle)
+V. Among them that are born of women there hath not risen a greater.
+R. Than John the Baptist.
+
+[nocturn-3-antiphon]
+# SOURCE: St. Benedict Breviary.pdf, p. 851 (Nativity of S. John Baptist, Nocturn III antiphon)
+The Angel of the Lord came down * to Zacharias, saying: Receive a son in thine old age, and his name shall be called John the Baptist.
+
+[nocturn-3-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 851 (Nativity of S. John Baptist, Nocturn III versicle)
+V. Elisabeth, the wife of Zacharias, brought forth a mighty son.
+R. John the Baptist, the Lord's Forerunner.
+
+[nocturn-2-chapter]
+# SOURCE: St. Benedict Breviary.pdf, p. 855 (Within the Octave: Nativity of S. John Baptist, Nocturn II chapter)
+!Jer. 1:9, 10
+Behold, I have put my words in thy mouth. See, I have this day set thee over the nations and over the kingdoms, to root out, and to pull down, and to destroy, and to throw down, to build, and to plant, saith the Lord almighty.
+R. Thanks be to God.
+
+[nocturn-2-chapter-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 855 (Within the Octave: Nativity of S. John Baptist, Nocturn II chapter versicle)
+V. Thou, child, shalt be called the prophet of the Highest.
+R. For thou shalt go before the face of the Lord, to prepare his ways.

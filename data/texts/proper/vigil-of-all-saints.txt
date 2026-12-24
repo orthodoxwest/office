@@ -3,13 +3,17 @@
 Multiply upon us thy heavenly grace, O Lord our God: and grant that by a holy profession we may follow after the joy of thy Saints, to whose glorious festival we now look forward.
 
 [lesson-i]
-# SOURCE: St. Benedict Breviary.pdf, p. 1039 (Vigil of All Saints, Lessons i–iii: Common of Many Martyrs)
-@use commons/martyrs/lesson-ix
+# SOURCE: St. Benedict Breviary.pdf, p. 60* (Alternative Lessons for Many Martyrs, Lesson ix; appointed for the Vigil of All Saints, p. 1039)
+!Luke 6:17-23
+Jesus came down with them, and stood in the plain, and the company of his disciples, and a great multitude of people out of all Judaea and Jerusalem, and from the sea coast of Tyre and Sidon.
+
+~Homily by S. Ambrose, Bishop (Bk. V on S. Luke, Ch. 6)
+Take careful note that Jesus went up into the mountain with the Apostles, and came down to the multitudes. How else could the multitudes see Christ, but on a lower level? They do not follow him to lofty heights, they go not up to things sublime. Therefore he came down to the place where men were infirm; for there cannot be infirmity on the heights.
 
 [lesson-ii]
-# SOURCE: St. Benedict Breviary.pdf, p. 1039 (Vigil of All Saints, Lessons i–iii: Common of Many Martyrs)
-@use commons/martyrs/lesson-x
+# SOURCE: St. Benedict Breviary.pdf, p. 60* (Alternative Lessons for Many Martyrs, Lesson x; appointed for the Vigil of All Saints, p. 1039)
+Matthew also informs us that he healed the sick. First a man must be healed, then, as he progresses in virtue, he will be able to go up into the mountain. It is in a lower place, then, that he heals each one of us; that is, he recalls us from sin, and turns away our blindness. He comes down to our wounds; so that, by the use, we might say, and the abundant supply, of his nature, he may make us to be coheirs and compatriots of the kingdom of heaven.
 
 [lesson-iii]
-# SOURCE: St. Benedict Breviary.pdf, p. 1039 (Vigil of All Saints, Lessons i–iii: Common of Many Martyrs)
-@use commons/martyrs/lesson-xi
+# SOURCE: St. Benedict Breviary.pdf, p. 60* (Alternative Lessons for Many Martyrs, Lesson xi; appointed for the Vigil of All Saints, p. 1039)
+Blessed be ye poor: for yours is the kingdom of God. Luke states only four of the Lord's beatitudes, while Matthew gives eight, but these four are in those eight, and in these four are those eight. The four embrace, as it were, the cardinal virtues; and a mystical number is revealed in the eight. The title of several of the Psalms is, For the Octave, and you have received the commandment, Give eight portions to them—perhaps eight blessings? Just as the eighth blessing proclaims the fulness of our hope, so does it call for the highest courage.

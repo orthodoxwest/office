@@ -234,9 +234,9 @@ R. Throughout all generations.
 
 [responsory-ix]
 # SOURCE: St. Benedict Breviary.pdf, p. 38* (Common of Apostles Out of Paschaltide, Responsory ix)
-R. These are they who, while yet they lived in the flesh, planted the Church in their own blood. * They drank the cup of the Lord, and became the friends of God.
+R. These are they who, while yet they lived in the flesh, planted the Church in their own blood. * They drank of the Lord's cup, and became the friends of God.
 V. Their sound is gone out into all lands, and their words into the ends of the world.
-R. They drank the cup of the Lord, and became the friends of God.
+R. They drank of the Lord's cup, and became the friends of God.
 
 [responsory-x]
 # SOURCE: St. Benedict Breviary.pdf, p. 38* (Common of Apostles Out of Paschaltide, Responsory x)

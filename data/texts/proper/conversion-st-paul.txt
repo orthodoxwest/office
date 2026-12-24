@@ -285,7 +285,7 @@ R. For he was worthy to sit upon the twelfth throne.
 
 [lesson-xii]
 # SOURCE: St. Benedict Breviary.pdf, p. 713 (Conversion of S. Paul, Lesson xii)
-THE words must be here understood to mean that all who have followed the example of the Apostles and left all and followed Christ will come and judge with him, just as the whole human race will stand before him to be judged. The number twelve is often used in Holy Scripture to denote universality. Therefore by the twelve thrones of the Apostles is meant all those who are to be the judges, and by the twelve tribes of Israel, those who are to be judged.
+The words must be here understood to mean that all who have followed the example of the Apostles and left all and followed Christ will come and judge with him, just as the whole human race will stand before him to be judged. The number twelve is often used in Holy Scripture to denote universality. Therefore by the twelve thrones of the Apostles is meant all those who are to be the judges, and by the twelve tribes of Israel, those who are to be judged.
 
 [responsory-xii]
 # SOURCE: St. Benedict Breviary.pdf, p. 713 (Conversion of S. Paul, Responsory xii)
@@ -294,3 +294,55 @@ V. By whom the world is crucified unto me, and I unto the world.
 R. God forbid that I should glory, save in the cross of our Lord Jesus Christ.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. God forbid that I should glory, save in the cross of our Lord Jesus Christ.
+
+[matins-antiphon-1]
+# SOURCE: St. Benedict Breviary.pdf, p. 708 (Conversion of S. Paul, Matins Ant. 1)
+He that wrought effectually * in Peter to the Apostleship, the same was mighty in me toward the Gentiles, and they perceived the grace that was given unto me of the Lord Christ.
+
+[matins-antiphon-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 708 (Conversion of S. Paul, Matins Ant. 2)
+I know * whom I have believed, and am persuaded that the righteous Judge is able to keep that which I have committed unto him against that day.
+
+[matins-antiphon-3]
+# SOURCE: St. Benedict Breviary.pdf, p. 708 (Conversion of S. Paul, Matins Ant. 3)
+To me to live * is Christ, and to die is gain: God forbid that I should glory, save in the cross of our Lord Jesus Christ.
+
+[matins-antiphon-4]
+# SOURCE: St. Benedict Breviary.pdf, p. 708 (Conversion of S. Paul, Matins Ant. 4)
+Thou art a chosen vessel, * O holy Apostle Paul, a preacher of the truth throughout all the world.
+
+[matins-antiphon-5]
+# SOURCE: St. Benedict Breviary.pdf, p. 708 (Conversion of S. Paul, Matins Ant. 5)
+The great and holy Paul * is a chosen vessel; verily he is worthy to be glorified, for he was worthy to sit upon the twelfth throne.
+
+[matins-antiphon-6]
+# SOURCE: St. Benedict Breviary.pdf, p. 708 (Conversion of S. Paul, Matins Ant. 6)
+I have fought * a good fight, I have finished my course, I have kept the faith.
+
+[matins-antiphon-7]
+# SOURCE: St. Benedict Breviary.pdf, p. 710 (Conversion of S. Paul, Matins Ant. 7)
+Saul, * who also is called Paul, a great preacher, was by God increased the more in strength, and confounded the Jews.
+
+[matins-antiphon-8]
+# SOURCE: St. Benedict Breviary.pdf, p. 710 (Conversion of S. Paul, Matins Ant. 8)
+Lest I should be exalted * above measure through the abundance of the revelations, there was given to me a thorn in the flesh, the messenger of Satan, to buffet me; for this thing I besought the Lord thrice, that it might depart from me; and the Lord said unto me: Paul, my grace is sufficient for thee.
+
+[matins-antiphon-9]
+# SOURCE: St. Benedict Breviary.pdf, p. 710 (Conversion of S. Paul, Matins Ant. 9)
+There is laid up * for me a crown of righteousness, which the Lord, the righteous Judge, shall give me at that day.
+
+[matins-antiphon-10]
+# SOURCE: St. Benedict Breviary.pdf, p. 710 (Conversion of S. Paul, Matins Ant. 10)
+Thrice was I beaten with rods, * once was I stoned, thrice I suffered shipwreck for Christ the Lord.
+
+[matins-antiphon-11]
+# SOURCE: St. Benedict Breviary.pdf, p. 710 (Conversion of S. Paul, Matins Ant. 11)
+By the grace of God * I am what I am; and his grace which was bestowed upon me was not in vain.
+
+[matins-antiphon-12]
+# SOURCE: St. Benedict Breviary.pdf, p. 710 (Conversion of S. Paul, Matins Ant. 12)
+Paul, my grace * is sufficient for thee: for my strength is made perfect in weakness.
+
+[nocturn-3-antiphon]
+# SOURCE: St. Benedict Breviary.pdf, p. 712 (Conversion of S. Paul, Nocturn III antiphon)
+Behold, * I send you forth as sheep in the midst of wolves, saith the Lord: be ye therefore wise as serpents, and harmless as doves.

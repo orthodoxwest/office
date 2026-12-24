@@ -323,3 +323,85 @@ V. And they shall see his face, and the name of his Father shall be written on t
 R. And I heard the number of them which were sealed, and there were an hundred and forty and four thousand of all the tribes of the children of Israel.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. And I heard the number of them which were sealed, and there were an hundred and forty and four thousand of all the tribes of the children of Israel.
+
+[matins-antiphon-1]
+# SOURCE: St. Benedict Breviary.pdf, p. 1040 (All Saints, Matins Ant. 1)
+The Lord knoweth * the way of the righteous, who doth exercise himself in his law day and night.
+
+[matins-antiphon-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 1040 (All Saints, Matins Ant. 2)
+The Lord * hath chosen to himself the men that were godly, and hath heard them when they called upon him.
+
+[matins-antiphon-3]
+# SOURCE: St. Benedict Breviary.pdf, p. 1040 (All Saints, Matins Ant. 3)
+Let all them * that put their trust in thee rejoice, O Lord: they shall ever be giving of thanks because thou defendest them; they that love thy Name shall be joyful in thee.
+
+[matins-antiphon-4]
+# SOURCE: St. Benedict Breviary.pdf, p. 1040 (All Saints, Matins Ant. 4)
+How excellent * is thy Name, O Lord, who hast crowned thy Saints with glory and honour, and makest them to have dominion, of the works of thy hands.
+
+[matins-antiphon-5]
+# SOURCE: St. Benedict Breviary.pdf, p. 1041 (All Saints, Matins Ant. 5)
+They that have done * the thing which is right, O Lord, shall dwell in thy tabernacle, and rest upon thy holy hill.
+
+[matins-antiphon-6]
+# SOURCE: St. Benedict Breviary.pdf, p. 1041 (All Saints, Matins Ant. 6)
+This is the generation * of them that seek the Lord: even of them that seek thy face, O Jacob.
+
+[nocturn-1-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 1041 (All Saints, Nocturn I versicle)
+V. Be glad, O ye righteous, and rejoice in the Lord.
+R. And be joyful, all ye that are true of heart.
+
+[matins-antiphon-7]
+# SOURCE: St. Benedict Breviary.pdf, p. 1042 (All Saints, Matins Ant. 7)
+O love the Lord, * all ye his Saints, for the Lord preserveth them that are faithful.
+
+[matins-antiphon-8]
+# SOURCE: St. Benedict Breviary.pdf, p. 1043 (All Saints, Matins Ant. 8)
+Be glad, * O ye righteous, and rejoice in the Lord; and be joyful, all ye that are true of heart.
+
+[matins-antiphon-9]
+# SOURCE: St. Benedict Breviary.pdf, p. 1043 (All Saints, Matins Ant. 9)
+O fear the Lord, * ye that are his Saints, for they that fear him lack nothing; for, behold, the eyes of the Lord are over the righteous, and his ears are open unto their prayers.
+
+[matins-antiphon-10]
+# SOURCE: St. Benedict Breviary.pdf, p. 1043 (All Saints, Matins Ant. 10)
+O Lord, * thou hast been the hope of thy Saints, and a strong tower for them: thou hast given an heritage unto those that fear thy Name; they shall dwell in thy tabernacle for ever.
+
+[matins-antiphon-11]
+# SOURCE: St. Benedict Breviary.pdf, p. 1043 (All Saints, Matins Ant. 11)
+O Lord God of hosts, * blessed are all they that put their trust in thee; no good thing shalt thou withhold from them that live a godly life; they will be alway praising thee.
+
+[matins-antiphon-12]
+# SOURCE: St. Benedict Breviary.pdf, p. 1043 (All Saints, Matins Ant. 12)
+O ye that love the Lord, * rejoice in the Lord, and give thanks for a remembrance of his holiness.
+
+[nocturn-2-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 1043 (All Saints, Nocturn II versicle)
+V. Let the righteous rejoice before God.
+R. Yea, let them also be merry and joyful.
+
+[nocturn-3-antiphon]
+# SOURCE: St. Benedict Breviary.pdf, p. 1044 (All Saints, Nocturn III antiphon)
+Praise our God, * all ye his Saints, and ye that fear the Lord, both small and great: for the Lord omnipotent reigneth. Let us be glad and rejoice, and give honour to him.
+
+[nocturn-3-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 1044 (All Saints, Nocturn III versicle)
+V. The righteous live for evermore.
+R. Their reward also is with the Lord.
+
+[octave-nocturn-1-antiphon-5]
+# SOURCE: St. Benedict Breviary.pdf, p. 1047 (Within the Octave of All Saints, weekdays, Nocturn I antiphon)
+O fear the Lord, * all ye his Saints; for they that fear him lack nothing; for, behold, the eyes of the Lord are over the righteous; and his ears are open unto their prayers.
+
+[nocturn-2-chapter]
+# SOURCE: St. Benedict Breviary.pdf, p. 1048 (Within the Octave of All Saints, Nocturn II chapter)
+!Wisdom 10:17
+The Lord rendered to the righteous a reward of their labours, guided them in a marvellous way, and was unto them for a cover by day, and a light of stars in the night season.
+R. Thanks be to God.
+
+[nocturn-2-chapter-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 1048 (Within the Octave of All Saints, Nocturn II chapter versicle)
+V. The souls of the righteous are in the hand of God.
+R. And there shall no torment touch them.

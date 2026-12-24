@@ -328,3 +328,45 @@ V. Pray for the people, entreat for the clergy; intercede for all womankind vowe
 R. For from thee hath arisen the Sun of Righteousness, Christ our God.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. Christ our God.
+
+[matins-antiphon-1]
+# SOURCE: St. Benedict Breviary.pdf, p. 943 (Assumption, Matins Ant. 1)
+The holy Mother of God * is exalted above choirs of angels to the heavenly kingdom.
+
+[matins-antiphon-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 943 (Assumption, Matins Ant. 2)
+Through thee have the gates * of paradise been opened to us: O thou who on this day dost triumph so gloriously with the angels.
+
+[nocturn-3-antiphon]
+# SOURCE: St. Benedict Breviary.pdf, p. 946 (Assumption, Nocturn III antiphon)
+A garden enclosed * art thou, O Mother of God, a spring shut up, a fountain sealed: arise, my love, my fair one, and come away.
+
+[nocturn-3-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 946 (Assumption, Nocturn III versicle)
+V. The Virgin Mary is taken up into heavenly chambers.
+R. Wherein the King of kings sitteth upon a starry throne.
+
+[matins-antiphon-3]
+# SOURCE: St. Benedict Breviary.pdf, p. 943 (Assumption, Matins Ant. 3)
+@use ordinary/matins/common-bvm-ant-1
+
+[nocturn-1-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 943 (Assumption, Nocturn I versicle)
+V. The holy Mother of God is exalted.
+R. Above choirs of angels to the heavenly kingdom.
+
+[nocturn-2-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 944 (Assumption, Nocturn II versicle)
+V. Mary is taken up into heaven: the Angels triumph.
+R. Exalting and blessing the Lord.
+
+[nocturn-2-chapter]
+# SOURCE: St. Benedict Breviary.pdf, p. 948 (Within the Octave: Assumption, Nocturn II chapter)
+!Ecclus. 24:8, 11
+Let thy dwelling be in Jacob, and thine inheritance in Israel. Likewise in the beloved city he gave me rest.
+R. Thanks be to God.
+
+[nocturn-2-chapter-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 949 (Within the Octave: Assumption, Nocturn II chapter versicle)
+V. Vouchsafe that I may praise thee, O holy Virgin.
+R. Give me strength against thine enemies.

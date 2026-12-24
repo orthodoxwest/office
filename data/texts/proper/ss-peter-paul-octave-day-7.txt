@@ -108,3 +108,16 @@
 [commemoration-versicle-vespers]
 # SOURCE: Monastic Diurnal p. 558: Thou shalt make them princes
 @use shared/apostle/versicle-thou-shalt-make-them-princes
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 889 (Day 7 within the Octave: Within the Octave of Ss. Peter and Paul, Lesson i)
+~From the Exposition by S. John Chrysostom on the Epistle to the Romans, Sermon 32
+Who is there to pray over us since Paul hath departed? These who are the imitators of Paul. Only let us yield ourselves worthy of such intercession, that it may not be that we hear Paul's voice here only, but that hereafter, when we are departed, we may be counted worthy to see the wrestler of Christ. Or rather, if we hear him here, we shall certainly see him hereafter, if not as standing near him, yet see him we certainly shall, glistening near the throne of the King. Where the Cherubim sing the glory, where the Seraphim are flying, there shall we see Paul with Peter, and as chief and leader of the choir of the Saints, and shall enjoy his generous love.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 889–890 (Day 7 within the Octave: Within the Octave of Ss. Peter and Paul, Lesson ii)
+For if when here he loved men so, that when he had the choice of departing and being with Christ, he chose to be here, much more will he there display a warmer affection. I love Rome even for this, although indeed one has other grounds for praising it, for its greatness, and its antiquity, and its beauty, and its populousness, and for its power, and its wealth, and for its successes in war. But I let all this pass, and esteem it blessed on this account, that both in his lifetime he wrote to them, and loved them so, and talked with them while he was with us, and brought his life to a close there. Wherefore this city is more notable on this ground, than on all others together. And as a body great and strong, it hath as two glistening eyes the bodies of these Saints.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 890 (Day 7 within the Octave: Within the Octave of Ss. Peter and Paul, Lesson iii)
+Not so bright is the heaven, when the sun sends forth his rays, as is the city of Rome, sending out these two lights into all parts of the world. From thence will Paul be caught up, from thence Peter. Just bethink ye, and shudder at the thought of what a sight Rome will see, when Paul ariseth suddenly from that deposit, together with Peter, and is lifted up to meet the Lord. What a rose will Rome send up to Christ! What two crowns will the city have about it! What golden chains will she be girded with! What fountains possess! Therefore I admire the city, not for the much gold, not for the columns, not for the other display there, but for these pillars of the Church. Would that it were now given me to throw myself round the body of Paul, and to be fastened to the tomb, and to see the dust of that body, that filled up that which was lacking after Christ, that bore the marks, that sowed the Gospel everywhere.

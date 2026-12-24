@@ -705,6 +705,7 @@ fn build_calendar_year(
     let mut week_id: Option<String> = None;
     // A Sunday office anticipated on Saturday still governs the week that follows.
     let mut anticipated_week: Option<String> = None;
+    let mut octave_offices: HashMap<String, usize> = HashMap::new();
     let mut current = Date::new(year, 1, 1);
     while current <= end {
         let season = determine_season(current, &m);
@@ -742,6 +743,14 @@ fn build_calendar_year(
             day.celebration = Some(Arc::new(bvm));
         }
         day.within_octave_of = octave_ranges.get(&current).and_then(|o| governing_octave(&day, o));
+        day.octave_office =
+            day.celebration.as_deref().filter(|c| crate::traits::is_day_within_octave(c)).and_then(crate::traits::octave_parent_id).map(
+                |parent| {
+                    let said = octave_offices.entry(parent.to_string()).or_default();
+                    *said += 1;
+                    *said
+                },
+            );
         day.feria_commemoration = feria_commemoration(&day, &m).map(Arc::new);
         days.push(day);
         current = current.add_days(1);

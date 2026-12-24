@@ -1,3 +1,19 @@
 [collect]
 # SOURCE: Monastic Diurnal.pdf, p. 669 (November 29, Vigil of St Andrew; also p. 443)
 We beseech thee, Almighty God: that the blessed Apostle Andrew, whose feast we are about to keep, may implore for us thine aid; that our guilt being done away, we may also be rescued from all perils.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 1077 (Vigil of S. Andrew, Lesson i)
+!John 1:35-51
+John stood, and two of his disciples; and looking upon Jesus as he walked, he saith, Behold the Lamb of God.
+
+~Homily by S. Augustine, Bishop (Hom. 7 on John)
+John in his position of friend of the Bridegroom did not seek his own glory, but bore witness to the Truth; that being the case, surely he would not want his disciples to remain with him instead of following the Lord? He preferred to point out to them the One whom they were to follow. Yet they were under the impression that he, John, was the Lamb. Then he said to them: Why stay here with me? I am not the Lamb; behold the Lamb of God. He had said: Behold the Lamb of God, to them before, and perhaps they had replied: What do you mean by the Lamb of God? What is he to us? Behold him, he declared, that taketh away the sin of the world. And when they heard this, they followed him, those two that were with John.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1077 (Vigil of S. Andrew, Lesson ii)
+Observe what follows: Behold the Lamb of God, said John. And the two disciples heard him speak, and they followed Jesus. Then Jesus turned, and saw them following, and said unto them, What seek ye? They said unto him, Rabbi, (which is to say, being interpreted, Master,) where dwellest thou? Although they followed him, the time had not yet come for them to cleave unto him; that time was clearly shown: it was when he called them away from the ship. One of these two disciples was Andrew, as the Gospel tells us: Andrew was Simon Peter's brother. And again we hear that the Lord called Andrew and Peter away from their ship, saying: Come ye after me, and I will make you to become fishers of men. And it was after this that they followed him to cleave to him without turning back.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 1077 (Vigil of S. Andrew, Lesson iii)
+Therefore when these two first left John to follow him, it was not to abide with him permanently, but only to see where he dwelt, and to fulfil what is written: If thou seest a man of understanding, get thee betimes unto him, and let thy foot wear the steps of his door. He showed them where he dwelt, and they abode with him that day. What a blessed day they spent, what a blessed night! If only we might know what these men heard from the Lord! Come, let us build and furnish, each in his own heart, a home where the Lord may come, and teach us, and talk with us.

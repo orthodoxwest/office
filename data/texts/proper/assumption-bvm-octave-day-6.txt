@@ -11,11 +11,3 @@ She has taken my mind captive, and held my tongue in bondage. I think of her by 
 # SOURCE: Supplement 1.pdf, p. 166-167 (Day 6 of the Octave of the Assumption, Lesson iii)
 Today the living ladder, through whom the Most High descended and was seen on earth, and conversed with men, was assumed into heaven by death. Today the heavenly table, she who contained the bread of life, the fire of the Godhead, without knowing man, was assumed from earth to heaven, and the gates of heaven opened wide to receive the gate of God from the East. Today the living city of God is transferred from the earthly to the heavenly Jerusalem, and she, who conceived her first-born and only Son, the firstborn of all creation, the only begotten of the Father, rests in the Church of the first-born: the true and living Ark of the Lord is taken to the peace of her Son. The gates of heaven are opened to receive the receptacle of God, who, bringing forth the tree of life, destroyed Eve's disobedience and Adam's penalty of death. And Christ, the cause of all life, receives the chosen mirror, the mountain from which the stone without hands filled the whole earth. She, who brought about the Word's divine incarnation, rests in her glorious tomb as in a bridal-chamber, whence she goes to the heavenly bridals, to share in the kingdom of her Son and God, leaving her tomb as a place of rest for those on earth.
 
-[responsory-i]
-@use proper/assumption-bvm/responsory-i
-
-[responsory-ii]
-@use proper/assumption-bvm/responsory-ii
-
-[responsory-iii]
-@use proper/assumption-bvm/responsory-iii

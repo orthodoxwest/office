@@ -108,3 +108,12 @@
 [commemoration-versicle-vespers]
 # SOURCE: Monastic Diurnal p. 558: Thou shalt make them princes
 @use shared/apostle/versicle-thou-shalt-make-them-princes
+
+[lesson-i]
+@use proper/ss-peter-paul-octave-day-5/lesson-i
+
+[lesson-ii]
+@use proper/ss-peter-paul-octave-day-5/lesson-ii
+
+[lesson-iii]
+@use proper/ss-peter-paul-octave-day-5/lesson-iii

@@ -285,3 +285,18 @@ V. And I say unto thee that thou art Peter, and upon this rock I will build my c
 R. Saith the Lord.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. Saith the Lord.
+
+[octave-nocturn-2-antiphon-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 887 (Within the Octave of Ss. Peter and Paul, weekdays, Nocturn II antiphon)
+The princes of the people * are joined unto the God of Abraham.
+
+[nocturn-2-chapter]
+# SOURCE: St. Benedict Breviary.pdf, p. 887 (Within the Octave of Ss. Peter and Paul, Nocturn II chapter)
+!Ecclus. 44:14, 15
+Their bodies are buried in peace: but their name liveth for evermore. The people will tell of their wisdom, and the congregation will shew forth their praise.
+R. Thanks be to God.
+
+[nocturn-2-chapter-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 887 (Within the Octave of Ss. Peter and Paul, Nocturn II chapter versicle)
+V. They have declared the glory of the Lord among the heathen.
+R. And his wonders unto all people.

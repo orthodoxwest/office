@@ -245,3 +245,18 @@ R. And the government shall be upon his shoulder.
 [invitatory]
 # SOURCE: St. Benedict Breviary.pdf, pp. 146-147 (Vigil of the Nativity of Our Lord)
 This day ye shall know that the Lord cometh, * And in the morning, then ye shall see his glory.
+
+[nocturn-versicle]
+# SOURCE: St. Benedict Breviary.pdf, pp. 147, 148 (Christmas Eve, Nocturn I versicle; on Sunday, Nocturn III)
+V. This day ye shall know that the Lord cometh.
+R. And in the morning, then ye shall see his glory.
+
+[nocturn-2-chapter]
+# SOURCE: St. Benedict Breviary.pdf, p. 148 (Christmas Eve, Nocturn II chapter)
+!Rom. 1:4
+Jesus Christ our Lord, who was declared to be the Son of God with power, according to the Spirit of holiness, by the resurrection from the dead.
+R. Thanks be to God.
+
+[nocturn-2-chapter-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 148 (Christmas Eve, Nocturn II)
+@use proper/vigil-nativity/versicle-terce

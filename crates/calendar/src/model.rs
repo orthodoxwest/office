@@ -509,6 +509,10 @@ pub struct CalendarDay {
     pub temporal_week_id: Option<String>,
     /// The parent feast ID when this day falls within an octave (days 1-8).
     pub within_octave_of: Option<String>,
+    /// Which of the days whose office is of its octave this is, counting from 1. Sundays and days
+    /// taken by a feast are passed over: "Ant. on 1st Day on which the Office is of the Octave"
+    /// (St. Benedict Breviary p. 1047). `None` when the office is not of a day within an octave.
+    pub octave_office: Option<usize>,
     pub penitential: Penitential,
     /// Observances the ordo brackets for monastics and oblates on this date; notation only.
     pub monastic: Vec<MonasticObservance>,

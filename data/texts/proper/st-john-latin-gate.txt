@@ -133,3 +133,19 @@ It was the mother who made the request, but the Lord replied to the disciples, w
 [lesson-xii]
 # SOURCE: St. Benedict Breviary.pdf, p. 816 (S. John at the Latin Gate, Lesson xii)
 It may be asked how the sons of Zebedee, namely, James and John, drank the cup of martyrdom, when Scripture tells us that only James the Apostle was beheaded by Herod, while John died a natural death. But we read in Church history that John, because he bore witness, was plunged into a vessel of boiling oil and from thence went forth as an athlete of Christ, and was straightway banished to the island of Patmos; thus we see that he lacked not martyrdom of soul, and that he did drink the cup of the confessors which the Three Children in the fiery furnace also drank, although the persecutor did not shed blood.
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, pp. 172–173, 814 (S. John before the Latin Gate, Nocturn I as for December 27)
+@use proper/st-john-evangelist/lesson-i
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 172–173, 814 (S. John before the Latin Gate, Nocturn I as for December 27)
+@use proper/st-john-evangelist/lesson-ii
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 172–173, 814 (S. John before the Latin Gate, Nocturn I as for December 27)
+@use proper/st-john-evangelist/lesson-iii
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, pp. 172–173, 814 (S. John before the Latin Gate, Nocturn I as for December 27)
+@use proper/st-john-evangelist/lesson-iv
