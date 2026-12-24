@@ -10,7 +10,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import ios_retry  # noqa: E402
 
 IOS = (pathlib.Path(__file__).resolve().parent.parent / ".github/workflows/ios.yml").read_text()
-PHONE, IPAD, BUILD = "Unit tests and phone snapshots", "iPad snapshots", "Build app and tests"
+MAC, STORE = "Build, unit tests and snapshots", "App Store / probe screenshots"
 SHA = "a" * 40
 
 
@@ -60,38 +60,38 @@ class RetryTest(unittest.TestCase):
         return stand.reruns
 
     def test_a_job_no_mac_took_is_rerun_and_the_pull_request_told(self):
-        stand = Stand([job(BUILD), job(PHONE, "cancelled"), job(IPAD), GATE])
+        stand = Stand([job(STORE, "skipped"), job(MAC, "cancelled"), GATE])
         ios_retry.retry(stand, 1)
         self.assertEqual(stand.reruns, 1)
         self.assertEqual(stand.comments[0][0], 5)
-        self.assertIn(PHONE, stand.comments[0][1])
+        self.assertIn(MAC, stand.comments[0][1])
 
     def test_a_run_of_the_merge_queue_says_to_queue_again(self):
-        stand = Stand([job(PHONE, "cancelled"), GATE], pull_requests=[],
+        stand = Stand([job(MAC, "cancelled"), GATE], pull_requests=[],
                       head_branch="gh-readonly-queue/master/pr-1198-" + SHA)
         ios_retry.retry(stand, 1)
         self.assertEqual(stand.comments[0][0], 1198)
         self.assertIn("queue it again", stand.comments[0][1])
 
     def test_a_simulator_that_did_not_boot_is_rerun(self):
-        self.assertEqual(self.reruns([job(IPAD, "failure", "Boot the iPad simulator"), GATE]), 1)
+        self.assertEqual(self.reruns([job(MAC, "failure", "Boot the iPad simulator"), GATE]), 1)
 
     def test_anything_that_ran_the_app_or_built_it_is_not(self):
-        for name, step in [(PHONE, "Run unit tests and render phone snapshots"), (IPAD, "Render iPad snapshots"),
-                           (BUILD, "Build the app and its tests")]:
-            self.assertEqual(self.reruns([job(name, "failure", step), GATE]), 0, step)
+        for step in ["Build the app and its tests", "Run unit tests and render phone snapshots", "Render iPad snapshots"]:
+            self.assertIn(f"- name: {step}\n", IOS)
+            self.assertEqual(self.reruns([job(MAC, "failure", step), GATE]), 0, step)
             # Nor beside a job whose Mac never started.
-            self.assertEqual(self.reruns([job(name, "failure", step), job(IPAD, "cancelled"), GATE]), 0, step)
+            self.assertEqual(self.reruns([job(MAC, "failure", step), job(STORE, "cancelled"), GATE]), 0, step)
 
     def test_changed_screenshots_are_not(self):
         report = job("Compare and publish the screenshots", "failure", "Fail if a pull request's screenshots changed")
-        self.assertEqual(self.reruns([job(PHONE), job(IPAD), report, GATE]), 0)
+        self.assertEqual(self.reruns([job(MAC), report, GATE]), 0)
 
     def test_a_job_cancelled_for_another_reason_is_not(self):
-        self.assertEqual(self.reruns([job(PHONE, "cancelled"), GATE], message="The operation was canceled."), 0)
+        self.assertEqual(self.reruns([job(MAC, "cancelled"), GATE], message="The operation was canceled."), 0)
 
     def test_only_the_first_attempt_of_the_branchs_newest_run_here_is(self):
-        jobs = [job(PHONE, "cancelled"), GATE]
+        jobs = [job(MAC, "cancelled"), GATE]
         self.assertEqual(self.reruns(jobs, run_attempt=2), 0)
         self.assertEqual(self.reruns(jobs, newer=True), 0)
         self.assertEqual(self.reruns(jobs, conclusion="cancelled"), 0)

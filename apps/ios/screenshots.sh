@@ -410,7 +410,7 @@ describe_stall() {
   [ ! -s "$3" ] || head -n 120 "$3"
 }
 
-# Runs one device's tests (ios.yml's test-phone and test-ipad) without waiting on xcodebuild
+# Runs one device's tests (ios.yml, the phone and then the iPad) without waiting on xcodebuild
 # after they are done. On the runners xcodebuild has gone on for minutes after tests that took
 # seconds (once 1023 s for 23 s of tests), and simctl with it, which ran jobs into their limit.
 # So the tests write their shots straight to OUT, and SnapshotTests' TestsFinishedNote writes
