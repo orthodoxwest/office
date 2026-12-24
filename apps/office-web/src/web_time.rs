@@ -39,9 +39,39 @@ pub fn local() -> TimeZone {
     TimeZone::system()
 }
 
+/// The instant `OFFICE_NOW` fixes the server's clock at, read once. The browser tests set it, so
+/// that what the server renders for "now" does not turn with the hour the suite runs at; unset
+/// (as in production), the clock is the host's.
+static FIXED_NOW: OnceLock<Option<Timestamp>> = OnceLock::new();
+
+/// An RFC 3339 instant with its offset, or `None` for an empty value.
+fn parse_fixed_now(raw: &str) -> Result<Option<Timestamp>, String> {
+    let raw = raw.trim();
+    if raw.is_empty() {
+        return Ok(None);
+    }
+    raw.parse::<Timestamp>().map(Some).map_err(|e| format!("OFFICE_NOW is not an RFC 3339 instant ({raw:?}): {e}"))
+}
+
+fn fixed_now_env() -> Result<Option<Timestamp>, String> {
+    parse_fixed_now(&std::env::var("OFFICE_NOW").unwrap_or_default())
+}
+
+/// Reads `OFFICE_NOW` before the server answers, so that a value it cannot read stops the server
+/// rather than leaving it on the host's clock. The fixed instant, if any.
+pub fn fix_now_from_env() -> Result<Option<Timestamp>, String> {
+    let fixed = fixed_now_env()?;
+    Ok(*FIXED_NOW.get_or_init(|| fixed))
+}
+
+/// Now: the host's clock, or the instant `OFFICE_NOW` fixes.
+pub fn now() -> Timestamp {
+    FIXED_NOW.get_or_init(|| fixed_now_env().unwrap_or(None)).unwrap_or_else(Timestamp::now)
+}
+
 /// The civil date and hour of now in `tz`.
 pub fn now_in(tz: &TimeZone) -> (Date, i8) {
-    let z = Timestamp::now().to_zoned_datetime(tz.clone());
+    let z = now().to_zoned_datetime(tz.clone());
     (Date::new(i32::from(z.year()), i32::from(z.month()), i32::from(z.day())), z.hour())
 }
 
@@ -157,5 +187,15 @@ mod tests {
         let london = load_location("Europe/London").unwrap();
         assert_eq!(ics_stamp(wall_time(&london, Date::new(2026, 3, 29), 1, 30)), "20260329T013000Z");
         assert_eq!(ics_stamp(wall_time(&london, Date::new(2026, 10, 25), 1, 30)), "20261025T013000Z");
+    }
+
+    /// The tests' fixed clock is an instant with its offset; anything else is refused, never read
+    /// as the host's clock.
+    #[test]
+    fn fixed_now_is_an_rfc3339_instant() {
+        assert_eq!(parse_fixed_now(""), Ok(None));
+        assert_eq!(parse_fixed_now("2026-03-15T15:00:00-04:00").unwrap().map(ics_stamp).as_deref(), Some("20260315T190000Z"));
+        assert!(parse_fixed_now("2026-03-15T15:00:00").is_err());
+        assert!(parse_fixed_now("tomorrow").is_err());
     }
 }

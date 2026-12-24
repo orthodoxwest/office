@@ -205,7 +205,7 @@ impl Server {
             Ok(c) => c,
             Err(e) => return http_error(&e, StatusCode::BAD_REQUEST),
         };
-        let body = match self.build_ics(&cfg, base, Timestamp::now()) {
+        let body = match self.build_ics(&cfg, base, crate::web_time::now()) {
             Ok(b) => b,
             Err(e) => return http_error(&format!("error building calendar: {e}"), StatusCode::INTERNAL_SERVER_ERROR),
         };

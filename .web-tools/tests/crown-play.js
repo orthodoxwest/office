@@ -8,10 +8,12 @@ export const DURATION = { dawn: 16_000, dusk: 18_000 };
 // Drive only the crown's next frame. The browser keeps its own clock for
 // layout, painting, input and any unrelated animation. A large seek models
 // a missed frame: the entire scene must catch up on that single callback.
-export async function holdCrown(page, dir, { date = testDate, from, beforeTap, waitForCloud = true } = {}) {
+// `theme` is the stored choice the page opens with: by default the look the
+// play turns from.
+export async function holdCrown(page, dir, { date = testDate, from, beforeTap, waitForCloud = true, theme } = {}) {
   const params = new URLSearchParams({ date });
   if (from) params.set("from", from);
-  await openDatedPage(page, `/?${params}`, dir === "dusk" ? "light" : "dark");
+  await openDatedPage(page, `/?${params}`, theme ?? (dir === "dusk" ? "light" : "dark"));
   await page.waitForFunction(() => !document.documentElement.matches(".wall-first, .wall-coat"));
   const tap = page.locator(".home-crown-tap");
   await expect(tap).toBeVisible();

@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Tests for scripts/ios_retry.py: only a Mac that never started is re-run, and only once."""
+
+import pathlib
+import re
+import sys
+import unittest
+
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import ios_retry  # noqa: E402
+
+IOS = (pathlib.Path(__file__).resolve().parent.parent / ".github/workflows/ios.yml").read_text()
+PHONE, IPAD, BUILD = "Unit tests and phone snapshots", "iPad snapshots", "Build app and tests"
+SHA = "a" * 40
+
+
+def job(name, conclusion="success", failed_step=None, id=1):
+    steps = [] if conclusion == "cancelled" and not failed_step else [{"name": "Set up job", "conclusion": "success"}]
+    if failed_step:
+        steps += [{"name": failed_step, "conclusion": "failure"}, {"name": "Upload", "conclusion": "failure"}]
+    return {"id": id, "name": name, "conclusion": conclusion, "steps": steps}
+
+
+GATE = job("iOS", "failure", "Summarize iOS check")
+
+
+class Stand(ios_retry.Client):
+    def __init__(self, jobs, newer=False, message="The job was not acquired by Runner of type hosted", **run):
+        self.repo = "o/r"
+        self.job_list, self.has_newer, self.message = jobs, newer, message
+        self.the_run = {"path": ".github/workflows/ios.yml", "status": "completed", "conclusion": "failure",
+                        "run_attempt": 1, "head_repository": {"full_name": "o/r"}, "head_branch": "b",
+                        "head_sha": SHA, "html_url": "https://x/1", "pull_requests": [{"number": 5}], **run}
+        self.reruns, self.comments = 0, []
+
+    def run(self, run_id):
+        return self.the_run
+
+    def jobs(self, run_id):
+        return self.job_list
+
+    def annotations(self, job_id):
+        return [{"message": self.message}]
+
+    def newer(self, run):
+        return self.has_newer
+
+    def rerun_failed(self, run_id):
+        self.reruns += 1
+
+    def comment(self, number, body):
+        self.comments.append((number, body))
+
+
+class RetryTest(unittest.TestCase):
+    def reruns(self, *args, **kwargs):
+        stand = Stand(*args, **kwargs)
+        ios_retry.retry(stand, 1)
+        self.assertEqual(len(stand.comments), stand.reruns)
+        return stand.reruns
+
+    def test_a_job_no_mac_took_is_rerun_and_the_pull_request_told(self):
+        stand = Stand([job(BUILD), job(PHONE, "cancelled"), job(IPAD), GATE])
+        ios_retry.retry(stand, 1)
+        self.assertEqual(stand.reruns, 1)
+        self.assertEqual(stand.comments[0][0], 5)
+        self.assertIn(PHONE, stand.comments[0][1])
+
+    def test_a_simulator_that_did_not_boot_is_rerun(self):
+        self.assertEqual(self.reruns([job(IPAD, "failure", "Boot the iPad simulator"), GATE]), 1)
+
+    def test_anything_that_ran_the_app_or_built_it_is_not(self):
+        for name, step in [(PHONE, "Run unit tests and render phone snapshots"), (IPAD, "Render iPad snapshots"),
+                           (BUILD, "Build the app and its tests")]:
+            self.assertEqual(self.reruns([job(name, "failure", step), GATE]), 0, step)
+            # Nor beside a job whose Mac never started.
+            self.assertEqual(self.reruns([job(name, "failure", step), job(IPAD, "cancelled"), GATE]), 0, step)
+
+    def test_changed_screenshots_are_not(self):
+        report = job("Compare and publish the screenshots", "failure", "Fail if a pull request's screenshots changed")
+        self.assertEqual(self.reruns([job(PHONE), job(IPAD), report, GATE]), 0)
+
+    def test_a_job_cancelled_for_another_reason_is_not(self):
+        self.assertEqual(self.reruns([job(PHONE, "cancelled"), GATE], message="The operation was canceled."), 0)
+
+    def test_only_the_first_attempt_of_the_branchs_newest_run_here_is(self):
+        jobs = [job(PHONE, "cancelled"), GATE]
+        self.assertEqual(self.reruns(jobs, run_attempt=2), 0)
+        self.assertEqual(self.reruns(jobs, newer=True), 0)
+        self.assertEqual(self.reruns(jobs, conclusion="cancelled"), 0)
+        self.assertEqual(self.reruns(jobs, head_repository={"full_name": "fork/r"}), 0)
+
+    def test_the_names_are_ios_ymls(self):
+        for name in ios_retry.DOWNSTREAM:
+            self.assertRegex(IOS, rf"(?m)^    name: {re.escape(name)}$")
+        for step in ios_retry.BOOT_STEPS:
+            body = IOS.split(f"- name: {step}\n")[1].split("- name:")[0]
+            commands = [line.strip() for line in body.split("run: |")[1].split("\n\n")[0].splitlines() if line.strip()]
+            self.assertEqual([c for c in commands if not c.startswith(("echo ", "start="))],
+                             [f'./screenshots.sh booted "${"PHONE" if "phone" in step else "IPAD"}"'])
+
+
+if __name__ == "__main__":
+    unittest.main()

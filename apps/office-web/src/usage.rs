@@ -509,7 +509,7 @@ pub fn handle_event(
     canonical: Option<&str>,
     body: BeaconBody,
 ) -> Response<Body> {
-    event_at(jiff::Timestamp::now(), store, method, headers, host, canonical, body)
+    event_at(crate::web_time::now(), store, method, headers, host, canonical, body)
 }
 
 fn event_at(
@@ -660,7 +660,7 @@ pub fn handle_dashboard(
         }
     }
     let lookback = days as usize + render_html::usage::LOOKBACK;
-    let (Ok(mut rows), Ok(since)) = (store.daily(jiff::Timestamp::now(), lookback), store.first_day()) else {
+    let (Ok(mut rows), Ok(since)) = (store.daily(crate::web_time::now(), lookback), store.first_day()) else {
         return with_usage_headers(http_error("Usage temporarily unavailable", StatusCode::SERVICE_UNAVAILABLE));
     };
     attach_liturgy(&mut rows, cache);

@@ -47,8 +47,14 @@ class Stand(ci_gate.Client):
     def jobs(self, run_id):
         return self.job_lists.get(run_id, [])
 
+    def annotations(self, job_id):
+        return NOT_ACQUIRED
+
     def later_runs(self, run):
         return self.later.get(run["id"], [])
+
+
+NOT_ACQUIRED = [{"message": "The job was not acquired by Runner of type hosted even after multiple attempts"}]
 
 
 GREEN = [run("CI", "ci.yml", id=1), run("iOS", "ios.yml", id=2), run("Android", "android.yml", id=3)]
@@ -72,6 +78,10 @@ class Verdict(unittest.TestCase):
         for conclusion in ("failure", "timed_out", "action_required", "startup_failure"):
             runs = GREEN[:2] + [run("Android", "android.yml", conclusion=conclusion, id=3)]
             self.assertEqual(verdict(runs, jobs={3: [job("Build", conclusion=conclusion)]})[0], "red", conclusion)
+
+    def test_neutral_is_red(self):
+        runs = GREEN[:1] + [run("iOS", "ios.yml", conclusion="neutral", id=2)] + GREEN[2:]
+        self.assertEqual(verdict(runs, jobs={2: [job("iOS", conclusion="neutral")]})[0], "red")
 
     def test_a_failed_run_without_jobs_is_red(self):
         runs = GREEN[:2] + [run("Android", "android.yml", conclusion="startup_failure", id=3)]
@@ -295,6 +305,35 @@ class Workflows(unittest.TestCase):
         needs = re.search(r"(?m)^    needs: (.*)$", self.job("android.yml", "checks"))
         self.assertIsNotNone(needs, "android.yml checks job must wait for status")
         self.assertIn("status", needs[1])
+
+
+class RerunTest(unittest.TestCase):
+    """An iOS run whose Mac never started is about to be re-run by ios-retry.yml."""
+
+    JOBS = [{"id": 7, "name": "iPad snapshots", "status": "completed", "conclusion": "cancelled", "steps": []},
+            {"id": 8, "name": "iOS", "status": "completed", "conclusion": "failure",
+             "steps": [{"name": "Summarize iOS check", "conclusion": "failure"}]}]
+
+    def state(self, minutes_ago=1, attempt=1, status="completed", jobs=None):
+        ended = dt.datetime.now(dt.UTC) - dt.timedelta(minutes=minutes_ago)
+        ios = run("iOS", "ios.yml", id=2, status=status, conclusion="failure",
+                  updated=ended.strftime("%Y-%m-%dT%H:%M:%SZ")) | {"run_attempt": attempt}
+        return verdict([GREEN[0], ios], {2: jobs or self.JOBS})[0]
+
+    def test_it_is_waited_on(self):
+        self.assertEqual(self.state(), "waiting")
+        self.assertEqual(self.state(status="in_progress"), "waiting")
+
+    def test_a_rerun_that_never_comes_is_red(self):
+        self.assertEqual(self.state(minutes_ago=16), "red")
+
+    def test_the_second_attempt_stands(self):
+        self.assertEqual(self.state(attempt=2), "red")
+
+    def test_a_test_failure_beside_it_is_red(self):
+        failed = {"id": 9, "name": "Unit tests and phone snapshots", "status": "completed", "conclusion": "failure",
+                  "steps": [{"name": "Run unit tests and render phone snapshots", "conclusion": "failure"}]}
+        self.assertEqual(self.state(jobs=[failed, *self.JOBS]), "red")
 
 
 if __name__ == "__main__":

@@ -1396,15 +1396,22 @@ test("disclosures folded in script turn back when pressed mid-fold", { tag: "@we
     document.querySelector(".calendar-expand").click();
   });
   await expect(page.locator(".calendar-expand")).toHaveAttribute("aria-pressed", "true");
-  await page.waitForTimeout(500);
+  // A fold that was not stopped would still be running, and would land shut
+  // once it ends: wait until no fold is left, then read the state it leaves.
+  await expect(page.locator(".day-disclosures details.is-folding")).toHaveCount(0);
+  await expect.poll(() => day.evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
   await expect(day).toHaveAttribute("open");
   await expect(page.locator(".day-disclosures details:not([open])")).toHaveCount(0);
 
   await openDatedPage(page, `/sext/${testDate}`);
   await ready();
-  const turning = () => page.evaluate(() => [...document.querySelectorAll("#hour-date-nav > :not(summary)")].some((part) => part.getAnimations().length > 0));
-  await page.locator("button.hour-meta-date").click();
-  expect(await turning()).toBe(true);
+  // Press and look in the same task: the turn is started by the click
+  // handler, and a slow runner could otherwise see it already over.
+  const pressTurns = () => page.locator("button.hour-meta-date").evaluate((button) => {
+    button.click();
+    return [...document.querySelectorAll("#hour-date-nav > :not(summary)")].some((part) => part.getAnimations().length > 0);
+  });
+  expect(await pressTurns()).toBe(true);
   await expect(page.locator("#hour-date-nav")).toHaveAttribute("open");
   await expect(page.locator("button.hour-meta-date")).toHaveAttribute("aria-expanded", "true");
   await page.locator("button.hour-meta-date").click();
@@ -1412,8 +1419,7 @@ test("disclosures folded in script turn back when pressed mid-fold", { tag: "@we
   await expect(page.locator("button.hour-meta-date")).toHaveAttribute("aria-expanded", "false");
 
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.locator("button.hour-meta-date").click();
-  expect(await turning()).toBe(false);
+  expect(await pressTurns()).toBe(false);
   await expect(page.locator("#hour-date-nav")).toHaveAttribute("open");
 });
 

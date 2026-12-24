@@ -1,4 +1,5 @@
 import { defineConfig } from "@playwright/test";
+import { SERVER_NOW } from "./tests/now.js";
 
 const baseURL = process.env.PLAYWRIGHT_BASE_URL || "http://127.0.0.1:18159";
 const externalServer = Boolean(process.env.PLAYWRIGHT_EXTERNAL_SERVER);
@@ -45,6 +46,9 @@ export default defineConfig({
         env: {
           ...process.env,
           OFFICE_USAGE_DB: process.env.OFFICE_USAGE_DB || "output/playwright/usage.sqlite",
+          // The server's clock stands still (apps/office-web web_time.rs), so
+          // what it renders for "now" never turns with the hour the suite runs.
+          OFFICE_NOW: SERVER_NOW,
         },
         url: baseURL,
         reuseExistingServer: !process.env.CI,

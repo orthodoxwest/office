@@ -139,7 +139,8 @@ alike). A blank shot, one colour below the status bar as a page not yet drawn is
 comparison and is never offered as a baseline, nor fetched as one. The baselines record the Xcode,
 simulator runtime and devices they were taken with (`snapshots/environment.json`), and later runs
 take the same ones. When the runner image no longer has them, the shots are taken on its newest and
-not compared, with a warning, until the baselines are taken again. Shots that cannot be made stable
+not compared, and the iOS check fails (on `master` too, so TestFlight uploads nothing) until the
+baselines are taken again. Shots that cannot be made stable
 are listed with their reason in `EXCLUDED` in `scripts/ios-snapshots.py` (none so far). The App
 Store sizes are never compared.
 
@@ -153,7 +154,16 @@ with the workflow's own token, which starts no workflow, so the new head has no 
 the next push to the branch runs the job again. A fork's pull request cannot take the label (its
 branch is not this repository's), and its iOS run publishes no branch; its baselines are taken
 on a branch here. Without the label, `python3 scripts/ios-snapshots.py fetch BRANCH` copies a
-branch's last run's set from `ci/ios-screenshots/BRANCH` into `snapshots/`, to commit by hand.
+branch's last run's changed and new shots (or, for a run not compared, its whole set) from
+`ci/ios-screenshots/BRANCH` into `snapshots/`, to commit by hand. That branch holds only those,
+the diff pictures and the logs, and is deleted when the pull request closes
+(`.github/workflows/ios-screenshots-cleanup.yml`); the run's artifact keeps every full-size shot.
+
+In CI the tests run under `screenshots.sh test`: the shots go straight to the runner's folder, and
+the test bundle writes a note when it has finished (`TestsFinishedNote` in `SnapshotTests.swift`).
+xcodebuild is stopped 30 seconds after that note if it is still running, and the job passes only
+when the note gives no failures and every shot listed is written; with no note twelve minutes after
+xcodebuild started, the job fails naming the shots never written.
 
 A manual run with **store** ticked takes the same pages at the sizes App Store Connect asks for,
 on a 6.9-inch iPhone and a 13-inch iPad, and publishes them to `ci/ios-screenshots/<branch>-store`.

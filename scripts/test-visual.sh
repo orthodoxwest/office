@@ -24,9 +24,11 @@ docker run --rm -v "$PWD:/src:ro" -w /src -v "$cache:/cache" \
     -e CARGO_HOME=/cache/cargo -e CARGO_TARGET_DIR=/cache/target \
     "$rust" cargo build --locked --release -p office-cli
 
-# Share only the container's loopback network. No published host port.
+# Share only the container's loopback network. No published host port. The
+# server's clock is fixed as the Playwright config fixes it (tests/now.js).
+now=$(sed -n 's/^export const SERVER_NOW = "\(.*\)";$/\1/p' .web-tools/tests/now.js)
 server=$(docker run --rm --init -d -v "$PWD/data:/src/data:ro" -w /src -v "$cache:/cache:ro" \
-    -e OFFICE_USAGE_DB=/tmp/usage.sqlite \
+    -e OFFICE_USAGE_DB=/tmp/usage.sqlite -e OFFICE_NOW="$now" \
     "$rust" /cache/target/release/office serve 127.0.0.1:18159)
 trap 'docker stop "$server" >/dev/null' EXIT
 
