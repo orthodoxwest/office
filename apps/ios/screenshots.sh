@@ -18,8 +18,8 @@
 #                                    built XCTESTRUN, the shots written straight to OUT and the
 #                                    log to LOGS/xcodebuild-ROLE.log; see test_role below
 #
-# ios.yml shoots the phone and the iPad on runners of their own (shoot-one), each booting only
-# its own simulator; update-ios-snapshots.yml's fallback takes both on one (shoot).
+# ios.yml and update-ios-snapshots.yml's fallback take the phone's and then the iPad's on one
+# runner, one simulator at a time.
 #
 # The checked-in baselines (apps/ios/snapshots/) record the Xcode, runtime and devices they were
 # taken with (environment.json). `devices` takes the same ones when the runner has them, and says

@@ -2,7 +2,7 @@ name: Re-run iOS when no Mac started
 
 # The one exception to "never re-run a red check" (CLAUDE.md): an iOS run that failed only because
 # no macOS runner took a job, or a simulator did not boot, is re-run once, and the pull request
-# says so. scripts/ios_retry.py decides; nothing that ran the app's code is ever re-run.
+# says so. scripts/ios_retry.py decides; a run in which a test failed or stalled is never re-run.
 on:
   # Runs from master with a token that can write, so it runs nothing of the branch's: only master's
   # script, which reads the run's jobs through the API and leaves forks' runs alone.

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Re-run an iOS run once when GitHub's Mac, not the change, is what failed (ios-retry.yml).
 
-Two failures count, both from before any of the app's code runs: a job no macOS runner ever took,
-and a simulator that did not boot. Every macOS job that failed must have failed that way: a test
+Two failures count: a job no macOS runner ever took, and a simulator that did not boot (the
+iPad's, after the phone's tests, only when those passed). Every macOS job that failed must have failed that way: a test
 failure, a changed screenshot, a build error or a time limit anywhere else is never re-run, since
 an app that hangs looks just like a slow machine. Only a first attempt is re-run, and only while
 its branch has no newer run: a re-run joins the workflow's concurrency group, where it would
@@ -34,10 +34,13 @@ MARKER = "<!-- ios-retry -->"
 
 def reason(job, annotations):
     """Why GitHub's Mac is to blame for this failed job, or None if it is not."""
-    failed = [s["name"] for s in job.get("steps") or [] if s.get("conclusion") not in PASSED | {None}]
+    failed = [s for s in job.get("steps") or [] if s.get("conclusion") not in PASSED | {None}]
     if failed:
-        # The first step to fail decides; the ones after it only follow.
-        return "its simulator did not boot" if failed[0] in BOOT_STEPS else None
+        # The first step to fail decides; the ones after it only follow. A boot the job's own limit
+        # cut off is "cancelled": earlier steps used up the time.
+        first = failed[0]
+        booting = first["name"] in BOOT_STEPS and first["conclusion"] == "failure"
+        return "its simulator did not boot" if booting else None
     if job.get("steps"):
         return None
     if any(NOT_ACQUIRED in (a.get("message") or "") for a in annotations(job["id"])):
@@ -114,7 +117,7 @@ def retry(client, run_id):
         return "not re-run: its branch has a newer run"
     client.rerun_failed(run_id)
     why = "; ".join(f"**{name}**: {what}" for name, what in sorted(reasons.items()))
-    said = (f"{MARKER}\nGitHub's Mac failed before any test ran on {run['head_sha'][:7]}, so "
+    said = (f"{MARKER}\nGitHub's Mac failed on {run['head_sha'][:7]}, not a test, so "
             f"[the iOS run]({run['html_url']}) was re-run once. {why}.")
     numbers = [pr["number"] for pr in run.get("pull_requests") or []]
     # The merge queue drops a pull request at the first failure, and a re-run cannot put it back.

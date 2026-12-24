@@ -83,6 +83,14 @@ class RetryTest(unittest.TestCase):
             # Nor beside a job whose Mac never started.
             self.assertEqual(self.reruns([job(MAC, "failure", step), job(STORE, "cancelled"), GATE]), 0, step)
 
+    def test_an_ipad_that_did_not_boot_is_only_after_a_phone_whose_tests_passed(self):
+        def steps(phone, ipad):
+            return [{"name": "Run unit tests and render phone snapshots", "conclusion": phone},
+                    {"name": "Boot the iPad simulator", "conclusion": ipad}]
+        mac = job(MAC, "failure")
+        for phone, ipad, expected in [("success", "failure", 1), ("failure", "failure", 0), ("success", "cancelled", 0)]:
+            self.assertEqual(self.reruns([{**mac, "steps": steps(phone, ipad)}, GATE]), expected, (phone, ipad))
+
     def test_changed_screenshots_are_not(self):
         report = job("Compare and publish the screenshots", "failure", "Fail if a pull request's screenshots changed")
         self.assertEqual(self.reruns([job(MAC), report, GATE]), 0)

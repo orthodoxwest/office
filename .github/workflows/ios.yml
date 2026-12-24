@@ -26,8 +26,8 @@ name: iOS
 # runtime is not the baselines') fail, on master too, so TestFlight (scripts/ci_gate.py) uploads
 # nothing until the baselines are taken again on the new image.
 #
-# Each macOS step has a time limit well over what it has taken on the runners (at least three
-# times December 2026's 90th percentile), so a hang fails at the step that hung and says so,
+# Each macOS step has a time limit well over what it has taken on the runners (set at three
+# times December 2026's 90th percentile, on the Xcode 27 image), so a hang fails at the step that hung and says so,
 # inside the job's own limit. The tests themselves run under screenshots.sh's watchdog (`test`),
 # which stops waiting on xcodebuild once they have finished and written every shot.
 #
@@ -171,7 +171,7 @@ jobs:
   # The simulators run on macOS 26 with Xcode 26, though TestFlight archives with Xcode 27: since
   # xcode-27's image of 2026-12-16 a booted simulator keeps the Mac overloaded (load 637 after ten
   # minutes, against 29 after seven on macos-26), and up to half the test jobs stalled or failed
-  # (actions/runner-images#15553). Go back once that is fixed, and take the baselines again.
+  # (actions/runner-images#15553). Going back once that is fixed is #1205.
   #
   # One Mac does it all: GitHub is short of them, and a run that needed three (the build, the
   # phone, the iPad) failed whenever one of the three was never supplied. The build comes first,
@@ -181,7 +181,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.build == 'true' && !inputs.store && inputs.probe == ''
     runs-on: macos-26
-    timeout-minutes: 75
+    timeout-minutes: 60
     permissions:
       contents: read
 
