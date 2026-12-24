@@ -108,11 +108,6 @@
 # [psalm-antiphon-4-first-vespers]
 # I Vespers override for psalm antiphon 4.
 
-[collect-matins]
-# The day hours take the Common's (Diurnal p. 575: "Collect Hear us, O God").
-# SOURCE: Supplement 1.pdf, p. 123 (St. Martha, Virgin, Collect)
-Graciously hear us, O God of our salvation: that, as we rejoice in the festival of blessed Martha thy Virgin; so we may be instructed in all godly and devout affection.
-
 [lesson-v]
 # SOURCE: Supplement 1.pdf, p. 123 (St. Martha, Virgin, Lesson v)
 Martha, born of noble and wealthy parents, but more famous for her hospitality to Christ the Lord, after his Ascension into heaven, was seized by the Jews, with her brother, sister, and handmaid Marcella, and Maximinus, one of the seventy-two disciples of Christ the Lord, who had baptized all her household, and many other Christians; and put on a ship without sail or oars, and put out on the open sea for certain shipwreck:

@@ -56,7 +56,7 @@ R. To offer unto him the sacrifice of praise.
 
 [magnificat-antiphon-first]
 # SOURCE: Supplement 1.pdf, p. 64 (Chair of St. Peter at Rome, I Vespers)
-Thou art the shepherd of the sheep, * O chief of the Apostles: unto thee were given the keys of the kingdom of heaven.
+Thou art the shepherd of the sheep * O chief of the Apostles: unto thee were given the keys of the kingdom of heaven.
 
 [benedictus-antiphon]
 # SOURCE: Supplement 1.pdf, p. 73 (Chair of St. Peter at Rome, Lauds)
