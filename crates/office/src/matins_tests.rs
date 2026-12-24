@@ -2780,3 +2780,42 @@ fn lenten_ferias_keep_the_weekday_invitatory() {
     assert!(invitatory(m.lent1));
     assert!(!invitatory(m.lent1.add_days(2)));
 }
+
+/// "All is said as on the Epiphany" but the lessons, which begin 1 Corinthians
+/// (Breviary p. 235; 2026 ordo, January 11: "As on Feast (217f), except: XII Lessons (235f)").
+#[test]
+fn sunday_within_the_epiphany_octave_is_said_as_the_feast() {
+    for date in [Date::new(2026, 1, 11), Date::new(2027, 1, 10)] {
+        let hour = compose(date, PrayerForm::Private).unwrap();
+        let used = refs(&hour);
+        for key in ["epiphany-ant-1", "epiphany-ant-13", "epiphany-versicle-1", "epiphany-versicle-2", "epiphany-versicle-3"] {
+            assert!(used.contains(&format!("ordinary/matins/{key}").as_str()), "{date}: {key}");
+        }
+        assert_eq!(incipits(&hour)[..4], ["1 Cor. 1:1-4", "1 Cor. 1:5-9", "1 Cor. 1:10, 11", "1 Cor. 1:12, 13"], "{date}");
+    }
+}
+
+/// When 13 January is a Sunday, the Sunday within the octave is said on the Saturday: Saturday's
+/// psalms, its own antiphons and chapter, and its homily in three lessons (Breviary p. 234).
+#[test]
+fn sunday_within_the_epiphany_octave_said_on_saturday() {
+    let hour = compose(Date::new(2030, 1, 12), PrayerForm::Private).unwrap();
+    let used = refs(&hour);
+    for key in [
+        "ordinary/matins/christmas-ant-11",
+        "ordinary/matins/epiphany-versicle-3",
+        "ordinary/matins/epiphany-ant-12",
+        "proper/epiphany-sunday-within-octave/chapter-sext",
+        "proper/epiphany-sunday-within-octave/versicle-lauds",
+        "ordinary/matins/blessing-9",
+        "proper/epiphany/responsory-iii-saturday",
+    ] {
+        assert!(used.contains(&key), "{key}");
+    }
+    let lessons = kinds(&hour, ElementType::Lesson);
+    let homily = ["ix", "x", "xi"].map(|n| format!("proper/epiphany-sunday-within-octave/lesson-{n}"));
+    assert_eq!(lessons.iter().map(|l| l.source_ref.as_str()).collect::<Vec<_>>(), homily);
+    assert!(lessons[2].text.contains("And he came to Nazareth"));
+    // The beginning of 1 Corinthians is read on the Octave Day.
+    assert_eq!(incipits(&compose(Date::new(2030, 1, 13), PrayerForm::Private).unwrap())[0], "1 Cor. 1:1-4");
+}

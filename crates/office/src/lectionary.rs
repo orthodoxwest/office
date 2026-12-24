@@ -501,6 +501,12 @@ pub(crate) fn is_weekday_nativity_sunday(day: &Day) -> bool {
     day.date.weekday() != Weekday::Sunday && day.celebration.as_deref().is_some_and(|c| c.id == "nativity-sunday-within-octave")
 }
 
+/// The Sunday within the Epiphany octave, said on Saturday 12 January when the Octave Day is a
+/// Sunday (St. Benedict Breviary p. 234). Its beginning of 1 Corinthians is read that Sunday.
+pub(crate) fn is_saturday_epiphany_sunday(day: &Day) -> bool {
+    day.date.weekday() == Weekday::Saturday && day.celebration.as_deref().is_some_and(|c| c.id == "epiphany-sunday-1")
+}
+
 /// When the Sunday office was kept on a weekday, its omitted Romans initium
 /// moves to S. Sylvester (Breviary pp. 182–183, 192–193). S. Thomas of
 /// Canterbury is not observed as a Lesser Double in this calendar.
@@ -550,6 +556,15 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
                 book,
                 corpus_prefix: Some(prefix),
                 is_initium: c.id == "nativity-sunday-within-octave",
+                resumed_initium: false,
+            };
+        }
+        if is_saturday_epiphany_sunday(day) {
+            return ScriptureAppointment {
+                cycle: ScriptureCycle::Epiphany,
+                book: "The Holy Gospel according to St. Luke",
+                corpus_prefix: None,
+                is_initium: false,
                 resumed_initium: false,
             };
         }
@@ -1207,10 +1222,10 @@ mod tests {
         let laetare = day(m.lent1.add_days(21));
         assert_eq!(resolve_scripture(laetare, Some(&m)).book, "The Book of Exodus");
 
-        // Epiphany I anticipated to Saturday Jan 12 when Jan 13 falls on Sunday (2030).
+        // Epiphany I said on Saturday 12 January reads its Gospel homily (2030; Breviary p. 234).
         let (days30, m30) = load_year(2030);
         let sat12 = &days30[Date::new(2030, 1, 12).ordinal() as usize - 1];
-        assert_eq!(resolve_scripture(sat12, Some(&m30)).corpus_prefix, Some("scripture/initia/epiphany-1"));
+        assert_eq!(resolve_scripture(sat12, Some(&m30)).corpus_prefix, None);
     }
 
     #[test]

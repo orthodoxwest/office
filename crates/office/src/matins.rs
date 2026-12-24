@@ -846,6 +846,39 @@ const NATIVITY_WEEKDAY_SLOTS: &[(&str, &str)] = &[
     ("responsory-iii", "proper/nativity-sunday-within-octave/responsory-xii"),
 ];
 
+// The Sunday within the Epiphany octave, said on the Saturday when the Octave Day is a Sunday:
+// the Sunday's homily "read as 3 Lessons", with Saturday's responsories (p. 234).
+const EPIPHANY_SATURDAY_LESSON_III: &str = "proper/epiphany-sunday-within-octave/lesson-xi";
+const EPIPHANY_SATURDAY_CONTINUATION: &str = "proper/epiphany-sunday-within-octave/lesson-xii";
+const EPIPHANY_SATURDAY_SLOTS: &[(&str, &str)] = &[
+    ("lesson-i", "proper/epiphany-sunday-within-octave/lesson-ix"),
+    ("lesson-ii", "proper/epiphany-sunday-within-octave/lesson-x"),
+    ("lesson-iii", EPIPHANY_SATURDAY_LESSON_III),
+    ("responsory-i", "proper/epiphany/responsory-i-saturday"),
+    ("responsory-ii", "proper/epiphany/responsory-ii-saturday"),
+    ("responsory-iii", "proper/epiphany/responsory-iii-saturday"),
+];
+
+/// The second half of a homily whose last two lessons are read as one.
+fn lesson_continuation(key: &str) -> Option<&'static str> {
+    match key {
+        NATIVITY_WEEKDAY_LESSON_II => Some(NATIVITY_WEEKDAY_CONTINUATION),
+        EPIPHANY_SATURDAY_LESSON_III => Some(EPIPHANY_SATURDAY_CONTINUATION),
+        _ => None,
+    }
+}
+
+/// The three lessons and responsories of a Sunday office kept on a weekday of its octave.
+fn weekday_sunday_slots(day: &Day) -> &'static [(&'static str, &'static str)] {
+    if crate::lectionary::is_weekday_nativity_sunday(day) {
+        NATIVITY_WEEKDAY_SLOTS
+    } else if crate::lectionary::is_saturday_epiphany_sunday(day) {
+        EPIPHANY_SATURDAY_SLOTS
+    } else {
+        &[]
+    }
+}
+
 /// A Matins lesson or responsory slot (`lesson-i`..`lesson-xii`, `responsory-i`..`responsory-xii`),
 /// by tier: the feast's own Proper (its ProperID, Paschal and redirect forms), then the Common of
 /// Saints (its Paschal form in Eastertide; "N." is the saint's name), then the season's weekday
@@ -854,13 +887,11 @@ const NATIVITY_WEEKDAY_SLOTS: &[(&str, &str)] = &[
 /// A tier holding `@omit` ends the search, so a lower tier never fills what a higher one omits.
 /// Empty when no tier has the slot.
 pub(crate) fn resolve_matins_slot(day: &Day, slot: &str, t: &OfficeTexts) -> (String, String) {
-    if crate::lectionary::is_weekday_nativity_sunday(day)
-        && let Some(&(_, key)) = NATIVITY_WEEKDAY_SLOTS.iter().find(|&&(name, _)| name == slot)
-    {
+    if let Some(&(_, key)) = weekday_sunday_slots(day).iter().find(|&&(name, _)| name == slot) {
         let mut text = t.get(key).to_string();
-        if key == NATIVITY_WEEKDAY_LESSON_II {
+        if let Some(rest) = lesson_continuation(key) {
             text.push_str("\n\n");
-            text.push_str(t.get(NATIVITY_WEEKDAY_CONTINUATION));
+            text.push_str(t.get(rest));
         }
         return (text, key.to_string());
     }
@@ -1334,8 +1365,8 @@ fn lesson_element_numbered(text: &str, reference: &str, roman: &str) -> OfficeEl
     e.slot_ref = format!("lesson-{roman}");
     e.source_ref = reference.to_string();
     e.source_refs = vec![reference.to_string()];
-    if reference == NATIVITY_WEEKDAY_LESSON_II {
-        e.source_refs.push(NATIVITY_WEEKDAY_CONTINUATION.to_string());
+    if let Some(rest) = lesson_continuation(reference) {
+        e.source_refs.push(rest.to_string());
     }
     e
 }
@@ -1583,6 +1614,17 @@ const NATIVITY_WEEK_PSALMODY: OctaveWeekPsalmody = OctaveWeekPsalmody {
 const NATIVITY_SUNDAY_WEEKDAY_PSALMODY: OctaveWeekPsalmody =
     OctaveWeekPsalmody { chapter: "proper/nativity-sunday-within-octave/nocturn-2-chapter", ..NATIVITY_WEEK_PSALMODY };
 
+// p. 234.
+const EPIPHANY_SUNDAY_SATURDAY_PSALMODY: OctaveWeekPsalmody = OctaveWeekPsalmody {
+    n1_ants: &["ordinary/matins/christmas-ant-11"],
+    n2_ants: &["ordinary/matins/epiphany-ant-12"],
+    versicles: ["ordinary/matins/epiphany-versicle-3", "ordinary/matins/epiphany-versicle-3", "ordinary/matins/epiphany-versicle-3"],
+    next_versicle: &[],
+    chapter: "proper/epiphany-sunday-within-octave/chapter-sext",
+    chapter_versicle: "proper/epiphany-sunday-within-octave/versicle-lauds",
+    other_chapter_versicle: None,
+};
+
 const ASCENSION_WEEK_PSALMODY: OctaveWeekPsalmody = OctaveWeekPsalmody {
     n1_ants: &[
         "ordinary/matins/ascension-ant-1",
@@ -1816,6 +1858,9 @@ fn octave_week_psalmody(day: &Day) -> Option<&'static OctaveWeekPsalmody> {
     if crate::lectionary::is_weekday_nativity_sunday(day) {
         return Some(&NATIVITY_SUNDAY_WEEKDAY_PSALMODY);
     }
+    if crate::lectionary::is_saturday_epiphany_sunday(day) {
+        return Some(&EPIPHANY_SUNDAY_SATURDAY_PSALMODY);
+    }
     let find = |table: &'static [(&str, OctaveWeekPsalmody)], id: &str| table.iter().find(|(k, _)| *k == id).map(|(_, p)| p);
     if day.date.weekday() == Weekday::Sunday {
         return None;
@@ -1891,7 +1936,7 @@ const FESTAL_PSALMODY: &[(&[&str], CommonNocturnPsalmody)] = &[
         },
     ),
     (
-        &["epiphany", "epiphany-octave-day", "epiphany-sunday-within-octave"], // p. 235
+        &["epiphany", "epiphany-octave-day", "epiphany-sunday-1"], // p. 235
         CommonNocturnPsalmody {
             n1_psalms: ["psalms/029", "psalms/046", "psalms/047", "psalms/048", "psalms/066", "psalms/072"],
             n1_ants: &[
@@ -2527,6 +2572,7 @@ const BVM_BLESSINGS: [&str; 3] = [
 fn three_lesson_blessings(day: &Day, t: &OfficeTexts) -> [&'static str; 3] {
     if let Some(c) = day.celebration.as_deref() {
         let homily = crate::lectionary::is_weekday_nativity_sunday(day)
+            || crate::lectionary::is_saturday_epiphany_sunday(day)
             || (day.season == Season::Epiphany && traits::is_anticipated_sunday(c))
             || traits::is_vigil(c)
             || traits::is_ember_day(c)
@@ -3118,10 +3164,11 @@ pub fn required_keys() -> Vec<String> {
             add(&format!("proper/{week}/{slot}"));
         }
     }
-    for &(_, key) in NATIVITY_WEEKDAY_SLOTS {
+    for &(_, key) in NATIVITY_WEEKDAY_SLOTS.iter().chain(EPIPHANY_SATURDAY_SLOTS) {
         add(key);
     }
     add(NATIVITY_WEEKDAY_CONTINUATION);
+    add(EPIPHANY_SATURDAY_CONTINUATION);
     add("proper/nativity-sunday-within-octave/responsory-i");
     add("proper/nativity-sunday-within-octave/responsory-ii");
     for &(week, wd, _) in crate::lectionary::ADVENT_FESTAL_FERIAS {
