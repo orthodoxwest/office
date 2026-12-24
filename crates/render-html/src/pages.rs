@@ -13,7 +13,7 @@ use crate::usage::UsageData;
 use crate::view::{
     AboutData, CalendarData, ErrorData, FeastPageData, FindData, HomeData, HourData, NotFoundData, PrivacyData, RemindersData,
 };
-use presentation::{season_label, title_case};
+use presentation::title_case;
 
 const TEMPLATES: [(&str, &str); 13] = [
     ("layout.html", include_str!("../templates/layout.html")),
@@ -91,10 +91,11 @@ impl Pages {
         }
         env.add_filter("url", |s: String| url_start(&s));
         env.add_filter("typeset", |s: String| typeset(&s));
+        // A name or a heading: typeset, its short words kept with what follows (as the apps').
+        env.add_filter("name", |s: String| corpus::typography::keep_together(&typeset(&s)));
         // A JSON string literal that stays inside its <script> (the home's WebSite data).
         env.add_filter("script_string", |s: String| Value::from_safe_string(script_string(&s)));
         env.add_filter("titlecase", |s: String| title_case(&s));
-        env.add_filter("season_label", |s: String| season_label(&s));
         // A feast's antiphon, versicle or collect, set as the hours set it (℣/℟, the mediant).
         env.add_filter("feast_text", |s: String| Value::from_safe_string(render_liturgical_block(&s)));
         // A feast's collect, flowing as the hours set it.
@@ -113,6 +114,9 @@ impl Pages {
                 ("everyone_keeps", w.everyone_keeps),
                 ("monastic_heading", w.monastic_heading),
                 ("todays_hours", w.todays_hours),
+                ("find_hint_none", w.find_hint_none),
+                ("find_hint_start", w.find_hint_start),
+                ("browse_ordo", w.browse_ordo),
             ]),
         );
         env.add_function("nav_link", |base: String, date: String| nav_link(&base, &date));
@@ -179,6 +183,12 @@ impl Pages {
         env.add_filter("day_name_gloss", |s: String| presentation::gloss::day_name_gloss(&s).map(gloss_value));
         env.add_filter("penitential_gloss", |s: String| presentation::gloss::penitential_gloss(&s).map(gloss_value));
         env.add_filter("rank_gloss", |s: String| presentation::gloss::rank_gloss(&s).map(gloss_value));
+        // A name parted from the familiar name the ordo gives after it: [name, alias], the alias
+        // empty when it has none (presentation::split_alias), as home sets its feast.
+        env.add_filter("alias_parts", |s: String| {
+            let (name, alias) = presentation::split_alias(&s);
+            vec![name.to_string(), alias.to_string()]
+        });
         env.add_filter("feast_text_gloss", |s: String| presentation::gloss::feast_text_gloss(&s).map(gloss_value));
         Ok(Pages { env })
     }
@@ -395,7 +405,7 @@ mod tests {
         assert!(afternoon.contains(r#"<a class="pray-now" href="&#x2f;none&#x2f;2026-11-13">Pray None</a>"#));
         // The door is the page's last word, after the last paragraph.
         let door = afternoon.find("about-door").unwrap();
-        assert!(afternoon.find("issues/new\">issue tracker</a>").unwrap() < door);
+        assert!(afternoon.find("issues/new\">report a problem</a>").unwrap() < door);
         // From midnight to 2am home lights no hour, and invites to yesterday's Compline.
         let late = pages.about(&AboutData::new(chrome(), today, 1)).unwrap();
         assert!(!late.contains("is-current"));

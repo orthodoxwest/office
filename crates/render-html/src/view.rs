@@ -133,6 +133,8 @@ pub struct HourHeader {
     pub feast: String,
     /// The feast's overview page, or empty when the day has none.
     pub feast_href: String,
+    /// The muted line's word after the date: the season's name, or "First Vespers"
+    /// (`presentation::hour_heading`).
     pub season: String,
 }
 
@@ -681,7 +683,7 @@ impl AboutData {
                     }
                 }
                 AboutBlock::Hours => {}
-                AboutBlock::Paragraph(text) => {
+                AboutBlock::Paragraph(text) | AboutBlock::Fronted { web: text, .. } => {
                     let html = about_runs(text)
                         .into_iter()
                         .map(|run| match run {
@@ -918,6 +920,10 @@ pub struct ErrorData {
     pub chrome: Chrome,
     pub title: String,
     pub message: String,
+    /// The way back's words; empty for "Return to the Daily Office".
+    pub home_label: String,
+    /// Link to report a problem on 5xx notices; empty on 4xx and offline notices.
+    pub report_url: String,
 }
 
 /// A feast's keeping in one year, as a row leading to that day.
@@ -963,6 +969,9 @@ pub struct FindData {
     pub subtitle: String,
     /// What was found, or empty before a search.
     pub count: String,
+    /// The next step when there is nothing to show (`presentation::feast::find_hint`), before
+    /// the link to the ordo; empty beside results.
+    pub hint: String,
     pub results: Vec<FeastResult>,
 }
 

@@ -56,7 +56,9 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -99,6 +101,7 @@ import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
 import androidx.compose.ui.node.DelegatableNode
 import androidx.compose.ui.node.DrawModifierNode
 import androidx.compose.ui.node.currentValueOf
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.imageResource
@@ -111,7 +114,10 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -390,6 +396,9 @@ fun Modifier.disclosed(open: Boolean): Modifier = this.semantics { stateDescript
 @Composable
 fun Caret(open: Boolean, ink: Color, lighter: Boolean = true) = Caret(open, ink, lighter, 5.5f, 5.5f, 4.5f)
 
+/** The small caret's room in a line of text (see [Disclosure]): its 5.5sp gap and width, its 4.5sp height. */
+private val CaretRoom = Placeholder(11.sp, 4.5.sp, PlaceholderVerticalAlign.TextCenter)
+
 /**
  * The caret beside a section heading that opens (the web's `.session-prayers summary::after`): the
  * glyph at 0.75em of the 19.2px heading, 0.35em from it, rather than the small label's.
@@ -426,6 +435,9 @@ val WideFrom: Dp = 701.dp
 
 /** Whether the page is laid out at the web's desktop widths: a tablet, or a phone on its side. */
 val LocalWide = staticCompositionLocalOf { false }
+
+/** Whether this page is the one in front, not leaving under a transition: only the front page intercepts Back. */
+val LocalPageFront = staticCompositionLocalOf { true }
 
 /** The reader's theme and text size, for the wide header's Settings (the phone's are in the menu). */
 class Prefs(val theme: ThemeChoice, val onTheme: (ThemeChoice) -> Unit, val textSize: TextSize, val onTextSize: (TextSize) -> Unit)
@@ -476,17 +488,26 @@ class SiteNav(
 
 /** The header beam: the consecration cross and "Daily Office" home, and the menu, or on a wide screen the links themselves. */
 @Composable
-fun SiteHeader(onHome: () -> Unit, menuOpen: Boolean, onMenu: () -> Unit, nav: SiteNav? = null) {
+fun SiteHeader(onHome: () -> Unit, menuOpen: Boolean, onMenu: () -> Unit, nav: SiteNav? = null, modifier: Modifier = Modifier) {
     val p = LocalPalette.current
     val wide = LocalWide.current && nav != null
-    Column {
+    Column(modifier) {
         Row(
             // The web's nav shell: held to 68rem, so the whole list fits on one line.
             Modifier.fillMaxWidth().wrapContentWidth().widthIn(max = if (wide) 1088.dp else Dp.Infinity).fillMaxWidth()
-                .padding(start = Gutter, end = Gutter, top = 6.4.dp, bottom = 5.6.dp).heightIn(min = 44.dp),
+                // On a phone the beam is laid in the header's 5.6dp foot, as the web paints it inside
+                // the padding, so the header is the web's 56dp whole and the beam's top stands at 52.
+                .padding(start = Gutter, end = Gutter, top = 6.4.dp, bottom = if (wide) 5.6.dp else 0.6.dp).heightIn(min = 44.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(Modifier.crownInk().tap(label = "Daily Office, home", onClick = onHome).padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            // The menu (or the wide header's links) keeps its whole width and the brand takes what
+            // is left, breaking between its words before it would push MENU onto two lines or cut
+            // its caret: at Android's largest font sizes on a narrow phone it cannot have one line.
+            Row(
+                Modifier.weight(1f, fill = false).crownInk().tap(label = "Daily Office, home", onClick = onHome).padding(vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 // The brand's mark, 18dp: the roundel that ends every hour. Centred on the
                 // row it sits on the text box's middle, 0.21em above the baseline (0.71em
                 // ascent, 0.29em descent); the capitals' middle is 0.325em above it. Raised by
@@ -494,14 +515,13 @@ fun SiteHeader(onHome: () -> Unit, menuOpen: Boolean, onMenu: () -> Unit, nav: S
                 ConsecrationCross(Modifier.offset(y = -(14.4f * 0.115f).dp).size(18.dp))
                 // A word space follows the mark's margin on a wide screen; the phone's brand is a
                 // flex box, whose words drop the space they begin with.
-                Text(if (LocalWide.current) " DAILY OFFICE" else "DAILY OFFICE", Modifier.padding(start = 6.08.dp), style = Type.brand.copy(color = p.text))
+                Text(if (LocalWide.current) " DAILY OFFICE" else "DAILY OFFICE", Modifier.weight(1f, fill = false).padding(start = 6.08.dp), style = Type.brand.copy(color = p.text))
             }
-            Spacer(Modifier.weight(1f))
             if (wide) {
                 InlineNav(nav, modifier = Modifier.crownInk())
             } else {
                 Row(Modifier.crownInk().tap(label = "Menu", onClick = onMenu).disclosed(menuOpen).padding(start = 12.8.dp, end = 3.2.dp).heightIn(min = 44.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text("MENU", style = Type.menu.copy(color = p.accent))
+                    Text("MENU", style = Type.menu.copy(color = p.accent), softWrap = false, maxLines = 1)
                     Caret(menuOpen, p.accent)
                 }
             }
@@ -658,11 +678,16 @@ fun MenuPanel(
     prefsOnly: Boolean = false,
     end: Dp = Gutter,
     visible: Boolean = true,
+    maxWidth: Dp = Dp.Unspecified,
+    maxHeight: Dp = Dp.Unspecified,
 ) {
     val p = LocalPalette.current
     val o = LocalOrnament.current
     val nav = Type.label(13.12f, 0.06f)
     val plaster = ImageBitmap.imageResource(p.panel)
+    val limit = if (maxWidth.isSpecified) maxWidth else (LocalConfiguration.current.screenWidthDp.dp - Gutter * 2).coerceAtLeast(0.dp)
+    val panelWidth = minOf(336.dp, limit)
+    val heightLimit = if (maxHeight.isSpecified) Modifier.heightIn(max = maxHeight) else Modifier
     // The panel drops a little as it fades in, and lifts as it fades out, on Tempo's settle
     // (leaving faster than it came); it stays in the window until it has gone.
     val shown = remember { MutableTransitionState(false) }
@@ -687,7 +712,8 @@ fun MenuPanel(
                     .padding(start = ShadowRoom, end = ShadowRoom, top = ShadowRise, bottom = ShadowRoom + 8.dp)
                     // The web's soft shadow under the panel: `0 .45rem 1rem rgba(36, 28, 23, .09)`.
                     .dropShadow(RectangleShape, Shadow(radius = 16.dp, color = Color(36, 28, 23).copy(alpha = 0.09f), offset = DpOffset(0.dp, 7.2.dp)))
-                    .width(336.dp)
+                    .width(panelWidth)
+                    .then(heightLimit)
                     .background(p.surface)
                     .then(if (p.dark) Modifier.drawBehind { nightPlaster(plaster) } else Modifier)
                     .border(1.dp, p.border)
@@ -811,15 +837,22 @@ fun Disclosure(
     val ink = if (open) p.accent else (style?.color?.takeIf { it.isSpecified } ?: p.muted)
     val cased = { s: String -> if (upper) s.uppercase() else s }
     Row(modifier.heightIn(min = 44.dp).tap(onClick = onToggle).disclosed(open).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        // The caret is set in the line, joined to the last word: when the reader's font size leaves
+        // the words no line of their own they break between label and value, and the caret goes
+        // with the value rather than being cut or left at the edge.
+        val words = cased(label) + (value?.let { " " + cased(it) } ?: "")
         Text(
             buildAnnotatedString {
                 append(cased(label))
                 if (value != null) withStyle(SpanStyle(color = p.text)) { append(" " + cased(value)) }
+                append("\u2060")
+                appendInlineContent("caret")
             },
+            // Heard as its words alone: the caret is drawn, and the row says expanded or collapsed.
+            Modifier.clearAndSetSemantics { text = AnnotatedString(words) },
             style = (style ?: Type.control).copy(color = ink),
-            softWrap = style == null,
+            inlineContent = mapOf("caret" to InlineTextContent(CaretRoom) { Caret(open, ink) }),
         )
-        Caret(open, ink)
     }
 }
 
@@ -885,10 +918,11 @@ internal val PICKER_YEARS: IntRange get() = LocalDate.now().year.let { it - YEAR
  * months, and back; both views keep six weeks' height, so turning between them moves nothing
  * below. The grid is seven thumb-wide days at most, centred (`.date-picker`). `centred` sets
  * Previous · Today · Next together in the middle (`.day-nav`) rather than at the edges, as the
- * web's home does at every width and an hour above 540px.
+ * web's home does at every width and an hour above 540px. `offersToday` false leaves Today out:
+ * an hour's header already says "Go to today" above the picker away from today.
  */
 @Composable
-fun DatePicker(shown: LocalDate, today: LocalDate, centred: Boolean = false, onPick: (LocalDate) -> Unit) {
+fun DatePicker(shown: LocalDate, today: LocalDate, centred: Boolean = false, offersToday: Boolean = true, onPick: (LocalDate) -> Unit) {
     val p = LocalPalette.current
     val haptics = LocalHapticFeedback.current
     var month by remember(shown) { mutableStateOf(YearMonth.from(shown).coerceIn(PICKER_YEARS)) }
@@ -906,7 +940,7 @@ fun DatePicker(shown: LocalDate, today: LocalDate, centred: Boolean = false, onP
                 val target = Modifier.heightIn(min = 44.dp)
                 val pad = if (centred) 4.dp else 16.dp
                 Text("← ${DAY_NAV.previous}", target.tap(label = DAY_NAV.previous) { onPick(shown.minusDays(1)) }.padding(horizontal = pad).wrapContentHeight(), style = link, textAlign = TextAlign.Center)
-                if (shown != today) Text("TODAY", target.tap(label = "Today") { onPick(today) }.wrapContentHeight(), style = Type.control.copy(color = p.muted))
+                if (offersToday && shown != today) Text("TODAY", target.tap(label = "Today") { onPick(today) }.wrapContentHeight(), style = Type.control.copy(color = p.muted))
                 Text("${DAY_NAV.next} →", target.tap(label = DAY_NAV.next) { onPick(shown.plusDays(1)) }.padding(horizontal = pad).wrapContentHeight(), style = link, textAlign = TextAlign.Center)
             },
         ) { turns, constraints ->

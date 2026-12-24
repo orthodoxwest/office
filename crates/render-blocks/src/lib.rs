@@ -19,14 +19,14 @@ use corpus::lines::{
     BlockKind as LineKind, BlockLine, PsalmItem, hymn_rubric_stanza, hymn_rubric_text, hymn_sung_stanza_rubrics, hymn_sung_stanzas,
     marian_antiphon_part, parse_block, parse_hymn, parse_psalm,
 };
-use corpus::typography::{soften_drop_cap_opening, typeset};
+use corpus::typography::{keep_together, soften_drop_cap_opening, typeset};
 use liturgy::{
     ChantScore, ElementType, INVITATORY_ANTIPHON, OfficeElement, OfficeHour, PostureAnchor, PostureCue, RubricSpan, ScoreSpan, VoiceSpan,
     posture_cues_at, split_words,
 };
 use presentation::gloss::{
-    ANTIPHON_GLOSS, Gloss, GlossRun, INVITATORY_GLOSS, ORDO_COMMEMORATION_GLOSS, POSTURE_GLOSS, PSALM_NUMBER_GLOSS, gloss_runs,
-    heading_gloss,
+    ANTIPHON_GLOSS, Gloss, GlossRun, INVITATORY_GLOSS, ORDO_COMMEMORATION_GLOSS, POSTURE_GLOSS, PSALM_NUMBER_GLOSS, chapter_heading_gloss,
+    gloss_runs, heading_gloss,
 };
 
 /// What a block is, which decides its paragraph style.
@@ -428,13 +428,13 @@ pub fn section_heading(label: &str) -> Block {
                     Some(heading_gloss(label).unwrap_or(&ORDO_COMMEMORATION_GLOSS)),
                 ),
                 Run::new("\n", RunStyle::Break),
-                Run::new(typeset(name), RunStyle::Plain),
+                Run::new(keep_together(&typeset(name)), RunStyle::Plain),
             ],
         );
     }
     let runs = match heading_gloss(label) {
-        Some(g) => vec![Run::with_quiet_gloss(typeset(label), RunStyle::Plain, Some(g))],
-        None => text_runs(label),
+        Some(g) => vec![Run::with_quiet_gloss(keep_together(&typeset(label)), RunStyle::Plain, Some(g))],
+        None => text_runs(&keep_together(label)),
     };
     Block::new(BlockKind::Heading, runs)
 }
@@ -452,7 +452,7 @@ fn psalm_label(elem: &OfficeElement) -> Option<Block> {
             Run::new(format!("{}\u{a0}", typeset(greek)), RunStyle::Numeral),
             Run::with_quiet_gloss(typeset(hebrew), RunStyle::HebrewNumeral, Some(&PSALM_NUMBER_GLOSS)),
         ],
-        None => text_runs(&elem.label),
+        None => text_runs(&keep_together(&elem.label)),
     };
     if !elem.incipit.is_empty() {
         runs.push(Run::new("\u{a0}· ", RunStyle::Plain));
@@ -595,7 +595,11 @@ fn push_element(out: &mut Vec<Block>, elem: &OfficeElement, doxology: Option<&Of
             }
         }
         ElementType::Chapter => {
-            out.push(section_heading("Chapter"));
+            let heading = elem.chapter_heading();
+            out.push(Block::new(
+                BlockKind::Heading,
+                vec![Run::with_quiet_gloss(keep_together(&typeset(heading)), RunStyle::Plain, Some(chapter_heading_gloss(heading)))],
+            ));
             if !elem.label.is_empty() {
                 out.push(Block::new(BlockKind::ChapterRef, text_runs(&elem.label)));
             }

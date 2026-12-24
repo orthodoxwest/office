@@ -9,7 +9,7 @@ use calendar::Date;
 use office::HOUR_NAMES;
 use office::feast::{DayOf, FeastTexts, feast_texts};
 use presentation::feast::{
-    FEAST_PAGE_YEARS, FEAST_WORDS, FeastEntry, Keeping, MAX_RESULTS, YEARS_HEADING, YearKeeping, back_to_day, back_to_ordo,
+    FEAST_PAGE_YEARS, FEAST_WORDS, FeastEntry, Keeping, MAX_RESULTS, YEARS_HEADING, YearKeeping, back_to_day, back_to_hour, back_to_ordo,
     back_to_ordo_year, feast_date, feast_register, feast_subtitle, feast_titulus, is_entry, is_feast_id, is_usual, keeping_class,
     keeping_label, keeping_note, kept_by_all_note, monastic_note, next_keeping, next_label, rank_tone, result_meta, results_count,
     row_date, search_years, texts_keeping, texts_source, whole_office_label,
@@ -69,9 +69,9 @@ fn back_link(from: &str, today: Date) -> LinkRow {
     }
     if let Some((hour, slug)) = from.split_once('-')
         && HOUR_NAMES.contains(&hour)
-        && Date::parse(slug).is_some()
+        && let Some(d) = Date::parse(slug)
     {
-        return LinkRow { label: title_case(hour), href: hour_link(hour, slug) };
+        return LinkRow { label: back_to_hour(hour, d, today), href: hour_link(hour, slug) };
     }
     match Date::parse(from) {
         Some(d) => LinkRow { label: back_to_day(d, today), href: home_link(if d == today { "" } else { from }) },
@@ -123,7 +123,12 @@ impl Server {
                 ..Chrome::default()
             },
             subtitle: search_years(year),
-            count: results_count(&query, found.len()),
+            count: match results_count(&query, found.len()) {
+                // A query typed but too short says so, not nothing.
+                count if count.is_empty() && !query.trim().is_empty() => presentation::feast::SEARCH_TOO_SHORT.into(),
+                count => count,
+            },
+            hint: presentation::feast::find_hint(&query, found.len()).unwrap_or_default().into(),
             query,
             results,
         };
@@ -279,6 +284,10 @@ mod tests {
         assert!(body.contains(" autofocus"));
         let none = page("/calendar/find?q=zzzzzz");
         assert!(none.contains("No feast or saint by that name"));
+        assert!(none.contains(r#"Try part of the name, or <a href="/calendar">browse the ordo</a>."#), "nothing found offers a next step");
+        assert!(page("/calendar/find").contains(r#"<a href="/calendar">browse the ordo</a>"#), "so does the empty search");
+        assert!(get("/calendar/find?q=a").2.contains("Type at least two letters"));
+        assert!(!get("/calendar/find").2.contains("Type at least two letters"));
         assert!(page("/calendar/find?q=Candlemas").contains(r#"href="/feast/purification-bvm""#));
         assert_eq!(get("/calendar/find/extra").0, StatusCode::NOT_FOUND);
         let long = format!("/calendar/find?q={}", "a".repeat(5000));
@@ -288,13 +297,17 @@ mod tests {
     #[test]
     fn a_feast_page_gives_its_years_and_its_texts() {
         let body = page("/feast/st-raphael-of-brooklyn");
+        // The name keeps its short words with what follows (corpus::typography::keep_together),
+        // but for its first, which binding would only push past a narrow column.
         assert!(body.contains("<h1>St Raphael of Brooklyn</h1>"));
         // The head: the date as the titulus over the name, the rank and colour parted by a point.
         assert!(body.contains(r#"<header class="feast-head is-feast day-color-white""#));
         assert!(body.contains(r#"<p class="feast-titulus">February 27</p>"#));
         assert!(body.contains(">Greater Double</span>") && body.contains("<span>White</span>"));
         // Opened from nowhere in particular, it leads back to the search.
-        assert!(body.contains(r#"<a class="find-back" href="/calendar/find"><span aria-hidden="true">&lsaquo; </span>Find a feast</a>"#));
+        assert!(
+            body.contains(r#"<a class="find-back" href="/calendar/find"><span aria-hidden="true">&lsaquo;&nbsp;</span>Find a feast</a>"#)
+        );
         assert!(body.contains(">The next eight years</h2>"));
         assert_eq!(body.matches(r#"class="find-year "#).count(), FEAST_PAGE_YEARS as usize);
         assert!(body.contains("From the Common of a Confessor and Bishop."));
@@ -320,9 +333,9 @@ mod tests {
         assert!(body.contains(r#"Everyone keeps <a href="/feast/st-benedict">"#));
         assert!(!body.contains("Proper of the feast"), "its office is in the Monastic Diurnal, not this app");
         // Its years say what the parish keeps, not "Monastics & Oblates" eight times over.
-        assert!(body.contains("the parish keeps") && !body.contains("<b>Monastics &amp; Oblates</b>"));
+        assert!(body.contains("The parish keeps") && !body.contains("<b>Monastics &amp; Oblates</b>"));
         let everyone = body.find("Everyone keeps").unwrap();
-        assert!(everyone < body.find("The ordo keeps this observance").unwrap(), "the feast everyone keeps leads");
+        assert!(everyone < body.find("Parishes keep the day").unwrap(), "the feast everyone keeps leads");
     }
 
     #[test]
@@ -337,7 +350,7 @@ mod tests {
     #[test]
     fn days_lead_to_their_feasts_and_back() {
         let home = page("/?date=2026-02-27&from=st-raphael-of-brooklyn");
-        assert!(home.contains(r#"<a class="from-feast" href="/feast/st-raphael-of-brooklyn"><span aria-hidden="true">&lsaquo; </span>St Raphael of Brooklyn</a>"#));
+        assert!(home.contains(r#"<a class="from-feast" href="/feast/st-raphael-of-brooklyn"><span aria-hidden="true">&lsaquo;&nbsp;</span>St Raphael of Brooklyn</a>"#));
         assert!(!page("/?date=2026-02-27&from=..%2Fnope").contains("from-feast"));
         // A day's feast leads to its page, which leads back to that day; the ordo's, to the ordo.
         assert!(
@@ -352,20 +365,27 @@ mod tests {
         assert!(ordo.contains(r#"action="/calendar/find""#));
         assert!(ordo.contains(r#"<a class="feast-link" href="/feast/st-raphael-of-brooklyn?from=ordo-2026-02-27">"#));
         let from_day = page("/feast/st-raphael-of-brooklyn?from=2027-02-27");
+        // The day's year is named only when it is not this year (presentation's tests hold both).
         assert!(
-            from_day.contains(r#"<a class="find-back" href="/?date=2027-02-27"><span aria-hidden="true">&lsaquo; </span>February 27</a>"#)
+            from_day.contains(r#"<a class="find-back" href="/?date=2027-02-27"><span aria-hidden="true">&lsaquo;&nbsp;</span>February 27"#)
         );
         let from_ordo = page("/feast/st-raphael-of-brooklyn?from=ordo-2026-02-27");
         assert!(from_ordo.contains(
-            r#"<a class="find-back" href="/calendar/2026/02#d-2026-02-27"><span aria-hidden="true">&lsaquo; </span>Ordo, February 2026</a>"#
+            r#"<a class="find-back" href="/calendar/2026/02#d-2026-02-27"><span aria-hidden="true">&lsaquo;&nbsp;</span>Ordo, February 2026</a>"#
         ));
         let from_year = page("/feast/ash-wednesday?from=ordo-2026");
-        assert!(from_year.contains(r#"<a class="find-back" href="/calendar/2026"><span aria-hidden="true">&lsaquo; </span>2026 Ordo</a>"#));
+        assert!(
+            from_year.contains(r#"<a class="find-back" href="/calendar/2026"><span aria-hidden="true">&lsaquo;&nbsp;</span>2026 Ordo</a>"#)
+        );
         let from_hour = page("/feast/st-raphael-of-brooklyn?from=lauds-2027-02-27");
-        assert!(from_hour.contains(r#"<a class="find-back" href="/lauds/2027-02-27"><span aria-hidden="true">&lsaquo; </span>Lauds</a>"#));
+        assert!(
+            from_hour.contains(
+                r#"<a class="find-back" href="/lauds/2027-02-27"><span aria-hidden="true">&lsaquo;&nbsp;</span>Lauds, February 27"#
+            )
+        );
         assert!(
             page("/feast/st-raphael-of-brooklyn?from=nonsense")
-                .contains(r#"href="/calendar/find"><span aria-hidden="true">&lsaquo; </span>Find a feast"#)
+                .contains(r#"href="/calendar/find"><span aria-hidden="true">&lsaquo;&nbsp;</span>Find a feast"#)
         );
     }
 

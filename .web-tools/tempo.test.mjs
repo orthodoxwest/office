@@ -42,7 +42,7 @@ const exceptions = {
     'duration: duration, easing: "ease-out"',
   ],
   "usage.js": ["const dur = Math.abs(target - start) > 100 ? 540 : 360"],
-  "AboutScreen.swift": [".easeOut(duration: move.duration)", ".easeInOut(duration: 0.45)"],
+  "AboutScreen.swift": [".easeOut(duration: move.duration)", ".timingCurve(0.25, 0.1, 0.25, 1, duration: 0.45)"],
   "AboutScreen.kt": ["tween(duration, easing = FastOutSlowInEasing)", "tween(durationMillis = 450, easing = FastOutSlowInEasing)"],
   // Hour light advances a linear clock through the engine's own keyframes.
   "HomeScreen.kt": ["tween(total, easing = LinearEasing)"],
@@ -54,7 +54,7 @@ const exceptions = {
   "MainActivity.kt": ["delay(400)"],
   "FeastScreens.swift": [".milliseconds(250)"], // search debounce
   "FeastScreens.kt": ["delay(250)"],
-  "HourScreen.swift": [".milliseconds(20)", ".seconds(1)"], // next frame, reading clock
+  "HourScreen.swift": [".milliseconds(20)", ".seconds(1)", ".seconds(5)"], // next frame, reading clock, screen sleep check
   "HourScreen.kt": ["delay(600)", "delay(5_000)"], // stop tracking placement, clear announcement
   "Prayed.kt": ["delay(1000)"], // reading clock
   "OfficeViewModel.kt": ["delay(60_000)"], // minute refresh

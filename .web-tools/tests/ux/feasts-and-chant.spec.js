@@ -473,7 +473,7 @@ test("changing the text size keeps the line the reader is at", { tag: "@webkit" 
   const at = () => page.evaluate(() => {
     // The first block on the screen, from the same blocks officeHoldPlace holds: a heading above
     // the first paragraph is the one held, and the paragraph under it may move with the heading.
-    const blocks = ".elements p, .elements h2, .elements h3, .elements summary, .elements .chant-score";
+    const blocks = ".elements p, .elements h2:not(.sr-only), .elements h3, .elements summary, .elements .chant-score";
     const p = [...document.querySelectorAll(blocks)].find((e) => { const r = e.getBoundingClientRect(); return r.height && r.bottom > 0; });
     p.dataset.held = "1";
     const r = p.getBoundingClientRect();

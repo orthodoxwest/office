@@ -40,7 +40,7 @@ struct RemindersScreen: View {
                 SiteHeader()
                 VStack(alignment: .leading, spacing: 0) {
                     PlainHeadpiece()
-                    Text("Set prayer reminders").type(text.sized(26, line: 32)).foregroundStyle(p.text).padding(.top, m.px(10)).accessibilityAddTraits(.isHeader)
+                    Text("Set prayer reminders").type(text.sized(26, line: 32)).foregroundStyle(p.text).padding(.top, m.px(10)).accessibilityAddTraits(.isHeader).accessibilityHeading(.h1)
                     Text("Choose the hours you pray and their times. Each reminder names the office and the feast of the day. Your schedule stays on this phone, and reminders come without a connection.")
                         .type(text).foregroundStyle(p.muted).padding(.top, m.px(10))
                     TimesGroup(settings: settings, locationDenied: location.denied) { follow in
@@ -156,7 +156,7 @@ struct RemindersScreen: View {
                     ruleLines(sun: sun).padding(.top, m.px(18))
                     // The web's "Your calendar link": a titulus over the tablet, no rule between.
                     Text("On this phone").type(TextStyle(size: 13.12, line: 21, tracking: 1.57, smallCaps: true)).foregroundStyle(p.titulus)
-                        .frame(maxWidth: .infinity).padding(.top, m.px(32)).accessibilityAddTraits(.isHeader)
+                        .frame(maxWidth: .infinity).padding(.top, m.px(32)).accessibilityAddTraits(.isHeader).accessibilityHeading(.h2)
                     phoneSwitch
                 }
                 .measured(m)
@@ -455,6 +455,7 @@ private struct TimeSheet: View {
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(hour.name)
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityHeading(.h2)
                 Spacer(minLength: 8)
                 Button {
                     var h = hour
@@ -479,7 +480,7 @@ private struct TimeSheet: View {
             // By night the sheet takes the menu's Apse plaster, not the flat surface.
             if p.dark, let plaster = UIImage(named: p.panel) {
                 Image(uiImage: plaster).resizable().scaledToFill()
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                    .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity, alignment: .top)
                     .clipped()
                     .ignoresSafeArea()
                     .accessibilityHidden(true)
@@ -509,6 +510,7 @@ private struct Band<Content: View>: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .overlay(alignment: .bottom) { Rectangle().fill(rule).frame(height: 1) }
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityHeading(.h2)
                 .accessibilitySortPriority(1)
             VStack(alignment: .leading, spacing: 0) { content }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -550,7 +552,7 @@ private struct TimesGroup: View {
             if unavailable {
                 Remark(text: sunUnavailableNote())
             } else if settings.followSun {
-                Text("Lauds at sunrise, Vespers at sunset, and the little hours at the first, third, sixth and ninth hours of daylight. Times for where you were when you last opened the app.")
+                Text("Lauds at sunrise, Vespers at sunset, and the little hours at the first, third, sixth, and ninth hours of daylight. Times for where you were when you last opened the app.")
                     .type(Scale.body.sized(16, line: 23)).foregroundStyle(p.muted)
                     .padding(.top, m.px(2)).padding(.bottom, m.px(10))
                     .transition(.unfold)

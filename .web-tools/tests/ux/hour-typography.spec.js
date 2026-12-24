@@ -64,6 +64,79 @@ test("the hour's date line never strands its separator", async ({ page }) => {
   expect(ink.larger).toBe(true);
 });
 
+// A reader's browser text at 200% (Android Chrome's largest text scaling):
+// nothing runs off a phone, the date and season stand one above the other
+// with no stranded dot, and the date breaks only after its weekday.
+test("an hour at the browser's 200% text stays on a phone's screen", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "font sizes are set through Chromium's DevTools protocol");
+  await page.setViewportSize({ width: 375, height: 667 });
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Page.enable");
+  await cdp.send("Page.setFontSizes", { fontSizes: { standard: 32, fixed: 26 } });
+  // Names hold their short words together, never more than two to a piece, and
+  // a long name still keeps to the screen: the ordo's narrow name column, Find,
+  // and the feast pages' headings.
+  for (const path of ["/lauds/2027-03-26", "/compline/2026-11-02", "/vespers/2026-12-25", "/feast/st-benedict",
+    "/feast/purification-bvm", "/feast/good-friday", "/calendar/2026/08", "/calendar/2026/04", "/calendar/find?q=st", "/"]) {
+    await openDatedPage(page, path);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(375);
+  }
+  await openDatedPage(page, "/vespers/2026-12-25");
+  await expect(page.locator(".hour-meta-sep")).toBeHidden();
+  const rows = await page.locator(".hour-meta-line > .hour-meta-part").evaluateAll((els) => els.map((el) => el.getBoundingClientRect().top));
+  expect(rows[1]).toBeGreaterThan(rows[0]);
+  await expect(page.locator(".hour-meta-day")).toHaveText("December 25, 2026");
+  // Stacked, the date button stands centred like the lines under it.
+  const [date, meta] = await page.evaluate(() => [".hour-meta-date", ".hour-meta"].map((s) => {
+    const r = document.querySelector(s).getBoundingClientRect();
+    return (r.left + r.right) / 2;
+  }));
+  expect(Math.abs(date - meta)).toBeLessThan(1);
+  // The picker opened: the day's turn and the month keep to the screen.
+  await page.locator("button.hour-meta-date").click();
+  await expect(page.locator(".date-picker")).toBeVisible();
+  expect(await page.evaluate(() => Math.max(...[...document.querySelectorAll(".hour-date-nav *")]
+    .map((el) => el.getBoundingClientRect()).filter((r) => r.width).map((r) => r.right)))).toBeLessThanOrEqual(375.5);
+});
+
+// Away from today the header says "Go to today" once, above the picker.
+test("the open picker does not repeat the header's Go to today", async ({ page }) => {
+  await openDatedPage(page, "/sext/2026-12-25");
+  await expect(page.locator(".not-today-link")).toBeVisible();
+  await page.locator("button.hour-meta-date").click();
+  await expect(page.locator(".date-picker")).toBeVisible();
+  await expect(page.locator(".day-nav .today-link")).toBeHidden();
+});
+
+// A thumb's box drawn round a few small words never takes another control's
+// ground: "Go to today" under the feast's name, and "Report a problem" over
+// the app link, answer on every point of their own 44px boxes.
+test("the header's feast link and the footer's app link leave their neighbours' boxes alone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.addInitScript(() => document.documentElement.setAttribute("data-platform", "android"));
+  const owned = (selector) => page.evaluate((selector) => {
+    const link = [...document.querySelectorAll(selector)].find((el) => el.getClientRects().length);
+    link.scrollIntoView({ block: "center" });
+    const box = link.getBoundingClientRect();
+    let mine = 0;
+    let all = 0;
+    for (let x = box.left + 1; x < box.right - 1; x += 3) {
+      for (let y = box.top + 1; y < box.bottom - 1; y += 2) {
+        all += 1;
+        if (document.elementFromPoint(x, y)?.closest("a, button") === link) mine += 1;
+      }
+    }
+    return { share: mine / all, height: box.height };
+  }, selector);
+  for (const path of ["/lauds/2026-12-26", "/lauds/2026-11-02"]) {
+    await openDatedPage(page, path);
+    const notice = await owned(".not-today-notice .not-today-link");
+    expect(notice.height, path).toBeGreaterThanOrEqual(44);
+    expect(notice.share, path).toBe(1);
+    expect((await owned("footer .report-issue a")).share, path).toBe(1);
+  }
+});
+
 // On a first-class day the frame narrows the measure: each disclosure under
 // the title keeps one line, its caret beside its words, and where the two do
 // not fit side by side they stand one above the other.
@@ -1157,6 +1230,20 @@ test("hymn-embedded kneeling rubric is an instruction, not a Latin title", async
   }
 });
 
+// Ave Regina's Q: its tail sweeps past the letter's box, so the next source
+// line steps in clear of it where it stands beside the initial, and not where
+// the opening has wrapped and the line starts at the margin.
+test("a Marian Q's tail keeps clear of the line beside it", async ({ page }) => {
+  for (const [width, beside] of [[390, true], [1280, true], [320, false]]) {
+    await page.setViewportSize({ width, height: 900 });
+    await openDatedPage(page, "/compline/2027-03-26");
+    const next = page.locator(".marian-antiphon .chant-line-opening + .chant-line");
+    await expect(next).toHaveText(/^Thou the dawn/);
+    if (beside) await expect(next).toHaveClass(/beside-tail/);
+    else await expect(next).not.toHaveClass(/beside-tail/);
+  }
+});
+
 test("Marian antiphon initial clears its second chant line", async ({ page }) => {
   // Salve Regina (Ordinary Time) is the long English form. The opening pair
   // shares one block so a two-line drop cap can float beside both source
@@ -1656,7 +1743,7 @@ test("a glossed term keeps the rubric's stop on its line", async ({ page }) => {
 test("entirely in secret takes its own note", async ({ page }) => {
   await openDatedPage(page, `/compline/${testDate}`);
   await page.getByRole("button", { name: "entirely in secret" }).click();
-  await expect(page.locator("#gloss-note")).toContainText("The whole prayer, shown in grey, is said silently.");
+  await expect(page.locator("#gloss-note")).toContainText("The whole prayer, shown in gray, is said silently.");
 });
 
 // One note answers a glossed word and an ordo mark alike: the same card,
@@ -1954,7 +2041,7 @@ test("home's versicle takes only the height its head has to spare", async ({ pag
 });
 
 test("first-class hours stand in a frame that leaves the measure and ends at the prayer", async ({ page }) => {
-  for (const [width, height] of [[390, 844], [1280, 900]]) {
+  for (const [width, height] of [[390, 844], [1280, 900], [1920, 1080]]) {
     await page.setViewportSize({ width, height });
     await openDatedPage(page, "/lauds/2026-12-25");
     await expect(page.locator("body")).toHaveClass(/rank-first-class/);
@@ -1995,6 +2082,32 @@ test("first-class hours stand in a frame that leaves the measure and ends at the
   await openDatedPage(page, "/lauds/2026-10-07");
   await expect(page.locator("body")).not.toHaveClass(/rank-first-class/);
   expect(await page.locator(".office-hour").evaluate(el => getComputedStyle(el, "::before").content)).toBe("none");
+});
+
+// From 1680px the Apse vault stands in the margins beside the prayer. Its
+// fixed layers are main's, so a first-class day keeps both its frame and its stars.
+test("the wide hours' vault and a first-class frame keep their own layers", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("office-theme", "dark"));
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await openDatedPage(page, "/vespers/2026-12-25");
+  await expect(page.locator("body")).toHaveClass(/rank-first-class/);
+  const layers = await page.evaluate(() => {
+    const hour = document.querySelector(".office-hour");
+    const main = document.querySelector("main");
+    const frame = getComputedStyle(hour, "::before");
+    return {
+      frame: frame.borderLeftStyle, framePosition: frame.position,
+      vault: ["::before", "::after"].map((p) => {
+        const s = getComputedStyle(main, p);
+        return [s.position, Math.round(parseFloat(s.width))];
+      }),
+    };
+  });
+  expect(layers.frame).toBe("double");
+  expect(layers.framePosition).not.toBe("fixed");
+  if (await page.evaluate(() => CSS.supports("animation-timeline", "scroll()"))) {
+    expect(layers.vault).toEqual([["fixed", 1920], ["fixed", 1920]]);
+  }
 });
 
 test("Compline openings preserve words and align response columns around the blessing", async ({ page }) => {
@@ -2072,12 +2185,14 @@ test("error pages display hostile input as text", async ({ page }) => {
   const payload = '<img src=x onerror="window.unsafeMarkup=true"> + " & / café';
   const response = await page.goto(`/?date=${encodeURIComponent(payload)}`);
   expect(response.status()).toBe(400);
+  await expect(page.locator("h1")).toHaveText("No such day");
+  // In curly quotes, and the example is the reader's today.
   await expect(page.locator(".not-found-msg")).toHaveText(
-    `Invalid date ${JSON.stringify(payload)} — please use YYYY-MM-DD format.`,
+    new RegExp(`^“${payload.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}” is not a date\\. Dates in an address are written year-month-day, like \\d{4}-\\d{2}-\\d{2}\\.$`),
   );
   await expect(page.locator(".not-found img")).toHaveCount(0);
   expect(await page.evaluate(() => window.unsafeMarkup)).toBeUndefined();
-  await expect(page.locator(".not-found-home a")).toHaveAttribute("href", "/");
+  await expect(page.locator(".not-found-home a")).toHaveAttribute("href", /^\/\?date=\d{4}-\d{2}-\d{2}$/);
 });
 
 test("escaped page links retain navigation and report query values", async ({ page }) => {
@@ -2090,4 +2205,108 @@ test("escaped page links retain navigation and report query values", async ({ pa
   expect(url.searchParams.get("body")).toContain("lauds");
   await page.locator(".next-hour").click();
   await expect(page).toHaveURL(/\/prime\/2026-06-07/);
+});
+
+// The screen stays awake while an hour is prayed, and sleeps three minutes
+// after the closing cross came wholly into view (or ten minutes after the last
+// touch anywhere); a return to the page or the next scroll wakes it again.
+test("an hour lets the screen sleep once its end has been left in sight", async ({ page }) => {
+  await page.clock.install();
+  await page.addInitScript(() => {
+    window.__wake = { requests: 0, held: 0 };
+    const sentinel = () => {
+      const target = new EventTarget();
+      window.__wake.held++;
+      let released = false;
+      target.release = () => {
+        if (!released) { released = true; window.__wake.held--; target.dispatchEvent(new Event("release")); }
+        return Promise.resolve();
+      };
+      return target;
+    };
+    Object.defineProperty(navigator, "wakeLock", {
+      configurable: true,
+      value: { request: () => { window.__wake.requests++; return Promise.resolve(sentinel()); } },
+    });
+  });
+  const held = () => page.evaluate(() => window.__wake.held);
+  await openDatedPage(page, "/compline/2026-12-23");
+  await expect.poll(held).toBe(1);
+  // Mid-hour, five minutes' stillness keeps it.
+  await page.clock.runFor(5 * 60_000);
+  expect(await held()).toBe(1);
+  const scroll = (where) => page.evaluate((where) => new Promise((resolve) => {
+    const before = window.scrollY;
+    window.addEventListener("scroll", () => resolve(), { once: true });
+    if (where === "half") {
+      const cross = document.querySelector(".hour-end-mark").getBoundingClientRect();
+      window.scrollBy(0, cross.top - innerHeight + cross.height / 2);
+    } else if (where === "end") {
+      document.querySelector(".hour-end").scrollIntoView({ block: "center" });
+    } else {
+      window.scrollTo(0, 0);
+    }
+    if (window.scrollY === before) resolve();
+  }), where);
+  // The cross only partly in view starts nothing.
+  await scroll("half");
+  await page.clock.runFor(4 * 60_000);
+  expect(await held()).toBe(1);
+  // Wholly in view, the last screen keeps the light for three minutes, then lets it go.
+  await scroll("end");
+  await page.clock.runFor(150_000);
+  expect(await held()).toBe(1);
+  await page.clock.runFor(60_000);
+  expect(await held()).toBe(0);
+  // A return to the page takes it again and restarts the clock.
+  await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+  await expect.poll(held).toBe(1);
+  await page.clock.runFor(150_000);
+  expect(await held()).toBe(1);
+  await page.clock.runFor(60_000);
+  expect(await held()).toBe(0);
+  // So does the next scroll.
+  await page.mouse.wheel(0, -200);
+  await expect.poll(held).toBe(1);
+  // Scrolling back up away from the closing cross cancels the 3-minute end timer
+  // and reverts to the 10-minute idle timeout.
+  await scroll("top");
+  await page.clock.runFor(4 * 60_000);
+  expect(await held()).toBe(1);
+  // Ten minutes idle mid-hour releases the wake lock.
+  await page.clock.runFor(7 * 60_000);
+  expect(await held()).toBe(0);
+});
+
+test("a rejected wake lock does not re-request on every scroll", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__wakeRequests = 0;
+    Object.defineProperty(navigator, "wakeLock", {
+      configurable: true,
+      value: {
+        request: () => {
+          window.__wakeRequests++;
+          return Promise.reject(new DOMException("Not allowed", "NotAllowedError"));
+        },
+      },
+    });
+  });
+  await openDatedPage(page, "/compline/2026-12-23");
+  await expect.poll(() => page.evaluate(() => window.__wakeRequests)).toBe(1);
+  for (let i = 0; i < 5; i++) {
+    await page.evaluate((y) => window.scrollTo(0, y), (i + 1) * 120);
+  }
+  await page.mouse.click(20, 200);
+  await page.waitForTimeout(100);
+  expect(await page.evaluate(() => window.__wakeRequests)).toBe(1);
+});
+
+// Heading navigation reaches the prayers before and after the Office, whose
+// labels are disclosures, without moving the hour's first line.
+test("the session prayers stand in the hour's heading outline", async ({ page }) => {
+  await openDatedPage(page, "/lauds/2026-12-22");
+  const headings = await page.getByRole("heading", { level: 2 }).allTextContents();
+  expect(headings[0]).toBe("Prayers Before the Office");
+  expect(headings.at(-1)).toBe("Prayers After the Office");
+  await expect(page.locator(".elements > .session-prayers").first()).toHaveCSS("margin-top", "0px");
 });

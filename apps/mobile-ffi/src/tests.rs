@@ -94,7 +94,8 @@ fn the_little_hours_show_posture_cues_when_a_priest_or_deacon_leads() {
 #[test]
 fn the_martyrology_setting_reads_tomorrows_entry_at_prime() {
     let core = OfficeCore::new().unwrap();
-    let text = |v: &HourView| format!("{:?}", v.sections);
+    // Debug escapes the no-break spaces a heading keeps (corpus::typography::keep_together).
+    let text = |v: &HourView| format!("{:?}", v.sections).replace("\\u{a0}", " ");
     let off = core.compose("prime".into(), 2026, 9, 7, "private".into(), false, false).unwrap();
     let on = core.compose("prime".into(), 2026, 9, 7, "private".into(), true, false).unwrap();
     assert_eq!((off.martyrology, on.martyrology), (Some(false), Some(true)));
@@ -175,7 +176,7 @@ fn home_invites_to_the_current_office_only_today() {
     assert_eq!(home.season, "");
     // An octave day names the Epiphany, not Epiphanytide, so the season stays.
     let octave = core.home(civil(2027, 1, 7), civil(2027, 1, 7), 9).unwrap();
-    assert_eq!((octave.feast.as_str(), octave.season.as_str()), ("Day II within the Octave of the Epiphany", "Epiphanytide"));
+    assert_eq!((octave.feast.as_str(), octave.season.as_str()), ("Day II within the\u{a0}Octave of the\u{a0}Epiphany", "Epiphanytide"));
     assert_eq!(home.color, "violet");
     assert_eq!((home.pray_now_label.as_str(), home.current_hour.as_str()), ("Pray Vespers", "vespers"));
     assert_eq!(home.pray_now_gloss, "Evening prayer");
@@ -306,11 +307,12 @@ fn home_sets_the_days_versicle_on_a_plain_day() {
 fn home_parts_a_feast_from_its_familiar_name() {
     let core = OfficeCore::new().unwrap();
     let corpus = core.home(civil(2026, 6, 11), civil(2026, 6, 11), 9).unwrap();
+    // Its short words kept with what follows (corpus::typography::keep_together).
     assert_eq!(
         (corpus.feast_name.as_str(), corpus.feast_alias.as_str()),
-        ("The Feast of the Most Holy Body of Christ", "(Corpus Christi)")
+        ("The Feast of the\u{a0}Most Holy Body of Christ", "(Corpus Christi)")
     );
-    assert_eq!(corpus.feast, "The Feast of the Most Holy Body of Christ (Corpus Christi)");
+    assert_eq!(corpus.feast, "The Feast of the\u{a0}Most Holy Body of Christ (Corpus Christi)");
     let placidus = core.home(civil(2026, 10, 5), civil(2026, 10, 5), 9).unwrap();
     assert_eq!((placidus.feast_name.as_str(), placidus.feast_alias.as_str()), (placidus.feast.as_str(), ""));
 }
@@ -806,6 +808,13 @@ fn finds_a_feast_and_gives_its_page() {
     assert!(core.find_feasts(String::new(), 2026).unwrap().count.is_empty());
     assert!(core.find_feasts("S".into(), 2026).unwrap().count.is_empty(), "a first letter is not yet a search");
     assert_eq!(core.find_feasts("zzqx".into(), 2026).unwrap().count, "No feast or saint by that name");
+    // The next step, as the web's: how to search before one, to shorten one that found nothing.
+    let hint = |q: &str| core.find_feasts(q.into(), 2026).unwrap().hint;
+    assert_eq!(hint(""), presentation::feast::FEAST_WORDS.find_hint_start);
+    assert_eq!(hint("S"), presentation::feast::FEAST_WORDS.find_hint_start);
+    assert_eq!(hint("zzqx"), presentation::feast::FEAST_WORDS.find_hint_none);
+    assert!(found.hint.is_empty());
+    assert_eq!(feast_words().browse_ordo, "browse the ordo");
 
     let today = CivilDate { year: 2026, month: 10, day: 27 };
     let page = core.feast_page("st-raphael-of-brooklyn".into(), today, false).unwrap().unwrap();
@@ -840,12 +849,18 @@ fn a_feast_page_names_its_way_back() {
     let today = CivilDate { year: 2026, month: 11, day: 10 };
     assert_eq!(feast_back_to_day(today, today), feast_words().back_today);
     assert_eq!(feast_back_to_day(today, today), "Today");
-    assert_eq!(feast_back_to_day(CivilDate { year: 2027, month: 2, day: 27 }, today), "February 27");
+    assert_eq!(feast_back_to_day(CivilDate { year: 2026, month: 2, day: 27 }, today), "February 27");
+    assert_eq!(feast_back_to_day(CivilDate { year: 2027, month: 2, day: 27 }, today), "February 27, 2027");
     assert_eq!(feast_back_to_ordo(CivilDate { year: 2026, month: 11, day: 1 }), "Ordo, November 2026");
     let no_day = CivilDate { year: 2026, month: 2, day: 30 };
     assert_eq!(feast_back_to_day(no_day, today), "Find a feast");
     assert_eq!(feast_back_to_ordo(no_day), "Find a feast");
     assert_eq!(feast_back_to_ordo_year(2026), "2026 Ordo");
+    // From an hour, the hour, with its day when not today's (the web's `back_to_hour`).
+    assert_eq!(feast_back_to_hour("lauds".into(), today, today), "Lauds");
+    assert_eq!(feast_back_to_hour("lauds".into(), CivilDate { year: 2026, month: 11, day: 9 }, today), "Lauds, November 9");
+    assert_eq!(feast_back_to_hour("vespers".into(), CivilDate { year: 2027, month: 2, day: 27 }, today), "Vespers, February 27, 2027");
+    assert_eq!(feast_back_to_hour("lauds".into(), no_day, today), "Lauds");
 }
 
 #[test]
@@ -1062,4 +1077,34 @@ fn crown_clouds_are_repeatable_and_independent_of_direction() {
         pixels.iter().zip(&pixels[below..]).filter(|(p, q)| p[1] >= 225 && p[2] >= 190 && p[3] >= 150 && p[3].saturating_sub(q[3]) >= 120);
     assert!(rims.count() > 500);
     assert!(field.rgba[..field.width as usize * 4].as_chunks::<4>().0.iter().all(|p| p[3] == 0));
+}
+
+/// The apps' hour header says "First Vespers" on the eve's Vespers and "Eve" on the Compline
+/// after it (both glossed through `season_gloss`), excludes Holy Saturday, and keeps the season on
+/// the morrow's own evening.
+#[test]
+fn the_eves_vespers_and_compline_say_first_vespers() {
+    let core = OfficeCore::new().unwrap();
+    let label = |hour: &str, month: i32, day: i32| {
+        core.compose(hour.into(), 2026, month, day, "private".into(), false, false).unwrap().season_label
+    };
+    assert_eq!(label("vespers", 12, 24), "First Vespers");
+    assert_eq!(label("compline", 12, 24), "Eve");
+    assert_eq!(crate::season_gloss("First Vespers".into()).map(|g| g.title), Some("First Vespers".into()));
+    assert_eq!(crate::season_gloss("Eve".into()).map(|g| g.title), Some("Eve".into()));
+    assert_eq!(label("compline", 12, 25), "Christmastide");
+    assert_eq!(label("lauds", 12, 24), "Advent");
+    assert_eq!(label("vespers", 4, 11), "Eastertide");
+    assert_eq!(label("compline", 4, 11), "Eastertide");
+}
+
+/// The apps head Compline's opening reading "Short Lesson", as the web does (render-blocks'
+/// section heading from the liturgy's `chapter_heading`).
+#[test]
+fn the_apps_head_complines_short_lesson() {
+    let core = OfficeCore::new().unwrap();
+    let compline = format!("{:?}", core.compose("compline".into(), 2026, 12, 22, "private".into(), false, false).unwrap());
+    let lesson = compline.find("\"Short Lesson\"").expect("the Short Lesson's heading");
+    let chapter = compline.find("\"Chapter\"").expect("the later Chapter's heading");
+    assert!(lesson < chapter);
 }

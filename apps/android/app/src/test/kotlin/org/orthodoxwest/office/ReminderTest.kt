@@ -237,8 +237,8 @@ class ReminderTest {
         followSun(39.9526, -75.1652)
         val periods = sunPeriods(about().periods, ReminderStore(app).load().sunTimes(midsummer, zone), clock)
         val times = periods.flatMap { it.hours }.associate { it.hour to it.time }
-        assertEquals("sunrise · 5:32 am", times["lauds"])
-        assertEquals("sunset · 8:33 pm", times["vespers"])
+        assertEquals("sunrise · 5:32 AM", times["lauds"])
+        assertEquals("sunset · 8:33 PM", times["vespers"])
         assertTrue(times["prime"]!!.startsWith("first hour · 6:"))
         assertTrue(times["sext"]!!.startsWith("solar noon · 1:0"))
         assertEquals(about().periods.flatMap { it.hours }.first { it.hour == "compline" }.time, times["compline"])
@@ -299,5 +299,21 @@ class ReminderTest {
         assertEquals(LocalTime.of(5, 32), today["lauds"])
         assertEquals(LocalTime.of(13, 3), today["sext"])
         assertEquals(LocalTime.of(21, 33), today["compline"])
+    }
+
+    @Test
+    fun remindersDaysOrderIsSundayFirst() {
+        assertEquals(
+            listOf(
+                DayOfWeek.SUNDAY,
+                DayOfWeek.MONDAY,
+                DayOfWeek.TUESDAY,
+                DayOfWeek.WEDNESDAY,
+                DayOfWeek.THURSDAY,
+                DayOfWeek.FRIDAY,
+                DayOfWeek.SATURDAY,
+            ),
+            WEEK,
+        )
     }
 }

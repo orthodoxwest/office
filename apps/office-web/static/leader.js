@@ -10,7 +10,7 @@
 // page stays there.
 window.officeHoldPlace = function (change, blocks) {
   // Without :is(), which a browser before Safari 14 and Chrome 88 would throw on.
-  var list = document.querySelectorAll(blocks || ".elements p, .elements h2, .elements h3, .elements summary, .elements .chant-score");
+  var list = document.querySelectorAll(blocks || ".elements p, .elements h2:not(.sr-only), .elements h3, .elements summary, .elements .chant-score");
   var anchor = null;
   var before = null;
   if (window.scrollY > 0) {

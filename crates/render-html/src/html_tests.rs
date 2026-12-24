@@ -292,7 +292,7 @@ fn rubric_marks_its_glossed_term_with_the_note() {
     ];
     has(
         &render(&whole),
-        r#"data-gloss-title="Entirely in secret" data-gloss="The whole prayer, shown in grey, is said silently.">entirely in secret</span>"#,
+        r#"data-gloss-title="Entirely in secret" data-gloss="The whole prayer, shown in gray, is said silently.">entirely in secret</span>"#,
     );
 
     lacks(&render(&elem(ElementType::Rubric, "All kneel.")), "gloss");
@@ -427,8 +427,24 @@ fn commemoration_heading_preserves_name_and_escapes_markup() {
     let got = render_section_heading("Commemoration of St A & St B <test>");
     has(&got, r#"class="commemoration-kicker gloss-quiet""#);
     has(&got, r#">Commemoration of</span> "#);
-    has(&got, "St A &amp; St B &lt;test&gt;");
+    has(&got, "St A &amp; St\u{a0}B &lt;test&gt;");
     assert_eq!(render_section_heading("Lauds"), r#"<h2 class="section-heading">Lauds</h2>"#);
+}
+
+#[test]
+fn short_lesson_gloss_applies_only_to_compline_chapter_not_matins_lesson() {
+    let mut compline_short = elem(ElementType::Chapter, "Brethren, be sober, be vigilant.");
+    compline_short.source_ref = liturgy::COMPLINE_SHORT_LESSON_REF.into();
+    let compline_html = render_section_elements(&[compline_short]);
+    has(&compline_html, r#"data-gloss-title="Short Lesson""#);
+    has(&compline_html, "Compline");
+
+    let mut matins_short = elem(ElementType::Lesson, "Watch ye, stand fast in the faith.");
+    matins_short.label = "Short Lesson".into();
+    let matins_html = render_section_elements(&[matins_short]);
+    has(&matins_html, r#"<h3 class="lesson-heading">Short Lesson</h3>"#);
+    lacks(&matins_html, "data-gloss-title");
+    lacks(&matins_html, "Compline");
 }
 
 #[test]

@@ -33,6 +33,43 @@ impl Query {
     pub fn has(&self, key: &str) -> bool {
         self.0.iter().any(|(k, _)| k == key)
     }
+
+    /// The query written out again, for a redirect that keeps every pair.
+    pub fn encoded(&self) -> String {
+        self.written(None)
+    }
+
+    /// The query written out again with `key`'s value replaced by `value`, every other pair kept.
+    pub fn with(&self, key: &str, value: &str) -> String {
+        self.written(Some((key, value)))
+    }
+
+    fn written(&self, replaced: Option<(&str, &str)>) -> String {
+        self.0
+            .iter()
+            .map(|(k, v)| {
+                let v = match replaced {
+                    Some((key, value)) if key == k => value,
+                    _ => v,
+                };
+                format!("{}={}", query_escape(k), query_escape(v))
+            })
+            .collect::<Vec<_>>()
+            .join("&")
+    }
+}
+
+/// Percent-encodes all but the unreserved characters of a query key or value.
+fn query_escape(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    for b in s.bytes() {
+        if b.is_ascii_alphanumeric() || matches!(b, b'-' | b'.' | b'_' | b'~') {
+            out.push(b as char);
+        } else {
+            out.push_str(&format!("%{b:02X}"));
+        }
+    }
+    out
 }
 
 fn unhex(c: u8) -> Option<u8> {

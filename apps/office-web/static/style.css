@@ -403,6 +403,11 @@
   --chant-initial: var(--ornament);
   --chant-mode: var(--rubric);
   --titulus: #93412c;
+  /* A page's section tituli (About's, Reminders', Privacy's): one size and
+     one tracking for the level. The feast page's and the ordo's larger
+     tituli are a second level on purpose. */
+  --section-titulus-size: 0.95rem;
+  --section-titulus-tracking: 0.14em;
   --kalendar-blue: #34507a;
   --moon-ink: var(--gold);
   /* A small tonal step separates the frontispiece from the plaster. */
@@ -743,10 +748,20 @@ summary:focus-visible {
   text-decoration: underline;
 }
 
-/* The current page is underlined in the lining's terracotta. */
+/* The current page is underlined in the lining's terracotta, drawn inside
+   the link's box so it takes no height: as a border it made the current
+   page's header 0.5-1px taller and stepped the beam between pages. Forced
+   colours drop the shadow, so there the link is underlined instead. */
 .site-menu nav a.active {
   color: var(--text);
-  border-bottom: 1.5px solid var(--lining);
+  box-shadow: inset 0 -1.5px 0 var(--lining);
+}
+@media (forced-colors: active) {
+  .site-menu nav a.active {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
 }
 
 /* Habit setup, not an hour — quieter than Lauds…Compline / Ordo. */
@@ -762,6 +777,17 @@ summary:focus-visible {
 
 .site-menu nav a.nav-secondary.active {
   color: var(--text);
+}
+
+/* Home's room is shaded toward the screen's edges (body.page-home::after),
+   and on a wide screen the header's quieter words stand in that shade,
+   where the muted ink fell under 4.5:1 by day: there they take a little of
+   the text's ink. */
+@media (min-width: 1000px) {
+  .page-home .site-menu nav a.nav-secondary:not(.active, :hover),
+  .page-home .site-settings > summary:not(:hover) {
+    color: color-mix(in srgb, var(--muted) 70%, var(--text));
+  }
 }
 
 /* Home keeps the same header rhythm as hour pages — avoid an empty band
@@ -1160,8 +1186,8 @@ summary:focus-visible {
     width: min(21rem, calc(100vw - 2rem));
     container-type: inline-size;
     padding: 0.65rem;
-    /* Leave the disclosure within reach on short screens. */
-    max-height: calc(100dvh - 4rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    /* Leave the disclosure within reach on short screens and when the header wraps at 200% text. */
+    max-height: var(--menu-max-h, calc(100dvh - 4rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
     overflow-y: auto;
     overscroll-behavior: contain;
     background: var(--menu-ground, var(--surface));
@@ -1171,6 +1197,16 @@ summary:focus-visible {
     box-shadow:
       inset 0 1px 0 var(--surface-edge),
       0 0.45rem 1rem rgba(36, 28, 23, 0.09);
+  }
+
+  /* Up to the larger phones the panel would fall a few pixels short of the
+     left gutter, which reads as a slip rather than a drop-down: there it
+     runs gutter to gutter. */
+  @media (max-width: 420px) {
+    .site-menu-panel {
+      left: max(var(--page-gutter), env(safe-area-inset-left));
+      width: auto;
+    }
   }
 
   .site-menu:not([open]) > .site-menu-panel {
@@ -1197,8 +1233,6 @@ summary:focus-visible {
      cell reads as a settings panel. */
   .site-menu nav a.active {
     background-color: transparent;
-    border-bottom: none;
-    box-shadow: inset 0 -1.5px 0 var(--lining);
   }
 
   /* Preferences close the menu, below a rule. */
@@ -1289,7 +1323,11 @@ body:is(.page-home, .page-hour) footer > p {
 
 footer .app-stores {
   margin: 0.3rem 0 0;
-  font-size: 0.74rem;
+  /* The small words' floor, 12px at the default size, as the niche's. Its
+     line stays the 0.74rem line it was, as the report line's does: the
+     footer's height is the wide hours' vault seam (--apse-rest-seam). */
+  font-size: 0.75rem;
+  line-height: 1.184rem;
   color: var(--muted);
 }
 
@@ -1405,7 +1443,11 @@ body:is(.page-home, .page-hour) footer > p.app-stores {
 /* On the hours it is footer matter, under the tailpiece and the colophon. */
 footer .report-issue {
   margin-top: 0.3rem;
-  font-size: 0.74rem;
+  /* The small words' floor, 12px at the default size. Its line stays the
+     0.74rem line it was, since the footer's height is the wide hours' vault
+     seam (--apse-rest-seam). */
+  font-size: 0.75rem;
+  line-height: 1.184rem;
 }
 
 body.page-hour footer .report-issue {
@@ -1866,11 +1908,18 @@ tr.day-color-rose > td:first-child::before { --day-color: #c4607a; }
   text-wrap: balance;
 }
 
-/* The date and the season share one muted line, kept whole (the longest,
-   "Wednesday, February 24, 2027 · Septuagesima", fits a 320px phone inside
-   a first-class frame), so its dot is never stranded at a line's end. */
+/* The date and the season share one muted line, kept whole, so its dot is
+   never stranded at a line's end. The longest, "Wednesday, December 30,
+   2026 · Christmastide", is 16.9rem; where the header is narrower than that
+   (a 320px phone inside a first-class frame, or the reader's large text)
+   the date and the season stand one above the other with no dot, and the
+   date breaks, if it must, only after the weekday. */
 .hour-meta-line {
   display: block;
+  white-space: nowrap;
+}
+
+.hour-meta-day {
   white-space: nowrap;
 }
 
@@ -2283,6 +2332,12 @@ html[data-newcomer] .home-season {
   text-transform: uppercase;
 }
 
+/* An hour's header already offers "Go to today" above the picker whenever
+   the page is not today's, so the picker's row does not say it twice. */
+.hour-header:has(> .not-today-notice:not([hidden])) .day-nav .today-link {
+  display: none;
+}
+
 /* The hand-set date picker (app.js). It replaces the native field, whose
    popup is the platform's, with a month set like the ordo's: lining figures
    in a square grid of thumb-sized days, Sundays in rubric, the page's day
@@ -2490,7 +2545,7 @@ html[data-newcomer] .home-season {
 
 .date-picker-months {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: repeat(4, 1fr);
 }
 
@@ -2511,6 +2566,16 @@ html[data-newcomer] .home-season {
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+/* With the browser's text at 200% a month's name in tracked capitals is
+   wider than a third of the picker: the names follow the column, as the
+   weekdays do, and keep their thumb's height. */
+@container (width < 15rem) {
+  .date-picker-month {
+    padding-inline: 0.15rem;
+    font-size: min(0.72rem, 4.2cqi);
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -2553,6 +2618,11 @@ html[data-newcomer] .home-season {
 
 .office-hour {
   display: grid;
+  /* One track that may shrink below its content's widest word, as the
+     first-class frame's middle track does: an implicit auto track cannot,
+     and with the browser's text at 200% a phone's hour was laid out wider
+     than the screen. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
 }
 
@@ -2819,7 +2889,7 @@ body.season-passiontide .hour-end-mark::after {
   line-height: 1.25;
 }
 
-.page-hour .hour-continuation-link > span:last-child {
+.page-hour .hour-continuation-link > .continuation-label + span {
   font-size: 1.06rem;
 }
 
@@ -2853,6 +2923,10 @@ body.season-passiontide .hour-end-mark::after {
 .elements,
 .session-prayers-content {
   display: grid;
+  /* One track that may shrink below its widest word (an implicit auto
+     track cannot), so a long tracked heading at the browser's 200% text
+     wraps inside the screen rather than widening the prayer past it. */
+  grid-template-columns: minmax(0, 1fr);
   /* Comfortable reading measure for the office text on wide screens */
   max-width: 38rem;
   width: 100%;
@@ -2958,6 +3032,12 @@ body.season-passiontide .hour-end-mark::after {
    it, unless it opens the hour, and, open, a bind's below. */
 .elements > * + .session-prayers {
   margin-top: var(--space-section);
+}
+
+/* Its heading for heading navigation is the screen reader's alone, and
+   takes no part in the rhythm: the hour's first section stays at its top. */
+.elements > .session-prayers-heading:first-child + .session-prayers {
+  margin-top: 0;
 }
 
 .elements > .session-prayers[open] > summary {
@@ -3190,6 +3270,37 @@ body.season-passiontide .hour-end-mark::after {
   outline-offset: 2px;
 }
 
+/* The header's feast name is a link to its feast page, and the footer's
+   app link is a few words of small type: each answers to a thumb's height
+   drawn round it, as the date beside the feast does, without moving a line.
+   The feast's box reaches down into the air under it, not up into the
+   date's; positioned, it also stands above the date's box where they meet,
+   which before took the top half of the feast's name for the date. */
+@media (pointer: coarse) {
+  .hour-meta-feast .hour-feast-link,
+  footer .app-stores a {
+    position: relative;
+  }
+  .hour-meta-feast .hour-feast-link::before {
+    content: "";
+    position: absolute;
+    inset: -0.1rem -0.35rem -1.1rem;
+  }
+  footer .app-stores a::before {
+    content: "";
+    position: absolute;
+    inset: -0.35rem -0.25rem calc(1lh + 0.35rem - var(--touch-target));
+  }
+  /* Where a drawn box meets a neighbouring control, the control wins: "Go to
+     today" under the feast's name, and "Report a problem" above the app link
+     (whose box reaches only a little way up into it). */
+  .page-hour .not-today-notice .not-today-link,
+  footer .report-issue a {
+    position: relative;
+    z-index: 1;
+  }
+}
+
 /* A finger needs more than one word of 0.9em type. */
 @media (pointer: coarse) {
   .gloss-term[role="button"]::before,
@@ -3366,8 +3477,19 @@ body.season-passiontide .hour-end-mark::after {
    system's grey that the note names, and the acrostic's initials keep a
    visible weight without relying on colour. */
 @media (forced-colors: active) {
-  .secret-text {
+  /* How to read names both: the words said silently, and the opening words
+     the antiphon has already said. */
+  .secret-text,
+  .unrepeated {
     color: GrayText;
+  }
+
+  /* On an hour the date is the button that opens the month: with the
+     wash and the accent gone, a dotted underline says it is a control. */
+  .hour-header button.hour-meta-date {
+    color: ButtonText;
+    text-decoration: underline dotted;
+    text-underline-offset: 0.2em;
   }
 
   .gloss-acrostic-initial {
@@ -4043,6 +4165,13 @@ body.season-passiontide .hour-end-mark::after {
   text-indent: -1.2rem;
 }
 
+/* Q's tail sweeps past its box under the second line, toward the next
+   source line where that line stands beside the initial (app.js marks it):
+   the line steps in clear of the tail. */
+.marian-antiphon .chant-line.beside-tail {
+  text-indent: calc(-1.2rem + 0.5em);
+}
+
 /* Session prayers are part of the office, not a settings card. Summary
    matches .section-heading; open state has no panel chrome. */
 .session-prayers {
@@ -4103,28 +4232,6 @@ body.season-passiontide .hour-end-mark::after {
   }
 }
 
-.offline-page {
-  text-align: center;
-  padding: 3rem 0 4rem;
-}
-
-.offline-page h1 {
-  font-size: 2rem;
-  font-weight: normal;
-  color: var(--accent);
-  margin-bottom: 1rem;
-}
-
-.offline-page p {
-  color: var(--muted);
-  max-width: 32rem;
-  margin: 0 auto 0.85rem;
-}
-
-.offline-actions {
-  margin-top: 1.5rem;
-}
-
 /* ── Calendar page ── */
 
 /* Only the long calendar must keep its first face to hold a scroll
@@ -4164,6 +4271,14 @@ body.season-passiontide .hour-end-mark::after {
   font-size: 0.7rem;
 }
 .calendar-title .ornament-sprig { height: 0.75rem; }
+/* Beside the year links the ordo's head is set flush left, as its month
+   headings and the Tabula are: centring each line inside a block sized to
+   the title left the subtitle a few pixels in from the title's edge. A
+   phone stacks the head and centres it (below). */
+@media (min-width: 701px) {
+  .page-calendar .calendar-title { text-align: start; }
+  .page-calendar .calendar-title .ornament-headpiece { margin-inline: 0; }
+}
 .calendar-subtitle {
   margin: 0.3rem 0 0;
   color: var(--muted);
@@ -4464,9 +4579,17 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
   display: block !important;
   visibility: hidden;
 }
+/* Focus moving up the ordo is scrolled clear of the pinned month heading
+   (WCAG 2.4.11): the page keeps the heading's height and a little air as
+   scroll padding. The anchors below take that padding back out of their own
+   margins, so a month or a day asked for rests where it did. */
+html:has(.month-table) {
+  --month-pin: calc(var(--touch-target) + 1rem);
+  scroll-padding-top: var(--month-pin);
+}
 .month {
   margin-bottom: 1.5rem;
-  scroll-margin-top: 1rem;
+  scroll-margin-top: calc(1rem - var(--month-pin, 0px));
 }
 .month h2 {
   position: sticky;
@@ -4739,7 +4862,7 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
    neighbours (--day-row: one plain row; the phone's cards are taller). The
    apps bring the day before under the heading (OrdoScreen.swift, .kt). */
 .month-table { --day-row: 2.5rem; }
-.month-table tr.day { scroll-margin-top: calc(3.5rem + var(--day-row)); }
+.month-table tr.day { scroll-margin-top: calc(3.5rem + var(--day-row) - var(--month-pin, 0px)); }
 .month-table tr.day > td:first-child { position: relative; }
 .month-table tr.day > td:first-child::before {
   content: "";
@@ -4860,9 +4983,11 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
     inset 0 -1px 0 var(--gold-line);
 }
 
+/* Today's number in the gold's darker ink, which holds small type on the
+   wash (the gold itself is 3.5:1 there); by night it is the gold. */
 .month-table .is-today .day-num a,
 .is-today .day-mobile-num {
-  color: var(--gold);
+  color: var(--today-ink);
 }
 
 /* The marker occupies an existing line in the date column. It never adds
@@ -4882,7 +5007,7 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
 .is-today .day-mobile-date::after { visibility: visible; }
 :where(.calendar:not(.target-released)) .month-table tr:target > td { border-bottom-color: var(--gold-line); }
 .day-mobile-head { display: none; }
-.day-feast-name { color: var(--text); }
+.day-feast-name { color: var(--text); text-wrap: pretty; }
 .month-table th:nth-child(1), .month-table td.day-num { width: 2.8rem; }
 .month-table th:first-child,
 .month-table td.day-num {
@@ -4936,14 +5061,21 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
   outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
-/* A finger needs more than a § or a two-letter rank to tap for its name. */
+/* A finger needs more than a § or a two-letter rank to tap for its name:
+   each mark answers to a box at least 24px square about its centre
+   (WCAG 2.5.8), and the phone's marks are spaced so no two boxes overlap. */
 @media (pointer: coarse) {
   .month-table abbr::before,
   .find-rank::before {
     content: "";
     position: absolute;
-    inset: -0.7rem -0.35rem;
+    top: -0.7rem;
+    bottom: -0.7rem;
+    left: 50%;
+    width: max(100% + 0.7rem, 24px);
+    transform: translateX(-50%);
   }
+  .month-table .day-mobile-flags { gap: max(0.95rem, 19px); }
 }
 .day-disclosures {
   display: flex;
@@ -5334,7 +5466,7 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
     top: 0.62rem;
     right: 100%;
     margin-right: 0.8rem;
-    color: var(--gold);
+    color: var(--today-ink);
     font-family: inherit;
     font-size: 0.85rem;
     font-variant-caps: all-small-caps;
@@ -5417,6 +5549,14 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
 .find-page .calendar-title { width: auto; }
 
 .find-count { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.find-hint { margin: 0; color: var(--muted); font-size: 0.95rem; text-wrap: pretty; }
+.find-hint a {
+  color: var(--accent);
+  text-decoration-color: var(--gold-line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+.find-hint a:hover { text-decoration-color: currentColor; }
 .find-feast { padding: 0.2rem 0 1.1rem; border-bottom: 1px solid var(--border); }
 .find-feast:last-child { border-bottom: 0; }
 .find-feast-head {
@@ -5426,7 +5566,7 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
   gap: 1rem;
 }
 .find-feast h2 { margin: 0; font-size: 1.35rem; font-weight: normal; line-height: 1.25; }
-.find-name { color: var(--text); text-decoration: none; }
+.find-name { color: var(--text); text-decoration: none; text-wrap: pretty; }
 .find-name:hover { text-decoration: underline; text-decoration-color: var(--gold-line); text-underline-offset: 0.18em; }
 .find-name.is-greater { color: var(--rubric); }
 .find-name.is-double { color: var(--kalendar-blue); }
@@ -5623,6 +5763,8 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
   letter-spacing: 0.15em;
   line-height: 1.5;
 }
+/* The feast name scales with the reader's text size (including 200% browser
+   text); overflow-wrap: anywhere below keeps long words on narrow phones. */
 .feast-head h1 {
   margin: 0.1rem 0 0;
   color: var(--feast-name);
@@ -5631,7 +5773,28 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
   line-height: 1.14;
   text-wrap: balance;
 }
+/* A trailing familiar name ("(All Souls' Day)") is set as home sets it: in
+   italic and kept whole, beside the name when both fit, else on its own
+   line under the balanced name. */
+.feast-head h1.has-alias {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.25em;
+}
+.feast-head h1 .feast-name { text-wrap: balance; }
+/* Whole on its own line where it fits there (a flex item takes a line of its own before it
+   wraps within); at a phone's largest text it wraps rather than run off the screen. */
+.feast-head h1 .feast-alias { font-style: italic; }
 .feast-head.is-first h1 { font-size: 2.1rem; }
+/* The valve for names at a large text size in a narrow column: their short words are held to
+   the next (corpus::typography::keep_together), and a pair or a long word that cannot fit a
+   line breaks within it rather than running off the screen. `anywhere` where a flex item
+   must be let shrink; `break-word` elsewhere, which leaves every intrinsic width as it was. */
+.feast-head h1,
+.feast-head h1 > span { overflow-wrap: anywhere; }
+:is(.day-feast-name, .find-name, .day-office-comm, .section-heading, .commemoration-heading,
+  .hour-meta-feast, .home .feast, .home .commemorations li, .feast-everyone) { overflow-wrap: break-word; }
 .feast-head.is-plain h1 { color: var(--text); font-size: 1.7rem; }
 .feast-rank {
   display: flex;
@@ -5643,6 +5806,13 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
   color: var(--muted);
   font-size: 0.98rem;
   font-style: italic;
+}
+/* The point leads the part after it, so a wrapped rank line never ends on
+   a point. */
+.feast-rank-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
 }
 .feast-point {
   flex: none;
@@ -5709,6 +5879,8 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
   font-size: 0.86rem;
   font-variant-caps: all-small-caps;
   letter-spacing: 0.15em;
+  text-align: center;
+  text-wrap: balance;
 }
 .feast-next-date {
   font-size: 1.3rem;
@@ -5733,9 +5905,10 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
   font-variant-caps: all-small-caps;
   letter-spacing: 0.15em;
   text-align: center;
+  text-wrap: balance;
 }
-.feast-everyone { font-size: 1.05rem; }
-.feast-standing-note { color: var(--muted); font-size: 0.92rem; line-height: 1.4; }
+.feast-everyone { font-size: 1.05rem; text-wrap: pretty; }
+.feast-standing-note { color: var(--muted); font-size: 0.92rem; line-height: 1.4; text-wrap: pretty; }
 .is-monastic .feast-next { margin-top: 0.3rem; padding-top: 0.7rem; border-top: 1px dotted var(--border); }
 .is-monastic .feast-next.is-ruled { border-top-color: transparent; }
 .feast-everyone a,
@@ -5760,6 +5933,7 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
   font-weight: normal;
   font-variant-caps: all-small-caps;
   letter-spacing: 0.15em;
+  text-wrap: balance;
 }
 .feast-section h2.is-ruled { border-bottom-color: transparent; }
 .feast-source { margin: 0.4rem 0 0.3rem; color: var(--muted); font-size: 0.9rem; font-style: italic; }
@@ -5869,9 +6043,17 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
   background: radial-gradient(ellipse 60% 90% at 30% 50%, var(--now-pool), transparent 75%);
 }
 
+/* Below the rail the page is one column, held to the prayer's measure
+   (about 70 characters a line) rather than the page's width. */
+@media (max-width: 759px) {
+  .feast-body { max-width: 32rem; width: 100%; justify-self: center; margin-inline: auto; }
+}
+
 /* From 760px the standing and the years are a rail beside the texts, so the
    prayer keeps its measure on a tablet; on a first-class feast one upright
-   course (the lining and its colour) runs between them. */
+   course (the lining and its colour) runs between them. The texts' column
+   never grows past 32rem (35rem at 960px, where the type grows with it);
+   the slack goes between it and the rail. */
 @media (min-width: 760px) {
   .page-feast main { max-width: 62rem; }
   .feast-head h1 { font-size: 2.3rem; }
@@ -5879,7 +6061,8 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
   .feast-head.is-plain h1 { font-size: 1.95rem; }
   .feast-body {
     position: relative;
-    grid-template-columns: minmax(0, 1fr) 17rem;
+    grid-template-columns: minmax(0, 32rem) 17rem;
+    justify-content: space-between;
     grid-template-areas: "texts standing" "texts years";
     grid-template-rows: auto 1fr;
     column-gap: 2.5rem;
@@ -6671,8 +6854,8 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   :root.theme-anim.vault-hidden::before,
   :root.theme-anim.vault-hidden body:is(.page-home, .page-hour)::before,
   :root.theme-anim.vault-hidden body.page-hour .hour-epilogue::before,
-  :root.theme-anim.vault-hidden body.page-hour .office-hour::before,
-  :root.theme-anim.vault-hidden body.page-hour .office-hour::after,
+  :root.theme-anim.vault-hidden body.page-hour main::before,
+  :root.theme-anim.vault-hidden body.page-hour main::after,
   :root.theme-anim.vault-hidden body.page-hour footer::after {
     opacity: 0 !important;
     transition: var(--vault-dip, opacity 100ms ease) !important;
@@ -7282,7 +7465,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
     var(--arch-t) 100%);
 }
 
-@media (max-width: 700px) and (min-height: 800px) {
+@media (max-width: 700px) and (min-height: 800px) and (max-aspect-ratio: 4/7) {
   .page-home .home-hero {
     --arch-name: tall;
     --arch-rise: 0.615;
@@ -7496,7 +7679,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   }
 }
 
-@media (max-width: 700px) and (min-height: 880px) {
+@media (max-width: 700px) and (min-height: 880px) and (max-aspect-ratio: 4/7) {
   .page-home .home-hero {
     --arch-name: taller;
     --arch-rise: 0.65;
@@ -8306,12 +8489,20 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
    alias takes the next line of its own and the name balances its lines
    above it, rather than the pair breaking wherever the measure falls
    ("Saturday before Low / Sunday (Sabbato in Albis)"). The name and alias
-   are the two items of a wrapping row, parted by a word space. */
-.page-home .home .feast.has-alias {
+   are the two items of a wrapping row, parted by a word space: the
+   paragraph's own, or the link's or gloss's that holds them both when the
+   feast has a page ("Friday of the Preparation / (Good Friday)"). */
+.page-home .home .feast.has-alias,
+.page-home .home .feast.has-alias > :is(.feast-link, .gloss-quiet) {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   column-gap: 0.25em;
+}
+
+.page-home .home .feast.has-alias > :is(.feast-link, .gloss-quiet) {
+  display: inline-flex;
+  max-width: 100%;
 }
 
 .page-home .home .feast-name {
@@ -8626,9 +8817,18 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 /* The Night's one office, alone and centred in its band: Matins, not yet
    prayed in the app, so no link. Its name stands in the quiet ink and
    "coming soon" is set under it in small capitals, where the day's form
-   ("twelve lessons") will stand once it is. */
+   ("twelve lessons") will stand once it is. Its one cell is a flex line,
+   not a grid: where Night's word sits on Matins' line (below) the cell is
+   aligned by its baseline, and WebKit sizes a baseline-aligned grid's row as
+   if "coming soon" broke over two lines, so the band stood 42px taller and
+   the heaviest days scrolled a 375x667 phone. */
 .page-home .home-hour-group-night .home-hour-group-links {
-  grid-template-columns: minmax(0, 1fr);
+  display: flex;
+}
+
+.page-home .home-hour-group-night .home-hour-group-links > * {
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 .page-home .home-hour-soon {
@@ -8717,11 +8917,80 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   }
 
   /* And its sign stands beside its label, not over it, so the band is one
-     line high. */
+     line high (see "Night's label on one line"). */
+  .page-home .home-hour-group-night .home-hour-group-label {
+    padding-block: 0.25rem;
+  }
+}
+
+/* A taller phone, on a day with no height to give (two commemorations, a
+   fast with a commemoration, or a day opened from another, which adds "Go
+   to today", with a commemoration or a fast), sets Matins as the shorter phone does: one line, its sign
+   beside its label (below), so the heaviest days of the year still fit
+   the screen. */
+@media (max-width: 700px) and (min-height: 761px) {
+  .page-home .home-hero:is(:has(.commemorations li + li), :has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden])):has(.commemorations, .penitential)) .home-hour-link.home-hour-soon {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0.6em;
+    min-height: 0;
+    padding-block: 0.1rem;
+    align-self: center;
+  }
+
+  .page-home .home-hero:is(:has(.commemorations li + li), :has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden])):has(.commemorations, .penitential)) .home-hour-group-night {
+    align-items: baseline;
+  }
+
+  .page-home .home-hero:is(:has(.commemorations li + li), :has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden])):has(.commemorations, .penitential)) .home-hour-group-night .home-hour-group-label {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.2rem;
+    padding-block: 0.25rem;
+  }
+
+  .page-home .home-hero:is(:has(.commemorations li + li), :has(.penitential):has(.commemorations), :has(.not-today-notice:not([hidden])):has(.commemorations, .penitential)) .home-hour-group-night .home-period-ornament {
+    align-self: center;
+    margin-inline-start: -1.52rem;
+  }
+}
+
+/* Night's label on one line: wherever Matins' band is one line (a shorter
+   phone, and the niche's glossed table) the sign stands beside the word,
+   not over it. The word keeps the column's centre, as MORNING, DAY and
+   EVENING above it do, and the sign hangs before it in the margin (the
+   star's drawing is narrower than its box, so the column holds it); the
+   word sits on Matins' line. */
+@media (max-width: 700px) and (max-height: 760px), (min-width: 701px) {
+  .page-home .home-hour-group-night {
+    align-items: baseline;
+  }
+
   .page-home .home-hour-group-night .home-hour-group-label {
     flex-direction: row;
-    gap: 0.3rem;
-    padding-block: 0.25rem;
+    align-items: baseline;
+    gap: 0.2rem;
+  }
+
+  .page-home .home-hour-group-night .home-period-ornament {
+    align-self: center;
+    margin-inline-start: -1.52rem;
+  }
+}
+
+/* The niche's label column is only a little wider than EVENING: there the
+   word stands 0.3rem right of the column's centre, the star
+   against it (its drawing's own side bearing is the gap), so the star's
+   point rests at the column's edge rather than out in the reveal. */
+@media (min-width: 701px) {
+  .page-home .home-hour-group-night .home-hour-group-label {
+    gap: 0;
+  }
+
+  .page-home .home-hour-group-night .home-period-ornament {
+    margin-inline-start: -0.75rem;
   }
 }
 
@@ -8779,6 +9048,16 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   outline-offset: 3px;
 }
 
+/* The day block's own stops (the date, the feast and commemoration links
+   and the quiet glosses) take the same ring, held at 2px on the glass. */
+.page-home .home-summary :is(.home-date-link, .feast-link, .gloss-quiet):focus-visible {
+  outline: calc(2px / var(--niche-zoom, 1) + 0.01px) solid var(--gold);
+}
+
+.page-home .home-summary .feast-link:focus-visible {
+  outline-offset: 2px;
+}
+
 /* The hour that is now: the light rests on it, a pool with no edge (a
    brushed patch read as a highlight box), and its name is rubricated. On the
    wide niche the cell is wide, and the pool keeps its own size. */
@@ -8793,6 +9072,15 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 
 .page-home .home-hour-link.is-current .home-hour-link-name {
   color: var(--titulus-now, var(--titulus));
+}
+
+/* In forced colours the pool and the titulus ink are gone, and with them
+   the only sign of the hour that is now: it is underlined instead. */
+@media (forced-colors: active) {
+  .page-home .home-hour-link.is-current .home-hour-link-name {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.22em;
+  }
 }
 
 .page-home .home-hour-link-state {
@@ -8992,6 +9280,14 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
     border-right: 0;
     padding: 0.25rem;
   }
+  /* Night's sign stands beside its word as the others' do here. */
+  .page-home .home-hour-group-night .home-hour-group-label {
+    gap: 0.4rem;
+  }
+
+  .page-home .home-hour-group-night .home-period-ornament {
+    margin-inline-start: 0;
+  }
 }
 
 @container (max-width: 11rem) {
@@ -9167,11 +9463,13 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   margin-bottom: 0.2rem;
 }
 
-/* A scripture reference is red work here as in the hours. */
+/* A scripture reference is red work here as in the hours, in spaced small
+   capitals as About's epigraph cites its psalm. */
 .not-found-ref {
   font-size: 0.85rem;
   color: var(--rubric);
-  letter-spacing: 0.04em;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.1em;
   margin-bottom: 2rem;
 }
 
@@ -9265,7 +9563,8 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   --h-halo-0: color-mix(in srgb, var(--ornament-hi) 36%, transparent);
   --h-halo-1: color-mix(in srgb, var(--ornament) 12%, transparent);
   --h-halo-2: transparent;
-  max-width: 38rem;
+  /* One column below the folio (840px), held to about 75 characters a line. */
+  max-width: 35rem;
   margin: 0 auto;
   line-height: 1.56;
 }
@@ -9383,6 +9682,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 
 .about .about-verse p {
   margin: 0;
+  text-wrap: balance;
   font-size: 1.1rem;
   font-style: italic;
   line-height: 1.4;
@@ -9431,16 +9731,24 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   padding-bottom: 0.38rem;
   border-bottom: 1px solid var(--about-rule-frame);
   color: var(--titulus);
-  font-size: 0.98rem;
+  font-size: var(--section-titulus-size);
   font-weight: normal;
   font-variant-caps: all-small-caps;
-  letter-spacing: 0.15em;
+  letter-spacing: var(--section-titulus-tracking);
   line-height: 1.3;
 }
 
 .about-section > h2.is-ruled {
   border-bottom-color: transparent;
 }
+
+/* By night About's panels (the verse's and the specimen's) lift the ground
+   under their red work, so the rubric is lifted as home's niche lifts it:
+   the night rubric is 4.4:1 on them, the lifted 5.5:1. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .about :is(.about-verse, .about-specimen) { --rubric: #e08585; }
+}
+:root[data-theme="dark"] .about :is(.about-verse, .about-specimen) { --rubric: #e08585; }
 
 /* ── Painted Horologium (Arc of the Day) ── */
 .about-horologium {
@@ -9850,6 +10158,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 
 .about-hour-soon {
   color: color-mix(in srgb, var(--accent) 50%, var(--muted));
+  white-space: nowrap;
   font-variant-caps: all-small-caps;
   letter-spacing: 0.12em;
 }
@@ -10621,12 +10930,14 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 }
 
 .privacy h2 {
-  margin: 1.6rem 0 0.35rem;
-  color: var(--accent);
-  font-size: 0.95rem;
+  margin: 1.6rem 0 0.6rem;
+  padding: 0 0 0.3rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--lining) 60%, transparent);
+  color: var(--titulus);
+  font-size: var(--section-titulus-size);
   font-weight: normal;
   font-variant-caps: all-small-caps;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--section-titulus-tracking);
 }
 
 .privacy p {
@@ -10647,8 +10958,10 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 
 /* An action is home's invitation, not a filled slab: a thin wash
    (`tablet.png`, `--tablet-wash`) inside the lining's rule with a finer one
-   inside it, its words in the lining (lifted by night). Reminders' "Subscribe
-   in calendar app"; the apps' "Turn on reminders". */
+   inside it, its words in the titulus by day, as home's "Pray" (the lining
+   is 3.9:1 on the wash), and in the lifted lining by night. Reminders'
+   "Subscribe in calendar app" and store buttons; the apps' "Turn on
+   reminders". */
 .reminder-subscribe {
   position: relative;
   isolation: isolate;
@@ -10658,7 +10971,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   outline-offset: -5px;
   padding: 0.6rem 1.1rem 0.64rem;
   background: none;
-  color: var(--lining-lifted, var(--lining));
+  color: var(--lining-lifted, var(--titulus));
   font-size: 1.12rem;
   letter-spacing: 0.012em;
 }
@@ -10702,9 +11015,9 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   padding: 0 0 0.3rem;
   border-bottom: 1px solid color-mix(in srgb, var(--lining) 60%, transparent);
   color: var(--titulus);
-  font-size: 0.82rem;
+  font-size: var(--section-titulus-size);
   font-variant-caps: all-small-caps;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--section-titulus-tracking);
 }
 
 /* The hours in home's three periods: each period's painted sun or moon over its
@@ -10926,10 +11239,15 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   cursor: pointer;
 }
 
+/* An unchosen hour's time is still read (it is where the eye goes to add the
+   hour), so it keeps the muted ink at full strength: the missing gold rule
+   and caret, and the muted ink against the chosen times' accent, mark it. */
 .reminder-hour-row input[type="time"]:disabled {
   background-size: 0 1px;
   color: var(--muted);
-  opacity: 0.55;
+  /* Safari fades a disabled field's figures on its own. */
+  -webkit-text-fill-color: currentColor;
+  opacity: 1;
   pointer-events: none;
   transition-duration: var(--tempo-tick-out);
   transition-timing-function: var(--tempo-tick-out-curve);
@@ -11068,13 +11386,18 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   text-align: center;
 }
 
+/* Its titulus is ruled flush left as the legends above it are; only the
+   actions under it are centred. */
 .reminder-result h2 {
   margin-bottom: 0.8rem;
+  padding: 0 0 0.3rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--lining) 60%, transparent);
   color: var(--titulus);
-  font-size: 0.82rem;
+  font-size: var(--section-titulus-size);
   font-variant-caps: all-small-caps;
   font-weight: normal;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--section-titulus-tracking);
+  text-align: start;
 }
 
 .reminder-result .reminder-address {
@@ -11279,11 +11602,6 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   text-underline-offset: 0.22em;
 }
 
-@media (max-width: 540px) {
-  .reminders h1 {
-    font-size: 1.6rem;
-  }
-}
 
 /* ===== Typographic polish =====
    Appended as one block so the rules that need to win on source order (the
@@ -11473,7 +11791,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 .about-intro[data-initial="T"] { --initial-gap: -0.15; --initial-tuck: 0.65; --initial-hang: -0.06; }
 .elements [data-initial="U"] { --initial-gap: -0.055; --initial-tuck: 0.35; }
 .elements [data-initial="V"] { --initial-gap: -0.265; --initial-tuck: 1; --initial-hang: -0.025; }
-.elements [data-initial="W"] { --initial-gap: -0.215; --initial-tuck: 0.85; --initial-hang: -0.025; }
+.elements [data-initial="W"] { --initial-gap: -0.215; --initial-tuck: 0.75; --initial-hang: -0.025; }
 .elements [data-initial="X"] { --initial-gap: 0.06; --initial-tuck: 0; }
 .elements [data-initial="Y"] { --initial-gap: -0.1; --initial-tuck: 0.6; --initial-hang: -0.025; }
 .elements [data-initial="Z"] { --initial-gap: 0.06; --initial-tuck: -0.05; }
@@ -11579,6 +11897,23 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   /* Nor has it room for the versicle, which the head can go without. */
   .page-home .home-versicle {
     display: none;
+  }
+}
+
+/* Three commemorations (a day within two octaves, with a saint or two) are
+   the year's longest heads: on a phone their lines are set closer, and up
+   to 760 high their type gives way a little more, so each name keeps to
+   one line and the card still ends above the screen's foot. The touch
+   targets keep their size, and the cross its air. */
+@media (max-width: 700px) {
+  .page-home .home-hero:has(.commemorations li + li + li) .commemorations {
+    line-height: 1.18;
+  }
+}
+
+@media (max-width: 700px) and (max-height: 760px) {
+  .page-home .home-hero:has(.commemorations li + li + li) .commemorations {
+    font-size: 0.8rem;
   }
 }
 
@@ -11716,7 +12051,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 }
 
 /* The taller heads' geometry, at every phone width. */
-@media (max-width: 700px) and (min-height: 800px) {
+@media (max-width: 700px) and (min-height: 800px) and (max-aspect-ratio: 4/7) {
   .page-home .home-hero {
     --crown-size: 2.2rem;
     --crown-top: 3.1rem;
@@ -11738,7 +12073,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 
 }
 
-@media (max-width: 700px) and (min-height: 880px) {
+@media (max-width: 700px) and (min-height: 880px) and (max-aspect-ratio: 4/7) {
   .page-home .home-hero {
     --crown-size: 2.5rem;
     --crown-top: 3.4rem;
@@ -11754,7 +12089,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 
 /* Share extra space between the head and the four rows continuously:
    44px at 760 high, 54.4px at 830 and 62.4px at 880. */
-@media (min-width: 375px) and (max-width: 700px) and (min-height: 761px) {
+@media (min-width: 375px) and (max-width: 700px) and (min-height: 761px) and (max-aspect-ratio: 4/7) {
   .page-home .home-hour-link {
     min-height: max(var(--touch-target), clamp(2.75rem, 15.33svh - 72.5px, 3.9rem));
   }
@@ -11768,7 +12103,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
 /* Their larger rows and controls, from 375px wide and 830px high (the head's
    type grows with the screen on its own, above): a narrower or shorter phone
    needs the height for the lines its day block wraps to. */
-@media (min-width: 375px) and (max-width: 700px) and (min-height: 830px) {
+@media (min-width: 375px) and (max-width: 700px) and (min-height: 830px) and (max-aspect-ratio: 4/7) {
   .page-home .home h1 {
     /* The larger date's fitted measure: still the head's width where its
        first line stands, so a long weekday takes a line of its own. */
@@ -11798,7 +12133,7 @@ body.hour-bare .hour-header:has(.ornament-headpiece > span[data-sign]) {
   }
 }
 
-@media (min-width: 375px) and (max-width: 700px) and (min-height: 880px) {
+@media (min-width: 375px) and (max-width: 700px) and (min-height: 880px) and (max-aspect-ratio: 4/7) {
   .page-home .home h1 {
     /* The sharpest head's fitted measure for the larger date. */
     max-width: calc(0.255 * var(--arch-w) + 112px);
@@ -11948,18 +12283,18 @@ body.rank-first-class .home-crown {
 
 /* Taller phones keep the roomier title, except on the days that have no
    room to give (two commemorations, or a day opened from another, which
-   adds "Go to today"): there the title closes up to a one-line date's
+   adds "Go to today", with a commemoration or a fast): there the title closes up to a one-line date's
    height. */
 @media (max-width: 700px) and (min-height: 701px) {
-  .page-home .home-day-head:is(:has(.commemorations li + li), :has(.not-today-notice:not([hidden]))) .home-date-weekday {
+  .page-home .home-day-head:is(:has(.commemorations li + li), :has(.not-today-notice:not([hidden])):has(.commemorations, .penitential)) .home-date-weekday {
     line-height: 1.06;
   }
 
-  .page-home .home-day-head:is(:has(.commemorations li + li), :has(.not-today-notice:not([hidden]))) .home-date-rest {
+  .page-home .home-day-head:is(:has(.commemorations li + li), :has(.not-today-notice:not([hidden])):has(.commemorations, .penitential)) .home-date-rest {
     font-size: 1.02em;
   }
 
-  .page-home .home-day-head:is(:has(.commemorations li + li), :has(.not-today-notice:not([hidden]))) h1 {
+  .page-home .home-day-head:is(:has(.commemorations li + li), :has(.not-today-notice:not([hidden])):has(.commemorations, .penitential)) h1 {
     line-height: 1;
   }
 }
@@ -12987,7 +13322,7 @@ body.page-hour::before {
   }
 }
 
-html:where(:has(> body:is(.page-home, .page-about, .page-calendar, .page-find, .page-feast, .page-reminders, .page-usage, .page-hour, .page-notice))) {
+html:where(:has(> body:is(.page-home, .page-about, .page-calendar, .page-find, .page-feast, .page-reminders, .page-privacy, .page-usage, .page-hour, .page-notice))) {
   background-color: var(--bg);
 }
 
@@ -12997,13 +13332,14 @@ body.page-calendar,
 body.page-find,
 body.page-feast,
 body.page-reminders,
+body.page-privacy,
 body.page-usage,
 body.page-hour,
 body.page-notice {
   background: transparent;
 }
 
-html:where(:has(> body:is(.page-home, .page-about, .page-calendar, .page-find, .page-feast, .page-reminders, .page-usage, .page-hour, .page-notice)))::before {
+html:where(:has(> body:is(.page-home, .page-about, .page-calendar, .page-find, .page-feast, .page-reminders, .page-privacy, .page-usage, .page-hour, .page-notice)))::before {
   content: "";
   position: fixed;
   inset: 0;
@@ -13011,7 +13347,7 @@ html:where(:has(> body:is(.page-home, .page-about, .page-calendar, .page-find, .
   pointer-events: none;
 }
 
-html:where(:has(> body:is(.page-home, .page-about, .page-calendar, .page-find, .page-feast, .page-reminders, .page-usage, .page-hour, .page-notice)))::before,
+html:where(:has(> body:is(.page-home, .page-about, .page-calendar, .page-find, .page-feast, .page-reminders, .page-privacy, .page-usage, .page-hour, .page-notice)))::before,
 .page-calendar .month h2 {
   background: var(--plaster-layers);
   background-blend-mode: normal, multiply, screen, color-dodge, darken, normal;
@@ -13210,11 +13546,11 @@ html:where(:has(> body.page-hour))::before {
      niche's height at 1 on its heaviest day with the footer's zoomed margin
      (--niche-fit), and the air above it (--niche-air). No more than
      --niche-share of the screen's width, and up to 1.5 on a large monitor.
-     It never falls under --niche-least: a laptop keeps a generous niche, its
-     hours above the fold, and on a day too heavy for the screen the
-     colophon waits under the fold (--niche-fits is 0 when the heaviest day
-     does not fit, and main then stands a screen tall) rather than being cut
-     through by it. One formula, which the apps share (Niche.kt's and
+     It never falls under --niche-least where the hours stand above the fold
+     at it: a laptop keeps a generous niche, and on a day too heavy for the
+     screen the colophon waits under the fold (--niche-fits is 0 when the
+     heaviest day does not fit, and main then stands a screen tall) rather
+     than being cut through by it. One formula, which the apps share (Niche.kt's and
      Niche.swift's nicheZoom); each layout gives its own figures, which
      TokensTest holds the apps to. */
   .page-home main {
@@ -13223,12 +13559,19 @@ html:where(:has(> body.page-hour))::before {
     /* NicheFigures.landscape */
     --card-w: 37.5rem;
     --niche-fit: 49.40625rem;
+    --niche-hours: 44.125rem;
     --niche-air: 1.6rem;
     --niche-least: 0.96;
     --niche-share: 0.62;
     --niche-raw: tan(atan2(100svh - var(--niche-above) - var(--niche-below), var(--niche-fit) + var(--niche-air)));
-    --niche-zoom: clamp(var(--niche-least), min(var(--niche-raw), tan(atan2(var(--niche-share) * 100vw, var(--card-w)))), 1.5);
-    --niche-fits: clamp(0, (var(--niche-raw) - var(--niche-least)) * 1000 + 1, 1);
+    /* The least eases down, to no less than 0.62, where the screen is too
+       short for the hours at it (a laptop's browser window): the niche's
+       height at 1 from main's top to the hours' closing rule on its
+       heaviest day (--niche-hours) then stands in the height under the
+       header, less 1rem. */
+    --niche-floor: min(var(--niche-least), max(0.62, tan(atan2(100svh - var(--niche-above) - 1rem, var(--niche-hours)))));
+    --niche-zoom: clamp(var(--niche-floor), min(var(--niche-raw), tan(atan2(var(--niche-share) * 100vw, var(--card-w)))), 1.5);
+    --niche-fits: clamp(0, (var(--niche-raw) - var(--niche-floor)) * 1000 + 1, 1);
     min-height: calc((1 - var(--niche-fits)) * (100svh - var(--niche-above)));
     max-width: none;
     padding-top: 0;
@@ -13606,6 +13949,7 @@ html:where(:has(> body.page-hour))::before {
     /* NicheFigures.landscapeList */
     --card-w: 37.5rem;
     --niche-fit: 64.75rem;
+    --niche-hours: 60.125rem;
     --niche-air: 1.6rem;
     --niche-least: 0.96;
     --niche-share: 0.62;
@@ -13646,6 +13990,23 @@ html:where(:has(> body.page-hour))::before {
   .page-home .home-period-ornament {
     width: 1.5rem;
     height: 1rem;
+  }
+
+  /* Matins has a row of its own here: Night's sign stands over its word
+     again, as the other periods' do. */
+  .page-home .home-hour-group-night {
+    align-items: stretch;
+  }
+
+  .page-home .home-hour-group-night .home-hour-group-label {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .page-home .home-hour-group-night .home-period-ornament {
+    align-self: auto;
+    margin-inline-start: 0;
   }
 
   .page-home .home-hour-group .home-hour-group-links,
@@ -13736,6 +14097,7 @@ html:where(:has(> body.page-hour))::before {
     /* NicheFigures.upright */
     --card-w: 34.5rem;
     --niche-fit: 50.90625rem;
+    --niche-hours: 47.1875rem;
     --niche-air: 2.4rem;
     --niche-least: 0.9;
     --niche-share: 0.8;
@@ -13757,6 +14119,7 @@ html:where(:has(> body.page-hour))::before {
     /* NicheFigures.uprightList */
     --card-w: 34.5rem;
     --niche-fit: 66.25rem;
+    --niche-hours: 62.375rem;
     --niche-air: 2.4rem;
     --niche-least: 0.9;
     --niche-share: 0.8;
@@ -13771,6 +14134,30 @@ html:where(:has(> body.page-hour))::before {
   }
 }
 
+/* Across the laptop zoom range where --niche-floor eases below 0.96 (and on
+   narrow landscape screens), a gloss held at 12px on the glass can be wider
+   than its cell: let it take a second line, align the hour names along one
+   line, and set the gilt point on the names' line so a wrapped gloss passes
+   under it rather than colliding with its neighbour. Slightly tighter cell
+   padding keeps all seven hours above the fold on 1024x600 laptops. */
+@media (min-width: 701px) and (max-height: 775px), (min-width: 701px) and (max-width: 850px) and (orientation: landscape) {
+  .page-home .home-hour-link {
+    justify-content: flex-start;
+    padding-block: 0.28rem 0.24rem;
+  }
+
+  .page-home .home-hour-link + .home-hour-link::before {
+    top: calc(0.28rem + max(0.696rem, 7.2px / var(--niche-zoom)) + 0.1em);
+  }
+
+  .page-home .home-hour-link-note,
+  .page-home .home-hour-link.is-current .home-hour-link-note {
+    white-space: normal;
+    text-wrap: balance;
+    line-height: 1.08;
+  }
+}
+
 /* A short screen (a phone on its side, a short window): the niche is
    fitted down to the invitation rather than to its foot, so the day and
    "Pray" stand above the fold on every day, and the colophon is always
@@ -13780,6 +14167,7 @@ html:where(:has(> body.page-hour))::before {
     /* NicheFigures.short */
     --card-w: 37.5rem;
     --niche-fit: 35.25rem;
+    --niche-hours: 35.25rem;
     --niche-air: 0.5rem;
     --niche-least: 0.5;
     --niche-share: 0.62;
@@ -13817,14 +14205,6 @@ html:where(:has(> body.page-hour))::before {
 
   .page-home .pray-now-label {
     justify-self: center;
-  }
-
-  /* Held at 12px in so small a niche, a gloss is wider than its hour's
-     cell: it takes a second line rather than running into its neighbour. */
-  .page-home .home-hour-link-note,
-  .page-home .home-hour-link.is-current .home-hour-link-note {
-    white-space: normal;
-    text-wrap: balance;
   }
 }
 
@@ -14439,7 +14819,9 @@ body.page-hour .report-issue {
    come to rest at every text size, and follows the fields it replaces:
    clear through the continuation links, full around the report link, and
    thinning under the footer. Browsers without scroll timelines keep the
-   scrolling epilogue field and plain margins. */
+   scrolling epilogue field and plain margins. The layers are main's, not
+   the hour's: .office-hour's own pseudo-elements draw a first-class day's
+   frame, and sharing them left this layer 0px wide and the frame gone. */
 @keyframes apse-vault-in {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -14447,8 +14829,8 @@ body.page-hour .report-issue {
 
 @media (min-width: 1680px) {
   @supports (animation-timeline: scroll()) {
-    body.page-hour .office-hour::before,
-    body.page-hour .office-hour::after {
+    body.page-hour main::before,
+    body.page-hour main::after {
       content: "";
       position: fixed;
       inset: 0;
@@ -14482,7 +14864,7 @@ body.page-hour .report-issue {
       display: none;
     }
 
-    body.page-hour .office-hour::before {
+    body.page-hour main::before {
       /* Set from the seam, following the scrolling fields it replaces:
          full from the seam up through the epilogue's bottom padding and
          gone above the hour navigation; below the seam the footer's fade,
@@ -14492,7 +14874,7 @@ body.page-hour .report-issue {
       animation-range: calc(100% - 9rem) 100%;
     }
 
-    body.page-hour .office-hour::after {
+    body.page-hour main::after {
       -webkit-mask-image: var(--apse-vault), linear-gradient(to right, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6) calc(50% - 31rem), transparent calc(50% - 26.5rem), transparent calc(50% + 26.5rem), rgba(0, 0, 0, 0.6) calc(50% + 31rem), rgba(0, 0, 0, 0.6)), var(--apse-leaf);
       mask-image: var(--apse-vault), linear-gradient(to right, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6) calc(50% - 31rem), transparent calc(50% - 26.5rem), transparent calc(50% + 26.5rem), rgba(0, 0, 0, 0.6) calc(50% + 31rem), rgba(0, 0, 0, 0.6)), var(--apse-leaf);
       animation-range: 0 50vh;
@@ -14701,6 +15083,7 @@ body.page-home::before {
   .hour-date-nav,
   .year-nav,
   .report-issue,
+  .hour-continuation,
   .not-today-notice,
   .preview-notice,
   .matins-view-link,
@@ -14765,6 +15148,7 @@ body.page-home::before {
     --unsaid-on-plaster: #6b5d54;
     --rubric: #8b1a1a;
     --lining: #a85a48;
+    --lining-lifted: var(--titulus);
     --titulus: #93412c;
   }
 
@@ -14820,8 +15204,21 @@ body.page-home::before {
     -webkit-print-color-adjust: exact;
   }
 
+  /* The sun, the moon and the closing cross are masks over a background,
+     which paper drops unless told to keep it: the rule printed with an
+     empty break in it, and the hour ended with no mark. */
+  .hour-header .ornament-headpiece,
+  .hour-end {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
   .hour-header .ornament-headpiece {
     color: #888;
+  }
+
+  .hour-header .ornament-headpiece > span[data-sign] {
+    background: #888;
   }
 
   .hour-header h1::after {
@@ -14829,22 +15226,14 @@ body.page-home::before {
     box-shadow: 0 0 0 2px #fff;
   }
 
-  .hour-end:has(> .hour-end-point) {
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
-  }
-
-  .hour-end:has(> .hour-end-point) .hour-end-mark::after {
+  /* The cross prints in the lining; its leaf is the screen's. */
+  .hour-end-mark::after {
     content: none;
   }
 
   .hour-end-point {
     background: var(--lining);
     opacity: 1;
-  }
-
-  .hour-continuation::before {
-    color: #888;
   }
 
   /* ℣, ℟, "All:" and "Blessing." are rubrics too; the booklet sets them in
@@ -14944,8 +15333,8 @@ body.page-home::before {
   }
 
   body:is(.page-home, .page-hour)::before,
-  body.page-hour .office-hour::before,
-  body.page-hour .office-hour::after,
+  body.page-hour main::before,
+  body.page-hour main::after,
   html::before {
     content: none;
   }
@@ -17004,15 +17393,20 @@ body.page-home::before {
 .page-hour .hour-header { container: hour-header / inline-size; }
 .page-matins :is(.hour-header, .elements) { min-width: 0; overflow-wrap: anywhere; }
 /* With browser text enlargement the reading column can be narrower
-   than the brand and menu, or the links after the last prayer. */
+   than the brand and menu, or the links after the last prayer. The header
+   is every page's, so every page's brand and Menu stand one above the
+   other there rather than push Menu off the screen. */
 @media screen and (max-width: 700px) {
-  .page-hour :is(.site-header, .hour-epilogue) { container: hour-nav / inline-size; }
+  .site-header,
+  .page-hour .hour-epilogue,
+  .page-calendar .calendar { container: hour-nav / inline-size; }
 }
 @container hour-nav (width < 16rem) {
-  .page-hour .site-nav-shell { flex-wrap: wrap; justify-content: center; gap: 0; }
-  .page-hour .site-brand { max-width: 100%; white-space: normal; }
-  .page-hour .hour-continuation { grid-template-columns: 1fr; }
-  .page-hour .hour-continuation-link { text-align: center; }
+  .site-nav-shell { flex-wrap: wrap; justify-content: center; gap: 0; }
+  .site-brand { max-width: 100%; white-space: normal; }
+  :is(.page-hour, .page-calendar) .hour-continuation { grid-template-columns: 1fr; }
+  :is(.page-hour, .page-calendar) .hour-continuation-link { text-align: center; }
+  .page-calendar .day-hours-link { justify-self: center; }
   .page-hour .day-hours-link::before,
   .page-hour .day-hours-link::after { display: none; }
 }
@@ -17033,7 +17427,36 @@ body.page-home::before {
     align-items: center;
   }
   .page-hour .hour-context-controls:has(> :is(.leader-selector, .reading-key)):not(:has(> .matins-view-link)) > details { display: block; }
+}
+@container hour-header (width < 17rem) {
   .page-hour .hour-meta-line { white-space: normal; }
+  .page-hour .hour-meta-line > .hour-meta-part { display: block; }
+  /* A block button shrinks to its words, so it is centred by its margins. */
+  .page-hour .hour-meta-line > button.hour-meta-part { margin-inline: auto; }
+  .page-hour .hour-meta-sep { display: none; }
+}
+/* Where a disclosure's label is wider than the header (11.5rem for "Prayer
+   form: Private"; with the browser's text at 200%), it breaks between its
+   words, balanced, rather than run off the screen; the title's tracked
+   capitals give up their side padding as Matins' do. */
+/* Where the day's turn cannot keep one row (the browser's text at 200%),
+   Previous day and Next day stand one above the other, each whole, rather
+   than break word by word with their arrows at the screen's edges. */
+@container hour-header (width < 15rem) {
+  .js .page-hour .hour-date-nav .day-nav {
+    flex-direction: column;
+    align-items: center;
+  }
+  .js .page-hour .hour-date-nav .day-nav a { white-space: nowrap; }
+  .page-hour .reading-key-list li { grid-template-columns: minmax(0, 1fr); }
+}
+@container hour-header (width < 11.75rem) {
+  .page-hour .hour-context-controls :is(.leader-selector, .reading-key) > summary {
+    white-space: normal;
+    flex-wrap: wrap;
+    text-wrap: balance;
+  }
+  .page-hour .hour-header h1 { padding-inline: 0; }
 }
 /* Without script Change date keeps its summary and needs a wider row. */
 @container hour-header (max-width: 28rem) {
@@ -17066,7 +17489,7 @@ body.page-home::before {
   width: 100%;
   padding: 0 0 .65rem;
   color: var(--muted);
-  font-size: .7rem;
+  font-size: .75rem;
   letter-spacing: .1em;
   text-transform: uppercase;
 }
@@ -17118,7 +17541,7 @@ body.page-home::before {
 .reading-key-title {
   margin: 0 0 0.55rem;
   color: var(--muted);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }

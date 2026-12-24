@@ -1,6 +1,8 @@
 package org.orthodoxwest.office
 
 import android.app.Application
+import android.view.WindowManager
+import android.view.inspector.WindowInspector
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
@@ -8,11 +10,13 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
@@ -22,6 +26,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import com.github.takahirom.roborazzi.captureRoboImage
 import java.time.LocalDate
@@ -181,6 +186,59 @@ class AccessibilityTest {
         compose.onRoot().captureRoboImage("build/screenshots/font-200-compline.png")
     }
 
+    /**
+     * The largest font on the commonest Android width and on a small phone: the header keeps MENU
+     * and its caret whole, Prayer form wraps rather than clipping, and the date line drops its dot
+     * when the season goes under the date.
+     */
+    @Test
+    @Config(fontScale = 2.0f, qualifiers = "w360dp-h1600dp-xxhdpi")
+    fun largestFontHourOnANarrowPhone() {
+        show(Page.Hour(lent, "lauds"))
+        compose.onRoot().captureRoboImage("build/screenshots/font-200-lauds-360.png")
+        assertWhole("MENU", 360)
+        assertInside("Prayer form: Private", 360)
+    }
+
+    @Test
+    @Config(fontScale = 2.0f, qualifiers = "w320dp-h1600dp-xxhdpi")
+    fun largestFontHourOnASmallPhone() {
+        show(Page.Hour(lent, "lauds"))
+        compose.onRoot().captureRoboImage("build/screenshots/font-200-lauds-320.png")
+        assertWhole("MENU", 320)
+        assertInside("Prayer form: Private", 320)
+    }
+
+    /** The ordo's month strip and tools at the largest font: no month name broken, the tools wrapped apart. */
+    @Test
+    @Config(fontScale = 2.0f, qualifiers = "w360dp-h1600dp-xxhdpi")
+    fun largestFontOrdo() {
+        show(Page.Ordo(2026, 3))
+        compose.onRoot().captureRoboImage("build/screenshots/font-200-ordo-360.png")
+        listOf("JAN", "MAR", "AUG", "NOV").forEach { assertOneLine(it) }
+    }
+
+    /** A text set whole on the screen: inside its width, on one line, its layout not cut short. */
+    private fun assertWhole(text: String, width: Int) {
+        assertInside(text, width)
+        assertOneLine(text)
+    }
+
+    private fun assertInside(text: String, width: Int) {
+        val node = compose.onNodeWithText(text, useUnmergedTree = true).fetchSemanticsNode()
+        val d = app.resources.displayMetrics.density
+        assertTrue("$text runs off the screen", node.boundsInRoot.right / d <= width + 0.5f)
+    }
+
+    private fun assertOneLine(text: String) {
+        val node = compose.onNodeWithText(text, useUnmergedTree = true).fetchSemanticsNode()
+        val layout = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
+        node.config[SemanticsActions.GetTextLayoutResult].action?.invoke(layout)
+        val l = layout.single()
+        val needs = l.multiParagraph.intrinsics.maxIntrinsicWidth
+        assertTrue("$text breaks or is cut: ${l.lineCount} lines, $needs px in ${node.size.width}", l.lineCount == 1 && needs <= node.size.width + 1)
+    }
+
     @Test
     @Config(fontScale = 2.0f, qualifiers = "w390dp-h2400dp-xxhdpi")
     fun largestFontHome() {
@@ -217,5 +275,114 @@ class AccessibilityTest {
     fun largestFontReminders() {
         show(Page.Reminders)
         compose.onRoot().captureRoboImage("build/screenshots/font-200-reminders.png")
+    }
+
+    /** Ordo month strip at 150% font scale on a 320dp phone: steps down so no month clips. */
+    @Test
+    @Config(fontScale = 1.5f, qualifiers = "w320dp-h1600dp-xxhdpi")
+    fun ordoMonthStripFitsAt150PercentOnSmallPhone() {
+        show(Page.Ordo(2026, 3))
+        listOf("JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC").forEach {
+            assertWhole(it, 320)
+        }
+    }
+
+    /** Ordo month strip at 200% font scale on a wide screen: steps down from 12 without clipping. */
+    @Test
+    @Config(fontScale = 2.0f, qualifiers = "w1024dp-h1366dp-xhdpi")
+    fun ordoMonthStripFitsAt200PercentOnWideScreen() {
+        show(Page.Ordo(2026, 3))
+        val months = listOf("JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC")
+        months.forEach { assertWhole(it, 1024) }
+        val jan = compose.onNodeWithText("JAN", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        val dec = compose.onNodeWithText("DEC", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        assertTrue("expected 200% wide month strip to wrap onto multiple rows", dec.top > jan.top)
+    }
+
+    /** Reminders' Days row starts on Sunday and keeps each 3-letter day on one line at 200% on 360dp. */
+    @Test
+    @Config(fontScale = 2.0f, qualifiers = "w360dp-h2400dp-xxhdpi")
+    fun remindersDaysStartOnSundayAndStaySingleLineAt200Percent() {
+        show(Page.Reminders)
+        val fullDays = listOf("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday")
+        val dayBounds = fullDays.map { compose.onNodeWithContentDescription(it).fetchSemanticsNode().boundsInRoot }
+        dayBounds.zipWithNext().forEach { (a, b) -> assertTrue("expected Sunday-first order", a.left < b.left) }
+        listOf("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat").forEach { assertWhole(it, 360) }
+    }
+
+    /** TimeDialog fits horizontally and vertically in landscape without clipping its actions. */
+    @Test
+    @Config(qualifiers = "w844dp-h390dp-xxhdpi")
+    fun timeDialogFitsInLandscape() {
+        show(Page.Reminders)
+        compose.onAllNodesWithText("6:45", substring = true)[0].performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Keyboard").assertIsDisplayed()
+        compose.onNodeWithText("Set").assertIsDisplayed()
+        compose.onNodeWithText("Cancel").assertIsDisplayed()
+        val d = app.resources.displayMetrics.density
+        val setBounds = compose.onNodeWithText("Set").fetchSemanticsNode().boundsInWindow
+        assertTrue("Set button clipped horizontally", setBounds.right / d <= 844f + 0.5f)
+        assertTrue("Set button clipped vertically", setBounds.bottom / d <= 390f + 0.5f)
+    }
+
+    /** TimeDialog at 200% font scale on a 320dp phone keeps title, toggle, and buttons clear. */
+    @Test
+    @Config(fontScale = 2.0f, qualifiers = "w320dp-h640dp-xxhdpi")
+    fun timeDialogFitsAt200PercentOnSmallPhone() {
+        show(Page.Reminders)
+        compose.onAllNodesWithText("9:00", substring = true)[0].performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Keyboard").performClick()
+        compose.waitForIdle()
+        val title = compose.onNode(hasText("Compline") and isHeading()).fetchSemanticsNode().boundsInWindow
+        val toggle = compose.onNodeWithText("Clock dial").fetchSemanticsNode().boundsInWindow
+        assertTrue("Compline collided with Clock dial: ${title.right} vs ${toggle.left}", title.right <= toggle.left + 1f)
+        compose.onNodeWithText("Set").assertIsDisplayed()
+        compose.onNodeWithText("Cancel").assertIsDisplayed()
+    }
+
+    /** MenuPanel sits below a 200%-font wrapped SiteHeader and fits inside a 320dp phone. */
+    @Test
+    @Config(fontScale = 2.0f, qualifiers = "w320dp-h800dp-xxhdpi")
+    fun menuPanelClearsWrappedHeaderAndFitsOnSmallPhone() {
+        show(Page.Home(lent))
+        val header = compose.onNodeWithContentDescription("Daily Office, home").fetchSemanticsNode().boundsInWindow
+        compose.onNodeWithText("MENU").performClick()
+        compose.waitForIdle()
+        val popupParams = WindowInspector.getGlobalWindowViews().last().layoutParams as WindowManager.LayoutParams
+        val ordo = compose.onNodeWithContentDescription("Ordo").fetchSemanticsNode().boundsInWindow
+        val d = app.resources.displayMetrics.density
+        val ordoScreenTop = popupParams.y + ordo.top
+        val ordoScreenLeft = popupParams.x + ordo.left
+        assertTrue("MenuPanel overlapped wrapped header: ordo top $ordoScreenTop < header bottom ${header.bottom}", ordoScreenTop >= header.bottom - 1f)
+        assertTrue("MenuPanel overflowed left edge: $ordoScreenLeft", ordoScreenLeft >= 0f)
+        val about = compose.onNodeWithContentDescription("About").fetchSemanticsNode().boundsInWindow
+        val aboutScreenRight = popupParams.x + about.right
+        assertTrue("MenuPanel overflowed right edge: ${aboutScreenRight / d} > 320", aboutScreenRight / d <= 320f + 0.5f)
+    }
+
+    /** Failure screen shows the header and routes Go to today via onHome on non-home pages. */
+    @Test
+    fun failureScreenShowsHeaderAndAvoidsDuplicateHomeOnBackstack() {
+        var homeCalls = 0
+        val opened = mutableListOf<Page>()
+        val failed = Shown(Entry(2, Page.Hour(lent, "lauds")), Content.Failed("Could not open this hour.", "Something went wrong"))
+        compose.setContent {
+            OfficeTheme(choice = ThemeChoice.NAVE) {
+                OfficeApp(
+                    shown = failed, behind = null, motion = Motion.FADE, onBack = null, today = lent, hours = hourNames(),
+                    form = "private", theme = ThemeChoice.NAVE, textSize = TextSize.DEFAULT, insets = PaddingValues(),
+                    onOpen = { opened += it }, onHome = { homeCalls++ }, onForm = {}, onTheme = {}, onTextSize = {},
+                    reminders = ReminderStore(app).load(), reminderStatus = ReminderStatus(notificationsAllowed = true, exactAllowed = true),
+                    onReminders = {}, onTurnOn = {}, onTurnOff = {}, onAllowNotifications = {}, onAllowExact = {},
+                    entries = listOf(1L, 2L),
+                )
+            }
+        }
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription("Daily Office, home").assertIsDisplayed()
+        compose.onNodeWithText("Go to today").performClick()
+        assertTrue("expected onHome() to be called instead of pushing duplicate Home", homeCalls == 1 && opened.isEmpty())
     }
 }

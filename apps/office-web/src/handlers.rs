@@ -25,11 +25,10 @@ use render_html::view::{
 
 use crate::Server;
 use crate::http::{Query, cookie, redirect, response, set};
-use crate::web_time::{load_location, local, now_in, parse_date};
+use crate::web_time::{days_in, load_location, local, now_in, parse_date, unpadded_date};
 use presentation::{
     MONTHS, REMINDER_DEFAULTS, Versicle, date_slug, day_heading, day_in_paschaltide, day_name, gilding_class, home_first_class,
-    home_shows_versicle, hour_gloss, hour_versicle, invitation, long_date, month_name, rank_class, report_url, season_str, split_alias,
-    title_case,
+    home_shows_versicle, hour_gloss, hour_versicle, invitation, long_date, month_name, rank_class, report_url, split_alias, title_case,
 };
 
 /// What a page handler reads from the request.
@@ -129,7 +128,8 @@ pub(crate) fn chant_page(headers: &HeaderMap, body: String) -> Response<Body> {
 }
 
 pub(crate) fn render_failed(e: &str) -> Response<Body> {
-    crate::http::http_error(e, StatusCode::INTERNAL_SERVER_ERROR)
+    eprintln!("render error: {e}");
+    crate::http::http_error(presentation::FAILED_MESSAGE, StatusCode::INTERNAL_SERVER_ERROR)
 }
 
 /// The page of the feast a day keeps or commemorates as `id` and `name`, or empty, with the way
@@ -222,8 +222,30 @@ pub fn build_month(days: &[Day], rails: &[Rail], engine: &Engine, moveable: &Mov
     month
 }
 
-fn invalid_date(s: &str) -> String {
-    format!("Invalid date {} — please use YYYY-MM-DD format.", data_format::quote(s))
+/// The offline notice's words (`offline_page`), which sw.js's plain fallback repeats.
+const OFFLINE_TITLE: &str = "You’re offline";
+const OFFLINE_MESSAGE: &str = "This page hasn’t been saved on this device. The hours of the next two weeks, and the pages you’ve opened lately, are here without a connection.";
+const OFFLINE_HOME: &str = "Go to today’s hours";
+
+/// What the notice says of a date in an address that names no day: an impossible day of a
+/// real month says so ("There is no February 30, 2026."); anything else says how an address
+/// writes a date, by `today`'s. (A real day written without its zeros is sent on to its
+/// address, [`unpadded_date`], and never reaches here.)
+fn invalid_date(s: &str, today: Date) -> String {
+    let parts: Vec<&str> = s.split('-').collect();
+    let number = |p: &str, len: std::ops::RangeInclusive<usize>| {
+        (len.contains(&p.len()) && p.bytes().all(|b| b.is_ascii_digit())).then(|| p.parse::<u32>().ok()).flatten()
+    };
+    if let [y, m, d] = parts[..]
+        && let (Some(year), Some(month @ 1..=12), Some(day @ 1..=99)) = (number(y, 4..=4), number(m, 1..=2), number(d, 1..=2))
+        && day > days_in(month, year as i32)
+    {
+        let name = month_name(Date::new(year as i32, month as i32, 1));
+        return format!("There is no {name} {day}, {year}.");
+    }
+    let shown: String = s.chars().take(60).collect();
+    let shown = if shown.len() < s.len() { format!("{shown}…") } else { shown };
+    format!("“{shown}” is not a date. Dates in an address are written year-month-day, like {}.", date_slug(today))
 }
 
 /// Which ordo page a URL names.
@@ -307,18 +329,56 @@ impl Server {
         date_slug(now_in(&self.user_location(req)).0)
     }
 
-    /// The styled page for a 4xx or 5xx condition.
+    /// The styled page for a 4xx or 5xx condition, titled in a reader's words: a 400 here is
+    /// always a day an address cannot name. A server's failure is logged, and the reader is told
+    /// only that something went wrong.
     pub fn error_page(&self, req: &Req, status: StatusCode, message: &str) -> Response<Body> {
+        if status.is_server_error() {
+            eprintln!("error: {}: {message}", req.path);
+            return self.notice(req, status, presentation::FAILED_TITLE, presentation::FAILED_MESSAGE);
+        }
+        let title = if status == StatusCode::BAD_REQUEST { "No such day" } else { "Page not found" };
+        self.notice(req, status, title, message)
+    }
+
+    /// The notice page: a title, a verse and a message, with the way back.
+    fn notice(&self, req: &Req, status: StatusCode, title: &str, message: &str) -> Response<Body> {
         let data = ErrorData {
             chrome: Chrome { page: "notice".into(), nav_date: self.nav_date_now(req), noindex: true, ..Chrome::default() },
-            title: status.canonical_reason().unwrap_or("").to_string(),
+            title: title.to_string(),
             message: message.to_string(),
+            home_label: String::new(),
+            report_url: if status.is_server_error() { presentation::REPORT_ISSUE_URL.into() } else { String::new() },
         };
         match self.pages.error_page(&data) {
             Ok(body) => html(status, body),
             // Preserve the response status if the error page itself cannot render.
             Err(_) => html(status, String::new()),
         }
+    }
+
+    /// The page the service worker shows for a page it has not saved while the reader has no
+    /// connection (sw.js `offlineResponse`): saved with the shell, so it wears the reader's theme
+    /// and menu. Undated, since the copy outlives the day it was saved.
+    fn offline_page(&self) -> Response<Body> {
+        let data = ErrorData {
+            chrome: Chrome { page: "notice".into(), noindex: true, ..Chrome::default() },
+            title: OFFLINE_TITLE.into(),
+            message: OFFLINE_MESSAGE.into(),
+            home_label: OFFLINE_HOME.into(),
+            report_url: String::new(),
+        };
+        match self.pages.error_page(&data) {
+            Ok(body) => html(StatusCode::OK, body),
+            Err(e) => render_failed(&e),
+        }
+    }
+
+    /// A real day in a year the Office here does not reach (`presentation::offered_years`).
+    fn beyond_the_years(&self, req: &Req) -> Response<Body> {
+        let offered = presentation::offered_years(Server::local_year());
+        let message = format!("The Office here covers the years {} to {}.", offered.start(), offered.end());
+        self.notice(req, StatusCode::NOT_FOUND, "Beyond these years", &message)
     }
 
     pub fn about(&self, req: &Req) -> Response<Body> {
@@ -399,6 +459,7 @@ impl Server {
         }
         let parts: Vec<&str> = path.split('/').collect();
         match parts.as_slice() {
+            ["offline"] => self.offline_page(),
             [hour] => self.hour(req, hour, ""),
             [hour, date] => self.hour(req, hour, date),
             _ => self.not_found_page(req),
@@ -413,11 +474,15 @@ impl Server {
         } else {
             match parse_date(ds) {
                 Some(d) => d,
-                None => return self.error_page(req, StatusCode::BAD_REQUEST, &invalid_date(ds)),
+                None => match unpadded_date(ds) {
+                    Some(d) if !crate::cache::offered_year(d.year()) => return self.beyond_the_years(req),
+                    Some(d) => return redirect(&format!("/?{}", req.query.with("date", &date_slug(d))), StatusCode::MOVED_PERMANENTLY),
+                    None => return self.error_page(req, StatusCode::BAD_REQUEST, &invalid_date(ds, now_in(&loc).0)),
+                },
             }
         };
         if !crate::cache::offered_year(date.year()) {
-            return self.not_found_page(req);
+            return self.beyond_the_years(req);
         }
         let slug = date_slug(date);
         let entry = match self.cache.get(date.year()) {
@@ -524,6 +589,7 @@ impl Server {
         let preview = view != HourView::Published;
         let matins_lessons = view == HourView::MatinsLessons;
         let preview_name = if matins_lessons { "matins/lessons" } else { hour_name };
+        let link_for = |d: &str| if preview { preview_hour_link(preview_name, d) } else { hour_link(hour_name, d) };
         let dated = !date_str.is_empty() || !req.query.get("date").is_empty();
         let loc = self.user_location(req);
         let (date, date_str) = if date_str.is_empty() {
@@ -534,25 +600,40 @@ impl Server {
             } else {
                 match parse_date(ds) {
                     Some(d) => (d, ds.to_string()),
-                    None => return self.error_page(req, StatusCode::BAD_REQUEST, &invalid_date(ds)),
+                    None => match unpadded_date(ds) {
+                        Some(d) if !crate::cache::offered_year(d.year()) => return self.beyond_the_years(req),
+                        Some(d) => {
+                            let to = format!("{}?{}", link_for(""), req.query.with("date", &date_slug(d)));
+                            return redirect(&to, StatusCode::MOVED_PERMANENTLY);
+                        }
+                        None => return self.error_page(req, StatusCode::BAD_REQUEST, &invalid_date(ds, now_in(&loc).0)),
+                    },
                 }
             }
         } else {
             match parse_date(date_str) {
                 Some(d) => (d, date_str.to_string()),
-                None => return self.error_page(req, StatusCode::BAD_REQUEST, &invalid_date(date_str)),
+                None => match unpadded_date(date_str) {
+                    Some(d) if !crate::cache::offered_year(d.year()) => return self.beyond_the_years(req),
+                    Some(d) => {
+                        let query = req.query.encoded();
+                        let query = if query.is_empty() { String::new() } else { format!("?{query}") };
+                        return redirect(&format!("{}{query}", link_for(&date_slug(d))), StatusCode::MOVED_PERMANENTLY);
+                    }
+                    None => return self.error_page(req, StatusCode::BAD_REQUEST, &invalid_date(date_str, now_in(&loc).0)),
+                },
             }
         };
         // Years beyond the ones every front offers are not built (see `YearCache::get`).
         if !crate::cache::offered_year(date.year()) {
-            return self.not_found_page(req);
+            return self.beyond_the_years(req);
         }
         let entry = match self.cache.get(date.year()) {
             Ok(e) => e,
             Err(e) => return self.error_page(req, StatusCode::INTERNAL_SERVER_ERROR, &format!("error building calendar: {e}")),
         };
         let Some(day) = entry.days.get(date.ordinal() as usize - 1) else {
-            return self.error_page(req, StatusCode::BAD_REQUEST, "That date is outside the supported range.");
+            return self.beyond_the_years(req);
         };
         let compose = |form, martyrology| {
             self.engine.compose_hour_with_options(hour_name, day, &entry.moveable, &ComposeOptions { form, martyrology }).map(|mut h| {
@@ -596,12 +677,12 @@ impl Server {
         } else {
             adjacent_hours(hour_name, &date_str, &date_slug(date.add_days(1)))
         };
-        let link_for = |d: &str| if preview { preview_hour_link(preview_name, d) } else { hour_link(hour_name, d) };
         // A report names the page the reader is on, the unlisted preview's path included.
         let preview_path = format!("preview/{preview_name}");
         let report_path = if preview { preview_path.as_str() } else { hour_name };
         let today_slug = date_slug(now_in(&loc).0);
         let offered = presentation::offered_years(Server::local_year());
+        let heading = presentation::hour_heading(&hour, day, day.vespers.first_vespers_of().is_some());
         let mut data = HourData {
             chrome: Chrome {
                 page: hour_name.into(),
@@ -674,8 +755,8 @@ impl Server {
                     };
                     feast_href(self.cache.feasts(), "", &hour.feast, date, &from)
                 },
-                feast: hour.feast.clone(),
-                season: season_str(&hour).into(),
+                feast: heading.feast,
+                season: heading.season,
             },
             end_bare: presentation::ends_bare(hour.bare, &hour.sections),
             ends_with_alleluia: presentation::ends_with_alleluia(&hour),
@@ -716,10 +797,20 @@ impl Server {
         let year = match data_format::atoi(parts[1]) {
             // Years beyond the ones every front offers are not built (see `YearCache::get`).
             Ok(y) if i32::try_from(y).is_ok_and(crate::cache::offered_year) => y as i32,
+            Ok(_) if parts.len() == 2 || month_segment(parts[2]).is_some() || loose_month(parts[2]).is_some() || parts[2] == "all" => {
+                return self.beyond_the_years(req);
+            }
             Ok(_) => return self.not_found_page(req),
             // Beneath a year that is not one, there is no page at all.
             _ if parts.len() == 3 => return self.not_found_page(req),
-            _ => return self.error_page(req, StatusCode::BAD_REQUEST, &format!("Invalid year {}.", data_format::quote(parts[1]))),
+            _ => {
+                let shown: String = parts[1].chars().take(40).collect();
+                let message = format!(
+                    "“{shown}” is not a year. The ordo’s address is {}.",
+                    calendar_year_link(now_in(&self.user_location(req)).0.year())
+                );
+                return self.notice(req, StatusCode::BAD_REQUEST, "No such year", &message);
+            }
         };
         let view = match parts.get(2) {
             None => OrdoView::Year,
@@ -870,7 +961,8 @@ impl Server {
                         .collect(),
                 })
                 .collect(),
-            days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+            // Sunday first, as every calendar in the app sets its week.
+            days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
                 .iter()
                 .map(|d| ReminderDay { name: d.to_string(), slug: d.to_lowercase() })
                 .collect(),
@@ -1117,6 +1209,9 @@ mod tests {
     fn prime_carries_the_martyrology_for_the_setting() {
         let (status, _, body) = get("/prime/2026-09-07");
         assert_eq!(status, StatusCode::OK);
+        assert!(body.contains("Martyrology for tomorrow, September\u{a0}8"), "a month keeps its day");
+        let raw = body.clone();
+        let body = body.replace('\u{a0}', " ");
         let off = body
             .find("<div data-martyrology-variant=\"off\"><p class=\"rubric\">Then the <span class=\"gloss-term\"")
             .expect("rubric variant");
@@ -1126,7 +1221,7 @@ mod tests {
             .expect("reading");
         assert!(off < on);
         assert_eq!(body.matches("data-martyrology-variant=").count(), 2, "only the Martyrology section varies");
-        assert_eq!(get("/prime/2026-09-07?preview=martyrology").2, body, "the retired preview flag is ignored");
+        assert_eq!(get("/prime/2026-09-07?preview=martyrology").2, raw, "the retired preview flag is ignored");
         // Other hours, and a Prime without the Martyrology (Good Friday), carry no choice.
         for path in ["/lauds/2026-09-07", "/prime/2026-04-10"] {
             assert!(!get(path).2.contains("data-martyrology-variant=\""), "{path}");
@@ -1180,6 +1275,138 @@ mod tests {
         assert!(eve.contains(r#"data-hour="vespers" data-eve="First Vespers of the Nativity of Our Lord""#), "{eve}");
         assert!(get("/?date=2026-11-28").2.contains(r#"data-eve="First Vespers of I Sunday of Advent""#));
         assert!(!get("/?date=2026-12-23").2.contains("data-eve=\""));
+    }
+
+    /// A notice speaks a reader's words: an impossible day is named, anything else is told how
+    /// an address writes a date, and a year beyond the Office's says which years it covers.
+    #[test]
+    fn notices_name_the_day_an_address_cannot() {
+        let today = Date::new(2026, 12, 22);
+        assert_eq!(invalid_date("2026-02-30", today), "There is no February 30, 2026.");
+        assert_eq!(invalid_date("2026-2-31", today), "There is no February 31, 2026.");
+        assert!(invalid_date("2026-2-28", today).starts_with("“2026-2-28” is not a date."));
+        assert_eq!(
+            invalid_date("garbage", today),
+            "“garbage” is not a date. Dates in an address are written year-month-day, like 2026-12-22."
+        );
+        assert!(invalid_date("2026-13-01", today).starts_with("“2026-13-01” is not a date."));
+        let (status, _, body) = get("/?date=2026-02-30");
+        assert_eq!(status, StatusCode::BAD_REQUEST);
+        assert!(body.contains("<h1>No such day</h1>") && !body.contains("Bad Request"), "{body}");
+        let (status, _, body) = get("/lauds/1900-01-01");
+        assert_eq!(status, StatusCode::NOT_FOUND);
+        assert!(body.contains("<h1>Beyond these years</h1>") && body.contains("The Office here covers the years"), "{body}");
+        assert!(get("/calendar/3000").2.contains("Beyond these years"));
+        assert!(get("/calendar/abc").2.contains("“abc” is not a year. The ordo’s address is &#x2f;calendar&#x2f;"));
+        // A real day written without its zeros is sent on to its address, the rest of the query kept.
+        for (from, to) in [
+            ("/?date=2026-1-5", "/?date=2026-01-05"),
+            ("/?date=2026-2-28&form=priest", "/?date=2026-02-28&form=priest"),
+            ("/lauds/2026-12-1", "/lauds/2026-12-01"),
+            ("/lauds/2026-1-5/", "/lauds/2026-01-05"),
+            ("/vespers/2026-2-5?form=priest", "/vespers/2026-02-05?form=priest"),
+            ("/lauds?date=2026-02-5", "/lauds?date=2026-02-05"),
+            // Encoded leading slashes must never produce protocol-relative external redirects.
+            ("/%2Flauds?date=2026-1-5", "/lauds?date=2026-01-05"),
+            ("/%2Flauds/2026-1-5", "/lauds/2026-01-05"),
+        ] {
+            let (status, headers, _) = get(from);
+            assert_eq!((status, headers[header::LOCATION].to_str().unwrap()), (StatusCode::MOVED_PERMANENTLY, to), "{from}");
+        }
+        assert_eq!(get("/lauds/2026-2-30").0, StatusCode::BAD_REQUEST);
+        // Unpadded dates outside the offered years return 404 directly, never a 301 to a 404.
+        for path in ["/?date=1900-1-5", "/lauds/1900-1-5", "/lauds?date=1900-1-5", "/calendar/1900/9"] {
+            let (status, headers, body) = get(path);
+            assert_eq!(status, StatusCode::NOT_FOUND, "{path}");
+            assert!(!headers.contains_key(header::LOCATION), "{path}");
+            assert!(body.contains("Beyond these years"), "{path}");
+        }
+    }
+
+    /// Server-side 500 error notices hide internal engine errors and offer a link to report a problem.
+    #[test]
+    fn server_error_notice_hides_details_and_links_report_problem() {
+        let headers = HeaderMap::new();
+        let query = crate::http::Query::parse("");
+        let req = Req { method: &Method::GET, path: "/lauds", query: &query, headers: &headers, site: "" };
+        let resp = test_server().error_page(&req, StatusCode::INTERNAL_SERVER_ERROR, "secret engine failure");
+        assert_eq!(resp.status(), StatusCode::INTERNAL_SERVER_ERROR);
+        let runtime = tokio::runtime::Builder::new_current_thread().build().unwrap();
+        let bytes = runtime.block_on(axum::body::to_bytes(resp.into_body(), usize::MAX)).unwrap();
+        let body = String::from_utf8(bytes.to_vec()).unwrap();
+        assert!(body.contains(presentation::FAILED_TITLE));
+        assert!(body.contains(presentation::FAILED_MESSAGE));
+        assert!(!body.contains("secret engine failure"));
+        assert!(body.contains("Report a problem"));
+        assert!(body.replace("&#x2f;", "/").contains(presentation::REPORT_ISSUE_URL));
+        // render_failed also hides raw template errors.
+        let rf = render_failed("raw minijinja error");
+        assert_eq!(rf.status(), StatusCode::INTERNAL_SERVER_ERROR);
+        let rf_bytes = runtime.block_on(axum::body::to_bytes(rf.into_body(), usize::MAX)).unwrap();
+        let rf_body = String::from_utf8(rf_bytes.to_vec()).unwrap();
+        assert!(!rf_body.contains("raw minijinja error"));
+        assert!(rf_body.contains(presentation::FAILED_MESSAGE));
+    }
+
+    /// An hour's header says why today's date stands over the morrow's feast: at First Vespers
+    /// Vespers says "First Vespers" and Compline says "Eve", both glossed; Holy Saturday keeps its
+    /// own season; a feria names its day as home does.
+    #[test]
+    fn the_hour_header_names_first_vespers_and_the_feria() {
+        let meta = |path: &str| {
+            let body = get(path).2;
+            let start = body.find(r#"<p class="hour-meta">"#).expect(path);
+            let end = start + body[start..].find("</p>").unwrap();
+            body[start..end].to_string()
+        };
+        let eve = meta("/vespers/2026-12-24");
+        assert!(eve.contains(r#"data-gloss-title="First Vespers""#) && eve.contains(">First Vespers</span>"), "{eve}");
+        assert!(!eve.contains("Christmastide"), "{eve}");
+        assert!(meta("/vespers/2027-03-20").contains(">First Vespers</span>"));
+        // Compline on that evening follows First Vespers of tomorrow and says "Eve".
+        for path in ["/compline/2026-12-24", "/compline/2026-12-19"] {
+            let night = meta(path);
+            assert!(night.contains(r#"data-gloss-title="Eve""#) && night.contains(">Eve</span>"), "{night}");
+            assert!(
+                !night.contains(">First Vespers</span>")
+                    && !night.contains(r#"data-gloss-title="First Vespers""#)
+                    && !night.contains("Christmastide")
+                    && !night.contains(">Advent<"),
+                "{night}"
+            );
+        }
+        // Holy Saturday is excluded from both First Vespers and Eve.
+        for path in ["/vespers/2026-04-11", "/compline/2026-04-11"] {
+            let sat = meta(path);
+            assert!(!sat.contains("First Vespers") && !sat.contains(">Eve</span>"), "{path}: {sat}");
+            assert!(sat.contains("Eastertide"), "{path}: {sat}");
+        }
+        for path in ["/compline/2026-12-23", "/vespers/2026-12-25", "/compline/2026-12-25", "/lauds/2026-12-24"] {
+            let m = meta(path);
+            assert!(!m.contains("First Vespers") && !m.contains(">Eve</span>"), "{path}");
+        }
+        assert!(meta("/sext/2026-12-22").contains("Tuesday after Advent IV"));
+    }
+
+    /// The service worker's plain fallback says what the server's offline notice says.
+    #[test]
+    fn the_service_workers_offline_words_are_the_servers() {
+        let sw = String::from_utf8(crate::pwa::file("static/sw.js").unwrap().to_vec()).unwrap();
+        // Its strings joined as the script joins them.
+        let joined = sw.replace("\" +\n    \"", "");
+        for words in [OFFLINE_TITLE, OFFLINE_MESSAGE, OFFLINE_HOME] {
+            assert!(joined.contains(words), "sw.js does not say {words:?}");
+        }
+    }
+
+    /// Compline's opening reading is headed "Short Lesson", as the Monastic Diurnal heads it
+    /// (p. 147), glossed; its later chapter keeps "Chapter".
+    #[test]
+    fn compline_heads_its_short_lesson() {
+        let body = get("/compline/2026-12-22").2;
+        let lesson = body.find(r#"data-gloss-title="Short Lesson""#).expect("the Short Lesson's heading");
+        let chapter = body.find(r#"data-gloss-title="Chapter""#).expect("the later Chapter's heading");
+        assert!(lesson < chapter);
     }
 
     /// 1 January is the Nativity's eighth day (#833; the 2026 ordo's "(Octave Day of the
@@ -1362,8 +1589,8 @@ mod tests {
         let unruled = |page: String| page.replace(r#" rel="nofollow""#, "");
         let body = unruled(body);
         for want in [
-            r#"href="/calendar/2026/08"><span class="continuation-label">Previous month</span><span class="sr-only">: </span><span><span aria-hidden="true">&larr; </span>August</span>"#,
-            r#"href="/calendar/2026/10"><span class="continuation-label">Next month</span><span class="sr-only">: </span><span>October<span aria-hidden="true"> &rarr;</span></span>"#,
+            r#"href="/calendar/2026/08"><span class="continuation-label" aria-hidden="true">Previous month</span><span aria-hidden="true">&larr;&nbsp;August</span><span class="sr-only">Previous month: August</span>"#,
+            r#"href="/calendar/2026/10"><span class="continuation-label" aria-hidden="true">Next month</span><span aria-hidden="true">October&nbsp;&rarr;</span><span class="sr-only">Next month: October</span>"#,
             r#"<a class="day-hours-link" href="/calendar/2026">2026 Ordo</a>"#,
         ] {
             assert!(body.contains(want), "month continuation missing {want:?}");
@@ -1371,10 +1598,10 @@ mod tests {
         // Neighbours across the year name their year.
         assert!(
             unruled(ordo("/calendar/2026/12"))
-                .contains(r#"href="/calendar/2027/01"><span class="continuation-label">Next month</span><span class="sr-only">: </span><span>January 2027<span aria-hidden="true"> &rarr;</span></span>"#)
+                .contains(r#"href="/calendar/2027/01"><span class="continuation-label" aria-hidden="true">Next month</span><span aria-hidden="true">January 2027&nbsp;&rarr;</span><span class="sr-only">Next month: January 2027</span>"#)
         );
         assert!(unruled(ordo("/calendar/2026/01")).contains(
-            r#"href="/calendar/2025/12"><span class="continuation-label">Previous month</span><span class="sr-only">: </span><span><span aria-hidden="true">&larr; </span>December 2025</span>"#
+            r#"href="/calendar/2025/12"><span class="continuation-label" aria-hidden="true">Previous month</span><span aria-hidden="true">&larr;&nbsp;December 2025</span><span class="sr-only">Previous month: December 2025</span>"#
         ));
         // The ordo runs over the years every front offers, and stops at their ends.
         let years = presentation::offered_years(Server::local_year());
@@ -1391,7 +1618,8 @@ mod tests {
     /// parish office, never the day itself.
     #[test]
     fn ordo_brackets_monastic_observances_under_the_day() {
-        let body = ordo("/calendar/2026/07");
+        // Names keep their short words with no-break spaces; read them as plain spaces here.
+        let body = ordo("/calendar/2026/07").replace('\u{a0}', " ");
         let row = |slug: &str| body.split(&format!(r#"id="d-{slug}""#)).nth(1).and_then(|r| r.split("</tr>").next()).unwrap().to_string();
         let benedict = row("2026-07-11");
         assert!(benedict.contains("Saturday Office of the B.V.M."), "{benedict}");
@@ -1463,7 +1691,7 @@ mod tests {
     #[test]
     fn ordo_whole_year_keeps_every_day_and_jumps_within_itself() {
         let body = ordo("/calendar/2026/all");
-        assert!(body.contains("<title>Ordo 2026 — Whole year — Daily Office</title>"));
+        assert!(body.contains("<title>2026 Ordo — Whole year — Daily Office</title>"));
         assert_eq!(body.matches(r#"<tr class="day "#).count(), 365);
         assert!(body.contains(r##"<a href="#january" aria-label="January""##));
         assert!(body.contains(r#"<section class="month" id="december">"#));

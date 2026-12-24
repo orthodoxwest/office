@@ -355,7 +355,7 @@ test("a day's commemorations open its office details, each named once", async ({
   await openDatedPage(page, "/calendar/2026/04");
   const leo = page.locator("#d-2026-04-11 .day-office-digest .day-office-hour").first();
   await expect(leo.locator("dt")).toHaveText("Day");
-  await expect(leo.locator(".day-office-comm")).toHaveText(/^Com\. St Leo the Great/);
+  await expect(leo.locator(".day-office-comm")).toHaveText(/^Com\. St\sLeo the\sGreat/);
   await openDatedPage(page, "/calendar/2026/01");
   const digest = page.locator("#d-2026-01-18 .day-office-digest");
   await expect(digest.locator("dt", { hasText: /^Day$/ })).toHaveCount(0);

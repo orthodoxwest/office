@@ -150,7 +150,10 @@ test("the rhythm reaches into a prayer form's part and the Martyrology", async (
       label: (() => {
         const after = [...document.querySelectorAll(".session-prayers")].pop();
         const box = after.querySelector("summary").getBoundingClientRect();
-        const before = after.previousElementSibling.getBoundingClientRect();
+        // Past the section's heading for screen readers, which takes no room.
+        let previous = after.previousElementSibling;
+        if (previous.matches(".sr-only")) previous = previous.previousElementSibling;
+        const before = previous.getBoundingClientRect();
         return (box.top - before.bottom) / line;
       })(),
       under: (() => {
@@ -284,7 +287,10 @@ test("home hour directory fits thumb targets across phone widths and text sizes"
 
       const geometry = await page.evaluate(() => ({
         overflows: document.documentElement.scrollWidth > window.innerWidth + 1,
-        targetHeights: Array.from(document.querySelectorAll(".home-hour-link")).map(
+        // Matins, not yet published, is a line of words and no target: on a
+        // crowded day (a browsed date's notice with a commemoration or a fast) it
+        // closes to one line.
+        targetHeights: Array.from(document.querySelectorAll("a.home-hour-link")).map(
           (link) => link.getBoundingClientRect().height,
         ),
         directoryFrame: (() => {
@@ -839,14 +845,18 @@ test("the end cross follows the farewell and return of Alleluia", async ({ page 
   }
 });
 
-test("only an Alleluia cross prints in exact colour, without its gold leaf", async ({ page }) => {
+test("the end cross prints in exact colour, without its gold leaf, Alleluia or not", async ({ page }) => {
   await page.emulateMedia({ media: "print" });
   const cross = page.locator(".hour-end-mark");
-  await page.goto("/vespers/2026-01-17");
-  await expect(cross).toHaveCSS("print-color-adjust", "economy");
-  await page.goto("/vespers/2026-02-07");
-  await expect(cross).toHaveCSS("print-color-adjust", "exact");
-  expect(await cross.evaluate((el) => getComputedStyle(el, "::after").content)).toBe("none");
+  for (const path of ["/vespers/2026-01-17", "/vespers/2026-02-07"]) {
+    await page.goto(path);
+    await expect(cross, path).toHaveCSS("print-color-adjust", "exact");
+    expect(await cross.evaluate((el) => getComputedStyle(el, "::after").content), path).toBe("none");
+  }
+  // The headpiece's sun prints too, and the way on does not.
+  await page.goto("/lauds/2026-02-07");
+  await expect(page.locator(".hour-header .ornament-headpiece")).toHaveCSS("print-color-adjust", "exact");
+  await expect(page.locator(".hour-continuation")).toBeHidden();
 });
 
 test("two gilt points flank the end cross in Nave and Apse", async ({ page }, testInfo) => {
@@ -1238,7 +1248,7 @@ test("a place hidden by another prayer form or the Martyrology opens where the w
     if (!localStorage.getItem("office-martyrology")) localStorage.setItem("office-martyrology", "on");
   });
   const hour = "/prime/2026-10-29";
-  const LINES = ".office-hour .elements :is(p, h2, h3, h4, summary, .chant-score)";
+  const LINES = ".office-hour .elements :is(p, h2:not(.sr-only), h3, h4, summary, .chant-score)";
   const said = (l) => l.textContent.replace(/\s+/g, " ").trim().slice(0, 60);
   // Kept at `pick`'s line, the page lost, and `change` made elsewhere meanwhile: the first line
   // below the hairline when the hour opens again.
@@ -1510,9 +1520,11 @@ test("in the wide niche, the current Day hour's gloss shares every other hour's 
 test("the wide niche scales by one computed zoom, never under its least", async ({ page }) => {
   // One formula, not a table of steps: the height left under the chrome over
   // the niche's own, capped by a share of the width; 0.96 at least on its
-  // side (0.9 upright) so a gloss never falls under 12px.
+  // side (0.9 upright), eased down where a laptop's window is too short for
+  // the hours at that (1024x700: the hours' 44.125rem in the height under
+  // the header, less a rem).
   const zooms = [];
-  for (const [width, height, least] of [[1024, 700, 0.96], [1280, 800, 0.96], [1440, 900, 0.96], [1920, 1200, 0.96], [768, 900, 0.9], [820, 1180, 0.9]]) {
+  for (const [width, height, least] of [[1024, 700, 0.85], [1280, 800, 0.96], [1440, 900, 0.96], [1920, 1200, 0.96], [768, 900, 0.9], [820, 1180, 0.9]]) {
     await page.setViewportSize({ width, height });
     await openDatedPage(page, `/?date=${testDate}`);
     const { zoom } = await nicheOnGlass(page);
@@ -1528,6 +1540,28 @@ test("the wide niche scales by one computed zoom, never under its least", async 
   await openDatedPage(page, `/?date=${testDate}`);
   expect((await nicheOnGlass(page)).zoom).toBeGreaterThanOrEqual(taller);
   expect(new Set(zooms.map((z) => z.toFixed(2))).size).toBeGreaterThan(2);
+});
+
+test("a laptop's browser window keeps every hour above the fold on the heaviest day", async ({ page }) => {
+  // The niche's least eases down where 0.96 would leave the evening hours and
+  // Matins under the fold: 1366x768 and 1280x800 screens less a browser's
+  // chrome. Every gloss keeps 12px on the glass.
+  for (const [width, height] of [[1366, 657], [1280, 690], [1024, 600]]) {
+    await page.setViewportSize({ width, height });
+    await openDatedPage(page, "/?date=2026-05-26");
+    const { hours, gloss } = await page.evaluate(() => ({
+      hours: document.querySelector(".home-hour-links").getBoundingClientRect().bottom,
+      // Each gloss's size on the glass: its font times every zoom it is drawn
+      // under, its own included (the niche's, and its stand back to 12px).
+      gloss: Math.min(...Array.from(document.querySelectorAll(".home-hour-link-note"), (note) => {
+        let zoom = 1;
+        for (let el = note; el; el = el.parentElement) zoom *= parseFloat(getComputedStyle(el).zoom) || 1;
+        return parseFloat(getComputedStyle(note).fontSize) * zoom;
+      })),
+    }));
+    expect(hours, `${width}x${height}`).toBeLessThanOrEqual(height);
+    expect(gloss, `${width}x${height}`).toBeGreaterThanOrEqual(11.95);
+  }
 });
 
 test("the wide niche sets the hours one to a line where its heaviest day fits them, a glossed table below", async ({ page }) => {
@@ -1668,6 +1702,8 @@ test("home's day stands clear of the lining's hairline, up the head as at its si
         const words = document.createTreeWalker(document.querySelector(".home-day-head"), NodeFilter.SHOW_TEXT);
         for (let node = words.nextNode(); node; node = words.nextNode()) {
           if (!node.textContent.trim() || !node.parentElement.checkVisibility()) continue;
+          // The screen reader's copy of the date is clipped to nothing.
+          if (node.parentElement.closest(".sr-only")) continue;
           const range = document.createRange();
           range.selectNodeContents(node);
           for (const line of range.getClientRects()) {

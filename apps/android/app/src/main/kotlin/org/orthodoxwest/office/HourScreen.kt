@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.Build
 import android.view.RoundedCorner
 import android.view.View
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
 import androidx.annotation.RequiresApi
 import androidx.compose.animation.core.Animatable
@@ -41,6 +42,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.listSaver
@@ -54,6 +56,13 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -78,8 +87,10 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.first
 import java.time.LocalDate
 import java.util.WeakHashMap
@@ -103,6 +114,13 @@ import org.orthodoxwest.office.core.seasonGloss
 /** How many hours hold each window awake. */
 private val hoursAwake = WeakHashMap<View, Int>()
 
+/**
+ * How long the screen stays on with the closing cross wholly in view, from when it came into view
+ * or the last scroll if later, and after the last scroll anywhere (app.js's WAKE_END_MS, WAKE_IDLE_MS).
+ */
+private const val WAKE_END_MS = 180_000L
+private const val WAKE_IDLE_MS = 600_000L
+
 /** An hour, as the web's hour page: colour band, header, title, controls, the office, its epilogue. */
 @Composable
 fun HourScreen(
@@ -121,18 +139,6 @@ fun HourScreen(
     onAbout: () -> Unit = {},
 ) {
     val p = LocalPalette.current
-    // Like the web's wake lock: the screen stays on while an hour is open.
-    val host = LocalView.current
-    // Counted, as one hour can still be leaving while the next comes in.
-    DisposableEffect(host) {
-        hoursAwake[host] = (hoursAwake[host] ?: 0) + 1
-        host.keepScreenOn = true
-        onDispose {
-            val left = (hoursAwake[host] ?: 1) - 1
-            hoursAwake[host] = left
-            if (left == 0) host.keepScreenOn = false
-        }
-    }
     val context = LocalContext.current
     // Saved with the scroll position: an opened section moves everything below it.
     val sections = remember(view) { hourSections(view) }
@@ -173,6 +179,55 @@ fun HourScreen(
         )
     }
     val listState = rememberSaveable(view.hour, view.dateLabel, saver = ribbon) { LazyListState() }
+    // Like the web's wake lock: the screen stays on while an hour is open, and sleeps once the
+    // reader is done: three minutes after the closing cross came wholly into view (or the last
+    // scroll/interaction, if later) while it stays there, a phone set down on Compline's end at
+    // night; or ten minutes after the last activity anywhere. Any scroll, tap or key counts,
+    // TalkBack's too, and so do a return to the app, a section opened and a form chosen (a new
+    // `rows` or `view`). Pausing (e.g. split-screen multi-window) releases it until resumed.
+    val host = LocalView.current
+    // The cross under the last Amen: its place in the epilogue, for the wake rule and its leaf.
+    val crossAt = with(LocalDensity.current) { EndCrossTop.roundToPx() to EndCrossSize.roundToPx() }
+    var resumed by remember { mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
+    var awake by remember(view.hour, view.dateLabel) { mutableStateOf(resumed) }
+    var returns by remember { mutableIntStateOf(0) }
+    var interaction by remember { mutableIntStateOf(0) }
+    LifecycleResumeEffect(Unit) {
+        resumed = true
+        returns++
+        onPauseOrDispose {
+            resumed = false
+            awake = false
+        }
+    }
+    LaunchedEffect(resumed, returns, interaction, listState, rows, view, crossAt) {
+        if (!resumed) {
+            awake = false
+            return@LaunchedEffect
+        }
+        snapshotFlow {
+            Triple(
+                listState.firstVisibleItemIndex,
+                listState.firstVisibleItemScrollOffset,
+                endCrossShown(listState.layoutInfo, "epilogue", crossAt.first, crossAt.second),
+            )
+        }.collectLatest { (_, _, endShown) ->
+            awake = true
+            delay(if (endShown) WAKE_END_MS else WAKE_IDLE_MS)
+            awake = false
+        }
+    }
+    // Counted, as one hour can still be leaving while the next comes in.
+    DisposableEffect(host, awake) {
+        if (!awake) return@DisposableEffect onDispose {}
+        hoursAwake[host] = (hoursAwake[host] ?: 0) + 1
+        host.keepScreenOn = true
+        onDispose {
+            val left = (hoursAwake[host] ?: 1) - 1
+            hoursAwake[host] = left
+            if (left == 0) host.keepScreenOn = false
+        }
+    }
     LaunchedEffect(listState) { stroke.follow(listState) }
     // The new composition has arrived (including a choice made in HourTitle). Before the
     // next measure the visible items still name the old rows, even if their indices moved.
@@ -203,7 +258,6 @@ fun HourScreen(
     PrayedWatch(date, view.hour, listState, rows.spans, rows.total, end = "epilogue", state = progress)
     // The cross under the last Amen takes its gold once the hour is marked and the cross stands
     // wholly on the screen; an hour ending bare (the core's `endBare`) takes none.
-    val crossAt = with(LocalDensity.current) { EndCrossTop.roundToPx() to EndCrossSize.roundToPx() }
     val leaf = rememberEndLeaf(
         date, view.hour, listState,
         bare = view.endBare,
@@ -216,7 +270,22 @@ fun HourScreen(
     // Souls) sets its capitals in the same muted ink, as the web's `section-bare`.
     val bareGilding = gilding.copy(cap = p.muted)
     CompositionLocalProvider(LocalOrnament provides if (view.bare) bareGilding else gilding) {
-    BoxWithConstraints(Modifier.fillMaxSize()) {
+    BoxWithConstraints(
+        Modifier
+            .fillMaxSize()
+            .pointerInput(Unit) {
+                awaitPointerEventScope {
+                    while (true) {
+                        val event = awaitPointerEvent(PointerEventPass.Initial)
+                        if (event.type == PointerEventType.Press) interaction++
+                    }
+                }
+            }
+            .onPreviewKeyEvent {
+                if (it.type == KeyEventType.KeyDown) interaction++
+                false
+            },
+    ) {
         // A first-class day's frame takes a little of a phone's measure (the web's 12px side
         // columns under 920px); where the lines stand outside the measure, the text keeps it.
         val inset = if (view.firstClass && maxWidth < FrameClear) FrameInset else 0.dp
@@ -236,8 +305,14 @@ fun HourScreen(
             contentPadding = PaddingValues(top = insets.calculateTopPadding(), bottom = insets.calculateBottomPadding()),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            item(key = "band") { Box(Modifier.fillMaxWidth().height(3.dp).background(bandColor(view.color, p))) }
-            item(key = "chrome") { chrome() }
+            // The day's colour band lies across the header's top, as the web's fixed `.color-band`
+            // does at the page's top, rather than above it; it scrolls away with the header.
+            item(key = "chrome") {
+                Box {
+                    chrome()
+                    Box(Modifier.fillMaxWidth().height(3.dp).background(bandColor(view.color, p)))
+                }
+            }
             item(key = "title") { Box(Modifier.padding(horizontal = inset)) { HourTitle(view, date, today, form, onDate, onForm, onFeast, onAbout) } }
             // Each block's space depends on the one before it, across sections.
             var prev: BlockView? = null
@@ -285,7 +360,8 @@ fun HourScreen(
                         afterClosed -> minOf(block.space.of(line), Space.GROUP.of(line))
                         // An open section's label holds the space below itself.
                         afterOpen -> 0.dp
-                        else -> (if (heading) Space.BIND else Space.NONE).of(line)
+                        // The hour's first block stands at the top of the office, under the title's gap.
+                        else -> 0.dp
                     }
                     // A small painted cross before each of the office's parts after the first, as the
                     // web's `.elements > .section-heading`: a section's heading, or a heading standing
@@ -358,7 +434,7 @@ private fun Modifier.firstClassFrame(on: Boolean, state: LazyListState, lining: 
         val top = when {
             title != null -> y(title)
             // The title has scrolled past: the frame runs in from the top of the screen.
-            items.first().key.let { it != "band" && it != "chrome" } -> 0f
+            items.first().key != "chrome" -> 0f
             else -> return@drawBehind
         }
         val epilogue = items.firstOrNull { it.key == "epilogue" }
@@ -384,8 +460,8 @@ private val FrameInset = 12.dp
 /** The width from which a first-class frame stands clear of the measure: room for 40dp outside the text each side. */
 private val FrameClear = Measure + 80.dp
 
-/** The items above the office: the colour band, the header and the title. */
-private const val BEFORE_OFFICE = 3
+/** The items above the office: the header (the colour band across its top) and the title. */
+private const val BEFORE_OFFICE = 2
 
 /**
  * The gold hairline across the top, as the web's `.hour-scroll-progress`: how far through the
@@ -496,6 +572,13 @@ private fun HourTitle(
     var picking by remember { mutableStateOf(false) }
     var choosing by remember { mutableStateOf(false) }
     var reading by remember { mutableStateOf(false) }
+    // Back first folds an open date picker, Prayer form or How to read, as home's Back closes its
+    // calendar; only then does it leave the hour.
+    BackHandler(enabled = LocalPageFront.current && (picking || choosing || reading)) {
+        picking = false
+        choosing = false
+        reading = false
+    }
     // What a screen reader hears when the form changes (the web's `#leader-status`).
     var status by remember { mutableStateOf("") }
     // Once said, the words are taken down, so a later swipe does not find them lingering.
@@ -521,9 +604,10 @@ private fun HourTitle(
                 DoubleRule(gap = if (signless) 0.dp else 40.dp, color = p.lining, heavy = true, welcome = if (signless) null else welcome)
                 if (!signless) Box(Modifier.wrapContentHeight(unbounded = true)) { HourSign(view.hour) }
             }
+            val titlePad = if (LocalDensity.current.fontScale >= 1.5f && LocalConfiguration.current.screenWidthDp < 400) 6.dp else 20.8.dp
             Text(
                 view.title.uppercase(),
-                Modifier.padding(horizontal = 20.8.dp).semantics { heading(); contentDescription = view.title },
+                Modifier.padding(horizontal = titlePad).semantics { heading(); contentDescription = view.title },
                 style = Type.hourTitle.copy(color = p.text),
             )
             DoubleRule(lozenge = railColor(view.color, p), color = p.lining)
@@ -536,23 +620,31 @@ private fun HourTitle(
         // the accent while the picker is open, and a screen reader hears a button that changes
         // the date. The season and the day's name are read after it, as the web reads them.
         Column(Modifier.padding(top = 2.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            // Each part whole; at the reader's largest sizes the season goes under the date.
+            // Each part whole; at the reader's largest sizes the season goes under the date, and
+            // the dot between them is dropped rather than left at a line's end.
             val parts = listOf(view.dateLabel, view.seasonLabel).filter { it.isNotEmpty() }
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(3.6.dp, Alignment.CenterHorizontally)) {
+            MetaLine {
                 parts.forEachIndexed { j, part ->
-                    val text = if (j < parts.lastIndex) "$part\u00A0·" else part
-                    if (part == view.dateLabel && j == 0) {
-                        Text(
-                            text,
-                            Modifier.tap(label = part, action = "change date") { picking = !picking; choosing = false; reading = false }.disclosed(picking),
-                            style = Type.meta.copy(color = if (picking) p.accent else p.muted, textAlign = TextAlign.Center),
-                        )
-                    } else {
-                        val sg = seasonGloss(part)
-                        if (sg != null) {
-                            GlossMark(sg, part, reaches = false) { Text(text, style = Type.meta.copy(color = p.muted, textAlign = TextAlign.Center)) }
+                    if (j > 0) Text("\u00A0·", Modifier.clearAndSetSemantics {}, style = Type.meta.copy(color = p.muted))
+                    // One box to a part, as MetaLine lays out three children (a gloss's note is a sibling node).
+                    Box {
+                        if (part == view.dateLabel && j == 0) {
+                            Text(
+                                unbroken(part),
+                                Modifier
+                                    .heightIn(min = 44.dp)
+                                    .tap(label = part, action = "change date") { picking = !picking; choosing = false; reading = false }
+                                    .disclosed(picking)
+                                    .wrapContentHeight(Alignment.CenterVertically),
+                                style = Type.meta.copy(color = if (picking) p.accent else p.muted, textAlign = TextAlign.Center),
+                            )
                         } else {
-                            Text(text, Modifier.semantics { contentDescription = part }, style = Type.meta.copy(color = p.muted, textAlign = TextAlign.Center))
+                            val sg = seasonGloss(part)
+                            if (sg != null) {
+                                GlossMark(sg, part, reaches = false) { Text(part, style = Type.meta.copy(color = p.muted, textAlign = TextAlign.Center)) }
+                            } else {
+                                Text(part, Modifier.semantics { contentDescription = part }, style = Type.meta.copy(color = p.muted, textAlign = TextAlign.Center))
+                            }
                         }
                     }
                 }
@@ -584,11 +676,12 @@ private fun HourTitle(
             Modifier.padding(top = 4.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
         ) {
-            Disclosure("Prayer form:", choosing, { choosing = !choosing; picking = false; reading = false }, value = PRAYER_FORMS.first { it.first == form }.second, style = Type.smallCapsControl, upper = false)
-            Disclosure(key.label, reading, { reading = !reading; choosing = false; picking = false }, style = Type.smallCapsControl, upper = false)
+            Disclosure("Prayer form:", choosing, { choosing = !choosing; picking = false; reading = false }, value = PRAYER_FORMS.first { it.first == form }.second, style = Type.smallCapsControl.copy(textAlign = TextAlign.Center), upper = false)
+            Disclosure(key.label, reading, { reading = !reading; choosing = false; picking = false }, style = Type.smallCapsControl.copy(textAlign = TextAlign.Center), upper = false)
         }
-        // Previous · Today · Next keep to the edges up to 540dp, and gather in the middle above it.
-        Unfold(picking) { DatePicker(date, today, centred = LocalConfiguration.current.screenWidthDp > 540) { picking = false; onDate(it) } }
+        // Previous · Next keep to the edges up to 540dp, and gather in the middle above it; the header's
+        // Go to today stands above, so the picker does not offer Today again.
+        Unfold(picking) { DatePicker(date, today, centred = LocalConfiguration.current.screenWidthDp > 540, offersToday = false) { picking = false; onDate(it) } }
         Unfold(choosing) {
             FormChooser(form) {
                 choosing = false
@@ -599,6 +692,47 @@ private fun HourTitle(
         Unfold(reading) { ReadingKeyPanel(key) { reading = false; onAbout() } }
         Spacer(Modifier.fillMaxWidth().height(7.2.dp).semantics { liveRegion = LiveRegionMode.Polite; if (status.isNotEmpty()) contentDescription = status })
         Hairline(p.lining.copy(alpha = 0.3f))
+        // The office stands clear of the rule, as the web's: the header's 0.6rem margin and the
+        // page grid's 1.25rem gap before `.elements`.
+        Spacer(Modifier.height(29.6.dp))
+    }
+}
+
+/**
+ * The hour's date line: its parts (the date, then a dot and the season) on one centred line when
+ * they fit, the dot tied to the date by a no-break space and a word space after it; else each part
+ * centred on its own line, without the dot, which would be stranded at a line's end (the web's
+ * `.hour-meta-line`).
+ */
+@Composable
+private fun MetaLine(content: @Composable () -> Unit) {
+    val gap = 3.6.dp
+    val stackGap = 4.dp
+    Layout(content) { items, constraints ->
+        val loose = constraints.copy(minWidth = 0, minHeight = 0)
+        val placeables = items.map { it.measure(loose) }
+        if (placeables.size < 3) {
+            val only = placeables.firstOrNull()
+            return@Layout layout(only?.width ?: 0, only?.height ?: 0) { only?.place(0, 0) }
+        }
+        val (first, dot, second) = placeables
+        val space = gap.roundToPx()
+        val together = first.width + dot.width + space + second.width
+        if (together <= constraints.maxWidth) {
+            val height = maxOf(first.height, dot.height, second.height)
+            layout(together, height) {
+                first.place(0, (height - first.height) / 2)
+                dot.place(first.width, (height - dot.height) / 2)
+                second.place(first.width + dot.width + space, (height - second.height) / 2)
+            }
+        } else {
+            val width = minOf(maxOf(first.width, second.width), constraints.maxWidth)
+            val verticalGap = stackGap.roundToPx()
+            layout(width, first.height + verticalGap + second.height) {
+                first.place((width - first.width) / 2, 0)
+                second.place((width - second.width) / 2, first.height + verticalGap)
+            }
+        }
     }
 }
 
@@ -606,6 +740,7 @@ private fun HourTitle(
 @Composable
 private fun ReadingKeyPanel(key: ReadingKeyView, onAbout: () -> Unit) {
     val p = LocalPalette.current
+    val stacked = LocalDensity.current.fontScale > 1.3f
     Column(Modifier.padding(top = 10.dp, bottom = 8.dp).widthIn(max = 384.dp).fillMaxWidth()) {
         Text(
             key.title.uppercase(),
@@ -615,16 +750,11 @@ private fun ReadingKeyPanel(key: ReadingKeyView, onAbout: () -> Unit) {
         Hairline(p.border)
         key.items.forEachIndexed { i, item ->
             if (i > 0) Hairline(p.surfaceEdge)
-            Row(
-                Modifier.fillMaxWidth().padding(vertical = 8.3.dp, horizontal = 3.2.dp)
-                    .clearAndSetSemantics { contentDescription = "${item.spoken}: ${item.text}" },
-                verticalAlignment = Alignment.Top,
-            ) {
-                val markMod = Modifier.width(82.dp).padding(end = 12.dp)
+            val mark: @Composable (Modifier) -> Unit = { markMod ->
                 when (item.style) {
-                    "rubric" -> Text(item.mark, markMod, style = Type.small.copy(fontSize = 14.1.sp, lineHeight = 20.4.sp, color = p.rubric, fontStyle = FontStyle.Italic), softWrap = false)
-                    "titulus" -> Text(item.mark, markMod, style = Type.small.copy(fontSize = 14.1.sp, lineHeight = 20.4.sp, color = p.titulus, fontFeatureSettings = ALL_SMALL_CAPS, letterSpacing = 1.1.sp), softWrap = false)
-                    "unsaid" -> Text(item.mark, markMod, style = Type.small.copy(fontSize = 14.1.sp, lineHeight = 20.4.sp, color = p.unsaid), softWrap = false)
+                    "rubric" -> Text(item.mark, markMod, style = Type.small.copy(fontSize = 14.1.sp, lineHeight = 20.4.sp, color = p.rubric, fontStyle = FontStyle.Italic), softWrap = stacked)
+                    "titulus" -> Text(item.mark, markMod, style = Type.small.copy(fontSize = 14.1.sp, lineHeight = 20.4.sp, color = p.titulus, fontFeatureSettings = ALL_SMALL_CAPS, letterSpacing = 1.1.sp), softWrap = stacked)
+                    "unsaid" -> Text(item.mark, markMod, style = Type.small.copy(fontSize = 14.1.sp, lineHeight = 20.4.sp, color = p.unsaid), softWrap = stacked)
                     "psalm" -> {
                         val parts = item.mark.split(" ", limit = 2)
                         Text(
@@ -637,12 +767,24 @@ private fun ReadingKeyPanel(key: ReadingKeyView, onAbout: () -> Unit) {
                             },
                             markMod,
                             style = Type.small.copy(fontSize = 14.1.sp, lineHeight = 20.4.sp, fontFeatureSettings = "lnum"),
-                            softWrap = false,
+                            softWrap = stacked,
                         )
                     }
-                    else -> Text(item.mark, markMod, style = Type.small.copy(fontSize = 14.1.sp, lineHeight = 20.4.sp, color = p.text), softWrap = false)
+                    else -> Text(item.mark, markMod, style = Type.small.copy(fontSize = 14.1.sp, lineHeight = 20.4.sp, color = p.text), softWrap = stacked)
                 }
-                Text(item.text, Modifier.weight(1f), style = Type.small.copy(fontSize = 14.1.sp, lineHeight = 20.4.sp, color = p.text))
+            }
+            val rowMod = Modifier.fillMaxWidth().padding(vertical = 8.3.dp, horizontal = 3.2.dp)
+                .clearAndSetSemantics { contentDescription = "${item.spoken}: ${item.text}" }
+            if (stacked) {
+                Column(rowMod) {
+                    mark(Modifier.padding(bottom = 2.dp))
+                    Text(item.text, style = Type.small.copy(fontSize = 14.1.sp, lineHeight = 20.4.sp, color = p.text))
+                }
+            } else {
+                Row(rowMod, verticalAlignment = Alignment.Top) {
+                    mark(Modifier.width(82.dp).padding(end = 12.dp))
+                    Text(item.text, Modifier.weight(1f), style = Type.small.copy(fontSize = 14.1.sp, lineHeight = 20.4.sp, color = p.text))
+                }
             }
         }
         Hairline(p.border)
@@ -798,7 +940,6 @@ internal class HourRows(val sections: List<HourSection>, isOpen: (String, String
     var total = 0.0
         private set
     val keys = buildList {
-        add("band")
         add("chrome")
         add("title")
         sections.forEach { section ->

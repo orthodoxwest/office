@@ -1,4 +1,4 @@
-{% extends "layout.html" %}{% block title %}Reminders — Daily Office{% endblock %}{% block content %}{% from "macros.html" import headpiece, period_ornament, store_buttons %}
+{% extends "layout.html" %}{% block title %}Reminders — Daily Office{% endblock %}{% block description %}Reminders for the hours you pray in the Benedictine Divine Office: notifications from the app, or a calendar link for the calendar you already use.{% endblock %}{% block content %}{% from "macros.html" import headpiece, period_ornament, store_buttons %}
 <div class="reminders">
   {{ headpiece() }}
   <h1>Set prayer reminders</h1>
@@ -34,7 +34,7 @@
           <div class="reminder-hour-row{% if h.checked %} is-selected{% endif %}" data-reminder-hour="{{ h.slug }}">
             <label class="reminder-hour-name">
               <input type="checkbox" name="hour" value="{{ h.slug }}"{% if h.checked %} checked{% endif %}>
-              <span class="reminder-hour-label-stack"><span>{{ h.name }}</span>{% if h.gloss %}<span class="sr-only">, </span><span class="reminder-hour-gloss">{{ h.gloss }}</span>{% endif %}</span>
+              {# One spoken copy: the stacked lines would each be read with a stray space before the comma. #}<span class="reminder-hour-label-stack" aria-hidden="true"><span>{{ h.name }}</span>{% if h.gloss %}<span class="reminder-hour-gloss">{{ h.gloss }}</span>{% endif %}</span><span class="sr-only">{{ h.name }}{% if h.gloss %}, {{ h.gloss }}{% endif %}</span>
             </label>
             {# An unchosen hour's greyed time lets a tap through to the row, which chooses the hour (app.js). #}
             <span class="reminder-time"><input type="time" name="time-{{ h.slug }}" value="{{ h.default }}" aria-label="Time for {{ h.name }}"{% if not h.checked %} disabled{% endif %}></span>
@@ -85,7 +85,7 @@
     <p id="reminder-copied" class="sr-only" role="status" aria-live="polite"></p>
     <p id="reminder-copy-note" class="reminder-copy-note" role="alert" hidden></p>
     <details class="reminder-address">
-      <summary>View calendar address</summary>
+      <summary>View calendar link</summary>
       <p id="reminder-url" class="reminder-url"></p>
     </details>
   </div>
@@ -100,17 +100,17 @@
     <h3>Google Calendar</h3>
     <p>Copy the calendar link, then in Google Calendar choose
       <em>Other calendars<span aria-hidden="true"> &rsaquo; </span><span class="sr-only">, </span>+<span aria-hidden="true"> &rsaquo; </span><span class="sr-only">, </span>From URL</em> and paste it.
-      <strong>Google ignores the alerts inside subscribed feeds</strong> — after
+      <strong>Google ignores the alerts inside subscribed calendars</strong>—after
       subscribing, open the calendar’s settings and add a default
       <em>Event notification</em> (e.g. 10 minutes) so reminders fire.
-      Google may take up to a day to first sync the feed.</p>
+      Google may take up to a day to first sync the calendar.</p>
     <h3>Android without Google Calendar</h3>
     <p>Install <a href="https://icsx5.bitfire.at/" rel="noopener">ICSx⁵</a>
-      (free, F-Droid or Play Store), add the feed URL, and its alerts work
+      (free, F-Droid or Play Store), add the calendar link, and its alerts work
       as configured.</p>
     </div>
   </details>
   </details>
-  <p class="reminders-privacy">No accounts, no advertising, no trackers: see <a href="/privacy">Privacy</a>.</p>
+  <p class="reminders-privacy">No accounts, no advertising, and no third-party trackers: see <a href="/privacy">Privacy</a>.</p>
 </div>
 {% endblock %}

@@ -7,10 +7,10 @@ use calendar::Date;
 use corpus::typography::typeset;
 use office::feast::{DayOf, FeastTexts, feast_texts};
 use presentation::feast::{
-    FEAST_PAGE_YEARS, FEAST_WORDS, FeastEntry, Keeping, MAX_RESULTS, YEARS_HEADING, YearIndex, YearKeeping, back_to_day, back_to_ordo,
-    back_to_ordo_year, feast_date, feast_register, feast_subtitle, feast_titulus, is_entry, is_feast_id, is_usual, keeping_class,
-    keeping_label, keeping_note, kept_by_all_note, monastic_note, next_keeping, next_label, rank_tone, result_meta, results_count,
-    row_date, search_years, texts_keeping, texts_source, whole_office_label,
+    FEAST_PAGE_YEARS, FEAST_WORDS, FeastEntry, Keeping, MAX_RESULTS, YEARS_HEADING, YearIndex, YearKeeping, back_to_day, back_to_hour,
+    back_to_ordo, back_to_ordo_year, feast_date, feast_register, feast_subtitle, feast_titulus, is_entry, is_feast_id, is_usual,
+    keeping_class, keeping_label, keeping_note, kept_by_all_note, monastic_note, next_keeping, next_label, rank_tone, result_meta,
+    results_count, row_date, search_years, texts_keeping, texts_source, whole_office_label,
 };
 use presentation::long_date;
 
@@ -23,6 +23,9 @@ pub struct FindView {
     pub subtitle: String,
     /// "3 feasts", "No feast or saint by that name", or empty before a search.
     pub count: String,
+    /// The next step when there is no feast to show, before `FeastWordsView::browse_ordo` (a link
+    /// to the ordo): how to search, or to shorten a search that found nothing. Empty beside results.
+    pub hint: String,
     pub results: Vec<FeastResultView>,
 }
 
@@ -174,6 +177,8 @@ pub struct FeastWordsView {
     pub todays_hours: String,
     /// The way back to today's page: "Today".
     pub back_today: String,
+    /// The link to the ordo that ends the search's hint ("browse the ordo").
+    pub browse_ordo: String,
 }
 
 #[uniffi::export]
@@ -191,16 +196,28 @@ pub fn feast_words() -> FeastWordsView {
         monastic_heading: w.monastic_heading.into(),
         todays_hours: w.todays_hours.into(),
         back_today: w.back_today.into(),
+        browse_ordo: w.browse_ordo.into(),
     }
 }
 
 /// The feast page's way back to the day's page it was opened from, as the web's: "Today" when
-/// `date` is `today`, else "November 10". A date that is no date gives the search's name.
+/// `date` is `today`, else "November 10" ("February 27, 2027" in another year). A date that is no date gives the search's name.
 #[uniffi::export]
 pub fn feast_back_to_day(date: CivilDate, today: CivilDate) -> String {
     match (date.parse(), today.parse()) {
         (Ok(d), Ok(t)) => back_to_day(d, t),
         _ => FEAST_WORDS.find_title.into(),
+    }
+}
+
+/// The feast page's way back to the hour it was opened from, as the web's: "Lauds" for today's,
+/// "Lauds, November 10" for another day's ("Vespers, February 27, 2027" in another year). A date
+/// that is no date gives the hour's name alone.
+#[uniffi::export]
+pub fn feast_back_to_hour(hour: String, date: CivilDate, today: CivilDate) -> String {
+    match (date.parse(), today.parse()) {
+        (Ok(d), Ok(t)) => back_to_hour(&hour, d, t),
+        _ => presentation::title_case(&hour),
     }
 }
 
@@ -244,7 +261,7 @@ impl OfficeCore {
                 [year, year + 1].iter().map(|&y| self.keeping(y).map(|i| year_view(&i.keeping(e), false))).collect::<Result<_, _>>()?;
             results.push(FeastResultView {
                 id: e.id.clone(),
-                name: typeset(&e.name),
+                name: crate::name(&e.name),
                 rank: e.rank.abbrev().into(),
                 rank_full: e.rank.display_name().into(),
                 rank_tone: rank_tone(e.rank).into(),
@@ -252,7 +269,12 @@ impl OfficeCore {
                 years,
             });
         }
-        Ok(FindView { subtitle: typeset(&search_years(year)), count: results_count(&query, found.len()), results })
+        Ok(FindView {
+            subtitle: typeset(&search_years(year)),
+            count: results_count(&query, found.len()),
+            hint: presentation::feast::find_hint(&query, found.len()).unwrap_or_default().into(),
+            results,
+        })
     }
 
     /// The page of the feast `id` names, or none. `today` is the device's: the years begin with
@@ -275,7 +297,7 @@ impl OfficeCore {
         let kept_by_all = self.feasts.kept_by_all(entry);
         Ok(Some(FeastPageView {
             id: entry.id.clone(),
-            name: typeset(&entry.name),
+            name: crate::name(&entry.name),
             subtitle: typeset(&feast_subtitle(entry)),
             rank_gloss: presentation::gloss::rank_gloss(entry.rank.display_name()).map(|g| GlossView::of(g, true)),
             date: feast_date(entry),
@@ -283,7 +305,7 @@ impl OfficeCore {
             register: feast_register(entry).into(),
             color: entry.color.as_str().into(),
             monastic_note: if entry.monastic.is_some() { typeset(&monastic_note(entry)) } else { String::new() },
-            kept_by_all: kept_by_all.map(|e| FeastLinkView { id: e.id.clone(), name: typeset(&e.name) }),
+            kept_by_all: kept_by_all.map(|e| FeastLinkView { id: e.id.clone(), name: crate::name(&e.name) }),
             kept_by_all_note: kept_by_all.map(kept_by_all_note).unwrap_or_default(),
             next: next.and_then(|k| {
                 let d = k.date?;
