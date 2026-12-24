@@ -53,9 +53,7 @@ fn all_souls_takes_office_of_the_dead_and_other_days_take_ordinary_matins() {
     assert!(nov3_2025.decisions.iter().any(|d| d.rule == "context:office-form" && d.outcome == "office-of-the-dead"));
 }
 
-/// Matins is outside the 28-year parity digest, which covers the published
-/// hours, so it is composed here on every All Souls of that range, in every
-/// prayer form: a missing text is a composition error, and the hour is the
+/// Composed on every All Souls of 2026–2053, in every prayer form: a missing text is a composition error, and the hour is the
 /// same each year whatever the weekday.
 #[test]
 fn matins_of_the_dead_composes_on_every_all_souls() {

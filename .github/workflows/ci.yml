@@ -6,7 +6,7 @@ on:
   pull_request:
   # The merge queue's test of a pull request on top of master: the last word before it merges.
   merge_group:
-  # update-golden.yml, update-ios-snapshots.yml and update-ux-snapshots.yml check the commit they push.
+  # update-ios-snapshots.yml and update-ux-snapshots.yml check the commit they push.
   workflow_dispatch:
     inputs:
       base_sha:
@@ -245,8 +245,8 @@ jobs:
         run: pipx run zizmor==1.32.0 --min-severity low .github/workflows
 
   # Built once on ubuntu-22.04 (matching the Playwright -jammy container's glibc
-  # and forward-compatible with ubuntu-latest's golden job) and shared across
-  # corpus/golden checks and UX.
+  # and forward-compatible with ubuntu-latest's corpus job) and shared with
+  # the corpus checks and UX.
   build:
     name: Build office
     runs-on: ubuntu-22.04
@@ -313,13 +313,12 @@ jobs:
               --target "$target"
           done
 
-  golden:
-    name: Corpus & golden tests
+  corpus:
+    name: Corpus
     needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      pull-requests: write
 
     steps:
       - uses: actions/checkout@v7.0.1
@@ -341,115 +340,6 @@ jobs:
         run: |
           ./office validate
           ./office lint
-
-      - name: Run golden tests
-        id: golden
-        run: python3 scripts/golden.py --check
-        continue-on-error: true
-
-      - name: Capture golden diff
-        id: golden_diff
-        if: steps.golden.outcome == 'failure'
-        run: |
-          python3 scripts/golden.py
-          DIFF=$(git diff tests/fixtures/golden/)
-          git checkout -- tests/fixtures/golden/
-          MAX=50000
-          if [ "${#DIFF}" -gt "$MAX" ]; then
-            DIFF="${DIFF:0:$MAX}"$'\n\n... (diff truncated — too large to display in full)'
-          fi
-          {
-            echo 'diff<<GOLDEN_EOF'
-            printf '%s\n' "$DIFF"
-            echo 'GOLDEN_EOF'
-          } >> "$GITHUB_OUTPUT"
-
-      - name: Post or update golden failure comment
-        if: >-
-          steps.golden.outcome == 'failure' &&
-          github.event_name == 'pull_request' &&
-          github.event.pull_request.head.repo.full_name == github.repository
-        uses: actions/github-script@v9.0.0
-        env:
-          GOLDEN_DIFF: ${{ steps.golden_diff.outputs.diff }}
-        with:
-          script: |
-            const marker = '<!-- golden-test-result -->';
-            const diff = process.env.GOLDEN_DIFF || '';
-            const diffSection = diff.trim()
-              ? '\n\n<details>\n<summary>What changed (lines starting with <code>-</code> were removed, <code>+</code> were added)</summary>\n\n```diff\n' + diff + '\n```\n</details>'
-              : '';
-            const body =
-              '## Golden file mismatch detected\n\n' +
-              'Generated output doesn\'t match the checked-in golden files. ' +
-              'This usually means a data or logic edit changed a rendered hour, the ordo, the audit report, or the parity snapshot.' +
-              diffSection + '\n\n' +
-              '**If this change is intentional** — add the `update-golden` label to this PR. ' +
-              'GitHub Actions will merge the base branch, regenerate the golden files and push the result automatically.\n\n' +
-              '**If this is unexpected** — review the diff above and check the CI logs before adding the label.\n\n' +
-              '_The same label also unblocks this PR when merge conflicts are confined to the ' +
-              'generated golden files — those hold whole-year digests, so the correct ' +
-              'merged value has to be recomputed rather than picked from either side._\n\n' +
-              marker;
-
-            const { data: comments } = await github.rest.issues.listComments({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.payload.pull_request.number,
-            });
-
-            const existing = comments.find(c =>
-              c.user.login === 'github-actions[bot]' && c.body.includes(marker)
-            );
-
-            if (existing) {
-              await github.rest.issues.updateComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                comment_id: existing.id,
-                body,
-              });
-            } else {
-              await github.rest.issues.createComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: context.payload.pull_request.number,
-                body,
-              });
-            }
-
-      - name: Resolve golden failure comment if tests now pass
-        if: >-
-          steps.golden.outcome == 'success' &&
-          github.event_name == 'pull_request' &&
-          github.event.pull_request.head.repo.full_name == github.repository
-        uses: actions/github-script@v9.0.0
-        with:
-          script: |
-            const marker = '<!-- golden-test-result -->';
-
-            const { data: comments } = await github.rest.issues.listComments({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.payload.pull_request.number,
-            });
-
-            const existing = comments.find(c =>
-              c.user.login === 'github-actions[bot]' && c.body.includes(marker)
-            );
-
-            if (existing) {
-              await github.rest.issues.updateComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                comment_id: existing.id,
-                body: `## Golden tests passing\n\nGolden files are up to date.\n\n${marker}`,
-              });
-            }
-
-      - name: Fail if golden tests failed
-        if: steps.golden.outcome == 'failure'
-        run: exit 1
 
   # The behavior suite is CPU-bound on one runner (more than 4 workers buys
   # nothing), so it is sharded across runners and the visual suite runs beside
@@ -683,7 +573,7 @@ jobs:
   # passed and every conditional job either passed or was rightly skipped.
   ci:
     name: CI
-    needs: [changes, fast-checks, build, rust, golden, ux, container]
+    needs: [changes, fast-checks, build, rust, corpus, ux, container]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     permissions:
@@ -696,13 +586,13 @@ jobs:
           FAST: ${{ needs.fast-checks.result }}
           BUILD: ${{ needs.build.result }}
           RUST: ${{ needs.rust.result }}
-          GOLDEN: ${{ needs.golden.result }}
+          CORPUS: ${{ needs.corpus.result }}
           RUN_UX: ${{ needs.changes.outputs.ux }}
           UX: ${{ needs.ux.result }}
           RUN_CONTAINER: ${{ needs.changes.outputs.container }}
           CONTAINER: ${{ needs.container.result }}
         run: |
-          for pair in "changes:$CHANGES" "fast-checks:$FAST" "build:$BUILD" "rust:$RUST" "golden:$GOLDEN"; do
+          for pair in "changes:$CHANGES" "fast-checks:$FAST" "build:$BUILD" "rust:$RUST" "corpus:$CORPUS"; do
             name=${pair%%:*}
             res=${pair#*:}
             if [ "$res" != success ]; then

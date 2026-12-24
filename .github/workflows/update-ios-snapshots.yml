@@ -436,7 +436,7 @@ jobs:
           git push origin "HEAD:refs/heads/$HEAD_REF"
 
       # A commit pushed with this token starts no workflow, and the merge queue takes no pull request
-      # whose head lacks the CI, iOS and Android checks, so they are started here.
+      # whose head lacks the CI, iOS, Android and Reach checks, so they are started here.
       - name: Check the pushed commit
         id: dispatch
         env:
@@ -453,7 +453,7 @@ jobs:
             BASE_SHA=""
           fi
           failed=()
-          for workflow in ci.yml ios.yml android.yml; do
+          for workflow in ci.yml ios.yml android.yml reach.yml; do
             err=""
             if [ -n "$BASE_SHA" ]; then
               if err=$(gh workflow run "$workflow" --ref "$HEAD_REF" -f "base_sha=$BASE_SHA" 2>&1); then
@@ -517,7 +517,7 @@ jobs:
             const succeeded = process.env.UPDATE_SUCCEEDED === 'true';
             const dispatchFailed = (process.env.DISPATCH_FAILED || '').trim();
             const warning = succeeded && dispatchFailed
-              ? `\n\n> [!WARNING]\n> Could not automatically start required check(s): \`${dispatchFailed}\` (see the [workflow run](${runURL})). Merge \`master\` into this branch (or push a commit) so CI, iOS, and Android run on the updated head.`
+              ? `\n\n> [!WARNING]\n> Could not automatically start required check(s): \`${dispatchFailed}\` (see the [workflow run](${runURL})). Merge \`master\` into this branch (or push a commit) so CI, iOS, Android and Reach run on the updated head.`
               : '';
             const body = succeeded
               ? `## iOS snapshots updated\n\nCI took and validated the simulator baselines, then pushed them to this branch.${warning}\n\n${marker}`

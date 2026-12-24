@@ -118,17 +118,21 @@ python3 scripts/diurnal-pages.py find monastic-diurnal "blessed Athanasius"
 python3 scripts/diurnal-pages.py feast-pages 7 17 "Translation of St. Osmund"
 ```
 
-## Date-sensitive parity
+## Reach
 
-`make parity` checks the 2026–2053 snapshot of calendar state, rendered
-content, selected sources, and decision traces. It does not hash the corpus:
-a text counts only through the composed day hours it changes, so Matins texts
-and unused entries are left to `make validate` and the Matins goldens. Its `commemoration_merges`
-array stays readable rather than digested, because fuzzy name matching
-deserves direct review. The full inventory (69 kept/dropped pairs: duplicates,
-title variants, and octave aliases) was human-reviewed on 2026-07-17 with no
-false merges. When it changes, review each new pair before accepting the
-golden update, and fix any false merge narrowly with a dedicated test.
+`make reach` composes every hour of 2026–2053, Matins included, in all three
+prayer forms, with the branch and with the commit it left master at, and lists
+what moved: the words, the day's calendar entry and Vespers, the display (chant
+and postures), the text sources, and the rule trace, with the first differences
+in full. A pull request that moves anything repeats the `Reach:` line it prints
+in its body; the Reach check fails without it, or if a later commit moves
+something else. Read the list before copying the line: it is the statement that
+these days, and no others, were meant to change.
+
+Fuzzy name matching drops duplicate commemorations (`commemoration:matches-winner`,
+`commemoration:duplicate-name` in the trace). The full inventory (69 kept/dropped
+pairs) was human-reviewed on 2026-07-17 with no false merges. When a reach shows
+a new pair, review it, and fix a false merge narrowly with a dedicated test.
 
 ## Annual cadence
 
@@ -197,7 +201,7 @@ it, keeping its regression tests.
 
 Review links carry `?form=private|deacon|priest` so they reproduce regardless
 of a device's saved choice; CLI commands take `--form` (default private). The
-parity snapshot checks all three forms. Forms only replace marked ordinary
+Reach check covers all three forms. Forms only replace marked ordinary
 slots after proper resolution.
 
 Sources:

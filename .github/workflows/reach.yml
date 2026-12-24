@@ -1,0 +1,179 @@
+name: Reach
+
+# Which days, hours and prayer forms a pull request moves, over 2026-2053 (scripts/reach.py). It
+# passes when nothing moves, or when the pull request's body says its reach is known, with the
+# `Reach:` line that this check's comment and `make reach` both print.
+on:
+  # The body is part of the answer, so editing it asks again.
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  # On top of the entries before it a pull request can move other hours than it did alone; the queue
+  # then refuses it until its body says so.
+  merge_group:
+  # The label workflows start this on the commit they push.
+  workflow_dispatch:
+    inputs:
+      base_sha:
+        description: "The base branch's commit"
+        type: string
+        required: true
+
+concurrency:
+  group: reach-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # Runs the pull request's code, so it holds no token that can write.
+  compare:
+    name: Compare every hour
+    # As ci.yml's build job, whose cache this reads.
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      number: ${{ steps.pull.outputs.number }}
+
+    steps:
+      # For a pull request and in the queue, a merge commit with its first parent, the base.
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Find the base and the pull request
+        id: pull
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          BASE_SHA: ${{ inputs.base_sha }}
+        run: |
+          case "$GITHUB_EVENT_NAME" in
+            pull_request)
+              base=$(git rev-parse HEAD^1)
+              ;;
+            merge_group)
+              # gh-readonly-queue/master/pr-123-<sha>, on top of the entry before it.
+              base=$(git rev-parse HEAD^1)
+              [[ "$GITHUB_REF" =~ /pr-([0-9]+)-[0-9a-f]{40}$ ]] || { echo "::error::No pull request in $GITHUB_REF."; exit 1; }
+              NUMBER=${BASH_REMATCH[1]}
+              ;;
+            *)
+              [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::base_sha is not a commit."; exit 1; }
+              base=$(gh api "repos/$GITHUB_REPOSITORY/compare/$BASE_SHA...$GITHUB_SHA" --jq .merge_base_commit.sha)
+              git fetch --quiet --no-tags --depth=1 origin "$base"
+              NUMBER=$(gh api -X GET "repos/$GITHUB_REPOSITORY/pulls" -f state=open \
+                -f head="$GITHUB_REPOSITORY_OWNER:$GITHUB_REF_NAME" --jq '.[0].number // empty')
+              [ -n "$NUMBER" ] || { echo "::error::$GITHUB_REF_NAME has no open pull request."; exit 1; }
+              ;;
+          esac
+          # The body as it is now: a re-run's event still holds the old one.
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$NUMBER" --jq '.body // ""' > "$RUNNER_TEMP/body.md"
+          printf 'base=%s\nnumber=%s\n' "$base" "$NUMBER" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc
+        with:
+          toolchain: 1.100.0
+
+      - name: Cache Cargo
+        uses: Swatinem/rust-cache@v2.9.3
+        with:
+          shared-key: office-release
+          save-if: false
+
+      - name: Compare every hour with the base's
+        env:
+          BASE: ${{ steps.pull.outputs.base }}
+        run: |
+          mkdir "$RUNNER_TEMP/reach"
+          python3 scripts/reach.py --base "$BASE" --ack "$RUNNER_TEMP/body.md" --output "$RUNNER_TEMP/reach/reach.md"
+
+      - name: Upload the report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: reach
+          path: ${{ runner.temp }}/reach/reach.md
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # The check to require on master.
+  reach:
+    name: Reach
+    needs: compare
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      statuses: write
+
+    steps:
+      - name: Download the report
+        id: report
+        continue-on-error: true
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: reach
+          path: ${{ runner.temp }}/reach
+
+      - name: Summarize
+        if: steps.report.outcome == 'success'
+        run: cat "$RUNNER_TEMP/reach/reach.md" >> "$GITHUB_STEP_SUMMARY"
+
+      # A fork's token cannot comment; the summary has the report.
+      - name: Comment on the pull request
+        if: >-
+          steps.report.outcome == 'success' && needs.compare.outputs.number &&
+          (github.event_name != 'pull_request' ||
+           github.event.pull_request.head.repo.full_name == github.repository)
+        # The comment is for reading; the check's own result does not hang on it.
+        continue-on-error: true
+        uses: actions/github-script@v9.0.0
+        env:
+          NUMBER: ${{ needs.compare.outputs.number }}
+        with:
+          script: |
+            const text = require('fs').readFileSync(`${process.env.RUNNER_TEMP}/reach/reach.md`, 'utf8');
+            const marker = '<!-- reach-result -->';
+            const issue = { ...context.repo, issue_number: Number(process.env.NUMBER) };
+            const comments = await github.paginate(github.rest.issues.listComments, { ...issue, per_page: 100 });
+            const existing = comments.find(c => c.user.login === 'github-actions[bot]' && c.body.includes(marker));
+            // Nothing to say on a pull request that moves nothing and never did.
+            if (!existing && /^\*\*(No reach|Not compared)\.\*\*/.test(text)) return;
+            const body = `## Reach\n\n${text}\n${marker}`;
+            if (existing) {
+              await github.rest.issues.updateComment({ ...context.repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ ...issue, body });
+            }
+
+      # A pull request's required checks do not count a manual run's jobs, but do count a commit
+      # status of the same name. Once a commit has one, a later answer (the body edited) replaces it.
+      - name: Say so on the commit
+        if: >-
+          github.event_name == 'workflow_dispatch' ||
+          (github.event_name == 'pull_request' &&
+           github.event.pull_request.head.repo.full_name == github.repository)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          STATE: ${{ needs.compare.result == 'success' && 'success' || 'failure' }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            held=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/status?per_page=100" --jq '[.statuses[] | select(.context == "Reach")] | length')
+            [ "$held" != 0 ] || exit 0
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" --silent -f context=Reach -f state="$STATE" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+      - name: Give the comparison's result
+        if: ${{ !cancelled() }}
+        env:
+          RESULT: ${{ needs.compare.result }}
+        run: |
+          if [ "$RESULT" != success ]; then
+            echo "::error::The comparison finished as $RESULT. If it lists what this change is meant to move, add its Reach line to the pull request's body."
+            exit 1
+          fi

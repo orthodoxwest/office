@@ -17,7 +17,12 @@ fn ordo_goldens_match() {
         let want = std::fs::read_to_string(format!("../../tests/fixtures/golden/ordo-{year}.txt")).unwrap();
         if got != want {
             let line = got.lines().zip(want.lines()).position(|(a, b)| a != b).unwrap_or(0);
-            panic!("ordo-{year} differs at line {}:\n  got:  {:?}\n  want: {:?}", line + 1, got.lines().nth(line), want.lines().nth(line));
+            panic!(
+                "ordo-{year} differs at line {} (if it should, run make golden):\n  got:  {:?}\n  want: {:?}",
+                line + 1,
+                got.lines().nth(line),
+                want.lines().nth(line)
+            );
         }
     }
 }

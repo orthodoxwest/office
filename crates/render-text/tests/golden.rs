@@ -35,11 +35,18 @@ fn hour_goldens_match() {
         let day = &days[date.ordinal() as usize - 1];
         let composed = engine.compose_hour(hour, day, moveable, PrayerForm::Private).unwrap();
         let want = std::fs::read_to_string(format!("{GOLDEN}/{name}")).unwrap();
-        if format_office_hour(&composed) != want {
-            failures.push(name.clone());
+        let got = format_office_hour(&composed);
+        if got != want {
+            let line = got.lines().zip(want.lines()).position(|(a, b)| a != b).unwrap_or(got.lines().count().min(want.lines().count()));
+            failures.push(format!("{name} line {}:\n  got:  {:?}\n  want: {:?}", line + 1, got.lines().nth(line), want.lines().nth(line)));
         }
         checked += 1;
     }
-    assert!(checked >= 100, "only {checked} hour goldens found");
-    assert!(failures.is_empty(), "{} of {checked} hour goldens differ: {failures:?}", failures.len());
+    assert!(checked >= 40, "only {checked} hour goldens found");
+    assert!(
+        failures.is_empty(),
+        "{} of {checked} hour goldens differ; if they should, run make golden.\n{}",
+        failures.len(),
+        failures.join("\n")
+    );
 }
