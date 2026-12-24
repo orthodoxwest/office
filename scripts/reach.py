@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Say which days, hours and prayer forms a change moves, against the commit it is based on.
 
-  scripts/reach.py [--base COMMIT] [--output FILE] [--ack FILE]
+  scripts/reach.py [--base COMMIT] [--output FILE] [--json-out FILE] [--ack FILE] [--raw]
 
 Composes every hour of 2026-2053 in every prayer form, Matins included, with the working tree's
 engine and texts and with the base's (`office reach`), and prints the cells that differ, grouped,
@@ -17,6 +17,7 @@ With --ack, the file holding the body, a reach the body does not acknowledge fai
 """
 
 import argparse
+import calendar
 import collections
 import difflib
 import hashlib
@@ -30,11 +31,21 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parent.parent
-TARGET = ROOT / os.environ.get("CARGO_TARGET_DIR", "target")
+TARGET = ROOT / (os.environ.get("CARGO_TARGET_DIR") or "target")
 CACHE = Path(os.environ.get("REACH_CACHE") or Path.home() / ".cache/office-reach")
 START, YEARS = 2026, 28
-# What the command line's engine is built from, and what it reads.
-SOURCES = ["Cargo.toml", "Cargo.lock", "crates", "apps/cli"]
+# What `office reach` depends on (engine + CLI) and what it reads (texts/feasts).
+SOURCES = [
+    "Cargo.toml",
+    "Cargo.lock",
+    "crates/data-format",
+    "crates/calendar",
+    "crates/corpus",
+    "crates/liturgy",
+    "crates/office",
+    "crates/tools",
+    "apps/cli",
+]
 TEXTS = ["data"]
 
 HOURS = ["matins", "lauds", "prime", "terce", "sext", "none", "vespers", "compline"]
@@ -56,25 +67,26 @@ SAMPLES, SAMPLE_LINES, SAMPLE_WIDTH = 8, 30, 300
 REPORT_LIMIT = 55_000
 
 
-class NotComparable(Exception):
-    """The two sides hash different things."""
-
-
 def parse(text):
-    """`office reach` output: ((START, YEARS, FORMAT), {cell: hashes}, {date: celebration})."""
+    """`office reach` output: ((FORMAT, START, YEARS), {cell: hashes}, {date: celebration}, merges)."""
     lines = text.splitlines()
+    if not lines:
+        raise ValueError("empty `office reach` output")
     header = tuple(lines[0].split("\t"))
-    cells, names = {}, {}
+    cells, names, merges = {}, {}, set()
     for line in lines[1:]:
         fields = line.split("\t")
         if fields[1] == "year":
             cells[(fields[0], "year", "")] = fields[2:]
         elif fields[1] == "day":
             cells[(fields[0], "day", "")] = fields[2:4]
-            names[fields[0]] = fields[4]
+            names[fields[0]] = fields[4] if len(fields) > 4 else ""
+        elif fields[1] == "merge":
+            # DATE \t merge \t SURFACE \t WINNER \t RULE \t DETAIL
+            merges.add((fields[0], fields[2], fields[3], fields[4], fields[5] if len(fields) > 5 else ""))
         else:
             cells[tuple(fields[:3])] = fields[3:]
-    return header, cells, names
+    return header, cells, names, merges
 
 
 def compare(base, head):
@@ -89,17 +101,34 @@ def compare(base, head):
     return moved
 
 
-def token(moved, base, head):
-    """Covers the cells and their hashes on both sides, so other words in the same places, or the
-    same words over a base that has since moved there, are a new reach."""
-    lines = sorted("\t".join([*cell, *base.get(cell, ["-"]), *head.get(cell, ["-"])]) for cell in moved)
-    return hashlib.sha256("\n".join(lines).encode()).hexdigest()[:12]
+def compare_merges(base_merges, head_merges):
+    """(added, removed), each a sorted list of (date, surface, winner, rule, detail)."""
+    added = sorted(head_merges - base_merges)
+    removed = sorted(base_merges - head_merges)
+    return added, removed
+
+
+def token(moved, base, head, merge_diff=None):
+    """Covers the cells, their hashes on both sides, and any commemoration-merge diffs, so other
+    words in the same places, or the same words over a base that has since moved there, are a new
+    reach."""
+    lines = ["\t".join([*cell, *base.get(cell, ["-"]), *head.get(cell, ["-"])]) for cell in moved]
+    if merge_diff:
+        added, removed = merge_diff
+        lines += ["\t".join(["+merge", *entry]) for entry in added]
+        lines += ["\t".join(["-merge", *entry]) for entry in removed]
+    lines.sort()
+    return hashlib.sha256("\n".join(lines).encode("utf-8")).hexdigest()[:12]
 
 
 def reported(kinds):
-    """The kinds a cell is listed under. Changed words change what is displayed too, and any change
-    to an hour tends to change its trace: the lesser kinds are listed only where they moved alone."""
-    for kind in HOUR_KINDS:
+    """The kinds a cell is listed under. Any change to an hour tends to change its sources or trace,
+    so those are listed only where they moved alone; words and presentation are kept separate so a
+    wording edit cannot hide a chant, posture, or display regression."""
+    visible = [k for k in ("words", "presentation") if k in kinds]
+    if visible:
+        return visible
+    for kind in ("sources", "decisions"):
         if kind in kinds:
             return [kind]
     return kinds
@@ -138,7 +167,7 @@ def when(dates):
 
 
 def days_covered():
-    return sum(366 if y % 4 == 0 else 365 for y in range(START, START + YEARS))
+    return sum(366 if calendar.isleap(y) else 365 for y in range(START, START + YEARS))
 
 
 def offices(dates, names):
@@ -178,6 +207,15 @@ def lines_of(kind, record):
         for element in section["elements"]:
             out.append(f"[{element['type']}]")
             for field in fields:
+                # Only announced antiphons transform their display text; other elements live under words.
+                if kind == "presentation" and field == "display_text":
+                    if not (element.get("type") == "antiphon" and element.get("announce")):
+                        continue
+                if kind == "presentation" and field == "voice":
+                    roles = [v.get("role") for v in (element.get("voice") or [])]
+                    if roles:
+                        out.append(f"voice_roles: {describe(roles)}")
+                    continue
                 if element.get(field) not in (None, "", [], False):
                     out += [f"{field}: {part}" if i == 0 and field != "text" else part
                             for i, part in enumerate(describe(element[field]).splitlines())]
@@ -218,36 +256,80 @@ def pick(table):
     for which in (0, -1):
         for kind, hours, forms, dates in table:
             cell = (kind, dates[which], hours[0], forms[0] if forms else "")
-            if kind != "year" and cell not in chosen:
+            if cell not in chosen:
                 chosen.append(cell)
     return chosen
 
 
-def summary(table, moved):
+def merge_section(merge_diff):
+    """Untruncated human-review inventory of added/removed fuzzy commemoration merges."""
+    if not merge_diff:
+        return []
+    added, removed = merge_diff
+    if not added and not removed:
+        return []
+    out = ["", "### Commemoration merges", "",
+           "Review every added pair for false fuzzy merges (`REVIEWING.md`):", ""]
+    for label, entries in (("Added", added), ("Removed", removed)):
+        grouped = collections.defaultdict(list)
+        for date, surface, winner, rule, detail in entries:
+            grouped[(surface, winner, rule, detail)].append(date)
+        for (surface, winner, rule, detail), dates in sorted(grouped.items()):
+            who = f"`{winner}`" if winner else "(feria)"
+            safe_detail = detail.replace("`", "'")
+            count = f"{len(dates)} day" if len(dates) == 1 else f"{len(dates)} days"
+            out.append(f"- **{label}** (`{surface}`, winner {who}, `{rule}`): `{safe_detail}` — {when(dates)} ({count})")
+    return out
+
+
+def summary(table, moved, merge_diff=None):
     """One line for the pull request's body, beside the token."""
     dates = {cell[0] for cell in moved if len(cell[0]) == 10}
     kinds = [KINDS[k] for k in KINDS if any(r[0] == k for r in table)]
-    return f"{'; '.join(kinds)}: {len(moved):,} cells on {len(dates):,} days"
+    parts = []
+    if kinds:
+        parts.append(f"{'; '.join(kinds)}: {len(moved):,} cells on {len(dates):,} days")
+    if merge_diff and (merge_diff[0] or merge_diff[1]):
+        added, removed = merge_diff
+        merge_parts = []
+        if added:
+            merge_parts.append(f"+{len(added)}")
+        if removed:
+            merge_parts.append(f"-{len(removed)}")
+        parts.append(f"Commemoration merges: {'/'.join(merge_parts)}")
+    return "; ".join(parts)
 
 
-def report(moved, names, show):
+def report(moved, names, show, merge_diff=None):
     """The Markdown report. `show(kind, cell)` gives a cell's difference, as lines."""
-    if not moved:
+    has_merges = bool(merge_diff and (merge_diff[0] or merge_diff[1]))
+    if not moved and not has_merges:
         return "**No reach.** Every hour of 2026–2053 composes as it did.\n"
     table = rows(moved)
     hours = sum(cell[1] in HOURS for cell in moved)
     days = len({cell[0] for cell in moved if len(cell[0]) == 10})
-    out = [f"**{hours:,} of {days_covered() * len(HOURS) * len(FORMS):,} composed hours move, "
-           f"on {days:,} of {days_covered():,} days** (2026–2053, each prayer form counted).", "",
-           "| What | Hour | Days | Which | The office of those days |", "|---|---|---|---|---|"]
-    for kind, hour_names, forms, dates in table[:40]:
-        form = "" if len(forms) in (0, 3) else f" ({' and '.join(forms)})"
-        name = "" if kind in ("calendar", "office", "year") else title(hour_names) + form
-        of = "" if kind == "year" else offices(dates, names).replace("|", "\\|")
-        out.append(f"| {KINDS[kind]} | {name} | {len(dates):,} | {when(dates)} | {of} |")
-    if len(table) > 40:
-        out.append(f"\n… and {len(table) - 40} more rows.")
-    seen, samples, room = set(), [], REPORT_LIMIT - sum(map(len, out))
+    years_moved = sum(cell[1] == "year" for cell in moved)
+    if hours:
+        headline = (f"**{hours:,} of {days_covered() * len(HOURS) * len(FORMS):,} composed hours move, "
+                    f"on {days:,} of {days_covered():,} days** (2026–2053, each prayer form counted).")
+    elif days:
+        headline = f"**No composed hours move; day metadata moves on {days:,} of {days_covered():,} days** (2026–2053)."
+    elif years_moved:
+        headline = f"**No composed hours move; moveable dates move in {years_moved:,} of {YEARS} years** (2026–2053)."
+    else:
+        headline = "**No composed hours move; commemoration merges changed** (2026–2053)."
+    out = [headline]
+    if table:
+        out += ["", "| What | Hour | Days | Which | The office of those days |", "|---|---|---|---|---|"]
+        for kind, hour_names, forms, dates in table[:40]:
+            form = "" if len(forms) in (0, 3) else f" ({' and '.join(forms)})"
+            name = "" if kind in ("calendar", "office", "year") else title(hour_names) + form
+            of = "" if kind == "year" else offices(dates, names).replace("|", "\\|")
+            out.append(f"| {KINDS[kind]} | {name} | {len(dates):,} | {when(dates)} | {of} |")
+        if len(table) > 40:
+            out.append(f"\n… and {len(table) - 40} more rows.")
+    out += merge_section(merge_diff)
+    seen, samples, room = set(), [], REPORT_LIMIT - sum(len(line) + 1 for line in out)
     for kind, date, hour, form in pick(table)[:3 * SAMPLES]:
         if len(samples) == SAMPLES:
             break
@@ -257,7 +339,10 @@ def report(moved, names, show):
         if not edits or edits in seen:
             continue
         seen.add(edits)
-        where = f"{date} {KINDS[kind].lower()}" if hour == "day" else f"{hour.capitalize()} {date} ({form}), {KINDS[kind].lower()}"
+        if hour in ("day", "year"):
+            where = f"{date} {KINDS[kind].lower()}"
+        else:
+            where = f"{hour.capitalize()} {date} ({form}), {KINDS[kind].lower()}"
         fence = "`" * max(3, 1 + max(map(len, re.findall("`+", "\n".join(diff))), default=0))
         sample = (f"<details><summary>{where}</summary>\n\n{fence}diff\n" + "\n".join(diff) + f"\n{fence}\n</details>")
         room -= len(sample) + 1
@@ -269,14 +354,34 @@ def report(moved, names, show):
     return "\n".join(out) + "\n"
 
 
+def strip_ignored_markdown(body):
+    """Removes HTML comments and CommonMark fenced code blocks so quoted examples cannot match."""
+    text = (body or "").replace("\r\n", "\n")
+    text = re.sub(r"<!--[\s\S]*?-->", "", text)
+    out, fence_char, fence_len = [], "", 0
+    for line in text.split("\n"):
+        if fence_char:
+            if re.match(rf"^ {{0,3}}{re.escape(fence_char)}{{{fence_len},}}[ \t]*$", line):
+                fence_char, fence_len = "", 0
+            continue
+        m = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
+        if m:
+            fence_char, fence_len = m.group(1)[0], len(m.group(1))
+            continue
+        out.append(line)
+    return "\n".join(out)
+
+
 def acknowledged(body, wanted):
-    """Whether a pull request's body carries the token on a `Reach:` line."""
-    found = re.findall(r"^[\s>*_`-]*Reach[*_`]*:[\s*_`]*([0-9a-f]{12})\b", body or "", re.M | re.I)
+    """Whether a pull request's body carries the token on a `Reach:` line (excluding quotes,
+    fenced code blocks, and HTML comments)."""
+    cleaned = strip_ignored_markdown(body)
+    found = re.findall(r"^[ \t*_`-]*Reach[*_`]*:[ \t*_`]*([0-9a-f]{12})\b", cleaned, re.M | re.I)
     return wanted in (t.lower() for t in found)
 
 
 def git(*args):
-    return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+    return subprocess.check_output(["git", *args], cwd=ROOT, text=True, encoding="utf-8").strip()
 
 
 def same(base, paths):
@@ -287,12 +392,38 @@ def same(base, paths):
     return not changed and not git("ls-files", "--others", "--exclude-standard", "--", *paths)
 
 
+def base_has_reach(base):
+    """Whether `base` exposes `office reach`, without swallowing git/repository errors."""
+    res = subprocess.run(
+        ["git", "show", f"{base}:apps/cli/src/main.rs"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    )
+    if res.returncode != 0:
+        commit_ok = subprocess.run(["git", "cat-file", "-e", f"{base}^{{commit}}"], cwd=ROOT, capture_output=True)
+        if commit_ok.returncode != 0:
+            sys.exit(f"git could not read commit {base}: {res.stderr.strip()}")
+        if "does not exist in" in res.stderr or "exists on disk, but not in" in res.stderr:
+            return False
+        sys.exit(f"git could not inspect {base}:apps/cli/src/main.rs: {res.stderr.strip()}")
+    return "mod reach;" in res.stdout
+
+
 def tree_key(base, paths):
-    return hashlib.sha256("\n".join(git("rev-parse", f"{base}:{p}") for p in paths).encode()).hexdigest()[:20]
+    return hashlib.sha256("\n".join(git("rev-parse", f"{base}:{p}") for p in paths).encode("utf-8")).hexdigest()[:20]
 
 
 def keep_newest(pattern, count):
-    for old in sorted(CACHE.glob(pattern), key=lambda p: p.stat().st_mtime, reverse=True)[count:]:
+    entries = []
+    for p in CACHE.glob(pattern):
+        try:
+            entries.append((p.stat().st_mtime, p))
+        except FileNotFoundError:
+            pass
+    entries.sort(key=lambda item: item[0], reverse=True)
+    for _, old in entries[count:]:
         old.unlink(missing_ok=True)
 
 
@@ -328,7 +459,12 @@ def base_engine(base, tree):
 def reach(binary, tree, *args):
     """Runs `office reach` on the texts of `tree`, named outright: left alone, the program reads the
     data/ beside itself, which can be another checkout's."""
-    return subprocess.check_output([str(binary), "reach", "-data", str(tree / "data"), *args], cwd=tree, text=True)
+    return subprocess.check_output(
+        [str(binary), "reach", "-data", str(tree / "data"), *args],
+        cwd=tree,
+        text=True,
+        encoding="utf-8",
+    )
 
 
 def digest(binary, tree):
@@ -339,77 +475,143 @@ def base_digest(base, binary, tree):
     path = CACHE / f"cells-{START}-{YEARS}-{tree_key(base, SOURCES + TEXTS)}"
     if not path.exists():
         cells = digest(binary, tree)
-        store(path, lambda part: part.write_text(cells))
+        store(path, lambda part: part.write_text(cells, encoding="utf-8"))
     os.utime(path)
     keep_newest("cells-*", 5)
-    return path.read_text()
+    return path.read_text(encoding="utf-8")
 
 
 def record(binary, tree, cell, kind):
     date, hour, form = cell
-    return json.loads(reach(binary, tree, "-show", f"{date}/{hour}/{kind if hour == 'day' else form}"))
+    if hour == "year":
+        spec = f"{date}/year/calendar"
+    elif hour == "day":
+        spec = f"{date}/day/{kind}"
+    else:
+        spec = f"{date}/{hour}/{form}"
+    return json.loads(reach(binary, tree, "-show", spec))
+
+
+def export_base(base, dest):
+    dest.mkdir()
+    paths = []
+    for p in ("Cargo.toml", "Cargo.lock", "crates", "data"):
+        if subprocess.run(["git", "cat-file", "-e", f"{base}:{p}"], cwd=ROOT,
+                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+            paths.append(p)
+    apps_tree = subprocess.run(
+        ["git", "ls-tree", "--name-only", base, "apps/"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    )
+    if apps_tree.returncode == 0:
+        for entry in apps_tree.stdout.splitlines():
+            if entry not in ("apps/ios", "apps/android"):
+                paths.append(entry)
+    with subprocess.Popen(
+        ["git", "archive", base, *paths],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+    ) as archive:
+        try:
+            subprocess.run(["tar", "-x", "-C", str(dest)], stdin=archive.stdout, check=True)
+        finally:
+            if archive.stdout is not None:
+                archive.stdout.close()
+        if archive.wait():
+            sys.exit(f"git could not export {base}")
 
 
 def compute(base):
-    """(token or None, one-line summary, Markdown report)."""
-    if same(base, SOURCES + TEXTS):
-        return None, "", "**No reach.** Neither the engine nor the texts changed.\n"
-    if subprocess.run(["git", "cat-file", "-e", f"{base}:apps/cli/src/reach.rs"], cwd=ROOT, stderr=subprocess.DEVNULL).returncode:
-        return None, "", "**Not compared.** The base has no `office reach` to compare with.\n"
-    one_engine = same(base, SOURCES)
+    """(token or None, one-line summary, Markdown report, status)."""
+    has_reach = base_has_reach(base)
+    if has_reach and same(base, SOURCES + TEXTS):
+        return None, "", "**No reach.** Neither the engine nor the texts changed.\n", "none"
+    one_engine = has_reach and same(base, SOURCES)
     with tempfile.TemporaryDirectory() as tmp:
         tree, head_engine = Path(tmp) / "base", Path(tmp) / "office"
         build(ROOT, TARGET)
         # A copy, since another checkout sharing the target directory may build over it.
         shutil.copy2(TARGET / "release/office", head_engine)
+        if not has_reach:
+            print("Base has no `office reach`; composing every hour of 2026–2053 on HEAD…", file=sys.stderr)
+            text = digest(head_engine, ROOT)
+            parse(text)
+            wanted = hashlib.sha256(f"bootstrap {text}".encode("utf-8")).hexdigest()[:12]
+            total_hours = days_covered() * len(HOURS) * len(FORMS)
+            return wanted, "not compared", (
+                f"**Not compared.** The base has no `office reach` yet; this branch composed all "
+                f"{total_hours:,} hours of {START}–{START + YEARS - 1} cleanly.\n"), "not-compared"
         if one_engine != same(base, SOURCES):
             sys.exit("The engine's sources changed while it was being built; run this again.")
-        # The workspace's manifests name every app, so the whole of apps/ comes along.
-        tree.mkdir()
-        archive = subprocess.Popen(["git", "archive", base, "Cargo.toml", "Cargo.lock", "crates", "apps", "data"],
-                                   cwd=ROOT, stdout=subprocess.PIPE)
-        subprocess.run(["tar", "-x", "-C", str(tree)], stdin=archive.stdout, check=True)
-        if archive.wait():
-            sys.exit(f"git could not export {base}")
+        export_base(base, tree)
         engine = head_engine if one_engine else base_engine(base, tree)
         print("Composing every hour of 2026–2053, before and after…", file=sys.stderr)
-        before, base_cells, base_names = parse(base_digest(base, engine, tree))
+        before, base_cells, base_names, base_merges = parse(base_digest(base, engine, tree))
         text = digest(head_engine, ROOT)
-        after, head_cells, head_names = parse(text)
+        after, head_cells, head_names, head_merges = parse(text)
         if before != after:
             # Nothing says what moved, so the token stands for everything the change composes.
-            wanted = hashlib.sha256(f"{before} {text}".encode()).hexdigest()[:12]
+            wanted = hashlib.sha256(f"{before} {text}".encode("utf-8")).hexdigest()[:12]
             return wanted, "not comparable", (
                 f"**Not comparable.** `office reach` changed what it hashes (`{before[0]}` to `{after[0]}`), "
                 "so this check cannot say what moved. Change that in a pull request of its own, which moves "
-                "nothing else.\n")
+                "nothing else.\n"), "not-comparable"
         moved = compare(base_cells, head_cells)
+        merge_diff = compare_merges(base_merges, head_merges)
 
         def show(kind, cell):
-            return difference(kind, record(engine, tree, cell, kind), record(head_engine, ROOT, cell, kind))
+            before_rec = record(engine, tree, cell, kind) if cell in base_cells else None
+            after_rec = record(head_engine, ROOT, cell, kind) if cell in head_cells else None
+            return difference(kind, before_rec, after_rec)
 
-        text = report(moved, {**base_names, **head_names}, show)
-    if not moved:
-        return None, "", text
-    return token(moved, base_cells, head_cells), summary(rows(moved), moved), text
+        text = report(moved, {**base_names, **head_names}, show, merge_diff=merge_diff)
+    has_merges = bool(merge_diff[0] or merge_diff[1])
+    if not moved and not has_merges:
+        return None, "", text, "none"
+    return token(moved, base_cells, head_cells, merge_diff=merge_diff), summary(rows(moved), moved, merge_diff=merge_diff), text, "moved"
+
+
+def resolve_base(base_arg):
+    if base_arg:
+        return git("rev-parse", "--verify", f"{base_arg}^{{commit}}")
+    for ref in ("origin/master", "master"):
+        if subprocess.run(["git", "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"], cwd=ROOT,
+                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+            return git("merge-base", "HEAD", ref)
+    sys.exit("Could not find origin/master or master; pass --base COMMIT.")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--base", help="commit to compare with (default: where this branch left origin/master)")
     parser.add_argument("--output", type=Path, help="write the report here as well")
+    parser.add_argument("--json-out", type=Path, help="write machine-readable reach metadata JSON here")
     parser.add_argument("--ack", type=Path, help="file holding the pull request's body; fail unless it acknowledges the reach")
+    parser.add_argument("--raw", action="store_true", help="omit the acknowledgement footer from the report")
     args = parser.parse_args()
-    base = git("rev-parse", "--verify", f"{args.base}^{{commit}}") if args.base else git("merge-base", "HEAD", "origin/master")
-    wanted, short, text = compute(base)
-    line = f"Reach: {wanted} ({short})" if wanted else ""
-    known = not wanted or args.ack is None or acknowledged(args.ack.read_text(), wanted)
-    if wanted:
+    base = resolve_base(args.base)
+    head_tree = git("rev-parse", "HEAD^{tree}")
+    wanted, short, text, status = compute(base)
+    line = f"Reach: {wanted} ({short})" if wanted and short else (f"Reach: {wanted}" if wanted else "")
+    known = not wanted or args.ack is None or acknowledged(args.ack.read_text(encoding="utf-8"), wanted)
+    if wanted and not args.raw:
         text += ("\nThe pull request's body acknowledges this reach.\n" if args.ack and known else
                  f"\nIf this is what the change is meant to move, say so with this line in the pull request's body:\n\n```\n{line}\n```\n")
     print(text)
     if args.output:
-        args.output.write_text(text)
+        args.output.write_text(text, encoding="utf-8")
+    if args.json_out:
+        meta = {
+            "status": status,
+            "token": wanted or "",
+            "summary": short,
+            "base": base,
+            "head_tree": head_tree,
+        }
+        args.json_out.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
     if not known:
         sys.exit("The pull request's body does not acknowledge this reach.")
 

@@ -35,7 +35,7 @@ crates/
                            apps read them through mobile-ffi's crown_plan)
   tools/                   Filesystem access, validation, audit, review, corpus edits and scaffolds
 apps/
-  cli/                     office command dispatch, dump stream and digest
+  cli/                     office command dispatch, dump stream and reach
   office-web/              Axum routes, usage SQLite store, reminders, embedded static/ assets
                            http.rs holds saved-link query/cookie parsing; web_time.rs handles
                            civil dates, time zones and reminder instants
@@ -204,8 +204,8 @@ All changes must go through a pull request — do not push directly to `master`.
    would cover commits the maintainer has not seen). If one needs a change, say so and wait for
    it to be taken out.
 
-The queue tests each PR on top of the newest master (CI, with the whole WebKit suite, iOS and
-Android; each skips what the PR does not touch) and merges it only if that passes; otherwise the PR
+The queue tests each PR on top of the newest master (CI, with the whole WebKit suite, iOS,
+Android and Reach; each skips what the PR does not touch) and merges it only if that passes; otherwise the PR
 drops out and stays open. Base a PR on `master`, not on another PR's branch.
 
 The ruleset on `master` must require the checks `CI`, `iOS`, `Android` and `Reach` — with each check's

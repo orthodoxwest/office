@@ -7,12 +7,15 @@ use std::io::Write;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use calendar::{CalendarData, Date, Decision};
-use liturgy::{OfficeElement, OfficeHour, OfficeSection, PostureAnchor, PostureCue, PrayerForm, RubricSpan, VoiceSpan};
+use liturgy::{
+    ChantScore, ElementType, OfficeElement, OfficeHour, OfficeSection, PostureAnchor, PostureCue, PrayerForm, RubricSpan, ScoreSpan,
+    Unrepeated, VoiceSpan,
+};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 
 use crate::args::{Flags, split_list};
-use crate::dump::{PRAYER_FORMS, Record, Selection, generate_year, hour_record};
+use crate::dump::{PRAYER_FORMS, Record, Selection, check_record, generate_year, hour_record};
 use tools::fs::FsData;
 
 /// Bump it when a hash covers different fields: reach.py then says the two sides cannot be
@@ -20,13 +23,15 @@ use tools::fs::FsData;
 const FORMAT: &str = "office-reach/1";
 
 const USAGE: &str = "usage: office reach [-data DIR] -start YEAR [-years N]
-       office reach [-data DIR] -show DATE/HOUR/FORM,...
+       office reach [-data DIR] -show CELL,...
 
 The first prints, tab-separated, a line per year (YEAR, year, hash), a line per day (DATE, day,
-calendar hash, office hash, celebration) and a line per hour (DATE, HOUR, FORM, then the hashes of
-its words, presentation, sources and decisions). -show prints whole records, one JSON line each:
-an hour's, or with DATE/day/calendar or DATE/day/office a day's. -data names the data/ to read,
-which is otherwise the one beside the program.";
+calendar hash, office hash, celebration), a line per fuzzy commemoration merge (DATE, merge,
+surface, winner, rule, detail) and a line per hour (DATE, HOUR, FORM, then the hashes of its
+words, presentation, sources and decisions). -show prints whole records, one JSON line each: an
+hour's (DATE/HOUR/FORM), a day's (DATE/day/calendar or DATE/day/office), or a year's
+(YEAR/year/calendar). -data names the data/ to read, which is otherwise the one beside the
+program.";
 
 #[derive(Default)]
 struct Hash {
@@ -61,10 +66,22 @@ impl Hash {
     fn bool(&mut self, b: bool) {
         self.state.update([u8::from(b)]);
     }
-    /// The first 32 bits, enough to tell a cell's two sides apart.
+    /// The first 64 bits, enough to tell a cell's two sides apart across the 28-year sweep.
     fn short(self) -> String {
-        self.state.finalize().iter().take(4).map(|b| format!("{b:02x}")).collect()
+        self.state.finalize().iter().take(8).map(|b| format!("{b:02x}")).collect()
     }
+}
+
+fn score_span_str(span: ScoreSpan) -> &'static str {
+    match span {
+        ScoreSpan::FirstStanza => "first-stanza",
+        ScoreSpan::WholeHymn => "whole-hymn",
+        ScoreSpan::Antiphon => "antiphon",
+    }
+}
+
+fn sanitize_field(s: &str) -> String {
+    s.replace(['\t', '\r', '\n'], " ")
 }
 
 /// Feeds one composed hour into its group hashes. Every field is length- or count-prefixed, so
@@ -127,14 +144,28 @@ fn hash_hour(h: &OfficeHour, hashes: &mut [Hash; 4]) {
             content.str(label);
             content.str(incipit);
             content.str(rubric);
-            presentation.str(&e.display_text());
+            // Only an announced antiphon transforms its text for display; every other element's
+            // words already live in `content`, so hashing raw text here would mask chant/posture
+            // regressions whenever wording moves.
+            let announced = (*kind == ElementType::Antiphon && *announce).then(|| e.display_text());
+            presentation.opt(announced.as_deref());
             presentation.bool(*announce);
-            presentation.opt(unrepeated.as_ref().map(|u| format!("{}:{}", u.words, u.named)).as_deref());
+            match unrepeated {
+                None => presentation.bool(false),
+                Some(Unrepeated { words, named }) => {
+                    presentation.bool(true);
+                    presentation.count(*words);
+                    presentation.str(named);
+                }
+            }
             presentation.str(leader_slot);
-            // Only a scored element hashes its score, so digests of hours without chant stand.
-            if let Some(score) = score {
-                presentation.str(&score.gabc);
-                presentation.str(&format!("{:?}", score.sets));
+            match score {
+                None => presentation.bool(false),
+                Some(ChantScore { gabc, sets }) => {
+                    presentation.bool(true);
+                    presentation.str(gabc);
+                    presentation.str(score_span_str(*sets));
+                }
             }
             presentation.count(rubric_spans.len());
             for RubricSpan { text, prayed } in rubric_spans {
@@ -208,46 +239,91 @@ fn hash_record(v: &Value) -> String {
     hash.short()
 }
 
+fn write_merges(out: &mut String, date: &str, surface: &str, winner: &Value, decisions: &Value) -> Result<(), String> {
+    let Some(list) = decisions.as_array() else { return Ok(()) };
+    let winner_id = sanitize_field(winner["id"].as_str().unwrap_or(""));
+    for d in list {
+        if let Some(rule @ ("commemoration:matches-winner" | "commemoration:duplicate-name")) = d["rule"].as_str() {
+            let detail = sanitize_field(d["detail"].as_str().unwrap_or(""));
+            writeln!(out, "{date}\tmerge\t{surface}\t{winner_id}\t{rule}\t{detail}").map_err(|e| e.to_string())?;
+        }
+    }
+    Ok(())
+}
+
 /// The lines of one year.
 fn year_lines(sel: &Selection, data: &CalendarData, engine: &office::Engine, year: i32) -> Result<String, String> {
     let mut out = String::new();
     // A day's calendar record comes just before its office record; they share a line.
-    let mut calendar_hash = (String::new(), String::new());
-    generate_year(sel, data, Some(engine), year, None, &mut |record| {
-        match record {
-            Record::Value(v) => match v["kind"].as_str() {
-                Some("calendar_year") => writeln!(out, "{year}\tyear\t{}", hash_record(&v)),
+    let mut calendar_day: Option<(String, String, String)> = None;
+    let fmt_err = |e: std::fmt::Error| e.to_string();
+    generate_year(sel, data, Some(engine), year, None, &mut |record| match record {
+        Record::Value(v) => {
+            check_record(&v)?;
+            match v["kind"].as_str() {
+                Some("calendar_year") => writeln!(out, "{year}\tyear\t{}", hash_record(&v)).map_err(fmt_err),
                 Some("calendar_day") => {
-                    calendar_hash =
-                        (hash_record(&v), v["celebration"]["name"].as_str().or(v["tempora"].as_str()).unwrap_or("").to_string());
+                    let date = v["date"].as_str().ok_or("calendar_day without a date")?.to_string();
+                    let name = sanitize_field(v["celebration"]["name"].as_str().or(v["tempora"].as_str()).unwrap_or(""));
+                    write_merges(&mut out, &date, "occurrence", &v["celebration"], &v["occurrence_decisions"])?;
+                    calendar_day = Some((date, hash_record(&v), name));
                     Ok(())
                 }
                 Some("office_day") => {
                     let date = v["date"].as_str().ok_or("office_day without a date")?;
-                    writeln!(out, "{date}\tday\t{}\t{}\t{}", calendar_hash.0, hash_record(&v), calendar_hash.1)
+                    let (cal_date, cal_hash, name) =
+                        calendar_day.take().ok_or_else(|| format!("office_day without calendar_day for {date}"))?;
+                    if cal_date != date {
+                        return Err(format!("calendar_day {cal_date} paired with office_day {date}"));
+                    }
+                    writeln!(out, "{date}\tday\t{cal_hash}\t{}\t{name}", hash_record(&v)).map_err(fmt_err)?;
+                    write_merges(&mut out, date, "vespers", &v["vespers"]["feast"], &v["vespers"]["decisions"])
                 }
-                kind => return Err(format!("unexpected record {kind:?}")),
-            },
-            Record::Hour { name, hour } => {
-                let mut hashes = Default::default();
-                hash_hour(hour, &mut hashes);
-                let [content, presentation, sources, decisions] = hashes.map(Hash::short);
-                writeln!(out, "{}\t{name}\t{}\t{content}\t{presentation}\t{sources}\t{decisions}", hour.date, hour.form.as_str())
+                kind => Err(format!("unexpected record {kind:?}")),
             }
         }
-        .map_err(|e| e.to_string())
+        Record::Hour { name, hour } => {
+            let mut hashes = Default::default();
+            hash_hour(hour, &mut hashes);
+            let [content, presentation, sources, decisions] = hashes.map(Hash::short);
+            writeln!(out, "{}\t{name}\t{}\t{content}\t{presentation}\t{sources}\t{decisions}", hour.date, hour.form.as_str())
+                .map_err(fmt_err)
+        }
     })?;
+    if let Some((date, _, _)) = calendar_day {
+        return Err(format!("calendar_day without office_day for {date}"));
+    }
     Ok(out)
 }
 
 /// The whole record of one cell.
 fn show(cell: &str, data: &CalendarData, engine: &office::Engine) -> Result<Value, String> {
-    let bad = || format!("invalid cell (use DATE/HOUR/FORM, DATE/day/calendar or DATE/day/office): {cell}");
-    let [date, hour, form] = cell.split('/').collect::<Vec<_>>()[..] else { return Err(bad()) };
-    let date = Date::parse(date).ok_or_else(bad)?;
+    let bad = || format!("invalid cell (use DATE/HOUR/FORM, DATE/day/calendar, DATE/day/office or YEAR/year/calendar): {cell}");
+    let [when, hour, form] = cell.split('/').collect::<Vec<_>>()[..] else { return Err(bad()) };
+    if hour == "year" && form == "calendar" {
+        let year: i32 = when.parse().map_err(|_| bad())?;
+        if year < 1 {
+            return Err(bad());
+        }
+        let sel = selection(&["calendar"], &[], &[]);
+        let mut found = None;
+        generate_year(&sel, data, None, year, Some(&[]), &mut |record| {
+            if let Record::Value(v) = record
+                && v["kind"] == "calendar_year"
+            {
+                check_record(&v)?;
+                found = Some(v);
+            }
+            Ok(())
+        })?;
+        return found.ok_or_else(|| format!("nothing composed for {cell}"));
+    }
+    let date = Date::parse(when).ok_or_else(bad)?;
     let sel = match (hour, form) {
         ("day", "calendar" | "office") => selection(&[form], &[], &[]),
-        _ if office::COMPOSABLE_HOURS.contains(&hour) => selection(&["hours"], &[hour], &[PrayerForm::parse(form)?.as_str()]),
+        _ if !form.is_empty() && office::COMPOSABLE_HOURS.contains(&hour) => {
+            selection(&["hours"], &[hour], &[PrayerForm::parse(form)?.as_str()])
+        }
         _ => return Err(bad()),
     };
     let mut found = None;
@@ -255,7 +331,10 @@ fn show(cell: &str, data: &CalendarData, engine: &office::Engine) -> Result<Valu
         match record {
             // The calendar group also emits its year's record.
             Record::Value(v) if v["kind"] == "calendar_year" => {}
-            Record::Value(v) => found = Some(v),
+            Record::Value(v) => {
+                check_record(&v)?;
+                found = Some(v);
+            }
             Record::Hour { name, hour } => {
                 let mut v = hour_record(name, hour);
                 // What the dump leaves out and the presentation hash covers.
@@ -269,7 +348,7 @@ fn show(cell: &str, data: &CalendarData, engine: &office::Engine) -> Result<Valu
                     hour.sections.iter().enumerate().flat_map(|(s, sec)| sec.elements.iter().enumerate().map(move |(e, el)| (s, e, el)));
                 for (s, e, el) in elements {
                     if let Some(score) = &el.score {
-                        v["sections"][s]["elements"][e]["score"] = json!({"gabc": score.gabc, "sets": format!("{:?}", score.sets)});
+                        v["sections"][s]["elements"][e]["score"] = json!({"gabc": score.gabc, "sets": score_span_str(score.sets)});
                     }
                 }
                 found = Some(v);
@@ -280,7 +359,7 @@ fn show(cell: &str, data: &CalendarData, engine: &office::Engine) -> Result<Valu
     found.ok_or_else(|| format!("nothing composed for {cell}"))
 }
 
-pub fn cmd_reach(data: &FsData, args: &[String], out: &mut dyn Write) -> Result<(), String> {
+pub fn cmd_reach(default_data: Option<&FsData>, args: &[String], out: &mut dyn Write) -> Result<(), String> {
     let flags = Flags::parse(args, &["data", "start", "years", "show"]).map_err(|e| format!("{e}\n{USAGE}"))?;
     let start = flags.int("start", 0)?;
     let years = flags.int("years", 1)?;
@@ -289,7 +368,7 @@ pub fn cmd_reach(data: &FsData, args: &[String], out: &mut dyn Write) -> Result<
         return Err(USAGE.to_string());
     }
     let named = Some(flags.str("data")).filter(|dir| !dir.is_empty()).map(FsData::new);
-    let data = named.as_ref().unwrap_or(data);
+    let data = named.as_ref().or(default_data).ok_or("Cannot find data directory")?;
     let engine = office::Engine::load(data).map_err(|e| format!("creating office engine: {e}"))?;
     let data = CalendarData::load(data)?;
     if !cells.is_empty() {
@@ -298,8 +377,9 @@ pub fn cmd_reach(data: &FsData, args: &[String], out: &mut dyn Write) -> Result<
         }
         return Ok(());
     }
+    let end = start.checked_add(years).ok_or("year range overflows")?;
     let sel = selection(&["calendar", "office", "hours"], &office::COMPOSABLE_HOURS, &PRAYER_FORMS);
-    let plan: Vec<i32> = (start..start + years).collect();
+    let plan: Vec<i32> = (start..end).collect();
     writeln!(out, "{FORMAT}\t{start}\t{years}").map_err(|e| e.to_string())?;
     for lines in per_year(&plan, |year| year_lines(&sel, &data, &engine, year))? {
         out.write_all(lines.as_bytes()).map_err(|e| e.to_string())?;
@@ -309,8 +389,11 @@ pub fn cmd_reach(data: &FsData, args: &[String], out: &mut dyn Write) -> Result<
 
 #[cfg(test)]
 mod tests {
+    use std::path::Path;
+
     use super::*;
-    use liturgy::{ElementType, VoiceRole};
+    use calendar::Rank;
+    use liturgy::VoiceRole;
 
     fn hour() -> OfficeHour {
         let mut e = OfficeElement::new(ElementType::Prayer, "prayer");
@@ -338,9 +421,14 @@ mod tests {
         hashes.map(Hash::short)
     }
 
+    fn repo_data() -> FsData {
+        FsData::new(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data"))
+    }
+
     #[test]
     fn groups_are_independent_and_keep_positions() {
         let before = digest(&hour());
+        assert!(before.iter().all(|h| h.len() == 16), "expected 64-bit hex hashes: {before:?}");
         let changed = |edit: fn(&mut OfficeHour)| {
             let mut h = hour();
             edit(&mut h);
@@ -352,10 +440,54 @@ mod tests {
                 .map(|(group, _)| group)
                 .collect::<Vec<_>>()
         };
+        assert_eq!(changed(|h| h.sections[0].elements[0].text = "other prayer".into()), ["content"]);
+        assert_eq!(changed(|h| h.rank = Some(Rank::Double)), ["presentation"]);
+        assert_eq!(changed(|h| h.paschaltide = true), ["presentation"]);
+        assert_eq!(changed(|h| h.bare = true), ["presentation"]);
+        assert_eq!(changed(|h| h.sections[0].bare = true), ["presentation"]);
         assert_eq!(changed(|h| h.sections[0].elements[0].leader_slot = "officiant".into()), ["presentation"]);
+        assert_eq!(
+            changed(|h| {
+                h.sections[0].elements[0].unrepeated = Some(Unrepeated { words: 2, named: "Praise ye".into() });
+            }),
+            ["presentation"]
+        );
+        assert_eq!(
+            changed(|h| {
+                h.sections[0].elements[0].score = Some(ChantScore { gabc: "(c4) A(f)".into(), sets: ScoreSpan::FirstStanza });
+            }),
+            ["presentation"]
+        );
         assert_eq!(changed(|h| h.sections[0].elements[0].source_refs = vec!["x".into()]), ["sources"]);
         assert_eq!(changed(|h| h.sections[0].elements[0].voice[0].text = "other".into()), ["content"]);
         assert_eq!(changed(|h| h.decisions.push(Decision::new("r", "o", ""))), ["decisions"]);
+        // An announced antiphon's opening affects both words and presentation.
+        assert_eq!(
+            changed(|h| {
+                let mut ant = OfficeElement::new(ElementType::Antiphon, "Come * let us adore.");
+                ant.announce = true;
+                h.sections[0].elements[0] = ant;
+            }),
+            ["content", "presentation", "sources"]
+        );
+        let mut ant_hour = hour();
+        ant_hour.sections[0].elements[0] = OfficeElement::new(ElementType::Antiphon, "Come * let us adore.");
+        ant_hour.sections[0].elements[0].announce = true;
+        let ant_before = digest(&ant_hour);
+        ant_hour.sections[0].elements[0].text = "Come * let us sing.".into();
+        let ant_after_tail = digest(&ant_hour);
+        // Changing text after the mediant keeps the announced incipit unchanged.
+        assert_ne!(ant_before[0], ant_after_tail[0]);
+        assert_eq!(ant_before[1], ant_after_tail[1]);
+        ant_hour.sections[0].elements[0].text = "Arise * let us sing.".into();
+        let ant_after_head = digest(&ant_hour);
+        assert_ne!(ant_after_tail[1], ant_after_head[1]);
+        // Score presence and span are framed unambiguously.
+        let mut scored = hour();
+        scored.sections[0].elements[0].score = Some(ChantScore { gabc: "(c4) A(f)".into(), sets: ScoreSpan::FirstStanza });
+        let first_stanza = digest(&scored);
+        scored.sections[0].elements[0].score = Some(ChantScore { gabc: "(c4) A(f)".into(), sets: ScoreSpan::WholeHymn });
+        assert_ne!(first_stanza[1], digest(&scored)[1]);
         // Fields are length-prefixed: moving text between adjacent fields is a change.
         assert_eq!(
             changed(|h| {
@@ -366,5 +498,41 @@ mod tests {
         );
         let inserted = changed(|h| h.sections[0].elements.insert(0, OfficeElement::new(ElementType::Prayer, "first")));
         assert_eq!(inserted, ["content", "presentation", "sources"]);
+    }
+
+    #[test]
+    fn show_and_explicit_data_dir_work_without_default_data() {
+        let dir = repo_data().dir;
+        let args: Vec<String> =
+            ["-data", dir.to_str().unwrap(), "-show", "2026/year/calendar,2026-01-01/day/calendar,2026-01-01/lauds/private"]
+                .into_iter()
+                .map(str::to_string)
+                .collect();
+        let mut buf = Vec::new();
+        cmd_reach(None, &args, &mut buf).unwrap();
+        let out = String::from_utf8(buf).unwrap();
+        let records: Vec<Value> = out.lines().map(|l| serde_json::from_str(l).unwrap()).collect();
+        assert_eq!(records.len(), 3);
+        assert_eq!(records[0]["kind"], "calendar_year");
+        assert_eq!(records[1]["kind"], "calendar_day");
+        assert_eq!(records[2]["kind"], "hour");
+
+        // Empty prayer form must be rejected rather than defaulting to private.
+        let bad: Vec<String> = ["-data", dir.to_str().unwrap(), "-show", "2026-01-01/lauds/"].into_iter().map(str::to_string).collect();
+        let mut err_buf = Vec::new();
+        assert!(cmd_reach(None, &bad, &mut err_buf).is_err());
+    }
+
+    #[test]
+    fn year_lines_emits_year_day_merge_and_hour_records() {
+        let src = repo_data();
+        let engine = office::Engine::load(&src).unwrap();
+        let data = CalendarData::load(&src).unwrap();
+        let sel = selection(&["calendar", "office", "hours"], &["lauds"], &["private"]);
+        let lines = year_lines(&sel, &data, &engine, 2026).unwrap();
+        assert!(lines.lines().any(|l| l.starts_with("2026\tyear\t")));
+        assert!(lines.lines().any(|l| l.starts_with("2026-01-01\tday\t")));
+        assert!(lines.lines().any(|l| l.starts_with("2026-01-01\tlauds\tprivate\t")));
+        assert!(lines.lines().any(|l| l.contains("\tmerge\t")));
     }
 }

@@ -21,11 +21,23 @@ fn hour_goldens_match() {
     let mut checked = 0;
     let mut failures = Vec::new();
     for name in names {
-        let Some(stem) = name.strip_suffix(".txt") else { continue };
-        let Some((hour, date)) = stem.split_once('-') else { continue };
-        let Some(date) = Date::parse(date) else { continue };
-        if !COMPOSABLE_HOURS.contains(&hour) {
+        let Some(stem) = name.strip_suffix(".txt") else {
+            panic!("unrecognized non-.txt file in {GOLDEN}: {name}");
+        };
+        if let Some(year) = stem.strip_prefix("ordo-")
+            && year.len() == 4
+            && year.bytes().all(|b| b.is_ascii_digit())
+        {
             continue;
+        }
+        let Some((hour, date_str)) = stem.split_once('-') else {
+            panic!("unrecognized golden filename in {GOLDEN}: {name}");
+        };
+        let Some(date) = Date::parse(date_str) else {
+            panic!("unrecognized golden date in {GOLDEN}: {name}");
+        };
+        if !COMPOSABLE_HOURS.contains(&hour) {
+            panic!("unrecognized golden hour in {GOLDEN}: {name}");
         }
         let (days, moveable) = years.entry(date.year()).or_insert_with(|| {
             let cal = build_calendar(date.year(), &data).unwrap();

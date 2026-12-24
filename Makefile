@@ -128,7 +128,7 @@ rust-check: ## Rust workspace: fmt, clippy, and tests
 BASE ?=
 
 reach: ## Which days, hours and forms this branch moves, 2026–2053, against master (BASE=commit for another)
-	python3 scripts/reach.py $(if $(BASE),--base $(BASE))
+	python3 scripts/reach.py $(if $(BASE),--base "$(BASE)")
 
 golden: build ## Regenerate the text snapshots after an intentional change
 	python3 scripts/golden.py

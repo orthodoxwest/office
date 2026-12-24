@@ -17,7 +17,10 @@ OFFICE = ROOT / "office"
 
 
 def main():
-    for path in sorted(GOLDEN.iterdir()):
+    paths = sorted(GOLDEN.iterdir())
+    if len(paths) < 40:
+        raise RuntimeError(f"expected at least 40 golden fixtures in {GOLDEN}, found {len(paths)}")
+    for path in paths:
         match = re.fullmatch(r"([a-z]+)-(\d{4}(?:-\d{2}-\d{2})?)\.txt", path.name)
         if not match:
             raise ValueError(f"unrecognized golden: {path.name}")

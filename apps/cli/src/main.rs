@@ -41,39 +41,46 @@ fn main() -> ExitCode {
         eprintln!("{USAGE}");
         return ExitCode::FAILURE;
     };
-    let command: fn(&tools::fs::FsData, &[String], &mut dyn Write) -> Result<(), String> = match name.as_str() {
-        "dump" => dump::cmd_dump,
-        "reach" => reach::cmd_reach,
-        "validate" => checks::cmd_validate,
-        "audit" => checks::cmd_audit,
-        "lint" => checks::cmd_lint,
-        "review" => review::cmd_review,
-        "corpus" => edit::cmd_corpus,
-        "scaffold" => edit::cmd_scaffold,
-        "ordo" => commands::cmd_ordo,
-        "rubrics" => commands::cmd_rubrics,
-        "matins" => |d, a, o| commands::cmd_hour("matins", d, a, o),
-        "lauds" => |d, a, o| commands::cmd_hour("lauds", d, a, o),
-        "prime" => |d, a, o| commands::cmd_hour("prime", d, a, o),
-        "terce" => |d, a, o| commands::cmd_hour("terce", d, a, o),
-        "sext" => |d, a, o| commands::cmd_hour("sext", d, a, o),
-        "none" => |d, a, o| commands::cmd_hour("none", d, a, o),
-        "vespers" => |d, a, o| commands::cmd_hour("vespers", d, a, o),
-        "compline" => |d, a, o| commands::cmd_hour("compline", d, a, o),
-        "tex" => commands::cmd_tex,
-        "serve" => cmd_serve,
-        _ => {
-            eprintln!("Unknown command: {name}");
-            return ExitCode::FAILURE;
-        }
-    };
     let stdout = std::io::stdout();
     let mut out = std::io::BufWriter::with_capacity(1 << 20, stdout.lock());
-    let Some(data) = tools::fs::FsData::find() else {
-        eprintln!("Cannot find data directory");
-        return ExitCode::FAILURE;
-    };
-    let result = command(&data, rest, &mut out).and_then(|()| out.flush().map_err(|e| e.to_string()));
+    let result = if name == "reach" {
+        let default_data = tools::fs::FsData::find();
+        reach::cmd_reach(default_data.as_ref(), rest, &mut out)
+    } else {
+        let command: fn(&tools::fs::FsData, &[String], &mut dyn Write) -> Result<(), String> = match name.as_str() {
+            "dump" => dump::cmd_dump,
+            "validate" => checks::cmd_validate,
+            "audit" => checks::cmd_audit,
+            "lint" => checks::cmd_lint,
+            "review" => review::cmd_review,
+            "corpus" => edit::cmd_corpus,
+            "scaffold" => edit::cmd_scaffold,
+            "ordo" => commands::cmd_ordo,
+            "rubrics" => commands::cmd_rubrics,
+            "matins" => |d, a, o| commands::cmd_hour("matins", d, a, o),
+            "lauds" => |d, a, o| commands::cmd_hour("lauds", d, a, o),
+            "prime" => |d, a, o| commands::cmd_hour("prime", d, a, o),
+            "terce" => |d, a, o| commands::cmd_hour("terce", d, a, o),
+            "sext" => |d, a, o| commands::cmd_hour("sext", d, a, o),
+            "none" => |d, a, o| commands::cmd_hour("none", d, a, o),
+            "vespers" => |d, a, o| commands::cmd_hour("vespers", d, a, o),
+            "compline" => |d, a, o| commands::cmd_hour("compline", d, a, o),
+            "tex" => commands::cmd_tex,
+            "serve" => cmd_serve,
+            _ => {
+                drop(out);
+                eprintln!("Unknown command: {name}");
+                return ExitCode::FAILURE;
+            }
+        };
+        let Some(data) = tools::fs::FsData::find() else {
+            drop(out);
+            eprintln!("Cannot find data directory");
+            return ExitCode::FAILURE;
+        };
+        command(&data, rest, &mut out)
+    }
+    .and_then(|()| out.flush().map_err(|e| e.to_string()));
     match result {
         Ok(()) => ExitCode::SUCCESS,
         Err(e) => {

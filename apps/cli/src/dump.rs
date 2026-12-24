@@ -488,6 +488,11 @@ fn check(v: &Value, path: &mut Vec<String>) -> Result<(), String> {
     }
 }
 
+/// Rejects empty strings (absent values are null), reporting the record and a JSON Pointer.
+pub(crate) fn check_record(v: &Value) -> Result<(), String> {
+    check(v, &mut Vec::new()).map_err(|e| format!("{}: {e}", describe_record(v)))
+}
+
 /// The canonical compact encoding (RFC 8785 for this value domain).
 pub fn marshal(v: &Value) -> Result<String, String> {
     check(v, &mut Vec::new())?;

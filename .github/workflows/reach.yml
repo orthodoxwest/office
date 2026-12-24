@@ -14,9 +14,10 @@ on:
   workflow_dispatch:
     inputs:
       base_sha:
-        description: "The base branch's commit"
+        description: "The base branch's commit (defaults to master)"
         type: string
-        required: true
+        required: false
+        default: ""
 
 concurrency:
   group: reach-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
@@ -30,10 +31,9 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 30
     permissions:
+      actions: read
       contents: read
       pull-requests: read
-    outputs:
-      number: ${{ steps.pull.outputs.number }}
 
     steps:
       # For a pull request and in the queue, a merge commit with its first parent, the base.
@@ -42,61 +42,266 @@ jobs:
           fetch-depth: 2
           persist-credentials: false
 
-      - name: Find the base and the pull request
+      - name: Prepare comparison base and check fast-path
         id: pull
         env:
           GH_TOKEN: ${{ github.token }}
-          NUMBER: ${{ github.event.pull_request.number }}
           BASE_SHA: ${{ inputs.base_sha }}
         run: |
+          mkdir -p "$RUNNER_TEMP/reach"
+          auth_header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"
+          git_fetch() {
+            git -c "http.https://github.com/.extraheader=$auth_header" fetch --quiet --no-tags "$@"
+          }
+
           case "$GITHUB_EVENT_NAME" in
             pull_request)
+              git rev-parse --verify --quiet HEAD^2 >/dev/null || { echo "::error::pull_request HEAD is not a merge commit."; exit 1; }
               base=$(git rev-parse HEAD^1)
               ;;
             merge_group)
               # gh-readonly-queue/master/pr-123-<sha>, on top of the entry before it.
+              git rev-parse --verify --quiet HEAD^2 >/dev/null || { echo "::error::merge_group HEAD is not a merge commit; the merge queue must use merge commits."; exit 1; }
               base=$(git rev-parse HEAD^1)
               [[ "$GITHUB_REF" =~ /pr-([0-9]+)-[0-9a-f]{40}$ ]] || { echo "::error::No pull request in $GITHUB_REF."; exit 1; }
-              NUMBER=${BASH_REMATCH[1]}
               ;;
             *)
-              [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::base_sha is not a commit."; exit 1; }
-              base=$(gh api "repos/$GITHUB_REPOSITORY/compare/$BASE_SHA...$GITHUB_SHA" --jq .merge_base_commit.sha)
-              git fetch --quiet --no-tags --depth=1 origin "$base"
               NUMBER=$(gh api -X GET "repos/$GITHUB_REPOSITORY/pulls" -f state=open \
                 -f head="$GITHUB_REPOSITORY_OWNER:$GITHUB_REF_NAME" --jq '.[0].number // empty')
-              [ -n "$NUMBER" ] || { echo "::error::$GITHUB_REF_NAME has no open pull request."; exit 1; }
+              if [ -z "$BASE_SHA" ]; then
+                base_ref="master"
+                if [ -n "$NUMBER" ]; then
+                  base_ref=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$NUMBER" --jq '.base.ref // "master"')
+                fi
+                BASE_SHA=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$base_ref" --jq .object.sha)
+              fi
+              [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::base_sha is not a commit: $BASE_SHA"; exit 1; }
+
+              # Match pull_request's exact merge(BASE_SHA, HEAD) tree so Reach tokens never diverge.
+              used_pr_merge=false
+              if [ -n "$NUMBER" ]; then
+                # Trigger GitHub to refresh the PR's merge ref if needed, then fetch it.
+                gh api "repos/$GITHUB_REPOSITORY/pulls/$NUMBER" >/dev/null 2>&1 || true
+                if git_fetch --depth=2 origin "refs/pull/$NUMBER/merge" 2>/dev/null; then
+                  p1=$(git rev-parse --verify --quiet FETCH_HEAD^1 || true)
+                  p2=$(git rev-parse --verify --quiet FETCH_HEAD^2 || true)
+                  if [ "$p1" = "$BASE_SHA" ] && [ "$p2" = "$GITHUB_SHA" ]; then
+                    git checkout --quiet --detach FETCH_HEAD
+                    if ! git rev-parse --verify --quiet "${BASE_SHA}^{tree}" >/dev/null; then
+                      git_fetch --depth=1 origin "$BASE_SHA"
+                    fi
+                    used_pr_merge=true
+                  fi
+                fi
+              fi
+              if [ "$used_pr_merge" != true ]; then
+                # Fall back to a local detached merge of BASE_SHA and GITHUB_SHA.
+                if [ "$(git rev-parse --is-shallow-repository)" = true ]; then
+                  git_fetch --unshallow origin || git_fetch origin "$BASE_SHA" "$GITHUB_SHA"
+                fi
+                git_fetch origin "$BASE_SHA" "$GITHUB_SHA"
+                git checkout --quiet --detach "$BASE_SHA"
+                if [ "$GITHUB_SHA" != "$BASE_SHA" ]; then
+                  git -c user.name="github-actions[bot]" \
+                      -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+                      merge --quiet --no-ff --no-edit "$GITHUB_SHA" \
+                    || { echo "::error::Could not merge $GITHUB_SHA onto $BASE_SHA; merge the base branch into this PR."; exit 1; }
+                fi
+              fi
+              base="$BASE_SHA"
               ;;
           esac
-          # The body as it is now: a re-run's event still holds the old one.
-          gh api "repos/$GITHUB_REPOSITORY/pulls/$NUMBER" --jq '.body // ""' > "$RUNNER_TEMP/body.md"
-          printf 'base=%s\nnumber=%s\n' "$base" "$NUMBER" >> "$GITHUB_OUTPUT"
+
+          head_tree=$(git rev-parse 'HEAD^{tree}')
+          artifact_name="reach-result-${base:0:12}-${head_tree:0:12}"
+
+          # Fast-path: if base has `office reach` and neither the reach engine nor data/ changed,
+          # skip installing Rust and restoring Cargo caches entirely.
+          sources=(
+            Cargo.toml Cargo.lock
+            crates/data-format crates/calendar crates/corpus crates/liturgy crates/office crates/tools
+            apps/cli
+          )
+          done_fast=false
+          if git show "$base:apps/cli/src/main.rs" 2>/dev/null | grep -q "mod reach;"; then
+            if git diff --quiet "$base" -- "${sources[@]}" data; then
+              printf '**No reach.** Neither the engine nor the texts changed.\n' > "$RUNNER_TEMP/reach/reach.md"
+              printf '{"status":"none","token":"","summary":"","base":"%s","head_tree":"%s"}\n' "$base" "$head_tree" > "$RUNNER_TEMP/reach/reach.json"
+              done_fast=true
+            fi
+          fi
+
+          # Cache keys for ~/.cache/office-reach (base binary + 28-year base digest).
+          sources_key=$(
+            for p in "${sources[@]}"; do
+              git rev-parse --verify --quiet "$base:$p" 2>/dev/null || echo "missing:$p"
+            done | sha256sum | cut -c1-20
+          )
+          data_key=$(
+            (git rev-parse --verify --quiet "$base:data" 2>/dev/null || echo "missing:data") | sha256sum | cut -c1-20
+          )
+
+          {
+            echo "base=$base"
+            echo "head_tree=$head_tree"
+            echo "artifact_name=$artifact_name"
+            echo "done=$done_fast"
+            echo "sources_key=$sources_key"
+            echo "data_key=$data_key"
+          } >> "$GITHUB_OUTPUT"
+
+      # Reuse a previous comparison for the exact same (base, head_tree) — e.g. when the PR body or
+      # title is edited to add `Reach:` — so body edits finish in seconds without rebuilding Rust.
+      - name: Reuse comparison for unchanged tree
+        id: reuse
+        if: steps.pull.outputs.done != 'true'
+        uses: actions/github-script@v9.0.0
+        env:
+          BASE: ${{ steps.pull.outputs.base }}
+          HEAD_TREE: ${{ steps.pull.outputs.head_tree }}
+          ARTIFACT_NAME: ${{ steps.pull.outputs.artifact_name }}
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+            const { execFileSync } = require('child_process');
+            const name = process.env.ARTIFACT_NAME;
+            const expectedBase = process.env.BASE;
+            const expectedHeadTree = process.env.HEAD_TREE;
+            const outDir = path.join(process.env.RUNNER_TEMP, 'reach');
+
+            const artifacts = await github.paginate(github.rest.actions.listArtifactsForRepo, {
+              ...context.repo,
+              name,
+              per_page: 100,
+            });
+            for (const artifact of artifacts) {
+              if (artifact.expired || !artifact.workflow_run?.id) continue;
+              let run;
+              try {
+                ({ data: run } = await github.rest.actions.getWorkflowRun({
+                  ...context.repo,
+                  run_id: artifact.workflow_run.id,
+                }));
+              } catch (_) {
+                continue;
+              }
+              if (run.path !== '.github/workflows/reach.yml') continue;
+              if (run.repository?.id !== context.payload.repository?.id) continue;
+              let jobs;
+              try {
+                ({ data: { jobs } } = await github.rest.actions.listJobsForWorkflowRun({
+                  ...context.repo,
+                  run_id: artifact.workflow_run.id,
+                  per_page: 20,
+                }));
+              } catch (_) {
+                continue;
+              }
+              if (!jobs.some(j => j.name === 'Compare every hour' && j.conclusion === 'success')) continue;
+
+              const zipPath = path.join(process.env.RUNNER_TEMP, `reuse-${artifact.id}.zip`);
+              const tmpDir = path.join(process.env.RUNNER_TEMP, `reuse-${artifact.id}`);
+              try {
+                const { data } = await github.rest.actions.downloadArtifact({
+                  ...context.repo,
+                  artifact_id: artifact.id,
+                  archive_format: 'zip',
+                });
+                fs.writeFileSync(zipPath, Buffer.from(data));
+                fs.mkdirSync(tmpDir, { recursive: true });
+                execFileSync('python3', [
+                  '-c',
+                  [
+                    'import os, sys, zipfile',
+                    'zip_path, dst = sys.argv[1], sys.argv[2]',
+                    'with zipfile.ZipFile(zip_path) as zf:',
+                    '    for info in zf.infolist():',
+                    '        if info.filename not in ("reach.md", "reach.json"):',
+                    '            sys.exit(1)',
+                    '        if (info.external_attr >> 16) & 0o170000 == 0o120000:',
+                    '            sys.exit(1)',
+                    '        if info.file_size > 65536:',
+                    '            sys.exit(1)',
+                    '        with zf.open(info) as src, open(os.path.join(dst, info.filename), "wb") as out:',
+                    '            out.write(src.read())',
+                  ].join('\n'),
+                  zipPath,
+                  tmpDir,
+                ]);
+                const mdPath = path.join(tmpDir, 'reach.md');
+                const jsonPath = path.join(tmpDir, 'reach.json');
+                if (!fs.existsSync(mdPath) || !fs.existsSync(jsonPath)) continue;
+                const meta = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
+                const validStatus = ['none', 'moved', 'not-compared', 'not-comparable'].includes(meta.status);
+                const validToken = meta.status === 'none' ? meta.token === '' : /^[0-9a-f]{12}$/.test(meta.token || '');
+                if (!validStatus || !validToken) continue;
+                if (meta.base !== expectedBase || meta.head_tree !== expectedHeadTree) continue;
+                fs.copyFileSync(mdPath, path.join(outDir, 'reach.md'));
+                fs.copyFileSync(jsonPath, path.join(outDir, 'reach.json'));
+                core.notice(`Reused reach comparison from run ${run.id} (${name}).`);
+                core.setOutput('reused', 'true');
+                return;
+              } catch (err) {
+                core.warning(`Could not reuse artifact ${artifact.id}: ${err.message}`);
+              } finally {
+                fs.rmSync(zipPath, { force: true });
+                fs.rmSync(tmpDir, { recursive: true, force: true });
+              }
+            }
+            core.setOutput('reused', 'false');
 
       - name: Set up Rust
+        if: steps.pull.outputs.done != 'true' && steps.reuse.outputs.reused != 'true'
         uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc
         with:
           toolchain: 1.100.0
 
       - name: Cache Cargo
+        if: steps.pull.outputs.done != 'true' && steps.reuse.outputs.reused != 'true'
         uses: Swatinem/rust-cache@v2.9.3
         with:
           shared-key: office-release
           save-if: false
 
+      - name: Cache base engine and digest
+        if: steps.pull.outputs.done != 'true' && steps.reuse.outputs.reused != 'true'
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/.cache/office-reach
+          key: office-reach-v1-${{ steps.pull.outputs.sources_key }}-${{ steps.pull.outputs.data_key }}
+          restore-keys: |
+            office-reach-v1-${{ steps.pull.outputs.sources_key }}-
+
       - name: Compare every hour with the base's
+        if: steps.pull.outputs.done != 'true' && steps.reuse.outputs.reused != 'true'
         env:
           BASE: ${{ steps.pull.outputs.base }}
         run: |
-          mkdir "$RUNNER_TEMP/reach"
-          python3 scripts/reach.py --base "$BASE" --ack "$RUNNER_TEMP/body.md" --output "$RUNNER_TEMP/reach/reach.md"
+          python3 scripts/reach.py --base "$BASE" --raw \
+            --output "$RUNNER_TEMP/reach/reach.md" \
+            --json-out "$RUNNER_TEMP/reach/reach.json"
 
       - name: Upload the report
-        if: ${{ !cancelled() }}
+        if: success()
         uses: actions/upload-artifact@v7.0.2
         with:
           name: reach
-          path: ${{ runner.temp }}/reach/reach.md
-          if-no-files-found: ignore
+          path: |
+            ${{ runner.temp }}/reach/reach.md
+            ${{ runner.temp }}/reach/reach.json
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Cache comparison result for body edits
+        if: steps.pull.outputs.done != 'true' && steps.reuse.outputs.reused != 'true'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: ${{ steps.pull.outputs.artifact_name }}
+          path: |
+            ${{ runner.temp }}/reach/reach.md
+            ${{ runner.temp }}/reach/reach.json
+          if-no-files-found: error
           retention-days: 7
 
   # The check to require on master.
@@ -118,48 +323,230 @@ jobs:
           name: reach
           path: ${{ runner.temp }}/reach
 
-      - name: Summarize
-        if: steps.report.outcome == 'success'
-        run: cat "$RUNNER_TEMP/reach/reach.md" >> "$GITHUB_STEP_SUMMARY"
-
-      # A fork's token cannot comment; the summary has the report.
-      - name: Comment on the pull request
-        if: >-
-          steps.report.outcome == 'success' && needs.compare.outputs.number &&
-          (github.event_name != 'pull_request' ||
-           github.event.pull_request.head.repo.full_name == github.repository)
-        # The comment is for reading; the check's own result does not hang on it.
-        continue-on-error: true
+      # Evaluates acknowledgement against the LIVE pull request body (eliminating stale-body races
+      # across concurrent runs), validates the untrusted report artifact, writes the summary, and
+      # posts/updates the PR comment.
+      - name: Evaluate reach and comment
+        id: eval
         uses: actions/github-script@v9.0.0
         env:
-          NUMBER: ${{ needs.compare.outputs.number }}
+          COMPARE_RESULT: ${{ needs.compare.result }}
+          REPORT_DOWNLOADED: ${{ steps.report.outcome }}
         with:
           script: |
-            const text = require('fs').readFileSync(`${process.env.RUNNER_TEMP}/reach/reach.md`, 'utf8');
-            const marker = '<!-- reach-result -->';
-            const issue = { ...context.repo, issue_number: Number(process.env.NUMBER) };
-            const comments = await github.paginate(github.rest.issues.listComments, { ...issue, per_page: 100 });
-            const existing = comments.find(c => c.user.login === 'github-actions[bot]' && c.body.includes(marker));
-            // Nothing to say on a pull request that moves nothing and never did.
-            if (!existing && /^\*\*(No reach|Not compared)\.\*\*/.test(text)) return;
-            const body = `## Reach\n\n${text}\n${marker}`;
-            if (existing) {
-              await github.rest.issues.updateComment({ ...context.repo, comment_id: existing.id, body });
-            } else {
-              await github.rest.issues.createComment({ ...issue, body });
+            const fs = require('fs');
+            const path = require('path');
+
+            function stripIgnoredMarkdown(body) {
+              const text = (body || '').replace(/\r\n/g, '\n').replace(/<!--[\s\S]*?-->/g, '');
+              const out = [];
+              let fenceChar = '';
+              let fenceLen = 0;
+              for (const line of text.split('\n')) {
+                if (fenceChar) {
+                  const re = new RegExp(`^ {0,3}${fenceChar}{${fenceLen},}[ \\t]*$`);
+                  if (re.test(line)) {
+                    fenceChar = '';
+                    fenceLen = 0;
+                  }
+                  continue;
+                }
+                const m = /^ {0,3}(`{3,}|~{3,})/.exec(line);
+                if (m) {
+                  fenceChar = m[1][0];
+                  fenceLen = m[1].length;
+                  continue;
+                }
+                out.push(line);
+              }
+              return out.join('\n');
+            }
+
+            function acknowledged(body, wanted) {
+              if (!wanted) return true;
+              const cleaned = stripIgnoredMarkdown(body);
+              const re = /^[ \t*_`-]*Reach[*_`]*:[ \t*_`]*([0-9a-f]{12})\b/gim;
+              let m;
+              while ((m = re.exec(cleaned)) !== null) {
+                if (m[1].toLowerCase() === wanted.toLowerCase()) return true;
+              }
+              return false;
+            }
+
+            function readRegularFile(filePath, maxBytes) {
+              const stat = fs.lstatSync(filePath);
+              if (!stat.isFile()) throw new Error(`${path.basename(filePath)} is not a regular file`);
+              if (stat.size > maxBytes) throw new Error(`${path.basename(filePath)} exceeds ${maxBytes} bytes (${stat.size})`);
+              return fs.readFileSync(filePath, 'utf8');
+            }
+
+            function sanitizeReport(md) {
+              return md.replace(/<!--[\s\S]*?-->/g, '');
+            }
+
+            async function resolvePullNumber() {
+              if (context.eventName === 'pull_request') {
+                return context.payload.pull_request?.number || null;
+              }
+              if (context.eventName === 'merge_group') {
+                const m = /\/pr-(\d+)-[0-9a-f]{40}$/.exec(context.ref || '');
+                return m ? Number(m[1]) : null;
+              }
+              const refName = (context.ref || '').replace(/^refs\/heads\//, '');
+              if (!refName) return null;
+              const { data: pulls } = await github.rest.pulls.list({
+                ...context.repo,
+                state: 'open',
+                head: `${context.repo.owner}:${refName}`,
+                per_page: 1,
+              });
+              return pulls[0]?.number || null;
+            }
+
+            const compareResult = process.env.COMPARE_RESULT;
+            const downloaded = process.env.REPORT_DOWNLOADED === 'success';
+            const dir = path.join(process.env.RUNNER_TEMP, 'reach');
+
+            function writeSummary(text) {
+              if (process.env.GITHUB_STEP_SUMMARY) {
+                fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, text, 'utf8');
+              }
+            }
+
+            if (compareResult !== 'success') {
+              const reason = `The comparison job finished as ${compareResult}.`;
+              writeSummary(`## Reach\n\n${reason}\n`);
+              core.setOutput('passed', 'false');
+              core.setOutput('reason', reason);
+              return;
+            }
+
+            if (!downloaded) {
+              const reason = 'The comparison job succeeded but produced no reach report artifact.';
+              writeSummary(`## Reach\n\n${reason}\n`);
+              core.setOutput('passed', 'false');
+              core.setOutput('reason', reason);
+              return;
+            }
+
+            let rawReport;
+            let meta;
+            try {
+              rawReport = sanitizeReport(readRegularFile(path.join(dir, 'reach.md'), 60000));
+              meta = JSON.parse(readRegularFile(path.join(dir, 'reach.json'), 4096));
+              const validStatus = ['none', 'moved', 'not-compared', 'not-comparable'].includes(meta?.status);
+              const validToken = meta?.status === 'none'
+                ? meta.token === ''
+                : typeof meta?.token === 'string' && /^[0-9a-f]{12}$/.test(meta.token);
+              const validBase = typeof meta?.base === 'string' && /^[0-9a-f]{40}$/.test(meta.base);
+              const validSummary = typeof meta?.summary === 'string' && meta.summary.length <= 500;
+              if (!validStatus || !validToken || !validBase || !validSummary) {
+                throw new Error('reach.json failed schema validation');
+              }
+            } catch (err) {
+              const reason = `Invalid reach artifact: ${err.message}`;
+              writeSummary(`## Reach\n\n${reason}\n`);
+              core.setOutput('passed', 'false');
+              core.setOutput('reason', reason);
+              return;
+            }
+
+            let pullNumber = null;
+            try {
+              pullNumber = await resolvePullNumber();
+            } catch (err) {
+              core.warning(`Could not resolve pull request number: ${err.message}`);
+            }
+
+            let prBody = '';
+            let bodyLoaded = false;
+            if (pullNumber) {
+              try {
+                const { data: pr } = await github.rest.pulls.get({
+                  ...context.repo,
+                  pull_number: pullNumber,
+                });
+                prBody = pr.body || '';
+                bodyLoaded = true;
+              } catch (err) {
+                if (meta.token) {
+                  const reason = `Could not read pull request #${pullNumber} body to verify Reach acknowledgement: ${err.message}`;
+                  writeSummary(`## Reach\n\n${reason}\n`);
+                  core.setOutput('passed', 'false');
+                  core.setOutput('reason', reason);
+                  return;
+                }
+              }
+            }
+
+            const hasToken = Boolean(meta.token);
+            const isAck = !hasToken || (bodyLoaded && acknowledged(prBody, meta.token));
+            const line = hasToken
+              ? (meta.summary ? `Reach: ${meta.token} (${meta.summary})` : `Reach: ${meta.token}`)
+              : '';
+
+            let finalReport = rawReport;
+            if (hasToken) {
+              finalReport += isAck
+                ? "\nThe pull request's body acknowledges this reach.\n"
+                : `\nIf this is what the change is meant to move, say so with this line in the pull request's body:\n\n\`\`\`\n${line}\n\`\`\`\n`;
+            }
+
+            writeSummary(finalReport);
+
+            const sameRepoPr = context.eventName !== 'pull_request'
+              || context.payload.pull_request?.head?.repo?.full_name === `${context.repo.owner}/${context.repo.repo}`;
+            const shouldComment = Boolean(pullNumber && sameRepoPr) && (context.eventName !== 'merge_group' || !isAck);
+
+            if (shouldComment) {
+              try {
+                const marker = '<!-- reach-result -->';
+                const issue = { ...context.repo, issue_number: pullNumber };
+                const comments = await github.paginate(github.rest.issues.listComments, { ...issue, per_page: 100 });
+                const existing = comments.find(
+                  c => c.user?.login === 'github-actions[bot]' && typeof c.body === 'string' && c.body.includes(marker)
+                );
+                // Only skip creating a brand-new comment when nothing moved; never suppress not-compared/not-comparable.
+                if (existing || meta.status !== 'none') {
+                  const queueNote = context.eventName === 'merge_group'
+                    ? `_(merge queue, compared against \`${meta.base.slice(0, 12)}\`)_\n\n`
+                    : '';
+                  let body = `## Reach\n\n${queueNote}${finalReport}\n${marker}`;
+                  if (body.length > 64000) {
+                    const tail = `\n\n… (truncated; see the workflow summary)\n\n${marker}`;
+                    body = body.slice(0, 64000 - tail.length) + tail;
+                  }
+                  if (existing) {
+                    await github.rest.issues.updateComment({ ...context.repo, comment_id: existing.id, body });
+                  } else {
+                    await github.rest.issues.createComment({ ...issue, body });
+                  }
+                }
+              } catch (err) {
+                core.warning(`Could not post Reach comment: ${err.message}`);
+              }
+            }
+
+            core.setOutput('passed', isAck ? 'true' : 'false');
+            if (!isAck) {
+              const reason = pullNumber
+                ? `Pull request #${pullNumber} body does not acknowledge this reach (${line}).`
+                : `No open pull request found to verify Reach acknowledgement (${line}).`;
+              core.setOutput('reason', reason);
             }
 
       # A pull request's required checks do not count a manual run's jobs, but do count a commit
       # status of the same name. Once a commit has one, a later answer (the body edited) replaces it.
       - name: Say so on the commit
         if: >-
-          github.event_name == 'workflow_dispatch' ||
-          (github.event_name == 'pull_request' &&
-           github.event.pull_request.head.repo.full_name == github.repository)
+          always() && !cancelled() &&
+          (github.event_name == 'workflow_dispatch' ||
+           (github.event_name == 'pull_request' &&
+            github.event.pull_request.head.repo.full_name == github.repository))
         env:
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-          STATE: ${{ needs.compare.result == 'success' && 'success' || 'failure' }}
+          STATE: ${{ steps.eval.outputs.passed == 'true' && 'success' || 'failure' }}
         run: |
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
             held=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/status?per_page=100" --jq '[.statuses[] | select(.context == "Reach")] | length')
@@ -171,9 +558,13 @@ jobs:
       - name: Give the comparison's result
         if: ${{ !cancelled() }}
         env:
-          RESULT: ${{ needs.compare.result }}
+          PASSED: ${{ steps.eval.outputs.passed }}
+          REASON: ${{ steps.eval.outputs.reason }}
         run: |
-          if [ "$RESULT" != success ]; then
-            echo "::error::The comparison finished as $RESULT. If it lists what this change is meant to move, add its Reach line to the pull request's body."
+          if [ "$PASSED" != true ]; then
+            if [ -z "$REASON" ]; then
+              REASON="The Reach check did not pass. If it lists what this change is meant to move, add its Reach line to the pull request's body."
+            fi
+            echo "::error::$REASON"
             exit 1
           fi
