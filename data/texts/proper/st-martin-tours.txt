@@ -217,3 +217,70 @@ V. Offer unto God thanksgiving, and pay thy vows unto the Most High.
 R. To offer unto him the sacrifice of praise.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. To offer unto him the sacrifice of praise.
+
+[matins-antiphon-1]
+# SOURCE: St. Benedict Breviary.pdf, p. 1055 (S. Martin, Matins Ant. 1)
+Martin, * still a catechumen, has clothed me in this garment.
+
+[matins-antiphon-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 1055 (S. Martin, Matins Ant. 2)
+Martin confessed * the faith of the Holy Trinity, and received the grace of baptism.
+
+[matins-antiphon-3]
+# SOURCE: St. Benedict Breviary.pdf, p. 1055 (S. Martin, Matins Ant. 3)
+Not with the protection * of a buckler, nor of a helmet, but with the sign of the cross, will I pierce the hosts of the enemy.
+
+[matins-antiphon-4]
+# SOURCE: St. Benedict Breviary.pdf, p. 1055 (S. Martin, Matins Ant. 4)
+I trust in the Lord, * that at your prayers my daughter will be healed.
+
+[matins-antiphon-5]
+# SOURCE: St. Benedict Breviary.pdf, p. 1055 (S. Martin, Matins Ant. 5)
+When Tetradius * knew the power of God, he attained unto the grace of baptism.
+
+[matins-antiphon-6]
+# SOURCE: St. Benedict Breviary.pdf, p. 1055 (S. Martin, Matins Ant. 6)
+O man of worth past telling, * through whom so many miracles shine forth before us.
+
+[nocturn-1-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 1055 (S. Martin, Nocturn I versicle)
+V. The Lord loved him and adorned him.
+R. He clothed him with a robe of glory.
+
+[matins-antiphon-7]
+# SOURCE: St. Benedict Breviary.pdf, p. 1056 (S. Martin, Matins Ant. 7)
+The Lord Jesus Christ * did not say that he would come in purple and adorned with a crown.
+
+[matins-antiphon-8]
+# SOURCE: St. Benedict Breviary.pdf, p. 1056 (S. Martin, Matins Ant. 8)
+While blessed Martin * was offering up the Mysteries, a ball of fire appeared over his head.
+
+[matins-antiphon-9]
+# SOURCE: St. Benedict Breviary.pdf, p. 1056 (S. Martin, Matins Ant. 9)
+Let me look * towards heaven, he said, that my spirit may be directed to the Lord: let the enemy find no evil in me, but let Abraham's bosom receive me.
+
+[matins-antiphon-10]
+# SOURCE: St. Benedict Breviary.pdf, p. 1056 (S. Martin, Matins Ant. 10)
+O Martin, * Priest of God, the heavens lie open unto you, and the kingdom of my Father.
+
+[matins-antiphon-11]
+# SOURCE: St. Benedict Breviary.pdf, p. 1056 (S. Martin, Matins Ant. 11)
+O Martin, * Priest of God and worthy shepherd, pray unto the Lord for us.
+
+[matins-antiphon-12]
+# SOURCE: St. Benedict Breviary.pdf, p. 1056 (S. Martin, Matins Ant. 12)
+The crowd followed * the body of blessed Martin to the place of burial to the sound of hymns from heaven.
+
+[nocturn-2-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 1056 (S. Martin, Nocturn II versicle)
+V. The Lord chose him for a priest unto himself.
+R. To offer unto him the sacrifice of praise.
+
+[nocturn-3-antiphon]
+# SOURCE: St. Benedict Breviary.pdf, p. 1057 (S. Martin, Nocturn III antiphon)
+O truly blessed, * O ineffable piety, mercy, charity, such that he always yearned for the Lord with his whole heart: Grant that he may not leave us, that he may never leave us.
+
+[nocturn-3-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 1058 (S. Martin, Nocturn III versicle)
+V. Thou art a priest for ever.
+R. After the order of Melchisedech.

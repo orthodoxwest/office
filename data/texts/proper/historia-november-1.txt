@@ -182,3 +182,21 @@ In the minds of the prophets inward truths are associated with outward events, a
 [lesson-viii]
 # SOURCE: St. Benedict Breviary.pdf, p. 606 (I Sunday in November, Lesson viii)
 He goes on to proclaim the word that he had already heard in his inner vision, and this is the reason why he begins by saying, And it came to pass. That word, And, connects his description of the outward events with what had been happening in his inner mind. Now this statement, that it was in the thirtieth year that he received the spirit of prophecy, reveals something worthy of consideration; namely, that the power to use our mind does not presuppose the power to teach the word, until we reach maturity. For the Lord himself when he was twelve years old chose to be found sitting in the midst of the temple, not teaching, but enquiring.
+
+[responsory-iv-monday]
+@use proper/historia-november-1/responsory-iii-tuesday
+
+[responsory-iv-tuesday]
+@use proper/historia-november-1/responsory-iii-wednesday
+
+[responsory-iv-wednesday]
+@use proper/historia-november-1/responsory-iii-thursday
+
+[responsory-iv-thursday]
+@use proper/historia-november-1/responsory-iv
+
+[responsory-iv-friday]
+@use proper/historia-november-1/responsory-viii
+
+[responsory-iv-saturday]
+@use proper/historia-november-1/responsory-iii-friday

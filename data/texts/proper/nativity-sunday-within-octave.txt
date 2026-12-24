@@ -253,3 +253,9 @@ For indeed it was nothing novel that he was to hear out of the prophets, but wha
 [book-lesson-xii]
 # SOURCE: St. Benedict Breviary.pdf, p. 187 (Sunday within the Octave of the Nativity, Lesson xii)
 What then saith this oracle? Behold a Virgin shall be with child, and shall bring forth a Son, and they shall call his name Emmanuel. How was it then, one may say, that his name was not called Emmanuel, but Jesus Christ? Because he said not, Thou shalt call, but, They shall call; that is, the multitude, and the issue of events. For here he puts the event as a name: and this is customary in Scripture, to substitute the events that take place for names. Therefore, to say, They shall call him Emmanuel, means nothing else, than that they shall see God amongst men. For he hath indeed always been amongst men, but never so manifestly.
+
+[nocturn-2-chapter]
+# SOURCE: St. Benedict Breviary.pdf, p. 183 (Sunday within the Octave of Christmas, on a weekday, Nocturn II chapter)
+!Gal. 4:4, 5
+But when the fulness of the time was come, God sent forth his Son, made of a woman, made under the law, to redeem them that were under the law, that we might receive the adoption of sons.
+R. Thanks be to God.

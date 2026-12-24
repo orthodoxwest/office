@@ -11,11 +11,3 @@ After three days the Angels' singing ceased. Thomas had not been there with the 
 # SOURCE: Supplement 1.pdf, p. 162-163 (Day 4 of the Octave of the Assumption, Lesson iii)
 There were present with the holy Apostles at that time holy Timothy, first Bishop of Ephesus, and Denys the Areopagite, as he himself testifies in that which he wrote to the above-mentioned Timothy, concerning blessed Hierotheus, who had also been present then, saying: For when, as thou knowest, we also and many of our holy brethren, came together with the God-inspired rulers in holy things, to gaze upon that body which had given Life its spring and received God, (there were present also James, the brother of the Lord, and Peter, the highest, and oldest, and most excellent of theologians,) and when we had seen the sacred body, were all pleased to sing hymns, every man as well as he could, to proclaim the unbounded goodness of the Divine Power. For S. Agapitus, Martyr, if he shall come on a Sunday or a translated feast.
 
-[responsory-i]
-@use proper/assumption-bvm/responsory-i
-
-[responsory-ii]
-@use proper/assumption-bvm/responsory-ii
-
-[responsory-iii]
-@use proper/assumption-bvm/responsory-iii

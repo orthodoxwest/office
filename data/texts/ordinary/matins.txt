@@ -1162,7 +1162,7 @@ Unto us Christ is born. * O come, let us worship.
 Christ is manifested unto us. * O come, let us worship.
 
 [invitatory-lent-sunday]
-# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 321 (Lent I-IV, Sundays and ferias)
+# SOURCE: Traditional Western Breviary; St. Benedict Breviary p. 321 (Lent I-IV, Sundays)
 It shall not be lost labour that ye haste to rise up early: * For the Lord hath promised a crown unto them that watch.
 
 [invitatory-passiontide]
@@ -3477,3 +3477,7 @@ R. Thanks be to God.
 # SOURCE: St. Benedict Breviary.pdf, p. 229 (Within the Octave of the Epiphany, Nocturn II)
 V. Three are the precious gifts which the wise men presented unto the Lord.
 R. Gold, frankincense and myrrh.
+
+[invitatory-septuagesima]
+# SOURCE: St. Benedict Breviary.pdf, p. 286 (Sundays from Septuagesima to Quinquagesima)
+Let us come before his presence with thanksgiving, * And shew ourselves glad in him with psalms.

@@ -236,3 +236,55 @@ R. I have been burned, thanks be to God.
 [invitatory]
 # SOURCE: St. Benedict Breviary.pdf, p. 935 (S. Laurence, Invitatory)
 Blessed Laurence, Martyr of Christ, receiveth the crown of his triumph in heaven: * O come, let us worship the Lord.
+
+[matins-antiphon-1]
+# SOURCE: St. Benedict Breviary.pdf, p. 935 (S. Laurence, Matins Ant. 1)
+Father, whither goest thou * without thy son? Holy priest, where dost thou go without a deacon?
+
+[matins-antiphon-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 935 (S. Laurence, Matins Ant. 2)
+Holy Father, * leave me not, for I have already spent the treasures which thou gavest me.
+
+[matins-antiphon-3]
+# SOURCE: St. Benedict Breviary.pdf, p. 935 (S. Laurence, Matins Ant. 3)
+I do not leave thee, * my son, nor forsake thee, but a sterner struggle awaits thee for the faith of Christ.
+
+[matins-antiphon-4]
+# SOURCE: St. Benedict Breviary.pdf, p. 935 (S. Laurence, Matins Ant. 4)
+Blessed Laurence * prayed, saying: Lord Jesus Christ, God of God, have mercy on me, thy servant.
+
+[matins-antiphon-5]
+# SOURCE: St. Benedict Breviary.pdf, p. 935 (S. Laurence, Matins Ant. 5)
+Romanus said * to blessed Laurence: I see before thee a well-favoured youth, make haste to baptize me.
+
+[matins-antiphon-6]
+# SOURCE: St. Benedict Breviary.pdf, p. 935 (S. Laurence, Matins Ant. 6)
+Blessed Laurence said: * The darkness is no darkness with me, but the night is as clear as the day.
+
+[matins-antiphon-7]
+# SOURCE: St. Benedict Breviary.pdf, p. 936 (S. Laurence, Matins Ant. 7)
+They laid him * on the gridiron, and stretched out his limbs: Christ's Levite mocked those who brought fuel.
+
+[matins-antiphon-8]
+# SOURCE: St. Benedict Breviary.pdf, p. 936 (S. Laurence, Matins Ant. 8)
+Thou hast * tried me with fire, and shalt find no wickedness in me.
+
+[matins-antiphon-9]
+# SOURCE: St. Benedict Breviary.pdf, p. 937 (S. Laurence, Matins Ant. 9)
+When I was asked, * I acknowledged thee to be the Lord; now that I am roasted, I give thee thanks.
+
+[matins-antiphon-10]
+# SOURCE: St. Benedict Breviary.pdf, p. 937 (S. Laurence, Matins Ant. 10)
+Blessed Laurence * cried, saying: I worship my God, and serve him alone.
+
+[matins-antiphon-11]
+# SOURCE: St. Benedict Breviary.pdf, p. 937 (S. Laurence, Matins Ant. 11)
+He hath dispersed * abroad, he hath given to the poor, his righteousness remaineth for ever.
+
+[matins-antiphon-12]
+# SOURCE: St. Benedict Breviary.pdf, p. 937 (S. Laurence, Matins Ant. 12)
+I am thy defender, * be not afraid: though thou pass through fire, thou shalt not be burned, neither shall the smell of burning be upon thee.
+
+[nocturn-3-antiphon]
+# SOURCE: St. Benedict Breviary.pdf, p. 938 (S. Laurence, Nocturn III antiphon)
+Except a corn of wheat * fall into the ground and die, it abideth alone.

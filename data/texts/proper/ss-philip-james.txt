@@ -141,3 +141,19 @@ V. Lord, shew us the Father, and it sufficeth us.
 R. He that hath seen me hath seen the Father, alleluia. Believest thou not that I am in the Father, and the Father in me, alleluia?
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. He that hath seen me hath seen the Father, alleluia. Believest thou not that I am in the Father, and the Father in me, alleluia?
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, pp. 439, 802 (SS. Philip & James, Nocturn I as for Easter IV)
+@use scripture/initia/easter-4-i
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 439, 802 (SS. Philip & James, Nocturn I as for Easter IV)
+@use scripture/initia/easter-4-ii
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 439, 802 (SS. Philip & James, Nocturn I as for Easter IV)
+@use scripture/initia/easter-4-iii
+
+[lesson-iv]
+# SOURCE: St. Benedict Breviary.pdf, pp. 439, 802 (SS. Philip & James, Nocturn I as for Easter IV)
+@use scripture/initia/easter-4-iv

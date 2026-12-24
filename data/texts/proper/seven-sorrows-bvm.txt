@@ -453,3 +453,70 @@ R. For his special mark of chastity made him worthy of greater love. He chose hi
 [invitatory]
 # SOURCE: St. Benedict Breviary.pdf, p. 979 (Seven Sorrows of S. Mary the Virgin, Invitatory)
 Let us stand before the Cross, with Mary the Mother of Jesus: * whose soul the sword of sorrow pierced.
+
+[matins-antiphon-1]
+# SOURCE: St. Benedict Breviary.pdf, p. 979 (Seven Sorrows, Matins Ant. 1)
+They are multiplied * who trouble me: many rise up against me.
+
+[matins-antiphon-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 979 (Seven Sorrows, Matins Ant. 2)
+They made ready * their arrows in the quiver; to shoot secretly at him who was true of heart.
+
+[matins-antiphon-3]
+# SOURCE: St. Benedict Breviary.pdf, p. 979 (Seven Sorrows, Matins Ant. 3)
+My heart hath failed * in my sorrow, and my years perish in my groanings.
+
+[matins-antiphon-4]
+# SOURCE: St. Benedict Breviary.pdf, p. 979 (Seven Sorrows, Matins Ant. 4)
+Mine enemies said * unto me: When shall he die, and his name perish?
+
+[matins-antiphon-5]
+# SOURCE: St. Benedict Breviary.pdf, p. 979 (Seven Sorrows, Matins Ant. 5)
+I am become * as a man without succour, free among the dead.
+
+[matins-antiphon-6]
+# SOURCE: St. Benedict Breviary.pdf, p. 979 (Seven Sorrows, Matins Ant. 6)
+The teeth * of the sons of men are as weapons and arrows, and their tongue a sharp sword.
+
+[nocturn-1-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 979 (Seven Sorrows, Nocturn I versicle)
+V. Queen of martyrs, pray for us.
+R. Thou who didst stand by the Cross of Jesus.
+
+[matins-antiphon-7]
+# SOURCE: St. Benedict Breviary.pdf, p. 980 (Seven Sorrows, Matins Ant. 7)
+My heart * is made as melting wax in my inward parts.
+
+[matins-antiphon-8]
+# SOURCE: St. Benedict Breviary.pdf, p. 980 (Seven Sorrows, Matins Ant. 8)
+O God, * I have given my life to thee: in thy sight are my tears.
+
+[matins-antiphon-9]
+# SOURCE: St. Benedict Breviary.pdf, p. 980 (Seven Sorrows, Matins Ant. 9)
+My tears * were my bread day and night.
+
+[matins-antiphon-10]
+# SOURCE: St. Benedict Breviary.pdf, p. 981 (Seven Sorrows, Matins Ant. 10)
+He hath filled * me with bitterness, he hath made me drunken with wormwood.
+
+[matins-antiphon-11]
+# SOURCE: St. Benedict Breviary.pdf, p. 981 (Seven Sorrows, Matins Ant. 11)
+The iron * of the soldier's spear pierced the side of the Saviour, but the soul of the Virgin.
+
+[matins-antiphon-12]
+# SOURCE: St. Benedict Breviary.pdf, p. 981 (Seven Sorrows, Matins Ant. 12)
+The Passion of the Lord * made most sad his Mother, heavily smitten by her earthly loss.
+
+[nocturn-2-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 981 (Seven Sorrows, Nocturn II versicle)
+V. A bundle of myrrh is my Beloved unto me.
+R. He shall lie all night between my breasts.
+
+[nocturn-3-antiphon]
+# SOURCE: St. Benedict Breviary.pdf, p. 981 (Seven Sorrows, Nocturn III antiphon)
+I am distressed * for thee, my Son, very pleasant hast thou been unto me: thy love to me was wonderful, passing the love of women.
+
+[nocturn-3-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 981 (Seven Sorrows, Nocturn III versicle)
+V. Through thee we drink salvation, O Virgin Mother.
+R. From the wounds of Christ.

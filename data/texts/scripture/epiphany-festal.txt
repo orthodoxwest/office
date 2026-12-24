@@ -1,0 +1,111 @@
+# Occurrent Scripture in the I Nocturn of a XII-lesson feast in the first week after the Epiphany.
+# The Breviary (pp. 243–248) marks the additional division with ¶.
+# These are the ferias on which the Octave Day of the Epiphany (January 13, p. 238) can fall.
+
+# Monday after the Octave of the Epiphany
+
+[epiphany-1-mon-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 244 (Monday after the Octave of the Epiphany, XII Lessons, Lesson i)
+!1 Cor. 2:1, 2
+And I, brethren, when I came to you, came not with excellency of speech or of wisdom, declaring unto you the testimony of God. For I determined not to know any thing among you, save Jesus Christ, and him crucified.
+
+[epiphany-1-mon-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 244 (Monday after the Octave of the Epiphany, XII Lessons, Lesson ii)
+!1 Cor. 2:3-5
+And I was with you in weakness, and in fear, and in much trembling. And my speech and my preaching was not with enticing words of man's wisdom, but in demonstration of the Spirit and of power: that your faith should not stand in the wisdom of men, but in the power of God.
+
+[epiphany-1-mon-iii]
+@use scripture/ferias/epiphany-1-mon-ii
+
+[epiphany-1-mon-iv]
+@use scripture/ferias/epiphany-1-mon-iii
+
+# Tuesday after the Octave of the Epiphany
+
+[epiphany-1-tue-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 244 (Tuesday after the Octave of the Epiphany, XII Lessons, Lesson i)
+!1 Cor. 5:1, 2
+It is reported commonly that there is fornication among you, and such fornication as is not so much as named among the Gentiles, that one should have his father's wife. And ye are puffed up, and have not rather mourned, that he that hath done this deed might be taken away from among you.
+
+[epiphany-1-tue-ii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 244–245 (Tuesday after the Octave of the Epiphany, XII Lessons, Lesson ii)
+!1 Cor. 5:3-5
+For I verily, as absent in body, but present in spirit, have judged already, as though I were present, concerning him that hath so done this deed, in the name of our Lord Jesus Christ, when ye are gathered together, and my spirit, with the power of our Lord Jesus Christ, to deliver such an one unto Satan for the destruction of the flesh, that the spirit may be saved in the day of the Lord Jesus.
+
+[epiphany-1-tue-iii]
+@use scripture/ferias/epiphany-1-tue-ii
+
+[epiphany-1-tue-iv]
+@use scripture/ferias/epiphany-1-tue-iii
+
+# Wednesday after the Octave of the Epiphany
+
+[epiphany-1-wed-i]
+@use scripture/ferias/epiphany-1-wed-i
+
+[epiphany-1-wed-ii]
+@use scripture/ferias/epiphany-1-wed-ii
+
+[epiphany-1-wed-iii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 245–246 (Wednesday after the Octave of the Epiphany, XII Lessons, Lesson iii)
+!1 Cor. 6:12-14
+All things are lawful unto me, but all things are not expedient: all things are lawful for me, but I will not be brought under the power of any. Meats for the belly, and the belly for meats: but God shall destroy both it and them. Now the body is not for fornication, but for the Lord; and the Lord for the body. And God hath both raised up the Lord, and will also raise up us by his own power.
+
+[epiphany-1-wed-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 246 (Wednesday after the Octave of the Epiphany, XII Lessons, Lesson iv)
+!1 Cor. 6:15-18
+Know ye not that your bodies are the members of Christ? shall I then take the members of Christ, and make them the members of an harlot? God forbid. What? know ye not that he which is joined to an harlot is one body? for two, saith he, shall be one flesh. But he that is joined unto the Lord is one spirit. Flee fornication.
+
+# Thursday after the Octave of the Epiphany
+
+[epiphany-1-thu-i]
+@use scripture/ferias/epiphany-1-thu-i
+
+[epiphany-1-thu-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 246 (Thursday after the Octave of the Epiphany, XII Lessons, Lesson ii)
+!1 Cor. 7:5, 6
+Defraud ye not one the other, except it be with consent for a time, that ye may give yourselves to fasting and prayer; and come together again, that Satan tempt you not for your incontinency. But I speak this by permission, and not of commandment.
+
+[epiphany-1-thu-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 246 (Thursday after the Octave of the Epiphany, XII Lessons, Lesson iii)
+!1 Cor. 7:7-9
+For I would that all men were even as I myself. But every man hath his proper gift of God, one after this manner, and another after that. I say therefore to the unmarried and widows, It is good for them if they abide even as I. But if they cannot contain, let them marry: for it is better to marry than to burn.
+
+[epiphany-1-thu-iv]
+@use scripture/ferias/epiphany-1-thu-iii
+
+# Friday after the Octave of the Epiphany
+
+[epiphany-1-fri-i]
+@use scripture/ferias/epiphany-1-fri-i
+
+[epiphany-1-fri-ii]
+# SOURCE: St. Benedict Breviary.pdf, p. 247 (Friday after the Octave of the Epiphany, XII Lessons, Lesson ii)
+!1 Cor. 13:4-7
+Charity suffereth long, and is kind; charity envieth not; charity vaunteth not itself, is not puffed up, doth not behave itself unseemly, seeketh not her own, is not easily provoked, thinketh no evil; rejoiceth not in iniquity, but rejoiceth in the truth; beareth all things, believeth all things, hopeth all things, endureth all things.
+
+[epiphany-1-fri-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 247 (Friday after the Octave of the Epiphany, XII Lessons, Lesson iii)
+!1 Cor. 13:8-10
+Charity never faileth: but whether there be prophecies, they shall fail; whether there be tongues, they shall cease; whether there be knowledge, it shall vanish away. For we know in part, and we prophesy in part. But when that which is perfect is come, then that which is in part shall be done away.
+
+[epiphany-1-fri-iv]
+@use scripture/ferias/epiphany-1-fri-iii
+
+# Saturday after the Octave of the Epiphany
+
+[epiphany-1-sat-i]
+@use scripture/ferias/epiphany-1-sat-i
+
+[epiphany-1-sat-ii]
+@use scripture/ferias/epiphany-1-sat-ii
+
+[epiphany-1-sat-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 248 (Saturday after the Octave of the Epiphany, XII Lessons, Lesson iii)
+!1 Cor. 16:10, 11
+Now if Timotheus come, see that he may be with you without fear: for he worketh the work of the Lord, as I also do. Let no man therefore despise him: but conduct him forth in peace, that he may come unto me: for I look for him with the brethren.
+
+[epiphany-1-sat-iv]
+# SOURCE: St. Benedict Breviary.pdf, p. 248 (Saturday after the Octave of the Epiphany, XII Lessons, Lesson iv)
+!1 Cor. 16:12-14
+As touching our brother Apollos, I greatly desired him to come unto you with the brethren: but his will was not at all to come at this time; but he will come when he shall have convenient time. Watch ye, stand fast in the faith, quit you like men, be strong. Let all your things be done with charity.

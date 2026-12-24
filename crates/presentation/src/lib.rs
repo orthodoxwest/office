@@ -810,6 +810,7 @@ mod tests {
             feria_commemoration: None,
             temporal_week_id: None,
             within_octave_of: None,
+            octave_office: None,
             penitential: Default::default(),
             monastic: Vec::new(),
         }

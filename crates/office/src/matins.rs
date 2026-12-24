@@ -286,7 +286,7 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
     // 2. First Nocturn (6 psalms, versicle, Lord's Prayer, Absolution, Lessons).
     let common_psalmody = (form == MatinsForm::TwelveLesson).then(|| festal_nocturn_psalmody(day, paschal)).flatten();
     let conception = is_conception_weekday(day);
-    let octave_feria = octave_feria_psalmody(day);
+    let octave_week = octave_week_psalmody(day);
     let mut n1 = Vec::new();
     let n1_psalms = common_psalmody.as_ref().map_or_else(|| nocturn_1_psalms(day, wd, t), |c| c.n1_psalms);
     let n1_ants: &[(&'static str, usize)] = common_psalmody.as_ref().map_or_else(|| nocturn_1_antiphons(day, wd, paschal), |c| c.n1_ants);
@@ -295,7 +295,7 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
     let n1_single_alleluia =
         if let Some(c) = common_psalmody.as_ref() { paschal && !c.keep_paschal_ants } else { paschal && wd != Weekday::Sunday };
     let own_ant = conception.then(|| lookup_matins_proper_key(day, "nocturn-1-antiphon", t)).flatten();
-    let n1_single = own_ant.as_deref().or_else(|| octave_feria.map(|p| p.n1_ant)).or(n1_single_alleluia.then_some(PASCHAL_ANTIPHON));
+    let n1_single = own_ant.as_deref().or_else(|| octave_week.map(|p| p.n1_ant(day))).or(n1_single_alleluia.then_some(PASCHAL_ANTIPHON));
     append_nocturn_psalmody(&mut n1, &n1_psalms, &n1_ants, n1_single, t);
     // General Rubrics VII.4. The same weekday pair governs the versicle and the responses.
     let turn = if conception { weekday_versicle_turn(wd) + 1 } else { 1 };
@@ -304,8 +304,8 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
         own
     } else if let Some(c) = common_psalmody.as_ref() {
         c.n1_versicle
-    } else if let Some(p) = octave_feria {
-        p.versicles[weekday_versicle_turn(wd)]
+    } else if let Some(p) = octave_week {
+        p.versicle(day)
     } else if form == MatinsForm::TwelveLesson {
         nocturn_versicle_ref(day, 1, wd, paschal)
     } else {
@@ -366,7 +366,7 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
     let n2_psalms = common_psalmody.as_ref().map_or_else(|| nocturn_2_psalms(day, wd, t), |c| c.n2_psalms);
     let n2_single_alleluia = if let Some(c) = common_psalmody.as_ref() {
         paschal && !c.keep_paschal_ants
-    } else if wd == Weekday::Sunday || epiphany_feria(day).is_some() {
+    } else if wd == Weekday::Sunday {
         false
     } else {
         // On weekdays Nocturn II is said under one "Alleluia" antiphon throughout the year
@@ -379,7 +379,7 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
     let n2_ants = own_nocturn_antiphons(day, common_psalmody.is_some(), 7, &n2_ants, t);
     let n2_ants: Vec<(&str, usize)> = n2_ants.iter().map(|(r, n)| (r.as_str(), *n)).collect();
     let own_ant = conception.then(|| lookup_matins_proper_key(day, "nocturn-2-antiphon", t)).flatten();
-    let n2_single = own_ant.as_deref().or_else(|| octave_feria.map(|p| p.n2_ant)).or(n2_single_alleluia.then_some(PASCHAL_ANTIPHON));
+    let n2_single = own_ant.as_deref().or_else(|| octave_week.map(|p| p.n2_ant(day))).or(n2_single_alleluia.then_some(PASCHAL_ANTIPHON));
     append_nocturn_psalmody(&mut n2, &n2_psalms, &n2_ants, n2_single, t);
 
     if form == MatinsForm::TwelveLesson {
@@ -410,7 +410,7 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
             };
             (chapter, "commons/blessed-virgin/versicle-lauds")
         } else {
-            octave_feria.map_or_else(|| nocturn_2_chapter_and_versicle(day, paschal), |p| (p.chapter, p.chapter_versicle))
+            octave_week.map_or_else(|| nocturn_2_chapter_and_versicle(day, paschal), |p| (p.chapter, p.chapter_versicle(day)))
         };
         let chap_elem = HourElement { kind: "chapter".into(), reference: chap_ref.into() };
         append_hour_element(&mut n2, day, "matins", &chap_elem, t);
@@ -456,14 +456,12 @@ fn compose_ordinary_body(hour: &mut OfficeHour, day: &Day, form: MatinsForm, t: 
         n3.push(plain_element(ElementType::Versicle, n3_versicle, t));
         append_partly_secret_pater(&mut n3, day, t);
         n3.push(plain_element(ElementType::Prayer, "ordinary/matins/absolution-3", t));
-        let b11 = blessing_11_ref(day);
-        // A second Gospel homily has its own blessing (Breviary pp. 22, 134*).
-        let b12 = if lenten_feria(day).is_some() { "ordinary/matins/blessing-12-other-gospel" } else { "ordinary/matins/blessing-12" };
+        let blessings = third_nocturn_blessings(day);
         append_lessons_or_blessings(
             &mut n3,
             day,
             &[9, 10, 11, 12],
-            &["ordinary/matins/blessing-9", "ordinary/matins/blessing-10", b11, b12],
+            &blessings,
             None,
             "[Preview TODO: Lessons IX–XII (Gospel homily) not yet in corpus.]",
             t,
@@ -736,7 +734,11 @@ fn compose_tenebrae(hour: &mut OfficeHour, day: &Day, t: &OfficeTexts) {
             }
 
             let resp_slot = format!("responsory-{roman}");
-            let (resp_text, resp_src) = crate::proper::lookup_feast_proper_text(day, "matins", &resp_slot, t);
+            let (mut resp_text, resp_src) = crate::proper::lookup_feast_proper_text(day, "matins", &resp_slot, t);
+            // The nocturn's last responsory is repeated down to its verse (Diurnal p. 293).
+            if i + 1 == nocturn.lessons.len() {
+                resp_text = closing_response(&resp_text, true);
+            }
             push_responsory_or_placeholder(&mut elems, resp_text, resp_src, resp_slot, &numeral, t);
         }
         hour.sections.push(OfficeSection { label: nocturn.label.into(), collapsible: false, bare: true, elements: elems });
@@ -831,28 +833,6 @@ fn append_summer_short_lesson(elems: &mut Vec<OfficeElement>, day: &Day, paschal
     elems.push(sr);
 }
 
-/// The five offices of the Epiphany octave take the feast's antiphons in pairs,
-/// one over all six ferial psalms in each nocturn (St. Benedict Breviary pp. 227–229).
-/// The calendar numbers the sets in course, skipping the Sunday.
-struct EpiphanyFeria {
-    first: &'static [(&'static str, usize)],
-    second: &'static str,
-    // When the preceding antiphon repeats the versicle, take the next feria's versicle.
-    avoid_versicle: Option<usize>,
-}
-
-fn epiphany_feria(day: &Day) -> Option<EpiphanyFeria> {
-    let (first, second, avoid_versicle) = match day.celebration.as_deref()?.proper_id.as_deref()? {
-        "epiphany-octave-set-1" => (&[("ordinary/matins/epiphany-ant-1", 6)], "ordinary/matins/epiphany-ant-2", None),
-        "epiphany-octave-set-2" => (&[("ordinary/matins/epiphany-ant-3", 6)], "ordinary/matins/christmas-ant-5", None),
-        "epiphany-octave-set-3" => (&[("ordinary/matins/epiphany-ant-5", 6)], "ordinary/matins/epiphany-ant-6", Some(0)),
-        "epiphany-octave-set-4" => (&[("ordinary/matins/epiphany-ant-7", 6)], "ordinary/matins/epiphany-ant-8", None),
-        "epiphany-octave-set-5" => (&[("ordinary/matins/epiphany-ant-9", 6)], "ordinary/matins/epiphany-ant-10", Some(2)),
-        _ => return None,
-    };
-    Some(EpiphanyFeria { first, second, avoid_versicle })
-}
-
 // The 2026 ordo (Dec 29) specifies the homily on pp. 186–187, with the
 // divisions and responsories of p. 182. The actual Sunday uses the Supplement.
 const NATIVITY_WEEKDAY_LESSON_II: &str = "proper/nativity-sunday-within-octave/book-lesson-x";
@@ -897,13 +877,25 @@ pub(crate) fn resolve_matins_slot(day: &Day, slot: &str, t: &OfficeTexts) -> (St
         let key = format!("proper/{week}/{slot}{form}-{}", day.civil_weekday_name());
         return (t.get(&key).to_string(), key);
     }
-    // The Supplemental assigns lessons but no proper weekday responses
-    // here. Take three from the feast's corresponding nocturn (XXX.2,4).
+    // The Octave Day of All Saints takes the occurring feria's responsories, and the fourth the
+    // Breviary names for a XII-lesson feast (pp. 554–556, XXX.3). Its third has no Gloria.
+    if matches!(slot, "responsory-i" | "responsory-ii" | "responsory-iii" | "responsory-iv")
+        && day.date.weekday() != Weekday::Sunday
+        && day.celebration.as_deref().is_some_and(|c| c.id == "all-saints-octave-day")
+    {
+        let key = format!("proper/historia-november-1/{slot}-{}", day.civil_weekday_name());
+        let text = t.get(&key);
+        return if slot == "responsory-iv" {
+            (closing_response(text, false), key)
+        } else {
+            (text.lines().take(3).collect::<Vec<_>>().join("\n"), key)
+        };
+    }
     if let Some(index) = ["responsory-i", "responsory-ii", "responsory-iii"].iter().position(|&s| s == slot)
-        && is_conception_weekday(day)
+        && let Some(prefix) = octave_week_responsories(day)
     {
         let number = 4 * weekday_versicle_turn(day.date.weekday()) + index + 1;
-        let key = format!("proper/conception-bvm/responsory-{}", roman_lesson(number));
+        let key = format!("{prefix}/responsory-{}", roman_lesson(number));
         let text = t.get(&key);
         return (if index == 2 { closing_response(text, false) } else { text.to_string() }, key);
     }
@@ -914,7 +906,9 @@ pub(crate) fn resolve_matins_slot(day: &Day, slot: &str, t: &OfficeTexts) -> (St
     }
     // The octave's three responsories run by weekday pair, ahead of the
     // parent feast's twelve (St. Benedict Breviary pp. 228–229).
-    if slot.starts_with("responsory-") && epiphany_feria(day).is_some() {
+    if slot.starts_with("responsory-")
+        && day.celebration.as_deref().is_some_and(|c| traits::is_day_within_octave(c) && traits::octave_parent_id(c) == Some("epiphany"))
+    {
         let key = format!("proper/epiphany/{slot}-{}", day.civil_weekday_name());
         return (t.get(&key).to_string(), key);
     }
@@ -1037,6 +1031,17 @@ pub(crate) fn resolve_matins_slot(day: &Day, slot: &str, t: &OfficeTexts) -> (St
 }
 
 fn resolve_ordinary_slot(day: &Day, slot: &str, t: &OfficeTexts) -> (String, String) {
+    // A vigil's own homily and responsories come before the month's (pp. 1034, 1039) and before
+    // those of a Sunday whose office it shares at the other hours (Pentecost, p. 478).
+    if (slot.starts_with("lesson-") || slot.starts_with("responsory-"))
+        && let Some(c) = day.celebration.as_deref().filter(|c| traits::is_vigil(c))
+    {
+        let key = format!("proper/{}/{slot}", c.id);
+        let text = t.get(&key);
+        if !text.is_empty() {
+            return (text.to_string(), key);
+        }
+    }
     // In August–November, per-annum Sundays and ordinary ferias take their Nocturn II
     // sermons and responsories from the governing historia week before the Sunday's
     // Nocturn III proper (or the Trinity/Kings seasonal default).
@@ -1462,6 +1467,16 @@ macro_rules! ants_n2 {
     };
 }
 
+macro_rules! feast_versicles {
+    ($id:literal) => {
+        [
+            concat!("proper/", $id, "/nocturn-1-versicle"),
+            concat!("proper/", $id, "/nocturn-2-versicle"),
+            concat!("proper/", $id, "/nocturn-3-versicle"),
+        ]
+    };
+}
+
 macro_rules! standard_psalmody {
     ($slug:literal, $n1:expr, $n2:expr, $cants:expr) => {
         CommonNocturnPsalmody {
@@ -1488,42 +1503,299 @@ const HOLY_WOMAN_N1_ANTS: &[(&str, usize)] = &[
     ("ordinary/matins/common-virgin-ant-6", 1),
 ];
 
-// Wednesday through Saturday in the two privileged octaves retain the weekday psalms
-// under one antiphon per Nocturn. The chapter and its versicle stay Wednesday's.
-// St. Benedict Breviary pp. 418–424, 498–505.
-struct OctaveFeriaPsalmody {
-    n1_ant: &'static str,
-    n2_ant: &'static str,
+/// The Matins of the days within an octave, and of the ferias that borrow its form: the weekday
+/// psalms under one antiphon per Nocturn. The antiphons go by the number of the day whose office
+/// is of the octave, the versicles by the weekday.
+struct OctaveWeekPsalmody {
+    n1_ants: &'static [&'static str],
+    n2_ants: &'static [&'static str],
     versicles: [&'static str; 3],
+    /// The day and weekday turn whose versicle would repeat the preceding antiphon, and so takes
+    /// the next turn's.
+    next_versicle: &'static [(usize, usize)],
     chapter: &'static str,
     chapter_versicle: &'static str,
+    /// The day whose chapter versicle would repeat the preceding antiphon, with the one it takes.
+    other_chapter_versicle: Option<(usize, &'static str)>,
 }
 
-const OCTAVE_FERIAS: &[(&str, OctaveFeriaPsalmody)] = &[
+impl OctaveWeekPsalmody {
+    fn n1_ant(&self, day: &Day) -> &'static str {
+        self.n1_ants[(octave_office(day) - 1) % self.n1_ants.len()]
+    }
+
+    fn n2_ant(&self, day: &Day) -> &'static str {
+        self.n2_ants[(octave_office(day) - 1) % self.n2_ants.len()]
+    }
+
+    fn versicle(&self, day: &Day) -> &'static str {
+        let turn = weekday_versicle_turn(day.date.weekday());
+        let repeats = self.next_versicle.contains(&(octave_office(day), turn));
+        self.versicles[if repeats { (turn + 1) % 3 } else { turn }]
+    }
+
+    fn chapter_versicle(&self, day: &Day) -> &'static str {
+        match self.other_chapter_versicle {
+            Some((n, versicle)) if n == octave_office(day) => versicle,
+            _ => self.chapter_versicle,
+        }
+    }
+}
+
+fn octave_office(day: &Day) -> usize {
+    day.octave_office.unwrap_or(1)
+}
+
+// Wednesday through Saturday in Easter and Whitsun weeks. The chapter and its versicle stay
+// Wednesday's. St. Benedict Breviary pp. 418–424, 498–505.
+const EASTER_WEEK_PSALMODY: OctaveWeekPsalmody = OctaveWeekPsalmody {
+    n1_ants: &["ordinary/matins/easter-week-ant-1"],
+    n2_ants: &["ordinary/matins/easter-week-ant-2"],
+    versicles: VERSICLES_PASCHAL,
+    next_versicle: &[],
+    chapter: "ordinary/matins/nocturn-2-chapter-easter-week",
+    chapter_versicle: "ordinary/matins/nocturn-2-chapter-versicle-easter-week",
+    other_chapter_versicle: None,
+};
+
+const WHITSUN_WEEK_PSALMODY: OctaveWeekPsalmody = OctaveWeekPsalmody {
+    n1_ants: &["ordinary/matins/pentecost-ant-1"],
+    n2_ants: &["ordinary/matins/pentecost-week-ant-2"],
+    versicles: ["ordinary/matins/pentecost-versicle-1", "ordinary/matins/pentecost-versicle-2", "ordinary/matins/pentecost-versicle-3"],
+    next_versicle: &[],
+    chapter: "ordinary/matins/nocturn-2-chapter-pentecost-week",
+    chapter_versicle: "ordinary/matins/nocturn-2-chapter-versicle-pentecost-week",
+    other_chapter_versicle: None,
+};
+
+// pp. 182–183 (December 29, the Sunday's office) and 191–192 (December 30 and 31): the same
+// antiphons and first versicle every day.
+const NATIVITY_WEEK_PSALMODY: OctaveWeekPsalmody = OctaveWeekPsalmody {
+    n1_ants: &["ordinary/matins/christmas-ant-10"],
+    n2_ants: &["proper/christmas/octave-nocturn-2-antiphon"],
+    versicles: ["ordinary/matins/christmas-versicle-1", "ordinary/matins/christmas-versicle-1", "ordinary/matins/christmas-versicle-1"],
+    next_versicle: &[],
+    chapter: "proper/christmas/nocturn-2-chapter",
+    chapter_versicle: "proper/christmas/nocturn-2-chapter-versicle",
+    other_chapter_versicle: None,
+};
+
+const NATIVITY_SUNDAY_WEEKDAY_PSALMODY: OctaveWeekPsalmody =
+    OctaveWeekPsalmody { chapter: "proper/nativity-sunday-within-octave/nocturn-2-chapter", ..NATIVITY_WEEK_PSALMODY };
+
+const ASCENSION_WEEK_PSALMODY: OctaveWeekPsalmody = OctaveWeekPsalmody {
+    n1_ants: &[
+        "ordinary/matins/ascension-ant-1",
+        "ordinary/matins/ascension-ant-3",
+        "ordinary/matins/ascension-ant-5",
+        "ordinary/matins/ascension-ant-7",
+        "ordinary/matins/ascension-ant-9",
+    ],
+    n2_ants: &[
+        "ordinary/matins/ascension-ant-2",
+        "ordinary/matins/ascension-ant-4",
+        "ordinary/matins/ascension-ant-6",
+        "ordinary/matins/ascension-ant-8",
+        "ordinary/matins/ascension-ant-10",
+    ],
+    versicles: VERSICLES_ASCENSION,
+    next_versicle: &[],
+    chapter: "proper/ascension/nocturn-2-chapter",
+    chapter_versicle: "proper/ascension/nocturn-2-chapter-versicle",
+    other_chapter_versicle: Some((2, "ordinary/matins/nocturn-2-versicle-ascension")),
+};
+
+/// The days within an octave, by the octave's feast.
+const OCTAVE_WEEKS: &[(&str, OctaveWeekPsalmody)] = &[
+    ("easter-sunday", EASTER_WEEK_PSALMODY),
+    ("pentecost", WHITSUN_WEEK_PSALMODY),
+    ("christmas", NATIVITY_WEEK_PSALMODY),
+    // pp. 227–229.
     (
-        "easter-sunday",
-        OctaveFeriaPsalmody {
-            n1_ant: "ordinary/matins/easter-week-ant-1",
-            n2_ant: "ordinary/matins/easter-week-ant-2",
-            versicles: VERSICLES_PASCHAL,
-            chapter: "ordinary/matins/nocturn-2-chapter-easter-week",
-            chapter_versicle: "ordinary/matins/nocturn-2-chapter-versicle-easter-week",
-        },
-    ),
-    (
-        "pentecost",
-        OctaveFeriaPsalmody {
-            n1_ant: "ordinary/matins/pentecost-ant-1",
-            n2_ant: "ordinary/matins/pentecost-week-ant-2",
-            versicles: [
-                "ordinary/matins/pentecost-versicle-1",
-                "ordinary/matins/pentecost-versicle-2",
-                "ordinary/matins/pentecost-versicle-3",
+        "epiphany",
+        OctaveWeekPsalmody {
+            n1_ants: &[
+                "ordinary/matins/epiphany-ant-1",
+                "ordinary/matins/epiphany-ant-3",
+                "ordinary/matins/epiphany-ant-5",
+                "ordinary/matins/epiphany-ant-7",
+                "ordinary/matins/epiphany-ant-9",
             ],
-            chapter: "ordinary/matins/nocturn-2-chapter-pentecost-week",
-            chapter_versicle: "ordinary/matins/nocturn-2-chapter-versicle-pentecost-week",
+            n2_ants: &[
+                "ordinary/matins/epiphany-ant-2",
+                "ordinary/matins/christmas-ant-5",
+                "ordinary/matins/epiphany-ant-6",
+                "ordinary/matins/epiphany-ant-8",
+                "ordinary/matins/epiphany-ant-10",
+            ],
+            versicles: [
+                "ordinary/matins/epiphany-versicle-1",
+                "ordinary/matins/epiphany-versicle-2",
+                "ordinary/matins/epiphany-versicle-3",
+            ],
+            next_versicle: &[(3, 0), (5, 2)],
+            chapter: "ordinary/matins/nocturn-2-chapter-epiphany",
+            chapter_versicle: "ordinary/matins/nocturn-2-chapter-versicle-epiphany",
+            other_chapter_versicle: None,
         },
     ),
+    ("ascension", ASCENSION_WEEK_PSALMODY), // pp. 464–465
+    // pp. 531–532.
+    (
+        "corpus-christi",
+        OctaveWeekPsalmody {
+            n1_ants: &[
+                "ordinary/matins/corpus-christi-ant-1",
+                "ordinary/matins/corpus-christi-ant-3",
+                "ordinary/matins/corpus-christi-ant-5",
+                "ordinary/matins/corpus-christi-ant-7",
+                "ordinary/matins/corpus-christi-ant-9",
+            ],
+            n2_ants: &[
+                "ordinary/matins/corpus-christi-ant-2",
+                "ordinary/matins/corpus-christi-ant-4",
+                "ordinary/matins/corpus-christi-ant-6",
+                "ordinary/matins/corpus-christi-ant-8",
+                "proper/corpus-christi/octave-nocturn-2-antiphon-5",
+            ],
+            versicles: [
+                "ordinary/matins/corpus-christi-versicle-1",
+                "ordinary/matins/corpus-christi-versicle-2",
+                "ordinary/matins/corpus-christi-versicle-3",
+            ],
+            next_versicle: &[],
+            chapter: "proper/corpus-christi/nocturn-2-chapter",
+            chapter_versicle: "proper/corpus-christi/nocturn-2-chapter-versicle",
+            other_chapter_versicle: None,
+        },
+    ),
+    // pp. 854–855.
+    (
+        "nativity-john-baptist",
+        OctaveWeekPsalmody {
+            n1_ants: &[
+                "proper/nativity-john-baptist/matins-antiphon-1",
+                "proper/nativity-john-baptist/matins-antiphon-3",
+                "proper/nativity-john-baptist/matins-antiphon-5",
+            ],
+            n2_ants: &[
+                "proper/nativity-john-baptist/matins-antiphon-2",
+                "proper/nativity-john-baptist/matins-antiphon-4",
+                "proper/nativity-john-baptist/matins-antiphon-6",
+            ],
+            versicles: feast_versicles!("nativity-john-baptist"),
+            next_versicle: &[],
+            chapter: "proper/nativity-john-baptist/nocturn-2-chapter",
+            chapter_versicle: "proper/nativity-john-baptist/nocturn-2-chapter-versicle",
+            other_chapter_versicle: None,
+        },
+    ),
+    // pp. 886–887.
+    (
+        "ss-peter-paul",
+        OctaveWeekPsalmody {
+            n1_ants: &["ordinary/matins/common-apostles-ant-1", "ordinary/matins/common-apostles-ant-3"],
+            n2_ants: &["ordinary/matins/common-apostles-ant-2", "proper/ss-peter-paul/octave-nocturn-2-antiphon-2"],
+            versicles: [
+                "ordinary/matins/common-apostles-versicle-1",
+                "ordinary/matins/common-apostles-versicle-2",
+                "ordinary/matins/common-apostles-versicle-3",
+            ],
+            next_versicle: &[(1, 0), (2, 1)],
+            chapter: "proper/ss-peter-paul/nocturn-2-chapter",
+            chapter_versicle: "proper/ss-peter-paul/nocturn-2-chapter-versicle",
+            other_chapter_versicle: None,
+        },
+    ),
+    // pp. 947–949.
+    (
+        "assumption-bvm",
+        OctaveWeekPsalmody {
+            n1_ants: &[
+                "proper/assumption-bvm/matins-antiphon-1",
+                "ordinary/matins/common-bvm-ant-1",
+                "ordinary/matins/common-bvm-ant-5",
+                "ordinary/matins/common-bvm-ant-7",
+                "ordinary/matins/common-bvm-ant-9",
+            ],
+            n2_ants: &[
+                "proper/assumption-bvm/matins-antiphon-2",
+                "ordinary/matins/common-bvm-ant-4",
+                "ordinary/matins/common-bvm-ant-6",
+                "ordinary/matins/common-bvm-ant-8",
+                "ordinary/matins/common-bvm-ant-10",
+            ],
+            versicles: feast_versicles!("assumption-bvm"),
+            next_versicle: &[(1, 0)],
+            chapter: "proper/assumption-bvm/nocturn-2-chapter",
+            chapter_versicle: "proper/assumption-bvm/nocturn-2-chapter-versicle",
+            other_chapter_versicle: None,
+        },
+    ),
+    // pp. 1047–1048.
+    (
+        "all-saints",
+        OctaveWeekPsalmody {
+            n1_ants: &[
+                "proper/all-saints/matins-antiphon-1",
+                "proper/all-saints/matins-antiphon-3",
+                "proper/all-saints/matins-antiphon-5",
+                "proper/all-saints/matins-antiphon-7",
+                "proper/all-saints/octave-nocturn-1-antiphon-5",
+                "proper/all-saints/matins-antiphon-11",
+            ],
+            n2_ants: &[
+                "proper/all-saints/matins-antiphon-2",
+                "proper/all-saints/matins-antiphon-4",
+                "proper/all-saints/matins-antiphon-6",
+                "proper/all-saints/matins-antiphon-8",
+                "proper/all-saints/matins-antiphon-10",
+                "proper/all-saints/matins-antiphon-12",
+            ],
+            versicles: feast_versicles!("all-saints"),
+            next_versicle: &[],
+            chapter: "proper/all-saints/nocturn-2-chapter",
+            chapter_versicle: "proper/all-saints/nocturn-2-chapter-versicle",
+            other_chapter_versicle: None,
+        },
+    ),
+];
+
+/// Two ferias after the Ascension's octave keep its form under their own antiphons.
+const POST_ASCENSION_FERIAS: &[(&str, OctaveWeekPsalmody)] = &[
+    // pp. 476–477.
+    (
+        "friday-after-ascension-octave",
+        OctaveWeekPsalmody {
+            chapter: "proper/friday-after-ascension-octave/nocturn-2-chapter",
+            other_chapter_versicle: None,
+            ..ASCENSION_WEEK_PSALMODY
+        },
+    ),
+    // pp. 478–479.
+    (
+        "vigil-pentecost",
+        OctaveWeekPsalmody {
+            n1_ants: &["ordinary/matins/ascension-ant-3"],
+            n2_ants: &["ordinary/matins/ascension-ant-4"],
+            chapter: "proper/friday-after-ascension-octave/nocturn-2-chapter",
+            chapter_versicle: "ordinary/matins/nocturn-2-versicle-ascension",
+            other_chapter_versicle: None,
+            ..ASCENSION_WEEK_PSALMODY
+        },
+    ),
+];
+
+/// The octaves whose weekdays take three of a feast's twelve responsories, those of the nocturn
+/// that the weekday's versicle comes from. The Conception's follow the General Rubrics (XXX.2, 4);
+/// the rest are printed (St. Benedict Breviary pp. 854, 886, 948, 1047). Ss Peter and Paul take
+/// the Common of Apostles.
+const OCTAVE_WEEK_RESPONSORIES: &[(&str, &str)] = &[
+    ("conception-bvm", "proper/conception-bvm"),
+    ("nativity-john-baptist", "proper/nativity-john-baptist"),
+    ("ss-peter-paul", "commons/apostle"),
+    ("assumption-bvm", "proper/assumption-bvm"),
+    ("all-saints", "proper/all-saints"),
 ];
 
 /// Only the actual three-lesson octave offices use this turn. A transferred
@@ -1533,13 +1805,37 @@ fn is_conception_weekday(day: &Day) -> bool {
     day.celebration.as_deref().is_some_and(|c| traits::is_day_within_octave(c) && traits::octave_parent_id(c) == Some("conception-bvm"))
 }
 
-fn octave_feria_psalmody(day: &Day) -> Option<&'static OctaveFeriaPsalmody> {
+fn octave_week_responsories(day: &Day) -> Option<&'static str> {
+    let c = day.celebration.as_deref().filter(|c| traits::is_day_within_octave(c))?;
+    let parent = traits::octave_parent_id(c)?;
+    OCTAVE_WEEK_RESPONSORIES.iter().find(|(id, _)| *id == parent).map(|&(_, prefix)| prefix)
+}
+
+fn octave_week_psalmody(day: &Day) -> Option<&'static OctaveWeekPsalmody> {
     let c = day.celebration.as_deref()?;
-    if !is_later_day_of_easter_or_pentecost_octave(day, c) {
+    if crate::lectionary::is_weekday_nativity_sunday(day) {
+        return Some(&NATIVITY_SUNDAY_WEEKDAY_PSALMODY);
+    }
+    let find = |table: &'static [(&str, OctaveWeekPsalmody)], id: &str| table.iter().find(|(k, _)| *k == id).map(|(_, p)| p);
+    if day.date.weekday() == Weekday::Sunday {
         return None;
     }
-    let parent = traits::octave_parent_id(c)?;
-    OCTAVE_FERIAS.iter().find(|(id, _)| *id == parent).map(|(_, p)| p)
+    if let Some(p) = find(POST_ASCENSION_FERIAS, &c.id) {
+        return Some(p);
+    }
+    if !traits::is_day_within_octave(c)
+        || (c.octave_class == OctaveClass::PrivilegedFirst && !is_later_day_of_easter_or_pentecost_octave(day, c))
+    {
+        return None;
+    }
+    find(OCTAVE_WEEKS, traits::octave_parent_id(c)?)
+}
+
+/// The season the versicles and chapter of the Psalter follow. Lent's begin on its first Sunday:
+/// Ash Wednesday and the three days after keep those through the year (St. Benedict Breviary
+/// pp. 39, 315).
+fn psalter_season(day: &Day) -> Season {
+    if day.season == Season::Lent && day.temporal_week_id.as_deref() == Some("quinquagesima") { Season::Septuagesima } else { day.season }
 }
 
 const NATIVITY_CANTICLES: [&str; 3] = ["canticles/isaiah-9", "canticles/isaiah-26", "canticles/isaiah-66"];
@@ -1548,6 +1844,7 @@ const ANGELS_N1_PSALMS: [&str; 6] = ["psalms/008", "psalms/011", "psalms/015", "
 const ANGELS_N2_PSALMS: [&str; 6] = ["psalms/090", "psalms/096", "psalms/097", "psalms/098", "psalms/099", "psalms/103"];
 const PSALTER_CANTICLES: [&str; 3] = ["canticles/isaiah-33a", "canticles/isaiah-33b", "canticles/sirach-36b"];
 const HABAKKUK_CANTICLES: [&str; 3] = ["canticles/habakkuk-3a", "canticles/habakkuk-3b", "canticles/habakkuk-3c"];
+const MARTYR_CANTICLES: [&str; 3] = ["canticles/sirach-14", "canticles/jeremiah-17", "canticles/sirach-31"];
 const MARTYR_N1_PSALMS: [&str; 6] = ["psalms/001", "psalms/002", "psalms/004", "psalms/005", "psalms/008", "psalms/011"];
 
 const NATIVITY_PSALMODY: CommonNocturnPsalmody = standard_psalmody!(
@@ -1594,7 +1891,7 @@ const FESTAL_PSALMODY: &[(&[&str], CommonNocturnPsalmody)] = &[
         },
     ),
     (
-        &["epiphany", "epiphany-octave-day"],
+        &["epiphany", "epiphany-octave-day", "epiphany-sunday-within-octave"], // p. 235
         CommonNocturnPsalmody {
             n1_psalms: ["psalms/029", "psalms/046", "psalms/047", "psalms/048", "psalms/066", "psalms/072"],
             n1_ants: &[
@@ -1654,7 +1951,7 @@ const FESTAL_PSALMODY: &[(&[&str], CommonNocturnPsalmody)] = &[
         },
     ),
     (
-        &["ascension", "ascension-octave-day"],
+        &["ascension", "ascension-octave-day", "ascension-sunday-within-octave"],
         CommonNocturnPsalmody {
             n1_psalms: ["psalms/008", "psalms/011", "psalms/019", "psalms/021", "psalms/024", "psalms/030"],
             n1_ants: ants_n1!("ascension"),
@@ -1731,6 +2028,113 @@ const FESTAL_PSALMODY: &[(&[&str], CommonNocturnPsalmody)] = &[
             ["canticles/1-chronicles-29", "canticles/hannah-a", "canticles/hannah-b"]
         ),
     ),
+    // The rest say the psalms below under the antiphons and versicles in `OWN_NOCTURNS`.
+    // p. 722: One Martyr's first set, her own second set, the Virgins' canticles.
+    (
+        &["st-agatha"],
+        CommonNocturnPsalmody {
+            n1_psalms: MARTYR_N1_PSALMS,
+            n2_psalms: ["psalms/015", "psalms/016", "psalms/045", "psalms/085", "psalms/087", "psalms/096"],
+            ..VIRGIN_PSALMODY
+        },
+    ),
+    // p. 849: One Martyr's, "except that after Ant. 9, Ps. 34 is said in place of Ps. 24".
+    (
+        &["nativity-john-baptist", "nativity-john-baptist-octave-day"],
+        standard_psalmody!(
+            "common-martyr",
+            MARTYR_N1_PSALMS,
+            ["psalms/015", "psalms/021", "psalms/034", "psalms/064", "psalms/065", "psalms/092"],
+            MARTYR_CANTICLES
+        ),
+    ),
+    // pp. 936–937: One Martyr's with Psalm 17, and without Psalm 65.
+    (
+        &["st-lawrence"],
+        standard_psalmody!(
+            "common-martyr",
+            MARTYR_N1_PSALMS,
+            ["psalms/015", "psalms/017", "psalms/021", "psalms/024", "psalms/064", "psalms/092"],
+            MARTYR_CANTICLES
+        ),
+    ),
+    // pp. 775–785, 979–981: the Compassion's psalms, with the Psalter's first set of canticles.
+    (
+        &["seven-sorrows-bvm"],
+        standard_psalmody!(
+            "common-bvm",
+            ["psalms/002", "psalms/015", "psalms/013", "psalms/041", "psalms/056", "psalms/057"],
+            ["psalms/064", "psalms/070", "psalms/082", "psalms/088", "psalms/090", "psalms/109"],
+            HABAKKUK_CANTICLES
+        ),
+    ),
+    // pp. 763–767, 1028–1032.
+    (
+        &["st-gabriel-archangel", "st-raphael-archangel"],
+        standard_psalmody!("st-michael", ANGELS_N1_PSALMS, ANGELS_N2_PSALMS, PSALTER_CANTICLES),
+    ),
+    // pp. 1040–1044, with the canticles of Many Martyrs.
+    (
+        &["all-saints", "all-saints-octave-day"],
+        standard_psalmody!(
+            "common-martyrs",
+            ["psalms/001", "psalms/004", "psalms/005", "psalms/008", "psalms/015", "psalms/024"],
+            ["psalms/031", "psalms/032", "psalms/034", "psalms/061", "psalms/084", "psalms/097"],
+            ["canticles/wisdom-3a", "canticles/wisdom-3", "canticles/wisdom-10"]
+        ),
+    ),
+];
+
+const ALL_ANTIPHONS: &[&str] = &[
+    "matins-antiphon-1",
+    "matins-antiphon-2",
+    "matins-antiphon-3",
+    "matins-antiphon-4",
+    "matins-antiphon-5",
+    "matins-antiphon-6",
+    "matins-antiphon-7",
+    "matins-antiphon-8",
+    "matins-antiphon-9",
+    "matins-antiphon-10",
+    "matins-antiphon-11",
+    "matins-antiphon-12",
+    "nocturn-3-antiphon",
+];
+const ALL_VERSICLES: &[&str] = &["nocturn-1-versicle", "nocturn-2-versicle", "nocturn-3-versicle"];
+
+/// The feasts whose Nocturns the Breviary prints with antiphons and versicles of their own. The
+/// composer looks for them on any feast and takes the Common's for one that is missing, so they
+/// are listed here for `office validate` to require. Absent versicles are the Common's.
+const OWN_NOCTURNS: &[(&str, &[&str])] = &[
+    ("st-andrew", ALL_ANTIPHONS),                     // pp. 674–678
+    ("conversion-st-paul", ALL_ANTIPHONS),            // pp. 708–712
+    ("commemoration-st-paul-apostle", ALL_ANTIPHONS), // the Conversion's; 2026 ordo, June 30
+    ("st-agatha", ALL_ANTIPHONS),                     // pp. 722–726
+    ("st-scholastica", ALL_ANTIPHONS),                // pp. 730–734
+    ("st-joseph", ALL_ANTIPHONS),                     // pp. 751–754
+    ("st-joseph", ALL_VERSICLES),
+    ("st-benedict", ALL_ANTIPHONS), // pp. 756–760
+    ("st-benedict", ALL_VERSICLES),
+    ("st-gabriel-archangel", ALL_ANTIPHONS), // pp. 763–767
+    ("st-gabriel-archangel", ALL_VERSICLES),
+    ("annunciation", &["nocturn-3-antiphon"]), // p. 772
+    ("nativity-john-baptist", ALL_ANTIPHONS),  // pp. 847–851
+    ("nativity-john-baptist", ALL_VERSICLES),
+    ("visitation-bvm", &["nocturn-3-antiphon"]), // p. 884
+    ("st-lawrence", ALL_ANTIPHONS),              // pp. 935–938
+    ("assumption-bvm", &["matins-antiphon-1", "matins-antiphon-2", "matins-antiphon-3", "nocturn-3-antiphon"]), // pp. 943–946
+    ("assumption-bvm", ALL_VERSICLES),
+    ("seven-sorrows-bvm", ALL_ANTIPHONS), // pp. 979–981
+    ("seven-sorrows-bvm", ALL_VERSICLES),
+    ("holy-rosary-bvm", ALL_ANTIPHONS), // pp. 1004–1008
+    ("holy-rosary-bvm", ALL_VERSICLES),
+    ("st-raphael-archangel", ALL_ANTIPHONS), // pp. 1027–1032
+    ("st-raphael-archangel", ALL_VERSICLES),
+    ("all-saints", ALL_ANTIPHONS), // pp. 1040–1044
+    ("all-saints", ALL_VERSICLES),
+    ("st-martin-tours", ALL_ANTIPHONS), // pp. 1055–1058
+    ("st-martin-tours", ALL_VERSICLES),
+    ("st-cecilia", ALL_ANTIPHONS), // pp. 1069–1072
 ];
 
 const COMMON_PSALMODY: &[(&[Category], CommonNocturnPsalmody)] = &[
@@ -1749,7 +2153,7 @@ const COMMON_PSALMODY: &[(&[Category], CommonNocturnPsalmody)] = &[
             "common-martyr",
             MARTYR_N1_PSALMS,
             ["psalms/015", "psalms/021", "psalms/024", "psalms/064", "psalms/065", "psalms/092"],
-            ["canticles/sirach-14", "canticles/jeremiah-17", "canticles/sirach-31"]
+            MARTYR_CANTICLES
         ),
     ),
     (
@@ -1767,7 +2171,7 @@ const COMMON_PSALMODY: &[(&[Category], CommonNocturnPsalmody)] = &[
             "common-confessor",
             MARTYR_N1_PSALMS,
             ["psalms/015", "psalms/021", "psalms/024", "psalms/096", "psalms/097", "psalms/098"],
-            ["canticles/sirach-14", "canticles/jeremiah-17", "canticles/sirach-31"]
+            MARTYR_CANTICLES
         ),
     ),
     (
@@ -2032,7 +2436,9 @@ fn matins_invitatory_ref(day: &Day, wd: Weekday, moveable: Option<&MoveableDates
                 return "ordinary/matins/invitatory-advent-3";
             }
             Season::Advent => return "ordinary/matins/invitatory-advent",
-            Season::Lent if day.date >= m.lent1 => return "ordinary/matins/invitatory-lent-sunday",
+            // The Sundays' only; their ferias keep the weekday's (pp. 286, 321, 325).
+            Season::Septuagesima if wd == Weekday::Sunday => return "ordinary/matins/invitatory-septuagesima",
+            Season::Lent if wd == Weekday::Sunday => return "ordinary/matins/invitatory-lent-sunday",
             Season::Passiontide => return "ordinary/matins/invitatory-passiontide",
             Season::Easter if wd == Weekday::Sunday => return "ordinary/matins/invitatory-easter",
             Season::Easter => return "ordinary/matins/invitatory-paschal-feria",
@@ -2156,6 +2562,19 @@ fn three_lesson_blessings(day: &Day, t: &OfficeTexts) -> [&'static str; 3] {
     }
 }
 
+/// The blessings before Lessons ix–xii. Each of the four Gospels of Christmas has its own (St.
+/// Benedict Breviary pp. 162–164), and so has a second Gospel homily (pp. 22, 134*).
+fn third_nocturn_blessings(day: &Day) -> [&'static str; 4] {
+    if day.celebration_is("christmas") {
+        return ["ordinary/matins/blessing-9", BLESSING_OTHER_GOSPEL, CHRISTMAS_BLESSINGS[0], CHRISTMAS_BLESSINGS[1]];
+    }
+    let twelfth = if lenten_feria(day).is_some() { BLESSING_OTHER_GOSPEL } else { "ordinary/matins/blessing-12" };
+    ["ordinary/matins/blessing-9", "ordinary/matins/blessing-10", blessing_11_ref(day), twelfth]
+}
+
+const BLESSING_OTHER_GOSPEL: &str = "ordinary/matins/blessing-12-other-gospel";
+const CHRISTMAS_BLESSINGS: [&str; 2] = ["proper/christmas/blessing-xi", "proper/christmas/blessing-xii"];
+
 fn blessing_11_ref(day: &Day) -> &'static str {
     let Some(c) = day.celebration.as_deref() else {
         return "ordinary/matins/blessing-11";
@@ -2170,6 +2589,10 @@ fn blessing_11_ref(day: &Day) -> &'static str {
         && matches!(day.within_octave_of.as_deref(), Some("assumption-bvm" | "nativity-bvm" | "conception-bvm"))
     {
         return "ordinary/matins/blessing-11-bvm";
+    }
+    // "May they whose Feast" (pp. 1045, 1047).
+    if c.id == "all-saints" || traits::octave_parent_id(c) == Some("all-saints") {
+        return "ordinary/matins/blessing-11-saints";
     }
     match c.category {
         Some(Category::BlessedVirgin) => "ordinary/matins/blessing-11-bvm",
@@ -2256,9 +2679,6 @@ macro_rules! nocturn_ants_4 {
 /// (St. Benedict Breviary pp. 26–31: Pss. 33–34, 35, 37 i–ii, 38; pp. 62–68: Pss. 74–75, 77,
 /// 78 i–ii, 79); the other days three, each over two psalms.
 fn nocturn_1_antiphons(day: &Day, wd: Weekday, paschal: bool) -> &'static [(&'static str, usize)] {
-    if let Some(feria) = epiphany_feria(day) {
-        return feria.first;
-    }
     match wd {
         Weekday::Sunday if paschal => &[("ordinary/matins/nocturn-1-antiphon-paschal", 6)],
         Weekday::Sunday if day.season == Season::Advent => nocturn_ants_3!("1", "advent"),
@@ -2273,9 +2693,6 @@ fn nocturn_1_antiphons(day: &Day, wd: Weekday, paschal: bool) -> &'static [(&'st
 }
 
 fn nocturn_2_antiphons(day: &Day, wd: Weekday, paschal: bool, t: &OfficeTexts) -> Vec<(&'static str, usize)> {
-    if let Some(feria) = epiphany_feria(day) {
-        return vec![(feria.second, 6)];
-    }
     match wd {
         Weekday::Sunday if paschal => vec![("ordinary/matins/nocturn-2-antiphon-paschal", 6)],
         Weekday::Sunday if day.season == Season::Advent => nocturn_ants_3!("2", "advent").to_vec(),
@@ -2348,11 +2765,14 @@ const NOCTURN_1_WEEKDAY_VERSICLES: [&str; 7] = [
 ];
 
 fn nocturn_versicle_ref(day: &Day, nocturn: usize, wd: Weekday, paschal: bool) -> &'static str {
+    if nocturn == 3 && day.celebration_is("vigil-nativity") {
+        return CHRISTMAS_EVE_VERSICLE;
+    }
     let idx = nocturn.saturating_sub(1).min(2);
     if paschal {
         return VERSICLES_PASCHAL[idx];
     }
-    match day.season {
+    match psalter_season(day) {
         Season::Advent => VERSICLES_ADVENT[idx],
         Season::Lent => VERSICLES_LENT[idx],
         Season::Passiontide => VERSICLES_PASSIONTIDE[idx],
@@ -2372,6 +2792,10 @@ fn weekday_versicle_turn(wd: Weekday) -> usize {
     }
 }
 
+/// Christmas Eve: Nocturn I of the ferial office, Nocturn III on a Sunday (St. Benedict Breviary
+/// pp. 147–148).
+const CHRISTMAS_EVE_VERSICLE: &str = "proper/vigil-nativity/nocturn-versicle";
+
 /// The versicle closing Nocturn I of a three- or one-lesson office (St. Benedict Breviary
 /// pp. 31–32, 46, 55, 68, 78, 88). Through the year it is the weekday's own. In Advent's ferial
 /// office, Lent, Passiontide and Paschaltide the weekdays take the season's three Nocturn
@@ -2380,19 +2804,17 @@ fn weekday_versicle_turn(wd: Weekday) -> usize {
 /// three or one lesson and the Saturday Office of Our Lady keep the weekday's versicle of the
 /// year in Advent (pp. 32, 46, 55).
 fn weekday_versicle_ref(day: &Day, wd: Weekday, paschal: bool) -> &'static str {
-    let turn = weekday_versicle_turn(wd);
-    if let Some(feria) = epiphany_feria(day) {
-        let index = if feria.avoid_versicle == Some(turn) { (turn + 1) % 3 } else { turn };
-        return ["ordinary/matins/epiphany-versicle-1", "ordinary/matins/epiphany-versicle-2", "ordinary/matins/epiphany-versicle-3"]
-            [index];
+    if day.celebration_is("vigil-nativity") {
+        return CHRISTMAS_EVE_VERSICLE;
     }
+    let turn = weekday_versicle_turn(wd);
     let seasonal = if day.within_octave_of.as_deref() == Some("ascension") {
         Some(VERSICLES_ASCENSION)
     } else if paschal {
         Some(VERSICLES_PASCHAL)
     } else {
         let festal = day.celebration.as_deref().is_some_and(|c| !c.is_category(Category::Feria) && !traits::is_vigil(c));
-        match day.season {
+        match psalter_season(day) {
             Season::Advent if !festal => Some(VERSICLES_ADVENT),
             Season::Lent => Some(VERSICLES_LENT),
             Season::Passiontide => Some(VERSICLES_PASSIONTIDE),
@@ -2410,8 +2832,8 @@ fn nocturn_2_chapter_and_versicle(day: &Day, paschal: bool) -> (&'static str, &'
     if day.celebration_is("solemnity-st-joseph-octave-day") {
         return ("proper/solemnity-st-joseph/chapter-sext", "proper/solemnity-st-joseph/versicle-sext");
     }
-    if epiphany_feria(day).is_some() {
-        return ("ordinary/matins/nocturn-2-chapter-epiphany", "ordinary/matins/nocturn-2-chapter-versicle-epiphany");
+    if day.celebration_is("vigil-nativity") {
+        return ("proper/vigil-nativity/nocturn-2-chapter", "proper/vigil-nativity/nocturn-2-chapter-versicle");
     }
     if day.celebration.as_deref().is_some_and(traits::is_saturday_bvm) {
         return ("ordinary/matins/nocturn-2-chapter-saturday-bvm", "ordinary/matins/nocturn-2-chapter-versicle-saturday-bvm");
@@ -2460,7 +2882,7 @@ fn nocturn_2_chapter_and_versicle(day: &Day, paschal: bool) -> (&'static str, &'
     if paschal {
         return ("ordinary/matins/nocturn-2-chapter-paschal", "ordinary/matins/nocturn-2-chapter-versicle-paschal");
     }
-    match day.season {
+    match psalter_season(day) {
         Season::Advent => ("ordinary/matins/nocturn-2-chapter-advent", "ordinary/matins/nocturn-2-chapter-versicle-advent"),
         Season::Lent => ("ordinary/matins/nocturn-2-chapter-lent", "ordinary/matins/nocturn-2-chapter-versicle-lent"),
         Season::Passiontide => ("ordinary/matins/nocturn-2-chapter-passiontide", "ordinary/matins/nocturn-2-chapter-versicle-passiontide"),
@@ -2524,6 +2946,19 @@ fn invitatory_element(reference: &str, day: &Day, t: &OfficeTexts) -> OfficeElem
     {
         *first = capitalize_first(rest);
     }
+    // The other two that quote the psalm leave their words out of it in the same way: Septuagesima's
+    // in the first strophe (p. 286) and Passiontide's in the fourth (p. 380).
+    let quoted = match reference {
+        "ordinary/matins/invitatory-septuagesima" => Some((0, "Let us come before his presence with thanksgiving, † ")),
+        "ordinary/matins/invitatory-passiontide" => Some((3, "To-day if ye will hear his voice, harden not your hearts, † ")),
+        _ => None,
+    };
+    if let Some((i, clause)) = quoted
+        && let Some(strophe) = strophes.get_mut(i)
+        && let Some((before, after)) = strophe.split_once(clause)
+    {
+        *strophe = if before.is_empty() { capitalize_first(after) } else { format!("{before}{after}") };
+    }
     let doxology_ref = if dead { INVITATORY_DOXOLOGY_DEAD } else { INVITATORY_DOXOLOGY_GLORIA };
     let doxology = text_of(t, doxology_ref);
     let ant = |s: &str| format!("{INVITATORY_ANTIPHON}{s}");
@@ -2532,8 +2967,11 @@ fn invitatory_element(reference: &str, day: &Day, t: &OfficeTexts) -> OfficeElem
         lines.push(strophe.clone());
         lines.push(ant(if i % 2 == 0 { &whole } else { &half }));
     }
-    lines.push(doxology.trim().to_string());
-    lines.push(ant(&half));
+    // Passiontide's has no *Gloria Patri*: the whole is said once more in its place (p. 380).
+    if reference != "ordinary/matins/invitatory-passiontide" {
+        lines.push(doxology.trim().to_string());
+        lines.push(ant(&half));
+    }
     lines.push(ant(&whole));
     let mut e = OfficeElement::new(ElementType::Invitatory, lines.join("\n"));
     e.label = format_label("psalm", "psalms/095");
@@ -2587,7 +3025,12 @@ pub fn required_keys() -> Vec<String> {
         GREETING_CLERGY,
         ASK_BLESSING_PRIVATE,
         "ordinary/matins/ask-blessing-choir",
-        "ordinary/matins/blessing-12-other-gospel",
+        BLESSING_OTHER_GOSPEL,
+        CHRISTMAS_BLESSINGS[0],
+        CHRISTMAS_BLESSINGS[1],
+        CHRISTMAS_EVE_VERSICLE,
+        "proper/vigil-nativity/nocturn-2-chapter",
+        "proper/vigil-nativity/nocturn-2-chapter-versicle",
         "ordinary/matins/lesser-martyrs-paschal",
         "ordinary/matins/lesser-martyr",
         "ordinary/matins/lesser-martyrs",
@@ -2643,9 +3086,22 @@ pub fn required_keys() -> Vec<String> {
     }
     add("proper/conception-bvm-octave-day-5/nocturn-2-chapter");
     add("commons/blessed-virgin/versicle-lauds");
-    for (_, p) in OCTAVE_FERIAS {
-        for key in [p.n1_ant, p.n2_ant, p.chapter, p.chapter_versicle].into_iter().chain(p.versicles) {
+    for p in OCTAVE_WEEKS.iter().chain(POST_ASCENSION_FERIAS).map(|(_, p)| p).chain([&NATIVITY_SUNDAY_WEEKDAY_PSALMODY]) {
+        for &key in p.n1_ants.iter().chain(p.n2_ants) {
             add(key);
+        }
+        for key in [p.chapter, p.chapter_versicle].into_iter().chain(p.versicles).chain(p.other_chapter_versicle.map(|(_, k)| k)) {
+            add(key);
+        }
+    }
+    for (_, prefix) in OCTAVE_WEEK_RESPONSORIES {
+        for n in [1, 2, 3, 5, 6, 7, 9, 10, 11] {
+            add(&format!("{prefix}/responsory-{}", roman_lesson(n)));
+        }
+    }
+    for (id, slots) in OWN_NOCTURNS {
+        for slot in *slots {
+            add(&format!("proper/{id}/{slot}"));
         }
     }
     for k in BVM_BLESSINGS {
@@ -2741,6 +3197,7 @@ pub fn required_keys() -> Vec<String> {
         "advent-3",
         "christmas",
         "epiphany",
+        "septuagesima",
         "lent-sunday",
         "passiontide",
         "easter",

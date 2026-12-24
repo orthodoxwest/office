@@ -34,7 +34,8 @@ Ref = proper/all-souls/invitatory
 # (p. 82*), so the weekday on which each is said alone does not apply. Every
 # psalm ends with Rest eternal in place of the Glory be (p. 72*), and the
 # antiphons are doubled, as at Lauds and Vespers of the Dead. The lessons are
-# read without Absolution, Blessing or Title, and end without But thou
+# All Souls' own (pp. 644-650), not the Office of the Dead's nine from Job, and
+# are read without Absolution, Blessing or Title, and end without But thou
 # (pp. 86*-87*).
 Label = First Nocturn
 

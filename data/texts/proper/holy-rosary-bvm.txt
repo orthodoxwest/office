@@ -356,3 +356,70 @@ All glory, as is ever meet,
 To Father and to Paraclete.
 
 Amen.
+
+[matins-antiphon-1]
+# SOURCE: St. Benedict Breviary.pdf, p. 1004 (Holy Rosary, Matins Ant. 1)
+The Angel Gabriel * announced unto Mary: and she conceived by the Holy Ghost.
+
+[matins-antiphon-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 1004 (Holy Rosary, Matins Ant. 2)
+Mary entered * into the house of Zacharias, and saluted Elisabeth.
+
+[matins-antiphon-3]
+# SOURCE: St. Benedict Breviary.pdf, p. 1004 (Holy Rosary, Matins Ant. 3)
+She brought forth * her first-born Son, and laid him in a manger.
+
+[matins-antiphon-4]
+# SOURCE: St. Benedict Breviary.pdf, pp. 1004–1005 (Holy Rosary, Matins Ant. 4)
+When his parents * had brought Jesus to present him to the Lord, Simeon took him up in his arms and blessed God.
+
+[matins-antiphon-5]
+# SOURCE: St. Benedict Breviary.pdf, p. 1005 (Holy Rosary, Matins Ant. 5)
+His parents, * seeking Jesus, found him, after three days, in the midst of the doctors.
+
+[matins-antiphon-6]
+# SOURCE: St. Benedict Breviary.pdf, p. 1005 (Holy Rosary, Matins Ant. 6)
+Mary kept * all these sayings, and pondered them in her heart.
+
+[nocturn-1-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 1005 (Holy Rosary, Nocturn I versicle)
+V. Holy Mother of God, Mary ever-Virgin.
+R. Intercede for us to the Lord our God.
+
+[matins-antiphon-7]
+# SOURCE: St. Benedict Breviary.pdf, p. 1006 (Holy Rosary, Matins Ant. 7)
+He began to be sorrowful, * and in the garden his sweat was as it were great drops of Blood.
+
+[matins-antiphon-8]
+# SOURCE: St. Benedict Breviary.pdf, p. 1006 (Holy Rosary, Matins Ant. 8)
+Pilate took * Jesus, and scourged him.
+
+[matins-antiphon-9]
+# SOURCE: St. Benedict Breviary.pdf, p. 1006 (Holy Rosary, Matins Ant. 9)
+The soldiers wove * a crown of thorns, and placed it on his head.
+
+[matins-antiphon-10]
+# SOURCE: St. Benedict Breviary.pdf, p. 1006 (Holy Rosary, Matins Ant. 10)
+The government of the Cross * is upon his shoulders, and with his stripes we are healed.
+
+[matins-antiphon-11]
+# SOURCE: St. Benedict Breviary.pdf, p. 1006 (Holy Rosary, Matins Ant. 11)
+Tell it out * among the nations that the Lord reigneth from the tree.
+
+[matins-antiphon-12]
+# SOURCE: St. Benedict Breviary.pdf, p. 1006 (Holy Rosary, Matins Ant. 12)
+There stood * by the Cross of Jesus his Mother, and his Mother's sister, Mary the wife of Cleophas, and Mary Magdalene.
+
+[nocturn-2-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 1006 (Holy Rosary, Nocturn II versicle)
+V. After Childbearing, O Virgin, thou didst remain inviolate.
+R. Intercede for us, O Mother of God.
+
+[nocturn-3-antiphon]
+# SOURCE: St. Benedict Breviary.pdf, p. 1008 (Holy Rosary, Nocturn III antiphon)
+Come from Libanus, * O my Spouse; come, be thou crowned with the crown of grace.
+
+[nocturn-3-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 1008 (Holy Rosary, Nocturn III versicle)
+V. Thou art beautiful and pleasant.
+R. O holy Mother of God, in thy felicity.
