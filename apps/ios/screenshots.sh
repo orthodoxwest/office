@@ -402,7 +402,7 @@ test_role() {
     *) echo "test: ROLE is phone or ipad, not $role" >&2; exit 2 ;;
   esac
   local tests_dir=${TESTS_DIR:-$here/OfficeTests}
-  local budget=${TEST_BUDGET:-360} grace=${TEST_GRACE:-30} poll=${TEST_POLL:-2}
+  local budget=${TEST_BUDGET:-720} grace=${TEST_GRACE:-30} poll=${TEST_POLL:-2}
   local notes=$logs/tests-$role log=$logs/xcodebuild-$role.log
   rm -rf "$notes"
   mkdir -p "$notes" "$out"

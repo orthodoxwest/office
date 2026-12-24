@@ -25,9 +25,9 @@ GATE = job("iOS", "failure", "Summarize iOS check")
 
 
 class Stand(ios_retry.Client):
-    def __init__(self, jobs, tip=SHA, message="The job was not acquired by Runner of type hosted", **run):
+    def __init__(self, jobs, newer=False, message="The job was not acquired by Runner of type hosted", **run):
         self.repo = "o/r"
-        self.job_list, self.head, self.message = jobs, tip, message
+        self.job_list, self.has_newer, self.message = jobs, newer, message
         self.the_run = {"path": ".github/workflows/ios.yml", "status": "completed", "conclusion": "failure",
                         "run_attempt": 1, "head_repository": {"full_name": "o/r"}, "head_branch": "b",
                         "head_sha": SHA, "html_url": "https://x/1", "pull_requests": [{"number": 5}], **run}
@@ -42,8 +42,8 @@ class Stand(ios_retry.Client):
     def annotations(self, job_id):
         return [{"message": self.message}]
 
-    def tip(self, branch):
-        return self.head
+    def newer(self, run):
+        return self.has_newer
 
     def rerun_failed(self, run_id):
         self.reruns += 1
@@ -83,11 +83,10 @@ class RetryTest(unittest.TestCase):
     def test_a_job_cancelled_for_another_reason_is_not(self):
         self.assertEqual(self.reruns([job(PHONE, "cancelled"), GATE], message="The operation was canceled."), 0)
 
-    def test_only_the_first_attempt_of_the_branch_tip_here_is(self):
+    def test_only_the_first_attempt_of_the_branchs_newest_run_here_is(self):
         jobs = [job(PHONE, "cancelled"), GATE]
         self.assertEqual(self.reruns(jobs, run_attempt=2), 0)
-        self.assertEqual(self.reruns(jobs, tip="b" * 40), 0)
-        self.assertEqual(self.reruns(jobs, tip=None), 0)
+        self.assertEqual(self.reruns(jobs, newer=True), 0)
         self.assertEqual(self.reruns(jobs, conclusion="cancelled"), 0)
         self.assertEqual(self.reruns(jobs, head_repository={"full_name": "fork/r"}), 0)
 

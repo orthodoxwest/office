@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { testDate, choosePreference, deviceTodaySlug, serverTodaySlug, captureUsage, choosePrayerForm } from "../helpers.js";
+import { testDate, choosePreference, deviceTodaySlug, serverTodaySlug, captureUsage, usageSettled, choosePrayerForm } from "../helpers.js";
 import { SERVER_NOW } from "../now.js";
 
 test("home and the service worker use one stamped copy of each painted texture", { tag: "@webkit" }, async ({ browser, baseURL }) => {
@@ -159,9 +159,8 @@ test('prayer-form metrics record the rendered form and subsequent switches only 
   await expect.poll(() => bodies.some(body => body.includes('prayer-form:deacon'))).toBe(true);
   const count = bodies.length;
   await choosePrayerForm(page, 'private');
-  // The switch is heard at once, and a beacon it sent would be on the
-  // network: once the network is quiet, nothing more is coming.
-  await page.waitForLoadState('networkidle');
+  // The switch is heard at once, so a beacon it sent is already queued.
+  await usageSettled(page, bodies);
   expect(bodies).toHaveLength(count);
   await page.goto('/');
   await page.locator('.site-brand').click();

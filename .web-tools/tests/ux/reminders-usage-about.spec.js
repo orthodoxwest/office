@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { testDate, violationFingerprints, openDatedPage, captureUsage } from "../helpers.js";
+import { testDate, violationFingerprints, openDatedPage, captureUsage, usageSettled } from "../helpers.js";
 import { SERVER_NOW, serverDay } from "../now.js";
 
 test("reminder choices update the subscription URL", { tag: "@webkit" }, async ({ page }) => {
@@ -299,8 +299,7 @@ test("engaged visits to a current page send an event, passive and background one
 
   // Rendering alone is not use: a scraper that renders and leaves must not count.
   await page.goto(`/lauds/${easternDay()}`);
-  // A beacon sent at load would be on the network: wait for it to go quiet.
-  await page.waitForLoadState("networkidle");
+  await usageSettled(page, events);
   expect(events).toEqual([]);
 
   // A touch is engagement.
@@ -342,8 +341,8 @@ test("the Matins preview is counted as Matins", async ({ page }) => {
   expect(events[0]).not.toMatch(/ (timely|prayed):/);
   await page.goto(`/preview/matins/${easternDay(-30)}`);
   await engage(page);
-  // The press is heard at once; a beacon it sent would be on the network.
-  await page.waitForLoadState("networkidle");
+  // The press is heard at once; a beacon it sent is already queued.
+  await usageSettled(page, events);
   expect(events.length).toBe(1);
 });
 
@@ -453,7 +452,7 @@ test("the dated archive is freely readable but never counted", async ({ page }) 
   for (const path of ["/lauds/2019-03-04", "/?date=2045-06-01", "/calendar/2050", "/vespers/2031-12-25"]) {
     await page.goto(path);
     await engage(page);
-    await page.waitForLoadState("networkidle");
+    await usageSettled(page, events);
     await expect(page.locator("body")).toBeVisible();
   }
   expect(events).toEqual([]);

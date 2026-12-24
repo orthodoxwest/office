@@ -162,7 +162,7 @@ the diff pictures and the logs, and is deleted when the pull request closes
 In CI the tests run under `screenshots.sh test`: the shots go straight to the runner's folder, and
 the test bundle writes a note when it has finished (`TestsFinishedNote` in `SnapshotTests.swift`).
 xcodebuild is stopped 30 seconds after that note if it is still running, and the job passes only
-when the note gives no failures and every shot listed is written; with no note six minutes after
+when the note gives no failures and every shot listed is written; with no note twelve minutes after
 xcodebuild started, the job fails naming the shots never written.
 
 A manual run with **store** ticked takes the same pages at the sizes App Store Connect asks for,

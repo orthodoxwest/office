@@ -198,6 +198,16 @@ export async function expectInitialInkClear(page, specimen, capSelector, label, 
   }
 }
 
+// Today as the device keeps it, in the suite's zone, after the same visit
+// home (which registers the service worker). A service worker reads the
+// device's clock, which neither page.clock nor the server's fixed clock
+// reaches: the offline tests' "today" is this one.
+export async function deviceTodaySlug(page) {
+  await page.goto("/");
+  await page.reload();
+  return page.evaluate(() => new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" }));
+}
+
 // The server renders an undated home request for its own current local day.
 // Read that rendered value before installing a browser clock, so tests of a
 // foreground page crossing midnight do not assume a particular CI date.
@@ -210,16 +220,7 @@ export async function expectInitialInkClear(page, specimen, capSelector, label, 
 // later request in the test will also see — is computed in the one
 // timezone the whole test actually runs in, rather than racing the
 // container's clock across the day boundary for several hours a day.
-// Today as the device keeps it, in the suite's zone, after the same visit
-// home (which registers the service worker). A service worker reads the
-// device's clock, which neither page.clock nor the server's fixed clock
-// reaches: the offline tests' "today" is this one.
-export async function deviceTodaySlug(page) {
-  await page.goto("/");
-  await page.reload();
-  return page.evaluate(() => new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" }));
-}
-
+//
 // The server's today (its clock is fixed: tests/now.js). A page that then
 // asks the browser's clock too wants page.clock pinned to SERVER_NOW.
 export async function serverTodaySlug(page) {
@@ -256,6 +257,14 @@ export async function captureUsage(page, bodies, status = () => 204) {
         .then((code) => new Response(null, { status: code }));
     };
   });
+}
+
+// Waits until every beacon the page has asked for so far has been captured, so that a test can
+// say none was sent: beacons go one at a time through app.js's queue, and a marker sent last
+// arrives after them all. It is taken out of `bodies` again.
+export async function usageSettled(page, bodies) {
+  await page.evaluate(() => window.usagePost("marker"));
+  expect(bodies.pop()).toBe("marker");
 }
 
 export async function choosePrayerForm(page, value) {

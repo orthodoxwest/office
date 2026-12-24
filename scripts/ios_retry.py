@@ -5,8 +5,8 @@ Two failures count, both from before any of the app's code runs: a job no macOS 
 and a simulator that did not boot. Every macOS job that failed must have failed that way: a test
 failure, a changed screenshot, a build error or a time limit anywhere else is never re-run, since
 an app that hangs looks just like a slow machine. Only a first attempt is re-run, and only while
-its commit is still the tip of its branch: a re-run joins the workflow's concurrency group, where
-an old commit's would cancel the newer one's checks.
+its branch has no newer run: a re-run joins the workflow's concurrency group, where it would
+cancel the newer commit's checks.
 
 scripts/ci_gate.py asks the same question (`mac_never_started`), so a publisher waits for the
 re-run instead of taking the first attempt's failure for the answer.
@@ -18,7 +18,6 @@ re-run instead of taking the first attempt's failure for the answer.
 import json
 import os
 import sys
-import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -76,14 +75,10 @@ class Client:
     def annotations(self, job_id):
         return self.call(f"check-runs/{job_id}/annotations?per_page=100")
 
-    def tip(self, branch):
-        """The branch's commit, or None once it is deleted."""
-        try:
-            return self.call(f"git/ref/heads/{urllib.parse.quote(branch)}")["object"]["sha"]
-        except urllib.error.HTTPError as err:
-            if err.code == 404:
-                return None
-            raise
+    def newer(self, run):
+        """Whether the branch has a later run of the workflow, which a re-run could cancel."""
+        path = f"actions/workflows/{WORKFLOW}/runs?branch={urllib.parse.quote(run['head_branch'], safe='')}&per_page=20"
+        return any(r["id"] > run["id"] for r in self.call(path)["workflow_runs"])
 
     def rerun_failed(self, run_id):
         self.call(f"actions/runs/{run_id}/rerun-failed-jobs", "POST")
@@ -114,8 +109,8 @@ def retry(client, run_id):
     reasons = mac_never_started(client.jobs(run_id), client.annotations)
     if not reasons:
         return "not re-run: something other than GitHub's Mac failed"
-    if client.tip(run["head_branch"]) != run["head_sha"]:
-        return "not re-run: its branch has moved on"
+    if client.newer(run):
+        return "not re-run: its branch has a newer run"
     client.rerun_failed(run_id)
     why = "; ".join(f"**{name}**: {what}" for name, what in sorted(reasons.items()))
     for pr in run.get("pull_requests") or []:

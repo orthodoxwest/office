@@ -30,6 +30,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           DEFAULT: ${{ github.event.repository.default_branch }}
         run: |
+          set -o pipefail
           remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           # The default branch's script, not the pull request's: this token can write.
           git clone -q --depth 1 --branch "$DEFAULT" "$remote" "$RUNNER_TEMP/office"
@@ -37,6 +38,6 @@ jobs:
           git ls-remote --heads origin 'refs/heads/ci/ios-screenshots/*' \
             | python3 scripts/ios_screenshots_sweep.py > "$RUNNER_TEMP/stale"
           # A few at a time, so one refused push does not lose the rest.
-          xargs -r -n 20 git push -q origin --delete < "$RUNNER_TEMP/stale"
+          xargs -r -d '\n' -n 20 git push -q origin --delete < "$RUNNER_TEMP/stale"
           echo "Deleted $(wc -l < "$RUNNER_TEMP/stale") screenshots branch(es)." | tee -a "$GITHUB_STEP_SUMMARY"
           cat "$RUNNER_TEMP/stale"

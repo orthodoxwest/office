@@ -27,10 +27,10 @@ name: iOS
 # runtime is not the baselines') fail, on master too, so TestFlight (scripts/ci_gate.py) uploads
 # nothing until the baselines are taken again on the new image.
 #
-# Each macOS step has a time limit about three times its 90th-percentile duration on the
-# runners (December 2026), so a hang fails at the step that hung and says so, inside the job's
-# 25 minutes. The tests themselves run under screenshots.sh's watchdog (`test`), which stops
-# waiting on xcodebuild once they have finished and written every shot.
+# Each macOS step has a time limit well over what it has taken on the runners (at least three
+# times December 2026's 90th percentile), so a hang fails at the step that hung and says so,
+# inside the job's own limit. The tests themselves run under screenshots.sh's watchdog (`test`),
+# which stops waiting on xcodebuild once they have finished and written every shot.
 #
 # A pull request's paths filter looks at the whole pull request, so every push to one that ever
 # touched the app would run the whole job again. The `changes` job skips the build when the push
@@ -194,7 +194,7 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7.0.1
-        timeout-minutes: 2
+        timeout-minutes: 6
         with:
           persist-credentials: false
 
@@ -205,7 +205,7 @@ jobs:
 
       - name: Restore the Rust core
         id: core
-        timeout-minutes: 3
+        timeout-minutes: 6
         uses: actions/cache@v6.1.0
         with:
           path: |
@@ -216,7 +216,7 @@ jobs:
 
       - name: Set up Rust
         if: steps.core.outputs.cache-hit != 'true'
-        timeout-minutes: 3
+        timeout-minutes: 6
         uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc
         with:
           toolchain: 1.100.0
@@ -224,7 +224,7 @@ jobs:
 
       - name: Cache Cargo
         if: steps.core.outputs.cache-hit != 'true'
-        timeout-minutes: 2
+        timeout-minutes: 6
         uses: Swatinem/rust-cache@v2.9.3
         with:
           shared-key: ios-simulator
@@ -237,7 +237,7 @@ jobs:
         run: apps/ios/build-core.sh
 
       - name: Install XcodeGen
-        timeout-minutes: 3
+        timeout-minutes: 9
         env:
           HOMEBREW_NO_AUTO_UPDATE: "1"
         run: brew install xcodegen
@@ -248,7 +248,7 @@ jobs:
         run: xcodegen generate
 
       - name: Build the app and its tests
-        timeout-minutes: 5
+        timeout-minutes: 10
         working-directory: apps/ios
         run: |
           mkdir -p build/logs
@@ -284,13 +284,13 @@ jobs:
     needs: [changes, build]
     if: needs.build.result == 'success'
     runs-on: xcode-27
-    timeout-minutes: 25
+    timeout-minutes: 35
     permissions:
       contents: read
 
     steps:
       - uses: actions/checkout@v7.0.1
-        timeout-minutes: 2
+        timeout-minutes: 6
         with:
           persist-credentials: false
 
@@ -300,7 +300,7 @@ jobs:
         run: apps/ios/screenshots.sh devices >> "$GITHUB_OUTPUT"
 
       - name: Download built app and tests
-        timeout-minutes: 2
+        timeout-minutes: 8
         uses: actions/download-artifact@v8.0.2
         with:
           name: ios-test-products
@@ -335,12 +335,12 @@ jobs:
         run: ./screenshots.sh write-env "$PHONE" "$IPAD" build/review/environment.json
 
       # From xcodebuild's start to the tests' end took 60 s at the median and 96 at the 90th
-      # percentile, so the watchdog gives them 360 (TEST_BUDGET) and xcodebuild 30 more after
-      # them; the step's own limit is only a backstop. SnapshotTests pins appearance and Dynamic
+      # percentile, but a rare run has passed after 458, so the watchdog gives them 720
+      # (TEST_BUDGET) and xcodebuild 30 more after them; the step's own limit is only a backstop. SnapshotTests pins appearance and Dynamic
       # Type in-process: calling `xcrun simctl ui` right after boot stalls for 4-8+ minutes on
       # Xcode 27 simulators.
       - name: Run unit tests and render phone snapshots
-        timeout-minutes: 8
+        timeout-minutes: 14
         working-directory: apps/ios
         env:
           PHONE: ${{ steps.sim.outputs.phone }}
@@ -381,13 +381,13 @@ jobs:
     needs: [changes, build]
     if: needs.build.result == 'success'
     runs-on: xcode-27
-    timeout-minutes: 25
+    timeout-minutes: 35
     permissions:
       contents: read
 
     steps:
       - uses: actions/checkout@v7.0.1
-        timeout-minutes: 2
+        timeout-minutes: 6
         with:
           persist-credentials: false
 
@@ -397,7 +397,7 @@ jobs:
         run: apps/ios/screenshots.sh devices >> "$GITHUB_OUTPUT"
 
       - name: Download built app and tests
-        timeout-minutes: 2
+        timeout-minutes: 8
         uses: actions/download-artifact@v8.0.2
         with:
           name: ios-test-products
@@ -422,7 +422,7 @@ jobs:
           echo "iPad booted after $((SECONDS - start))s of waiting"
 
       - name: Render iPad snapshots
-        timeout-minutes: 8
+        timeout-minutes: 14
         working-directory: apps/ios
         env:
           IPAD: ${{ steps.sim.outputs.ipad }}
@@ -497,7 +497,7 @@ jobs:
 
       - name: Set up Rust
         if: steps.core.outputs.cache-hit != 'true'
-        timeout-minutes: 3
+        timeout-minutes: 6
         uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc
         with:
           toolchain: 1.100.0
@@ -505,7 +505,7 @@ jobs:
 
       - name: Cache Cargo
         if: steps.core.outputs.cache-hit != 'true'
-        timeout-minutes: 2
+        timeout-minutes: 6
         uses: Swatinem/rust-cache@v2.9.3
         with:
           shared-key: ios-simulator
@@ -518,7 +518,7 @@ jobs:
         run: apps/ios/build-core.sh
 
       - name: Install XcodeGen
-        timeout-minutes: 3
+        timeout-minutes: 9
         env:
           HOMEBREW_NO_AUTO_UPDATE: "1"
         run: brew install xcodegen
@@ -590,8 +590,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
-      # The screenshots branch.
+      # The screenshots branch, and whether the pull request is still open.
       contents: write
+      pull-requests: read
     outputs:
       snapshots: ${{ steps.compare.outputs.state }}
       changes: ${{ steps.compare.outputs.changes }}
