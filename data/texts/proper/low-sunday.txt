@@ -35,7 +35,7 @@ Grant, we beseech thee, Almighty God: that we who have fulfilled the Paschal fea
 [chapter-lauds]
 # SOURCE: monastic diurnal, p. 370 (Low Sunday, At Lauds)
 !1 John 5:4
-Dearly beloved: Whatsoever is born of God overcometh the world: * and this is the victory that overcometh the world, even our faith.
+Dearly beloved: † Whatsoever is born of God overcometh the world: * and this is the victory that overcometh the world, even our faith.
 R. Thanks be to God.
 
 [chapter-sext]
@@ -54,10 +54,7 @@ R. Thanks be to God.
 @use proper/low-sunday/chapter-lauds
 
 [chapter-first-vespers]
-# SOURCE: draft archdiocesan Vespers book, p. 156 (Saturday before Low Sunday)
-!1 John 5:4
-Dearly beloved: Whatsoever is born of God overcometh the world: and this is the victory that overcometh the world, even our faith.
-R. Thanks be to God.
+@use proper/low-sunday/chapter-lauds
 
 [chapter-terce]
 @use proper/low-sunday/chapter-lauds

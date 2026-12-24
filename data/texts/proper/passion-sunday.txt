@@ -29,10 +29,6 @@ Jesus said * unto the multitude of the Jews, and to the chief priests: He that i
 # SOURCE: monastic diurnal, p. 273 (Passion Sunday, At II Vespers)
 Your father Abraham * rejoiced to see my day: and he saw it and was glad.
 
-[commemoration-antiphon]
-# SOURCE: monastic diurnal, p. 270 (Passion Sunday, At I Vespers)
-I am one * that bear witness of myself, and the Father that sent me beareth witness of me.
-
 [collect]
 # SOURCE: draft archdiocesan Lauds/Vespers books, pp. 244, 151 (Passion Sunday)
 We beseech thee, Almighty God, mercifully to look upon thy people: that by thy great goodness they may be governed and preserved evermore, both in body and soul.
@@ -150,7 +146,9 @@ O Father, glorify thou me * with thine own self with the glory which I had with 
 We beseech thee, O Lord, let the people dedicated unto thee advance in the spirit of godly devotion: that being disciplined by holy exercises, they may become the more pleasing unto thy Majesty as they increase in more excellent gifts.
 
 [magnificat-antiphon-first]
-@use proper/passion-sunday/commemoration-antiphon
+# SOURCE: monastic diurnal, p. 270 (Passion Sunday, At I Vespers)
+I am one * that bear witness of myself, and the Father that sent me beareth witness of me.
+
 [hymn-lauds]
 @use seasonal/passiontide/hymn-lauds
 

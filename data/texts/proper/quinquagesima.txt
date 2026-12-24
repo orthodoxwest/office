@@ -29,10 +29,6 @@ Behold, we go up * to Jerusalem, and all things that are written concerning the 
 # SOURCE: diurnal p. 243
 And Jesus stood, * and commanded him to be brought unto him, and asked him, saying: What wilt thou that I shall do unto thee? Lord, that I may receive my sight. And Jesus said unto him, Receive thy sight, thy faith hath saved thee. And straightway he received his sight, and followed him, glorifying God.
 
-[commemoration-antiphon]
-# SOURCE: diurnal p. 240
-Mighty Abraham, * the father of our faith, offered a burnt offering upon the altar, instead of his son.
-
 [collect]
 # SOURCE: draft archdiocesan Lauds book, p. 178 (Quinquagesima Sunday)
 Graciously hear our prayers, we beseech thee, O Lord: that we, being loosed from the chain of our sins, may be kept from all things that may hurt us.
@@ -186,13 +182,13 @@ Mighty Abraham, * the father of our faith, offered a burnt offering upon the alt
 [chapter-sext]
 # SOURCE: diurnal p. 242
 !1 Cor. 13:8, 9
-Charity never faileth: * but whether there be prophecies, they shall fail; whether there be tongues, they shall cease; whether there be knowledge, it shall vanish away. * For we know in part, and we prophesy in part.
+Charity never faileth: † but whether there be prophecies, they shall fail; whether there be tongues, they shall cease; whether there be knowledge, it shall vanish away. * For we know in part, and we prophesy in part.
 R. Thanks be to God.
 
 [chapter-none]
 # SOURCE: diurnal p. 242
 !1 Cor. 13:13
-And now abideth * faith, hope, charity, these three; * but the greatest of these is charity.
+And now abideth † faith, hope, charity, these three; * but the greatest of these is charity.
 R. Thanks be to God.
 
 # [chapter-compline]

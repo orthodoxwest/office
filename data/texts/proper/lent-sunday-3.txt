@@ -36,7 +36,7 @@ We beseech thee, Almighty God, look upon the hearty desires of thy humble servan
 [chapter-lauds]
 # SOURCE: monastic diurnal, p. 260 (III Sunday in Lent, At Lauds)
 !Ephes. 5:1, 2
-Brethren: Be ye therefore followers of God, as dear children; and walk in love, as Christ also hath loved us, * and hath given himself for us, an offering and a sacrifice to God for a sweet-smelling savour.
+Brethren: Be ye therefore followers of God, as dear children; † and walk in love, as Christ also hath loved us, * and hath given himself for us, an offering and a sacrifice to God for a sweet-smelling savour.
 R. Thanks be to God.
 
 [chapter-sext]
@@ -55,10 +55,7 @@ R. Thanks be to God.
 @use proper/lent-sunday-3/chapter-lauds
 
 [chapter-first-vespers]
-# SOURCE: draft archdiocesan Vespers book, p. 136 (Saturday before the Third Sunday in Lent)
-!Ephes. 5:1, 2
-Brethren: Be ye therefore followers of God, as dear children; and walk in love, as Christ also hath loved us, and hath given himself for us, an offering and a sacrifice to God for a sweet-smelling savour.
-R. Thanks be to God.
+@use proper/lent-sunday-3/chapter-lauds
 
 [chapter-terce]
 @use proper/lent-sunday-3/chapter-lauds

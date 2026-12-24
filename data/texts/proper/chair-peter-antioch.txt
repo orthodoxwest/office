@@ -52,10 +52,10 @@ O God, who didst bestow upon thy blessed Apostle Peter the keys of the kingdom o
 @use commons/confessor-bishop/short-responsory-vespers
 
 [hymn-lauds]
-# SOURCE: draft archdiocesan Lauds book, p. 396; older Sanctoral Lauds, Chair of St Peter at Antioch
+# SOURCE: Monastic Diurnal.pdf, p. 578 (directed from p. 545 and Chair of St Peter supplement p. 1)
 Jam, bone Pastor, Petre
 
-Peter good shepherd, may thy ceaseless orisons,
+Peter, good shepherd, may thy ceaseless orisons,
 For us prevailing, break the bands of wickedness:
 For thou of old time didst receive authority
 The gates to open, or to close, of Paradise.

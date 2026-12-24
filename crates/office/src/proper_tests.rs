@@ -123,3 +123,40 @@ fn vespers_fourth_takes_lauds_fifth_omitting_the_fourth() {
     let four = [("proper/test-omit/psalm-antiphon", "Generic."), ("proper/test-omit/psalm-antiphon-4", "Benedicite.")];
     assert_eq!(resolve(&d, "vespers", "psalm-antiphon-4", &texts(&four)).0, "Benedicite.");
 }
+
+#[test]
+fn sunday_superseding_feast_first_vespers_keeps_own_texts_not_seasonal_sunday() {
+    let t = crate::testutil::live_texts();
+    // Finding of the Holy Cross (May 3, 2026 = Sunday): I Vespers on Saturday May 2
+    // must take the feast's own Vespers short responsory, hymn, and versicle rather
+    // than seasonal/easter/*-first-vespers.
+    let mut cross = celebrating(date(2026, 5, 3), Season::Easter, feast("finding-holy-cross", Some(Category::Lord)));
+    cross.set_first_vespers(true);
+    assert!(!cross.is_sunday_first_vespers());
+    assert_eq!(resolve(&cross, "vespers", "short-responsory", t).1, "proper/finding-holy-cross/short-responsory-vespers");
+    assert_eq!(resolve(&cross, "vespers", "hymn", t).1, "proper/finding-holy-cross/hymn-vespers");
+    assert_eq!(resolve(&cross, "vespers", "versicle", t).1, "proper/finding-holy-cross/versicle-vespers");
+
+    // St George superseding a Sunday in Paschaltide (Apr 23, 2034 = Sunday): I Vespers
+    // must take the Paschal Martyr Common, not seasonal/easter/*-first-vespers.
+    let mut george = celebrating(date(2034, 4, 23), Season::Easter, feast("st-george", Some(Category::Martyr)));
+    george.set_first_vespers(true);
+    assert!(!george.is_sunday_first_vespers());
+    assert_eq!(resolve(&george, "vespers", "short-responsory", t).1, "commons/martyr-paschal/short-responsory-vespers");
+    assert_eq!(resolve(&george, "vespers", "hymn", t).1, "commons/martyr-paschal/hymn-vespers");
+
+    // Low Sunday (Category::Lord, Apr 19, 2026 = Sunday) and ordinary Eastertide Sundays
+    // remain Sunday I Vespers and keep the seasonal Easter Saturday forms.
+    let mut low = celebrating(date(2026, 4, 19), Season::Easter, feast("low-sunday", Some(Category::Lord)));
+    low.set_first_vespers(true);
+    assert!(low.is_sunday_first_vespers());
+    assert_eq!(resolve(&low, "vespers", "short-responsory", t).1, "seasonal/easter/short-responsory-first-vespers");
+    assert_eq!(resolve(&low, "vespers", "hymn", t).1, "seasonal/easter/hymn-first-vespers");
+
+    let mut easter3 = celebrating(date(2026, 5, 3), Season::Easter, feast("easter-sunday-3", Some(Category::Sunday)));
+    easter3.set_first_vespers(true);
+    assert!(easter3.is_sunday_first_vespers());
+    assert_eq!(resolve(&easter3, "vespers", "short-responsory", t).1, "seasonal/easter/short-responsory-first-vespers");
+    assert_eq!(resolve(&easter3, "vespers", "hymn", t).1, "seasonal/easter/hymn-first-vespers");
+    assert_eq!(resolve(&easter3, "vespers", "versicle", t).1, "seasonal/easter/versicle-first-vespers");
+}

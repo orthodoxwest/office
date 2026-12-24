@@ -3,7 +3,7 @@
 
 use std::ops::{Deref, DerefMut};
 
-use calendar::{CalendarDay, Date, MoveableDates, Season, Weekday};
+use calendar::{CalendarDay, Category, Date, MoveableDates, Season, Weekday};
 
 use crate::concurrence::VespersDesignation;
 
@@ -118,10 +118,13 @@ impl Day {
         self.civil_weekday().name().to_lowercase()
     }
 
-    /// I Vespers of a Sunday, by the liturgical office date: Low Sunday is a
-    /// feast of the Lord, but its I Vespers is still said on Saturday.
+    /// I Vespers of a Sunday office (including Low Sunday, which is ranked as
+    /// a feast of the Lord rather than `Category::Sunday`), as distinct from a
+    /// sanctoral or Lord's feast superseding a Sunday.
     pub fn is_sunday_first_vespers(&self) -> bool {
-        self.first_vespers() && self.date.weekday() == Weekday::Sunday
+        self.first_vespers()
+            && self.date.weekday() == Weekday::Sunday
+            && self.celebration.as_deref().is_none_or(|c| c.is_category(Category::Sunday) || c.id == "low-sunday")
     }
 
     pub fn celebration_id(&self) -> Option<&str> {

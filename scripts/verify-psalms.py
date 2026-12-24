@@ -200,6 +200,8 @@ def main():
 
 # The official HTML modernizes a few readings. These mappings were checked
 # against the printed official 1662 PDF; retain that historical witness.
+# Ps. 5:1 and Ps. 7:14 retain the trailing periods shared by the Monastic
+# Diurnal, the Lorica Psalter, and the CofE 1662 BCP HTML.
 def historical_source(psalm, number, text):
     match (psalm, number):
         case (2, 2):
@@ -221,14 +223,10 @@ def historical_source(psalm, number, text):
             text = text.replace("cheek-bone", "cheekbone")
         case (4, 6):
             text = text.replace("show us any good", "shew us any good")
-        case (5, 1):
-            text = text.removesuffix(".")
         case (5, 2):
             text = text.replace("my King and my God", "my King, and my God")
         case (4, 3):
             text = text.replace("Lord he will", "Lord, he will")
-        case (7, 14):
-            text = text.removesuffix(".")
         case (21, 13):
             text = text.replace("so will we sing", "so we will sing")
         case (23, 6):

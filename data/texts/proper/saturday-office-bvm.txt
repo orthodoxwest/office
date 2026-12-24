@@ -35,10 +35,8 @@ Shew us, O Lord, * the light of thy mercy.
 Upon the well-tuned cymbals * O praise God.
 
 [chapter-lauds]
-# SOURCE: Copy of OCP Ferial Lauds.pdf, p. 106
-!Ecclus. 24:9, 10
-He created me from the beginning before the world, and I shall never fail. In the holy tabernacle I served before him.
-R. Thanks be to God.
+# SOURCE: Monastic Diurnal.pdf, p. 69* -> p. 65* (Common of Feasts B.V.M., At Lauds)
+@use commons/blessed-virgin/chapter-lauds
 
 [short-responsory-lauds]
 # SOURCE: Copy of OCP Ferial Lauds.pdf, p. 106

@@ -5,7 +5,7 @@
 
 [collect]
 # SOURCE: St. Benedict Breviary.pdf, p. 899 (Solemnity of St. Benedict, Collect)
-O God, who didst vouchsafe to fill thy most blessed Confessor Benedict with the spirit of all the righteous: grant unto us thy servants who celebrate his Solemnity that, being filled with the same spirit, we may faithfully accomplish that which thou hast enabled us to promise. Through.
+O God, who didst vouchsafe to fill thy most blessed Confessor Benedict with the spirit of all the righteous: grant unto us thy servants who celebrate his Solemnity that, being filled with the same spirit, we may faithfully accomplish that which thou hast enabled us to promise.
 
 [hymn-matins]
 # SOURCE: St. Benedict Breviary.pdf, p. 893 (Solemnity of St. Benedict, Hymn)

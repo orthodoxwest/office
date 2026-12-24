@@ -34,6 +34,16 @@ class VerifyPsalmsTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             v.parse_local('bad header\n')
 
+    def test_psalm_5_1_and_7_14_retain_trailing_periods(self):
+        self.assertEqual(
+            v.historical_source(5, 1, 'Ponder my words, O Lord : consider my meditation.'),
+            'Ponder my words, O Lord : consider my meditation.',
+        )
+        self.assertEqual(
+            v.historical_source(7, 14, 'He hath also prepared for him the instruments of death : he ordaineth his arrows against the persecutors.'),
+            'He hath also prepared for him the instruments of death : he ordaineth his arrows against the persecutors.',
+        )
+
 
 if __name__ == '__main__':
     unittest.main()

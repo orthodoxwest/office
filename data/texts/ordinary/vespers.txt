@@ -2,7 +2,7 @@
 # SOURCE: A Noted Hymnary for the Anglican Breviary and Other Prayer Books, p. 28
 Lucis Creator optime
 
-O BLEST Creator of the light,
+O blest Creator of the light,
 Who makest the day with radiance bright,
 And o'er the forming world didst call
 The light from chaos first of all:
@@ -32,7 +32,7 @@ Amen.
 # SOURCE: Monastic Diurnal.pdf, p. 121, 122
 Immense caeli Conditor
 
-O GREAT Creator of the sky,
+O great Creator of the sky,
 Who wouldest not the floods on high
 With earthly waters to confound,
 But madest the firmament their bound:
@@ -63,7 +63,7 @@ Amen.
 # SOURCE: A Noted Hymnary for the Anglican Breviary and Other Prayer Books, p. 34
 Telluris ingens Conditor
 
-EARTH's mighty Maker, whose command
+Earth's mighty Maker, whose command
 Raised from the sea the solid land;
 And drove each billowy heap away,
 And bade the earth stand firm for aye:
@@ -93,7 +93,7 @@ Amen.
 # SOURCE: A Noted Hymnary for the Anglican Breviary and Other Prayer Books, p. 37
 Caeli Deus sanctissime
 
-O GOD, whose hand hath spread the sky
+O God, whose hand hath spread the sky
 And all its shining hosts on high,
 And, painting it with fiery light,
 Made it so beauteous and so bright:
@@ -123,7 +123,7 @@ Amen.
 # SOURCE: A Noted Hymnary for the Anglican Breviary and Other Prayer Books, p. 40
 Magnae Deus potentiae
 
-ALMIGHTY God, whose will supreme
+Almighty God, whose will supreme
 Made ocean's flood with life to teem;
 Part in the firmament to fly,
 And part in ocean depths to lie:

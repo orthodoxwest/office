@@ -52,7 +52,7 @@ I will not leave you * comfortless, alleluia: I go; but I will come to you, alle
 
 [collect]
 # SOURCE: diurnal p. 398
-O God, who as at this time didst teach the hearts of thy faithful people, by sending to them the light of thy Holy Spirit; Grant us by the same Spirit to have a right judgment in all things, and evermore to rejoice in his holy comfort;
+O God, who as at this time didst teach the hearts of thy faithful people, by sending to them the light of thy Holy Spirit; Grant us by the same Spirit to have a right judgment in all things, and evermore to rejoice in his holy comfort; through the merits of Christ Jesus our Saviour.
 
 [chapter-lauds]
 # SOURCE: draft archdiocesan Lauds book, p. 304 (The Feast of Pentecost)
@@ -118,6 +118,8 @@ Amen.
 # Stanza 6 from Vespers for Saturdays & Major Feasts (2026), p. 190, whose wording does not say
 # the Spirit proceeds from the Son (the Diurnal's "That thou dost from them both proceed").
 Veni, Creator Spiritus
+
+/:The first stanza of the following hymn is said kneeling.:/
 
 Come, Holy Ghost, Creator blest,
 Vouchsafe within our souls to rest;

@@ -46,7 +46,7 @@ Grant, we beseech thee, O Lord God, that we thy servants may rejoice in continua
 [chapter-lauds]
 # SOURCE: monastic diurnal, p. 65* (Common of Feasts B.V.M., At Lauds)
 !Ecclus. 24:9, 10
-He created me from the beginning before the world, and I shall never fail. * In the holy tabernacle I served before him.
+He created me from the beginning before the world, † and I shall never fail. * In the holy tabernacle I served before him.
 R. Thanks be to God.
 
 [chapter-sext]
@@ -89,6 +89,8 @@ Amen.
 [hymn-vespers]
 # SOURCE: Monastic Diurnal.pdf, p. 64*
 Ave, maris stella
+
+/:The first stanza of the following hymn is said kneeling.:/
 
 Star of ocean fairest,
 Mother, God who barest,

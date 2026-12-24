@@ -2,20 +2,6 @@
 # SOURCE: Supplement 1.pdf, p. 65 (Chair of St. Peter at Rome, Invitatory)
 Thou art the shepherd of the sheep, O chief of the Apostles: * Unto thee the Lord gave the keys of the kingdom of heaven.
 
-[hymn-first-vespers]
-# SOURCE: Supplement 1.pdf, p. 64 (Chair of St. Peter at Rome, Hymn)
-O Peter, whatsoever thou shalt bind on earth,
-It also shall be bound above the starry sky;
-And here what'er the entrusted power doth loose,
-It shall be loosed in heaven's supremest court on high:
-To judgment shalt thou come, when the world's end is nigh.
-
-Praise to the Father be through all eternity;
-And equal praise to thee, O co-eternal Son,
-And Holy Ghost, One glorious Trinity;
-To whom all majesty, and power, and might belong;
-So sing we now, and such be our eternal song.
-
 [hymn-matins]
 # SOURCE: Supplement 1.pdf, p. 66 (Chair of St. Peter at Rome, Hymn)
 Quodcumque in orbe
@@ -57,11 +43,6 @@ And equal praise to thee, O co-eternal Son,
 And Holy Ghost, One glorious Trinity;
 To whom all majesty, and power, and might belong;
 So sing we now, and such be our eternal song.
-
-[versicle-first-vespers]
-# SOURCE: Supplement 1.pdf, p. 64 (Chair of St. Peter at Rome, I Vespers)
-V. Thou art Peter.
-R. And upon this rock I will build my Church.
 
 [versicle-lauds]
 # SOURCE: Supplement 1.pdf, p. 73 (Chair of St. Peter at Rome, Lauds)

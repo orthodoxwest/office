@@ -1,6 +1,6 @@
 //! Plain-text rendering of a composed hour, for the CLI and the text goldens.
 
-use corpus::lines::{psalm_verse_lines, section_heading, split_leading_verse_number};
+use corpus::lines::{hymn_rubric_stanza, psalm_verse_lines, section_heading, split_leading_verse_number};
 use liturgy::{ElementType, OfficeElement, OfficeHour, PostureAnchor, posture_cues_at, split_words};
 
 const MONTHS: [&str; 12] =
@@ -51,6 +51,8 @@ pub fn format_office_hour(hour: &OfficeHour) -> String {
                 section_headings(&text)
             } else if elem.kind == ElementType::Lesson {
                 lesson_attributions(&text)
+            } else if elem.kind == ElementType::Hymn {
+                hymn_rubrics(&text)
             } else {
                 text
             };
@@ -61,6 +63,24 @@ pub fn format_office_hour(hour: &OfficeHour) -> String {
         }
     }
     b
+}
+
+/// Formats embedded `/:...:/` hymn rubric stanzas as bracketed instructions in
+/// plain text, matching inline posture cues like `[Bow.]`.
+fn hymn_rubrics(text: &str) -> String {
+    if !text.contains("/:") {
+        return text.to_string();
+    }
+    text.split("\n\n")
+        .map(|block| {
+            let lines: Vec<String> = block.split('\n').map(str::to_string).collect();
+            match hymn_rubric_stanza(&lines) {
+                Some(rubrics) => rubrics.into_iter().map(|r| format!("[{r}]")).collect::<Vec<_>>().join("\n"),
+                None => block.to_string(),
+            }
+        })
+        .collect::<Vec<_>>()
+        .join("\n\n")
 }
 
 /// Strips the leading `~` sigil from patristic attribution lines so plain text
@@ -148,6 +168,15 @@ mod tests {
     #[test]
     fn lesson_attribution_sigil_is_stripped_in_plain_text() {
         assert_eq!(lesson_attributions("~Sermon by S. Leo\nDearly beloved."), "Sermon by S. Leo\nDearly beloved.");
+    }
+
+    #[test]
+    fn hymn_rubric_stanzas_are_bracketed_without_delimiters() {
+        let hymn = "/:The first stanza of the following hymn is said kneeling.:/\n\nStar of ocean fairest,\nMother, God who barest.\n\n/:Stand and bow.:/\n\nTo thee, eternal Three in One.";
+        assert_eq!(
+            hymn_rubrics(hymn),
+            "[The first stanza of the following hymn is said kneeling.]\n\nStar of ocean fairest,\nMother, God who barest.\n\n[Stand and bow.]\n\nTo thee, eternal Three in One."
+        );
     }
 
     #[test]

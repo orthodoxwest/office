@@ -393,9 +393,9 @@ pub fn resolve_proper_text(day: &Day, hour_name: &str, reference: &str, t: &Offi
     if day.first_vespers() && hour_name == "vespers" && !reference.ends_with("-first") {
         let (text, resolved) = resolve_proper_text(day, hour_name, &format!("{reference}-first"), t);
         if !text.starts_with("[Proper text not found") {
-            // A Common's I Vespers text cannot displace the feast's own
-            // antiphon shared by both Vespers.
-            if resolved.starts_with("commons/") {
+            // A Common's or seasonal I Vespers text cannot displace the feast's
+            // own text shared by both Vespers.
+            if resolved.starts_with("commons/") || resolved.starts_with("seasonal/") {
                 let own = lookup_feast_proper_text(day, hour_name, reference, t);
                 if !own.0.is_empty() {
                     return own;
