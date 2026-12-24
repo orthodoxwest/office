@@ -383,6 +383,33 @@ shoot() {
   python3 "$here/../../scripts/ios-snapshots.py" environment "$out"
 }
 
+# Runs a command for at most LIMIT seconds (macOS has no timeout(1)).
+bounded() {
+  local limit=$1; shift
+  "$@" &
+  local pid=$! waited=0
+  while kill -0 "$pid" 2> /dev/null && [ "$waited" -lt "$limit" ]; do sleep 1; waited=$((waited + 1)); done
+  kill -KILL "$pid" 2> /dev/null || true
+  wait "$pid" 2> /dev/null || true
+}
+
+# Where tests that never finished stood, for telling a hung app from a Mac that stalled: the
+# load, the longest the watchdog itself went without a turn, and what the app's threads were in.
+describe_stall() {
+  local role=$1 longest=$2 app
+  echo "$role: the watchdog's longest wait between two looks was ${longest}s (a Mac that stalls holds it up too)"
+  bounded 10 uptime
+  bounded 10 vm_stat
+  app=$(pgrep -n -x Office || true)
+  if [ -z "$app" ]; then
+    echo "$role: the app was not running"
+    return
+  fi
+  bounded 10 ps -o pid,state,%cpu,time,etime -p "$app"
+  bounded 30 sample "$app" 3 -mayDie -file "$3"
+  [ ! -s "$3" ] || head -n 120 "$3"
+}
+
 # Runs one device's tests (ios.yml's test-phone and test-ipad) without waiting on xcodebuild
 # after they are done. On the runners xcodebuild has gone on for minutes after tests that took
 # seconds (once 1023 s for 23 s of tests), and simctl with it, which ran jobs into their limit.
@@ -392,7 +419,8 @@ shoot() {
 # note gives no failures and every shot the tests listed (expected.txt) is in OUT.
 # xcodebuild's own exit, when it comes first, still decides: a failure fails, and a pass needs
 # every shot too. With no note BUDGET seconds after xcodebuild started (a test or the app hung
-# or never launched), xcodebuild is stopped and the run fails, naming the shots not written.
+# or never launched), xcodebuild is stopped and the run fails, naming the shots not written,
+# after LOGS/stall-ROLE.log and sample-ROLE.log have noted where the app stood.
 test_role() {
   local role=$1 sim=$2 xctestrun=$3 out=$4 logs=$5
   local select
@@ -417,8 +445,10 @@ test_role() {
   xcodebuild test-without-building -xctestrun "$xctestrun" "$select" \
     -testLanguage en -testRegion US -collect-test-diagnostics never \
     -destination "id=$sim" > "$log" 2>&1 &
-  local pid=$! status="" finished="" stopped=""
+  local pid=$! status="" finished="" stopped="" looked=$SECONDS longest=0
   while :; do
+    if [ $((SECONDS - looked)) -gt "$longest" ]; then longest=$((SECONDS - looked)); fi
+    looked=$SECONDS
     if ! kill -0 "$pid" 2> /dev/null; then
       status=0
       wait "$pid" || status=$?
@@ -439,6 +469,10 @@ test_role() {
     fi
     sleep "$poll"
   done
+  if [ "$stopped" = hung ]; then
+    describe_stall "$role" "$longest" "$logs/sample-$role.log" > "$logs/stall-$role.log" 2>&1 || true
+    cat "$logs/stall-$role.log"
+  fi
   if [ -n "$stopped" ]; then
     kill -TERM "$pid" 2> /dev/null || true
     local waited=0

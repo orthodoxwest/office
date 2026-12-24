@@ -47,7 +47,10 @@ class WatchdogTest(unittest.TestCase):
         self.tmp = pathlib.Path(tempfile.mkdtemp())
         bin_dir = self.tmp / "bin"
         bin_dir.mkdir()
-        for name, body in [("xcodebuild", XCODEBUILD), ("xcrun", "#!/bin/sh\nexit 0\n")]:
+        for name, body in [("xcodebuild", XCODEBUILD), ("xcrun", "#!/bin/sh\nexit 0\n"),
+                           ("vm_stat", "#!/bin/sh\nexit 0\n"), ("pgrep", "#!/bin/sh\necho $$\n"),
+                           # sample PID SECONDS -mayDie -file PATH
+                           ("sample", "#!/bin/sh\necho 'Thread_1 SettingsPanel.body' > \"$5\"\n")]:
             path = bin_dir / name
             path.write_text(body)
             path.chmod(path.stat().st_mode | stat.S_IEXEC)
@@ -104,6 +107,19 @@ class WatchdogTest(unittest.TestCase):
         # No list from the tests, so the iPad's baselines are the shots expected.
         self.assertIn("shots were never written: ipad-", output)
         self.assertNotIn(" home-nave", output.split("never written")[1].splitlines()[0])
+
+    def test_a_hang_notes_where_the_app_stood(self):
+        status, output = self.run_test("hang-before")
+        self.assertEqual(status, 1, output)
+        self.assertIn("longest wait between two looks", (self.logs / "stall-phone.log").read_text())
+        self.assertIn("SettingsPanel.body", (self.logs / "sample-phone.log").read_text())
+        self.assertIn("SettingsPanel.body", output)
+
+    def test_a_note_that_cannot_be_taken_still_fails_as_a_hang(self):
+        (self.tmp / "bin/sample").write_text("#!/bin/sh\nexit 1\n")
+        status, output = self.run_test("hang-before")
+        self.assertEqual(status, 1, output)
+        self.assertIn("had not finished 3s after xcodebuild started", output)
 
 
 if __name__ == "__main__":

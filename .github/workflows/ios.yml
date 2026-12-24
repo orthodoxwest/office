@@ -303,6 +303,15 @@ jobs:
           mkdir -p build/dd/Build build/logs build/review
           tar -xf "$RUNNER_TEMP/ios-test-products/ios-test-products.tar" -C build/dd/Build
 
+      # Before the boot: after it simctl has taken more than two minutes to list the simulators.
+      - name: Note what the shots are taken with
+        timeout-minutes: 2
+        working-directory: apps/ios
+        env:
+          PHONE: ${{ steps.sim.outputs.phone }}
+          IPAD: ${{ steps.sim.outputs.ipad }}
+        run: ./screenshots.sh write-env "$PHONE" "$IPAD" build/review/environment.json
+
       # Boots took 50 to 180 s (90th percentile about 140). Nothing but the boot goes in this step:
       # its failure is GitHub's Mac's, and ios-retry.yml re-runs the job once for it by this name.
       - name: Boot the phone simulator
@@ -315,22 +324,14 @@ jobs:
           ./screenshots.sh booted "$PHONE"
           echo "phone booted after $((SECONDS - start))s of waiting"
 
-      # Before the tests, while simctl answers promptly.
-      - name: Note what the shots are taken with
-        timeout-minutes: 2
-        working-directory: apps/ios
-        env:
-          PHONE: ${{ steps.sim.outputs.phone }}
-          IPAD: ${{ steps.sim.outputs.ipad }}
-        run: ./screenshots.sh write-env "$PHONE" "$IPAD" build/review/environment.json
-
       # From xcodebuild's start to the tests' end took 60 s at the median and 96 at the 90th
       # percentile, but a rare run has passed after 458, so the watchdog gives them 720
-      # (TEST_BUDGET) and xcodebuild 30 more after them; the step's own limit is only a backstop. SnapshotTests pins appearance and Dynamic
+      # (TEST_BUDGET) and xcodebuild 30 more after them, then up to 90 to note where a hang
+      # stood; the step's own limit is only a backstop. SnapshotTests pins appearance and Dynamic
       # Type in-process: calling `xcrun simctl ui` right after boot stalls for 4-8+ minutes on
       # Xcode 27 simulators.
       - name: Run unit tests and render phone snapshots
-        timeout-minutes: 14
+        timeout-minutes: 16
         working-directory: apps/ios
         env:
           PHONE: ${{ steps.sim.outputs.phone }}
@@ -412,7 +413,7 @@ jobs:
           echo "iPad booted after $((SECONDS - start))s of waiting"
 
       - name: Render iPad snapshots
-        timeout-minutes: 14
+        timeout-minutes: 16
         working-directory: apps/ios
         env:
           IPAD: ${{ steps.sim.outputs.ipad }}
