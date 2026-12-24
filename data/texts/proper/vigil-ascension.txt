@@ -4,7 +4,7 @@ Father, the hour is come: * glorify thy Son with the glory which I had with thee
 
 [collect]
 # SOURCE: monastic diurnal, p. 385 (V Sunday after Easter; said on the Vigil)
-O Lord, from whom all good things do come; grant to us thy humble servants, that by thy holy inspiration we may think those things that are good, and by thy merciful guiding may perform the same.
+O Lord, from whom all good things do come; Grant to us thy humble servants, that by thy holy inspiration we may think those things that are good, and by thy merciful guiding may perform the same.
 
 # Psalm antiphons and Magnificat antiphon are ferial (vespers belong to
 # I Vespers of the Ascension); see data/audit-ok.txt.

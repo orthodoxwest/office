@@ -108,3 +108,16 @@
 [commemoration-versicle-vespers]
 # SOURCE: Monastic Diurnal p. 558: Thou shalt make them princes
 @use shared/apostle/versicle-thou-shalt-make-them-princes
+
+[lesson-i]
+# SOURCE: St. Benedict Breviary.pdf, p. 887 (Day 5 within the Octave: Within the Octave of Ss. Peter and Paul, Lesson i)
+~Sermon by S. Leo the Great, Sermon 82, On the Birthday of the Holy Apostles Peter and Paul
+Right dear in the sight of the Lord is the death of his Saints: nor can any kind of bloodshed destroy the religion that was founded in the mystery of the Cross of Christ. The Church is not diminished by persecution, but increased; and the Lord's field is clothed with richer harvest when the grains of wheat that fell one by one rise up and multiply. What great progeny have sprung up from these two glorious grains of divine seed is testified by the thousands of blessed martyrs who have rivalled the triumphs of the Apostles, who surround our city, far and wide, with their gleaming, crimson army, who crown this city with a single diadem wrought, as it were, from their many glorious jewels.
+
+[lesson-ii]
+# SOURCE: St. Benedict Breviary.pdf, pp. 887–888 (Day 5 within the Octave: Within the Octave of Ss. Peter and Paul, Lesson ii)
+Their protection, dearly beloved brethren, has been given us as an example of patience and a strengthening of faith; it is to be a subject of universal rejoicing on the day of the Commemoration of All Saints; but theirs is a more resplendent glory than that of the Fathers, these whom the grace of God has exalted to such eminence among all the members of the Church, that in the body whose Head is Christ they are set, as it were, as the two eyes. The virtues and merits of both of them surpass all powers of speech, and there is no difference or distinction to be made between them. For they were chosen as equal, and worked as fellows, and ended together.
+
+[lesson-iii]
+# SOURCE: St. Benedict Breviary.pdf, p. 888 (Day 5 within the Octave: Within the Octave of Ss. Peter and Paul, Lesson iii)
+But as we have found from experience, and as our forefathers have proved, we believe and trust that, amid all the labours of this life, we shall ever be aided in obtaining the mercy of God through the prayers of our special patrons: so that however much we may be oppressed by our own sins, yet shall we be raised up again by the merits of the Apostles: Through our Lord Jesus Christ, to whom with the Holy Ghost be equal power as there is one Godhead, world without end. Amen.

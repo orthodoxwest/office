@@ -460,3 +460,55 @@ V. Thou who as a child wast covered with a sacred veil and knewest the things of
 R. Make us so innocently to live, that we may be able to love with thee what thou hast loved.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. Make us so innocently to live, that we may be able to love with thee what thou hast loved.
+
+[matins-antiphon-1]
+# SOURCE: St. Benedict Breviary.pdf, p. 730 (S. Scholastica, Matins Ant. 1)
+O how wonderful * is the Name of the Lord, by the power of which the blessed Virgin Scholastica was found worthy to obtain so mighty a storm.
+
+[matins-antiphon-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 730 (S. Scholastica, Matins Ant. 2)
+The heavens * declare the glory of God, and proclaim the merits of the holy Virgin Scholastica.
+
+[matins-antiphon-3]
+# SOURCE: St. Benedict Breviary.pdf, p. 730 (S. Scholastica, Matins Ant. 3)
+She received * a blessing from the Lord, and righteousness from God her Saviour.
+
+[matins-antiphon-4]
+# SOURCE: St. Benedict Breviary.pdf, p. 730 (S. Scholastica, Matins Ant. 4)
+Thou hast loved * righteousness and hated iniquity, wherefore God hath anointed thee with the oil of gladness.
+
+[matins-antiphon-5]
+# SOURCE: St. Benedict Breviary.pdf, p. 730 (S. Scholastica, Matins Ant. 5)
+The rivers of the flood * shall make glad Scholastica, the bride of God.
+
+[matins-antiphon-6]
+# SOURCE: St. Benedict Breviary.pdf, p. 730 (S. Scholastica, Matins Ant. 6)
+Surround * Scholastica, and tell forth her virtues.
+
+[matins-antiphon-7]
+# SOURCE: St. Benedict Breviary.pdf, p. 732 (S. Scholastica, Matins Ant. 7)
+The Lord * shewed loving-kindness unto Scholastica, and the land gave forth its increase.
+
+[matins-antiphon-8]
+# SOURCE: St. Benedict Breviary.pdf, p. 732 (S. Scholastica, Matins Ant. 8)
+All my fresh springs * shall be in thee, O blessed Mother Scholastica.
+
+[matins-antiphon-9]
+# SOURCE: St. Benedict Breviary.pdf, p. 732 (S. Scholastica, Matins Ant. 9)
+Glory and * worship are before the Lord, power and honour are in the sanctuary of his bride Scholastica.
+
+[matins-antiphon-10]
+# SOURCE: St. Benedict Breviary.pdf, p. 732 (S. Scholastica, Matins Ant. 10)
+God's lightning * flashed forth when the holy Virgin Scholastica prayed to him.
+
+[matins-antiphon-11]
+# SOURCE: St. Benedict Breviary.pdf, p. 732 (S. Scholastica, Matins Ant. 11)
+O sing unto the Lord * a new song, for he hath done marvellous things in his beloved daughter Scholastica.
+
+[matins-antiphon-12]
+# SOURCE: St. Benedict Breviary.pdf, p. 732 (S. Scholastica, Matins Ant. 12)
+Scholastica * called upon the Lord, and he heard her.
+
+[nocturn-3-antiphon]
+# SOURCE: St. Benedict Breviary.pdf, p. 734 (S. Scholastica, Nocturn III antiphon)
+The Lord * adorned Scholastica as a bride with a crown, and decked her with his jewels.

@@ -747,7 +747,8 @@ fn chant_sets_the_hymn_and_marian_antiphon_where_scores_are_in_hand() {
     assert!(sung[2].contains("All(h) hon(j)our,(j) laud,(j)"), "{}", sung[2]);
     assert!(sung[3].contains("Ma(c)ry(e) we(g) hail(h) thee(g.)"), "{}", sung[3]);
     // The antiphon's words give way to the score; the rest of the hour stands as it was.
-    let said = |b: &[BlockView]| b.iter().any(|b| b.kind != BlockKind::Score && b.runs.iter().any(|r| r.text.contains("Mary our comfort")));
+    let said =
+        |b: &[BlockView]| b.iter().any(|b| b.kind != BlockKind::Score && b.runs.iter().any(|r| r.text.contains("Mary, our comfort")));
     assert!(said(&off) && !said(&on));
     // The usage beacon's chant: the setting, on an hour with a score to show; none on one without.
     let reported = |hour: &str, chant| core.compose(hour.into(), 2026, 10, 7, "private".into(), false, chant).unwrap().chant;

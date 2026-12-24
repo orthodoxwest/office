@@ -33,7 +33,7 @@ Christ the Lord, * a Priest for ever after the order of Melchisedech, offered br
 
 [psalm-antiphon-2-vespers]
 # SOURCE: draft archdiocesan Vespers book, p. 199 (Corpus Christi)
-The merciful and gracious Lord * hath given meat unto them that fear him, in remembrance of his marvellous doings.
+The merciful * and gracious Lord hath given meat unto them that fear him, in remembrance of his marvellous doings.
 
 [psalm-antiphon-3-vespers]
 # SOURCE: draft archdiocesan Vespers book, p. 200 (Corpus Christi)
@@ -53,7 +53,7 @@ I am * the living bread, which came down from heaven: if any man eat of this bre
 
 [magnificat-antiphon-first]
 # SOURCE: draft archdiocesan Vespers book, p. 207 (I Vespers for Corpus Christi)
-O how sweet * is thy Spirit, O Lord, who that thou mightest shew thy kindness unto thy children, givest them that sweetest bread from heaven, fillest the hungry with good things, and sendest the rich and scornful empty away.
+O how sweet * is thy Spirit, O Lord, who, that thou mightest shew thy kindness unto thy children, givest them that sweetest bread from heaven, fillest the hungry with good things, and sendest the rich and scornful empty away.
 
 [magnificat-antiphon]
 # SOURCE: draft archdiocesan Vespers book, p. 208 (II Vespers for Corpus Christi)
@@ -179,9 +179,9 @@ Keeps the Feast its rites demand;
 Then, more precious Food supplying,
 Gives himself with his own hand.
 
-Word-made-Flesh, by word he maketh,
+Word-made-Flesh, by word he maketh
 Very bread his Flesh to be;
-Man in wine Christ's Blood partaketh:
+Man in wine Christ's Blood partaketh,
 And if senses fail to see,
 Faith alone the true heart waketh
 To behold the Mystery.
@@ -191,11 +191,11 @@ This great Sacrament revere;
 Types and shadows have their ending,
 For the newer rite is here;
 Faith, our outward sense befriending,
-Makes the inward vision clear.
+Makes our inward vision clear.
 
 Glory let us give, and blessing,
 To the Father, and the Son,
-Honour, might, and praise addressing,
+Honour, might and praise addressing,
 While unending ages run;
 Ever too his love confessing
 Who from One with both is One.
@@ -210,7 +210,7 @@ R. And filleth thee with the flour of wheat, alleluia.
 [versicle-vespers]
 # SOURCE: diurnal p. 414
 V. Thou gavest them bread from heaven, alleluia.
-R. Containing in itself all sweetness, alleluia.
+R. Containing within itself all sweetness, alleluia.
 
 [versicle-terce]
 # SOURCE: Monastic Diurnal.pdf, p. 416 (Little Hours versicle; replaces a derived short responsory)
@@ -310,7 +310,7 @@ R. Do this in remembrance of me.
 [lesson-vii]
 # SOURCE: St. Benedict Breviary.pdf, p. 527 (Corpus Christi, Lesson vii)
 ~Sermon by S. Nicholas Cabasilas
-That of which we partake is not something of His, but Himself. It is not some ray and light which we receive in our souls, but the very orb of the sun. So we dwell in Him and become indwelt and become one spirit with Him. The soul and the body and all their faculties forthwith become spiritual, for our souls, our bodies and blood, are united with His.
+That of which we partake is not something of His, but Himself. It is not some ray and light which we receive in our souls, but the very orb of the sun. So we dwell in Him and are indwelt and become one spirit with Him. The soul and the body and all their faculties forthwith become spiritual, for our souls, our bodies and blood, are united with His.
 
 [responsory-vii]
 # SOURCE: St. Benedict Breviary.pdf, pp. 527-528 (Corpus Christi, Responsory vii)
@@ -377,3 +377,18 @@ V. He gave his body in the bread, his blood in the wine, saying, This do in reme
 R. He did institute the Sacrament of his body and blood.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. He did institute the Sacrament of his body and blood.
+
+[octave-nocturn-2-antiphon-5]
+# SOURCE: St. Benedict Breviary.pdf, p. 532 (Within the Octave of Corpus Christi, weekdays, Nocturn II antiphon)
+The Lord hath shewed * loving-kindness, and our land hath given her increase.
+
+[nocturn-2-chapter]
+# SOURCE: St. Benedict Breviary.pdf, p. 532 (Within the Octave of Corpus Christi, Nocturn II chapter)
+!1 Cor. 11:28, 29
+But let a man examine himself, and so let him eat of that bread and drink of that cup. For he that eateth and drinketh unworthily, eateth and drinketh damnation to himself, not discerning the Lord's body.
+R. Thanks be to God.
+
+[nocturn-2-chapter-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 532 (Within the Octave of Corpus Christi, Nocturn II chapter versicle)
+V. He maketh peace in thy borders, alleluia.
+R. And filleth thee with the flour of wheat, alleluia.

@@ -26,6 +26,8 @@ workflows:
         - 'dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc'
         - 'reproducible-containers/buildkit-cache-dance@v3.4.0'
         - 'swatinem/rust-cache@v2.9.3'
+    '.github/workflows/ios-retry.yml': []
+    '.github/workflows/ios-screenshots-cleanup.yml': []
     '.github/workflows/ios.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'

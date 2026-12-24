@@ -137,7 +137,6 @@ const PROPER_NOCTURN_1_SCRIPTURE: &[(&[&str], Option<ScriptureCycle>, &str, &str
     (&["st-lawrence"], None, "The Book of Ecclesiasticus", "scripture/commons/virgin-martyr"),
     (&["st-jerome"], None, "The Book of Ecclesiasticus", "scripture/commons/confessor-doctor"),
     (&["holy-name-jesus"], Some(ScriptureCycle::Christmas), "The Acts of the Apostles", "scripture/propers/holy-name-jesus"),
-    (&["epiphany-octave-day"], Some(ScriptureCycle::Epiphany), "The Book of the Prophet Isaiah", "scripture/propers/epiphany-octave-day"),
     (
         &["corpus-christi", "corpus-christi-octave-day"],
         Some(ScriptureCycle::Kings),
@@ -155,7 +154,8 @@ const PROPER_NOCTURN_1_SCRIPTURE: &[(&[&str], Option<ScriptureCycle>, &str, &str
     (&["exaltation-holy-cross", "finding-holy-cross"], None, "The Epistle of St. Paul to the Galatians", "scripture/propers/holy-cross"),
     (&["christ-the-king"], None, "The Epistle of St. Paul to the Colossians", "scripture/propers/christ-the-king"),
     (
-        &["all-saints", "all-saints-octave-day"],
+        // Its Octave Day reads the occurring feria (`november_festal_feria`).
+        &["all-saints"],
         Some(ScriptureCycle::November),
         "The Revelation of St. John",
         "scripture/propers/all-saints",
@@ -194,6 +194,8 @@ macro_rules! ferial_week {
 
 const NOV_FERIAL_PREFIXES: [[Option<&str>; 6]; 5] = [
     ferial_week!("november-1"),
+    // The second week is read only when it begins on November 5, so a feast always holds its
+    // Wednesday (the Octave Day of All Saints), Thursday (the Archbasilica) and Saturday (S. Martin).
     [
         Some("scripture/ferias/november-2-mon"),
         Some("scripture/ferias/november-2-tue"),
@@ -206,6 +208,46 @@ const NOV_FERIAL_PREFIXES: [[Option<&str>; 6]; 5] = [
     ferial_week!("november-4"),
     ferial_week!("november-5"),
 ];
+
+// The Octave Day of All Saints takes the occurring Scripture in four lessons, divided at the
+// Breviary's ¶ (pp. 608–620; ordos 2023–2025, November 8). It can fall on these six ferias.
+// On a Sunday the Sunday office prevails.
+const NOVEMBER_FESTAL_FERIAS: &[(u32, Weekday, &str)] = &[
+    (1, Weekday::Thursday, "scripture/november-festal/november-1-thu"),
+    (1, Weekday::Friday, "scripture/november-festal/november-1-fri"),
+    (1, Weekday::Saturday, "scripture/november-festal/november-1-sat"),
+    (2, Weekday::Wednesday, "scripture/november-festal/november-2-wed"),
+    (3, Weekday::Monday, "scripture/november-festal/november-3-mon"),
+    (3, Weekday::Tuesday, "scripture/november-festal/november-3-tue"),
+];
+
+fn november_festal_feria(day: &Day, moveable: &MoveableDates) -> Option<&'static str> {
+    if day.celebration.as_deref()?.id != "all-saints-octave-day" {
+        return None;
+    }
+    let (month, week) = monthly_sunday_cycle(day.date, moveable)?;
+    NOVEMBER_FESTAL_FERIAS.iter().find(|&&(w, wd, _)| month == 11 && w == week && wd == day.date.weekday()).map(|&(.., prefix)| prefix)
+}
+
+// The Octave Day of the Epiphany reads the occurring part of First Corinthians in four lessons,
+// divided at the Breviary's ¶, and its beginning on a Sunday (pp. 235, 238, 243–248; ordos
+// 2021–2026, January 13).
+const EPIPHANY_FESTAL_DAYS: &[(Weekday, &str)] = &[
+    (Weekday::Sunday, "scripture/initia/epiphany-1"),
+    (Weekday::Monday, "scripture/epiphany-festal/epiphany-1-mon"),
+    (Weekday::Tuesday, "scripture/epiphany-festal/epiphany-1-tue"),
+    (Weekday::Wednesday, "scripture/epiphany-festal/epiphany-1-wed"),
+    (Weekday::Thursday, "scripture/epiphany-festal/epiphany-1-thu"),
+    (Weekday::Friday, "scripture/epiphany-festal/epiphany-1-fri"),
+    (Weekday::Saturday, "scripture/epiphany-festal/epiphany-1-sat"),
+];
+
+fn epiphany_festal_day(day: &Day) -> Option<&'static str> {
+    if day.celebration.as_deref()?.id != "epiphany-octave-day" {
+        return None;
+    }
+    EPIPHANY_FESTAL_DAYS.iter().find(|&&(wd, _)| wd == day.date.weekday()).map(|&(_, prefix)| prefix)
+}
 
 // S. Ambrose takes the occurring Scripture in four lessons (Breviary pp. 104–105,
 // 682). December 7 can fall on the last three ferias of Advent I or the first
@@ -278,10 +320,10 @@ const fn monthly_sunday(
 
 const MONTHLY_SUNDAYS: &[MonthlySunday] = &[
     monthly_sunday(8, 1, ScriptureCycle::August, "The Book of Proverbs", Some("scripture/initia/august-1"), true),
-    monthly_sunday(8, 2, ScriptureCycle::August, "The Book of Proverbs", Some("scripture/sundays/august-2"), false),
-    monthly_sunday(8, 3, ScriptureCycle::August, "Ecclesiastes", Some("scripture/initia/august-3"), true),
-    monthly_sunday(8, 4, ScriptureCycle::August, "The Book of Wisdom", Some("scripture/initia/august-4"), true),
-    monthly_sunday(8, 5, ScriptureCycle::August, "The Book of Ecclesiasticus", Some("scripture/initia/august-5"), true),
+    monthly_sunday(8, 2, ScriptureCycle::August, "Ecclesiastes", Some("scripture/initia/august-2"), true),
+    monthly_sunday(8, 3, ScriptureCycle::August, "The Book of Wisdom", Some("scripture/initia/august-3"), true),
+    monthly_sunday(8, 4, ScriptureCycle::August, "The Book of Ecclesiasticus", Some("scripture/initia/august-4"), true),
+    monthly_sunday(8, 5, ScriptureCycle::August, "The Book of Ecclesiasticus", Some("scripture/sundays/august-5"), false),
     monthly_sunday(9, 1, ScriptureCycle::September, "The Book of Job", Some("scripture/initia/september-1"), true),
     monthly_sunday(9, 2, ScriptureCycle::September, "The Book of Job", Some("scripture/sundays/september-2"), false),
     monthly_sunday(9, 3, ScriptureCycle::September, "The Book of Tobit", Some("scripture/initia/september-3"), true),
@@ -291,6 +333,7 @@ const MONTHLY_SUNDAYS: &[MonthlySunday] = &[
     monthly_sunday(10, 2, ScriptureCycle::October, "The First Book of the Maccabees", Some("scripture/sundays/october-2"), false),
     monthly_sunday(10, 3, ScriptureCycle::October, "The First Book of the Maccabees", Some("scripture/sundays/october-3"), false),
     monthly_sunday(10, 4, ScriptureCycle::October, "The Second Book of the Maccabees", Some("scripture/initia/october-4"), true),
+    // Always the last Sunday of October, Christ the King.
     monthly_sunday(10, 5, ScriptureCycle::October, "The Second Book of the Maccabees", None, false),
     monthly_sunday(11, 1, ScriptureCycle::November, "The Book of the Prophet Ezekiel", Some("scripture/initia/november-1"), true),
     monthly_sunday(11, 2, ScriptureCycle::November, "The Book of the Prophet Ezekiel", Some("scripture/sundays/november-2"), false),
@@ -307,8 +350,8 @@ const EPIPHANY_SUNDAYS: &[(&[&str], &str, &str)] = &[
     ),
     (&["epiphany-sunday-2"], "The Second Epistle of St. Paul to the Corinthians", "scripture/initia/epiphany-2"),
     (&["epiphany-sunday-3"], "The Epistle of St. Paul to the Galatians", "scripture/initia/epiphany-3"),
-    (&["epiphany-sunday-4"], "The Epistle of St. Paul to the Ephesians", "scripture/initia/epiphany-4"),
-    (&["epiphany-sunday-5"], "The Epistle of St. Paul to the Philippians", "scripture/initia/epiphany-5"),
+    (&["epiphany-sunday-4"], "The Epistle of St. Paul to the Philippians", "scripture/initia/epiphany-4"),
+    (&["epiphany-sunday-5"], "The First Epistle of St. Paul to Timothy", "scripture/initia/epiphany-5"),
     (
         &["epiphany-sunday-6", "pentecost-sunday-22", "pentecost-sunday-23"],
         "The Epistle of St. Paul to the Hebrews",
@@ -344,14 +387,18 @@ fn resumed_paschal_prefix(week: &str) -> Option<&'static str> {
     }
 }
 
+// Pages 534–568, which head these Sundays "after Trinity", one lower. The first Sunday of August
+// ends the course wherever it falls (p. 564). Pentecost IX comes before it only when Pascha is
+// on April 4, as in 2010.
 const PENTECOST_SUNDAYS: &[(&str, &str, &str, bool)] = &[
     ("pentecost-sunday-2", "The First Book of Samuel", "scripture/initia/pentecost-2", true),
     ("pentecost-sunday-3", "The First Book of Samuel", "scripture/sundays/pentecost-3", false),
-    ("pentecost-sunday-4", "The Second Book of Samuel", "scripture/initia/pentecost-4", true),
-    ("pentecost-sunday-5", "The Second Book of Samuel", "scripture/sundays/pentecost-5", false),
-    ("pentecost-sunday-6", "The First Book of the Kings", "scripture/initia/pentecost-6", true),
-    ("pentecost-sunday-7", "The First Book of the Kings", "scripture/sundays/pentecost-7", false),
-    ("pentecost-sunday-8", "The Second Book of the Kings", "scripture/initia/pentecost-8", true),
+    ("pentecost-sunday-4", "The First Book of Samuel", "scripture/sundays/pentecost-4", false),
+    ("pentecost-sunday-5", "The Second Book of Samuel", "scripture/initia/pentecost-5", true),
+    ("pentecost-sunday-6", "The Second Book of Samuel", "scripture/sundays/pentecost-6", false),
+    ("pentecost-sunday-7", "The First Book of the Kings", "scripture/initia/pentecost-7", true),
+    ("pentecost-sunday-8", "The First Book of the Kings", "scripture/sundays/pentecost-8", false),
+    ("pentecost-sunday-9", "The Second Book of the Kings", "scripture/initia/pentecost-9", true),
 ];
 
 const PROPER_GOSPELS: &[(&[&str], &str, &str)] = &[
@@ -454,6 +501,12 @@ pub(crate) fn is_weekday_nativity_sunday(day: &Day) -> bool {
     day.date.weekday() != Weekday::Sunday && day.celebration.as_deref().is_some_and(|c| c.id == "nativity-sunday-within-octave")
 }
 
+/// The Sunday within the Epiphany octave, said on Saturday 12 January when the Octave Day is a
+/// Sunday (St. Benedict Breviary p. 234). Its beginning of 1 Corinthians is read that Sunday.
+pub(crate) fn is_saturday_epiphany_sunday(day: &Day) -> bool {
+    day.date.weekday() == Weekday::Saturday && day.celebration.as_deref().is_some_and(|c| c.id == "epiphany-sunday-1")
+}
+
 /// When the Sunday office was kept on a weekday, its omitted Romans initium
 /// moves to S. Sylvester (Breviary pp. 182–183, 192–193). S. Thomas of
 /// Canterbury is not observed as a Lesser Double in this calendar.
@@ -506,10 +559,37 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
                 resumed_initium: false,
             };
         }
+        if is_saturday_epiphany_sunday(day) {
+            return ScriptureAppointment {
+                cycle: ScriptureCycle::Epiphany,
+                book: "The Holy Gospel according to St. Luke",
+                corpus_prefix: None,
+                is_initium: false,
+                resumed_initium: false,
+            };
+        }
         if let Some((_, prefix)) = advent_festal_feria(day) {
             return ScriptureAppointment {
                 cycle: ScriptureCycle::Advent,
                 book: "The Book of the Prophet Isaiah",
+                corpus_prefix: Some(prefix),
+                is_initium: false,
+                resumed_initium: false,
+            };
+        }
+        if let Some(prefix) = epiphany_festal_day(day) {
+            return ScriptureAppointment {
+                cycle: ScriptureCycle::Epiphany,
+                book: "The First Epistle of St. Paul to the Corinthians",
+                corpus_prefix: Some(prefix),
+                is_initium: is_sunday,
+                resumed_initium: false,
+            };
+        }
+        if let Some(prefix) = november_festal_feria(day, m) {
+            return ScriptureAppointment {
+                cycle: ScriptureCycle::November,
+                book: if prefix.contains("november-3") { "The Book of the Prophet Daniel" } else { "The Book of the Prophet Ezekiel" },
                 corpus_prefix: Some(prefix),
                 is_initium: false,
                 resumed_initium: false,
@@ -710,9 +790,6 @@ pub fn resolve_scripture(day: &Day, moveable: Option<&MoveableDates>) -> Scriptu
             }
         }
         Season::Pentecost => {
-            // Two-week cadence per book of Kings (Pentecost II, IV, VI, VIII) so all four books
-            // (1–2 Samuel, 1–2 Kings) are opened before August Week 1 under the Julian Paschalion
-            // (where Pentecost IX never falls before August in 2026–2053).
             let (book, sunday_prefix, is_init) = day
                 .temporal_week_id
                 .as_deref()
@@ -987,6 +1064,12 @@ pub fn required_keys() -> Vec<String> {
     for &(_, _, prefix) in ADVENT_FESTAL_FERIAS {
         push_lessons(prefix, FOUR);
     }
+    for &(_, prefix) in EPIPHANY_FESTAL_DAYS {
+        push_lessons(prefix, FOUR);
+    }
+    for &(.., prefix) in NOVEMBER_FESTAL_FERIAS {
+        push_lessons(prefix, FOUR);
+    }
     push_lessons(PASCHAL_MARTYRS.1, FOUR);
     for &(_, _, prefix) in COMMON_NOCTURN_1_SCRIPTURE {
         push_lessons(prefix, FOUR);
@@ -1139,10 +1222,10 @@ mod tests {
         let laetare = day(m.lent1.add_days(21));
         assert_eq!(resolve_scripture(laetare, Some(&m)).book, "The Book of Exodus");
 
-        // Epiphany I anticipated to Saturday Jan 12 when Jan 13 falls on Sunday (2030).
+        // Epiphany I said on Saturday 12 January reads its Gospel homily (2030; Breviary p. 234).
         let (days30, m30) = load_year(2030);
         let sat12 = &days30[Date::new(2030, 1, 12).ordinal() as usize - 1];
-        assert_eq!(resolve_scripture(sat12, Some(&m30)).corpus_prefix, Some("scripture/initia/epiphany-1"));
+        assert_eq!(resolve_scripture(sat12, Some(&m30)).corpus_prefix, None);
     }
 
     #[test]
@@ -1206,7 +1289,8 @@ mod tests {
         let texts = &engine.texts;
         let required: BTreeSet<String> = required_keys().into_iter().collect();
         let mut seen = BTreeSet::new();
-        for year in 2026..=2053 {
+        // 2010 alone reaches the ninth Sunday after Pentecost before August.
+        for year in std::iter::once(2010).chain(2026..=2053) {
             let cal = build_calendar(year, &data).unwrap();
             let offices = resolve_office_days(&cal);
             let m = MoveableDates::compute(year);

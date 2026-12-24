@@ -7,7 +7,7 @@ After thy great goodness, * have mercy upon me, O God.
 
 [psalm-antiphon-2]
 # SOURCE: draft archdiocesan Lauds book, p. 156 (Sexagesima Sunday)
-If the Lord be on my side, * I will not fear what man doeth unto me.
+If the Lord * be on my side, I will not fear what man doeth unto me.
 
 [psalm-antiphon-3]
 # SOURCE: draft archdiocesan Lauds book, p. 158 (Sexagesima Sunday)
@@ -43,7 +43,7 @@ They who keep the word of God * with an honest and perfect heart bring forth fru
 
 [collect]
 # SOURCE: draft archdiocesan Lauds book, p. 166 (Sexagesima Sunday)
-O God, who seest that we put not our trust in anything that we do; mercifully grant that by the protection of the Teacher of the Gentiles we may be defended against all adversity.
+O God, who seest that we put not our trust in anything that we do: mercifully grant that by the protection of the Teacher of the Gentiles we may be defended against all adversity.
 
 [chapter-lauds]
 # SOURCE: draft archdiocesan Lauds book, p. 162 (Sexagesima Sunday); draft archdiocesan Vespers book, p. 214 (Saturday before Sexagesima)
@@ -79,7 +79,7 @@ But that * which fell on the good ground are they which in an honest and good he
 
 [magnificat-antiphon-first]
 # SOURCE: Antiphons on the Magnificat for Saturday Vespers Throughout the Year.docx, p. 1 (Dixit Dominus ad Noe)
-The Lord * said unto Noah: The end of all flesh is come before me: Make thee an ark of gopher wood, that therein the seed of all flesh may be saved.
+The Lord * said unto Noah: The end of all flesh is come before me: make thee an ark of gopher wood, that therein the seed of all flesh may be saved.
 
 # [commemoration-collect]
 # Collect for the commemoration (defaults to [collect] when omitted).

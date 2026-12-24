@@ -2,7 +2,7 @@
 # The final repetition of the response replaces the Gloria Patri (Rubric XXXI.3).
 
 [alleluia]
-Praise be to thee, O Lord, King of eternal glory.
+Praise be to thee, O Lord, * King of eternal glory.
 
 [psalm-antiphon-1-prime]
 # SOURCE: monastic diurnal, p. 274 (The Ordinary of the Ferial Office in Passiontide, At Prime)
@@ -123,7 +123,7 @@ In true prophetic song of old:
 Amidst the nations, God, saith he,
 Hath reigned and triumphed from the Tree.
 
-O Tree of Beauty! Tree of light!
+O Tree of beauty! Tree of light!
 O Tree with royal purple dight!
 Elect on whose triumphal breast
 Those holy limbs should find their rest:

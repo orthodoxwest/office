@@ -128,7 +128,7 @@ Blessed city, heavenly Salem,
 Vision dear of peace and love,
 Who of living stones upbuilded,
 Art the joy of heaven above,
-And with angel cohorts circled,
+And, with angel cohorts circled,
 As a bride to earth dost move!
 
 From celestial realms descending,
@@ -140,7 +140,7 @@ Of pure gold are fashioned.
 
 Bright with pearls her portal glitters,
 It is open evermore;
-And by virtue of his merits,
+And, by virtue of his merits,
 Thither faithful souls may soar,
 Who for Christ's dear Name in this world
 Pain and tribulation bore.
@@ -181,7 +181,7 @@ R. For ever.
 
 [versicle-sext]
 # SOURCE: Monastic Diurnal.pdf, p. 61* (Little Hours versicle; replaces a derived short responsory)
-V. This place is holy wherein the priest prayeth,
+V. This place is holy wherein the priest prayeth.
 R. For the sins and offences of the people.
 
 [versicle-none]

@@ -370,3 +370,70 @@ O may he grant us, hearing thy petition,
 Joys everlasting.
 
 Amen.
+
+[matins-antiphon-1]
+# SOURCE: St. Benedict Breviary.pdf, p. 751 (S. Joseph, Matins Ant. 1)
+Joseph went up * from Galilee, out of the city of Nazareth, into Judæa, unto the city of David, which is called Bethlehem, to be taxed with Mary.
+
+[matins-antiphon-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 751 (S. Joseph, Matins Ant. 2)
+The shepherds * came with haste; and they found Mary and Joseph, and the Babe lying in a manger.
+
+[matins-antiphon-3]
+# SOURCE: St. Benedict Breviary.pdf, p. 751 (S. Joseph, Matins Ant. 3)
+Behold, the Angel of the Lord * appeared to Joseph in a dream, saying: Arise, and take the young Child and his Mother, and flee into Egypt.
+
+[matins-antiphon-4]
+# SOURCE: St. Benedict Breviary.pdf, p. 751 (S. Joseph, Matins Ant. 4)
+Joseph arose, * and took the young Child and his Mother by night, and departed into Egypt, and was there until the death of Herod.
+
+[matins-antiphon-5]
+# SOURCE: St. Benedict Breviary.pdf, p. 751 (S. Joseph, Matins Ant. 5)
+When Herod * was dead, behold, an Angel of the Lord appeared in a dream to Joseph in Egypt, saying: Arise, and take the young Child and his Mother, and go into the land of Israel, for they are dead which sought the young Child's life.
+
+[matins-antiphon-6]
+# SOURCE: St. Benedict Breviary.pdf, p. 751 (S. Joseph, Matins Ant. 6)
+And Joseph took * the young Child and his Mother, and came into the land of Israel.
+
+[nocturn-1-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 751 (S. Joseph, Nocturn I versicle)
+V. He made him Lord of his house.
+R. And ruler of all his substance.
+
+[matins-antiphon-7]
+# SOURCE: St. Benedict Breviary.pdf, p. 753 (S. Joseph, Matins Ant. 7)
+When Joseph * heard that Archelaus did reign in Judæa in the room of his father Herod, he was afraid to go thither.
+
+[matins-antiphon-8]
+# SOURCE: St. Benedict Breviary.pdf, p. 753 (S. Joseph, Matins Ant. 8)
+Joseph being warned in a dream, * turned aside into the parts of Galilee; and he came and dwelt in a city called Nazareth, that it might be fulfilled which was spoken by the prophet: He shall be called a Nazarene.
+
+[matins-antiphon-9]
+# SOURCE: St. Benedict Breviary.pdf, p. 753 (S. Joseph, Matins Ant. 9)
+His parents * brought in the child Jesus to do for him after the custom of the law.
+
+[matins-antiphon-10]
+# SOURCE: St. Benedict Breviary.pdf, p. 753 (S. Joseph, Matins Ant. 10)
+Joseph and his mother * marvelled at those things which were spoken of Jesus, and Simeon blessed them.
+
+[matins-antiphon-11]
+# SOURCE: St. Benedict Breviary.pdf, p. 753 (S. Joseph, Matins Ant. 11)
+When they had performed * all things according to the law of the Lord, they returned into Galilee, to their own city Nazareth.
+
+[matins-antiphon-12]
+# SOURCE: St. Benedict Breviary.pdf, p. 753 (S. Joseph, Matins Ant. 12)
+All wondered * at the gracious words which proceeded out of his mouth, and they said, Is not this Joseph's son?
+
+[nocturn-2-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 753 (S. Joseph, Nocturn II versicle)
+V. His honour is great in thy salvation.
+R. Glory and great worship shalt thou lay upon him.
+
+[nocturn-3-antiphon]
+# SOURCE: St. Benedict Breviary.pdf, p. 754 (S. Joseph, Nocturn III antiphon)
+Philip findeth * Nathaniel, and saith unto him: We have found him of whom Moses in the law, and the prophets did write, Jesus of Nazareth, the son of Joseph.
+
+[nocturn-3-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 754 (S. Joseph, Nocturn III versicle)
+V. The righteous shall grow as the lily.
+R. And he shall flourish in the house of the Lord for ever.

@@ -36,19 +36,19 @@ O God, who gavest blessed Raphael, the Archangel, unto thy servant Tobias as a c
 [chapter-lauds]
 # SOURCE: monastic diurnal, p. 633 (St Raphael, At Lauds)
 !Tobit 12:12
-Now therefore, when thou didst pray, and Sara thy daughter in law, I did bring the remembrance of your prayers before the Holy One: * and when thou didst bury the dead, I was with thee likewise.
+Now therefore, when thou didst pray, and Sara thy daughter in law, I did bring the remembrance of your prayers before the Holy One: † and when thou didst bury the dead, * I was with thee likewise.
 R. Thanks be to God.
 
 [chapter-sext]
 # SOURCE: monastic diurnal, p. 634 (St Raphael, At Sext)
 !Tobit 12:14, 15
-And now God hath sent me to heal thee and Sara thy daughter in law. * I am Raphael, one of the seven holy Angels which stand before God, and which present the prayers of the saints.
+And now God hath sent me to heal thee and Sara thy daughter in law. † I am Raphael, one of the seven holy Angels which stand before God, * and which present the prayers of the saints.
 R. Thanks be to God.
 
 [chapter-none]
 # SOURCE: monastic diurnal, p. 635 (St Raphael, At None)
 !Tobit 12:20
-Now therefore give God thanks: for I go up to him that sent me; * but write all things which are done in a book, and tell of all his wonders.
+Now therefore give God thanks: for I go up to him that sent me; † but write all things which are done in a book, * and tell of all his wonders.
 R. Thanks be to God.
 
 [hymn-lauds]
@@ -431,3 +431,70 @@ R. To thee belong praise and honour, O Lord.
 [lesson-xii]
 # SOURCE: St. Benedict Breviary.pdf, p. 1033 (S. Raphael, Archangel, Lesson xii)
 Around this pool lay a great multitude of impotent folk, of blind, halt, withered, waiting for the moving of the water. But then those who wished for healing were prevented by infirmity from receiving it, while now everyone is able to come forward. For an Angel does not trouble the water, but the Lord of Angels brings all things to pass. We may no longer say, While I am coming, another steppeth down before me. But even should the whole world come, the grace would not be used up, neither would its power nor effectual working come to an end. For as the sun's rays shine forth each day without burning out, and as they are spread abroad without losing any of their light: far less is the operation of the Spirit diminished by the multitudes who receive it. Now this miracle took place so that as men learned that water could heal bodily diseases, and as they became accustomed to this fact over a period of time; so they might the more readily believe that it could also heal diseases of the soul.
+
+[matins-antiphon-1]
+# SOURCE: St. Benedict Breviary.pdf, pp. 1027–1028 (S. Raphael, Matins Ant. 1)
+Tobias went forth * and found a young man girded and ready to journey, and not knowing that he was an Angel, he saluted him.
+
+[matins-antiphon-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 1028 (S. Raphael, Matins Ant. 2)
+The Angel Raphael * hid himself, and said: I am Azarias, the son of Ananias the great.
+
+[matins-antiphon-3]
+# SOURCE: St. Benedict Breviary.pdf, p. 1028 (S. Raphael, Matins Ant. 3)
+I will bring * thy son safely into the land of Media, and bring him back safely to thee again.
+
+[matins-antiphon-4]
+# SOURCE: St. Benedict Breviary.pdf, p. 1028 (S. Raphael, Matins Ant. 4)
+And the Angel said: * Take the fish by the gill, and draw him out of the water.
+
+[matins-antiphon-5]
+# SOURCE: St. Benedict Breviary.pdf, p. 1028 (S. Raphael, Matins Ant. 5)
+Tell me, * I beseech thee, brother Azarias, to what use are those parts of the fish which thou hast bidden me to keep?
+
+[matins-antiphon-6]
+# SOURCE: St. Benedict Breviary.pdf, p. 1028 (S. Raphael, Matins Ant. 6)
+The gall is healing * to the eyes, but the virtue of the heart and of the liver puts to flight the power of the devil.
+
+[nocturn-1-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 1028 (S. Raphael, Nocturn I versicle)
+V. There was given unto the Angel much incense.
+R. That he should offer it upon the golden altar, which is before the eyes of the Lord.
+
+[matins-antiphon-7]
+# SOURCE: St. Benedict Breviary.pdf, p. 1029 (S. Raphael, Matins Ant. 7)
+Here is Sara, * the daughter of Raguel, who shall be given thee for a wife, and all her substance with her.
+
+[matins-antiphon-8]
+# SOURCE: St. Benedict Breviary.pdf, p. 1030 (S. Raphael, Matins Ant. 8)
+She has been given * to seven husbands whom the devil killed, and I fear the same fate may befall me.
+
+[matins-antiphon-9]
+# SOURCE: St. Benedict Breviary.pdf, p. 1030 (S. Raphael, Matins Ant. 9)
+For three days * thou shalt pray with thy wife that in the seed of Abraham thou mayest obtain the blessing of children.
+
+[matins-antiphon-10]
+# SOURCE: St. Benedict Breviary.pdf, p. 1030 (S. Raphael, Matins Ant. 10)
+Many are the mighty * works of Raphael the Archangel, who restored sight to the blind, freed Sara from the devil, and brought Tobias safely to his home.
+
+[matins-antiphon-11]
+# SOURCE: St. Benedict Breviary.pdf, p. 1030 (S. Raphael, Matins Ant. 11)
+O Archangel Raphael, * come to the help of God's people.
+
+[matins-antiphon-12]
+# SOURCE: St. Benedict Breviary.pdf, p. 1030 (S. Raphael, Matins Ant. 12)
+Bless ye the God * of heaven, said the Archangel Raphael, and praise him in the sight of all that live; magnify him and praise him for the merciful things which he hath done unto you.
+
+[nocturn-2-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 1030 (S. Raphael, Nocturn II versicle)
+V. The smoke of the incense ascended up before the Lord.
+R. Out of the Angel's hand.
+
+[nocturn-3-antiphon]
+# SOURCE: St. Benedict Breviary.pdf, p. 1032 (S. Raphael, Nocturn III antiphon)
+Angel Archangel Raphael, * God's healing for the souls of the righteous.
+
+[nocturn-3-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 1032 (S. Raphael, Nocturn III versicle)
+V. The Angel Raphael took the devil.
+R. And bound him in the desert of Upper Egypt.

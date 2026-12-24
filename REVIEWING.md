@@ -121,7 +121,9 @@ python3 scripts/diurnal-pages.py feast-pages 7 17 "Translation of St. Osmund"
 ## Date-sensitive parity
 
 `make parity` checks the 2026–2053 snapshot of calendar state, rendered
-content, selected sources, and decision traces. Its `commemoration_merges`
+content, selected sources, and decision traces. It does not hash the corpus:
+a text counts only through the composed day hours it changes, so Matins texts
+and unused entries are left to `make validate` and the Matins goldens. Its `commemoration_merges`
 array stays readable rather than digested, because fuzzy name matching
 deserves direct review. The full inventory (69 kept/dropped pairs: duplicates,
 title variants, and octave aliases) was human-reviewed on 2026-07-17 with no

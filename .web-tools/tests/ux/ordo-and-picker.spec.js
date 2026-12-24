@@ -424,8 +424,9 @@ test("ordo marks name themselves in the note on hover and on a tap", async ({ br
       await expect(note).toHaveClass(/closed/);
       await marks.nth(2).click();
       await expect(note).toHaveText(expected[2]);
+      // pointerleave closes a hovered note in its own handler, which has
+      // run when the move returns: a clicked note is still open.
       await page.mouse.move(5, 5);
-      await page.waitForTimeout(300);
       await expect(note).not.toHaveClass(/closed/);
       await page.keyboard.press("Escape");
       await expect(note).toHaveClass(/closed/);

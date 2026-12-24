@@ -13,7 +13,7 @@ Amen.
 [hymn-doxology-ascension]
 # SOURCE: draft archdiocesan Lauds/Vespers books (seasonal hymn rubric from Ascension Day until Pentecost)
 All glory, Lord, to thee we pay,
-Ascending o'er the stars today;
+Ascending o'er the stars to-day;
 All glory, as is ever meet,
 To Father and to Paraclete.
 
@@ -30,12 +30,12 @@ R. Thanks be to God.
 @use seasonal/easter/chapter-lauds
 
 [short-responsory-lauds]
-R. The Lord is risen from the tomb, alleluia, alleluia.
-The Lord is risen from the tomb, alleluia, alleluia.
+R. The Lord is risen from the tomb, * alleluia, alleluia.
+The Lord is risen from the tomb, * alleluia, alleluia.
 V. Who for our sakes hung upon the tree.
 R. Alleluia, alleluia.
 Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. The Lord is risen from the tomb, alleluia, alleluia.
+R. The Lord is risen from the tomb, * alleluia, alleluia.
 
 [short-responsory-vespers]
 @use seasonal/easter/short-responsory-lauds

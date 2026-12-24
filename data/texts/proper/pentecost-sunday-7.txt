@@ -1,6 +1,6 @@
 [collect]
 # SOURCE: diurnal p. 433
-O God, whose never-failing providence ordereth all things both in heaven and earth: we humbly beseech thee to put away from us all hurtful things, and to give us those things which are profitable for us.
+O God, whose never-failing providence ordereth all things both in heaven and earth; We humbly beseech thee to put away from us all hurtful things, and to give us those things which are profitable for us.
 
 [benedictus-antiphon]
 # SOURCE: Antiphons on the Benedictus for Sunday Lauds Throughout the Year.docx, p. 4 (Attendite a falsis)

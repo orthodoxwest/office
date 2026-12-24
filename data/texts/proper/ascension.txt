@@ -22,7 +22,7 @@ Exalt ye * the King of kings, and sing a hymn unto God, alleluia.
 
 [psalm-antiphon-5]
 # SOURCE: draft archdiocesan Lauds book, p. 293 (The Ascension of Our Lord)
-While they beheld, * he was taken up, and a cloud received him out of their sight, alleluia.
+While they beheld * he was taken up, and a cloud received him out of their sight, alleluia.
 
 [benedictus-antiphon]
 # SOURCE: draft archdiocesan Lauds book, p. 297 (The Ascension of Our Lord)
@@ -238,7 +238,7 @@ R. In thine own strength, alleluia.
 
 [responsory-iv]
 # SOURCE: St. Benedict Breviary.pdf, p. 457 (Ascension, Responsory iv)
-R. I will not leave you comfortless: I go and come again unto you, alleluia: * And your heart shall rejoice, alleluia, alleluia.
+R. I will not leave you comfortless, alleluia: I go and come again unto you, alleluia: * And your heart shall rejoice, alleluia, alleluia.
 V. At that day ye shall know that I am in my Father, and ye in me, and I in you.
 R. And your heart shall rejoice, alleluia, alleluia.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
@@ -311,7 +311,7 @@ And it was indeed a great and ineffable cause of rejoicing, when in the sight of
 
 [lesson-viii]
 # SOURCE: St. Benedict Breviary.pdf, pp. 461-462 (Ascension, Lesson viii)
-Wherefore let the Ascension of Christ cause us too to soar aloft. For where the glory of the head has entered, there the hope of the body is called to follow. Let us exult with worthy rejoicing, dearly beloved, and let us gladly and devoutly give thanks. For to-day not only are we made the sure possessors of paradise, but we have also, in Christ, penetrated into the heights of heaven; we have gained far more, through the ineffable grace of Christ, than we had lost through the malice of the devil. For those whom the dastardly foe cast down from the felicity of their first dwelling-place, them has the Son of God made to be of one body with him, and he has set them at the right hand of the Father: with whom he liveth and reigneth in the unity of the Holy Spirit, God, throughout all ages, world without end. Amen.
+Therefore let the Ascension of Christ cause us too to soar aloft. For where the glory of the head has entered, there the hope of the body is called to follow. Let us exult with worthy rejoicing, dearly beloved, and let us gladly and devoutly give thanks. For to-day not only are we made the sure possessors of paradise, but we have also, in Christ, penetrated into the heights of heaven; we have gained far more, through the ineffable grace of Christ, than we had lost through the malice of the devil. For those whom the dastardly foe cast down from the felicity of their first dwelling-place, them has the Son of God made to be of one body with him, and he has set them at the right hand of the Father: with whom he liveth and reigneth in the unity of the Holy Spirit, God, throughout all ages, world without end. Amen.
 
 [lesson-ix]
 # SOURCE: St. Benedict Breviary.pdf, p. 462 (Ascension, Lesson ix)
@@ -333,3 +333,14 @@ But Mark records that the Lord, before he ascended into heaven, upbraided his di
 [lesson-xii]
 # SOURCE: St. Benedict Breviary.pdf, p. 463 (Ascension, Lesson xii)
 Let us hear, then, the commandment that he gave them after he had rebuked their hardness: Go ye into all the world, and preach the Gospel to every creature. Surely, my brethren, the Evangelist did not mean that the Gospel was to be preached to insensible objects and to brute-beasts, when it was said, Preach to every creature? But man is suggested by every creature, since man has something in common with every creature: he has his creation in common with the stones, his life and growth with the trees, his senses with the animals, his understanding with the Angels. If, then, he has something in common with every creature, man is connected with every creature, and therefore every creature has the Gospel preached to it, when it is preached to man alone.
+
+[nocturn-2-chapter]
+# SOURCE: St. Benedict Breviary.pdf, p. 465 (Within the Octave of the Ascension, Nocturn II chapter)
+!Acts 1:4, 5
+And being assembled together with them, he commanded them that they should not depart from Jerusalem, but wait for the promise of the Father, which, saith he, ye have heard of me. For John truly baptized with water; but ye shall be baptized with the Holy Ghost not many days hence.
+R. Thanks be to God.
+
+[nocturn-2-chapter-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 465 (Within the Octave of the Ascension, Nocturn II chapter versicle)
+V. Be thou exalted, Lord, in thine own strength, alleluia.
+R. So will we sing and praise thy power, alleluia.

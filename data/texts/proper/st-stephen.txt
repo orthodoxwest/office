@@ -18,7 +18,7 @@ My soul * cleaveth fast unto thee, forasmuch as my flesh hath been stoned for th
 
 [psalm-antiphon-4]
 # SOURCE: draft archdiocesan Lauds book, p. 73 (Saint Stephen, Protomartyr)
-Stephen * saw the heavens opened; he saw, and entered in: how blessed is the man unto whom heaven stood open.
+Stephen * saw the heavens opened; he saw, and entered in: how blessed is the man unto whom heaven stood open!
 
 [psalm-antiphon-5]
 # SOURCE: draft archdiocesan Lauds book, p. 75 (Saint Stephen, Protomartyr)
@@ -120,13 +120,13 @@ Amen.
 # SOURCE: Monastic Diurnal.pdf, p. 196–197
 Deus, tuorum militum
 
-Of all thy warrior saints, O Lord,
+Of all thy warrior Saints, O Lord,
 The portion, crown, and great reward:
-From all transgressions set us free,
+From all transgressions set us free
 Who sing thy Martyr's victory.
 
 The pleasures of the world he spurned,
-From sin's pernicious lures he turned,
+From sin's pernicious lures he turned;
 Accounting them as transient all,
 He reached at length thy heavenly hall.
 

@@ -1,12 +1,12 @@
 [short-responsory]
 # SOURCE: draft archdiocesan Lauds book, pp. 498, 537, 577, 387 (Visitation, Nativity, Motherhood, and Purification of the B.V.M.)
 # SOURCE: draft archdiocesan Vespers book, pp. 430, 473, 510, 274, 282 (Visitation, Nativity, Motherhood, and Purification of the B.V.M.)
-R. Hail, Mary, full of grace, * the Lord is with thee.
-R. Hail, Mary, full of grace, * the Lord is with thee.
+R. Hail Mary, full of grace, * the Lord is with thee.
+R. Hail Mary, full of grace, * the Lord is with thee.
 V. Blessed art thou among women, and blessed is the fruit of thy womb.
 R. The Lord is with thee.
 Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. Hail, Mary, full of grace, * the Lord is with thee.
+R. Hail Mary, full of grace, * the Lord is with thee.
 
 [hymn-lauds]
 # SOURCE: Monastic Diurnal.pdf, p. 66*, 67*
@@ -24,7 +24,7 @@ Unbars the everlasting doors.
 
 O Gate, through which hath passed the King,
 O Hall, whence Light shone through the gloom;
-The ransom'd nations praise and sing
+The ransomed nations praise and sing
 Life given from the Virgin womb.
 
 All honour, laud, and glory be,

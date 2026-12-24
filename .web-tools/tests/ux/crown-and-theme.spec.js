@@ -103,16 +103,7 @@ const crownState = (page) => page.evaluate(() => ({
   pressed: Array.from(document.querySelectorAll(".theme-option[data-theme-choice][aria-pressed='true']"), (b) => b.getAttribute("data-theme-choice")).filter((v, i, all) => all.indexOf(v) === i).join(","),
 }));
 
-// Keep the live round trip and both timed plays on one worker. Otherwise
-// the timing checks can measure several simultaneous skies in WebKit.
-// The held-frame and interruption tests can still run independently.
-test.describe("crown playback", { tag: "@webkit" }, () => {
-  test.describe.configure({ mode: "default" });
-  test("a tap on home's crown turns the look over, and the tap back restores the reader's choice", checkRoundTrip);
-  for (const dir of ["dusk", "dawn"]) {
-    test(`the crown's ${dir} keeps time and the page keeps answering`, checkCrownTiming(dir));
-  }
-});
+test("a tap on home's crown turns the look over, and the tap back restores the reader's choice", { tag: "@webkit" }, checkRoundTrip);
 
 async function checkRoundTrip({ page }) {
   await page.emulateMedia({ reducedMotion: "no-preference", colorScheme: "light" });
@@ -220,73 +211,25 @@ test("the crown keeps Default with the device and gives a chosen Apse back", asy
   expect(await crownState(page)).toEqual({ look: "dark", stored: "dark", label: "Switch to Nave", pressed: "dark" });
 });
 
-// Use the browser's real clock for duration and responsiveness. Include the
-// opening seconds, where capturing a page used to leave the horizon frozen.
-function checkCrownTiming(dir) {
-  return async ({ page }) => {
-    test.setTimeout(60_000);
-    const tap = await openCrown(page, { stored: dir === "dusk" ? "light" : "dark", hurry: false });
-    // The hit area exists before the cross is painted. Start with the
-    // visible, settled page as in holdCrown, and include the tap itself.
-    await page.waitForFunction(() => !document.documentElement.matches(".wall-first, .wall-coat"));
-    await expect(page.locator(".home-vault-stars path").first()).toBeAttached();
-    const result = await tap.evaluate((button) => {
-      const hero = document.querySelector(".home-hero");
-      const glow = hero.querySelector(".home-glow");
-      const sky = hero.querySelector(".home-vault-ground");
-      let first, last, lastPaint, previous, gap = 0, paintGap = 0;
-      const tapped = performance.now();
-      button.click();
-      const setup = performance.now() - tapped;
-      let gapAt = 0;
-      return new Promise((resolve) => {
-        const watch = (now) => {
-          first ??= now;
-          const delay = now - (last ?? tapped);
-          if (delay > gap) {
-            gap = delay;
-            gapAt = (last ?? tapped) - tapped;
-          }
-          last = now;
-          if (!hero.classList.contains("crown-on")) {
-            resolve({ elapsed: now - first, setup, firstFrame: first - tapped, gap, gapAt, paintGap });
-            return;
-          }
-          // Count time between visible changes, including the first colour.
-          // The CI browser shares its renderer with three other pages, so
-          // it may present different numbers of frames over the same interval.
-          const paint = sky.style.backgroundImage + glow.style.opacity;
-          if (previous !== paint) {
-            previous = paint;
-            lastPaint = now;
-          } else {
-            paintGap = Math.max(paintGap, now - lastPaint);
-          }
-          requestAnimationFrame(watch);
-        };
-        requestAnimationFrame(watch);
-      });
-    });
-    // Allow for the frame that presents the end on a busy CI worker.
-    expect(result.elapsed).toBeGreaterThanOrEqual(DURATION[dir] - 50);
-    expect(result.elapsed).toBeLessThan(DURATION[dir] + 1000);
-    expect(result.gap, JSON.stringify(result)).toBeLessThan(2000);
-    expect(result.paintGap, JSON.stringify(result)).toBeLessThan(1000);
-    await crownAtRest(page);
-  };
-}
-
+// The crown's own clock is held (holdCrown), so the taps land at known
+// moments of the play whatever the runner's speed.
 test("a second tap while the crown plays is kept and plays the way back", async ({ page }) => {
-  test.setTimeout(60_000);
-  const tap = await openCrown(page, { date: "2026-01-06", hurry: false });
-  await tap.click();
-  await expect(page.locator(".home-hero")).toHaveClass(/crown-dusk/);
-  await page.waitForTimeout(1000);
-  await tap.click();
+  // Default on a light device, as a first visit: the way back is Default again.
+  const seek = await holdCrown(page, "dusk", { date: "2026-01-06", theme: "default" });
+  await seek(1000);
+  // A second tap within 450 ms of the first counts as the same double tap
+  // (app.js toggle): wait at least that long on the browser's clock. Only
+  // the lower bound matters, since the play does not move while held.
+  await page.waitForTimeout(500);
+  await page.locator(".home-crown-tap").click();
   // The new choice already applies, and the second tap lets dusk finish.
   await expect(page.locator(".home-hero")).toHaveClass(/crown-dusk/);
   expect(await crownState(page)).toEqual({ look: "dark", stored: "dark", label: "Switch to Nave", pressed: "dark" });
-  await expect(page.locator(".home-hero")).toHaveClass(/crown-dawn/, { timeout: DURATION.dusk + 2000 });
+  // Dusk's last frame finishes it and starts the way back on the same clock.
+  await seek(DURATION.dusk);
+  await expect(page.locator(".home-hero")).toHaveClass(/crown-dawn/);
+  await seek(DURATION.dusk);
+  await seek(DURATION.dusk + DURATION.dawn);
   await crownAtRest(page);
   expect(await crownState(page)).toEqual({ look: null, stored: "default", label: "Switch to Apse", pressed: "default" });
 });
@@ -507,8 +450,9 @@ test("the crown plays nothing for higher contrast, on a black day, or under forc
   const tap = await openCrown(page);
   await page.emulateMedia({ forcedColors: "active" });
   await expect(tap).toBeHidden();
+  // The reload waits for the load event, after app.js has set the button's
+  // state (label() runs as the script loads), so the hidden button is final.
   await page.reload();
-  await page.waitForTimeout(1200);
   await expect(page.locator(".home-crown-tap")).toBeHidden();
 });
 

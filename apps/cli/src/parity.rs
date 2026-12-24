@@ -185,7 +185,6 @@ struct Year {
     office: Hash,
     hours: BTreeMap<(String, String), [Hash; 4]>,
     merges: Vec<Value>,
-    date_hours: usize,
 }
 
 fn merges(out: &mut Vec<Value>, date: &Value, surface: &str, winner: &Value, decisions: &Value) {
@@ -199,11 +198,12 @@ fn merges(out: &mut Vec<Value>, date: &Value, surface: &str, winner: &Value, dec
 }
 
 /// Folds records into a parity snapshot. Hashes run in record order, so a year is one
-/// uninterrupted stretch of records; `absorb` joins digests of disjoint years.
+/// uninterrupted stretch of records; `absorb` joins digests of disjoint years. The corpus is
+/// not digested: a text reaches the snapshot only through the hours it changes, so an edit
+/// that changes no composed hour (Matins, an unused alias) leaves the snapshot alone.
 #[derive(Default)]
 struct Digester {
     years: BTreeMap<i64, Year>,
-    corpus: Hash,
     start: Value,
     count: Value,
 }
@@ -220,10 +220,6 @@ impl Digester {
                     self.start = r["selection"]["start_year"].clone();
                     self.count = r["selection"]["years"].clone();
                 }
-                return Ok(());
-            }
-            "corpus_entry" | "appointment_scope" => {
-                self.corpus.record(r);
                 return Ok(());
             }
             "calendar_year" => {
@@ -256,16 +252,12 @@ impl Digester {
         }
         let y = self.years.entry(i64::from(h.date.year())).or_default();
         hash_hour(h, y.hours.entry((name.into(), h.form.as_str().into())).or_default());
-        y.date_hours += usize::from(h.form == liturgy::PrayerForm::Private);
         Ok(())
     }
 
     /// Appends the digest of a later part of the same selection. A hash cannot be resumed, so
     /// the part may hold only years this digest has not begun.
     fn absorb(&mut self, part: Digester) -> Result<(), String> {
-        if part.corpus.records > 0 {
-            return Err("corpus records belong to the leading digest".into());
-        }
         for (year, y) in part.years {
             if self.years.insert(year, y).is_some() {
                 return Err(format!("records for {year} were digested in two parts"));
@@ -277,7 +269,6 @@ impl Digester {
     fn finish(self) -> Value {
         let mut snapshots = Vec::new();
         let mut all_merges = Vec::new();
-        let mut date_hours = 0;
         for (year, mut y) in self.years {
             let mut hours = Vec::new();
             for hour in HOUR_NAMES {
@@ -292,11 +283,10 @@ impl Digester {
                 }
             }
             snapshots.push(json!({"year": year, "calendar": y.calendar.finish(), "office": y.office.finish(), "hours": hours}));
-            date_hours += y.date_hours;
             all_merges.extend(y.merges);
         }
-        json!({"format": "office-parity/3", "dump_format": FORMAT, "start_year": self.start, "year_count": self.count,
-            "date_hours": date_hours, "corpus": self.corpus.finish(), "years": snapshots, "commemoration_merges": all_merges})
+        json!({"format": "office-parity/4", "dump_format": FORMAT, "start_year": self.start, "year_count": self.count,
+            "years": snapshots, "commemoration_merges": all_merges})
     }
 
     fn add_record(&mut self, record: Record) -> Result<(), String> {
@@ -314,12 +304,6 @@ impl Digester {
 pub fn digest_selection(sel: &Selection, data: &CalendarData, engine: Option<&office::Engine>) -> Result<Value, String> {
     let mut digester = Digester::default();
     digester.add_record(Record::Value(sel.meta()))?;
-    if sel.has("corpus") {
-        let engine = engine.ok_or("the corpus group needs the loaded texts")?;
-        for record in crate::dump::corpus_records(&engine.texts) {
-            digester.add_record(Record::Value(record))?;
-        }
-    }
     let plan = sel.plan();
     let next = AtomicUsize::new(0);
     let workers = std::thread::available_parallelism().map_or(1, |n| n.get()).min(plan.len().max(1));
@@ -415,20 +399,18 @@ mod tests {
     #[test]
     fn absorbed_year_parts_equal_one_digest() {
         let meta = json!({"kind":"meta","format":FORMAT,"selection":{"start_year":2026,"years":2}});
-        let corpus = json!({"kind":"corpus_entry","key":"k","body":"b"});
         let day = |date: &str| json!({"kind":"calendar_day","date":date,"celebration":null,"occurrence_decisions":[]});
         let digested = |records: &[Value]| {
             let mut d = Digester::default();
             records.iter().for_each(|r| d.add(r).unwrap());
             d
         };
-        let records = [meta.clone(), corpus.clone(), day("2026-12-31"), day("2027-01-01")];
-        let mut whole = digested(&records[..3]);
-        whole.absorb(digested(&records[3..])).unwrap();
+        let records = [meta, day("2026-12-31"), day("2027-01-01")];
+        let mut whole = digested(&records[..2]);
+        whole.absorb(digested(&records[2..])).unwrap();
         assert_eq!(whole.finish(), digested(&records).finish());
 
-        let mut lead = digested(&records[..3]);
+        let mut lead = digested(&records[..2]);
         assert!(lead.absorb(digested(&[day("2026-12-30")])).unwrap_err().contains("2026"));
-        assert!(digested(&[meta]).absorb(digested(&[corpus])).is_err());
     }
 }

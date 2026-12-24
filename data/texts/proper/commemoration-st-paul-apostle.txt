@@ -276,3 +276,42 @@ As when they said: Did we not straitly command you that ye should not speak in t
 [hymn-matins]
 # SOURCE: St. Benedict Breviary.pdf, p. 864 ("All is said as on January 25, p. 708, except for the following:")
 @use proper/conversion-st-paul/hymn-matins
+
+[matins-antiphon-1]
+@use proper/conversion-st-paul/matins-antiphon-1
+
+[matins-antiphon-2]
+@use proper/conversion-st-paul/matins-antiphon-2
+
+[matins-antiphon-3]
+@use proper/conversion-st-paul/matins-antiphon-3
+
+[matins-antiphon-4]
+@use proper/conversion-st-paul/matins-antiphon-4
+
+[matins-antiphon-5]
+@use proper/conversion-st-paul/matins-antiphon-5
+
+[matins-antiphon-6]
+@use proper/conversion-st-paul/matins-antiphon-6
+
+[matins-antiphon-7]
+@use proper/conversion-st-paul/matins-antiphon-7
+
+[matins-antiphon-8]
+@use proper/conversion-st-paul/matins-antiphon-8
+
+[matins-antiphon-9]
+@use proper/conversion-st-paul/matins-antiphon-9
+
+[matins-antiphon-10]
+@use proper/conversion-st-paul/matins-antiphon-10
+
+[matins-antiphon-11]
+@use proper/conversion-st-paul/matins-antiphon-11
+
+[matins-antiphon-12]
+@use proper/conversion-st-paul/matins-antiphon-12
+
+[nocturn-3-antiphon]
+@use proper/conversion-st-paul/nocturn-3-antiphon

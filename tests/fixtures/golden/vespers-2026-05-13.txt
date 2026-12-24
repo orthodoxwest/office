@@ -138,12 +138,12 @@ Alleluia, * alleluia, alleluia.
 Christ being raised from the dead dieth no more; death hath no more dominion over him. For in that he died, he died unto sin once: but in that he liveth, he liveth unto God.
 R. Thanks be to God.
 
-R. The Lord is risen from the tomb, alleluia, alleluia.
-The Lord is risen from the tomb, alleluia, alleluia.
+R. The Lord is risen from the tomb, * alleluia, alleluia.
+The Lord is risen from the tomb, * alleluia, alleluia.
 V. Who for our sakes hung upon the tree.
 R. Alleluia, alleluia.
 Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. The Lord is risen from the tomb, alleluia, alleluia.
+R. The Lord is risen from the tomb, * alleluia, alleluia.
 
 --- Ad cenam Agni providi ---
 The Lamb's high banquet we await
@@ -279,9 +279,9 @@ V. The Lord give us his peace.
 R. And life everlasting. Amen.
 
 --- Regina Caeli ---
-O Queen of Heaven, * be joyful, alleluia.
-Because he whom so meetly thou barest, alleluia.
-Hath arisen, as he promised, alleluia.
+O Queen of heaven, * be joyful, alleluia;
+Because he whom so meetly thou barest, alleluia,
+Hath arisen, as he promised, alleluia:
 Pray for us to the Father, alleluia.
 
 V. Rejoice and be glad, O Virgin Mary, alleluia.
@@ -289,8 +289,8 @@ R. For the Lord is risen indeed, alleluia.
 
 Let us pray.
 
-O God, who, by the Resurrection of thy Son Jesus Christ didst vouchsafe to give gladness unto the world:
-Grant, we beseech thee, that we, being holpen by the Virgin Mary, his Mother,
+O God, who, by the resurrection of thy Son Jesus Christ, didst vouchsafe to give gladness unto the world:
+grant, we beseech thee, that we, being holpen by the Virgin Mary, his Mother,
 may attain unto the joys of everlasting life.
 Through the same Christ our Lord.
 R. Amen.

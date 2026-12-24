@@ -12,6 +12,12 @@ import XCTest
  * 38 cold `simctl launch` cycles, CoreSimulator screenshot crashes (#996), launch stalls (#878),
  * and separate macOS runner builds while keeping genuine hardware safe areas, `displayScale`, and
  * size-class traits.
+ *
+ * In CI (ios.yml, `apps/ios/screenshots.sh test`) the shots go straight to the runner's folder
+ * named by SNAPSHOT_DIR, and SNAPSHOT_NOTES gets the shots expected (`expected.txt`) and, once the
+ * whole bundle has run, its result (`finished.txt`, by `TestsFinishedNote`), so the job need not
+ * wait on xcodebuild or simctl after the tests are done. Without them the shots go to the app's
+ * temporary directory, as before.
  */
 @MainActor
 final class SnapshotTests: XCTestCase {
@@ -102,6 +108,7 @@ final class SnapshotTests: XCTestCase {
     }
 
     func testRenderPhoneSnapshots() throws {
+        TestsFinishedNote.register()
         try XCTSkipIf(UIDevice.current.userInterfaceIdiom != .phone, "Phone snapshots require an iPhone simulator")
         let shots = Self.phoneShots
         XCTAssertEqual(shots.count, 28)
@@ -109,6 +116,7 @@ final class SnapshotTests: XCTestCase {
     }
 
     func testRenderIPadSnapshots() throws {
+        TestsFinishedNote.register()
         try XCTSkipIf(UIDevice.current.userInterfaceIdiom != .pad, "iPad snapshots require an iPad simulator")
         let shots = Self.ipadShots
         XCTAssertEqual(shots.count, 10)
@@ -116,9 +124,16 @@ final class SnapshotTests: XCTestCase {
     }
 
     private func render(_ shots: [Shot]) throws {
-        let outDir = FileManager.default.temporaryDirectory.appendingPathComponent("review", isDirectory: true)
-        try? FileManager.default.removeItem(at: outDir)
+        let outDir: URL
+        if let dir = ProcessInfo.processInfo.environment["SNAPSHOT_DIR"], !dir.isEmpty {
+            // The runner's own folder, which the job empties before the run.
+            outDir = URL(fileURLWithPath: dir, isDirectory: true)
+        } else {
+            outDir = FileManager.default.temporaryDirectory.appendingPathComponent("review", isDirectory: true)
+            try? FileManager.default.removeItem(at: outDir)
+        }
         try FileManager.default.createDirectory(at: outDir, withIntermediateDirectories: true)
+        try TestsFinishedNote.expect(shots.map(\.name))
 
         let scene = try XCTUnwrap(
             UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first,
@@ -299,5 +314,58 @@ final class SnapshotTests: XCTestCase {
 
         let elapsed = String(format: "%.2f", Date().timeIntervalSince(started))
         print("snapshot \(shot.name): \(expectedW)x\(expectedH) in \(elapsed)s")
+    }
+}
+
+/// The tests' own word that the bundle has finished, for the job's watchdog (screenshots.sh test):
+/// on the runners xcodebuild has gone on for minutes after tests that took seconds, so the job
+/// stops waiting on it once every shot is written and this note says how the tests went. It
+/// writes nothing unless SNAPSHOT_NOTES names a folder.
+final class TestsFinishedNote: NSObject, XCTestObservation {
+    private static let shared = TestsFinishedNote()
+    @MainActor private static var registered = false
+    private var lastSuite: XCTestRun?
+    private var issues: [String] = []
+
+    private static var folder: URL? {
+        guard let dir = ProcessInfo.processInfo.environment["SNAPSHOT_NOTES"], !dir.isEmpty else { return nil }
+        return URL(fileURLWithPath: dir, isDirectory: true)
+    }
+
+    /// Watches the rest of the bundle. The last suite to finish is the bundle's whole run, whose
+    /// counts hold every test, those that ran before this was registered too.
+    @MainActor
+    static func register() {
+        guard folder != nil, !registered else { return }
+        registered = true
+        XCTestObservationCenter.shared.addTestObserver(shared)
+    }
+
+    /// Names the shots this run will write, before it writes any.
+    static func expect(_ names: [String]) throws {
+        guard let folder else { return }
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        try (names.joined(separator: "\n") + "\n")
+            .write(to: folder.appendingPathComponent("expected.txt"), atomically: true, encoding: .utf8)
+    }
+
+    func testCase(_ testCase: XCTestCase, didRecord issue: XCTIssue) {
+        issues.append("\(testCase.name): \(issue.compactDescription)")
+    }
+
+    func testSuiteDidFinish(_ testSuite: XCTestSuite) {
+        lastSuite = testSuite.testRun
+    }
+
+    func testBundleDidFinish(_ testBundle: Bundle) {
+        guard let folder = Self.folder, let run = lastSuite else { return }
+        var lines = [
+            "tests=\(run.executionCount)",
+            "failures=\(run.totalFailureCount)",
+            "skipped=\(run.skipCount)",
+        ]
+        lines += issues.map { "issue: " + $0.replacingOccurrences(of: "\n", with: " ") }
+        try? (lines.joined(separator: "\n") + "\n")
+            .write(to: folder.appendingPathComponent("finished.txt"), atomically: true, encoding: .utf8)
     }
 }

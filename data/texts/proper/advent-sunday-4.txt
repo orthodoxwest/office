@@ -55,7 +55,7 @@ R. Thanks be to God.
 [chapter-vespers]
 # SOURCE: draft archdiocesan Vespers book, p. 32 (The Fourth Sunday in Advent)
 !1 Cor. 4:1, 2
-Brethren: Let a man so account of us as of the ministers of Christ, and stewards of the mysteries of God. Moreover, it is required in stewards that a man be found faithful.
+Brethren: Let a man so account of us as of the ministers of Christ, and stewards of the mysteries of God. Moreover, it is required in stewards, that a man be found faithful.
 R. Thanks be to God.
 
 [chapter-terce]

@@ -10,7 +10,7 @@
 O death, * I will be thy plagues: O grave, I will be thy destruction.
 [psalm-antiphon-2]
 # SOURCE: diurnal p. 356
-They shall mourn for him * as for an only son; because the innocent Lord hath been put to death.
+They shall mourn for him * as for an only son; because the innocent Lord has been put to death.
 
 [psalm-antiphon-3]
 # SOURCE: diurnal p. 357
@@ -142,7 +142,7 @@ In the end of the sabbath, * as it began to dawn toward the first day of the wee
 
 [vigil-collect]
 # SOURCE: diurnal p. 360
-Pour down upon us, O Lord, the Spirit of thy love, that they whom thou hast satisfied with the Paschal Sacraments may, of thy goodness, be made of one heart and of one mind.
+Pour down upon us, O Lord, the Spirit of thy love: that they whom thou hast satisfied with the Paschal Sacraments may, of thy goodness, be made of one heart and of one mind.
 
 [vigil-dismissal]
 # SOURCE: diurnal p. 361

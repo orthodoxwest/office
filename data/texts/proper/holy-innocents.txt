@@ -107,20 +107,20 @@ R. Shall not our blood be avenged, O our God.
 [short-responsory-lauds]
 # SOURCE: draft archdiocesan Lauds book, p. 98 (Holy Innocents)
 R. Be glad, O ye righteous, * and rejoice in the Lord.
-R. Be glad, O ye righteous, and rejoice in the Lord.
+R. Be glad, O ye righteous, * and rejoice in the Lord.
 V. And be joyful, all ye that are true of heart.
 R. And rejoice in the Lord.
 Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. Be glad, O ye righteous, and rejoice in the Lord.
+R. Be glad, O ye righteous, * and rejoice in the Lord.
 
 [short-responsory-vespers]
 # SOURCE: draft archdiocesan Vespers book, p. 84 (Holy Innocents)
 R. Let the righteous rejoice * before God.
-R. Let the righteous rejoice before God.
+R. Let the righteous rejoice * before God.
 V. Let them also be merry and joyful.
 R. Before God.
 Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. Let the righteous rejoice before God.
+R. Let the righteous rejoice * before God.
 
 [chapter-vespers]
 @use proper/holy-innocents/chapter-lauds

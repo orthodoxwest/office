@@ -30,7 +30,7 @@
 #
 [commemoration-collect]
 # SOURCE: diurnal p. 474
-Almighty and everlasting God, in whose Name the glorious Virgin Martyr Dorothea conquered her manifold torments: we humbly beseech thee that we may overcome all perils through her intercession, and may find her a frequent helper in our necessities.
+Almighty and everlasting God, in whose Name the glorious Virgin Martyr Dorothea conquered her manifold torments: we humbly beseech thee that we may overcome all perils through her intervention, and may find her a frequent helper in our necessities.
 
 # [collect]
 # Collect of this feast (used when it is celebrated, or as commemoration fallback).

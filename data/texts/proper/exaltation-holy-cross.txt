@@ -1,6 +1,6 @@
 [psalm-antiphon-1]
 # SOURCE: draft archdiocesan Lauds/Vespers books, pp. 541, 477 (Exaltation of the Holy Cross)
-O mighty work of mercy! * death then died, when life died upon the Tree.
+O mighty * work of mercy! death then died, when life died upon the Tree.
 
 [psalm-antiphon-2]
 # SOURCE: draft archdiocesan Lauds/Vespers books, pp. 542, 478 (Exaltation of the Holy Cross)
@@ -34,11 +34,11 @@ Thou alone * excellest in stature all the cedars of Lebanon: for on thee the Lif
 
 [magnificat-antiphon]
 # SOURCE: Monastic Diurnal.pdf, pp. 601-602 (II Vespers, or its commemoration at I Vespers of the Seven Sorrows)
-O Cross, * exceeding blessed, which alone wast counted worthy to bear the King of heaven, alleluia.
+O Cross, * exceeding blessed, which alone wast counted worthy to bear the Lord, the King of heaven, alleluia.
 
 [magnificat-antiphon-first]
 # SOURCE: draft archdiocesan Vespers book, p. 484 (I Vespers, Exaltation of the Holy Cross)
-O Cross, * surpassing all the stars in splendour, world-renowned, exceeding dear unto the hearts of men, holier than all things: thou only wert counted worthy to uphold the world's ransom. Sweet the wood, sweet the iron, bearing so sweet a burden: bring aid to this congregation, who are here assembled to celebrate thy praises.
+O Cross, * surpassing all the stars in splendour, world renowned, exceeding dear unto the hearts of men, holier than all things: thou only wert counted worthy to uphold the world's ransom. Sweet the wood, sweet the iron, bearing so sweet a burden: bring aid to this congregation, who are here assembled to celebrate thy praises.
 
 [collect]
 # SOURCE: monastic diurnal, p. 600 (Exaltation of the Holy Cross, At Lauds)
@@ -53,7 +53,7 @@ R. Thanks be to God.
 [chapter-sext]
 # SOURCE: monastic diurnal, p. 600 (Exaltation of the Holy Cross, At Sext)
 !Gal. 6:14
-But God forbid that I should glory, * save in the Cross of our Lord Jesus Christ, by whom the world is crucified unto me, and I unto the world.
+But God forbid that I should glory, † save in the Cross of our Lord Jesus Christ, * by whom the world is crucified unto me, and I unto the world.
 R. Thanks be to God.
 
 [hymn-lauds]
@@ -123,7 +123,7 @@ In true prophetic song of old:
 Amidst the nations, God, saith he,
 Hath reigned and triumphed from the Tree.
 
-O Tree of Beauty! Tree of light!
+O Tree of beauty! Tree of light!
 O Tree with royal purple dight!
 Elect on whose triumphal breast
 Those holy limbs should find their rest:
@@ -303,7 +303,7 @@ R. The Tree on which our Saviour did burst the chains of death and crush the ser
 
 [lesson-ii]
 # SOURCE: St. Benedict Breviary.pdf, p. 974 (Exaltation of the Holy Cross, Lesson ii)
-AND the Lord hearkened to “ the voice of Israel, and delivered up the Canaanites; and they utterly destroyed them and their cities: and-he called the name of the place Hormah. And they journeyed from mount Hor by the way of the Red sea, to compass the land of Edom.
+And the Lord hearkened to the voice of Israel, and delivered up the Canaanites; and they utterly destroyed them and their cities: and he called the name of the place Hormah. And they journeyed from mount Hor by the way of the Red sea, to compass the land of Edom.
 
 [responsory-ii]
 # SOURCE: St. Benedict Breviary.pdf, pp. 973-978 (Exaltation of the Holy Cross, Responsory ii)

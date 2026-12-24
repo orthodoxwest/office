@@ -14,14 +14,14 @@
 @use commons/evangelist/psalm-antiphon-1
 
 [psalm-antiphon-1]
-This is my commandment * that ye love one another, as I have loved you.
+This is my commandment, * that ye love one another, as I have loved you.
 
 [psalm-antiphon-2]
 # SOURCE: monastic diurnal, p. 12* (Common of Apostles and Evangelists out of Paschaltide)
 @use commons/apostle/psalm-antiphon-2
 
 [psalm-antiphon-3]
-Ye are my friends * if ye do whatsoever I command you, saith the Lord.
+Ye are my friends, * if ye do whatsoever I command you, saith the Lord.
 
 [psalm-antiphon-4]
 # SOURCE: monastic diurnal, p. 11* (Common of Apostles and Evangelists out of Paschaltide)
@@ -62,7 +62,7 @@ Ye which have forsaken all, * and followed me, shall receive an hundredfold, and
 
 [magnificat-antiphon]
 # SOURCE: draft archdiocesan Vespers book (Common of Apostles and Evangelists; Estote fortes, II Vespers)
-Be ye valiant in warfare * and contend ye with the old serpent: and ye shall receive an eternal kingdom, alleluia.
+Be ye valiant in warfare, * and contend ye with the old serpent: and ye shall receive an eternal kingdom, alleluia.
 
 [magnificat-antiphon-first]
 # SOURCE: draft archdiocesan Vespers book (Common of Apostles and Evangelists; Tradent enim vos, I Vespers)

@@ -42,7 +42,7 @@ He that hateth his life * in this world shall keep it unto life eternal.
 
 [magnificat-antiphon]
 # SOURCE: draft archdiocesan Vespers book, p. 585 (II Vespers, Common of One Martyr out of Paschaltide)
-Whosoever will come after me * let him deny himself, and take up his cross, and follow me.
+Whosoever will come after me, * let him deny himself, and take up his cross, and follow me.
 
 [magnificat-antiphon-first]
 # SOURCE: diurnal p. 21*

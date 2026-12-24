@@ -48,7 +48,7 @@ R. Thanks be to God.
 [chapter-none]
 # SOURCE: monastic diurnal, p. 501 (St Gabriel, At None)
 !Dan. 9:25
-Know therefore and understand, that from the going forth of the commandment to restore and to build Jerusalem unto the Messiah the Prince, * shall be seven weeks, and threescore and two weeks.
+Know therefore and understand, that from the going forth of the commandment to restore and to build Jerusalem unto the Messiah the Prince * shall be seven weeks, and threescore and two weeks.
 R. Thanks be to God.
 
 [hymn-lauds]
@@ -337,3 +337,70 @@ Again, in the same Gospel, where we read of the childbearing of the blessed Virg
 [lesson-xii]
 # SOURCE: St. Benedict Breviary.pdf, p. 768 (S. Gabriel, Archangel, Lesson xii)
 Therefore it is now clear that it was one and the same Angel who both shewed the fore-ordained time of the birth of Christ to Daniel, and revealed the childbearing of the Virgin when the time came. He comes, therefore, at the appointed time, and proves by the actual events that what he had formerly foretold has now been fulfilled, faithful in that prophecy of the weeks, and faithful in the revelation of the mystery.
+
+[matins-antiphon-1]
+# SOURCE: St. Benedict Breviary.pdf, p. 763 (S. Gabriel, Matins Ant. 1)
+The Angel Gabriel * said unto Daniel: Understand, O son of man, for at the time of the end shall be the vision.
+
+[matins-antiphon-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 763 (S. Gabriel, Matins Ant. 2)
+Behold the man Gabriel, * whom I had seen in the vision, being caused to fly swiftly, touched me about the time of the evening oblation, and he informed me.
+
+[matins-antiphon-3]
+# SOURCE: St. Benedict Breviary.pdf, p. 763 (S. Gabriel, Matins Ant. 3)
+When Gabriel * talked with me, I fell on my face toward the ground: but he touched me, and set me upright.
+
+[matins-antiphon-4]
+# SOURCE: St. Benedict Breviary.pdf, p. 763 (S. Gabriel, Matins Ant. 4)
+Let us praise the Lord * whom Angels praise, to whom Cherubim and Seraphim cry aloud, Holy, holy, holy.
+
+[matins-antiphon-5]
+# SOURCE: St. Benedict Breviary.pdf, p. 763 (S. Gabriel, Matins Ant. 5)
+The smoke * of the incense ascended up before God out of the Angel's hand.
+
+[matins-antiphon-6]
+# SOURCE: St. Benedict Breviary.pdf, p. 763 (S. Gabriel, Matins Ant. 6)
+Glorious * didst thou appear in the presence of the Lord, because God hath clothed thee with majesty.
+
+[nocturn-1-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 763 (S. Gabriel, Nocturn I versicle)
+V. An Angel stood at the altar of the temple.
+R. Having in his hand a golden censer.
+
+[matins-antiphon-7]
+# SOURCE: St. Benedict Breviary.pdf, p. 765 (S. Gabriel, Matins Ant. 7)
+The Angel Gabriel * appeared unto Zacharias, and said: Thy wife Elisabeth shall bear thee a son, and thou shalt call his name John.
+
+[matins-antiphon-8]
+# SOURCE: St. Benedict Breviary.pdf, p. 765 (S. Gabriel, Matins Ant. 8)
+And Zacharias said * unto the Angel: Whereby shall I know this? For I am an old man, and my wife well stricken in years.
+
+[matins-antiphon-9]
+# SOURCE: St. Benedict Breviary.pdf, p. 765 (S. Gabriel, Matins Ant. 9)
+And the Angel answering * said unto him: I am Gabriel, that stand in the presence of God; and am sent to speak unto thee, and to shew thee these glad tidings.
+
+[matins-antiphon-10]
+# SOURCE: St. Benedict Breviary.pdf, p. 765 (S. Gabriel, Matins Ant. 10)
+The Angel Gabriel * was sent to Mary, a Virgin espoused to Joseph.
+
+[matins-antiphon-11]
+# SOURCE: St. Benedict Breviary.pdf, p. 765 (S. Gabriel, Matins Ant. 11)
+The Angel Gabriel * said unto Mary: Behold, thy cousin Elisabeth, she hath also conceived a son in her old age.
+
+[matins-antiphon-12]
+# SOURCE: St. Benedict Breviary.pdf, p. 765 (S. Gabriel, Matins Ant. 12)
+O praise the Lord, * ye Angels of his; ye servants of his that do his pleasure, O speak good of the Lord.
+
+[nocturn-2-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 765 (S. Gabriel, Nocturn II versicle)
+V. The smoke of the incense ascended up before God.
+R. Out of the Angel's hand.
+
+[nocturn-3-antiphon]
+# SOURCE: St. Benedict Breviary.pdf, p. 767 (S. Gabriel, Nocturn III antiphon)
+Receive the Word, * O Virgin Mary, which is brought thee from the Lord by the Angel Gabriel.
+
+[nocturn-3-versicle]
+# SOURCE: St. Benedict Breviary.pdf, p. 767 (S. Gabriel, Nocturn III versicle)
+V. In the presence of the Angels will I sing praise unto thee, O my God.
+R. I will worship toward thy holy temple, and praise thy name.

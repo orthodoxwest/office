@@ -42,12 +42,12 @@ This woman * is beautiful among the daughters of Jerusalem, alleluia.
 
 [short-responsory-lauds]
 # SOURCE: Monastic Diurnal.pdf, p. 52*
-R. In thy grace and in thy beauty * alleluia, alleluia.
-R. In thy grace and in thy beauty * alleluia, alleluia.
+R. In thy grace and in thy beauty, * alleluia, alleluia.
+R. In thy grace and in thy beauty, * alleluia, alleluia.
 V. Go forth, ride prosperously, and reign.
 R. Alleluia, alleluia.
 Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. In thy grace and in thy beauty * alleluia, alleluia.
+R. In thy grace and in thy beauty, * alleluia, alleluia.
 
 [short-responsory-vespers]
 # SOURCE: draft archdiocesan Vespers book, pp. 670–671 (Common of Holy Women not Virgins, Paschaltide)

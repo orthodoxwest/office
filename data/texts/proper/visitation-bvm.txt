@@ -7,7 +7,7 @@ Mary arose, * and went into the hill country with haste, into a city of Juda.
 
 [psalm-antiphon-2]
 # SOURCE: draft archdiocesan Lauds/Vespers books, pp. 493, 427 (Visitation BVM)
-And Mary entered * into the house of Zacharias and saluted Elisabeth.
+And Mary entered * into the house of Zacharias, and saluted Elisabeth.
 
 [psalm-antiphon-3]
 # SOURCE: draft archdiocesan Lauds/Vespers books, pp. 493, 428 (Visitation BVM)
@@ -227,3 +227,7 @@ R. For thou hast borne in thy breast him whom the heavens cannot contain.
 [invitatory]
 # SOURCE: St. Benedict Breviary.pdf, p. 882 (Visitation of S. Mary the Virgin, Invitatory)
 Let us celebrate the Visitation of the Virgin Mary: * Let us worship Christ the Lord her Son.
+
+[nocturn-3-antiphon]
+# SOURCE: St. Benedict Breviary.pdf, p. 884 (Visitation, Nocturn III antiphon)
+Now is the Visitation * of the most holy Virgin, who, sprung from a royal line, did bear Christ the Lord and King; may she intercede for our sins.

@@ -85,20 +85,23 @@ R. So by the obedience of one Man shall many be made righteous.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. So by the obedience of one Man shall many be made righteous.
 
-[lesson-i]
+# The Holy Family's own first nocturn, kept from the Supplement. The Sunday reads
+# 1 Corinthians 1 (Breviary p. 235; ordos 2023-2026).
+
+[holy-family-lesson-i]
 # SOURCE: Supplement 1.pdf, p. 12 (The Holy Family, Lesson I)
 !Col. 3:12-16
 Brethren: Put on therefore, as the elect of God, holy and beloved, bowels of mercies, kindness, humbleness of mind, meekness, longsuffering; forbearing one another, and forgiving one another, if any man have a quarrel against any: even as Christ forgave you, so also do ye. And above all these things put on charity, which is the bond of perfectness. And let the peace of God rule in your hearts, to the which also ye are called in one body; and be ye thankful.
 
-[lesson-ii]
+[holy-family-lesson-ii]
 # SOURCE: Supplement 1.pdf, p. 12 (The Holy Family, Lesson II)
 Let the word of Christ dwell in you richly in all wisdom; teaching and admonishing one another in psalms and hymns and spiritual songs, singing with grace in your hearts to the Lord. And whatsoever ye do in word or deed, do all in the Name of the Lord Jesus, giving thanks to God and the Father by him.
 
-[lesson-iii]
+[holy-family-lesson-iii]
 # SOURCE: Supplement 1.pdf, p. 13 (The Holy Family, Lesson III)
 Wives, submit yourselves unto your own husbands, as it is fit in the Lord. Husbands, love your wives, and be not bitter against them. Children, obey your parents in all things: for this is well pleasing unto the Lord. Fathers, provoke not your children to anger, lest they be discouraged. Servants, obey in all things your masters according to the flesh; not with eyeservice, as men pleasers; but in singleness of heart, fearing God.
 
-[lesson-iv]
+[holy-family-lesson-iv]
 # SOURCE: Supplement 1.pdf, p. 13 (The Holy Family, Lesson IV)
 And whatsoever ye do, do it heartily, as to the Lord, and not unto men; knowing that of the Lord ye shall receive the reward of the inheritance: for ye serve the Lord Christ. But he that doeth wrong shall receive for the wrong which he hath done: and there is no respect of persons. Masters, give unto your servants that which is just and equal; knowing that ye also have a Master in heaven. Continue in prayer and watch in the same with thanksgiving.
 

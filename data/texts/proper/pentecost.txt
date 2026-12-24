@@ -180,12 +180,12 @@ R. The Spirit of the Lord hath filled the whole world * alleluia, alleluia.
 
 [short-responsory-vespers]
 # SOURCE: draft archdiocesan Vespers book, p. 185 (The Feast of Pentecost)
-R. The Holy Ghost, the Comforter * alleluia, alleluia.
-R. The Holy Ghost, the Comforter * alleluia, alleluia.
+R. The Holy Ghost the Comforter, * alleluia, alleluia.
+R. The Holy Ghost the Comforter, * alleluia, alleluia.
 V. Shall teach you all things.
 R. Alleluia, alleluia.
 Glory be to the Father, and to the Son, and to the Holy Ghost.
-R. The Holy Ghost, the Comforter * alleluia, alleluia.
+R. The Holy Ghost the Comforter, * alleluia, alleluia.
 
 [versicle-terce]
 # SOURCE: Monastic Diurnal.pdf, p. 398 (Little Hours versicle; replaces a derived short responsory)
@@ -286,7 +286,7 @@ R. As the Spirit gave them utterance, alleluia.
 
 [lesson-vii]
 # SOURCE: St. Benedict Breviary.pdf, pp. 488-489 (The Feast of Pentecost, Lesson vii)
-FoR as of old, when the Hebrews had been freed from the yoke of the Egyptians, the Law was given on Mount Sinai on the fiftieth day after the sacrifice of the Passover lamb; so after the Passion when the true Lamb of God was slain, the Holy Spirit descended upon the Apostles and upon the company of believers on the fiftieth day after his Resurrection, in order that the faithful Christian might truly perceive that the mysteries of the Old Testament provide the foundations of the Gospel, and that the second Covenant was established by the same Spirit which had instituted the first.
+For as of old, when the Hebrews had been freed from the yoke of the Egyptians, the Law was given on Mount Sinai on the fiftieth day after the sacrifice of the Passover lamb; so after the Passion when the true Lamb of God was slain, the Holy Spirit descended upon the Apostles and upon the company of believers on the fiftieth day after his Resurrection, in order that the faithful Christian might truly perceive that the mysteries of the Old Testament provide the foundations of the Gospel, and that the second Covenant was established by the same Spirit which had instituted the first.
 
 [responsory-vii]
 # SOURCE: St. Benedict Breviary.pdf, p. 489 (The Feast of Pentecost, Responsory vii)

@@ -50,7 +50,7 @@ R. Thanks be to God.
 
 [chapter-none]
 # SOURCE: monastic diurnal, p. 473 (St Agatha, At None)
-!Ecclus. 51:6-8
+!Ecclus. 51:6, 8
 My soul shall praise the Lord even unto death: for thou deliverest such as wait for thee, and savest them out of the hands of the enemies, * O Lord our God.
 R. Thanks be to God.
 
@@ -193,7 +193,7 @@ Our Lord realized that he was asking a very hard thing of his disciples in urgin
 [responsory-ix]
 # SOURCE: St. Benedict Breviary.pdf, p. 726 (St. Agatha, V.M., Responsory ix)
 R. Blessed Agatha, entering into the prison, stretched out her hands to God, and said: O Lord, who hast enabled me to overcome the tortures of the executioner; * Mercifully call me now to come to thee.
-V. O Lord, who hast created me, and taken from me all earthly desire, and hast kept my body from pollution,
+V. O Lord, who hast created me, and taken from me all earthly desire, and hast kept my body from pollution.
 R. Mercifully call me now to come to thee.
 
 [lesson-x]
@@ -227,3 +227,55 @@ V. Come, O thou my chosen one, and I will set my throne within thee, for the Kin
 R. And enter into paradise with the Angels.
 V. Glory be to the Father, and to the Son, and to the Holy Ghost.
 R. And enter into paradise with the Angels.
+
+[matins-antiphon-1]
+# SOURCE: St. Benedict Breviary.pdf, p. 722 (S. Agatha, Matins Ant. 1)
+I am of * illustrious lineage, as all my family show.
+
+[matins-antiphon-2]
+# SOURCE: St. Benedict Breviary.pdf, p. 722 (S. Agatha, Matins Ant. 2)
+If you are of noble birth * why do you play the part of a slave? Because I am the handmaid of Christ, therefore I play the part of a slave.
+
+[matins-antiphon-3]
+# SOURCE: St. Benedict Breviary.pdf, p. 722 (S. Agatha, Matins Ant. 3)
+The highest nobility * is that in which service to Christ is shown forth.
+
+[matins-antiphon-4]
+# SOURCE: St. Benedict Breviary.pdf, p. 722 (S. Agatha, Matins Ant. 4)
+I am the handmaid * of Christ; therefore I play the part of a slave.
+
+[matins-antiphon-5]
+# SOURCE: St. Benedict Breviary.pdf, p. 722 (S. Agatha, Matins Ant. 5)
+Holy Agatha said, * Do you threaten me with wild beasts? When they hear Christ's Name, they grow tame.
+
+[matins-antiphon-6]
+# SOURCE: St. Benedict Breviary.pdf, p. 722 (S. Agatha, Matins Ant. 6)
+If you kindle fire, * the Angels will bring me a saving dew from heaven.
+
+[matins-antiphon-7]
+# SOURCE: St. Benedict Breviary.pdf, p. 723 (S. Agatha, Matins Ant. 7)
+Unless thou rise up * and deliver my body into the hands of the executioner, my soul cannot enter the Lord's paradise with the palm of martyrdom.
+
+[matins-antiphon-8]
+# SOURCE: St. Benedict Breviary.pdf, p. 723 (S. Agatha, Matins Ant. 8)
+O Lord, thou hast seen my contest, * how I fought in the arena, but because I would not obey the judge's commands, he ordered me to be tortured in the breasts.
+
+[matins-antiphon-9]
+# SOURCE: St. Benedict Breviary.pdf, p. 724 (S. Agatha, Matins Ant. 9)
+For being faithful * to chastity they ordered me to be stretched on the rack. Help me, O Lord my God, in the torture of my breasts.
+
+[matins-antiphon-10]
+# SOURCE: St. Benedict Breviary.pdf, p. 724 (S. Agatha, Matins Ant. 10)
+Agatha * went to prison with great joy and exultation, as though invited to a banquet, and she commended her contest to the Lord in prayer.
+
+[matins-antiphon-11]
+# SOURCE: St. Benedict Breviary.pdf, p. 724 (S. Agatha, Matins Ant. 11)
+When Agatha * entered the prison, she blessed the Lord Jesus Christ.
+
+[matins-antiphon-12]
+# SOURCE: St. Benedict Breviary.pdf, p. 724 (S. Agatha, Matins Ant. 12)
+My mind * is stablished and founded on Christ.
+
+[nocturn-3-antiphon]
+# SOURCE: St. Benedict Breviary.pdf, p. 726 (S. Agatha, Nocturn III antiphon)
+Blessed Agatha, * entering into the prison, stretched out her hands to God, and said: O Lord, who hast enabled me to overcome the tortures of the executioner, mercifully call me now to come to thee.

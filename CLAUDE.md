@@ -161,7 +161,10 @@ otherwise.
   three in the same PR. Not being able to build a native app locally is not a reason to defer:
   CI builds both. Before calling such a PR done, confirm the Android and iOS jobs passed.
 - **No tolerated flakes.** Never re-run a red test until it passes or accept "passed N of N"
-  locally: find the cause, or remove the test with a reason.
+  locally: find the cause, or remove the test with a reason. A test that fails on a PR that could
+  not have caused it is fixed or removed that day. The one exception is not a test: an iOS run
+  that failed only because no Mac took a job or a simulator did not boot is re-run once, by
+  `ios-retry.yml`, never by hand.
 - **Follow-ups are issues.** Side findings and deferred work go into GitHub issues on the right
   repo (print-only matters on orthodoxwest/diurnal), not into PR text or a Markdown list.
   Questions for clergy are `needs ruling` issues.
@@ -204,9 +207,10 @@ when an intentional data/logic change moved the golden files and when the PR is 
 merge conflicts.
 
 Conflicts are auto-settled **only** inside `tests/fixtures/golden/`. Those files include
-whole-corpus rollups — `parity-snapshot.json` digests an entire year per row — so two PRs
-fixing unrelated corpus entries always collide there, and the correct merged value is neither
-side's: it has to be recomputed. A conflict anywhere else aborts the merge untouched and the
+whole-year rollups — `parity-snapshot.json` digests an entire year per hour and form — so two
+PRs that change the same hour in the same year collide there, and the correct merged value is
+neither side's: it has to be recomputed. The snapshot holds no corpus hash: a text edit that
+changes no composed day hour (a Matins text, say) leaves it untouched. A conflict anywhere else aborts the merge untouched and the
 job comments with the paths that need a human. In particular `data/review/provenance.csv`
 (sorted by key, so it usually auto-merges) is never resolved automatically.
 

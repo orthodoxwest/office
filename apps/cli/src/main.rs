@@ -25,6 +25,9 @@ fn cmd_serve(data: &tools::fs::FsData, args: &[String], _out: &mut dyn Write) ->
     // Bound first: requests that arrive while the corpus loads wait rather than fail.
     let listener = office_web::listen(addr)?;
     eprintln!("Listening on http://localhost{addr}");
+    if let Some(at) = office_web::web_time::fix_now_from_env()? {
+        eprintln!("Clock fixed at {at} (OFFICE_NOW)");
+    }
     let mut server = office_web::Server::new(&data.dir).map_err(|e| format!("creating server: {e}"))?;
     server.open_usage_from_env();
     server.canonical_host_from_env();

@@ -3,11 +3,11 @@
 
 [psalm-antiphon-1]
 # SOURCE: draft archdiocesan Lauds book, p. 432 (Annunciation; out of Paschaltide)
-The Angel Gabriel was sent * to Mary, a Virgin espoused to Joseph.
+The Angel * Gabriel was sent to Mary, a Virgin espoused to Joseph.
 
 [psalm-antiphon-1-easter]
 # SOURCE: monastic diurnal, p. 502 (Annunciation, At Lauds), with the one Alleluia of p. 6* §3, written ", alleluia."
-The Angel Gabriel was sent * to Mary, a Virgin espoused to Joseph, alleluia.
+The Angel * Gabriel was sent to Mary, a Virgin espoused to Joseph, alleluia.
 
 [psalm-antiphon-2]
 # SOURCE: draft archdiocesan Lauds book, p. 433 (Annunciation; out of Paschaltide)
@@ -301,3 +301,7 @@ Now this mystery was not to be entrusted to men, but was to issue from the mouth
 [invitatory]
 # SOURCE: St. Benedict Breviary.pdf, p. 769 (Annunciation of S. Mary the Virgin, Invitatory)
 Hail, Mary, full of grace: * The Lord is with thee.
+
+[nocturn-3-antiphon]
+# SOURCE: St. Benedict Breviary.pdf, p. 772 (Annunciation, Nocturn III antiphon)
+The Angel Gabriel * announced unto Mary, saying: Hail, thou that art highly favoured, the Lord is with thee: blessed art thou among women.

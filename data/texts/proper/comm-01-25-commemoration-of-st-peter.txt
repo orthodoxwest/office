@@ -19,7 +19,7 @@
 
 [commemoration-antiphon-vespers]
 # SOURCE: diurnal p. 463
-Thou art the shepherd of the sheep, O chief of the Apostles: unto thee were given the keys of the kingdom of heaven.
+Thou art the shepherd of the sheep, * O chief of the Apostles: unto thee were given the keys of the kingdom of heaven.
 
 # [commemoration-versicle]
 # Versicle pair (V. … / R. …) for the commemoration.

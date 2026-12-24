@@ -4,7 +4,7 @@
 # SOURCE: Monastic Diurnal.pdf, p. 3
 # Said through the Octave Day of the Epiphany only (engine.rs hymn_doxology).
 All glory, Lord, to thee we pay
-For thine Epiphany today;
+For thine Epiphany to-day;
 All glory, as is ever meet,
 To Father and to Paraclete.
 

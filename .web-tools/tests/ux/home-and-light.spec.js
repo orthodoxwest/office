@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { testDate, openDatedPage, serverTodaySlug, choosePreference, scrollHourBy } from "../helpers.js";
+import { SERVER_NOW } from "../now.js";
 
 test("mobile navigation stays quiet until opened", { tag: "@webkit" }, async ({ page }) => {
   await openDatedPage(page, `/?date=${testDate}`);
@@ -1916,7 +1917,8 @@ test("home's paint is laid as one coat on a fresh arrival, and never held on a p
   script();
   await expect(page.locator(".home-hour-links.is-ruled")).toHaveCount(1);
   expect(await paint()).toEqual(["0", "0", "0", "0", "0", "0"]);
-  await page.waitForTimeout(300);
+  // app.js has taken the wall over (it says so on window) and holds it for the wash.
+  await page.waitForFunction(() => window.officeWallFirst === true);
   await expect(root).toHaveClass(/\bwall-first\b/);
   wash();
   await expect(root).not.toHaveClass(/\bwall-first\b/);
@@ -2032,6 +2034,8 @@ test("a link chosen in the open phone menu puts the menu away before the page go
 });
 
 test("the brand on today's home stays put", async ({ page, baseURL }) => {
+  // Today's home is the server's (its clock is fixed); the browser keeps the same day.
+  await page.clock.setFixedTime(SERVER_NOW);
   // The server's today is the reader's zone's, as a returning reader's
   // cookie names it; without it, between midnight in UTC and midnight in
   // New York the server's home is tomorrow's and not the browser's today.
@@ -2040,8 +2044,13 @@ test("the brand on today's home stays put", async ({ page, baseURL }) => {
   await expect(page.locator(".site-brand")).toHaveAttribute("aria-current", "page");
   let navigations = 0;
   page.on("framenavigated", () => { navigations += 1; });
+  // app.js's document listener cancels the link's own navigation: a window
+  // listener, heard after it, sees whether it did.
+  await page.evaluate(() => {
+    window.brandClick = new Promise((resolve) => addEventListener("click", (e) => resolve(e.defaultPrevented), { once: true }));
+  });
   await page.locator(".site-brand").click();
-  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => window.brandClick)).toBe(true);
   expect(navigations).toBe(0);
 });
 

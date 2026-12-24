@@ -286,7 +286,11 @@ fn matins_of_the_dead_carries_the_same_text_as_the_web() {
         }
         let kinds: Vec<BlockKind> =
             element_blocks(&hour.sections.iter().flat_map(|s| s.elements.clone()).collect::<Vec<_>>()).iter().map(|b| b.kind).collect();
-        assert_eq!(kinds.iter().filter(|k| **k == BlockKind::ChapterRef).count(), 9, "a reference under each lesson's heading");
+        assert_eq!(
+            kinds.iter().filter(|k| **k == BlockKind::ChapterRef).count(),
+            7,
+            "a reference under each lesson of Scripture and a title over the sermon"
+        );
     }
 }
 
