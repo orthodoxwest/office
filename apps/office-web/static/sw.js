@@ -59,6 +59,9 @@ var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 var HOUR_DATED_RE = /^\/(lauds|prime|terce|sext|none|vespers|compline)\/(\d{4}-\d{2}-\d{2})$/;
 // A year's frontispiece, one of its months, or the whole year.
 var CALENDAR_RE = /^\/calendar\/\d{4}(?:\/(?:0[1-9]|1[0-2]|all))?$/;
+// The server's /offline notice, saved with the shell so it wears the reader's theme
+// and menu, answered as 503. Before the shell is saved, a plain copy of its words.
+var OFFLINE_PATH = "/offline";
 
 function assetURL(path) {
   return path + (ASSET_STAMPS[path] ? "?v=" + ASSET_STAMPS[path] : ASSET_Q);
@@ -139,11 +142,10 @@ function revalidate(req, cached) {
 }
 
 function isCacheable(resp) {
-  // An origin response may explicitly prohibit storage. Keep this guard here
-  // so older callers cannot accidentally cache a newly introduced no-store
-  // route.
+  // An origin response may explicitly prohibit storage, and redirected responses
+  // (e.g. from unpadded-date URLs) must never be stored under navigation keys.
   var cacheControl = resp && resp.headers && resp.headers.get("Cache-Control");
-  return Boolean(resp && resp.ok && !(cacheControl && /(^|,)\s*no-store(?:\s*,|$)/i.test(cacheControl)));
+  return Boolean(resp && resp.ok && !resp.redirected && !(cacheControl && /(^|,)\s*no-store(?:\s*,|$)/i.test(cacheControl)));
 }
 
 function putIfOk(cache, req, resp) {
@@ -486,11 +488,6 @@ function fetchWithTimeout(req, timeoutMS) {
   ]);
 }
 
-// The page shown for a page not saved while the reader has no connection: the
-// server's /offline notice, saved with the shell so it wears the reader's theme
-// and menu, answered as 503. Before the shell is saved, a plain copy of its words.
-var OFFLINE_PATH = "/offline";
-
 function offlineResponse() {
   return caches.open(CACHE).then(function (cache) {
     return cache.match(OFFLINE_PATH);
@@ -502,7 +499,10 @@ function offlineResponse() {
       headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }
     });
   }, function () {
-    return new Response(offlineFallback(), { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } });
+    return new Response(offlineFallback(), {
+      status: 503,
+      headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }
+    });
   });
 }
 
@@ -515,8 +515,13 @@ function offlineFallback() {
     "<link rel=\"stylesheet\" href=\"" + assetURL("/static/style.css") + "\">" +
     "<link rel=\"icon\" type=\"image/svg+xml\" href=\"" + assetURL("/static/favicon.svg") + "\">" +
     "<script src=\"" + assetURL("/static/app.js") + "\" defer></script></head><body class=\"page-notice\">" +
+    "<a class=\"skip-link\" href=\"#main-content\">Skip to content</a>" +
     "<header class=\"site-header\"><div class=\"site-nav-shell\">" +
     "<a class=\"site-brand\" href=\"/\" data-nav=\"home\"><span aria-hidden=\"true\">✠</span> Daily Office</a>" +
+    "<nav class=\"site-nav\" aria-label=\"Primary\">" +
+    "<a href=\"/calendar\" data-nav=\"calendar\">Ordo</a>" +
+    "<a href=\"/reminders\">Reminders</a>" +
+    "<a href=\"/about\">About</a></nav>" +
     "</div></header><main id=\"main-content\"><div class=\"not-found\">" +
     "<h1>You’re offline</h1>" +
     "<p class=\"not-found-msg\">This page hasn’t been saved on this device. The hours of the next two weeks, " +
@@ -777,7 +782,7 @@ function runPrecache() {
         }
         // The ordo's few pages first, so the offline Ordo is ready soonest.
         urls = ordo.concat(urls);
-        urls.push("/reminders", "/about");
+        urls.push("/reminders", "/about", OFFLINE_PATH);
         return pruneOldPages(cache, today).then(function () {
           return uncachedURLs(cache, urls);
         }).then(function (missing) {

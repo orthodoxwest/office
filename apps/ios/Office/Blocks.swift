@@ -450,6 +450,7 @@ struct BlockRow: View {
     @Environment(\.ornament) private var o
     @Environment(\.metrics) private var page
     @Environment(\.blockSet) private var blockSet
+    @Environment(\.readerActivity) private var readerActivity
     /// The page's measures, with the type as the page sets its blocks.
     private var m: Metrics { blockSet.scaled(page) }
     /// A rubric's glossed term whose note is open, and that term's box.
@@ -468,19 +469,19 @@ struct BlockRow: View {
             let spec = proseSpec(block, p, o, m, flushDropCap: flushDropCap, leading: blockSet.leading)
             let glosses: [GlossView] = (block.markerGloss.map { [$0] } ?? []) + block.runs.compactMap(\.gloss)
             let tapGloss: ((Int, CGRect) -> Void)? = glosses.isEmpty ? nil : { i, rect in
+                readerActivity()
                 glossRect = rect
                 if openGloss != i { shownGloss = i }
                 openGloss = openGloss == i ? nil : i
             }
-            let isHeader = block.kind == .heading || block.kind == .commemorationHeading || block.kind == .itemLabel || block.kind == .canticleSection
-            let prose = Prose(
+            let level = headingLevel(block.kind)
+            let rawProse = Prose(
                 spec: spec,
                 spoken: spoken(block),
-                header: isHeader,
+                header: level != .unspecified,
                 openGloss: openGloss,
                 onGloss: tapGloss
             )
-            .heading(headingLevel(block.kind))
             let popoverBinding = Binding(get: { openGloss != nil }, set: { if !$0 { openGloss = nil } })
             if block.kind == .itemLabel, let latin = block.runs.firstIndex(where: { $0.style == .latin }), latin > 0 {
                 // A psalm's number and its Latin incipit share a line, a dot between them. When the
@@ -491,7 +492,7 @@ struct BlockRow: View {
                 // The note hangs from the Prose that was tapped, whose box `glossRect` is measured in,
                 // so its arrow points at the number however the label is centred.
                 ViewThatFits(in: .horizontal) {
-                    noted(prose.fixedSize(horizontal: true, vertical: false), glosses, popoverBinding)
+                    noted(rawProse.fixedSize(horizontal: true, vertical: false), glosses, popoverBinding)
                     VStack(spacing: 0) {
                         noted(Prose(spec: proseSpec(title, p, o, m, leading: blockSet.leading), openGloss: openGloss, onGloss: tapGloss), glosses, popoverBinding)
                         Prose(spec: proseSpec(incipit, p, o, m, leading: blockSet.leading))
@@ -512,15 +513,45 @@ struct BlockRow: View {
             } else if block.kind == .stanza || block.kind == .hymnRubric {
                 // The hymn's column, centred: the rag balanced by an equal indent on the left,
                 // as the web's fit-content `.hymn-verses`.
-                prose.frame(maxWidth: column ?? .infinity).frame(maxWidth: .infinity)
-            } else if !glosses.isEmpty {
-                // A glossed term's note opens over the word, so it never covers the prayer it
-                // explains (the web's `.gloss-note`); a tap elsewhere puts it away.
-                noted(prose, glosses, popoverBinding)
-                    .padding(.leading, -spec.hang)
+                rawProse.frame(maxWidth: column ?? .infinity).frame(maxWidth: .infinity)
             } else {
-                // A sigil hung into the margin ("All:") takes the room it hangs into.
-                prose.padding(.leading, -spec.hang)
+                // SwiftUI's accessibilityHeading does not cross a UIViewRepresentable boundary, so
+                // heading blocks carry their VoiceOver element, level and gloss actions on the
+                // SwiftUI container (matching the stacked itemLabel above).
+                let prose = accessibleProse(rawProse, level: level, glosses: glosses, tapGloss: tapGloss)
+                if !glosses.isEmpty {
+                    // A glossed term's note opens over the word, so it never covers the prayer it
+                    // explains (the web's `.gloss-note`); a tap elsewhere puts it away.
+                    noted(prose, glosses, popoverBinding)
+                        .padding(.leading, -spec.hang)
+                } else {
+                    // A sigil hung into the margin ("All:") takes the room it hangs into.
+                    prose.padding(.leading, -spec.hang)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func accessibleProse(_ prose: Prose, level: AccessibilityHeadingLevel, glosses: [GlossView], tapGloss: ((Int, CGRect) -> Void)?) -> some View {
+        if level == .unspecified {
+            prose
+        } else {
+            let headed = prose
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(spoken(block))
+                .accessibilityAddTraits(.isHeader)
+                .heading(level)
+            if glosses.isEmpty {
+                headed
+            } else {
+                headed.accessibilityActions {
+                    ForEach(Array(glosses.enumerated()), id: \.offset) { i, g in
+                        Button("Explain “\(g.title)”") {
+                            tapGloss?(i, .zero)
+                        }
+                    }
+                }
             }
         }
     }

@@ -340,7 +340,7 @@ private class HomeTier(
     textScale: Float,
     val wide: NicheLayout? = null,
     val heavy: Boolean = false,
-    crowded: Boolean = false,
+    val crowded: Boolean = false,
 ) {
     val desk = wide != null
     /**
@@ -522,7 +522,7 @@ private class HomeTier(
 }
 
 /** The date with its weekday and the rest each kept whole, so a break never parts a month from its day. */
-private fun unbroken(date: String): String {
+internal fun unbroken(date: String): String {
     val at = date.indexOf(", ")
     if (at < 0) return date
     return date.substring(0, at + 1).replace(' ', '\u00A0') + " " + date.substring(at + 2).replace(' ', '\u00A0')
@@ -573,24 +573,29 @@ private fun Frontispiece(
     // the page back down by the same distance, so long as the reader has not scrolled it since
     // (app.js's raisedFrom and raisedTo).
     val raised = remember { floatArrayOf(Float.NaN, Float.NaN) }
-    BackHandler(enabled = picking) { picking = false }
+    BackHandler(enabled = LocalPageFront.current && picking) { picking = false }
     LaunchedEffect(picking) {
+        val startTurn = turn.value
         coroutineScope {
             launch { turn.animateTo(if (picking) 1f else 0f, (if (picking) Tempo.unfoldIn else Tempo.unfoldOut).spec()) }
             if (picking && follow != null) launch {
                 raised[0] = follow.scroll.value.toFloat()
-                raised[1] = Float.NaN
+                raised[1] = raised[0]
                 // Follow the foot while the first controls are in view. At large type the hours
                 // may already start above the screen, so ease back to their top with the turn.
                 val initial = minOf(0f, follow.shift())
-                do {
-                    val atRest = !turn.isRunning && turn.value >= 1f
-                    withFrameNanos {}
-                    val shift = follow.shift()
-                    val by = if (shift < 0f) minOf(0f, shift - initial * (1f - turn.value)) else shift
-                    if (abs(by) > 0.5f) follow.scroll.scrollBy(by)
-                } while (!atRest)
-                raised[1] = follow.scroll.value.toFloat()
+                try {
+                    do {
+                        val atRest = !turn.isRunning && turn.value >= 1f
+                        withFrameNanos {}
+                        val shift = follow.shift()
+                        val by = if (shift < 0f) minOf(0f, shift - initial * (1f - turn.value)) else shift
+                        if (abs(by) > 0.5f) follow.scroll.scrollBy(by)
+                        raised[1] = follow.scroll.value.toFloat()
+                    } while (!atRest)
+                } finally {
+                    raised[1] = follow.scroll.value.toFloat()
+                }
             }
             val from = raised[0]
             val top = raised[1]
@@ -598,10 +603,12 @@ private fun Frontispiece(
                 // Folding, the page comes down with the stage frame by frame, as it rose with
                 // it, and rests where it stood before the open; never pushed up where it has
                 // come down on its own.
+                val span = startTurn.coerceAtLeast(0.001f)
                 do {
                     val atRest = !turn.isRunning && turn.value <= 0f
                     withFrameNanos {}
-                    val by = top - (top - from) * (1f - turn.value) - follow.scroll.value
+                    val progress = (1f - turn.value / span).coerceIn(0f, 1f)
+                    val by = top - (top - from) * progress - follow.scroll.value
                     if (by < -0.5f) follow.scroll.scrollBy(by)
                 } while (!atRest)
             }
@@ -769,12 +776,12 @@ private fun Frontispiece(
                         .heightIn(min = tier.tap)
                         .wrapContentHeight(Alignment.Bottom)
                     val at = view.dateLabel.indexOf(", ")
-                    val heavy = if (desk) tier.heavy else view.commemorations.size > 1 || !view.isToday
+                    val heavy = if (desk) tier.heavy else tier.crowded
                     if (at < 0) {
                         Text(
                             unbroken(view.dateLabel),
                             dateModifier.widthIn(max = tier.weekdayMeasure).then(reserve.at("date")),
-                            style = Type.body.copy(fontSize = tier.date.sp, lineHeight = (tier.date * 1.2f).sp, letterSpacing = tier.dateTracking.sp, color = p.text, textAlign = TextAlign.Center),
+                            style = Type.body.copy(fontSize = tier.date.sp, lineHeight = (tier.date * 1.2f).sp, letterSpacing = tier.dateTracking.sp, fontFeatureSettings = "onum, pnum", color = p.text, textAlign = TextAlign.Center),
                             onTextLayout = reserve.layout("date"),
                         )
                     } else {

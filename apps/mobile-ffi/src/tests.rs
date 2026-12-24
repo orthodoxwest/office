@@ -1079,16 +1079,23 @@ fn crown_clouds_are_repeatable_and_independent_of_direction() {
     assert!(field.rgba[..field.width as usize * 4].as_chunks::<4>().0.iter().all(|p| p[3] == 0));
 }
 
-/// The apps' hour header says "First Vespers" where the web's does: at the eve's Vespers and the
-/// Compline after it, not the morrow's own evening.
+/// The apps' hour header says "First Vespers" on the eve's Vespers and "Eve" on the Compline
+/// after it (both glossed through `season_gloss`), excludes Holy Saturday, and keeps the season on
+/// the morrow's own evening.
 #[test]
 fn the_eves_vespers_and_compline_say_first_vespers() {
     let core = OfficeCore::new().unwrap();
-    let label = |hour: &str, day: i32| core.compose(hour.into(), 2026, 12, day, "private".into(), false, false).unwrap().season_label;
-    assert_eq!(label("vespers", 24), "First Vespers");
-    assert_eq!(label("compline", 24), "First Vespers");
-    assert_eq!(label("compline", 25), "Christmastide");
-    assert_eq!(label("lauds", 24), "Advent");
+    let label = |hour: &str, month: i32, day: i32| {
+        core.compose(hour.into(), 2026, month, day, "private".into(), false, false).unwrap().season_label
+    };
+    assert_eq!(label("vespers", 12, 24), "First Vespers");
+    assert_eq!(label("compline", 12, 24), "Eve");
+    assert_eq!(crate::season_gloss("First Vespers".into()).map(|g| g.title), Some("First Vespers".into()));
+    assert_eq!(crate::season_gloss("Eve".into()).map(|g| g.title), Some("Eve".into()));
+    assert_eq!(label("compline", 12, 25), "Christmastide");
+    assert_eq!(label("lauds", 12, 24), "Advent");
+    assert_eq!(label("vespers", 4, 11), "Eastertide");
+    assert_eq!(label("compline", 4, 11), "Eastertide");
 }
 
 /// The apps head Compline's opening reading "Short Lesson", as the web does (render-blocks'

@@ -56,6 +56,12 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -175,19 +181,30 @@ fun HourScreen(
     val listState = rememberSaveable(view.hour, view.dateLabel, saver = ribbon) { LazyListState() }
     // Like the web's wake lock: the screen stays on while an hour is open, and sleeps once the
     // reader is done: three minutes after the closing cross came wholly into view (or the last
-    // scroll, if later) while it stays there, a phone set down on Compline's end at night; or ten
-    // minutes after the last scroll anywhere. Any scroll counts, TalkBack's too, and so do a
-    // return to the app, a section opened and a form chosen (a new `rows` or `view`).
+    // scroll/interaction, if later) while it stays there, a phone set down on Compline's end at
+    // night; or ten minutes after the last activity anywhere. Any scroll, tap or key counts,
+    // TalkBack's too, and so do a return to the app, a section opened and a form chosen (a new
+    // `rows` or `view`). Pausing (e.g. split-screen multi-window) releases it until resumed.
     val host = LocalView.current
     // The cross under the last Amen: its place in the epilogue, for the wake rule and its leaf.
     val crossAt = with(LocalDensity.current) { EndCrossTop.roundToPx() to EndCrossSize.roundToPx() }
-    var awake by remember(view.hour, view.dateLabel) { mutableStateOf(true) }
+    var resumed by remember { mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
+    var awake by remember(view.hour, view.dateLabel) { mutableStateOf(resumed) }
     var returns by remember { mutableIntStateOf(0) }
+    var interaction by remember { mutableIntStateOf(0) }
     LifecycleResumeEffect(Unit) {
+        resumed = true
         returns++
-        onPauseOrDispose {}
+        onPauseOrDispose {
+            resumed = false
+            awake = false
+        }
     }
-    LaunchedEffect(listState, returns, rows, view, crossAt) {
+    LaunchedEffect(resumed, returns, interaction, listState, rows, view, crossAt) {
+        if (!resumed) {
+            awake = false
+            return@LaunchedEffect
+        }
         snapshotFlow {
             Triple(
                 listState.firstVisibleItemIndex,
@@ -253,7 +270,22 @@ fun HourScreen(
     // Souls) sets its capitals in the same muted ink, as the web's `section-bare`.
     val bareGilding = gilding.copy(cap = p.muted)
     CompositionLocalProvider(LocalOrnament provides if (view.bare) bareGilding else gilding) {
-    BoxWithConstraints(Modifier.fillMaxSize()) {
+    BoxWithConstraints(
+        Modifier
+            .fillMaxSize()
+            .pointerInput(Unit) {
+                awaitPointerEventScope {
+                    while (true) {
+                        val event = awaitPointerEvent(PointerEventPass.Initial)
+                        if (event.type == PointerEventType.Press) interaction++
+                    }
+                }
+            }
+            .onPreviewKeyEvent {
+                if (it.type == KeyEventType.KeyDown) interaction++
+                false
+            },
+    ) {
         // A first-class day's frame takes a little of a phone's measure (the web's 12px side
         // columns under 920px); where the lines stand outside the measure, the text keeps it.
         val inset = if (view.firstClass && maxWidth < FrameClear) FrameInset else 0.dp
@@ -542,7 +574,7 @@ private fun HourTitle(
     var reading by remember { mutableStateOf(false) }
     // Back first folds an open date picker, Prayer form or How to read, as home's Back closes its
     // calendar; only then does it leave the hour.
-    BackHandler(enabled = picking || choosing || reading) {
+    BackHandler(enabled = LocalPageFront.current && (picking || choosing || reading)) {
         picking = false
         choosing = false
         reading = false
@@ -572,9 +604,10 @@ private fun HourTitle(
                 DoubleRule(gap = if (signless) 0.dp else 40.dp, color = p.lining, heavy = true, welcome = if (signless) null else welcome)
                 if (!signless) Box(Modifier.wrapContentHeight(unbounded = true)) { HourSign(view.hour) }
             }
+            val titlePad = if (LocalDensity.current.fontScale >= 1.5f && LocalConfiguration.current.screenWidthDp < 400) 6.dp else 20.8.dp
             Text(
                 view.title.uppercase(),
-                Modifier.padding(horizontal = 20.8.dp).semantics { heading(); contentDescription = view.title },
+                Modifier.padding(horizontal = titlePad).semantics { heading(); contentDescription = view.title },
                 style = Type.hourTitle.copy(color = p.text),
             )
             DoubleRule(lozenge = railColor(view.color, p), color = p.lining)
@@ -597,8 +630,12 @@ private fun HourTitle(
                     Box {
                         if (part == view.dateLabel && j == 0) {
                             Text(
-                                part,
-                                Modifier.tap(label = part, action = "change date") { picking = !picking; choosing = false; reading = false }.disclosed(picking),
+                                unbroken(part),
+                                Modifier
+                                    .heightIn(min = 44.dp)
+                                    .tap(label = part, action = "change date") { picking = !picking; choosing = false; reading = false }
+                                    .disclosed(picking)
+                                    .wrapContentHeight(Alignment.CenterVertically),
                                 style = Type.meta.copy(color = if (picking) p.accent else p.muted, textAlign = TextAlign.Center),
                             )
                         } else {
@@ -670,6 +707,7 @@ private fun HourTitle(
 @Composable
 private fun MetaLine(content: @Composable () -> Unit) {
     val gap = 3.6.dp
+    val stackGap = 4.dp
     Layout(content) { items, constraints ->
         val loose = constraints.copy(minWidth = 0, minHeight = 0)
         val placeables = items.map { it.measure(loose) }
@@ -683,15 +721,16 @@ private fun MetaLine(content: @Composable () -> Unit) {
         if (together <= constraints.maxWidth) {
             val height = maxOf(first.height, dot.height, second.height)
             layout(together, height) {
-                first.place(0, 0)
-                dot.place(first.width, 0)
-                second.place(first.width + dot.width + space, 0)
+                first.place(0, (height - first.height) / 2)
+                dot.place(first.width, (height - dot.height) / 2)
+                second.place(first.width + dot.width + space, (height - second.height) / 2)
             }
         } else {
             val width = minOf(maxOf(first.width, second.width), constraints.maxWidth)
-            layout(width, first.height + second.height) {
+            val verticalGap = stackGap.roundToPx()
+            layout(width, first.height + verticalGap + second.height) {
                 first.place((width - first.width) / 2, 0)
-                second.place((width - second.width) / 2, first.height)
+                second.place((width - second.width) / 2, first.height + verticalGap)
             }
         }
     }
@@ -701,6 +740,7 @@ private fun MetaLine(content: @Composable () -> Unit) {
 @Composable
 private fun ReadingKeyPanel(key: ReadingKeyView, onAbout: () -> Unit) {
     val p = LocalPalette.current
+    val stacked = LocalDensity.current.fontScale > 1.3f
     Column(Modifier.padding(top = 10.dp, bottom = 8.dp).widthIn(max = 384.dp).fillMaxWidth()) {
         Text(
             key.title.uppercase(),
@@ -710,16 +750,11 @@ private fun ReadingKeyPanel(key: ReadingKeyView, onAbout: () -> Unit) {
         Hairline(p.border)
         key.items.forEachIndexed { i, item ->
             if (i > 0) Hairline(p.surfaceEdge)
-            Row(
-                Modifier.fillMaxWidth().padding(vertical = 8.3.dp, horizontal = 3.2.dp)
-                    .clearAndSetSemantics { contentDescription = "${item.spoken}: ${item.text}" },
-                verticalAlignment = Alignment.Top,
-            ) {
-                val markMod = Modifier.width(82.dp).padding(end = 12.dp)
+            val mark: @Composable (Modifier) -> Unit = { markMod ->
                 when (item.style) {
-                    "rubric" -> Text(item.mark, markMod, style = Type.small.copy(fontSize = 14.1.sp, lineHeight = 20.4.sp, color = p.rubric, fontStyle = FontStyle.Italic), softWrap = false)
-                    "titulus" -> Text(item.mark, markMod, style = Type.small.copy(fontSize = 14.1.sp, lineHeight = 20.4.sp, color = p.titulus, fontFeatureSettings = ALL_SMALL_CAPS, letterSpacing = 1.1.sp), softWrap = false)
-                    "unsaid" -> Text(item.mark, markMod, style = Type.small.copy(fontSize = 14.1.sp, lineHeight = 20.4.sp, color = p.unsaid), softWrap = false)
+                    "rubric" -> Text(item.mark, markMod, style = Type.small.copy(fontSize = 14.1.sp, lineHeight = 20.4.sp, color = p.rubric, fontStyle = FontStyle.Italic), softWrap = stacked)
+                    "titulus" -> Text(item.mark, markMod, style = Type.small.copy(fontSize = 14.1.sp, lineHeight = 20.4.sp, color = p.titulus, fontFeatureSettings = ALL_SMALL_CAPS, letterSpacing = 1.1.sp), softWrap = stacked)
+                    "unsaid" -> Text(item.mark, markMod, style = Type.small.copy(fontSize = 14.1.sp, lineHeight = 20.4.sp, color = p.unsaid), softWrap = stacked)
                     "psalm" -> {
                         val parts = item.mark.split(" ", limit = 2)
                         Text(
@@ -732,12 +767,24 @@ private fun ReadingKeyPanel(key: ReadingKeyView, onAbout: () -> Unit) {
                             },
                             markMod,
                             style = Type.small.copy(fontSize = 14.1.sp, lineHeight = 20.4.sp, fontFeatureSettings = "lnum"),
-                            softWrap = false,
+                            softWrap = stacked,
                         )
                     }
-                    else -> Text(item.mark, markMod, style = Type.small.copy(fontSize = 14.1.sp, lineHeight = 20.4.sp, color = p.text), softWrap = false)
+                    else -> Text(item.mark, markMod, style = Type.small.copy(fontSize = 14.1.sp, lineHeight = 20.4.sp, color = p.text), softWrap = stacked)
                 }
-                Text(item.text, Modifier.weight(1f), style = Type.small.copy(fontSize = 14.1.sp, lineHeight = 20.4.sp, color = p.text))
+            }
+            val rowMod = Modifier.fillMaxWidth().padding(vertical = 8.3.dp, horizontal = 3.2.dp)
+                .clearAndSetSemantics { contentDescription = "${item.spoken}: ${item.text}" }
+            if (stacked) {
+                Column(rowMod) {
+                    mark(Modifier.padding(bottom = 2.dp))
+                    Text(item.text, style = Type.small.copy(fontSize = 14.1.sp, lineHeight = 20.4.sp, color = p.text))
+                }
+            } else {
+                Row(rowMod, verticalAlignment = Alignment.Top) {
+                    mark(Modifier.width(82.dp).padding(end = 12.dp))
+                    Text(item.text, Modifier.weight(1f), style = Type.small.copy(fontSize = 14.1.sp, lineHeight = 20.4.sp, color = p.text))
+                }
             }
         }
         Hairline(p.border)

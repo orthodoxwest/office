@@ -522,7 +522,7 @@ private fun Standing(view: FeastPageView, narrow: Boolean, onFeast: (String) -> 
                 Text(it.label, style = titulusType(13.76f))
                 Text(
                     it.dateLabel,
-                    style = Type.body.copy(fontSize = if (narrow) 19.2.sp else 20.8.sp, lineHeight = if (narrow) 25.sp else 27.sp, color = p.text, textAlign = TextAlign.Center, lineBreak = LineBreak.Heading, fontFeatureSettings = "onum"),
+                    style = Type.body.copy(fontSize = if (narrow) 19.2.sp else 20.8.sp, lineHeight = if (narrow) 25.sp else 27.sp, color = p.text, textAlign = TextAlign.Center, lineBreak = LineBreak.Heading, fontFeatureSettings = "onum, pnum"),
                 )
                 Text(
                     "$go ›",

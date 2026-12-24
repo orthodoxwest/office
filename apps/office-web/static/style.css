@@ -1186,8 +1186,8 @@ summary:focus-visible {
     width: min(21rem, calc(100vw - 2rem));
     container-type: inline-size;
     padding: 0.65rem;
-    /* Leave the disclosure within reach on short screens. */
-    max-height: calc(100dvh - 4rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    /* Leave the disclosure within reach on short screens and when the header wraps at 200% text. */
+    max-height: var(--menu-max-h, calc(100dvh - 4rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
     overflow-y: auto;
     overscroll-behavior: contain;
     background: var(--menu-ground, var(--surface));
@@ -3289,7 +3289,7 @@ body.season-passiontide .hour-end-mark::after {
   footer .app-stores a::before {
     content: "";
     position: absolute;
-    inset: -0.35rem -0.25rem calc((var(--touch-target) - 1lh) / -2);
+    inset: -0.35rem -0.25rem calc(1lh + 0.35rem - var(--touch-target));
   }
   /* Where a drawn box meets a neighbouring control, the control wins: "Go to
      today" under the feast's name, and "Report a problem" above the app link
@@ -5075,7 +5075,7 @@ html:has(.month-table) {
     width: max(100% + 0.7rem, 24px);
     transform: translateX(-50%);
   }
-  .month-table .day-mobile-flags { gap: 0.95rem; }
+  .month-table .day-mobile-flags { gap: max(0.95rem, 19px); }
 }
 .day-disclosures {
   display: flex;
@@ -5763,13 +5763,12 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
   letter-spacing: 0.15em;
   line-height: 1.5;
 }
-/* On a phone the name keeps to the screen's width (10.5vw) at a large text size, so a long
-   word ("Purification", "Transfiguration") stands whole on its line; at the reader's usual
-   size the rem wins. */
+/* The feast name scales with the reader's text size (including 200% browser
+   text); overflow-wrap: anywhere below keeps long words on narrow phones. */
 .feast-head h1 {
   margin: 0.1rem 0 0;
   color: var(--feast-name);
-  font-size: min(1.95rem, 10.5vw);
+  font-size: 1.95rem;
   font-weight: normal;
   line-height: 1.14;
   text-wrap: balance;
@@ -5787,7 +5786,7 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
 /* Whole on its own line where it fits there (a flex item takes a line of its own before it
    wraps within); at a phone's largest text it wraps rather than run off the screen. */
 .feast-head h1 .feast-alias { font-style: italic; }
-.feast-head.is-first h1 { font-size: min(2.1rem, 10.5vw); }
+.feast-head.is-first h1 { font-size: 2.1rem; }
 /* The valve for names at a large text size in a narrow column: their short words are held to
    the next (corpus::typography::keep_together), and a pair or a long word that cannot fit a
    line breaks within it rather than running off the screen. `anywhere` where a flex item
@@ -5796,7 +5795,7 @@ a.find-year:hover .find-year-date { text-decoration: underline; text-decoration-
 .feast-head h1 > span { overflow-wrap: anywhere; }
 :is(.day-feast-name, .find-name, .day-office-comm, .section-heading, .commemoration-heading,
   .hour-meta-feast, .home .feast, .home .commemorations li, .feast-everyone) { overflow-wrap: break-word; }
-.feast-head.is-plain h1 { color: var(--text); font-size: min(1.7rem, 10.5vw); }
+.feast-head.is-plain h1 { color: var(--text); font-size: 1.7rem; }
 .feast-rank {
   display: flex;
   flex-wrap: wrap;
@@ -14135,6 +14134,30 @@ html:where(:has(> body.page-hour))::before {
   }
 }
 
+/* Across the laptop zoom range where --niche-floor eases below 0.96 (and on
+   narrow landscape screens), a gloss held at 12px on the glass can be wider
+   than its cell: let it take a second line, align the hour names along one
+   line, and set the gilt point on the names' line so a wrapped gloss passes
+   under it rather than colliding with its neighbour. Slightly tighter cell
+   padding keeps all seven hours above the fold on 1024x600 laptops. */
+@media (min-width: 701px) and (max-height: 775px), (min-width: 701px) and (max-width: 850px) and (orientation: landscape) {
+  .page-home .home-hour-link {
+    justify-content: flex-start;
+    padding-block: 0.28rem 0.24rem;
+  }
+
+  .page-home .home-hour-link + .home-hour-link::before {
+    top: calc(0.28rem + max(0.696rem, 7.2px / var(--niche-zoom)) + 0.1em);
+  }
+
+  .page-home .home-hour-link-note,
+  .page-home .home-hour-link.is-current .home-hour-link-note {
+    white-space: normal;
+    text-wrap: balance;
+    line-height: 1.08;
+  }
+}
+
 /* A short screen (a phone on its side, a short window): the niche is
    fitted down to the invitation rather than to its foot, so the day and
    "Pray" stand above the fold on every day, and the colophon is always
@@ -14182,27 +14205,6 @@ html:where(:has(> body.page-hour))::before {
 
   .page-home .pray-now-label {
     justify-self: center;
-  }
-
-  /* Held at 12px in so small a niche, a gloss is wider than its hour's
-     cell: it takes a second line rather than running into its neighbour. */
-  .page-home .home-hour-link-note,
-  .page-home .home-hour-link.is-current .home-hour-link-note {
-    white-space: normal;
-    text-wrap: balance;
-  }
-
-  /* The cells' names share one line, whichever glosses wrap, and the
-     glosses hang under them; the gilt point stands on the names' line (the
-     padding, then half a name's line at its 12px floor) rather than at the
-     cell's middle, so a gloss that runs the cell's width passes under it
-     rather than into it. */
-  .page-home .home-hour-link {
-    justify-content: flex-start;
-  }
-
-  .page-home .home-hour-link + .home-hour-link::before {
-    top: calc(0.45rem + max(0.696rem, 7.2px / var(--niche-zoom)) + 0.1em);
   }
 }
 
@@ -15146,6 +15148,7 @@ body.page-home::before {
     --unsaid-on-plaster: #6b5d54;
     --rubric: #8b1a1a;
     --lining: #a85a48;
+    --lining-lifted: var(--titulus);
     --titulus: #93412c;
   }
 
@@ -17395,13 +17398,15 @@ body.page-home::before {
    other there rather than push Menu off the screen. */
 @media screen and (max-width: 700px) {
   .site-header,
-  .page-hour .hour-epilogue { container: hour-nav / inline-size; }
+  .page-hour .hour-epilogue,
+  .page-calendar .calendar { container: hour-nav / inline-size; }
 }
 @container hour-nav (width < 16rem) {
   .site-nav-shell { flex-wrap: wrap; justify-content: center; gap: 0; }
   .site-brand { max-width: 100%; white-space: normal; }
-  .page-hour .hour-continuation { grid-template-columns: 1fr; }
-  .page-hour .hour-continuation-link { text-align: center; }
+  :is(.page-hour, .page-calendar) .hour-continuation { grid-template-columns: 1fr; }
+  :is(.page-hour, .page-calendar) .hour-continuation-link { text-align: center; }
+  .page-calendar .day-hours-link { justify-self: center; }
   .page-hour .day-hours-link::before,
   .page-hour .day-hours-link::after { display: none; }
 }

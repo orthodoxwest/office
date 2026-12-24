@@ -1421,6 +1421,7 @@ private struct AboutLineageList: View {
                             .type(TextStyle(size: 13.12, line: 18, tracking: 1.45, smallCaps: true, oldstyle: true))
                             .foregroundStyle(p.titulus)
                             .accessibilityAddTraits(.isHeader)
+                            .accessibilityHeading(.h3)
                         Text(era.text)
                             .type(Scale.body.sized(20, line: 31))
                             .foregroundStyle(p.text)

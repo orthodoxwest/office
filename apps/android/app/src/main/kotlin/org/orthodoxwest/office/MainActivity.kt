@@ -29,23 +29,30 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -57,6 +64,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -521,55 +529,72 @@ fun OfficeApp(
                     settingsOpen = overlay == Overlay.SETTINGS,
                     onSettings = { overlay = overlay.toggled(Overlay.SETTINGS) },
                 )
+                // Where the page's header beam ends, measured so a wrapped 200%-font header or
+                // a taller wide header is never covered by the menu panel.
+                var headerFootPx by remember { mutableIntStateOf(-1) }
                 val chrome: @Composable () -> Unit = {
-                    SiteHeader(
-                        onHome = { overlay = Overlay.NONE; onHome() },
-                        menuOpen = overlay == Overlay.MENU,
-                        onMenu = { overlay = overlay.toggled(Overlay.MENU) },
-                        nav = nav,
-                    )
-                    // Only the page in front opens the menu: the one leaving keeps none.
-                    if (front && !LocalWide.current) {
-                        MenuPanel(
-                            visible = overlay == Overlay.MENU,
-                            onOrdo = nav.onOrdo,
-                            onOrdoCurrent = nav.ordoCurrent,
-                            onReminders = nav.onReminders,
-                            onRemindersCurrent = nav.remindersCurrent,
-                            about = nav.about,
-                            onAbout = nav.onAbout,
-                            onAboutCurrent = nav.aboutCurrent,
-                            theme = theme,
-                            onTheme = onTheme,
-                            textSize = textSize,
-                            onTextSize = onTextSize,
-                            onDismiss = { overlay = Overlay.NONE },
-                            topOffset = insets.calculateTopPadding() + 52.dp,
+                    val density = LocalDensity.current
+                    val availableWidth = this@BoxWithConstraints.maxWidth - insets.calculateStartPadding(direction) - insets.calculateEndPadding(direction)
+                    val topOffset = if (headerFootPx >= 0) with(density) { headerFootPx.toDp() } else if (LocalWide.current) 61.dp else 56.dp
+                    val panelLimit = (availableWidth - Gutter * 2).coerceAtLeast(0.dp)
+                    val panelHeightLimit = (this@BoxWithConstraints.maxHeight - insets.calculateTopPadding() - insets.calculateBottomPadding() - topOffset - 32.dp).coerceAtLeast(120.dp)
+                    Box(Modifier.fillMaxWidth()) {
+                        SiteHeader(
+                            onHome = { overlay = Overlay.NONE; onHome() },
+                            menuOpen = overlay == Overlay.MENU,
+                            onMenu = { overlay = overlay.toggled(Overlay.MENU) },
+                            nav = nav,
+                            modifier = Modifier.onGloballyPositioned { coords ->
+                                val h = coords.size.height
+                                if (h > 0 && h != headerFootPx) headerFootPx = h
+                            },
                         )
-                    }
-                    if (front && LocalWide.current) {
-                        // Under the header's end: the nav shell is held to 68rem and centred. The width is
-                        // in the text size's dp, as the shell's 1088dp is, so the panel keeps to the
-                        // Settings button at every size; the shell stands between the side insets.
-                        val width = this@BoxWithConstraints.maxWidth - insets.calculateStartPadding(direction) - insets.calculateEndPadding(direction)
-                        MenuPanel(
-                            visible = overlay == Overlay.SETTINGS,
-                            onOrdo = nav.onOrdo,
-                            onOrdoCurrent = nav.ordoCurrent,
-                            onReminders = nav.onReminders,
-                            onRemindersCurrent = nav.remindersCurrent,
-                            about = nav.about,
-                            onAbout = nav.onAbout,
-                            onAboutCurrent = nav.aboutCurrent,
-                            theme = theme,
-                            onTheme = onTheme,
-                            textSize = textSize,
-                            onTextSize = onTextSize,
-                            onDismiss = { overlay = Overlay.NONE },
-                            topOffset = insets.calculateTopPadding() + 52.dp,
-                            prefsOnly = true,
-                            end = ((width - 1088.dp) / 2).coerceAtLeast(0.dp) + Gutter,
-                        )
+                        // Only the page in front opens the menu: the one leaving keeps none.
+                        if (front && !LocalWide.current) {
+                            MenuPanel(
+                                visible = overlay == Overlay.MENU,
+                                onOrdo = nav.onOrdo,
+                                onOrdoCurrent = nav.ordoCurrent,
+                                onReminders = nav.onReminders,
+                                onRemindersCurrent = nav.remindersCurrent,
+                                about = nav.about,
+                                onAbout = nav.onAbout,
+                                onAboutCurrent = nav.aboutCurrent,
+                                theme = theme,
+                                onTheme = onTheme,
+                                textSize = textSize,
+                                onTextSize = onTextSize,
+                                onDismiss = { overlay = Overlay.NONE },
+                                topOffset = topOffset,
+                                maxWidth = panelLimit,
+                                maxHeight = panelHeightLimit,
+                            )
+                        }
+                        if (front && LocalWide.current) {
+                            // Under the header's end: the nav shell is held to 68rem and centred. The width is
+                            // in the text size's dp, as the shell's 1088dp is, so the panel keeps to the
+                            // Settings button at every size; the shell stands between the side insets.
+                            MenuPanel(
+                                visible = overlay == Overlay.SETTINGS,
+                                onOrdo = nav.onOrdo,
+                                onOrdoCurrent = nav.ordoCurrent,
+                                onReminders = nav.onReminders,
+                                onRemindersCurrent = nav.remindersCurrent,
+                                about = nav.about,
+                                onAbout = nav.onAbout,
+                                onAboutCurrent = nav.aboutCurrent,
+                                theme = theme,
+                                onTheme = onTheme,
+                                textSize = textSize,
+                                onTextSize = onTextSize,
+                                onDismiss = { overlay = Overlay.NONE },
+                                topOffset = topOffset,
+                                prefsOnly = true,
+                                end = ((availableWidth - 1088.dp) / 2).coerceAtLeast(0.dp) + Gutter,
+                                maxWidth = panelLimit,
+                                maxHeight = panelHeightLimit,
+                            )
+                        }
                     }
                 }
                 val welcome = LocalFirstLight.current?.takeIf { front && it.entry == visit.entry && overlay == Overlay.NONE }
@@ -578,7 +603,12 @@ fun OfficeApp(
                     VisitSurface(content, front) {
                         when {
                             content is Content.Failed && content.title.isEmpty() -> Message(content.message, insets)
-                            content is Content.Failed -> Failure(content, insets, onToday = { onOpen(Page.Home(today)) })
+                            content is Content.Failed -> Failure(
+                                content,
+                                chrome,
+                                insets,
+                                onToday = { if (page == Page.Home(today)) onOpen(Page.Home(today)) else onHome() },
+                            )
                             page is Page.Home && content is Content.Home -> CompositionLocalProvider(LocalFirstLight provides welcome) {
                                 HomeScreen(
                                     view = content.view,
@@ -704,7 +734,11 @@ private fun VisitSurface(content: Content, front: Boolean, page: @Composable () 
         is Content.Hour -> content.view.ornament
         else -> ""
     }
-    CompositionLocalProvider(LocalPalette provides seasoned(base, season), LocalOrnament provides ornament(base, season)) {
+    CompositionLocalProvider(
+        LocalPalette provides seasoned(base, season),
+        LocalOrnament provides ornament(base, season),
+        LocalPageFront provides front,
+    ) {
         // The page leaving is gone to a screen reader at once: it speaks the one coming in.
         Box(if (front) Modifier else Modifier.clearAndSetSemantics {}) { page() }
     }
@@ -761,27 +795,46 @@ private fun Preparing(insets: PaddingValues, active: Boolean) {
  * the muted ink, and the ways on, to today and to report it.
  */
 @Composable
-private fun Failure(failed: Content.Failed, insets: PaddingValues, onToday: () -> Unit) {
+private fun Failure(failed: Content.Failed, chrome: @Composable () -> Unit, insets: PaddingValues, onToday: () -> Unit) {
     val p = LocalPalette.current
     val context = LocalContext.current
-    Box(Modifier.fillMaxSize().padding(insets), contentAlignment = Alignment.Center) {
-        Column(Modifier.padding(24.dp).widthIn(max = 480.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(failed.title, Modifier.semantics { heading() }, style = Type.dayName.copy(color = p.text, textAlign = TextAlign.Center))
-            if (failed.message.isNotEmpty()) {
-                Text(failed.message, Modifier.padding(top = 8.dp), style = Type.body.copy(color = p.muted, textAlign = TextAlign.Center))
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val top = insets.calculateTopPadding()
+        val bottom = insets.calculateBottomPadding()
+        val tall = (maxHeight - top - bottom).coerceAtLeast(0.dp)
+        Column(
+            Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(top = top, bottom = bottom),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Column(
+                Modifier.fillMaxWidth().heightIn(min = tall),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.SpaceBetween,
+            ) {
+                chrome()
+                Column(Modifier.padding(24.dp).widthIn(max = 480.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(failed.title, Modifier.semantics { heading() }, style = Type.dayName.copy(color = p.text, textAlign = TextAlign.Center))
+                    if (failed.message.isNotEmpty()) {
+                        Text(failed.message, Modifier.padding(top = 8.dp), style = Type.body.copy(color = p.muted, textAlign = TextAlign.Center))
+                    }
+                    Text(
+                        "Go to today",
+                        Modifier.padding(top = 12.dp).heightIn(min = 44.dp).tap { onToday() }.padding(vertical = 12.dp).goldUnderline(true, p.goldLine),
+                        style = Type.label(16f, 0.08f).copy(color = p.accent, fontFeatureSettings = ALL_SMALL_CAPS),
+                    )
+                    Text(
+                        "Report a problem",
+                        Modifier.heightIn(min = 44.dp).tap(action = "report a problem") {
+                            runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(failureWords().reportUrl))) }
+                        }.wrapContentHeight(),
+                        style = Type.small.copy(color = p.accent, textDecoration = TextDecoration.Underline, textAlign = TextAlign.Center),
+                    )
+                }
+                Spacer(Modifier.height(0.dp))
             }
-            Text(
-                "Go to today",
-                Modifier.padding(top = 12.dp).heightIn(min = 44.dp).tap { onToday() }.padding(vertical = 12.dp).goldUnderline(true, p.goldLine),
-                style = Type.label(16f, 0.08f).copy(color = p.accent, fontFeatureSettings = ALL_SMALL_CAPS),
-            )
-            Text(
-                "Report a problem",
-                Modifier.heightIn(min = 44.dp).tap(action = "report a problem") {
-                    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(failureWords().reportUrl))) }
-                }.wrapContentHeight(),
-                style = Type.small.copy(color = p.accent, textDecoration = TextDecoration.Underline, textAlign = TextAlign.Center),
-            )
         }
     }
 }

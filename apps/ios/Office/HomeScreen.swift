@@ -93,7 +93,7 @@ struct HomeScreen: View {
                             // fold, rather than being cut through by it.
                             VStack(spacing: 0) {
                                 VStack(spacing: 0) {
-                                    SiteHeader(twilight: run)
+                                    SiteHeader(twilight: run).id(homeTop)
                                     Spacer(minLength: 0)
                                     Frontispiece(view: view, date: date, tier: HomeTier(screen: screen / m.layout, tall: tall / m.layout, card: layout.card, dyn: m.type / m.layout, wide: layout, heavy: heavy), niche: niche, frames: crownFrames, page: page, rose: rose, settled: settled)
                                         .background(GeometryReader { card in
@@ -122,7 +122,7 @@ struct HomeScreen: View {
                                 || (!view.penitential.isEmpty && !view.commemorations.isEmpty)
                                 || (!view.isToday && (!view.commemorations.isEmpty || !view.penitential.isEmpty))
                             PhoneHome(height: tall, foot: m.px(HomeTier.phoneFoot)) {
-                                SiteHeader(twilight: run)
+                                SiteHeader(twilight: run).id(homeTop)
                                 Frontispiece(view: view, date: date, tier: HomeTier(screen: screen / m.layout, tall: tall / m.layout, card: card, dyn: m.type / m.layout, crowded: crowded), niche: nil, frames: crownFrames, page: page, rose: rose, settled: settled)
                                     .frame(width: m.px(card))
                                     .frame(maxWidth: .infinity)
@@ -131,11 +131,12 @@ struct HomeScreen: View {
                         }
                     }
                     .background(alignment: .top) {
-                        Color.clear.frame(height: 0).id(homeTop)
+                        Color.clear.frame(height: 0)
                             .onGeometryChange(for: CGFloat.self) { -$0.frame(in: .named(homeScrollSpace)).minY } action: { page.y = $0 }
                     }
                 }
                 .coordinateSpace(.named(homeScrollSpace))
+                .onReaderScroll { page.readerDragged() }
                 .revealing(scroll)
                 .onAppear { page.toTop = { scroll.scrollTo(homeTop, anchor: .top) } }
                 }
@@ -205,14 +206,40 @@ private let homeScrollSpace = "home-scroll"
  * open raised it from its top, as it does from a fresh home.
  */
 final class HomeScroll {
-    var y: CGFloat = 0
+    var y: CGFloat = 0 {
+        didSet {
+            if raising { to = y }
+        }
+    }
     var from: CGFloat?
     var to: CGFloat?
+    /// True while "Change date" is opening and settling, until the reader drags the page or folds
+    /// the picker away: follows `UIScrollView` even past SwiftUI's animation completion or Reduce
+    /// Motion layout pass, and allows a mid-open cancel to scroll back to the top.
+    var raising = false
     var toTop: () -> Void = {}
+
+    func beginOpen() {
+        from = y
+        to = y
+        raising = true
+    }
+
+    func readerDragged() {
+        raising = false
+    }
+
+    func endOpen() {
+        raising = false
+        from = nil
+        to = nil
+    }
 
     /// Whether the open raised the page from its top and the reader has left it where it rose to.
     var raised: Bool {
-        guard let from, let to else { return false }
+        guard let from else { return false }
+        if raising { return from <= 0.5 && y > from + 0.5 }
+        guard let to else { return false }
         return from <= 0.5 && to > from + 0.5 && abs(y - to) <= 1
     }
 }
@@ -745,6 +772,7 @@ private struct Frontispiece: View {
                 }
                 .buttonStyle(Quiet())
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityHeading(.h1)
                 .accessibilityValue("Liturgical color: \(view.color)")
                 .accessibilityHint("Opens the ordo")
                 // The day's feast leads to its page, underlined as the web's `.feast-link`.
@@ -1060,17 +1088,15 @@ private struct Frontispiece: View {
         // Folding, the page comes down on the same curve to where the open found it.
         let back = !opening && page?.raised == true
         if opening {
-            page?.from = page?.y
+            page?.beginOpen()
         } else {
-            page?.from = nil
+            page?.endOpen()
         }
-        page?.to = nil
         if reduceMotion {
             unfolded = opening
             picking.toggle()
             if picking {
                 reveal.alongside(homePickerTarget)
-                DispatchQueue.main.async { page?.to = page?.y }
             } else if back {
                 page?.toTop()
             }
@@ -1088,8 +1114,6 @@ private struct Frontispiece: View {
             withAnimation(unfolding) {
                 picking = true
                 reveal.alongside(homePickerTarget)
-            } completion: {
-                if picking { page?.to = page?.y }
             }
         }
         if UIAccessibility.isVoiceOverRunning {
@@ -1150,6 +1174,7 @@ private struct Frontispiece: View {
             .allowsHitTesting(false)
         }
         .accessibilityAddTraits(.isHeader)
+        .accessibilityHeading(.h2)
     }
 }
 
@@ -1425,6 +1450,7 @@ private struct HourDirectory: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(text)
         .accessibilityAddTraits(.isHeader)
+        .accessibilityHeading(.h3)
     }
 
     /**
@@ -1539,10 +1565,11 @@ private struct HourDirectory: View {
             // A gilt point before every hour but the first of its band.
             .overlay(alignment: hang ? .topLeading : .leading) {
                 if separated {
+                    let nameLine = TextStyle(size: tier.hour, line: tier.hour * 1.2).uiFont(m).lineHeight
                     CrownPaint { _, gold in gold.flat.opacity(0.7) }
                         .frame(width: 3.5, height: 3.5)
                         .rotationEffect(.degrees(45))
-                        .offset(x: -1.75, y: hang ? m.px(7.2) + m.px(tier.hour * 1.2) / 2 - 1.75 : 0)
+                        .offset(x: -1.75, y: hang ? m.px(7.2) + nameLine / 2 - 1.75 : 0)
                         .accessibilityHidden(true)
                 }
             }
@@ -1615,6 +1642,7 @@ private struct HourList: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(label)
             .accessibilityAddTraits(.isHeader)
+            .accessibilityHeading(.h3)
             VStack(alignment: .leading, spacing: 0) {
                 if let night {
                     soonLine(night)

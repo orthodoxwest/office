@@ -1,1 +1,0 @@
-An open hour still keeps the screen on while you pray, and now lets it sleep three minutes after the closing cross comes into view, or ten minutes after you last scrolled. Scrolling or coming back to the hour keeps it on again.

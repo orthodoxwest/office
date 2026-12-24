@@ -25,8 +25,8 @@ use liturgy::{
     posture_cues_at, split_words,
 };
 use presentation::gloss::{
-    ANTIPHON_GLOSS, Gloss, GlossRun, INVITATORY_GLOSS, ORDO_COMMEMORATION_GLOSS, POSTURE_GLOSS, PSALM_NUMBER_GLOSS, gloss_runs,
-    heading_gloss,
+    ANTIPHON_GLOSS, Gloss, GlossRun, INVITATORY_GLOSS, ORDO_COMMEMORATION_GLOSS, POSTURE_GLOSS, PSALM_NUMBER_GLOSS, chapter_heading_gloss,
+    gloss_runs, heading_gloss,
 };
 
 /// What a block is, which decides its paragraph style.
@@ -595,7 +595,11 @@ fn push_element(out: &mut Vec<Block>, elem: &OfficeElement, doxology: Option<&Of
             }
         }
         ElementType::Chapter => {
-            out.push(section_heading(elem.chapter_heading()));
+            let heading = elem.chapter_heading();
+            out.push(Block::new(
+                BlockKind::Heading,
+                vec![Run::with_quiet_gloss(keep_together(&typeset(heading)), RunStyle::Plain, Some(chapter_heading_gloss(heading)))],
+            ));
             if !elem.label.is_empty() {
                 out.push(Block::new(BlockKind::ChapterRef, text_runs(&elem.label)));
             }

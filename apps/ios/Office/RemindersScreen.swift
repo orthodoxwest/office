@@ -455,6 +455,7 @@ private struct TimeSheet: View {
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(hour.name)
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityHeading(.h2)
                 Spacer(minLength: 8)
                 Button {
                     var h = hour
@@ -479,7 +480,7 @@ private struct TimeSheet: View {
             // By night the sheet takes the menu's Apse plaster, not the flat surface.
             if p.dark, let plaster = UIImage(named: p.panel) {
                 Image(uiImage: plaster).resizable().scaledToFill()
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                    .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity, alignment: .top)
                     .clipped()
                     .ignoresSafeArea()
                     .accessibilityHidden(true)
@@ -509,6 +510,7 @@ private struct Band<Content: View>: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .overlay(alignment: .bottom) { Rectangle().fill(rule).frame(height: 1) }
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityHeading(.h2)
                 .accessibilitySortPriority(1)
             VStack(alignment: .leading, spacing: 0) { content }
                 .frame(maxWidth: .infinity, alignment: .leading)

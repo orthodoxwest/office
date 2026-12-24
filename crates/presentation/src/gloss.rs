@@ -172,7 +172,6 @@ pub const HOLY_GOSPEL_GLOSS: Gloss = Gloss::plain(
 pub fn heading_gloss(label: &str) -> Option<&'static Gloss> {
     match label.trim() {
         "Chapter" => Some(&CHAPTER_GLOSS),
-        "Short Lesson" => Some(&SHORT_LESSON_GLOSS),
         "Preces" => Some(&PRECES_GLOSS),
         "Suffrage" | "Suffrage of All Saints" => Some(&SUFFRAGE_GLOSS),
         "Collect" => Some(&COLLECT_GLOSS),
@@ -187,6 +186,14 @@ pub fn heading_gloss(label: &str) -> Option<&'static Gloss> {
         "Gospel" | "The Holy Gospel" => Some(&HOLY_GOSPEL_GLOSS),
         _ => None,
     }
+}
+
+/// Returns the quiet gloss for a Chapter element's heading: Compline's opening Short Lesson
+/// carries [`SHORT_LESSON_GLOSS`], and every other chapter carries [`CHAPTER_GLOSS`].
+/// Kept separate from [`heading_gloss`] because summer Matins also labels its single lesson
+/// "Short Lesson" (`ElementType::Lesson`), which is not Compline's opening reading.
+pub fn chapter_heading_gloss(heading: &str) -> &'static Gloss {
+    if heading == "Short Lesson" { &SHORT_LESSON_GLOSS } else { &CHAPTER_GLOSS }
 }
 
 /// Tabula Temporaria & Ordo detail glosses, shared across Web, Android, and iOS.
@@ -235,7 +242,13 @@ pub const ORDO_COMMEMORATION_GLOSS: Gloss = Gloss::plain(
 pub const FIRST_VESPERS_GLOSS: Gloss = Gloss::plain(
     "I Vespers",
     "First Vespers",
-    "Sundays and feasts begin at Vespers the evening before, so this evening’s Vespers and Compline already belong to tomorrow.",
+    "Sundays and feasts begin at Vespers the evening before, so this evening’s Vespers already belongs to tomorrow (from the Chapter on a Simple feast).",
+);
+
+pub const COMPLINE_EVE_GLOSS: Gloss = Gloss::plain(
+    "Eve",
+    "Eve",
+    "Sundays and feasts begin at Vespers the evening before, so this evening’s Compline follows First Vespers of tomorrow.",
 );
 
 pub const SECOND_VESPERS_GLOSS: Gloss =
@@ -450,10 +463,11 @@ pub fn vespers_note_gloss(note: &str) -> Option<&'static Gloss> {
 }
 
 /// Returns a quiet gloss for a liturgical season label, as `season_label` names it, or for the
-/// "First Vespers" an hour's header sets where the season stands (`crate::hour_heading`).
+/// "First Vespers" / "Eve" an hour's header sets where the season stands (`crate::hour_heading`).
 pub fn season_gloss(label: &str) -> Option<&'static Gloss> {
     match label.trim() {
         crate::FIRST_VESPERS => Some(&FIRST_VESPERS_GLOSS),
+        crate::COMPLINE_EVE => Some(&COMPLINE_EVE_GLOSS),
         "Advent" => Some(&ADVENT_GLOSS),
         "Christmastide" => Some(&CHRISTMASTIDE_GLOSS),
         "Epiphanytide" => Some(&EPIPHANYTIDE_GLOSS),
@@ -762,7 +776,6 @@ mod tests {
         // The labels as data/office writes them, so a renamed section is caught here.
         for (file, label) in [
             ("lauds.txt", "Chapter"),
-            ("compline.txt", "Short Lesson"),
             ("prime.txt", "Preces"),
             ("compline.txt", "Preces"),
             ("prime.txt", "Collect"),
@@ -782,11 +795,16 @@ mod tests {
             let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/office").join(file);
             let text = std::fs::read_to_string(&path).unwrap();
             // A chapter's heading comes from its element, not a section label.
-            if label != "Chapter" && label != "Short Lesson" {
+            if label != "Chapter" {
                 assert!(text.lines().any(|l| l.trim() == format!("Label = {label}")), "{file} has no {label}");
             }
             assert!(heading_gloss(label).is_some(), "{label}");
         }
+        // Matins also labels its summer lesson "Short Lesson", so Compline's gloss attaches only
+        // through chapter_heading_gloss(), not the general heading_gloss() lookup.
+        assert!(heading_gloss("Short Lesson").is_none());
+        assert_eq!(chapter_heading_gloss("Short Lesson").title, SHORT_LESSON_GLOSS.title);
+        assert_eq!(chapter_heading_gloss("Chapter").title, CHAPTER_GLOSS.title);
     }
 
     #[test]
@@ -795,6 +813,8 @@ mod tests {
         assert_eq!(vespers_note_gloss("II Vespers of preceding").map(|g| g.title), Some("Second Vespers"));
         assert!(vespers_note_gloss("").is_none());
 
+        assert_eq!(season_gloss("First Vespers").map(|g| g.title), Some("First Vespers"));
+        assert_eq!(season_gloss("Eve").map(|g| g.title), Some("Eve"));
         assert_eq!(season_gloss("Septuagesima").map(|g| g.title), Some("Septuagesima"));
         assert_eq!(season_gloss("Passiontide").map(|g| g.title), Some("Passiontide"));
         assert_eq!(season_gloss("Advent").map(|g| g.title), Some("Advent"));

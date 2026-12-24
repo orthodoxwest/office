@@ -204,9 +204,9 @@
     </script>
     {%- endif %}
     <nav class="hour-continuation" aria-label="Other hours for this day">
-      {% if previous_hour_link %}<a class="hour-continuation-link previous-hour" href="{{ previous_hour_link|url }}"><span class="continuation-label" aria-hidden="true">Previous hour</span><span aria-hidden="true"><span>&larr; </span>{{ previous_hour_name }}</span><span class="sr-only">Previous hour: {{ previous_hour_name }}</span></a>{% else %}<span></span>{% endif %}
+      {% if previous_hour_link %}<a class="hour-continuation-link previous-hour" href="{{ previous_hour_link|url }}"><span class="continuation-label" aria-hidden="true">Previous hour</span><span aria-hidden="true">&larr;&nbsp;{{ previous_hour_name }}</span><span class="sr-only">Previous hour: {{ previous_hour_name }}</span></a>{% else %}<span></span>{% endif %}
       <a class="day-hours-link" href="{{ day_link|url }}">All hours</a>
-      {% if next_hour_link %}<a class="hour-continuation-link next-hour" href="{{ next_hour_link|url }}">{% set next_label = "Tomorrow" if hour_name == "compline" else "Next hour" %}<span class="continuation-label" aria-hidden="true">{{ next_label }}</span><span aria-hidden="true">{{ next_hour_name }}<span> &rarr;</span></span><span class="sr-only">{{ next_label }}: {{ next_hour_name }}</span></a>{% else %}<span></span>{% endif %}
+      {% if next_hour_link %}<a class="hour-continuation-link next-hour" href="{{ next_hour_link|url }}">{% set next_label = "Tomorrow" if hour_name == "compline" else "Next hour" %}<span class="continuation-label" aria-hidden="true">{{ next_label }}</span><span aria-hidden="true">{{ next_hour_name }}&nbsp;&rarr;</span><span class="sr-only">{{ next_label }}: {{ next_hour_name }}</span></a>{% else %}<span></span>{% endif %}
     </nav>
   </div>
   <div class="hour-scroll-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progress through the prayer text">

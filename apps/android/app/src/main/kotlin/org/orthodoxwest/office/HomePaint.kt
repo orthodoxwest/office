@@ -412,8 +412,9 @@ fun DrawScope.skyLining(arch: Arch, leaf: Leaf, catch: Float, hairline: Color, f
 /**
  * An action set as home's invitation, not a filled slab (the web's `.reminder-subscribe`): the
  * tablet's thin wash inside the lining's rule with a finer one 4dp inside it, its words in the
- * lining, lifted by night. Reminders' "Turn on reminders". Not `enabled`, it is a plain statement
- * in the same tablet ("Reminders are on"), its words changing in place by a cross-fade.
+ * titulus by day (as home's "Pray") and the lifted lining by night. Reminders' "Turn on reminders".
+ * Not `enabled`, it is a plain statement in the same tablet ("Reminders are on"), its words
+ * changing in place by a cross-fade.
  */
 @androidx.compose.runtime.Composable
 fun TabletButton(label: String, modifier: androidx.compose.ui.Modifier, enabled: Boolean = true, onClick: () -> Unit) {
@@ -431,7 +432,7 @@ fun TabletButton(label: String, modifier: androidx.compose.ui.Modifier, enabled:
         contentAlignment = androidx.compose.ui.Alignment.Center,
     ) {
         androidx.compose.animation.Crossfade(label, animationSpec = Tempo.change.spec(), label = "tablet") { words ->
-            androidx.compose.material3.Text(words, style = Type.body.copy(fontSize = 17.92.sp, lineHeight = 24.sp, letterSpacing = 0.21.sp, color = if (p.dark) home.liningLifted else p.lining))
+            androidx.compose.material3.Text(words, style = Type.body.copy(fontSize = 17.92.sp, lineHeight = 24.sp, letterSpacing = 0.21.sp, color = if (p.dark) home.liningLifted else p.titulus))
         }
     }
 }

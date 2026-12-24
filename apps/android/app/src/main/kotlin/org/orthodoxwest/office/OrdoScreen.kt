@@ -1,5 +1,6 @@
 package org.orthodoxwest.office
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -13,6 +14,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
@@ -91,6 +93,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
@@ -147,6 +150,7 @@ fun OrdoScreen(
     var allDetails by rememberSaveable(year, monthNumber) { mutableStateOf(false) }
     // The phone's rank key, folded until asked for.
     var rankKey by rememberSaveable { mutableStateOf(false) }
+    BackHandler(enabled = LocalPageFront.current && !wide && rankKey) { rankKey = false }
     // "Show office details" fades the month out, changes every day at once and fades it back in,
     // rather than thirty days unfolding together. A press while it turns is let go. The system's
     // animator scale times the fades, so with animations off the days simply change.
@@ -350,7 +354,7 @@ private fun OrdoHeader(
     // Previous and next year keep the page's kind: a month's, or the frontispiece.
     val sameView = { y: Int -> if (month == null) onYear(y) else onMonth(y, month) }
     val title: @Composable () -> Unit = {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(horizontalAlignment = if (wide) Alignment.Start else Alignment.CenterHorizontally) {
             Headpiece()
             GlossMark(ORDO_GLOSSES.ordo, "$year Ordo", Modifier.padding(top = 2.dp), isHeading = true, reaches = false) {
                 Text(
@@ -395,36 +399,51 @@ private fun OrdoHeader(
     // The month strip: the shown month in the titulus under a gilt point (the web's
     // `.month-jump a[aria-current]`), clear of the year's course below; and under each
     // month the year's course (`CourseBand`), with today's lozenge hung beneath at today's place.
-    // A phone sets the months six to a line; at the reader's largest font sizes, four, so that
-    // each name keeps its line and the courses under them stay level.
-    val perLine = if (wide) 12 else if (LocalDensity.current.fontScale > 1.6f) 4 else 6
+    // The strip steps down from 12 -> 6 -> 4 -> 3 (6 -> 4 -> 3 on a phone) based on the widest
+    // scaled month label so no name ever clips at large font sizes on narrow or wide screens.
+    val monthStyle = Type.label(12.48f, 0.06f)
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val minCell = remember(density) {
+        with(density) {
+            Month.entries.maxOf { m ->
+                measurer.measure(m.getDisplayName(JavaTextStyle.SHORT, Locale.US).uppercase(), monthStyle).size.width
+            }.toDp() + 12.dp
+        }
+    }
     val strip: @Composable () -> Unit = {
-        Month.entries.chunked(perLine).forEach { row ->
-            Row(Modifier.fillMaxWidth()) {
-                row.forEach { m ->
-                    val current = m.value == month
-                    val todays = today.year == year && today.monthValue == m.value
-                    Column(Modifier.weight(1f)) {
-                        Box(
-                            Modifier.fillMaxWidth().heightIn(min = 44.dp)
-                                .tap(label = m.getDisplayName(JavaTextStyle.FULL, Locale.US), selected = current) { onMonth(year, m.value) },
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            // Centred 6.5dp below the cell's top, as on the web and iOS.
-                            if (current) GiltPoint(Modifier.align(Alignment.TopCenter).padding(top = 4.dp))
-                            Text(
-                                m.getDisplayName(JavaTextStyle.SHORT, Locale.US).uppercase(),
-                                style = Type.label(12.48f, 0.06f).copy(color = if (current) p.titulus else p.muted),
-                                softWrap = false,
-                                maxLines = 1,
-                            )
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val candidates = if (wide) listOf(12, 6, 4, 3) else listOf(6, 4, 3)
+            val perLine = candidates.firstOrNull { count -> minCell * count <= maxWidth } ?: 3
+            Column(Modifier.fillMaxWidth()) {
+                Month.entries.chunked(perLine).forEach { row ->
+                    Row(Modifier.fillMaxWidth()) {
+                        row.forEach { m ->
+                            val current = m.value == month
+                            val todays = today.year == year && today.monthValue == m.value
+                            Column(Modifier.weight(1f)) {
+                                Box(
+                                    Modifier.fillMaxWidth().heightIn(min = 44.dp)
+                                        .tap(label = m.getDisplayName(JavaTextStyle.FULL, Locale.US), selected = current) { onMonth(year, m.value) },
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    // Centred 6.5dp below the cell's top, as on the web and iOS.
+                                    if (current) GiltPoint(Modifier.align(Alignment.TopCenter).padding(top = 4.dp))
+                                    Text(
+                                        m.getDisplayName(JavaTextStyle.SHORT, Locale.US).uppercase(),
+                                        style = monthStyle.copy(color = if (current) p.titulus else p.muted),
+                                        softWrap = false,
+                                        maxLines = 1,
+                                    )
+                                }
+                                CourseBand(
+                                    course?.getOrNull(m.value - 1),
+                                    if (todays) today.dayOfMonth else null,
+                                    selectedColor = selectedColor,
+                                    rareColors = rareColors,
+                                ) { (laid() * 12f - (m.value - 1)).coerceIn(0f, 1f) }
+                            }
                         }
-                        CourseBand(
-                            course?.getOrNull(m.value - 1),
-                            if (todays) today.dayOfMonth else null,
-                            selectedColor = selectedColor,
-                            rareColors = rareColors,
-                        ) { (laid() * 12f - (m.value - 1)).coerceIn(0f, 1f) }
                     }
                 }
             }
@@ -517,8 +536,8 @@ private object CourseLay {
     var done = false
 }
 
-/** The first day's item in a month's list: after the chrome, header, search, tools, rank key and month heading (and a wide screen's column headings). */
-private const val FIRST_DAY_ITEM = 6
+/** The first day's item in a month's list: after the chrome, header, tools, rank key and month heading (and a wide screen's column headings). */
+private const val FIRST_DAY_ITEM = 5
 
 /**
  * A year's frontispiece, as the web's /calendar/{year}: the title page, the month strip with the
@@ -1305,7 +1324,7 @@ private fun FeastName(d: OrdoDayView, style: TextStyle, modifier: Modifier, onFe
             append(d.feast)
         },
         mod,
-        style = style.copy(color = rankInk(d.rank, p)),
+        style = style.copy(color = rankInk(d.rank, p), fontFeatureSettings = "onum"),
         inlineContent = if (first) FirstClassCross else emptyMap(),
         onTextLayout = { layout = it },
     )

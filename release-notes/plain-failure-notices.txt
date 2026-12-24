@@ -1,1 +1,0 @@
-When a page cannot be put together, the app now says so in plain words, with a way back to today and a way to report the problem.

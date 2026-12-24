@@ -2192,7 +2192,7 @@ test("error pages display hostile input as text", async ({ page }) => {
   );
   await expect(page.locator(".not-found img")).toHaveCount(0);
   expect(await page.evaluate(() => window.unsafeMarkup)).toBeUndefined();
-  await expect(page.locator(".not-found-home a")).toHaveAttribute("href", "/");
+  await expect(page.locator(".not-found-home a")).toHaveAttribute("href", /^\/\?date=\d{4}-\d{2}-\d{2}$/);
 });
 
 test("escaped page links retain navigation and report query values", async ({ page }) => {
@@ -2235,15 +2235,25 @@ test("an hour lets the screen sleep once its end has been left in sight", async 
   // Mid-hour, five minutes' stillness keeps it.
   await page.clock.runFor(5 * 60_000);
   expect(await held()).toBe(1);
+  const scroll = (where) => page.evaluate((where) => new Promise((resolve) => {
+    const before = window.scrollY;
+    window.addEventListener("scroll", () => resolve(), { once: true });
+    if (where === "half") {
+      const cross = document.querySelector(".hour-end-mark").getBoundingClientRect();
+      window.scrollBy(0, cross.top - innerHeight + cross.height / 2);
+    } else if (where === "end") {
+      document.querySelector(".hour-end").scrollIntoView({ block: "center" });
+    } else {
+      window.scrollTo(0, 0);
+    }
+    if (window.scrollY === before) resolve();
+  }), where);
   // The cross only partly in view starts nothing.
-  await page.evaluate(() => {
-    const cross = document.querySelector(".hour-end-mark").getBoundingClientRect();
-    window.scrollBy(0, cross.top - innerHeight + cross.height / 2);
-  });
+  await scroll("half");
   await page.clock.runFor(4 * 60_000);
   expect(await held()).toBe(1);
   // Wholly in view, the last screen keeps the light for three minutes, then lets it go.
-  await page.evaluate(() => document.querySelector(".hour-end").scrollIntoView({ block: "center" }));
+  await scroll("end");
   await page.clock.runFor(150_000);
   expect(await held()).toBe(1);
   await page.clock.runFor(60_000);
@@ -2258,6 +2268,37 @@ test("an hour lets the screen sleep once its end has been left in sight", async 
   // So does the next scroll.
   await page.mouse.wheel(0, -200);
   await expect.poll(held).toBe(1);
+  // Scrolling back up away from the closing cross cancels the 3-minute end timer
+  // and reverts to the 10-minute idle timeout.
+  await scroll("top");
+  await page.clock.runFor(4 * 60_000);
+  expect(await held()).toBe(1);
+  // Ten minutes idle mid-hour releases the wake lock.
+  await page.clock.runFor(7 * 60_000);
+  expect(await held()).toBe(0);
+});
+
+test("a rejected wake lock does not re-request on every scroll", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__wakeRequests = 0;
+    Object.defineProperty(navigator, "wakeLock", {
+      configurable: true,
+      value: {
+        request: () => {
+          window.__wakeRequests++;
+          return Promise.reject(new DOMException("Not allowed", "NotAllowedError"));
+        },
+      },
+    });
+  });
+  await openDatedPage(page, "/compline/2026-12-23");
+  await expect.poll(() => page.evaluate(() => window.__wakeRequests)).toBe(1);
+  for (let i = 0; i < 5; i++) {
+    await page.evaluate((y) => window.scrollTo(0, y), (i + 1) * 120);
+  }
+  await page.mouse.click(20, 200);
+  await page.waitForTimeout(100);
+  expect(await page.evaluate(() => window.__wakeRequests)).toBe(1);
 });
 
 // Heading navigation reaches the prayers before and after the Office, whose

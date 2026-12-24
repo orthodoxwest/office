@@ -205,7 +205,10 @@ final class AppModel: ObservableObject {
     /// crown's play.
     @Published var path: [Entry] = [] {
         didSet {
-            if path.last?.id != oldValue.last?.id { overlay = .none }
+            if path.last?.id != oldValue.last?.id {
+                overlay = .none
+                headerFoot = nil
+            }
             if path.map(\.id) != oldValue.map(\.id) || path.map(\.page) != oldValue.map(\.page) { CrownPlayer.shared.cut() }
         }
     }
@@ -348,6 +351,7 @@ final class AppModel: ObservableObject {
     /// Opens `shown` if another overlay or none is open, and closes it if it is.
     func toggle(_ shown: Overlay) {
         overlay = overlay == shown ? .none : shown
+        if overlay == .none { headerFoot = nil }
     }
 
     /// Hangs the header's overlay from a header whose beam ends at `y` in the window.
@@ -358,12 +362,14 @@ final class AppModel: ObservableObject {
     /// Closes the header's overlay.
     func closeOverlay() {
         overlay = .none
+        headerFoot = nil
     }
 
     /// Opens `next` over the current page; a page of the same kind replaces it, as a link would.
     func open(_ next: Page) {
         // Also when `next` is the page shown, which leaves `path` as it is.
         overlay = .none
+        headerFoot = nil
         if next == page { return }
         if next.kind == page.kind {
             // Replaced in place, as a link is followed: the same visit, so no push; the page
@@ -425,6 +431,7 @@ final class AppModel: ObservableObject {
     /// Back from the visit `entry` to the page under it, as the edge swipe goes.
     func back(from entry: Int) {
         guard path.last?.id == entry else { return }
+        headerFoot = nil
         path.removeLast()
     }
 
@@ -433,6 +440,7 @@ final class AppModel: ObservableObject {
         step = nil
         // Also from home itself, where `path` stays empty.
         overlay = .none
+        headerFoot = nil
         root = today
         path = []
     }

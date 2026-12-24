@@ -227,7 +227,7 @@ struct OrdoScreen: View {
             return line + Text(i > 0 ? " · " : "") + Text(abbr).foregroundColor(ink)
                 + Text("\u{00A0}" + name.replacingOccurrences(of: " ", with: "\u{00A0}"))
         }
-        return key.type(Scale.small.sized(12, line: 17.4)).foregroundStyle(p.muted)
+        return key.type(Scale.small.sized(12, line: 17.4).textFigures()).foregroundStyle(p.muted)
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("Ranks: " + Self.rankNames.map(\.1).joined(separator: ", "))
@@ -288,6 +288,11 @@ struct OrdoScreen: View {
                     Spacer(minLength: 0)
                     if !wide { ranksToggle }
                 }
+            }
+            VStack(alignment: .leading, spacing: 0) {
+                legend.frame(minHeight: 44)
+                details
+                if !wide { ranksToggle }
             }
         }
         .frame(minHeight: 44)
@@ -441,9 +446,10 @@ private struct OrdoHeader: View {
     // The month strip: the shown month in the titulus under a gilt point (the web's
     // `.month-jump a[aria-current]`), clear of the year's course below; and under each
     // month the year's course (`CourseBand`), with today's lozenge hung beneath at today's place.
+    // A phone sets the months six to a line; at large Dynamic Type, four, so each name keeps its line.
     private var strip: some View {
         let t = model.today
-        let rows: [[Int]] = wide ? [Array(1...12)] : [Array(1...6), Array(7...12)]
+        let rows: [[Int]] = wide ? [Array(1...12)] : m.type > 1.5 ? [Array(1...4), Array(5...8), Array(9...12)] : [Array(1...6), Array(7...12)]
         return VStack(spacing: 0) {
             ForEach(rows, id: \.self) { row in
                 HStack(spacing: 0) {
@@ -454,6 +460,7 @@ private struct OrdoHeader: View {
                             Button { model.open(.ordo(year: year, month: mo, day: 0)) } label: {
                                 Text(monthShort(mo).uppercased()).type(.label(12.48, 0.06))
                                     .foregroundStyle(current ? p.titulus : p.muted)
+                                    .lineLimit(1)
                                     .frame(maxWidth: .infinity, minHeight: 44)
                                     .overlay(alignment: .top) {
                                         // Centred 6.5pt below the cell's top, as on the web and Android.
@@ -853,9 +860,12 @@ private struct DayRow: View {
                 Button(action: openDay) {
                     VStack(spacing: 0) {
                         Text("\(d.date.day)").type(TextStyle(size: 21.6, line: 23.76, lining: true)).foregroundStyle(isToday ? todayInk : p.accent)
+                            .lineLimit(1)
                         Text(d.weekday.uppercased()).type(TextStyle.label(12, 0.06).sized(12, line: 16.8)).foregroundStyle(p.muted)
+                            .lineLimit(1)
                     }
-                    .frame(width: m.px(59))
+                    // Widens with large Dynamic Type so the weekday keeps one line clear of the feast's name.
+                    .frame(width: max(m.px(59), 36 * m.type))
                 }
                 .buttonStyle(Holding(held: $held))
                 .accessibilityLabel(spoken)
@@ -1190,6 +1200,7 @@ private struct Digest: View {
             Text(name.uppercased()).type(TextStyle.label(12, 0.06).sized(12, line: 18)).foregroundStyle(p.accent).padding(.bottom, m.px(2.4))
                 .accessibilityLabel(name)
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityHeading(.h3)
             ForEach(notes, id: \.self) { note in
                 if let vg = vespersNoteGloss(note: note) {
                     // VoiceOver speaks the note itself ("I Vespers of All Saints"), not only the gloss's title.
@@ -1590,6 +1601,7 @@ struct GlossMark<Mark: View>: View {
     var reaches = true
     let mark: () -> Mark
     @Environment(\.palette) private var p
+    @Environment(\.readerActivity) private var readerActivity
     @State private var open = false
 
     init(gloss: GlossView, label: String, underlineColor: Color? = nil, reaches: Bool = true, @ViewBuilder mark: @escaping () -> Mark) {
@@ -1602,7 +1614,10 @@ struct GlossMark<Mark: View>: View {
 
     var body: some View {
         let ink = (underlineColor ?? p.muted).opacity(open ? 1 : 0.4)
-        Button { open.toggle() } label: {
+        Button {
+            readerActivity()
+            open.toggle()
+        } label: {
             mark()
                 .overlay(alignment: .bottom) {
                     if !gloss.quiet { Rectangle().fill(ink).frame(height: 1) }

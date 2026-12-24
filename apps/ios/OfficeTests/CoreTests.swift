@@ -632,6 +632,23 @@ final class ChromeLayoutTests: XCTestCase {
         }
     }
 
+    func testMenuStacksNavigationLinksBeforeRemindersShrinks() {
+        let model = AppModel()
+        model.path = []
+        model.open(.hour(CivilDate(year: 2026, month: 3, day: 15), "prime"))
+        func navBandHeight(_ size: DynamicTypeSize) -> CGFloat {
+            let m = Metrics(textSize: .standard, dynamicType: size)
+            let full = MenuPanel(prefsOnly: false).environmentObject(model).environment(\.metrics, m)
+            let prefs = MenuPanel(prefsOnly: true).environmentObject(model).environment(\.metrics, m)
+            return height(full, width: 390, offered: 2400) - height(prefs, width: 390, offered: 2400)
+        }
+        // Standard Dynamic Type keeps Ordo, Reminders and About on one 44pt row (+ hairline & padding).
+        XCTAssertLessThan(navBandHeight(.large), 80)
+        // At 165% and 200% Dynamic Type, EqualRow refuses to shrink "REMINDERS" and stacks into three rows.
+        XCTAssertGreaterThan(navBandHeight(.accessibility1), 120)
+        XCTAssertGreaterThan(navBandHeight(.accessibility3), 120)
+    }
+
     func testThePickersWeeksKeepADaysHeightAtAnySize() {
         // February 2026 fills four weeks and leaves two blank; August 2026 fills all six.
         for size in [DynamicTypeSize.large, .accessibility3] {
@@ -856,6 +873,107 @@ final class PlaceTests: XCTestCase {
         XCTAssertFalse(reading.endMarkShown)
         XCTAssertNil(reading.endSeen)
         XCTAssertTrue(reading.keepsAwake(at: reading.moved + 300))
+        // Moving contentTop fires onMove only when the offset changes, waking VoiceOver scrolls immediately.
+        var moves = 0
+        reading.onMove = { moves += 1 }
+        reading.contentTop = -101
+        XCTAssertEqual(moves, 0)
+        reading.contentTop = -102
+        XCTAssertEqual(moves, 1)
+    }
+
+    @MainActor
+    func testWakeHoldReferenceCountsOverlappingHours() {
+        var applied: [Bool] = []
+        let hold = WakeHold { applied.append($0) }
+        // Failure and preparing screens never register a holder, so the screen stays allowed to sleep.
+        XCTAssertFalse(hold.isAwake)
+        XCTAssertEqual(applied, [])
+
+        let first = UUID()
+        let second = UUID()
+        hold.setAwake(first, true)
+        XCTAssertTrue(hold.isAwake)
+        XCTAssertEqual(applied, [true])
+        // Repeated activity on an already-awake hour does not toggle again.
+        hold.setAwake(first, true)
+        XCTAssertEqual(applied, [true])
+
+        // An overlapping transition to a second hour keeps the screen awake when the first disappears.
+        hold.setAwake(second, true)
+        XCTAssertTrue(hold.isAwake)
+        XCTAssertEqual(applied, [true])
+        hold.setAwake(first, false)
+        XCTAssertTrue(hold.isAwake)
+        XCTAssertEqual(applied, [true])
+
+        // Timeout releases the hold; a contentTop move fires onMove and restores wake immediately.
+        hold.setAwake(second, false)
+        XCTAssertFalse(hold.isAwake)
+        XCTAssertEqual(applied, [true, false])
+        let reading = Reading()
+        reading.onMove = { MainActor.assumeIsolated { hold.setAwake(second, true) } }
+        reading.contentTop = -24
+        XCTAssertTrue(hold.isAwake)
+        XCTAssertEqual(applied, [true, false, true])
+
+        // Disappearing clears the final hold; releasing an unknown ID is a no-op.
+        hold.setAwake(second, false)
+        XCTAssertFalse(hold.isAwake)
+        XCTAssertEqual(applied, [true, false, true, false])
+        hold.setAwake(UUID(), false)
+        XCTAssertEqual(applied, [true, false, true, false])
+    }
+
+    func testHomeScrollTracksSettleAndMidOpenCancelWithoutClobberingUserDrag() {
+        let scroll = HomeScroll()
+        // Opening from top follows UIScrollView even after animation completion or Reduce Motion.
+        scroll.y = 0
+        scroll.beginOpen()
+        scroll.y = 85
+        // Mid-open cancel still returns to homeTop.
+        XCTAssertTrue(scroll.raised)
+        scroll.y = 210
+        XCTAssertTrue(scroll.raised)
+        // A manual user drag stops tracking so folding leaves the page where the reader moved it.
+        scroll.readerDragged()
+        scroll.y = 140
+        XCTAssertFalse(scroll.raised)
+        scroll.endOpen()
+        XCTAssertFalse(scroll.raised)
+        // Opening from a scrolled position never pulls back to the top.
+        scroll.y = 90
+        scroll.beginOpen()
+        scroll.y = 240
+        XCTAssertFalse(scroll.raised)
+    }
+
+    func testHeaderFootClearsOnOverlayCloseAndNavigation() {
+        let model = AppModel()
+        model.path = []
+        model.hang(from: 56)
+        XCTAssertEqual(model.headerFoot, 56)
+        model.closeOverlay()
+        XCTAssertNil(model.headerFoot)
+
+        model.hang(from: 56)
+        model.open(.hour(day, "lauds"))
+        XCTAssertNil(model.headerFoot)
+
+        let entry = model.path[0].id
+        model.hang(from: 56)
+        model.back(from: entry)
+        XCTAssertNil(model.headerFoot)
+
+        model.open(.hour(day, "vespers"))
+        model.hang(from: 56)
+        model.goHome()
+        XCTAssertNil(model.headerFoot)
+
+        model.toggle(.menu)
+        model.hang(from: 56)
+        model.toggle(.menu)
+        XCTAssertNil(model.headerFoot)
     }
 
     /// The cross under the last Amen takes its gold by the core's rule: once the hour is marked

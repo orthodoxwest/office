@@ -243,6 +243,8 @@ struct SiteHeader: View {
                         // A word space follows the mark's margin on a wide screen; the phone's brand is a
                         // flex box, whose words drop the space they begin with.
                         Text(wide ? " DAILY OFFICE" : "DAILY OFFICE").type(Scale.brand).foregroundStyle(p.text)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                     .padding(.vertical, m.px(10))
                 }
@@ -258,6 +260,7 @@ struct SiteHeader: View {
                     } label: {
                         HStack(spacing: 0) {
                             Text("MENU").type(Scale.menu).foregroundStyle(p.accent)
+                                .lineLimit(1).fixedSize()
                             Caret(open: model.overlay == .menu, color: p.accent)
                         }
                         .padding(.leading, m.px(12.8))
@@ -265,13 +268,16 @@ struct SiteHeader: View {
                         .frame(minHeight: 44)
                     }
                     .buttonStyle(Quiet())
+                    .layoutPriority(1)
                     .accessibilityLabel("Menu")
                     .accessibilityValue(model.overlay == .menu ? "Expanded" : "Collapsed")
                 }
             }
             .padding(.horizontal, m.px(gutter))
             .padding(.top, m.px(6.4))
-            .padding(.bottom, m.px(5.6))
+            // On a phone the beam is laid in the header's 5.6pt foot, as the web paints it inside
+            // the padding, so the header is the web's 56pt whole and the beam's top stands at 52.
+            .padding(.bottom, m.px(wide ? 5.6 : 0.6))
             .frame(minHeight: 44)
             // The web's nav shell: held to 68rem, so the whole list fits on one line.
             .frame(maxWidth: wide ? m.px(1088) : .infinity)
@@ -364,10 +370,11 @@ struct MenuPanel: View {
         return VStack(spacing: 0) {
             if !prefsOnly {
                 // Ordo, Reminders and About share one three-up row; where the reader's type is too
-                // large for it, each takes a row of its own rather than shrinking back.
+                // large for three equal columns without shrinking "REMINDERS", each takes a row of
+                // its own instead.
                 ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 0) { links(nav, style) }
-                    VStack(spacing: 0) { links(nav, style) }
+                    EqualRow(pad: m.px(8)) { links(nav, style, shrink: false) }
+                    VStack(spacing: 0) { links(nav, style, shrink: true) }
                 }
                 Hairline(color: p.border).padding(.top, m.px(6.4)).padding(.bottom, m.px(6.4))
             }
@@ -491,18 +498,19 @@ struct MenuPanel: View {
     }
 
     /// The Ordo, Reminders and About.
-    @ViewBuilder private func links(_ nav: SiteNav, _ style: TextStyle) -> some View {
-        link("ORDO", nav.ordoCurrent, style, action: nav.onOrdo)
+    @ViewBuilder private func links(_ nav: SiteNav, _ style: TextStyle, shrink: Bool) -> some View {
+        link("ORDO", nav.ordoCurrent, style, shrink: shrink, action: nav.onOrdo)
         // Habit setup and the page for newcomers, not hours: quieter than the Ordo, as on the web.
-        link("REMINDERS", nav.remindersCurrent, .label(11.52, 0.04), action: nav.onReminders)
-        link(aboutPage.menu.uppercased(), nav.aboutCurrent, .label(11.52, 0.04), action: nav.onAbout)
+        link("REMINDERS", nav.remindersCurrent, .label(11.52, 0.04), shrink: shrink, action: nav.onReminders)
+        link(aboutPage.menu.uppercased(), nav.aboutCurrent, .label(11.52, 0.04), shrink: shrink, action: nav.onAbout)
     }
 
     /// A link of the site's navigation: muted, the current page in ink over the lining's terracotta.
-    private func link(_ label: String, _ current: Bool, _ style: TextStyle, action: @escaping () -> Void) -> some View {
+    private func link(_ label: String, _ current: Bool, _ style: TextStyle, shrink: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(label).type(style).foregroundStyle(current ? p.text : p.muted)
-                .lineLimit(1).minimumScaleFactor(0.5)
+                .lineLimit(1)
+                .minimumScaleFactor(shrink ? 0.5 : 1)
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .overlay(alignment: .bottom) {
                     if current { Rectangle().fill(p.lining).frame(height: 1.5) }
@@ -548,6 +556,34 @@ struct MenuPanel: View {
         .buttonStyle(Lit())
         .accessibilityLabel(spoken ?? label.capitalized)
         .accessibilityAddTraits(current ? .isSelected : [])
+    }
+}
+
+/// Equal-width cells on one row whose ideal width is `count * (maxCellWidth + pad)`, so
+/// `ViewThatFits(in: .horizontal)` stacks the row as soon as any cell would crowd or shrink.
+private struct EqualRow: Layout {
+    var pad: CGFloat = 0
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard !subviews.isEmpty else { return .zero }
+        if let width = proposal.width, width.isFinite {
+            let cell = width / CGFloat(subviews.count)
+            let height = subviews.map { $0.sizeThatFits(ProposedViewSize(width: cell, height: nil)).height }.max() ?? 0
+            return CGSize(width: width, height: height)
+        }
+        let sizes = subviews.map { $0.sizeThatFits(.unspecified) }
+        let widest = (sizes.map(\.width).max() ?? 0) + pad
+        let tallest = sizes.map(\.height).max() ?? 0
+        return CGSize(width: widest * CGFloat(subviews.count), height: tallest)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        guard !subviews.isEmpty else { return }
+        let cell = bounds.width / CGFloat(subviews.count)
+        let sub = ProposedViewSize(width: cell, height: bounds.height)
+        for (i, view) in subviews.enumerated() {
+            view.place(at: CGPoint(x: bounds.minX + CGFloat(i) * cell, y: bounds.minY), proposal: sub)
+        }
     }
 }
 
@@ -626,10 +662,20 @@ private struct RevealKey: EnvironmentKey {
     static let defaultValue = Reveal(scroll: { _ in }, now: { _ in })
 }
 
+private struct ReaderActivityKey: EnvironmentKey {
+    static let defaultValue: () -> Void = {}
+}
+
 extension EnvironmentValues {
     var reveal: Reveal {
         get { self[RevealKey.self] }
         set { self[RevealKey.self] = newValue }
+    }
+
+    /// Called when the reader interacts with an hour (disclosures, glosses) so its idle clock resets.
+    var readerActivity: () -> Void {
+        get { self[ReaderActivityKey.self] }
+        set { self[ReaderActivityKey.self] = newValue }
     }
 }
 
@@ -692,13 +738,41 @@ struct Disclosure: View {
         let ink = open ? p.accent : (restingInk ?? p.muted)
         let cased = { (s: String) in upper ? s.uppercased() : s }
         Button(action: toggle) {
-            HStack(spacing: 0) {
-                (Text(cased(label)) + Text(value.map { " " + cased($0) } ?? "").foregroundColor(p.text))
-                    .type(style)
-                    .foregroundStyle(ink)
-                    // Home's and an hour's small-caps disclosures keep one line.
-                    .fixedSize(horizontal: !upper, vertical: false)
-                Caret(open: open, color: ink)
+            Group {
+                if let value {
+                    // One line where label and value fit together; at large Dynamic Type, break
+                    // cleanly between them with the caret beside the value (as Android's Disclosure).
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 0) {
+                            (Text(cased(label)) + Text(" " + cased(value)).foregroundColor(p.text))
+                                .type(style)
+                                .foregroundStyle(ink)
+                                .fixedSize(horizontal: true, vertical: false)
+                            Caret(open: open, color: ink)
+                        }
+                        VStack(spacing: 0) {
+                            Text(cased(label))
+                                .type(style)
+                                .foregroundStyle(ink)
+                                .multilineTextAlignment(.center)
+                            HStack(spacing: 0) {
+                                Text(cased(value))
+                                    .type(style)
+                                    .foregroundStyle(p.text)
+                                    .multilineTextAlignment(.center)
+                                Caret(open: open, color: ink)
+                            }
+                        }
+                    }
+                } else {
+                    HStack(spacing: 0) {
+                        Text(cased(label))
+                            .type(style)
+                            .foregroundStyle(ink)
+                            .multilineTextAlignment(.center)
+                        Caret(open: open, color: ink)
+                    }
+                }
             }
             .padding(.horizontal, m.px(8))
             .frame(minHeight: 44)
@@ -1031,6 +1105,7 @@ struct FormChooser: View {
                 .padding(.bottom, m.px(10.4))
                 .accessibilityLabel("How are you praying?")
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityHeading(.h2)
             Hairline(color: p.border)
             ForEach(Array(prayerForms.enumerated()), id: \.offset) { i, f in
                 let on = f.value == form
@@ -1239,6 +1314,7 @@ struct Failure: View {
         VStack(spacing: 0) {
             Text(title).type(Scale.dayName).foregroundStyle(p.text).multilineTextAlignment(.center)
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityHeading(.h1)
             if !message.isEmpty {
                 Text(message).type(Scale.body).foregroundStyle(p.muted).multilineTextAlignment(.center)
                     .padding(.top, m.px(8))

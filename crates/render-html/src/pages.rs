@@ -13,7 +13,7 @@ use crate::usage::UsageData;
 use crate::view::{
     AboutData, CalendarData, ErrorData, FeastPageData, FindData, HomeData, HourData, NotFoundData, PrivacyData, RemindersData,
 };
-use presentation::{season_label, title_case};
+use presentation::title_case;
 
 const TEMPLATES: [(&str, &str); 13] = [
     ("layout.html", include_str!("../templates/layout.html")),
@@ -96,7 +96,6 @@ impl Pages {
         // A JSON string literal that stays inside its <script> (the home's WebSite data).
         env.add_filter("script_string", |s: String| Value::from_safe_string(script_string(&s)));
         env.add_filter("titlecase", |s: String| title_case(&s));
-        env.add_filter("season_label", |s: String| season_label(&s));
         // A feast's antiphon, versicle or collect, set as the hours set it (℣/℟, the mediant).
         env.add_filter("feast_text", |s: String| Value::from_safe_string(render_liturgical_block(&s)));
         // A feast's collect, flowing as the hours set it.

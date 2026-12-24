@@ -272,7 +272,10 @@ async fn entry(server: Arc<Server>, route: Route, req: Request) -> Response<Body
     let (parts, body) = resp.into_parts();
     let bytes = match axum::body::to_bytes(body, usize::MAX).await {
         Ok(bytes) => bytes,
-        Err(e) => return http::http_error(&format!("reading page: {e}"), StatusCode::INTERNAL_SERVER_ERROR),
+        Err(e) => {
+            eprintln!("reading page: {e}");
+            return http::http_error(presentation::FAILED_MESSAGE, StatusCode::INTERNAL_SERVER_ERROR);
+        }
     };
     let content = etag::content(&bytes);
     let tag = etag::tag(&context, &content);

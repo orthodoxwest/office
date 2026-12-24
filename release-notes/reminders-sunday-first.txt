@@ -1,1 +1,0 @@
-The days in Reminders now begin with Sunday, and times read as "7 AM" and "6:45 AM".

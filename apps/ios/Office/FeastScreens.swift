@@ -91,7 +91,7 @@ struct FindScreen: View {
                     Button { model.open(.ordo(year: Int(today.year), month: Int(today.month), day: Int(today.day))) } label: {
                         (Text(view.hint + " ") + Text(w.browseOrdo).foregroundColor(p.accent).underline(color: p.goldLine) + Text("."))
                             .type(Scale.small.sized(15.2, line: 22)).foregroundStyle(p.muted).multilineTextAlignment(.leading)
-                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                     }
                     .buttonStyle(Quiet())
                     .accessibilityHint("Opens the ordo")
@@ -335,7 +335,8 @@ struct FeastScreen: View {
         // A hymn's stanzas stand in a column as wide as its longest line, centred, as the hours
         // set them (the web's `.feast-hymn .hymn-verses`).
         let opened = openHymnsOf == view.id ? openHymns : []
-        let columns = hymnColumns(view.texts.map { SectionView(label: "", collapsible: false, bare: false, blocks: $0.blocks) }, p, o, set.scaled(m))
+        let scaled = set.scaled(m)
+        let columns = hymnColumns(view.texts.map { SectionView(label: "", collapsible: false, bare: false, blocks: $0.blocks) }, p, o, scaled)
         return VStack(alignment: .leading, spacing: 0) {
             SectionHeading(text: w.textsHeading, seed: 71, gloss: feastGlossesShared.proper).padding(.bottom, m.px(4.8))
             Text(view.textsSource).type(TextStyle(size: 14.4, line: 21, italic: true)).foregroundStyle(p.muted).padding(.top, m.px(6.4))
@@ -364,13 +365,14 @@ struct FeastScreen: View {
                     }
                     .buttonStyle(Quiet())
                     .accessibilityAddTraits(.isHeader)
+                    .accessibilityHeading(.h3)
                     .accessibilityValue(expanded ? "Expanded" : "Collapsed")
                     .padding(.top, m.px(n == 0 ? 17.6 : 12.8))
                     if expanded {
                         VStack(alignment: .leading, spacing: 0) {
                             ForEach(Array(t.blocks.enumerated()), id: \.offset) { i, b in
                                 BlockRow(block: b, column: columns[BlockAt(section: n, block: i)])
-                                    .padding(.top, i == 0 ? m.space(.bind) : m.space(b.space))
+                                    .padding(.top, i == 0 ? scaled.space(.bind) : scaled.space(b.space))
                             }
                         }
                         .transition(.unfold)
@@ -380,7 +382,7 @@ struct FeastScreen: View {
                         .padding(.top, m.px(n == 0 ? 20.8 : 16)).padding(.bottom, m.px(2.4))
                     // Each text keeps the hour's rhythm between its blocks, a source's blank lines included.
                     ForEach(Array(blocks(t, first: n == 0).enumerated()), id: \.offset) { i, b in
-                        BlockRow(block: b, column: columns[BlockAt(section: n, block: i)]).padding(.top, i == 0 ? 0 : m.space(b.space))
+                        BlockRow(block: b, column: columns[BlockAt(section: n, block: i)]).padding(.top, i == 0 ? 0 : scaled.space(b.space))
                     }
                     // A black day's initial is left ungilt, in the muted ink, as a bare hour's (the
                     // web's `--cap-ink` under `.feast-head.day-color-black`).
@@ -572,6 +574,7 @@ private struct StandingBox: View {
                         .multilineTextAlignment(.center)
                 }
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityHeading(.h3)
                 if let all = view.keptByAll {
                     Button { model.open(.feast(all.id)) } label: {
                         (Text(w.everyoneKeeps + " ") + Text(all.name).foregroundColor(p.accent) + Text(" " + view.keptByAllNote))

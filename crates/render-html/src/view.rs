@@ -922,6 +922,8 @@ pub struct ErrorData {
     pub message: String,
     /// The way back's words; empty for "Return to the Daily Office".
     pub home_label: String,
+    /// Link to report a problem on 5xx notices; empty on 4xx and offline notices.
+    pub report_url: String,
 }
 
 /// A feast's keeping in one year, as a row leading to that day.

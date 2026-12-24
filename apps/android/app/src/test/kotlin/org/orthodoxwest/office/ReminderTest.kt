@@ -300,4 +300,20 @@ class ReminderTest {
         assertEquals(LocalTime.of(13, 3), today["sext"])
         assertEquals(LocalTime.of(21, 33), today["compline"])
     }
+
+    @Test
+    fun remindersDaysOrderIsSundayFirst() {
+        assertEquals(
+            listOf(
+                DayOfWeek.SUNDAY,
+                DayOfWeek.MONDAY,
+                DayOfWeek.TUESDAY,
+                DayOfWeek.WEDNESDAY,
+                DayOfWeek.THURSDAY,
+                DayOfWeek.FRIDAY,
+                DayOfWeek.SATURDAY,
+            ),
+            WEEK,
+        )
+    }
 }

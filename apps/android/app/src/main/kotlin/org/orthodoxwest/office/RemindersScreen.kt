@@ -30,6 +30,8 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
@@ -42,6 +44,7 @@ import androidx.compose.material3.TimeInput
 import androidx.compose.material3.TimeInputDefaults
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TimePickerDefaults
+import androidx.compose.material3.TimePickerLayoutType
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -78,6 +81,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import java.time.Duration
@@ -102,7 +106,7 @@ import org.orthodoxwest.office.core.sunUnavailableNote
 data class ReminderStatus(val notificationsAllowed: Boolean, val exactAllowed: Boolean, val locationAllowed: Boolean = true)
 
 /** Sunday first, as the web's Days row and every calendar in the app. */
-private val WEEK = listOf(DayOfWeek.SUNDAY) + DayOfWeek.entries.filter { it != DayOfWeek.SUNDAY }
+internal val WEEK = listOf(DayOfWeek.SUNDAY) + DayOfWeek.entries.filter { it != DayOfWeek.SUNDAY }
 
 /**
  * The reminders page, set as the web's: the hours with their times, the days, how long before;
@@ -126,7 +130,11 @@ fun RemindersScreen(
     val p = LocalPalette.current
     val haptics = LocalHapticFeedback.current
     val context = LocalContext.current
-    val is24 = remember { DateFormat.is24HourFormat(context) }
+    var is24 by remember { mutableStateOf(DateFormat.is24HourFormat(context)) }
+    LifecycleResumeEffect(context) {
+        is24 = DateFormat.is24HourFormat(context)
+        onPauseOrDispose {}
+    }
     val clock = remember(is24) { DateTimeFormatter.ofPattern(if (is24) "HH:mm" else "h:mm a", Locale.getDefault()) }
     var editing by remember { mutableStateOf<HourReminder?>(null) }
     val body = Type.body.copy(color = p.text)
@@ -214,14 +222,20 @@ fun RemindersScreen(
                                 .padding(top = 8.dp, bottom = 8.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
-                            Text(
-                                d.getDisplayName(JavaTextStyle.SHORT, Locale.US),
+                            Box(
                                 Modifier.fillMaxWidth().drawBehind {
                                     val w = 1.dp.toPx()
                                     drawLine(p.goldLine.copy(alpha = p.goldLine.alpha * rule), Offset(0f, size.height - w / 2), Offset(size.width, size.height - w / 2), w)
-                                }.padding(bottom = 3.dp),
-                                style = body.copy(fontSize = 15.2.sp, lineHeight = 20.sp, color = ink, textAlign = TextAlign.Center),
-                            )
+                                }.padding(start = 2.dp, end = 2.dp, bottom = 3.dp),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                BasicText(
+                                    d.getDisplayName(JavaTextStyle.SHORT, Locale.US),
+                                    style = body.copy(fontSize = 15.2.sp, lineHeight = 20.sp, color = ink, textAlign = TextAlign.Center),
+                                    maxLines = 1,
+                                    autoSize = TextAutoSize.StepBased(minFontSize = 7.sp, maxFontSize = 15.2.sp),
+                                )
+                            }
                             Spacer(Modifier.height(6.dp))
                             Tick(on)
                         }
@@ -255,11 +269,18 @@ fun RemindersScreen(
                 }
             }
             RuleLines(settings, sun, clock, status, today, Modifier.padding(top = 18.dp))
-            // The web's "Your calendar link": a titulus over the tablet, no rule between.
+            // Its titulus is ruled flush left as the groups above it are; only the actions under it are centred.
+            val phoneRule = p.lining.copy(alpha = 0.6f)
             Text(
                 "On this phone",
-                Modifier.fillMaxWidth().padding(top = 32.dp).semantics { heading() },
-                style = Type.label(13.12f, 0.12f).copy(color = p.titulus, fontFeatureSettings = ALL_SMALL_CAPS, textAlign = TextAlign.Center),
+                Modifier.fillMaxWidth().padding(top = 32.dp)
+                    .drawBehind {
+                        val w = 1.dp.toPx()
+                        drawLine(phoneRule, Offset(0f, size.height - w / 2), Offset(size.width, size.height - w / 2), w)
+                    }
+                    .padding(bottom = 5.dp)
+                    .semantics { heading() },
+                style = Type.sectionTitulus.copy(color = p.titulus),
             )
             // The tablet stays where it is: its words change in place to "Reminders are on", and the
             // way to turn them off unfolds beneath it as a worded link, not a boxed button.
@@ -319,7 +340,7 @@ private fun HourRow(
         onChange(settings.withHour(h.copy(chosen = true)))
     }
     val name by animateColorAsState(if (h.chosen) p.text else p.muted, tickSpec(h.chosen), label = "hour ink")
-    val figures by animateColorAsState(if (h.chosen) p.accent else p.muted.copy(alpha = 0.55f), tickSpec(h.chosen), label = "time ink")
+    val figures by animateColorAsState(if (h.chosen) p.accent else p.muted, tickSpec(h.chosen), label = "time ink")
     val chosen by animateFloatAsState(if (h.chosen) 1f else 0f, tickSpec(h.chosen), label = "time rule")
     Row(Modifier.fillMaxWidth().heightIn(min = 46.dp), verticalAlignment = Alignment.CenterVertically) {
         Row(
@@ -522,13 +543,13 @@ private fun Times(
     }
 }
 
-/** An hour's time as the sun sets it today: plain, with what marks it beneath; faint when not chosen. */
+/** An hour's time as the sun sets it today: plain, with what marks it beneath; muted when not chosen. */
 @Composable
 private fun SunTime(label: String, h: HourReminder, chosen: Boolean) {
     val p = LocalPalette.current
     val time = Type.body.copy(fontFeatureSettings = "lnum")
     if (!chosen) {
-        Text(label, Modifier.padding(horizontal = 11.dp), style = time.copy(color = p.muted.copy(alpha = 0.6f)))
+        Text(label, Modifier.padding(horizontal = 11.dp), style = time.copy(color = p.muted))
         return
     }
     val mark = SUN_MARKS[h.hour].orEmpty()
@@ -617,7 +638,7 @@ private fun Group(name: String, modifier: Modifier = Modifier, content: @Composa
                 }
                 .padding(bottom = 5.dp)
                 .semantics { heading(); traversalIndex = -1f },
-            style = Type.label(13.12f, 0.12f).copy(color = p.titulus, fontFeatureSettings = ALL_SMALL_CAPS),
+            style = Type.sectionTitulus.copy(color = p.titulus),
         )
         content()
     }
@@ -711,6 +732,13 @@ private fun TimeDialog(hour: HourReminder, is24: Boolean, onDismiss: () -> Unit,
             unfocusedContainerColor = p.bg,
             focusedTextColor = p.text,
             unfocusedTextColor = p.muted,
+            focusedBorderColor = p.accent,
+            unfocusedBorderColor = p.border,
+            cursorColor = p.accent,
+            errorBorderColor = p.rubric,
+            errorTextColor = p.rubric,
+            errorContainerColor = p.bg,
+            errorCursorColor = p.rubric,
         ),
     )
     // The roles Material's picker and its keyboard entry read: the hour and minute (display), AM
@@ -726,12 +754,18 @@ private fun TimeDialog(hour: HourReminder, is24: Boolean, onDismiss: () -> Unit,
         bodySmall = garamond(m.bodySmall),
     )
     // Wide enough for the dial and its frame (256dp and 24dp a side), it keeps the gutter beside it.
-    val roomy = LocalConfiguration.current.screenWidthDp >= 360
+    // Landscape uses the horizontal dial only when the screen is wide enough for the 580dp frame;
+    // narrower windows force the vertical dial so it never overflows 400dp.
+    val screenWidth = LocalConfiguration.current.screenWidthDp
+    val roomy = screenWidth >= 360
+    val horizontal = !keyboard && TimePickerDefaults.layoutType() == TimePickerLayoutType.Horizontal && screenWidth >= 600
+    val layoutType = if (horizontal) TimePickerLayoutType.Horizontal else TimePickerLayoutType.Vertical
     MaterialTheme(typography = figures) {
         AlertDialog(
             onDismissRequest = onDismiss,
             properties = DialogProperties(usePlatformDefaultWidth = false),
-            modifier = Modifier.padding(horizontal = if (roomy) Gutter else 0.dp).widthIn(max = 400.dp)
+            modifier = Modifier.padding(horizontal = if (roomy) Gutter else 0.dp, vertical = 8.dp)
+                .widthIn(max = if (horizontal) 580.dp else 400.dp)
                 .border(1.dp, p.border, RectangleShape).drawWithContent {
                     drawContent()
                     drawRect(o.line, size = size.copy(height = 2.dp.toPx()))
@@ -740,15 +774,17 @@ private fun TimeDialog(hour: HourReminder, is24: Boolean, onDismiss: () -> Unit,
             containerColor = p.surface,
             title = {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Row(Modifier.semantics(mergeDescendants = true) { heading() }, verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.weight(1f, fill = false).padding(end = 8.dp).semantics(mergeDescendants = true) { heading() }, verticalAlignment = Alignment.CenterVertically) {
                         PeriodIcon(period, o.flat)
                         Text(hour.name, Modifier.padding(start = 6.dp), style = Type.label(13.12f, 0.12f).copy(color = p.titulus, fontFeatureSettings = ALL_SMALL_CAPS))
                     }
                     Text(
                         if (keyboard) "Clock dial" else "Keyboard",
                         Modifier.heightIn(min = 44.dp).tap(label = if (keyboard) "Switch to clock dial" else "Switch to keyboard time input") { keyboard = !keyboard }
-                            .padding(horizontal = 4.dp, vertical = 10.dp),
+                            .padding(horizontal = 4.dp, vertical = 10.dp).wrapContentHeight(),
                         style = Type.small.copy(fontSize = 13.6.sp, lineHeight = 20.sp, color = p.accent),
+                        softWrap = false,
+                        maxLines = 1,
                     )
                 }
             },
@@ -763,7 +799,12 @@ private fun TimeDialog(hour: HourReminder, is24: Boolean, onDismiss: () -> Unit,
                 Text("Cancel", Modifier.heightIn(min = 44.dp).tap(onClick = onDismiss).padding(horizontal = 8.dp, vertical = 10.dp), style = link.copy(color = p.muted))
             },
             text = {
-                if (keyboard) TimeInput(state, colors = inputColors) else TimePicker(state, colors = pickerColors)
+                Box(
+                    Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    if (keyboard) TimeInput(state, colors = inputColors) else TimePicker(state, colors = pickerColors, layoutType = layoutType)
+                }
             },
         )
     }

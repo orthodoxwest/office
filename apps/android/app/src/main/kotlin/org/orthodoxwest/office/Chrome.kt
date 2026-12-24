@@ -101,6 +101,7 @@ import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
 import androidx.compose.ui.node.DelegatableNode
 import androidx.compose.ui.node.DrawModifierNode
 import androidx.compose.ui.node.currentValueOf
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.imageResource
@@ -435,6 +436,9 @@ val WideFrom: Dp = 701.dp
 /** Whether the page is laid out at the web's desktop widths: a tablet, or a phone on its side. */
 val LocalWide = staticCompositionLocalOf { false }
 
+/** Whether this page is the one in front, not leaving under a transition: only the front page intercepts Back. */
+val LocalPageFront = staticCompositionLocalOf { true }
+
 /** The reader's theme and text size, for the wide header's Settings (the phone's are in the menu). */
 class Prefs(val theme: ThemeChoice, val onTheme: (ThemeChoice) -> Unit, val textSize: TextSize, val onTextSize: (TextSize) -> Unit)
 
@@ -484,10 +488,10 @@ class SiteNav(
 
 /** The header beam: the consecration cross and "Daily Office" home, and the menu, or on a wide screen the links themselves. */
 @Composable
-fun SiteHeader(onHome: () -> Unit, menuOpen: Boolean, onMenu: () -> Unit, nav: SiteNav? = null) {
+fun SiteHeader(onHome: () -> Unit, menuOpen: Boolean, onMenu: () -> Unit, nav: SiteNav? = null, modifier: Modifier = Modifier) {
     val p = LocalPalette.current
     val wide = LocalWide.current && nav != null
-    Column {
+    Column(modifier) {
         Row(
             // The web's nav shell: held to 68rem, so the whole list fits on one line.
             Modifier.fillMaxWidth().wrapContentWidth().widthIn(max = if (wide) 1088.dp else Dp.Infinity).fillMaxWidth()
@@ -674,11 +678,16 @@ fun MenuPanel(
     prefsOnly: Boolean = false,
     end: Dp = Gutter,
     visible: Boolean = true,
+    maxWidth: Dp = Dp.Unspecified,
+    maxHeight: Dp = Dp.Unspecified,
 ) {
     val p = LocalPalette.current
     val o = LocalOrnament.current
     val nav = Type.label(13.12f, 0.06f)
     val plaster = ImageBitmap.imageResource(p.panel)
+    val limit = if (maxWidth.isSpecified) maxWidth else (LocalConfiguration.current.screenWidthDp.dp - Gutter * 2).coerceAtLeast(0.dp)
+    val panelWidth = minOf(336.dp, limit)
+    val heightLimit = if (maxHeight.isSpecified) Modifier.heightIn(max = maxHeight) else Modifier
     // The panel drops a little as it fades in, and lifts as it fades out, on Tempo's settle
     // (leaving faster than it came); it stays in the window until it has gone.
     val shown = remember { MutableTransitionState(false) }
@@ -703,7 +712,8 @@ fun MenuPanel(
                     .padding(start = ShadowRoom, end = ShadowRoom, top = ShadowRise, bottom = ShadowRoom + 8.dp)
                     // The web's soft shadow under the panel: `0 .45rem 1rem rgba(36, 28, 23, .09)`.
                     .dropShadow(RectangleShape, Shadow(radius = 16.dp, color = Color(36, 28, 23).copy(alpha = 0.09f), offset = DpOffset(0.dp, 7.2.dp)))
-                    .width(336.dp)
+                    .width(panelWidth)
+                    .then(heightLimit)
                     .background(p.surface)
                     .then(if (p.dark) Modifier.drawBehind { nightPlaster(plaster) } else Modifier)
                     .border(1.dp, p.border)

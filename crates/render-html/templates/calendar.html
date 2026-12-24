@@ -274,9 +274,9 @@
   <span id="ordo-place" hidden></span>
   {# The hours' continuation: the same diamond, labels and targets. #}
   <nav class="hour-continuation ordo-continuation" aria-label="Other months">
-    {% if prev_month %}<a class="hour-continuation-link previous-hour" href="{{ prev_month.href|url }}"{% if not prev_month.follow %} rel="nofollow"{% endif %}><span class="continuation-label" aria-hidden="true">Previous month</span><span aria-hidden="true"><span>&larr; </span>{{ prev_month.name }}</span><span class="sr-only">Previous month: {{ prev_month.name }}</span></a>{% else %}<span></span>{% endif %}
+    {% if prev_month %}<a class="hour-continuation-link previous-hour" href="{{ prev_month.href|url }}"{% if not prev_month.follow %} rel="nofollow"{% endif %}><span class="continuation-label" aria-hidden="true">Previous month</span><span aria-hidden="true">&larr;&nbsp;{{ prev_month.name }}</span><span class="sr-only">Previous month: {{ prev_month.name }}</span></a>{% else %}<span></span>{% endif %}
     <a class="day-hours-link" href="{{ year_link|url }}">{{ year }} Ordo</a>
-    {% if next_month %}<a class="hour-continuation-link next-hour" href="{{ next_month.href|url }}"{% if not next_month.follow %} rel="nofollow"{% endif %}><span class="continuation-label" aria-hidden="true">Next month</span><span aria-hidden="true">{{ next_month.name }}<span> &rarr;</span></span><span class="sr-only">Next month: {{ next_month.name }}</span></a>{% else %}<span></span>{% endif %}
+    {% if next_month %}<a class="hour-continuation-link next-hour" href="{{ next_month.href|url }}"{% if not next_month.follow %} rel="nofollow"{% endif %}><span class="continuation-label" aria-hidden="true">Next month</span><span aria-hidden="true">{{ next_month.name }}&nbsp;&rarr;</span><span class="sr-only">Next month: {{ next_month.name }}</span></a>{% else %}<span></span>{% endif %}
   </nav>
   {% endif %}
   {% endif %}

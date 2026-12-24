@@ -95,11 +95,12 @@ pub fn days_in(month: u32, year: i32) -> u32 {
 }
 
 /// A real day written without a month's or a day's leading zero ("2026-1-5"), which
-/// [`parse_date`] refuses: the address it means, to be sent on to.
+/// [`parse_date`] refuses: the address it means, to be sent on to. Already-padded dates return
+/// `None`.
 pub fn unpadded_date(s: &str) -> Option<Date> {
     let mut parts = s.split('-');
     let (year, month, day) = (parts.next()?, parts.next()?, parts.next()?);
-    if parts.next().is_some() {
+    if parts.next().is_some() || (month.len() != 1 && day.len() != 1) {
         return None;
     }
     let pad = |p: &str| (matches!(p.len(), 1..=2) && p.bytes().all(|b| b.is_ascii_digit())).then(|| format!("{p:0>2}"));
@@ -166,6 +167,15 @@ mod tests {
         assert_eq!(parse_date("2026-13-01"), None);
         assert_eq!(parse_date("2026-00-01"), None);
         assert_eq!(parse_date("0000-01-01"), Some(Date::new(0, 1, 1)));
+    }
+
+    #[test]
+    fn unpadded_dates_reject_already_padded_dates() {
+        assert_eq!(unpadded_date("2026-01-05"), None);
+        assert_eq!(unpadded_date("2026-1-5"), Some(Date::new(2026, 1, 5)));
+        assert_eq!(unpadded_date("2026-01-5"), Some(Date::new(2026, 1, 5)));
+        assert_eq!(unpadded_date("2026-1-05"), Some(Date::new(2026, 1, 5)));
+        assert_eq!(unpadded_date("2026-2-30"), None);
     }
 
     #[test]

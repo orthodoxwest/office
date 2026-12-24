@@ -182,9 +182,39 @@ struct HourPage: View {
         }
         .background(PlasterWall())
         .toolbar(.hidden, for: .navigationBar)
-        // Like the web's wake lock: the screen stays on while an hour is open.
-        .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
-        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
+    }
+}
+
+/// Tracks which mounted hour screens currently want the screen kept awake, so overlapping
+/// transitions between hours never clear each other's hold and failed or loading pages never hold it.
+@MainActor
+final class WakeHold {
+    static let shared = WakeHold()
+
+    private let apply: (Bool) -> Void
+    private var holders: Set<UUID> = []
+
+    init(apply: @escaping (Bool) -> Void = { awake in
+        if UIApplication.shared.isIdleTimerDisabled != awake {
+            UIApplication.shared.isIdleTimerDisabled = awake
+        }
+    }) {
+        self.apply = apply
+    }
+
+    var isAwake: Bool { !holders.isEmpty }
+
+    func setAwake(_ id: UUID, _ awake: Bool) {
+        let wasAwake = !holders.isEmpty
+        if awake {
+            holders.insert(id)
+        } else {
+            holders.remove(id)
+        }
+        let nowAwake = !holders.isEmpty
+        if nowAwake != wasAwake {
+            apply(nowAwake)
+        }
     }
 }
 
@@ -368,6 +398,8 @@ struct HourScreen: View {
     /// Whether this hour is the page on screen: an hour under another page in the way back is
     /// kept alive and hears the scene go into the background too, but keeps no place.
     @State private var onScreen = false
+    /// This mounted hour's identity in `WakeHold`, so transitions between hours never clobber it.
+    @State private var wakeID = UUID()
     @Environment(\.scenePhase) private var phase
 
     init(view: HourView, date: CivilDate, composition: String) {
@@ -415,8 +447,12 @@ struct HourScreen: View {
         ScrollViewReader { scroll in
             ScrollView {
                 HourStack(eager: model.snapshotAnchor != nil || anchoredShot) {
-                    Rectangle().fill(bandColor(view.color, p)).frame(height: 3).accessibilityHidden(true)
+                    // The day's colour band lies across the header's top, as the web's fixed `.color-band`
+                    // does at the page's top, rather than above it; it scrolls away with the header.
                     SiteHeader()
+                        .overlay(alignment: .top) {
+                            Rectangle().fill(bandColor(view.color, p)).frame(height: 3).accessibilityHidden(true)
+                        }
                         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
                     HourTitle(view: view, date: date, pageWidth: width, atTop: {
                         !stroke.placing && keptHere == nil && reading.contentTop >= -1
@@ -489,14 +525,14 @@ struct HourScreen: View {
                 .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Reading.space)).minY } action: { reading.contentTop = $0 }
                 .background(alignment: .top) {
                     if view.firstClass {
-                        FirstClassFrame(top: 3 + headerHeight, bottom: epilogueHeight + m.px(20))
+                        FirstClassFrame(top: headerHeight, bottom: epilogueHeight + m.px(20))
                     }
                 }
             }
             // Held unseen for the moment the kept place is set.
             .opacity(stroke.placing ? 0 : 1)
             .onReaderScroll {
-                readerHere()
+                MainActor.assumeIsolated { readerHere() }
                 guard case .visible = stroke else { return }
                 withAnimation(reduceMotion ? nil : Tempo.settleOut.animation) { stroke.readerScrolled() }
             }
@@ -522,23 +558,35 @@ struct HourScreen: View {
                 readerHere()
                 hold()
             }
-            .onChange(of: model.martyrology) { hold() }
-            .onChange(of: model.chant) { hold() }
+            .onChange(of: model.martyrology) {
+                readerHere()
+                hold()
+            }
+            .onChange(of: model.chant) {
+                readerHere()
+                hold()
+            }
             .onChange(of: composition) { restore(scroll) }
             .onChange(of: phase) { _, now in
-                if now == .background, onScreen { keep() }
+                if now == .background, onScreen {
+                    keep()
+                    WakeHold.shared.setAwake(wakeID, false)
+                }
                 // Back from the background, the idle clock starts again (the web's visibilitychange).
                 if now == .active, onScreen { readerHere() }
             }
             // Left by the app's own ways (home, another hour, Back, a page over it): no place.
             .onDisappear {
                 onScreen = false
+                reading.onMove = nil
+                WakeHold.shared.setAwake(wakeID, false)
                 stroke = .absent
                 forget()
             }
             // A new text size sets every row again; the row the reader is at stands where it stood,
             // as the web holds the line at the top of the screen.
             .onChange(of: model.textSize) {
+                readerHere()
                 // At the hour's head the page stays at its top.
                 if let top = reading.shownRows().first, top.id == rows.first?.id, top.frame.minY >= 0 { return }
                 hold()
@@ -548,6 +596,14 @@ struct HourScreen: View {
             }
             .onAppear {
                 onScreen = true
+                let id = wakeID
+                reading.onMove = {
+                    MainActor.assumeIsolated {
+                        if UIApplication.shared.applicationState == .active {
+                            WakeHold.shared.setAwake(id, true)
+                        }
+                    }
+                }
                 // Come back to, from the background or a page over it: the idle clock starts again.
                 readerHere()
                 if let place = keptHere, let id = place.restoredRow(in: rows.map(\.id)) {
@@ -584,6 +640,7 @@ struct HourScreen: View {
                 }
             }
         }
+        .environment(\.readerActivity, { MainActor.assumeIsolated { readerHere() } })
         .environment(\.ornament, o)
         .environment(\.palette, p)
     }
@@ -658,26 +715,25 @@ struct HourScreen: View {
         return endLeafOpens(bare: endBare, prayed: model.hoursPrayed(on: date).contains(view.hour))
     }
 
-    /// Like the web's wake lock: the screen stays on while the hour is open (the page's
-    /// `isIdleTimerDisabled`), and sleeps once the reader is done: three minutes after the closing
-    /// cross came wholly onto the screen (or after the page last moved, if later) while it stays
-    /// there, a phone set down on Compline's end at night; or ten minutes after the page last
-    /// moved anywhere. Any scroll counts, VoiceOver's too (`Reading.moved`), and so do a return to
-    /// the page, a section opened and a form chosen (`readerHere`).
-    private func keepAwake() async {
+    /// Like the web's wake lock: the screen stays on while an hour is open (`WakeHold`), and
+    /// sleeps once the reader is done: three minutes after the closing cross came wholly onto the
+    /// screen (or after the page last moved, if later) while it stays there, a phone set down on
+    /// Compline's end at night; or ten minutes after the page last moved anywhere. Any scroll
+    /// counts, VoiceOver's too (`Reading.onMove`), and so do a return to the page, a section or
+    /// disclosure opened, a gloss tapped, and a setting or form chosen (`readerHere`).
+    @MainActor private func keepAwake() async {
         reading.moved = Date()
         while !Task.isCancelled {
             try? await Task.sleep(for: .seconds(5))
             guard !Task.isCancelled, onScreen else { continue }
-            let awake = reading.keepsAwake(at: Date())
-            if UIApplication.shared.isIdleTimerDisabled != awake { UIApplication.shared.isIdleTimerDisabled = awake }
+            WakeHold.shared.setAwake(wakeID, reading.keepsAwake(at: Date()))
         }
     }
 
     /// The reader is at the page: the idle clock starts again and the screen stays on.
-    private func readerHere() {
+    @MainActor private func readerHere() {
         reading.moved = Date()
-        if !UIApplication.shared.isIdleTimerDisabled { UIApplication.shared.isIdleTimerDisabled = true }
+        if onScreen { WakeHold.shared.setAwake(wakeID, true) }
     }
 
     /**
@@ -840,11 +896,14 @@ final class Reading {
     /// Each row's height as last laid out, by index; and where those on screen now stand, by the
     /// row's id, so a row leaving never clears the place of one that has taken its index.
     @ObservationIgnored private var heights: [Int: CGFloat] = [:]
+    /// Called when `contentTop` changes, so VoiceOver and programmatic scrolls immediately restore wake.
+    @ObservationIgnored var onMove: (() -> Void)?
     /// Where the list's top stands on screen: minus how far it has scrolled.
     @ObservationIgnored var contentTop: CGFloat = 0 {
         didSet {
             guard contentTop != oldValue else { return }
             moved = Date()
+            onMove?()
             update()
         }
     }
@@ -971,7 +1030,7 @@ private let anchoredShot = UserDefaults.standard.string(forKey: "anchor") != nil
 /// Every digit a CGFloat holds, for the screenshots' geometry notes.
 private func exact(_ v: CGFloat) -> String { String(format: "%.6f", Double(v)) }
 
-private extension View {
+extension View {
     /// A programmatic scrollTo never enters the interacting phase. On iOS 17,
     /// observe the vertical drag alongside the scroll view's own gesture.
     @ViewBuilder
@@ -986,7 +1045,9 @@ private extension View {
             })
         }
     }
+}
 
+private extension View {
     /// Reports the place on screen of this row, `id`, the `row`th, to `reading`, and its leaving.
     func read(_ id: String, at row: Int, into reading: Reading) -> some View {
         onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Reading.space)) } action: { reading.place(id, at: row, $0) }
@@ -1125,6 +1186,7 @@ private struct HourTitle: View {
     @Environment(\.wide) private var wide
     @State private var picking = false
     @Environment(\.reveal) private var reveal
+    @Environment(\.readerActivity) private var readerActivity
     @State private var choosing = false
     @State private var reading = false
 
@@ -1136,7 +1198,6 @@ private struct HourTitle: View {
         let font = style.uiFont(m)
         // The rules take the title's width, at least 24rem (the measure, on a phone), as the web's h1.
         let titleWidth = ProseLayout.advance(title, font) + style.tracking * m.type * CGFloat(title.count) + 2 * m.px(20.8)
-        let meta = [view.dateLabel, view.seasonLabel].filter { !$0.isEmpty }
         VStack(spacing: 0) {
             VStack(spacing: 0) {
                 // The hour's sign is set into the title's upper rule, the rule itself its line; the
@@ -1173,35 +1234,37 @@ private struct HourTitle: View {
                 DoubleRule(lozengeColor: titleColor(view.color, p))
             }
             .frame(maxWidth: max(m.px(384), titleWidth))
-            // The date and the season share one muted line, each kept whole (`.hour-meta-part`),
-            // its dot bound to the date by the no-break space; the day's name stands under them
-            // in the text's ink, a size up, as home titles the day (`.hour-meta-feast`).
-            // The date opens the date picker (the web's `button.hour-meta-date`), so the header
-            // carries no "Change date" label: it stays set as the line's text, dims under the finger
-            // and takes the accent while the picker is open, and VoiceOver hears a button that
-            // changes the date. The season and the day's name are read after it, as the web reads them.
+            // The date and the season share one muted line when they fit, parted by a middot bound
+            // to the date by a no-break space; when large type wraps them onto two centred lines,
+            // the dot drops away rather than stranding at the end of the first line (Android's MetaLine).
             let space = ProseLayout.advance(" ", Scale.meta.uiFont(m))
+            let datePart = Button(action: togglePicker) {
+                Text(view.dateLabel).typeInLineBox(Scale.meta).foregroundStyle(picking ? p.accent : p.muted).multilineTextAlignment(.center)
+            }
+            .buttonStyle(Quiet())
+            .accessibilityLabel(view.dateLabel)
+            .accessibilityHint("Changes the date")
+            .accessibilityValue(picking ? "Expanded" : "Collapsed")
             VStack(spacing: 0) {
-                MetaLine(space: space) {
-                    ForEach(Array(meta.enumerated()), id: \.offset) { i, part in
-                        let text = i < meta.count - 1 ? part + "\u{00a0}·" : part
-                        if i == 0 && part == view.dateLabel {
-                            Button(action: togglePicker) {
-                                Text(text).typeInLineBox(Scale.meta).foregroundStyle(picking ? p.accent : p.muted).multilineTextAlignment(.center)
-                            }
-                            .buttonStyle(Quiet())
-                            .accessibilityLabel(part)
-                            .accessibilityHint("Changes the date")
-                            .accessibilityValue(picking ? "Expanded" : "Collapsed")
-                        } else if let sg = seasonGloss(label: part) {
-                            GlossMark(gloss: sg, label: part, reaches: false) {
-                                Text(text).typeInLineBox(Scale.meta).foregroundStyle(p.muted).multilineTextAlignment(.center)
-                            }
-                        } else {
-                            Text(text).typeInLineBox(Scale.meta).foregroundStyle(p.muted).multilineTextAlignment(.center)
-                                .accessibilityLabel(part)
+                if !view.dateLabel.isEmpty && !view.seasonLabel.isEmpty {
+                    ViewThatFits(in: .horizontal) {
+                        HStack(alignment: .firstTextBaseline, spacing: 0) {
+                            datePart.fixedSize(horizontal: true, vertical: false)
+                            Text("\u{00a0}·").typeInLineBox(Scale.meta).foregroundStyle(p.muted)
+                                .padding(.trailing, space)
+                                .fixedSize()
+                                .accessibilityHidden(true)
+                            seasonPart(view.seasonLabel).fixedSize(horizontal: true, vertical: false)
+                        }
+                        VStack(spacing: 0) {
+                            datePart
+                            seasonPart(view.seasonLabel)
                         }
                     }
+                } else if !view.dateLabel.isEmpty {
+                    datePart
+                } else if !view.seasonLabel.isEmpty {
+                    seasonPart(view.seasonLabel)
                 }
                 if !view.feast.isEmpty {
                     if !view.feastId.isEmpty {
@@ -1241,6 +1304,7 @@ private struct HourTitle: View {
             // side and wrap cleanly onto two centred lines when narrow or at large Dynamic Type.
             MetaLine(space: m.px(4)) {
                 Disclosure(label: "Prayer form:", open: choosing, value: prayerForms.first { $0.value == model.form }?.label, style: Scale.smallCapsControl, upper: false) {
+                    readerActivity()
                     withAnimation(disclosing(!choosing)) {
                         choosing.toggle()
                         picking = false
@@ -1250,6 +1314,7 @@ private struct HourTitle: View {
                     }
                 }
                 Disclosure(label: Self.key.label, open: reading, style: Scale.smallCapsControl, upper: false) {
+                    readerActivity()
                     withAnimation(disclosing(!reading)) {
                         reading.toggle()
                         choosing = false
@@ -1301,8 +1366,21 @@ private struct HourTitle: View {
         .accessibilityElement(children: .contain)
     }
 
+    @ViewBuilder
+    private func seasonPart(_ part: String) -> some View {
+        if let sg = seasonGloss(label: part) {
+            GlossMark(gloss: sg, label: part, reaches: false) {
+                Text(part).typeInLineBox(Scale.meta).foregroundStyle(p.muted).multilineTextAlignment(.center)
+            }
+        } else {
+            Text(part).typeInLineBox(Scale.meta).foregroundStyle(p.muted).multilineTextAlignment(.center)
+                .accessibilityLabel(part)
+        }
+    }
+
     /// The header's date opens and closes the date picker, closing the other header disclosures.
     private func togglePicker() {
+        readerActivity()
         withAnimation(disclosing(!picking)) {
             picking.toggle()
             choosing = false
@@ -1330,6 +1408,7 @@ private struct ReadingKeyPanel: View {
                 .padding(.bottom, m.px(8.8))
                 .accessibilityLabel(key.title)
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityHeading(.h2)
             Hairline(color: p.border)
             ForEach(Array(key.items.enumerated()), id: \.offset) { i, item in
                 if i > 0 { Hairline(color: p.surfaceEdge) }

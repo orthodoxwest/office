@@ -569,10 +569,12 @@ document.documentElement.classList.add("js");
   if ("ResizeObserver" in window) {
     var observer = new ResizeObserver(schedule);
     adaptive.forEach(function (opening) { observer.observe(opening); });
+    tails.forEach(function (opening) { observer.observe(opening); });
   }
   window.addEventListener("resize", schedule);
   window.addEventListener("officeleaderchange", refresh);
   window.addEventListener("officemartyrologychange", refresh);
+  window.addEventListener("officechantchange", refresh);
   window.addEventListener("beforeprint", function () {
     measures = new WeakMap();
     typeset();
@@ -1435,9 +1437,11 @@ function plainClickOpensHere(e, link) {
     var today = localDateSlug(new Date());
     var navDate = pageDateSlug();
 
-    var brand = document.querySelector('[data-nav="home"]');
+    document.querySelectorAll('[data-nav="home"]').forEach(function (link) {
+      link.setAttribute("href", "/?date=" + today);
+    });
+    var brand = document.querySelector('.site-brand[data-nav="home"]');
     if (brand) {
-      brand.setAttribute("href", "/?date=" + today);
       // Brand is "current" only on today's home. Historical home and SWR pages
       // frozen past midnight still have page-home but brand leaves the day.
       var docDate = documentDateSlug();
@@ -1566,6 +1570,16 @@ function plainClickOpensHere(e, link) {
   var overlayElement = function (overlay) {
     return overlay === "menu" ? siteMenu : overlay === "settings" ? siteSettings : null;
   };
+  var syncMenuPanelHeight = function () {
+    var panel = siteMenu && siteMenu.querySelector(".site-menu-panel");
+    if (!panel) return;
+    if (overlayOpen() === "menu") {
+      var top = panel.getBoundingClientRect().top;
+      panel.style.setProperty("--menu-max-h", Math.max(160, Math.floor(window.innerHeight - top - 8)) + "px");
+    } else {
+      panel.style.removeProperty("--menu-max-h");
+    }
+  };
   var syncOverlayInert = function () {
     var modal = overlayOpen() === "menu";
     var main = document.getElementById("main-content");
@@ -1575,6 +1589,7 @@ function plainClickOpensHere(e, link) {
     if (main) main.inert = modal;
     if (footer) footer.inert = modal;
     if (skip) skip.inert = modal;
+    syncMenuPanelHeight();
   };
   var closeOverlay = function (focusSummary) {
     var open = overlayElement(overlayOpen());
@@ -1642,10 +1657,13 @@ function plainClickOpensHere(e, link) {
       }
       siteMenu.classList.add("is-leaving");
       siteMenu.removeAttribute("open");
+      syncOverlayInert();
     });
     window.addEventListener("pageshow", function () {
       siteMenu.classList.remove("is-leaving");
+      syncOverlayInert();
     });
+    window.addEventListener("resize", syncMenuPanelHeight, { passive: true });
   }
 
   // The brand on today's home leads where the reader already is: it puts an
@@ -2309,7 +2327,7 @@ function plainClickOpensHere(e, link) {
         return;
       }
       var showCopyFallback = function () {
-        copyNoteEl.textContent = "Copy unavailable. The calendar address is shown below.";
+        copyNoteEl.textContent = "Copy unavailable. The calendar link is shown below.";
         copyNoteEl.hidden = false;
         if (addressEl) {
           addressEl.open = true;
@@ -3067,11 +3085,17 @@ function plainClickOpensHere(e, link) {
         incoming.animate([{ opacity: 0 }, { opacity: 1 }], contentIn("both")),
       ];
       var timer = 0;
+      var userScrolled = false;
+      var stopLower = null;
       // finished: the turn ran its course, rather than being cut short by
       // another.
       function end(finished) {
         turning = null;
         window.clearTimeout(timer);
+        if (stopLower) {
+          stopLower();
+          stopLower = null;
+        }
         stage.removeEventListener("transitionend", ended);
         fades.forEach(function (fade) {
           fade.cancel();
@@ -3083,12 +3107,18 @@ function plainClickOpensHere(e, link) {
           release();
         }
         // The stage at its own height now: the foot where it finally rests.
-        if (finished && open && details.open) {
-          follow(gap, false);
-          raisedTo = window.scrollY;
-          focusChooser();
+        // Record raisedTo even when cut short mid-flight so closing immediately
+        // afterwards still lowers the page back to raisedFrom.
+        if (open && details.open) {
+          if (finished) {
+            follow(gap, false);
+            raisedTo = window.scrollY;
+            focusChooser();
+          } else {
+            raisedTo = window.scrollY;
+          }
         } else if (finished && !open) {
-          if (lower > 0) settle(raisedFrom + lower, lower, 1);
+          if (lower > 0 && !userScrolled) settle(raisedFrom + lower, lower, 1);
           if (restoreFocus) summary.focus({ preventScroll: true });
         }
       }
@@ -3108,7 +3138,9 @@ function plainClickOpensHere(e, link) {
       if (open) {
         follow(gap, true);
       } else if (lower > 0) {
-        lowerWith(from.stage, to.stage, lower);
+        stopLower = lowerWith(from.stage, to.stage, lower, function () {
+          userScrolled = true;
+        });
       }
     }
 
@@ -3124,12 +3156,30 @@ function plainClickOpensHere(e, link) {
       }
     }
 
-    function lowerWith(fromHeight, toHeight, by) {
+    function lowerWith(fromHeight, toHeight, by, onUserScroll) {
       var run = ++following;
       var top = window.scrollY;
       var span = fromHeight - toHeight;
+      var scrollKeys = { ArrowUp: 1, ArrowDown: 1, PageUp: 1, PageDown: 1, Home: 1, End: 1, " ": 1, Spacebar: 1 };
+      function abort() {
+        cleanup();
+        following++;
+        if (onUserScroll) onUserScroll();
+      }
+      function onKey(event) {
+        if (scrollKeys[event.key]) abort();
+      }
+      function cleanup() {
+        window.removeEventListener("wheel", abort);
+        window.removeEventListener("touchmove", abort);
+        window.removeEventListener("keydown", onKey);
+      }
+      window.addEventListener("wheel", abort, { passive: true });
+      window.addEventListener("touchmove", abort, { passive: true });
+      window.addEventListener("keydown", onKey, { passive: true });
       function step() {
         if (run !== following || details.open || !turning) {
+          cleanup();
           return;
         }
         var zoom = parseFloat(getComputedStyle(hero).zoom) || 1;
@@ -3138,6 +3188,7 @@ function plainClickOpensHere(e, link) {
         window.requestAnimationFrame(step);
       }
       window.requestAnimationFrame(step);
+      return cleanup;
     }
 
     // The summary toggles the disclosure itself, so the stage turns in the
@@ -4519,8 +4570,11 @@ function plainClickOpensHere(e, link) {
     var WAKE_LOOK_MS = 30 * 1000;
     var hourWakeLock = null;
     var wakeAsked = false;
+    var wakeDenied = false;
+    var releasedForIdle = false;
     var lastTouch = Date.now();
     var idleTimer = 0;
+    var wakeRaf = 0;
     var endMark = officeHour.querySelector(".hour-end-mark");
     // When the closing cross came wholly into view; 0 while it is not.
     var endSeen = 0;
@@ -4528,11 +4582,18 @@ function plainClickOpensHere(e, link) {
       var whole = false;
       if (endMark) {
         var box = endMark.getBoundingClientRect();
-        whole = box.height > 0 && box.top >= 0 && box.bottom <= window.innerHeight;
+        whole = box.height > 0 && box.top >= -1 && box.bottom <= window.innerHeight + 1;
       }
       if (!whole) endSeen = 0;
       else if (!endSeen) endSeen = Date.now();
       return whole;
+    };
+    var scheduleEndCheck = function () {
+      if (wakeRaf) return;
+      wakeRaf = window.requestAnimationFrame(function () {
+        wakeRaf = 0;
+        endInView();
+      });
     };
     var letScreenSleep = function () {
       idleTimer = 0;
@@ -4546,39 +4607,61 @@ function plainClickOpensHere(e, link) {
       }
       var lock = hourWakeLock;
       hourWakeLock = null;
+      releasedForIdle = true;
       lock.release().catch(function () {});
     };
     var requestHourWakeLock = function () {
-      if (document.visibilityState !== "visible" || hourWakeLock || wakeAsked) {
+      if (document.visibilityState !== "visible" || hourWakeLock || wakeAsked || wakeDenied) {
         return;
       }
       wakeAsked = true;
       navigator.wakeLock.request("screen").then(function (lock) {
         wakeAsked = false;
+        wakeDenied = false;
+        releasedForIdle = false;
+        if (document.visibilityState !== "visible") {
+          lock.release().catch(function () {});
+          return;
+        }
         hourWakeLock = lock;
         lock.addEventListener("release", function () {
           if (hourWakeLock === lock) {
             hourWakeLock = null;
           }
         });
+        endInView();
         if (!idleTimer) idleTimer = window.setTimeout(letScreenSleep, WAKE_LOOK_MS);
       }).catch(function () {
         // Unsupported, denied, or non-secure context — prayer still works.
         wakeAsked = false;
+        wakeDenied = true;
       });
     };
     var readerHere = function () {
       lastTouch = Date.now();
-      endInView();
+      scheduleEndCheck();
+      if (releasedForIdle) {
+        requestHourWakeLock();
+      }
+    };
+    var resumeHourWake = function () {
+      wakeDenied = false;
+      lastTouch = Date.now();
+      scheduleEndCheck();
       requestHourWakeLock();
     };
-    ["scroll", "pointerdown", "keydown", "pageshow"].forEach(function (type) {
+    ["scroll", "pointerdown", "keydown"].forEach(function (type) {
       window.addEventListener(type, readerHere, { passive: true });
     });
+    window.addEventListener("pageshow", function (e) {
+      if (e.persisted) {
+        resumeHourWake();
+      }
+    }, { passive: true });
     requestHourWakeLock();
     document.addEventListener("visibilitychange", function () {
       if (document.visibilityState === "visible") {
-        readerHere();
+        resumeHourWake();
       }
     });
   }
