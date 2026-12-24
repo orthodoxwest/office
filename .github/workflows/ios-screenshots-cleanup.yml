@@ -20,7 +20,7 @@ jobs:
     # A fork's token could not delete anything.
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     permissions:
       contents: write
       pull-requests: read
@@ -37,7 +37,7 @@ jobs:
           cd "$RUNNER_TEMP/office"
           git ls-remote --heads origin 'refs/heads/ci/ios-screenshots/*' \
             | python3 scripts/ios_screenshots_sweep.py > "$RUNNER_TEMP/stale"
-          # A few at a time, so one refused push does not lose the rest.
-          xargs -r -d '\n' -n 20 git push -q origin --delete < "$RUNNER_TEMP/stale"
+          # One a push: the repository refuses a push that updates more than two branches.
+          xargs -r -d '\n' -n 1 git push -q origin --delete < "$RUNNER_TEMP/stale"
           echo "Deleted $(wc -l < "$RUNNER_TEMP/stale") screenshots branch(es)." | tee -a "$GITHUB_STEP_SUMMARY"
           cat "$RUNNER_TEMP/stale"
