@@ -81,7 +81,10 @@ class Client:
 
     def newer(self, run):
         """Whether the branch has a later run of the workflow, which a re-run could cancel."""
-        path = f"actions/workflows/{WORKFLOW}/runs?branch={urllib.parse.quote(run['head_branch'], safe='')}&per_page=20"
+        head_branch = run.get("head_branch") or ""
+        if not head_branch:
+            return False
+        path = f"actions/workflows/{WORKFLOW}/runs?branch={urllib.parse.quote(head_branch, safe='')}&per_page=20"
         return any(r["id"] > run["id"] for r in self.call(path)["workflow_runs"])
 
     def rerun_failed(self, run_id):
@@ -113,18 +116,27 @@ def retry(client, run_id):
     reasons = mac_never_started(client.jobs(run_id), client.annotations)
     if not reasons:
         return "not re-run: something other than GitHub's Mac failed"
+    head_branch = run.get("head_branch") or ""
+    queued = re.match(r"gh-readonly-queue/.+/pr-(\d+)-", head_branch)
+    is_merge_group = run.get("event") == "merge_group" or queued is not None
+    why = "; ".join(f"**{name}**: {what}" for name, what in sorted(reasons.items()))
+    if is_merge_group:
+        # GitHub deletes the ephemeral gh-readonly-queue branch as soon as a failing entry is
+        # evicted, so re-running would always fail checkout and waste a Mac. Still tell the PR.
+        numbers = [int(queued[1])] if queued else [pr["number"] for pr in run.get("pull_requests") or []]
+        said = (f"{MARKER}\nGitHub's Mac failed before tests ran on {run['head_sha'][:7]}, not a test failure "
+                f"([the iOS run]({run['html_url']}); {why}). The merge queue dropped this pull request "
+                "and deleted its temporary queue branch, so the run was not re-run: queue it again "
+                "(**Merge when ready**).")
+        for number in numbers:
+            client.comment(number, said)
+        return f"not re-run: merge_group branch evicted. {why}."
     if client.newer(run):
         return "not re-run: its branch has a newer run"
     client.rerun_failed(run_id)
-    why = "; ".join(f"**{name}**: {what}" for name, what in sorted(reasons.items()))
     said = (f"{MARKER}\nGitHub's Mac failed on {run['head_sha'][:7]}, not a test, so "
             f"[the iOS run]({run['html_url']}) was re-run once. {why}.")
     numbers = [pr["number"] for pr in run.get("pull_requests") or []]
-    # The merge queue drops a pull request at the first failure, and a re-run cannot put it back.
-    if queued := re.match(r"gh-readonly-queue/.+/pr-(\d+)-", run["head_branch"]):
-        numbers = [int(queued[1])]
-        said += (" The merge queue has dropped this pull request meanwhile: once that re-run passes, "
-                 "queue it again (iOS will not need a Mac if master has not moved the app).")
     for number in numbers:
         client.comment(number, said)
     return f"re-run once. {why}."

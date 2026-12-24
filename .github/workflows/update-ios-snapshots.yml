@@ -77,12 +77,13 @@ jobs:
                 owner: context.repo.owner,
                 repo: context.repo.repo,
                 workflow_id: 'ios.yml',
-                event: 'pull_request',
                 head_sha: head,
                 per_page: 20,
               });
               return data.workflow_runs.filter(run =>
-                run.head_sha === head && run.head_repository?.full_name === ours
+                ['pull_request', 'workflow_dispatch'].includes(run.event) &&
+                run.head_sha === head &&
+                run.head_repository?.full_name === ours
               );
             };
             // A run of ios.yml takes at most about 95 minutes, waiting for its Mac included; past 100 the shots are taken here instead.
@@ -133,11 +134,13 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository
     # As ios.yml: the image the baselines are taken on.
     runs-on: macos-26
+    timeout-minutes: 60
     permissions:
       contents: read
 
     steps:
       - uses: actions/checkout@v7.0.1
+        timeout-minutes: 10
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
@@ -146,23 +149,26 @@ jobs:
       # the image's newest, which the new set records.
       - name: Choose the simulators
         id: sim
+        timeout-minutes: 10
         run: apps/ios/screenshots.sh devices >> "$GITHUB_OUTPUT"
 
       # ios.yml's core, by its key, when master built one from the same inputs (read-only restore
       # so pull_request_target never writes PR-built artifacts into master's cache scope).
       - name: Restore the Rust core
         id: core
+        timeout-minutes: 10
         uses: actions/cache/restore@v6.1.0
         with:
           path: |
             apps/ios/build/OfficeCore.xcframework
             apps/ios/build/generated
             apps/ios/build/include
-          key: ios-core-sim-1.100.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'crates/calendar/**', 'crates/corpus/**', 'crates/data-format/**', 'crates/liturgy/**', 'crates/office/**', 'crates/presentation/**', 'crates/render-blocks/**', 'apps/mobile-ffi/**', 'data/**', 'apps/office-web/static/fonts/eb-garamond-lyrics.nmet', 'apps/ios/build-core.sh') }}
+          key: ios-core-sim-macos26-1.100.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'crates/calendar/**', 'crates/corpus/**', 'crates/data-format/**', 'crates/liturgy/**', 'crates/office/**', 'crates/presentation/**', 'crates/render-blocks/**', 'apps/mobile-ffi/**', 'data/**', 'apps/office-web/static/fonts/eb-garamond-lyrics.nmet', 'apps/ios/build-core.sh') }}
 
       # Only the simulator's target, as ios.yml.
       - name: Set up Rust
         if: steps.core.outputs.cache-hit != 'true'
+        timeout-minutes: 10
         uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc
         with:
           toolchain: 1.100.0
@@ -171,80 +177,116 @@ jobs:
       # ios.yml's cache, by name: read-only so pull_request_target never mutates master's cache.
       - name: Cache Cargo
         if: steps.core.outputs.cache-hit != 'true'
+        timeout-minutes: 10
         uses: Swatinem/rust-cache@v2.9.3
         with:
-          shared-key: ios-simulator
+          shared-key: ios-simulator-macos-26
           save-if: false
-
-      - name: Install XcodeGen
-        env:
-          HOMEBREW_NO_AUTO_UPDATE: "1"
-        run: brew install xcodegen
 
       - name: Build the Rust core and its Swift bindings
         if: steps.core.outputs.cache-hit != 'true'
+        timeout-minutes: 18
         env:
           # Only the simulator's library: the device's is TestFlight's.
           IOS_TARGETS: aarch64-apple-ios-sim
         run: apps/ios/build-core.sh
 
+      - name: Install XcodeGen
+        timeout-minutes: 9
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+        run: brew install xcodegen
+
       - name: Generate the Xcode project
+        timeout-minutes: 10
         working-directory: apps/ios
         run: xcodegen generate
 
       - name: Build the app and snapshot tests
+        timeout-minutes: 10
         working-directory: apps/ios
         run: |
-          mkdir -p build/review
+          mkdir -p build/logs build/review
           if ! xcodebuild build-for-testing -project Office.xcodeproj -scheme Office \
             -destination 'generic/platform=iOS Simulator' ARCHS=arm64 \
-            -derivedDataPath build/dd > build/review/xcodebuild.log 2>&1; then
-            grep -E "error:|: error|FAILED|failed|Undefined symbol" build/review/xcodebuild.log | head -n 120 || true
-            tail -n 40 build/review/xcodebuild.log
+            -derivedDataPath build/dd > build/logs/xcodebuild-build.log 2>&1; then
+            grep -E "error:|: error|FAILED|failed|Undefined symbol" build/logs/xcodebuild-build.log | head -n 120 || true
+            tail -n 40 build/logs/xcodebuild-build.log
             exit 1
           fi
 
-      - name: Render phone and iPad screenshots via SnapshotTests
+      # Before the boot: after it simctl has taken more than two minutes to list the simulators.
+      - name: Note what the shots are taken with
+        timeout-minutes: 10
         working-directory: apps/ios
         env:
           PHONE: ${{ steps.sim.outputs.phone }}
           IPAD: ${{ steps.sim.outputs.ipad }}
+        run: ./screenshots.sh write-env "$PHONE" "$IPAD" build/review/environment.json
+
+      - name: Boot the phone simulator
+        id: phone
+        timeout-minutes: 7
+        working-directory: apps/ios
+        env:
+          PHONE: ${{ steps.sim.outputs.phone }}
+        run: |
+          start=$SECONDS
+          ./screenshots.sh booted "$PHONE"
+          echo "phone booted after $((SECONDS - start))s of waiting"
+
+      - name: Run unit tests and render phone snapshots
+        timeout-minutes: 16
+        working-directory: apps/ios
+        env:
+          PHONE: ${{ steps.sim.outputs.phone }}
           TEST_RUNNER_TZ: America/New_York
         run: |
           xctestrun=$(ls build/dd/Build/Products/*.xctestrun | head -n 1)
+          ./screenshots.sh test phone "$PHONE" "$xctestrun" build/review build/logs
+          count=$(find build/review -maxdepth 1 -name '*.png' ! -name 'ipad-*' | wc -l | tr -d ' ')
+          echo "Collected $count phone snapshots"
 
-          # SnapshotTests pins appearance and Dynamic Type in-process; calling `xcrun simctl ui`
-          # right after boot stalls for 4–8+ minutes on Xcode 27 simulators.
-          ./screenshots.sh booted "$PHONE"
-          if ! xcodebuild test-without-building -xctestrun "$xctestrun" \
-            -only-testing:OfficeTests/SnapshotTests/testRenderPhoneSnapshots \
-            -testLanguage en -testRegion US -collect-test-diagnostics never \
-            -destination "id=$PHONE" > build/review/xcodebuild-phone.log 2>&1; then
-            grep -E "error:|: error|FAILED|failed|Assertion Failure" build/review/xcodebuild-phone.log | head -n 120 || true
-            tail -n 40 build/review/xcodebuild-phone.log
-            exit 1
-          fi
-          data=$(xcrun simctl get_app_container "$PHONE" org.orthodoxwest.office data)
-          cp -R "$data/tmp/review/." build/review/
-          xcrun simctl shutdown "$PHONE" || true
+      - name: Shut the phone simulator down
+        if: ${{ !cancelled() && steps.phone.outcome == 'success' }}
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          PHONE: ${{ steps.sim.outputs.phone }}
+        run: xcrun simctl shutdown "$PHONE" || true
 
+      - name: Boot the iPad simulator
+        id: ipad
+        timeout-minutes: 7
+        working-directory: apps/ios
+        env:
+          IPAD: ${{ steps.sim.outputs.ipad }}
+        run: |
+          start=$SECONDS
           ./screenshots.sh booted "$IPAD"
-          if ! xcodebuild test-without-building -xctestrun "$xctestrun" \
-            -only-testing:OfficeTests/SnapshotTests/testRenderIPadSnapshots \
-            -testLanguage en -testRegion US -collect-test-diagnostics never \
-            -destination "id=$IPAD" > build/review/xcodebuild-ipad.log 2>&1; then
-            grep -E "error:|: error|FAILED|failed|Assertion Failure" build/review/xcodebuild-ipad.log | head -n 120 || true
-            tail -n 40 build/review/xcodebuild-ipad.log
-            exit 1
-          fi
-          data=$(xcrun simctl get_app_container "$IPAD" org.orthodoxwest.office data)
-          cp -R "$data/tmp/review/." build/review/
-          xcrun simctl shutdown "$IPAD" || true
+          echo "iPad booted after $((SECONDS - start))s of waiting"
 
-          ./screenshots.sh write-env "$PHONE" "$IPAD" build/review/environment.json
+      - name: Render iPad snapshots
+        timeout-minutes: 16
+        working-directory: apps/ios
+        env:
+          IPAD: ${{ steps.sim.outputs.ipad }}
+          TEST_RUNNER_TZ: America/New_York
+        run: |
+          xctestrun=$(ls build/dd/Build/Products/*.xctestrun | head -n 1)
+          ./screenshots.sh test ipad "$IPAD" "$xctestrun" build/review build/logs
+          count=$(find build/review -maxdepth 1 -name 'ipad-*.png' | wc -l | tr -d ' ')
+          echo "Collected $count iPad snapshots"
+
+      - name: Show where a run that timed out stood
+        if: failure()
+        timeout-minutes: 1
+        working-directory: apps/ios
+        run: tail -n 60 build/logs/xcodebuild-phone.log build/logs/xcodebuild-ipad.log || true
 
       # Only the shots that changed are taken anew: the rest keep their baselines' bytes.
       - name: Compare with the checked-in baselines
+        timeout-minutes: 5
         run: |
           python3 -m venv "$RUNNER_TEMP/snapshots"
           "$RUNNER_TEMP/snapshots/bin/pip" install --quiet --require-hashes --only-binary :all: \
@@ -254,6 +296,7 @@ jobs:
             --summary "$GITHUB_STEP_SUMMARY" || [ $? -eq 1 ]
 
       - name: Upload untrusted snapshot candidates
+        timeout-minutes: 10
         uses: actions/upload-artifact@v7.0.2
         with:
           name: ios-snapshot-candidates
@@ -277,6 +320,8 @@ jobs:
     permissions:
       actions: write
       contents: write
+    outputs:
+      dispatch_failed: ${{ steps.dispatch.outputs.failed }}
 
     steps:
       - uses: actions/checkout@v7.0.1
@@ -393,18 +438,44 @@ jobs:
       # A commit pushed with this token starts no workflow, and the merge queue takes no pull request
       # whose head lacks the CI, iOS and Android checks, so they are started here.
       - name: Check the pushed commit
-        continue-on-error: true
+        id: dispatch
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          FALLBACK_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           [ "$(git rev-parse HEAD)" != "$HEAD_SHA" ] || exit 0
+          BASE_SHA=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$BASE_REF" --jq .object.sha 2>/dev/null || echo "$FALLBACK_BASE_SHA")
+          if ! [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            BASE_SHA=""
+          fi
+          failed=()
           for workflow in ci.yml ios.yml android.yml; do
-            gh workflow run "$workflow" --ref "$HEAD_REF" \
-              || echo "::warning::$workflow did not start; the branch may predate master's. Merge master into it and push."
+            err=""
+            if [ -n "$BASE_SHA" ]; then
+              if err=$(gh workflow run "$workflow" --ref "$HEAD_REF" -f "base_sha=$BASE_SHA" 2>&1); then
+                continue
+              fi
+              if [[ "$err" == *"Unexpected inputs provided"* ]]; then
+                echo "::notice::$workflow on $HEAD_REF does not accept base_sha yet; dispatching without it."
+                if gh workflow run "$workflow" --ref "$HEAD_REF"; then
+                  continue
+                fi
+              else
+                echo "$err" >&2
+              fi
+            elif gh workflow run "$workflow" --ref "$HEAD_REF"; then
+              continue
+            fi
+            echo "::warning::$workflow did not start; the branch may predate master's. Merge master into it and push."
+            failed+=("$workflow")
           done
+          if [ "${#failed[@]}" -gt 0 ]; then
+            echo "failed=${failed[*]}" >> "$GITHUB_OUTPUT"
+          fi
 
   report:
     name: Report snapshot update
@@ -438,13 +509,18 @@ jobs:
         uses: actions/github-script@v9.0.0
         env:
           UPDATE_SUCCEEDED: ${{ needs.commit.result == 'success' }}
+          DISPATCH_FAILED: ${{ needs.commit.outputs.dispatch_failed }}
         with:
           script: |
             const marker = '<!-- ios-snapshot-update -->';
             const runURL = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
             const succeeded = process.env.UPDATE_SUCCEEDED === 'true';
+            const dispatchFailed = (process.env.DISPATCH_FAILED || '').trim();
+            const warning = succeeded && dispatchFailed
+              ? `\n\n> [!WARNING]\n> Could not automatically start required check(s): \`${dispatchFailed}\` (see the [workflow run](${runURL})). Merge \`master\` into this branch (or push a commit) so CI, iOS, and Android run on the updated head.`
+              : '';
             const body = succeeded
-              ? `## iOS snapshots updated\n\nCI took and validated the simulator baselines, then pushed them to this branch.\n\n${marker}`
+              ? `## iOS snapshots updated\n\nCI took and validated the simulator baselines, then pushed them to this branch.${warning}\n\n${marker}`
               : `## iOS snapshot update failed\n\nThe simulator baselines were not updated. Check the [workflow run](${runURL}) for details.\n\n${marker}`;
 
             const { data: comments } = await github.rest.issues.listComments({

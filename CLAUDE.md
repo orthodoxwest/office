@@ -208,10 +208,12 @@ The queue tests each PR on top of the newest master (CI, with the whole WebKit s
 Android; each skips what the PR does not touch) and merges it only if that passes; otherwise the PR
 drops out and stays open. Base a PR on `master`, not on another PR's branch.
 
-The ruleset on `master` must require the checks `CI`, `iOS` and `Android` and keep the queue on
-merge commits, "Require all queue entries to pass required checks" (each entry is tested against the
-one before it, so a later pass says nothing of an earlier failure) and a status check timeout of
-180 minutes (Macs queue).
+The ruleset on `master` must require the checks `CI`, `iOS` and `Android` — with each check's
+**Expected source** verified to accept both GitHub Actions check runs and the commit statuses
+posted by `workflow_dispatch` runs from the label workflows (leave **Expected source** as "Any
+source" unless both are accepted) — and keep the queue on merge commits, with **Require all queue
+entries to pass required checks** (`ALLGREEN`) checked (so every entry must pass on its own rather
+than riding a later entry's green check) and a status check timeout of 180 minutes (Macs queue).
 
 ### The `update-golden` label
 

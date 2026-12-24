@@ -29,8 +29,9 @@ class Stand(ios_retry.Client):
         self.repo = "o/r"
         self.job_list, self.has_newer, self.message = jobs, newer, message
         self.the_run = {"path": ".github/workflows/ios.yml", "status": "completed", "conclusion": "failure",
-                        "run_attempt": 1, "head_repository": {"full_name": "o/r"}, "head_branch": "b",
-                        "head_sha": SHA, "html_url": "https://x/1", "pull_requests": [{"number": 5}], **run}
+                        "event": "pull_request", "run_attempt": 1, "head_repository": {"full_name": "o/r"},
+                        "head_branch": "b", "head_sha": SHA, "html_url": "https://x/1",
+                        "pull_requests": [{"number": 5}], **run}
         self.reruns, self.comments = 0, []
 
     def run(self, run_id):
@@ -66,12 +67,29 @@ class RetryTest(unittest.TestCase):
         self.assertEqual(stand.comments[0][0], 5)
         self.assertIn(MAC, stand.comments[0][1])
 
-    def test_a_run_of_the_merge_queue_says_to_queue_again(self):
-        stand = Stand([job(MAC, "cancelled"), GATE], pull_requests=[],
-                      head_branch="gh-readonly-queue/master/pr-1198-" + SHA)
+    def test_a_run_of_the_merge_queue_comments_without_rerunning(self):
+        for extra in [
+            dict(event="merge_group", pull_requests=[], head_branch="gh-readonly-queue/master/pr-1198-" + SHA),
+            dict(event="pull_request", pull_requests=[], head_branch="gh-readonly-queue/master/pr-1198-" + SHA),
+            dict(event="merge_group", pull_requests=[{"number": 1198}], head_branch=None),
+        ]:
+            with self.subTest(**extra):
+                stand = Stand([job(MAC, "cancelled"), GATE], **extra)
+                said = ios_retry.retry(stand, 1)
+                self.assertEqual(stand.reruns, 0)
+                self.assertIn("not re-run", said)
+                self.assertEqual(len(stand.comments), 1)
+                self.assertEqual(stand.comments[0][0], 1198)
+                self.assertIn("queue it again", stand.comments[0][1])
+                self.assertIn("Merge when ready", stand.comments[0][1])
+
+    def test_missing_head_branch_does_not_crash(self):
+        stand = Stand([job(MAC, "cancelled"), GATE], head_branch=None)
         ios_retry.retry(stand, 1)
-        self.assertEqual(stand.comments[0][0], 1198)
-        self.assertIn("queue it again", stand.comments[0][1])
+        self.assertEqual(stand.reruns, 1)
+        self.assertEqual(len(stand.comments), 1)
+        client = ios_retry.Client("o/r", "tok")
+        self.assertFalse(client.newer({"id": 1, "head_branch": None}))
 
     def test_a_simulator_that_did_not_boot_is_rerun(self):
         self.assertEqual(self.reruns([job(MAC, "failure", "Boot the iPad simulator"), GATE]), 1)
@@ -92,7 +110,8 @@ class RetryTest(unittest.TestCase):
             self.assertEqual(self.reruns([{**mac, "steps": steps(phone, ipad)}, GATE]), expected, (phone, ipad))
 
     def test_changed_screenshots_are_not(self):
-        report = job("Compare and publish the screenshots", "failure", "Fail if a pull request's screenshots changed")
+        self.assertIn("- name: Fail if the screenshots differ\n", IOS)
+        report = job("Compare and publish the screenshots", "failure", "Fail if the screenshots differ")
         self.assertEqual(self.reruns([job(MAC), report, GATE]), 0)
 
     def test_a_job_cancelled_for_another_reason_is_not(self):

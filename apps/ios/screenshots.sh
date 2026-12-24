@@ -373,8 +373,9 @@ print(json.dumps(env))
 PY
 }
 
-# Both devices on one runner: the iPad boots behind the phone's shots, used for
-# manual App Store marketing-size or probe runs.
+# Both devices on one runner, used for manual App Store marketing-size runs (the iPad starts
+# booting behind the phone's shots). Probe runs use shoot-one on the phone alone, and review runs
+# in ios.yml and update-ios-snapshots.yml use `test` on one simulator at a time.
 shoot() {
   local phone=$1 ipad=$2 app=$3 out=$4
   boot "$ipad"
@@ -383,13 +384,15 @@ shoot() {
   python3 "$here/../../scripts/ios-snapshots.py" environment "$out"
 }
 
-# Runs a command for at most LIMIT seconds (macOS has no timeout(1)).
+# Runs a command for at most LIMIT wall-clock seconds (macOS has no timeout(1)).
 bounded() {
   local limit=$1; shift
   "$@" &
-  local pid=$! waited=0
-  while kill -0 "$pid" 2> /dev/null && [ "$waited" -lt "$limit" ]; do sleep 1; waited=$((waited + 1)); done
-  kill -KILL "$pid" 2> /dev/null || true
+  local pid=$! start=$SECONDS
+  while kill -0 "$pid" 2> /dev/null && [ $((SECONDS - start)) -lt "$limit" ]; do sleep 1; done
+  if kill -0 "$pid" 2> /dev/null; then
+    kill -KILL "$pid" 2> /dev/null || true
+  fi
   wait "$pid" 2> /dev/null || true
 }
 
@@ -400,7 +403,7 @@ describe_stall() {
   echo "$role: the watchdog's longest wait between two looks was ${longest}s (a Mac that stalls holds it up too)"
   bounded 10 uptime
   bounded 10 vm_stat
-  app=$(pgrep -n -x Office || true)
+  app=$(bounded 10 pgrep -n -x Office || true)
   if [ -z "$app" ]; then
     echo "$role: the app was not running"
     return
@@ -475,9 +478,11 @@ test_role() {
   fi
   if [ -n "$stopped" ]; then
     kill -TERM "$pid" 2> /dev/null || true
-    local waited=0
-    while kill -0 "$pid" 2> /dev/null && [ "$waited" -lt 15 ]; do sleep 1; waited=$((waited + 1)); done
-    kill -KILL "$pid" 2> /dev/null || true
+    local kill_start=$SECONDS
+    while kill -0 "$pid" 2> /dev/null && [ $((SECONDS - kill_start)) -lt 15 ]; do sleep 1; done
+    if kill -0 "$pid" 2> /dev/null; then
+      kill -KILL "$pid" 2> /dev/null || true
+    fi
     wait "$pid" 2> /dev/null || true
   fi
 

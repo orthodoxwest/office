@@ -37,7 +37,40 @@ jobs:
           cd "$RUNNER_TEMP/office"
           git ls-remote --heads origin 'refs/heads/ci/ios-screenshots/*' \
             | python3 scripts/ios_screenshots_sweep.py > "$RUNNER_TEMP/stale"
-          # One a push: the repository refuses a push that updates more than two branches.
-          xargs -r -d '\n' -n 1 git push -q origin --delete < "$RUNNER_TEMP/stale"
-          echo "Deleted $(wc -l < "$RUNNER_TEMP/stale") screenshots branch(es)." | tee -a "$GITHUB_STEP_SUMMARY"
-          cat "$RUNNER_TEMP/stale"
+          # Delete one ref at a time via the REST API (the repository refuses a push that updates
+          # more than two branches), pausing briefly to avoid secondary write rate limits and
+          # ignoring refs already deleted by a concurrent run.
+          deleted=0
+          skipped=0
+          attempted=0
+          rate_limited=0
+          while IFS= read -r ref; do
+            [ -n "$ref" ] || continue
+            if [ "$attempted" -gt 0 ]; then
+              sleep 1
+            fi
+            attempted=$((attempted + 1))
+            ref_path=${ref#refs/}
+            encoded=$(python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe="/"))' "$ref_path")
+            if err=$(gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/$encoded" 2>&1); then
+              deleted=$((deleted + 1))
+              echo "$ref"
+            elif [[ "$err" == *"422"* ]] || [[ "$err" == *"Reference does not exist"* ]] || [[ "$err" == *"404"* ]]; then
+              skipped=$((skipped + 1))
+              echo "Already deleted: $ref"
+            elif [[ "$err" == *"403"* ]] || [[ "$err" == *"429"* ]] || [[ "$err" == *"rate limit"* ]]; then
+              rate_limited=1
+              echo "::warning::Stopped deleting screenshots branches due to GitHub API rate limit after $deleted deletion(s): $err"
+              break
+            else
+              echo "::warning::Could not delete $ref: $err"
+            fi
+          done < "$RUNNER_TEMP/stale"
+          summary="Deleted $deleted screenshots branch(es)"
+          if [ "$skipped" -gt 0 ]; then
+            summary="$summary ($skipped already gone)"
+          fi
+          if [ "$rate_limited" -eq 1 ]; then
+            summary="$summary; paused early due to rate limit"
+          fi
+          echo "${summary}." | tee -a "$GITHUB_STEP_SUMMARY"

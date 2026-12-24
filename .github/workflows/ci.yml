@@ -8,11 +8,16 @@ on:
   merge_group:
   # update-golden.yml, update-ios-snapshots.yml and update-ux-snapshots.yml check the commit they push.
   workflow_dispatch:
+    inputs:
+      base_sha:
+        description: "Optional base commit SHA to compare against when dispatched for a pull request"
+        type: string
+        default: ""
 
 # A new revision of a pull request covers the run it replaces. A running master check is
 # left to finish, since the publishers wait on it; one still pending gives way to a newer push.
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -119,16 +124,35 @@ jobs:
                 return runAll(`the last passing push could not be compared (${error.message})`);
               }
             } else if (context.eventName === 'merge_group') {
-              const { base_sha: base, head_sha: head } = context.payload.merge_group;
-              const { data } = await github.rest.repos.compareCommitsWithBasehead({
-                ...context.repo,
-                basehead: `${base}...${head}`,
-                per_page: 100,
-              });
-              if (data.status !== 'ahead' || !data.files?.length || data.files.length >= 300) {
-                return runAll('the queued change has an empty or truncated file list');
+              try {
+                const { base_sha: base, head_sha: head } = context.payload.merge_group;
+                const { data } = await github.rest.repos.compareCommitsWithBasehead({
+                  ...context.repo,
+                  basehead: `${base}...${head}`,
+                  per_page: 100,
+                });
+                if (data.status !== 'ahead' || !data.files?.length || data.files.length >= 300) {
+                  return runAll('the queued change has an empty or truncated file list');
+                }
+                files = expandPaths(data.files);
+              } catch (error) {
+                return runAll(`the queued change could not be compared (${error.message})`);
               }
-              files = expandPaths(data.files);
+            } else if (context.eventName === 'workflow_dispatch' && /^[0-9a-f]{40}$/.test(context.payload.inputs?.base_sha || '')) {
+              try {
+                const base = context.payload.inputs.base_sha;
+                const { data } = await github.rest.repos.compareCommitsWithBasehead({
+                  ...context.repo,
+                  basehead: `${base}...${context.sha}`,
+                  per_page: 100,
+                });
+                if (!['ahead', 'diverged'].includes(data.status) || !data.files?.length || data.files.length >= 300) {
+                  return runAll('the dispatched branch has an empty, behind, or truncated file list');
+                }
+                files = expandPaths(data.files);
+              } catch (error) {
+                return runAll(`the dispatched branch could not be compared (${error.message})`);
+              }
             } else {
               return runAll('the event has no comparison base');
             }
@@ -503,8 +527,10 @@ jobs:
         if: >-
           matrix.suite == 'visual' &&
           steps.tests.outcome == 'failure' &&
-          github.event_name == 'pull_request' &&
-          github.event.pull_request.head.repo.full_name == github.repository
+          ((github.event_name == 'pull_request' &&
+            github.event.pull_request.head.repo.full_name == github.repository) ||
+           (github.event_name == 'workflow_dispatch' &&
+            github.ref != 'refs/heads/master'))
         env:
           PLAYWRIGHT_SUITE: visual-update
         run: npm --prefix .web-tools run test:ux -- tests/visual.spec.js --project=mobile-chromium --workers=2 --update-snapshots=changed

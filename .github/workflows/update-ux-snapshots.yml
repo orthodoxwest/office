@@ -80,11 +80,11 @@ jobs:
               owner: context.repo.owner,
               repo: context.repo.repo,
               workflow_id: 'ci.yml',
-              event: 'pull_request',
               head_sha: head,
               per_page: 20,
             });
             const runs = data.workflow_runs.filter(run =>
+              ['pull_request', 'workflow_dispatch'].includes(run.event) &&
               run.head_sha === head &&
               run.head_repository?.full_name === `${context.repo.owner}/${context.repo.repo}`
             );
@@ -204,6 +204,8 @@ jobs:
     permissions:
       actions: write
       contents: write
+    outputs:
+      dispatch_failed: ${{ steps.dispatch.outputs.failed }}
 
     steps:
       - uses: actions/checkout@v7.0.1
@@ -301,18 +303,44 @@ jobs:
       # A commit pushed with this token starts no workflow, and the merge queue takes no pull request
       # whose head lacks the CI, iOS and Android checks, so they are started here.
       - name: Check the pushed commit
-        continue-on-error: true
+        id: dispatch
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          FALLBACK_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           [ "$(git rev-parse HEAD)" != "$HEAD_SHA" ] || exit 0
+          BASE_SHA=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$BASE_REF" --jq .object.sha 2>/dev/null || echo "$FALLBACK_BASE_SHA")
+          if ! [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            BASE_SHA=""
+          fi
+          failed=()
           for workflow in ci.yml ios.yml android.yml; do
-            gh workflow run "$workflow" --ref "$HEAD_REF" \
-              || echo "::warning::$workflow did not start; the branch may predate master's. Merge master into it and push."
+            err=""
+            if [ -n "$BASE_SHA" ]; then
+              if err=$(gh workflow run "$workflow" --ref "$HEAD_REF" -f "base_sha=$BASE_SHA" 2>&1); then
+                continue
+              fi
+              if [[ "$err" == *"Unexpected inputs provided"* ]]; then
+                echo "::notice::$workflow on $HEAD_REF does not accept base_sha yet; dispatching without it."
+                if gh workflow run "$workflow" --ref "$HEAD_REF"; then
+                  continue
+                fi
+              else
+                echo "$err" >&2
+              fi
+            elif gh workflow run "$workflow" --ref "$HEAD_REF"; then
+              continue
+            fi
+            echo "::warning::$workflow did not start; the branch may predate master's. Merge master into it and push."
+            failed+=("$workflow")
           done
+          if [ "${#failed[@]}" -gt 0 ]; then
+            echo "failed=${failed[*]}" >> "$GITHUB_OUTPUT"
+          fi
 
   report:
     name: Report snapshot update
@@ -346,13 +374,18 @@ jobs:
         uses: actions/github-script@v9.0.0
         env:
           UPDATE_SUCCEEDED: ${{ needs.commit.result == 'success' }}
+          DISPATCH_FAILED: ${{ needs.commit.outputs.dispatch_failed }}
         with:
           script: |
             const marker = '<!-- ux-snapshot-update -->';
             const runURL = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
             const succeeded = process.env.UPDATE_SUCCEEDED === 'true';
+            const dispatchFailed = (process.env.DISPATCH_FAILED || '').trim();
+            const warning = succeeded && dispatchFailed
+              ? `\n\n> [!WARNING]\n> Could not automatically start required check(s): \`${dispatchFailed}\` (see the [workflow run](${runURL})). Merge \`master\` into this branch (or push a commit) so CI, iOS, and Android run on the updated head.`
+              : '';
             const body = succeeded
-              ? `## UX snapshots updated\n\nCI regenerated and validated the visual baselines, then pushed them to this branch.\n\n${marker}`
+              ? `## UX snapshots updated\n\nCI regenerated and validated the visual baselines, then pushed them to this branch.${warning}\n\n${marker}`
               : `## UX snapshot update failed\n\nThe visual baselines were not updated. Check the [workflow run](${runURL}) for details.\n\n${marker}`;
 
             const { data: comments } = await github.rest.issues.listComments({

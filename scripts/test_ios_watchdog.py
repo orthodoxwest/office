@@ -8,11 +8,13 @@ with every shot written is green, whether xcodebuild exits or is stopped.
 
 import os
 import pathlib
+import re
 import shutil
 import stat
 import subprocess
 import tempfile
 import textwrap
+import time
 import unittest
 
 SCRIPT = pathlib.Path(__file__).resolve().parent.parent / "apps/ios/screenshots.sh"
@@ -120,6 +122,40 @@ class WatchdogTest(unittest.TestCase):
         status, output = self.run_test("hang-before")
         self.assertEqual(status, 1, output)
         self.assertIn("had not finished 3s after xcodebuild started", output)
+
+    def test_bounded_uses_wall_clock_seconds_even_when_sleep_stalls(self):
+        # Extract bounded() from screenshots.sh and wrap it with a slow `sleep` that takes 2s per
+        # call (simulating a starved macOS runner). A 2s wall-clock limit must stop after 1 call (~2s),
+        # not iterate twice (~4s) as a loop-counter implementation would.
+        match = re.search(r"(?ms)^bounded\(\) \{\n.*?\n\}", SCRIPT.read_text())
+        self.assertIsNotNone(match)
+        bounded_def = match.group(0)
+        slow_bin = self.tmp / "slow_bin"
+        slow_bin.mkdir()
+        real_sleep = shutil.which("sleep")
+        sleeps_log = self.tmp / "sleeps.log"
+        fake_sleep = slow_bin / "sleep"
+        fake_sleep.write_text(f"#!/bin/sh\necho x >> '{sleeps_log}'\nexec '{real_sleep}' 2\n")
+        fake_sleep.chmod(fake_sleep.stat().st_mode | stat.S_IEXEC)
+        env = {**os.environ, "PATH": f"{slow_bin}:{os.environ['PATH']}"}
+        started = time.monotonic()
+        res = subprocess.run(
+            ["bash", "-c", f"{bounded_def}\nbounded 2 '{real_sleep}' 60"],
+            env=env, capture_output=True, text=True, timeout=15,
+        )
+        elapsed = time.monotonic() - started
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertEqual(len(sleeps_log.read_text().splitlines()), 1, f"elapsed={elapsed:.2f}s")
+        self.assertLess(elapsed, 3.5)
+        # A fast command finishes right away without waiting on the limit.
+        fast_start = time.monotonic()
+        fast = subprocess.run(
+            ["bash", "-c", f"{bounded_def}\nbounded 10 echo ok"],
+            capture_output=True, text=True, timeout=15,
+        )
+        self.assertEqual(fast.returncode, 0, fast.stderr)
+        self.assertEqual(fast.stdout.strip(), "ok")
+        self.assertLess(time.monotonic() - fast_start, 2.0)
 
 
 if __name__ == "__main__":

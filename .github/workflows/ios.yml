@@ -78,6 +78,14 @@ on:
         description: "Shoot the anchored hymn and psalm pages this many times each instead, and say whether every launch drew the same pixels (#948)"
         type: string
         default: ""
+      force:
+        description: "Force a fresh macOS build and snapshot run (ignore prior ios-passed-* passes)"
+        type: boolean
+        default: false
+      base_sha:
+        description: "Optional base commit SHA to compare against when dispatched for a pull request"
+        type: string
+        default: ""
 
 concurrency:
   group: ios-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
@@ -104,6 +112,11 @@ jobs:
 
       - name: Hash what the app is built from
         id: inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          MERGE_BASE_SHA: ${{ github.event.merge_group.base_sha }}
+          DISPATCH_BASE_SHA: ${{ inputs.base_sha }}
         run: |
           set -o pipefail
           # Kept with the push paths above.
@@ -117,9 +130,38 @@ jobs:
               scripts/test_ios_snapshots.py .github/workflows/ios.yml \
               | grep -v $'\tapps/ios/README.md$' | sha256sum | cut -d' ' -f1
           }
+          fetch_commit() {
+            local sha=$1
+            if git cat-file -e "${sha}^{commit}" 2>/dev/null; then
+              return 0
+            fi
+            local auth
+            auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')
+            git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${auth}" \
+              fetch --quiet --no-tags --depth=1 origin "$sha" 2>/dev/null \
+              && git cat-file -e "${sha}^{commit}" 2>/dev/null
+          }
           now=$(hash_of HEAD)
-          base=$(hash_of HEAD^1)
-          printf 'now=%s\nbase=%s\n' "$now" "$base" >> "$GITHUB_OUTPUT"
+          workflow_blob=$(git rev-parse HEAD:.github/workflows/ios.yml)
+          base=""
+          if [ "$EVENT_NAME" = merge_group ]; then
+            if [[ "$MERGE_BASE_SHA" =~ ^[0-9a-f]{40}$ ]] && fetch_commit "$MERGE_BASE_SHA"; then
+              base=$(hash_of "$MERGE_BASE_SHA")
+            else
+              echo "::notice::Could not fetch merge_group.base_sha; skipping base comparison."
+            fi
+          elif [ "$EVENT_NAME" = workflow_dispatch ]; then
+            if [[ "$DISPATCH_BASE_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+              if fetch_commit "$DISPATCH_BASE_SHA"; then
+                base=$(hash_of "$DISPATCH_BASE_SHA")
+              else
+                echo "::notice::Could not fetch dispatched base_sha ($DISPATCH_BASE_SHA); skipping base comparison."
+              fi
+            fi
+          else
+            base=$(hash_of HEAD^1)
+          fi
+          printf 'now=%s\nbase=%s\nworkflow_blob=%s\n' "$now" "$base" "$workflow_blob" >> "$GITHUB_OUTPUT"
 
       - name: Decide whether this change needs the Macs
         id: decide
@@ -127,40 +169,85 @@ jobs:
         env:
           NOW: ${{ steps.inputs.outputs.now }}
           BASE: ${{ steps.inputs.outputs.base }}
+          WORKFLOW_BLOB: ${{ steps.inputs.outputs.workflow_blob }}
+          DISPATCH_BASE_SHA: ${{ inputs.base_sha }}
+          FORCE: ${{ inputs.force }}
         with:
           script: |
-            const { NOW, BASE } = process.env;
+            const { NOW, BASE, WORKFLOW_BLOB, DISPATCH_BASE_SHA, FORCE } = process.env;
             const decide = (build, why) => {
               core.notice(`${build ? 'Building' : 'Skipping'} iOS: ${why}.`);
               core.setOutput('build', String(build));
             };
-            if (!/^[0-9a-f]{64}$/.test(NOW) || !/^[0-9a-f]{64}$/.test(BASE)) {
+            if (!/^[0-9a-f]{64}$/.test(NOW) || !/^[0-9a-f]{40}$/.test(WORKFLOW_BLOB)) {
               core.setFailed('The app\'s files could not be hashed.');
+              return;
+            }
+            if (context.eventName === 'pull_request' && !/^[0-9a-f]{64}$/.test(BASE)) {
+              core.setFailed('The base branch\'s files could not be hashed.');
               return;
             }
             if (String(context.payload.inputs?.store) === 'true' || context.payload.inputs?.probe) {
               return decide(true, 'a manual run at store sizes or of the probe');
             }
-            // Only these check out a merge commit, whose first parent is the base.
-            if (['pull_request', 'merge_group'].includes(context.eventName) && NOW === BASE) {
+            if (FORCE === 'true') {
+              return decide(true, 'forced by workflow_dispatch input');
+            }
+            // Pull requests compare against HEAD^1 (their merge commit's base); merge_group
+            // compares against merge_group.base_sha (master); dispatched label checks compare
+            // against their passed base_sha.
+            const compareBase =
+              ['pull_request', 'merge_group'].includes(context.eventName) ||
+              (context.eventName === 'workflow_dispatch' && /^[0-9a-f]{40}$/.test(DISPATCH_BASE_SHA || ''));
+            if (compareBase && /^[0-9a-f]{64}$/.test(BASE) && NOW === BASE) {
               return decide(false, 'this change touches nothing the app is built from');
             }
             try {
-              const { data } = await github.rest.actions.listArtifactsForRepo({
+              const MAX_PAGES = 5;
+              const iterator = github.paginate.iterator(github.rest.actions.listArtifactsForRepo, {
                 ...context.repo,
                 name: `ios-passed-${NOW}`,
                 per_page: 100,
               });
-              // A fork's pull request can upload an artifact of any name; only this repository's count.
-              for (const a of data.artifacts) {
-                if (a.expired || a.workflow_run?.head_repository_id !== context.payload.repository.id) continue;
-                // Nor another workflow's, nor a run that went on to fail.
-                const { data: run } = await github.rest.actions.getWorkflowRun({
-                  ...context.repo,
-                  run_id: a.workflow_run.id,
-                });
-                if (run.path.split('@')[0] === '.github/workflows/ios.yml' && run.conclusion === 'success') {
-                  return decide(false, `the same app passed in run ${run.id}`);
+              let pages = 0;
+              for await (const response of iterator) {
+                if (++pages > MAX_PAGES) break;
+                const artifacts = Array.isArray(response.data) ? response.data : (response.data?.artifacts || []);
+                // A fork's pull request can upload an artifact of any name; only this repository's count.
+                for (const a of artifacts) {
+                  if (a.expired || !(Date.parse(a.expires_at) > Date.now())) continue;
+                  if (a.workflow_run?.head_repository_id !== context.payload.repository.id) continue;
+                  // Nor another workflow's, nor a run that went on to fail, nor a modified ios.yml.
+                  let run;
+                  try {
+                    ({ data: run } = await github.rest.actions.getWorkflowRun({
+                      ...context.repo,
+                      run_id: a.workflow_run.id,
+                    }));
+                  } catch (_) {
+                    continue;
+                  }
+                  if (
+                    run.path.split('@')[0] !== '.github/workflows/ios.yml' ||
+                    run.conclusion !== 'success' ||
+                    run.head_repository?.id !== context.payload.repository.id
+                  ) continue;
+                  // Prevent same-repo workflow-edit bypass: the passing run must have executed the
+                  // exact same .github/workflows/ios.yml blob as HEAD.
+                  let blobSha;
+                  try {
+                    const { data: file } = await github.rest.repos.getContent({
+                      ...context.repo,
+                      path: '.github/workflows/ios.yml',
+                      ref: run.head_sha,
+                    });
+                    blobSha = file.sha;
+                  } catch (_) {
+                    continue;
+                  }
+                  if (blobSha === WORKFLOW_BLOB) {
+                    return decide(false, `the same app passed in run ${run.id}`);
+                  }
                 }
               }
             } catch (err) {
@@ -205,7 +292,7 @@ jobs:
             apps/ios/build/OfficeCore.xcframework
             apps/ios/build/generated
             apps/ios/build/include
-          key: ios-core-sim-1.100.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'crates/calendar/**', 'crates/corpus/**', 'crates/data-format/**', 'crates/liturgy/**', 'crates/office/**', 'crates/presentation/**', 'crates/render-blocks/**', 'apps/mobile-ffi/**', 'data/**', 'apps/office-web/static/fonts/eb-garamond-lyrics.nmet', 'apps/ios/build-core.sh') }}
+          key: ios-core-sim-macos26-1.100.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'crates/calendar/**', 'crates/corpus/**', 'crates/data-format/**', 'crates/liturgy/**', 'crates/office/**', 'crates/presentation/**', 'crates/render-blocks/**', 'apps/mobile-ffi/**', 'data/**', 'apps/office-web/static/fonts/eb-garamond-lyrics.nmet', 'apps/ios/build-core.sh') }}
 
       - name: Set up Rust
         if: steps.core.outputs.cache-hit != 'true'
@@ -220,7 +307,7 @@ jobs:
         timeout-minutes: 10
         uses: Swatinem/rust-cache@v2.9.3
         with:
-          shared-key: ios-simulator
+          shared-key: ios-simulator-macos-26
 
       - name: Build the Rust core and its Swift bindings
         if: steps.core.outputs.cache-hit != 'true'
@@ -390,7 +477,7 @@ jobs:
             apps/ios/build/OfficeCore.xcframework
             apps/ios/build/generated
             apps/ios/build/include
-          key: ios-core-sim-1.100.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'crates/calendar/**', 'crates/corpus/**', 'crates/data-format/**', 'crates/liturgy/**', 'crates/office/**', 'crates/presentation/**', 'crates/render-blocks/**', 'apps/mobile-ffi/**', 'data/**', 'apps/office-web/static/fonts/eb-garamond-lyrics.nmet', 'apps/ios/build-core.sh') }}
+          key: ios-core-sim-macos26-1.100.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'crates/calendar/**', 'crates/corpus/**', 'crates/data-format/**', 'crates/liturgy/**', 'crates/office/**', 'crates/presentation/**', 'crates/render-blocks/**', 'apps/mobile-ffi/**', 'data/**', 'apps/office-web/static/fonts/eb-garamond-lyrics.nmet', 'apps/ios/build-core.sh') }}
 
       - name: Set up Rust
         if: steps.core.outputs.cache-hit != 'true'
@@ -405,7 +492,7 @@ jobs:
         timeout-minutes: 6
         uses: Swatinem/rust-cache@v2.9.3
         with:
-          shared-key: ios-simulator
+          shared-key: ios-simulator-macos-26
 
       - name: Build the Rust core and its Swift bindings
         if: steps.core.outputs.cache-hit != 'true'
@@ -564,9 +651,12 @@ jobs:
       - name: Upload snapshot candidates
         if: >-
           !inputs.store &&
+          !inputs.probe &&
           steps.compare.outcome == 'success' &&
-          github.event_name == 'pull_request' &&
-          github.event.pull_request.head.repo.full_name == github.repository
+          ((github.event_name == 'pull_request' &&
+            github.event.pull_request.head.repo.full_name == github.repository) ||
+           (github.event_name == 'workflow_dispatch' &&
+            github.ref != 'refs/heads/master'))
         uses: actions/upload-artifact@v7.0.2
         with:
           name: ios-snapshot-candidates

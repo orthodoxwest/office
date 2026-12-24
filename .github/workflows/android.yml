@@ -34,9 +34,14 @@ on:
   # The merge queue's test of a pull request on top of master.
   merge_group:
   workflow_dispatch:
+    inputs:
+      base_sha:
+        description: "Optional base commit SHA to compare against when dispatched for a pull request"
+        type: string
+        default: ""
 
 concurrency:
-  group: android-${{ github.event.pull_request.number || github.ref }}
+  group: android-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
@@ -57,7 +62,9 @@ jobs:
         uses: actions/github-script@v9.0.0
         with:
           script: |
-            if (!['pull_request', 'merge_group'].includes(context.eventName)) {
+            const baseSha = context.payload.inputs?.base_sha || '';
+            const hasDispatchBase = context.eventName === 'workflow_dispatch' && /^[0-9a-f]{40}$/.test(baseSha);
+            if (!['pull_request', 'merge_group'].includes(context.eventName) && !hasDispatchBase) {
               core.notice(`Building Android: ${context.eventName}.`);
               core.setOutput('build', 'true');
               return;
@@ -76,15 +83,39 @@ jobs:
             ];
             let items;
             if (context.eventName === 'merge_group') {
-              const { base_sha: base, head_sha: head } = context.payload.merge_group;
-              const { data } = await github.rest.repos.compareCommitsWithBasehead({
-                ...context.repo,
-                basehead: `${base}...${head}`,
-                per_page: 100,
-              });
-              items = data.files || [];
-              if (data.status !== 'ahead' || items.length >= 300) {
-                core.notice('Building Android: the queued change has no complete file list.');
+              try {
+                const { base_sha: base, head_sha: head } = context.payload.merge_group;
+                const { data } = await github.rest.repos.compareCommitsWithBasehead({
+                  ...context.repo,
+                  basehead: `${base}...${head}`,
+                  per_page: 100,
+                });
+                items = data.files || [];
+                if (data.status !== 'ahead' || items.length >= 300) {
+                  core.notice('Building Android: the queued change has no complete file list.');
+                  core.setOutput('build', 'true');
+                  return;
+                }
+              } catch (error) {
+                core.notice(`Building Android: the queued change could not be compared (${error.message}).`);
+                core.setOutput('build', 'true');
+                return;
+              }
+            } else if (hasDispatchBase) {
+              try {
+                const { data } = await github.rest.repos.compareCommitsWithBasehead({
+                  ...context.repo,
+                  basehead: `${baseSha}...${context.sha}`,
+                  per_page: 100,
+                });
+                items = data.files || [];
+                if (!['ahead', 'diverged'].includes(data.status) || items.length === 0 || items.length >= 300) {
+                  core.notice('Building Android: the dispatched change has no complete file list.');
+                  core.setOutput('build', 'true');
+                  return;
+                }
+              } catch (error) {
+                core.notice(`Building Android: the dispatched change could not be compared (${error.message}).`);
                 core.setOutput('build', 'true');
                 return;
               }
