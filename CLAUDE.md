@@ -229,7 +229,8 @@ a PR of its own: across that change nothing can be compared.
 
 The goldens in `tests/fixtures/golden/` are a small sample to read (each hour on a few kinds of
 day, and two years' ordos). `cargo test` checks them and `make golden` regenerates them. After a
-merge conflict there, take either side and run `make golden`.
+merge conflict there, leave deleted what master deleted (`parity-snapshot.json` and most of the
+hours went in December 2026), take either side of the rest, and run `make golden`.
 
 ## Issue labeling
 
