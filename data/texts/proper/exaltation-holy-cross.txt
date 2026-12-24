@@ -47,7 +47,7 @@ O God, who makest us glad this day by the yearly solemnity of the Exaltation of 
 [chapter-lauds]
 # SOURCE: monastic diurnal, p. 599 (Exaltation of the Holy Cross, At Lauds)
 !Phil. 2:5-8
-Brethren: Let this mind be in you, which was also in Christ Jesus: who, being in the form of God, thought it not robbery to be equal with God; but made himself of no reputation, * and took upon him the form of a servant, and was made in the likeness of men: * and was found in fashion as a man.
+Brethren: Let this mind be in you, which was also in Christ Jesus: who, being in the form of God, thought it not robbery to be equal with God; but made himself of no reputation, † and took upon him the form of a servant, and was made in the likeness of men: * and was found in fashion as a man.
 R. Thanks be to God.
 
 [chapter-sext]
@@ -137,7 +137,7 @@ And spoil the spoiler of his prey.
 
 O Cross, our one reliance, hail!
 On this triumphant feast, avail
-To give fresh merit to the saint,
+To give fresh merit to the saint
 And pardon to the penitent.
 
 /:Stand and bow.:/
@@ -236,7 +236,7 @@ R. And praise thy Name, O Lord.
 [chapter-none]
 # SOURCE: diurnal p. 600
 !Phil. 2:8, 9
-He humbled himself, and became obedient unto death, even the death of the Cross. * Wherefore God also hath highly exalted him, * and given him a Name which is above every name.
+He humbled himself, and became obedient unto death, even the death of the Cross. † Wherefore God also hath highly exalted him, * and given him a Name which is above every name.
 R. Thanks be to God.
 
 # [chapter-compline]

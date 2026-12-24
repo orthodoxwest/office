@@ -10,9 +10,6 @@
 #
 # --- core ---
 #
-# [collect]
-# Collect of the feast (all hours when celebrated). Use N. for the proper name if needed.
-#
 # [benedictus-antiphon]
 # Antiphon on the Benedictus at Lauds.
 #
@@ -46,7 +43,7 @@
 # [commemoration-versicle]
 # Versicle pair (V. … / R. …) for the commemoration of this feast.
 #
-[commemoration-collect]
+[collect]
 # SOURCE: diurnal p. 493
 O God, who by thy priceless gift of grace dost make thy Saints to be glorious: grant, we beseech thee, at the intercession of blessed Cuthbert, thy Confessor and Bishop, that we may be enabled to attain unto the height of virtue.
 

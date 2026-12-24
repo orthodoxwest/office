@@ -51,12 +51,11 @@ Go out quickly * into the streets and lanes of the city, and compel them to come
 The child Samuel * ministered unto the Lord before Eli, and the word of the Lord was precious in his sight.
 
 [collect]
-# SOURCE: draft archdiocesan Lauds book, p. 330 (Sunday within the Octave of Corpus Christi)
-O Lord, who never failest to help and govern those whom thou dost bring up in thy stedfast fear and love: keep us, we beseech thee, under the protection of thy good providence, and make us to have a perpetual fear and love of thy holy Name.
+# SOURCE: Monastic Diurnal.pdf, p. 419 (Sunday within the Octave of Corpus Christi)
+O Lord, who never failest to help and govern those whom thou dost bring up in thy stedfast fear and love; Keep us, we beseech thee, under the protection of thy good providence, and make us to have a perpetual fear and love of thy holy Name.
 
 [collect-first-vespers]
-# SOURCE: Monastic Diurnal.pdf, p. 418, 419
-O Lord, who never failest to help and govern those whom thou dost bring up in thy stedfast fear and love; Keep us, we beseech thee, under the protection of thy good providence, and make us to have a perpetual fear and love of thy holy Name.
+@use proper/pentecost-sunday-2/collect
 
 [chapter-lauds]
 # SOURCE: draft archdiocesan Lauds book, p. 325 (Sunday within the Octave of Corpus Christi)
@@ -159,6 +158,8 @@ And if senses fail to see,
 Faith alone the true heart waketh
 To behold the Mystery.
 
+/:If the Office is recited in the presence of the exposed Sacrament, the following stanza is said kneeling.:/
+
 Therefore we, before him bending,
 This great Sacrament revere;
 Types and shadows have their ending,
@@ -192,13 +193,13 @@ R. And with honey out of the stony rock did he satisfy them, alleluia.
 [chapter-sext]
 # SOURCE: diurnal p. 420
 !1 John 3:16
-Hereby perceive we the love of God, * because he laid down his life for us: * and we ought to lay down our lives for the brethren.
+Hereby perceive we the love of God, † because he laid down his life for us: * and we ought to lay down our lives for the brethren.
 R. Thanks be to God.
 
 [chapter-none]
 # SOURCE: diurnal p. 420
 !1 John 3:18
-My little children, * let us not love in word, neither in tongue; * but in deed and in truth.
+My little children, † let us not love in word, neither in tongue; * but in deed and in truth.
 R. Thanks be to God.
 
 [chapter-vespers]

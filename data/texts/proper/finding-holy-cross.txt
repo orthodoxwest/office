@@ -38,11 +38,11 @@ O Cross, * surpassing all the stars in splendour, world renowned, exceeding dear
 
 [commemoration-antiphon]
 # SOURCE: draft archdiocesan Lauds book, p. 541 (Exaltation of the Holy Cross; out of Paschaltide)
-O mighty work of mercy! * death then died, when life died upon the Tree.
+O mighty * work of mercy! death then died, when life died upon the Tree.
 
 [commemoration-antiphon-easter]
 # SOURCE: draft archdiocesan Lauds book, p. 453 (Finding of the Holy Cross; Paschaltide)
-O mighty work of mercy! * death then died, when life died upon the Tree, alleluia.
+O mighty * work of mercy! death then died, when life died upon the Tree, alleluia.
 
 [commemoration-versicle]
 # SOURCE: draft archdiocesan Vespers book, p. 483 (Exaltation of the Holy Cross; out of Paschaltide)
@@ -96,10 +96,14 @@ The weight of this world's ransom hung,
 The price of humankind to pay,
 And spoil the spoiler of his prey.
 
+/:The following stanza is said kneeling.:/
+
 O Cross, our one reliance, hail!
 In this our Paschal joy avail
-To give fresh merit to the saint,
+To give fresh merit to the saint
 And pardon to the penitent.
+
+/:Stand and bow.:/
 
 To thee, eternal Three in one,
 Let homage meet by all be done:
@@ -156,7 +160,7 @@ R. And praise thy Name, O Lord, alleluia.
 [chapter-terce]
 # SOURCE: draft archdiocesan Lauds book, p. 458 (The Finding of the Holy Cross)
 !Phil. 2:5-8
-Brethren: Let this mind be in you, which was also in Christ Jesus: who, being in the form of God, thought it not robbery to be equal with God; but made himself of no reputation, and took upon him the form of a servant, and was made in the likeness of men: And was found in fashion as a man.
+Brethren: Let this mind be in you, which was also in Christ Jesus: who, being in the form of God, thought it not robbery to be equal with God; but made himself of no reputation, † and took upon him the form of a servant, and was made in the likeness of men: * and was found in fashion as a man.
 R. Thanks be to God.
 
 # [commemoration-collect]

@@ -68,9 +68,9 @@ R. He hath made her to dwell in his tabernacle.
 
 [hymn-lauds]
 # SOURCE: draft archdiocesan Lauds book, p. 683 (Common of Virgins)
-Jesu, corona Virginum
+Jesu, corona virginum
 
-Jesu, the Virgins' crown, do thou,
+Jesu, the Virgins' Crown, do thou
 Accept us, as in prayer we bow;
 Born of that Virgin, whom alone
 The Mother and the Maid we own.
@@ -90,7 +90,7 @@ Upon our senses here below
 Thy grace, that so we may endure
 From taint of all corruption pure.
 
-* To God the Father, God the Son,
+To God the Father, God the Son,
 And God the Spirit, Three in One,
 Laud, honour, might, and glory be
 From age to age eternally.

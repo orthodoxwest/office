@@ -43,7 +43,7 @@ O God, who by the fruitful virginity of blessed Mary hast bestowed upon mankind 
 [chapter-lauds]
 # SOURCE: diurnal p. 211
 !Titus 2:11, 12
-The grace of God that bringeth salvation hath appeared to all men, * teaching us that, denying ungodliness and worldly lusts, * we should live soberly, righteously, and godly in this present world.
+The grace of God that bringeth salvation hath appeared to all men, † teaching us that, denying ungodliness and worldly lusts, * we should live soberly, righteously, and godly in this present world.
 R. Thanks be to God.
 
 [hymn-lauds]
@@ -60,7 +60,7 @@ To take a servant's form he came,
 That, liberating flesh by flesh,
 Whom he had made might live afresh.
 
-In that chaste parent's holy womb
+In that chaste parent's holy womb,
 Celestial grace hath found its home:
 And she, as earthly bride unknown,
 Yet calls that Offspring blest her own.
