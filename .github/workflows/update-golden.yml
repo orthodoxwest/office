@@ -105,6 +105,7 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     permissions:
+      actions: write
       contents: write
       pull-requests: write
 
@@ -140,6 +141,19 @@ jobs:
           ARTIFACT_DIR: ${{ runner.temp }}/golden-candidates
           BASE_SHA: ${{ needs.generate.outputs.base_sha }}
         run: python3 "$GITHUB_WORKSPACE/workflow/scripts/update_golden.py" publish "$ARTIFACT_DIR"
+
+      # A commit pushed with this token starts no workflow, and the merge queue takes no pull request
+      # whose head lacks the CI, iOS and Android checks, so they are started here.
+      - name: Check the pushed commit
+        if: steps.push.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          for workflow in ci.yml ios.yml android.yml; do
+            gh workflow run "$workflow" --ref "$HEAD_REF"
+          done
 
       - name: Remove label and report result
         if: always()

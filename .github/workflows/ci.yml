@@ -4,11 +4,16 @@ on:
   push:
     branches: [master]
   pull_request:
+  # The merge queue's test of a pull request on top of master: the last word before it merges.
+  merge_group:
+  # update-golden.yml, update-ios-snapshots.yml and update-ux-snapshots.yml check the commit they push.
+  workflow_dispatch:
 
-# Each new master push or PR revision covers the changes in the run it replaces.
+# A new revision of a pull request covers the run it replaces. Master's runs finish: the queue
+# spaces them out, and the publishers wait on them.
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   changes:
@@ -113,6 +118,17 @@ jobs:
               } catch (error) {
                 return runAll(`the last passing push could not be compared (${error.message})`);
               }
+            } else if (context.eventName === 'merge_group') {
+              const { base_sha: base, head_sha: head } = context.payload.merge_group;
+              const { data } = await github.rest.repos.compareCommitsWithBasehead({
+                ...context.repo,
+                basehead: `${base}...${head}`,
+                per_page: 100,
+              });
+              if (data.status !== 'ahead' || !data.files?.length || data.files.length >= 300) {
+                return runAll('the queued change has an empty or truncated file list');
+              }
+              files = expandPaths(data.files);
             } else {
               return runAll('the event has no comparison base');
             }

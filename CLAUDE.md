@@ -197,7 +197,16 @@ All changes must go through a pull request — do not push directly to `master`.
 1. Create a feature branch: `git checkout -b your-branch-name`
 2. Make changes and commit with clear messages
 3. Push the branch: `git push -u origin your-branch-name`
-4. Open a PR against `master` and ensure CI passes before merging
+4. Open a PR against `master` and bring CI, iOS and Android to green
+5. Stop there. **Only the maintainer puts a PR into the merge queue**: their "Merge when ready" is
+   the approval. An agent never merges, never turns on auto-merge or adds a PR to the queue by
+   any route, and never pushes to a PR that is queued or set to merge when ready (the approval
+   would cover commits the maintainer has not seen). If one needs a change, say so and wait for
+   it to be taken out.
+
+The queue tests each PR on top of the newest master (CI with the whole WebKit suite, iOS and
+Android) and merges it only if that passes; otherwise the PR drops out and stays open. Base a PR on
+`master`, not on another PR's branch.
 
 ### The `update-golden` label
 

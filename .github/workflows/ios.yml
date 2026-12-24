@@ -32,9 +32,11 @@ name: iOS
 # inside the job's own limit. The tests themselves run under screenshots.sh's watchdog (`test`),
 # which stops waiting on xcodebuild once they have finished and written every shot.
 #
-# A pull request's paths filter looks at the whole pull request, so every push to one that ever
-# touched the app would run the whole job again. The `changes` job skips the build when the push
-# changed nothing the app is built from and the job passed on the commit before it.
+# The app is built and shot once for each state of what it is built from. A passing run leaves an
+# artifact named for the hash of those files (ios-passed-<hash>), and the `changes` job skips the
+# Macs when it finds one, or when the change leaves them as its base had them. So a push that
+# touches nothing of the app's, the merge queue when master has not moved the app since the pull
+# request passed, and master after the queue all pass without a Mac.
 on:
   push:
     branches: [master]
@@ -63,6 +65,8 @@ on:
       - "scripts/test_ios_snapshots.py"
       - ".github/workflows/ios.yml"
   pull_request:
+  # The merge queue's test of a pull request on top of master.
+  merge_group:
   workflow_dispatch:
     inputs:
       store:
@@ -76,8 +80,8 @@ on:
 
 concurrency:
   group: ios-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
-  # A newer push carries everything an older one did, so only the newest run matters.
-  cancel-in-progress: true
+  # A newer push to a pull request carries everything the older one did. Master's runs finish.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   changes:
@@ -87,97 +91,74 @@ jobs:
     permissions:
       actions: read
       contents: read
-      pull-requests: read
     outputs:
       build: ${{ steps.decide.outputs.build }}
+      inputs: ${{ steps.inputs.outputs.now }}
     steps:
-      - name: Check whether this change touches iOS
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+
+      - name: Hash what the app is built from
+        id: inputs
+        run: |
+          set -o pipefail
+          # Kept with the push paths above.
+          hash_of() {
+            git ls-tree -r "$1" -- apps/ios apps/mobile-ffi \
+              crates/calendar crates/corpus crates/data-format crates/liturgy crates/office \
+              crates/presentation crates/render-blocks data Cargo.toml Cargo.lock \
+              apps/office-web/static/fonts/eb-garamond-lyrics.nmet \
+              apps/android/app/src/main/res/font apps/android/app/src/main/res/drawable-nodpi \
+              scripts/ios-snapshots.py scripts/ios-snapshots-requirements.txt \
+              scripts/test_ios_snapshots.py .github/workflows/ios.yml \
+              | grep -v $'\tapps/ios/README.md$' | sha256sum | cut -d' ' -f1
+          }
+          now=$(hash_of HEAD)
+          base=$(hash_of HEAD^1)
+          printf 'now=%s\nbase=%s\n' "$now" "$base" >> "$GITHUB_OUTPUT"
+
+      - name: Decide whether this change needs the Macs
         id: decide
         uses: actions/github-script@v9.0.0
+        env:
+          NOW: ${{ steps.inputs.outputs.now }}
+          BASE: ${{ steps.inputs.outputs.base }}
         with:
           script: |
-            const appPaths = [
-              /^apps\/ios\//,
-              /^apps\/mobile-ffi\//,
-              /^crates\/(calendar|corpus|data-format|liturgy|office|presentation|render-blocks)\//,
-              /^data\//,
-              /^Cargo\.(toml|lock)$/,
-              /^apps\/office-web\/static\/fonts\/eb-garamond-lyrics\.nmet$/,
-              /^apps\/android\/app\/src\/main\/res\/font\//,
-              /^apps\/android\/app\/src\/main\/res\/drawable-nodpi\//,
-              /^scripts\/(test_)?ios[-_]snapshots(-requirements\.txt|\.py)$/,
-              /^\.github\/workflows\/ios\.yml$/,
-            ];
-            const touchesApp = filename =>
-              filename !== 'apps/ios/README.md' && appPaths.some(p => p.test(filename));
-
-            if (context.eventName !== 'pull_request') {
-              core.notice(`Building iOS: ${context.eventName}.`);
-              core.setOutput('build', 'true');
+            const { NOW, BASE } = process.env;
+            const decide = (build, why) => {
+              core.notice(`${build ? 'Building' : 'Skipping'} iOS: ${why}.`);
+              core.setOutput('build', String(build));
+            };
+            if (!/^[0-9a-f]{64}$/.test(NOW) || !/^[0-9a-f]{64}$/.test(BASE)) {
+              core.setFailed('The app\'s files could not be hashed.');
               return;
             }
-
-            const prNumber = context.payload.pull_request.number;
-            const prFileItems = await github.paginate(github.rest.pulls.listFiles, {
-              ...context.repo,
-              pull_number: prNumber,
-              per_page: 100,
-            });
-            if (prFileItems.length >= 3000) {
-              core.notice('Building iOS: pull request file list may be truncated.');
-              core.setOutput('build', 'true');
-              return;
+            if (String(context.payload.inputs?.store) === 'true' || context.payload.inputs?.probe) {
+              return decide(true, 'a manual run at store sizes or of the probe');
             }
-            const prFiles = prFileItems.flatMap(f =>
-              f.previous_filename ? [f.filename, f.previous_filename] : [f.filename]
-            );
-            const prAppFiles = prFiles.filter(touchesApp);
-            if (prFiles.length > 0 && prAppFiles.length === 0) {
-              core.notice('Skipping iOS: this pull request touches no iOS files.');
-              core.setOutput('build', 'false');
-              return;
+            // Only these check out a merge commit, whose first parent is the base.
+            if (['pull_request', 'merge_group'].includes(context.eventName) && NOW === BASE) {
+              return decide(false, 'this change touches nothing the app is built from');
             }
-
-            // On a follow-up push to an open PR, skip if the prior head already passed a
-            // pull_request iOS run and this push itself touched nothing the app is built from.
-            if (context.payload.action === 'synchronize' && context.payload.before) {
-              const before = context.payload.before;
-              const after = context.payload.pull_request.head.sha;
-              try {
-                const { data: prior } = await github.rest.actions.listWorkflowRuns({
-                  ...context.repo,
-                  workflow_id: 'ios.yml',
-                  event: 'pull_request',
-                  head_sha: before,
-                  status: 'success',
-                  per_page: 5,
-                });
-                if (prior.total_count > 0) {
-                  const { data: cmp } = await github.rest.repos.compareCommitsWithBasehead({
-                    ...context.repo,
-                    basehead: `${before}...${after}`,
-                  });
-                  const cmpFiles = cmp.files || [];
-                  const pushFiles = cmpFiles.flatMap(f =>
-                    f.previous_filename ? [f.filename, f.previous_filename] : [f.filename]
-                  );
-                  if (
-                    (cmp.status === 'ahead' || cmp.status === 'identical') &&
-                    cmpFiles.length < 300 &&
-                    !pushFiles.some(touchesApp)
-                  ) {
-                    core.notice(`Skipping iOS: ${before.slice(0, 7)}...${after.slice(0, 7)} changed nothing the app is built from, and iOS passed on ${before.slice(0, 7)}.`);
-                    core.setOutput('build', 'false');
-                    return;
-                  }
-                }
-              } catch (err) {
-                core.notice(`Building iOS: incremental skip check fell back (${err.message}).`);
+            try {
+              const { data } = await github.rest.actions.listArtifactsForRepo({
+                ...context.repo,
+                name: `ios-passed-${NOW}`,
+                per_page: 100,
+              });
+              // A fork's pull request can upload an artifact of any name; only this repository's count.
+              const passed = data.artifacts.find(a =>
+                !a.expired && a.workflow_run?.head_repository_id === context.payload.repository.id);
+              if (passed) {
+                return decide(false, `the same app passed in run ${passed.workflow_run.id}`);
               }
+            } catch (err) {
+              core.notice(`No earlier pass could be looked up (${err.message}).`);
             }
-
-            core.notice(`Building iOS: touches ${prAppFiles.slice(0, 5).join(', ')}${prAppFiles.length > 5 ? ', ...' : ''}.`);
-            core.setOutput('build', 'true');
+            decide(true, 'no run has passed with these files');
 
   # Builds the Rust core, app, and tests once with no simulator running, then hands the built
   # products to parallel phone and iPad simulator runners. Booting a second simulator sequentially
@@ -698,8 +679,9 @@ jobs:
       # which is what taking the baselines again needs.
       - name: Publish the screenshots to a branch
         id: publish
-        # A fork's token cannot push; its run keeps the artifact.
-        if: always() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        # A fork's token cannot push, and the queue's branches are gone in minutes; those runs keep
+        # the artifact.
+        if: always() && github.event_name != 'merge_group' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
         timeout-minutes: 3
         env:
           GH_TOKEN: ${{ github.token }}
@@ -753,9 +735,9 @@ jobs:
       - name: Fail if the screenshots differ
         if: steps.compare.outputs.state == 'differ'
         env:
-          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
         run: |
-          if [ "$EVENT" = pull_request ]; then
+          if [ "$REF" != refs/heads/master ]; then
             echo "::error::The iOS screenshots differ from their baselines; see the summary and the ios-snapshot-diffs artifact."
             exit 1
           fi
@@ -890,6 +872,7 @@ jobs:
     permissions: {}
     steps:
       - name: Summarize iOS check
+        id: summary
         env:
           CHANGES: ${{ needs.changes.result }}
           BUILD_NEEDED: ${{ needs.changes.outputs.build }}
@@ -900,6 +883,8 @@ jobs:
           TEST_IPAD: ${{ needs.test-ipad.result }}
           STORE: ${{ needs.store.result }}
           REPORT: ${{ needs.report.result }}
+          INPUTS: ${{ needs.changes.outputs.inputs }}
+          SNAPSHOTS: ${{ needs.report.outputs.snapshots }}
         run: |
           if [ "$CHANGES" != success ]; then
             echo "::error::iOS change detection finished as $CHANGES."
@@ -907,7 +892,7 @@ jobs:
           fi
           case "$BUILD_NEEDED" in
             false)
-              echo "iOS skipped because no iOS files changed (or this push did not touch iOS after a passing run)." >> "$GITHUB_STEP_SUMMARY"
+              echo "iOS skipped: the app's files are its base's, or a run already passed with them." >> "$GITHUB_STEP_SUMMARY"
               exit 0
               ;;
             true)
@@ -924,9 +909,23 @@ jobs:
                   exit 1
                 fi
               done
+              # Not when master's shots differed, which is only a warning there.
+              if [ "$SNAPSHOTS" = matched ]; then
+                echo "$INPUTS" > passed
+                echo "passed=true" >> "$GITHUB_OUTPUT"
+              fi
               ;;
             *)
               echo "::error::Unexpected build decision: '$BUILD_NEEDED'."
               exit 1
               ;;
           esac
+
+      # For the next run with the same files (`changes`). Missing it only costs that run its Macs.
+      - uses: actions/upload-artifact@v7.0.2
+        if: steps.summary.outputs.passed == 'true'
+        continue-on-error: true
+        with:
+          name: ios-passed-${{ needs.changes.outputs.inputs }}
+          path: passed
+          retention-days: 14

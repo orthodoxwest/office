@@ -31,6 +31,8 @@ on:
       - "Cargo.lock"
       - ".github/workflows/android.yml"
   pull_request:
+  # The merge queue's test of a pull request on top of master.
+  merge_group:
   workflow_dispatch:
 
 concurrency:
@@ -55,7 +57,7 @@ jobs:
         uses: actions/github-script@v9.0.0
         with:
           script: |
-            if (context.eventName !== 'pull_request') {
+            if (!['pull_request', 'merge_group'].includes(context.eventName)) {
               core.notice(`Building Android: ${context.eventName}.`);
               core.setOutput('build', 'true');
               return;
@@ -72,11 +74,27 @@ jobs:
               /^Cargo\.(toml|lock)$/,
               /^\.github\/workflows\/android\.yml$/,
             ];
-            const items = await github.paginate(github.rest.pulls.listFiles, {
-              ...context.repo,
-              pull_number: context.payload.pull_request.number,
-              per_page: 100,
-            });
+            let items;
+            if (context.eventName === 'merge_group') {
+              const { base_sha: base, head_sha: head } = context.payload.merge_group;
+              const { data } = await github.rest.repos.compareCommitsWithBasehead({
+                ...context.repo,
+                basehead: `${base}...${head}`,
+                per_page: 100,
+              });
+              items = data.files || [];
+              if (data.status !== 'ahead' || items.length >= 300) {
+                core.notice('Building Android: the queued change has no complete file list.');
+                core.setOutput('build', 'true');
+                return;
+              }
+            } else {
+              items = await github.paginate(github.rest.pulls.listFiles, {
+                ...context.repo,
+                pull_number: context.payload.pull_request.number,
+                per_page: 100,
+              });
+            }
             if (items.length >= 3000) {
               core.notice('Building Android: pull request file list may be truncated.');
               core.setOutput('build', 'true');
@@ -168,7 +186,7 @@ jobs:
       # A manual run with the upload key also builds the store bundle (apps/android/README.md).
       - name: Build the store bundle
         id: bundle
-        if: github.event_name == 'workflow_dispatch' && env.HAS_UPLOAD_KEY == 'true'
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master' && env.HAS_UPLOAD_KEY == 'true'
         working-directory: apps/android
         env:
           UPLOAD_KEYSTORE_BASE64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
@@ -208,7 +226,7 @@ jobs:
     # Waits on status so this excluded job never appears in the API before build/status finish
     # (which would otherwise let ci_gate.py judge android.yml passed before build queues).
     needs: status
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     # Long enough for iOS's build, tests and screenshots, queued macOS runners included.
     timeout-minutes: 180
@@ -234,7 +252,7 @@ jobs:
   publish:
     name: Publish android-preview
     needs: [build, checks]
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     permissions:
       contents: write

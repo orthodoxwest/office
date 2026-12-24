@@ -202,7 +202,7 @@ jobs:
         (needs.generate.result == 'skipped' && needs.authorize.outputs.candidates_run != ''))
     runs-on: ubuntu-latest
     permissions:
-      actions: read
+      actions: write
       contents: write
 
     steps:
@@ -297,6 +297,20 @@ jobs:
           git diff --cached --quiet && echo "No UX snapshot changes needed." || \
             git commit --no-verify -m "test: regenerate Playwright snapshots"
           git push origin "HEAD:refs/heads/$HEAD_REF"
+
+      # A commit pushed with this token starts no workflow, and the merge queue takes no pull request
+      # whose head lacks the CI, iOS and Android checks, so they are started here.
+      - name: Check the pushed commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          [ "$(git rev-parse HEAD)" != "$HEAD_SHA" ] || exit 0
+          for workflow in ci.yml ios.yml android.yml; do
+            gh workflow run "$workflow" --ref "$HEAD_REF"
+          done
 
   report:
     name: Report snapshot update
