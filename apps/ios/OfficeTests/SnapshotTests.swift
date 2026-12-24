@@ -273,11 +273,12 @@ final class SnapshotTests: XCTestCase {
         hosting.view.layoutIfNeeded()
 
         // Wait for the page's ScreenshotReady hook (composed, laid out, and scrolled to anchor).
-        let deadline = Date().addingTimeInterval(30)
+        // Both waits are long because the simulator has taken 27 s to build one GPU pipeline.
+        let deadline = Date().addingTimeInterval(90)
         while !isReady && Date() < deadline {
             RunLoop.main.run(until: Date().addingTimeInterval(0.05))
         }
-        XCTAssertTrue(isReady, "\(shot.name): page did not signal ScreenshotReady within 30s")
+        XCTAssertTrue(isReady, "\(shot.name): page did not signal ScreenshotReady within 90s")
 
         // Let any queued main-thread geometry/layout updates settle, then render the view tree.
         RunLoop.main.run(until: Date().addingTimeInterval(0.25))
@@ -307,7 +308,7 @@ final class SnapshotTests: XCTestCase {
         var (image, pixels) = try draw()
         var settled = false
         var drawings = 1
-        let drawnBy = Date().addingTimeInterval(20)
+        let drawnBy = Date().addingTimeInterval(90)
         while !settled && Date() < drawnBy {
             RunLoop.main.run(until: Date().addingTimeInterval(0.1))
             let next = try draw()
@@ -315,7 +316,7 @@ final class SnapshotTests: XCTestCase {
             settled = next.pixels == pixels && !Self.isBareWall(next.image)
             (image, pixels) = next
         }
-        XCTAssertTrue(settled, "\(shot.name): the page was not drawn, or kept changing, for 20s")
+        XCTAssertTrue(settled, "\(shot.name): the page was not drawn, or kept changing, for 90s")
 
         let png = try XCTUnwrap(image.pngData(), "\(shot.name): failed to encode PNG")
         let outFile = outDir.appendingPathComponent("\(shot.name).png")
