@@ -10,9 +10,8 @@ name: iOS
 # only because no Mac took a job or a simulator did not boot is re-run once (ios-retry.yml, which
 # knows this file's job and boot-step names).
 #   changes     decides whether this change touches iOS
-#   build       on macOS: builds the Rust core, app, and tests with no simulator running
-#   test-phone  on macOS: boots the phone simulator, runs unit tests and 28 phone snapshots
-#   test-ipad   on macOS: boots the iPad simulator and renders 10 iPad snapshots in parallel
+#   build       on macOS: builds the Rust core, app and tests, then runs the unit tests and the 28
+#               phone snapshots on the phone simulator and the 10 iPad snapshots on the iPad's
 #   store       on macOS (manual workflow_dispatch only): App Store marketing sizes or probe runs
 #   report      on Linux: the comparison, the artifacts, the screenshots branch
 #   comment     the pull request's comment
@@ -27,14 +26,18 @@ name: iOS
 # runtime is not the baselines') fail, on master too, so TestFlight (scripts/ci_gate.py) uploads
 # nothing until the baselines are taken again on the new image.
 #
-# Each macOS step has a time limit well over what it has taken on the runners (at least three
-# times December 2026's 90th percentile), so a hang fails at the step that hung and says so,
+# Each macOS step has a time limit well over what it has taken on the runners, so a hang fails at
+# the step that hung and says so,
 # inside the job's own limit. The tests themselves run under screenshots.sh's watchdog (`test`),
 # which stops waiting on xcodebuild once they have finished and written every shot.
 #
-# A pull request's paths filter looks at the whole pull request, so every push to one that ever
-# touched the app would run the whole job again. The `changes` job skips the build when the push
-# changed nothing the app is built from and the job passed on the commit before it.
+# The app is built and shot once for each state of what it is built from. A passing run leaves an
+# artifact named for the hash of those files (ios-passed-<hash>), and the `changes` job skips the
+# Macs when it finds one, or when the change leaves them as its base had them. So a push that
+# touches nothing of the app's, the merge queue when master has not moved the app since the pull
+# request passed, and master after the queue all pass without a Mac. The hash knows nothing of the
+# runner's image: when Xcode moves, a pass stands for up to the artifact's 7 days, and the first
+# run that changes the app then fails as not compared.
 on:
   push:
     branches: [master]
@@ -63,6 +66,8 @@ on:
       - "scripts/test_ios_snapshots.py"
       - ".github/workflows/ios.yml"
   pull_request:
+  # The merge queue's test of a pull request on top of master.
+  merge_group:
   workflow_dispatch:
     inputs:
       store:
@@ -73,11 +78,20 @@ on:
         description: "Shoot the anchored hymn and psalm pages this many times each instead, and say whether every launch drew the same pixels (#948)"
         type: string
         default: ""
+      force:
+        description: "Force a fresh macOS build and snapshot run (ignore prior ios-passed-* passes)"
+        type: boolean
+        default: false
+      base_sha:
+        description: "Optional base commit SHA to compare against when dispatched for a pull request"
+        type: string
+        default: ""
 
 concurrency:
   group: ios-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
-  # A newer push carries everything an older one did, so only the newest run matters.
-  cancel-in-progress: true
+  # A newer push to a pull request carries everything the older one did. A running
+  # master check is left to finish; one still pending gives way to a newer push.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   changes:
@@ -87,136 +101,202 @@ jobs:
     permissions:
       actions: read
       contents: read
-      pull-requests: read
     outputs:
       build: ${{ steps.decide.outputs.build }}
+      inputs: ${{ steps.inputs.outputs.now }}
     steps:
-      - name: Check whether this change touches iOS
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+
+      - name: Hash what the app is built from
+        id: inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          MERGE_BASE_SHA: ${{ github.event.merge_group.base_sha }}
+          DISPATCH_BASE_SHA: ${{ inputs.base_sha }}
+        run: |
+          set -o pipefail
+          # Kept with the push paths above.
+          hash_of() {
+            git ls-tree -r "$1" -- apps/ios apps/mobile-ffi \
+              crates/calendar crates/corpus crates/data-format crates/liturgy crates/office \
+              crates/presentation crates/render-blocks data Cargo.toml Cargo.lock \
+              apps/office-web/static/fonts/eb-garamond-lyrics.nmet \
+              apps/android/app/src/main/res/font apps/android/app/src/main/res/drawable-nodpi \
+              scripts/ios-snapshots.py scripts/ios-snapshots-requirements.txt \
+              scripts/test_ios_snapshots.py .github/workflows/ios.yml \
+              | grep -v $'\tapps/ios/README.md$' | sha256sum | cut -d' ' -f1
+          }
+          fetch_commit() {
+            local sha=$1
+            if git cat-file -e "${sha}^{commit}" 2>/dev/null; then
+              return 0
+            fi
+            local auth
+            auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')
+            git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${auth}" \
+              fetch --quiet --no-tags --depth=1 origin "$sha" 2>/dev/null \
+              && git cat-file -e "${sha}^{commit}" 2>/dev/null
+          }
+          now=$(hash_of HEAD)
+          workflow_blob=$(git rev-parse HEAD:.github/workflows/ios.yml)
+          base=""
+          if [ "$EVENT_NAME" = merge_group ]; then
+            if [[ "$MERGE_BASE_SHA" =~ ^[0-9a-f]{40}$ ]] && fetch_commit "$MERGE_BASE_SHA"; then
+              base=$(hash_of "$MERGE_BASE_SHA")
+            else
+              echo "::notice::Could not fetch merge_group.base_sha; skipping base comparison."
+            fi
+          elif [ "$EVENT_NAME" = workflow_dispatch ]; then
+            if [[ "$DISPATCH_BASE_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+              if fetch_commit "$DISPATCH_BASE_SHA"; then
+                base=$(hash_of "$DISPATCH_BASE_SHA")
+              else
+                echo "::notice::Could not fetch dispatched base_sha ($DISPATCH_BASE_SHA); skipping base comparison."
+              fi
+            fi
+          else
+            base=$(hash_of HEAD^1)
+          fi
+          printf 'now=%s\nbase=%s\nworkflow_blob=%s\n' "$now" "$base" "$workflow_blob" >> "$GITHUB_OUTPUT"
+
+      - name: Decide whether this change needs the Macs
         id: decide
         uses: actions/github-script@v9.0.0
+        env:
+          NOW: ${{ steps.inputs.outputs.now }}
+          BASE: ${{ steps.inputs.outputs.base }}
+          WORKFLOW_BLOB: ${{ steps.inputs.outputs.workflow_blob }}
+          DISPATCH_BASE_SHA: ${{ inputs.base_sha }}
+          FORCE: ${{ inputs.force }}
         with:
           script: |
-            const appPaths = [
-              /^apps\/ios\//,
-              /^apps\/mobile-ffi\//,
-              /^crates\/(calendar|corpus|data-format|liturgy|office|presentation|render-blocks)\//,
-              /^data\//,
-              /^Cargo\.(toml|lock)$/,
-              /^apps\/office-web\/static\/fonts\/eb-garamond-lyrics\.nmet$/,
-              /^apps\/android\/app\/src\/main\/res\/font\//,
-              /^apps\/android\/app\/src\/main\/res\/drawable-nodpi\//,
-              /^scripts\/(test_)?ios[-_]snapshots(-requirements\.txt|\.py)$/,
-              /^\.github\/workflows\/ios\.yml$/,
-            ];
-            const touchesApp = filename =>
-              filename !== 'apps/ios/README.md' && appPaths.some(p => p.test(filename));
-
-            if (context.eventName !== 'pull_request') {
-              core.notice(`Building iOS: ${context.eventName}.`);
-              core.setOutput('build', 'true');
+            const { NOW, BASE, WORKFLOW_BLOB, DISPATCH_BASE_SHA, FORCE } = process.env;
+            const decide = (build, why) => {
+              core.notice(`${build ? 'Building' : 'Skipping'} iOS: ${why}.`);
+              core.setOutput('build', String(build));
+            };
+            if (!/^[0-9a-f]{64}$/.test(NOW) || !/^[0-9a-f]{40}$/.test(WORKFLOW_BLOB)) {
+              core.setFailed('The app\'s files could not be hashed.');
               return;
             }
-
-            const prNumber = context.payload.pull_request.number;
-            const prFileItems = await github.paginate(github.rest.pulls.listFiles, {
-              ...context.repo,
-              pull_number: prNumber,
-              per_page: 100,
-            });
-            if (prFileItems.length >= 3000) {
-              core.notice('Building iOS: pull request file list may be truncated.');
-              core.setOutput('build', 'true');
+            if (context.eventName === 'pull_request' && !/^[0-9a-f]{64}$/.test(BASE)) {
+              core.setFailed('The base branch\'s files could not be hashed.');
               return;
             }
-            const prFiles = prFileItems.flatMap(f =>
-              f.previous_filename ? [f.filename, f.previous_filename] : [f.filename]
-            );
-            const prAppFiles = prFiles.filter(touchesApp);
-            if (prFiles.length > 0 && prAppFiles.length === 0) {
-              core.notice('Skipping iOS: this pull request touches no iOS files.');
-              core.setOutput('build', 'false');
-              return;
+            if (String(context.payload.inputs?.store) === 'true' || context.payload.inputs?.probe) {
+              return decide(true, 'a manual run at store sizes or of the probe');
             }
-
-            // On a follow-up push to an open PR, skip if the prior head already passed a
-            // pull_request iOS run and this push itself touched nothing the app is built from.
-            if (context.payload.action === 'synchronize' && context.payload.before) {
-              const before = context.payload.before;
-              const after = context.payload.pull_request.head.sha;
-              try {
-                const { data: prior } = await github.rest.actions.listWorkflowRuns({
-                  ...context.repo,
-                  workflow_id: 'ios.yml',
-                  event: 'pull_request',
-                  head_sha: before,
-                  status: 'success',
-                  per_page: 5,
-                });
-                if (prior.total_count > 0) {
-                  const { data: cmp } = await github.rest.repos.compareCommitsWithBasehead({
-                    ...context.repo,
-                    basehead: `${before}...${after}`,
-                  });
-                  const cmpFiles = cmp.files || [];
-                  const pushFiles = cmpFiles.flatMap(f =>
-                    f.previous_filename ? [f.filename, f.previous_filename] : [f.filename]
-                  );
+            if (FORCE === 'true') {
+              return decide(true, 'forced by workflow_dispatch input');
+            }
+            // Pull requests compare against HEAD^1 (their merge commit's base); merge_group
+            // compares against merge_group.base_sha (master); dispatched label checks compare
+            // against their passed base_sha.
+            const compareBase =
+              ['pull_request', 'merge_group'].includes(context.eventName) ||
+              (context.eventName === 'workflow_dispatch' && /^[0-9a-f]{40}$/.test(DISPATCH_BASE_SHA || ''));
+            if (compareBase && /^[0-9a-f]{64}$/.test(BASE) && NOW === BASE) {
+              return decide(false, 'this change touches nothing the app is built from');
+            }
+            try {
+              const MAX_PAGES = 5;
+              const iterator = github.paginate.iterator(github.rest.actions.listArtifactsForRepo, {
+                ...context.repo,
+                name: `ios-passed-${NOW}`,
+                per_page: 100,
+              });
+              let pages = 0;
+              for await (const response of iterator) {
+                if (++pages > MAX_PAGES) break;
+                const artifacts = Array.isArray(response.data) ? response.data : (response.data?.artifacts || []);
+                // A fork's pull request can upload an artifact of any name; only this repository's count.
+                for (const a of artifacts) {
+                  if (a.expired || !(Date.parse(a.expires_at) > Date.now())) continue;
+                  if (a.workflow_run?.head_repository_id !== context.payload.repository.id) continue;
+                  // Nor another workflow's, nor a run that went on to fail, nor a modified ios.yml.
+                  let run;
+                  try {
+                    ({ data: run } = await github.rest.actions.getWorkflowRun({
+                      ...context.repo,
+                      run_id: a.workflow_run.id,
+                    }));
+                  } catch (_) {
+                    continue;
+                  }
                   if (
-                    (cmp.status === 'ahead' || cmp.status === 'identical') &&
-                    cmpFiles.length < 300 &&
-                    !pushFiles.some(touchesApp)
-                  ) {
-                    core.notice(`Skipping iOS: ${before.slice(0, 7)}...${after.slice(0, 7)} changed nothing the app is built from, and iOS passed on ${before.slice(0, 7)}.`);
-                    core.setOutput('build', 'false');
-                    return;
+                    run.path.split('@')[0] !== '.github/workflows/ios.yml' ||
+                    run.conclusion !== 'success' ||
+                    run.head_repository?.id !== context.payload.repository.id
+                  ) continue;
+                  // Prevent same-repo workflow-edit bypass: the passing run must have executed the
+                  // exact same .github/workflows/ios.yml blob as HEAD.
+                  let blobSha;
+                  try {
+                    const { data: file } = await github.rest.repos.getContent({
+                      ...context.repo,
+                      path: '.github/workflows/ios.yml',
+                      ref: run.head_sha,
+                    });
+                    blobSha = file.sha;
+                  } catch (_) {
+                    continue;
+                  }
+                  if (blobSha === WORKFLOW_BLOB) {
+                    return decide(false, `the same app passed in run ${run.id}`);
                   }
                 }
-              } catch (err) {
-                core.notice(`Building iOS: incremental skip check fell back (${err.message}).`);
               }
+            } catch (err) {
+              core.notice(`No earlier pass could be looked up (${err.message}).`);
             }
+            decide(true, 'no run has passed with these files');
 
-            core.notice(`Building iOS: touches ${prAppFiles.slice(0, 5).join(', ')}${prAppFiles.length > 5 ? ', ...' : ''}.`);
-            core.setOutput('build', 'true');
-
-  # Builds the Rust core, app, and tests once with no simulator running, then hands the built
-  # products to parallel phone and iPad simulator runners. Booting a second simulator sequentially
-  # on the same xcode-27 VM stalled xcodebuild and triggered runner cancellations (~27% of master
-  # runs), so each simulator gets its own clean runner.
+  # The simulators run on macOS 26 with Xcode 26, though TestFlight archives with Xcode 27: since
+  # xcode-27's image of 2026-12-16 a booted simulator keeps the Mac overloaded (load 637 after ten
+  # minutes, against 29 after seven on macos-26), and up to half the test jobs stalled or failed
+  # (actions/runner-images#15553). Going back once that is fixed is #1205.
+  #
+  # One Mac does it all: GitHub is short of them, and a run that needed three (the build, the
+  # phone, the iPad) failed whenever one of the three was never supplied. The build comes first,
+  # with no simulator running, and each simulator runs alone.
   build:
-    name: Build app and tests
+    name: Build, unit tests and snapshots
     needs: changes
     if: needs.changes.outputs.build == 'true' && !inputs.store && inputs.probe == ''
-    runs-on: xcode-27
-    timeout-minutes: 25
+    runs-on: macos-26
+    timeout-minutes: 60
     permissions:
       contents: read
 
     steps:
       - uses: actions/checkout@v7.0.1
-        timeout-minutes: 6
+        timeout-minutes: 10
         with:
           persist-credentials: false
 
       - name: Choose Xcode and simulators
         id: sim
-        timeout-minutes: 2
+        timeout-minutes: 10
         run: apps/ios/screenshots.sh devices >> "$GITHUB_OUTPUT"
 
       - name: Restore the Rust core
         id: core
-        timeout-minutes: 6
+        timeout-minutes: 10
         uses: actions/cache@v6.1.0
         with:
           path: |
             apps/ios/build/OfficeCore.xcframework
             apps/ios/build/generated
             apps/ios/build/include
-          key: ios-core-sim-1.100.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'crates/calendar/**', 'crates/corpus/**', 'crates/data-format/**', 'crates/liturgy/**', 'crates/office/**', 'crates/presentation/**', 'crates/render-blocks/**', 'apps/mobile-ffi/**', 'data/**', 'apps/office-web/static/fonts/eb-garamond-lyrics.nmet', 'apps/ios/build-core.sh') }}
+          key: ios-core-sim-macos26-1.100.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'crates/calendar/**', 'crates/corpus/**', 'crates/data-format/**', 'crates/liturgy/**', 'crates/office/**', 'crates/presentation/**', 'crates/render-blocks/**', 'apps/mobile-ffi/**', 'data/**', 'apps/office-web/static/fonts/eb-garamond-lyrics.nmet', 'apps/ios/build-core.sh') }}
 
       - name: Set up Rust
         if: steps.core.outputs.cache-hit != 'true'
-        timeout-minutes: 6
+        timeout-minutes: 10
         uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc
         with:
           toolchain: 1.100.0
@@ -224,10 +304,10 @@ jobs:
 
       - name: Cache Cargo
         if: steps.core.outputs.cache-hit != 'true'
-        timeout-minutes: 6
+        timeout-minutes: 10
         uses: Swatinem/rust-cache@v2.9.3
         with:
-          shared-key: ios-simulator
+          shared-key: ios-simulator-macos-26
 
       - name: Build the Rust core and its Swift bindings
         if: steps.core.outputs.cache-hit != 'true'
@@ -243,7 +323,7 @@ jobs:
         run: brew install xcodegen
 
       - name: Generate the Xcode project
-        timeout-minutes: 2
+        timeout-minutes: 10
         working-directory: apps/ios
         run: xcodegen generate
 
@@ -251,7 +331,7 @@ jobs:
         timeout-minutes: 10
         working-directory: apps/ios
         run: |
-          mkdir -p build/logs
+          mkdir -p build/logs build/review
           if ! xcodebuild build-for-testing -project Office.xcodeproj -scheme Office \
             -destination 'generic/platform=iOS Simulator' ARCHS=arm64 \
             -derivedDataPath build/dd > build/logs/xcodebuild-build.log 2>&1; then
@@ -259,63 +339,20 @@ jobs:
             tail -n 40 build/logs/xcodebuild-build.log
             exit 1
           fi
-          # Tar preserves symlinks and executable bits inside .app/.xctest bundles across artifacts.
-          tar -cf build/ios-test-products.tar -C build/dd/Build Products
 
-      - uses: actions/upload-artifact@v7.0.2
-        timeout-minutes: 3
-        with:
-          name: ios-test-products
-          path: apps/ios/build/ios-test-products.tar
-          if-no-files-found: error
-          retention-days: 1
-
-      - uses: actions/upload-artifact@v7.0.2
-        if: always()
-        timeout-minutes: 3
-        with:
-          name: ios-log-build
-          path: apps/ios/build/logs/
-          if-no-files-found: ignore
-          retention-days: 14
-
-  test-phone:
-    name: Unit tests and phone snapshots
-    needs: [changes, build]
-    if: needs.build.result == 'success'
-    runs-on: xcode-27
-    timeout-minutes: 35
-    permissions:
-      contents: read
-
-    steps:
-      - uses: actions/checkout@v7.0.1
-        timeout-minutes: 6
-        with:
-          persist-credentials: false
-
-      - name: Choose Xcode and simulators
-        id: sim
-        timeout-minutes: 2
-        run: apps/ios/screenshots.sh devices >> "$GITHUB_OUTPUT"
-
-      - name: Download built app and tests
-        timeout-minutes: 8
-        uses: actions/download-artifact@v8.0.2
-        with:
-          name: ios-test-products
-          path: ${{ runner.temp }}/ios-test-products
-
-      - name: Unpack the built app
-        timeout-minutes: 2
+      # Before the boot: after it simctl has taken more than two minutes to list the simulators.
+      - name: Note what the shots are taken with
+        timeout-minutes: 10
         working-directory: apps/ios
-        run: |
-          mkdir -p build/dd/Build build/logs build/review
-          tar -xf "$RUNNER_TEMP/ios-test-products/ios-test-products.tar" -C build/dd/Build
+        env:
+          PHONE: ${{ steps.sim.outputs.phone }}
+          IPAD: ${{ steps.sim.outputs.ipad }}
+        run: ./screenshots.sh write-env "$PHONE" "$IPAD" build/review/environment.json
 
       # Boots took 50 to 180 s (90th percentile about 140). Nothing but the boot goes in this step:
       # its failure is GitHub's Mac's, and ios-retry.yml re-runs the job once for it by this name.
       - name: Boot the phone simulator
+        id: phone
         timeout-minutes: 7
         working-directory: apps/ios
         env:
@@ -325,22 +362,14 @@ jobs:
           ./screenshots.sh booted "$PHONE"
           echo "phone booted after $((SECONDS - start))s of waiting"
 
-      # Before the tests, while simctl answers promptly.
-      - name: Note what the shots are taken with
-        timeout-minutes: 2
-        working-directory: apps/ios
-        env:
-          PHONE: ${{ steps.sim.outputs.phone }}
-          IPAD: ${{ steps.sim.outputs.ipad }}
-        run: ./screenshots.sh write-env "$PHONE" "$IPAD" build/review/environment.json
-
       # From xcodebuild's start to the tests' end took 60 s at the median and 96 at the 90th
       # percentile, but a rare run has passed after 458, so the watchdog gives them 720
-      # (TEST_BUDGET) and xcodebuild 30 more after them; the step's own limit is only a backstop. SnapshotTests pins appearance and Dynamic
+      # (TEST_BUDGET) and xcodebuild 30 more after them, then up to 90 to note where a hang
+      # stood; the step's own limit is only a backstop. SnapshotTests pins appearance and Dynamic
       # Type in-process: calling `xcrun simctl ui` right after boot stalls for 4-8+ minutes on
       # Xcode 27 simulators.
       - name: Run unit tests and render phone snapshots
-        timeout-minutes: 14
+        timeout-minutes: 16
         working-directory: apps/ios
         env:
           PHONE: ${{ steps.sim.outputs.phone }}
@@ -348,70 +377,24 @@ jobs:
         run: |
           xctestrun=$(ls build/dd/Build/Products/*.xctestrun | head -n 1)
           ./screenshots.sh test phone "$PHONE" "$xctestrun" build/review build/logs
-          count=$(find build/review -maxdepth 1 -name '*.png' | wc -l | tr -d ' ')
+          count=$(find build/review -maxdepth 1 -name '*.png' ! -name 'ipad-*' | wc -l | tr -d ' ')
           echo "Collected $count phone snapshots"
           test "$count" -eq 28
 
-      - name: Show where a run that timed out stood
-        if: failure()
-        timeout-minutes: 1
-        working-directory: apps/ios
-        run: tail -n 60 build/logs/xcodebuild-phone.log || true
+      # The iPad after the phone, even when the phone's tests failed: one simulator at a time.
+      - name: Shut the phone simulator down
+        if: ${{ !cancelled() && steps.phone.outcome == 'success' }}
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          PHONE: ${{ steps.sim.outputs.phone }}
+        run: xcrun simctl shutdown "$PHONE" || true
 
-      - uses: actions/upload-artifact@v7.0.2
-        if: always()
-        timeout-minutes: 3
-        with:
-          name: ios-shots-phone
-          path: apps/ios/build/review/
-          if-no-files-found: warn
-          retention-days: 3
-
-      - uses: actions/upload-artifact@v7.0.2
-        if: always()
-        timeout-minutes: 3
-        with:
-          name: ios-log-phone
-          path: apps/ios/build/logs/
-          if-no-files-found: ignore
-          retention-days: 14
-
-  test-ipad:
-    name: iPad snapshots
-    needs: [changes, build]
-    if: needs.build.result == 'success'
-    runs-on: xcode-27
-    timeout-minutes: 35
-    permissions:
-      contents: read
-
-    steps:
-      - uses: actions/checkout@v7.0.1
-        timeout-minutes: 6
-        with:
-          persist-credentials: false
-
-      - name: Choose Xcode and simulators
-        id: sim
-        timeout-minutes: 2
-        run: apps/ios/screenshots.sh devices >> "$GITHUB_OUTPUT"
-
-      - name: Download built app and tests
-        timeout-minutes: 8
-        uses: actions/download-artifact@v8.0.2
-        with:
-          name: ios-test-products
-          path: ${{ runner.temp }}/ios-test-products
-
-      - name: Unpack the built app
-        timeout-minutes: 2
-        working-directory: apps/ios
-        run: |
-          mkdir -p build/dd/Build build/logs build/review
-          tar -xf "$RUNNER_TEMP/ios-test-products/ios-test-products.tar" -C build/dd/Build
-
-      # Nothing but the boot, and the time limits, as the phone's.
+      # Nothing but the boot, and the time limits, as the phone's. After a phone that did not boot
+      # the job stops, for ios-retry.yml to re-run.
       - name: Boot the iPad simulator
+        id: ipad
+        if: ${{ !cancelled() && steps.phone.outcome == 'success' }}
         timeout-minutes: 7
         working-directory: apps/ios
         env:
@@ -422,7 +405,8 @@ jobs:
           echo "iPad booted after $((SECONDS - start))s of waiting"
 
       - name: Render iPad snapshots
-        timeout-minutes: 14
+        if: ${{ !cancelled() && steps.ipad.outcome == 'success' }}
+        timeout-minutes: 16
         working-directory: apps/ios
         env:
           IPAD: ${{ steps.sim.outputs.ipad }}
@@ -430,7 +414,7 @@ jobs:
         run: |
           xctestrun=$(ls build/dd/Build/Products/*.xctestrun | head -n 1)
           ./screenshots.sh test ipad "$IPAD" "$xctestrun" build/review build/logs
-          count=$(find build/review -maxdepth 1 -name '*.png' | wc -l | tr -d ' ')
+          count=$(find build/review -maxdepth 1 -name 'ipad-*.png' | wc -l | tr -d ' ')
           echo "Collected $count iPad snapshots"
           test "$count" -eq 10
 
@@ -438,22 +422,22 @@ jobs:
         if: failure()
         timeout-minutes: 1
         working-directory: apps/ios
-        run: tail -n 60 build/logs/xcodebuild-ipad.log || true
+        run: tail -n 60 build/logs/xcodebuild-phone.log build/logs/xcodebuild-ipad.log || true
 
       - uses: actions/upload-artifact@v7.0.2
         if: always()
-        timeout-minutes: 3
+        timeout-minutes: 10
         with:
-          name: ios-shots-ipad
+          name: ios-shots-review
           path: apps/ios/build/review/
-          if-no-files-found: warn
+          if-no-files-found: ignore
           retention-days: 3
 
       - uses: actions/upload-artifact@v7.0.2
         if: always()
-        timeout-minutes: 3
+        timeout-minutes: 10
         with:
-          name: ios-log-ipad
+          name: ios-log-review
           path: apps/ios/build/logs/
           if-no-files-found: ignore
           retention-days: 14
@@ -464,7 +448,7 @@ jobs:
     name: App Store / probe screenshots
     needs: changes
     if: needs.changes.outputs.build == 'true' && (inputs.store || inputs.probe != '')
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 50
     permissions:
       contents: read
@@ -493,7 +477,7 @@ jobs:
             apps/ios/build/OfficeCore.xcframework
             apps/ios/build/generated
             apps/ios/build/include
-          key: ios-core-sim-1.100.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'crates/calendar/**', 'crates/corpus/**', 'crates/data-format/**', 'crates/liturgy/**', 'crates/office/**', 'crates/presentation/**', 'crates/render-blocks/**', 'apps/mobile-ffi/**', 'data/**', 'apps/office-web/static/fonts/eb-garamond-lyrics.nmet', 'apps/ios/build-core.sh') }}
+          key: ios-core-sim-macos26-1.100.0-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'crates/calendar/**', 'crates/corpus/**', 'crates/data-format/**', 'crates/liturgy/**', 'crates/office/**', 'crates/presentation/**', 'crates/render-blocks/**', 'apps/mobile-ffi/**', 'data/**', 'apps/office-web/static/fonts/eb-garamond-lyrics.nmet', 'apps/ios/build-core.sh') }}
 
       - name: Set up Rust
         if: steps.core.outputs.cache-hit != 'true'
@@ -508,7 +492,7 @@ jobs:
         timeout-minutes: 6
         uses: Swatinem/rust-cache@v2.9.3
         with:
-          shared-key: ios-simulator
+          shared-key: ios-simulator-macos-26
 
       - name: Build the Rust core and its Swift bindings
         if: steps.core.outputs.cache-hit != 'true'
@@ -579,13 +563,11 @@ jobs:
   # On Linux: the comparison, the artifacts and the screenshots branch need no Mac.
   report:
     name: Compare and publish the screenshots
-    needs: [changes, build, test-phone, test-ipad, store]
+    needs: [changes, build, store]
     if: >-
       !cancelled() &&
       needs.changes.outputs.build == 'true' &&
       (needs.build.result == 'success' || needs.build.result == 'failure' ||
-       needs.test-phone.result == 'success' || needs.test-phone.result == 'failure' ||
-       needs.test-ipad.result == 'success' || needs.test-ipad.result == 'failure' ||
        needs.store.result == 'success' || needs.store.result == 'failure')
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -619,7 +601,7 @@ jobs:
           path: apps/ios/build/review
 
       - name: Set up the snapshot tools
-        if: (needs.test-phone.result == 'success' && needs.test-ipad.result == 'success') || needs.store.result == 'success'
+        if: needs.build.result == 'success' || needs.store.result == 'success'
         run: |
           python3 -m venv "$RUNNER_TEMP/snapshots"
           "$RUNNER_TEMP/snapshots/bin/pip" install --quiet --require-hashes --only-binary :all: \
@@ -637,7 +619,7 @@ jobs:
 
       - name: Compare with the checked-in baselines
         id: compare
-        if: ${{ !inputs.store && !inputs.probe && needs.test-phone.result == 'success' && needs.test-ipad.result == 'success' }}
+        if: ${{ !inputs.store && !inputs.probe && needs.build.result == 'success' }}
         timeout-minutes: 3
         run: |
           count=$(find apps/ios/build/review -maxdepth 1 -name '*.png' | wc -l | tr -d ' ')
@@ -669,9 +651,12 @@ jobs:
       - name: Upload snapshot candidates
         if: >-
           !inputs.store &&
+          !inputs.probe &&
           steps.compare.outcome == 'success' &&
-          github.event_name == 'pull_request' &&
-          github.event.pull_request.head.repo.full_name == github.repository
+          ((github.event_name == 'pull_request' &&
+            github.event.pull_request.head.repo.full_name == github.repository) ||
+           (github.event_name == 'workflow_dispatch' &&
+            github.ref != 'refs/heads/master'))
         uses: actions/upload-artifact@v7.0.2
         with:
           name: ios-snapshot-candidates
@@ -698,8 +683,9 @@ jobs:
       # which is what taking the baselines again needs.
       - name: Publish the screenshots to a branch
         id: publish
-        # A fork's token cannot push; its run keeps the artifact.
-        if: always() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        # A fork's token cannot push, and the queue's branches are gone in minutes; those runs keep
+        # the artifact.
+        if: always() && github.event_name != 'merge_group' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
         timeout-minutes: 3
         env:
           GH_TOKEN: ${{ github.token }}
@@ -744,7 +730,7 @@ jobs:
           echo "This run's changed and new shots and its logs: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$commit (every shot is in the ios-screenshots artifact)" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Fail if the build/test/snapshot job failed
-        if: needs.build.result == 'failure' || needs.test-phone.result == 'failure' || needs.test-ipad.result == 'failure' || needs.store.result == 'failure'
+        if: needs.build.result == 'failure' || needs.store.result == 'failure'
         run: |
           echo "::error::An iOS build/test/snapshot job failed; its log and any captured shots are in the ios-screenshots artifact."
           exit 1
@@ -753,9 +739,9 @@ jobs:
       - name: Fail if the screenshots differ
         if: steps.compare.outputs.state == 'differ'
         env:
-          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
         run: |
-          if [ "$EVENT" = pull_request ]; then
+          if [ "$REF" != refs/heads/master ]; then
             echo "::error::The iOS screenshots differ from their baselines; see the summary and the ios-snapshot-diffs artifact."
             exit 1
           fi
@@ -883,23 +869,25 @@ jobs:
   # passed or the change rightly skipped them.
   status:
     name: iOS
-    needs: [changes, build, test-phone, test-ipad, store, report]
+    needs: [changes, build, store, report]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    permissions: {}
+    permissions:
+      statuses: write
     steps:
       - name: Summarize iOS check
+        id: summary
         env:
           CHANGES: ${{ needs.changes.result }}
           BUILD_NEEDED: ${{ needs.changes.outputs.build }}
           STORE_INPUT: ${{ inputs.store }}
           PROBE_INPUT: ${{ inputs.probe }}
           BUILD: ${{ needs.build.result }}
-          TEST_PHONE: ${{ needs.test-phone.result }}
-          TEST_IPAD: ${{ needs.test-ipad.result }}
           STORE: ${{ needs.store.result }}
           REPORT: ${{ needs.report.result }}
+          INPUTS: ${{ needs.changes.outputs.inputs }}
+          SNAPSHOTS: ${{ needs.report.outputs.snapshots }}
         run: |
           if [ "$CHANGES" != success ]; then
             echo "::error::iOS change detection finished as $CHANGES."
@@ -907,14 +895,14 @@ jobs:
           fi
           case "$BUILD_NEEDED" in
             false)
-              echo "iOS skipped because no iOS files changed (or this push did not touch iOS after a passing run)." >> "$GITHUB_STEP_SUMMARY"
+              echo "iOS skipped: the app's files are its base's, or a run already passed with them." >> "$GITHUB_STEP_SUMMARY"
               exit 0
               ;;
             true)
               if [ "$STORE_INPUT" = true ] || [ -n "$PROBE_INPUT" ]; then
                 checks=("store:$STORE" "report:$REPORT")
               else
-                checks=("build:$BUILD" "test-phone:$TEST_PHONE" "test-ipad:$TEST_IPAD" "report:$REPORT")
+                checks=("build:$BUILD" "report:$REPORT")
               fi
               for pair in "${checks[@]}"; do
                 name=${pair%%:*}
@@ -924,9 +912,35 @@ jobs:
                   exit 1
                 fi
               done
+              # Not when master's shots differed, which is only a warning there.
+              if [ "$SNAPSHOTS" = matched ]; then
+                echo "$INPUTS" > passed
+                echo "passed=true" >> "$GITHUB_OUTPUT"
+              fi
               ;;
             *)
               echo "::error::Unexpected build decision: '$BUILD_NEEDED'."
               exit 1
               ;;
           esac
+
+      # For the next run with the same files (`changes`). Missing it only costs that run its Macs.
+      - uses: actions/upload-artifact@v7.0.2
+        if: steps.summary.outputs.passed == 'true'
+        continue-on-error: true
+        with:
+          name: ios-passed-${{ needs.changes.outputs.inputs }}
+          path: passed
+          retention-days: 7
+
+      # The label workflows start this on the commit they push (a push with the workflow token starts
+      # nothing), and a pull request's required checks do not count a manual run's jobs. They do
+      # count a commit status of the same name.
+      - name: Say so on the commit
+        if: always() && github.event_name == 'workflow_dispatch' && !inputs.store && !inputs.probe
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATE: ${{ job.status == 'success' && 'success' || 'failure' }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" --silent -f context=iOS -f state="$STATE" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

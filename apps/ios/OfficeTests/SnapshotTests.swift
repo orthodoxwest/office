@@ -190,14 +190,16 @@ final class SnapshotTests: XCTestCase {
         let screenScale = scene.screen.scale
 
         for shot in shots {
-            try renderShot(
-                shot,
-                in: scene,
-                screenSize: screenSize,
-                screenScale: screenScale,
-                suiteName: suiteName,
-                outDir: outDir
-            )
+            try autoreleasepool {
+                try renderShot(
+                    shot,
+                    in: scene,
+                    screenSize: screenSize,
+                    screenScale: screenScale,
+                    suiteName: suiteName,
+                    outDir: outDir
+                )
+            }
         }
     }
 
@@ -273,11 +275,12 @@ final class SnapshotTests: XCTestCase {
         hosting.view.layoutIfNeeded()
 
         // Wait for the page's ScreenshotReady hook (composed, laid out, and scrolled to anchor).
-        let deadline = Date().addingTimeInterval(30)
+        // Both waits are long because the simulator has taken 27 s to build one GPU pipeline.
+        let deadline = Date().addingTimeInterval(90)
         while !isReady && Date() < deadline {
             RunLoop.main.run(until: Date().addingTimeInterval(0.05))
         }
-        XCTAssertTrue(isReady, "\(shot.name): page did not signal ScreenshotReady within 30s")
+        XCTAssertTrue(isReady, "\(shot.name): page did not signal ScreenshotReady within 90s")
 
         // Let any queued main-thread geometry/layout updates settle, then render the view tree.
         RunLoop.main.run(until: Date().addingTimeInterval(0.25))
@@ -292,11 +295,54 @@ final class SnapshotTests: XCTestCase {
         // never switch backing color space between runs (#1052).
         format.preferredRange = .standard
         let renderer = UIGraphicsImageRenderer(size: screenSize, format: format)
-        var drawn = false
-        let image = renderer.image { _ in
-            drawn = hosting.view.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+        func draw() throws -> (image: UIImage, pixels: Data)? {
+            var drawn = false
+            let image = renderer.image { _ in
+                drawn = hosting.view.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+            }
+            guard drawn else {
+                XCTFail("\(shot.name): drawHierarchy returned false")
+                return nil
+            }
+            let pixels = try XCTUnwrap(image.cgImage?.dataProvider?.data as Data?, "\(shot.name): no pixels")
+            return (image, pixels)
         }
-        XCTAssertTrue(drawn, "\(shot.name): drawHierarchy returned false")
+        enum DrawStep {
+            case aborted
+            case retry(Data)
+            case settled(UIImage)
+        }
+        // The page's words can reach the screen some frames after it says it is ready (a slow
+        // simulator drew six of 38 pages as the bare wall), so it is drawn until something is on
+        // the wall and two drawings in a row are the same, not once after a fixed wait.
+        guard var pixels = try autoreleasepool(invoking: { try draw()?.pixels }) else { return }
+        var settledImage: UIImage?
+        var drawings = 1
+        let drawnBy = Date().addingTimeInterval(90)
+        while settledImage == nil && Date() < drawnBy {
+            let pause: TimeInterval = drawings < 20 ? 0.1 : (drawings < 60 ? 0.25 : 0.5)
+            RunLoop.main.run(until: Date().addingTimeInterval(pause))
+            let step: DrawStep = try autoreleasepool {
+                guard let next = try draw() else { return .aborted }
+                if next.pixels == pixels && !Self.isBareWall(next.image) {
+                    return .settled(next.image)
+                }
+                return .retry(next.pixels)
+            }
+            drawings += 1
+            switch step {
+            case .aborted:
+                return
+            case .retry(let nextPixels):
+                pixels = nextPixels
+            case .settled(let finalImage):
+                settledImage = finalImage
+            }
+        }
+        guard let image = settledImage else {
+            XCTFail("\(shot.name): the page was not drawn, or kept changing, for 90s")
+            return
+        }
 
         let png = try XCTUnwrap(image.pngData(), "\(shot.name): failed to encode PNG")
         let outFile = outDir.appendingPathComponent("\(shot.name).png")
@@ -313,7 +359,35 @@ final class SnapshotTests: XCTestCase {
         }
 
         let elapsed = String(format: "%.2f", Date().timeIntervalSince(started))
-        print("snapshot \(shot.name): \(expectedW)x\(expectedH) in \(elapsed)s")
+        print("snapshot \(shot.name): \(expectedW)x\(expectedH) in \(elapsed)s, \(drawings) drawings")
+    }
+
+    /// Whether nearly every pixel below the status bar and header chrome is one grey: a page not
+    /// yet drawn, by the measure scripts/ios-snapshots.py fails a blank shot with (`is_blank`),
+    /// skipping the top chrome band (~125pt on iPhone, ~63pt on iPad) so SiteHeader alone over a
+    /// bare wall never passes as a drawn page.
+    private static func isBareWall(_ image: UIImage) -> Bool {
+        guard let cg = image.cgImage else { return true }
+        let width = Int(image.size.width), height = Int(image.size.height)
+        guard width > 0, height > 1 else { return true }
+        let bodyTop = min(130, height - 1)
+        guard height > bodyTop + 1 else { return true }
+        var grey = [UInt8](repeating: 0, count: width * height)
+        let drawn = grey.withUnsafeMutableBytes { bytes -> Bool in
+            guard let context = CGContext(
+                data: bytes.baseAddress, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width,
+                space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue
+            ) else { return false }
+            context.draw(cg, in: CGRect(x: 0, y: 0, width: width, height: height))
+            return true
+        }
+        guard drawn else { return true }
+        var histogram = [Int](repeating: 0, count: 256)
+        for value in grey[(bodyTop * width)...] { histogram[Int(value)] += 1 }
+        let common = histogram.indices.max { histogram[$0] < histogram[$1] } ?? 0
+        let near = histogram[max(0, common - 8)...min(255, common + 8)].reduce(0, +)
+        let total = width * (height - bodyTop)
+        return Double(total - near) / Double(total) < 0.005
     }
 }
 

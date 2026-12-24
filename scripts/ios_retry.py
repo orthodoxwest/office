@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Re-run an iOS run once when GitHub's Mac, not the change, is what failed (ios-retry.yml).
 
-Two failures count, both from before any of the app's code runs: a job no macOS runner ever took,
-and a simulator that did not boot. Every macOS job that failed must have failed that way: a test
+Two failures count: a job no macOS runner ever took, and a simulator that did not boot (the
+iPad's, after the phone's tests, only when those passed). Every macOS job that failed must have failed that way: a test
 failure, a changed screenshot, a build error or a time limit anywhere else is never re-run, since
 an app that hangs looks just like a slow machine. Only a first attempt is re-run, and only while
 its branch has no newer run: a re-run joins the workflow's concurrency group, where it would
@@ -17,6 +17,7 @@ re-run instead of taking the first attempt's failure for the answer.
 
 import json
 import os
+import re
 import sys
 import urllib.parse
 import urllib.request
@@ -33,10 +34,13 @@ MARKER = "<!-- ios-retry -->"
 
 def reason(job, annotations):
     """Why GitHub's Mac is to blame for this failed job, or None if it is not."""
-    failed = [s["name"] for s in job.get("steps") or [] if s.get("conclusion") not in PASSED | {None}]
+    failed = [s for s in job.get("steps") or [] if s.get("conclusion") not in PASSED | {None}]
     if failed:
-        # The first step to fail decides; the ones after it only follow.
-        return "its simulator did not boot" if failed[0] in BOOT_STEPS else None
+        # The first step to fail decides; the ones after it only follow. A boot the job's own limit
+        # cut off is "cancelled": earlier steps used up the time.
+        first = failed[0]
+        booting = first["name"] in BOOT_STEPS and first["conclusion"] == "failure"
+        return "its simulator did not boot" if booting else None
     if job.get("steps"):
         return None
     if any(NOT_ACQUIRED in (a.get("message") or "") for a in annotations(job["id"])):
@@ -77,7 +81,10 @@ class Client:
 
     def newer(self, run):
         """Whether the branch has a later run of the workflow, which a re-run could cancel."""
-        path = f"actions/workflows/{WORKFLOW}/runs?branch={urllib.parse.quote(run['head_branch'], safe='')}&per_page=20"
+        head_branch = run.get("head_branch") or ""
+        if not head_branch:
+            return False
+        path = f"actions/workflows/{WORKFLOW}/runs?branch={urllib.parse.quote(head_branch, safe='')}&per_page=20"
         return any(r["id"] > run["id"] for r in self.call(path)["workflow_runs"])
 
     def rerun_failed(self, run_id):
@@ -109,14 +116,29 @@ def retry(client, run_id):
     reasons = mac_never_started(client.jobs(run_id), client.annotations)
     if not reasons:
         return "not re-run: something other than GitHub's Mac failed"
+    head_branch = run.get("head_branch") or ""
+    queued = re.match(r"gh-readonly-queue/.+/pr-(\d+)-", head_branch)
+    is_merge_group = run.get("event") == "merge_group" or queued is not None
+    why = "; ".join(f"**{name}**: {what}" for name, what in sorted(reasons.items()))
+    if is_merge_group:
+        # GitHub deletes the ephemeral gh-readonly-queue branch as soon as a failing entry is
+        # evicted, so re-running would always fail checkout and waste a Mac. Still tell the PR.
+        numbers = [int(queued[1])] if queued else [pr["number"] for pr in run.get("pull_requests") or []]
+        said = (f"{MARKER}\nGitHub's Mac failed before tests ran on {run['head_sha'][:7]}, not a test failure "
+                f"([the iOS run]({run['html_url']}); {why}). The merge queue dropped this pull request "
+                "and deleted its temporary queue branch, so the run was not re-run: queue it again "
+                "(**Merge when ready**).")
+        for number in numbers:
+            client.comment(number, said)
+        return f"not re-run: merge_group branch evicted. {why}."
     if client.newer(run):
         return "not re-run: its branch has a newer run"
     client.rerun_failed(run_id)
-    why = "; ".join(f"**{name}**: {what}" for name, what in sorted(reasons.items()))
-    for pr in run.get("pull_requests") or []:
-        client.comment(pr["number"],
-                       f"{MARKER}\nGitHub's Mac failed before any test ran on {run['head_sha'][:7]}, so "
-                       f"[the iOS run]({run['html_url']}) was re-run once. {why}.")
+    said = (f"{MARKER}\nGitHub's Mac failed on {run['head_sha'][:7]}, not a test, so "
+            f"[the iOS run]({run['html_url']}) was re-run once. {why}.")
+    numbers = [pr["number"] for pr in run.get("pull_requests") or []]
+    for number in numbers:
+        client.comment(number, said)
     return f"re-run once. {why}."
 
 

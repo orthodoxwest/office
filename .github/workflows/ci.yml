@@ -4,11 +4,21 @@ on:
   push:
     branches: [master]
   pull_request:
+  # The merge queue's test of a pull request on top of master: the last word before it merges.
+  merge_group:
+  # update-golden.yml, update-ios-snapshots.yml and update-ux-snapshots.yml check the commit they push.
+  workflow_dispatch:
+    inputs:
+      base_sha:
+        description: "Optional base commit SHA to compare against when dispatched for a pull request"
+        type: string
+        default: ""
 
-# Each new master push or PR revision covers the changes in the run it replaces.
+# A new revision of a pull request covers the run it replaces. A running master check is
+# left to finish, since the publishers wait on it; one still pending gives way to a newer push.
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   changes:
@@ -112,6 +122,36 @@ jobs:
                 files = expandPaths(data.files);
               } catch (error) {
                 return runAll(`the last passing push could not be compared (${error.message})`);
+              }
+            } else if (context.eventName === 'merge_group') {
+              try {
+                const { base_sha: base, head_sha: head } = context.payload.merge_group;
+                const { data } = await github.rest.repos.compareCommitsWithBasehead({
+                  ...context.repo,
+                  basehead: `${base}...${head}`,
+                  per_page: 100,
+                });
+                if (data.status !== 'ahead' || !data.files?.length || data.files.length >= 300) {
+                  return runAll('the queued change has an empty or truncated file list');
+                }
+                files = expandPaths(data.files);
+              } catch (error) {
+                return runAll(`the queued change could not be compared (${error.message})`);
+              }
+            } else if (context.eventName === 'workflow_dispatch' && /^[0-9a-f]{40}$/.test(context.payload.inputs?.base_sha || '')) {
+              try {
+                const base = context.payload.inputs.base_sha;
+                const { data } = await github.rest.repos.compareCommitsWithBasehead({
+                  ...context.repo,
+                  basehead: `${base}...${context.sha}`,
+                  per_page: 100,
+                });
+                if (!['ahead', 'diverged'].includes(data.status) || !data.files?.length || data.files.length >= 300) {
+                  return runAll('the dispatched branch has an empty, behind, or truncated file list');
+                }
+                files = expandPaths(data.files);
+              } catch (error) {
+                return runAll(`the dispatched branch could not be compared (${error.message})`);
               }
             } else {
               return runAll('the event has no comparison base');
@@ -414,7 +454,7 @@ jobs:
   # The behavior suite is CPU-bound on one runner (more than 4 workers buys
   # nothing), so it is sharded across runners and the visual suite runs beside
   # it. Pull requests run the curated @webkit compatibility smoke subset while
-  # pushes to master (and webkit-nightly.yml) run all 3 full WebKit shards.
+  # the merge queue and pushes to master (and webkit-nightly.yml) run all 3 full WebKit shards.
   # The container image version is read from .web-tools/package-lock.json and
   # stays on Jammy (matching build's ubuntu-22.04 glibc and the checked-in
   # visual baselines) so no separate server build or apt install is needed.
@@ -487,8 +527,10 @@ jobs:
         if: >-
           matrix.suite == 'visual' &&
           steps.tests.outcome == 'failure' &&
-          github.event_name == 'pull_request' &&
-          github.event.pull_request.head.repo.full_name == github.repository
+          ((github.event_name == 'pull_request' &&
+            github.event.pull_request.head.repo.full_name == github.repository) ||
+           (github.event_name == 'workflow_dispatch' &&
+            github.ref != 'refs/heads/master'))
         env:
           PLAYWRIGHT_SUITE: visual-update
         run: npm --prefix .web-tools run test:ux -- tests/visual.spec.js --project=mobile-chromium --workers=2 --update-snapshots=changed
@@ -644,7 +686,8 @@ jobs:
     needs: [changes, fast-checks, build, rust, golden, ux, container]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
-    permissions: {}
+    permissions:
+      statuses: write
 
     steps:
       - name: Summarize CI checks
@@ -697,3 +740,15 @@ jobs:
               exit 1
               ;;
           esac
+
+      # The label workflows start this on the commit they push (a push with the workflow token starts
+      # nothing), and a pull request's required checks do not count a manual run's jobs. They do
+      # count a commit status of the same name.
+      - name: Say so on the commit
+        if: always() && github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATE: ${{ job.status == 'success' && 'success' || 'failure' }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" --silent -f context=CI -f state="$STATE" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

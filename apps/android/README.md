@@ -225,7 +225,7 @@ make android-bundle        # → apps/android/app/build/outputs/bundle/release/a
 ```
 
 Without the key, `bundleRelease` stops before building. A manual run of the Android workflow
-builds the same bundle when the repository has the `ANDROID_UPLOAD_KEYSTORE_BASE64`,
+on `master` builds the same bundle when the repository has the `ANDROID_UPLOAD_KEYSTORE_BASE64`,
 `ANDROID_UPLOAD_STORE_PASSWORD` and `ANDROID_UPLOAD_KEY_PASSWORD` secrets, and attaches it as
 the `office-release-aab` artifact. The version code is the commit count, so build from a full
 clone of `master`.

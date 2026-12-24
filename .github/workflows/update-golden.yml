@@ -105,6 +105,7 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     permissions:
+      actions: write
       contents: write
       pull-requests: write
 
@@ -141,18 +142,56 @@ jobs:
           BASE_SHA: ${{ needs.generate.outputs.base_sha }}
         run: python3 "$GITHUB_WORKSPACE/workflow/scripts/update_golden.py" publish "$ARTIFACT_DIR"
 
+      # A commit pushed with this token starts no workflow, and the merge queue takes no pull request
+      # whose head lacks the CI, iOS and Android checks, so they are started here.
+      - name: Check the pushed commit
+        id: dispatch
+        if: steps.push.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          BASE_SHA: ${{ needs.generate.outputs.base_sha }}
+        run: |
+          failed=()
+          for workflow in ci.yml ios.yml android.yml; do
+            err=""
+            if [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+              if err=$(gh workflow run "$workflow" --ref "$HEAD_REF" -f "base_sha=$BASE_SHA" 2>&1); then
+                continue
+              fi
+              if [[ "$err" == *"Unexpected inputs provided"* ]]; then
+                echo "::notice::$workflow on $HEAD_REF does not accept base_sha yet; dispatching without it."
+                if gh workflow run "$workflow" --ref "$HEAD_REF"; then
+                  continue
+                fi
+              else
+                echo "$err" >&2
+              fi
+            elif gh workflow run "$workflow" --ref "$HEAD_REF"; then
+              continue
+            fi
+            echo "::warning::$workflow did not start; the branch may predate master's. Merge master into it and push."
+            failed+=("$workflow")
+          done
+          if [ "${#failed[@]}" -gt 0 ]; then
+            echo "failed=${failed[*]}" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Remove label and report result
         if: always()
         uses: actions/github-script@v9.0.0
         env:
           SUCCEEDED: ${{ needs.generate.result == 'success' && steps.push.outcome == 'success' }}
           PUSHED: ${{ steps.push.outputs.pushed }}
+          DISPATCH_FAILED: ${{ steps.dispatch.outputs.failed }}
         with:
           script: |
             const issue = { ...context.repo, issue_number: context.payload.pull_request.number };
             const marker = '<!-- golden-test-result -->';
             const runURL = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
             const succeeded = process.env.SUCCEEDED === 'true';
+            const dispatchFailed = (process.env.DISPATCH_FAILED || '').trim();
             let result;
             if (!succeeded) {
               result = '## Golden file update failed\n\n' +
@@ -162,6 +201,10 @@ jobs:
               result = '## Golden files updated\n\n' +
                 'CI merged the base branch, regenerated the golden files, and pushed the result. ' +
                 'The Rust tests and data validation passed before publishing.';
+              if (dispatchFailed) {
+                result += `\n\n> [!WARNING]\n> Could not automatically start required check(s): \`${dispatchFailed}\`. ` +
+                  'Merge `master` into this branch (or push a commit) so CI, iOS, and Android run on the updated head.';
+              }
             } else {
               result = '## Golden files already current\n\n' +
                 'The branch was up to date and regeneration produced no changes. Nothing was pushed.';

@@ -197,7 +197,23 @@ All changes must go through a pull request — do not push directly to `master`.
 1. Create a feature branch: `git checkout -b your-branch-name`
 2. Make changes and commit with clear messages
 3. Push the branch: `git push -u origin your-branch-name`
-4. Open a PR against `master` and ensure CI passes before merging
+4. Open a PR against `master` and bring CI, iOS and Android to green
+5. Stop there. **Only the maintainer puts a PR into the merge queue**: their "Merge when ready" is
+   the approval. An agent never merges, never turns on auto-merge or adds a PR to the queue by
+   any route, and never pushes to a PR that is queued or set to merge when ready (the approval
+   would cover commits the maintainer has not seen). If one needs a change, say so and wait for
+   it to be taken out.
+
+The queue tests each PR on top of the newest master (CI, with the whole WebKit suite, iOS and
+Android; each skips what the PR does not touch) and merges it only if that passes; otherwise the PR
+drops out and stays open. Base a PR on `master`, not on another PR's branch.
+
+The ruleset on `master` must require the checks `CI`, `iOS` and `Android` — with each check's
+**Expected source** verified to accept both GitHub Actions check runs and the commit statuses
+posted by `workflow_dispatch` runs from the label workflows (leave **Expected source** as "Any
+source" unless both are accepted) — and keep the queue on merge commits, with **Require all queue
+entries to pass required checks** (`ALLGREEN`) checked (so every entry must pass on its own rather
+than riding a later entry's green check) and a status check timeout of 180 minutes (Macs queue).
 
 ### The `update-golden` label
 

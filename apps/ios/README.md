@@ -163,7 +163,8 @@ In CI the tests run under `screenshots.sh test`: the shots go straight to the ru
 the test bundle writes a note when it has finished (`TestsFinishedNote` in `SnapshotTests.swift`).
 xcodebuild is stopped 30 seconds after that note if it is still running, and the job passes only
 when the note gives no failures and every shot listed is written; with no note twelve minutes after
-xcodebuild started, the job fails naming the shots never written.
+xcodebuild started, the job fails naming the shots never written, and `stall-<role>.log` and
+`sample-<role>.log` beside xcodebuild's say how loaded the Mac was and what the app's threads were in.
 
 A manual run with **store** ticked takes the same pages at the sizes App Store Connect asks for,
 on a 6.9-inch iPhone and a 13-inch iPad, and publishes them to `ci/ios-screenshots/<branch>-store`.
