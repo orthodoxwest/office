@@ -4835,6 +4835,14 @@ html[data-course-lay] .month-course svg { clip-path: inset(0 100% 0 0); }
   height: calc(0.75rem + 2px);
   background: linear-gradient(var(--thread-mid), var(--thread-own));
 }
+/* Today's gold rule covers the end of the vigil's half, so on today's row the
+   feast's half starts a pixel higher: WebKit can snap its first line down to
+   just below the rule, which then cuts the thread. */
+.month-table .is-today .day-thread.from-vigil {
+  box-sizing: content-box;
+  margin-top: -1px;
+  padding-top: 1px;
+}
 .month-table .day-feast > .day-lead { display: none; }
 /* A held row's rail runs its full height over the thread. */
 .month-table tr.day:is(.lead-to, .lead-from) > td:first-child::before { z-index: 1; }

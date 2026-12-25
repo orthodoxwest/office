@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../test.js";
 import { testDate, violationFingerprints, openDatedPage, serverTodaySlug } from "../helpers.js";
 
 // Change the tokens so hardcoded copies of today's values cannot pass.
@@ -533,7 +533,8 @@ async function vigilThread(page, vigilId, feastId) {
     const rows = [...Array(h).keys()];
     const colour = (cssY) => at(thread, row(cssY));
     return {
-      bare: rows.filter((y) => !threadCols.some((x) => inked(x, y))),
+      // Each bare line's place and colours, the thread's column then the ground's.
+      bare: rows.filter((y) => !threadCols.some((x) => inked(x, y))).map((y) => `${y}: ${at(thread, y)} on ${at(ground, y)}`),
       // Lines of the gap, clear of both rails and the rule, where the rail's outer column is inked.
       outer: rows.filter((y) => {
         const css = clip.y + (y + 0.5) / scale;
@@ -585,6 +586,21 @@ for (const width of [390, 800, 1280]) {
       await page.emulateMedia({ forcedColors: "active" });
       expect(await vigil.locator(".day-thread").evaluateAll((ts) => ts.every((t) => getComputedStyle(t).display === "none"))).toBe(true);
       await page.emulateMedia({ forcedColors: "none" });
+    }
+  });
+}
+
+// Today's row has a gold ground and gold rules, one of them where the thread
+// crosses into the feast or out of the vigil.
+for (const width of [390, 800, 1280]) {
+  test(`a vigil's thread crosses today's gold rule at ${width}px`, { tag: "@webkit" }, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const today of ["2026-12-24", "2026-12-25"]) {
+      await page.clock.setFixedTime(new Date(`${today}T12:00:00-05:00`));
+      await openDatedPage(page, "/calendar/2026/12");
+      await expect(page.locator("tr.is-today")).toHaveAttribute("id", `d-${today}`);
+      const { ink } = await vigilThread(page, "2026-12-24", "2026-12-25");
+      expect.soft(ink.bare, `today is ${today}`).toEqual([]);
     }
   });
 }

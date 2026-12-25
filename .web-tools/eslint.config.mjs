@@ -24,6 +24,15 @@ export default [
     rules: js.configs.recommended.rules,
   },
   {
+    // The shared test starts each browser's clock at the server's (tests/test.js).
+    files: [".web-tools/tests/**/*.spec.js"],
+    rules: {
+      "no-restricted-imports": ["error", {
+        paths: [{ name: "@playwright/test", importNames: ["test"], message: "Import test from tests/test.js, which pins the browser's clock." }],
+      }],
+    },
+  },
+  {
     files: ["**/app.js", "**/leader.js", "**/usage.js", "**/chant.js"],
     languageOptions: {
       ecmaVersion: 2020,

@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../test.js";
 import { DURATION, centile, contrast, holdCrown, lumas, mean, pixels } from "../crown-play.js";
 import { testDate, openDatedPage, choosePreference } from "../helpers.js";
 

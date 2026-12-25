@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../test.js";
 
 const key = "office-first-light";
 const marker = page => page.evaluate(k => localStorage.getItem(k), key);
