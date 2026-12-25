@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../test.js";
 import { testDate, openDatedPage, fallbackInitials, choosePreference, rowStartsIn, openingTextLines, openingsTextLines, expectInitialInkClear, serverTodaySlug, choosePrayerForm } from "../helpers.js";
 
 // The lozenge carries the day's liturgical colour; the colour is the same in

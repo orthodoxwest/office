@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test.js";
 import { holdCrown } from "./crown-play.js";
 
 const testDate = "2026-03-15";

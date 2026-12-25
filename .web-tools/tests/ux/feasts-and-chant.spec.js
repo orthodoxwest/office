@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../test.js";
 import { openDatedPage, choosePreference, frames as drawFrames, scrollHourBy } from "../helpers.js";
 
 test("Clear returns to an empty search field without submitting the old query", { tag: "@webkit" }, async ({ page }) => {
