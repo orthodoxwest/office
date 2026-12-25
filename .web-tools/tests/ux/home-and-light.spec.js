@@ -1474,11 +1474,12 @@ async function nicheOnGlass(page) {
   });
 }
 
-test("the wide niche glosses every hour and keeps the day and the hours above the fold", async ({ page }) => {
-  // A laptop's niche once kept only the hour that is now glossed, and a
-  // short window lost the evening hours under the fold. Every gloss is at
-  // least 12px on the glass, whatever the zoom.
-  for (const [width, height] of [[1280, 800], [1180, 820], [1024, 768], [820, 1180], [768, 1024], [701, 900], [1440, 900], [1920, 1080]]) {
+// A laptop's niche once kept only the hour that is now glossed, and a short
+// window lost the evening hours under the fold. Every gloss is at least 12px
+// on the glass, whatever the zoom. One test a size: sixteen fresh arrivals in
+// one test ran past its 30s on a busy runner.
+for (const [width, height] of [[1280, 800], [1180, 820], [1024, 768], [820, 1180], [768, 1024], [701, 900], [1440, 900], [1920, 1080]]) {
+  test(`the wide niche glosses every hour and keeps the day and the hours above the fold, at ${width}x${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     for (const date of [testDate, "2026-12-04"]) {
       await openDatedPage(page, `/?date=${date}`);
@@ -1491,8 +1492,8 @@ test("the wide niche glosses every hour and keeps the day and the hours above th
       }
       expect(niche.overflow, at).toBeLessThanOrEqual(0);
     }
-  }
-});
+  });
+}
 
 test("in the wide niche, the current Day hour's gloss shares every other hour's size", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-03-15T10:00:00-04:00"));
