@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../test.js";
 import { openDatedPage } from "../helpers.js";
 
 const advent = "/preview/matins/2026-11-29";

@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../test.js";
 import { testDate, choosePreference, deviceTodaySlug, serverTodaySlug, captureUsage, usageSettled, choosePrayerForm } from "../helpers.js";
 import { SERVER_NOW } from "../now.js";
 

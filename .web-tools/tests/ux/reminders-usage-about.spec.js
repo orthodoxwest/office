@@ -4,7 +4,7 @@ import net from "node:net";
 import os from "node:os";
 import path from "node:path";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../test.js";
 import { testDate, violationFingerprints, openDatedPage, captureUsage, usageSettled } from "../helpers.js";
 import { SERVER_NOW, serverDay } from "../now.js";
 
