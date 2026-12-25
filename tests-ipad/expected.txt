@@ -1,0 +1,10 @@
+ipad-home-nave
+ipad-vespers-nave
+ipad-ordo-nave
+ipad-home-apse
+ipad-vespers-apse
+ipad-ordo-apse
+ipad-year-nave
+ipad-feast-nave
+ipad-chant-nave
+ipad-settings-nave
