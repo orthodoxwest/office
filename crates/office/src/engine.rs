@@ -154,7 +154,7 @@ impl Engine {
             hour.decisions.push(doubling);
         }
         // A missing corpus entry is a composition failure, never rendered text:
-        // the 28-year golden digest then fails before a regression ships.
+        // `office reach` then fails on the day, before a regression ships.
         if let Some(marker) = hour.sections.iter().flat_map(|s| &s.elements).find_map(|e| unresolved_marker(&e.text)) {
             return Err(format!("composing {hour_name} for {}: unresolved text {marker}", day.date));
         }

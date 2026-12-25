@@ -1,4 +1,4 @@
-.PHONY: help neuma-web build test test-ux test-visual parity lint lint-js lint-texts fmt fmt-check check serve ordo validate audit scaffold-propers project-status verify-psalms review-provenance pages tex pdf golden rust-check clean sweep-targets mutate mutate-diff test-coverage android android-bundle android-screenshots ios deploy
+.PHONY: help neuma-web build test test-ux test-visual reach lint lint-js lint-texts fmt fmt-check check serve ordo validate audit scaffold-propers project-status verify-psalms review-provenance pages tex pdf golden rust-check clean sweep-targets mutate mutate-diff test-coverage android android-bundle android-screenshots ios deploy
 
 .DEFAULT_GOAL := help
 
@@ -125,10 +125,12 @@ rust-check: ## Rust workspace: fmt, clippy, and tests
 	cargo clippy --workspace --all-targets --locked -- -D warnings
 	cargo test --workspace --locked
 
-parity: build ## Check every snapshot, including the 2026–2053 digest
-	python3 scripts/golden.py --check
+BASE ?=
 
-golden: build ## Regenerate rendered-office and parity golden files
+reach: ## Which days, hours and forms this branch moves, 2026–2053, against master (BASE=commit for another)
+	python3 scripts/reach.py $(if $(BASE),--base "$(BASE)")
+
+golden: build ## Regenerate the text snapshots after an intentional change
 	python3 scripts/golden.py
 
 neuma-web: ## Rebuild static/neuma.mjs and static/neuma.wasm at the pinned rev

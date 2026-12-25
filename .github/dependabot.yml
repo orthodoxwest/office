@@ -1,7 +1,8 @@
 # Version updates arrive as one grouped PR per ecosystem each month. Security
 # updates are a repository setting and open separately as advisories land.
-# Bumps that move rendered output (minijinja, Playwright) need the
-# update-golden or UX-snapshot label like any other PR.
+# Bumps that move rendered pages (minijinja, Playwright) need the UX-snapshot
+# label like any other PR; Cargo bumps that move composed hours need a `Reach:`
+# line in the PR body.
 version: 2
 updates:
   - package-ecosystem: cargo

@@ -47,16 +47,17 @@ workflows:
         - 'r0adkll/upload-google-play@v1.1.5'
         - 'swatinem/rust-cache@v2.9.3'
         - 'taiki-e/install-action@v2.90.8'
-    '.github/workflows/testflight.yml':
+    '.github/workflows/reach.yml':
         - 'actions/cache@v6.1.0'
-        - 'actions/checkout@v7.0.1'
-        - 'actions/upload-artifact@v7.0.2'
-        - 'dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc'
-        - 'swatinem/rust-cache@v2.9.3'
-    '.github/workflows/update-golden.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/download-artifact@v8.0.2'
         - 'actions/github-script@v9.0.0'
+        - 'actions/upload-artifact@v7.0.2'
+        - 'dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc'
+        - 'swatinem/rust-cache@v2.9.3'
+    '.github/workflows/testflight.yml':
+        - 'actions/cache@v6.1.0'
+        - 'actions/checkout@v7.0.1'
         - 'actions/upload-artifact@v7.0.2'
         - 'dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc'
         - 'swatinem/rust-cache@v2.9.3'

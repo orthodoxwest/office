@@ -10,7 +10,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use calendar::{CalendarData, MoveableDates};
 use liturgy::{OfficeHour, PrayerForm};
 use office::day::Day;
-use office::engine::{Engine, HOUR_NAMES};
+use office::engine::{COMPOSABLE_HOURS, Engine};
 
 use super::hash_hour;
 
@@ -97,7 +97,7 @@ fn sweep_year<T>(
     let moveable = MoveableDates::compute(year);
     let mut out = Vec::new();
     for day in &days {
-        for hour_name in HOUR_NAMES {
+        for hour_name in COMPOSABLE_HOURS {
             let composed = compose_review_forms(engine, hour_name, day, &moveable)
                 .map_err(|e| format!("composing {hour_name} for {}: {e}", day.date))?;
             for hour in &composed {

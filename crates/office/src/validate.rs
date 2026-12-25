@@ -7,7 +7,7 @@ use calendar::DataSource;
 use corpus::{Corpus, OMIT_MARKER, is_omitted};
 use data_format::quote;
 
-use crate::engine::{HOLY_SATURDAY_VESPERS_DEFINITION, HOUR_NAMES, hour_definition_names};
+use crate::engine::{COMPOSABLE_HOURS, HOLY_SATURDAY_VESPERS_DEFINITION, hour_definition_names};
 use crate::hourdef::{Condition, parse_hour_definition};
 use crate::lauds_psalmody::{LAUDS_LAUDATE_PSALMODY_REF, LAUDS_PSALMODY_REF, valid_hour_psalmody_ref};
 use crate::matins::{DEAD_MATINS_DEFINITION, INVITATORY_DOXOLOGY_DEAD, INVITATORY_PSALM, MATINS_DEFINITION};
@@ -356,7 +356,7 @@ fn validate_omissions(corpus: &Corpus) -> Vec<String> {
         let slot = key.rsplit('/').next().unwrap_or(key);
         if slot.starts_with("psalm-antiphon") {
             errs.push(format!("{key}: {OMIT_MARKER} is not permitted on a psalm antiphon; every psalm is sung under one"));
-        } else if !HOUR_NAMES.iter().any(|h| slot.ends_with(&format!("-{h}"))) {
+        } else if !COMPOSABLE_HOURS.iter().any(|h| slot.ends_with(&format!("-{h}"))) {
             errs.push(format!(
                 "{key}: {OMIT_MARKER} must name the hour it applies to (e.g. {slot}-lauds); a bare slot omits the element at every hour"
             ));

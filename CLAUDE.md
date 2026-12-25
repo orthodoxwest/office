@@ -35,7 +35,7 @@ crates/
                            apps read them through mobile-ffi's crown_plan)
   tools/                   Filesystem access, validation, audit, review, corpus edits and scaffolds
 apps/
-  cli/                     office command dispatch, dump stream and digest
+  cli/                     office command dispatch, dump stream and reach
   office-web/              Axum routes, usage SQLite store, reminders, embedded static/ assets
                            http.rs holds saved-link query/cookie parsing; web_time.rs handles
                            civil dates, time zones and reminder instants
@@ -47,7 +47,7 @@ apps/
 release-notes/             The apps' "What's new": one short .txt per notable reader-facing change
                            (most PRs add none); each platform's release carries the notes added
                            since its last (scripts/release_notes.py, release-notes/README.md)
-tests/fixtures/            Rendered-hour, ordo, audit and 28-year parity snapshots;
+tests/fixtures/            Rendered-hour and ordo text snapshots;
                            broken corpora for validation boundary tests
 tools/
   genicons.py              App icon (web, iOS, Android) and link-preview card generator; requires
@@ -86,8 +86,8 @@ data/
                            hymn's score sings the day's ending to the notes of its own last stanza
 scripts/
   diurnal-pages.py         Render/index page images; OCR only locates pages
-  golden.py                Check/regenerate snapshots using the Rust CLI
-  update_golden.py         The update-golden workflow's merge-and-publish step
+  golden.py                Regenerate the text snapshots using the Rust CLI
+  reach.py                 Which days, hours and forms a change moves, against its base (`make reach`)
   project-status.py        Clergy-facing status report (`make project-status`)
   sweep-targets.py         Delete target/ in idle checkouts (`make sweep-targets`)
   play-promote.py          Play upload track selection (play.yml) and daily promotion to
@@ -172,10 +172,10 @@ otherwise.
   make sense only in print belong in the diurnal repo, not this corpus. No settings toggles,
   exports or QR codes unless asked.
 - **Checked-in baselines.** Browser snapshots live in `.web-tools/tests/visual.spec.js-snapshots/`, the
-  iOS simulator's in `apps/ios/snapshots/`, and the composed 28-year outputs in
+  iOS simulator's in `apps/ios/snapshots/`, and a sample of composed hours in
   `tests/fixtures/golden/`. Read them before rebuilding an answer by hand. The
   `update-ux-snapshots` label regenerates the browser snapshots and `update-ios-snapshots` the
-  iOS ones (on macOS, in CI) as `update-golden` does the goldens; a PR that renames visible text
+  iOS ones (on macOS, in CI); a PR that renames visible text
   or changes fonts runs `make test-ux` and refreshes the browser's and, when the iOS job runs, the
   iOS ones too.
 
@@ -197,38 +197,40 @@ All changes must go through a pull request — do not push directly to `master`.
 1. Create a feature branch: `git checkout -b your-branch-name`
 2. Make changes and commit with clear messages
 3. Push the branch: `git push -u origin your-branch-name`
-4. Open a PR against `master` and bring CI, iOS and Android to green
+4. Open a PR against `master` and bring CI, iOS, Android and Reach to green
 5. Stop there. **Only the maintainer puts a PR into the merge queue**: their "Merge when ready" is
    the approval. An agent never merges, never turns on auto-merge or adds a PR to the queue by
    any route, and never pushes to a PR that is queued or set to merge when ready (the approval
    would cover commits the maintainer has not seen). If one needs a change, say so and wait for
    it to be taken out.
 
-The queue tests each PR on top of the newest master (CI, with the whole WebKit suite, iOS and
-Android; each skips what the PR does not touch) and merges it only if that passes; otherwise the PR
+The queue tests each PR on top of the newest master (CI, with the whole WebKit suite, iOS,
+Android and Reach; each skips what the PR does not touch) and merges it only if that passes; otherwise the PR
 drops out and stays open. Base a PR on `master`, not on another PR's branch.
 
-The ruleset on `master` must require the checks `CI`, `iOS` and `Android` — with each check's
+The ruleset on `master` must require the checks `CI`, `iOS`, `Android` and `Reach` — with each check's
 **Expected source** verified to accept both GitHub Actions check runs and the commit statuses
 posted by `workflow_dispatch` runs from the label workflows (leave **Expected source** as "Any
 source" unless both are accepted) — and keep the queue on merge commits, with **Require all queue
 entries to pass required checks** (`ALLGREEN`) checked (so every entry must pass on its own rather
 than riding a later entry's green check) and a status check timeout of 180 minutes (Macs queue).
 
-### The `update-golden` label
+### The Reach check
 
-Adding `update-golden` to a PR makes CI merge `master` into the branch, run `make golden`,
-verify the merged tree (`cargo test --workspace --locked` + `make validate`), and push the result. Use it both
-when an intentional data/logic change moved the golden files and when the PR is blocked on
-merge conflicts.
+A PR that changes the engine or the texts runs `make reach` before it is opened. It composes every
+hour of 2026–2053 (Matins and all three prayer forms included) with the branch and with its base,
+and lists the days and hours that moved. Read the list; if it is what the change is meant to move,
+put the `Reach: …` line it prints in the PR body, and say in the body why anything unexpected is
+right. The required `Reach` check comments the same list and fails while the body lacks the line
+for the current reach, so a later commit that moves something else, or the same hours to
+other words, needs a new one, and so can a change to the same hours that reaches master first.
+Editing the body re-runs it; no push is needed. Change what `office reach` hashes (its `FORMAT`) in
+a PR of its own: across that change nothing can be compared.
 
-Conflicts are auto-settled **only** inside `tests/fixtures/golden/`. Those files include
-whole-year rollups — `parity-snapshot.json` digests an entire year per hour and form — so two
-PRs that change the same hour in the same year collide there, and the correct merged value is
-neither side's: it has to be recomputed. The snapshot holds no corpus hash: a text edit that
-changes no composed day hour (a Matins text, say) leaves it untouched. A conflict anywhere else aborts the merge untouched and the
-job comments with the paths that need a human. In particular `data/review/provenance.csv`
-(sorted by key, so it usually auto-merges) is never resolved automatically.
+The goldens in `tests/fixtures/golden/` are a small sample to read (each hour on a few kinds of
+day, and two years' ordos). `cargo test` checks them and `make golden` regenerates them. After a
+merge conflict there, leave deleted what master deleted (`parity-snapshot.json` and most of the
+hours went in December 2026), take either side of the rest, and run `make golden`.
 
 ## Issue labeling
 
@@ -238,7 +240,7 @@ Repo labels `bug`, `needs ruling`, and `data validation` together cover nearly e
 - **`data validation`** — the code is correct but a text/data file is missing, wrong, or a placeholder (missing propers, wrong antiphon corpus, wording mismatch against the printed Diurnal). The fix is editing `data/`, not the Rust engine.
 - **`needs ruling`** — the ordo/rubrics are ambiguous, contradictory, or silent, and only clergy can settle it. File the question, then make the app give the most likely answer and keep the issue open until clergy rule. The newest ordo breaks ties between ordos unless its line is a carried-over template (copied from another year or from the neighbouring days) or it contradicts itself; then the rubric or Diurnal decides. Keep each guess easy to flip: name the issue in the code or data comment beside the rule and in one test, and add a `data/review/ordo-triage.csv` row wherever the guess contradicts an ordo line.
 
-These aren't mutually exclusive — an issue can need a ruling *and* turn into a bug/data-validation fix once the ruling lands (see #13, #15). Use the other labels (`enhancement`, `question`, `documentation`, `duplicate`, `invalid`, `wontfix`, `good first issue`, `help wanted`, `update-golden`) only when none of the three above fit.
+These aren't mutually exclusive — an issue can need a ruling *and* turn into a bug/data-validation fix once the ruling lands (see #13, #15). Use the other labels (`enhancement`, `question`, `documentation`, `duplicate`, `invalid`, `wontfix`, `good first issue`, `help wanted`) only when none of the three above fit.
 
 ## Dev commands
 
@@ -266,12 +268,12 @@ make pdf         # Generate PDF via lualatex (HOUR=compline; DATE defaults to to
 make mutate      # Mutation-test a Rust crate (MUTATE_PKG=calendar) — see MUTATION-TESTING.md
 make mutate-diff # Mutation-test only lines changed vs master (local review)
 make test-coverage # Optional local Rust line-coverage diagnostic
-make golden      # Regenerate golden test files after intentional changes
+make golden      # Regenerate the text snapshots after intentional changes
 make rust-check  # Rust workspace: cargo fmt --check, clippy -D warnings, tests
 make test-ux      # Playwright behavior tests locally
 make test-visual  # Check browser snapshots in CI’s Jammy image (Docker and Node required)
 make test-visual UPDATE=1  # Refresh only changed or missing snapshots
-make parity      # Check all snapshots, including the full 2026–2053 digest
+make reach       # Which days, hours and forms this branch moves, 2026–2053, against master (BASE=commit)
 make android     # Sideloadable Android preview APK (needs Android SDK/NDK, cargo-ndk)
 make android-screenshots # Render Android screens on the JVM (Robolectric) for review
 make ios         # iOS core (XCFramework + Swift bindings) and Xcode project (macOS, Xcode, XcodeGen)

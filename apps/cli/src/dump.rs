@@ -1,4 +1,4 @@
-//! `office dump`: the canonical record stream for regression snapshots. Record fields form a
+//! `office dump`: the canonical record stream, for reading and diffing. Record fields form a
 //! versioned contract.
 
 use std::io::Write;
@@ -18,15 +18,11 @@ const GROUP_CALENDAR: &str = "calendar";
 const GROUP_OFFICE: &str = "office";
 const GROUP_HOURS: &str = "hours";
 const GROUPS: [&str; 4] = [GROUP_CORPUS, GROUP_CALENDAR, GROUP_OFFICE, GROUP_HOURS];
-pub(super) use office::HOUR_NAMES;
+pub(super) use office::COMPOSABLE_HOURS;
 pub(super) const PRAYER_FORMS: [&str; 3] = liturgy::PrayerForm::NAMES;
 
-const USAGE: &str = "usage: office dump -start YEAR [-years N] [-hours LIST] [-forms LIST] [-groups LIST] [-digest]
-       office dump -dates YYYY-MM-DD,... [-hours LIST] [-forms LIST] [-groups LIST] [-digest]
-
--digest prints the parity snapshot of the selection instead: per-year hashes of the calendar,
-office and hours groups, computed in memory one civil year per worker. The corpus group is not
-digested; texts reach the snapshot through the hours they change.";
+const USAGE: &str = "usage: office dump -start YEAR [-years N] [-hours LIST] [-forms LIST] [-groups LIST]
+       office dump -dates YYYY-MM-DD,... [-hours LIST] [-forms LIST] [-groups LIST]";
 
 /// A slice of the record stream: whole civil years or individual dates.
 #[derive(Clone, Debug, Default)]
@@ -62,7 +58,7 @@ impl Selection {
         } else if self.start_year < 1 || self.years < 1 {
             return Err("select dates or a year window (start year and at least one year)".to_string());
         }
-        self.hours = canonical_subset("hour", &self.hours, &HOUR_NAMES)?;
+        self.hours = canonical_subset("hour", &self.hours, &COMPOSABLE_HOURS)?;
         self.groups = canonical_subset("record group", &self.groups, &GROUPS)?;
         self.forms = canonical_subset("prayer form", &self.forms, &PRAYER_FORMS)?;
         Ok(self)
@@ -105,8 +101,7 @@ impl Selection {
 }
 
 pub fn cmd_dump(data: &FsData, args: &[String], out: &mut dyn Write) -> Result<(), String> {
-    let flags = Flags::parse_with_bools(args, &["start", "years", "dates", "hours", "forms", "groups"], &["digest"])
-        .map_err(|e| format!("{e}\n{USAGE}"))?;
+    let flags = Flags::parse(args, &["start", "years", "dates", "hours", "forms", "groups"]).map_err(|e| format!("{e}\n{USAGE}"))?;
     if !flags.rest.is_empty() {
         return Err(USAGE.to_string());
     }
@@ -137,10 +132,6 @@ pub fn cmd_dump(data: &FsData, args: &[String], out: &mut dyn Write) -> Result<(
         None
     };
     let data = CalendarData::load(data)?;
-    if flags.bool("digest") {
-        let snapshot = crate::parity::digest_selection(&sel, &data, engine.as_ref())?;
-        return crate::parity::write_snapshot(&snapshot, out);
-    }
     generate(&sel, &data, engine.as_ref(), &mut |record| {
         let line = marshal(&record).map_err(|e| format!("{}: {e}", describe_record(&record)))?;
         out.write_all(line.as_bytes()).and_then(|()| out.write_all(b"\n")).map_err(|e| e.to_string())
@@ -182,7 +173,7 @@ pub fn generate(
     Ok(())
 }
 
-/// A record of one year: composed hours stay borrowed so the parity digest can
+/// A record of one year: composed hours stay borrowed so `office reach` can
 /// hash them without building their dump encoding.
 pub(crate) enum Record<'a> {
     Value(Value),
@@ -307,9 +298,9 @@ fn decisions(list: &[Decision]) -> Value {
     Value::Array(list.iter().map(|d| json!({"rule": s(&d.rule), "outcome": s(&d.outcome), "detail": opt(&d.detail)})).collect())
 }
 
-/// One composed hour, for reading and diffing. The parity digest hashes the
-/// same fields straight from `OfficeHour` (see `parity::hash_hour`).
-fn hour_record(hour_name: &str, h: &OfficeHour) -> Value {
+/// One composed hour, for reading and diffing. `office reach` hashes the
+/// same fields straight from `OfficeHour` (see `reach::hash_hour`).
+pub(crate) fn hour_record(hour_name: &str, h: &OfficeHour) -> Value {
     let sections: Vec<Value> = h
         .sections
         .iter()
@@ -497,8 +488,53 @@ fn check(v: &Value, path: &mut Vec<String>) -> Result<(), String> {
     }
 }
 
+/// Rejects empty strings (absent values are null), reporting the record and a JSON Pointer.
+pub(crate) fn check_record(v: &Value) -> Result<(), String> {
+    check(v, &mut Vec::new()).map_err(|e| format!("{}: {e}", describe_record(v)))
+}
+
 /// The canonical compact encoding (RFC 8785 for this value domain).
 pub fn marshal(v: &Value) -> Result<String, String> {
     check(v, &mut Vec::new())?;
     Ok(serde_json::to_string(v).expect("serializing a Value cannot fail"))
+}
+
+#[cfg(test)]
+mod tests {
+    use std::path::Path;
+
+    use super::*;
+
+    fn repo_data() -> FsData {
+        FsData::new(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data"))
+    }
+
+    #[test]
+    fn dump_accepts_matins_and_tex_renders_every_matins_form() {
+        let src = repo_data();
+        let mut out = Vec::new();
+        let args: Vec<String> =
+            ["-dates", "2026-11-29", "-hours", "matins", "-forms", "private", "-groups", "hours"].into_iter().map(str::to_string).collect();
+        cmd_dump(&src, &args, &mut out).unwrap();
+        let text = String::from_utf8(out).unwrap();
+        let records: Vec<Value> = text.lines().map(|l| serde_json::from_str(l).unwrap()).collect();
+        assert_eq!(records.len(), 2);
+        assert_eq!(records[1]["kind"], "hour");
+        assert_eq!(records[1]["hour"], "matins");
+
+        // All five Matins forms (12-lesson w/ and w/o Te Deum, 3-lesson, 1-lesson, Triduum, Dead)
+        // render cleanly to LuaLaTeX booklets.
+        let engine = office::Engine::load(&src).unwrap();
+        let data = CalendarData::load(&src).unwrap();
+        let days = tools::year::office_days(&data, 2026).unwrap();
+        let moveable = MoveableDates::compute(2026);
+        for d in ["2026-03-15", "2026-04-09", "2026-04-12", "2026-07-13", "2026-11-02", "2026-11-19", "2026-11-29", "2026-12-25"] {
+            let date = Date::parse(d).unwrap();
+            let day = &days[date.ordinal() as usize - 1];
+            let hour = engine.compose_hour("matins", day, &moveable, PrayerForm::Private).unwrap();
+            let tex = render_tex::format_office_hour_tex(&hour, None);
+            assert!(tex.contains("\\begin{document}") && tex.contains("\\end{document}"), "{d}");
+            assert!(tex.contains("Matins"), "{d}");
+        }
+    }
 }
