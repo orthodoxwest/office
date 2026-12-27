@@ -19,17 +19,18 @@ use crate::args::{Flags, split_list};
 use crate::dump::{PRAYER_FORMS, PRIME_MARTYROLOGY, Record, Selection, check_record, generate_year, hour_record};
 use tools::fs::FsData;
 
-/// Bump when changing the hash contract so a comparison across versions fails closed.
-const FORMAT: &str = "office-reach/2";
+mod merges;
+use merges::{FORMAT, write_merges};
 
 const USAGE: &str = "usage: office reach [-data DIR] -start YEAR [-years N]
        office reach [-data DIR] -show CELL,...
 
 The first prints, tab-separated, a line per year (YEAR, year, hash), a line per day (DATE, day,
 calendar hash, office hash, merge count), a line per fuzzy commemoration merge (DATE, merge,
-surface, winner, rule, detail) and a line per hour (DATE, HOUR, FORM, then the hashes of its
-words, presentation, sources and decisions, plus a sampling key). prime-martyrology is Prime
-with the optional reading enabled. -show prints whole records, one JSON line per cell
+surface, optional principal, rule, kept ID, kept key, dropped ID, dropped key) and a line per
+hour (DATE, HOUR, FORM, then the hashes of its words, presentation, sources and decisions,
+plus a sampling key). prime-martyrology is Prime with the optional reading enabled.
+-show prints whole records, one JSON line per cell
 (DATE/HOUR/FORM, DATE/day/calendar, DATE/day/office or YEAR/year/calendar).
 -data overrides the default data directory.";
 
@@ -80,10 +81,6 @@ fn score_span_str(span: ScoreSpan) -> &'static str {
     }
 }
 
-fn sanitize_field(s: &str) -> String {
-    s.replace(['\t', '\r', '\n'], " ")
-}
-
 /// Feeds one composed hour into its group hashes. Every field is length- or count-prefixed, so
 /// the encoding is unambiguous; the date is part of every group and the section and element
 /// structure of every group but decisions.
@@ -104,7 +101,8 @@ fn hash_hour(h: &OfficeHour, hashes: &mut [Hash; 4]) {
     presentation.bool(*paschaltide);
     presentation.bool(*bare);
     rules.count(decisions.len());
-    for Decision { rule, outcome, detail } in decisions {
+    // The separate merge inventory checks the matching evidence at occurrence and Vespers.
+    for Decision { rule, outcome, detail, .. } in decisions {
         rules.str(rule);
         rules.str(outcome);
         rules.opt(detail.as_deref());
@@ -239,18 +237,6 @@ fn hash_record(v: &Value) -> String {
     hash.short()
 }
 
-fn write_merges(out: &mut String, date: &str, surface: &str, winner: &Value, decisions: &Value) -> Result<(), String> {
-    let Some(list) = decisions.as_array() else { return Ok(()) };
-    let winner_id = sanitize_field(winner["id"].as_str().unwrap_or(""));
-    for d in list {
-        if let Some(rule @ ("commemoration:matches-winner" | "commemoration:duplicate-name")) = d["rule"].as_str() {
-            let detail = sanitize_field(d["detail"].as_str().unwrap_or(""));
-            writeln!(out, "{date}\tmerge\t{surface}\t{winner_id}\t{rule}\t{detail}").map_err(|e| e.to_string())?;
-        }
-    }
-    Ok(())
-}
-
 /// A hint for picking examples only. Subtracting two sums cancels unchanged elements,
 /// so a rare lesson edit can stand out alongside a widespread rubric insertion.
 /// The four ordered hashes above alone determine whether the hour changed.
@@ -271,14 +257,14 @@ fn year_lines(sel: &Selection, data: &CalendarData, engine: &office::Engine, yea
     let mut calendar_day: Option<(String, String, String)> = None;
     let fmt_err = |e: std::fmt::Error| e.to_string();
     generate_year(sel, data, Some(engine), year, None, &mut |record| match record {
-        Record::Value(v) => {
+        Record::Value(v, decisions) => {
             check_record(&v)?;
             match v["kind"].as_str() {
                 Some("calendar_year") => writeln!(out, "{year}\tyear\t{}", hash_record(&v)).map_err(fmt_err),
                 Some("calendar_day") => {
                     let date = v["date"].as_str().ok_or("calendar_day without a date")?.to_string();
                     let mut merges = String::new();
-                    write_merges(&mut merges, &date, "occurrence", &v["celebration"], &v["occurrence_decisions"])?;
+                    write_merges(&mut merges, &date, "occurrence", &v["celebration"], decisions)?;
                     calendar_day = Some((date, hash_record(&v), merges));
                     Ok(())
                 }
@@ -289,7 +275,7 @@ fn year_lines(sel: &Selection, data: &CalendarData, engine: &office::Engine, yea
                     if cal_date != date {
                         return Err(format!("calendar_day {cal_date} paired with office_day {date}"));
                     }
-                    write_merges(&mut merges, date, "vespers", &v["vespers"]["feast"], &v["vespers"]["decisions"])?;
+                    write_merges(&mut merges, date, "vespers", &v["vespers"]["feast"], decisions)?;
                     writeln!(out, "{date}\tday\t{cal_hash}\t{}\t{}", hash_record(&v), merges.lines().count()).map_err(fmt_err)?;
                     out.push_str(&merges);
                     Ok(())
@@ -329,7 +315,7 @@ fn show(cell: &str, data: &CalendarData, engine: &office::Engine) -> Result<Valu
         let sel = selection(&["calendar"], &[], &[]);
         let mut found = None;
         generate_year(&sel, data, None, year, Some(&[]), &mut |record| {
-            if let Record::Value(v) = record
+            if let Record::Value(v, _) = record
                 && v["kind"] == "calendar_year"
             {
                 check_record(&v)?;
@@ -351,8 +337,8 @@ fn show(cell: &str, data: &CalendarData, engine: &office::Engine) -> Result<Valu
     generate_year(&sel, data, Some(engine), date.year(), Some(&[date]), &mut |record| {
         match record {
             // The calendar group also emits its year's record.
-            Record::Value(v) if v["kind"] == "calendar_year" => {}
-            Record::Value(v) => {
+            Record::Value(v, _) if v["kind"] == "calendar_year" => {}
+            Record::Value(v, _) => {
                 check_record(&v)?;
                 found = Some(v);
             }

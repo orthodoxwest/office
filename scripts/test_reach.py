@@ -14,12 +14,12 @@ import reach
 
 
 def leap_year():
-    lines = ["office-reach/2\t2028\t1", "2028\tyear\t" + "1" * 16]
+    lines = ["office-reach/3\t2028\t1", "2028\tyear\t" + "1" * 16]
     day = date(2028, 1, 1)
     while day.year == 2028:
         lines.append(f"{day}\tday\t{'a' * 16}\t{'b' * 16}\t{int(day.day == 29)}")
         if day.day == 29:
-            lines.append(f"{day}\tmerge\toccurrence\twinner\tcommemoration:matches-winner\tdropped")
+            lines.append(f"{day}\tmerge\toccurrence\twinner\tcommemoration:matches-winner\twinner\tst paul\tdropped\tst paul martyr")
         for hour in reach.HOURS:
             for form in reach.FORMS:
                 lines.append(f"{day}\t{hour}\t{form}" + ("\t" + "0" * 16) * 5)
@@ -52,14 +52,41 @@ class Coverage(unittest.TestCase):
                 ("duplicate", data[:4] + data[3:]), ("missing form", data[:4] + data[5:]),
                 ("missing hash", data[:3] + [data[3].rsplit("\t", 1)[0]] + data[4:]),
                 ("invalid hash", data[:1] + [data[1][:-1] + "z"] + data[2:]),
-                ("extra", data + [data[-1]]), ("version", ["office-reach/3\t2028\t1"] + data[1:])]:
+                ("extra", data + [data[-1]]), ("version", ["office-reach/4\t2028\t1"] + data[1:])]:
             with self.subTest(why), self.assertRaises(ValueError):
                 self.read(lines)
 
-    def test_inventory_pins_names_and_keeps_all_sightings_in_report(self):
-        _, before = self.read(self.lines)
-        after = before.copy()
-        after["2028-06-03", "vespers", "new", "commemoration:duplicate-name", "other"] += 1
+    def test_unowned_occurrence_and_vespers_from_rust_writer(self):
+        # The Rust writer test composes these rows from two adjacent days.
+        events = (reach.ROOT / "tests/fixtures/reach-unowned.tsv").read_text().rstrip("\n").split("\n")
+        lines = self.lines.copy()
+        pos = next(i for i, row in enumerate(lines) if row.startswith("2028-01-29\tday\t"))
+        lines[pos] = lines[pos][:-1] + "2"
+        lines[pos + 1:pos + 2] = events
+        _, merges = self.read(lines)
+        self.assertEqual({r[1] for r in merges if not r[2]}, {"occurrence", "vespers"})
+        self.assertIn("companion\tst paul\ttomorrow\tst paul martyr", reach.inventory(merges))
+        for index in (5, 6, 7, 8):
+            broken = lines.copy()
+            fields = events[0].split("\t")
+            fields[index] = ""
+            broken[pos + 1] = "\t".join(fields)
+            with self.subTest(index=index), self.assertRaises(ValueError):
+                self.read(broken)
+
+    def test_missing_or_wrong_principal_for_matches_winner_is_fatal(self):
+        pos = next(i for i, row in enumerate(self.lines) if "\tmerge\t" in row)
+        for value in ("", "other"):
+            lines = self.lines.copy()
+            lines[pos] = lines[pos].replace("\twinner\t", f"\t{value}\t", 1)
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                self.read(lines)
+
+    def test_inventory_pins_both_ids_and_keys_but_not_context_or_frequency(self):
+        row = ("2028-06-03", "vespers", "feast", "commemoration:duplicate-name",
+               "kept", "st paul", "dropped", "st paul martyr")
+        before = Counter({row: 1})
+        same = Counter({("2028-06-04", "vespers", "", *row[3:]): 2})
         with tempfile.TemporaryDirectory() as directory:
             out = Path(directory)
             expected = out / "reviewed" / "names.tsv"
@@ -67,12 +94,50 @@ class Coverage(unittest.TestCase):
             expected.write_text(reach.inventory(before))
             with patch.object(reach, "INVENTORY", expected):
                 self.assertEqual(reach.merge_report(out, before, before), "")
-                self.assertIn("other", reach.merge_report(out, before, after))
+                self.assertEqual(reach.merge_report(out, before, same), "")
+                dated = (out / "commemorations.tsv").read_text()
+                self.assertIn("1\t0\t2028-06-03\tvespers\tfeast", dated)
+                self.assertIn("0\t2\t2028-06-04\tvespers\t\t", dated)
+                for i, value in [(4, "new-id"), (5, "paul"), (6, "new-drop"), (7, "st paul martyr of tarsus")]:
+                    changed = Counter({(*row[:i], value, *row[i + 1:]): 1})
+                    with self.subTest(field=i):
+                        self.assertIn(value, reach.merge_report(out, before, changed))
+                        self.assertIn(value, reach.merge_report(out, reach.legacy_projection(before), changed, legacy=True))
+                        self.assertIn(value, (out / "candidate-commemorations.tsv").read_text())
                 self.assertEqual(expected.read_text(), reach.inventory(before))
-                self.assertEqual(len((out / "commemorations.tsv").read_text().splitlines()), 14)
+
+    def test_old_format_only_allowed_for_base_and_counts_projected_sightings(self):
+        legacy = [line.replace("office-reach/3", "office-reach/2")
+                  .replace("winner\tst paul\tdropped\tst paul martyr", "dropped") for line in self.lines]
+        with self.assertRaises(ValueError):
+            self.read(legacy)
+        old = Counter()
+        rows = list(reach.records(io.StringIO("\n".join(legacy) + "\n"), old, 2028, 1, legacy=True))
+        current, new = self.read(self.lines)
+        self.assertEqual(rows, current)
+        self.assertEqual(old, reach.legacy_projection(new))
+        day, *fields = next(iter(new))
+        new[(day, *fields[:-1], "st paul martyr of tarsus")] += 1
+        self.assertEqual(sum(reach.legacy_projection(new).values()), 13)
+        self.assertEqual(len(reach.legacy_projection(new)), 12)
 
 
 class Report(unittest.TestCase):
+    def test_show_only_splits_json_lines_on_lf(self):
+        text = "St Raphael\u2028of Brooklyn\u2029next\u0085line"
+        cells = ["2026-02-27/day/calendar", "2026-02-27/day/office"]
+        old = b'{"name":"Raphael"}\n{}\n'
+        new = ('{"name":"' + text + '"}\n{}\n').encode()
+        with patch("reach.subprocess.check_output", side_effect=[old, new]):
+            diffs = reach.differences(["old"], ["new"], cells)
+        self.assertIn(f'+  "name": "{text}"\n', diffs[cells[0]])
+        self.assertEqual(diffs[cells[1]], "")
+
+    def test_show_rejects_incomplete_extra_or_malformed_json(self):
+        for data in (b"", b"{}", b"{}\n{}\n", b"\n", b'{"bad":}\n', b"{} {}\n"):
+            with self.subTest(data=data), patch("reach.subprocess.check_output", return_value=data), self.assertRaises(ValueError):
+                reach.show(["office"], ["2026-02-27/day/calendar"])
+
     def test_rare_change_and_every_group_survive_a_broad_change(self):
         old, new = [], []
         for i in range(1, 25):

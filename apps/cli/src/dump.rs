@@ -167,7 +167,7 @@ pub fn generate(
     }
     for (year, dates) in sel.plan() {
         generate_year(sel, data, engine, year, dates.as_deref(), &mut |record| match record {
-            Record::Value(v) => emit(v),
+            Record::Value(v, _) => emit(v),
             Record::Hour { name, hour } => emit(hour_record(name, hour)),
         })?;
     }
@@ -177,7 +177,8 @@ pub fn generate(
 /// A record of one year: composed hours stay borrowed so Reach can
 /// hash them without building their dump encoding.
 pub(crate) enum Record<'a> {
-    Value(Value),
+    // Keep fuzzy-match evidence separate from the canonical dump encoding.
+    Value(Value, &'a [Decision]),
     Hour { name: &'a str, hour: &'a OfficeHour },
 }
 
@@ -193,7 +194,7 @@ pub(crate) fn generate_year(
 ) -> Result<(), String> {
     let cal = build_calendar(year, data).map_err(|e| format!("building calendar for {year}: {e}"))?;
     if sel.has(GROUP_CALENDAR) {
-        emit(Record::Value(calendar_year_record(year, &Tabula::compute(year), &MoveableDates::compute(year))))?;
+        emit(Record::Value(calendar_year_record(year, &Tabula::compute(year), &MoveableDates::compute(year)), &[]))?;
     }
     let office_days = if sel.has(GROUP_OFFICE) || sel.has(GROUP_HOURS) { office::resolve_office_days(&cal) } else { Vec::new() };
     let moveable = MoveableDates::compute(year);
@@ -213,10 +214,10 @@ pub(crate) fn generate_year(
     };
     for i in indices {
         if sel.has(GROUP_CALENDAR) {
-            emit(Record::Value(calendar_day_record(&cal.days[i])))?;
+            emit(Record::Value(calendar_day_record(&cal.days[i]), &cal.days[i].occurrence_decisions))?;
         }
         if sel.has(GROUP_OFFICE) {
-            emit(Record::Value(office_day_record(&cal.days[i], &office_days[i])))?;
+            emit(Record::Value(office_day_record(&cal.days[i], &office_days[i]), &office_days[i].vespers.decisions))?;
         }
         if sel.has(GROUP_HOURS) {
             let engine = engine.ok_or("the hours group needs the office engine")?;

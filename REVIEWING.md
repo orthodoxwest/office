@@ -155,15 +155,25 @@ contains the following files.
   columns. `examples.diff` contains full diffs for up to eight examples.
   The sampling key helps separate rare word or source edits from common ones.
   It has no effect on the change counts or CI verdict.
-- `commemorations.tsv` includes every dated fuzzy merge with both occurrence
-  counts. `commemoration-merges.tsv` lists the distinct combinations of surface,
-  winner, rule and dropped id in the candidate.
+- `commemorations.tsv` shows each dated fuzzy match, its principal feast (when
+  present) and its count on each side. A commemoration-only day or unowned
+  Vespers can have two matching commemorations without a principal.
+- `commemoration-merges.tsv` lists each distinct match in the candidate. CI
+  checks the surface (occurrence or Vespers), rule, retained and dropped IDs
+  and both normalized comparison keys against [the reviewed inventory](tests/fixtures/commemoration-merges.tsv).
+  A principal participates in the approval when it is the retained feast.
+  Dates, counts and unrelated principals appear only in the dated report.
 
-CI checks that last file against [the reviewed inventory](tests/fixtures/commemoration-merges.tsv).
-Inspect each changed entry and its dates. Fix false matches with a targeted
-test. For an intentional change, copy the reviewed file from `output/reach/`
-into `tests/fixtures/` and commit it. Neither `make golden` nor `update-golden`
-can approve new matches.
+When the base predates this evidence, the dated comparison uses the fields
+available on both sides. The artifact also includes `candidate-commemorations.tsv`
+with the full evidence for every date. CI still checks the full candidate inventory.
+
+Inspect each changed pair and its dates. The keys show the inputs used by
+the matcher. If an octave day replaces a dated entry, later comparisons at
+that position still use the original key. Fix false matches with a targeted
+test. For an intentional change, copy the reviewed `commemoration-merges.tsv`
+from `output/reach/` into `tests/fixtures/` and commit it. Neither `make golden`
+nor `update-golden` can approve new matches.
 
 The annual parity snapshot and `office dump -digest` were retired. For older
 branches, merge master once and keep the deletion of

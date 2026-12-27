@@ -1,145 +1,53 @@
-surface	winner	rule	detail
-occurrence	advent-sunday-2	commemoration:duplicate-name	comm-extra-12-06-st-nicholas-bishop-and-confessor
-occurrence	advent-sunday-3	commemoration:duplicate-name	comm-12-13-st-herman-of-alaska-priest-and-confessor
-occurrence	advent-sunday-3	commemoration:duplicate-name	comm-extra-12-13-st-lucy-virgin-and-martyr
-occurrence	apparition-st-michael	commemoration:matches-winner	comm-extra-05-08-the-apparition-of-st-michael-the-archangel
-occurrence	ascension-octave-day	commemoration:duplicate-name	comm-extra-06-05-st-boniface-bishop-and-martyr
-occurrence	ascension-octave-day	commemoration:duplicate-name	comm-extra-06-09-st-columba-of-iona-abbot
-occurrence	ascension-octave-day	commemoration:duplicate-name	comm-extra-06-14-st-basil-the-great-bishop-confessor-and-doctor
-occurrence	ascension-octave-day	commemoration:duplicate-name	comm-extra-06-18-st-ephrem-the-syrian-deacon-confessor-and-doctor
-occurrence	ascension-sunday-within-octave	commemoration:duplicate-name	comm-extra-06-05-st-boniface-bishop-and-martyr
-occurrence	ascension-sunday-within-octave	commemoration:duplicate-name	comm-extra-06-09-st-columba-of-iona-abbot
-occurrence	ascension-sunday-within-octave	commemoration:duplicate-name	comm-extra-06-14-st-basil-the-great-bishop-confessor-and-doctor
-occurrence	ascension-sunday-within-octave	commemoration:duplicate-name	comm-extra-06-18-st-ephrem-the-syrian-deacon-confessor-and-doctor
-occurrence	ash-wednesday	commemoration:duplicate-name	comm-extra-03-17-st-patrick-bishop-and-confessor
-occurrence	chair-peter-rome	commemoration:matches-winner	comm-extra-01-18-chair-of-st-peter-in-rome
-occurrence	commemoration-st-paul-apostle	commemoration:duplicate-name	comm-extra-06-30-commemoration-of-st-peter-apostle
-occurrence	commemoration-st-paul-apostle	commemoration:matches-winner	comm-extra-06-30-commemoration-of-st-paul-apostle
-occurrence	conversion-st-paul	commemoration:matches-winner	comm-extra-01-25-the-conversion-of-st-paul-the-apostle
-occurrence	corpus-christi-octave-day	commemoration:duplicate-name	comm-extra-06-14-st-basil-the-great-bishop-confessor-and-doctor
-occurrence	corpus-christi-octave-day	commemoration:duplicate-name	comm-extra-06-18-st-ephrem-the-syrian-deacon-confessor-and-doctor
-occurrence	corpus-christi-octave-day	commemoration:duplicate-name	comm-extra-06-26-ss-john-and-paul-martyrs
-occurrence	corpus-christi-octave-day	commemoration:duplicate-name	comm-extra-06-30-commemoration-of-st-paul-apostle
-occurrence	corpus-christi-octave-day	commemoration:duplicate-name	comm-extra-06-30-commemoration-of-st-peter-apostle
-occurrence	corpus-christi-octave-day-2	commemoration:duplicate-name	comm-extra-06-05-st-boniface-bishop-and-martyr
-occurrence	corpus-christi-octave-day-2	commemoration:duplicate-name	comm-extra-06-09-st-columba-of-iona-abbot
-occurrence	corpus-christi-octave-day-2	commemoration:duplicate-name	comm-extra-07-07-ss-cyril-and-methodius-bishops-and-confessors
-occurrence	corpus-christi-octave-day-3	commemoration:duplicate-name	comm-extra-06-09-st-columba-of-iona-abbot
-occurrence	corpus-christi-octave-day-3	commemoration:duplicate-name	comm-extra-06-14-st-basil-the-great-bishop-confessor-and-doctor
-occurrence	corpus-christi-octave-day-3	commemoration:duplicate-name	comm-extra-06-18-st-ephrem-the-syrian-deacon-confessor-and-doctor
-occurrence	corpus-christi-octave-day-3	commemoration:duplicate-name	comm-extra-06-26-ss-john-and-paul-martyrs
-occurrence	corpus-christi-octave-day-3	commemoration:duplicate-name	comm-extra-06-30-commemoration-of-st-paul-apostle
-occurrence	corpus-christi-octave-day-3	commemoration:duplicate-name	comm-extra-06-30-commemoration-of-st-peter-apostle
-occurrence	corpus-christi-octave-day-3	commemoration:duplicate-name	comm-extra-07-07-ss-cyril-and-methodius-bishops-and-confessors
-occurrence	corpus-christi-octave-day-6	commemoration:duplicate-name	comm-extra-06-09-st-columba-of-iona-abbot
-occurrence	corpus-christi-octave-day-6	commemoration:duplicate-name	comm-extra-07-07-ss-cyril-and-methodius-bishops-and-confessors
-occurrence	corpus-christi-octave-day-7	commemoration:duplicate-name	comm-extra-06-14-st-basil-the-great-bishop-confessor-and-doctor
-occurrence	corpus-christi-octave-day-7	commemoration:duplicate-name	comm-extra-06-18-st-ephrem-the-syrian-deacon-confessor-and-doctor
-occurrence	corpus-christi-octave-day-7	commemoration:duplicate-name	comm-extra-06-26-ss-john-and-paul-martyrs
-occurrence	corpus-christi-octave-day-7	commemoration:duplicate-name	comm-extra-06-30-commemoration-of-st-paul-apostle
-occurrence	corpus-christi-octave-day-7	commemoration:duplicate-name	comm-extra-06-30-commemoration-of-st-peter-apostle
-occurrence	corpus-christi-octave-day-7	commemoration:duplicate-name	comm-extra-07-07-ss-cyril-and-methodius-bishops-and-confessors
-occurrence	easter-sunday-2	commemoration:duplicate-name	comm-extra-05-08-the-apparition-of-st-michael-the-archangel
-occurrence	easter-sunday-3	commemoration:duplicate-name	comm-extra-05-08-the-apparition-of-st-michael-the-archangel
-occurrence	easter-sunday-4	commemoration:duplicate-name	comm-extra-05-06-st-john-before-the-latin-gate
-occurrence	easter-sunday-4	commemoration:duplicate-name	comm-extra-05-26-st-augustine-of-canterbury-bishop-and-confessor
-occurrence	easter-sunday-5	commemoration:duplicate-name	comm-extra-05-26-st-augustine-of-canterbury-bishop-and-confessor
-occurrence	easter-sunday-octave-day-4	commemoration:duplicate-name	comm-extra-05-06-st-john-before-the-latin-gate
-occurrence	easter-sunday-octave-day-5	commemoration:duplicate-name	comm-extra-05-06-st-john-before-the-latin-gate
-occurrence	easter-sunday-octave-day-6	commemoration:duplicate-name	comm-extra-05-08-the-apparition-of-st-michael-the-archangel
-occurrence	easter-sunday-octave-day-7	commemoration:duplicate-name	comm-extra-05-08-the-apparition-of-st-michael-the-archangel
-occurrence	epiphany-sunday-2	commemoration:duplicate-name	comm-extra-01-14-st-hilary-bishop-confessor-and-doctor
-occurrence	epiphany-sunday-2	commemoration:duplicate-name	comm-extra-01-18-chair-of-st-peter-in-rome
-occurrence	epiphany-sunday-3	commemoration:duplicate-name	comm-extra-01-21-st-agnes-of-rome-virgin-and-martyr
-occurrence	epiphany-sunday-3	commemoration:duplicate-name	comm-extra-01-25-the-conversion-of-st-paul-the-apostle
-occurrence	epiphany-sunday-4	commemoration:duplicate-name	comm-extra-01-28-st-cyril-of-alexandria-confessor-bishop-and-doctor
-occurrence	epiphany-sunday-4	commemoration:duplicate-name	comm-extra-02-01-st-ignatius-of-antioch-bishop-and-martyr
-occurrence	epiphany-sunday-4-anticipated	commemoration:duplicate-name	comm-extra-02-01-st-ignatius-of-antioch-bishop-and-martyr
-occurrence	epiphany-sunday-5	commemoration:duplicate-name	comm-extra-02-07-st-romuald-abbot
-occurrence	epiphany-sunday-5-anticipated	commemoration:duplicate-name	comm-extra-02-07-st-romuald-abbot
-occurrence	holy-name-jesus	commemoration:duplicate-name	comm-extra-01-02-octave-day-of-st-stephen-protomartyr
-occurrence	holy-tuesday	commemoration:duplicate-name	comm-03-31-st-innocent-of-alaska-bishop-and-confessor
-occurrence	laetare-sunday	commemoration:duplicate-name	comm-03-31-st-innocent-of-alaska-bishop-and-confessor
-occurrence	lent-ember-friday	commemoration:duplicate-name	comm-03-31-st-innocent-of-alaska-bishop-and-confessor
-occurrence	lent-ember-saturday	commemoration:duplicate-name	comm-03-31-st-innocent-of-alaska-bishop-and-confessor
-occurrence	lent-ember-saturday	commemoration:duplicate-name	comm-extra-03-20-st-cuthbert-bishop-and-confessor
-occurrence	lent-ember-saturday	commemoration:duplicate-name	comm-extra-03-24-st-gabriel-the-archangel
-occurrence	lent-ember-wednesday	commemoration:duplicate-name	comm-extra-03-17-st-patrick-bishop-and-confessor
-occurrence	lent-ember-wednesday	commemoration:duplicate-name	comm-extra-03-20-st-cuthbert-bishop-and-confessor
-occurrence	lent-ember-wednesday	commemoration:duplicate-name	comm-extra-03-24-st-gabriel-the-archangel
-occurrence	lent-sunday-1	commemoration:duplicate-name	comm-extra-03-17-st-patrick-bishop-and-confessor
-occurrence	lent-sunday-2	commemoration:duplicate-name	comm-extra-03-17-st-patrick-bishop-and-confessor
-occurrence	lent-sunday-2	commemoration:duplicate-name	comm-extra-03-20-st-cuthbert-bishop-and-confessor
-occurrence	lent-sunday-2	commemoration:duplicate-name	comm-extra-03-24-st-gabriel-the-archangel
-occurrence	lent-sunday-3	commemoration:duplicate-name	comm-03-31-st-innocent-of-alaska-bishop-and-confessor
-occurrence	lent-sunday-3	commemoration:duplicate-name	comm-extra-03-20-st-cuthbert-bishop-and-confessor
-occurrence	lent-sunday-3	commemoration:duplicate-name	comm-extra-03-24-st-gabriel-the-archangel
-occurrence	low-sunday	commemoration:duplicate-name	comm-extra-05-06-st-john-before-the-latin-gate
-occurrence	nativity-john-baptist	commemoration:duplicate-name	comm-extra-06-30-commemoration-of-st-paul-apostle
-occurrence	nativity-john-baptist	commemoration:duplicate-name	comm-extra-06-30-commemoration-of-st-peter-apostle
-occurrence	octave-day-st-stephen	commemoration:matches-winner	comm-extra-01-02-octave-day-of-st-stephen-protomartyr
-occurrence	pentecost-octave-day-5	commemoration:duplicate-name	comm-extra-06-05-st-boniface-bishop-and-martyr
-occurrence	pentecost-octave-day-5	commemoration:duplicate-name	comm-extra-06-09-st-columba-of-iona-abbot
-occurrence	pentecost-octave-day-6	commemoration:duplicate-name	comm-extra-06-05-st-boniface-bishop-and-martyr
-occurrence	pentecost-octave-day-6	commemoration:duplicate-name	comm-extra-06-09-st-columba-of-iona-abbot
-occurrence	pentecost-octave-day-6	commemoration:duplicate-name	comm-extra-06-14-st-basil-the-great-bishop-confessor-and-doctor
-occurrence	pentecost-octave-day-6	commemoration:duplicate-name	comm-extra-06-18-st-ephrem-the-syrian-deacon-confessor-and-doctor
-occurrence	pentecost-octave-day-6	commemoration:duplicate-name	comm-extra-06-26-ss-john-and-paul-martyrs
-occurrence	pentecost-octave-day-6	commemoration:duplicate-name	comm-extra-06-30-commemoration-of-st-paul-apostle
-occurrence	pentecost-octave-day-6	commemoration:duplicate-name	comm-extra-06-30-commemoration-of-st-peter-apostle
-occurrence	pentecost-octave-day-7	commemoration:duplicate-name	comm-extra-06-14-st-basil-the-great-bishop-confessor-and-doctor
-occurrence	pentecost-octave-day-7	commemoration:duplicate-name	comm-extra-06-18-st-ephrem-the-syrian-deacon-confessor-and-doctor
-occurrence	pentecost-octave-day-7	commemoration:duplicate-name	comm-extra-06-26-ss-john-and-paul-martyrs
-occurrence	pentecost-octave-day-7	commemoration:duplicate-name	comm-extra-06-30-commemoration-of-st-paul-apostle
-occurrence	pentecost-octave-day-7	commemoration:duplicate-name	comm-extra-06-30-commemoration-of-st-peter-apostle
-occurrence	pentecost-sunday-13	commemoration:duplicate-name	comm-extra-09-20-st-eustace-and-companions-martyrs
-occurrence	pentecost-sunday-16	commemoration:duplicate-name	comm-extra-09-20-st-eustace-and-companions-martyrs
-occurrence	pentecost-sunday-17	commemoration:duplicate-name	comm-extra-09-20-st-eustace-and-companions-martyrs
-occurrence	pentecost-sunday-2	commemoration:duplicate-name	comm-extra-06-14-st-basil-the-great-bishop-confessor-and-doctor
-occurrence	pentecost-sunday-2	commemoration:duplicate-name	comm-extra-06-18-st-ephrem-the-syrian-deacon-confessor-and-doctor
-occurrence	pentecost-sunday-2	commemoration:duplicate-name	comm-extra-06-26-ss-john-and-paul-martyrs
-occurrence	pentecost-sunday-2	commemoration:duplicate-name	comm-extra-06-30-commemoration-of-st-paul-apostle
-occurrence	pentecost-sunday-2	commemoration:duplicate-name	comm-extra-06-30-commemoration-of-st-peter-apostle
-occurrence	pentecost-sunday-22	commemoration:duplicate-name	comm-extra-11-22-st-cecilia-virgin-and-martyr
-occurrence	pentecost-sunday-24	commemoration:duplicate-name	comm-extra-11-22-st-cecilia-virgin-and-martyr
-occurrence	pentecost-sunday-3	commemoration:duplicate-name	comm-extra-06-14-st-basil-the-great-bishop-confessor-and-doctor
-occurrence	pentecost-sunday-3	commemoration:duplicate-name	comm-extra-06-18-st-ephrem-the-syrian-deacon-confessor-and-doctor
-occurrence	pentecost-sunday-3	commemoration:duplicate-name	comm-extra-06-26-ss-john-and-paul-martyrs
-occurrence	pentecost-sunday-3	commemoration:duplicate-name	comm-extra-06-30-commemoration-of-st-paul-apostle
-occurrence	pentecost-sunday-3	commemoration:duplicate-name	comm-extra-06-30-commemoration-of-st-peter-apostle
-occurrence	pentecost-sunday-3	commemoration:duplicate-name	comm-extra-07-07-ss-cyril-and-methodius-bishops-and-confessors
-occurrence	pentecost-sunday-4	commemoration:duplicate-name	comm-extra-07-07-ss-cyril-and-methodius-bishops-and-confessors
-occurrence	privileged-lenten-feria	commemoration:duplicate-name	comm-03-31-st-innocent-of-alaska-bishop-and-confessor
-occurrence	privileged-lenten-feria	commemoration:duplicate-name	comm-extra-03-17-st-patrick-bishop-and-confessor
-occurrence	privileged-lenten-feria	commemoration:duplicate-name	comm-extra-03-20-st-cuthbert-bishop-and-confessor
-occurrence	privileged-lenten-feria	commemoration:duplicate-name	comm-extra-03-24-st-gabriel-the-archangel
-occurrence	rogation-monday	commemoration:duplicate-name	comm-extra-05-26-st-augustine-of-canterbury-bishop-and-confessor
-occurrence	september-ember-friday	commemoration:duplicate-name	comm-extra-09-20-st-eustace-and-companions-martyrs
-occurrence	september-ember-saturday	commemoration:duplicate-name	comm-extra-09-20-st-eustace-and-companions-martyrs
-occurrence	september-ember-wednesday	commemoration:duplicate-name	comm-extra-09-20-st-eustace-and-companions-martyrs
-occurrence	septuagesima	commemoration:duplicate-name	comm-extra-02-01-st-ignatius-of-antioch-bishop-and-martyr
-occurrence	ss-cyril-methodius	commemoration:matches-winner	comm-extra-07-07-ss-cyril-and-methodius-bishops-and-confessors
-occurrence	ss-john-paul-martyrs	commemoration:matches-winner	comm-extra-06-26-ss-john-and-paul-martyrs
-occurrence	ss-philip-james	commemoration:duplicate-name	comm-extra-05-06-st-john-before-the-latin-gate
-occurrence	ss-philip-james	commemoration:duplicate-name	comm-extra-05-08-the-apparition-of-st-michael-the-archangel
-occurrence	st-agnes-rome	commemoration:matches-winner	comm-extra-01-21-st-agnes-of-rome-virgin-and-martyr
-occurrence	st-augustine-canterbury	commemoration:matches-winner	comm-extra-05-26-st-augustine-of-canterbury-bishop-and-confessor
-occurrence	st-basil-great	commemoration:matches-winner	comm-extra-06-14-st-basil-the-great-bishop-confessor-and-doctor
-occurrence	st-boniface	commemoration:matches-winner	comm-extra-06-05-st-boniface-bishop-and-martyr
-occurrence	st-cecilia	commemoration:matches-winner	comm-extra-11-22-st-cecilia-virgin-and-martyr
-occurrence	st-columba-iona	commemoration:matches-winner	comm-extra-06-09-st-columba-of-iona-abbot
-occurrence	st-cuthbert	commemoration:matches-winner	comm-extra-03-20-st-cuthbert-bishop-and-confessor
-occurrence	st-cyril-alexandria	commemoration:matches-winner	comm-extra-01-28-st-cyril-of-alexandria-confessor-bishop-and-doctor
-occurrence	st-ephrem-syrian	commemoration:matches-winner	comm-extra-06-18-st-ephrem-the-syrian-deacon-confessor-and-doctor
-occurrence	st-eustace-companions	commemoration:matches-winner	comm-extra-09-20-st-eustace-and-companions-martyrs
-occurrence	st-hilary	commemoration:matches-winner	comm-extra-01-14-st-hilary-bishop-confessor-and-doctor
-occurrence	st-ignatius-antioch	commemoration:matches-winner	comm-extra-02-01-st-ignatius-of-antioch-bishop-and-martyr
-occurrence	st-john-latin-gate	commemoration:matches-winner	comm-extra-05-06-st-john-before-the-latin-gate
-occurrence	st-joseph	commemoration:duplicate-name	comm-extra-03-20-st-cuthbert-bishop-and-confessor
-occurrence	st-lucy	commemoration:duplicate-name	comm-12-13-st-herman-of-alaska-priest-and-confessor
-occurrence	st-lucy	commemoration:matches-winner	comm-extra-12-13-st-lucy-virgin-and-martyr
-occurrence	st-mark	commemoration:duplicate-name	comm-extra-05-08-the-apparition-of-st-michael-the-archangel
-occurrence	st-nicholas	commemoration:matches-winner	comm-extra-12-06-st-nicholas-bishop-and-confessor
-occurrence	st-patrick	commemoration:matches-winner	comm-extra-03-17-st-patrick-bishop-and-confessor
-occurrence	st-romuald	commemoration:matches-winner	comm-extra-02-07-st-romuald-abbot
-occurrence	vigil-pentecost	commemoration:duplicate-name	comm-extra-05-26-st-augustine-of-canterbury-bishop-and-confessor
+surface	rule	kept_id	kept_key	dropped_id	dropped_key
+occurrence	commemoration:duplicate-name	apparition-st-michael	apparition of st michael archangel	comm-extra-05-08-the-apparition-of-st-michael-the-archangel	the apparition of st michael archangel
+occurrence	commemoration:duplicate-name	chair-peter-rome	chair of st peter in rome	comm-extra-01-18-chair-of-st-peter-in-rome	chair of st peter in rome
+occurrence	commemoration:duplicate-name	commemoration-st-paul-apostle	st paul	comm-extra-06-30-commemoration-of-st-paul-apostle	st paul
+occurrence	commemoration:duplicate-name	commemoration-st-peter-apostle	st peter	comm-extra-06-30-commemoration-of-st-peter-apostle	st peter
+occurrence	commemoration:duplicate-name	conversion-st-paul	conversion of st paul	comm-extra-01-25-the-conversion-of-st-paul-the-apostle	the conversion of st paul
+occurrence	commemoration:duplicate-name	octave-day-st-stephen	octave day of st stephen	comm-extra-01-02-octave-day-of-st-stephen-protomartyr	octave day of st stephen protomartyr
+occurrence	commemoration:duplicate-name	ss-cyril-methodius	ss cyril and methodius bishops and confessors	comm-extra-07-07-ss-cyril-and-methodius-bishops-and-confessors	ss cyril and methodius bishops and confessors
+occurrence	commemoration:duplicate-name	ss-john-paul-martyrs	ss john and paul martyrs	comm-extra-06-26-ss-john-and-paul-martyrs	ss john and paul martyrs
+occurrence	commemoration:duplicate-name	st-agnes-rome	st agnes of rome virgin and martyr	comm-extra-01-21-st-agnes-of-rome-virgin-and-martyr	st agnes of rome virgin and martyr
+occurrence	commemoration:duplicate-name	st-augustine-canterbury	st augustine of canterbury bishop and confessor	comm-extra-05-26-st-augustine-of-canterbury-bishop-and-confessor	st augustine of canterbury bishop and confessor
+occurrence	commemoration:duplicate-name	st-basil-great	st basil great bishop confessor and doctor	comm-extra-06-14-st-basil-the-great-bishop-confessor-and-doctor	st basil great bishop confessor and doctor
+occurrence	commemoration:duplicate-name	st-boniface	st boniface bishop and martyr	comm-extra-06-05-st-boniface-bishop-and-martyr	st boniface bishop and martyr
+occurrence	commemoration:duplicate-name	st-cecilia	st cecilia virgin and martyr	comm-extra-11-22-st-cecilia-virgin-and-martyr	st cecilia virgin and martyr
+occurrence	commemoration:duplicate-name	st-columba-iona	st columba of iona abbot	comm-extra-06-09-st-columba-of-iona-abbot	st columba of iona abbot
+occurrence	commemoration:duplicate-name	st-cuthbert	st cuthbert bishop and confessor	comm-extra-03-20-st-cuthbert-bishop-and-confessor	st cuthbert bishop and confessor
+occurrence	commemoration:duplicate-name	st-cyril-alexandria	st cyril of alexandria confessor bishop and doctor	comm-extra-01-28-st-cyril-of-alexandria-confessor-bishop-and-doctor	st cyril of alexandria confessor bishop and doctor
+occurrence	commemoration:duplicate-name	st-ephrem-syrian	st ephrem syrian deacon confessor and doctor	comm-extra-06-18-st-ephrem-the-syrian-deacon-confessor-and-doctor	st ephrem syrian deacon confessor and doctor
+occurrence	commemoration:duplicate-name	st-eustace-companions	st eustace and companions martyrs	comm-extra-09-20-st-eustace-and-companions-martyrs	st eustace and companions martyrs
+occurrence	commemoration:duplicate-name	st-gabriel-archangel	st gabriel archangel	comm-extra-03-24-st-gabriel-the-archangel	st gabriel archangel
+occurrence	commemoration:duplicate-name	st-herman-alaska	st herman of alaska priest and confessor	comm-12-13-st-herman-of-alaska-priest-and-confessor	st herman of alaska priest and confessor
+occurrence	commemoration:duplicate-name	st-hilary	st hilary bishop confessor and doctor	comm-extra-01-14-st-hilary-bishop-confessor-and-doctor	st hilary bishop confessor and doctor
+occurrence	commemoration:duplicate-name	st-ignatius-antioch	st ignatius of antioch bishop and martyr	comm-extra-02-01-st-ignatius-of-antioch-bishop-and-martyr	st ignatius of antioch bishop and martyr
+occurrence	commemoration:duplicate-name	st-innocent-alaska	st innocent of alaska bishop and confessor	comm-03-31-st-innocent-of-alaska-bishop-and-confessor	st innocent of alaska bishop and confessor
+occurrence	commemoration:duplicate-name	st-john-latin-gate	st john before latin gate	comm-extra-05-06-st-john-before-the-latin-gate	st john before latin gate
+occurrence	commemoration:duplicate-name	st-lucy	st lucy virgin and martyr	comm-extra-12-13-st-lucy-virgin-and-martyr	st lucy virgin and martyr
+occurrence	commemoration:duplicate-name	st-nicholas	st nicholas bishop and confessor	comm-extra-12-06-st-nicholas-bishop-and-confessor	st nicholas bishop and confessor
+occurrence	commemoration:duplicate-name	st-patrick	st patrick bishop and confessor	comm-extra-03-17-st-patrick-bishop-and-confessor	st patrick bishop and confessor
+occurrence	commemoration:duplicate-name	st-romuald	st romuald abbot	comm-extra-02-07-st-romuald-abbot	st romuald abbot
+occurrence	commemoration:matches-winner	apparition-st-michael	apparition of st michael archangel	comm-extra-05-08-the-apparition-of-st-michael-the-archangel	the apparition of st michael archangel
+occurrence	commemoration:matches-winner	chair-peter-rome	chair of st peter in rome	comm-extra-01-18-chair-of-st-peter-in-rome	chair of st peter in rome
+occurrence	commemoration:matches-winner	commemoration-st-paul-apostle	st paul	comm-extra-06-30-commemoration-of-st-paul-apostle	st paul
+occurrence	commemoration:matches-winner	conversion-st-paul	conversion of st paul	comm-extra-01-25-the-conversion-of-st-paul-the-apostle	the conversion of st paul
+occurrence	commemoration:matches-winner	octave-day-st-stephen	octave day of st stephen	comm-extra-01-02-octave-day-of-st-stephen-protomartyr	octave day of st stephen protomartyr
+occurrence	commemoration:matches-winner	ss-cyril-methodius	ss cyril and methodius bishops and confessors	comm-extra-07-07-ss-cyril-and-methodius-bishops-and-confessors	ss cyril and methodius bishops and confessors
+occurrence	commemoration:matches-winner	ss-john-paul-martyrs	ss john and paul martyrs	comm-extra-06-26-ss-john-and-paul-martyrs	ss john and paul martyrs
+occurrence	commemoration:matches-winner	st-agnes-rome	st agnes of rome virgin and martyr	comm-extra-01-21-st-agnes-of-rome-virgin-and-martyr	st agnes of rome virgin and martyr
+occurrence	commemoration:matches-winner	st-augustine-canterbury	st augustine of canterbury bishop and confessor	comm-extra-05-26-st-augustine-of-canterbury-bishop-and-confessor	st augustine of canterbury bishop and confessor
+occurrence	commemoration:matches-winner	st-basil-great	st basil great bishop confessor and doctor	comm-extra-06-14-st-basil-the-great-bishop-confessor-and-doctor	st basil great bishop confessor and doctor
+occurrence	commemoration:matches-winner	st-boniface	st boniface bishop and martyr	comm-extra-06-05-st-boniface-bishop-and-martyr	st boniface bishop and martyr
+occurrence	commemoration:matches-winner	st-cecilia	st cecilia virgin and martyr	comm-extra-11-22-st-cecilia-virgin-and-martyr	st cecilia virgin and martyr
+occurrence	commemoration:matches-winner	st-columba-iona	st columba of iona abbot	comm-extra-06-09-st-columba-of-iona-abbot	st columba of iona abbot
+occurrence	commemoration:matches-winner	st-cuthbert	st cuthbert bishop and confessor	comm-extra-03-20-st-cuthbert-bishop-and-confessor	st cuthbert bishop and confessor
+occurrence	commemoration:matches-winner	st-cyril-alexandria	st cyril of alexandria confessor bishop and doctor	comm-extra-01-28-st-cyril-of-alexandria-confessor-bishop-and-doctor	st cyril of alexandria confessor bishop and doctor
+occurrence	commemoration:matches-winner	st-ephrem-syrian	st ephrem syrian deacon confessor and doctor	comm-extra-06-18-st-ephrem-the-syrian-deacon-confessor-and-doctor	st ephrem syrian deacon confessor and doctor
+occurrence	commemoration:matches-winner	st-eustace-companions	st eustace and companions martyrs	comm-extra-09-20-st-eustace-and-companions-martyrs	st eustace and companions martyrs
+occurrence	commemoration:matches-winner	st-hilary	st hilary bishop confessor and doctor	comm-extra-01-14-st-hilary-bishop-confessor-and-doctor	st hilary bishop confessor and doctor
+occurrence	commemoration:matches-winner	st-ignatius-antioch	st ignatius of antioch bishop and martyr	comm-extra-02-01-st-ignatius-of-antioch-bishop-and-martyr	st ignatius of antioch bishop and martyr
+occurrence	commemoration:matches-winner	st-john-latin-gate	st john before latin gate	comm-extra-05-06-st-john-before-the-latin-gate	st john before latin gate
+occurrence	commemoration:matches-winner	st-lucy	st lucy virgin and martyr	comm-extra-12-13-st-lucy-virgin-and-martyr	st lucy virgin and martyr
+occurrence	commemoration:matches-winner	st-nicholas	st nicholas bishop and confessor	comm-extra-12-06-st-nicholas-bishop-and-confessor	st nicholas bishop and confessor
+occurrence	commemoration:matches-winner	st-patrick	st patrick bishop and confessor	comm-extra-03-17-st-patrick-bishop-and-confessor	st patrick bishop and confessor
+occurrence	commemoration:matches-winner	st-romuald	st romuald abbot	comm-extra-02-07-st-romuald-abbot	st romuald abbot

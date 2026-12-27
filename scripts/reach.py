@@ -6,6 +6,7 @@ from collections import Counter
 from datetime import date, timedelta
 import difflib
 import html
+import io
 import json
 import os
 from pathlib import Path
@@ -23,10 +24,11 @@ HOURS = "matins lauds prime terce sext none vespers compline prime-martyrology".
 FORMS = "private deacon priest".split()
 GROUPS = ("words", "presentation", "sources", "decisions")
 HASH = re.compile("[0-9a-f]{16}")
-MERGE_HEADER = "surface\twinner\trule\tdetail\n"
+PAIR_HEADER = "rule\tkept_id\tkept_key\tdropped_id\tdropped_key\n"
+LEGACY_HEADER = "surface\tprincipal\trule\tdropped_id\n"
 
 
-def records(stream, merges, start=START, years=YEARS):
+def records(stream, merges, start=START, years=YEARS, *, legacy=False):
     """Demand the exact ordered grid, including leap days and every declared merge."""
     def row(key, fields):
         raw = stream.readline()
@@ -40,7 +42,7 @@ def records(stream, merges, start=START, years=YEARS):
             raise ValueError(f"Invalid Reach hash in {values!r}")
         return values
 
-    row(("office-reach/2", str(start), str(years)), 0)
+    row(("office-reach/2" if legacy else "office-reach/3", str(start), str(years)), 0)
     for year in range(start, start + years):
         yield f"{year}/year/calendar", hashes(row((str(year), "year"), 1)), 0
         current = date(year, 1, 1)
@@ -50,11 +52,16 @@ def records(stream, merges, start=START, years=YEARS):
             if not re.fullmatch(r"0|[1-9][0-9]*", count):
                 raise ValueError(f"Invalid commemoration count on {day}")
             for _ in range(int(count)):
-                surface, winner, rule, detail = row((day, "merge"), 4)
-                if (surface not in ("occurrence", "vespers") or not winner or not detail or
+                fields = row((day, "merge"), 4 if legacy else 7)
+                surface, principal, rule, *participants = fields
+                if (surface not in ("occurrence", "vespers") or not all(participants) or
                         rule not in ("commemoration:matches-winner", "commemoration:duplicate-name")):
                     raise ValueError(f"Invalid commemoration on {day}")
-                merges[day, surface, winner, rule, detail] += 1
+                # Two commemorations can match on a day or at Vespers without a principal.
+                # The legacy reporter only knew the displayed feast and the dropped ID.
+                if rule == "commemoration:matches-winner" and (not principal or (not legacy and principal != participants[0])):
+                    raise ValueError(f"Invalid commemoration principal on {day}")
+                merges[(day, *fields)] += 1
             yield f"{day}/day/calendar", hashes([calendar]), 0
             yield f"{day}/day/office", hashes([office]), 0
             for hour in HOURS:
@@ -97,27 +104,56 @@ def compare(before, after, index):
 
 
 def inventory(merges):
-    pairs = sorted({row[1:] for row in merges})
-    return MERGE_HEADER + "".join("\t".join(row) + "\n" for row in pairs)
+    # Date, frequency and the surrounding principal are context. A principal that
+    # actually participates in a match is always pinned as the kept feast.
+    pairs = sorted({(surface, *pair) for day, surface, principal, *pair in merges})
+    return "surface\t" + PAIR_HEADER + "".join("\t".join(row) + "\n" for row in pairs)
 
 
-def merge_report(out, before, after):
-    with (out / "commemorations.tsv").open("w") as f:
-        f.write("before\tafter\tdate\t" + MERGE_HEADER)
+def legacy_projection(merges):
+    result = Counter()
+    for (day, surface, principal, rule, kept, kept_key, dropped, dropped_key), count in merges.items():
+        result[day, surface, principal, rule, dropped] += count
+    return result
+
+
+def dated_report(path, header, before, after):
+    with path.open("w") as f:
+        f.write("before\tafter\tdate\t" + header)
         for row in sorted(before.keys() | after.keys()):
             f.write(f"{before[row]}\t{after[row]}\t" + "\t".join(row) + "\n")
+
+
+def lf_lines(text):
+    # Unlike str.splitlines(), keep U+0085, U+2028 and U+2029 inside a name or JSON string.
+    return io.StringIO(text).readlines()
+
+
+def merge_report(out, before, after, *, legacy=False):
+    if legacy:
+        dated_report(out / "commemorations.tsv", LEGACY_HEADER, before, legacy_projection(after))
+        with (out / "candidate-commemorations.tsv").open("w") as f:
+            f.write("count\tdate\tsurface\tprincipal\t" + PAIR_HEADER)
+            for row, count in sorted(after.items()):
+                f.write(f"{count}\t" + "\t".join(row) + "\n")
+    else:
+        (out / "candidate-commemorations.tsv").unlink(missing_ok=True)
+        dated_report(out / "commemorations.tsv", "surface\tprincipal\t" + PAIR_HEADER, before, after)
     actual = inventory(after)
     (out / INVENTORY.name).write_text(actual)
-    return "".join(difflib.unified_diff(INVENTORY.read_text().splitlines(True), actual.splitlines(True),
+    return "".join(difflib.unified_diff(lf_lines(INVENTORY.read_text()), lf_lines(actual),
                                         fromfile=INVENTORY.name, tofile="composed"))
 
 
 def show(command, cells):
-    result = subprocess.check_output([*command, "-show", ",".join(cells)], text=True)
-    records = [json.loads(line) for line in result.splitlines()]
+    result = subprocess.check_output([*command, "-show", ",".join(cells)]).decode("utf-8")
+    if not result.endswith("\n"):
+        raise ValueError("Unterminated record from office reach -show")
+    records = lf_lines(result)
     if len(records) != len(cells):
         raise ValueError("Wrong number of records from office reach -show")
-    return [json.dumps(record, indent=2, ensure_ascii=False, sort_keys=True).splitlines(True) for record in records]
+    return [lf_lines(json.dumps(json.loads(record), indent=2, ensure_ascii=False, sort_keys=True) + "\n")
+            for record in records]
 
 
 def differences(before, after, cells):
@@ -129,7 +165,9 @@ def differences(before, after, cells):
     return result
 
 
-def report(base, head, counts, total, examples, before, after, mismatch):
+def report(base, head, counts, total, examples, before, after, mismatch, *, legacy=False):
+    if legacy:
+        after = legacy_projection(after)
     lines = [
         "## Office Reach", "", f"Compared `{base}` → `{head}`.",
         f"Both sides completed {START}–{START + YEARS - 1}, including Matins and Prime with and without the Martyrology.",
@@ -137,6 +175,10 @@ def report(base, head, counts, total, examples, before, after, mismatch):
         f"Fuzzy commemorations — {sum(after.values())} sightings, {sum((after - before).values())} added, "
         f"{sum((before - after).values())} removed.",
     ]
+    if legacy:
+        lines += ["The base recorded only the displayed feast, rule and dropped ID on each surface. "
+                  "The counts compare those fields. See `candidate-commemorations.tsv` for the full matches "
+                  "checked against the reviewed inventory."]
     if mismatch:
         lines += ["", "**The commemoration inventory changed. Review the diff in the job log and artifact.**"]
     if counts:
@@ -198,6 +240,8 @@ def build_base(base, tree, target):
             raise ValueError("Base has no Reach producer or legacy parity snapshot")
         for name in ("main.rs", "dump.rs", "reach.rs"):
             shutil.copyfile(ROOT / "apps/cli/src" / name, cli / name)
+        (cli / "reach").mkdir(exist_ok=True)
+        shutil.copyfile(ROOT / "scripts/reach_legacy.rs", cli / "reach/merges.rs")
     subprocess.run(["cargo", "build", "--locked", "--release", "-p", "office-cli", "--target-dir", target],
                    cwd=tree, check=True)
     return [target / "release/office", "reach", "-data", tree / "data"]
@@ -228,11 +272,14 @@ def run(args, tree):
     out.mkdir(parents=True, exist_ok=True)
     old, new = Counter(), Counter()
     with streams[0].open() as a, streams[1].open() as b, (out / "changes.tsv").open("w") as index:
-        counts, total, cells = compare(records(a, old), records(b, new), index)
-    mismatch = merge_report(out, old, new)
+        # Only the base can use the older evidence format. The hash grid is identical.
+        legacy = a.readline().startswith("office-reach/2\t")
+        a.seek(0)
+        counts, total, cells = compare(records(a, old, legacy=legacy), records(b, new), index)
+    mismatch = merge_report(out, old, new, legacy=legacy)
     examples = differences(before, after, cells)
     (out / "examples.diff").write_text("".join(examples.values()))
-    summary = report(base, head if args.ci else "working tree", counts, total, examples, old, new, mismatch)
+    summary = report(base, head if args.ci else "working tree", counts, total, examples, old, new, mismatch, legacy=legacy)
     (out / "summary.md").write_text(summary)
     if args.ci:
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
