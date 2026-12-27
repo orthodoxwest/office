@@ -19,6 +19,8 @@ const GROUP_OFFICE: &str = "office";
 const GROUP_HOURS: &str = "hours";
 const GROUPS: [&str; 4] = [GROUP_CORPUS, GROUP_CALENDAR, GROUP_OFFICE, GROUP_HOURS];
 pub(super) use office::HOUR_NAMES;
+// An extra selection for Reach only. Keep the public dump format and defaults stable.
+pub(super) const PRIME_MARTYROLOGY: &str = "prime-martyrology";
 pub(super) const PRAYER_FORMS: [&str; 3] = liturgy::PrayerForm::NAMES;
 
 const USAGE: &str = "usage: office dump -start YEAR [-years N] [-hours LIST] [-forms LIST] [-groups LIST] [-digest]
@@ -232,9 +234,12 @@ pub(crate) fn generate_year(
             for hour_name in &sel.hours {
                 for form in &sel.forms {
                     let form = PrayerForm::parse(form)?;
-                    let h = engine
-                        .compose_hour(hour_name, &day, &moveable, form)
-                        .map_err(|e| format!("composing {hour_name} {} for {}: {e}", form.as_str(), day.date))?;
+                    let h = if hour_name == PRIME_MARTYROLOGY {
+                        engine.compose_hour_with_options("prime", &day, &moveable, &office::ComposeOptions { form, martyrology: true })
+                    } else {
+                        engine.compose_hour(hour_name, &day, &moveable, form)
+                    }
+                    .map_err(|e| format!("composing {hour_name} {} for {}: {e}", form.as_str(), day.date))?;
                     if h.form != form || h.date != day.date {
                         return Err(format!(
                             "{} {hour_name} {}: composer returned {} {}",
@@ -309,7 +314,7 @@ fn decisions(list: &[Decision]) -> Value {
 
 /// One composed hour, for reading and diffing. The parity digest hashes the
 /// same fields straight from `OfficeHour` (see `parity::hash_hour`).
-fn hour_record(hour_name: &str, h: &OfficeHour) -> Value {
+pub(crate) fn hour_record(hour_name: &str, h: &OfficeHour) -> Value {
     let sections: Vec<Value> = h
         .sections
         .iter()
@@ -495,6 +500,10 @@ fn check(v: &Value, path: &mut Vec<String>) -> Result<(), String> {
         }),
         Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => Ok(()),
     }
+}
+
+pub(crate) fn check_record(v: &Value) -> Result<(), String> {
+    check(v, &mut Vec::new()).map_err(|e| format!("{}: {e}", describe_record(v)))
 }
 
 /// The canonical compact encoding (RFC 8785 for this value domain).

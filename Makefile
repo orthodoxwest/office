@@ -1,4 +1,4 @@
-.PHONY: help neuma-web build test test-ux test-visual parity lint lint-js lint-texts fmt fmt-check check serve ordo validate audit scaffold-propers project-status verify-psalms review-provenance pages tex pdf golden rust-check clean sweep-targets mutate mutate-diff test-coverage android android-bundle android-screenshots ios deploy
+.PHONY: help neuma-web build test test-ux test-visual parity reach lint lint-js lint-texts fmt fmt-check check serve ordo validate audit scaffold-propers project-status verify-psalms review-provenance pages tex pdf golden rust-check clean sweep-targets mutate mutate-diff test-coverage android android-bundle android-screenshots ios deploy
 
 .DEFAULT_GOAL := help
 
@@ -124,6 +124,10 @@ rust-check: ## Rust workspace: fmt, clippy, and tests
 	cargo fmt --check
 	cargo clippy --workspace --all-targets --locked -- -D warnings
 	cargo test --workspace --locked
+
+BASE ?= origin/master
+reach: build ## Compare composition with BASE (default origin/master) or inspect SHOW=DATE/HOUR/FORM
+	python3 scripts/reach.py --base "$(BASE)" $(if $(SHOW),--show "$(SHOW)")
 
 parity: build ## Check every snapshot, including the 2026–2053 digest
 	python3 scripts/golden.py --check
