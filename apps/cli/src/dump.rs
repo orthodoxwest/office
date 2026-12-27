@@ -18,17 +18,12 @@ const GROUP_CALENDAR: &str = "calendar";
 const GROUP_OFFICE: &str = "office";
 const GROUP_HOURS: &str = "hours";
 const GROUPS: [&str; 4] = [GROUP_CORPUS, GROUP_CALENDAR, GROUP_OFFICE, GROUP_HOURS];
-pub(super) use office::HOUR_NAMES;
 // An extra selection for Reach only. Keep the public dump format and defaults stable.
 pub(super) const PRIME_MARTYROLOGY: &str = "prime-martyrology";
 pub(super) const PRAYER_FORMS: [&str; 3] = liturgy::PrayerForm::NAMES;
 
-const USAGE: &str = "usage: office dump -start YEAR [-years N] [-hours LIST] [-forms LIST] [-groups LIST] [-digest]
-       office dump -dates YYYY-MM-DD,... [-hours LIST] [-forms LIST] [-groups LIST] [-digest]
-
--digest prints the parity snapshot of the selection instead: per-year hashes of the calendar,
-office and hours groups, computed in memory one civil year per worker. The corpus group is not
-digested; texts reach the snapshot through the hours they change.";
+const USAGE: &str = "usage: office dump -start YEAR [-years N] [-hours LIST] [-forms LIST] [-groups LIST]
+       office dump -dates YYYY-MM-DD,... [-hours LIST] [-forms LIST] [-groups LIST]";
 
 /// A slice of the record stream: whole civil years or individual dates.
 #[derive(Clone, Debug, Default)]
@@ -64,17 +59,17 @@ impl Selection {
         } else if self.start_year < 1 || self.years < 1 {
             return Err("select dates or a year window (start year and at least one year)".to_string());
         }
-        self.hours = canonical_subset("hour", &self.hours, &HOUR_NAMES)?;
+        self.hours = canonical_subset("hour", &self.hours, &office::HOUR_NAMES)?;
         self.groups = canonical_subset("record group", &self.groups, &GROUPS)?;
         self.forms = canonical_subset("prayer form", &self.forms, &PRAYER_FORMS)?;
         Ok(self)
     }
 
-    pub(crate) fn has(&self, group: &str) -> bool {
+    fn has(&self, group: &str) -> bool {
         self.groups.iter().any(|g| g == group)
     }
 
-    pub(crate) fn meta(&self) -> Value {
+    fn meta(&self) -> Value {
         let (start, years, dates) = if self.dates.is_empty() {
             (json!(self.start_year), json!(self.years), Value::Null)
         } else {
@@ -91,7 +86,7 @@ impl Selection {
     }
 
     /// Civil years with the dates to emit (`None` = every day).
-    pub(crate) fn plan(&self) -> Vec<(i32, Option<Vec<Date>>)> {
+    fn plan(&self) -> Vec<(i32, Option<Vec<Date>>)> {
         if self.dates.is_empty() {
             return (self.start_year..self.start_year + self.years).map(|y| (y, None)).collect();
         }
@@ -107,8 +102,7 @@ impl Selection {
 }
 
 pub fn cmd_dump(data: &FsData, args: &[String], out: &mut dyn Write) -> Result<(), String> {
-    let flags = Flags::parse_with_bools(args, &["start", "years", "dates", "hours", "forms", "groups"], &["digest"])
-        .map_err(|e| format!("{e}\n{USAGE}"))?;
+    let flags = Flags::parse(args, &["start", "years", "dates", "hours", "forms", "groups"]).map_err(|e| format!("{e}\n{USAGE}"))?;
     if !flags.rest.is_empty() {
         return Err(USAGE.to_string());
     }
@@ -139,10 +133,6 @@ pub fn cmd_dump(data: &FsData, args: &[String], out: &mut dyn Write) -> Result<(
         None
     };
     let data = CalendarData::load(data)?;
-    if flags.bool("digest") {
-        let snapshot = crate::parity::digest_selection(&sel, &data, engine.as_ref())?;
-        return crate::parity::write_snapshot(&snapshot, out);
-    }
     generate(&sel, &data, engine.as_ref(), &mut |record| {
         let line = marshal(&record).map_err(|e| format!("{}: {e}", describe_record(&record)))?;
         out.write_all(line.as_bytes()).and_then(|()| out.write_all(b"\n")).map_err(|e| e.to_string())
@@ -184,7 +174,7 @@ pub fn generate(
     Ok(())
 }
 
-/// A record of one year: composed hours stay borrowed so the parity digest can
+/// A record of one year: composed hours stay borrowed so Reach can
 /// hash them without building their dump encoding.
 pub(crate) enum Record<'a> {
     Value(Value),
@@ -312,8 +302,8 @@ fn decisions(list: &[Decision]) -> Value {
     Value::Array(list.iter().map(|d| json!({"rule": s(&d.rule), "outcome": s(&d.outcome), "detail": opt(&d.detail)})).collect())
 }
 
-/// One composed hour, for reading and diffing. The parity digest hashes the
-/// same fields straight from `OfficeHour` (see `parity::hash_hour`).
+/// One composed hour, for reading and diffing. Reach hashes the
+/// same fields straight from `OfficeHour` (see `reach::hash_hour`).
 pub(crate) fn hour_record(hour_name: &str, h: &OfficeHour) -> Value {
     let sections: Vec<Value> = h
         .sections

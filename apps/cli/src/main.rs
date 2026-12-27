@@ -8,7 +8,6 @@ mod checks;
 mod commands;
 mod dump;
 mod edit;
-mod parity;
 mod reach;
 mod review;
 

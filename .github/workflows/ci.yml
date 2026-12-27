@@ -439,14 +439,13 @@ jobs:
             const body =
               '## Golden file mismatch detected\n\n' +
               'Generated output doesn\'t match the checked-in golden files. ' +
-              'This usually means a data or logic edit changed a rendered hour, the ordo, the audit report, or the parity snapshot.' +
+              'This usually means a data or logic edit changed a rendered hour, the ordo or the audit report.' +
               diffSection + '\n\n' +
               '**If this change is intentional** — add the `update-golden` label to this PR. ' +
               'GitHub Actions will merge the base branch, regenerate the golden files and push the result automatically.\n\n' +
               '**If this is unexpected** — review the diff above and check the CI logs before adding the label.\n\n' +
               '_The same label also unblocks this PR when merge conflicts are confined to the ' +
-              'generated golden files — those hold whole-year digests, so the correct ' +
-              'merged value has to be recomputed rather than picked from either side._\n\n' +
+              'generated golden files. It preserves the deletion of the old parity snapshot._\n\n' +
               marker;
 
             const { data: comments } = await github.rest.issues.listComments({

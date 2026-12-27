@@ -16,8 +16,6 @@ ROOT = Path(__file__).resolve().parent.parent
 GOLDEN = ROOT / "tests/fixtures/golden"
 # A private CARGO_TARGET_DIR (relative to the checkout, as cargo reads it here) holds the binary.
 OFFICE = ROOT / os.environ.get("CARGO_TARGET_DIR", "target") / "release/office"
-PARITY_START_YEAR = 2026
-PARITY_YEARS = 28
 
 
 def render(path):
@@ -28,8 +26,6 @@ def render(path):
         args = ["ordo", match[1]]
     elif name == "audit-report.txt":
         args = ["audit", "-year", "2026"]
-    elif name == "parity-snapshot.json":
-        args = ["dump", "-start", str(PARITY_START_YEAR), "-years", str(PARITY_YEARS), "-digest"]
     else:
         raise ValueError(f"unrecognized golden: {name}")
     output = subprocess.check_output([str(OFFICE), *args], cwd=ROOT)
@@ -46,15 +42,13 @@ def render(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="compare without modifying files")
-    parser.add_argument("--quick", action="store_true", help="omit the full 28-year digest")
+    parser.add_argument("--quick", action="store_true", help="compatibility option, the full sweep now runs via make reach")
     args = parser.parse_args()
     paths = sorted(GOLDEN.iterdir())
     if len(paths) < 100:
         raise RuntimeError("missing golden fixtures")
     mismatches = []
     for path in paths:
-        if args.quick and path.name == "parity-snapshot.json":
-            continue
         result = render(path)
         if args.check:
             expected = path.read_bytes()

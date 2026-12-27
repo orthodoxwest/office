@@ -129,10 +129,11 @@ BASE ?= origin/master
 reach: build ## Compare composition with BASE (default origin/master) or inspect SHOW=DATE/HOUR/FORM
 	python3 scripts/reach.py --base "$(BASE)" $(if $(SHOW),--show "$(SHOW)")
 
-parity: build ## Check every snapshot, including the 2026–2053 digest
+parity: build ## Check every golden and run the 2026–2053 composition sweep
 	python3 scripts/golden.py --check
+	python3 scripts/reach.py --base "$(BASE)"
 
-golden: build ## Regenerate rendered-office and parity golden files
+golden: build ## Regenerate rendered hours, ordos and the audit inventory
 	python3 scripts/golden.py
 
 neuma-web: ## Rebuild static/neuma.mjs and static/neuma.wasm at the pinned rev

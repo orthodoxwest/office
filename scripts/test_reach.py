@@ -4,7 +4,9 @@ from collections import Counter
 from datetime import date, timedelta
 import io
 from pathlib import Path
+import subprocess
 import tempfile
+import textwrap
 import unittest
 from unittest.mock import patch
 
@@ -123,6 +125,18 @@ class ComparisonBase(unittest.TestCase):
         for sha, parents in (("wrong", ["queued", "h"]), ("m", ["master"])):
             with self.assertRaises(ValueError):
                 reach.ci_base("merge_group", event, sha, parents)
+
+    def test_required_ci_cannot_skip_a_comparison(self):
+        ci = (reach.ROOT / ".github/workflows/ci.yml").read_text().split("\n  ci:\n", 1)[1]
+        self.assertIn("reach", ci.split("needs: [", 1)[1].split("]", 1)[0].split(", "))
+        self.assertIn("REACH: ${{ needs.reach.result }}", ci)
+        script = textwrap.dedent(ci.split("run: |\n", 1)[1].split("\n\n", 1)[0])
+        env = dict.fromkeys(("CHANGES", "FAST", "BUILD", "RUST", "GOLDEN", "UX", "CONTAINER"), "success")
+        env.update(RUN_UX="true", RUN_CONTAINER="true")
+        for state in ("success", "skipped", "failure", "cancelled", ""):
+            with self.subTest(state=state):
+                result = subprocess.run(["bash", "-ec", script], env=dict(env, REACH=state), capture_output=True)
+                self.assertEqual(result.returncode == 0, state == "success")
 
     def test_dispatch_respects_pinned_base(self):
         event = {"inputs": {"base_sha": "a" * 40}}
