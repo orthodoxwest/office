@@ -18,5 +18,8 @@ Feast 'style-the' name "Dedication of The Basilica of St S" capitalizes "The" wi
 Feast 'bad-rule' has unrecognized DateRule: "whitsun+1" (expected easter±N, epiphany-sunday-N, advent-sunday-N, pentecost-sunday-N, advent-ember-DAY, september-ember-DAY, holy-name, or last-sunday-october)
 Feast 'bad-advent' has unrecognized DateRule: "advent-sunday-5" (expected easter±N, epiphany-sunday-N, advent-sunday-N, pentecost-sunday-N, advent-ember-DAY, september-ember-DAY, holy-name, or last-sunday-october)
 Feast 'bad-epiphany' has unrecognized DateRule: "epiphany-sunday-0" (expected easter±N, epiphany-sunday-N, advent-sunday-N, pentecost-sunday-N, advent-ember-DAY, september-ember-DAY, holy-name, or last-sunday-october)
-Feast 'group-title' would fill "N." in its Common's collect with its title "The Forty Holy Martyrs"; give it a ProperName or a proper collect (#607)
-Feast 'octave-title' would fill "N." in its Common's collect with its title "The Octave of Ss Peter & Paul"; give it a ProperName or a proper collect (#607)
+Feast 'group-title' needs ProperName for "N." in its collect (qualified or group name "The Forty Holy Martyrs")
+Feast 'octave-title' needs ProperName for "N." in its collect (qualified or group name "The Octave of Ss Peter & Paul")
+Feast 'qualified' needs ProperName for "N." in its collect (qualified or group name "Hyginus of Rome")
+Feast 'redirected' needs ProperName for "N." in its collect (qualified or group name "John Climacus")
+== texts

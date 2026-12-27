@@ -160,3 +160,74 @@ fn sunday_superseding_feast_first_vespers_keeps_own_texts_not_seasonal_sunday() 
     assert_eq!(resolve(&easter3, "vespers", "hymn", t).1, "seasonal/easter/hymn-first-vespers");
     assert_eq!(resolve(&easter3, "vespers", "versicle", t).1, "seasonal/easter/versicle-first-vespers");
 }
+
+#[test]
+fn given_names_drop_ranks_places_epithets_and_ordinals_but_keep_groups() {
+    use crate::proper::derive_proper_name_from_title as derive;
+    for (title, name) in [
+        ("St Apollinaris of Ravenna, Bishop & Martyr", "Apollinaris"),
+        ("Vigil of St. Gregory the Wonder-worker", "Gregory"),
+        ("St John before the Latin Gate", "John"),
+        ("Commemoration of St Marcellus I of Rome, Bishop & Martyr", "Marcellus"),
+        ("St Gregory  II, Bishop & Confessor", "Gregory"),
+        ("The Second Feast of St Agnes, Virgin Martyr", "Agnes"),
+        ("St Helen, Empress", "Helen"),
+        ("Ss Peter & Paul, Apostles", "Peter & Paul"),
+        ("Saints John of Rome and Paul, Martyrs", "John of Rome and Paul"),
+        ("The Forty Holy Martyrs", "The Forty Holy Martyrs"),
+    ] {
+        assert_eq!(derive(title), name, "{title}");
+    }
+    for numeral in ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XVI", "XXIII"] {
+        assert_eq!(derive(&format!("St Boniface {numeral}, Bishop & Confessor")), "Boniface");
+    }
+}
+
+#[test]
+fn principal_collect_uses_the_same_fallback_and_explicit_override() {
+    let t = texts(&[("commons/martyr/collect", "Blessed N., thy Martyr.")]);
+    let mut f = feast("test", Some(Category::Martyr));
+    f.name = "St John of Rome, Martyr".into();
+    for (name, expected) in [(None, "Blessed John, thy Martyr."), (Some("John Paul"), "Blessed John Paul, thy Martyr.")] {
+        f.proper_name = name.map(str::to_owned);
+        let d = celebrating(date(2026, 9, 1), Season::Pentecost, f.clone());
+        assert_eq!(crate::proper::resolve_proper_collect_text(&d, "lauds", &t).0, expected);
+    }
+}
+
+#[test]
+fn feast_collects_use_liturgical_names_and_keep_authored_wording() {
+    use crate::commemoration::lookup_commemoration;
+    use crate::testutil::{TestData, live_texts};
+    let t = live_texts();
+    let feasts = calendar::loader::load_feasts(&TestData("../../data".into())).unwrap();
+    for (id, phrase) in [
+        ("comm-01-11-st-hyginus-of-rome-bishop-and-martyr", "blessed Hyginus,"),
+        ("comm-05-08-st-boniface-iv-bishop-and-confessor", "blessed Boniface,"),
+        ("comm-11-17-st-gregory-the-wonder-worker-bishop-and-confessor", "blessed Gregory,"),
+        ("comm-11-14-st-gregory-palamas-bishop-and-confessor", "blessed Gregory,"),
+        ("comm-03-30-st-john-climacus-abbot", "blessed John thine Abbot"),
+        ("comm-extra-07-16-ss-nicholas-and-habib-khasha-martyrs", "Martyrs Nicholas and Habib:"),
+        ("comm-extra-09-20-st-eustace-and-companions-martyrs", "Martyrs Eustace and his Companions:"),
+        ("comm-02-04-the-new-martyrs-of-russia", "Martyrs of Russia:"),
+        ("st-perpetua-felicitas", "Perpetua and Felicitas,"),
+        ("st-john-chrysostom", "blessed John Chrysostom,"),
+        ("st-mary-magdalene", "blessed Mary Magdalene:"),
+    ] {
+        let f = feasts.iter().find(|f| f.id == id).unwrap();
+        let (text, _) = lookup_commemoration(f, Season::Pentecost, "lauds", "commemoration-collect", t);
+        assert!(text.contains(phrase), "{id}: {text}");
+    }
+    for f in feasts {
+        for season in [Season::Pentecost, Season::Easter] {
+            for hour in ["lauds", "vespers"] {
+                let (text, key) = lookup_commemoration(&f, season, hour, "commemoration-collect", t);
+                assert!(!text.contains("N."), "{}: {text}", f.id);
+                if t.get(&key).contains("N.") {
+                    let name = crate::proper::feast_proper_name(&f);
+                    assert!(name.split_whitespace().count() == 1 || name.contains(" and ") || name == "of Russia", "{}: {name}", f.id);
+                }
+            }
+        }
+    }
+}

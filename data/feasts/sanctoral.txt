@@ -131,6 +131,7 @@ Name = St Joseph, Spouse of the Blessed Virgin Mary
 Rank = double-2nd-class
 Color = white
 Category = confessor
+ProperName = Joseph
 Month = 3
 Day = 19
 
@@ -139,6 +140,7 @@ Name = Solemnity of St Joseph, Spouse of the Blessed Virgin Mary
 Rank = double-1st-class
 Color = white
 Category = confessor
+ProperName = Joseph
 DateRule = easter+17
 Source = 2026 archdiocesan ordo
 Notes = Wednesday after the II Sunday after Easter; proper office (TODO: propers)
@@ -549,6 +551,7 @@ Name = St Clement I, Bishop & Martyr
 Rank = double
 Color = red
 Category = bishop-martyr
+ProperName = Clement
 Month = 11
 Day = 23
 
