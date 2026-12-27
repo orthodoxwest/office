@@ -49,6 +49,61 @@ pub fn typeset(s: &str) -> String {
     b
 }
 
+/// Articles that read with the word after them, so a heading or a name never leaves one at a
+/// line's end ("Final Antiphon of / the Blessed Virgin Mary"). Standalone uppercase "A" in a
+/// mixed-case title ("St A & St B") is not an article, so "a" binds only in lower case (or in
+/// an all-caps heading).
+const ARTICLES: [&str; 2] = ["the", "an"];
+
+/// Saint title abbreviations that may carry a period ("St", "St.", "Ss", "Ss.").
+const SAINT_ABBREVS: [&str; 2] = ["st", "ss"];
+
+const MONTHS: [&str; 12] =
+    ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+/// A heading's or a name's breaks, for display: the space after each article, saint title
+/// abbreviation, or month before its day becomes a no-break space, so a balanced wrap breaks
+/// before the short word rather than after it, except a name's first word. Only two words are
+/// ever held together: a bound word that another bound word leads into ("the St Raphael") lets
+/// go of the one before it, so no chain of three grows too wide for a narrow column at a large
+/// text size. "Of" is never bound: a lone "of" at a line's end reads well enough. Every front
+/// sets names and headings through it; prayer text, which keeps its own breaks, never does.
+pub fn keep_together(s: &str) -> String {
+    if !s.contains(' ') {
+        return s.to_string();
+    }
+    let words: Vec<&str> = s.split(' ').collect();
+    let is = |w: &str, set: &[&str]| set.iter().any(|b| w.eq_ignore_ascii_case(b));
+    let all_caps = s.chars().any(is_letter) && s.chars().filter(|&c| is_letter(c)).all(char::is_uppercase);
+    let mut bound: Vec<bool> = words
+        .windows(2)
+        .enumerate()
+        .map(|(i, pair)| {
+            let (word, next) = (pair[0], pair[1]);
+            let lead = word.trim_start_matches(['(', '“', '‘', '"', '\'']);
+            let abbrev = lead.trim_end_matches('.');
+            let binds_word = is(lead, &ARTICLES) || lead == "a" || (all_caps && lead == "A") || is(abbrev, &SAINT_ABBREVS);
+            // A name's first word ("The", "St") ends a line alone only where the next word
+            // cannot share its line: there, binding the two would only push them past a narrow
+            // column ("St Benedict, Abbot" at a phone's largest text).
+            !next.is_empty() && ((i > 0 && binds_word) || (MONTHS.contains(&lead) && next.starts_with(|c: char| c.is_ascii_digit())))
+        })
+        .collect();
+    for i in 1..bound.len() {
+        if bound[i] && bound[i - 1] {
+            bound[i - 1] = false;
+        }
+    }
+    let mut out = String::with_capacity(s.len() + 8);
+    for (i, word) in words.iter().enumerate() {
+        out.push_str(word);
+        if let Some(&b) = bound.get(i) {
+            out.push(if b { '\u{a0}' } else { ' ' });
+        }
+    }
+    out
+}
+
 fn starts_elision(rest: &str) -> bool {
     let end = rest.find(|c: char| !is_letter(c)).unwrap_or(rest.len());
     ELIDED_WORDS.contains(&rest[..end].to_lowercase().as_str())
@@ -122,4 +177,40 @@ pub fn soften_drop_cap_opening(s: &str) -> String {
         rest = &rest[end..];
     }
     if changed { out } else { s.to_string() }
+}
+
+#[cfg(test)]
+mod keep_together_tests {
+    use super::*;
+
+    #[test]
+    fn names_and_headings_keep_their_short_words_with_what_follows() {
+        let nb = |s: &str| s.replace('_', "\u{a0}");
+        assert_eq!(keep_together("Final Antiphon of the Blessed Virgin Mary"), nb("Final Antiphon of the_Blessed Virgin Mary"));
+        assert_eq!(keep_together("Translation of St Raphael of Brooklyn"), nb("Translation of St_Raphael of Brooklyn"));
+        // Never three words in one piece: a chain lets go of its first link.
+        assert_eq!(keep_together("Friday of the Preparation"), nb("Friday of the_Preparation"));
+        assert_eq!(keep_together("Feast of the St Raphael Icon"), nb("Feast of the St_Raphael Icon"));
+        assert_eq!(keep_together("Sunday within the Octave of Corpus Christi"), nb("Sunday within the_Octave of Corpus Christi"));
+        assert_eq!(keep_together("Everyone keeps it on March 21."), nb("Everyone keeps it on March_21."));
+        assert_eq!(keep_together("THE SONG OF THE BLESSED VIRGIN MARY"), nb("THE SONG OF THE_BLESSED VIRGIN MARY"));
+        // A name's first word is left free, where binding it buys nothing.
+        assert_eq!(keep_together("The Transfiguration of Our Lord"), "The Transfiguration of Our Lord");
+        assert_eq!(keep_together("St Benedict, Abbot"), "St Benedict, Abbot");
+        assert_eq!(keep_together("December 25, 2026"), nb("December_25, 2026"));
+        // A word that only begins like one is left alone, and so is the last word.
+        assert_eq!(keep_together("Theophany Stephen of"), "Theophany Stephen of");
+        assert_eq!(keep_together("Lauds"), "Lauds");
+        assert_eq!(keep_together("Commemoration of All the Faithful Departed"), nb("Commemoration of All the_Faithful Departed"));
+        // Standalone uppercase "A" in mixed-case titles is not an indefinite article; lowercase "a"
+        // and all-caps headings bind. Periods attach only to saint abbreviations, never articles or months.
+        assert_eq!(keep_together("St A & St B"), nb("St A & St_B"));
+        assert_eq!(keep_together("Office of a Confessor"), nb("Office of a_Confessor"));
+        assert_eq!(keep_together("THE FEAST OF A MARTYR"), nb("THE FEAST OF A_MARTYR"));
+        assert_eq!(keep_together("Translation of St. Raphael"), nb("Translation of St._Raphael"));
+        assert_eq!(keep_together("Translation of Ss. Peter & Paul"), nb("Translation of Ss._Peter & Paul"));
+        assert_eq!(keep_together("End of the. Next"), "End of the. Next");
+        assert_eq!(keep_together("End of a. Next"), "End of a. Next");
+        assert_eq!(keep_together("Kept in May. 21 days later"), "Kept in May. 21 days later");
+    }
 }

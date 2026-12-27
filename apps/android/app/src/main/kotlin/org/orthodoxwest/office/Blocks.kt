@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.runtime.setValue
@@ -97,6 +98,13 @@ private fun Modifier.sigilColumn(hang: Dp): Modifier = layout { measurable, cons
 /** Latin within a small-caps label is set in lower case italic, as the web's `.psalm-incipit`. */
 private const val NO_SMALL_CAPS = "'smcp' 0, 'c2sc' 0, lnum"
 
+/**
+ * A page's own leading for its blocks' prose, as a multiple of the type's size; null keeps the
+ * hour's. A hymn's and a psalm's lines keep theirs (the feast page's `.feast-text`, iOS's
+ * `BlockSet.leading`).
+ */
+val LocalProseLeading = staticCompositionLocalOf<Float?> { null }
+
 /** The prayer's body line, the unit of the hour's rhythm, at this density and text size. */
 fun Density.bodyLine(): Dp = Type.body.lineHeight.toDp()
 
@@ -141,7 +149,11 @@ fun Block(block: BlockView, modifier: Modifier = Modifier, column: Dp? = null, c
     @Composable
     fun verseText(modifier: Modifier, style: TextStyle) = rubricText(modifier, style)
     val p = LocalPalette.current
-    val text = Type.body.copy(color = p.text)
+    // A page's own leading for prose; a stanza's, a verse's and the Gloria Patri's lines keep theirs.
+    val leading = LocalProseLeading.current
+    fun TextStyle.led(): TextStyle = if (leading == null) this else copy(lineHeight = (fontSize.value * leading).sp)
+    val text = Type.body.copy(color = p.text).led()
+    val rubric = Type.rubric.led()
     val verse = Type.verse.copy(color = p.text)
     when (block.kind) {
         // A source's blank line: its space is the block's own, above it.
@@ -149,7 +161,7 @@ fun Block(block: BlockView, modifier: Modifier = Modifier, column: Dp? = null, c
         // Tituli, as painted in red ochre on the limewash (gilt on the Apse night), clear of the rubrics' red.
         BlockKind.HEADING, BlockKind.COMMEMORATION_HEADING -> Column(m.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             if (cross) PaintedCross(Modifier.padding(bottom = Space.BIND.of(LocalDensity.current.bodyLine())).size(9.92.dp))
-            val style = (if (block.kind == BlockKind.COMMEMORATION_HEADING) Type.commemorationName else Type.heading).copy(color = p.titulus)
+            val style = (if (block.kind == BlockKind.COMMEMORATION_HEADING) Type.commemorationName else Type.heading).led().copy(color = p.titulus)
             if (glossed.isEmpty()) Text(runs(block), Modifier.fillMaxWidth(), style = style)
             else GlossedText(runs(block), block, open, { open = it }, Modifier.fillMaxWidth(), style)
         }
@@ -158,17 +170,17 @@ fun Block(block: BlockView, modifier: Modifier = Modifier, column: Dp? = null, c
             m.fillMaxWidth(),
             text.copy(color = p.muted, fontStyle = FontStyle.Italic, textAlign = TextAlign.Center),
         )
-        BlockKind.CHAPTER_REF, BlockKind.SCRIPTURE_REF -> Text(runs(block), m.fillMaxWidth(), style = Type.reference.copy(color = p.rubric))
-        BlockKind.RUBRIC -> rubricText(m.fillMaxWidth(), Type.rubric.copy(color = p.rubric))
+        BlockKind.CHAPTER_REF, BlockKind.SCRIPTURE_REF -> Text(runs(block), m.fillMaxWidth(), style = Type.reference.led().copy(color = p.rubric))
+        BlockKind.RUBRIC -> rubricText(m.fillMaxWidth(), rubric.copy(color = p.rubric))
         // Under the antiphon's words, past its "Ant." (the antiphon's hanging indent, which scales with text).
         BlockKind.ANTIPHON_NOTE -> rubricText(
             m.fillMaxWidth().padding(start = with(LocalDensity.current) { 21.6.sp.toDp() }),
-            Type.rubric.copy(color = p.rubric),
+            rubric.copy(color = p.rubric),
         )
         // Under an announcement, centred beneath its words.
         BlockKind.ANNOUNCEMENT_NOTE -> rubricText(
             m.fillMaxWidth().padding(horizontal = 4.dp),
-            Type.rubric.copy(color = p.rubric, textAlign = TextAlign.Center),
+            rubric.copy(color = p.rubric, textAlign = TextAlign.Center),
         )
         BlockKind.SPEAKER -> Text(runs(block), m.fillMaxWidth(), style = Type.speaker.copy(color = p.rubric))
         // The invitatory's repeats carry no "Ant.": each opens where "Ant." stands, out from the
@@ -243,7 +255,7 @@ fun Block(block: BlockView, modifier: Modifier = Modifier, column: Dp? = null, c
         // A rubric among the stanzas, centred in the hymn's column.
         BlockKind.HYMN_RUBRIC -> Box(m.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
             val inColumn = if (column != null) Modifier.width(column) else Modifier
-            Text(runs(block), inColumn.fillMaxWidth(), style = Type.rubric.copy(color = p.rubric, textAlign = TextAlign.Center))
+            Text(runs(block), inColumn.fillMaxWidth(), style = rubric.copy(color = p.rubric, textAlign = TextAlign.Center))
         }
         // A prose opening (a chapter, a collect, the Our Father) turns over below its initial at the
         // edge its ℟'s words share, the initial hung in the gutter, as a psalm's first verse does.

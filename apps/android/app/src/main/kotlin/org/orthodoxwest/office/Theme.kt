@@ -12,6 +12,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -256,11 +257,13 @@ object Type {
     // A commemoration's name, in mixed case under its small-caps kicker, as the web's `.commemoration-name`.
     val commemorationName = face(19.2f, 25.92f).copy(letterSpacing = 0.29.sp, textAlign = TextAlign.Center)
     val itemLabel = face(20f, 27f).copy(fontFeatureSettings = "$ALL_SMALL_CAPS, lnum", letterSpacing = 1.4.sp, textAlign = TextAlign.Center)
-    val reference = face(17f, 23.8f).copy(textAlign = TextAlign.Center)
-    val verseNumber = face(15.6f, 25.74f).copy(textAlign = TextAlign.End)
+    // References, verse numbers, the date line and the day's name take old-style figures, as the
+    // web's "Old-style figures" block sets them in running text; controls and day numbers stay lining.
+    val reference = face(17f, 23.8f).copy(textAlign = TextAlign.Center, fontFeatureSettings = "onum")
+    val verseNumber = face(15.6f, 25.74f).copy(textAlign = TextAlign.End, fontFeatureSettings = "onum")
     val speaker = face(17f, 22.1f).copy(fontFeatureSettings = ALL_SMALL_CAPS, letterSpacing = 0.94.sp)
     val hourTitle = face(24.8f, 39.68f).copy(letterSpacing = 1.984.sp, textAlign = TextAlign.Center)
-    val meta = face(14.4f, 20.88f).copy(textAlign = TextAlign.Center)
+    val meta = face(14.4f, 20.88f).copy(textAlign = TextAlign.Center, fontFeatureSettings = "onum")
 
     /** Uppercase working labels: "Change date", "Menu", continuation labels. */
     fun label(size: Float, tracking: Float) = face(size, size * 1.6f).copy(letterSpacing = (size * tracking).sp)
@@ -274,7 +277,9 @@ object Type {
      */
     val smallCapsControl = label(14.4f, 0.08f).copy(fontFeatureSettings = ALL_SMALL_CAPS)
     /** The day's name under an hour's title, in the text's ink (`.hour-meta-feast`). */
-    val dayName = face(17.28f, 22.46f).copy(textAlign = TextAlign.Center, lineBreak = androidx.compose.ui.text.style.LineBreak.Heading)
+    val dayName = face(17.28f, 22.46f).copy(textAlign = TextAlign.Center, fontFeatureSettings = "onum", lineBreak = androidx.compose.ui.text.style.LineBreak.Heading)
+    /** A page's section titulus (About's sections, Reminders' groups and "On this phone"): 0.95rem, 0.14em tracking. */
+    val sectionTitulus = face(15.2f, 19.76f).copy(fontFeatureSettings = ALL_SMALL_CAPS, letterSpacing = (15.2f * 0.14f).sp)
     val small = face(12.48f, 19.97f)
 }
 
@@ -291,14 +296,35 @@ fun OfficeTheme(
     val dark = choice.dark(isSystemInDarkTheme())
     val base = if (dark) Apse else Nave
     val palette = seasoned(base, season)
+    val container = palette.pressedWash.compositeOver(palette.surface)
     val scheme = (if (dark) darkColorScheme() else lightColorScheme()).copy(
         primary = palette.accent,
+        // What stands on the accent (the time dialog's numeral on its handle) is in the ground's
+        // ink, not Material's baseline white or, by night, its purple.
+        onPrimary = palette.bg,
+        primaryContainer = container,
+        onPrimaryContainer = palette.text,
+        secondary = palette.gold,
+        onSecondary = palette.bg,
+        secondaryContainer = container,
+        onSecondaryContainer = palette.text,
         background = palette.bg,
         surface = palette.surface,
+        surfaceVariant = palette.surface,
+        surfaceContainer = palette.surface,
+        surfaceContainerLow = palette.bg,
+        surfaceContainerLowest = palette.bg,
+        surfaceContainerHigh = palette.surface,
+        surfaceContainerHighest = palette.bg,
         onBackground = palette.text,
         onSurface = palette.text,
         onSurfaceVariant = palette.muted,
         outline = palette.border,
+        outlineVariant = palette.border,
+        error = palette.rubric,
+        onError = palette.bg,
+        errorContainer = palette.bg,
+        onErrorContainer = palette.rubric,
     )
     // Text size scales every measure together, as the web scales its root. The system's font scale
     // reaches the type up to twice its default, as on iOS (Theme.swift `Metrics.factor`): past that

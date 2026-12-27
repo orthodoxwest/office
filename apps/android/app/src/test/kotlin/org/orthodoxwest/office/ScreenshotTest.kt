@@ -306,6 +306,25 @@ class ScreenshotTest {
         shoot("reminders-on-apse")
     }
 
+    /** A reminder's time on Material's dial, in the app's type and colours, on the commonest phone width. */
+    @Test
+    @Config(qualifiers = "w360dp-h800dp-xxhdpi")
+    fun timeDialogApse() {
+        show(Page.Reminders, ThemeChoice.APSE)
+        compose.onAllNodesWithText("6:45", substring = true)[0].performClick()
+        compose.waitForIdle()
+        captureScreenRoboImage("build/screenshots/time-dialog-apse.png")
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h800dp-xxhdpi")
+    fun timeDialogNave() {
+        show(Page.Reminders, ThemeChoice.NAVE)
+        compose.onAllNodesWithText("6:45", substring = true)[0].performClick()
+        compose.waitForIdle()
+        captureScreenRoboImage("build/screenshots/time-dialog-nave.png")
+    }
+
     @Test
     @Config(qualifiers = "w390dp-h3200dp-xxhdpi")
     fun aboutNave() { show(Page.About, ThemeChoice.NAVE); shoot("about-nave") }

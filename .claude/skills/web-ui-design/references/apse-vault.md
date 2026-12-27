@@ -78,9 +78,11 @@ crossings came first and read as printed wallpaper.
   (each host's outset `border-image`), but its fade banded (see below).
 - From 1680px an hour also shows the vault in the margins beside the prayer,
   at half strength, running down to meet the ending. Both are fixed layers
-  on one phase: the sides (`.office-hour::after`) and the ending
-  (`.office-hour::before`), which there replaces the scrolling epilogue and
-  footer fields. A field scrolling with the page repainted every strip of a
+  on one phase: the sides (`main::after`) and the ending
+  (`main::before`), which there replaces the scrolling epilogue and
+  footer fields. They are `main`'s, not the hour's: `.office-hour`'s
+  pseudo-elements are a first-class day's frame, and sharing them left the
+  fixed layer 0px wide and the frame gone on those days. A field scrolling with the page repainted every strip of a
   long hour (about ten times the raster time of a full scroll of Lauds), and
   a fixed field meets a scrolling one on the same phase at only one scroll
   position; an earlier version faded the sides out before the epilogue for

@@ -52,6 +52,8 @@ struct HomeScreen: View {
     /// Where the crown's play finds home's parts; kept apart from the view's state, so a scroll
     /// that moves them does not lay home out again.
     @State private var crownFrames = CrownFrames()
+    /// How far the page is scrolled, kept apart from the view's state as `crownFrames` is.
+    @State private var page = HomeScroll()
     @ObservedObject private var crownPlayer = CrownPlayer.shared
 
     var body: some View {
@@ -73,58 +75,70 @@ struct HomeScreen: View {
                 }
                 ScrollViewReader { scroll in
                 ScrollView {
-                    // Home is at least a screen tall, a wide home's colophon at the foot. The
-                    // tiers go by the height home has and the screen's width, in the web's pixels.
-                    let tall = geo.size.height
-                    if let niche {
-                        // Centred between the header and the foot, as the web's wide home: a
-                        // lancet for the screen's orientation at one scale, which the niche's
-                        // metrics carry, so every measure inside it, its type included, is zoomed
-                        // as the web's `zoom` does.
-                        let layout = NicheLayout(width: screen / m.layout, height: tall / m.layout)
-                        let zoomed = m.zoomed(layout.zoom)
-                        let heavy = (!view.penitential.isEmpty && !view.commemorations.isEmpty)
-                            || (!view.isToday && (!view.commemorations.isEmpty || !view.octaveNote.isEmpty || !view.penitential.isEmpty))
-                        // Where the heaviest day does not fit with the colophon (`--niche-fits`),
-                        // the header and niche take the screen and the colophon waits under the
-                        // fold, rather than being cut through by it.
-                        VStack(spacing: 0) {
+                    Group {
+                        // Home is at least a screen tall, a wide home's colophon at the foot. The
+                        // tiers go by the height home has and the screen's width, in the web's pixels.
+                        let tall = geo.size.height
+                        if let niche {
+                            // Centred between the header and the foot, as the web's wide home: a
+                            // lancet for the screen's orientation at one scale, which the niche's
+                            // metrics carry, so every measure inside it, its type included, is zoomed
+                            // as the web's `zoom` does.
+                            let layout = NicheLayout(width: screen / m.layout, height: tall / m.layout)
+                            let zoomed = m.zoomed(layout.zoom)
+                            let heavy = (!view.penitential.isEmpty && !view.commemorations.isEmpty)
+                                || (!view.isToday && (!view.commemorations.isEmpty || !view.octaveNote.isEmpty || !view.penitential.isEmpty))
+                            // Where the heaviest day does not fit with the colophon (`--niche-fits`),
+                            // the header and niche take the screen and the colophon waits under the
+                            // fold, rather than being cut through by it.
                             VStack(spacing: 0) {
-                                SiteHeader(twilight: run)
-                                Spacer(minLength: 0)
-                                Frontispiece(view: view, date: date, tier: HomeTier(screen: screen / m.layout, tall: tall / m.layout, card: layout.card, dyn: m.type / m.layout, wide: layout, heavy: heavy), niche: niche, frames: crownFrames, rose: rose, settled: settled)
-                                    .background(GeometryReader { card in
-                                        Color.clear.preference(key: NicheFrameKey.self, value: card.frame(in: .global))
-                                    })
-                                    .frame(maxWidth: zoomed.px(layout.card))
-                                    .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: {
-                                        ScreenshotGeometry.note("home.card", "\($0) of \(zoomed.px(layout.card)) at zoom \(layout.zoom) in \(geo.size)")
-                                    }
-                                    .environment(\.metrics, zoomed)
-                                    .padding(.horizontal, 24)
-                                    // The header's last 20pt are clear wall for the top of
-                                    // the reveal. They stay outside the niche's zoom.
-                                    .padding(.top, m.px(20) + zoomed.px(layout.air))
-                                Spacer(minLength: 0)
+                                VStack(spacing: 0) {
+                                    SiteHeader(twilight: run).id(homeTop)
+                                    Spacer(minLength: 0)
+                                    Frontispiece(view: view, date: date, tier: HomeTier(screen: screen / m.layout, tall: tall / m.layout, card: layout.card, dyn: m.type / m.layout, wide: layout, heavy: heavy), niche: niche, frames: crownFrames, page: page, rose: rose, settled: settled)
+                                        .background(GeometryReader { card in
+                                            Color.clear.preference(key: NicheFrameKey.self, value: card.frame(in: .global))
+                                        })
+                                        .frame(maxWidth: zoomed.px(layout.card))
+                                        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: {
+                                            ScreenshotGeometry.note("home.card", "\($0) of \(zoomed.px(layout.card)) at zoom \(layout.zoom) in \(geo.size)")
+                                        }
+                                        .environment(\.metrics, zoomed)
+                                        .padding(.horizontal, 24)
+                                        // The header's last 20pt are clear wall for the top of
+                                        // the reveal. They stay outside the niche's zoom.
+                                        .padding(.top, m.px(20) + zoomed.px(layout.air))
+                                    Spacer(minLength: 0)
+                                }
+                                .frame(minHeight: layout.fits ? nil : tall)
+                                Footer(reserve: true, twilight: run.map { ($0, Palette.apse.settled(settled).bg) })
                             }
-                            .frame(minHeight: layout.fits ? nil : tall)
-                            Footer(reserve: true, twilight: run.map { ($0, Palette.apse.settled(settled).bg) })
-                        }
-                        .frame(minHeight: tall)
-                    } else {
-                        // Leave clear wall beyond the moulding at both ends. Whatever height
-                        // home has beyond its own goes to the panel above the band.
-                        let card = HomeTier.phoneCardWidth(screen: screen / m.layout, height: tall / m.layout)
-                        PhoneHome(height: tall, foot: m.px(HomeTier.phoneFoot)) {
-                            SiteHeader(twilight: run)
-                            Frontispiece(view: view, date: date, tier: HomeTier(screen: screen / m.layout, tall: tall / m.layout, card: card, dyn: m.type / m.layout), niche: nil, frames: crownFrames, rose: rose, settled: settled)
-                                .frame(width: m.px(card))
-                                .frame(maxWidth: .infinity)
-                                .padding(.top, m.px(22))
+                            .frame(minHeight: tall)
+                        } else {
+                            // Leave clear wall beyond the moulding at both ends. Whatever height
+                            // home has beyond its own goes to the panel above the band.
+                            let card = HomeTier.phoneCardWidth(screen: screen / m.layout, height: tall / m.layout)
+                            let crowded = view.commemorations.count > 1
+                                || (!view.penitential.isEmpty && !view.commemorations.isEmpty)
+                                || (!view.isToday && (!view.commemorations.isEmpty || !view.penitential.isEmpty))
+                            PhoneHome(height: tall, foot: m.px(HomeTier.phoneFoot)) {
+                                SiteHeader(twilight: run).id(homeTop)
+                                Frontispiece(view: view, date: date, tier: HomeTier(screen: screen / m.layout, tall: tall / m.layout, card: card, dyn: m.type / m.layout, crowded: crowded), niche: nil, frames: crownFrames, page: page, rose: rose, settled: settled)
+                                    .frame(width: m.px(card))
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.top, m.px(22))
+                            }
                         }
                     }
+                    .background(alignment: .top) {
+                        Color.clear.frame(height: 0)
+                            .onGeometryChange(for: CGFloat.self) { -$0.frame(in: .named(homeScrollSpace)).minY } action: { page.y = $0 }
+                    }
                 }
+                .coordinateSpace(.named(homeScrollSpace))
+                .onReaderScroll { page.readerDragged() }
                 .revealing(scroll)
+                .onAppear { page.toTop = { scroll.scrollTo(homeTop, anchor: .top) } }
                 }
                 // Paint from the card's measured position in this layout pass. The light
                 // starts at the niche and follows it without relaying out the whole page.
@@ -180,6 +194,55 @@ struct HomeScreen: View {
 
 /// The part of the calendar and foot brought into view when "Change date" opens.
 private let homePickerTarget = "home-picker-target"
+/// The top of home's page, and the space its scroll is measured in.
+private let homeTop = "home-top"
+private let homeScrollSpace = "home-scroll"
+
+/**
+ * How far home's page is scrolled, and where "Change date" found and left it: folding lets the
+ * page back down to where it stood before the open raised it, so long as the reader has not
+ * scrolled it since (app.js's raisedFrom and raisedTo, Android's `raised`). A class, so a scroll
+ * lays nothing out again. SwiftUI scrolls only to a view, so the page is let down only when the
+ * open raised it from its top, as it does from a fresh home.
+ */
+final class HomeScroll {
+    var y: CGFloat = 0 {
+        didSet {
+            if raising { to = y }
+        }
+    }
+    var from: CGFloat?
+    var to: CGFloat?
+    /// True while "Change date" is opening and settling, until the reader drags the page or folds
+    /// the picker away: follows `UIScrollView` even past SwiftUI's animation completion or Reduce
+    /// Motion layout pass, and allows a mid-open cancel to scroll back to the top.
+    var raising = false
+    var toTop: () -> Void = {}
+
+    func beginOpen() {
+        from = y
+        to = y
+        raising = true
+    }
+
+    func readerDragged() {
+        raising = false
+    }
+
+    func endOpen() {
+        raising = false
+        from = nil
+        to = nil
+    }
+
+    /// Whether the open raised the page from its top and the reader has left it where it rose to.
+    var raised: Bool {
+        guard let from else { return false }
+        if raising { return from <= 0.5 && y > from + 0.5 }
+        guard let to else { return false }
+        return from <= 0.5 && to > from + 0.5 && abs(y - to) <= 1
+    }
+}
 
 /// The niche's frame on the screen.
 private struct NicheFrameKey: PreferenceKey {
@@ -242,21 +305,22 @@ struct HomeTier {
     let listMiddle: CGFloat
     /// A short screen's niche (a phone on its side), fitted down to the invitation.
     let shortScreen: Bool
-    /// A phone to 760 high (the web's `max-height: 760px`) at up to 130% type: Matins' band is one line, its mark
-    /// after its name, as tall as the line.
+    /// A phone to 760 high (the web's `max-height: 760px`), or a taller one on a crowded day, at up to 130%
+    /// type: Matins' band is one line, its mark after its name, as tall as the line.
     let soonInline: Bool
-    /// A phone to 760 high, at any type size (the web's `max-width: 700px` and `max-height: 760px`): the
-    /// joints below the frieze close up there on every day, and the Night's star stands beside its label,
-    /// so its fourth band costs as little height as it can.
-    let shortPhone: Bool
+    /// A phone to 760 high, at any type size (the web's `max-width: 700px` and `max-height: 760px`), or a
+    /// taller one on a crowded day: the Night's star stands beside its label, so its fourth band costs as
+    /// little height as it can.
+    let nightBeside: Bool
     private let step: Int
+    private let slender: Bool
     private let roomy: Bool
     private let short: Bool
     private let card: CGFloat
     private let tall: CGFloat
     private let dyn: CGFloat
 
-    init(screen: CGFloat, tall: CGFloat, card: CGFloat, dyn: CGFloat = 1, wide: NicheLayout? = nil, heavy: Bool = false) {
+    init(screen: CGFloat, tall: CGFloat, card: CGFloat, dyn: CGFloat = 1, wide: NicheLayout? = nil, heavy: Bool = false, crowded: Bool = false) {
         let desk = wide != nil
         self.desk = desk
         list = wide?.list ?? false
@@ -265,10 +329,16 @@ struct HomeTier {
         zoom = wide?.zoom ?? 1
         listMiddle = wide?.listMiddle ?? 0
         shortScreen = wide?.short ?? false
-        soonInline = !desk && tall <= 760 && dyn <= 1.3
-        shortPhone = !desk && tall <= 760
+        // A taller phone sets Matins as a short one does on a day with no height to give
+        // (`crowded`: two commemorations, a fast with a commemoration, or a day opened from
+        // another with a commemoration or a fast), so the heaviest days still fit.
+        soonInline = !desk && (tall <= 760 || crowded) && dyn <= 1.3
+        nightBeside = !desk && (tall <= 760 || crowded)
         self.heavy = heavy
-        step = desk ? 0 : tall >= 880 ? 2 : tall >= 800 ? 1 : 0
+        // The taller designs are for a slender phone (the web's `max-aspect-ratio: 4/7`): a
+        // squatter window (an iPad in split view) keeps the standard head, which fits it.
+        slender = screen <= tall * 4 / 7
+        step = desk || !slender ? 0 : tall >= 880 ? 2 : tall >= 800 ? 1 : 0
         roomy = screen >= 375
         short = !desk && tall <= 700
         self.card = card
@@ -306,8 +376,8 @@ struct HomeTier {
     /// Between the short, tall and tallest phone measures, avoid a jump in all four rows at once.
     private func fit(_ short: CGFloat, _ regular: CGFloat, _ high: CGFloat, _ highest: CGFloat) -> CGFloat {
         let end = roomy ? high : regular
-        let first = min(1, max(0, (tall - 760) / 70))
-        let second = roomy ? min(1, max(0, (tall - 830) / 50)) : 0
+        let first = slender ? min(1, max(0, (tall - 760) / 70)) : 0
+        let second = slender && roomy ? min(1, max(0, (tall - 830) / 50)) : 0
         return short + (end - short) * first + (highest - end) * second
     }
 
@@ -407,6 +477,14 @@ struct HomeTier {
         }
         let size = fitted(0.046 * inline, 0.0175 * tall, 12.8, 17.6)
         return TextStyle(size: size, line: size * 1.4)
+    }
+    /// Three commemorations are the year's longest heads: on a phone their lines are set closer,
+    /// and up to 760 high their type gives way a little more, so each name keeps to a line and the
+    /// card still ends above the screen's foot (the web's `li + li + li` rules).
+    func commemoration(count: Int) -> TextStyle {
+        guard count > 2, !desk else { return commemoration }
+        let size = tall <= 760 ? 12.8 : commemoration.size
+        return TextStyle(size: size, line: size * 1.18)
     }
     /// The fasts, as red work: a little larger in the niche.
     var fast: TextStyle {
@@ -588,6 +666,8 @@ private struct Frontispiece: View {
     let niche: NicheTokens?
     /// Where home's parts stand, for the crown's play.
     let frames: CrownFrames
+    /// Home's page, which "Change date" raises and lets back down.
+    var page: HomeScroll? = nil
     var rose: Bool = false
     var settled: Bool = false
     @EnvironmentObject private var model: AppModel
@@ -668,8 +748,9 @@ private struct Frontispiece: View {
                                 .minimumScaleFactor(0.6)
                                 .reserved("weekday")
                                 .frame(maxWidth: m.px(tier.weekdayMeasure))
+                            // Old-style figures, proportional, as the web's `.home-date-rest`.
                             Text(unbroken(String(view.dateLabel[comma.upperBound...])))
-                                .type(tier.rest(heavy: heavy))
+                                .type(tier.rest(heavy: heavy).textFigures(proportional: true))
                                 .foregroundStyle(p.text)
                                 .lineLimit(tier.monthLines)
                                 .minimumScaleFactor(0.75)
@@ -682,7 +763,7 @@ private struct Frontispiece: View {
                         .accessibilityLabel(view.dateLabel)
                     } else {
                         Text(unbroken(view.dateLabel))
-                            .type(tier.date)
+                            .type(tier.date.textFigures())
                             .foregroundStyle(p.text)
                             .multilineTextAlignment(.center)
                             .reserved("date")
@@ -691,6 +772,7 @@ private struct Frontispiece: View {
                 }
                 .buttonStyle(Quiet())
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityHeading(.h1)
                 .accessibilityValue("Liturgical color: \(view.color)")
                 .accessibilityHint("Opens the ordo")
                 // The day's feast leads to its page, underlined as the web's `.feast-link`.
@@ -743,12 +825,13 @@ private struct Frontispiece: View {
                         // Each leads to its feast's page.
                         ForEach(Array(view.commemorations.enumerated()), id: \.offset) { i, c in
                             let id = i < view.commemorationIds.count ? view.commemorationIds[i] : ""
-                            let line = (i == 0 ? Text("") : Text("and ").font(Font(garamond(tier.commemoration.size * m.type, italic: true)))) + Text(c).underline(!id.isEmpty, color: p.goldLine)
+                            let style = tier.commemoration(count: view.commemorations.count)
+                            let line = (i == 0 ? Text("") : Text("and ").font(Font(garamond(style.size * m.type, italic: true)))) + Text(c).underline(!id.isEmpty, color: p.goldLine)
                             if id.isEmpty {
-                                line.type(tier.commemoration).foregroundStyle(p.text).multilineTextAlignment(.center).reserved("also \(i)")
+                                line.type(style).foregroundStyle(p.text).multilineTextAlignment(.center).reserved("also \(i)")
                             } else {
                                 Button { model.open(.feast(id)) } label: {
-                                    line.type(tier.commemoration).foregroundStyle(p.text).multilineTextAlignment(.center).reserved("also \(i)")
+                                    line.type(style).foregroundStyle(p.text).multilineTextAlignment(.center).reserved("also \(i)")
                                 }
                                 .buttonStyle(Quiet())
                                 .accessibilityHint("Opens the feast's page")
@@ -1001,12 +1084,27 @@ private struct Frontispiece: View {
     /// under Reduce Motion the stage turns at once, as the web's and Android's then do.
     private func togglePicker() {
         let opening = !picking
+        let page = self.page
+        // Folding, the page comes down on the same curve to where the open found it.
+        let back = !opening && page?.raised == true
+        if opening {
+            page?.beginOpen()
+        } else {
+            page?.endOpen()
+        }
         if reduceMotion {
             unfolded = opening
             picking.toggle()
-            if picking { reveal.alongside(homePickerTarget) }
+            if picking {
+                reveal.alongside(homePickerTarget)
+            } else if back {
+                page?.toTop()
+            }
         } else if picking {
-            withAnimation(folding) { picking = false } completion: {
+            withAnimation(folding) {
+                picking = false
+                if back { page?.toTop() }
+            } completion: {
                 // Opened again while it folded, it stays.
                 if !picking { unfolded = false }
             }
@@ -1076,6 +1174,7 @@ private struct Frontispiece: View {
             .allowsHitTesting(false)
         }
         .accessibilityAddTraits(.isHeader)
+        .accessibilityHeading(.h2)
     }
 }
 
@@ -1286,7 +1385,7 @@ private struct HourDirectory: View {
                             periodHead(row.period, row.label, row.hours, label: label, labelInk: labelInk, width: labelWidth, above: layout.above)
                             cells {
                                 ForEach(Array(row.hours.enumerated()), id: \.offset) { j, h in
-                                    cell(h, separated: j > 0 && !layout.single)
+                                    cell(h, separated: j > 0 && !layout.single, stacked: layout.single)
                                 }
                             }
                         }
@@ -1300,7 +1399,7 @@ private struct HourDirectory: View {
                     HourList(period: .night, label: night.label, hours: [night.hour], current: current, light: light, prayed: prayed, tier: tier, now: now, home: home, settled: settled, labelStyle: label, labelInk: labelInk, night: night, open: open)
                 } else {
                     band {
-                        periodHead(.night, night.label, [night.hour], label: label, labelInk: labelInk, width: labelWidth, above: layout.above, night: true)
+                        periodHead(.night, night.label, [night.hour], label: label, labelInk: labelInk, width: labelWidth, above: layout.above, night: true, stacked: layout.single)
                         soonCell(night, stacked: layout.single || tier.shortScreen)
                             .frame(minHeight: tier.soonInline || tier.desk ? 0 : m.px(tier.row))
                     }
@@ -1322,13 +1421,20 @@ private struct HourDirectory: View {
 
     /// A band's period in the margin: its sign over its label, the sign dimmed while another
     /// period's hour is now. The Night's (`night`) gives its band only a line's height where its
-    /// one hour takes no more: on a short phone its star stands beside "Night", not over it (the
-    /// web's row, 0.3rem apart, 0.25rem over and under), and in the niche's table it has no padding
-    /// of its own; either way its label's line is 1.2, as the web's.
-    private func periodHead(_ period: Period, _ text: String, _ hours: [String], label: TextStyle, labelInk: Color, width: CGFloat, above: Bool, night: Bool = false) -> some View {
-        let beside = above || (night && tier.shortPhone)
-        let tight = night && (tier.shortPhone || tier.desk)
-        let stack = beside ? AnyLayout(HStackLayout(spacing: m.px(above ? 6.4 : 4.8))) : AnyLayout(VStackLayout(spacing: m.px(2)))
+    /// one hour takes no more: on a short or crowded phone, and in the niche's table, its star stands
+    /// beside "Night", not over it (the web's row, 0.25rem over and under on a phone, no padding of
+    /// its own in the niche); either way its label's line is 1.2, as the web's.
+    private func periodHead(_ period: Period, _ text: String, _ hours: [String], label: TextStyle, labelInk: Color, width: CGFloat, above: Bool, night: Bool = false, stacked: Bool = false) -> some View {
+        // The Night's star stands beside its word wherever Matins' band is one line (a short or
+        // crowded phone, the niche's table). The word keeps the column's centre as the other
+        // periods' do, the star hanging before it (3.2 apart on a phone, so the row shifts by
+        // half the star and the gap); the niche's column is narrower, so there the word stands
+        // 4.8 right of centre, the star against it (style.css's "Night's label on one line").
+        // Not where the hours stand one to a line (Android's `stackHours`).
+        let hung = night && !above && !stacked && (tier.nightBeside || (tier.desk && !tier.list))
+        let beside = above || hung
+        let tight = night && (tier.nightBeside || tier.desk)
+        let stack = beside ? AnyLayout(HStackLayout(spacing: m.px(above ? 6.4 : !hung ? 4.8 : tier.desk ? 0 : 3.2))) : AnyLayout(VStackLayout(spacing: m.px(2)))
         return stack {
             CrownPaint { _, gold in
                 PeriodIcon(period: period, color: gold.flat, alpha: periodSignAlpha(hours, current))
@@ -1336,13 +1442,15 @@ private struct HourDirectory: View {
             .scaleEffect(tier.desk ? 1.12 : 1.1)
             Text(text).type(tight ? label.sized(label.size, line: label.size * 1.2) : label).foregroundStyle(labelInk).lineLimit(1).fixedSize().crownInk()
         }
-        .padding(.vertical, m.px(beside ? 4 : tight ? 0 : 6))
+        .offset(x: hung ? m.px(tier.desk ? -4.7 : -11.1) : 0)
+        .padding(.vertical, m.px(hung && tier.desk ? 0 : beside ? 4 : tight ? 0 : 6))
         .padding(.leading, m.px(1.4))
         .frame(width: above ? nil : width)
         .frame(minHeight: above ? m.px(28.8) : nil, maxHeight: above ? nil : .infinity)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(text)
         .accessibilityAddTraits(.isHeader)
+        .accessibilityHeading(.h3)
     }
 
     /**
@@ -1409,13 +1517,18 @@ private struct HourDirectory: View {
 
     /// One hour of a band: its name, its gloss (in the niche every hour's, on a phone none), the
     /// pool of light on the hour that is now, a gilt point before it.
-    private func cell(_ h: String, separated: Bool) -> some View {
+    private func cell(_ h: String, separated: Bool, stacked: Bool = false) -> some View {
         let desk = tier.desk
         let done = prayed.contains(h)
         let isNow = h == current
         let gloss = desk ? hourNote(slug: h) : ""
         let size = isNow ? tier.hourNow : tier.hour
         let pool = light?.pool(h) ?? (isNow ? 1 : 0)
+        // A phone on its side: a gloss wider than its cell takes a second line, so the cells start
+        // at their names, which keep one line, the glosses hanging under them, and the point stands
+        // on the names' line, clear of a long gloss (the web's short-screen niche). Not where the
+        // hours stand one to a line, as Android's.
+        let hang = tier.shortScreen && !stacked
         return Button { open(h) } label: {
             VStack(spacing: 0) {
                 // Never broken mid-word: at the largest sizes a name steps down to fit its cell.
@@ -1447,14 +1560,16 @@ private struct HourDirectory: View {
                 }
             }
             .padding(.horizontal, m.px(2))
-            .frame(minWidth: 0, maxWidth: .infinity, minHeight: max(44, m.px(tier.row)), maxHeight: .infinity)
+            .padding(.top, hang ? m.px(7.2) : 0)
+            .frame(minWidth: 0, maxWidth: .infinity, minHeight: max(44, m.px(tier.row)), maxHeight: .infinity, alignment: hang ? .top : .center)
             // A gilt point before every hour but the first of its band.
-            .overlay(alignment: .leading) {
+            .overlay(alignment: hang ? .topLeading : .leading) {
                 if separated {
+                    let nameLine = TextStyle(size: tier.hour, line: tier.hour * 1.2).uiFont(m).lineHeight
                     CrownPaint { _, gold in gold.flat.opacity(0.7) }
                         .frame(width: 3.5, height: 3.5)
                         .rotationEffect(.degrees(45))
-                        .offset(x: -1.75)
+                        .offset(x: -1.75, y: hang ? m.px(7.2) + nameLine / 2 - 1.75 : 0)
                         .accessibilityHidden(true)
                 }
             }
@@ -1527,6 +1642,7 @@ private struct HourList: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(label)
             .accessibilityAddTraits(.isHeader)
+            .accessibilityHeading(.h3)
             VStack(alignment: .leading, spacing: 0) {
                 if let night {
                     soonLine(night)

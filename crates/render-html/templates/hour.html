@@ -1,4 +1,4 @@
-{% extends "layout.html" %}{% block title %}{% if matins_lessons %}Matins lessons and responsories — {{ date_str }}{% elif noindex %}{{ hour.title }} — {{ date_str }}{% else %}{{ hour.title }} — Daily Office{% endif %}{% endblock %}{% block description %}{% if noindex %}{{ hour.title }} for {{ date_str }}{% if hour.feast %}: {{ hour.feast|typeset }}{% endif %}. The Benedictine Divine Office of the Antiochian Western Rite Vicariate.{% else %}{{ hour.title }} for today in the Benedictine Divine Office of the Antiochian Western Rite Vicariate, composed for the day with its feast, psalms, hymn and propers.{% endif %}{% endblock %}
+{% extends "layout.html" %}{% block title %}{% if matins_lessons %}Matins lessons and responsories — {{ date_str }}{% elif noindex %}{{ hour.title }} — {{ date_str }}{% else %}{{ hour.title }}{% endif %} — Daily Office{% endblock %}{% block description %}{% if noindex %}{{ hour.title }} for {{ date_str }}{% if hour.feast %}: {{ hour.feast|typeset }}{% endif %}. The Benedictine Divine Office of the Antiochian Western Rite Vicariate.{% else %}{{ hour.title }} for today in the Benedictine Divine Office of the Antiochian Western Rite Vicariate, composed for the day with its feast, psalms, hymn and propers.{% endif %}{% endblock %}
 {% block head %}
 {#- The ribbon (presentation::reopens_at_place). An hour the reader was taken away from in the
      middle, and whose page was then closed by the browser or the system (a discarded tab, an
@@ -65,13 +65,14 @@
     {% if matins_lessons %}<p class="matins-lessons-title">Lessons and responsories</p>{% endif %}
     {# The date and the season share the muted line; the day's name stands
          under them in the text's ink, as home titles the day. The no-break
-         space holds the dot to the date. With script the date is the quiet
+         space holds the dot to the date, and the date breaks only after its
+         weekday. With script the date is the quiet
          way into the date picker below (app.js), so the header carries no
          "Change date" label; without it the disclosure keeps its summary. #}
-    {%- set season = hour.season|season_label %}
+    {%- set season = hour.season %}
     {%- set sg = season|season_gloss %}
     {%- set dg = "" if hour.feast_href else (hour.feast|day_name_gloss) %}
-    <p class="hour-meta"><span class="hour-meta-line"><span class="hour-meta-part hour-meta-date">{{ date_str }}</span>{% if season %}<span class="hour-meta-sep" aria-hidden="true">&nbsp;&middot; </span><span class="sr-only">, </span><span class="hour-meta-part">{% if sg %}<span class="gloss-quiet" data-gloss-title="{{ sg.title }}" data-gloss="{{ sg.note }}">{{ season }}</span>{% else %}{{ season }}{% endif %}</span>{% endif %}</span>{% if hour.feast %}<span class="sr-only">. </span><span class="hour-meta-part hour-meta-feast">{% if hour.feast_href %}<a class="feast-link hour-feast-link" href="{{ hour.feast_href|url }}" title="About this feast">{{ hour.feast|typeset }}</a>{% elif dg %}<span class="gloss-quiet" data-gloss-title="{{ dg.title }}" data-gloss="{{ dg.note }}">{{ hour.feast|typeset }}</span>{% else %}{{ hour.feast|typeset }}{% endif %}</span>{% endif %}</p>
+    <p class="hour-meta"><span class="hour-meta-line">{%- set dp = date_str|split(", ", 1)|list %}<span class="hour-meta-part hour-meta-date">{% if dp|length == 2 %}{{ dp[0] }}, <span class="hour-meta-day">{{ dp[1] }}</span>{% else %}{{ date_str }}{% endif %}</span>{% if season %}<span class="hour-meta-sep" aria-hidden="true">&nbsp;&middot; </span><span class="sr-only">, </span><span class="hour-meta-part">{% if sg %}<span class="gloss-quiet" data-gloss-title="{{ sg.title }}" data-gloss="{{ sg.note }}">{{ season }}</span>{% else %}{{ season }}{% endif %}</span>{% endif %}</span>{% if hour.feast %}<span class="sr-only">. </span><span class="hour-meta-part hour-meta-feast">{% if hour.feast_href %}<a class="feast-link hour-feast-link" href="{{ hour.feast_href|url }}" title="About this feast">{{ hour.feast|name }}</a>{% elif dg %}<span class="gloss-quiet" data-gloss-title="{{ dg.title }}" data-gloss="{{ dg.note }}">{{ hour.feast|name }}</span>{% else %}{{ hour.feast|name }}{% endif %}</span>{% endif %}</p>
     {% if preview_notice %}
     <p class="preview-notice">{{ preview_notice }}</p>
     {% endif %}
@@ -145,6 +146,9 @@
     {%- macro leader_section_html(section) %}{% if section.martyrology_html %}<div data-martyrology-variant="off">{{ section.html|safe }}</div><div data-martyrology-variant="on">{{ section.martyrology_html|safe }}</div>{% else %}{{ section.html|safe }}{% endif %}{% endmacro %}
     {% for section in leader_sections %}
       {% if section.collapsible %}
+      {#- Heading navigation reaches the session prayers too: a summary is no
+           heading, and a heading inside one is flattened by VoiceOver. #}
+      <h2 class="sr-only session-prayers-heading">{{ section.label }}</h2>
       <details class="session-prayers" data-prayers="{{ hour_name }}/{{ section.label }}"{% if prayers_open %} open{% endif %}>
         <summary>{{ section.label }}</summary>
         <div class="session-prayers-content">{{ leader_section_html(section) }}</div>
@@ -200,9 +204,9 @@
     </script>
     {%- endif %}
     <nav class="hour-continuation" aria-label="Other hours for this day">
-      {% if previous_hour_link %}<a class="hour-continuation-link previous-hour" href="{{ previous_hour_link|url }}"><span class="continuation-label">Previous hour</span><span class="sr-only">: </span><span><span aria-hidden="true">&larr; </span>{{ previous_hour_name }}</span></a>{% else %}<span></span>{% endif %}
+      {% if previous_hour_link %}<a class="hour-continuation-link previous-hour" href="{{ previous_hour_link|url }}"><span class="continuation-label" aria-hidden="true">Previous hour</span><span aria-hidden="true">&larr;&nbsp;{{ previous_hour_name }}</span><span class="sr-only">Previous hour: {{ previous_hour_name }}</span></a>{% else %}<span></span>{% endif %}
       <a class="day-hours-link" href="{{ day_link|url }}">All hours</a>
-      {% if next_hour_link %}<a class="hour-continuation-link next-hour" href="{{ next_hour_link|url }}"><span class="continuation-label">{{ "Tomorrow" if hour_name == "compline" else "Next hour" }}</span><span class="sr-only">: </span><span>{{ next_hour_name }}<span aria-hidden="true"> &rarr;</span></span></a>{% else %}<span></span>{% endif %}
+      {% if next_hour_link %}<a class="hour-continuation-link next-hour" href="{{ next_hour_link|url }}">{% set next_label = "Tomorrow" if hour_name == "compline" else "Next hour" %}<span class="continuation-label" aria-hidden="true">{{ next_label }}</span><span aria-hidden="true">{{ next_hour_name }}&nbsp;&rarr;</span><span class="sr-only">{{ next_label }}: {{ next_hour_name }}</span></a>{% else %}<span></span>{% endif %}
     </nav>
   </div>
   <div class="hour-scroll-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progress through the prayer text">
@@ -243,7 +247,7 @@
     // The ways a passage is said: a leader slot's branches by prayer form, the Martyrology read or not.
     var WAYS = ".leader-slot > [data-leaders], [data-martyrology-variant]";
     function lines() {
-      return content.querySelectorAll("p, h2, h3, h4, summary, .chant-score");
+      return content.querySelectorAll("p, h2:not(.sr-only), h3, h4, summary, .chant-score");
     }
     function shown(line) {
       if (line.tagName !== "SUMMARY" && line.closest("details:not([open])")) return false;

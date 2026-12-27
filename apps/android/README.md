@@ -26,7 +26,8 @@ native text, not a restyling of it (`.claude/skills/web-ui-design/SKILL.md`):
   hairline of progress through the prayer, framed title, its date opening the date picker,
   "Prayer form", the
   office, its continuation and report link), and
-  the ordo's month (year and month navigation, the month's heading pinned while its days scroll,
+  the ordo's month (year navigation, the search, the month strip, the marks' key with "Show
+  office details" and a phone's folded "Rank key", the month's heading pinned while its days scroll,
   day rows with colour rails, ranks, and one "Office details" disclosure holding the day's
   commemorations and its hours), and the year's frontispiece (the Tabula Temporaria, each
   date leading to its day in the ordo), and About the Office (`AboutScreen.kt`: the core's
@@ -124,7 +125,11 @@ footprints, TalkBack descriptions, and refreshes, and renders it for review.
   ordo day is one stop that says its date, feast, colour and observances
   (`AccessibilityTest`).
 - **Large text.** Rows, gutters and labels grow with Android's font size rather than clip or
-  break a word; the 200% captures (`font-200-*.png`) are rendered with the others.
+  break a word: the header's brand breaks between its words so MENU keeps its line, a
+  disclosure's caret goes with its last word, the hour's date line drops its dot when the season
+  goes under the date, and the ordo sets its months four to a line. The 200% captures
+  (`font-200-*.png`, the hour and ordo on 360dp and 320dp phones among them) are rendered with
+  the others, and `AccessibilityTest` checks that those words keep whole.
 
 The two reasons for a native app are fully offline use and **reminder notifications of a
 higher quality than the web can give**.

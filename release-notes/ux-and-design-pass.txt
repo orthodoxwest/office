@@ -1,0 +1,7 @@
+On eves of Sundays and feasts, Vespers now shows "First Vespers" and Compline shows "Eve"; weekdays name the feria.
+
+Compline's opening reading is now titled the Short Lesson.
+
+An open hour keeps the screen on while you pray, then lets it sleep three minutes after the closing cross or ten minutes idle.
+
+Reminders now start on Sunday with cleaner times, and pages that fail to load show plain notices with a link to report problems.

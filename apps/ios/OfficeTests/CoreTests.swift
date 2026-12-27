@@ -215,8 +215,8 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(time("prime"), periods.flatMap(\.hours).first { $0.hour == "prime" }?.time)
         // Matins is not timed by the sun: it keeps its words, and that it is coming soon.
         XCTAssertEqual(hours.last, periods.last?.hours.last)
-        XCTAssertEqual(aboutSunTime(hour: "lauds", clock: "6:48 AM"), "sunrise · 6:48 am")
-        XCTAssertEqual(aboutTimeSpoken(time: "sunrise · 6:48 am"), "sunrise, 6:48 am")
+        XCTAssertEqual(aboutSunTime(hour: "lauds", clock: "6:48 AM"), "sunrise · 6:48 AM")
+        XCTAssertEqual(aboutTimeSpoken(time: "sunrise · 6:48 AM"), "sunrise, 6:48 AM")
     }
 
     /// Home's Night row is Matins, coming soon, in the core's words; its sign is the night's star,
@@ -632,6 +632,23 @@ final class ChromeLayoutTests: XCTestCase {
         }
     }
 
+    func testMenuStacksNavigationLinksBeforeRemindersShrinks() {
+        let model = AppModel()
+        model.path = []
+        model.open(.hour(CivilDate(year: 2026, month: 3, day: 15), "prime"))
+        func navBandHeight(_ size: DynamicTypeSize) -> CGFloat {
+            let m = Metrics(textSize: .standard, dynamicType: size)
+            let full = MenuPanel(prefsOnly: false).environmentObject(model).environment(\.metrics, m)
+            let prefs = MenuPanel(prefsOnly: true).environmentObject(model).environment(\.metrics, m)
+            return height(full, width: 390, offered: 2400) - height(prefs, width: 390, offered: 2400)
+        }
+        // Standard Dynamic Type keeps Ordo, Reminders and About on one 44pt row (+ hairline & padding).
+        XCTAssertLessThan(navBandHeight(.large), 80)
+        // At 165% and 200% Dynamic Type, EqualRow refuses to shrink "REMINDERS" and stacks into three rows.
+        XCTAssertGreaterThan(navBandHeight(.accessibility1), 120)
+        XCTAssertGreaterThan(navBandHeight(.accessibility3), 120)
+    }
+
     func testThePickersWeeksKeepADaysHeightAtAnySize() {
         // February 2026 fills four weeks and leaves two blank; August 2026 fills all six.
         for size in [DynamicTypeSize.large, .accessibility3] {
@@ -818,6 +835,147 @@ final class PlaceTests: XCTestCase {
         XCTAssertFalse(try points("vespers", 4, 18))
     }
 
+    /// The screen stays on as the web's wake lock keeps it (app.js and Android's WakeTest): ten
+    /// minutes after the page last moved anywhere; three minutes after the closing cross came
+    /// wholly onto the screen, or after the page last moved if later, while it stays there, and
+    /// not while it only peeps in. Any move of the page, VoiceOver's scroll too, restarts it.
+    func testTheScreenSleepsThreeMinutesAfterTheEndCameWhollyIntoView() {
+        let reading = Reading()
+        reading.rows = 3
+        reading.viewport = CGSize(width: 390, height: 800)
+        reading.endMark = (top: 20, size: 40)
+        let start = reading.moved
+        XCTAssertTrue(reading.keepsAwake(at: start + 300))
+        XCTAssertFalse(reading.keepsAwake(at: start + 601))
+        // The cross only partly on the screen starts nothing: still the ten minutes.
+        reading.place(Reading.ending, at: 3, CGRect(x: 0, y: 750, width: 390, height: 200))
+        XCTAssertFalse(reading.endMarkShown)
+        reading.contentTop = -100
+        let moved = reading.moved
+        XCTAssertGreaterThanOrEqual(moved, start)
+        XCTAssertTrue(reading.keepsAwake(at: moved + 300))
+        XCTAssertFalse(reading.keepsAwake(at: moved + 601))
+        // Wholly shown, three minutes from when it came.
+        reading.place(Reading.ending, at: 3, CGRect(x: 0, y: 450, width: 390, height: 200))
+        XCTAssertTrue(reading.endMarkShown)
+        let seen = max(reading.moved, reading.endSeen!)
+        XCTAssertTrue(reading.keepsAwake(at: seen + 170))
+        XCTAssertFalse(reading.keepsAwake(at: seen + 181))
+        // A later move (a return to the page, a scroll by any hand) counts from itself.
+        reading.moved = seen + 1000
+        XCTAssertTrue(reading.keepsAwake(at: seen + 1170))
+        XCTAssertFalse(reading.keepsAwake(at: seen + 1181))
+        reading.moved = .distantPast
+        reading.contentTop = -101
+        XCTAssertGreaterThan(reading.moved, Date.distantPast)
+        // Scrolled back up from the end: the ten minutes again.
+        reading.place(Reading.ending, at: 3, CGRect(x: 0, y: 900, width: 390, height: 200))
+        XCTAssertFalse(reading.endMarkShown)
+        XCTAssertNil(reading.endSeen)
+        XCTAssertTrue(reading.keepsAwake(at: reading.moved + 300))
+        // Moving contentTop fires onMove only when the offset changes, waking VoiceOver scrolls immediately.
+        var moves = 0
+        reading.onMove = { moves += 1 }
+        reading.contentTop = -101
+        XCTAssertEqual(moves, 0)
+        reading.contentTop = -102
+        XCTAssertEqual(moves, 1)
+    }
+
+    @MainActor
+    func testWakeHoldReferenceCountsOverlappingHours() {
+        var applied: [Bool] = []
+        let hold = WakeHold { applied.append($0) }
+        // Failure and preparing screens never register a holder, so the screen stays allowed to sleep.
+        XCTAssertFalse(hold.isAwake)
+        XCTAssertEqual(applied, [])
+
+        let first = UUID()
+        let second = UUID()
+        hold.setAwake(first, true)
+        XCTAssertTrue(hold.isAwake)
+        XCTAssertEqual(applied, [true])
+        // Repeated activity on an already-awake hour does not toggle again.
+        hold.setAwake(first, true)
+        XCTAssertEqual(applied, [true])
+
+        // An overlapping transition to a second hour keeps the screen awake when the first disappears.
+        hold.setAwake(second, true)
+        XCTAssertTrue(hold.isAwake)
+        XCTAssertEqual(applied, [true])
+        hold.setAwake(first, false)
+        XCTAssertTrue(hold.isAwake)
+        XCTAssertEqual(applied, [true])
+
+        // Timeout releases the hold; a contentTop move fires onMove and restores wake immediately.
+        hold.setAwake(second, false)
+        XCTAssertFalse(hold.isAwake)
+        XCTAssertEqual(applied, [true, false])
+        let reading = Reading()
+        reading.onMove = { MainActor.assumeIsolated { hold.setAwake(second, true) } }
+        reading.contentTop = -24
+        XCTAssertTrue(hold.isAwake)
+        XCTAssertEqual(applied, [true, false, true])
+
+        // Disappearing clears the final hold; releasing an unknown ID is a no-op.
+        hold.setAwake(second, false)
+        XCTAssertFalse(hold.isAwake)
+        XCTAssertEqual(applied, [true, false, true, false])
+        hold.setAwake(UUID(), false)
+        XCTAssertEqual(applied, [true, false, true, false])
+    }
+
+    func testHomeScrollTracksSettleAndMidOpenCancelWithoutClobberingUserDrag() {
+        let scroll = HomeScroll()
+        // Opening from top follows UIScrollView even after animation completion or Reduce Motion.
+        scroll.y = 0
+        scroll.beginOpen()
+        scroll.y = 85
+        // Mid-open cancel still returns to homeTop.
+        XCTAssertTrue(scroll.raised)
+        scroll.y = 210
+        XCTAssertTrue(scroll.raised)
+        // A manual user drag stops tracking so folding leaves the page where the reader moved it.
+        scroll.readerDragged()
+        scroll.y = 140
+        XCTAssertFalse(scroll.raised)
+        scroll.endOpen()
+        XCTAssertFalse(scroll.raised)
+        // Opening from a scrolled position never pulls back to the top.
+        scroll.y = 90
+        scroll.beginOpen()
+        scroll.y = 240
+        XCTAssertFalse(scroll.raised)
+    }
+
+    func testHeaderFootClearsOnOverlayCloseAndNavigation() {
+        let model = AppModel()
+        model.path = []
+        model.hang(from: 56)
+        XCTAssertEqual(model.headerFoot, 56)
+        model.closeOverlay()
+        XCTAssertNil(model.headerFoot)
+
+        model.hang(from: 56)
+        model.open(.hour(day, "lauds"))
+        XCTAssertNil(model.headerFoot)
+
+        let entry = model.path[0].id
+        model.hang(from: 56)
+        model.back(from: entry)
+        XCTAssertNil(model.headerFoot)
+
+        model.open(.hour(day, "vespers"))
+        model.hang(from: 56)
+        model.goHome()
+        XCTAssertNil(model.headerFoot)
+
+        model.toggle(.menu)
+        model.hang(from: 56)
+        model.toggle(.menu)
+        XCTAssertNil(model.headerFoot)
+    }
+
     /// The cross under the last Amen takes its gold by the core's rule: once the hour is marked
     /// and the cross stands wholly on the screen, not as its top first peeps in; once; gilt from
     /// the first paint when prayed before; never on a bare hour.
@@ -940,7 +1098,9 @@ final class PlaceTests: XCTestCase {
         XCTAssertEqual(model.feastBack(model.path[1].id), "Ordo, February 2026")
         model.open(.home(CivilDate(year: 2027, month: 2, day: 27)))
         model.open(.feast("st-raphael-of-brooklyn"))
-        XCTAssertEqual(model.feastBack(model.path[3].id), "February 27")
+        // "February 27", with its year when that is not this year's.
+        XCTAssertEqual(model.feastBack(model.path[3].id), feastBackToDay(date: CivilDate(year: 2027, month: 2, day: 27), today: model.today))
+        XCTAssertTrue(model.feastBack(model.path[3].id)?.hasPrefix("February 27") ?? false)
         model.back(from: model.path[1].id)
         XCTAssertEqual(model.path.count, 4, "only the page in front goes back")
         model.back(from: model.path[3].id)
@@ -949,6 +1109,12 @@ final class PlaceTests: XCTestCase {
         model.open(.find("raphael"))
         model.open(.feast("st-raphael-of-brooklyn"))
         XCTAssertNil(model.feastBack(model.path[4].id), "from the search the way back is the search")
+
+        // From an hour, the hour, with its day when it is not today's.
+        model.open(.hour(CivilDate(year: 2027, month: 2, day: 27), "lauds"))
+        model.open(.feast("st-raphael-of-brooklyn"))
+        XCTAssertEqual(model.feastBack(model.path[6].id), feastBackToHour(hour: "lauds", date: CivilDate(year: 2027, month: 2, day: 27), today: model.today))
+        XCTAssertTrue(model.feastBack(model.path[6].id)?.hasPrefix("Lauds, February 27") ?? false)
     }
 
     func testCivilDatesStepAcrossMonths() {

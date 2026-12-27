@@ -220,6 +220,9 @@ pub fn posture_cues_at(cues: &[PostureCue], at: PostureAnchor) -> impl Iterator<
     cues.iter().filter(move |c| c.at == at).map(|c| c.posture.cue())
 }
 
+/// The corpus key of Compline's Short Lesson ("Brethren, be sober").
+pub const COMPLINE_SHORT_LESSON_REF: &str = "ordinary/compline/short-lesson";
+
 /// One element of a composed hour, with presentation and source metadata.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct OfficeElement {
@@ -319,6 +322,13 @@ pub struct Unrepeated {
 }
 
 impl OfficeElement {
+    /// The heading a chapter stands under. Compline's reading at its opening is the
+    /// Short Lesson, as the Monastic Diurnal heads it (p. 147), not the hour's Chapter,
+    /// which follows the psalms; every other chapter is the Chapter.
+    pub fn chapter_heading(&self) -> &'static str {
+        if self.kind == ElementType::Chapter && self.source_ref == COMPLINE_SHORT_LESSON_REF { "Short Lesson" } else { "Chapter" }
+    }
+
     /// A psalm's label as its word, its Septuagint number and its Hebrew number
     /// ("Psalm ", "66", "(67)"), which renderers set apart: in a small-caps label a
     /// small-cap "1" reads as the section numeral "i", and the Hebrew number in
@@ -600,6 +610,18 @@ pub struct OfficeHour {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn complines_short_lesson_is_not_the_chapter() {
+        let heading = |source: &str| {
+            let mut e = OfficeElement::new(ElementType::Chapter, "");
+            e.source_ref = source.into();
+            e.chapter_heading()
+        };
+        assert_eq!(heading(COMPLINE_SHORT_LESSON_REF), "Short Lesson");
+        assert_eq!(heading("ordinary/compline/chapter"), "Chapter");
+        assert_eq!(heading(""), "Chapter");
+    }
 
     #[test]
     fn a_psalm_label_parts_its_word_from_its_numbers() {

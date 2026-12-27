@@ -113,7 +113,8 @@ pub fn cmd_tex(data: &FsData, args: &[String], out: &mut dyn Write) -> Result<()
         std::path::Path::new(&gabc).exists().then(|| base.display().to_string())
     };
     let lookup = render_tex::Chant { base: &base };
-    write!(out, "{}", render_tex::format_office_hour_tex(&hour, chant.then_some(&lookup))).map_err(|e| e.to_string())
+    let first_vespers = day.vespers.first_vespers_of().is_some();
+    write!(out, "{}", render_tex::format_office_hour_tex(&hour, day, first_vespers, chant.then_some(&lookup))).map_err(|e| e.to_string())
 }
 
 /// Today's civil date in UTC, used when the command omits an explicit date.

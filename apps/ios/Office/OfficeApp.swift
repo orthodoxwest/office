@@ -86,6 +86,11 @@ struct RootView: View {
     /// counting while the phone sleeps, so home could still highlight Sext at Vespers.
     private let minute = Timer.publish(every: 60, on: .main, in: .common).autoconnect()
 
+    /// Where the page's header beam ends, from the top of the space the panels are laid out in.
+    private func hung(_ geo: GeometryProxy) -> CGFloat? {
+        model.headerFoot.map { $0 - geo.frame(in: .global).minY }
+    }
+
     /// The menu and Settings panels drop a little as they fade in; under Reduce Motion they only
     /// fade, as the web's and Android's lose their travel.
     private var panel: AnyTransition { reduceMotion ? .opacity : .opacity.combined(with: .offset(y: -8)) }
@@ -115,8 +120,10 @@ struct RootView: View {
                             .accessibilityLabel("Close menu")
                             .accessibilityAddTraits(.isButton)
                             .accessibilitySortPriority(0)
+                        // Its gilt edge over the beam, as the web's `.site-menu-panel` (its header's
+                        // foot less the 4px beam).
                         MenuPanel()
-                            .padding(.top, m.px(52))
+                            .padding(.top, max(0, hung(geo).map { $0 - 4 } ?? m.px(52)))
                             .padding(.horizontal, m.px(gutter))
                             .accessibilitySortPriority(1)
                     }
@@ -134,8 +141,9 @@ struct RootView: View {
                             .accessibilityAddTraits(.isButton)
                             .accessibilitySortPriority(0)
                         // Under the header's end: the nav shell is held to 68rem and centred.
+                        // A little under the beam, as the web's `.settings-prefs` (0.1rem below the header).
                         MenuPanel(prefsOnly: true)
-                            .padding(.top, m.px(52))
+                            .padding(.top, max(0, hung(geo).map { $0 + m.px(1.6) } ?? m.px(52)))
                             .padding(.trailing, max(0, (geo.size.width - m.px(1088)) / 2) + m.px(gutter))
                             .accessibilitySortPriority(1)
                     }

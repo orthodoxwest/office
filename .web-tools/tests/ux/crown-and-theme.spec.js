@@ -952,14 +952,6 @@ test("the mobile home vault is one stable full-page layer without scroll", { tag
     expect(nave.scrollHeight).toBe(apse.scrollHeight);
   }
 
-  // On the day itself a phone's home fits its viewport whole, every hour in
-  // reach without scrolling, on a 375x667 screen as well, even on the year's
-  // longest heading (Gaudete with three commemorations and abstinence).
-  for (const date of [testDate, "2026-12-13"]) {
-    const small = await read({ width: 375, height: 667, theme: "light", scheme: "light", asToday: true, date });
-    expect(small.scrolls).toBe(false);
-  }
-
   // Representative phone corners (short, mid, tall). Tile size and top-centre
   // origin must not depend on viewport; a full width×height matrix is CI cost
   // without extra signal once those two invariants hold.
@@ -975,6 +967,37 @@ test("the mobile home vault is one stable full-page layer without scroll", { tag
     expect(tileEdgePx(field.tileSize)).toEqual({ w: 528, h: 528 });
     expect(isTopCenterPhase(field.phase)).toBe(true);
     expect(field.scrollHeight).toBe(bare.scrollHeight);
+  }
+});
+
+// On the day itself a phone's home fits its viewport whole, every hour in
+// reach without scrolling, on a 375x667 and a 390x844 screen, even on the
+// year's longest headings: Gaudete with three commemorations and abstinence,
+// and the octave days of Corpus Christi with three (2027-07-02 with
+// abstinence, 2026-06-14 with two names on two lines). A day browsed from
+// another may scroll. One phone per size, each opening every day in turn.
+test("a phone's home fits its screen on the year's longest days", { tag: "@webkit" }, async ({ page }) => {
+  for (const [width, height] of [[375, 667], [390, 844]]) {
+    const context = await page.context().browser().newContext({
+      viewport: { width, height },
+      isMobile: true,
+      hasTouch: true,
+      colorScheme: "light",
+    });
+    const phone = await context.newPage();
+    await phone.addInitScript(() => localStorage.setItem("office-theme", "light"));
+    for (const date of [testDate, "2026-12-13", "2026-06-14", "2027-07-02"]) {
+      await phone.goto(`/?date=${date}`);
+      // The fixed test days are historical, so the server adds the recovery
+      // line that local today's home never carries; drop it to measure the
+      // layout a reader sees on the day itself.
+      const scrolls = await phone.evaluate(() => {
+        document.querySelectorAll(".not-today-notice").forEach((notice) => notice.remove());
+        return document.documentElement.scrollHeight > window.innerHeight + 1;
+      });
+      expect(scrolls, `${date} at ${width}x${height}`).toBe(false);
+    }
+    await context.close();
   }
 });
 
@@ -1224,7 +1247,7 @@ test("Vespers of the Dead on the eve of All Souls goes bare where it begins", as
       };
     });
     expect(got.bare).toBe(false);
-    expect(got.heading).toBe("Vespers of the Dead");
+    expect(got.heading.replace(/\u00a0/g, " ")).toBe("Vespers of the Dead");
     expect(got.before.length).toBeGreaterThan(0);
     expect(got.within.length).toBe(6); // five psalms and the Magnificat
     expect(got.before.every((c) => c === rgb(got.ornament))).toBe(true);

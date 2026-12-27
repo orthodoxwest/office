@@ -612,6 +612,8 @@ pub fn reminder_description(day: &CalendarDay) -> String {
 
 /// The GitHub new-issue endpoint behind "Report a problem".
 const REPO_ISSUES_URL: &str = "https://github.com/orthodoxwest/office/issues/new";
+/// "Report a problem" where no hour is composed to name (a page that could not be shown).
+pub const REPORT_ISSUE_URL: &str = REPO_ISSUES_URL;
 
 /// Escapes a query component; spaces become `+`.
 pub fn query_escape(s: &str) -> String {
@@ -633,6 +635,54 @@ fn issue_url(title: &str, body: &str) -> String {
 
 pub fn season_str(hour: &OfficeHour) -> &'static str {
     hour.season.map(|s| s.as_str()).unwrap_or("")
+}
+
+/// The notice's title when a page fails to be put together, on every front.
+pub const FAILED_TITLE: &str = "Something went wrong";
+/// What the web's notice says under [`FAILED_TITLE`]; the engine's own words go to the log.
+pub const FAILED_MESSAGE: &str = "This page could not be put together. Please try again in a moment.";
+/// What the apps say when an hour cannot be composed, under [`FAILED_TITLE`].
+pub const HOUR_FAILED: &str = "This hour could not be put together.";
+/// What every front says when a feast's page or a search finds no feast.
+pub const FEAST_MISSING: &str = "No feast or saint by that name";
+
+/// What an hour's header names on the muted line after the date, where the season stands, on
+/// the evening whose Vespers already keeps the morrow ([`gloss::FIRST_VESPERS_GLOSS`]).
+pub const FIRST_VESPERS: &str = "First Vespers";
+
+/// What Compline's header names on the muted line after the date on an evening whose Vespers
+/// already kept the morrow ([`gloss::COMPLINE_EVE_GLOSS`]).
+pub const COMPLINE_EVE: &str = "Eve";
+
+/// An hour's header under its title: the muted line after the date, and the day's name under it.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct HourHeading {
+    /// The season as [`season_label`] names it ("Advent"), or [`FIRST_VESPERS`] / [`COMPLINE_EVE`]
+    /// on an evening whose Vespers is the morrow's First Vespers: the date is today's and the name
+    /// below it the morrow's, so the line says why, and the morrow's season would read as today's.
+    /// Empty when the season goes unnamed (after Pentecost).
+    pub season: String,
+    /// The celebration the hour belongs to, or on a feria the day's name as home gives it
+    /// ([`day_name`]: "Tuesday after Advent IV", "Advent feria"), so the hour names the day
+    /// home named.
+    pub feast: String,
+}
+
+/// The header of `hour`, composed for `day`; `first_vespers` when the evening is the First
+/// Vespers of the morrow's feast or Sunday (`VespersDesignation::first_vespers_of`). Vespers says
+/// [`FIRST_VESPERS`] and the Compline after it says [`COMPLINE_EVE`], except on Holy Saturday
+/// (whose evening office belongs to the Paschal Triduum rather than ordinary First Vespers).
+pub fn hour_heading(hour: &OfficeHour, day: &CalendarDay, first_vespers: bool) -> HourHeading {
+    let is_holy_saturday = day.celebration.as_ref().is_some_and(|c| c.id == "holy-saturday");
+    let eve = first_vespers && !is_holy_saturday && !hour.feast.is_empty();
+    let season = if eve && hour.hour.eq_ignore_ascii_case("vespers") {
+        FIRST_VESPERS.into()
+    } else if eve && hour.hour.eq_ignore_ascii_case("compline") {
+        COMPLINE_EVE.into()
+    } else {
+        season_label(season_str(hour))
+    };
+    HourHeading { season, feast: if hour.feast.is_empty() { day_name(day) } else { hour.feast.clone() } }
 }
 
 fn celebration(hour: &OfficeHour) -> String {
@@ -1153,5 +1203,45 @@ mod tests {
         assert_eq!(compline_night_day(jan1, jan1, 0), Some(dec31));
         assert_eq!(compline_night_day(dec31, jan1, 1), Some(dec31));
         assert_eq!(compline_night_day(jan1, jan1, 2), None);
+    }
+
+    #[test]
+    fn hour_heading_separates_first_vespers_from_compline_eve_and_excludes_holy_saturday() {
+        let make_hour = |name: &str, season: Option<Season>, feast: &str| OfficeHour {
+            hour: name.into(),
+            date: Date::new(2026, 12, 24),
+            form: liturgy::PrayerForm::Private,
+            title: name.into(),
+            season,
+            feast: feast.into(),
+            rank: None,
+            color: None,
+            paschaltide: false,
+            bare: false,
+            sections: Vec::new(),
+            decisions: Vec::new(),
+        };
+        let mut christmas_eve = bare_day(Season::Advent, "Vigil of the Nativity");
+        christmas_eve.date = Date::new(2026, 12, 24);
+        let v = hour_heading(&make_hour("Vespers", Some(Season::Christmas), "The Nativity of Our Lord"), &christmas_eve, true);
+        let c = hour_heading(&make_hour("Compline", Some(Season::Christmas), "The Nativity of Our Lord"), &christmas_eve, true);
+        let l = hour_heading(&make_hour("Lauds", Some(Season::Advent), "Vigil of the Nativity"), &christmas_eve, true);
+        assert_eq!(v.season, FIRST_VESPERS);
+        assert_eq!(c.season, COMPLINE_EVE);
+        assert_eq!(l.season, "Advent");
+
+        let mut holy_sat = bare_day(Season::Passiontide, "Holy Saturday");
+        holy_sat.date = Date::new(2026, 4, 11);
+        holy_sat.celebration = Some(std::sync::Arc::new(calendar::Feast::synthetic(
+            "holy-saturday",
+            "Holy Saturday",
+            calendar::Rank::Double1stClass,
+            calendar::Color::Violet,
+            calendar::Category::Feria,
+        )));
+        let hs_v = hour_heading(&make_hour("Vespers", Some(Season::Easter), "Sunday of the Resurrection"), &holy_sat, true);
+        let hs_c = hour_heading(&make_hour("Compline", Some(Season::Easter), "Sunday of the Resurrection"), &holy_sat, true);
+        assert_eq!(hs_v.season, "Eastertide");
+        assert_eq!(hs_c.season, "Eastertide");
     }
 }

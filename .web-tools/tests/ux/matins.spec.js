@@ -10,7 +10,7 @@ test("Matins offers just this day's sections, including with an explicit prayer 
   await expect(index).toBeHidden();
   await summary.press("Enter");
   const links = index.getByRole("link");
-  const headings = page.locator(".elements > h2");
+  const headings = page.locator(".elements > h2:not(.session-prayers-heading)");
   await expect(links).toHaveText(await headings.allTextContents());
   await expect(page.locator(".hour-scroll-tick")).toHaveCount(await headings.count());
 

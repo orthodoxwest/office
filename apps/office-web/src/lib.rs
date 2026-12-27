@@ -272,7 +272,10 @@ async fn entry(server: Arc<Server>, route: Route, req: Request) -> Response<Body
     let (parts, body) = resp.into_parts();
     let bytes = match axum::body::to_bytes(body, usize::MAX).await {
         Ok(bytes) => bytes,
-        Err(e) => return http::http_error(&format!("reading page: {e}"), StatusCode::INTERNAL_SERVER_ERROR),
+        Err(e) => {
+            eprintln!("reading page: {e}");
+            return http::http_error(presentation::FAILED_MESSAGE, StatusCode::INTERNAL_SERVER_ERROR);
+        }
     };
     let content = etag::content(&bytes);
     let tag = etag::tag(&context, &content);
@@ -556,9 +559,9 @@ mod routing_tests {
             "{today}"
         );
         assert!(home.contains("data-nosnippet") && today.contains("data-nosnippet"));
-        assert_eq!(title(&dated), "Lauds — Friday, December 25, 2026", "a dated hour keeps its date");
+        assert_eq!(title(&dated), "Lauds — Friday, December 25, 2026 — Daily Office", "a dated hour keeps its date");
         let (_, dated_home) = get("example.org", "/?date=2026-12-25").await;
-        assert_eq!(title(&dated_home), "Daily Office — Friday, December 25, 2026");
+        assert_eq!(title(&dated_home), "Friday, December 25, 2026 — Daily Office");
         assert!(!dated_home.contains("ld+json") && !today.contains("ld+json"), "only home names the site");
         let site_data = home
             .split("<script type=\"application/ld+json\">")
@@ -579,9 +582,12 @@ mod routing_tests {
         assert_eq!(far.matches("rel=\"nofollow\"").count(), 2, "neither neighbour of a far year is indexed");
         // Nor month by month across the years.
         let (_, january) = get("example.org", &format!("/calendar/{}/01", this_year - 10)).await;
-        assert!(january.contains("rel=\"nofollow\"><span class=\"continuation-label\">Previous month"), "{january}");
+        assert!(january.contains("rel=\"nofollow\"><span class=\"continuation-label\" aria-hidden=\"true\">Previous month"), "{january}");
         let (_, this_january) = get("example.org", &format!("/calendar/{this_year}/12")).await;
-        assert!(!this_january.contains("rel=\"nofollow\"><span class=\"continuation-label\">Next month"), "next year is indexed");
+        assert!(
+            !this_january.contains("rel=\"nofollow\"><span class=\"continuation-label\" aria-hidden=\"true\">Next month"),
+            "next year is indexed"
+        );
         // Nor is a year beyond the ones every front offers built at all.
         let years = presentation::offered_years(this_year);
         let (before, after) = (years.start() - 1, years.end() + 1);

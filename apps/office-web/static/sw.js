@@ -59,6 +59,9 @@ var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 var HOUR_DATED_RE = /^\/(lauds|prime|terce|sext|none|vespers|compline)\/(\d{4}-\d{2}-\d{2})$/;
 // A year's frontispiece, one of its months, or the whole year.
 var CALENDAR_RE = /^\/calendar\/\d{4}(?:\/(?:0[1-9]|1[0-2]|all))?$/;
+// The server's /offline notice, saved with the shell so it wears the reader's theme
+// and menu, answered as 503. Before the shell is saved, a plain copy of its words.
+var OFFLINE_PATH = "/offline";
 
 function assetURL(path) {
   return path + (ASSET_STAMPS[path] ? "?v=" + ASSET_STAMPS[path] : ASSET_Q);
@@ -139,11 +142,10 @@ function revalidate(req, cached) {
 }
 
 function isCacheable(resp) {
-  // An origin response may explicitly prohibit storage. Keep this guard here
-  // so older callers cannot accidentally cache a newly introduced no-store
-  // route.
+  // An origin response may explicitly prohibit storage, and redirected responses
+  // (e.g. from unpadded-date URLs) must never be stored under navigation keys.
   var cacheControl = resp && resp.headers && resp.headers.get("Cache-Control");
-  return Boolean(resp && resp.ok && !(cacheControl && /(^|,)\s*no-store(?:\s*,|$)/i.test(cacheControl)));
+  return Boolean(resp && resp.ok && !resp.redirected && !(cacheControl && /(^|,)\s*no-store(?:\s*,|$)/i.test(cacheControl)));
 }
 
 function putIfOk(cache, req, resp) {
@@ -259,7 +261,7 @@ function precacheAssets(cache, urls) {
 
 function todayShellURLs() {
   var today = localDateSlug(new Date());
-  var urls = ["/?date=" + today, "/reminders", "/about"];
+  var urls = ["/?date=" + today, "/reminders", "/about", OFFLINE_PATH];
   for (var h = 0; h < HOURS.length; h++) {
     urls.push("/" + HOURS[h] + "/" + today);
   }
@@ -487,34 +489,45 @@ function fetchWithTimeout(req, timeoutMS) {
 }
 
 function offlineResponse() {
-  return new Response(
-    "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\">" +
+  return caches.open(CACHE).then(function (cache) {
+    return cache.match(OFFLINE_PATH);
+  }).then(function (saved) {
+    return saved ? saved.text() : null;
+  }).then(function (body) {
+    return new Response(body || offlineFallback(), {
+      status: 503,
+      headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }
+    });
+  }, function () {
+    return new Response(offlineFallback(), {
+      status: 503,
+      headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }
+    });
+  });
+}
+
+function offlineFallback() {
+  return "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\">" +
     "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">" +
-    "<meta name=\"description\" content=\"Benedictine Divine Office offline page.\">" +
-    "<title>Offline - Daily Office</title>" +
+    "<meta name=\"robots\" content=\"noindex\">" +
+    "<meta name=\"theme-color\" content=\"#faf3e9\">" +
+    "<title>You’re offline — Daily Office</title>" +
     "<link rel=\"stylesheet\" href=\"" + assetURL("/static/style.css") + "\">" +
     "<link rel=\"icon\" type=\"image/svg+xml\" href=\"" + assetURL("/static/favicon.svg") + "\">" +
-    "<link rel=\"manifest\" href=\"" + assetURL("/static/manifest.webmanifest") + "\">" +
-    "<meta name=\"theme-color\" content=\"#faf3e9\">" +
-    "<script src=\"" + assetURL("/static/app.js") + "\" defer></script></head><body>" +
+    "<script src=\"" + assetURL("/static/app.js") + "\" defer></script></head><body class=\"page-notice\">" +
     "<a class=\"skip-link\" href=\"#main-content\">Skip to content</a>" +
     "<header class=\"site-header\"><div class=\"site-nav-shell\">" +
     "<a class=\"site-brand\" href=\"/\" data-nav=\"home\"><span aria-hidden=\"true\">✠</span> Daily Office</a>" +
-    "<details class=\"site-menu\"><summary>Menu</summary><nav aria-label=\"Primary\">" +
+    "<nav class=\"site-nav\" aria-label=\"Primary\">" +
     "<a href=\"/calendar\" data-nav=\"calendar\">Ordo</a>" +
-    "<a class=\"nav-secondary\" href=\"/reminders\" data-nav=\"reminders\">Reminders</a>" +
-    "<a class=\"nav-secondary\" href=\"/about\" data-nav=\"about\">About</a>" +
-    "</nav></details>" +
-    "</div></header><main id=\"main-content\">" +
-    "<section class=\"offline-page\" aria-labelledby=\"offline-heading\">" +
-    "<p class=\"home-kicker\">Offline</p>" +
-    "<h1 id=\"offline-heading\">This page is not saved</h1>" +
-    "<p>The page you requested is not available in the offline cache.</p>" +
-    "<p>Recently visited pages and the next two weeks of hours are available after the app has synced online.</p>" +
-    "<p class=\"offline-actions\"><a class=\"pray-now\" href=\"/\" data-nav=\"home\">Open saved home page</a></p>" +
-    "</section></main><footer><p>Benedictine Divine Office</p></footer></body></html>",
-    { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } }
-  );
+    "<a href=\"/reminders\">Reminders</a>" +
+    "<a href=\"/about\">About</a></nav>" +
+    "</div></header><main id=\"main-content\"><div class=\"not-found\">" +
+    "<h1>You’re offline</h1>" +
+    "<p class=\"not-found-msg\">This page hasn’t been saved on this device. The hours of the next two weeks, " +
+    "and the pages you’ve opened lately, are here without a connection.</p>" +
+    "<p class=\"not-found-home\"><a href=\"/\" data-nav=\"home\">Go to today’s hours</a></p>" +
+    "</div></main></body></html>";
 }
 
 // cacheFirst serves a cached static asset immediately when present, otherwise
@@ -769,7 +782,7 @@ function runPrecache() {
         }
         // The ordo's few pages first, so the offline Ordo is ready soonest.
         urls = ordo.concat(urls);
-        urls.push("/reminders", "/about");
+        urls.push("/reminders", "/about", OFFLINE_PATH);
         return pruneOldPages(cache, today).then(function () {
           return uncachedURLs(cache, urls);
         }).then(function (missing) {

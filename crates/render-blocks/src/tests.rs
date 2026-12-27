@@ -175,6 +175,21 @@ fn compline_opens_with_a_heading_and_collapsible_sections_do_not() {
     assert_eq!(sections[1].blocks[0].kind, BlockKind::Paragraph);
 }
 
+#[test]
+fn short_lesson_gloss_applies_only_to_compline_chapter_not_matins_lesson() {
+    let mut compline_short = elem(ElementType::Chapter, "Brethren, be sober, be vigilant.");
+    compline_short.source_ref = liturgy::COMPLINE_SHORT_LESSON_REF.into();
+    let compline_blocks = element_blocks(&[compline_short]);
+    assert_eq!(compline_blocks[0].plain_text(), "Short Lesson");
+    assert_eq!(compline_blocks[0].runs[0].gloss.map(|g| g.title), Some("Short Lesson"));
+
+    let mut matins_short = elem(ElementType::Lesson, "Watch ye, stand fast in the faith.");
+    matins_short.label = "Short Lesson".into();
+    let matins_blocks = element_blocks(&[matins_short]);
+    assert_eq!(matins_blocks[0].plain_text(), "Short Lesson");
+    assert!(matins_blocks[0].runs[0].gloss.is_none());
+}
+
 /// The text of rendered HTML, entities decoded.
 fn html_text(html: &str) -> String {
     let mut out = String::new();

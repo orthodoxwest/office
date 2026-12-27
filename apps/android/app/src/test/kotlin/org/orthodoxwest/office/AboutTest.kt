@@ -158,13 +158,13 @@ class AboutTest {
             "compline" to LocalTime.of(21, 0),
         )
         val times = sunPeriods(view.periods, sun, clock).flatMap { it.hours }.associate { it.hour to it.time }
-        assertEquals("sunrise · 6:48 am", times["lauds"])
-        assertEquals("first hour · 7:43 am", times["prime"])
-        assertEquals("third hour · 9:31 am", times["terce"])
-        assertEquals("solar noon · 12:14 pm", times["sext"])
-        assertEquals("ninth hour · 2:15 pm", times["none"])
-        assertEquals("sunset · 5:19 pm", times["vespers"])
-        assertEquals("sunrise, 6:48 am", aboutTimeSpoken(times.getValue("lauds")))
+        assertEquals("sunrise · 6:48 AM", times["lauds"])
+        assertEquals("first hour · 7:43 AM", times["prime"])
+        assertEquals("third hour · 9:31 AM", times["terce"])
+        assertEquals("solar noon · 12:14 PM", times["sext"])
+        assertEquals("ninth hour · 2:15 PM", times["none"])
+        assertEquals("sunset · 5:19 PM", times["vespers"])
+        assertEquals("sunrise, 6:48 AM", aboutTimeSpoken(times.getValue("lauds")))
         assertEquals(view.periods.flatMap { it.hours }.first { it.hour == "compline" }.time, times["compline"])
     }
 

@@ -19,8 +19,8 @@ let reminderLeads: [(minutes: Int, label: String)] = [
     (0, "At the hour"), (5, "5 minutes before"), (10, "10 minutes before"), (15, "15 minutes before"), (30, "30 minutes before"),
 ]
 
-/// Monday first, as the web's Days row; 1 is Sunday, as the calendar counts.
-let reminderWeek = [2, 3, 4, 5, 6, 7, 1]
+/// Sunday first, as the web's Days row and every calendar in the app; 1 is Sunday, as the calendar counts.
+let reminderWeek = [1, 2, 3, 4, 5, 6, 7]
 
 /// Where the phone last was, read while the app was open, and when: the sun's times are this place's.
 struct StoredPlace: Equatable {

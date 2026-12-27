@@ -68,7 +68,7 @@ test("reminder choices update the subscription URL", { tag: "@webkit" }, async (
   await expect(feedURL).toContainText("days=sun");
 });
 
-test("reminder copy failure reveals the calendar address", async ({ page }) => {
+test("reminder copy failure reveals the calendar link", async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(navigator, "clipboard", {
       configurable: true,
@@ -80,7 +80,7 @@ test("reminder copy failure reveals the calendar address", async ({ page }) => {
   await page.getByRole("button", { name: "Copy link" }).click();
 
   await expect(page.locator("#reminder-copy-note")).toHaveText(
-    "Copy unavailable. The calendar address is shown below.",
+    "Copy unavailable. The calendar link is shown below.",
   );
   await expect(page.locator(".reminder-address")).toHaveAttribute("open", "");
   await expect(page.locator("#reminder-url")).toBeVisible();

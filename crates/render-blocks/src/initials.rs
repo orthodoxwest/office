@@ -76,7 +76,7 @@ pub fn initial_fit(letter: char) -> InitialFit {
         'R' => fit(0.08, -0.8, 0.0),
         'T' => high(fit(-0.15, 0.65, -0.06)),
         'V' => high(fit(-0.265, 1.0, -0.025)),
-        'W' => high(fit(-0.215, 0.85, -0.025)),
+        'W' => high(fit(-0.215, 0.75, -0.025)),
         'Y' => high(fit(-0.1, 0.6, -0.025)),
         _ => PLAIN,
     }

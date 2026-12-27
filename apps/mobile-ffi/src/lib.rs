@@ -13,6 +13,12 @@ use std::sync::{Arc, Mutex};
 
 use calendar::{CalendarData, Date, MoveableDates, build_calendar};
 use corpus::typography::typeset;
+
+/// A name or a heading as every front sets it: typeset, its short words kept with what follows
+/// (`corpus::typography::keep_together`, the web's `name` filter).
+pub(crate) fn name(s: &str) -> String {
+    corpus::typography::keep_together(&typeset(s))
+}
 use liturgy::{OfficeHour, PrayerForm};
 use office::prime::reads_martyrology;
 use office::summary::{CommSummary, HourSummary, ordo_day};
@@ -136,6 +142,10 @@ impl OfficeCore {
         if !composed.feast.is_empty() {
             view.feast_id = self.feast_id("", &composed.feast, date);
         }
+        // The header as the web's: "First Vespers" after the date on the eve, a feria's name.
+        let heading = presentation::hour_heading(&composed, office_day, office_day.vespers.first_vespers_of().is_some());
+        view.feast = name(&heading.feast);
+        view.season_label = heading.season;
         // Whether the setting had a reading to show or hide, as the usage beacon reports it.
         let has_reading = if martyrology { reads_martyrology(&composed) } else { hour == "prime" && reads_martyrology(&compose(true)?) };
         view.martyrology = has_reading.then_some(martyrology);
@@ -165,8 +175,8 @@ impl OfficeCore {
         let (feast_name, feast_alias) = split_alias(&heading.feast);
         Ok(HomeView {
             date_label: long_date(shown),
-            feast: typeset(&heading.feast),
-            feast_name: typeset(feast_name),
+            feast: name(&heading.feast),
+            feast_name: name(feast_name),
             feast_alias: typeset(feast_alias),
             octave_note: heading.octave_note,
             season: heading.season,
@@ -174,7 +184,7 @@ impl OfficeCore {
             ornament: ornament(gilding_class(Some(day.season), Some(day.color), day_in_paschaltide(day, &year.moveable))),
             first_class: home_first_class(day, &year.moveable),
             penitential: day.penitential.labels().into_iter().map(String::from).collect(),
-            commemorations: day.commemorations.iter().map(|c| typeset(&c.name)).collect(),
+            commemorations: day.commemorations.iter().map(|c| name(&c.name)).collect(),
             feast_id: day.celebration.as_ref().map(|c| self.feast_id(&c.id, &c.name, shown)).unwrap_or_default(),
             commemoration_ids: day.commemorations.iter().map(|c| self.feast_id(&c.id, &c.name, shown)).collect(),
             versicle: versicle.as_ref().map(|v| typeset(&v.versicle)).unwrap_or_default(),
@@ -648,6 +658,30 @@ pub struct DayNavWords {
 #[uniffi::export]
 pub fn day_nav_words() -> DayNavWords {
     DayNavWords { previous: presentation::PREVIOUS_DAY.into(), next: presentation::NEXT_DAY.into() }
+}
+
+/// What a page that cannot be shown says, as the web's notice words it: its title
+/// (`presentation::FAILED_TITLE`), what failed for an hour (`HOUR_FAILED`) or another page
+/// (`FAILED_MESSAGE`), a missing feast (`FEAST_MISSING`), and where to report it. The engine's own
+/// words go to the log, never to the reader.
+#[derive(Clone, Debug, PartialEq, Eq, uniffi::Record)]
+pub struct FailureWords {
+    pub title: String,
+    pub hour: String,
+    pub page: String,
+    pub feast_missing: String,
+    pub report_url: String,
+}
+
+#[uniffi::export]
+pub fn failure_words() -> FailureWords {
+    FailureWords {
+        title: presentation::FAILED_TITLE.into(),
+        hour: presentation::HOUR_FAILED.into(),
+        page: presentation::FAILED_MESSAGE.into(),
+        feast_missing: presentation::FEAST_MISSING.into(),
+        report_url: presentation::REPORT_ISSUE_URL.into(),
+    }
 }
 
 /// What the ordo's § and fish say in the note a tap opens, as the web's titles word them
@@ -1501,7 +1535,7 @@ pub fn about() -> AboutView {
             AboutBlock::Verse { text, cite } => AboutBlockView { text: text.into(), cite: cite.into(), ..block("verse") },
             AboutBlock::Intro(text) => AboutBlockView { text: text.into(), ..block("intro") },
             AboutBlock::Heading(text) => AboutBlockView { text: text.into(), ..block("heading") },
-            AboutBlock::Paragraph(text) => paragraph(text),
+            AboutBlock::Paragraph(text) | AboutBlock::Fronted { apps: text, .. } => paragraph(text),
             // The apps' word on the other front is the website, set as any paragraph.
             AboutBlock::Elsewhere => paragraph(ABOUT_ON_THE_WEB),
             AboutBlock::Hours => block("hours"),
@@ -1811,7 +1845,7 @@ impl OrdoDayView {
         let comms = |c: &[CommSummary]| {
             c.iter()
                 .map(|c| CommemorationView {
-                    name: typeset(&c.name),
+                    name: name(&c.name),
                     incipit: typeset(&c.incipit),
                     feast_id: core.feast_id("", &c.name, d.date),
                 })
@@ -1822,7 +1856,7 @@ impl OrdoDayView {
         OrdoDayView {
             date: CivilDate::from(d.date),
             weekday: d.date.weekday().name()[..3].to_string(),
-            feast: typeset(&day_name(d)),
+            feast: name(&day_name(d)),
             feast_id: d.celebration.as_ref().map(|c| core.feast_id(&c.id, &c.name, d.date)).unwrap_or_default(),
             rank: o.rank,
             rank_full: o.rank_full,
@@ -1835,7 +1869,7 @@ impl OrdoDayView {
             rail_lead_from: rail.lead_from.map(|c| c.as_str().to_string()).unwrap_or_default(),
             fast: o.fast,
             abstinence: o.abstinence,
-            commemorations: o.commemorations.iter().map(|c| typeset(c)).collect(),
+            commemorations: o.commemorations.iter().map(|c| name(c)).collect(),
             commemoration_ids: d.commemorations.iter().map(|c| core.feast_id(&c.id, &c.name, d.date)).collect(),
             monastic: d
                 .monastic
@@ -1883,14 +1917,17 @@ pub struct HourView {
     pub title: String,
     /// "Wednesday, September 30, 2026".
     pub date_label: String,
-    /// The day's celebration; empty on a feria.
+    /// The day's celebration, or on a feria the day's name as home gives it.
     pub feast: String,
     /// Feast identifier for the hour's celebration, or empty when none.
     #[uniffi(default = "")]
     pub feast_id: String,
     /// The season in lower case ("pentecost"), empty when none.
     pub season: String,
-    /// The season as the hour header names it ("Lent", "Eastertide"); empty after Pentecost.
+    /// The season as the hour header names it ("Lent", "Eastertide"), or "First Vespers" on an
+    /// evening whose Vespers keeps the morrow, at its Vespers and Compline
+    /// (`presentation::hour_heading`), glossed by
+    /// `season_gloss` as a season is; empty after Pentecost.
     pub season_label: String,
     /// The ornament season: "quiet", "passiontide", "eastertide", or empty.
     pub ornament: String,
@@ -1942,7 +1979,7 @@ impl HourView {
             hour: hour_name.to_string(),
             title: hour.title.clone(),
             date_label: long_date(d),
-            feast: typeset(&hour.feast),
+            feast: name(&hour.feast),
             feast_id: String::new(),
             season: hour.season.map(|s| s.as_str().to_string()).unwrap_or_default(),
             season_label: hour.season.map(|s| season_label(s.as_str())).unwrap_or_default(),

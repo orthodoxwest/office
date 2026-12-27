@@ -50,8 +50,16 @@ private const val LYRIC_SPACES = 2.45f
 /** The band above a numbered stanza's score for its number, in the verse's em (style.css's `.chant-stanza`). */
 private const val NUMBER_BAND = 0.4f
 
-/** Te lucis stanza 2's first line, in verse ems. Its number's baseline was 0.44em above the score. */
+/** Te lucis stanza 2's first line, in verse ems. */
 private const val NORMAL_STAFF_TOP = 0.877045f
+
+/**
+ * How far a stanza's number stands above the score, in verse ems, when the staff starts
+ * [NORMAL_STAFF_TOP] down: the web's `.chant-stanza-number` box rises 1.1 of its own ems (0.85 of
+ * the verse's) and, at line-height 1, holds its baseline at Garamond's 0.71em ascent. Its baseline
+ * thus stands 0.877 + 0.3315 = 1.2085 verse ems above the first staff line at any staff top.
+ */
+private const val NUMBER_ABOVE = 0.85f * (1.1f - 0.71f)
 
 /**
  * A chant score (a `BlockKind.SCORE` block, with the Chant setting on): neuma engraves its GABC
@@ -87,7 +95,7 @@ fun Score(block: BlockView, modifier: Modifier) {
             }
             if (block.marker.isNotEmpty()) {
                 val staffTop = page.firstStaffTop?.let { it * fit } ?: (NORMAL_STAFF_TOP * lyric)
-                val baseline = (staffTop - (NORMAL_STAFF_TOP + 0.44f) * lyric).roundToInt()
+                val baseline = (staffTop - (NORMAL_STAFF_TOP + NUMBER_ABOVE) * lyric).roundToInt()
                 Text(
                     block.marker,
                     Modifier.layout { measurable, constraints ->

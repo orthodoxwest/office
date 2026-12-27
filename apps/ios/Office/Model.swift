@@ -205,7 +205,10 @@ final class AppModel: ObservableObject {
     /// crown's play.
     @Published var path: [Entry] = [] {
         didSet {
-            if path.last?.id != oldValue.last?.id { overlay = .none }
+            if path.last?.id != oldValue.last?.id {
+                overlay = .none
+                headerFoot = nil
+            }
             if path.map(\.id) != oldValue.map(\.id) || path.map(\.page) != oldValue.map(\.page) { CrownPlayer.shared.cut() }
         }
     }
@@ -217,6 +220,9 @@ final class AppModel: ObservableObject {
             if overlay != .none { CrownPlayer.shared.cut() }
         }
     }
+    /// The foot of the header beam the menu or Settings hangs from, in the window's space: the
+    /// page's own header, measured, wherever the band above it or the page's scroll leaves it.
+    @Published private(set) var headerFoot: CGFloat?
     /// Whether a frontispiece has laid the year's course in yet: once a launch, as the web's once
     /// a session. Not published: it only answers whether the next stroke runs.
     var courseLaid = false
@@ -345,17 +351,25 @@ final class AppModel: ObservableObject {
     /// Opens `shown` if another overlay or none is open, and closes it if it is.
     func toggle(_ shown: Overlay) {
         overlay = overlay == shown ? .none : shown
+        if overlay == .none { headerFoot = nil }
+    }
+
+    /// Hangs the header's overlay from a header whose beam ends at `y` in the window.
+    func hang(from y: CGFloat) {
+        if headerFoot != y { headerFoot = y }
     }
 
     /// Closes the header's overlay.
     func closeOverlay() {
         overlay = .none
+        headerFoot = nil
     }
 
     /// Opens `next` over the current page; a page of the same kind replaces it, as a link would.
     func open(_ next: Page) {
         // Also when `next` is the page shown, which leaves `path` as it is.
         overlay = .none
+        headerFoot = nil
         if next == page { return }
         if next.kind == page.kind {
             // Replaced in place, as a link is followed: the same visit, so no push; the page
@@ -398,8 +412,9 @@ final class AppModel: ObservableObject {
 
     /**
      * The name of a feast page's way back to the page under its visit `entry` (the web's
-     * `back_link`): "Today" or "November 10" for a day's page, "Ordo, November 2026" for the
-     * ordo's month, or nil for the search or anything else, whose way back is the search.
+     * `back_link`): "Today" or "November 10" for a day's page, "Lauds" or "Lauds, November 10"
+     * for an hour's, "Ordo, November 2026" for the ordo's month, or nil for the search or
+     * anything else, whose way back is the search.
      */
     func feastBack(_ entry: Int) -> String? {
         guard let at = path.firstIndex(where: { $0.id == entry }) else { return nil }
@@ -408,7 +423,7 @@ final class AppModel: ObservableObject {
         case let .home(d): return feastBackToDay(date: d, today: today)
         case let .ordo(y, m, _): return feastBackToOrdo(date: CivilDate(year: Int32(y), month: Int32(m), day: 1))
         case let .year(y): return feastBackToOrdoYear(year: Int32(y))
-        case let .hour(_, h): return hourLabel(h)
+        case let .hour(d, h): return feastBackToHour(hour: h, date: d, today: today)
         default: return nil
         }
     }
@@ -416,6 +431,7 @@ final class AppModel: ObservableObject {
     /// Back from the visit `entry` to the page under it, as the edge swipe goes.
     func back(from entry: Int) {
         guard path.last?.id == entry else { return }
+        headerFoot = nil
         path.removeLast()
     }
 
@@ -424,6 +440,7 @@ final class AppModel: ObservableObject {
         step = nil
         // Also from home itself, where `path` stays empty.
         overlay = .none
+        headerFoot = nil
         root = today
         path = []
     }

@@ -124,6 +124,9 @@ import kotlin.math.sin
 /** Width from which About sets the Horologium, hours and invitation as a right rail beside the prose. */
 private val AboutRailFrom = 840.dp
 
+/** Lifted night rubric for About's epigraph verse (over the head's glow) and specimen tablet wash (style.css). */
+private val AboutNightRubric = Color(0xFFE08585)
+
 /**
  * About the Office, set as the web's `/about`: the feast page's painted frontispiece head, an
  * illuminated drop-cap introduction, the interactive Horologium over an open hand-ruled hours
@@ -230,9 +233,12 @@ fun AboutScreen(
                     space = Space.NONE,
                 )
             }
+            // The introduction is set a size under the hour's body, as the web's `.about-intro`
+            // (1.08rem, 1.14rem on a wide screen, both at 1.58).
+            val size = if (LocalWide.current) 18.24f else 17.28f
             Opening(
                 dropCapBlock,
-                body,
+                body.copy(fontSize = size.sp, lineHeight = (size * 1.58f).sp),
                 Modifier.padding(top = 4.dp).clearAndSetSemantics { contentDescription = intro },
                 textStart = 0.dp,
             )
@@ -311,7 +317,9 @@ fun AboutScreen(
             } else {
                 Modifier.measure()
             }
-            Column(containerMod.padding(top = 18.dp)) {
+            // The head's ruled course stands where the web's does under the header: 19.4dp under a
+            // phone's beam, the crown's middle on it; 43.4dp under the wide header.
+            Column(containerMod.padding(top = if (wide) 25.4.dp else 1.4.dp)) {
                 AboutHead(view.kicker, view.title, verse?.text.orEmpty(), verse?.cite.orEmpty(), wide = wide)
                 if (wide) {
                     Row(
@@ -423,7 +431,8 @@ private fun AboutHead(kicker: String, title: String, verseText: String, verseCit
             }
             Text(
                 title,
-                Modifier.padding(top = 2.4.dp).semantics { heading() },
+                // The web's kicker keeps 0.9rem under it (`.about-kicker`).
+                Modifier.padding(top = 14.4.dp).semantics { heading() },
                 style = Type.body.copy(
                     fontSize = titleSize.sp,
                     lineHeight = (titleSize * 1.12f).sp,
@@ -432,6 +441,7 @@ private fun AboutHead(kicker: String, title: String, verseText: String, verseCit
                 ),
             )
             if (verseText.isNotEmpty()) {
+                val verseRubric = if (p.dark) AboutNightRubric else p.rubric
                 // One verse to a line (the core parts them with `\n`), each centred, and one that
                 // a phone must wrap is wrapped in balanced lines.
                 Text(
@@ -440,7 +450,7 @@ private fun AboutHead(kicker: String, title: String, verseText: String, verseCit
                     style = Type.body.copy(
                         fontSize = if (wide) 18.6.sp else 17.6.sp,
                         lineHeight = 25.sp,
-                        color = p.rubric,
+                        color = verseRubric,
                         fontStyle = FontStyle.Italic,
                         textAlign = TextAlign.Center,
                         lineBreak = LineBreak.Heading,
@@ -453,7 +463,7 @@ private fun AboutHead(kicker: String, title: String, verseText: String, verseCit
                         fontSize = 12.48.sp,
                         lineHeight = 18.sp,
                         letterSpacing = 1.25.sp,
-                        color = p.rubric.copy(alpha = 0.92f),
+                        color = verseRubric.copy(alpha = 0.92f),
                         fontFeatureSettings = ALL_SMALL_CAPS,
                         textAlign = TextAlign.Center,
                     ),
@@ -477,13 +487,7 @@ private fun AboutSectionHeading(text: String, seed: Int) {
             val u = 1.dp.toPx()
             drawPath(ruledLine(0f, size.height - 0.5f * u, size.width, size.height - 0.5f * u, 1.25f * u, seed, u), p.lining.copy(alpha = 0.78f))
         }.padding(bottom = 6.dp),
-        style = Type.body.copy(
-            fontSize = 15.68.sp,
-            lineHeight = 20.4.sp,
-            letterSpacing = 2.35.sp,
-            color = p.titulus,
-            fontFeatureSettings = ALL_SMALL_CAPS,
-        ),
+        style = Type.sectionTitulus.copy(color = p.titulus),
     )
 }
 
@@ -1098,6 +1102,7 @@ private fun SpecimenLeaf(
     val tablet = ImageBitmap.imageResource(R.drawable.tablet)
     val wash = homeInk(p).tabletWash
     val pool = homeInk(p).nowPool
+    val rubric = if (p.dark) AboutNightRubric else p.rubric
     val lineStyle = Type.body.copy(fontSize = 16.5.sp, lineHeight = 24.sp, color = p.text)
     var openingLayout by remember { mutableStateOf<TextLayoutResult?>(null) }
     val crossIndex = remember(specimen.openingVersicle) { specimen.openingVersicle.indexOf('✠') }
@@ -1148,7 +1153,7 @@ private fun SpecimenLeaf(
             Modifier.fillMaxWidth().litPool(litKey == "rubric", pool)
                 .pointerInput(Unit) { detectTapGestures { onToggleKey("rubric") } }
                 .padding(bottom = 6.dp),
-            style = lineStyle.copy(fontSize = 15.sp, color = p.rubric, fontStyle = FontStyle.Italic),
+            style = lineStyle.copy(fontSize = 15.sp, color = rubric, fontStyle = FontStyle.Italic),
         )
         Text(
             buildAnnotatedString {
@@ -1170,13 +1175,13 @@ private fun SpecimenLeaf(
                     contentDescription = "Versicle. " + specimen.openingVersicle.replace("✠", "sign of the cross,")
                 },
         ) {
-            Text("℣.", Modifier.width(27.dp).pointerInput(Unit) { detectTapGestures { onToggleKey("vr") } }, style = lineStyle.copy(color = p.rubric))
+            Text("℣.", Modifier.width(27.dp).pointerInput(Unit) { detectTapGestures { onToggleKey("vr") } }, style = lineStyle.copy(color = rubric))
             Text(
                 buildAnnotatedString {
                     val parts = specimen.openingVersicle.split("✠", limit = 2)
                     append(parts[0])
                     if (parts.size == 2) {
-                        withStyle(SpanStyle(color = p.rubric)) { append("✠") }
+                        withStyle(SpanStyle(color = rubric)) { append("✠") }
                         append(parts[1])
                     }
                 },
@@ -1197,7 +1202,7 @@ private fun SpecimenLeaf(
                 .padding(bottom = 8.dp)
                 .clearAndSetSemantics { contentDescription = "Response. ${specimen.openingResponse}" },
         ) {
-            Text("℟.", Modifier.width(27.dp), style = lineStyle.copy(color = p.rubric))
+            Text("℟.", Modifier.width(27.dp), style = lineStyle.copy(color = rubric))
             Text(specimen.openingResponse, style = lineStyle)
         }
 
@@ -1222,11 +1227,11 @@ private fun SpecimenLeaf(
                 },
         ) {
             Row(Modifier.fillMaxWidth().padding(bottom = 4.dp)) {
-                Text("℣.", Modifier.width(27.dp), style = lineStyle.copy(color = p.rubric))
+                Text("℣.", Modifier.width(27.dp), style = lineStyle.copy(color = rubric))
                 Text(formV, style = lineStyle)
             }
             Row(Modifier.fillMaxWidth()) {
-                Text("℟.", Modifier.width(27.dp), style = lineStyle.copy(color = p.rubric))
+                Text("℟.", Modifier.width(27.dp), style = lineStyle.copy(color = rubric))
                 Text(formR, style = lineStyle)
             }
             if (formNote.isNotEmpty()) {
@@ -1357,7 +1362,7 @@ private fun LineageList(eras: List<AboutBlockView>, body: TextStyle) {
                             lineHeight = 18.sp,
                             letterSpacing = 1.45.sp,
                             color = p.titulus,
-                            fontFeatureSettings = ALL_SMALL_CAPS,
+                            fontFeatureSettings = "$ALL_SMALL_CAPS, onum",
                         ),
                     )
                     Text(era.text, style = body)

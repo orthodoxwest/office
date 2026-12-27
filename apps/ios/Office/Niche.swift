@@ -64,21 +64,23 @@ struct NicheTokens {
  * One layout's figures, in rem (16pt), as style.css's `.page-home main` gives them for it (each
  * rule marked `NicheFigures.<name>`; Android's TokensTest holds the stylesheet, Niche.kt and this
  * file to each other): the card's width before the zoom, the niche's height at 1 on its heaviest
- * day with the colophon's zoomed margin (on a short screen, down to the invitation), the air above
- * it, the least zoom and the share of the screen's width it may take.
+ * day with the colophon's zoomed margin (on a short screen, down to the invitation), its height at 1
+ * from the header to the hours' closing rule on that day, the air above it, the least zoom and the
+ * share of the screen's width it may take.
  */
 struct NicheFigures {
     let card: CGFloat
     let fit: CGFloat
+    let hours: CGFloat
     let air: CGFloat
     let least: CGFloat
     let share: CGFloat
 
-    static let landscape = NicheFigures(card: 37.5, fit: 49.40625, air: 1.6, least: 0.96, share: 0.62)
-    static let landscapeList = NicheFigures(card: 37.5, fit: 64.75, air: 1.6, least: 0.96, share: 0.62)
-    static let upright = NicheFigures(card: 34.5, fit: 50.90625, air: 2.4, least: 0.9, share: 0.8)
-    static let uprightList = NicheFigures(card: 34.5, fit: 66.25, air: 2.4, least: 0.9, share: 0.8)
-    static let short = NicheFigures(card: 37.5, fit: 35.25, air: 0.5, least: 0.5, share: 0.62)
+    static let landscape = NicheFigures(card: 37.5, fit: 49.40625, hours: 44.125, air: 1.6, least: 0.96, share: 0.62)
+    static let landscapeList = NicheFigures(card: 37.5, fit: 64.75, hours: 60.125, air: 1.6, least: 0.96, share: 0.62)
+    static let upright = NicheFigures(card: 34.5, fit: 50.90625, hours: 47.1875, air: 2.4, least: 0.9, share: 0.8)
+    static let uprightList = NicheFigures(card: 34.5, fit: 66.25, hours: 62.375, air: 2.4, least: 0.9, share: 0.8)
+    static let short = NicheFigures(card: 37.5, fit: 35.25, hours: 35.25, air: 0.5, least: 0.5, share: 0.62)
 
     /// What is not zoomed above the niche (the header) and below it (the colophon), in rem.
     static let above: CGFloat = 5.0625
@@ -87,6 +89,10 @@ struct NicheFigures {
     static let listLandscape: CGFloat = 1203
     /// A short screen, to this high: the niche is fitted down to the invitation.
     static let shortHeight: CGFloat = 560
+    /// How far the least may ease down where the screen is too short for the hours at it (a
+    /// laptop's window), and the room left under their closing rule, in rem.
+    static let floor: CGFloat = 0.62
+    static let hoursMargin: CGFloat = 1
 }
 
 /**
@@ -115,8 +121,11 @@ struct NicheLayout {
         figures = upright ? (list ? .uprightList : .upright) : list ? .landscapeList : short ? .short : .landscape
         let below = short ? 0 : NicheFigures.below
         let raw = (height - 16 * (NicheFigures.above + below)) / (16 * (figures.fit + figures.air))
-        zoom = nicheZoom(raw: raw, width: width, figures: figures)
-        fits = !short && raw >= figures.least
+        // The least eases down where the hours would stand under the fold at it (`--niche-floor`).
+        let hours = (height - 16 * (NicheFigures.above + NicheFigures.hoursMargin)) / (16 * figures.hours)
+        let least = min(figures.least, max(NicheFigures.floor, hours))
+        zoom = nicheZoom(raw: raw, width: width, figures: figures, least: least)
+        fits = !short && raw >= least
     }
 
     var arch: Arch { upright ? .upright : .niche }
@@ -128,10 +137,11 @@ struct NicheLayout {
     var listMiddle: CGFloat { upright ? 118.4 : 108 }
 }
 
-/// `clamp(least, min(raw, share * width / card), 1.5)`, `raw` the height's ratio: style.css's
+/// `clamp(least, min(raw, share * width / card), 1.5)`, `raw` the height's ratio and `least` the
+/// layout's least as the screen's height lets it stand (`--niche-floor`): style.css's
 /// `--niche-zoom`, and Niche.kt's `nicheZoom`.
-func nicheZoom(raw: CGFloat, width: CGFloat, figures f: NicheFigures) -> CGFloat {
-    max(f.least, min(raw, f.share * width / (16 * f.card), 1.5))
+func nicheZoom(raw: CGFloat, width: CGFloat, figures f: NicheFigures, least: CGFloat) -> CGFloat {
+    max(least, min(raw, f.share * width / (16 * f.card), 1.5))
 }
 
 extension Metrics {

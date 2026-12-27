@@ -5,6 +5,7 @@ import android.app.AlarmManager
 import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
+import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateMapOf
@@ -33,6 +34,7 @@ import org.orthodoxwest.office.core.HourView
 import org.orthodoxwest.office.core.OrdoMonthView
 import org.orthodoxwest.office.core.UsageEvent
 import org.orthodoxwest.office.core.aboutNewcomer
+import org.orthodoxwest.office.core.failureWords
 import org.orthodoxwest.office.core.hourNames
 import org.orthodoxwest.office.core.prayerFormChoices
 
@@ -108,8 +110,15 @@ sealed interface Content {
 
     /** The reminders and About, drawn from the page itself. */
     data object Drawn : Content
-    data class Failed(val message: String) : Content
+    /**
+     * A page that could not be shown, in the reader's words (`failureWords`): its [title], and
+     * what failed. The engine's own words go to the log. An empty [title] is a plain message.
+     */
+    data class Failed(val message: String, val title: String = "") : Content
 }
+
+/** A feast's page asked for an id the engine does not know. */
+private class MissingFeast(id: String) : Exception("no feast $id")
 
 /** A visit with its content ready: what the screen shows. */
 data class Shown(val entry: Entry, val content: Content)
@@ -493,7 +502,7 @@ class OfficeViewModel(app: Application, private val saved: SavedStateHandle) : A
                     is Page.Find -> Content.Find(withContext(Dispatchers.Default) { office.findFeasts(page.query, now.year) })
                     is Page.Feast -> Content.Feast(
                         withContext(Dispatchers.Default) { office.feastPage(page.id, now.toLocalDate().toCivil(), chant) }
-                            ?: throw IllegalArgumentException("No feast by that name."),
+                            ?: throw MissingFeast(page.id),
                     )
                     // The frontispiece is arithmetic but for the year's course, which the engine
                     // keeps per year once built.
@@ -510,7 +519,16 @@ class OfficeViewModel(app: Application, private val saved: SavedStateHandle) : A
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                Content.Failed(e.message ?: e.toString())
+                val page = visit.page
+                Log.w("Office", "could not show $page", e)
+                // Without the core itself there are no shared words to say it in.
+                val words = runCatching { failureWords() }.getOrNull()
+                when {
+                    words == null -> Content.Failed(e.message ?: e.toString())
+                    e is MissingFeast -> Content.Failed("", words.feastMissing)
+                    page is Page.Hour -> Content.Failed(words.hour, words.title)
+                    else -> Content.Failed(words.page, words.title)
+                }
             }
             contents[visit.id] = content
             shown = Shown(visit, content)

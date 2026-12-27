@@ -44,7 +44,7 @@ struct ScoreRow: View {
         .overlay(alignment: .topLeading) {
             if !block.marker.isEmpty {
                 let staffTop = page?.firstStaffTop.map { CGFloat($0) * fit } ?? normalStaffTop * CGFloat(lyric)
-                let rise = (normalStaffTop + 0.44) * CGFloat(lyric) - staffTop
+                let rise = (normalStaffTop + numberAbove) * CGFloat(lyric) - staffTop
                 Text(block.marker).font(Font(garamond(Scale.verse.size * 0.85 * m.type))).foregroundStyle(p.rubric)
                     .fixedSize()
                     .alignmentGuide(.top) { $0[.firstTextBaseline] + rise }
@@ -179,8 +179,16 @@ extension EnvironmentValues {
     }
 }
 
-/// Te lucis stanza 2's first staff top in verse ems. Its number's baseline was 0.44em above the score.
+/// Te lucis stanza 2's first staff top in verse ems.
 private let normalStaffTop: CGFloat = 0.877045
+
+/**
+ * How far a stanza's number stands above the score, in verse ems, when the staff starts
+ * `normalStaffTop` down: the web's `.chant-stanza-number` box rises 1.1 of its own ems (0.85 of the
+ * verse's) and, at line-height 1, holds its baseline at Garamond's 0.71em ascent. Its baseline
+ * thus stands 0.877 + 0.3315 = 1.2085 verse ems above the first staff line at any staff top.
+ */
+private let numberAbove: CGFloat = 0.85 * (1.1 - 0.71)
 
 /// The band above a numbered stanza's score for its number, in the verse's em (style.css's
 /// `.chant-stanza`).

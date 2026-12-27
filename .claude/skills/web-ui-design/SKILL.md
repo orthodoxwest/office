@@ -44,7 +44,17 @@ or impose a redesign on an unrelated change.
   the sun and Vespers' and Compline's the moon. One mark per threshold.
 - Current controls use a gold underline (the header's current page takes the
   lining's terracotta); disclosure carets take their label's ink at 70%.
-  Keep Default / Nave / Apse labels and visible keyboard focus.
+  Keep Default / Nave / Apse labels and visible keyboard focus. Focus rings
+  are 2px and come in two inks, by what is focused: the chrome's links,
+  buttons, fields and summaries take the accent; what is painted or gilt
+  on the page (home's card, About's leaf, the glossed terms, the ordo's
+  marks, the hours' section headings) takes the gold, at least 3:1 on
+  plaster, tablet and today's wash. A new control takes its neighbours' ink.
+- Arrows by role: `‹ ›` for a compact step (the month grid's and the ordo's
+  year links), a way back (`‹ Ordo, December 2026`) and a way into a day
+  (`The day's hours ›`, `Open this day ›`); `← →` only for the worded
+  continuation at a page's foot (previous and next day, hour or month). The
+  glyph keeps a no-break space to its word, which a flex link would drop.
 - The starfield belongs to Apse home (on a phone, the apse sky inside the
   head instead: see the painted page below), the post-office epilogue, and, on
   screens 1680px and wider, the margins beside an hour's prayer, which run
@@ -219,9 +229,18 @@ or impose a redesign on an unrelated change.
   screen's foot, short of it by the 16px side gutter (`--home-card-least`
   on the web, `PhoneHome`'s `foot` in the apps), so a long day's heading
   has that height to grow into. With it, every day of a year fits 375×667
-  and 390×844 as today; the wide home keeps its colophon.
+  and 390×844 as today (the heaviest are three commemorations within two
+  octaves, as 2027-07-02: their lines close up on a phone, and their type
+  gives way to 0.8rem up to 760px high so each name keeps to a line; and
+  on a day with no height to give, two commemorations, a fast with a
+  commemoration or a day opened from another (its "Go to today") with a
+  commemoration or a fast, a taller phone sets Matins' band on one line as
+  a shorter one does); a browsed day may scroll. The wide home keeps its
+  colophon.
   Taller phones get a taller design, not the small one stretched: from
-  800px and 880px high the head rises further to a sharper point
+  800px and 880px high (on a slender screen, no wider than 4:7, so a
+  foldable's inner screen or a split iPad keeps the standard head that fits
+  it) the head rises further to a sharper point
   (genarch's "tall" and "taller" shapes, 131° and 123°), the cross, date,
   feast and invitation grow, the hours' rows get a fixed taller minimum
   (never stretched), and the card stands down to the screen's foot,
@@ -234,7 +253,8 @@ or impose a redesign on an unrelated change.
   otherwise the arch keeps its shape and the page rises with the turn,
   frame by frame, to the card's foot and its gutter (app.js; Android's
   `Follow`, iOS's `Reveal.alongside`). Never press the arch and then
-  scroll. The larger type waits
+  scroll. Folding brings the page back down as far as the open raised it,
+  frame by frame with the stage, unless the reader has scrolled since. The larger type waits
   for 375px wide and 830px high; narrower or shorter phones need the
   height for wrapped lines. On a past date "Go to today" follows the
   day's facts (feast, fasts, commemorations) rather than parting them.
@@ -274,8 +294,14 @@ or impose a redesign on an unrelated change.
   fixed margin and the body's padding (6.375rem); `fit` the niche's height
   at 1 on its heaviest day of the year plus the footer's zoomed margin, and
   `air` the zoomed space above it. Figures (`--card-w`, fit, air, least,
-  share): landscape 37.5, 47.25, 1.6rem, 0.96, 0.62; its list 37.5, 61; upright
-  34.5, 48.75, 2.4rem, 0.9, 0.8; its list 34.5, 62.5. Each rule is marked
+  share): landscape 37.5, 49.40625, 1.6rem, 0.96, 0.62; its list 37.5,
+  64.75; upright 34.5, 50.90625, 2.4rem, 0.9, 0.8; its list 34.5, 66.25.
+  Where a screen is too short for the hours at the least (a laptop's
+  browser window, 1366×657), the least eases down to fit them, to no less
+  than 0.62: `--niche-floor`, from `--niche-hours`, the niche's height at 1
+  from main's top to the hours' closing rule on its heaviest day (44.125,
+  60.125, 47.1875 and 62.375rem), in the height under the header less
+  1rem. Each rule is marked
   `NicheFigures.<name>`, and Android's `TokensTest` holds style.css,
   `Niche.kt` and `Niche.swift` to the same figures and `--reveal-*` colours.
   Where the heaviest day fits, a lighter day is centred in the same room
@@ -289,7 +315,13 @@ or impose a redesign on an unrelated change.
   labels, weekday, feast, fasts, commemorations, frieze, foot) stands back
   from the zoom just enough to keep 12px on the glass (an element `zoom` of
   `max(1, 12 / (zoom × its size))`, `legible()` in the apps), hour targets
-  keep 44px, and a gloss wider than its cell takes a second line. Compose
+  keep 44px, and a gloss wider than its cell takes a second line: the
+  cells' names stay on one line, the glosses hang under them, and the gilt
+  point stands on the names' line, clear of a gloss that runs the cell's
+  width. Wherever Matins' band is one line (a short or crowded phone, the
+  niche's table) Night's star stands beside its word, the word on the
+  label column's centre (0.3rem right of it in the niche's narrower
+  column) and the star hung before it. Compose
   (`nicheZoom` in `Niche.kt`, carried by a zoomed `LocalDensity`) and SwiftUI
   (`nicheZoom` in `Niche.swift`, carried by zoomed `Metrics`) use the same
   formula, and take a square screen as upright, as CSS's `orientation`
@@ -314,8 +346,27 @@ or impose a redesign on an unrelated change.
   padding is returned by a negative margin; the footer's height feeds the
   wide hours' vault seam and must not change.
 - Notices (404 and other errors) are `page-notice`: the wall, the
-  headpiece, a title in the text's ink, the verse and its reference as red
-  work. Form controls are set by hand where the platform's would break the
+  headpiece, a title in the text's ink, the verse in ink as its matter and
+  its reference as red work in spaced small capitals (About's epigraph
+  cites its psalm so). Their titles and words are a reader's, never HTTP's ("No such day",
+  "Something went wrong"; the engine's error goes to the log). The offline
+  page is the server's `/offline` notice, saved with the shell by sw.js, so it
+  wears the reader's theme and menu.
+- Names and headings (the day's name, the ordo's rows, feast names, section
+  and item labels) go through `corpus::typography::keep_together` (the web's
+  `name` filter, render-blocks for the apps): "the", "a", "an", "St" and "Ss"
+  are bound to the next word, and a month to its day, so a balanced wrap
+  never leaves one at a line's end. Never more than two words hold together:
+  "of" is never bound (a lone "of" may end a line), a chain lets go of its
+  first link, and a name's first word ("The", "St") stays free, since it
+  ends a line only where binding would push the pair off a narrow column.
+  The web's names keep a safety valve (`overflow-wrap: anywhere` on the
+  feast head, `break-word` elsewhere), and a phone's feast heading is capped
+  at 10.5vw so a long word stands whole at 200% text. Prayer text never
+  takes it.
+- Where a thumb's box drawn round small words meets a neighbouring control
+  ("Go to today" under the header's feast, "Report a problem" above the app
+  link), the control stands above the box. Form controls are set by hand where the platform's would break the
   theme (the prayer form's radios, Reminders' checkboxes): a ruled box
   filled with oak inside a margin of ground, with `appearance: auto`
   restored under forced colours.
@@ -332,7 +383,9 @@ or impose a redesign on an unrelated change.
   (`.tabula-figures`: the surface thinned, a frame ruled twice with
   quatrefoil knops, one mask over one pseudo-element); today is a painted
   band (home's wash thinned, `--today-wash`, thinning toward the phone's
-  gutters, ruled in `--gold-line`, the number in gold), not a selected row.
+  gutters, ruled in `--gold-line`, the number and its "Today" note in
+  `--today-ink`, the gold darkened by day to hold small type on the wash),
+  not a selected row.
   No row keeps a line for "Today": on a phone it is said once at the right
   of today's second line, from 1000px it is a note in the left margin, and
   between them it keeps the reserved line under the number. The phone's
@@ -359,15 +412,27 @@ or impose a redesign on an unrelated change.
 - An hour's way on is set as home's hours: small-capital labels, names at
   1.06rem, gilt points between the three, and one rule struck under them
   with home's pen (`rule()` in app.js, seed 51; a border without script).
-- Hours keep date switching secondary, wake lock scoped to `.office-hour`,
-  and issue reporting after the prayer. The header's date, set as plain
+- Hours keep date switching secondary, wake lock scoped to `.office-hour`
+  (let go three minutes after the closing cross came wholly into view,
+  or after the last scroll if later, while it stays in view; ten minutes
+  after the last scroll anywhere. A return to the page restarts the clock
+  and any scroll counts, assistive tech's too. The apps' idle timers keep
+  the same rule), and issue
+  reporting after the prayer. The header's date, set as plain
   text with no "Change date" label (home keeps the labelled control),
   unfolds the hand-set month grid from `app.js` (days are links, the grid
   pattern's keys): a button to assistive tech, found by the thumb through a
   pressed wash and the accent while open. Without script the disclosure
   keeps its summary; the native date field is only the no-script fallback, since its
-  popup is the platform's and belongs to no theme here. Print expands session prayers and
-  hides navigation/progress controls. Don't add persistent mobile chrome
+  popup is the platform's and belongs to no theme here. Away from today the
+  header's "Go to today" is the only Today; the picker's row leaves its own
+  out. At the browser's 200% text a phone's hour stays on the screen: the
+  hour's and the prayer's grids are `minmax(0, 1fr)`, and the header's
+  container queries (in rem, so they follow the text) stack the date over
+  the season, the day's turn, and the brand over Menu. Print expands session
+  prayers, keeps the headpiece and closing cross (masks need
+  `print-color-adjust: exact`), and hides navigation, the way on included,
+  and progress controls. Don't add persistent mobile chrome
   without checking how much prayer remains visible.
 - Ordo is a working page: keep columns near their content and the office
   digest within reading measure. Avoid dotted underlines on abbreviations.

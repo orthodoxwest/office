@@ -1,5 +1,6 @@
 package org.orthodoxwest.office
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -13,6 +14,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
@@ -91,10 +93,14 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -142,6 +148,9 @@ fun OrdoScreen(
     val p = LocalPalette.current
     val wide = LocalWide.current
     var allDetails by rememberSaveable(year, monthNumber) { mutableStateOf(false) }
+    // The phone's rank key, folded until asked for.
+    var rankKey by rememberSaveable { mutableStateOf(false) }
+    BackHandler(enabled = LocalPageFront.current && !wide && rankKey) { rankKey = false }
     // "Show office details" fades the month out, changes every day at once and fades it back in,
     // rather than thirty days unfolding together. A press while it turns is let go. The system's
     // animator scale times the fades, so with animations off the days simply change.
@@ -197,11 +206,15 @@ fun OrdoScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         item(key = "chrome") { chrome() }
-        item(key = "header") { OrdoHeader(year, monthNumber, null, month?.course, today, { 1f }, onMonth, onToday, onYear, ordoColumn().padding(top = 17.6.dp)) }
-        // The web's search field under the ordo's title, which opens the search page.
-        item(key = "find") { SearchEntry(onFind, ordoColumn().padding(top = 8.dp)) }
+        item(key = "header") { OrdoHeader(year, monthNumber, null, month?.course, today, { 1f }, onMonth, onToday, onYear, ordoColumn().padding(top = headerTop()), onFind) }
+        // The marks' key, "Show office details" and on a phone "Rank key", spread along one line
+        // as the web's `.calendar-tools`; at large font sizes they wrap, kept a gap apart.
         item(key = "tools") {
-            Row(ordoColumn().padding(top = 8.dp).heightIn(min = 44.dp), verticalAlignment = Alignment.CenterVertically) {
+            FlowRow(
+                ordoColumn().padding(top = if (wide) 16.dp else 10.4.dp),
+                horizontalArrangement = SpreadApart,
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
                 Row(
                     Modifier.clearAndSetSemantics { contentDescription = "Section mark: fasting. Fish: abstinence." },
                     verticalAlignment = Alignment.CenterVertically,
@@ -229,12 +242,25 @@ fun OrdoScreen(
                                 }
                             }
                         }
-                    }.padding(vertical = 12.dp),
+                    }.heightIn(min = 44.dp).wrapContentHeight(),
                     style = Type.small.copy(color = p.accent, textDecoration = TextDecoration.Underline),
                 )
+                // A phone folds the rank key under its toggle, as the web's (each rank still glosses
+                // itself at a tap); a wide screen keeps it open.
+                if (!wide) {
+                    Row(
+                        Modifier.heightIn(min = 44.dp).tap { rankKey = !rankKey }.disclosed(rankKey),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text("Rank key", style = Type.small.copy(color = p.accent))
+                        Caret(rankKey, p.accent)
+                    }
+                }
             }
         }
-        item(key = "ranks") { RankKey(ordoColumn().padding(bottom = 5.6.dp)) }
+        item(key = "ranks") {
+            Unfold(wide || rankKey, reveal = false) { RankKey(ordoColumn().padding(bottom = 5.6.dp)) }
+        }
         // The month's heading pins while its days scroll beneath it (the web's sticky `.month h2`),
         // so its ↑ back to the top stays in reach. It carries the wall's own copy, opaque, so the
         // rows passing under it never show through.
@@ -282,6 +308,27 @@ fun OrdoScreen(
 private fun ordoColumn(): Modifier = if (LocalWide.current) Modifier.widthIn(max = 896.dp).fillMaxWidth().padding(horizontal = 24.dp) else Modifier.measure()
 
 /**
+ * The room above the ordo's headpiece: on a phone the web's `.calendar-header` padding under the
+ * header's margin, which sets the headpiece's middle 34dp under the beam (the cross's own line is
+ * taller than its box); the desktop's own on a wide screen.
+ */
+@Composable
+private fun headerTop(): Dp = if (LocalWide.current) 17.6.dp else 9.6.dp
+
+/**
+ * The web's `justify-content: space-between` with a `1rem` column gap in a wrapping row: the items
+ * spread to the line's ends, and wrap when they would come nearer than the gap; a lone item on a
+ * line keeps to its start.
+ */
+private object SpreadApart : Arrangement.Horizontal {
+    override val spacing: Dp = 16.dp
+
+    override fun Density.arrange(totalSize: Int, sizes: IntArray, layoutDirection: LayoutDirection, outPositions: IntArray) {
+        with(Arrangement.SpaceBetween) { arrange(totalSize, sizes, layoutDirection, outPositions) }
+    }
+}
+
+/**
  * The ordo's title, year navigation and month strip. `month` is the month shown, or null on the
  * year's frontispiece, which takes "Anno Domini" and `roman` for its subtitle. A wide screen sets
  * the title beside the year's navigation, and the twelve months on one line.
@@ -298,6 +345,7 @@ private fun OrdoHeader(
     onToday: () -> Unit,
     onYear: (Int) -> Unit,
     modifier: Modifier,
+    onFind: () -> Unit,
     selectedColor: String? = null,
     rareColors: Set<String> = emptySet(),
 ) {
@@ -306,12 +354,12 @@ private fun OrdoHeader(
     // Previous and next year keep the page's kind: a month's, or the frontispiece.
     val sameView = { y: Int -> if (month == null) onYear(y) else onMonth(y, month) }
     val title: @Composable () -> Unit = {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(horizontalAlignment = if (wide) Alignment.Start else Alignment.CenterHorizontally) {
             Headpiece()
             GlossMark(ORDO_GLOSSES.ordo, "$year Ordo", Modifier.padding(top = 2.dp), isHeading = true, reaches = false) {
                 Text(
                     "$year Ordo",
-                    style = Type.body.copy(fontSize = if (wide) 34.4.sp else 28.sp, lineHeight = if (wide) 39.6.sp else 34.sp, color = p.text, fontFeatureSettings = "lnum"),
+                    style = Type.body.copy(fontSize = if (wide) 34.4.sp else 28.sp, lineHeight = if (wide) 39.6.sp else 34.sp, color = p.text, fontFeatureSettings = "onum"),
                 )
             }
             // The frontispiece reads as the printed ordo's title page.
@@ -328,7 +376,8 @@ private fun OrdoHeader(
     }
     val yearNav: @Composable (Modifier) -> Unit = { m ->
         Row(m.height(IntrinsicSize.Min).heightIn(min = 44.dp), verticalAlignment = Alignment.CenterVertically) {
-            val nav = Type.body.copy(fontSize = 12.8.sp, lineHeight = 20.5.sp, color = p.accent, fontFeatureSettings = "lnum")
+            // Old-style, as the web's `.year-nav a` and the title.
+            val nav = Type.body.copy(fontSize = 12.8.sp, lineHeight = 20.5.sp, color = p.accent, fontFeatureSettings = "onum")
             val cell = if (wide) Modifier else Modifier.weight(1f)
             // The years stop where the date picker's do (PICKER_YEARS), as the web's.
             if (year - 1 in PICKER_YEARS) {
@@ -350,31 +399,51 @@ private fun OrdoHeader(
     // The month strip: the shown month in the titulus under a gilt point (the web's
     // `.month-jump a[aria-current]`), clear of the year's course below; and under each
     // month the year's course (`CourseBand`), with today's lozenge hung beneath at today's place.
+    // The strip steps down from 12 -> 6 -> 4 -> 3 (6 -> 4 -> 3 on a phone) based on the widest
+    // scaled month label so no name ever clips at large font sizes on narrow or wide screens.
+    val monthStyle = Type.label(12.48f, 0.06f)
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val minCell = remember(density) {
+        with(density) {
+            Month.entries.maxOf { m ->
+                measurer.measure(m.getDisplayName(JavaTextStyle.SHORT, Locale.US).uppercase(), monthStyle).size.width
+            }.toDp() + 12.dp
+        }
+    }
     val strip: @Composable () -> Unit = {
-        Month.entries.chunked(if (wide) 12 else 6).forEach { row ->
-            Row(Modifier.fillMaxWidth()) {
-                row.forEach { m ->
-                    val current = m.value == month
-                    val todays = today.year == year && today.monthValue == m.value
-                    Column(Modifier.weight(1f)) {
-                        Box(
-                            Modifier.fillMaxWidth().heightIn(min = 44.dp)
-                                .tap(label = m.getDisplayName(JavaTextStyle.FULL, Locale.US), selected = current) { onMonth(year, m.value) },
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            // Centred 6.5dp below the cell's top, as on the web and iOS.
-                            if (current) GiltPoint(Modifier.align(Alignment.TopCenter).padding(top = 4.dp))
-                            Text(
-                                m.getDisplayName(JavaTextStyle.SHORT, Locale.US).uppercase(),
-                                style = Type.label(12.48f, 0.06f).copy(color = if (current) p.titulus else p.muted),
-                            )
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val candidates = if (wide) listOf(12, 6, 4, 3) else listOf(6, 4, 3)
+            val perLine = candidates.firstOrNull { count -> minCell * count <= maxWidth } ?: 3
+            Column(Modifier.fillMaxWidth()) {
+                Month.entries.chunked(perLine).forEach { row ->
+                    Row(Modifier.fillMaxWidth()) {
+                        row.forEach { m ->
+                            val current = m.value == month
+                            val todays = today.year == year && today.monthValue == m.value
+                            Column(Modifier.weight(1f)) {
+                                Box(
+                                    Modifier.fillMaxWidth().heightIn(min = 44.dp)
+                                        .tap(label = m.getDisplayName(JavaTextStyle.FULL, Locale.US), selected = current) { onMonth(year, m.value) },
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    // Centred 6.5dp below the cell's top, as on the web and iOS.
+                                    if (current) GiltPoint(Modifier.align(Alignment.TopCenter).padding(top = 4.dp))
+                                    Text(
+                                        m.getDisplayName(JavaTextStyle.SHORT, Locale.US).uppercase(),
+                                        style = monthStyle.copy(color = if (current) p.titulus else p.muted),
+                                        softWrap = false,
+                                        maxLines = 1,
+                                    )
+                                }
+                                CourseBand(
+                                    course?.getOrNull(m.value - 1),
+                                    if (todays) today.dayOfMonth else null,
+                                    selectedColor = selectedColor,
+                                    rareColors = rareColors,
+                                ) { (laid() * 12f - (m.value - 1)).coerceIn(0f, 1f) }
+                            }
                         }
-                        CourseBand(
-                            course?.getOrNull(m.value - 1),
-                            if (todays) today.dayOfMonth else null,
-                            selectedColor = selectedColor,
-                            rareColors = rareColors,
-                        ) { (laid() * 12f - (m.value - 1)).coerceIn(0f, 1f) }
                     }
                 }
             }
@@ -393,15 +462,20 @@ private fun OrdoHeader(
                 Spacer(Modifier.weight(1f).widthIn(min = 32.dp))
                 yearNav(Modifier)
             }
+            // The search field leads to the months, as the web's under its header.
+            SearchEntry(onFind, Modifier.fillMaxWidth().padding(top = 16.dp))
             // The course's own hairline is the strip's foot now (the web's band in `.month-jump`).
-            Column(Modifier.fillMaxWidth()) { strip() }
+            Column(Modifier.fillMaxWidth().padding(top = 16.dp)) { strip() }
         }
     } else {
-        Column(modifier.then(rules).padding(top = 13.4.dp, bottom = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(modifier.padding(top = 13.4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             title()
             yearNav(Modifier.fillMaxWidth().padding(top = 8.dp))
-            Hairline(p.border, Modifier.padding(top = 8.dp))
-            strip()
+            // The header's rule (the web's `.calendar-header` border, 16px under the year's links),
+            // then the search field, and the months under it.
+            Hairline(p.border, Modifier.padding(top = 16.dp))
+            SearchEntry(onFind, Modifier.fillMaxWidth().padding(top = 10.4.dp))
+            Column(Modifier.fillMaxWidth().padding(top = 10.4.dp)) { strip() }
         }
     }
 }
@@ -462,8 +536,8 @@ private object CourseLay {
     var done = false
 }
 
-/** The first day's item in a month's list: after the chrome, header, search, tools, rank key and month heading (and a wide screen's column headings). */
-private const val FIRST_DAY_ITEM = 6
+/** The first day's item in a month's list: after the chrome, header, tools, rank key and month heading (and a wide screen's column headings). */
+private const val FIRST_DAY_ITEM = 5
 
 /**
  * A year's frontispiece, as the web's /calendar/{year}: the title page, the month strip with the
@@ -526,7 +600,8 @@ fun OrdoYearScreen(
                 onMonth,
                 onToday,
                 onYear,
-                ordoColumn().padding(top = 17.6.dp),
+                ordoColumn().padding(top = headerTop()),
+                onFind,
                 selectedColor = selectedColor,
                 rareColors = rareColors,
             )
@@ -538,10 +613,10 @@ fun OrdoYearScreen(
                 year = view.year,
                 selected = selectedColor,
                 onSelect = { slug -> selectedColor = if (selectedColor == slug) null else slug },
-                modifier = ordoColumn().padding(top = 12.dp),
+                // Under the months, as the web's `.ordo-color-key`.
+                modifier = ordoColumn().padding(top = if (LocalWide.current) 29.6.dp else 24.dp),
             )
         }
-        item(key = "find") { SearchEntry(onFind, ordoColumn().padding(top = 8.dp)) }
         item(key = "tabula") {
             Column(ordoColumn().padding(top = 40.dp)) {
                 TabulaHeading()
@@ -882,9 +957,12 @@ private fun DayRow(d: OrdoDayView, isToday: Boolean, allDetails: Boolean, turnin
         ) {
             // The rail's room, as tall as it stands at rest.
             Spacer(Modifier.width(3.dp).height((1.6 + 37.6).dp))
-            Column(Modifier.width(59.dp).tap(label = spoken, action = "open the day", source = held) { onDay(date) }, horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("${d.date.day}", style = Type.body.copy(fontSize = 21.6.sp, lineHeight = 23.76.sp, color = if (isToday) p.gold else p.accent, fontFeatureSettings = "lnum"))
-                Text(d.weekday.uppercase(), style = Type.label(12f, 0.06f).copy(color = p.muted, lineHeight = 16.8.sp))
+            // The date's column, 59dp, widens with the reader's largest font sizes so the weekday
+            // keeps one line clear of the feast's name; every row takes the same width.
+            val dateColumn = maxOf(59.dp, with(LocalDensity.current) { 36.sp.toDp() })
+            Column(Modifier.width(dateColumn).tap(label = spoken, action = "open the day", source = held) { onDay(date) }, horizontalAlignment = Alignment.CenterHorizontally) {
+                Text("${d.date.day}", style = Type.body.copy(fontSize = 21.6.sp, lineHeight = 23.76.sp, color = if (isToday) todayInk(p) else p.accent, fontFeatureSettings = "lnum"))
+                Text(d.weekday.uppercase(), style = Type.label(12f, 0.06f).copy(color = p.muted, lineHeight = 16.8.sp), softWrap = false, maxLines = 1)
             }
             Column(Modifier.weight(1f)) {
                 Column(rowTap) {
@@ -896,7 +974,7 @@ private fun DayRow(d: OrdoDayView, isToday: Boolean, allDetails: Boolean, turnin
                         // The phone's marks stay quiet, as the web's card sets them: the name carries the rank's ink.
                         // Each names itself in a note when tapped ([OrdoMarks]).
                         Row(Modifier.padding(start = 8.dp, top = 2.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                            OrdoMarks(d, fast = { Text("§", style = Type.small.copy(fontSize = 12.sp, color = p.muted)) }, rank = { Text(d.rank, style = Type.small.copy(fontSize = 12.sp, lineHeight = 16.8.sp, color = p.muted)) })
+                            OrdoMarks(d, fast = { Text("§", style = Type.small.copy(fontSize = 12.sp, color = p.muted)) }, rank = { Text(d.rank, style = Type.small.copy(fontSize = 12.sp, lineHeight = 16.8.sp, color = p.muted, fontFeatureSettings = "onum")) })
                         }
                     }
                     Monastic(d)
@@ -978,7 +1056,7 @@ private fun DrawScope.dayRail(inks: RailInks, reach: Float, top: Float, bottom: 
  */
 @Composable
 private fun Monastic(d: OrdoDayView) {
-    val style = Type.small.copy(fontSize = 13.6.sp, lineHeight = 20.4.sp, color = LocalPalette.current.muted, fontStyle = FontStyle.Italic)
+    val style = Type.small.copy(fontSize = 13.6.sp, lineHeight = 20.4.sp, color = LocalPalette.current.muted, fontStyle = FontStyle.Italic, fontFeatureSettings = "onum")
     d.monastic.forEach { m ->
         FlowRow(
             Modifier.padding(top = 2.4.dp),
@@ -1087,7 +1165,7 @@ private fun DayTableRow(
                     .padding(start = 10.4.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Text("${d.date.day}", style = Type.body.copy(fontSize = 19.2.sp, lineHeight = 23.sp, color = if (isToday) p.gold else p.accent, fontFeatureSettings = "lnum"))
+                Text("${d.date.day}", style = Type.body.copy(fontSize = 19.2.sp, lineHeight = 23.sp, color = if (isToday) todayInk(p) else p.accent, fontFeatureSettings = "lnum"))
                 if (isToday && !margin) Text("Today", style = Type.small.copy(fontSize = 11.2.sp, lineHeight = 15.7.sp, color = p.accent))
             }
             Text(d.weekday, Modifier.width(WeekCol).fillMaxHeight().then(rowTap).padding(horizontal = 7.2.dp, vertical = 3.dp).clearAndSetSemantics {}, style = Type.small.copy(fontSize = 12.8.sp, color = p.muted))
@@ -1118,7 +1196,7 @@ private fun DayTableRow(
             }
             // A Kalendar has no hyperlinks: the rank keeps its ink and loses the rule.
             Box(Modifier.width(RankCol).padding(end = 7.2.dp, top = 3.dp), contentAlignment = Alignment.TopEnd) {
-                OrdoMarks(d, fast = null, abstinence = false, rank = { Text(d.rank, style = Type.small.copy(fontSize = 12.48.sp, lineHeight = 17.5.sp, color = rankInk(d.rank, p))) })
+                OrdoMarks(d, fast = null, abstinence = false, rank = { Text(d.rank, style = Type.small.copy(fontSize = 12.48.sp, lineHeight = 17.5.sp, color = rankInk(d.rank, p), fontFeatureSettings = "onum")) })
             }
         }
         RowHairline(d)
@@ -1246,7 +1324,7 @@ private fun FeastName(d: OrdoDayView, style: TextStyle, modifier: Modifier, onFe
             append(d.feast)
         },
         mod,
-        style = style.copy(color = rankInk(d.rank, p)),
+        style = style.copy(color = rankInk(d.rank, p), fontFeatureSettings = "onum"),
         inlineContent = if (first) FirstClassCross else emptyMap(),
         onTextLayout = { layout = it },
     )
@@ -1274,12 +1352,12 @@ private fun SmallDisclosure(label: String, open: Boolean, onToggle: () -> Unit) 
     }
 }
 
-/**
- * "Today", in small caps and the gold of today's number, darkened by day (the web's
- * `--today-ink`): the gold reads 3.9:1 on limewash, too light for type this small.
- */
+/** "Today", in small caps and the ink of today's number. */
 private val TodayNote: TextStyle
-    @Composable get() = Type.label(13.12f, 0.1f).copy(color = LocalPalette.current.let { if (it.dark) it.gold else Color(0xFF76561A) }, fontFeatureSettings = ALL_SMALL_CAPS)
+    @Composable get() = Type.label(13.12f, 0.1f).copy(color = todayInk(LocalPalette.current), fontFeatureSettings = ALL_SMALL_CAPS)
+
+/** Today's gold, darkened by day for type (the web's `--today-ink`, 5.4:1 on today's wash); the gold itself by night. */
+private fun todayInk(p: Palette): Color = if (p.dark) p.gold else Color(0xFF76561A)
 
 /** Notes for abbreviations and headings on the Ordo (`presentation::gloss`). */
 private val ORDO_GLOSSES by lazy { ordoDetailGlosses() }
@@ -1335,7 +1413,8 @@ private fun DigestHour(
     onFeast: (String) -> Unit,
 ) {
     val p = LocalPalette.current
-    val line = Type.small.copy(fontSize = 13.6.sp, lineHeight = 20.4.sp, color = p.muted, fontStyle = FontStyle.Italic)
+    // Old-style figures, as the web's `.day-office-hour`.
+    val line = Type.small.copy(fontSize = 13.6.sp, lineHeight = 20.4.sp, color = p.muted, fontStyle = FontStyle.Italic, fontFeatureSettings = "onum")
     Column(Modifier.padding(bottom = 4.dp)) {
         Text(name.uppercase(), Modifier.padding(bottom = 2.4.dp), style = Type.label(12f, 0.06f).copy(color = p.accent, lineHeight = 18.sp))
         notes.forEach { note ->
