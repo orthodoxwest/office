@@ -84,7 +84,7 @@ fn score_span_str(span: ScoreSpan) -> &'static str {
 /// Feeds one composed hour into its group hashes. Every field is length- or count-prefixed, so
 /// the encoding is unambiguous; the date is part of every group and the section and element
 /// structure of every group but decisions.
-fn hash_hour(h: &OfficeHour, hashes: &mut [Hash; 4]) {
+fn hash_hour(h: &OfficeHour, hashes: &mut [Hash; 4], display_text: impl Fn(&OfficeElement) -> String) {
     let OfficeHour { form: _, date, hour: label, title, season, feast, rank, color, paschaltide, bare, sections, decisions } = h;
     let [content, presentation, sources, rules] = hashes;
     let date = date.to_string();
@@ -142,11 +142,11 @@ fn hash_hour(h: &OfficeHour, hashes: &mut [Hash; 4]) {
             content.str(label);
             content.str(incipit);
             content.str(rubric);
-            // Only an announced antiphon transforms its text for display; every other element's
-            // words already live in `content`, so hashing raw text here would mask chant/posture
-            // regressions whenever wording moves.
-            let announced = (*kind == ElementType::Antiphon && *announce).then(|| e.display_text());
-            presentation.opt(announced.as_deref());
+            // A display rule can change without touching the underlying words. Preserve the
+            // announced opening, but keep ordinary wording edits confined to the words group.
+            let displayed = display_text(e);
+            let derived = (*kind == ElementType::Antiphon && *announce) || displayed != *text;
+            presentation.opt(derived.then_some(displayed.as_str()));
             presentation.bool(*announce);
             match unrepeated {
                 None => presentation.bool(false),
@@ -285,7 +285,7 @@ fn year_lines(sel: &Selection, data: &CalendarData, engine: &office::Engine, yea
         }
         Record::Hour { name, hour } => {
             let mut hashes = Default::default();
-            hash_hour(hour, &mut hashes);
+            hash_hour(hour, &mut hashes, OfficeElement::display_text);
             let [content, presentation, sources, decisions] = hashes.map(Hash::short);
             writeln!(
                 out,
@@ -425,12 +425,29 @@ mod tests {
 
     fn digest(h: &OfficeHour) -> [String; 4] {
         let mut hashes = Default::default();
-        hash_hour(h, &mut hashes);
+        hash_hour(h, &mut hashes, OfficeElement::display_text);
         hashes.map(Hash::short)
     }
 
     fn repo_data() -> FsData {
         FsData::new(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data"))
+    }
+
+    #[test]
+    fn a_display_only_edit_to_a_repeated_antiphon_changes_presentation() {
+        let mut h = hour();
+        let antiphon = OfficeElement::new(ElementType::Antiphon, "Come * let us adore.");
+        assert!(!antiphon.announce);
+        h.sections[0].elements[0] = antiphon;
+        let before = digest(&h);
+
+        // Simulate a change to display_text() with the same composed document.
+        let mut hashes = Default::default();
+        hash_hour(&h, &mut hashes, |_| "Come.".into());
+        let after = hashes.map(Hash::short);
+        assert_ne!(before[1], after[1]);
+        assert_eq!(before[0], after[0]);
+        assert_eq!(before[2..], after[2..]);
     }
 
     #[test]

@@ -111,8 +111,17 @@ def inventory(merges):
 
 
 def legacy_projection(merges):
+    """Compare the evidence common to a legacy base and its candidate."""
     result = Counter()
-    for (day, surface, principal, rule, kept, kept_key, dropped, dropped_key), count in merges.items():
+    for row, count in merges.items():
+        if len(row) == 5:
+            day, surface, principal, rule, dropped = row
+        else:
+            day, surface, principal, rule, _, _, dropped, _ = row
+        # The displayed feast can be assigned after deduplication (Saturday BVM).
+        # Only a matches-winner decision actually compared against the principal.
+        if rule == "commemoration:duplicate-name":
+            principal = ""
         result[day, surface, principal, rule, dropped] += count
     return result
 
@@ -131,7 +140,7 @@ def lf_lines(text):
 
 def merge_report(out, before, after, *, legacy=False):
     if legacy:
-        dated_report(out / "commemorations.tsv", LEGACY_HEADER, before, legacy_projection(after))
+        dated_report(out / "commemorations.tsv", LEGACY_HEADER, legacy_projection(before), legacy_projection(after))
         with (out / "candidate-commemorations.tsv").open("w") as f:
             f.write("count\tdate\tsurface\tprincipal\t" + PAIR_HEADER)
             for row, count in sorted(after.items()):
@@ -165,19 +174,21 @@ def differences(before, after, cells):
     return result
 
 
-def report(base, head, counts, total, examples, before, after, mismatch, *, legacy=False):
+def report(base, head, counts, total, examples, before, after, mismatch, *, legacy=False, note=""):
     if legacy:
-        after = legacy_projection(after)
-    lines = [
-        "## Office Reach", "", f"Compared `{base}` → `{head}`.",
+        before, after = legacy_projection(before), legacy_projection(after)
+    lines = ["## Office Reach", "", f"Compared `{base}` → `{head}`."]
+    if note:
+        lines += ["", note, ""]
+    lines += [
         f"Both sides completed {START}–{START + YEARS - 1}, including Matins and Prime with and without the Martyrology.",
         f"**{total:,} changed records** across all three forms. Review the changes before queueing.", "",
         f"Fuzzy commemorations — {sum(after.values())} sightings, {sum((after - before).values())} added, "
         f"{sum((before - after).values())} removed.",
     ]
     if legacy:
-        lines += ["The base recorded only the displayed feast, rule and dropped ID on each surface. "
-                  "The counts compare those fields. See `candidate-commemorations.tsv` for the full matches "
+        lines += ["The legacy comparison uses date, surface, rule and dropped ID, plus the principal for "
+                  "`matches-winner`. See `candidate-commemorations.tsv` for the full matches "
                   "checked against the reviewed inventory."]
     if mismatch:
         lines += ["", "**The commemoration inventory changed. Review the diff in the job log and artifact.**"]
@@ -202,7 +213,8 @@ def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
 
 
-def ci_base(event, payload, sha, parents):
+def ci_comparison(event, payload, sha, parents, dispatch_merge_base=""):
+    """Select the baseline and describe comparisons made outside a test merge."""
     if event in ("pull_request", "merge_group"):
         if len(parents) != 2:
             raise ValueError("Expected a two-parent test merge")
@@ -213,16 +225,25 @@ def ci_base(event, payload, sha, parents):
         elif sha != payload["merge_group"]["head_sha"]:
             raise ValueError("Wrong merge group head")
         # A queued predecessor can be newer than merge_group.base_sha.
-        return parents[0]
+        return parents[0], ""
     if event == "workflow_dispatch":
         base = payload.get("inputs", {}).get("base_sha")
         if base:
             if not re.fullmatch("[0-9a-f]{40}", base):
                 raise ValueError("Invalid dispatch base SHA")
-            return base
-    elif event != "push":
+            if not dispatch_merge_base:
+                return base, ("**Direct dispatch comparison.** The common ancestor was unavailable. "
+                              "Changes on the supplied base alone can appear as reversals. "
+                              "Check the PR or queue merge before attributing them to this branch.")
+            if not re.fullmatch("[0-9a-f]{40}", dispatch_merge_base):
+                raise ValueError("Invalid dispatch merge base SHA")
+            return dispatch_merge_base, ("**Dispatched branch comparison.** The baseline is the common ancestor "
+                                         f"of the pushed head and the requested base `{base}`. "
+                                         "The queue tests the actual merge.")
+        return parents[0], "**Dispatched branch comparison.** No base was supplied. Compared with the first parent."
+    if event != "push":
         raise ValueError(f"Unsupported CI event {event}")
-    return parents[0]
+    return parents[0], ""
 
 
 def build_base(base, tree, target):
@@ -249,11 +270,13 @@ def build_base(base, tree, target):
 
 def run(args, tree):
     head = git("rev-parse", "HEAD")
+    note = ""
     if args.ci:
         if head != os.environ["GITHUB_SHA"]:
             raise ValueError("CI checkout does not match the event")
-        args.base = ci_base(os.environ["GITHUB_EVENT_NAME"], json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text()),
-                            head, git("show", "-s", "--format=%P", "HEAD").split())
+        args.base, note = ci_comparison(
+            os.environ["GITHUB_EVENT_NAME"], json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text()),
+            head, git("show", "-s", "--format=%P", "HEAD").split(), os.environ.get("REACH_DISPATCH_MERGE_BASE", ""))
     base = git("rev-parse", "--verify", "--end-of-options", args.base + "^{commit}")
     target = ROOT / os.environ.get("CARGO_TARGET_DIR", "target")
     before = build_base(base, tree, target if args.ci else target / "reach-base")
@@ -279,7 +302,7 @@ def run(args, tree):
     mismatch = merge_report(out, old, new, legacy=legacy)
     examples = differences(before, after, cells)
     (out / "examples.diff").write_text("".join(examples.values()))
-    summary = report(base, head if args.ci else "working tree", counts, total, examples, old, new, mismatch, legacy=legacy)
+    summary = report(base, head if args.ci else "working tree", counts, total, examples, old, new, mismatch, legacy=legacy, note=note)
     (out / "summary.md").write_text(summary)
     if args.ci:
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:

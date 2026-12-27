@@ -123,8 +123,13 @@ python3 scripts/diurnal-pages.py feast-pages 7 17 "Translation of St. Osmund"
 Before queueing a PR, read **Office Reach** in the CI run summary. On pull
 requests CI compares GitHub’s test merge with its base. In the merge queue it
 compares each actual merge with its first parent, including earlier queued
-work. For a snapshot bot dispatch it compares the pushed head with the supplied
-base. An ordinary push or a dispatch without a base uses the first parent.
+work. An ordinary push or a dispatch without a base uses the first parent.
+
+For a snapshot bot dispatch, Reach uses the common ancestor of the pushed
+head and the supplied base. This excludes changes that landed only on the
+base while the branch was open. If GitHub cannot supply the common ancestor,
+the summary flags a direct comparison. Check apparent reversals against the
+PR or queue merge before attributing them to the branch.
 
 Both revisions must build and compose 2026–2053 completely. This covers the
 calendar and office day, all eight hours in all three forms, and a second
@@ -149,6 +154,8 @@ the listed base SHA. The **office-reach** artifact (locally `output/reach/`)
 contains the following files.
 
 - `changes.tsv` lists every changed cell and field group with both hashes.
+  The words group covers the underlying text. Presentation includes the
+  announced opening of an antiphon and any other text transformed for display.
   Pass the cell to `SHOW` for the full before/after diff. Calendar cells use
   `YEAR/year/calendar`, `DATE/day/calendar` and `DATE/day/office`.
 - `summary.md` counts each changed group, so a cell can contribute to several
@@ -164,9 +171,11 @@ contains the following files.
   A principal participates in the approval when it is the retained feast.
   Dates, counts and unrelated principals appear only in the dated report.
 
-When the base predates this evidence, the dated comparison uses the fields
-available on both sides. The artifact also includes `candidate-commemorations.tsv`
-with the full evidence for every date. CI still checks the full candidate inventory.
+When the base predates this evidence, the dated comparison includes the
+principal only for `matches-winner`. The older reporter recorded the displayed
+feast, which can be assigned after two commemorations were matched. The artifact
+also includes `candidate-commemorations.tsv` with the full evidence for every
+date. CI still checks the full candidate inventory.
 
 Inspect each changed pair and its dates. The keys show the inputs used by
 the matcher. If an octave day replaces a dated entry, later comparisons at

@@ -33,6 +33,7 @@ jobs:
       ux_matrix: ${{ steps.detect.outputs.ux_matrix }}
       container: ${{ steps.detect.outputs.container }}
       pw_version: ${{ steps.pw.outputs.version }}
+      dispatch_merge_base: ${{ steps.detect.outputs.dispatch_merge_base }}
 
     steps:
       - name: Determine which suites are needed
@@ -146,6 +147,11 @@ jobs:
                   basehead: `${base}...${context.sha}`,
                   per_page: 100,
                 });
+                // A snapshot bot may have pushed a branch missing recent changes on master.
+                // Give Reach the same common ancestor even when we need to run all suites.
+                if (/^[0-9a-f]{40}$/.test(data.merge_base_commit?.sha || '')) {
+                  core.setOutput('dispatch_merge_base', data.merge_base_commit.sha);
+                }
                 if (!['ahead', 'diverged'].includes(data.status) || !data.files?.length || data.files.length >= 300) {
                   return runAll('the dispatched branch has an empty, behind, or truncated file list');
                 }
@@ -318,7 +324,7 @@ jobs:
   # comparison or an unreviewed fuzzy commemoration fails the required CI job.
   reach:
     name: Office Reach
-    needs: build
+    needs: [build, changes]
     runs-on: ubuntu-22.04
     permissions:
       contents: read
@@ -329,13 +335,13 @@ jobs:
           fetch-depth: 2
           persist-credentials: false
 
-      # Snapshot bots dispatch CI on the commit they pushed. The pinned base
-      # may be outside the shallow checkout, especially for UX or iOS updates.
+      # Fetch just the common ancestor, which can be outside this shallow checkout.
+      # If GitHub's comparison failed, Reach labels the direct comparison explicitly.
       - name: Fetch the dispatch base
         if: github.event_name == 'workflow_dispatch' && inputs.base_sha != ''
         uses: actions/checkout@v7.0.1
         with:
-          ref: ${{ inputs.base_sha }}
+          ref: ${{ needs.changes.outputs.dispatch_merge_base || inputs.base_sha }}
           path: output/dispatch-base
           persist-credentials: false
 
@@ -357,6 +363,8 @@ jobs:
           name: office-bin
 
       - name: Compare 28 years of calendar and composition
+        env:
+          REACH_DISPATCH_MERGE_BASE: ${{ needs.changes.outputs.dispatch_merge_base }}
         run: |
           chmod +x office
           python3 scripts/reach.py --ci

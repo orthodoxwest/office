@@ -10,6 +10,9 @@ pub(super) const FORMAT: &str = "office-reach/3";
 pub(super) fn write_merges(out: &mut String, date: &str, surface: &str, _feast: &Value, decisions: &[Decision]) -> Result<(), String> {
     for Decision { rule, outcome: _, detail, commemoration_match } in decisions {
         if !matches!(rule.as_str(), "commemoration:matches-winner" | "commemoration:duplicate-name") {
+            if commemoration_match.is_some() {
+                return Err(format!("{date}: unexpected commemoration match for {rule}"));
+            }
             continue;
         }
         let evidence = commemoration_match.as_ref().ok_or_else(|| format!("{date}: missing evidence for {rule}"))?;
@@ -64,6 +67,21 @@ mod tests {
         let mut out = String::new();
         write_merges(&mut out, "2028-01-29", "vespers", &Value::Null, &decisions).unwrap();
         assert_eq!(out, "2028-01-29\tmerge\tvespers\tpaul\tcommemoration:matches-winner\tpaul\tst paul\tdated\tst paul of tarsus\n");
+    }
+
+    #[test]
+    fn unknown_rules_cannot_hide_match_evidence() {
+        let comm = Feast::synthetic("dated", "St Paul", Rank::Commemoration, Color::Red, Category::Martyr);
+        let winner = Feast::synthetic("paul", "St Paul, Apostle", Rank::Double, Color::Red, Category::Apostle);
+        let (_, mut decisions) = calendar::commemoration::dedupe_commemorations(Some(&winner), &[comm.into()]);
+        decisions[0].rule = "commemoration:new-match".into();
+        let mut out = String::new();
+        let error = write_merges(&mut out, "2028-01-29", "occurrence", &Value::Null, &decisions).unwrap_err();
+        assert!(error.contains("commemoration:new-match"));
+
+        let ordinary = Decision::new("commemoration:cap", "truncated", "dated");
+        write_merges(&mut out, "2028-01-29", "occurrence", &Value::Null, &[ordinary]).unwrap();
+        assert!(out.is_empty());
     }
 
     #[test]

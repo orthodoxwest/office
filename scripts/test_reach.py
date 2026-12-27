@@ -3,7 +3,9 @@
 from collections import Counter
 from datetime import date, timedelta
 import io
+import json
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 import textwrap
@@ -121,6 +123,23 @@ class Coverage(unittest.TestCase):
         self.assertEqual(sum(reach.legacy_projection(new).values()), 13)
         self.assertEqual(len(reach.legacy_projection(new)), 12)
 
+    def test_legacy_duplicates_ignore_a_principal_assigned_after_deduplication(self):
+        day = "2026-06-20"
+        rule = "commemoration:duplicate-name"
+        old = Counter({(day, "occurrence", "saturday-office-bvm", rule, "dated"): 1})
+        new = Counter({(day, "occurrence", "", rule, "kept", "st silverius", "dated", "st silverius"): 1})
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory)
+            reach.merge_report(out, old, new, legacy=True)
+            self.assertEqual((out / "commemorations.tsv").read_text().splitlines()[1:],
+                             [f"1\t1\t{day}\toccurrence\t\t{rule}\tdated"])
+            self.assertIn("kept\tst silverius", (out / "candidate-commemorations.tsv").read_text())
+        summary = reach.report("a", "b", Counter(), 0, {}, old, new, "", legacy=True)
+        self.assertIn("0 added, 0 removed", summary)
+        # The principal still identifies a genuine winner match.
+        winners = Counter({(day, "occurrence", "winner", "commemoration:matches-winner", "dated"): 1})
+        self.assertEqual(reach.legacy_projection(winners), winners)
+
 
 class Report(unittest.TestCase):
     def test_show_only_splits_json_lines_on_lf(self):
@@ -179,17 +198,17 @@ class Report(unittest.TestCase):
 class ComparisonBase(unittest.TestCase):
     def test_pr_checks_both_parents(self):
         event = {"pull_request": {"base": {"sha": "b"}, "head": {"sha": "h"}}}
-        self.assertEqual(reach.ci_base("pull_request", event, "m", ["b", "h"]), "b")
+        self.assertEqual(reach.ci_comparison("pull_request", event, "m", ["b", "h"]), ("b", ""))
         for parents in (["b"], ["b", "bad"], ["bad", "h"]):
             with self.assertRaises(ValueError):
-                reach.ci_base("pull_request", event, "m", parents)
+                reach.ci_comparison("pull_request", event, "m", parents)
 
     def test_queue_uses_immediate_predecessor(self):
         event = {"merge_group": {"base_sha": "master", "head_sha": "m"}}
-        self.assertEqual(reach.ci_base("merge_group", event, "m", ["queued", "h"]), "queued")
+        self.assertEqual(reach.ci_comparison("merge_group", event, "m", ["queued", "h"]), ("queued", ""))
         for sha, parents in (("wrong", ["queued", "h"]), ("m", ["master"])):
             with self.assertRaises(ValueError):
-                reach.ci_base("merge_group", event, sha, parents)
+                reach.ci_comparison("merge_group", event, sha, parents)
 
     def test_required_ci_cannot_skip_a_comparison(self):
         ci = (reach.ROOT / ".github/workflows/ci.yml").read_text().split("\n  ci:\n", 1)[1]
@@ -203,10 +222,45 @@ class ComparisonBase(unittest.TestCase):
                 result = subprocess.run(["bash", "-ec", script], env=dict(env, REACH=state), capture_output=True)
                 self.assertEqual(result.returncode == 0, state == "success")
 
-    def test_dispatch_respects_pinned_base(self):
+    def test_dispatch_compares_from_the_common_ancestor_even_if_the_file_list_is_empty(self):
+        # Exercise the actual change detector against a snapshot branch behind master.
+        ci = (reach.ROOT / ".github/workflows/ci.yml").read_text()
+        script = re.search(r"(?m)^          script: \|\n((?:            .*\n|\n)+)", ci)[1]
+        pinned, head, ancestor = "a" * 40, "b" * 40, "c" * 40
+        event = {"inputs": {"base_sha": pinned}}
+        harness = """
+            const input = JSON.parse(require("fs").readFileSync(0, "utf8"));
+            const outputs = {};
+            const core = {notice() {}, setOutput: (name, value) => outputs[name] = value};
+            const context = {eventName: "workflow_dispatch", sha: input.head, payload: input.event};
+            const github = {rest: {repos: {compareCommitsWithBasehead: async ({basehead}) => {
+                outputs.request = basehead;
+                return {data: {status: "diverged", files: [], merge_base_commit: {sha: input.ancestor}}};
+            }}}};
+            const AsyncFunction = Object.getPrototypeOf(async function(){}).constructor;
+            new AsyncFunction("github", "context", "core", input.script)(github, context, core)
+                .then(() => process.stdout.write(JSON.stringify(outputs)));
+        """
+        inputs = dict(script=textwrap.dedent(script), head=head, event=event, ancestor=ancestor)
+        outputs = json.loads(subprocess.check_output(["node", "-e", harness], input=json.dumps(inputs), text=True))
+        self.assertEqual(outputs["request"], f"{pinned}...{head}")
+        base, note = reach.ci_comparison("workflow_dispatch", event, head, ["parent"], outputs["dispatch_merge_base"])
+        self.assertEqual(base, ancestor)
+        summary = reach.report(base, head, Counter(), 0, {}, Counter(), Counter(), "", note=note)
+        self.assertIn("common ancestor", summary)
+        self.assertIn(pinned, summary)
+        self.assertIn(ancestor, summary)
+
+    def test_dispatch_labels_fallbacks_and_rejects_invalid_shas(self):
         event = {"inputs": {"base_sha": "a" * 40}}
-        self.assertEqual(reach.ci_base("workflow_dispatch", event, "m", ["p"]), "a" * 40)
-        self.assertEqual(reach.ci_base("workflow_dispatch", {}, "m", ["p"]), "p")
-        self.assertEqual(reach.ci_base("push", {}, "m", ["p", "h"]), "p")
+        base, note = reach.ci_comparison("workflow_dispatch", event, "m", ["p"])
+        self.assertEqual(base, "a" * 40)
+        self.assertIn("reversals", note)
+        base, note = reach.ci_comparison("workflow_dispatch", {}, "m", ["p"])
+        self.assertEqual(base, "p")
+        self.assertIn("first parent", note)
+        self.assertEqual(reach.ci_comparison("push", {}, "m", ["p", "h"]), ("p", ""))
         with self.assertRaises(ValueError):
-            reach.ci_base("workflow_dispatch", {"inputs": {"base_sha": "HEAD"}}, "m", ["p"])
+            reach.ci_comparison("workflow_dispatch", event, "m", ["p"], "HEAD")
+        with self.assertRaises(ValueError):
+            reach.ci_comparison("workflow_dispatch", {"inputs": {"base_sha": "HEAD"}}, "m", ["p"])
