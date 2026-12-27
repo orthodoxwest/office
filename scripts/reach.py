@@ -146,8 +146,10 @@ def report(base, head, counts, total, examples, before, after, mismatch):
             if any(counts[hour, name] for name in columns):
                 lines.append(f"| {hour} | " + " | ".join(f"{counts[hour, name]:,}" for name in columns) + " |")
     lines += ["", "Download **office-reach** for every changed field group in `changes.tsv`, the dated "
-              "commemorations, and unabridged example diffs.",
-              f"Inspect any cell from the candidate checkout with `make reach BASE={base} SHOW=2026-01-01/lauds/private`."]
+              "commemorations, and unabridged example diffs."]
+    if examples:
+        lines += ["", f"Inspect a changed cell from the candidate checkout with "
+                  f"`make reach BASE={base} SHOW={next(iter(examples))}`."]
     for cell, diff in examples.items():
         excerpt = diff[:2000] + ("\n… see examples.diff" if len(diff) > 2000 else "")
         lines += ["", f"<details><summary>{cell}</summary>", "", f"<pre>{html.escape(excerpt)}</pre>", "", "</details>"]
