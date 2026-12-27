@@ -181,6 +181,7 @@ OctaveClass = simple
 ProperID = solemnity-st-joseph
 Color = white
 Category = confessor
+ProperName = Joseph
 DateRule = easter+24
 Source = awrv
 

@@ -18,6 +18,29 @@ use crate::psalmody::{
 };
 use crate::texts::load_texts;
 
+/// Inspect the selected template before name substitution. The corpus follows
+/// @use chains, including redirects from a feast's own collect to a Common.
+pub fn collect_uses_proper_name(feast: &calendar::Feast, texts: &crate::texts::OfficeTexts) -> bool {
+    use calendar::{Rank, Season};
+    if feast.has_vigil
+        && ["collect", "commemoration-collect"].iter().any(|slot| texts.get(&format!("proper/vigil-of-{}/{slot}", feast.id)).contains("N."))
+    {
+        return true;
+    }
+    let slots: &[&str] = if feast.rank == Rank::Commemoration { &["commemoration-collect"] } else { &["commemoration-collect", "collect"] };
+    for &season in Season::ALL {
+        for hour in ["lauds", "vespers"] {
+            for slot in slots {
+                let (_, key) = crate::commemoration::lookup_commemoration(feast, season, hour, slot, texts);
+                if texts.get(&key).contains("N.") {
+                    return true;
+                }
+            }
+        }
+    }
+    false
+}
+
 /// The `Type` values the engine recognises; others silently become rubrics.
 const VALID_ELEMENT_TYPES: [&str; 37] = [
     "officiant-greeting",
