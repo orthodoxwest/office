@@ -666,7 +666,7 @@ Name = The Holy Innocents, Martyrs
 Rank = double-2nd-class
 # Vicariate Missal, General Rubrics XVIII.3,5 (p. xxii): violet, but red on a Sunday; the octave
 # day is always red. The 2017-2024 ordos print V on weekdays and 2025 R on its Sunday. The 2026
-# ordo's R on a Monday carries over the 2025 line.
+# ordo's R on a Monday contradicts the rubric and is probably left from the 2025 line.
 Color = violet
 SundayColor = red
 Category = martyr
