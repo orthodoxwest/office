@@ -149,7 +149,7 @@ mod tests {
                 (12, 25, "white", "", false, true),
                 (12, 26, "white", "red", true, true),
                 (12, 27, "white", "white", true, true),
-                (12, 28, "white", "red", true, true),
+                (12, 28, "white", "violet", true, true),
                 (12, 29, "white", "white", true, true),
                 (12, 30, "white", "", true, true),
                 (12, 31, "white", "white", true, true),
