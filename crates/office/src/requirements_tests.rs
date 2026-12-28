@@ -1604,6 +1604,29 @@ fn expectation_of_the_bvm_is_white() {
     }
 }
 
+/// Vicariate Missal, General Rubrics XVIII.3,5 (p. xxii): the Holy Innocents are violet, or red
+/// when they fall on a Sunday; their octave day is red on any day. The 2017–2024 ordos agree on
+/// weekdays and 2025 on its Sunday; 2026 prints 2025's red on a Monday.
+#[test]
+fn holy_innocents_are_violet_except_on_a_sunday() {
+    let color = |date: Date, hour: &str| {
+        let (days, moveable) = year(date.year());
+        engine().compose_hour(hour, &days[date.ordinal() as usize - 1], &moveable, PrayerForm::Private).unwrap().color
+    };
+    for y in 2017..=2053 {
+        let feast = Date::new(y, 12, 28);
+        let expected = if feast.weekday() == calendar::Weekday::Sunday { Color::Red } else { Color::Violet };
+        for hour in ["lauds", "terce", "vespers"] {
+            assert_eq!(color(feast, hour), Some(expected), "{feast} {hour}");
+        }
+        assert_eq!(color(Date::new(y, 12, 27), "vespers"), Some(Color::White), "{y}: II Vespers of St John");
+        let octave_day = Date::new(y, 1, 4);
+        if octave_day.weekday() != calendar::Weekday::Sunday {
+            assert_eq!(color(octave_day, "lauds"), Some(Color::Red), "{octave_day}");
+        }
+    }
+}
+
 /// Fr Jason, 1b A (#657), 2025 ordo p. 125: Common of Our Lady, MD 61*, 65*–67*.
 #[test]
 fn expectation_of_the_bvm_uses_our_ladys_common() {
