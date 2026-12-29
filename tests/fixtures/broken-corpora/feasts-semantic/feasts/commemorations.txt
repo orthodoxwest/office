@@ -81,3 +81,27 @@ Color = white
 Category = confessor
 Month = 7
 Day = 6
+
+[qualified]
+Name = St Hyginus of Rome, Bishop & Martyr
+Rank = commemoration
+Color = red
+Category = bishop-martyr
+Month = 1
+Day = 11
+
+[redirected]
+Name = St John Climacus, Abbot
+Rank = commemoration
+Color = white
+Category = confessor
+Month = 3
+Day = 30
+
+[authored]
+Name = St Felix I, Bishop & Martyr
+Rank = commemoration
+Color = red
+Category = bishop-martyr
+Month = 5
+Day = 30

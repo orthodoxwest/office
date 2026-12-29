@@ -195,12 +195,29 @@ pub fn feast_proper_name(feast: &Feast) -> String {
     }
 }
 
-/// "St Apollinaris of Ravenna, Bishop & Martyr" → "Apollinaris of Ravenna".
-pub fn derive_proper_name_from_title(name: &str) -> String {
-    let mut name = name.trim();
-    if name.is_empty() {
-        return String::new();
+/// "St Apollinaris of Ravenna, Bishop & Martyr" → "Apollinaris".
+/// Leave groups intact. Surnames and liturgical prose need an explicit ProperName.
+pub fn derive_proper_name_from_title(title: &str) -> String {
+    let mut name = unranked_saint_name(title);
+    if name.contains([',', '&']) || name.contains(" and ") || name.starts_with("The ") {
+        return name.to_string();
     }
+    if let Some(cut) = [" of ", " the ", " before "].iter().filter_map(|m| name.find(m)).min() {
+        name = &name[..cut];
+    }
+    name = name.trim();
+    if let Some((given, suffix)) = name.rsplit_once(' ')
+        && !suffix.is_empty()
+        && suffix.chars().all(|c| "IVXLCDM".contains(c))
+    {
+        name = given;
+    }
+    name.trim().to_string()
+}
+
+/// Remove feast prefixes and ranks, retaining qualifiers for data validation.
+pub fn unranked_saint_name(name: &str) -> &str {
+    let mut name = name.trim();
     for prefix in ["Commemoration of ", "The Second Feast of ", "The Feast of ", "Vigil of "] {
         if let Some(rest) = name.strip_prefix(prefix) {
             name = rest;
@@ -213,7 +230,7 @@ pub fn derive_proper_name_from_title(name: &str) -> String {
             break;
         }
     }
-    const MARKERS: [&str; 18] = [
+    const MARKERS: [&str; 20] = [
         ", Bishop",
         ", Abbot",
         ", Priest",
@@ -232,11 +249,13 @@ pub fn derive_proper_name_from_title(name: &str) -> String {
         ", Monk",
         ", Nun",
         ", Penitent",
+        ", Empress",
+        ", Protomartyr",
     ];
     if let Some(cut) = MARKERS.iter().filter_map(|m| name.find(m)).min() {
         name = &name[..cut];
     }
-    name.trim().to_string()
+    name.trim()
 }
 
 /// The Common tier: paschal variant in Eastertide, then the regular Common.
@@ -317,12 +336,7 @@ pub fn resolve_proper_collect_text(day: &Day, hour_name: &str, t: &OfficeTexts) 
 }
 
 fn proper_name_of(day: &Day) -> String {
-    match day.celebration.as_deref() {
-        // A vigil's collect may be its Common's "N." form (Diurnal p. 7*).
-        Some(c) if c.is_vigil => feast_proper_name(c),
-        Some(c) => c.proper_name.clone().unwrap_or_default(),
-        None => String::new(),
-    }
+    day.celebration.as_deref().map(feast_proper_name).unwrap_or_default()
 }
 
 fn ferial_vespers_antiphon(day: &Day, hour_name: &str, reference: &str, t: &OfficeTexts) -> bool {
