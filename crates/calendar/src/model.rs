@@ -335,6 +335,8 @@ pub struct Feast {
     pub color: Color,
     /// Colour for I Vespers when it differs from the day's.
     pub first_vespers_color: Option<Color>,
+    /// Colour when the day falls on a Sunday, if it differs from the weekday's.
+    pub sunday_color: Option<Color>,
     pub category: Option<Category>,
     /// The given name used for "N." substitution in common texts.
     pub proper_name: Option<String>,
@@ -384,6 +386,7 @@ impl Feast {
             rank,
             color,
             first_vespers_color: None,
+            sunday_color: None,
             category: Some(category),
             proper_name: None,
             proper_id: None,

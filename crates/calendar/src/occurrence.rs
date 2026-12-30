@@ -88,7 +88,7 @@ pub fn compare_feast_precedence_with_decision(a: &Feast, b: &Feast) -> (bool, De
     decision("occurrence:equal-precedence-possession", false)
 }
 
-fn resolved_day_color(winner: Option<&Feast>, season: Season, season_color: Color) -> (Color, Decision) {
+fn resolved_day_color(date: Date, winner: Option<&Feast>, season: Season, season_color: Color) -> (Color, Decision) {
     let Some(w) = winner else {
         return (season_color, Decision::new("color:resolution", "seasonal-feria", season_color.as_str()));
     };
@@ -99,6 +99,9 @@ fn resolved_day_color(winner: Option<&Feast>, season: Season, season_color: Colo
             season_color,
             Decision::new("color:resolution", "penitential-season-over-lesser-feast", format!("{}={season_color}", w.id)),
         );
+    }
+    if let Some(color) = w.sunday_color.filter(|_| date.weekday() == Weekday::Sunday) {
+        return (color, Decision::new("color:resolution", "celebration-sunday-color", format!("{}={color}", w.id)));
     }
     (w.color, Decision::new("color:resolution", "celebration-color", format!("{}={}", w.id, w.color)))
 }
@@ -198,7 +201,7 @@ pub fn resolve_day(
     result.color = season_color;
 
     if all.is_empty() {
-        let (_, color_decision) = resolved_day_color(None, season, season_color);
+        let (_, color_decision) = resolved_day_color(date, None, season, season_color);
         decisions.push(Decision::new("occurrence:resolution-mode", "no-candidates", ""));
         decisions.push(color_decision);
         result.resolution_rule = "occurrence:no-candidates".to_string();
@@ -208,7 +211,7 @@ pub fn resolve_day(
 
     if all.iter().all(|f| f.rank == Rank::Commemoration) {
         let (comms, comm_decisions) = ordered_commemorations(None, &all, OrderContext { season: Some(season), ..OrderContext::default() });
-        let (_, color_decision) = resolved_day_color(None, season, season_color);
+        let (_, color_decision) = resolved_day_color(date, None, season, season_color);
         decisions.push(Decision::new("occurrence:resolution-mode", "commemorations-only", ""));
         decisions.extend(comm_decisions);
         decisions.push(color_decision);
@@ -273,7 +276,7 @@ pub fn resolve_day(
     let (comms, comm_decisions) =
         ordered_commemorations(Some(&winner), &comms, OrderContext { season: Some(season), ..OrderContext::default() });
     decisions.extend(comm_decisions);
-    let (color, color_decision) = resolved_day_color(Some(&winner), season, season_color);
+    let (color, color_decision) = resolved_day_color(date, Some(&winner), season, season_color);
     decisions.push(color_decision);
 
     result.celebration = Some(winner);
