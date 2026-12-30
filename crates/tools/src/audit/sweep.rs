@@ -256,6 +256,7 @@ pub fn format_matins_coverage(r: &MatinsCoverageReport) -> String {
         r.gospel_populated_days + r.gospel_rubric_days,
         r.gospel_rubric_days
     );
+    let _ = writeln!(w, "  Responsories:        {:>3} days with rubric placeholders", r.responsory_rubric_days);
     w.push('\n');
     w
 }
