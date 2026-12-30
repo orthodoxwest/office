@@ -1,0 +1,121 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun build/dd/Build/Products/Office_iphonesimulator26.5-arm64.xctestrun "-only-testing:OfficeTests/SnapshotTests/testRenderIPadSnapshots" -testLanguage en -testRegion US -collect-test-diagnostics never -destination id=E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5
+
+2026-12-30 15:43:55.435 xcodebuild[20982:69925] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-30 15:43:55.666 xcodebuild[20982:69925] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-30 15:44:32.162 xcodebuild[20982:69925] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5, OS:26.5, name:iPad Pro 11-inch (M5) }
+{ platform:iOS Simulator, arch:x86_64, id:E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5, OS:26.5, name:iPad Pro 11-inch (M5) }
+2026-12-30 15:44:54.178 xcodebuild[20982:69925] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-30 15:44:54.356 xcodebuild[20982:69925] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-30 10:45:30.623035-0500 Office[23655:77553] [framework] CoreUI: CUIThemeStore: No theme registered with id=0
+2026-12-30 10:45:30.623887-0500 Office[23655:77553] [framework] CoreUI: CUIThemeStore: No theme registered with id=0
+2026-12-30 10:45:30.906914-0500 Office[23655:78052] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+2026-12-30 10:45:31.593657-0500 Office[23655:77553] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-30 10:45:32.354588-0500 Office[23655:77553] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-30 10:45:32.390603-0500 Office[23655:77553] [error] building pipeline path_exterior-jfa6la8feba4 took 0.796272 seconds
+2026-12-30 10:45:34.738648-0500 Office[23655:78058] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+Test Suite 'Selected tests' started at 2026-12-30 10:45:35.020.
+Test Suite 'OfficeTests.xctest' started at 2026-12-30 10:45:35.021.
+Test Suite 'SnapshotTests' started at 2026-12-30 10:45:35.021.
+Test Case '-[OfficeTests.SnapshotTests testRenderIPadSnapshots]' started.
+2026-12-30 10:45:35.060630-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:35.094143-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:35.099064-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:35.232900-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+snapshot ipad-home-nave: 1668x2420 in 1.33s, 2 drawings
+2026-12-30 10:45:36.368284-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:36.440395-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:36.451620-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:36.452986-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:36.688029-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:36.782951-0500 Office[23655:77553] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-30 10:45:36.785328-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:36.802151-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:36.805121-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+snapshot ipad-vespers-nave: 1668x2420 in 2.46s, 2 drawings
+2026-12-30 10:45:38.900114-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:38.922218-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:38.927560-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:38.940737-0500 Office[23655:77553] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-30 10:45:38.946959-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:38.976178-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:38.993946-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:38.996665-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+snapshot ipad-ordo-nave: 1668x2420 in 1.64s, 2 drawings
+2026-12-30 10:45:40.689295-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:40.791828-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:40.802284-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:40.805751-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:40.825104-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:40.901662-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+snapshot ipad-home-apse: 1668x2420 in 1.51s, 2 drawings
+2026-12-30 10:45:42.305118-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:42.374256-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:42.382101-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:42.383374-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:42.424483-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:42.433714-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:42.466682-0500 Office[23655:77553] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-30 10:45:42.471742-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:42.488726-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:42.491133-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+snapshot ipad-vespers-apse: 1668x2420 in 0.99s, 2 drawings
+2026-12-30 10:45:43.367524-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:43.390818-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:43.398205-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:43.421780-0500 Office[23655:77553] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-30 10:45:43.449299-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:43.464462-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:43.466199-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:43.500844-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+snapshot ipad-ordo-apse: 1668x2420 in 1.19s, 2 drawings
+2026-12-30 10:45:44.714404-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:44.780183-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:44.794965-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:44.798441-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+snapshot ipad-year-nave: 1668x2420 in 1.06s, 2 drawings
+2026-12-30 10:45:45.856879-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:45.903758-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:45.910703-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:45.913868-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+snapshot ipad-feast-nave: 1668x2420 in 1.10s, 2 drawings
+2026-12-30 10:45:47.008708-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:47.072439-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:47.086131-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:47.087865-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:47.124641-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:47.385009-0500 Office[23655:77553] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-30 10:45:47.390340-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:47.431724-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:47.445963-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+snapshot ipad-chant-nave: 1668x2420 in 1.49s, 2 drawings
+2026-12-30 10:45:48.565728-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:48.591310-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:48.603973-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:48.621900-0500 Office[23655:77553] [SwiftUI] Accessing a SceneStorage value outside of being installed on a View or outside SwiftUI App Lifecycle. This will always return the default value.
+2026-12-30 10:45:48.675147-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:48.727682-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:48.732050-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+2026-12-30 10:45:48.794744-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+snapshot ipad-settings-nave: 1668x2420 in 1.69s, 2 drawings
+2026-12-30 10:45:50.364059-0500 Office[23655:77553] [Invalid Configuration] SceneStorage is only for use with SwiftUI App Lifecycle. This will become a fatal error in a future release.
+Test Case '-[OfficeTests.SnapshotTests testRenderIPadSnapshots]' passed (15.416 seconds).
+Test Suite 'SnapshotTests' passed at 2026-12-30 10:45:50.439.
+	 Executed 1 test, with 0 failures (0 unexpected) in 15.416 (15.419) seconds
+Test Suite 'OfficeTests.xctest' passed at 2026-12-30 10:45:50.441.
+	 Executed 1 test, with 0 failures (0 unexpected) in 15.416 (15.420) seconds
+Test Suite 'Selected tests' passed at 2026-12-30 10:45:50.441.
+	 Executed 1 test, with 0 failures (0 unexpected) in 15.416 (15.421) seconds
+2026-12-30 15:45:51.692 xcodebuild[20982:69925] [MT] IDETestOperationsObserverDebug: 57.374 elapsed -- Testing started completed.
+2026-12-30 15:45:51.694 xcodebuild[20982:69925] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-30 15:45:51.694 xcodebuild[20982:69925] [MT] IDETestOperationsObserverDebug: 57.374 sec, +57.374 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/Library/Developer/Xcode/DerivedData/Office-acojgmzjluhvjucvobwufojckecc/Logs/Test/Test-Office-2026.12.30_15-44-32-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
