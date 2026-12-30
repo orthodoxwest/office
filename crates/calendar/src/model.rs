@@ -441,6 +441,16 @@ pub fn non_empty(s: impl Into<String>) -> Option<String> {
     (!s.is_empty()).then_some(s)
 }
 
+/// Evidence for a fuzzy suppression. The dropped ID remains in `Decision::detail`.
+/// The keys are the two inputs to the comparison, including any fallback to an ID.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct CommemorationMatch {
+    pub principal_id: Option<String>,
+    pub kept_id: String,
+    pub kept_key: String,
+    pub dropped_key: String,
+}
+
 /// One machine-readable choice. `rule` is a stable identifier, `outcome` the
 /// selected branch, `detail` optional reviewer-facing context.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -448,11 +458,12 @@ pub struct Decision {
     pub rule: String,
     pub outcome: String,
     pub detail: Option<String>,
+    pub commemoration_match: Option<Box<CommemorationMatch>>,
 }
 
 impl Decision {
     pub fn new(rule: impl Into<String>, outcome: impl Into<String>, detail: impl Into<String>) -> Decision {
-        Decision { rule: rule.into(), outcome: outcome.into(), detail: non_empty(detail) }
+        Decision { rule: rule.into(), outcome: outcome.into(), detail: non_empty(detail), commemoration_match: None }
     }
 }
 

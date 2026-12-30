@@ -318,3 +318,31 @@ fn occurrence_passes_season_to_commemoration_order_with_and_without_winner() {
         }
     }
 }
+
+#[test]
+fn fuzzy_evidence_follows_the_survivor_in_both_octave_orders() {
+    let memorial = |id: &str, name: &str| Arc::new(Feast::synthetic(id, name, Rank::Commemoration, Color::Red, Category::Martyr));
+    let principal = memorial("principal", "Other feast");
+    let dated = memorial("dated", "St. Stephen");
+    let octave = memorial("stephen-octave-day", "St Stephen, Martyr");
+    for comms in [[dated.clone(), octave.clone()], [octave.clone(), dated.clone()]] {
+        let (kept, decisions) = dedupe_commemorations(Some(&principal), &comms);
+        assert_eq!(ids(&kept), ["stephen-octave-day"]);
+        assert_eq!(decisions.len(), 1);
+        let d = &decisions[0];
+        assert_eq!(d.rule, "commemoration:duplicate-name");
+        assert_eq!(d.detail.as_deref(), Some("dated"));
+        let m = d.commemoration_match.as_ref().unwrap();
+        assert_eq!(m.principal_id.as_deref(), Some("principal"));
+        assert_eq!(m.kept_id, "stephen-octave-day");
+        assert_eq!(m.kept_key, "st stephen martyr");
+        assert_eq!(m.dropped_key, "st stephen");
+    }
+    // A third name matches the original key, even though the octave now holds its place.
+    let (kept, decisions) = dedupe_commemorations(None, &[dated, octave, memorial("third", "St Stephen, Protomartyr")]);
+    assert_eq!(ids(&kept), ["stephen-octave-day"]);
+    let m = decisions[1].commemoration_match.as_ref().unwrap();
+    assert_eq!(m.kept_id, "stephen-octave-day");
+    assert_eq!(m.kept_key, "st stephen");
+    assert_eq!(m.dropped_key, "st stephen protomartyr");
+}

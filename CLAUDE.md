@@ -35,7 +35,7 @@ crates/
                            apps read them through mobile-ffi's crown_plan)
   tools/                   Filesystem access, validation, audit, review, corpus edits and scaffolds
 apps/
-  cli/                     office command dispatch, dump stream and digest
+  cli/                     office command dispatch, dump stream and Reach producer
   office-web/              Axum routes, usage SQLite store, reminders, embedded static/ assets
                            http.rs holds saved-link query/cookie parsing; web_time.rs handles
                            civil dates, time zones and reminder instants
@@ -47,7 +47,7 @@ apps/
 release-notes/             The apps' "What's new": one short .txt per notable reader-facing change
                            (most PRs add none); each platform's release carries the notes added
                            since its last (scripts/release_notes.py, release-notes/README.md)
-tests/fixtures/            Rendered-hour, ordo, audit and 28-year parity snapshots;
+tests/fixtures/            Rendered-hour, ordo and audit snapshots, reviewed fuzzy merges,
                            broken corpora for validation boundary tests
 tools/
   genicons.py              App icon (web, iOS, Android) and link-preview card generator; requires
@@ -87,6 +87,7 @@ data/
 scripts/
   diurnal-pages.py         Render/index page images; OCR only locates pages
   golden.py                Check/regenerate snapshots using the Rust CLI
+  reach.py                 Compare complete 28-year Office sweeps and check fuzzy merges
   update_golden.py         The update-golden workflow's merge-and-publish step
   project-status.py        Clergy-facing status report (`make project-status`)
   sweep-targets.py         Delete target/ in idle checkouts (`make sweep-targets`)
@@ -222,13 +223,15 @@ verify the merged tree (`cargo test --workspace --locked` + `make validate`), an
 when an intentional data/logic change moved the golden files and when the PR is blocked on
 merge conflicts.
 
-Conflicts are auto-settled **only** inside `tests/fixtures/golden/`. Those files include
-whole-year rollups — `parity-snapshot.json` digests an entire year per hour and form — so two
-PRs that change the same hour in the same year collide there, and the correct merged value is
-neither side's: it has to be recomputed. The snapshot holds no corpus hash: a text edit that
-changes no composed day hour (a Matins text, say) leaves it untouched. A conflict anywhere else aborts the merge untouched and the
-job comments with the paths that need a human. In particular `data/review/provenance.csv`
-(sorted by key, so it usually auto-merges) is never resolved automatically.
+Conflicts are auto-settled **only** inside `tests/fixtures/golden/`. The label regenerates
+the rendered hours, ordos and audit inventory. It keeps the deletion of the retired
+parity snapshot when merging older branches. Conflicts elsewhere, including in
+`data/review/provenance.csv`, require manual resolution.
+
+Review **Office Reach** in the CI summary before queueing. Each PR and queue entry
+must complete the full sweep against its first parent. Composition changes are
+advisory. Changes to the reviewed fuzzy-merge inventory require an explicit edit
+outside the generated fixtures. See [REVIEWING.md](REVIEWING.md#date-sensitive-review).
 
 ## Issue labeling
 
@@ -271,7 +274,8 @@ make rust-check  # Rust workspace: cargo fmt --check, clippy -D warnings, tests
 make test-ux      # Playwright behavior tests locally
 make test-visual  # Check browser snapshots in CI’s Jammy image (Docker and Node required)
 make test-visual UPDATE=1  # Refresh only changed or missing snapshots
-make parity      # Check all snapshots, including the full 2026–2053 digest
+make reach       # Compare 2026–2053 composition with BASE (default origin/master)
+make parity      # Check all snapshots and run Reach
 make android     # Sideloadable Android preview APK (needs Android SDK/NDK, cargo-ndk)
 make android-screenshots # Render Android screens on the JVM (Robolectric) for review
 make ios         # iOS core (XCFramework + Swift bindings) and Xcode project (macOS, Xcode, XcodeGen)

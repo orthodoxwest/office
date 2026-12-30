@@ -53,10 +53,8 @@ fn all_souls_takes_office_of_the_dead_and_other_days_take_ordinary_matins() {
     assert!(nov3_2025.decisions.iter().any(|d| d.rule == "context:office-form" && d.outcome == "office-of-the-dead"));
 }
 
-/// Matins is outside the 28-year parity digest, which covers the published
-/// hours, so it is composed here on every All Souls of that range, in every
-/// prayer form: a missing text is a composition error, and the hour is the
-/// same each year whatever the weekday.
+/// Check that Matins of the Dead is the same each year whatever the weekday,
+/// in addition to composing every form in the Reach sweep.
 #[test]
 fn matins_of_the_dead_composes_on_every_all_souls() {
     let mut first: Option<OfficeHour> = None;

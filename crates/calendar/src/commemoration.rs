@@ -3,7 +3,7 @@
 use std::collections::HashSet;
 use std::sync::Arc;
 
-use crate::model::{CalendarDay, Category, CommemorationClass, Decision, Feast, FeastRef, OctaveClass, Rank, Season};
+use crate::model::{CalendarDay, Category, CommemorationClass, CommemorationMatch, Decision, Feast, FeastRef, OctaveClass, Rank, Season};
 use crate::traits::{
     is_apostolic_companion_commemoration, is_day_within_octave, is_double_or_above, is_ember_day, is_octave_day, is_rogation_day,
     is_simple_octave_day, is_sunday, is_sunday_first_class, is_vigil, same_octave_days,
@@ -230,6 +230,16 @@ pub fn normalize_commemoration_name(name: &str) -> String {
 /// earlier commemoration's (equal or contained).
 pub fn dedupe_commemorations(winner: Option<&Feast>, comms: &[FeastRef]) -> (Vec<FeastRef>, Vec<Decision>) {
     let winner_key = winner.map(|w| normalize_commemoration_name(&w.name)).unwrap_or_default();
+    let suppressed = |rule: &str, kept: &Feast, kept_key: &str, dropped: &Feast, dropped_key: &str| {
+        let mut decision = Decision::new(rule, "suppressed", dropped.id.as_str());
+        decision.commemoration_match = Some(Box::new(CommemorationMatch {
+            principal_id: winner.map(|w| w.id.clone()),
+            kept_id: kept.id.clone(),
+            kept_key: kept_key.into(),
+            dropped_key: dropped_key.into(),
+        }));
+        decision
+    };
     let same_or_contained = |a: &str, b: &str| {
         if a.is_empty() || b.is_empty() {
             return a == b;
@@ -244,20 +254,22 @@ pub fn dedupe_commemorations(winner: Option<&Feast>, comms: &[FeastRef]) -> (Vec
         if key.is_empty() {
             key = comm.id.clone();
         }
-        if same_or_contained(&key, &winner_key) {
-            decisions.push(Decision::new("commemoration:matches-winner", "suppressed", comm.id.as_str()));
+        if let Some(w) = winner.filter(|_| same_or_contained(&key, &winner_key)) {
+            decisions.push(suppressed("commemoration:matches-winner", w, &winner_key, comm, &key));
             continue;
         }
         if let Some(i) = seen.iter().position(|prior| same_or_contained(&key, prior)) {
             // The generated octave day outranks a dated entry of the same
             // name: only it is known to Vespers as the octave's, which then
             // drops the preceding day within the octave (XIII.16; #622).
-            let dropped = if is_octave_day(comm) && !is_octave_day(&deduped[i]) {
-                std::mem::replace(&mut deduped[i], comm.clone())
+            // Later comparisons still use the original key in seen[i], even after replacement.
+            let rule = "commemoration:duplicate-name";
+            if is_octave_day(comm) && !is_octave_day(&deduped[i]) {
+                decisions.push(suppressed(rule, comm, &key, &deduped[i], &seen[i]));
+                deduped[i] = comm.clone();
             } else {
-                comm.clone()
-            };
-            decisions.push(Decision::new("commemoration:duplicate-name", "suppressed", dropped.id.as_str()));
+                decisions.push(suppressed(rule, &deduped[i], &seen[i], comm, &key));
+            }
             continue;
         }
         seen.push(key);

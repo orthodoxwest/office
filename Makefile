@@ -1,4 +1,4 @@
-.PHONY: help neuma-web build test test-ux test-visual parity lint lint-js lint-texts fmt fmt-check check serve ordo validate audit scaffold-propers project-status verify-psalms review-provenance pages tex pdf golden rust-check clean sweep-targets mutate mutate-diff test-coverage android android-bundle android-screenshots ios deploy
+.PHONY: help neuma-web build test test-ux test-visual parity reach lint lint-js lint-texts fmt fmt-check check serve ordo validate audit scaffold-propers project-status verify-psalms review-provenance pages tex pdf golden rust-check clean sweep-targets mutate mutate-diff test-coverage android android-bundle android-screenshots ios deploy
 
 .DEFAULT_GOAL := help
 
@@ -125,10 +125,15 @@ rust-check: ## Rust workspace: fmt, clippy, and tests
 	cargo clippy --workspace --all-targets --locked -- -D warnings
 	cargo test --workspace --locked
 
-parity: build ## Check every snapshot, including the 2026–2053 digest
-	python3 scripts/golden.py --check
+BASE ?= origin/master
+reach: build ## Compare composition with BASE (default origin/master) or inspect SHOW=DATE/HOUR/FORM
+	python3 scripts/reach.py --base "$(BASE)" $(if $(SHOW),--show "$(SHOW)")
 
-golden: build ## Regenerate rendered-office and parity golden files
+parity: build ## Check every golden and run the 2026–2053 composition sweep
+	python3 scripts/golden.py --check
+	python3 scripts/reach.py --base "$(BASE)"
+
+golden: build ## Regenerate rendered hours, ordos and the audit inventory
 	python3 scripts/golden.py
 
 neuma-web: ## Rebuild static/neuma.mjs and static/neuma.wasm at the pinned rev

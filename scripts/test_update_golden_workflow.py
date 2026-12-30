@@ -153,6 +153,23 @@ class GoldenUpdateTest(unittest.TestCase):
         self.advance("feature", {str(GOLDEN / "a.txt"): "head\n", "head.txt": "head\n"})
         self.check_merge_roundtrip()
 
+    def test_legacy_digest_edit_keeps_the_deletion_through_regeneration(self):
+        digest = str(GOLDEN / "parity-snapshot.json")
+        self.advance("master", {digest: "old"})
+        self.git(self.source, "checkout", "feature")
+        self.git(self.source, "merge", "--ff-only", "master")
+        self.advance("feature", {digest: "feature"})
+        self.advance("master", {digest: None})
+        self.check_merge_roundtrip()
+        self.assertFalse((self.work / digest).exists())
+        self.assertFalse(self.git(self.remote, "ls-tree", "feature", "--", digest))
+
+    def test_artifact_cannot_reintroduce_retired_digest(self):
+        (self.artifact / "parity-snapshot.json").write_text("{}")
+        result = self.run_helper(success=False)
+        self.assertIn("retired parity snapshot", result.stderr)
+        self.assertEqual(self.remote_head(), self.env["HEAD_SHA"])
+
     def test_clean_merge_roundtrip_preserves_merged_tree(self):
         self.advance("master", {"base.txt": "base\n"})
         self.advance("feature", {"head.txt": "head\n"})

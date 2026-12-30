@@ -18,15 +18,12 @@ const GROUP_CALENDAR: &str = "calendar";
 const GROUP_OFFICE: &str = "office";
 const GROUP_HOURS: &str = "hours";
 const GROUPS: [&str; 4] = [GROUP_CORPUS, GROUP_CALENDAR, GROUP_OFFICE, GROUP_HOURS];
-pub(super) use office::HOUR_NAMES;
+// An extra selection for Reach only. Keep the public dump format and defaults stable.
+pub(super) const PRIME_MARTYROLOGY: &str = "prime-martyrology";
 pub(super) const PRAYER_FORMS: [&str; 3] = liturgy::PrayerForm::NAMES;
 
-const USAGE: &str = "usage: office dump -start YEAR [-years N] [-hours LIST] [-forms LIST] [-groups LIST] [-digest]
-       office dump -dates YYYY-MM-DD,... [-hours LIST] [-forms LIST] [-groups LIST] [-digest]
-
--digest prints the parity snapshot of the selection instead: per-year hashes of the calendar,
-office and hours groups, computed in memory one civil year per worker. The corpus group is not
-digested; texts reach the snapshot through the hours they change.";
+const USAGE: &str = "usage: office dump -start YEAR [-years N] [-hours LIST] [-forms LIST] [-groups LIST]
+       office dump -dates YYYY-MM-DD,... [-hours LIST] [-forms LIST] [-groups LIST]";
 
 /// A slice of the record stream: whole civil years or individual dates.
 #[derive(Clone, Debug, Default)]
@@ -62,17 +59,17 @@ impl Selection {
         } else if self.start_year < 1 || self.years < 1 {
             return Err("select dates or a year window (start year and at least one year)".to_string());
         }
-        self.hours = canonical_subset("hour", &self.hours, &HOUR_NAMES)?;
+        self.hours = canonical_subset("hour", &self.hours, &office::HOUR_NAMES)?;
         self.groups = canonical_subset("record group", &self.groups, &GROUPS)?;
         self.forms = canonical_subset("prayer form", &self.forms, &PRAYER_FORMS)?;
         Ok(self)
     }
 
-    pub(crate) fn has(&self, group: &str) -> bool {
+    fn has(&self, group: &str) -> bool {
         self.groups.iter().any(|g| g == group)
     }
 
-    pub(crate) fn meta(&self) -> Value {
+    fn meta(&self) -> Value {
         let (start, years, dates) = if self.dates.is_empty() {
             (json!(self.start_year), json!(self.years), Value::Null)
         } else {
@@ -89,7 +86,7 @@ impl Selection {
     }
 
     /// Civil years with the dates to emit (`None` = every day).
-    pub(crate) fn plan(&self) -> Vec<(i32, Option<Vec<Date>>)> {
+    fn plan(&self) -> Vec<(i32, Option<Vec<Date>>)> {
         if self.dates.is_empty() {
             return (self.start_year..self.start_year + self.years).map(|y| (y, None)).collect();
         }
@@ -105,8 +102,7 @@ impl Selection {
 }
 
 pub fn cmd_dump(data: &FsData, args: &[String], out: &mut dyn Write) -> Result<(), String> {
-    let flags = Flags::parse_with_bools(args, &["start", "years", "dates", "hours", "forms", "groups"], &["digest"])
-        .map_err(|e| format!("{e}\n{USAGE}"))?;
+    let flags = Flags::parse(args, &["start", "years", "dates", "hours", "forms", "groups"]).map_err(|e| format!("{e}\n{USAGE}"))?;
     if !flags.rest.is_empty() {
         return Err(USAGE.to_string());
     }
@@ -137,10 +133,6 @@ pub fn cmd_dump(data: &FsData, args: &[String], out: &mut dyn Write) -> Result<(
         None
     };
     let data = CalendarData::load(data)?;
-    if flags.bool("digest") {
-        let snapshot = crate::parity::digest_selection(&sel, &data, engine.as_ref())?;
-        return crate::parity::write_snapshot(&snapshot, out);
-    }
     generate(&sel, &data, engine.as_ref(), &mut |record| {
         let line = marshal(&record).map_err(|e| format!("{}: {e}", describe_record(&record)))?;
         out.write_all(line.as_bytes()).and_then(|()| out.write_all(b"\n")).map_err(|e| e.to_string())
@@ -175,17 +167,18 @@ pub fn generate(
     }
     for (year, dates) in sel.plan() {
         generate_year(sel, data, engine, year, dates.as_deref(), &mut |record| match record {
-            Record::Value(v) => emit(v),
+            Record::Value(v, _) => emit(v),
             Record::Hour { name, hour } => emit(hour_record(name, hour)),
         })?;
     }
     Ok(())
 }
 
-/// A record of one year: composed hours stay borrowed so the parity digest can
+/// A record of one year: composed hours stay borrowed so Reach can
 /// hash them without building their dump encoding.
 pub(crate) enum Record<'a> {
-    Value(Value),
+    // Keep fuzzy-match evidence separate from the canonical dump encoding.
+    Value(Value, &'a [Decision]),
     Hour { name: &'a str, hour: &'a OfficeHour },
 }
 
@@ -201,7 +194,7 @@ pub(crate) fn generate_year(
 ) -> Result<(), String> {
     let cal = build_calendar(year, data).map_err(|e| format!("building calendar for {year}: {e}"))?;
     if sel.has(GROUP_CALENDAR) {
-        emit(Record::Value(calendar_year_record(year, &Tabula::compute(year), &MoveableDates::compute(year))))?;
+        emit(Record::Value(calendar_year_record(year, &Tabula::compute(year), &MoveableDates::compute(year)), &[]))?;
     }
     let office_days = if sel.has(GROUP_OFFICE) || sel.has(GROUP_HOURS) { office::resolve_office_days(&cal) } else { Vec::new() };
     let moveable = MoveableDates::compute(year);
@@ -221,10 +214,10 @@ pub(crate) fn generate_year(
     };
     for i in indices {
         if sel.has(GROUP_CALENDAR) {
-            emit(Record::Value(calendar_day_record(&cal.days[i])))?;
+            emit(Record::Value(calendar_day_record(&cal.days[i]), &cal.days[i].occurrence_decisions))?;
         }
         if sel.has(GROUP_OFFICE) {
-            emit(Record::Value(office_day_record(&cal.days[i], &office_days[i])))?;
+            emit(Record::Value(office_day_record(&cal.days[i], &office_days[i]), &office_days[i].vespers.decisions))?;
         }
         if sel.has(GROUP_HOURS) {
             let engine = engine.ok_or("the hours group needs the office engine")?;
@@ -232,9 +225,12 @@ pub(crate) fn generate_year(
             for hour_name in &sel.hours {
                 for form in &sel.forms {
                     let form = PrayerForm::parse(form)?;
-                    let h = engine
-                        .compose_hour(hour_name, &day, &moveable, form)
-                        .map_err(|e| format!("composing {hour_name} {} for {}: {e}", form.as_str(), day.date))?;
+                    let h = if hour_name == PRIME_MARTYROLOGY {
+                        engine.compose_hour_with_options("prime", &day, &moveable, &office::ComposeOptions { form, martyrology: true })
+                    } else {
+                        engine.compose_hour(hour_name, &day, &moveable, form)
+                    }
+                    .map_err(|e| format!("composing {hour_name} {} for {}: {e}", form.as_str(), day.date))?;
                     if h.form != form || h.date != day.date {
                         return Err(format!(
                             "{} {hour_name} {}: composer returned {} {}",
@@ -307,9 +303,9 @@ fn decisions(list: &[Decision]) -> Value {
     Value::Array(list.iter().map(|d| json!({"rule": s(&d.rule), "outcome": s(&d.outcome), "detail": opt(&d.detail)})).collect())
 }
 
-/// One composed hour, for reading and diffing. The parity digest hashes the
-/// same fields straight from `OfficeHour` (see `parity::hash_hour`).
-fn hour_record(hour_name: &str, h: &OfficeHour) -> Value {
+/// One composed hour, for reading and diffing. Reach hashes the
+/// same fields straight from `OfficeHour` (see `reach::hash_hour`).
+pub(crate) fn hour_record(hour_name: &str, h: &OfficeHour) -> Value {
     let sections: Vec<Value> = h
         .sections
         .iter()
@@ -495,6 +491,10 @@ fn check(v: &Value, path: &mut Vec<String>) -> Result<(), String> {
         }),
         Value::Null | Value::Bool(_) | Value::Number(_) | Value::String(_) => Ok(()),
     }
+}
+
+pub(crate) fn check_record(v: &Value) -> Result<(), String> {
+    check(v, &mut Vec::new()).map_err(|e| format!("{}: {e}", describe_record(v)))
 }
 
 /// The canonical compact encoding (RFC 8785 for this value domain).

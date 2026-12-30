@@ -69,11 +69,13 @@ npm ci --prefix .web-tools
 make check        # formatting, Clippy, JS lint, tests, data validation, text lint
 make test         # Rust and Python tests, including the golden snapshots
 make golden       # regenerate snapshots after an intentional change
-make parity       # full 2026–2053 calendar and composition snapshot (also in CI)
+make reach        # compare 2026–2053 calendar and composition against origin/master
+make parity       # check the rendered fixtures, audit inventory and full Reach sweep
 ```
 
-Review changes under [tests/fixtures/golden/](tests/fixtures/golden/) before committing; the
-`update-golden` PR label regenerates them in CI. Coverage and mutation testing are in
+Review the [Reach report](REVIEWING.md#date-sensitive-review) before queueing a PR.
+The `update-golden` PR label regenerates the [rendered fixtures and audit](tests/fixtures/golden/).
+Coverage and mutation testing are in
 [MUTATION-TESTING.md](MUTATION-TESTING.md).
 
 Playwright behavior and accessibility tests run separately:

@@ -8,7 +8,7 @@ mod checks;
 mod commands;
 mod dump;
 mod edit;
-mod parity;
+mod reach;
 mod review;
 
 use std::io::Write;
@@ -16,7 +16,7 @@ use std::process::ExitCode;
 
 const USAGE: &str = "usage: office <command> [args]
 
-Commands: ordo, rubrics, validate, audit, lint, review, corpus, scaffold, dump, matins, lauds, prime, terce, sext, none, vespers, compline, tex, serve";
+Commands: ordo, rubrics, validate, audit, lint, review, corpus, scaffold, dump, reach, matins, lauds, prime, terce, sext, none, vespers, compline, tex, serve";
 
 /// Starts the web server and blocks: `serve [ADDR]`, ":8080" by default.
 fn cmd_serve(data: &tools::fs::FsData, args: &[String], _out: &mut dyn Write) -> Result<(), String> {
@@ -43,6 +43,7 @@ fn main() -> ExitCode {
     };
     let command: fn(&tools::fs::FsData, &[String], &mut dyn Write) -> Result<(), String> = match name.as_str() {
         "dump" => dump::cmd_dump,
+        "reach" => reach::cmd_reach,
         "validate" => checks::cmd_validate,
         "audit" => checks::cmd_audit,
         "lint" => checks::cmd_lint,

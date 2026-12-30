@@ -118,17 +118,76 @@ python3 scripts/diurnal-pages.py find monastic-diurnal "blessed Athanasius"
 python3 scripts/diurnal-pages.py feast-pages 7 17 "Translation of St. Osmund"
 ```
 
-## Date-sensitive parity
+## Date-sensitive review
 
-`make parity` checks the 2026–2053 snapshot of calendar state, rendered
-content, selected sources, and decision traces. It does not hash the corpus:
-a text counts only through the composed day hours it changes, so Matins texts
-and unused entries are left to `make validate` and the Matins goldens. Its `commemoration_merges`
-array stays readable rather than digested, because fuzzy name matching
-deserves direct review. The full inventory (69 kept/dropped pairs: duplicates,
-title variants, and octave aliases) was human-reviewed on 2026-07-17 with no
-false merges. When it changes, review each new pair before accepting the
-golden update, and fix any false merge narrowly with a dedicated test.
+Before queueing a PR, read **Office Reach** in the CI run summary. On pull
+requests CI compares GitHub’s test merge with its base. In the merge queue it
+compares each actual merge with its first parent, including earlier queued
+work. An ordinary push or a dispatch without a base uses the first parent.
+
+For a snapshot bot dispatch, Reach uses the common ancestor of the pushed
+head and the supplied base. This excludes changes that landed only on the
+base while the branch was open. If GitHub cannot supply the common ancestor,
+the summary flags a direct comparison. Check apparent reversals against the
+PR or queue merge before attributing them to the branch.
+
+Both revisions must build and compose 2026–2053 completely. This covers the
+calendar and office day, all eight hours in all three forms, and a second
+Prime with the Martyrology enabled. A missing form, malformed stream, incompatible
+version, composition error or failed comparison blocks CI. A valid output change
+is advisory. Look for unexpected dates, affected forms, changes to appointments,
+lost sources or chant, and changes hidden by a widespread rubric. Keep regression
+tests for the rule and its exceptions. The sweep sees only texts that reach a
+composition. Validation, source requirements, the audit and rendered fixtures
+remain separate checks.
+
+```bash
+make reach                                      # working tree against origin/master
+make reach BASE=HEAD                            # local edits only
+make reach BASE=HEAD^1 SHOW=2026-02-25/lauds/private
+make reach BASE=HEAD^1 SHOW=2026-12-07/prime-martyrology/priest
+make parity                                     # golden checks plus make reach
+```
+
+For a CI example, check out the candidate SHA shown in the summary and use
+the listed base SHA. The **office-reach** artifact (locally `output/reach/`)
+contains the following files.
+
+- `changes.tsv` lists every changed cell and field group with both hashes.
+  The words group covers the underlying text. Presentation includes the
+  announced opening of an antiphon and any other text transformed for display.
+  Pass the cell to `SHOW` for the full before/after diff. Calendar cells use
+  `YEAR/year/calendar`, `DATE/day/calendar` and `DATE/day/office`.
+- `summary.md` counts each changed group, so a cell can contribute to several
+  columns. `examples.diff` contains full diffs for up to eight examples.
+  The sampling key helps separate rare word or source edits from common ones.
+  It has no effect on the change counts or CI verdict.
+- `commemorations.tsv` shows each dated fuzzy match, its principal feast (when
+  present) and its count on each side. A commemoration-only day or unowned
+  Vespers can have two matching commemorations without a principal.
+- `commemoration-merges.tsv` lists each distinct match in the candidate. CI
+  checks the surface (occurrence or Vespers), rule, retained and dropped IDs
+  and both normalized comparison keys against [the reviewed inventory](tests/fixtures/commemoration-merges.tsv).
+  A principal participates in the approval when it is the retained feast.
+  Dates, counts and unrelated principals appear only in the dated report.
+
+When the base predates this evidence, the dated comparison includes the
+principal only for `matches-winner`. The older reporter recorded the displayed
+feast, which can be assigned after two commemorations were matched. The artifact
+also includes `candidate-commemorations.tsv` with the full evidence for every
+date. CI still checks the full candidate inventory.
+
+Inspect each changed pair and its dates. The keys show the inputs used by
+the matcher. If an octave day replaces a dated entry, later comparisons at
+that position still use the original key. Fix false matches with a targeted
+test. For an intentional change, copy the reviewed `commemoration-merges.tsv`
+from `output/reach/` into `tests/fixtures/` and commit it. Neither `make golden`
+nor `update-golden` can approve new matches.
+
+The annual parity snapshot and `office dump -digest` were retired. For older
+branches, merge master once and keep the deletion of
+`tests/fixtures/golden/parity-snapshot.json`. The `update-golden` label can do
+this when conflicts are confined to the generated fixtures.
 
 ## Annual cadence
 
@@ -197,7 +256,7 @@ it, keeping its regression tests.
 
 Review links carry `?form=private|deacon|priest` so they reproduce regardless
 of a device's saved choice; CLI commands take `--form` (default private). The
-parity snapshot checks all three forms. Forms only replace marked ordinary
+Reach sweep checks all three forms. Forms only replace marked ordinary
 slots after proper resolution.
 
 Sources:

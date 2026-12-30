@@ -10,6 +10,7 @@ import subprocess
 import sys
 
 GOLDEN = Path("tests/fixtures/golden")
+DIGEST = GOLDEN / "parity-snapshot.json"
 FILENAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*\.(txt|md|json)")
 
 
@@ -69,6 +70,12 @@ def merge_base():
             else:
                 git("restore", "--source=HEAD", "--staged", "--worktree", "--", path)
     check_destination()
+    # A pre-cutover branch may have edited the snapshot that master deleted.
+    # Keep the deletion even after restoring the head to clear a conflict.
+    retired = not git("ls-tree", "--name-only", os.environ["BASE_SHA"], "--", str(DIGEST)).stdout
+    if retired:
+        git("rm", "-f", "--ignore-unmatch", "--", str(DIGEST))
+    return retired
 
 
 def publish(artifact):
@@ -83,7 +90,9 @@ def publish(artifact):
         if "\0" in path.read_text(encoding="utf-8"):
             raise ValueError(f"Golden file contains binary content: {path}")
 
-    merge_base()
+    retired = merge_base()
+    if retired and any(path.name == DIGEST.name for path in candidates):
+        raise ValueError("Artifact contains the retired parity snapshot.")
     # Replace the complete set, preserving deletions from regeneration.
     for path in check_destination():
         path.unlink()
