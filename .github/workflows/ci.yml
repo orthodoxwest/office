@@ -376,7 +376,7 @@ jobs:
           name: office-reach
           path: output/reach/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 7
 
   golden:
     name: Corpus & golden tests
@@ -573,12 +573,12 @@ jobs:
         continue-on-error: ${{ matrix.suite == 'visual' }}
 
       - name: Upload UX test report
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && (failure() || steps.tests.outcome == 'failure') }}
         uses: actions/upload-artifact@v7.0.2
         with:
           name: playwright-report-${{ matrix.suite }}
           path: output/playwright/
-          retention-days: 14
+          retention-days: 3
 
       # The update-ux-snapshots label commits these candidates directly
       # instead of rebuilding and rerunning the suite. Like any snapshot run

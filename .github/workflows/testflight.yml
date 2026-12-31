@@ -337,3 +337,4 @@ jobs:
           name: ios-release-log
           path: apps/ios/build/release/*.log
           if-no-files-found: ignore
+          retention-days: 7

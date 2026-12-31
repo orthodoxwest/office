@@ -425,13 +425,13 @@ jobs:
         run: tail -n 60 build/logs/xcodebuild-phone.log build/logs/xcodebuild-ipad.log || true
 
       - uses: actions/upload-artifact@v7.0.2
-        if: always()
+        if: ${{ !cancelled() }}
         timeout-minutes: 10
         with:
           name: ios-shots-review
           path: apps/ios/build/review/
           if-no-files-found: ignore
-          retention-days: 3
+          retention-days: 1
 
       - uses: actions/upload-artifact@v7.0.2
         if: always()
@@ -440,7 +440,7 @@ jobs:
           name: ios-log-review
           path: apps/ios/build/logs/
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 3
 
   # Manual workflow_dispatch runs with `store` (App Store marketing sizes) or `probe` still use
   # screenshots.sh on external simulators.
@@ -545,12 +545,12 @@ jobs:
           fi
 
       - uses: actions/upload-artifact@v7.0.2
-        if: always()
+        if: ${{ !cancelled() }}
         with:
           name: ios-shots
           path: apps/ios/build/review/
           if-no-files-found: warn
-          retention-days: 3
+          retention-days: 1
 
       - uses: actions/upload-artifact@v7.0.2
         if: always()
@@ -558,7 +558,7 @@ jobs:
           name: ios-log-store
           path: apps/ios/build/logs/
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 3
 
   # On Linux: the comparison, the artifacts and the screenshots branch need no Mac.
   report:
@@ -639,11 +639,19 @@ jobs:
           fi
 
       - uses: actions/upload-artifact@v7.0.2
-        if: always()
+        if: >-
+          !cancelled() &&
+          (failure() ||
+           needs.build.result == 'failure' ||
+           needs.store.result == 'failure' ||
+           inputs.store ||
+           inputs.probe != '' ||
+           steps.compare.outputs.state != 'matched')
         with:
           name: ios-screenshots${{ inputs.store && '-store' || '' }}${{ inputs.probe && '-probe' || '' }}
           path: apps/ios/build/review/
           if-no-files-found: warn
+          retention-days: 3
 
       # The update-ios-snapshots label commits these instead of shooting again: the set the
       # comparison would check in (unchanged baselines kept as they are). They come from the pull
@@ -653,6 +661,7 @@ jobs:
           !inputs.store &&
           !inputs.probe &&
           steps.compare.outcome == 'success' &&
+          steps.compare.outputs.state != 'matched' &&
           ((github.event_name == 'pull_request' &&
             github.event.pull_request.head.repo.full_name == github.repository) ||
            (github.event_name == 'workflow_dispatch' &&
@@ -674,7 +683,7 @@ jobs:
           name: ios-snapshot-diffs
           path: apps/ios/build/review/snapshot-diffs/
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 7
 
       # The commit's own address goes to the comment below, which shows the changed and new shots
       # from it. Only those, the logs and the notes are pushed (scripts/ios-snapshots.py publish),
