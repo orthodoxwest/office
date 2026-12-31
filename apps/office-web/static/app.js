@@ -1333,7 +1333,7 @@ function plainClickOpensHere(e, link) {
         document.querySelector(".home-day-head .commemorations") ||
         document.querySelector(".home-day-head .home-versicle") ||
         document.querySelector(".home-day-head .penitential") ||
-        document.querySelector(".home-day-head .octave-note") ||
+        document.querySelector(".home-day-head .octave-note, .home-day-head .ordo-listing") ||
         document.querySelector(".home-day-head .feast") ||
         document.querySelector(".home-day-head h1") ||
         document.querySelector(".home-day-head");

@@ -587,6 +587,7 @@ private struct DayRow: View {
         return [
             spokenDay(d.date, today: model.today),
             d.feast,
+            d.ordoListing.isEmpty ? nil : d.ordoListing,
             "liturgical color: \(d.color)",
             d.fast ? "fasting" : nil,
             d.abstinence ? "abstinence" : nil,
@@ -675,10 +676,12 @@ private struct DayRow: View {
         }
     }
 
-    /// The ordo's bracketed line for an observance kept by monastics and oblates only (the web's
-    /// `.day-monastic`): quiet like a commemoration, never read as the day.
-    @ViewBuilder private var monastic: some View {
+    /// Secondary headings under the day, with brackets reserved for monastic observances.
+    @ViewBuilder private var listings: some View {
         let style = TextStyle(size: 13.6, line: 20.4, italic: true)
+        if !d.ordoListing.isEmpty {
+            Text(d.ordoListing).type(style).foregroundStyle(p.muted).padding(.top, m.px(2.4)).accessibilityHidden(true)
+        }
         ForEach(d.monastic, id: \.heading) { o in
             if o.rank.isEmpty {
                 monasticHeading(o, style: style)
@@ -815,7 +818,7 @@ private struct DayRow: View {
                             .padding(.leading, m.px(8))
                             .padding(.top, m.px(2))
                         }
-                        monastic
+                        listings
                         secondLine
                     }
                     .contentShape(Rectangle())
@@ -861,12 +864,12 @@ private struct DayRow: View {
                     // inline `.day-disclosures` from 701px), so a month reads as one line per
                     // day; one that is open drops below the name at the column's full width.
                     let name = Scale.body.sized(16, line: 22.4)
-                    // A bracketed line sits under the name, so the disclosures drop below it as on the web.
+                    // A secondary heading sits under the name, so the disclosures drop below it as on the web.
                     Group {
-                        if anyOpen || !d.monastic.isEmpty {
+                        if anyOpen || !d.ordoListing.isEmpty || !d.monastic.isEmpty {
                             VStack(alignment: .leading, spacing: 0) {
                                 feastName(name)
-                                monastic
+                                listings
                                 disclosureButtons
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)

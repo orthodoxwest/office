@@ -108,6 +108,13 @@ class AccessibilityTest {
         compose.onNode(hasContentDescription("Sunday, March 1. I Sunday in Lent. liturgical color: violet", substring = true)).assert(role(Role.Button))
     }
 
+    @Test
+    fun rogationTuesdayIsAnnouncedWithTheDay() {
+        show(Page.Ordo(2026, 5, day = 19))
+        compose.onNode(hasContentDescription("Rogation Tuesday (Comm). liturgical color: white", substring = true))
+            .assert(role(Role.Button))
+    }
+
     /** An ordo mark names itself in the note a glossed word opens, as the web's `.month-table abbr`. */
     @Test
     fun anOrdoMarkOpensItsNote() {

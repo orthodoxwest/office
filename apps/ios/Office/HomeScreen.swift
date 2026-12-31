@@ -84,7 +84,7 @@ struct HomeScreen: View {
                         let layout = NicheLayout(width: screen / m.layout, height: tall / m.layout)
                         let zoomed = m.zoomed(layout.zoom)
                         let heavy = (!view.penitential.isEmpty && !view.commemorations.isEmpty)
-                            || (!view.isToday && (!view.commemorations.isEmpty || !view.octaveNote.isEmpty || !view.penitential.isEmpty))
+                            || (!view.isToday && (!view.commemorations.isEmpty || !view.octaveNote.isEmpty || !view.ordoListing.isEmpty || !view.penitential.isEmpty))
                         // Where the heaviest day does not fit with the colophon (`--niche-fits`),
                         // the header and niche take the screen and the colophon waits under the
                         // fold, rather than being cut through by it.
@@ -715,6 +715,9 @@ private struct Frontispiece: View {
                 .reserved("feast")
                 .frame(maxWidth: m.px(tier.feastMeasure(heavy: heavy)))
                 .padding(.top, m.px(2))
+                if !view.ordoListing.isEmpty {
+                    Text(view.ordoListing).type(tier.octave).foregroundStyle(muted).multilineTextAlignment(.center).reserved("listing")
+                }
                 if !view.octaveNote.isEmpty {
                     GlossMark(gloss: homeGlossesShared.octave, label: view.octaveNote, reaches: false) {
                         Text(view.octaveNote).type(tier.octave).foregroundStyle(muted).multilineTextAlignment(.center).reserved("octave")
