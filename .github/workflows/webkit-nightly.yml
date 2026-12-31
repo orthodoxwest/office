@@ -107,9 +107,9 @@ jobs:
         run: npm --prefix .web-tools run test:ux -- tests/ux --project=mobile-webkit --workers=4 --shard="$SHARD"
 
       - name: Upload UX test report
-        if: ${{ !cancelled() }}
+        if: failure()
         uses: actions/upload-artifact@v7.0.2
         with:
           name: playwright-report-${{ matrix.suite }}
           path: output/playwright/
-          retention-days: 14
+          retention-days: 7

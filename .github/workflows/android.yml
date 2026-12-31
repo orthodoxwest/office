@@ -1,7 +1,7 @@
 name: Android
 
-# Builds the sideloadable preview APK and renders review screenshots. Pushes to
-# master (and manual runs) also publish the APK, once every check on the commit
+# Builds the sideloadable preview APK and renders review screenshots. Manual runs on
+# master also publish the APK, once every check on the commit
 # (CI, iOS and this build) has passed, as a new release, tagged
 # android-preview-<versionName> and marked latest, so this URL always serves the
 # newest preview:
@@ -235,29 +235,34 @@ jobs:
           name: office-release-aab
           path: apps/android/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: error
+          retention-days: 7
 
       - name: Name the APK
+        if: github.event_name == 'workflow_dispatch' && inputs.base_sha == ''
         run: cp apps/android/app/build/outputs/apk/preview/app-preview.apk office-preview.apk
 
       - uses: actions/upload-artifact@v7.0.2
+        if: github.event_name == 'workflow_dispatch' && inputs.base_sha == ''
         with:
           name: office-preview-apk
           path: office-preview.apk
           if-no-files-found: error
+          retention-days: 3
 
       - uses: actions/upload-artifact@v7.0.2
-        if: always()
+        if: ${{ !cancelled() && (failure() || (github.event_name == 'workflow_dispatch' && inputs.base_sha == '')) }}
         with:
           name: android-screenshots
           path: apps/android/app/build/screenshots/
           if-no-files-found: warn
+          retention-days: 3
 
   checks:
     name: Wait for the commit's checks
     # Waits on status so this excluded job never appears in the API before build/status finish
     # (which would otherwise let ci_gate.py judge android.yml passed before build queues).
     needs: status
-    if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: github.ref == 'refs/heads/master' && github.event_name == 'workflow_dispatch' && inputs.base_sha == ''
     runs-on: ubuntu-latest
     # Long enough for iOS's build, tests and screenshots, queued macOS runners included.
     timeout-minutes: 180
@@ -283,7 +288,7 @@ jobs:
   publish:
     name: Publish android-preview
     needs: [build, checks]
-    if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: github.ref == 'refs/heads/master' && github.event_name == 'workflow_dispatch' && inputs.base_sha == ''
     runs-on: ubuntu-latest
     permissions:
       contents: write
