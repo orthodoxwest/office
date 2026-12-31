@@ -1,6 +1,7 @@
 //! The Office web server: Axum routes over a shared calendar, corpus,
 //! templates, reminder feed, and optional usage store.
 
+mod api;
 mod cache;
 #[cfg(test)]
 mod compression_tests;
@@ -58,6 +59,7 @@ pub struct Server {
 /// Application endpoints; Axum owns path matching.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Route {
+    Api,
     UsageEvent,
     DayMarks,
     UsageDashboard,
@@ -137,7 +139,7 @@ impl Server {
         {
             match route {
                 // Clients that already hold these URLs keep using them where they are.
-                Route::UsageEvent | Route::Static | Route::DayMarks => {}
+                Route::UsageEvent | Route::Static | Route::DayMarks | Route::Api => {}
                 Route::Ics => return (self.ics(&query, &format!("https://{canonical}")), None),
                 Route::ServiceWorker => return (moved::farewell_worker(), None),
                 Route::UsageDashboard
@@ -168,6 +170,7 @@ impl Server {
             return (etag::not_modified(&held), None);
         }
         let resp = match route {
+            Route::Api => self.api(&req),
             Route::UsageEvent => usage::handle_event(self.usage.as_ref(), method, headers, host, self.canonical.as_deref(), body),
             Route::DayMarks => self.day_marks(method, path.trim_start_matches("/api/day-marks/")),
             Route::UsageDashboard => usage::handle_dashboard(self.usage.as_ref(), &self.cache, &self.pages, method, &query),
@@ -216,6 +219,9 @@ impl Server {
         Router::new()
             .route("/api/usage", endpoint(Route::UsageEvent))
             .route("/api/day-marks/{year}", endpoint(Route::DayMarks))
+            .route("/api", endpoint(Route::Api))
+            .route("/api/", endpoint(Route::Api))
+            .route("/api/{*path}", endpoint(Route::Api))
             .route("/admin/usage", endpoint(Route::UsageDashboard))
             .route("/sw.js", endpoint(Route::ServiceWorker))
             .route("/office.ics", endpoint(Route::Ics))
@@ -429,6 +435,14 @@ mod routing_tests {
         assert!(body(nav).await.contains("location.replace(\"https://example.org\""));
 
         // Native builds post here without following redirects; feeds and assets stay put.
+        let day = send(Method::GET, "office.fly.dev", "/api/v1/days/2026-12-25", false).await.unwrap();
+        assert_eq!(day.status(), StatusCode::OK);
+        let day_json = axum::body::to_bytes(day.into_body(), usize::MAX).await.unwrap();
+        assert_eq!(
+            serde_json::from_slice::<serde_json::Value>(&day_json).unwrap()["links"]["lauds"],
+            "https://example.org/lauds/2026-12-25"
+        );
+
         let beacon = send(Method::POST, "office.fly.dev", "/api/usage", false).await.unwrap();
         assert!(!beacon.status().is_redirection(), "{}", beacon.status());
         let asset = send(Method::GET, "office.fly.dev", &pwa::asset_url("style.css"), false).await.unwrap();
