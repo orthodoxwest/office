@@ -15,7 +15,7 @@ presentation.workspace = true
 render-html.workspace = true
 tools.workspace = true
 axum.workspace = true
-tower-http = { version = "0.6", features = ["compression-br", "compression-gzip"] }
+tower-http = { version = "0.7", features = ["compression-br", "compression-gzip"] }
 tokio.workspace = true
 rusqlite.workspace = true
 jiff.workspace = true
