@@ -175,7 +175,7 @@ jobs:
         uses: Swatinem/rust-cache@v2.9.3
 
       - name: Install cargo-ndk
-        uses: taiki-e/install-action@v2.90.8
+        uses: taiki-e/install-action@v2.91.8
         with:
           tool: cargo-ndk
 
@@ -189,7 +189,7 @@ jobs:
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$NDK_VERSION" "platforms;android-36" > /dev/null
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6.4.1
+        uses: gradle/actions/setup-gradle@v6.5.0
 
       # Robolectric fetches each SDK's android-all jar from Maven Central into
       # ~/.m2 when the tests first run, outside Gradle's dependency cache, so
